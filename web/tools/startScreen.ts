@@ -18,11 +18,12 @@ function colours(tokens: string) {
     .join(' ');
 }
 
-/** Sets the logo and its colours into the start screen, so that both are there with the very first paint. */
-export const startLogo = (): Plugin => ({
-  name: 'start-logo',
+/** Sets the logo, its colours and the app's sentence into the start screen, so that all are there with the very first paint. */
+export const startScreen = (description: string): Plugin => ({
+  name: 'start-screen',
   transformIndexHtml: html =>
     html
       .replace('/* theme */', () => `:root { ${colours(readFileSync(TOKENS, 'utf8'))} }`)
+      .replace('<!-- description -->', description)
       .replace('<!-- logo -->', () => [Mark, Wordmark].map(part => renderToStaticMarkup(createElement(part))).join('')),
 });

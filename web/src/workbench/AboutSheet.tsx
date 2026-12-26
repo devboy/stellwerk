@@ -1,6 +1,6 @@
 import { Sheet } from '../design';
 
-declare const __APP_VERSION__: string, __APP_COMMIT__: string;
+declare const __APP_DESCRIPTION__: string, __APP_VERSION__: string, __APP_COMMIT__: string;
 
 const REPOSITORY = 'https://github.com/devboy/stellwerk';
 const SOURCE = __APP_COMMIT__ ? `${REPOSITORY}/tree/${__APP_COMMIT__}` : REPOSITORY;
@@ -20,7 +20,7 @@ export function AboutSheet({ onClose }: { onClose(): void }) {
       onClose={onClose}
     >
       <div className="about-sheet">
-        <p>Plan and patch a eurorack case in 2D and 3D.</p>
+        <p>{__APP_DESCRIPTION__}.</p>
         <p>
           <Outside href={SOURCE}>Source code</Outside> ·{' '}
           <Outside href={`${import.meta.env.BASE_URL}licences.txt`}>Licences</Outside>
