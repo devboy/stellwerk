@@ -50,7 +50,7 @@ export function createGearUnit({ libraries, device }: GearParts): GearUnit {
     const { widthMm, depthMm } = gear().size;
     return { minX: -widthMm / 2, maxX: widthMm / 2, minZ: -depthMm / 2, maxZ: depthMm / 2 };
   };
-  const stand = () => standOf(gear().body, gear().size.depthMm);
+  const stand = () => standOf(gear());
 
   return {
     object,
@@ -82,9 +82,9 @@ export function createGearUnit({ libraries, device }: GearParts): GearUnit {
     adoptPanels() {
       const { id } = device();
       panels = new Map(
-        built!.object.sides.map(({ side, definition, group, sites, outlines }) => [
+        built!.object.sides.map(({ side, definition, group, sites, outlines, bulks }) => [
           side,
-          { instanceId: id, object: group, ...panelSize(definition), sites, outlines, movable: false },
+          { instanceId: id, object: group, ...panelSize(definition), sites, outlines, bulks, movable: false },
         ]),
       );
     },

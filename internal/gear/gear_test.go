@@ -66,6 +66,11 @@ func TestADeviceThatCannotBeIsRefused(t *testing.T) {
 				{Side: gear.RecessFront, MarginsMM: rim(8), DepthMM: 2},
 			}
 		},
+		"a keyboard on the back": func(g *gear.Gear) { g.Back.Keyboard = keyboard(1) },
+		"keys that hang out of its size": func(g *gear.Gear) {
+			g.Top.Keyboard = keyboard(g.Body.DepthMM - 30)
+			g.Size.DepthMM = g.Body.DepthMM
+		},
 		"a paint that is no colour": func(g *gear.Gear) { g.Body.Color = "grey" },
 		"a pad without a size":      func(g *gear.Gear) { g.Top.Controls[8].Grip, g.Top.Controls[8].Keycap = "pad", nil },
 	} {
@@ -83,6 +88,11 @@ func rim(mm float64) gear.RecessMargins {
 }
 
 var cheeks = gear.RecessMargins{Left: 20, Right: 20}
+
+// keyboard is an octave this far below the upper edge.
+func keyboard(y float64) *project.Keyboard {
+	return &project.Keyboard{First: "C", Keys: 13, X: 20, Y: y, WidthMM: 80, WhiteMM: 40, BlackMM: 25}
+}
 
 func TestAPanelMayLieBetweenCheeksAndRiseToTheFront(t *testing.T) {
 	g := octatrack(t)

@@ -19,7 +19,7 @@ type Gear struct {
 	// Description says in a few words what it is.
 	Description string `json:"description"`
 	// Size is what it takes up with everything that sticks out: knobs, jacks and feet. What it is deeper than the body
-	// sticks out at the back.
+	// sticks out at the back, but for keys that hang over the front.
 	Size project.Dimensions3 `json:"size"`
 	Body GearBody            `json:"body"`
 	Top  GearFace            `json:"top"`
@@ -176,6 +176,8 @@ type GearFace struct {
 	Screens    []project.Display     `json:"screens,omitempty"`
 	ScrewHeads []project.ScrewHead   `json:"screwHeads,omitempty"`
 	Sockets    []project.PanelSocket `json:"sockets,omitempty"`
+	// Keyboard is on the top alone. Its white keys may hang over the front edge.
+	Keyboard *project.Keyboard `json:"keyboard,omitempty"`
 }
 
 // Side is a face of a device.
@@ -214,7 +216,7 @@ func (g Gear) Face(side Side) project.Definition {
 	return project.Definition{
 		ID: g.ID + "." + string(side), Manufacturer: g.Manufacturer, Model: g.Model,
 		HP: width / project.HPMillimetres, PanelHeightMM: height,
-		Finish: face.Finish, Ports: face.Ports, Controls: face.Controls, Screens: &screens, ScrewHeads: face.ScrewHeads, Sockets: face.Sockets,
+		Finish: face.Finish, Ports: face.Ports, Controls: face.Controls, Screens: &screens, ScrewHeads: face.ScrewHeads, Sockets: face.Sockets, Keyboard: face.Keyboard,
 		Screws: &screws, Sources: g.Sources,
 	}
 }
@@ -242,7 +244,11 @@ func (g Gear) Validate() error {
 		2*b.EdgeMM > min(b.WidthMM, b.DepthMM, b.HeightMM, b.frontMM()) || !project.ValidHexColor(b.Color) || !b.Finish.Valid() || !b.validRecesses() {
 		return fmt.Errorf("%s has an impossible body", g.ID)
 	}
-	if s.WidthMM < b.WidthMM || s.DepthMM < b.DepthMM || s.HeightMM < max(b.HeightMM, b.frontMM())+b.FeetMM || s.WidthMM > 1000 || s.DepthMM > 1000 || s.HeightMM > 1000 {
+	hang := 0.0
+	if keyboard := g.Top.Keyboard; keyboard != nil {
+		hang = keyboard.Hang(b.topMM())
+	}
+	if s.WidthMM < b.WidthMM || s.DepthMM < b.DepthMM+hang || s.HeightMM < max(b.HeightMM, b.frontMM())+b.FeetMM || s.WidthMM > 1000 || s.DepthMM > 1000 || s.HeightMM > 1000 {
 		return fmt.Errorf("%s does not fit into its own size", g.ID)
 	}
 	ids := map[string]bool{}
@@ -250,6 +256,9 @@ func (g Gear) Validate() error {
 		face := g.Face(side)
 		if err := project.ValidateDefinition(face); err != nil {
 			return err
+		}
+		if side != Top && face.Keyboard != nil {
+			return fmt.Errorf("%s has a keyboard on its %s", g.ID, side)
 		}
 		// A cable or a value names a jack or a control without its side.
 		for _, x := range face.Ports {

@@ -437,3 +437,19 @@ test('what stands in a sunk field stands on its floor, down to the pointer of a 
   assert.deepEqual([jack!.base, knob!.base, key!.base], [-4, -4, 3]);
   assert.ok(jack!.kind === 'port' && jack.seat < 0);
 });
+
+test('a keyboard is drawn as one, its black keys above the white, and is in the way of cables', () => {
+  const keyboard = { first: 'C', keys: 25, x: 10, y: 40, widthMm: 350, whiteMm: 100, blackMm: 62, riseMm: 6 } as const;
+  const { parts, sites, bulks } = describePanelHardware(
+    { ...definitionWith([]), hp: 80, screws: [], keyboard },
+    instance,
+  );
+  assert.deepEqual([parts.length, sites.length], [25, 0]);
+  assert.equal(new Set(parts.map(({ shape, finish }) => `${shape}:${finish}`)).size, 1);
+  const tops = parts.map(({ position, scale }) => position[2] + scale[2]);
+  assert.ok(Math.max(...tops) > 3 + 6 + 8);
+  assert.equal(Math.min(...tops), 3 + 6);
+  // It hangs over the panel's edge, so its front reaches below the panel's surface.
+  assert.ok(Math.min(...parts.map(({ position }) => position[2])) < 0);
+  assert.equal(bulks[0]!.volume.depth, Math.max(...tops) - 3);
+});

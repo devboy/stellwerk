@@ -1,6 +1,7 @@
 // Puts a faceplate together: panel, ornament, print, screws, parts and lights.
 import { collisions, isFree, unnamed } from './check.mjs';
 import { drawCapTop, drawFlat, drawLed, drawPart, drawScreen, drawScrewHead, hardwareDefs } from './hardware.mjs';
+import { drawKeyboard, drawKeyWell } from './keyboard.mjs';
 import { drawScrewHole, plateLight } from './material.mjs';
 import { faceplate, lampIssues, reach, ruleIssues } from './model.mjs';
 import { drawMotifs } from './motifs.mjs';
@@ -132,6 +133,7 @@ export function compose(definition, description, look = definition.id) {
       ...plate.screens.map(drawScreen),
       ...print.svg,
       ...plate.screws.map(screw => drawScrewHole(screw, own.screwStyle, plate.height)),
+      plate.keyboard ? (hardware === drawPart ? drawKeyboard : drawKeyWell)(plate.keyboard) : '',
       // A view that builds the parts itself builds these too.
       ...(hardware === drawPart
         ? [...[...coloured(plate), ...plate.screwHeads].map(drawScrewHead), ...plate.sockets.map(drawSocket)]

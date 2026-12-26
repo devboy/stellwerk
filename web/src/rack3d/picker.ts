@@ -1,7 +1,14 @@
 import * as THREE from 'three';
 import { turnedBy } from '../hardware/controlFootprint.ts';
 import { outlineContains, type AnchorOutlines } from '../hardware/controlOutline.ts';
-import { JACK_RING_MM, PANEL_FRONT_Z, PANEL_SURFACE_Z, type PanelSite, type SiteVolume } from './hardwareParts.ts';
+import {
+  JACK_RING_MM,
+  PANEL_FRONT_Z,
+  PANEL_SURFACE_Z,
+  type Bulk,
+  type PanelSite,
+  type SiteVolume,
+} from './hardwareParts.ts';
 import type { RayBlocker } from './rayBlockers.ts';
 
 /** A flat front with jacks and controls: a module, or a face of gear. */
@@ -13,6 +20,7 @@ export type PickPanel = {
   height: number;
   sites: readonly PanelSite[];
   outlines: AnchorOutlines;
+  bulks?: readonly Bulk[];
   movable: boolean;
 };
 export type SurfaceHit = { panel: PickPanel; distance: number; point: THREE.Vector3; localX: number };
@@ -176,7 +184,12 @@ export function createPicker(): Picker {
       entries = panels.map(panel => ({
         panel,
         inverse: new THREE.Matrix4(),
-        tallest: Math.max(0, ...panel.sites.map(({ base, volume }) => base - PANEL_FRONT_Z + (volume?.depth ?? 0))),
+        tallest: Math.max(
+          0,
+          ...[...panel.sites, ...(panel.bulks ?? [])].map(
+            ({ base, volume }) => base - PANEL_FRONT_Z + (volume?.depth ?? 0),
+          ),
+        ),
       }));
       picker.refreshTransforms();
     },
@@ -216,8 +229,8 @@ export function createPicker(): Picker {
           x = o.x + d.x * t,
           y = o.y + d.y * t;
         if (t > 0 && x >= 0 && x <= panel.width && y <= 0 && y >= -panel.height) meet(panel, t * unit);
-        for (const site of panel.sites) {
-          const { volume } = site;
+        for (const part of [...panel.sites, ...(panel.bulks ?? [])]) {
+          const { volume } = part;
           if (!volume) continue;
           const around = {
             ...volume,
@@ -225,7 +238,7 @@ export function createPicker(): Picker {
             height: volume.height + gap.part * 2,
             depth: volume.depth + gap.part,
           };
-          meet(panel, volumeDistance(local, site, around) * unit);
+          meet(panel, volumeDistance(local, part, around) * unit);
         }
       }
       return first;

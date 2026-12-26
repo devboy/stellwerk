@@ -149,6 +149,18 @@ export type PanelSocket = {
   turnDeg?: number;
   color?: string;
 };
+export type Keyboard = {
+  first: 'C' | 'D' | 'E' | 'F' | 'G' | 'A' | 'B';
+  keys: number;
+  x: number;
+  y: number;
+  widthMm: number;
+  whiteMm: number;
+  blackMm: number;
+  riseMm?: number;
+  whiteColor?: string;
+  blackColor?: string;
+};
 export type PointMm = {
   x: number;
   y: number;
@@ -220,6 +232,7 @@ export type Definition = {
   screens?: Display[];
   screwHeads?: ScrewHead[];
   sockets?: PanelSocket[];
+  keyboard?: Keyboard;
   screwColor?: string;
   screws?: PointMm[];
   standIn?: boolean;
@@ -671,6 +684,7 @@ export type GearFace = {
   screens?: Display[];
   screwHeads?: ScrewHead[];
   sockets?: PanelSocket[];
+  keyboard?: Keyboard;
 };
 export type Gear = {
   id: string;

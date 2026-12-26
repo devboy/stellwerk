@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import type { GearBody } from '../../generated/contracts.ts';
-import type { CaseSide } from '../../hardware/gearFace.ts';
+import type { Gear, GearBody } from '../../generated/contracts.ts';
+import { overhangMm, type CaseSide } from '../../hardware/gearFace.ts';
 import { PANEL_SURFACE_Z } from '../hardwareParts.ts';
 import {
   EDGES,
@@ -30,14 +30,12 @@ export type GearStand = {
   slope: number;
 };
 
-/** What the size is deeper than the body sticks out behind it. */
-export function standOf(
-  { depthMm, heightMm, frontHeightMm = heightMm, feetMm = 0 }: GearBody,
-  sizeDepthMm: number,
-): GearStand {
+/** What the size is deeper than the body sticks out behind it, but for keys that hang over the front. */
+export function standOf(gear: Pick<Gear, 'body' | 'size' | 'top'>): GearStand {
+  const { depthMm, heightMm, frontHeightMm = heightMm, feetMm = 0 } = gear.body;
   return {
     topY: feetMm + heightMm,
-    backZ: sizeDepthMm / 2 - depthMm,
+    backZ: gear.size.depthMm / 2 - overhangMm(gear) - depthMm,
     slope: Math.atan2(heightMm - frontHeightMm, depthMm),
   };
 }

@@ -1,4 +1,4 @@
-import type { Control, Definition, Instance, Keycap, Port, Skirt } from '../generated/contracts.ts';
+import type { Control, Definition, Instance, Keyboard, Keycap, Port, Skirt } from '../generated/contracts.ts';
 import { concentricControlRings } from '../hardware/concentricControls.ts';
 import { FLAT_SOCKETS, XLR_CONTACTS } from '../hardware/socketShapes.ts';
 import {
@@ -16,6 +16,7 @@ import { isIndependentPhysicalControl } from '../hardware/physicalControlBinding
 import { statedAppearance, DEFAULT_APPEARANCE, type ControlAppearance } from './controlAppearance.ts';
 import { slotTravel, travelDeg, turnedBy, type Slot } from '../hardware/controlFootprint.ts';
 import { panelScrews } from '../hardware/panelScrews.ts';
+import { EBONY, IVORY, keyRises, pianoKeys, pitchOf } from '../hardware/pianoKeys.ts';
 import type { CutShape, Shape } from './hardwareShapes.ts';
 import type { Finish } from './surfaces.ts';
 
@@ -69,12 +70,16 @@ export type PanelSite =
       volume: SiteVolume | null;
     };
 
+/** What stands on a panel and is neither jack nor control, and the room it takes. */
+export type Bulk = { x: number; y: number; base: number; volume: SiteVolume };
+
 export type PanelHardware = {
   sites: PanelSite[];
   parts: HardwarePart[];
   outlines: AnchorOutlines;
   /** Those of the parts that are caps with a level top, on which lettering can lie. */
   caps: HardwarePart[];
+  bulks: Bulk[];
 };
 /** The metal surface pointers land on, and the slightly raised plane hardware stands on once prints are laid over it. */
 export const PANEL_SURFACE_Z = 2.8;
@@ -1227,6 +1232,25 @@ function screwHeadParts({ screwHeads = [] }: Definition): HardwarePart[] {
   return screwHeads.flatMap(({ x, y, diameterMm, color, drive }) => headParts(x, -y, diameterMm, color, drive));
 }
 
+/** How far the front of a white key reaches down where it hangs over an edge, in widths of a key. */
+const KEY_LIP = 0.85;
+
+/** Piano keys, all of one shape and finish so that they are drawn as one. */
+function keyboardParts(keyboard: Keyboard, hangs: boolean): HardwarePart[] {
+  const { whiteColor = IVORY, blackColor = EBONY } = keyboard,
+    { white, black } = keyRises(keyboard),
+    colors = { white: colorValue(whiteColor), black: colorValue(blackColor) },
+    foot = hangs ? Math.min(0, white - pitchOf(keyboard) * KEY_LIP) : 0;
+  return pianoKeys(keyboard).map(key => ({
+    shape: 'pianoKey',
+    finish: 'button',
+    color: key.black ? colors.black : colors.white,
+    position: [key.x, -key.y, PANEL_FRONT_Z + (key.black ? 0 : foot)],
+    scale: [key.width, key.length, key.black ? black : white - foot],
+    layer: 'control',
+  }));
+}
+
 /** The room a key takes, upright on the panel. */
 function keyVolume(keycap: Keycap, depth: number): SiteVolume {
   const { widthMm: width, heightMm: height } = keycap;
@@ -1447,8 +1471,23 @@ export function describePanelHardware(
     if (index < firstControlPart) part.layer = 'jack';
     else if (part.finish !== 'bore') part.layer = 'control';
   });
+  const bulks: Bulk[] = [],
+    { keyboard } = definition;
+  if (keyboard) {
+    const { y, widthMm: width, whiteMm: height } = keyboard,
+      middle = { x: keyboard.x + width / 2, y: -y - height / 2 },
+      depth = ground(middle.x, middle.y),
+      first = parts.length;
+    parts.push(...keyboardParts(keyboard, y + height > definition.panelHeightMm));
+    sink(first, () => depth);
+    bulks.push({
+      ...middle,
+      base: PANEL_FRONT_Z - depth,
+      volume: { shape: 'box', width, height, depth: keyRises(keyboard).black, angleDeg: 0 },
+    });
+  }
   const firstFitting = parts.length;
   parts.push(...screwParts(definition), ...screwHeadParts(definition), ...screenParts(definition));
   sink(firstFitting, ({ position: [x, y] }) => ground(x, y));
-  return { sites, parts, outlines: anchorOutlines(definition, builtDiameters), caps };
+  return { sites, parts, outlines: anchorOutlines(definition, builtDiameters), caps, bulks };
 }

@@ -4,7 +4,14 @@ import type { AnchorOutlines } from '../../hardware/controlOutline.ts';
 import { caseSides, gearFace, type GearSide } from '../../hardware/gearFace.ts';
 import { DRAW_ORDER } from '../drawOrder.ts';
 import { panelSize } from '../faceplates.ts';
-import { capTop, describePanelHardware, PANEL_SURFACE_Z, type HardwarePart, type PanelSite } from '../hardwareParts.ts';
+import {
+  capTop,
+  describePanelHardware,
+  PANEL_SURFACE_Z,
+  type Bulk,
+  type HardwarePart,
+  type PanelSite,
+} from '../hardwareParts.ts';
 import type { ModuleKit } from '../moduleObject.ts';
 import { standard } from '../surfaceMaterial.ts';
 import {
@@ -30,6 +37,7 @@ export type GearSideObject = {
   parts: HardwarePart[];
   sites: PanelSite[];
   outlines: AnchorOutlines;
+  bulks: Bulk[];
   /** Puts the lettering where these settings lean its keys, and gives the hardware as they turn it. */
   pose(values: NonNullable<GearValues>): HardwarePart[];
   dispose(): void;
@@ -86,7 +94,7 @@ function printedPieces(gear: Gear, side: GearSide, width: number, height: number
         depth: 0,
       },
     ];
-  const stand = standOf(body, gear.size.depthMm),
+  const stand = standOf(gear),
     hollow = recesses.find(recess => recess.side === side && !runsOut(recess)),
     hole = hollow && fieldOutline(wholeSide(side, body, stand), marginsOf(hollow), hollow.cornerMm ?? 0);
   return [
@@ -99,10 +107,11 @@ function printedPieces(gear: Gear, side: GearSide, width: number, height: number
 }
 
 /** How deep the ground lies at each place of a side. */
-function groundOf({ body, size }: Gear, side: GearSide) {
-  const recess = body.recesses?.find(recess => recess.side === side);
+function groundOf(gear: Gear, side: GearSide) {
+  const { body } = gear,
+    recess = body.recesses?.find(recess => recess.side === side);
   if (!recess) return undefined;
-  const whole = wholeSide(recess.side, body, standOf(body, size.depthMm));
+  const whole = wholeSide(recess.side, body, standOf(gear));
   return (x: number, y: number) => (inField(whole, recess, x, y) ? recess.depthMm : 0);
 }
 
@@ -145,6 +154,7 @@ export function buildGearSide(
     parts: built.parts,
     sites: built.sites,
     outlines: built.outlines,
+    bulks: built.bulks,
     pose(next) {
       const { parts, caps } = describePanelHardware(definition, { values: next }, ground);
       if (leaning(caps) !== leans) {
@@ -161,7 +171,7 @@ export function buildGearSide(
 /** Builds a device from its few figures and its sides. */
 export function buildGearObject(kit: ModuleKit, gear: Gear, values: GearValues = {}): GearObject {
   const { body } = gear,
-    stand = standOf(body, gear.size.depthMm),
+    stand = standOf(gear),
     metal = body.finish === 'metal';
   const object = new THREE.Group();
   object.name = `gear:${gear.id}`;

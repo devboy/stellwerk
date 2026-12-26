@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import * as THREE from 'three';
-import type { GearBody } from '../../generated/contracts.ts';
+import type { GearBody, Keyboard } from '../../generated/contracts.ts';
 import type { CaseSide } from '../../hardware/gearFace.ts';
 import { PANEL_SURFACE_Z } from '../hardwareParts.ts';
 import { extrusionBlocker } from '../rayBlockers.ts';
@@ -26,8 +26,10 @@ const sloped: GearBody = {
   feetMm: 6,
   color: '#111111',
 };
-const size = 226,
-  stand = standOf(sloped, size);
+const size = 226;
+const standing = (body: GearBody, depthMm = size, keyboard?: Keyboard) =>
+  standOf({ body, size: { widthMm: 0, heightMm: 0, depthMm }, top: { finish: '', ports: [], controls: [], keyboard } });
+const stand = standing(sloped);
 
 test('the body fills its figures, and what is deeper than it sticks out at the back', () => {
   const { min, max } = new THREE.Box3().setFromBufferAttribute(
@@ -88,7 +90,7 @@ const inside: GearBody = {
 
 /** The points of a geometry as someone looking at this side has them: z is how far one lies out of it. */
 function seenFrom(side: CaseSide, geometry: THREE.BufferGeometry, body: GearBody) {
-  const into = sideFrame(side, body, standOf(body, size)).invert(),
+  const into = sideFrame(side, body, standing(body)).invert(),
     position = geometry.getAttribute('position');
   return Array.from({ length: position.count }, (_, index) =>
     new THREE.Vector3().fromBufferAttribute(position, index).applyMatrix4(into),
@@ -158,7 +160,7 @@ test('one can point at what stands low in a field, for the case hides only what 
     color: '#111111',
     recesses: [{ ...field, side: 'top', marginsMm: { top: 40, right: 10, bottom: 10, left: 10 } }],
   };
-  const blockers = solidBlocks(level, standOf(level, 100)).map(block => {
+  const blockers = solidBlocks(level, standing(level, 100)).map(block => {
     const { points, minX, maxX } = profileOf(block);
     return extrusionBlocker(points, minX, maxX);
   });
@@ -172,9 +174,9 @@ test('one can point at what stands low in a field, for the case hides only what 
 
 test('a top may rise to the front, and side walls are measured from there', () => {
   const rising: GearBody = { ...sloped, heightMm: 30, frontHeightMm: 50 },
-    high = new THREE.Box3().setFromPoints(seenFrom('left', bodyGeometry(rising, standOf(rising, size)), rising)).max;
+    high = new THREE.Box3().setFromPoints(seenFrom('left', bodyGeometry(rising, standing(rising)), rising)).max;
   assert.ok(Math.abs(high.y) < 0.6);
-  const top = seenFrom('top', bodyGeometry(rising, standOf(rising, size)), rising);
+  const top = seenFrom('top', bodyGeometry(rising, standing(rising)), rising);
   assert.ok(Math.abs(Math.max(...top.map(({ z }) => z))) < 1e-3);
 });
 
@@ -207,4 +209,11 @@ test('the shade of a field lies between its floor and its rim and fades away fro
   assert.ok(depths.length && depths.every(({ z }) => z > -2 && z < -1.5));
   const dark = Array.from({ length: color.count }, (_, index) => color.getW(index));
   assert.ok(Math.min(...dark) === 0 && Math.max(...dark) > 0.4);
+});
+
+test('keys that hang over the front stand within the size of the device, and the case behind them', () => {
+  const keyboard: Keyboard = { first: 'C', keys: 25, x: 10, y: 100, widthMm: 350, whiteMm: 140, blackMm: 90 },
+    hang = 240 - Math.hypot(220, 39);
+  const { backZ } = standing(sloped, 250, keyboard);
+  assert.ok(Math.abs(backZ + 220 - (125 - hang)) < 1e-9);
 });

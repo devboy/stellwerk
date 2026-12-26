@@ -1,7 +1,7 @@
 import type { Solid } from './cableExits.ts';
 import * as THREE from 'three';
 import { turnedBy } from '../hardware/controlFootprint.ts';
-import { PANEL_FRONT_Z, type SiteVolume } from './hardwareParts.ts';
+import { PANEL_FRONT_Z, type Bulk } from './hardwareParts.ts';
 import type { Obstacle } from './obstacles.ts';
 import type { PickPanel } from './picker.ts';
 
@@ -12,7 +12,6 @@ const CABLE_GAP = 2.4;
 /** Beside one part there may be the next, such as the ring around a double knob. */
 const PASSES = 4;
 
-type Part = { x: number; y: number; base: number; volume: SiteVolume };
 /** `around` is the box in the world that nothing outside of can be in a part, which most points are. */
 type Panel = {
   around: THREE.Box3;
@@ -22,11 +21,11 @@ type Panel = {
   height: number;
   lowest: number;
   highest: number;
-  parts: readonly Part[];
+  parts: readonly Bulk[];
 };
 
 /** Moves a point in panel space out of a part, over its top or past its side, whichever is nearer. */
-function pushOutOfPart(point: THREE.Vector3, { x, y, base, volume }: Part): boolean {
+function pushOutOfPart(point: THREE.Vector3, { x, y, base, volume }: Bulk): boolean {
   const top = base + volume.depth + CABLE_GAP - point.z,
     dx = point.x - x,
     dy = point.y - y;
@@ -74,13 +73,14 @@ export function knobSolids(panels: Iterable<PickPanel>): Solid[] {
   );
 }
 
-/** The knobs, faders and switches that stand out of the panels, where they are now. World matrices must be current. */
+/** The knobs, faders, switches and keyboards that stand out of the panels, where they are now. World matrices must be current. */
 export function partSolids(panels: Iterable<PickPanel>): Obstacle {
   const solid: Panel[] = [];
-  for (const { object, width, height, sites } of panels) {
+  for (const { object, width, height, sites, bulks = [] } of panels) {
     const parts = sites.flatMap(({ kind, x, y, base, volume }) =>
       kind === 'control' && volume && volume.depth > STANDS_OUT_MM ? [{ x, y, base, volume }] : [],
     );
+    parts.push(...bulks);
     if (!parts.length) continue;
     // From the back of the panel, or as deep below it as the ground of a part.
     const lowest = Math.min(...parts.map(({ base }) => base)) - PANEL_FRONT_Z,

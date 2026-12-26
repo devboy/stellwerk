@@ -33,19 +33,20 @@ the data sheet gives the scale. Look at drawings and photographs, never trace th
 
 ## 2. `gear.json`
 
-| field                                   | meaning                                                                                                                                                   |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`                                    | `<maker>/<model>`, the same as the folder                                                                                                                 |
-| `description`                           | what it is, in a few words                                                                                                                                |
-| `size`                                  | what it takes up with knobs, jacks and feet: the maker's figures. What it is deeper than the body sticks out at the back                                  |
-| `body.widthMm`, `depthMm`               | the case alone                                                                                                                                            |
-| `body.heightMm`                         | the height of the back, without feet                                                                                                                      |
-| `body.frontHeightMm`                    | only where the top slopes, down or up to the front                                                                                                        |
-| `body.edgeMm`, `feetMm`                 | how far edges are rounded, how high the feet are                                                                                                          |
-| `body.recesses`                         | flat fields sunk into the case, a list of `{ side, marginsMm, depthMm, cornerMm }`, one for a side at most: see below                                     |
-| `body.color`, `finish`                  | paint; `finish` is `metal` for bare metal                                                                                                                 |
-| `top`, `back`, `front`, `left`, `right` | `{ finish, ports, controls, screens, screwHeads, sockets }`; the last four only if something is there. Left and right are those of someone in front of it |
-| `sources`                               | where the figures are from                                                                                                                                |
+| field                                   | meaning                                                                                                                                                         |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`                                    | `<maker>/<model>`, the same as the folder                                                                                                                       |
+| `description`                           | what it is, in a few words                                                                                                                                      |
+| `size`                                  | what it takes up with knobs, jacks and feet: the maker's figures. What it is deeper than the body sticks out at the back, but for keys that hang over the front |
+| `body.widthMm`, `depthMm`               | the case alone                                                                                                                                                  |
+| `body.heightMm`                         | the height of the back, without feet                                                                                                                            |
+| `body.frontHeightMm`                    | only where the top slopes, down or up to the front                                                                                                              |
+| `body.edgeMm`, `feetMm`                 | how far edges are rounded, how high the feet are                                                                                                                |
+| `body.recesses`                         | flat fields sunk into the case, a list of `{ side, marginsMm, depthMm, cornerMm }`, one for a side at most: see below                                           |
+| `body.color`, `finish`                  | paint; `finish` is `metal` for bare metal                                                                                                                       |
+| `top`, `back`, `front`, `left`, `right` | `{ finish, ports, controls, screens, screwHeads, sockets }`; the last four only if something is there. Left and right are those of someone in front of it       |
+| `top.keyboard`                          | the piano keys of a synthesizer: see below                                                                                                                      |
+| `sources`                               | where the figures are from                                                                                                                                      |
 
 The top is as deep as its slope is long, so measure along it. The sides take their size from the body; it is not repeated.
 
@@ -83,6 +84,16 @@ Controls that gear has and modules rarely do:
 - A dark window is a `screens` entry with a `color`; the display behind it is a second one on top.
 - A ground terminal is a `screwHeads` entry.
 
+Piano keys are one `keyboard` on the top, neither control nor port, drawn and built from these facts:
+
+| field                      | meaning                                                                                                           |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `first`, `keys`            | the lowest note, `C` to `B`, and how many keys, black ones too: `"F"` and 37. It begins and ends with a white key |
+| `x`, `y`, `widthMm`        | the top left corner of the field that the white keys fill, and its width with the gaps                            |
+| `whiteMm`, `blackMm`       | how long white and black keys are. White ones may hang over the front edge; `size.depthMm` includes that          |
+| `riseMm`                   | how far the white keys stand above the top, 8 without it                                                          |
+| `whiteColor`, `blackColor` | where they are not ivory and black                                                                                |
+
 ## 3. The descriptions
 
 They are written like those of modules and under the same rules, above all: no logo, no lettering that imitates the
@@ -90,6 +101,7 @@ maker's, nothing traced. The key under `variants` is `<maker>/<model>.top`, `.ba
 
 - `"title": false` or `"sign": false` leaves out the model or the maker where that side does not print it.
 - Lettering on keys and rockers is written with `"over": true`. The 3D view lays it on top of the key.
+- Nothing is printed on a `keyboard`, and lettering that runs into it is told. Keys that hang over the edge are cut off there in 2D.
 - `leds` also takes bars, for meters: `w` and `h` in place of `d`.
 - A DC socket is a dark `box` with two `ring`s, a card slot a dark `box`.
 
