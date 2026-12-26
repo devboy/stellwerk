@@ -43,7 +43,11 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
   const view = useWorkbench(store),
     workbench = view.workbench!,
     scene = view.scene!;
-  const { sheet, openSheet, notify, hand } = workbench;
+  // While a module in focus lies over an open sheet, the studio looks as if none was open.
+  const { frontSheet: sheet, openSheet, notify, hand } = workbench,
+    aside = workbench.sheet !== sheet;
+  /** Keeps what a waiting sheet has on screen as it was, out of sight. */
+  const waiting = { display: aside ? 'none' : 'contents' };
   const editor = useDefinitionEditor();
   const [caseDirty, setCaseDirty] = useState(false);
 
@@ -167,17 +171,22 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
                 style={{ left: box.left, top: box.top, width: box.right - box.left, height: box.bottom - box.top }}
               />
             )}
-            <OpenSheet workbench={workbench} view={view} shown={scene.project} features={features} files={files} />
+            <div style={waiting}>
+              <OpenSheet workbench={workbench} view={view} shown={scene.project} features={features} files={files} />
+            </div>
           </>
         )
       )}
       {/* A phone has the one card and nothing else over the picture. */}
-      {!lookOnly &&
-        features.map(
-          (feature, index) =>
-            (!alone || feature === alone) &&
-            feature.layer && <ErrorBoundary key={index}>{feature.layer}</ErrorBoundary>,
-        )}
+      {!lookOnly && (
+        <div style={waiting}>
+          {features.map(
+            (feature, index) =>
+              (!alone || feature === alone) &&
+              feature.layer && <ErrorBoundary key={index}>{feature.layer}</ErrorBoundary>,
+          )}
+        </div>
+      )}
 
       <LargeSheets workbench={workbench} store={store} editor={editor} onCaseDirty={setCaseDirty} />
       <NoticePlace store={store} view={view} workbench={workbench} />

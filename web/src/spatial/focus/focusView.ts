@@ -44,6 +44,10 @@ export type FocusRequest = {
 export type FocusView = {
   /** Puts a module in focus, or takes everything back. Returns where to look from, or null if it isn't there. */
   show(focus: FocusRequest | null, animated: boolean): CloseShot | null;
+  /** Where `show` would look from, without moving anything. */
+  aim(focus: FocusRequest): CloseShot | null;
+  /** Where to look from at the module in focus as it is laid out now. */
+  shot(): CloseShot | null;
   /** The rack changed while everything was put back where it belongs. */
   refresh(project: Project, caseBounds: THREE.Box3, animated: boolean): void;
   /** Whether any module is, or is about to be, away from its place. */
@@ -225,15 +229,27 @@ export function createFocusView({
   };
   let standings: ReadonlyMap<string, Standing> = new Map(),
     wasOwn: ReadonlySet<string> = new Set(),
+    close: CloseShot | null = null,
     lowest = 0;
-  const layOut = (animated: boolean): CloseShot | null => {
-    const { id, project, caseBounds, aspect, words } = shown!,
-      size = rack.outline(id);
+  /** Where everything would stand, and where the camera looks from at it: that is known wherever the modules are now. */
+  const arrange = ({ id, project, caseBounds, aspect, words }: FocusRequest) => {
+    const size = rack.outline(id);
     if (!size) return null;
     const center = caseBounds.getCenter(new THREE.Vector3()).setZ(caseBounds.max.z + AHEAD_MM),
       neighbours = focusNeighbours(project, id, rack.outline);
     const { standings: next, shot } = focusLayout({ id, size, center, aspect, words, ...neighbours });
-    standings = next;
+    const { position } = next.get(id)!,
+      half = new THREE.Vector3(size.width / 2, size.height / 2, 0);
+    const face = new THREE.Box3(position.clone().sub(half), position.clone().add(half));
+    return { standings: next, position, close: { pose: shot, face } };
+  };
+  const layOut = (animated: boolean): CloseShot | null => {
+    const { id } = shown!,
+      arranged = arrange(shown!);
+    if (!arranged) return null;
+    const { position } = arranged,
+      shot = arranged.close.pose;
+    ({ standings, close } = arranged);
     lowest = shot.target.y - seenHeight(shot.distance) * (0.5 - LOWEST);
     layLines(animated);
     director.show('focus', { modules: standings }, animated);
@@ -251,13 +267,11 @@ export function createFocusView({
       bounds.expandByPoint(half.clone().add(position)).expandByPoint(half.negate().add(position));
     }
     bounds.min.y -= AROUND_MM.below;
-    const { position } = standings.get(id)!,
-      half = new THREE.Vector3(size.width / 2, size.height / 2, 0);
     key.onto.copy(position);
     key.from.copy(KEY.from).multiplyScalar(shot.distance);
     key.from.setLength(Math.max(KEY.nearest, key.from.length())).add(position);
     stale = true;
-    return { pose: shot, face: new THREE.Box3(position.clone().sub(half), position.clone().add(half)) };
+    return close;
   };
   const active = () => shown !== null || director.progress('focus') > 0 || unfolded.size > 0 || seen.size > 0;
 
@@ -339,6 +353,8 @@ export function createFocusView({
       if (!shot) shown = null;
       return shot;
     },
+    aim: focus => arrange(focus)?.close ?? null,
+    shot: () => (shown ? close : null),
     refresh(project, caseBounds, animated) {
       if (!active()) return;
       // A knob that turns moves nothing: laying out anew would count as travelling, and the words would jump.

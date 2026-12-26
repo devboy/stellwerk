@@ -12,8 +12,8 @@ import { createStandIns } from './search/standIns.ts';
 import { createTakeoverViews } from './takeoverViews.ts';
 
 /**
- * Decides which of the special views has the rack. Those that take it over come first; a module in focus and the row of a
- * search follow the props, and whichever comes up sends the other away.
+ * Decides which of the special views has the rack. A module in focus comes first: a view that had taken the rack over
+ * stands aside for it and goes on afterwards. The row of a search and the module in focus send each other away.
  */
 export function createSpecialViews(host: ViewsHost): SpecialViews {
   const { modules, props, rig } = host;
@@ -55,21 +55,27 @@ export function createSpecialViews(host: ViewsHost): SpecialViews {
     if (!focus.active()) host.arrive();
     host.cables.emphasise({ lit: null, shown: null });
   };
-  /** Brings a module in focus to the front. While a view has the rack over, it stays where it is. */
+  /**
+   * Brings a module in focus to the front and says where to look from. While a view still has the rack over, the module
+   * stays where it is for the moment, but where to look from is the same.
+   */
   const closeUp = (id: string, animated: boolean): CloseShot | null => {
-    if (takeovers.active()) return null;
+    const request = {
+      id,
+      project: props().project,
+      caseBounds: host.caseBounds(),
+      aspect: rig.camera.aspect,
+      words: roomForWords(host.viewport().width),
+    };
+    if (takeovers.active()) return focus.aim(request);
     closeSearch();
     if (!focus.active()) host.arrive();
-    return focus.show(
-      {
-        id,
-        project: props().project,
-        caseBounds: host.caseBounds(),
-        aspect: rig.camera.aspect,
-        words: roomForWords(host.viewport().width),
-      },
-      animated,
-    );
+    return focus.show(request, animated);
+  };
+  /** The module that is to be in focus. */
+  const wantedInFocus = () => {
+    const { found, focusedId, modulesInHand } = props();
+    return found || modulesInHand ? null : focusedId;
   };
   const showFound = () => {
     const { project, found, presentation } = props();
@@ -90,8 +96,8 @@ export function createSpecialViews(host: ViewsHost): SpecialViews {
   };
   /** Puts the module in focus where the props say, and ends a search that they no longer list. */
   const followProps = (animated: boolean) => {
-    const { found, focusedId, modulesInHand } = props(),
-      wanted = found || modulesInHand ? null : focusedId;
+    const { found, modulesInHand } = props(),
+      wanted = wantedInFocus();
     // What was picked up is needed in the hand at once.
     if (!takeovers.active() && wanted !== focus.focused() && !(wanted && closeUp(wanted, animated)))
       focus.show(null, animated && !modulesInHand);
@@ -108,7 +114,10 @@ export function createSpecialViews(host: ViewsHost): SpecialViews {
       overview: animated => takeovers.look(null, animated),
       bounds: () => (takeovers.active() ? takeovers.signalWorld.bounds() : null),
       closeUp,
+      closeUpShot: focus.shot,
       found: () => foundFrom,
+      heading: takeovers.heading,
+      waits: takeovers.waits,
     },
     signal: {
       enter: takeovers.enterSignal,
@@ -141,10 +150,10 @@ export function createSpecialViews(host: ViewsHost): SpecialViews {
     showFound,
     step(seconds, animated, hung) {
       if (hung) takeovers.rehang();
-      const progress = takeovers.step(seconds, animated),
-        taken = takeovers.active();
-      if (!taken) host.cameraReturns();
+      takeovers.standAside(wantedInFocus() !== null, animated);
+      const progress = takeovers.step(seconds, animated);
       followProps(animated);
+      if (!takeovers.active()) host.cameraReturns();
       if (hung) focus.rehang();
       const unfolds = focus.step(seconds, animated, !takeovers.active());
       // The search's row stands apart from the rack, so nothing of the rack has to follow it.

@@ -17,9 +17,6 @@ export type Framing =
 /** The rack with the cable holder beside it and the modules on the desk: where everything begins, and where the camera comes home to. */
 export const HOME_VIEW = { yaw: 0.2, pitch: 0.26, margin: 1.04 };
 
-/** Around the module in focus stays room for what is written there, in pixels. */
-export const FOCUS_ROOM = { beside: 330, above: 84, below: 124 };
-
 export const RACK_VIEWS: Record<RackView, { yaw: number; pitch: number; margin: number }> = {
   isometric: { yaw: 0.34, pitch: 0.28, margin: 1.12 },
   front: { yaw: 0, pitch: 0, margin: 1.12 },

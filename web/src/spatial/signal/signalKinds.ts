@@ -2,6 +2,7 @@
  * The kinds of signal and how each of them moves. A kind is described here once; the light in the scene, the legend, the
  * jacks it arrives at and the tests all read the same description.
  */
+import * as THREE from 'three';
 export type SignalKind = 'audio' | 'control' | 'gate' | 'trigger' | 'clock' | 'unknown';
 
 /** The light at one place of the pattern. Only the light moves; the cable keeps its shape. */
@@ -28,6 +29,16 @@ export type KindDescription = {
   /** How brightly the jack shows it while the pattern stands at `d` there, 0 to 1. */
   arrival(d: number): number;
 };
+
+/** Light in the colour of a cable as dark as this or darker would not be seen in the signal world. */
+const DIMMEST_LIGHTNESS = 0.55;
+
+/** The colour of the light inside a cable of some colour: its own, lifted where the cable is dark. */
+export function lightOf(color: string): THREE.Color {
+  const light = new THREE.Color(color),
+    { h, s, l } = light.getHSL({ h: 0, s: 0, l: 0 }, THREE.SRGBColorSpace);
+  return l < DIMMEST_LIGHTNESS ? light.setHSL(h, s, DIMMEST_LIGHTNESS, THREE.SRGBColorSpace) : light;
+}
 
 /** One tempo for the whole patch: a clock ticks once a second, and its sparks are one step apart. */
 export const TEMPO = { stepMm: 70, speedMm: 70 };
@@ -82,9 +93,9 @@ export const KINDS: Record<SignalKind, KindDescription> = {
     group: 'audio',
     speedMm: TEMPO.speedMm,
     periodMm: 200,
-    lineMm: 0.3,
-    around: 0.55,
-    shade: d => ({ light: 0.45 * swelling(d), sway: swelling(d) * turn(d, 10) }),
+    lineMm: 0.6,
+    around: 0.12,
+    shade: d => ({ light: 0.65 * swelling(d), sway: swelling(d) * turn(d, 12.5) }),
     arrival: d => (swelling(d) - 0.6) / 0.4,
   },
   control: {
