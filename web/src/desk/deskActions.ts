@@ -13,15 +13,15 @@ export type DeskDoings = {
   /** Set once there is more than the rack. */
   shown: boolean;
   choose: { open(): void; gear: readonly { id: string; model: string; description: string }[]; put(id: string): void };
-  /** The chosen thing, unless it is the rack. */
-  thing: { name: string; take(): void; takeAway(): void } | null;
+  /** The chosen thing; without `takeAway` it has to stay. */
+  thing: { name: string; take(): void; takeAway: (() => void) | null } | null;
   /** To the next jack of the chosen device or of the speakers. */
   nextJack: (() => void) | null;
   inHand: {
     nudge(x: number, z: number): void;
     turn(steps: number): void;
     put(): void;
-    takeAway(): void;
+    takeAway: (() => void) | null;
   } | null;
   cable: {
     /** Takes a new cable from the chosen jack. */ take: (() => void) | null;
@@ -32,7 +32,8 @@ export type DeskDoings = {
     note: (() => void) | null;
   };
   control: { turn(notches: number): void; forget: (() => void) | null } | null;
-  takeRackAway(): void;
+  /** Null while this rack has to stay. */
+  takeRackAway: (() => void) | null;
   /** The other racks of the desk, to be gone to by name. */
   racks: readonly { id: string; name: string; go(): void }[];
   nextThing: (() => void) | null;
@@ -77,7 +78,7 @@ export function deskActions(d: DeskDoings): Action[] {
       run: go,
     })),
   ];
-  if (d.shown)
+  if (d.shown && d.takeRackAway)
     actions.push({
       id: 'desk.rack.takeoff',
       title: 'Take this rack off the desk',
@@ -133,15 +134,16 @@ export function deskActions(d: DeskDoings): Action[] {
           run: () => inHand.nudge(x * 4, z * 4),
         },
       ]),
-      {
-        id: 'desk.hand.takeoff',
-        title: 'Take it off the desk',
-        group: 'Modules',
-        keys: ['delete', 'backspace'],
-        run: inHand.takeAway,
-        hint: { label: 'Take off', rank: 4 },
-      },
     );
+  if (inHand?.takeAway)
+    actions.push({
+      id: 'desk.hand.takeoff',
+      title: 'Take it off the desk',
+      group: 'Modules',
+      keys: ['delete', 'backspace'],
+      run: inHand.takeAway,
+      hint: { label: 'Take off', rank: 4 },
+    });
   if (cable.plug)
     actions.push({
       id: 'desk.cable.plug',
@@ -220,28 +222,27 @@ export function deskActions(d: DeskDoings): Action[] {
       });
   }
   if (thing)
-    actions.push(
-      {
-        id: 'desk.thing.take',
-        title: `Take the ${thing.name} in hand`,
-        words: 'move pick up grab',
-        group: 'Modules',
-        keys: ['g'],
-        when: () => d.empty,
-        run: thing.take,
-        hint: { label: 'Pick up', rank: 1 },
-      },
-      {
-        id: 'desk.thing.takeoff',
-        title: `Take the ${thing.name} off the desk`,
-        words: 'delete remove',
-        group: 'Modules',
-        keys: ['delete', 'backspace'],
-        when: () => d.empty && !cable.remove && !control,
-        run: thing.takeAway,
-        hint: { label: 'Take off', rank: 4 },
-      },
-    );
+    actions.push({
+      id: 'desk.thing.take',
+      title: `Take the ${thing.name} in hand`,
+      words: 'move pick up grab',
+      group: 'Modules',
+      keys: ['g'],
+      when: () => d.empty,
+      run: thing.take,
+      hint: { label: 'Pick up', rank: 1 },
+    });
+  if (thing?.takeAway)
+    actions.push({
+      id: 'desk.thing.takeoff',
+      title: `Take the ${thing.name} off the desk`,
+      words: 'delete remove',
+      group: 'Modules',
+      keys: ['delete', 'backspace'],
+      when: () => d.empty && !cable.remove && !control,
+      run: thing.takeAway,
+      hint: { label: 'Take off', rank: 4 },
+    });
   if (d.nextJack)
     actions.push({
       id: 'desk.thing.jack',

@@ -26,7 +26,7 @@ export function useThingHand(
     why,
     take(thing: string, grip: Point | null) {
       const taken = standing.find(item => item.thing.id === thing);
-      if (taken?.thing.gear) setHeld({ thing, place: taken.place, grip: grip ?? { x: 0, z: 0 } });
+      if (taken) setHeld({ thing, place: taken.place, grip: grip ?? { x: 0, z: 0 } });
     },
     aim(at: Point) {
       move(place => placeAt(place, { x: at.x - held!.grip.x, z: at.z - held!.grip.z }));

@@ -35,7 +35,7 @@ const situation: Situation = {
 };
 /** The keys that do something in this situation, each with the action that takes it. */
 function keys(over: Partial<Situation>) {
-  const acts = { choose: { open() {}, gear: [], put() {} } } as unknown as Acts;
+  const acts = { choose: { open() {}, gear: [], put() {} }, canTakeAway: () => true } as unknown as Acts;
   const taken = new Map<string, string>();
   for (const action of deskActions(deskDoings({ ...situation, ...over }, acts)))
     for (const key of action.keys ?? []) if (!taken.has(key) && (action.when?.() ?? true)) taken.set(key, action.id);

@@ -20,7 +20,7 @@ import type { LitJack } from '../jackLights.ts';
 import { barSolid, type Obstacle } from '../obstacles.ts';
 import { partSolids } from '../partObstacles.ts';
 import type { PickPanel, Picker } from '../picker.ts';
-import { handOf } from '../pointerInput.ts';
+import { handOf } from '../../views/deskHandlers.ts';
 import type { createStackCounts } from '../stackCounts.ts';
 import type { RackModel } from './rackModel.ts';
 import type { Surroundings } from './surroundings.ts';
