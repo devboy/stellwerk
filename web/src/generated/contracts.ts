@@ -664,6 +664,8 @@ export type Gear = {
   top: GearFace;
   back: GearFace;
   front?: GearFace;
+  left?: GearFace;
+  right?: GearFace;
   sources: Source[];
 };
 export type GearList = {

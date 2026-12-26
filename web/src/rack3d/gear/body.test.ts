@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import * as THREE from 'three';
 import type { GearBody } from '../../generated/contracts.ts';
+import type { CaseSide } from '../../hardware/gearFace.ts';
 import { PANEL_SURFACE_Z } from '../hardwareParts.ts';
 import { bodyGeometry, putSide, shadeGeometry, standOf, wallFrame, wallOutline } from './body.ts';
 
@@ -44,7 +45,7 @@ test('the top lies in the slope of the body, which nowhere comes through it', ()
 });
 
 test('each side faces outwards with its first corner where someone looking at it has the left one', () => {
-  const at = (side: 'top' | 'front' | 'back', x: number, y: number, z: number) => {
+  const at = (side: CaseSide, x: number, y: number, z: number) => {
     const object = new THREE.Group();
     putSide(object, side, sloped, stand);
     object.updateMatrixWorld();
@@ -55,6 +56,13 @@ test('each side faces outwards with its first corner where someone looking at it
   assert.ok(at('back', 0, 0, 10).z < at('back', 0, 0, 0).z);
   assert.ok(at('front', 0, 0, 10).z > at('front', 0, 0, 0).z);
   assert.ok(at('front', 0, 0, 0).y > at('front', 0, -23, 0).y);
+  // Someone at the left wall has the front on the right.
+  assert.ok(at('left', 0, 0, 0).z < at('left', 220, 0, 0).z && at('left', 0, 0, 10).x < at('left', 0, 0, 0).x);
+  assert.ok(at('right', 0, 0, 0).z > at('right', 220, 0, 0).z && at('right', 0, 0, 10).x > at('right', 0, 0, 0).x);
+  for (const side of ['left', 'right'] as const) {
+    const under = [at(side, 0, -62, PANEL_SURFACE_Z), at(side, 220, -62, PANEL_SURFACE_Z)];
+    assert.ok(under.every(({ x, y }) => Math.abs(Math.abs(x) - 190) < 1e-6 && Math.abs(y - 6) < 1e-6));
+  }
 });
 
 const inside = { ...sloped, recess: { sides: ['front', 'left'], marginMm: 6, depthMm: 2, cornerMm: 3 } } as GearBody & {

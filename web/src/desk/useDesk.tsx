@@ -5,7 +5,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { useProject } from '../client/useProject';
 import { SPEAKERS, type DeskEnd, type DeskOp, type Project } from '../generated/contracts.ts';
-import { endName, gearPorts, portAt, SPEAKER_JACKS } from '../model/desk/cables.ts';
+import { endName, portAt, SPEAKER_JACKS } from '../model/desk/cables.ts';
+import { gearControls, gearPorts } from '../hardware/gearFace.ts';
 import { deskFor } from '../model/desk/deskSize.ts';
 import { rectAround, type Point } from '../model/desk/outline.ts';
 import { plusPlace } from '../model/desk/plusPlace.ts';
@@ -155,7 +156,7 @@ export function useDesk(options: Options) {
       case 'click-control': {
         choose({ on: 'control', thing: meaning.thing, id: meaning.control });
         const device = deviceAt(meaning.thing)?.gear,
-          control = device && [...device.top.controls, ...device.back.controls].find(c => c.id === meaning.control);
+          control = device && gearControls(device).find(c => c.id === meaning.control);
         if (control && positioningOf(control)?.kind === 'steps')
           turning.click({ thing: meaning.thing, control: meaning.control });
         return;

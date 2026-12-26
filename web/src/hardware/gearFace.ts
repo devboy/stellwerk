@@ -1,17 +1,31 @@
-import { HP_MM, type Definition, type Gear, type GearBody, type GearFace } from '../generated/contracts.ts';
+import {
+  HP_MM,
+  type Control,
+  type Definition,
+  type Gear,
+  type GearBody,
+  type GearFace,
+  type Port,
+} from '../generated/contracts.ts';
 
+/** A side of the case, left and right as seen from the front. */
+export type CaseSide = 'back' | 'top' | 'front' | 'left' | 'right';
 /**
- * What is drawn of a device: its top, its front if that carries something, its back as seen from behind, and the back
- * folded up for someone in front of it. That one has every jack straight above its real place, which is the back in a
- * mirror with its words the right way round.
+ * What is drawn of a device: the sides that carry something, each as someone looking at it sees it, and the back folded up
+ * for someone in front of it. That one has every jack straight above its real place, which is the back in a mirror with
+ * its words the right way round.
  */
-export type GearSide = 'top' | 'front' | 'back' | 'raised';
-export const gearSides = (gear: Gear): GearSide[] => [
-  'top',
-  ...(gear.front ? (['front'] as const) : []),
+export type GearSide = CaseSide | 'raised';
+export const caseSides = (gear: Gear): CaseSide[] => [
   'back',
-  'raised',
+  'top',
+  ...(['front', 'left', 'right'] as const).filter(side => gear[side]),
 ];
+export const gearSides = (gear: Gear): GearSide[] => [...caseSides(gear), 'raised'];
+
+/** All that can be plugged into or turned, wherever it is on the device. */
+export const gearPorts = (gear: Gear): readonly Port[] => caseSides(gear).flatMap(side => gear[side]!.ports);
+export const gearControls = (gear: Gear): readonly Control[] => caseSides(gear).flatMap(side => gear[side]!.controls);
 
 /** How deep the top is along its slope. */
 export const topDepthMm = ({ depthMm, heightMm, frontHeightMm = heightMm }: GearBody) =>
@@ -33,6 +47,13 @@ function mirrored({ ports, controls, screens = [], screwHeads = [], ...face }: G
   };
 }
 
+function sizeOf(side: GearSide, body: GearBody): { width: number; height: number } {
+  const { widthMm: width, depthMm, heightMm: height, frontHeightMm = height } = body;
+  if (side === 'top') return { width, height: topDepthMm(body) };
+  if (side === 'front') return { width, height: frontHeightMm };
+  return { width: side === 'left' || side === 'right' ? depthMm : width, height };
+}
+
 /** A side as the panel of a module, which is how everything that draws, builds and finds panels takes it. */
 export function gearFace(gear: Gear, side: GearSide): Definition {
   const {
@@ -42,18 +63,14 @@ export function gearFace(gear: Gear, side: GearSide): Definition {
     screwHeads = [],
     finish,
   } = side === 'raised' ? mirrored(gear.back, gear.body.widthMm) : gear[side]!;
+  const { width, height } = sizeOf(side, gear.body);
   return {
     id: `${gear.id}.${side}`,
     manufacturer: gear.manufacturer,
     model: gear.model,
     variant: '',
-    hp: gear.body.widthMm / HP_MM,
-    panelHeightMm:
-      side === 'top'
-        ? topDepthMm(gear.body)
-        : side === 'front'
-          ? (gear.body.frontHeightMm ?? gear.body.heightMm)
-          : gear.body.heightMm,
+    hp: width / HP_MM,
+    panelHeightMm: height,
     finish,
     ports,
     controls,
