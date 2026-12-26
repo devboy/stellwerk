@@ -57,7 +57,7 @@ func decodeStrictly(data []byte, into any) error {
 // Validate checks what holds without knowing the racks and the gear. Whether things fit beside each other is for the
 // views to say; a desk where they overlap is still kept.
 func (d Desk) Validate() error {
-	if d.Format != Format {
+	if d.Format != d.format() {
 		return fmt.Errorf("desk format %d is not known here", d.Format)
 	}
 	if !ValidID(d.ID) {
@@ -67,6 +67,9 @@ func (d Desk) Validate() error {
 		return errors.New("a desk has things and cables, if only none")
 	}
 	if err := d.validateThings(); err != nil {
+		return err
+	}
+	if err := d.validateStudio(); err != nil {
 		return err
 	}
 	return d.validateCables()
@@ -109,11 +112,27 @@ func (t Thing) validate() error {
 	if t.Gear != "" && !project.ValidModuleID(t.Gear) {
 		return fmt.Errorf("invalid gear at %s", t.ID)
 	}
-	p := t.Place
-	if p.X < -maxSteps || p.X > maxSteps || p.Z < -maxSteps || p.Z > maxSteps || p.Turn < 0 || p.Turn >= turnSteps {
+	if !t.Place.valid() {
 		return fmt.Errorf("invalid place of %s", t.ID)
 	}
 	return project.ValidateStored("value", t.ID, t.Values)
+}
+
+func (p Place) valid() bool {
+	return p.X >= -maxSteps && p.X <= maxSteps && p.Z >= -maxSteps && p.Z <= maxSteps && p.Turn >= 0 && p.Turn < turnSteps
+}
+
+func (d Desk) validateStudio() error {
+	for i, t := range d.Studio {
+		// In the order of their kinds, each once, so that one desk is written in one way.
+		if !slices.Contains(StudioKinds, t.Kind) || i > 0 && d.Studio[i-1].Kind >= t.Kind {
+			return fmt.Errorf("invalid or repeated thing of the studio %q", t.Kind)
+		}
+		if (t.Place == nil) == !t.Off || t.Off && t.Kind == Holder || t.Place != nil && !t.Place.valid() {
+			return fmt.Errorf("invalid place of the %s", t.Kind)
+		}
+	}
+	return nil
 }
 
 func (d Desk) validateCables() error {

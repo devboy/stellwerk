@@ -95,7 +95,7 @@ export function createDeskPointer({
   cameraTaken,
 }: DeskPointerParts): DeskPointer {
   const others = createPicker(),
-    bodies = createThingBodies(things),
+    bodies = createThingBodies(things, surroundings.studio),
     count = createClickCounter();
   let press: Press | null = null,
     /** A press on nothing at all, which the desk hears of too. */

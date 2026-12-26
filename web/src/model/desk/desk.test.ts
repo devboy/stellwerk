@@ -194,3 +194,13 @@ test('the cactus and the headphones are on top of nothing, and leave the desk on
   const full = smallThings(desk, [desk], decor);
   assert.ok(!full.cactus.onDesk && !full.headphones.onDesk);
 });
+
+test('what of the studio was put somewhere stays there, what was taken off is gone, and the rest keep clear', () => {
+  const desk = deskFor(case104, []),
+    onCactus = { x: desk.minX + 640, z: desk.minZ + 120 },
+    set = { plant: onCactus, lamp: 'off' as const },
+    decor = lampAndPlant(desk, [case104], set),
+    { cactus } = smallThings(desk, [case104], decor, 0, set);
+  assert.deepEqual(decor, { plant: { ...onCactus, onDesk: true }, lamp: null });
+  assert.ok(Math.hypot(cactus!.x - onCactus.x, cactus!.z - onCactus.z) > 100);
+});

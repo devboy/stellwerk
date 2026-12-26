@@ -6,7 +6,7 @@ import type { KeptHistory } from '../historyStore.ts';
 import type { Racks } from '../session.ts';
 import type { DeskHistory } from './deskDocument.ts';
 import type { Stacks } from './journal.ts';
-import { createRacks, type DeskKeeping } from './racks.ts';
+import { createRacks, type Deletions, type DeskKeeping } from './racks.ts';
 
 const project = (name: string): Project => ({
   version: 1,
@@ -53,7 +53,16 @@ function deskShelf(): DeskKeeping {
         return { desk: structuredClone(next), revision: revision(next), back };
       },
     },
-    deletedRacks: async () => new Set(),
+    deletedRacks: async () => new Set((records.get('deleted') as string[] | undefined) ?? []),
+    setDeleted: async (racks, deleted) => {
+      const now = new Set((records.get('deleted') as string[] | undefined) ?? []);
+      for (const rack of racks) deleted ? now.add(rack) : now.delete(rack);
+      records.set('deleted', [...now]);
+    },
+    deletions: {
+      read: async () => (records.get('deletions') as Deletions | undefined) ?? null,
+      keep: async deletions => void records.set('deletions', structuredClone(deletions)),
+    },
     histories: {
       read: async id => (records.get(id) as DeskHistory | undefined) ?? null,
       keep: async (id, history) => void records.set(id, structuredClone(history)),
@@ -398,26 +407,35 @@ test('a rack taken off a desk gets another one, and the desk it left stays as it
   assert.deepEqual(onDesk(), ['one', 'b']);
 });
 
-test('after a rack is deleted the next Undo brings it back, and nothing older is touched', async () => {
-  const { racks, take, rename, name } = open();
-  await take('rack');
-  await racks.changeDesk([beside('b')], 'Put b on the desk');
-  await racks.commit(rename('a1'));
-  let back = 0;
-  racks.undoWith(async () => {
-    back++;
-    return true;
-  });
-  assert.deepEqual(await racks.upcoming('undo'), []);
-  await racks.undo();
-  assert.deepEqual([back, name('rack')], [1, 'a1']);
-  await racks.undo();
-  assert.deepEqual([back, name('rack')], [1, 'rack 0'], 'then the steps before it');
-  racks.undoWith(async () => {
-    back++;
-    return true;
-  });
-  await racks.commit(rename('a2'));
-  await racks.undo();
-  assert.deepEqual([back, name('rack')], [1, 'rack 0'], 'anything done since comes first');
+test('a deletion is undone and redone before anything older, also after a reload', async () => {
+  const desks = deskShelf(),
+    stored = new Map<string, { project: Project; revision: number }>(),
+    kept = new Map<string | undefined, KeptHistory>();
+  const gone = async () => [...(await desks.deletedRacks())];
+  const first = open(desks, stored, kept);
+  await first.take('rack');
+  await first.racks.changeDesk([beside('b')], 'Put b on the desk');
+  await first.racks.commit(first.rename('a1'));
+  await desks.setDeleted(['b'], true);
+  first.racks.deleted(['b']);
+  assert.deepEqual(await first.racks.upcoming('undo'), []);
+
+  const again = open(desks, stored, kept);
+  await again.take('rack');
+  await settled();
+  await again.racks.undo();
+  assert.deepEqual([await gone(), again.name('rack')], [[], 'a1']);
+  const third = open(desks, stored, kept);
+  await third.take('rack');
+  await settled();
+  await third.racks.redo();
+  assert.deepEqual(await gone(), ['b']);
+  await third.racks.undo();
+  await third.racks.undo();
+  assert.deepEqual([await gone(), third.name('rack')], [[], 'rack 0'], 'then the steps before it');
+  await desks.setDeleted(['b'], true);
+  third.racks.deleted(['b']);
+  await third.racks.commit(third.rename('a2'));
+  await third.racks.undo();
+  assert.deepEqual([await gone(), third.name('rack')], [['b'], 'rack 0'], 'anything done since comes first');
 });

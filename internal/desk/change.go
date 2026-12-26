@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"maps"
 	"slices"
+	"strings"
 )
 
 // DeskChange is one step of the user. It is named, so that sent twice it is made once, and says which state it was made
@@ -25,6 +26,8 @@ type DeskOp struct {
 	Connect    *ConnectCable    `json:"connect,omitempty"`
 	Disconnect *DisconnectCable `json:"disconnect,omitempty"`
 	Style      *StyleCable      `json:"style,omitempty"`
+	// Studio says where a thing of the studio stands or that it is off; with neither it stands as it always does.
+	Studio *StudioThing `json:"studio,omitempty"`
 }
 
 // PutThing puts a thing on the desk, with the cables it had if it comes back. At is its index among the things; without
@@ -94,6 +97,7 @@ func (o DeskOp) step() (step, error) {
 	add(o.Connect != nil, o.Connect)
 	add(o.Disconnect != nil, o.Disconnect)
 	add(o.Style != nil, o.Style)
+	add(o.Studio != nil, o.Studio)
 	if len(found) != 1 {
 		return nil, fmt.Errorf("an operation does one thing, not %d", len(found))
 	}
@@ -108,6 +112,9 @@ func (d Desk) build() []DeskOp {
 	}
 	for _, cable := range d.Cables {
 		ops = append(ops, DeskOp{Connect: &ConnectCable{Cable: cable}})
+	}
+	for _, thing := range d.Studio {
+		ops = append(ops, DeskOp{Studio: &thing})
 	}
 	return ops
 }
@@ -126,6 +133,7 @@ func (d Desk) Apply(ops []DeskOp) (next Desk, back []DeskOp, err error) {
 		}
 		back = append(back, undo)
 	}
+	next.Format = next.format()
 	if err := next.Validate(); err != nil {
 		return d, nil, err
 	}
@@ -267,4 +275,23 @@ func (o StyleCable) apply(d *Desk) (DeskOp, error) {
 	back := StyleCable{o.Cable, cable.Color, cable.Annotation}
 	cable.Color, cable.Annotation = o.Color, o.Annotation
 	return DeskOp{Style: &back}, nil
+}
+
+func (o StudioThing) apply(d *Desk) (DeskOp, error) {
+	at, found := slices.BinarySearchFunc(d.Studio, o.Kind, func(t StudioThing, kind string) int {
+		return strings.Compare(t.Kind, kind)
+	})
+	back := StudioThing{Kind: o.Kind}
+	if found {
+		back = d.Studio[at]
+		d.Studio = slices.Delete(d.Studio, at, at+1)
+	}
+	if o.Place != nil || o.Off {
+		d.Studio = slices.Insert(d.Studio, at, o)
+	}
+	// Nothing said is written as no list at all.
+	if len(d.Studio) == 0 {
+		d.Studio = nil
+	}
+	return DeskOp{Studio: &back}, nil
 }

@@ -6,8 +6,10 @@ import './overlays.css';
 /** Hides the last buttons of a line that are wider than the place it stands in allows, so that it neither wraps nor reaches under what stands beside it. */
 function useFitting(line: RefObject<HTMLElement | null>) {
   const fit = () => {
-    const element = line.current!,
-      place = element.parentElement!,
+    // A size may still be told after the line has gone.
+    const element = line.current;
+    if (!element) return;
+    const place = element.parentElement!,
       buttons = element.querySelectorAll<HTMLButtonElement>(':scope > button');
     for (const button of buttons) button.hidden = false;
     for (let last = buttons.length - 1; last >= 0 && element.offsetWidth > place.clientWidth; last--)

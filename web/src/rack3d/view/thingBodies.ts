@@ -2,6 +2,7 @@
  * The whole body of each thing beside the rack at hand, for the pointer: whichever side of it is seen, it is that thing.
  */
 import * as THREE from 'three';
+import type { StudioBody } from './deskStudio.ts';
 import type { DeskThings, Standing } from './deskThings.ts';
 
 /** A box is small and low; so far beside it still means it, or the pointer's own slop if that is more. */
@@ -22,7 +23,7 @@ function gearBody({ unit }: Standing, ray: THREE.Ray, slop: number, scratch: Scr
 
 type Scratch = { box: THREE.Box3; ray: THREE.Ray; into: THREE.Matrix4; hit: THREE.Vector3 };
 
-export function createThingBodies(things: DeskThings) {
+export function createThingBodies(things: DeskThings, studio: () => readonly StudioBody[]) {
   const scratch: Scratch = {
     box: new THREE.Box3(),
     ray: new THREE.Ray(),
@@ -52,6 +53,11 @@ export function createThingBodies(things: DeskThings) {
           distance = gearBody(item, ray, Math.max(SLOP_MM, slopMm(away)), scratch);
         } else for (const blocker of cases.get(item) ?? []) distance = Math.min(distance, blocker(ray));
         if (distance < (best?.distance ?? Infinity)) best = { thing: item.id, distance };
+      }
+      for (const { thing, box } of studio()) {
+        if (!ray.intersectBox(box, scratch.hit)) continue;
+        const distance = ray.origin.distanceTo(scratch.hit);
+        if (distance < (best?.distance ?? Infinity)) best = { thing, distance };
       }
       return best;
     },

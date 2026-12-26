@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { isKind } from '../../backend/errors';
-import { onSavedElsewhere } from '../../backend/windows';
+import { onSavedElsewhere, onSavedHere } from '../../backend/windows';
 import type { Case, Choice, FileOpening, PlanningWorkspace, RackVersion } from '../../generated/contracts';
 import {
   copyVersion,
@@ -105,10 +105,11 @@ export function usePlanningWorkspace(): PlanningStore {
     void refresh();
     const look = () => void refresh();
     window.addEventListener('focus', look);
-    const unheard = onSavedElsewhere(look);
+    // Also what was saved in this window past this hook, as a deletion that is taken back.
+    const unheard = [onSavedElsewhere(look), onSavedHere(look)];
     return () => {
       window.removeEventListener('focus', look);
-      unheard();
+      unheard.forEach(stop => stop());
     };
   }, [refresh]);
 

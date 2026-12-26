@@ -10,8 +10,12 @@ import (
 	"slices"
 )
 
-// Format counts the changes that an older reader would get wrong. A newer one is not read.
-const Format = 1
+// Format counts the changes that an older reader would get wrong. A newer one is not read. A desk says the oldest one
+// that can say all of it: the second only once it says where something of the studio stands.
+const (
+	Format      = 2
+	FormatPlain = 1
+)
 
 const (
 	MaxRacks  = 8
@@ -40,6 +44,27 @@ type Desk struct {
 	ID     string      `json:"id"`
 	Things []Thing     `json:"things"`
 	Cables []DeskCable `json:"cables"`
+	// Studio says what of the studio on the desk was moved or taken off, by kind. Without a word about it, a thing of
+	// the studio stands where it always does and steps aside by itself.
+	Studio []StudioThing `json:"studio,omitempty"`
+}
+
+// The things of the studio that stand on a desk. The holder of the cables can be moved and not taken off.
+const (
+	Cactus     = "cactus"
+	Headphones = "headphones"
+	Holder     = "holder"
+	Lamp       = "lamp"
+	Plant      = "plant"
+)
+
+var StudioKinds = []string{Cactus, Headphones, Holder, Lamp, Plant}
+
+// StudioThing is where one of them was put, or that it was taken off.
+type StudioThing struct {
+	Kind  string `json:"kind"`
+	Place *Place `json:"place,omitempty"`
+	Off   bool   `json:"off,omitempty"`
 }
 
 // Thing is either a rack, by the id of its version, or gear, by its name in the shipped gear.
@@ -81,12 +106,21 @@ type DeskEnd struct {
 
 // Empty is a desk before anything is put on it.
 func Empty(id string) Desk {
-	return Desk{Format: Format, ID: id, Things: []Thing{}, Cables: []DeskCable{}}
+	return Desk{Format: FormatPlain, ID: id, Things: []Thing{}, Cables: []DeskCable{}}
+}
+
+// format is the oldest one that can say all of the desk.
+func (d Desk) format() int {
+	if len(d.Studio) > 0 {
+		return Format
+	}
+	return FormatPlain
 }
 
 // Bare reports whether there is nothing to a desk beyond a rack by itself, which needs none.
 func (d Desk) Bare() bool {
-	return len(d.Things) == 0 || len(d.Things) == 1 && d.Things[0].Rack != "" && len(d.Cables) == 0
+	alone := len(d.Things) == 0 || len(d.Things) == 1 && d.Things[0].Rack != "" && len(d.Cables) == 0
+	return alone && len(d.Studio) == 0
 }
 
 // Revision names this state of the desk.
@@ -114,7 +148,7 @@ func (d Desk) cable(id string) int {
 
 // clone can be changed without changing d. Sizes and supports are replaced, never written into.
 func (d Desk) clone() Desk {
-	d.Things, d.Cables = slices.Clone(d.Things), slices.Clone(d.Cables)
+	d.Things, d.Cables, d.Studio = slices.Clone(d.Things), slices.Clone(d.Cables), slices.Clone(d.Studio)
 	for i := range d.Things {
 		d.Things[i].Values = maps.Clone(d.Things[i].Values)
 	}
