@@ -2,6 +2,7 @@
   "id": "mutable-instruments/braids",
   "manufacturer": "Mutable Instruments",
   "model": "Braids",
+  "aliases": ["Braids (2015)"],
   "variant": "",
   "hp": 16,
   "panelHeightMm": 128.5,
