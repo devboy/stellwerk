@@ -244,8 +244,7 @@ export function createArrangement() {
       if (item.as === 'spot') {
         const middle = { left: (box.left + box.right - size.width) / 2, top: (box.top + box.bottom - size.height) / 2 };
         at = inside(middle, size, view, distances().hints);
-      }
-      else if (item.as === 'module-grip') at = inside(moduleGripAt(box, size), size, view);
+      } else if (item.as === 'module-grip') at = inside(moduleGripAt(box, size), size, view);
       else if (item.as === 'plug-grip') {
         const options = plugGripPlaces(box, size).map(option => inside(option, size, view));
         at = options.find(option => !crowded(boxAt(option, size), taken)) ?? options[0]!;
