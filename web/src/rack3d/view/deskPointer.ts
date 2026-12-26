@@ -185,7 +185,11 @@ export function createDeskPointer({
   /** Whether the ray meets nothing of the rack at hand either. */
   const free = (ray: THREE.Ray) => !picker.surfaces(ray).length && picker.blockerDistance(ray) === Infinity;
 
+  /** The thing whose body the pointer is on, as the desk was last told. */
+  let named: string | null = null;
   const point = (target: DeskTarget | null) => {
+    const thing = target?.on === 'thing' ? target.thing : null;
+    if (thing !== named) desk()?.onPointThing((named = thing));
     if (!target && !pointing) return;
     pointing = !!target;
     if (target) leftRack();
