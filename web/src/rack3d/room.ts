@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { LAYER_COUNT, setAreaShadowMap, withoutAreaLight } from './areaLighting.ts';
+import { createCaptureSchedule } from './captureSchedule.ts';
 import { withRawLight } from './displayRange.ts';
 import { createEnvironmentMaps } from './environment.ts';
 import { createGlide } from './glide.ts';
@@ -68,8 +69,8 @@ export function createRoom(
   let studio: Studio | undefined;
   let assets: ReturnType<typeof createStudioAssets> | undefined;
   let reflections: THREE.Texture | undefined;
+  const capture = createCaptureSchedule(() => maps.compileStudio(scene), onChange);
   let showStudio = false,
-    captureStale = true,
     aspect = 1.6;
 
   return {
@@ -100,7 +101,7 @@ export function createRoom(
           // What follows the first picture is too little to capture the reflections anew for, which takes a while.
           // Its textures arrive in place, so what is cut out by them casts another shadow without anything having moved.
           onChange: following => {
-            captureStale ||= !following;
+            if (!following) capture.invalidate();
             lighting!.markStale();
             onChange();
           },
@@ -108,7 +109,7 @@ export function createRoom(
         studio = yield* buildStudio(shown(), assets);
         studio.shape(aspect);
         scene.add(studio.object);
-        captureStale = true;
+        capture.invalidate();
       }
       if (studio) studio.object.visible = showStudio;
       backdrop!.object.visible = !showStudio;
@@ -123,8 +124,6 @@ export function createRoom(
       studio?.arrange(shown());
       backdrop!.arrange(shown());
       lighting!.arrange(shown(), way.shown().lit);
-      // The reflections are captured anew once everything has arrived.
-      captureStale = true;
       return true;
     },
     shape(next) {
@@ -135,9 +134,10 @@ export function createRoom(
     following: () => assets?.following() ?? 0,
     follow: () => assets?.follow(),
     updateReflections(rack) {
-      if (!showStudio || !studio || !captureStale || way.moving() || assets?.pending()) return;
-      captureStale = false;
-      const { desk } = shown();
+      if (!showStudio || !studio || way.moving() || assets?.pending()) return;
+      const { desk, room, rug } = shown();
+      // What stands on the desk changes without the room doing so; only a room of another size looks different.
+      if (!capture.due(JSON.stringify([desk, room, rug]))) return;
       rack.visible = false;
       studio.prepareCapture(true);
       const eye = new THREE.Vector3((desk.minX + desk.maxX) / 2, desk.topY + 380, desk.maxZ - 160);
