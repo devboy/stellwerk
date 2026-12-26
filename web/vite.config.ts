@@ -8,6 +8,7 @@ import { interfacePixels } from './tools/interfacePixels.ts';
 import { licences } from './tools/licences/plugin.ts';
 import { linkPreview } from './tools/linkPreview.ts';
 import { openingStill } from './tools/openingStill.ts';
+import { startLogo } from './tools/startLogo.ts';
 
 const root = join(import.meta.dirname, 'public');
 
@@ -51,5 +52,5 @@ export default defineConfig(({ mode }) => ({
     __APP_COMMIT__: JSON.stringify(commit()),
   },
   worker: { format: 'es' },
-  plugins: [licences(), openingStill(), linkPreview(homepage), contentSecurityPolicy()],
+  plugins: [licences(), startLogo(), openingStill(), linkPreview(homepage), contentSecurityPolicy()],
 }));
