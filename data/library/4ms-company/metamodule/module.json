@@ -181,6 +181,17 @@
       "signal": "audio/CV",
       "diameterMm": 8.6,
       "nut": "hex"
+    },
+    {
+      "id": "usb",
+      "label": "USB",
+      "xMm": 23.3,
+      "yMm": 13.9,
+      "direction": "both",
+      "signal": "USB",
+      "diameterMm": 9.4,
+      "socket": "usb-c",
+      "turnDeg": 90
     }
   ],
   "controls": [

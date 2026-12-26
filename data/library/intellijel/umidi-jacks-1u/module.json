@@ -23,6 +23,16 @@
       "socket": "din-ring",
       "turnDeg": 180,
       "color": "#1b1c1e"
+    },
+    {
+      "id": "usb",
+      "label": "USB",
+      "xMm": 11.85,
+      "yMm": 19.6,
+      "direction": "both",
+      "signal": "USB",
+      "diameterMm": 12.2,
+      "socket": "usb-b"
     }
   ],
   "controls": [],

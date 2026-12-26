@@ -1,5 +1,5 @@
 {
-  "variants": {"five12/vector-sequencer/silver":{"panel":"#b9b8b4","ink":"#1c1c1f","rule":"#d8d8d5","tag":"#1c1c1f","tagInk":"#e9e9e6","finish":"brushed","band":"#0e0f12","glass":"#1a2140","glassRim":"#4a5170","metal":"#c9cbcd","socket":"#101114","white":"#e8e9ea","track":"#77787a"},"five12/vector-sequencer/black":{"panel":"#121317","ink":"#cfd0d3","rule":"#c6c7ca","tag":"#d6d7da","tagInk":"#121317","finish":"satin","band":"#0e0f12","glass":"#1a2140","glassRim":"#4a5170","metal":"#c9cbcd","socket":"#101114","white":"#e8e9ea","track":"#77787a"}},
+  "variants": {"five12/vector-sequencer/silver":{"panel":"#b9b8b4","ink":"#1c1c1f","rule":"#d8d8d5","tag":"#1c1c1f","tagInk":"#e9e9e6","finish":"brushed","band":"#0e0f12","glass":"#1a2140","glassRim":"#4a5170","track":"#77787a"},"five12/vector-sequencer/black":{"panel":"#121317","ink":"#cfd0d3","rule":"#c6c7ca","tag":"#d6d7da","tagInk":"#121317","finish":"satin","band":"#0e0f12","glass":"#1a2140","glassRim":"#4a5170","track":"#77787a"}},
   "maker": "Five12",
   "screwStyle": "oval",
   "title": {"text":"Vector Sequencer II","at":[107.6,3.4],"cap":2.7,"length":32.3,"weight":500},
@@ -173,12 +173,6 @@
     {"line":[[199.9,73.4],[199.9,79.9]],"weight":0.6,"color":"$track"},
     {"line":[[199.9,92.4],[199.9,95.7]],"weight":0.6,"color":"$track"},
     {"line":[[199.9,99.7],[199.9,107.3]],"weight":0.6,"color":"$track"},
-    {"box":[10.9,9.8,12.2,11.5],"fill":"$metal","color":"$metal","radius":0.6,"free":true},
-    {"box":[12.9,11.7,8.2,7.7],"fill":"$socket","color":"$socket","radius":0.6,"free":true},
-    {"box":[14.7,13.6,4.6,2.7],"fill":"$white","color":"$white","radius":0.2,"free":true},
-    {"box":[28.3,12.2,14.9,8.2],"fill":"$metal","color":"$metal","radius":0.8,"free":true},
-    {"box":[29.3,13.2,12.9,6.2],"fill":"$socket","color":"$socket","radius":0.3,"free":true},
-    {"box":[30.9,16.0,9.7,2.0],"fill":"$glassRim","color":"$glassRim","radius":0.2,"free":true},
     {"box":[38.0,40.5,80.2,21.3],"fill":"$glass","color":"$glassRim","radius":0.3,"free":true},
     {"box":[128.1,40.5,78.8,21.3],"fill":"$glass","color":"$glassRim","radius":0.3,"free":true}
   ]

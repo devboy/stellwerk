@@ -92,6 +92,17 @@
       "nut": "round",
       "nutColor": "#1b1b1d",
       "turnDeg": 0
+    },
+    {
+      "id": "usb",
+      "label": "USB",
+      "xMm": 4.7,
+      "yMm": 111.5,
+      "direction": "both",
+      "signal": "USB",
+      "diameterMm": 7.6,
+      "socket": "usb-mini",
+      "turnDeg": 90
     }
   ],
   "controls": [],

@@ -1,5 +1,5 @@
 {
-  "variants": {"intellijel/umidi":{"din":"#151618","panel":"#dfe0e3","ink":"#1d1e2b","finish":"brushed","well":"#1f2334","onWell":"#f4f3ee","red":"#c4142f","blue":"#0c6cae","rule":"#8b8f9d","black":"#17171a","wine":"#8c1340","grey":"#a3a5ae","white":"#f6f6f2","gold":"#a8842c","metal":"#b9bbbd","metalLight":"#dcdddc"}},
+  "variants": {"intellijel/umidi":{"din":"#151618","panel":"#dfe0e3","ink":"#1d1e2b","finish":"brushed","well":"#1f2334","onWell":"#f4f3ee","red":"#c4142f","blue":"#0c6cae","rule":"#8b8f9d","black":"#17171a","wine":"#8c1340","gold":"#a8842c","metal":"#b9bbbd","metalLight":"#dcdddc"}},
   "maker": "Intellijel",
   "title": {"text":"µMIDI","at":[20.44,2.79],"cap":3.5,"length":13.6,"weight":730},
   "sign": {"at":[20.77,125.39],"cap":3.1,"length":16},
@@ -19,10 +19,6 @@
     {"ring":[10.36,15.73],"r":7.65,"color":"$metal","weight":"heavy","over":true},
     {"box":[9.6,19.3,1.52,2.6],"fill":"$metalLight","radius":0.6,"over":true},
     {"line":[[23.31,35.6],[23.31,36.9]],"weight":0.3},
-    {"box":[4.13,27.95,12.37,10.57],"fill":"$metal","radius":0.4},
-    {"box":[4.9,28.7,10.83,9.05],"fill":"$metalLight","radius":0.2},
-    {"shape":[[5.6,29.4],[15.0,29.4],[15.0,35.7],[13.6,37.1],[7.0,37.1],[5.6,35.7]],"fill":"$grey","color":"$grey"},
-    {"box":[7.49,31.22,5.65,3.93],"fill":"$white","radius":0.2},
     {"box":[8.39,34.83,1.07,1.39],"fill":"$gold","radius":0},
     {"box":[10.85,34.83,1.07,1.39],"fill":"$gold","radius":0},
     {"box":[3.31,46.71,10.0,11.88],"fill":"$blue","radius":0.3},

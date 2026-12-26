@@ -14,7 +14,32 @@
   "does": [
     "utility"
   ],
-  "ports": [],
+  "ports": [
+    {
+      "id": "usbTop",
+      "label": "USB power top",
+      "xMm": 15.3,
+      "yMm": 16.6,
+      "direction": "out",
+      "signal": "USB",
+      "diameterMm": 14.4,
+      "socket": "usb-a",
+      "turnDeg": 180,
+      "color": "#3a3d40"
+    },
+    {
+      "id": "usbBottom",
+      "label": "USB power bottom",
+      "xMm": 15.3,
+      "yMm": 26,
+      "direction": "out",
+      "signal": "USB",
+      "diameterMm": 14.4,
+      "socket": "usb-a",
+      "turnDeg": 180,
+      "color": "#3a3d40"
+    }
+  ],
   "controls": [],
   "sources": [
     {

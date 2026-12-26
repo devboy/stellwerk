@@ -28,10 +28,9 @@
       "yMm": 24.13,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 17,
-      "socket": "6.35",
-      "color": "#141416",
-      "nutColor": "#141416"
+      "diameterMm": 22.4,
+      "socket": "combo",
+      "turnDeg": 90
     },
     {
       "id": "programIn",

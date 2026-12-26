@@ -10,7 +10,19 @@
   "does": [
     "connection"
   ],
-  "ports": [],
+  "ports": [
+    {
+      "id": "usb",
+      "label": "USB power",
+      "xMm": 9.9,
+      "yMm": 20,
+      "direction": "out",
+      "signal": "USB",
+      "diameterMm": 12.4,
+      "socket": "usb-a",
+      "color": "#3a3d40"
+    }
+  ],
   "controls": [],
   "sources": [
     {

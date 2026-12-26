@@ -81,9 +81,16 @@ const PLUGS: Readonly<Record<string, string>> = {
   xlr: 'XLR',
   din: 'MIDI DIN',
   'din-ring': 'MIDI DIN',
+  'usb-a': 'USB',
   'usb-b': 'USB',
   'usb-c': 'USB',
+  'usb-mini': 'USB',
+  'usb-micro': 'USB',
+  hdmi: 'HDMI',
+  toslink: 'optical',
 };
+/** Plugs whose cable carries its own kind of data, so that nothing else goes into them. */
+const ALONE: readonly string[] = ['USB', 'HDMI', 'optical'];
 export const plugOf = ({ socket = '' }: Port) => PLUGS[socket] ?? socket;
 
 /** "3.5 to 6.35 mm" where the two ends take different plugs, else null. */
@@ -94,9 +101,13 @@ export function plugsOf(from: Port, to: Port): string | null {
   return `${a} to ${b}${[a, b].every(plug => /^[\d.]+$/.test(plug)) ? ' mm' : ''}`;
 }
 
-/** Why no cable goes between these two jacks, or null. Unusual pairs work; only USB into something else doesn't. */
-export const unpluggable = (from: Port, to: Port): string | null =>
-  (plugOf(from) === 'USB') === (plugOf(to) === 'USB') ? null : 'USB only goes into USB';
+/** Why no cable goes between these two jacks, or null. Unusual pairs work; only a plug of digital data doesn't. */
+export function unpluggable(from: Port, to: Port): string | null {
+  const a = plugOf(from),
+    b = plugOf(to),
+    alone = a === b ? undefined : [a, b].find(plug => ALONE.includes(plug));
+  return alone ? `${alone} only goes into ${alone}` : null;
+}
 
 /** A cable from a jack to another does the usual thing: not both ins and not both outs. */
 export const usualPair = (from: Port, to: Port) =>

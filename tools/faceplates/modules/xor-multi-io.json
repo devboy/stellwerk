@@ -1,6 +1,6 @@
 {
   "variants": {
-    "xor-electronics/nerdseq-multi-io-expander/grey-black": {"panel":"#c6c7c8","ink":"#17181a","field":"#17181b","onField":"#e8ebee","slot":"#060708","lamp":"#8d7c5c","finish":"brushed","metal":"#b9bcc0","port":"#08090a","tongue":"#e6e4dc"}
+    "xor-electronics/nerdseq-multi-io-expander/grey-black": {"panel":"#c6c7c8","ink":"#17181a","field":"#17181b","onField":"#e8ebee","slot":"#060708","lamp":"#8d7c5c","finish":"brushed"}
   },
   "type": {"all":{"weight":560,"width":120},"title":{"weight":620}},
   "maker": "XOR ELECTRONICS",
@@ -37,12 +37,6 @@
     {"text":"I2C","at":[15.17,61.65],"cap":2.39,"length":5.97},
     {"text":"A","at":[17.04,66.17],"cap":1.62},
     {"text":"B","at":[22.76,66.17],"cap":1.62},
-    {"box":[5.79,19.43,14.5,6.99],"radius":0.8,"fill":"$metal"},
-    {"box":[6.64,20.28,12.79,5.12],"radius":0.3,"fill":"$port"},
-    {"box":[7.66,22.76,10.75,1.54],"radius":0.2,"fill":"$tongue"},
-    {"box":[6.98,30.69,12.28,10.32],"radius":0.8,"fill":"$metal"},
-    {"box":[7.92,31.63,10.4,8.44],"radius":0.3,"fill":"$tongue"},
-    {"box":[10.22,34.44,5.8,4.61],"radius":0.2,"fill":"$port"},
     {"line":[[20.46,23.01],[23.18,23.01]],"color":"$onField"},
     {"line":[[19.43,35.64],[23.18,35.64]],"color":"$onField"},
     {"line":[[11.93,55.25],[13.97,56.61]],"color":"$onField"},

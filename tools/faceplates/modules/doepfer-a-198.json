@@ -1,5 +1,5 @@
 {
-  "variants": {"doepfer/a-198":{"panel":"#e2e3e5","ink":"#1a1b1d","finish":"brushed","metal":"#b9bbc0","slot":"#232427"}},
+  "variants": {"doepfer/a-198":{"panel":"#e2e3e5","ink":"#1a1b1d","finish":"brushed"}},
   "maker": "Doepfer",
   "name": "A-198 TRC",
   "screwStyle": "hole",
@@ -67,11 +67,9 @@
     {"text":"Scale","at":[36.1,75.2],"cap":2.2,"length":7.6,"weight":450},
     {"line":[[0.6,96],[23.5,96],[23.5,100.3],[40,100.3]]},
     {"text":"Pressure","at":[32.3,97.8],"cap":2.9,"length":15,"weight":450},
-    {"box":[14.3,97.5,7.9,15],"fill":"$metal","radius":0.6,"free":true},
-    {"box":[15.8,98.9,4.9,12.2],"fill":"$slot","radius":0.3,"free":true},
-    {"box":[17.9,99.8,1.7,10.4],"fill":"$metal","free":true},
     {"text":"Contr.","at":[6.9,103.2],"cap":2.2,"length":9,"weight":450},
     {"text":"Board","at":[6.9,107.1],"cap":2.2,"length":9.4,"weight":450},
-    {"text":"Do not connect USB devices !","at":[20.5,119.6],"cap":2,"length":36,"weight":450}
+    {"text":"Do not connect USB devices !","at":[20.5,119.6],"cap":2,"length":36,"weight":450},
+    { "socket": "usb-a", "at": [18.2, 105], "width": 14.5, "turn": 270, "color": "#3a3d40" }
   ]
 }

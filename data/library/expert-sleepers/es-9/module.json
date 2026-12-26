@@ -306,6 +306,17 @@
       "socket": "6.35",
       "nut": "hex",
       "turnDeg": 10
+    },
+    {
+      "id": "usb",
+      "label": "USB",
+      "xMm": 72.4,
+      "yMm": 38.8,
+      "direction": "both",
+      "signal": "USB",
+      "diameterMm": 9,
+      "socket": "usb-c",
+      "turnDeg": 90
     }
   ],
   "controls": [

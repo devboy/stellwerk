@@ -5,10 +5,7 @@
    "ink": "#19191b",
    "band": "#1c1c1f",
    "rev": "#f4f4f2",
-   "finish": "brushed",
-   "hole": "#141417",
-   "rim": "#3a3b40",
-   "insert": "#2e2f34"
+   "finish": "brushed"
   }
  },
  "maker": "",
@@ -453,20 +450,6 @@
    "color": "$rev",
    "weight": 650
   },
-  { "dot": [15.24, 78], "r": 11, "color": "$hole", "over": true },
-  { "dot": [15.24, 78], "r": 7.6, "color": "$insert", "over": true },
-  { "dot": [11.04, 78], "r": 1.4, "color": "$hole", "over": true },
-  { "dot": [19.44, 78], "r": 1.4, "color": "$hole", "over": true },
-  { "dot": [15.24, 82.2], "r": 1.4, "color": "$hole", "over": true },
-  { "dot": [15.24, 78], "r": 2.7, "color": "$rim", "over": true },
-  { "dot": [15.24, 78], "r": 2.2, "color": "$hole", "over": true },
-  { "dot": [15.24, 105.3], "r": 11, "color": "$hole", "over": true },
-  { "dot": [15.24, 105.3], "r": 7.6, "color": "$insert", "over": true },
-  { "dot": [11.04, 105.3], "r": 1.4, "color": "$hole", "over": true },
-  { "dot": [19.44, 105.3], "r": 1.4, "color": "$hole", "over": true },
-  { "dot": [15.24, 109.5], "r": 1.4, "color": "$hole", "over": true },
-  { "dot": [15.24, 105.3], "r": 2.7, "color": "$rim", "over": true },
-  { "dot": [15.24, 105.3], "r": 2.2, "color": "$hole", "over": true },
   {
    "text": "A",
    "at": [

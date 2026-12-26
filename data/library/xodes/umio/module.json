@@ -57,6 +57,17 @@
       "turnDeg": 24,
       "nutColor": "#d0b25e",
       "sleeveColor": "#232325"
+    },
+    {
+      "id": "usb",
+      "label": "USB",
+      "xMm": 8,
+      "yMm": 12.9,
+      "direction": "both",
+      "signal": "USB",
+      "diameterMm": 9.2,
+      "socket": "usb-c",
+      "turnDeg": 45
     }
   ],
   "controls": [],

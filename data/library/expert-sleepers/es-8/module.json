@@ -163,6 +163,17 @@
       "nut": "hex",
       "sleeveColor": "#b4bcd0",
       "turnDeg": 30
+    },
+    {
+      "id": "usb",
+      "label": "USB",
+      "xMm": 11.4,
+      "yMm": 29.8,
+      "direction": "both",
+      "signal": "USB",
+      "diameterMm": 10.8,
+      "socket": "usb-b",
+      "color": "#3a3d40"
     }
   ],
   "controls": [],
