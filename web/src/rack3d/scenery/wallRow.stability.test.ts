@@ -74,12 +74,21 @@ test('the row on the back wall stays where it is and nothing stands before it as
       right = spots[1]!.x + frames[1]!.width / 2,
       bottom = spots[0]!.y - frameSize({ width: 0, height: PAIR_HEIGHT }).height / 2;
     assert.ok(right <= BACK_PIERS.offset - BACK_PIERS.width / 2, 'clear of the pillar');
-    for (const { x, z, tweeterY } of speakers) {
-      /** How a place this near the wall is carried onto it, seen from the seat. */
-      const spread = (listener.z - room.minZ) / (listener.z - z),
+    const { deskPlant, deskLamp, floorLamp } = layout;
+    const standing = [
+      ...speakers.map(({ x, z, tweeterY }) => ({ x, z, half: SPEAKER.width / 2, top: tweeterY + SPEAKER.height / 2 })),
+      deskPlant && { ...deskPlant, half: 170, top: deskPlant.y + 420 },
+      deskLamp && { ...deskLamp, half: 60, top: deskLamp.y + 210 },
+      { ...floorLamp, half: 150, top: floorY + 1420 },
+    ];
+    for (const thing of standing) {
+      if (!thing) continue;
+      const { x, z, half, top } = thing,
+        /** How a place this near the wall is carried onto it, seen from the seat. */
+        spread = (listener.z - room.minZ) / (listener.z - z),
         on = (at: number) => listener.x + (at - listener.x) * spread,
-        top = listener.y + (tweeterY + SPEAKER.height - floorY - (listener.y - floorY)) * spread;
-      assert.ok(on(x - SPEAKER.width / 2) >= right || on(x + SPEAKER.width / 2) <= left || top <= bottom, `${x}`);
+        reaches = listener.y + (top - listener.y) * spread;
+      assert.ok(on(x - half) >= right || on(x + half) <= left || reaches <= bottom, `${x}: ${on(x - half)}`);
     }
   }
   assert.equal(places.size, 1);
