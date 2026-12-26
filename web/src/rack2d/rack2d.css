@@ -138,6 +138,7 @@
 .rack2d-floating > div { position: absolute; width: max-content; transform: translate(-50%, calc(-100% - 6px)); }
 .rack2d-floating[data-hang="middle"] > div { transform: translate(-50%, -50%); }
 .rack2d-floating[data-hang="beside"] > div { transform: translate(8px, 0); }
+.rack2d-floating[data-hang="beside"][data-over] > div { transform: translate(calc(-100% - 8px), 0); }
 .rack2d-above { position: absolute; inset: 56px 12px; width: calc(100% - 24px); height: calc(100% - 112px); background: #0d0e10; touch-action: none; }
 .rack2d-above-desk { fill: #181a1d; stroke: #fff2; }
 .rack2d-above-grid { stroke: #fff1; stroke-width: 1; fill: none; }
