@@ -1,12 +1,40 @@
 import * as THREE from 'three';
 import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
+/** A plug other than the 3.5 mm one of the rack. */
+export type PlugKind = 'jack' | 'rca' | 'xlr' | 'din' | 'usb';
+
+const KINDS: Readonly<Record<string, PlugKind>> = {
+  '6.35': 'jack',
+  combo: 'jack',
+  rca: 'rca',
+  xlr: 'xlr',
+  din: 'din',
+  'din-ring': 'din',
+  'usb-b': 'usb',
+  'usb-c': 'usb',
+};
+/** The plug that goes into a socket as a port names it; null for the 3.5 mm one. */
+export const plugKind = (socket = ''): PlugKind | null => KINDS[socket] ?? null;
+
+/** How far the moulding reaches from its seat, how thick it is, and how much metal shows below the seat. */
+const OTHERS: Readonly<Record<PlugKind, { length: number; radius: number; sleeve: number; pin: number }>> = {
+  jack: { length: 34, radius: 6.2, sleeve: 3.15, pin: 14 },
+  rca: { length: 22, radius: 5, sleeve: 4.2, pin: 6 },
+  xlr: { length: 42, radius: 9.6, sleeve: 8.4, pin: 8 },
+  din: { length: 30, radius: 7.6, sleeve: 6.6, pin: 7 },
+  usb: { length: 24, radius: 5.4, sleeve: 3.6, pin: 7 },
+};
+export const PLUG_KINDS = Object.keys(OTHERS) as PlugKind[];
+
 /** Plugs stand along +Y with the contact below; a stackable one lets its cable out along +X. */
 export type PlugShapes = {
   straight: { body: THREE.BufferGeometry; metal: THREE.BufferGeometry };
   stackable: { body: THREE.BufferGeometry; metal: THREE.BufferGeometry };
   /** The contact below a plug, seen while it is not in a jack. */
   contact: THREE.BufferGeometry;
+  /** The others, each with its contact as part of its metal. */
+  others: Record<PlugKind, { body: THREE.BufferGeometry; metal: THREE.BufferGeometry }>;
   dispose(): void;
 };
 
@@ -20,6 +48,10 @@ const SIDE_REACH = 14;
 export const PLUG_TAIL = {
   straight: { up: BODY_LENGTH + RELIEF_LENGTH - 1.5, out: 0 },
   stackable: { up: SIDE_HEIGHT, out: SIDE_REACH - 1 },
+  ...(Object.fromEntries(PLUG_KINDS.map(kind => [kind, { up: OTHERS[kind].length, out: 0 }])) as Record<
+    PlugKind,
+    { up: number; out: number }
+  >),
 } as const;
 
 type Profile = [radius: number, height: number][];
@@ -117,7 +149,38 @@ const socket = () =>
     24,
   );
 
+/** A round moulding that narrows to its strain relief, and the metal that goes into the socket. */
+function otherPlug(kind: PlugKind) {
+  const { length, radius, sleeve, pin } = OTHERS[kind],
+    neck = Math.min(radius, 3.4);
+  const body = lathe(
+    [
+      [0.01, 0.9],
+      [radius * 0.9, 0.9],
+      [radius, 1.8],
+      [radius, length * 0.62],
+      [neck, length * 0.75],
+      [neck * 0.85, length - 4],
+      [1.95, length],
+    ],
+    24,
+  );
+  const metal = lathe(
+    [
+      [0.01, -pin],
+      [sleeve * 0.55, -pin + 1],
+      [sleeve * 0.55, -3],
+      [sleeve, -2.6],
+      [sleeve, 0.9],
+      [radius * 0.9, 0.9],
+    ],
+    24,
+  );
+  return { body, metal };
+}
+
 export function createPlugShapes(): PlugShapes {
+  const others = Object.fromEntries(PLUG_KINDS.map(kind => [kind, otherPlug(kind)])) as PlugShapes['others'];
   const shapes = {
     straight: { body: straightBody(), metal: collar() },
     stackable: { body: stackableBody(), metal: merged([collar(), socket()]) },
@@ -126,9 +189,10 @@ export function createPlugShapes(): PlugShapes {
   return {
     ...shapes,
     contact: tip,
+    others,
     dispose() {
       tip.dispose();
-      for (const { body, metal } of Object.values(shapes)) {
+      for (const { body, metal } of [...Object.values(shapes), ...Object.values(others)]) {
         body.dispose();
         metal.dispose();
       }

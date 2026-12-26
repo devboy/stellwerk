@@ -15,6 +15,7 @@ import { createPinch } from './pinch.ts';
 import type { PickCable } from './cablePicker.ts';
 import type { CameraRig } from './cameraRig.ts';
 import type { Picker } from './picker.ts';
+import type { DeskPointer } from './view/deskPointer.ts';
 
 /** Marks an overlay that belongs to what is hovered, so that going there doesn't end the hover. */
 const KEEPS_HOVER = '[data-keeps-hover]';
@@ -57,6 +58,8 @@ export type PointerWorld = {
   /** The modules whose middle lies in a box on the canvas. */
   modulesIn(box: ScreenBox): readonly string[];
   onCameraGesture(): void;
+  /** What of the desk beside the rack at hand the pointer may be on. */
+  desk: DeskPointer;
   /** Asks for `flush` to run before the next frame. */
   schedule(): void;
 };
@@ -214,9 +217,15 @@ export function createPointerInput(world: PointerWorld): PointerInput {
     },
   });
 
+  /** The desk has the event: what the pointer did on the rack is over. A press that began on the rack stays its own. */
+  const onDesk = (event: PointerEvent) => {
+    if (press.phase() !== 'idle' || !world.desk.take(event, rayAt)) return false;
+    pending = null;
+    return true;
+  };
   const listeners: { [Type in keyof HTMLElementEventMap]?: (event: HTMLElementEventMap[Type]) => void } = {
     pointerdown(event) {
-      if (pinch.take(event)) return;
+      if (pinch.take(event) || onDesk(event)) return;
       if (press.phase() !== 'idle') return;
       const at = sampleOf(event);
       pending = at;
@@ -225,28 +234,28 @@ export function createPointerInput(world: PointerWorld): PointerInput {
       press.down(at);
     },
     pointermove(event) {
-      if (pinch.take(event)) return;
+      if (pinch.take(event) || onDesk(event)) return;
       const at = sampleOf(event);
       if (!press.move(at)) return;
       pending = at;
       world.schedule();
     },
     pointerup(event) {
-      if (pinch.take(event)) return;
+      if (pinch.take(event) || onDesk(event)) return;
       const at = sampleOf(event);
       if (!press.up(at)) return;
       pending = at;
       world.schedule();
     },
     pointerleave(event) {
-      if (press.phase() !== 'idle') return;
+      if (press.phase() !== 'idle' || onDesk(event)) return;
       pending = null;
       if (event.relatedTarget instanceof Element && event.relatedTarget.closest(KEEPS_HOVER)) return;
       world.onHover(null);
       world.props().onPoint(null);
     },
     pointercancel(event) {
-      if (pinch.take(event)) return;
+      if (pinch.take(event) || onDesk(event)) return;
       press.cancel(event.pointerId);
     },
     lostpointercapture(event) {

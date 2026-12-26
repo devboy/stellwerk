@@ -17,10 +17,13 @@ import { createScreen } from '../screen.ts';
 import { pixelRatioFor, type Sharpness } from '../sharpness.ts';
 import { createStackCounts } from '../stackCounts.ts';
 import { createHandShadow } from '../hand/shadow.ts';
+import { createDeskOverlay } from '../desk/overlay.ts';
+import { createDeskThings } from './deskThings.ts';
 import { createHardwareLibraries } from './hardware.ts';
 import { createPipeline, type PipelineEvents } from './pipeline.ts';
-import { createRackModel } from './rackModel.ts';
+import { createSpeakerJacks } from './speakerJacks.ts';
 import { createSurroundings } from './surroundings.ts';
+import { following } from './unit.ts';
 
 const EXPOSURE = 1;
 
@@ -30,10 +33,12 @@ export type Assembly = PipelineEvents & {
   changed(): void;
   /** The camera moved. */
   moved(): void;
+  /** Another rack of the desk is at hand. */
+  onHand(): void;
 };
 
 /** The canvas and everything that is drawn on it, before anything connects them. Throws if WebGL is unavailable. */
-export function assembleRack(host: HTMLElement, { props, changed, moved, ...pipelineEvents }: Assembly) {
+export function assembleRack(host: HTMLElement, { props, changed, moved, onHand, ...pipelineEvents }: Assembly) {
   const screen = createScreen(),
     { renderer } = screen;
   // A frame is made of several renders; its draw calls are counted together.
@@ -49,17 +54,30 @@ export function assembleRack(host: HTMLElement, { props, changed, moved, ...pipe
   const pipeline = createPipeline(renderer, pipelineEvents),
     libraries = createHardwareLibraries(pipeline.faceplates),
     caseKit = createCaseKit(),
-    model = createRackModel({
+    things = createDeskThings({
+      instruments,
       libraries,
       caseKit,
-      project: () => props().project,
-      faceplateOpacity: () => props().presentation?.faceplateOpacity ?? 1,
-    });
+      props: () => ({
+        project: props().project,
+        faceplateOpacity: props().presentation?.faceplateOpacity ?? 1,
+        desk: props().desk ?? null,
+      }),
+      onHand,
+    }),
+    speakers = createSpeakerJacks(libraries),
+    overlay = createDeskOverlay(libraries);
+  // What works on one rack works on whichever is at hand.
+  const model = following(() => things.hand()),
+    modules = following(() => things.hand().modules),
+    external = following(() => things.hand().external),
+    batches = following(() => things.hand().batches);
   const cables = createCableLayer(),
     counts = createStackCounts(),
     held = createHeldCable(cables.factory.createBody),
     frames = createHighlightFrames();
-  instruments.add(model.object, cables.object, held.object, counts.object, frames.object);
+  instruments.add(speakers.object, cables.object, held.object, counts.object, frames.object);
+  scene.add(overlay.object);
   const stand = createCableStand(PALETTE),
     holder = new THREE.Group(),
     lights = createJackLights();
@@ -70,12 +88,14 @@ export function assembleRack(host: HTMLElement, { props, changed, moved, ...pipe
   const picker = createPicker(),
     rig = createCameraRig(moved);
   const surroundings = createSurroundings({
-    // The one rack is the first thing on its desk, so it stands in the middle of it.
-    racks: () => [{ rack: model, place: { x: 0, z: 0 } }],
+    things,
     stand,
     holder,
+    speakers,
+    overlay: overlay.object,
     room,
     picker,
+    desk: () => props().desk ?? null,
     studioVisible: () => props().studioEnvironment,
   });
 
@@ -97,6 +117,12 @@ export function assembleRack(host: HTMLElement, { props, changed, moved, ...pipe
     picker,
     rig,
     model,
+    modules,
+    external,
+    batches,
+    things,
+    speakers,
+    overlay,
     surroundings,
     /** Fits the picture to the size of its place. */
     resize(width: number, height: number, sharpness: Sharpness) {
@@ -110,7 +136,9 @@ export function assembleRack(host: HTMLElement, { props, changed, moved, ...pipe
       rig.setAspect(width / height);
     },
     dispose() {
-      model.dispose();
+      overlay.dispose();
+      speakers.dispose();
+      things.dispose();
       libraries.dispose();
       held.dispose();
       counts.dispose();

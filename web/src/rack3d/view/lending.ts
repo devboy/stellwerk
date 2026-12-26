@@ -5,6 +5,7 @@ import type { CableStand } from '../cableStand.ts';
 import { lendScene, type Costume, type LentScene, type LentSignals } from '../lentScene.ts';
 import type { Room } from '../room.ts';
 import type { Look } from './look.ts';
+import { endpointOf } from './deskEnds.ts';
 import type { Pipeline } from './pipeline.ts';
 import type { RackModel } from './rackModel.ts';
 import type { SpecialViews } from './specialViews.ts';
@@ -30,11 +31,31 @@ const NOTHING_GOING_ON = {
   lit: null,
 } satisfies Partial<Scene3DProps>;
 
+/**
+ * A cable whose other end is on another thing of the desk comes to the scene as a loose one; it is drawn from there. The
+ * same props give the same answer, as much that is worked out from them is kept until they are others.
+ */
+function deskCableDrawn<Props extends Scene3DProps>() {
+  const known = new WeakMap<Props, Props>();
+  return (props: Props): Props => {
+    const { desk, cableInHand } = props,
+      plugged = desk?.cableInHand?.plugged;
+    if (!plugged || cableInHand?.kind !== 'loose') return props;
+    let drawn = known.get(props);
+    if (!drawn) {
+      const from = endpointOf(plugged, desk.atHand);
+      known.set(props, (drawn = { ...props, cableInHand: { ...cableInHand, kind: 'new', from } }));
+    }
+    return drawn;
+  };
+}
+
 /** How the rack is shown: as the user has it, or as whoever borrowed it wants it, with nothing selected or in hand. */
 export function createCostume<Props extends Scene3DProps>(own: () => Props) {
   let costume: Costume | null = null;
+  const drawn = deskCableDrawn<Props>();
   return {
-    props: (): Props => (costume ? { ...own(), ...NOTHING_GOING_ON, ...costume } : own()),
+    props: (): Props => (costume ? { ...own(), ...NOTHING_GOING_ON, ...costume } : drawn(own())),
     worn: () => costume !== null,
     wear(next: Costume | null) {
       costume = next;

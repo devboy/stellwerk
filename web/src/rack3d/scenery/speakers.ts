@@ -7,7 +7,8 @@ import { standard } from '../surfaceMaterial.ts';
 export const SPEAKER = { width: 220, height: 350, depth: 280 };
 const { width: WIDTH, height: HEIGHT, depth: DEPTH } = SPEAKER;
 const BAFFLE = 34;
-const TWEETER = { y: 262, radius: 63 };
+export const TWEETER_Y = 262;
+const TWEETER = { y: TWEETER_Y, radius: 63 };
 const WOOFER = { y: 122, radius: 80 };
 const PORT = { y: 24, width: 120, height: 17 };
 

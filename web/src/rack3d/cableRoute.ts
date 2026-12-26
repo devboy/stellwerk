@@ -5,7 +5,14 @@ import type { Obstacle } from './obstacles.ts';
  * What a plug sits on and which way that faces. With an `exit` it carries another plug on its back, so its own cable
  * leaves sideways in that direction. `onPlug` says that it sits on such a back itself, not in a jack of a panel.
  */
-export type CableAnchor = { position: THREE.Vector3; normal: THREE.Vector3; exit?: THREE.Vector3; onPlug?: boolean };
+export type CableAnchor = {
+  position: THREE.Vector3;
+  normal: THREE.Vector3;
+  exit?: THREE.Vector3;
+  onPlug?: boolean;
+  /** What the jack takes, as a port says it; a 3.5 mm jack says nothing. */
+  socket?: string;
+};
 
 const POINTS = 44;
 const STEPS = 110;

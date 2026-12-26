@@ -15,41 +15,20 @@ import { blockerAt, type RayBlocker } from '../rayBlockers.ts';
 import { mergeStaticMeshes } from '../staticMerge.ts';
 import type { Bounds3, RackLayout, SurfaceRect } from '../workspaceLayout.ts';
 import type { HardwareLibraries } from './hardware.ts';
+import type { Unit } from './unit.ts';
 
-/**
- * One rack as the project has it, built: the case, every module where it belongs and the gear beside it. All of it hangs
- * under `object` and is placed in that frame, so the rack can stand anywhere on the desk and face any way.
- */
-export type RackModel = {
-  object: THREE.Group;
+/** One rack as the project has it, built: the case, every module where it belongs and the gear beside it. */
+export type RackModel = Unit & {
   modules: ModuleLayer;
   external: ExternalGear;
-  /** The knobs, jacks and screws of all of them. */
-  batches: HardwareBatches;
-  /** Builds the case and finds the gear its place. Can pause wherever it yields. Everything below needs it to have run. */
-  arrange(): Generator<void, void>;
-  /** Builds and places the modules. With `readableOnly`, only those whose prints have arrived. */
-  syncModules(readableOnly: boolean): Generator<void, void>;
-  /** Takes over the panels of all modules and gear, for pointing at them. */
-  adoptPanels(): void;
   readonly isBuilt: boolean;
   readonly cabinet: Cabinet;
   readonly layout: RackLayout;
   /** Changes whenever the case is built anew. */
   readonly caseKey: string;
-  /** Changes whenever the case is built anew or the gear lies elsewhere. */
-  readonly key: string;
-  readonly panels: ReadonlyMap<string, PickPanel>;
   rowSurface: RowSurface;
-  /** What the case takes of the world, and where what lies beside it is in the world, along the desk's edges. */
-  footprint(): { case: Bounds3; beside: Pick<RackLayout, 'gear' | 'dropArea'> };
-  /** What cables must not go through, in the world. */
-  solids(): Obstacle[];
-  /** What hides what lies behind it from a pointer, in the world. */
-  blockers(): RayBlocker[];
   /** Whether the ray meets the body of the case. */
   hitsCase(ray: THREE.Ray): boolean;
-  dispose(): void;
 };
 
 export type ModelParts = {
@@ -109,7 +88,7 @@ export function createRackModel({ libraries, caseKit, project, faceplateOpacity 
         layout = next;
       }
     },
-    *syncModules(readableOnly) {
+    *sync(readableOnly) {
       yield* modules.sync({
         project: project(),
         cabinet: cabinet!,
@@ -146,6 +125,14 @@ export function createRackModel({ libraries, caseKit, project, faceplateOpacity 
       return row && bank
         ? { host: bank, left: cabinet!.bankLeftOffsets.get(row.bankId) ?? 0, top: -row.offsetMm, height: row.pitchMm }
         : null;
+    },
+    outline: () => caseOutline(cabinet!.bounds),
+    get floor() {
+      return layout!.topY;
+    },
+    collectAnchors(anchors) {
+      modules.collectAnchors(anchors);
+      external.collectAnchors(anchors);
     },
     footprint() {
       const { topY, gear, dropArea } = layout!;
