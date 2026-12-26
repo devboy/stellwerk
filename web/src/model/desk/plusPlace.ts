@@ -6,8 +6,8 @@ import { cornersOf, rectAround, type Outline, type Point, type Rect } from './ou
 const SIDE_MM = 110;
 /** What it keeps from what stands on the desk. */
 const AWAY_MM = 40;
-/** From the front of the first thing, where the hands are, towards the back. */
-const BACK_MM = 70;
+/** From the front of the first thing towards the back, as far as half of it: nearer the front it is under the hints. */
+const BACK_MM = 190;
 
 /**
  * `standing` is all that is on the desk, the first thing first, and may hold lamp and plant; `desk` is its top. Right of
@@ -19,7 +19,8 @@ export function plusPlace(standing: readonly Outline[], desk: Rect): Point | nul
   const own = rectAround(first),
     all = rectAround(standing.flat()),
     half = SIDE_MM / 2,
-    level = Math.max(desk.minZ + half, Math.min(own.maxZ - BACK_MM, desk.maxZ - half)),
+    back = Math.min(BACK_MM, (own.maxZ - own.minZ) / 2),
+    level = Math.max(desk.minZ + half, Math.min(own.maxZ - back, desk.maxZ - half)),
     middle = (own.minX + own.maxX) / 2;
   const offers: Point[] = [
     { x: all.maxX + AWAY_MM + half, z: level },

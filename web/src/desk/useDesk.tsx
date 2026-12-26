@@ -237,6 +237,10 @@ export function useDesk(options: Options) {
     {
       choose: { open: openChoice, gear: [...gear.values()], put: putGear },
       choosing: choose,
+      goTo(next) {
+        choose(next);
+        camera({ to: 'desk' });
+      },
       take: thing => take(thing, null),
       takeAway,
       nudge: thingHand.nudge,
