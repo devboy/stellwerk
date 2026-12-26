@@ -35,6 +35,7 @@ function view() {
     viewport: () => ({ width: 1600, height: 1000 }),
     takeCamera: () => ({ ...pose }),
     cameraIsAway: () => false,
+    rack: { stands: () => new THREE.Matrix4() },
   } as unknown as ViewKit;
   const signal = createSignalView(kit, () => world),
     rack = { project: {} as never, caseBounds: new THREE.Box3() };

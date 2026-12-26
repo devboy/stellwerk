@@ -1,3 +1,4 @@
+import { movedPose } from '../../rack3d/cameraLimits.ts';
 import { scaled } from '../../design/scale.ts';
 import type { CameraPose } from '../../rack3d/cameraRig.ts';
 import { createCameraGlide } from '../motion/cameraGlide.ts';
@@ -50,12 +51,14 @@ export function createSignalView(kit: ViewKit, createWorld = createSignalWorld):
     const { width, height } = viewport(),
       more = ids ? CLOSER : 0,
       part = (words: number, whole: number) => scaled(words + more) / whole;
-    return frameFrom(SIGNAL_VIEW, world.corners(ids ?? undefined), width / height, {
+    const pose = frameFrom(SIGNAL_VIEW, world.corners(ids ?? undefined), width / height, {
       left: part(WORDS.left, width),
       right: part(WORDS.right, width),
       top: part(WORDS.top, height),
       bottom: part(WORDS.bottom, height),
     });
+    // The corners are measured from where the rack stands, which on a desk need not be the middle of the world.
+    return movedPose(pose, kit.rack.stands());
   };
   const fly = (pose: CameraPose, animated: boolean) => {
     takeCamera();

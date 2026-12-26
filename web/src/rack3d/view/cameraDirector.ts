@@ -234,8 +234,11 @@ export function createCameraDirector({
       reached = crowded ? wholeDesk() : setUp(),
       around = new THREE.Box3().setFromPoints(reached.map(point => point.applyMatrix4(back))).union(cabinet.bounds),
       beyond = views.bounds();
-    if (beyond)
-      return { around: around.union(beyond), deskY: -Infinity, farthest: FARTHEST_MM.views, frontAt: () => -Infinity };
+    if (beyond) {
+      // A large flow is only seen as a whole from further away than a rack's.
+      const farthest = Math.max(FARTHEST_MM.views, 2 * beyond.getSize(new THREE.Vector3()).length());
+      return { around: around.union(beyond), deskY: -Infinity, farthest, frontAt: () => -Infinity };
+    }
     // Beside the case stand the lamp, the loudspeakers and the cable holder, so there the camera stays in front of all of it.
     const { min, max } = cabinet.bounds;
     return {

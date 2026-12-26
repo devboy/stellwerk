@@ -36,6 +36,8 @@ export type RackLighting = {
 };
 
 const KEY = { irradiance: 3.7, angle: 0.56, penumbra: 0.4, spread: 85, bias: -0.00004 };
+/** Within this half angle of where it points, the key light falls in full or nearly. */
+export const KEY_WHOLE_RAD = KEY.angle * (1 - KEY.penumbra / 4);
 const OVERHEAD = { irradiance: 0.4, color: 0xfffaf4, angle: 1, bias: -0.0001 };
 const AMBIENT = {
   irradiance: 0.7,

@@ -4,7 +4,7 @@ import { LIGHT, LIT } from '../../design/scene.ts';
 import type { Project } from '../../generated/contracts.ts';
 import type { LitScene } from '../../rack3d/attention.ts';
 import { plugTail } from '../../rack3d/cableBody.ts';
-import type { KeyPlace } from '../../rack3d/lighting.ts';
+import { KEY_WHOLE_RAD, type KeyPlace } from '../../rack3d/lighting.ts';
 import { createNames } from '../../model/names.ts';
 import { anchorIn, type FollowingCable, type FollowingCables } from '../followingCables.ts';
 import type { MovableRack } from '../movableRack.ts';
@@ -121,9 +121,12 @@ export function createSignalWorld({
     size = new THREE.Vector3(),
     at = new THREE.Vector3(),
     facing = new THREE.Quaternion();
+  /** The light's boxes are measured like the layout, from where the rack stands. */
+  const atRack = new THREE.Object3D();
+  atRack.matrixAutoUpdate = atRack.matrixWorldAutoUpdate = false;
   const signalsPlace = {
     key: 'signals',
-    object,
+    object: atRack,
     center: new THREE.Vector3(),
     half: new THREE.Vector3(),
     light: 1,
@@ -131,7 +134,7 @@ export function createSignalWorld({
   };
   const rackPlace = {
     key: 'signals-rack',
-    object,
+    object: atRack,
     center: new THREE.Vector3(),
     half: new THREE.Vector3(),
     light: 1,
@@ -153,8 +156,22 @@ export function createSignalWorld({
     }
     for (const point of cornersOf(modules)) bounds.expandByPoint(point);
     bounds.getCenter(key.onto);
-    key.from.copy(placeIn(SIGNAL_VIEW, KEY.across, KEY.up, KEY.near)).add(key.onto);
+    placeKey(cornersOf(modules));
     layout = { modules, timing: cascade(arrangement!.order, id => (rack.size(id)?.width ?? 0) / 300) };
+  };
+  /** The lamp stays where it is for a small patch, and draws back as far as it takes to light all of a large one. */
+  const placeKey = (corners: readonly THREE.Vector3[]) => {
+    const toward = placeIn(SIGNAL_VIEW, KEY.across, KEY.up, KEY.near),
+      usual = toward.length(),
+      spread = Math.tan(KEY_WHOLE_RAD),
+      from = new THREE.Vector3();
+    toward.normalize();
+    const distance = corners.reduce((far, corner) => {
+      from.subVectors(corner, key.onto);
+      const along = from.dot(toward);
+      return Math.max(far, along + from.addScaledVector(toward, -along).length() / spread);
+    }, usual);
+    key.from.copy(toward).multiplyScalar(distance).add(key.onto);
   };
   /** Where the corners of modules are at some poses. */
   const cornersOf = (modules: ReadonlyMap<string, Pose>, ids: Iterable<string> = modules.keys()) =>
@@ -283,6 +300,7 @@ export function createSignalWorld({
 
   /** The room goes dark from the outside in, until only the modules in front are lit. */
   const setLight = (progress: number) => {
+    atRack.matrixWorld.copy(rack.stands());
     const closed = glide(progress / 0.85),
       narrow = (from: number, to: number) => Math.exp(Math.log(from) + (Math.log(to) - Math.log(from)) * closed);
     bounds.getCenter(signalsPlace.center);

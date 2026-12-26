@@ -38,7 +38,8 @@ export type SignalLayerProps = {
 
 /** What keeps clear of the bar at the top, and how much further a name goes before it moves over its module. */
 const TOP_PX = 60,
-  RATHER_BELOW_PX = 48;
+  RATHER_BELOW_PX = 48,
+  EDGE_PX = 4;
 
 type Box = { left: number; right: number; top: number; bottom: number };
 
@@ -46,12 +47,16 @@ type Box = { left: number; right: number; top: number; bottom: number };
  * No name over another. Each stands right under its module or right over it, whichever is free with less moving, and
  * further away only where both are taken. `floor` is where the bars at the bottom begin.
  */
-function standApart(names: readonly { element: HTMLElement; x: number; y: number; above: number }[], floor: number) {
+function standApart(
+  names: readonly { element: HTMLElement; x: number; y: number; above: number }[],
+  floor: number,
+  wide: number,
+) {
   const taken: Box[] = [];
   for (const { element, x, y, above } of [...names].sort((a, b) => a.y - b.y || a.x - b.x)) {
     const label = element.firstElementChild as HTMLElement,
       { offsetWidth: width, offsetHeight: height } = label,
-      left = x - width / 2;
+      left = Math.max(EDGE_PX, Math.min(wide - width - EDGE_PX, x - width / 2));
     /** The first free place from `top` on, going down or up. */
     const free = (top: number, way: 1 | -1) => {
       for (
@@ -68,7 +73,7 @@ function standApart(names: readonly { element: HTMLElement; x: number; y: number
     const out = (top: number) => (top < TOP_PX || top + height > floor ? floor : 0);
     const top = under - y + out(under) <= above - height - over + RATHER_BELOW_PX + out(over) ? under : over;
     taken.push({ left, right: left + width, top, bottom: top + height });
-    element.style.transform = `translate(${Math.round(x)}px, ${Math.round(top)}px)`;
+    element.style.transform = `translate(${Math.round(left + width / 2)}px, ${Math.round(top)}px)`;
   }
 }
 
@@ -101,7 +106,7 @@ export function SignalLayer({
           element.style.visibility = place ? 'visible' : 'hidden';
           if (place) shown.push({ element, ...place });
         }
-        standApart(shown, bar.current!.offsetTop);
+        standApart(shown, bar.current!.offsetTop, bar.current!.parentElement!.clientWidth);
       }),
     [signal],
   );
