@@ -2,6 +2,7 @@
   "id": "xor-electronics/nerdseq",
   "manufacturer": "XOR Electronics",
   "model": "NerdSEQ",
+  "aliases": ["Nerdseq Black Aluminium Front"],
   "variant": "",
   "hp": 32,
   "panelHeightMm": 128.5,

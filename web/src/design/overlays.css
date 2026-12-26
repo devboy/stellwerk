@@ -26,6 +26,7 @@
 .k-sheet--beside { --wide: min(400px, 34vw); --from-edge: max(var(--edge), calc((100vw - var(--wide) - 96vh) / 2 - 40px)); inset: 84px auto 84px var(--from-edge); width: var(--wide); animation: k-rise var(--move) var(--settle) backwards; }
 /* A dark of its own that ends softly towards the rack, because the studio behind it may be fully lit. */
 .k-sheet--beside::before { content: ''; position: absolute; z-index: -1; inset: -84px -170px -84px calc(-1 * var(--from-edge)); background: linear-gradient(90deg, rgb(6 6 7 / .9) calc(100% - 210px), transparent); pointer-events: none; }
+.k-sheet__foot { display: flex; align-items: center; gap: var(--gap-3); flex: none; padding: var(--gap-3) 0 0; }
 .k-sheet--beside > .k-sheet__head { padding: 0 0 var(--gap-3); }
 .k-sheet--beside > .k-sheet__body { margin-inline: -12px; padding: 0 12px var(--gap-3); }
 @keyframes k-from-side { from { opacity: 0; transform: translateX(36px); } }

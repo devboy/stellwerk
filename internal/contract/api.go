@@ -20,6 +20,8 @@ type Racks interface {
 type Modules interface {
 	// PreviewRackSheet reads a rack as ModularGrid exports it, without saving anything.
 	PreviewRackSheet(context.Context, RackSheetUpload) (modulargridcsv.Sheet, error)
+	// BuildRackSheet gives the rack that an import of the sheet would start, without saving it.
+	BuildRackSheet(context.Context, RackSheetBuild) (RackPreview, error)
 	StandInUpgrades(context.Context, RackQuery) (Upgrades, error)
 	ExportModules(context.Context, ModuleExport) (File, error)
 	PreviewModules(context.Context, BundleUpload) (modulebundle.BundlePreview, error)

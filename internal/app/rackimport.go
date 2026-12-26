@@ -42,18 +42,48 @@ func (a App) PreviewRackSheet(_ context.Context, q contract.RackSheetUpload) (mo
 	return a.sheet(q.CSV, rack)
 }
 
-func (a App) importRack(q contract.VersionCopy) (contract.PlanningState, error) {
-	if q.Case == nil || len(q.Case.Rows) == 0 {
-		return contract.PlanningState{}, contract.Refuse(contract.Invalid, "A rack needs a case with rows.")
+// built puts the rack of a sheet together, for looking at it and for keeping it alike.
+func (a App) built(csv string, choices map[string]modulargridcsv.Choice, into *project.Case) (func(project.Project) (project.Project, error), error) {
+	if into == nil || len(into.Rows) == 0 {
+		return nil, contract.Refuse(contract.Invalid, "A rack needs a case with rows.")
 	}
-	lines, err := modulargridcsv.Read([]byte(q.CSV))
+	lines, err := modulargridcsv.Read([]byte(csv))
 	if err != nil {
-		return contract.PlanningState{}, contract.Because(contract.Invalid, err)
+		return nil, contract.Because(contract.Invalid, err)
 	}
-	return planned(a.ports.Versions.Build(q.FromID, q.Name, q.Revision, func(base project.Project) (project.Project, error) {
+	return func(base project.Project) (project.Project, error) {
 		sheet := modulargridcsv.Look(lines, a.matching(base.Definitions))
-		return modulargridcsv.Build(sheet, q.Choices, *q.Case, base, a.ports.Published)
-	}))
+		return modulargridcsv.Build(sheet, choices, *into, base, a.ports.Published)
+	}, nil
+}
+
+func (a App) importRack(q contract.VersionCopy) (contract.PlanningState, error) {
+	build, err := a.built(q.CSV, q.Choices, q.Case)
+	if err != nil {
+		return contract.PlanningState{}, err
+	}
+	return planned(a.ports.Versions.Build(q.FromID, q.Name, q.Revision, build))
+}
+
+func (a App) BuildRackSheet(_ context.Context, q contract.RackSheetBuild) (contract.RackPreview, error) {
+	none := contract.RackPreview{}
+	build, err := a.built(q.CSV, q.Choices, &q.Case)
+	if err != nil {
+		return none, err
+	}
+	rack, err := a.rack(q.Rack)
+	if err != nil {
+		return none, err
+	}
+	base, _, _, err := rack.Snapshot()
+	if err != nil {
+		return none, classify(err)
+	}
+	p, err := build(base)
+	if err != nil {
+		return none, contract.Because(contract.Invalid, err)
+	}
+	return contract.RackPreview{Project: p}, nil
 }
 
 func (a App) StandInUpgrades(_ context.Context, q contract.RackQuery) (contract.Upgrades, error) {

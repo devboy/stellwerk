@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Button, ListRow, SelectField, Sheet as Panel, TextField } from '../../design';
-import type { Case, Choice, Sheet } from '../../generated/contracts';
+import type { Case, Choice, Item, Sheet } from '../../generated/contracts';
 import { counted } from '../../model/counted';
 import { CASES } from '../../model/libraryCases';
 import { caseFor, kinds, onDesk, proposedSize, rowChoices, type Kind } from '../model/rackSheet';
@@ -8,44 +8,58 @@ import { Rows } from '../ui/parts';
 
 export const WHERE_FROM = 'In ModularGrid, open the rack’s data sheet and export it as CSV.';
 
-export type Picked = { name: string; inCase: Case; choices: Record<string, Choice> };
+export type Choices = Record<string, Choice>;
+export type Picked = { name: string; inCase: Case; choices: Choices };
 
 type Props = {
   /** The case of the open rack. */ open: Case;
   /** Null until a file is chosen. */ sheet: Sheet | null;
+  fileName: string | null;
   proposal: string;
   /** Why the file cannot be read. */ problem: string;
   onFile(file: File): void;
+  /** The case or a choice changed: the rack to come looks different. */ onLook(inCase: Case, choices: Choices): void;
   onStart(picked: Picked): Promise<unknown>;
   onClose(): void;
 };
 
 export function ImportRackSheet(props: Props) {
-  const { sheet, problem, onFile, onClose } = props;
+  const { sheet, fileName, problem, onFile, onClose } = props;
+  const input = useRef<HTMLInputElement>(null),
+    [ready, setReady] = useState<ReactNode>(null);
+  const choose = (
+    <Button look={fileName ? undefined : 'main'} onClick={() => input.current!.click()}>
+      {fileName ? 'Another file' : 'Choose a CSV file'}
+    </Button>
+  );
   return (
-    <Panel size="beside" title="Rack from ModularGrid" onClose={onClose}>
+    <Panel size="beside" title="Rack from ModularGrid" foot={sheet && ready} onClose={onClose}>
       <div className="planning-new" data-testid="planning-import">
-        <label className="k-field">
-          <span>{sheet ? 'Another file' : 'CSV file'}</span>
-          <input
-            type="file"
-            accept=".csv,text/csv"
-            onChange={event => {
-              const file = event.currentTarget.files?.[0];
-              if (file) onFile(file);
-              event.currentTarget.value = '';
-            }}
-          />
-        </label>
+        <input
+          ref={input}
+          type="file"
+          hidden
+          accept=".csv,text/csv"
+          onChange={event => {
+            const file = event.currentTarget.files?.[0];
+            if (file) onFile(file);
+            event.currentTarget.value = '';
+          }}
+        />
+        <div className="planning-file">
+          {fileName && <span className="k-small">{fileName}</span>}
+          {choose}
+          {!fileName && <span className="k-small">or drop it anywhere</span>}
+        </div>
         {problem && (
           <p className="planning-warning" role="alert">
             {problem}
           </p>
         )}
         {sheet ? (
-          <Review key={props.proposal} {...props} sheet={sheet} />
+          <Review key={fileName} {...props} sheet={sheet} onFoot={setReady} />
         ) : (
-          <p className="k-small">{WHERE_FROM} You can also drop the file anywhere on the page.</p>
+          <p className="k-small">{WHERE_FROM}</p>
         )}
       </div>
     </Panel>
@@ -55,11 +69,21 @@ export function ImportRackSheet(props: Props) {
 const widths = (min: number, max: number, usual: readonly number[], also: number) =>
   [...new Set([...usual, also, max])].filter(hp => hp >= min && hp <= max).sort((a, b) => a - b);
 
-function Review({ open, sheet, proposal, onStart }: Props & { sheet: Sheet }) {
+/** Lists longer than this start folded. */
+const UNFOLDED = 8;
+
+function Review({
+  open,
+  sheet,
+  proposal,
+  onLook,
+  onStart,
+  onFoot,
+}: Props & { sheet: Sheet; onFoot(foot: ReactNode): void }) {
   const [name, setName] = useState(proposal),
     [chosen, setChosen] = useState(0),
     [sizes, setSizes] = useState(() => CASES.map(entry => proposedSize(entry, sheet))),
-    [choices, setChoices] = useState<Record<string, Choice>>({}),
+    [choices, setChoices] = useState<Choices>({}),
     [busy, setBusy] = useState(false),
     form = useRef<HTMLFormElement>(null);
   useEffect(() => {
@@ -70,24 +94,39 @@ function Review({ open, sheet, proposal, onStart }: Props & { sheet: Sheet }) {
   const entry = CASES[chosen]!,
     size = sizes[chosen]!,
     inCase = useMemo(() => caseFor(open, entry, size), [open, entry, size]);
+  useEffect(() => onLook(inCase, choices), [inCase, choices]);
   const resize = (part: Partial<typeof size>) =>
     setSizes(all => all.map((value, index) => (index === chosen ? { ...value, ...part } : value)));
   const groups = useMemo(() => {
-    const all = kinds(sheet.items);
-    return {
-      found: all.filter(({ item }) => item.status === 'found'),
-      plain: all.filter(({ item }) => item.status === 'unsure' || item.status === 'missing'),
-      left: all.filter(({ item }) => item.status === 'left-out'),
-    };
+    const all = kinds(sheet.items),
+      of = (status: Item['status']) => all.filter(({ item }) => item.status === status);
+    return { unsure: of('unsure'), missing: of('missing'), left: of('left-out'), found: of('found') };
   }, [sheet]);
   const total = (list: readonly Kind[]) => list.reduce((sum, { count }) => sum + count, 0);
-  const desk = onDesk(sheet, inCase);
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
+  const desk = onDesk(sheet, inCase),
+    brought = sheet.items.filter(({ status }) => status !== 'left-out').length;
+  const start = () => {
     if (busy || !name.trim()) return;
     setBusy(true);
     void onStart({ name: name.trim(), inCase, choices }).finally(() => setBusy(false));
   };
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    start();
+  };
+  const latest = useRef(start);
+  latest.current = start;
+  useEffect(() => {
+    onFoot(
+      <>
+        <Button look="main" disabled={busy || !name.trim()} onClick={() => latest.current()}>
+          Start
+        </Button>
+        <span className="k-small">{counted(brought, 'module')}</span>
+      </>,
+    );
+    return () => onFoot(null);
+  }, [busy, !name.trim(), brought]);
   const { hp } = entry.sizing.range;
   return (
     <form ref={form} className="planning-new" onSubmit={submit}>
@@ -127,38 +166,39 @@ function Review({ open, sheet, proposal, onStart }: Props & { sheet: Sheet }) {
         </p>
       )}
       {!sheet.items.length && <p>The rack in this file is empty.</p>}
-      {groups.found.length > 0 && (
-        <Group title={`Found (${total(groups.found)})`}>
-          {groups.found.map(kind => (
-            <Entry key={kind.item.kind} kind={kind} />
+      {groups.unsure.length > 0 && (
+        <Group
+          title={`Is it this one? (${total(groups.unsure)})`}
+          hint="Until you pick one, they stand as plain panels."
+        >
+          {groups.unsure.map(kind => (
+            <Entry key={kind.item.kind} kind={kind}>
+              <SelectField
+                label="It is"
+                value={choices[kind.item.kind]?.definitionId ?? ''}
+                onChange={definitionId => {
+                  const match = kind.item.suggestions.find(item => item.definitionId === definitionId);
+                  setChoices(all => ({ ...all, [kind.item.kind]: { definitionId, variant: match?.variant } }));
+                }}
+              >
+                <option value="">None of these: a plain panel</option>
+                {kind.item.suggestions.map(match => (
+                  <option key={match.definitionId} value={match.definitionId}>
+                    {match.maker} {match.model} ({match.hp} HP)
+                  </option>
+                ))}
+              </SelectField>
+            </Entry>
           ))}
         </Group>
       )}
-      {groups.plain.length > 0 && (
+      {groups.missing.length > 0 && (
         <Group
-          title={`Not in the library yet (${total(groups.plain)})`}
+          title={`Not in the library yet (${total(groups.missing)})`}
           hint="They stand as plain panels and get their real look once the library has them."
         >
-          {groups.plain.map(kind => (
-            <Entry key={kind.item.kind} kind={kind}>
-              {kind.item.suggestions.length > 0 && (
-                <SelectField
-                  label="Is it one of these?"
-                  value={choices[kind.item.kind]?.definitionId ?? ''}
-                  onChange={definitionId => {
-                    const match = kind.item.suggestions.find(item => item.definitionId === definitionId);
-                    setChoices(all => ({ ...all, [kind.item.kind]: { definitionId, variant: match?.variant } }));
-                  }}
-                >
-                  <option value="">No, a plain panel</option>
-                  {kind.item.suggestions.map(match => (
-                    <option key={match.definitionId} value={match.definitionId}>
-                      {match.maker} {match.model} ({match.hp} HP)
-                    </option>
-                  ))}
-                </SelectField>
-              )}
-            </Entry>
+          {groups.missing.map(kind => (
+            <Entry key={kind.item.kind} kind={kind} />
           ))}
         </Group>
       )}
@@ -169,26 +209,52 @@ function Review({ open, sheet, proposal, onStart }: Props & { sheet: Sheet }) {
           ))}
         </Group>
       )}
-      <div className="planning-start">
-        <Button look="main" submit disabled={busy || !name.trim()}>
-          Start
-        </Button>
-      </div>
+      {groups.found.length > 0 && (
+        <Group title={`Found (${total(groups.found)})`} folded={total(groups.found) > UNFOLDED}>
+          {groups.found.map(kind => (
+            <Entry key={kind.item.kind} kind={kind} />
+          ))}
+        </Group>
+      )}
     </form>
   );
 }
 
-function Group({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
-  return (
-    <section className="planning-group" aria-label={title}>
-      <h3 className="k-heading">{title}</h3>
+function Group({
+  title,
+  hint,
+  folded,
+  children,
+}: {
+  title: string;
+  hint?: string;
+  /** Closed until it is asked for. */ folded?: boolean;
+  children: ReactNode;
+}) {
+  const list = (
+    <>
       {hint && <p className="k-small">{hint}</p>}
       <ul>{children}</ul>
+    </>
+  );
+  return (
+    <section className="planning-group" aria-label={title}>
+      {folded ? (
+        <details>
+          <summary className="k-heading">{title}</summary>
+          {list}
+        </details>
+      ) : (
+        <>
+          <h3 className="k-heading">{title}</h3>
+          {list}
+        </>
+      )}
     </section>
   );
 }
 
-function Entry({ kind: { item, count }, children }: { kind: Kind; children?: React.ReactNode }) {
+function Entry({ kind: { item, count }, children }: { kind: Kind; children?: ReactNode }) {
   const { module } = item;
   return (
     <li>

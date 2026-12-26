@@ -68,6 +68,19 @@ func TestReadTakesWhatSpreadsheetsMakeOfTheFile(t *testing.T) {
 	}
 }
 
+func TestEmptyFiveVoltIsNoneWhereTheOtherRailsAreGiven(t *testing.T) {
+	lines, err := modulargridcsv.Read([]byte(header + "1,1,A,2,,20,10,,,,,M\n1,3,B,2,,,,,,,,M\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if p := lines[0].Power; p.Plus5Ma == nil || *p.Plus5Ma != 0 {
+		t.Errorf("+5 V: %v", p.Plus5Ma)
+	}
+	if lines[1].Power != nil {
+		t.Errorf("a module without any figure got one: %+v", lines[1].Power)
+	}
+}
+
 func TestBuildKeepsEveryModule(t *testing.T) {
 	sheet := look(t, strings.Join([]string{
 		"1,1,Osc,8,,,,,,,,Acme",

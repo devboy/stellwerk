@@ -123,6 +123,7 @@ export function Sheet({
   detail,
   size = 'side',
   actions,
+  foot,
   onClose,
   children,
 }: {
@@ -130,6 +131,8 @@ export function Sheet({
   detail?: string;
   size?: 'beside' | 'side' | 'whole';
   actions?: ReactNode;
+  /** Stays at the bottom while the rest scrolls above it. */
+  foot?: ReactNode;
   onClose(): void;
   children: ReactNode;
 }) {
@@ -154,6 +157,7 @@ export function Sheet({
       <div className="k-sheet__body" tabIndex={size === 'whole' ? 0 : undefined}>
         {children}
       </div>
+      {foot && <div className="k-sheet__foot">{foot}</div>}
     </section>
   );
 }

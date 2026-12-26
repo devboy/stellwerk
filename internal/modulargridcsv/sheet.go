@@ -113,6 +113,8 @@ func readLine(field func(string) string) (Line, error) {
 	}
 	// A passive module takes nothing, whatever the file says.
 	if !line.IsPassive && (hasPlus || hasMinus || has5) {
+		// ModularGrid leaves +5 V empty for the many modules that take none; "unknown" would say "at least" for all of them.
+		has5 = true
 		line.Power = &project.Rails{Plus12Ma: rail(plus, hasPlus), Minus12Ma: rail(minus, hasMinus), Plus5Ma: rail(v5, has5)}
 	}
 	return line, nil

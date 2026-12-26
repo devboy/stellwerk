@@ -313,6 +313,19 @@ export type Sheet = {
   widestHp: number;
   items: Item[];
 };
+export type Choice = {
+  definitionId?: string;
+  variant?: string;
+};
+export type RackSheetBuild = {
+  rack?: string;
+  csv: string;
+  case: Case;
+  choices?: Record<string, Choice>;
+};
+export type RackPreview = {
+  project: Project;
+};
 export type Upgrade = {
   standInId: string;
   variant?: string;
@@ -411,10 +424,6 @@ export type PlanningSave = {
   revision: string;
   workspace: PlanningWorkspace;
 };
-export type Choice = {
-  definitionId?: string;
-  variant?: string;
-};
 export type VersionCopy = {
   revision: string;
   fromId: string;
@@ -480,6 +489,7 @@ export type Operations = {
   saveRack(request: RackSave, signal?: AbortSignal): Promise<RackState>;
   exportRack(request: RackQuery, signal?: AbortSignal): Promise<SavedFile>;
   previewRackSheet(request: RackSheetUpload, signal?: AbortSignal): Promise<Sheet>;
+  buildRackSheet(request: RackSheetBuild, signal?: AbortSignal): Promise<RackPreview>;
   standInUpgrades(request: RackQuery, signal?: AbortSignal): Promise<Upgrades>;
   exportModules(request: ModuleExport, signal?: AbortSignal): Promise<SavedFile>;
   previewModules(request: BundleUpload, signal?: AbortSignal): Promise<BundlePreview>;
@@ -536,6 +546,7 @@ export const wires: Record<OperationName, Wire> = {
   saveRack: { method: 'PUT', path: 'project', fields: { rack: 'rack', revision: 'revision', madeIn: 'made-in', project: 'body' }, blobs: [], reply: 'json', revision: true, changes: true },
   exportRack: { method: 'GET', path: 'export', fields: { rack: 'rack' }, blobs: [], reply: 'file' },
   previewRackSheet: { method: 'POST', path: 'modulargrid/rack/preview', fields: { rack: 'rack', csv: 'part,file' }, blobs: ['csv'], reply: 'json' },
+  buildRackSheet: { method: 'POST', path: 'modulargrid/rack/build', fields: { rack: 'rack' }, blobs: [], reply: 'json' },
   standInUpgrades: { method: 'GET', path: 'modulargrid/upgrades', fields: { rack: 'rack' }, blobs: [], reply: 'json' },
   exportModules: { method: 'POST', path: 'module-bundle/export', fields: { rack: 'rack' }, blobs: [], reply: 'file' },
   previewModules: { method: 'POST', path: 'module-bundle/import/preview', fields: { bundle: 'part,bundle' }, blobs: ['bundle'], reply: 'json' },
@@ -564,6 +575,7 @@ export function operationsOver(invoke: (operation: OperationName, request: objec
     saveRack: (request, signal) => invoke('saveRack', request, signal) as Promise<RackState>,
     exportRack: (request, signal) => invoke('exportRack', request, signal) as Promise<SavedFile>,
     previewRackSheet: (request, signal) => invoke('previewRackSheet', request, signal) as Promise<Sheet>,
+    buildRackSheet: (request, signal) => invoke('buildRackSheet', request, signal) as Promise<RackPreview>,
     standInUpgrades: (request, signal) => invoke('standInUpgrades', request, signal) as Promise<Upgrades>,
     exportModules: (request, signal) => invoke('exportModules', request, signal) as Promise<SavedFile>,
     previewModules: (request, signal) => invoke('previewModules', request, signal) as Promise<BundlePreview>,

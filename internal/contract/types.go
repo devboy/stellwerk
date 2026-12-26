@@ -52,6 +52,17 @@ type RackSheetUpload struct {
 	CSV  []byte `json:"csv" wire:"part,file"`
 }
 
+type RackSheetBuild struct {
+	Rack    string                           `json:"rack,omitempty" wire:"rack"`
+	CSV     string                           `json:"csv"`
+	Case    project.Case                     `json:"case"`
+	Choices map[string]modulargridcsv.Choice `json:"choices,omitempty"`
+}
+
+type RackPreview struct {
+	Project project.Project `json:"project"`
+}
+
 // Upgrades are the plain panels of an imported rack that the library has a module for by now.
 type Upgrades struct {
 	Upgrades []modulargridcsv.Upgrade `json:"upgrades"`

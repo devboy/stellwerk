@@ -2,6 +2,7 @@
   "id": "erica-synths/pico-output",
   "manufacturer": "Erica Synths",
   "model": "Pico Output",
+  "aliases": ["Pico Out"],
   "variant": "",
   "hp": 3,
   "panelHeightMm": 128.5,
