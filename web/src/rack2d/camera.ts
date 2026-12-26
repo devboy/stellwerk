@@ -92,6 +92,37 @@ function reach(scale: number, { content, view, covered = UNCOVERED, focus }: Sta
   };
 }
 
+/**
+ * The same look in another free part of the canvas. A rack wholly in sight stays in sight, and only shrinks if it would
+ * not fit; a closer look only moves along.
+ */
+export function movedInto(camera: Camera, { content, view }: Stage, from: Insets, to: Insets): Camera {
+  const free = ({ left, right, top, bottom }: Insets): Bounds => ({
+    x: left,
+    y: top,
+    width: view.width - left - right,
+    height: view.height - top - bottom,
+  });
+  const was = free(from),
+    now = free(to),
+    rack = boundsOnScreen(camera, content);
+  const inSight =
+    rack.x >= was.x - 1 &&
+    rack.y >= was.y - 1 &&
+    rack.x + rack.width <= was.x + was.width + 1 &&
+    rack.y + rack.height <= was.y + was.height + 1;
+  const ratio = inSight ? Math.min(1, now.width / rack.width, now.height / rack.height) : 1;
+  const along = (axis: 'x' | 'y', length: 'width' | 'height') => {
+    const middle = was[axis] + was[length] / 2,
+      shifted = camera[axis] + now[axis] + now[length] / 2 - middle;
+    if (!inSight) return shifted;
+    const start = now[axis] + now[length] / 2 + (rack[axis] + rack[length] / 2 - middle) - (rack[length] * ratio) / 2,
+      kept = clamp(start, now[axis], now[axis] + now[length] - rack[length] * ratio);
+    return kept - content[axis] * camera.scale * ratio;
+  };
+  return { scale: camera.scale * ratio, x: along('x', 'width'), y: along('y', 'height') };
+}
+
 /** The nearest camera that keeps the rack in the picture. */
 export function keepInView(camera: Camera, stage: Stage): Camera {
   const { x, y } = reach(camera.scale, stage);

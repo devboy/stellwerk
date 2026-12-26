@@ -2,42 +2,36 @@ import { useEffect, useRef, type RefObject } from 'react';
 import { scaled } from '../design/scale';
 import type { CameraRequest } from '../views/scene';
 import { panBy, type Camera } from './camera';
-import { HINTS_PX, openBelow, type CameraFraming } from './cameraFraming';
+import { HINTS_PX, openBelow, type CameraFraming, type Framed } from './cameraFraming';
 import type { CameraStore } from './cameraStore';
 import { rowBounds } from './carriedModules';
-import { union, type RackLayout } from './rackLayout';
+import type { RackLayout } from './rackLayout';
 
 const ZOOM_STEP = 1.25,
   PAN_STEP_PX = 90;
 
-/** Does what keys and commands ask of the camera. `fitted` is told when the whole rack is framed. */
+/** Does what keys and commands ask of the camera. `framed` is told what the camera is put around. */
 export function useCameraRequests(
   store: CameraStore,
   framing: CameraFraming,
   layout: RefObject<RackLayout>,
-  fitted: RefObject<Camera | null>,
+  framed: RefObject<Framed | null>,
   animated: boolean,
   request: CameraRequest | undefined,
 ) {
   // What was asked for while another view was shown was meant for that one.
   const requested = useRef(request?.serial ?? 0);
-  /** What was asked to be in the picture last: these modules, or with none the whole rack. */
-  const framed = useRef<readonly string[]>([]);
   useEffect(() => {
     if (!request || request.serial === requested.current) return;
     requested.current = request.serial;
+    const put = (instanceIds: readonly string[]) => {
+      framed.current = framing.shot(instanceIds);
+      framing.fly(framed.current.camera);
+    };
     const whole = () => {
       const { focus } = store.stage;
-      framed.current = [];
       if (focus) store.flyTo(focus.camera, animated);
-      else framing.fly((fitted.current = framing.whole()));
-    };
-    const around = (instanceIds: readonly string[]) => {
-      const found = instanceIds.flatMap(id => layout.current.modules.get(id) ?? []);
-      if (!found.length) return false;
-      framed.current = instanceIds;
-      framing.fly(framing.around(found.reduce(union)));
-      return true;
+      else put([]);
     };
     switch (request.to) {
       case 'closer':
@@ -53,10 +47,7 @@ export function useCameraRequests(
         return;
       }
       case 'modules':
-        around(request.instanceIds);
-        return;
-      case 'refit':
-        if (store.stage.focus || !around(framed.current)) whole();
+        if (request.instanceIds.some(id => layout.current.modules.has(id))) put(request.instanceIds);
         return;
       case 'actual':
         if (store.stage.focus) return whole();

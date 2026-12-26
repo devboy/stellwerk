@@ -1,5 +1,6 @@
 import { indexProject } from '../model/projectIndex.ts';
 import { onInterfaceScale } from '../design/scale.ts';
+import { watchCovering } from '../views/covered.ts';
 import { skipArrival } from './arrival.ts';
 import { createBreather, runAtOnce } from './backgroundWork.ts';
 import { createCarriedModules } from './carriedModules.ts';
@@ -406,6 +407,7 @@ export function createRackScene(
   const observer = new ResizeObserver(resize);
   observer.observe(host);
   const stopScale = onInterfaceScale(resize);
+  const stopCovering = watchCovering(() => director.coverChanged());
   resize();
   load().catch(error => {
     if (!disposed) {
@@ -476,6 +478,7 @@ export function createRackScene(
       breather.stop();
       observer.disconnect();
       stopScale();
+      stopCovering();
       loop.dispose();
       reporting.dispose();
       pointer.dispose();

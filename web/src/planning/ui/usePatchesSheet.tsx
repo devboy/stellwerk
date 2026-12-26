@@ -76,7 +76,6 @@ export function usePatchesSheet(workbench: Workbench, planner: Planner | null) {
   );
   useScenery(workbench, isOpen, {
     shown,
-    whole: true,
     cables: isOpen ? allCables(shown?.project ?? project) : null,
     light: null,
   });

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { scaled } from '../../design/scale.ts';
 import { coveredEdges } from '../../views/covered.ts';
+import { createRoomMaker, sameMeasures } from '../../views/makingRoom.ts';
 import { HP_MM } from '../../generated/contracts.ts';
 import { indexProject } from '../../model/projectIndex.ts';
 import { type CameraRequest } from '../../views/scene.ts';
@@ -41,6 +42,8 @@ export type CameraDirector = {
   frame(framing: Framing, animated?: boolean): void;
   /** Frames it anew, because the window or the rack changed. */
   refit(): void;
+  /** Something came to stand beside the rack or left: what is looked at moves into the free part. */
+  coverChanged(): void;
   /** Goes to look at something and, with null, back to exactly where the camera was. */
   visit(what: Framing | null): void;
   request(wanted: CameraRequest): void;
@@ -71,6 +74,11 @@ const ZOOM_STEP = 1.3,
 /** From further away the rack is too small to do anything with. */
 const FARTHEST_MM = { rack: 2600, views: 5200 };
 
+const samePose = (a: CameraPose, b: CameraPose) =>
+  a.target.distanceTo(b.target) < 0.5 &&
+  Math.abs(Math.sin((a.yaw - b.yaw) / 2)) < 1e-4 &&
+  sameMeasures({ pitch: a.pitch, distance: a.distance }, { pitch: b.pitch, distance: b.distance });
+
 export function createCameraDirector({
   host,
   rig,
@@ -87,10 +95,10 @@ export function createCameraDirector({
 }: CameraSurroundings): CameraDirector {
   const flight = createCameraFlight(rig);
   let framing: Framing | null = !props().studioEnvironment ? { kind: 'rack', view: 'isometric' } : { kind: 'home' };
-  /** What the camera was framing before a special view took it, and the case as it was then. */
-  let setAside: { framing: Framing | null; caseKey: string } | null = null;
+  /** What the camera was framing before a special view took it, with the case and the free part as they were then. */
+  let setAside: { framing: Framing | null; caseKey: string; free: FreeArea } | null = null;
   /** Where the camera was before it went to look at something for a while. */
-  let before: { pose: CameraPose; framing: Framing | null } | null = null;
+  let before: { pose: CameraPose; framing: Framing | null; free: FreeArea } | null = null;
   /** What somebody asked to see while the rack was folding. */
   let postponed: CameraRequest | null = null;
   /** Where the camera was before it drew back to show something on the desk. */
@@ -114,6 +122,12 @@ export function createCameraDirector({
       raise: bottom / 2 / height,
     };
   };
+  /** The free part the camera was last placed for. */
+  let free = uncovered();
+  const makeRoom = createRoomMaker<CameraPose, FreeArea>(
+    (pose, from, to) => rig.makeRoom(pose, from, to, rackBounds(props().project)),
+    samePose,
+  );
   /** The corners of all that belongs to the rack: the case, the cable holder and what lies on the desk. */
   const setUp = (): THREE.Vector3[] => {
     const { project, modulesInHand } = props(),
@@ -195,7 +209,7 @@ export function createCameraDirector({
     }
     if (next.kind === 'rack') return rig.framing(rackBounds(props().project), RACK_VIEWS[next.view], uncovered());
     if (next.kind === 'found') return views.found();
-    if (next.kind === 'holder') return rig.framing(stand.bounds(), { yaw: 0.2, pitch: 0.2, margin: 1.5 });
+    if (next.kind === 'holder') return rig.framing(stand.bounds(), { yaw: 0.2, pitch: 0.2, margin: 1.5 }, uncovered());
     rack.updateMatrixWorld(true);
     if (next.kind === 'module') return module(next.id, animated);
     const panels = next.ids.flatMap(id => model.panels.get(id) ?? []);
@@ -251,7 +265,6 @@ export function createCameraDirector({
       if (views.travelling()) postponed = wanted;
       return;
     }
-    if (wanted.to === 'refit') return frame(framing ?? { kind: 'home' });
     views.release();
     switch (wanted.to) {
       case 'rack':
@@ -295,22 +308,40 @@ export function createCameraDirector({
     frame,
     request,
     refit() {
+      free = uncovered();
       if (framing) frame(framing, false);
       else invalidate();
     },
+    coverChanged() {
+      if (!loaded()) return;
+      const was = free;
+      free = uncovered();
+      // A view with a camera of its own settles this when it hands it back, and in focus the module keeps its place.
+      if (setAside || atModule() || sameMeasures(was, free)) return;
+      if (framing) return frame(framing, !arrival.running() && props().animations);
+      flight.to(makeRoom(flight.destination(), was, free), props().animations);
+      wake();
+    },
     visit(next) {
       if (next)
-        before ??= { pose: views.home() ?? flight.destination(), framing: framing ?? setAside?.framing ?? null };
+        before ??= {
+          pose: views.home() ?? flight.destination(),
+          framing: framing ?? setAside?.framing ?? null,
+          free: uncovered(),
+        };
       else if (!before) return;
       views.release();
       if (next) {
         frame(next);
         return;
       }
-      const { pose, framing: was } = before!;
+      const { pose: left, framing: was, free: then } = before!,
+        now = uncovered();
       before = null;
       // Before the first picture there is no place to go back to, only what it will frame.
       if (!loaded()) return frame(was ?? { kind: 'home' });
+      if (was && !sameMeasures(then, now)) return frame(was);
+      const pose = makeRoom(left, then, now);
       if (!inRoom(pose, room())) return frame({ kind: 'home' });
       flight.to(pose, props().animations);
       framing = was;
@@ -362,17 +393,19 @@ export function createCameraDirector({
     viewTakes() {
       const pose = views.home() ?? flight.destination();
       flight.stop();
-      setAside ??= framing && { framing, caseKey: model.caseKey };
+      setAside ??= { framing, caseKey: model.caseKey, free };
       framing = null;
       return pose;
     },
     viewsReturned() {
       if (setAside) {
-        const { framing: was, caseKey } = setAside;
+        const { framing: was, caseKey, free: then } = setAside;
         framing ??= was;
         setAside = null;
-        // The way back led to where the camera was before; the case may have changed since, or another view been asked for.
-        if ((model.caseKey !== caseKey || framing !== was) && framing) frame(framing);
+        const covering = !sameMeasures(then, free);
+        // The way back led to where the camera was before; the case or what lies over it may have changed since, or another view been asked for.
+        if (framing && (covering || model.caseKey !== caseKey || framing !== was)) frame(framing);
+        else if (!framing && covering) flight.to(makeRoom(flight.destination(), then, free), props().animations);
       }
       if (postponed) {
         const wanted = postponed;

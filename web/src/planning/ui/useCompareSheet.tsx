@@ -209,7 +209,6 @@ export function useCompareSheet(workbench: Workbench, planner: Planner | null, r
     : [];
   useScenery(workbench, isOpen, {
     shown: picture,
-    whole: true,
     cables: pointedCable ? [pointedCable] : null,
     light: { look: 'compare', instanceIds: changed },
   });
