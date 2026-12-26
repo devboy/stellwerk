@@ -1,6 +1,6 @@
 {
  "variants": {
-  "rides-in-the-storm/con": {
+  "rides-in-the-storm/con-level-converter": {
    "panel": "#141417",
    "ink": "#e8e8e8",
    "finish": "satin"

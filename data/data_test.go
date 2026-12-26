@@ -4,6 +4,8 @@ import (
 	"bytes"
 	"encoding/json"
 	"io/fs"
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/devboy/stellwerk/internal/project"
@@ -131,5 +133,21 @@ func TestEveryLibraryModuleSaysWhatItDoes(t *testing.T) {
 		if err := project.ValidateDefinition(module); err != nil {
 			t.Error(err)
 		}
+	}
+}
+
+// go:embed skips names reserved on Windows, such as con or aux, without a word.
+func TestEveryLibraryFileIsEmbedded(t *testing.T) {
+	err := filepath.WalkDir("library", func(name string, entry os.DirEntry, err error) error {
+		if err != nil || filepath.Ext(name) != ".json" {
+			return err
+		}
+		if _, err := fs.Stat(files, filepath.ToSlash(name)); err != nil {
+			t.Errorf("data/%s is not shipped: %v", filepath.ToSlash(name), err)
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
 	}
 }
