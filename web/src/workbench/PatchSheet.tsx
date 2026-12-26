@@ -6,6 +6,7 @@ import { oneCable } from '../model/selection';
 import { addTag, findTag, namesOnCable, newTagColor } from '../model/tags';
 import type { Feature, Workbench } from './api';
 import { TagList } from './TagList';
+import { connectionWords } from '../model/commands';
 
 /** The whole patch: its tags, and the cables they leave. Pointing at a line lights up its cables in the rack; choosing a cable goes there. */
 export function PatchSheet({
@@ -43,6 +44,7 @@ export function PatchSheet({
       detail={[
         namesOnCable(project, cable.id).join(', '),
         `${names.jack(cable.from)} → ${names.jack(cable.to)}`,
+        connectionWords(project, cable),
         cable.annotation,
       ]
         .filter(Boolean)

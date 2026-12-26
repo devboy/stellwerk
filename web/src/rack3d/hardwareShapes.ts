@@ -1,14 +1,19 @@
 import * as THREE from 'three';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { FLAT_SOCKETS, flatOutline } from '../hardware/socketShapes.ts';
 
 /** The shapes that are cut or faceted around; `name/8` is one of them with that many. */
 export type CutShape =
   'knobKeyed' | 'knobFluted' | 'knobScalloped' | 'knobNotched' | 'knobLobed' | 'knobFaceted' | 'capFaceted';
 
+/** The body or the hole of a flat socket, cut to the outline its kind has in the table. */
+export type SocketShape = `socket${'Shell' | 'Hole'}/${string}`;
+
 /** Unit hardware shapes: diameter (or side) 1 in X/Y, standing on z = 0 and reaching z = 1. */
 export type Shape =
   | CutShape
   | `${CutShape}/${number}`
+  | SocketShape
   | 'nut'
   | 'smoothNut'
   | 'jackCollar'
@@ -182,7 +187,10 @@ function keycap(round = 0.1, bevel = 0.03, drop = 0.1) {
   });
 }
 
-const BUILDERS: Record<Exclude<Shape, `${CutShape}/${number}`>, (count?: number) => THREE.BufferGeometry> = {
+const BUILDERS: Record<
+  Exclude<Shape, `${CutShape}/${number}` | SocketShape>,
+  (count?: number) => THREE.BufferGeometry
+> = {
   smoothNut: () =>
     turned(
       [
@@ -381,6 +389,12 @@ const BUILDERS: Record<Exclude<Shape, `${CutShape}/${number}`>, (count?: number)
     ),
 };
 
+/** As wide as 1, and as high as the socket is for that width. */
+function socketPiece(piece: 'shell' | 'hole', socket: string) {
+  const points = flatOutline(FLAT_SOCKETS[socket]!, piece).map(([x, y]) => new THREE.Vector2(x, -y));
+  return new THREE.ExtrudeGeometry(new THREE.Shape(points), { depth: 1, bevelEnabled: false });
+}
+
 export type ShapeLibrary = { get(shape: Shape): THREE.BufferGeometry; dispose(): void };
 
 /** More cuts than usual are shallower ones, as in the drawing. */
@@ -398,8 +412,11 @@ export function createShapeLibrary(): ShapeLibrary {
     get(shape) {
       let geometry = geometries.get(shape);
       if (!geometry) {
-        const [name, count] = shape.split('/') as [keyof typeof BUILDERS, string?];
-        geometry = BUILDERS[name](count ? Number(count) : undefined);
+        const [name, variant] = shape.split('/') as [keyof typeof BUILDERS | 'socketShell' | 'socketHole', string?];
+        geometry =
+          name === 'socketShell' || name === 'socketHole'
+            ? socketPiece(name === 'socketShell' ? 'shell' : 'hole', variant!)
+            : BUILDERS[name](variant ? Number(variant) : undefined);
         geometries.set(shape, geometry);
       }
       return geometry;

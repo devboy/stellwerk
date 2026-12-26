@@ -107,6 +107,7 @@
       "yMm": 111.3,
       "direction": "in",
       "signal": "MIDI",
+      "midiType": "B",
       "voltage": "0 to 5 V",
       "diameterMm": 8.6
     },
@@ -117,6 +118,7 @@
       "yMm": 111.4,
       "direction": "out",
       "signal": "MIDI",
+      "midiType": "B",
       "voltage": "5 V",
       "diameterMm": 8.6
     }

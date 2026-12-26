@@ -28,6 +28,7 @@
       "yMm": 20,
       "direction": "in",
       "signal": "MIDI",
+      "midiType": "B",
       "diameterMm": 7.9, "nut": "hex", "turnDeg": 47
     },
     {
@@ -108,7 +109,7 @@
       "xMm": 17.7,
       "yMm": 20.6,
       "direction": "both",
-      "signal": "USB",
+      "signal": "USB / MIDI",
       "diameterMm": 9.5,
       "socket": "usb-c",
       "turnDeg": 90

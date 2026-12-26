@@ -8,6 +8,7 @@ import { equalEndpoints, indexProject } from '../model/projectIndex.ts';
 import { jackStack } from '../model/stacks.ts';
 import type { Workbench } from './api.ts';
 import { counted } from '../model/counted.ts';
+import { connectionWords } from '../model/commands.ts';
 
 /** What the rack holds, for someone who can't see it. */
 export function rackSummary(project: Project): string {
@@ -39,7 +40,9 @@ export function spokenState(
   if (selection.kind === 'cables') {
     if (selection.ids.length > 1) return `${selection.ids.length} cables selected.`;
     const cable = project.patch.connections.find(({ id }) => id === selection.ids[0]);
-    return cable ? `Cable from ${names.place(cable.from)} to ${names.place(cable.to)} selected.` : '';
+    if (!cable) return '';
+    const plugs = connectionWords(project, cable);
+    return `Cable from ${names.place(cable.from)} to ${names.place(cable.to)} selected.${plugs ? ` ${plugs}.` : ''}`;
   }
   if (selection.kind === 'nothing') return '';
   if (selection.ids.length > 1) return `${selection.ids.length} modules selected.`;

@@ -7,9 +7,7 @@
   "panelHeightMm": 128.5,
   "depthMm": 50,
   "description": "A USB audio interface in module form with four DC-coupled inputs, eight DC-coupled outputs and optical ADAT connections. It lets a computer or tablet exchange audio and control voltages directly with the rack.",
-  "does": [
-    "connection"
-  ],
+  "does": ["connection"],
   "power": {
     "plus12Ma": 198,
     "minus12Ma": 52,
@@ -19,6 +17,23 @@
     "url": "https://expert-sleepers.co.uk/es8.html",
     "label": "Maker product page: current draw 198mA on the +12V rail, 52mA on the -12V rail (at 96kHz)."
   },
+  "sockets": [
+    {
+      "socket": "toslink",
+      "x": 11,
+      "y": 42.9,
+      "widthMm": 10.2,
+      "turnDeg": 90
+    },
+    {
+      "socket": "toslink",
+      "x": 11,
+      "y": 57.6,
+      "widthMm": 10.2,
+      "turnDeg": 90,
+      "color": "#efefea"
+    }
+  ],
   "ports": [
     {
       "id": "out1",

@@ -114,7 +114,8 @@
       "xMm": 90.51,
       "yMm": 13.77,
       "direction": "in",
-      "signal": "clock",
+      "signal": "clock / MIDI",
+      "midiType": "A",
       "diameterMm": 8.25,
       "nut": "slotted",
       "turnDeg": 40
@@ -125,6 +126,8 @@
       "xMm": 100.07,
       "yMm": 13.77,
       "direction": "in",
+      "signal": "reset / MIDI",
+      "midiType": "A",
       "diameterMm": 8.25,
       "nut": "slotted",
       "turnDeg": 40

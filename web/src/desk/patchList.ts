@@ -16,7 +16,8 @@ export const patchLines = (
     title: `${name(cable.from)} → ${name(cable.to)}`,
     detail: [
       ...(['from', 'to'] as const).map(side => (cable.loose[side] ? `Loose: was ${name(cable[side])}` : '')),
-      cable.plugs ?? '',
+      cable.words ?? '',
+      cable.hint ?? '',
       cable.annotation ?? '',
     ]
       .filter(Boolean)

@@ -955,7 +955,7 @@
         "yMm": 70.8,
         "direction": "both",
         "physicalType": "jack",
-        "signal": "USB",
+        "signal": "USB / MIDI",
         "diameterMm": 9.2,
         "socket": "usb-c"
       },
@@ -966,7 +966,7 @@
         "yMm": 70.8,
         "direction": "both",
         "physicalType": "jack",
-        "signal": "USB",
+        "signal": "USB / MIDI",
         "diameterMm": 9.2,
         "socket": "usb-c"
       },
@@ -977,7 +977,7 @@
         "yMm": 70.8,
         "direction": "both",
         "physicalType": "jack",
-        "signal": "USB",
+        "signal": "USB / MIDI",
         "diameterMm": 9.2,
         "socket": "usb-c"
       }

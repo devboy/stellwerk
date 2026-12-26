@@ -69,7 +69,6 @@
     {"text":"Pressure","at":[32.3,97.8],"cap":2.9,"length":15,"weight":450},
     {"text":"Contr.","at":[6.9,103.2],"cap":2.2,"length":9,"weight":450},
     {"text":"Board","at":[6.9,107.1],"cap":2.2,"length":9.4,"weight":450},
-    {"text":"Do not connect USB devices !","at":[20.5,119.6],"cap":2,"length":36,"weight":450},
-    { "socket": "usb-a", "at": [18.2, 105], "width": 14.5, "turn": 270, "color": "#3a3d40" }
+    {"text":"Do not connect USB devices !","at":[20.5,119.6],"cap":2,"length":36,"weight":450}
   ]
 }

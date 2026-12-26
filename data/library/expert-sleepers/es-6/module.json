@@ -8,9 +8,7 @@
   "panelHeightMm": 128.5,
   "depthMm": 50,
   "description": "Six DC-coupled inputs that turn voltages or audio into an ADAT lightpipe stream for a computer interface. It needs an ES-3 or ES-8 to supply its clock.",
-  "does": [
-    "connection"
-  ],
+  "does": ["connection"],
   "power": {
     "plus12Ma": 182,
     "minus12Ma": 53,
@@ -20,6 +18,16 @@
     "url": "https://expert-sleepers.co.uk/es6.html",
     "label": "Maker product page: Current draw: 182mA on the +12V rail, 53mA on the -12V rail"
   },
+  "sockets": [
+    {
+      "socket": "toslink",
+      "x": 11.35,
+      "y": 100.85,
+      "widthMm": 11,
+      "turnDeg": 90,
+      "color": "#e9e9e4"
+    }
+  ],
   "ports": [
     {
       "id": "in1",

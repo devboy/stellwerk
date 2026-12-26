@@ -77,7 +77,6 @@
     }
   ],
   "print": [
-    { "socket": "usb-c", "at": [9.8, 17.3], "width": 9, "turn": 90 },
     {
       "shape": [
         [
@@ -98,7 +97,8 @@
         ]
       ],
       "fill": "#1c9be8",
-      "color": "#1c9be8"
+      "color": "#1c9be8",
+      "over": true
     },
     {
       "shape": [
