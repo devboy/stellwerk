@@ -57,7 +57,7 @@ export function OpenSheet({ workbench, view, shown, features, files }: Props) {
         />
       );
     case DESK_CHOICE: {
-      const { gear, racks, putGear, putRack, askForRack, roomForRack } = view.desk.choice;
+      const { gear, racks, studio, putStudio, putGear, putRack, askForRack, roomForRack } = view.desk.choice;
       /** On to what makes or opens a rack; it comes to the desk, unless there is no room there, which is said first. */
       const ask = (on: () => void) => () => {
         close();
@@ -71,6 +71,8 @@ export function OpenSheet({ workbench, view, shown, features, files }: Props) {
         <DeskChoice
           gear={gear}
           racks={racks}
+          studio={studio}
+          onStudio={putStudio}
           onGear={putGear}
           onRack={putRack}
           onNewRack={ask(newRack)}

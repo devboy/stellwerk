@@ -16,8 +16,8 @@ type Props = {
   onGear(id: string): void;
   onRack(id: string): void;
   /** What of the studio is off the desk, to be set back. */
-  studio?: readonly { kind: string; name: string }[];
-  onStudio?(kind: string): void;
+  studio: readonly { kind: string; name: string }[];
+  onStudio(kind: string): void;
   /** For a rack that isn't in the list yet. */
   onNewRack(): void;
   onRackFile(): void;
@@ -32,7 +32,7 @@ const ARROWS: Readonly<Record<string, number>> = { ArrowLeft: -1, ArrowRight: 1,
 export function DeskChoice({
   gear,
   racks,
-  studio = [],
+  studio,
   onStudio,
   onGear,
   onRack,
@@ -149,7 +149,7 @@ export function DeskChoice({
         {studioFound.length > 0 && (
           <section aria-label="Studio">
             <h3 className="k-heading">Studio</h3>
-            <div>{studioFound.map(({ kind, name }) => offer(kind, onStudio!, null, <strong>{name}</strong>))}</div>
+            <div>{studioFound.map(({ kind, name }) => offer(kind, onStudio, null, <strong>{name}</strong>))}</div>
           </section>
         )}
       </div>
