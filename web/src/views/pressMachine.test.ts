@@ -28,6 +28,7 @@ function view(options: { hand?: HandFull; loose?: string; at?: Record<number, Ra
   const handlers: PressHandlers = {
     onSelect: note('select'),
     onSelectPart: note('part'),
+    turnOf: () => null,
     onSelectCable: note('cable'),
     onClear: note('clear'),
     onTakeLoose: note('loose'),

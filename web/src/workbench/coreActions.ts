@@ -5,6 +5,7 @@ import { cableActions } from './actions/cableActions.ts';
 import { chosenOf } from './actions/chosen.ts';
 import { lookActions } from './actions/lookActions.ts';
 import { moduleActions } from './actions/moduleActions.ts';
+import { knobActions } from '../views/focus/knobActions.ts';
 import type { Action, Workbench } from './api.ts';
 /** What only the workbench itself can do. */
 export type WorkbenchInside = Workbench & {
@@ -50,6 +51,7 @@ export function coreActions(w: WorkbenchInside): Action[] {
             ? { label: 'Back', rank: -2 }
             : undefined,
     },
+    ...knobActions(w, chosen.knob),
     ...cableActions(w, chosen),
     ...moduleActions(w, chosen),
     ...lookActions(w, chosen),

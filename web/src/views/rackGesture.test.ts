@@ -155,6 +155,7 @@ test('a click reaches exactly one handler', () => {
   const handlers: RackHandlers = {
     onSelect: note('select'),
     onSelectPart: note('part'),
+    turnOf: () => null,
     onSelectCable: note('cable'),
     onClear: note('clear'),
     onTakeLoose: note('loose'),

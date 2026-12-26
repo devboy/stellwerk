@@ -1,3 +1,4 @@
+import { positionWords } from './knobPosition.ts';
 import type { Connection, Project } from '../generated/contracts.ts';
 import { endpointInfo, unusualCable } from './commands.ts';
 import { joinedOutputs } from './stacks.ts';
@@ -93,7 +94,7 @@ function describeModules(before: Project, after: Project, lead: ReadonlySet<stri
   if (!control) return `Changed settings of ${named(set)}`;
   return values[control.id] === undefined
     ? `Cleared ${named(set)} ${control.label}`
-    : `Set ${named(set)} ${control.label} to ${values[control.id]}`;
+    : `Set ${named(set)} ${control.label} to ${positionWords(control, values[control.id]) ?? values[control.id]}`;
 }
 
 function describeTags(before: Project, after: Project): string | null {

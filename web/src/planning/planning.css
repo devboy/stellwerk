@@ -65,7 +65,6 @@
 .guide-end strong { color: var(--light); font-weight: 640; }
 .guide-end small { display: block; white-space: nowrap; margin-top: 8px; font-size: var(--text-l); font-weight: 520; line-height: 1.2; letter-spacing: 0; color: var(--light-2); }
 .guide-end[data-stacked] .guide-end__module { display: block; margin-bottom: 4px; font-size: var(--text-xl); }
-.guide__line .guide-end--value { margin-bottom: calc(var(--text-l) * 1.2 + 8px); }
 /* Both sides end level, whatever stands above the names. */
 .guide__side { display: grid; justify-items: center; gap: var(--gap-2); min-width: 0; }
 .guide-close-up { width: 132px; height: 132px; border-radius: 50%; background: var(--night); box-shadow: 0 0 0 2px var(--light), var(--shadow-far); }

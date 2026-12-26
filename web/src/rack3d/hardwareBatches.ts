@@ -23,6 +23,8 @@ type Batch = { mesh: THREE.InstancedMesh; entries: { member: Member; local: THRE
 export type HardwareBatches = {
   object: THREE.Group;
   set(id: string, host: THREE.Object3D, parts: readonly HardwarePart[]): void;
+  /** Moves the parts of a module to where these are, without building anything anew. Only for the same hardware, turned. */
+  pose(id: string, parts: readonly HardwarePart[]): void;
   delete(id: string): void;
   /** Moves the parts of a module off its panel, from 0 for whole to 1. Shows with the next `sync`. */
   unfold(id: string, amount: number): void;
@@ -120,6 +122,15 @@ export function createHardwareBatches(shapes: ShapeLibrary, surfaces: SurfaceLib
         moved: false,
       });
       stale = true;
+    },
+    pose(id, parts) {
+      const member = members.get(id)!;
+      // A knob or lever that stands elsewhere keeps its batch; anything else is new hardware.
+      if (parts.some(({ shape, finish }, i) => shape !== member.parts[i]?.shape || finish !== member.parts[i].finish))
+        return this.set(id, member.host, parts);
+      member.parts = parts;
+      parts.forEach((part, index) => member.locals[index]!.copy(localMatrix(part)));
+      member.drawnUnfolded = NaN;
     },
     delete(id) {
       if (members.delete(id)) stale = true;

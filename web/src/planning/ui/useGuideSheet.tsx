@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Action, Workbench } from '../../workbench/api';
-import { NOTHING, oneModule } from '../../model/selection';
+import { NOTHING } from '../../model/selection';
 import type { Planner } from '../usePlanner';
 import { GuideSheet } from './GuideSheet';
 import { isLongNote } from './GuideWords';
@@ -30,13 +30,7 @@ export function useGuideSheet(workbench: Workbench, planner: Planner | null) {
   useEffect(() => {
     if (!isOpen || !step) return;
     list.current?.querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest' });
-    if (!pair && step.controlId)
-      workbench.select(oneModule(step.instanceIds[0]!), {
-        instanceId: step.instanceIds[0]!,
-        kind: 'control',
-        id: step.controlId,
-      });
-    else workbench.select(NOTHING);
+    workbench.select(NOTHING);
     workbench.camera({ to: 'modules', instanceIds: [...step.instanceIds] });
   }, [isOpen, step?.key, listed]);
   useEffect(() => {

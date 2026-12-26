@@ -172,6 +172,7 @@ func limits(out *strings.Builder) {
 	fmt.Fprintf(out, "\nexport const HP_MM = %g;\n", project.HPMillimetres)
 	fmt.Fprintf(out, "export const MAX_ROW_HP = %d;\n", project.MaxRowHP)
 	fmt.Fprintf(out, "export const MAX_TEXT_BYTES = %d;\n", project.MaxTextBytes)
+	fmt.Fprintf(out, "export const MAX_NOTE_BYTES = %d;\n", project.MaxNoteBytes)
 	fmt.Fprintf(out, "/** The sizes a travel case is made in. */\nexport const TRAVEL_LIMITS = { hp: { min: %d, max: %d }, rows: { min: %d, max: %d } } as const;\n",
 		project.TravelMinHP, project.TravelMaxHP, project.TravelMinRows, project.TravelMaxRows)
 	keys := make([]string, len(project.UnsafeQueryKeys))

@@ -100,7 +100,7 @@ export type PressMachine = {
 
 /**
  * One press of a pointer on a view of the rack, from the button going down to it coming up again: a click, a second click,
- * a drag that moves the view, draws a box or pulls a plug, or the way on from a grip. One pointer at a time.
+ * a drag that moves the view, turns a knob, draws a box or pulls a plug, or the way on from a grip. One pointer at a time.
  */
 export function createPressMachine(surface: PressSurface): PressMachine {
   const holder = createPressHolder(surface),
@@ -125,12 +125,16 @@ export function createPressMachine(surface: PressSurface): PressMachine {
       if (holder.held() || !at.isPrimary || at.button > 2) return false;
       const { target, grabbable } = surface.aim(at, at.shiftKey),
         hand = surface.hand();
+      const secondary = at.button !== 0,
+        panning = surface.panning(),
+        turn = hand === 'empty' && !at.shiftKey && !secondary && !panning ? surface.handlers().turnOf(target) : null;
       const meaning = meaningOfPress({
         target,
         hand,
         shift: at.shiftKey,
-        secondary: at.button !== 0,
-        panning: surface.panning(),
+        secondary,
+        panning,
+        turns: !!turn,
         pulls: grabbable && surface.pullsPlugs(),
       });
       lastAt = at;
@@ -145,6 +149,7 @@ export function createPressMachine(surface: PressSurface): PressMachine {
         shift: at.shiftKey,
         last: at,
         view: null,
+        turn,
       });
       return true;
     },

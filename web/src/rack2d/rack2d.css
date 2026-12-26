@@ -68,6 +68,7 @@
 .rack2d-joystick-stick { stroke: #a8c3c4; stroke-width: .5; }
 .rack2d-slot-track { fill: #10191c; stroke: #9ab0b4; stroke-width: .4; }
 .rack2d-slot-cap { fill: #d0e0de; stroke: #718f91; stroke-width: .4; }
+.rack2d-nut { fill: #c3c4c2; stroke: #3c3f42; stroke-width: .18; }
 .rack2d-button { fill: #b78357; stroke: #f1c695; stroke-width: .8; }
 .rack2d-touchpad-fill { fill: #b78357; fill-opacity: .18; stroke: none; }
 .rack2d-touchpad-outline { fill: none; stroke: #f1c695; stroke-width: .65; }

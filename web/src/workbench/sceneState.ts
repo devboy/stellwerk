@@ -6,6 +6,9 @@ import { moduleIds, NOTHING, oneCable, oneModule, toggleCable, toggleModule } fr
 import { CASE_MODE, type CasePreview, type Workbench } from './api';
 import { type Shown } from '../model/marks';
 import type { HandControl } from './useHand';
+import type { Turning } from './useTurning';
+import { positioningOf } from '../model/knobPosition';
+import { indexProject } from '../model/projectIndex';
 import type { useSelection } from './useSelection';
 import type { useViewReports } from './useViewReports';
 
@@ -27,6 +30,9 @@ type Parts = {
   focusedId: string | null;
   menuCableId: string | null;
   lookOnly: boolean;
+  turning: Turning;
+  /** Knobs and switches can be noted: it is the project itself that is looked at, and it can be changed. */
+  turns: boolean;
 } & Pick<
   RackViewProps,
   | 'highlightedCables'
@@ -57,10 +63,22 @@ export function sceneState({
   focusedId,
   menuCableId,
   lookOnly,
+  turning,
+  turns,
   ...display
 }: Parts): RackViewProps {
   const { selection, part, select, selectedCables } = selected;
   const inHand = hand.hand.kind === 'modules' ? hand.hand : null;
+  /** How the control of the module in focus can be turned. */
+  const turnable = (instanceId: string, controlId: string) => {
+    const control =
+      turns && instanceId === focusedId
+        ? indexProject(project)
+            .definitionOf(instanceId)
+            ?.controls.find(({ id }) => id === controlId)
+        : undefined;
+    return control ? positioningOf(control) : null;
+  };
   return {
     ...display,
     project,
@@ -88,12 +106,19 @@ export function sceneState({
     onScene3D: reports.onScene3D,
     onBox: selected.drawBox,
     onSelect: (id, extend) => select(extend ? toggleModule(selection, id) : oneModule(id)),
-    onSelectPart: target =>
+    onSelectPart: target => {
       select(oneModule(target.instanceId), {
         instanceId: target.instanceId,
         kind: target.on === 'jack' ? 'port' : 'control',
         id: target.id,
-      }),
+      });
+      if (target.on === 'control' && turnable(target.instanceId, target.id)?.kind === 'steps')
+        turning.click(target.instanceId, target.id);
+    },
+    turnOf: target =>
+      target.on === 'control' && turnable(target.instanceId, target.id)
+        ? turning.drag(target.instanceId, target.id)
+        : null,
     onSelectCable: (id, extend) => select(extend ? toggleCable(selection, id) : oneCable(id)),
     onClear: () => {
       if (focusedId) focus(null);
@@ -113,11 +138,16 @@ export function sceneState({
     onMissedJack: hand.missJack,
     onPutBack: hand.putBack,
     onPutDown: () => void hand.putDown(),
-    // Two clicks on a knob or jack are meant for that one.
+    // Two clicks on a knob or jack are meant for that one: a switch goes on twice, a knob or slider is noted no more.
     onFocus: id => {
       if (id !== focusedId) focus(id);
-      else if (part) select(selection, { ...part });
-      else focus(null);
+      else if (!part) focus(null);
+      else {
+        const positioning = part.kind === 'control' ? turnable(part.instanceId, part.id) : null;
+        if (positioning?.kind === 'steps') turning.click(part.instanceId, part.id);
+        else if (positioning) turning.forget(part.instanceId, part.id);
+        else select(selection, { ...part });
+      }
     },
     onOpenCase: () => {
       if (!shown && hand.hand.kind === 'empty') openSheet(CASE_MODE);
@@ -143,6 +173,7 @@ const ONLY_LOOKING = {
   onTakeLoose() {},
   onTakeCable() {},
   onPullPlug() {},
+  turnOf: () => null,
   onTakeModules() {},
   onPlugIn() {},
   onFocus() {},

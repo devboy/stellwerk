@@ -497,6 +497,7 @@ export const PART_PREFIX = 'part:';
 export const HP_MM = 5.08;
 export const MAX_ROW_HP = 500;
 export const MAX_TEXT_BYTES = 4096;
+export const MAX_NOTE_BYTES = 4000;
 /** The sizes a travel case is made in. */
 export const TRAVEL_LIMITS = { hp: { min: 42, max: 208 }, rows: { min: 1, max: 6 } } as const;
 /** Parts of an address that carry a secret. */

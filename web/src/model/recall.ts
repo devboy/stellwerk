@@ -1,3 +1,4 @@
+import { notedPositions } from './knobPosition.ts';
 import { drawWords } from './power.ts';
 import { indexProject } from './projectIndex.ts';
 import type { Connection, Endpoint, Instance, Project } from '../generated/contracts';
@@ -84,13 +85,16 @@ function moduleLines(project: Project, { drawn, placements, rows, banks }: Proje
     ].filter(Boolean);
     lines.push(`  - ${names.instance(instance)} — ${details.join('; ')}.`);
     if (instance.notes?.trim()) lines.push(`    Notes: ${instance.notes.trim()}`);
+    const noted = notedPositions(instance.values, definition?.controls ?? []);
+    if (noted.length)
+      lines.push(`    Knob positions: ${noted.map(({ label, words }) => `${label} ${words}`).join(', ')}.`);
     if (Object.keys(instance.settings ?? {}).length) {
       lines.push(
         `    Recorded settings: ${Object.entries(instance.settings!)
           .map(([key, value]) => `${key}=${String(value)}`)
           .join(', ')}.`,
       );
-    } else {
+    } else if (!noted.length) {
       lines.push('    Settings: not documented.');
     }
   }

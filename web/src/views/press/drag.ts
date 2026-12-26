@@ -27,6 +27,7 @@ export function broughtIn(surface: PressSurface, at: PointerSample): Pressed | n
     shift: false,
     last: at,
     view: null,
+    turn: null,
   };
 }
 
@@ -38,7 +39,7 @@ function startDrag(surface: PressSurface, pressed: Pressed, at: PointerAt, chang
     // The browser may have taken the capture away since the button went down.
     surface.capture(pressed.pointerId);
     pullFrom(surface.handlers(), pressed.target);
-  } else if (drag !== 'box') {
+  } else if (drag === 'camera' || drag === 'pan') {
     pressed.view = surface.grabView(drag);
     if (wantsToMove(pressed.target, pressed.hand, pressed.meaning)) surface.handlers().onDragInstead(at);
   }
@@ -55,5 +56,6 @@ export function followDrag(surface: PressSurface, pressed: Pressed, at: PointerA
   pressed.last = at;
   if (pressed.phase === 'box') drawBox(surface, pressed, at, false);
   else if (pressed.phase === 'pull') surface.pulled?.(at);
+  else if (pressed.phase === 'turn') pressed.turn!.by(at.x - pressed.press.start.x, at.y - pressed.press.start.y);
   else if (at.x !== from.x || at.y !== from.y) pressed.view?.move(at.x - from.x, at.y - from.y, at);
 }

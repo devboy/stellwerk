@@ -1,4 +1,4 @@
-import { useImperativeHandle, useLayoutEffect, useMemo, useRef, type Ref } from 'react';
+import { useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type Ref } from 'react';
 import { Button, scaled, TextArea } from '../../design';
 import type { Definition, Instance } from '../../generated/contracts';
 import { noteModule } from '../../model/commands';
@@ -15,7 +15,11 @@ import { definitionSheet } from '../../workbench/api';
 import { MissingModule } from './MissingModule';
 import { PanelChoice } from './PanelChoice';
 import { jackLines, type JackLine } from './jackLines';
-import { ModuleSettings } from './ModuleSettings';
+import { KnobList } from './KnobList';
+import { PartLabel, type LabelInPlace } from './PartLabel';
+import { useKnobWheel } from './useKnobWheel';
+import { controlDisplayLabel } from '../../model/libraryDraft';
+import { notedPositions, positioningOf, positionWords } from '../../model/knobPosition';
 import { NeighbourNames } from './NeighbourNames';
 import './focus.css';
 
@@ -24,10 +28,21 @@ export type NamesInPlace = { follow(module: ModuleInPicture, width: number): voi
 
 const EDGE_PX = 28;
 
+/** The panels on the stage, each as its corners. */
+type StagePanels = readonly ModuleInPicture['corners'][];
+
 /** The words stand right beside everything on the stage. On a large screen they would be lost at its edge. */
-function besideStage({ corners, neighbours }: ModuleInPicture, column: number): number {
-  const lefts = [corners, ...(neighbours?.values() ?? [])].flatMap(panel => panel.map(({ left }) => left));
+function besideStage(panels: StagePanels, column: number): number {
+  const lefts = panels.flatMap(panel => panel.map(({ left }) => left));
   return Math.max(scaled(EDGE_PX), Math.min(...lefts) - column - scaled(EDGE_PX));
+}
+
+/** Looked at closer than it was framed, the stage comes to lie where the words are. */
+function liesUnder(panels: StagePanels, left: number, width: number): boolean {
+  return panels.some(panel => {
+    const across = panel.map(point => point.left);
+    return Math.min(...across) < left + width && Math.max(...across) > left;
+  });
 }
 
 /** What is known about a module, written beside it: what is plugged in where, how it is set, and notes. The rack behind it steps back. */
@@ -47,15 +62,27 @@ export function FocusSheet({
   const lines = useMemo(() => jackLines(project, instance, definition, names), [project, instance, definition, names]);
   const root = useRef<HTMLDivElement>(null),
     column = useRef<HTMLDivElement>(null),
-    neighbours = useRef<NamesInPlace>(null);
+    neighbours = useRef<NamesInPlace>(null),
+    label = useRef<LabelInPlace>(null);
+  const [listed, setListed] = useState<string | null>(null);
+  useKnobWheel(workbench, root);
+  const { controls } = definition,
+    turnable = useMemo(() => controls.filter(positioningOf), [controls]);
+  const chosen = part?.kind === 'control' && part.instanceId === instance.id ? part.id : null,
+    labelled = turnable.find(({ id }) => id === (listed ?? chosen));
   const last = useRef<Parameters<FollowsModule['follow']> | null>(null);
 
   const follow: FollowsModule['follow'] = (module, view) => {
     last.current = [module, view];
     root.current!.style.visibility = module ? 'visible' : 'hidden';
     if (!module) return;
-    column.current!.style.left = `${Math.round(besideStage(module, column.current!.offsetWidth))}px`;
+    const panels = [module.corners, ...(module.neighbours?.values() ?? [])],
+      width = column.current!.offsetWidth,
+      left = Math.round(besideStage(panels, width));
+    column.current!.style.left = `${left}px`;
+    root.current!.toggleAttribute('data-under', liesUnder(panels, left, width));
     neighbours.current?.follow(module, view.right - view.left);
+    label.current?.follow(module);
   };
   useImperativeHandle(place, () => ({ follow }));
   useLayoutEffect(() => {
@@ -115,13 +142,14 @@ export function FocusSheet({
         <div className="focus-sheet__foot">
           {definition.standIn && <MissingModule workbench={workbench} instance={instance} definition={definition} />}
           <PanelChoice workbench={workbench} instance={instance} />
-          <ModuleSettings
-            workbench={workbench}
-            instance={instance}
-            definition={definition}
-            part={part}
-            onPick={id => select(workbench.selection, id ? { instanceId: instance.id, kind: 'control', id } : null)}
-          />
+          {turnable.length > 0 && (
+            <KnobList
+              noted={notedPositions(instance.values, controls)}
+              onPoint={setListed}
+              onChoose={id => select(workbench.selection, { instanceId: instance.id, kind: 'control', id })}
+              onForget={id => workbench.turning.forget(instance.id, id)}
+            />
+          )}
           <TextArea label="Note" placeholder="Anything worth remembering" rows={1} maxLength={2000} {...note} />
           {!definition.standIn && (
             <Button icon="edit" onClick={() => workbench.openSheet(definitionSheet(definition.id))}>
@@ -130,6 +158,14 @@ export function FocusSheet({
           )}
         </div>
       </div>
+      {labelled && (
+        <PartLabel
+          ref={label}
+          controlId={labelled.id}
+          title={positionWords(labelled, instance.values[labelled.id]) ?? 'Not noted'}
+          detail={controlDisplayLabel(controls, labelled)}
+        />
+      )}
       <NeighbourNames
         ref={neighbours}
         lines={lines}
@@ -141,7 +177,7 @@ export function FocusSheet({
 }
 
 export function focusOf(workbench: Workbench): { instance: Instance; definition: Definition } | null {
-  const { instances, definitionOf } = indexProject(workbench.project),
+  const { instances, definitionOf } = indexProject(workbench.turning.shown ?? workbench.project),
     instance = instances.get(workbench.focusedId ?? ''),
     definition = instance && definitionOf(instance.id);
   return definition ? { instance, definition } : null;

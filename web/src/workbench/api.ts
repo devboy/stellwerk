@@ -6,6 +6,7 @@
  *
  * and is listed in `features.ts`. Keys, hints, search and the overview of keys all read the same actions.
  */
+import type { Turning } from './useTurning.ts';
 import type { ReactNode } from 'react';
 import type { IconName, MenuEntry } from '../design';
 import type { StageLight } from '../design/scene.ts';
@@ -153,6 +154,8 @@ export interface Workbench {
   patchName: string;
 
   hand: Hand;
+  /** Turns knobs, pulls sliders and clicks switches, to note where they stand. */
+  turning: Turning;
   /** Takes a cable from the holder, or starts one in a jack. */
   takeCable(from?: Endpoint): void;
   pullPlug(cableId: string, side: CableSide): void;

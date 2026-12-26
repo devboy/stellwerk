@@ -38,6 +38,7 @@ export function endPress(
   }
   followDrag(surface, pressed, at, holder.changed);
   if (pressed.phase === 'box') drawBox(surface, pressed, at, true);
+  if (pressed.phase === 'turn') pressed.turn!.end();
   const onto = pressed.phase === 'pull' ? surface.aim(at, false).target : null;
   holder.end();
   if (!onto) return;

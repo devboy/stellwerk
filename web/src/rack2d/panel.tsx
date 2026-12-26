@@ -1,7 +1,7 @@
 import { memo, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Control, Definition, Instance, Port } from '../generated/contracts';
 import { slotTravel } from '../hardware/controlFootprint';
-import { isMappedPanelAsset, isPanelDrawing, panelAssetURL } from '../client/assets';
+import { isMappedPanelAsset, isPanelDrawing, panelAssetURL, panelPicture } from '../client/assets';
 import { concentricControlRings } from '../hardware/concentricControls';
 import { slotBody, type AnchorOutline } from '../hardware/controlOutline';
 import { controlKindName, resolveControlPhysicalType } from '../hardware/controlPhysicalType';
@@ -16,6 +16,7 @@ import { OutlineShape } from './OutlineShape';
 import { outlinesOf } from './outlines';
 import { PanelPhoto } from './panelPhoto';
 import { PlainFace } from './PlainFace';
+import { TurnedControl } from './TurnedControl';
 import { moduleSize } from './rackLayout';
 
 export type PanelLook = {
@@ -92,12 +93,33 @@ function RackPanelImpl({
   const { width, height } = moduleSize(definition),
     clipId = `rack-panel-${instance.id.replace(/[^\w-]/g, '-')}`;
   const blended = photo === 'shown' && isMappedPanelAsset(definition) && faceplateOpacity < 1;
-  const bare = photo === 'shown' && !blended && isPanelDrawing(definition),
+  const drawing = photo === 'shown' && !blended && isPanelDrawing(definition),
     plain = !panelAssetURL(definition);
-  const glyphs = !wantsPhoto || photo === 'failed' || blended || bare;
+  const glyphs = !wantsPhoto || photo === 'failed' || blended || drawing;
   const focusedSite = focusedControlId ? resolveControlPhysicalSite(definition.controls, focusedControlId) : null;
   const first = definition.ports[0] ?? controls[0],
     turned = instance.rotationDeg === 180;
+  const picture = panelPicture(definition),
+    bare = picture?.bare && (photoHref === picture.full ? picture.bare.full : picture.bare.display);
+
+  const controlDrawing = (control: Control) => {
+    const outline = outlines.controls.get(control.id)!,
+      ring = rings.get(control.id) ?? null,
+      slot = slotBody(definition, control, rings);
+    if (slot) return slotGlyph(slot, slotTravel(control, instance), control.color);
+    return outline.body.shape === 'circle'
+      ? controlGlyph(
+          control,
+          outline.body.radiusMm * (ring ? CONCENTRIC_RADIUS_SCALE : 1),
+          ring,
+          resolveControlPhysicalType(control),
+          {
+            turn: pointerAt(control, instance.values[control.id]),
+            lean: leanAt(control, instance.values[control.id]),
+          },
+        )
+      : null;
+  };
 
   const site = (
     kind: 'port' | 'control',
@@ -109,8 +131,6 @@ function RackPanelImpl({
   ) => {
     if (!outline) return null;
     const { xMm, yMm } = panelPoint(instance, definition, anchor);
-    // The photograph shows a control as it once stood. One that is written down is drawn over it, where it stands now.
-    const set = !glyphs && kind === 'control' && showsValue(anchor as Control, instance.values[anchor.id]);
     return (
       <g
         key={`${kind}-${anchor.id}`}
@@ -133,11 +153,7 @@ function RackPanelImpl({
         }
       >
         <g transform={turned ? 'rotate(180)' : undefined}>
-          {(glyphs || set) && (
-            <g pointerEvents="none" className={set ? 'on-drawing' : undefined}>
-              {glyph()}
-            </g>
-          )}
+          {glyphs && <g pointerEvents="none">{glyph()}</g>}
           <OutlineShape outline={outline.highlight} />
           {kind === 'control' && <SlotCap outline={outline} travel={slotTravel(anchor as Control, instance)} />}
         </g>
@@ -173,7 +189,38 @@ function RackPanelImpl({
           onError={() => setPhoto('failed')}
         />
       )}
-      <g className={`rack2d-panel-glyphs${blended ? ' over-photo' : bare ? ' on-drawing' : ''}`}>
+      {/* The picture shows each control as it once stood. One that is noted is shown over it, where it stands now. */}
+      {!glyphs && (
+        <g pointerEvents="none">
+          {controls.map(control => {
+            const outline = outlines.controls.get(control.id);
+            if (!outline || !showsValue(control, instance.values[control.id])) return null;
+            const { xMm, yMm } = panelPoint(instance, definition, control);
+            return (
+              <g key={control.id} transform={`translate(${xMm} ${yMm})${turned ? ' rotate(180)' : ''}`}>
+                <TurnedControl
+                  face={{ full: photoHref!, bare, opacity: faceplateOpacity }}
+                  id={`turned-${instance.id}-${control.id}`.replace(/[^\w-]/g, '-')}
+                  definition={definition}
+                  control={control}
+                  value={instance.values[control.id]!}
+                  radius={
+                    control.diameterMm
+                      ? control.diameterMm / 2
+                      : outline.body.shape === 'circle'
+                        ? outline.body.radiusMm
+                        : 0
+                  }
+                  ring={rings.get(control.id) ?? null}
+                  slot={slotBody(definition, control, rings)}
+                  fallback={() => <g className="on-drawing">{controlDrawing(control)}</g>}
+                />
+              </g>
+            );
+          })}
+        </g>
+      )}
+      <g className={`rack2d-panel-glyphs${blended ? ' over-photo' : drawing ? ' on-drawing' : ''}`}>
         {definition.ports.map(port => {
           const outline = outlines.ports.get(port.id);
           return site(
@@ -203,21 +250,11 @@ function RackPanelImpl({
               'data-physical-site-focused': focused ? 'true' : undefined,
             },
             focused ? ' chosen' : '',
-            () => {
-              const { body } = outline!,
-                slot = slotBody(definition, control, rings);
-              if (slot) return slotGlyph(slot, slotTravel(control, instance), control.color);
-              return body.shape === 'circle'
-                ? controlGlyph(control, body.radiusMm * (ring ? CONCENTRIC_RADIUS_SCALE : 1), ring, physicalType, {
-                    turn: pointerAt(control, instance.values[control.id]),
-                    lean: leanAt(control, instance.values[control.id]),
-                  })
-                : null;
-            },
+            () => controlDrawing(control),
           );
         })}
         {plain && <PlainFace instance={instance} definition={definition} />}
-        {labelFontMm > 0 && glyphs && !blended && !bare && !plain && (
+        {labelFontMm > 0 && glyphs && !blended && !drawing && !plain && (
           <AnchorLabels instance={instance} definition={definition} outlines={outlines} fontMm={labelFontMm} />
         )}
       </g>

@@ -19,7 +19,7 @@ const ARROWS: Record<Direction, [hp: number, rows: number]> = {
 };
 
 /** Selecting by keys, looking closer, and where the camera stands. */
-export function lookActions(w: WorkbenchInside, { empty, primary, jack, carriesModules }: Chosen): Action[] {
+export function lookActions(w: WorkbenchInside, { empty, primary, jack, knob, carriesModules }: Chosen): Action[] {
   const { project, selection } = w;
   /** A cable that was just plugged in is selected instead of its module, but in focus the module is still the one meant. */
   const here = primary ?? w.focusedId;
@@ -101,6 +101,7 @@ export function lookActions(w: WorkbenchInside, { empty, primary, jack, carriesM
       group: 'Look around',
       keys: [`arrow${direction}`],
       repeats: true,
+      when: () => !knob,
       run: () => arrow(direction),
     })),
     {
