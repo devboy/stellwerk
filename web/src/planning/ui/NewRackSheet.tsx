@@ -1,39 +1,30 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react';
+import { rowsShown, SizeField, Stepper } from '../../casing/SizeControls';
+import { Button, CardChoice, ListRow, Sheet, TextField } from '../../design';
 import type { Case } from '../../generated/contracts';
-import { Button, RadioRows, Sheet, TextField } from '../../design';
-import { entryOf, heightWords, sizeOf, startingCase } from '../../model/caseChange';
-import { rowsWords } from '../../model/caseSizes';
-import { counted } from '../../model/counted';
+import { entryOf, newCase, sizeOf } from '../../model/caseChange';
+import type { CaseSize } from '../../model/caseSizes';
 import { CASES } from '../../model/libraryCases';
-import { WHERE_FROM } from '../import/ImportRackSheet';
 
-const inWords = (value: Case) => {
-  const size = sizeOf(value);
-  if (!size) return counted(value.rows.length, 'row');
-  return `${size.hp} HP, ${value.rows.some(row => row.format) ? heightWords(value) : rowsWords(size)}`;
-};
+/** A case that is none of the library's is offered as it is, under the name of the rack it is in. */
+const LIKE = 'like';
 
-/** The cases of the library and, if the open rack has one of its own, that one; each empty and sized like the open one. */
-function choicesFor(open: Case): { chosen: number; cases: Case[] } {
-  const entry = entryOf(open),
-    cases = CASES.map(item => startingCase(open, item));
-  if (!entry) cases.unshift(open);
-  return {
-    chosen: entry ? CASES.indexOf(entry) : 0,
-    cases: cases.map(value => ({ ...value, placements: [] })),
-  };
-}
-
-/** A name and a case is all a new rack needs. */
+/** The kind of case, its size and a name: all a new rack needs. */
 export function NewRackSheet({
   open,
+  rack,
   proposal,
+  forDesk,
+  onLook,
   onStart,
   onImport,
   onClose,
 }: {
   /** The case of the open rack. */ open: Case;
+  /** The name of the open rack. */ rack: string;
   proposal: string;
+  /** Whether the new rack comes to stand on a desk. */ forDesk: boolean;
+  /** The choice changed: the case to come looks different. */ onLook(inCase: Case): void;
   /** Resolves once the rack is there, or could not be started. */ onStart(
     name: string,
     inCase: Case,
@@ -41,39 +32,95 @@ export function NewRackSheet({
   /** Brings a whole rack from ModularGrid instead. */ onImport(): void;
   onClose(): void;
 }) {
-  const [{ cases, chosen: first }] = useState(() => choicesFor(open)),
-    [chosen, setChosen] = useState(first),
+  // What is open is taken once: while the choice is shown, the workbench holds that instead.
+  const [own] = useState<Case | null>(() => (entryOf(open) ? null : { ...open, placements: [] })),
+    [likeName] = useState(`Like ${rack}`),
+    [chosen, setChosen] = useState(() => entryOf(open)?.name ?? LIKE),
+    [sizes, setSizes] = useState<Record<string, Pick<CaseSize, 'hp' | 'rows'>>>(() =>
+      Object.fromEntries(CASES.map(entry => [entry.name, entry.usual])),
+    ),
     [name, setName] = useState(proposal),
     [busy, setBusy] = useState(false),
-    form = useRef<HTMLFormElement>(null);
+    form = useRef<HTMLFormElement>(null),
+    id = useId();
+  const offers = useMemo(
+    () => [
+      ...(own ? [{ value: LIKE, label: likeName, detail: 'The same case as that rack has, empty.', inCase: own }] : []),
+      ...CASES.map(entry => ({
+        value: entry.name,
+        label: entry.name,
+        detail: entry.purpose,
+        inCase: newCase(entry, sizes[entry.name]),
+      })),
+    ],
+    [own, sizes],
+  );
+  const { inCase } = offers.find(offer => offer.value === chosen)!,
+    entry = CASES.find(candidate => candidate.name === chosen),
+    size = sizeOf(inCase);
+  const resize = (part: Partial<Pick<CaseSize, 'hp' | 'rows'>>) =>
+    setSizes(all => ({ ...all, [chosen]: { ...all[chosen]!, ...part } }));
+  useEffect(() => onLook(inCase), [inCase]);
   useEffect(() => {
-    const input = form.current?.querySelector('input');
-    input?.focus({ preventScroll: true });
-    input?.select();
+    form.current?.querySelector<HTMLInputElement>('input[type=radio]:checked')?.focus({ preventScroll: true });
   }, []);
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (busy || !name.trim()) return;
     setBusy(true);
-    void onStart(name.trim(), cases[chosen]!).finally(() => setBusy(false));
+    void onStart(name.trim(), inCase).finally(() => setBusy(false));
   };
   return (
-    <Sheet size="beside" title="New rack" onClose={onClose}>
-      <form ref={form} className="planning-new" data-testid="planning-new" onSubmit={submit}>
-        <TextField label="Name" type="text" value={name} maxLength={200} autoComplete="off" onChange={setName} />
-        <RadioRows<number>
-          label="Case"
-          value={chosen}
-          options={cases.map((value, index) => ({ value: index, title: value.name, detail: inWords(value) }))}
-          onChange={setChosen}
-        />
-        <Button look="main" submit disabled={busy || !name.trim()}>
-          Start
+    <Sheet
+      size="beside"
+      title="New rack"
+      foot={
+        <Button look="main" submit form={id} disabled={busy || !name.trim()}>
+          {forDesk ? 'Put it on the desk' : 'Create rack'}
         </Button>
+      }
+      onClose={onClose}
+    >
+      <form ref={form} id={id} className="planning-new" data-testid="planning-new" onSubmit={submit}>
+        <div className="planning-other-way">
+          <ListRow
+            title="From ModularGrid…"
+            detail="A whole rack, from the CSV of its data sheet."
+            icon="rack"
+            onClick={onImport}
+          />
+        </div>
         <section>
-          <Button onClick={onImport}>Import a rack from ModularGrid…</Button>
-          <p className="k-small">{WHERE_FROM}</p>
+          <h3 className="k-heading">Which case?</h3>
+          <CardChoice label="Which case?" value={chosen} options={offers} onChange={setChosen} />
         </section>
+        {entry && size && (
+          <section>
+            <h3 className="k-heading">How big?</h3>
+            <div className="planning-how-big">
+              <SizeField
+                key={entry.name}
+                name="Width"
+                unit="HP"
+                value={size.hp}
+                common={entry.sizing.range.commonHp}
+                onValue={hp =>
+                  resize({ hp: Math.min(entry.sizing.range.hp.max, Math.max(entry.sizing.range.hp.min, hp)) })
+                }
+              />
+              <Stepper
+                name="Rows"
+                what="row"
+                value={size.rows}
+                range={entry.sizing.range.rows}
+                step={1}
+                shown={rowsShown(size)}
+                onValue={rows => resize({ rows })}
+              />
+            </div>
+          </section>
+        )}
+        <TextField label="Name" type="text" value={name} maxLength={200} autoComplete="off" onChange={setName} />
       </form>
     </Sheet>
   );
