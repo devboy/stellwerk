@@ -5,8 +5,10 @@ import test from 'node:test';
 import * as THREE from 'three';
 import demo from '../../../data/demo.json' with { type: 'json' };
 import type { Definition, Project } from '../generated/contracts.ts';
+import { PALETTE } from '../model/commands.ts';
 import { createCaseKit } from '../rack3d/body/kit.ts';
 import { buildCabinet } from '../rack3d/cabinet.ts';
+import { createCableStand } from '../rack3d/cableStand.ts';
 import { createCameraRig, type CameraPose } from '../rack3d/cameraRig.ts';
 import { createShapeLibrary } from '../rack3d/hardwareShapes.ts';
 import type { PickPanel } from '../rack3d/picker.ts';
@@ -189,10 +191,12 @@ function createScene(animations: boolean): Scene {
     cameraReturns: () => director.viewsReturned(),
     pointerIsFree: () => false,
   });
+  const stand = createCableStand(PALETTE);
+  stand.arrange(CABINET, bounds.min.y);
   director = createCameraDirector({
     host: host as never,
     rig,
-    stand: { bounds: () => new THREE.Box3(bounds.min.clone(), bounds.min.clone().addScalar(10)) } as never,
+    stand,
     model: {
       panels,
       cabinet: CABINET,
@@ -219,7 +223,7 @@ function createScene(animations: boolean): Scene {
       host,
       cables,
       held: nothing,
-      stand: nothing,
+      stand,
       frames: { animate: () => false },
       carried: nothing,
       positions: { update: () => rack.updateMatrixWorld(true), show() {} },
