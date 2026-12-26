@@ -70,6 +70,9 @@ Controls that gear has and modules rarely do:
 - A crossfader is a `fader` with `"axis": "horizontal"` and `"grip": "crossfader"`. `travelMm` is the slot, in which the cap
   moves: a slot of 57 with a cap of 12 travels 45. `capLengthMm` runs along the travel, `capWidthMm` across it.
 - A power rocker is a `switch` with a `keycap`. Its first option is the upper end, or the right one with `"axis": "horizontal"`.
+  It has no `bezel`, `nut`, `nutColor` or `turnDeg`, and its `keycap` no `point` or `flat`: its frame is always black.
+- `riseMm` is how far a knob, footswitch or key stands above its side, where that is not usual for its width: 14 for a
+  footswitch, 9 to 12 for a flat wheel. Read it off the maker's drawing from the side.
 - Give controls that stand somewhere a `min`, `max` and `default`; an endless `encoder` has none.
 - A dark window is a `screens` entry with a `color`; the display behind it is a second one on top.
 - A ground terminal is a `screwHeads` entry.
@@ -80,7 +83,7 @@ They are written like those of modules and under the same rules, above all: no l
 maker's, nothing traced. The key under `variants` is `<maker>/<model>.top`, `.back`, `.front`, `.left` or `.right`. What differs:
 
 - `"title": false` or `"sign": false` leaves out the model or the maker where that side does not print it.
-- Lettering on keys is written with `"over": true`. The 3D view lays it on top of the key.
+- Lettering on keys and rockers is written with `"over": true`. The 3D view lays it on top of the key.
 - `leds` also takes bars, for meters: `w` and `h` in place of `d`.
 - A DC socket is a dark `box` with two `ring`s, a card slot a dark `box`.
 

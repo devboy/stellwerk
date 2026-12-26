@@ -38,6 +38,24 @@ func validPortLook(p Port) bool {
 		slices.Contains(portNuts, p.Nut) && (p.Socket == "" || slices.Contains(p.Socket.Values(), p.Socket)) && validTurn(p.TurnDeg)
 }
 
+// maxRiseMM is more than any knob or lever stands out.
+const maxRiseMM = 60
+
+// validRise accepts a height for what stands on the panel by itself: a knob or lever has room for its foot in it, and
+// what is flat, runs in a slot or is only a screw has none.
+func validRise(c Control, shape string, round bool) bool {
+	least := 1.0
+	switch {
+	case c.RiseMM == 0:
+		return true
+	case round && c.Drive == "", shape == "toggle" && c.Keycap == nil:
+		least = 5
+	case shape != "toggle" && (c.Kind != KindButton || shape == "touchpad"):
+		return false
+	}
+	return c.RiseMM >= least && c.RiseMM <= maxRiseMM
+}
+
 func validTurn(degrees float64) bool { return finite(degrees) && degrees >= -360 && degrees <= 360 }
 
 var (
@@ -122,6 +140,9 @@ func validControlHardware(c Control) error {
 	}
 	if !validShape(c, shape, round) {
 		return fmt.Errorf("invalid control shape %s", c.ID)
+	}
+	if !validRise(c, shape, round) {
+		return fmt.Errorf("invalid control height %s", c.ID)
 	}
 	if c.Kind == KindJoystick && (c.Min != nil || c.Max != nil || c.Step != nil || len(c.Options) != 0) {
 		return fmt.Errorf("a joystick has no range or options: %s", c.ID)

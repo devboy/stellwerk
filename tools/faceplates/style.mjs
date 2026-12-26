@@ -27,5 +27,6 @@ export const BORE = '#08090a';
 export const HARDWARE = {
   knob: { body: '#1b1d20' },
   button: { cap: '#1d2022' },
+  rocker: { cap: '#1d1f22' },
   fader: { cap: '#141517' },
 };

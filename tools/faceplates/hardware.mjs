@@ -454,9 +454,8 @@ const toggleCollar = ({ x, y, d, collar }) =>
   circle(x, y, d * 0.64, { fill: collar }) +
   circle(x, y, d * 0.61, { fill: 'none', stroke: 'url(#relief)', 'stroke-width': d * 0.06 });
 
-/** A lever on a hex nut; `lean` runs from -1 to 1 along the travel, which leans by `angleDeg` from upright. */
 /** A rocker in its frame: the end it leans to is pressed in and in shade. */
-function rocker({ x, y, key: [width, height], lean, color = '#1d1f22', bezel = '#0e0f10', angleDeg = 0 }) {
+function rocker({ x, y, key: [width, height], lean, cap, color = cap, bezel = '#0e0f10', angleDeg = 0 }) {
   const [dx, dy] = around([0, 0], lean, angleDeg),
     sideways = Math.abs(dx) > Math.abs(dy),
     [w, h] = [width - 1.4, height - 1.4],
@@ -480,6 +479,7 @@ function rocker({ x, y, key: [width, height], lean, color = '#1d1f22', bezel = '
   ].join('');
 }
 
+/** A lever on a hex nut; `lean` runs from -1 to 1 along the travel, which leans by `angleDeg` from upright. */
 function toggle(part) {
   if (part.key) return rocker(part);
   const { x, y, d, lean, color, collar, angleDeg = 0, nut: kind, nutColor, turn: turned = 18 } = part,
