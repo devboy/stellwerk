@@ -2,9 +2,7 @@
   "id": "4ms-company/rcd-breakout",
   "manufacturer": "4ms Company",
   "model": "RCD Breakout",
-  "aliases": [
-    "RCDBO"
-  ],
+  "aliases": ["RCDBO", "RCD Breakout v1.1"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

@@ -2,6 +2,7 @@
   "id": "divkid/trace",
   "manufacturer": "DivKid",
   "model": "Trace",
+  "aliases": ["Vostok Instruments x DivKid Trace", "Interpolating Scanner"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

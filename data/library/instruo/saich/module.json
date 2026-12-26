@@ -2,6 +2,7 @@
   "id": "instruo/saich",
   "manufacturer": "Instruō",
   "model": "saïch",
+  "aliases": ["saich"],
   "variant": "",
   "hp": 12,
   "panelHeightMm": 128.5,

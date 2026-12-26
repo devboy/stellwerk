@@ -2,10 +2,7 @@
   "id": "after-later-audio/nrings",
   "manufacturer": "After Later Audio",
   "model": "nRings",
-  "aliases": [
-    "MicroRings",
-    "NanoRings"
-  ],
+  "aliases": ["MicroRings", "NanoRings", "nRings (Black/Gold)", "uRings"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

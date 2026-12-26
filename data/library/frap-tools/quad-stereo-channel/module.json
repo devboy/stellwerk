@@ -2,6 +2,7 @@
   "id": "frap-tools/quad-stereo-channel",
   "manufacturer": "Frap Tools",
   "model": "QSC Quad Stereo Channel",
+  "aliases": ["QSC", "Quad Stereo Channel", "CGM QSC"],
   "variant": "",
   "hp": 18,
   "panelHeightMm": 128.5,

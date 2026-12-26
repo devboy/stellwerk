@@ -2,6 +2,7 @@
   "id": "der-mann-mit-der-maschine/droid",
   "manufacturer": "Der Mann mit der Maschine",
   "model": "DROID Master",
+  "aliases": ["DROID", "DROID Universal CV Processor"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

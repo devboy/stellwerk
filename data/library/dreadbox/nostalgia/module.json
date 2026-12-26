@@ -2,6 +2,7 @@
   "id": "dreadbox/nostalgia",
   "manufacturer": "Dreadbox",
   "model": "Nostalgia",
+  "aliases": ["Nostalgia 1.0"],
   "variant": "",
   "hp": 10,
   "panelHeightMm": 128.5,

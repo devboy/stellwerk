@@ -2,6 +2,7 @@
   "id": "steady-state-fate/stereo-dipole",
   "manufacturer": "Steady State Fate",
   "model": "Stereo Dipole",
+  "aliases": ["Stereo Dipole (Black and Gold)"],
   "variant": "",
   "hp": 20,
   "panelHeightMm": 128.5,

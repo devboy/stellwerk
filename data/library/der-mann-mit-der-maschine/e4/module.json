@@ -2,6 +2,7 @@
   "id": "der-mann-mit-der-maschine/e4",
   "manufacturer": "Der Mann mit der Maschine",
   "model": "E4 Encoder Controller",
+  "aliases": ["E4", "DROID E4"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,

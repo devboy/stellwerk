@@ -2,6 +2,7 @@
   "id": "der-mann-mit-der-maschine/p2b8",
   "manufacturer": "Der Mann mit der Maschine",
   "model": "DROID P2B8 Controller",
+  "aliases": ["P2B8", "DROID P2B8"],
   "variant": "",
   "hp": 5,
   "panelHeightMm": 128.5,

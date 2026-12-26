@@ -2,9 +2,7 @@
   "id": "4ms-company/qcd-expander",
   "manufacturer": "4ms Company",
   "model": "QCD Expander",
-  "aliases": [
-    "QCDEXP"
-  ],
+  "aliases": ["QCDEXP", "Quad Clock Distributor Expander"],
   "variant": "",
   "hp": 12,
   "panelHeightMm": 128.5,

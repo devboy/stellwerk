@@ -2,6 +2,7 @@
   "id": "frap-tools/sapel",
   "manufacturer": "Frap Tools",
   "model": "SAPÈL",
+  "aliases": ["Sapel"],
   "variant": "",
   "hp": 18,
   "panelHeightMm": 128.5,

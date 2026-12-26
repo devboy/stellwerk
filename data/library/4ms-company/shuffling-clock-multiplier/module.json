@@ -2,9 +2,7 @@
   "id": "4ms-company/shuffling-clock-multiplier",
   "manufacturer": "4ms Company",
   "model": "Shuffling Clock Multiplier",
-  "aliases": [
-    "SCM"
-  ],
+  "aliases": ["SCM", "SCM - Shuffling Clock Multiplier V2"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

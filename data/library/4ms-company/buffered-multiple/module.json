@@ -2,9 +2,7 @@
   "id": "4ms-company/buffered-multiple",
   "manufacturer": "4ms Company",
   "model": "Buffered Multiple",
-  "aliases": [
-    "Buff Mult"
-  ],
+  "aliases": ["Buff Mult", "Buffered Mult"],
   "variant": "",
   "hp": 3,
   "panelHeightMm": 128.5,

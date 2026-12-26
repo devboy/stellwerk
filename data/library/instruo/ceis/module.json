@@ -2,6 +2,7 @@
   "id": "instruo/ceis",
   "manufacturer": "Instruō",
   "model": "cèis",
+  "aliases": ["ceis"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

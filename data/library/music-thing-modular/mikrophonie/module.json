@@ -2,6 +2,7 @@
   "id": "music-thing-modular/mikrophonie",
   "manufacturer": "Music Thing Modular",
   "model": "Mikrophonie",
+  "aliases": ["Mikrophonie v3"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

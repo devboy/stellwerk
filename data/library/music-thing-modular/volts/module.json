@@ -2,6 +2,7 @@
   "id": "music-thing-modular/volts",
   "manufacturer": "Music Thing Modular",
   "model": "Volts",
+  "aliases": ["Turing Volts Expander", "Turing Mini Voltages Expander"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

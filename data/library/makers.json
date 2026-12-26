@@ -22,7 +22,7 @@
   "Moog Music": ["Moog", "Moog Music Inc."],
   "Qu-Bit Electronix": ["Qu-Bit"],
   "Frap Tools": ["Frap"],
-  "DivKid": ["Steady State Fate", "SSF"],
+  "DivKid": ["Steady State Fate", "SSF", "Vostok Instruments"],
   "vpme.de": ["vpme", "Vladimir Pantelic Musikelektronik"],
   "Bela": ["Bela.io"],
   "Squarp Instruments": ["Squarp"],
@@ -35,8 +35,10 @@
   "After Later Audio": ["After Later"],
   "Pittsburgh Modular": ["Pittsburgh Modular Synthesizers"],
   "Random*Source": ["Serge"],
-  "Music Thing Modular": ["Music Thing"],
+  "Music Thing Modular": ["Music Thing", "MTM"],
   "Takaab": ["Siam Modular"],
   "Oxi Instruments": ["OXI"],
-  "Synthesis Technology": ["Synthtech"]
+  "Synthesis Technology": ["Synthtech"],
+  "Der Mann mit der Maschine": ["DMMDM", "Droid"],
+  "Steady State Fate": ["SSF", "WMD & Steady State Fate"]
 }

@@ -2,6 +2,7 @@
   "id": "instruo/vinca",
   "manufacturer": "Instruō",
   "model": "vincâ",
+  "aliases": ["vinca"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

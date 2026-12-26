@@ -2,6 +2,7 @@
   "id": "dreadbox/hysteria",
   "manufacturer": "Dreadbox",
   "model": "Hysteria",
+  "aliases": ["Hysteria 1.0"],
   "variant": "",
   "hp": 10,
   "panelHeightMm": 128.5,

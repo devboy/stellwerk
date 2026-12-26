@@ -2,6 +2,7 @@
   "id": "instruo/ts-l-v2",
   "manufacturer": "Instruō",
   "model": "Tš-L v2",
+  "aliases": ["Tš-L", "Ts-L"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,

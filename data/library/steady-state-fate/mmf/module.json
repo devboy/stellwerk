@@ -2,6 +2,7 @@
   "id": "steady-state-fate/mmf",
   "manufacturer": "Steady State Fate",
   "model": "MMF",
+  "aliases": ["WMD MMF", "WMD SSF MMF"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

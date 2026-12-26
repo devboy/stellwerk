@@ -2,6 +2,7 @@
   "id": "frap-tools/stereo-channel",
   "manufacturer": "Frap Tools",
   "model": "SC Stereo Channel",
+  "aliases": ["SC", "Stereo Channel", "CGM SC", "CGM Stereo Channel"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,

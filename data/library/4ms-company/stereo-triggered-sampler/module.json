@@ -2,9 +2,7 @@
   "id": "4ms-company/stereo-triggered-sampler",
   "manufacturer": "4ms Company",
   "model": "Stereo Triggered Sampler",
-  "aliases": [
-    "STS"
-  ],
+  "aliases": ["STS", "Sampler"],
   "variant": "",
   "hp": 20,
   "panelHeightMm": 128.5,

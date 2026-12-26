@@ -2,6 +2,7 @@
   "id": "xaoc-devices/kamieniec-ii",
   "manufacturer": "Xaoc Devices",
   "model": "Kamieniec II",
+  "aliases": ["Kamieniec", "Kamieniec 2"],
   "variant": "",
   "hp": 10,
   "panelHeightMm": 128.5,

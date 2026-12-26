@@ -2,6 +2,7 @@
   "id": "4ms-company/listen-io",
   "manufacturer": "4ms Company",
   "model": "Listen IO",
+  "aliases": ["LIO"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,

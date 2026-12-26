@@ -2,6 +2,7 @@
   "id": "joranalogue-audio-design/transmit-2",
   "manufacturer": "Joranalogue Audio Design",
   "model": "Transmit 2",
+  "aliases": ["TX 2"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,

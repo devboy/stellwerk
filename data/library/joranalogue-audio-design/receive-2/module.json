@@ -2,6 +2,7 @@
   "id": "joranalogue-audio-design/receive-2",
   "manufacturer": "Joranalogue Audio Design",
   "model": "Receive 2",
+  "aliases": ["RX 2"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,
