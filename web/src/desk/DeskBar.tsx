@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { IconButton, MenuButton, type MenuEntry } from '../design';
+import { Count, IconButton, MenuButton, type MenuEntry } from '../design';
+import { counted } from '../model/counted.ts';
 import { useMedia } from '../workbench/useMedia';
 import { ADD_TO_DESK } from './words.ts';
 
@@ -20,15 +21,25 @@ const SIDE_BY_SIDE = 2;
 const entries = (things: readonly BarThing[], group: string): MenuEntry[] =>
   things.map(({ id, name, atHand, go }) => ({ id, group, label: name, checked: atHand, find: true, run: go }));
 
-type ListProps = { label: string; name: string; list: MenuEntry[]; align?: 'start' | 'end' };
+type ListProps = { label: string; name: string; list: MenuEntry[]; align?: 'start' | 'end'; children: ReactNode };
 
-function ThingList({ label, name, list, align = 'start' }: ListProps) {
+function ThingList({ label, name, list, align = 'start', children }: ListProps) {
   return (
     <span className="desk-bar__list">
       <MenuButton label={label} name={name} align={align} entries={list}>
-        <span>{label}</span>
+        {children}
       </MenuButton>
     </span>
+  );
+}
+
+/** Things of one sort that are too many to name: the word for them and how many there are. */
+function CountedList({ word, one, list }: { word: string; one: string; list: MenuEntry[] }) {
+  return (
+    <ThingList label={word} name={`${word}, ${counted(list.length, one)}`} list={list}>
+      <span>{word}</span>
+      <Count>{list.length}</Count>
+    </ThingList>
   );
 }
 
@@ -66,13 +77,7 @@ export function DeskBar({
       ) : (
         <>
           {atHand}
-          {!narrow && (
-            <ThingList
-              label={`${racks.length} racks`}
-              name={`${racks.length} racks on the desk`}
-              list={entries(racks, 'Racks on the desk')}
-            />
-          )}
+          {!narrow && <CountedList word="Racks" one="rack" list={entries(racks, 'Racks on the desk')} />}
         </>
       )}
       {narrow
@@ -83,7 +88,9 @@ export function DeskBar({
               // It stands near the right edge of a narrow window.
               align="end"
               list={[...entries(others, 'Racks'), ...entries(gear, 'Gear')]}
-            />
+            >
+              <span>+{together}</span>
+            </ThingList>
           )
         : gear.length > 0 && (
             <>
@@ -91,7 +98,7 @@ export function DeskBar({
               {gear.length === 1 ? (
                 <Name thing={gear[0]!} />
               ) : (
-                <ThingList label={`Gear ${gear.length}`} name="Gear on the desk" list={entries(gear, 'Gear')} />
+                <CountedList word="Gear" one="device" list={entries(gear, 'Gear')} />
               )}
             </>
           )}

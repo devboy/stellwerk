@@ -1,19 +1,17 @@
 import * as THREE from 'three';
-import { KEEP_SEPARATE } from '../staticMerge.ts';
 import { BACK_PIERS, type WorkspaceLayout } from '../workspaceLayout.ts';
 import type { StudioAssets, TextureSet } from './studioAssets.ts';
 import { mesh, millimetreUVs, shapedPiece, type SceneryPiece } from './sceneryParts.ts';
 import { standard } from '../surfaceMaterial.ts';
 import { SIDE_WALL } from './sideWall.ts';
+import { fading } from './roomFade.ts';
+import type { Wall } from './fadeRule.ts';
 
 type Box = { width: number; height: number; depth: number };
 
 const TRIM = 14;
 
-type Finishes = Record<
-  'floor' | 'wall' | 'ceiling' | 'brick' | 'fabric' | 'hung' | 'timber',
-  THREE.MeshStandardMaterial
->;
+type Finishes = Record<'floor' | 'wall' | 'ceiling' | 'brick' | 'fabric' | 'timber', THREE.MeshStandardMaterial>;
 
 function createFinishes(assets: StudioAssets): Finishes {
   const mapped = (
@@ -31,8 +29,6 @@ function createFinishes(assets: StudioAssets): Finishes {
       ...parameters,
     });
   };
-  const fabric = () =>
-    mapped('acoustic-fabric', 420, { color: false }, { color: 0x3a3c3f, normalScale: new THREE.Vector2(0.8, 0.8) });
   return {
     floor: mapped(
       'wood-floor',
@@ -48,9 +44,12 @@ function createFinishes(assets: StudioAssets): Finishes {
     ),
     ceiling: mapped('wall-plaster', 1700, {}, { color: 0x26282c, normalScale: new THREE.Vector2(0.4, 0.4) }),
     brick: mapped('brick', 1180, {}, { color: 0xf3e6d4, normalScale: new THREE.Vector2(2.1, 2.1) }),
-    fabric: fabric(),
-    // Fades as the camera rises past it, so it has a material of its own.
-    hung: Object.assign(fabric(), { transparent: true }),
+    fabric: mapped(
+      'acoustic-fabric',
+      420,
+      { color: false },
+      { color: 0x3a3c3f, normalScale: new THREE.Vector2(0.8, 0.8) },
+    ),
     timber: standard({ map: assets.texture('oak-desk', 'color', { width: 900 }), color: 0xd6c3a8, roughness: 0.55 }),
   };
 }
@@ -63,22 +62,6 @@ function surface(width: number, height: number, material: THREE.Material, name: 
 /** The diffuser over a desk no wider than `desk`; over a wider one it grows with it. */
 const CLOUD = { width: 1180, desk: 2250 };
 const cloudWidth = ({ desk }: WorkspaceLayout) => CLOUD.width + Math.max(0, desk.maxX - desk.minX - CLOUD.desk);
-
-/** So far below what hangs over the desk the camera begins to see through it. */
-const FADE_MM = 250;
-
-/**
- * Lets what hangs over the desk go as the camera rises to its underside, so that it never stands between the camera and
- * the desk. Its shadow and its light stay.
- */
-function fadeFromAbove(hung: THREE.Mesh, underside: number) {
-  const material = hung.material as THREE.MeshStandardMaterial;
-  hung.userData[KEEP_SEPARATE] = true;
-  hung.onBeforeRender = (_renderer, _scene, camera) => {
-    material.opacity = THREE.MathUtils.clamp((underside - camera.position.y) / FADE_MM, 0, 1);
-    material.depthWrite = material.opacity === 1;
-  };
-}
 
 /** A box fixed to a wall, without its hidden rear face. Local +Z points into the room. */
 function wallBox(
@@ -129,48 +112,62 @@ function roomMeshes(layout: WorkspaceLayout, finishes: Finishes): THREE.Group {
   ceiling.position.set(centerX, room.ceilingY, centerZ);
   object.add(floor, ceiling);
 
+  /** What is fixed to each wall and goes with it; its piers stand out far enough to go on their own, too. */
+  const fixed = new Map<THREE.Group, { side: Wall; parts: THREE.Group }>();
+
   /** A wall group whose local origin is the wall's floor centre and whose +Z faces the room. */
-  const wall = (length: number, x: number, z: number, turn: number, name: string, faceAt = 0) => {
+  const wall = (length: number, x: number, z: number, turn: number, side: Wall, faceAt = 0) => {
+    const name = `${side}-wall`;
     const group = new THREE.Group();
     group.name = name;
     group.position.set(x, floorY, z);
     group.rotation.y = turn;
     const face = surface(length, height, finishes.wall, `${name}-face`);
     face.position.set(faceAt, height / 2, 0);
-    group.add(face, wallBox({ width: length, height: 70, depth: 14 }, finishes.fabric, 'skirting', [faceAt, 35, 0]));
+    const parts = new THREE.Group();
+    parts.add(wallBox({ width: length, height: 70, depth: 14 }, finishes.fabric, 'skirting', [faceAt, 35, 0]));
+    group.add(face, parts);
+    fixed.set(group, { side, parts });
     object.add(group);
     return group;
   };
   // Its piers and panels are about the middle of the world, however far it reaches to either side.
-  const back = wall(width, 0, room.minZ, 0, 'back-wall', centerX);
-  const left = wall(depth, room.minX, centerZ, Math.PI / 2, 'left-wall');
-  const right = wall(depth, room.maxX, centerZ, -Math.PI / 2, 'right-wall');
-  wall(width, centerX, room.maxZ, Math.PI, 'front-wall');
+  const back = wall(width, 0, room.minZ, 0, 'back', centerX);
+  const left = wall(depth, room.minX, centerZ, Math.PI / 2, 'left');
+  const right = wall(depth, room.maxX, centerZ, -Math.PI / 2, 'right');
+  wall(width, centerX, room.maxZ, Math.PI, 'front');
 
   const line = (group: THREE.Group, x: number) =>
-    group.add(wallBox({ width: TRIM, height, depth: 9 }, finishes.timber, 'trim-line', [x, height / 2, 0]));
+    fixed
+      .get(group)!
+      .parts.add(wallBox({ width: TRIM, height, depth: 9 }, finishes.timber, 'trim-line', [x, height / 2, 0]));
   const absorber = (group: THREE.Group, x: number, w: number, h: number, y: number, pieces?: number) => {
     const count = pieces ?? Math.max(1, Math.round(w / 620)),
       each = w / count;
     for (let index = 0; index < count; index += 1) {
-      group.add(
-        wallBox({ width: each - 12, height: h, depth: 64 }, finishes.fabric, 'acoustic-panel', [
-          x - w / 2 + each * (index + 0.5),
-          y,
-          0,
-        ]),
-      );
+      fixed
+        .get(group)!
+        .parts.add(
+          wallBox({ width: each - 12, height: h, depth: 64 }, finishes.fabric, 'acoustic-panel', [
+            x - w / 2 + each * (index + 0.5),
+            y,
+            0,
+          ]),
+        );
     }
   };
 
-  const pier = (group: THREE.Group, x: number) =>
-    group.add(
-      wallBox({ width: BACK_PIERS.width, height, depth: BACK_PIERS.depth }, finishes.brick, 'brick-pier', [
-        x,
-        height / 2,
-        0,
-      ]),
-    );
+  const pier = (group: THREE.Group, x: number) => {
+    const brick = wallBox({ width: BACK_PIERS.width, height, depth: BACK_PIERS.depth }, finishes.brick, 'brick-pier', [
+      x,
+      height / 2,
+      0,
+    ]);
+    const thing = new THREE.Group().add(brick);
+    group.add(thing);
+    // Where it stands is only known once it is on its wall.
+    fading(thing, { wall: fixed.get(group)!.side, sight: true });
+  };
   // The back wall is symmetrical about the rack: absorbers, a timber line, a brick pier, a timber line.
   // One panel from pier to pier: the pictures on it have no edge or seam behind them.
   absorber(back, 0, BACK_PIERS.offset * 2 - BACK_PIERS.width + 12, 1500, 1330, 1);
@@ -191,14 +188,16 @@ function roomMeshes(layout: WorkspaceLayout, finishes: Finishes): THREE.Group {
     for (const z of [980, 1680, 3120, 3820, 5180, 5880]) line(group, along(room.minZ + z));
   }
   const { minX, maxX } = layout.desk;
-  const cloud = wallBox({ width: cloudWidth(layout), height: 2700, depth: 60 }, finishes.hung, 'ceiling-cloud', [
+  const cloud = wallBox({ width: cloudWidth(layout), height: 2700, depth: 60 }, finishes.fabric, 'ceiling-cloud', [
     maxX - minX > CLOUD.desk ? (minX + maxX) / 2 : 0,
     room.ceilingY,
     room.minZ + 2700,
   ]);
   cloud.rotation.x = Math.PI / 2;
-  fadeFromAbove(cloud, room.ceilingY - 60);
-  object.add(cloud);
+  const hung = new THREE.Group().add(cloud);
+  object.add(hung);
+  fading(hung, { sight: true, under: room.ceilingY - 60 });
+  for (const { side, parts } of fixed.values()) fading(parts, { wall: side });
   return object;
 }
 
