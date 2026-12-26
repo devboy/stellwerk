@@ -24,10 +24,15 @@ export type Board = {
   desk: Point;
 };
 
-/** A thing's front edge on the desk, however it is turned. */
-function front({ place, footprint: { width, depth } }: ThingView) {
-  const yaw = yawOf(place.turn);
-  return place.z + (Math.abs(Math.sin(yaw)) * width + Math.abs(Math.cos(yaw)) * depth) / 2;
+/** The room the names of the rows take on the left of the rack at hand, at the size the whole desk is seen in. */
+const ROW_NAMES_MM = 170;
+
+/** A thing's front edge on the desk, and how wide it is from left to right, however it is turned. */
+function onTheDesk({ place, footprint: { width, depth } }: ThingView) {
+  const yaw = yawOf(place.turn),
+    cos = Math.abs(Math.cos(yaw)),
+    sin = Math.abs(Math.sin(yaw));
+  return { x: place.x, front: place.z + (sin * width + cos * depth) / 2, across: cos * width + sin * depth };
 }
 
 /** A rack's own strip beside it takes room on the board only while something lies there. */
@@ -55,8 +60,8 @@ export function layBoard(
   const pieces = drawn.map(({ thing, extent }): BoardPiece => ({
     id: thing.id,
     extent,
-    x: thing.place.x,
-    front: front(thing),
+    ...onTheDesk(thing),
+    words: thing.id === atHandId && drawn.length > 1 ? ROW_NAMES_MM : 0,
   }));
   const { offsets, desk: origin } = boardOffsets(pieces, atHandId);
   const things = new Map<string, Bounds>(),
