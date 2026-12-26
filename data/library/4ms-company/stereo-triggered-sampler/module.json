@@ -1,0 +1,520 @@
+{
+  "id": "4ms-company/stereo-triggered-sampler",
+  "manufacturer": "4ms Company",
+  "model": "Stereo Triggered Sampler",
+  "aliases": [
+    "STS"
+  ],
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Two-channel stereo sample player and recorder working from a microSD card, with pitch, sample choice, start point, length and reverse under knob, button and voltage control. Useful for one-shots, loops and grains, and for resampling the patch.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 145,
+    "minus12Ma": 39,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://4mscompany.com/p.php?c=5&p=783",
+    "label": "Maker page: +12V 145mA, -12V 39mA, +5V not used"
+  },
+  "ports": [
+    {
+      "id": "recLeft",
+      "label": "Record Left",
+      "xMm": 37.4,
+      "yMm": 85.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "recRight",
+      "label": "Record Right",
+      "xMm": 64.1,
+      "yMm": 85.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "recTrig",
+      "label": "Rec trigger",
+      "xMm": 50.7,
+      "yMm": 92.3,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "outL",
+      "label": "OUT (L)",
+      "xMm": 9.4,
+      "yMm": 87,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "outR",
+      "label": "OUT (R)",
+      "xMm": 92,
+      "yMm": 87,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1VOct",
+      "label": "1V/OCT L",
+      "xMm": 23.5,
+      "yMm": 87,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2VOct",
+      "label": "1V/OCT R",
+      "xMm": 77.7,
+      "yMm": 87,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1Play",
+      "label": "Play L",
+      "xMm": 9.4,
+      "yMm": 99.1,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1End",
+      "label": "End Out L",
+      "xMm": 24.1,
+      "yMm": 99.1,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1Rev",
+      "label": "Reverse L",
+      "xMm": 39.2,
+      "yMm": 99.1,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2Rev",
+      "label": "Reverse R",
+      "xMm": 62.5,
+      "yMm": 99.1,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2End",
+      "label": "End Out R",
+      "xMm": 77.4,
+      "yMm": 99.1,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2Play",
+      "label": "Play R",
+      "xMm": 92.2,
+      "yMm": 99.1,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1LengthCv",
+      "label": "Length CV L",
+      "xMm": 9.4,
+      "yMm": 112.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1StartCv",
+      "label": "Start Pos CV L",
+      "xMm": 25.7,
+      "yMm": 112.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1SampleCv",
+      "label": "Sample CV L",
+      "xMm": 43.1,
+      "yMm": 112.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2SampleCv",
+      "label": "Sample CV R",
+      "xMm": 59.6,
+      "yMm": 112.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2StartCv",
+      "label": "Start Pos CV R",
+      "xMm": 75.4,
+      "yMm": 112.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2LengthCv",
+      "label": "Length CV R",
+      "xMm": 92,
+      "yMm": 112.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "ch1Pitch",
+      "label": "Pitch L",
+      "xMm": 11.3,
+      "yMm": 18.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.2,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch1PlayKey",
+      "label": "PLAY L",
+      "xMm": 28.9,
+      "yMm": 17.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#bfe8c4",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "ch1Bank",
+      "label": "Bank L",
+      "xMm": 43.3,
+      "yMm": 14.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.4,
+      "color": "#e6c8e6",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "ch1Sample",
+      "label": "Sample L",
+      "xMm": 33.1,
+      "yMm": 31.7,
+      "kind": "knob",
+      "default": 1,
+      "diameterMm": 12.2,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "min": 1,
+      "max": 10
+    },
+    {
+      "id": "ch1Start",
+      "label": "Start Pos. L",
+      "xMm": 12.5,
+      "yMm": 43,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.2,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch1Reverse",
+      "label": "Reverse L",
+      "xMm": 7.4,
+      "yMm": 63.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7,
+      "color": "#bfe0f4",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "ch1Length",
+      "label": "Length L",
+      "xMm": 24.4,
+      "yMm": 66.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.2,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch2Pitch",
+      "label": "Pitch R",
+      "xMm": 89.6,
+      "yMm": 18.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.2,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch2PlayKey",
+      "label": "PLAY R",
+      "xMm": 72.6,
+      "yMm": 17.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#bfe8c4",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "ch2Bank",
+      "label": "Bank R",
+      "xMm": 58.2,
+      "yMm": 14.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.4,
+      "color": "#c9a8e8",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "ch2Sample",
+      "label": "Sample R",
+      "xMm": 67.4,
+      "yMm": 31.7,
+      "kind": "knob",
+      "default": 1,
+      "diameterMm": 12.2,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "min": 1,
+      "max": 10
+    },
+    {
+      "id": "ch2Start",
+      "label": "Start Pos. R",
+      "xMm": 88.1,
+      "yMm": 43,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.2,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch2Reverse",
+      "label": "Reverse R",
+      "xMm": 94.4,
+      "yMm": 63.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7,
+      "color": "#bfe0f4",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "ch2Length",
+      "label": "Length R",
+      "xMm": 77,
+      "yMm": 66.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.2,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "edit",
+      "label": "Edit Sample",
+      "xMm": 50.7,
+      "yMm": 23.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.6,
+      "color": "#141416",
+      "bezel": "#b9bbbe"
+    },
+    {
+      "id": "recKey",
+      "label": "REC",
+      "xMm": 45.2,
+      "yMm": 49.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "recBank",
+      "label": "Record Bank",
+      "xMm": 56.3,
+      "yMm": 49.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7,
+      "color": "#bfe8c4",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "recSample",
+      "label": "Record Sample",
+      "xMm": 50.9,
+      "yMm": 64.3,
+      "kind": "knob",
+      "default": 1,
+      "diameterMm": 12.2,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "min": 1,
+      "max": 10
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 3
+    },
+    {
+      "x": 94,
+      "y": 3
+    },
+    {
+      "x": 7.3,
+      "y": 125.4
+    },
+    {
+      "x": 94,
+      "y": 125.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://4mscompany.com/p.php?c=5&p=783",
+      "label": "4ms product page: size, depth, current, front photo"
+    },
+    {
+      "url": "https://4mscompany.com/media/STS/manual/STS-manual-1.5.pdf",
+      "label": "4ms STS manual for firmware v1.5: jacks, knobs, buttons"
+    },
+    {
+      "url": "https://4mscompany.com/p.php?c=7&p=846",
+      "label": "4ms: black faceplate, photo of the bare panel used for positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "silver"
+}

@@ -1,0 +1,174 @@
+{
+  "id": "4ms-company/shuffling-clock-multiplier",
+  "manufacturer": "4ms Company",
+  "model": "Shuffling Clock Multiplier",
+  "aliases": [
+    "SCM"
+  ],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Takes one clock and puts out eight faster ones at once, three steady and five that can be shuffled by a control voltage. A second control voltage rotates the multiplication amounts around the jacks.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 33,
+    "minus12Ma": 4,
+    "plus5Ma": 14
+  },
+  "powerSource": {
+    "url": "https://4mscompany.com/p.php?c=5&p=568",
+    "label": "Maker page: +12V 33mA with the 5V jumper internal (+5V 0), 19mA with it external (+5V 14mA); -12V 4mA. Larger figure per rail"
+  },
+  "ports": [
+    {
+      "id": "cvRotate",
+      "label": "Rotate",
+      "xMm": 4.7,
+      "yMm": 15.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvSlip",
+      "label": "Slip",
+      "xMm": 15.1,
+      "yMm": 15.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "clkIn",
+      "label": "In",
+      "xMm": 14,
+      "yMm": 27.4,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "x1",
+      "label": "x1",
+      "xMm": 14,
+      "yMm": 37.6,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "x2",
+      "label": "x2",
+      "xMm": 14,
+      "yMm": 47.7,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "s3",
+      "label": "S3",
+      "xMm": 14,
+      "yMm": 57.6,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "s4",
+      "label": "S4",
+      "xMm": 14,
+      "yMm": 67.7,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "s5",
+      "label": "S5",
+      "xMm": 14,
+      "yMm": 77.8,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "s6",
+      "label": "S6",
+      "xMm": 14,
+      "yMm": 88,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "s8",
+      "label": "S8",
+      "xMm": 14,
+      "yMm": 98.7,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "x8",
+      "label": "x8",
+      "xMm": 14,
+      "yMm": 108.9,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.9,
+      "y": 3
+    },
+    {
+      "x": 6.9,
+      "y": 125.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://4mscompany.com/p.php?c=5&p=568",
+      "label": "4ms product page: size, depth, current, front photo"
+    },
+    {
+      "url": "http://4mspedals.com/clocker/SCM/SCM-manual-1.2.pdf",
+      "label": "4ms SCM manual v1.2: jacks"
+    },
+    {
+      "url": "https://4mscompany.com/p.php?c=7&p=834",
+      "label": "4ms: black faceplate, photo of the bare panel used for positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "silver"
+}

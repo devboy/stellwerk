@@ -1,0 +1,356 @@
+{
+  "id": "after-later-audio/nrings",
+  "manufacturer": "After Later Audio",
+  "model": "nRings",
+  "aliases": [
+    "MicroRings",
+    "NanoRings"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A reduced-size version of the Rings resonator by Mutable Instruments, which turns clicks, noise or any audio into struck and plucked string and body tones. Every parameter has its own knob and CV amount control.",
+  "does": [
+    "source",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 120,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/0591/4309/4430/files/nrings.pdf",
+    "label": "Maker manual: +12 V: 120 mA, -12 V: 5 mA"
+  },
+  "ports": [
+    {
+      "id": "posCv",
+      "label": "POS",
+      "xMm": 6.65,
+      "yMm": 87.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 15
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 33.9,
+      "yMm": 87.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 160
+    },
+    {
+      "id": "brightCv",
+      "label": "BRIGHT",
+      "xMm": 5.6,
+      "yMm": 99.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "dampCv",
+      "label": "DAMP",
+      "xMm": 15.3,
+      "yMm": 99.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 25.3,
+      "yMm": 99.8,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "strum",
+      "label": "STRUM",
+      "xMm": 35.15,
+      "yMm": 99.8,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "shapeCv",
+      "label": "SHAPE",
+      "xMm": 5.6,
+      "yMm": 112.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 95
+    },
+    {
+      "id": "fmCv",
+      "label": "FM",
+      "xMm": 15.3,
+      "yMm": 112.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 25
+    },
+    {
+      "id": "odd",
+      "label": "ODD",
+      "xMm": 25.3,
+      "yMm": 112.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "even",
+      "label": "EVEN",
+      "xMm": 35.15,
+      "yMm": 112.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 60
+    }
+  ],
+  "controls": [
+    {
+      "id": "freqAtt",
+      "label": "FREQ CV amount",
+      "xMm": 9.95,
+      "yMm": 13.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 30.1,
+      "yMm": 13.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "shapeAtt",
+      "label": "SHAPE CV amount",
+      "xMm": 9.95,
+      "yMm": 29.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "shape",
+      "label": "SHAPE",
+      "xMm": 30.1,
+      "yMm": 29.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "brightAtt",
+      "label": "BRIGHT CV amount",
+      "xMm": 9.95,
+      "yMm": 44.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "bright",
+      "label": "BRIGHT",
+      "xMm": 30.1,
+      "yMm": 44.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "dampAtt",
+      "label": "DAMP CV amount",
+      "xMm": 9.95,
+      "yMm": 59.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "damp",
+      "label": "DAMP",
+      "xMm": 30.1,
+      "yMm": 59.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "posAtt",
+      "label": "POS CV amount",
+      "xMm": 9.95,
+      "yMm": 75,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "pos",
+      "label": "POS",
+      "xMm": 30.1,
+      "yMm": 75,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "type",
+      "label": "TYPE",
+      "xMm": 19.95,
+      "yMm": 36.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#1b1c1e",
+      "bezel": "#0c0c0d"
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 20,
+      "yMm": 52.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#1b1c1e",
+      "bezel": "#0c0c0d"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.9,
+      "y": 2.6
+    },
+    {
+      "x": 32.6,
+      "y": 2.6
+    },
+    {
+      "x": 7.65,
+      "y": 125.9
+    },
+    {
+      "x": 33.2,
+      "y": 125.9
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 19.9,
+      "y": 11.3,
+      "diameterMm": 4.4,
+      "color": "#1c1c1e",
+      "drive": "hex"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20261128104354/https://afterlateraudio.com/products/nrings",
+      "label": "Maker product page (web archive copy; the shop refused requests): width, current (110 mA on +12 V there; the manual’s larger figure is used), black and white panels"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0591/4309/4430/files/nrings.pdf",
+      "label": "Maker manual: width, depth, current, functions"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0591/4309/4430/products/nRings-Black-and-Gold-Aluminum-Product-Image.png",
+      "label": "Maker product picture: positions, labels, colours"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "white",
+      "name": "White"
+    }
+  ],
+  "defaultVariant": "black"
+}

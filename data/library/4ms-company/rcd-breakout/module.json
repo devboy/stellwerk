@@ -1,0 +1,140 @@
+{
+  "id": "4ms-company/rcd-breakout",
+  "manufacturer": "4ms Company",
+  "model": "RCD Breakout",
+  "aliases": [
+    "RCDBO"
+  ],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 29,
+  "description": "Switch panel for the Rotating Clock Divider that brings its back-side jumpers to the front: counting direction, gate or trigger outputs, division range, spread mode and auto-reset. It works only together with that module.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "ports": [],
+  "controls": [
+    {
+      "id": "counting",
+      "label": "Counting",
+      "xMm": 10.2,
+      "yMm": 28,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "down",
+        "up"
+      ],
+      "diameterMm": 7.6,
+      "axis": "horizontal"
+    },
+    {
+      "id": "gateTrig",
+      "label": "Gate / Trig",
+      "xMm": 10.2,
+      "yMm": 41.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Gate",
+        "Trig"
+      ],
+      "diameterMm": 7.6,
+      "axis": "horizontal"
+    },
+    {
+      "id": "maxDiv32",
+      "label": "Max Div 32",
+      "xMm": 10.2,
+      "yMm": 56.1,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "32",
+        "off"
+      ],
+      "diameterMm": 7.6,
+      "axis": "horizontal"
+    },
+    {
+      "id": "maxDiv16",
+      "label": "Max Div 16",
+      "xMm": 10.2,
+      "yMm": 69.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "16",
+        "off"
+      ],
+      "diameterMm": 7.6,
+      "axis": "horizontal"
+    },
+    {
+      "id": "spread",
+      "label": "Spread",
+      "xMm": 10.2,
+      "yMm": 83.7,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "on",
+        "off"
+      ],
+      "diameterMm": 7.6,
+      "axis": "horizontal"
+    },
+    {
+      "id": "autoReset",
+      "label": "Auto-Reset",
+      "xMm": 10.2,
+      "yMm": 97.7,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "16",
+        "off"
+      ],
+      "diameterMm": 7.6,
+      "axis": "horizontal"
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.4,
+      "y": 3
+    },
+    {
+      "x": 6.4,
+      "y": 125.3
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://4mscompany.com/p.php?c=5&p=514",
+      "label": "4ms product page: size, depth, current, front photo"
+    },
+    {
+      "url": "https://4mscompany.com/clocker/manual/RCD-manual-1.2.pdf",
+      "label": "4ms RCD manual v1.2: what the six switches set (jumper table)"
+    },
+    {
+      "url": "https://4mscompany.com/p.php?c=7&p=835",
+      "label": "4ms: black faceplate, photo of the bare panel used for positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "silver"
+}

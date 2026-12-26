@@ -1,0 +1,280 @@
+{
+  "id": "der-mann-mit-der-maschine/droid",
+  "manufacturer": "Der Mann mit der Maschine",
+  "model": "DROID Master",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "description": "The master module of the DROID system: a patchable CV processor with eight inputs and eight outputs, configured by a text file on a microSD card. Controller expanders add knobs and buttons to the patches it runs.",
+  "does": [
+    "utility",
+    "modulation",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 154,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://dermannmitdermaschine.de/download/droid-manual-blue-7.pdf",
+    "label": "Maker manual, hardware section: 154 mA on +12 V and 15 mA on -12 V."
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "Input 1",
+      "xMm": 4.95,
+      "yMm": 73.83,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 8,
+      "nutColor": "#202124",
+      "sleeveColor": "#37383c"
+    },
+    {
+      "id": "in2",
+      "label": "Input 2",
+      "xMm": 15.11,
+      "yMm": 73.83,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 8,
+      "nutColor": "#202124",
+      "sleeveColor": "#37383c"
+    },
+    {
+      "id": "in3",
+      "label": "Input 3",
+      "xMm": 25.28,
+      "yMm": 73.83,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 8,
+      "nutColor": "#202124",
+      "sleeveColor": "#37383c"
+    },
+    {
+      "id": "in4",
+      "label": "Input 4",
+      "xMm": 35.53,
+      "yMm": 73.83,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 8,
+      "nutColor": "#202124",
+      "sleeveColor": "#37383c"
+    },
+    {
+      "id": "in5",
+      "label": "Input 5",
+      "xMm": 4.95,
+      "yMm": 86.83,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 8,
+      "nutColor": "#202124",
+      "sleeveColor": "#37383c"
+    },
+    {
+      "id": "in6",
+      "label": "Input 6",
+      "xMm": 15.11,
+      "yMm": 86.83,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 8,
+      "nutColor": "#202124",
+      "sleeveColor": "#37383c"
+    },
+    {
+      "id": "in7",
+      "label": "Input 7",
+      "xMm": 25.28,
+      "yMm": 86.83,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 8,
+      "nutColor": "#202124",
+      "sleeveColor": "#37383c"
+    },
+    {
+      "id": "in8",
+      "label": "Input 8",
+      "xMm": 35.53,
+      "yMm": 86.83,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 8,
+      "nutColor": "#202124",
+      "sleeveColor": "#37383c"
+    },
+    {
+      "id": "out1",
+      "label": "Output 1",
+      "xMm": 4.95,
+      "yMm": 99.83,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 8,
+      "nutColor": "#202124",
+      "sleeveColor": "#37383c"
+    },
+    {
+      "id": "out2",
+      "label": "Output 2",
+      "xMm": 15.11,
+      "yMm": 99.83,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 8,
+      "nutColor": "#202124",
+      "sleeveColor": "#37383c"
+    },
+    {
+      "id": "out3",
+      "label": "Output 3",
+      "xMm": 25.28,
+      "yMm": 99.83,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 8,
+      "nutColor": "#202124",
+      "sleeveColor": "#37383c"
+    },
+    {
+      "id": "out4",
+      "label": "Output 4",
+      "xMm": 35.53,
+      "yMm": 99.83,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 8,
+      "nutColor": "#202124",
+      "sleeveColor": "#37383c"
+    },
+    {
+      "id": "out5",
+      "label": "Output 5",
+      "xMm": 4.95,
+      "yMm": 112.83,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 8,
+      "nutColor": "#202124",
+      "sleeveColor": "#37383c"
+    },
+    {
+      "id": "out6",
+      "label": "Output 6",
+      "xMm": 15.11,
+      "yMm": 112.83,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 8,
+      "nutColor": "#202124",
+      "sleeveColor": "#37383c"
+    },
+    {
+      "id": "out7",
+      "label": "Output 7",
+      "xMm": 25.28,
+      "yMm": 112.83,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 8,
+      "nutColor": "#202124",
+      "sleeveColor": "#37383c"
+    },
+    {
+      "id": "out8",
+      "label": "Output 8",
+      "xMm": 35.53,
+      "yMm": 112.83,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 8,
+      "nutColor": "#202124",
+      "sleeveColor": "#37383c"
+    }
+  ],
+  "controls": [
+    {
+      "id": "reload",
+      "label": "Reload",
+      "xMm": 10.03,
+      "yMm": 15.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.8,
+      "color": "#c4c6c8",
+      "bezel": "#96989a",
+      "capFinish": "metal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://dermannmitdermaschine.de/download/droid-manual-blue-7.pdf",
+      "label": "Maker manual (firmware blue-7): front panel rendering, hardware section with width, jacks, controls and current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 3.08
+    },
+    {
+      "x": 33.03,
+      "y": 3.08
+    },
+    {
+      "x": 7.45,
+      "y": 125.42
+    },
+    {
+      "x": 33.03,
+      "y": 125.42
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 20.2,
+      "y": 15.5,
+      "diameterMm": 3,
+      "color": "#111111"
+    }
+  ]
+}

@@ -1,0 +1,443 @@
+{
+  "variants": {
+    "4ms-company/wav-recorder/silver": {
+      "panel": "#ececea",
+      "ink": "#14141a",
+      "finish": "powder",
+      "lamp": "#d9dcc4",
+      "lr": "#a9aaab",
+      "lw": "#a9aaab",
+      "lb": "#a9aaab",
+      "card": "#141418"
+    },
+    "4ms-company/wav-recorder/black": {
+      "panel": "#101012",
+      "ink": "#f2f2ee",
+      "finish": "satin",
+      "lamp": "#d6d6d2",
+      "lr": "#e0525a",
+      "lw": "#d9dadb",
+      "lb": "#7ccbe2",
+      "card": "#55565a"
+    }
+  },
+  "maker": "4ms",
+  "title": {
+    "text": " ",
+    "at": [
+      3,
+      127
+    ],
+    "cap": 0.1,
+    "length": 0.1
+  },
+  "sign": {
+    "at": [
+      21,
+      5.4
+    ],
+    "cap": 3.4,
+    "length": 9
+  },
+  "screwStyle": "slot",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 3.4,
+      "y": 44.8,
+      "d": 2.9,
+      "color": "$lr"
+    },
+    {
+      "x": 3.4,
+      "y": 50,
+      "d": 2.9,
+      "color": "$lw"
+    },
+    {
+      "x": 3.4,
+      "y": 55.4,
+      "d": 2.9,
+      "color": "$lb"
+    },
+    {
+      "x": 3.4,
+      "y": 60.7,
+      "d": 2.9,
+      "color": "$lb"
+    },
+    {
+      "x": 26.8,
+      "y": 44.8,
+      "d": 2.9,
+      "color": "$lr"
+    },
+    {
+      "x": 26.8,
+      "y": 50,
+      "d": 2.9,
+      "color": "$lw"
+    },
+    {
+      "x": 26.8,
+      "y": 55.4,
+      "d": 2.9,
+      "color": "$lb"
+    },
+    {
+      "x": 26.8,
+      "y": 60.7,
+      "d": 2.9,
+      "color": "$lb"
+    },
+    {
+      "x": 12,
+      "y": 27.7,
+      "d": 2.6,
+      "color": "$lb"
+    }
+  ],
+  "print": [
+    {
+      "text": "Record",
+      "at": [
+        6.2,
+        11.3
+      ],
+      "cap": 1.9,
+      "length": 7.4
+    },
+    {
+      "text": "Playback",
+      "at": [
+        6.4,
+        23.1
+      ],
+      "cap": 2,
+      "length": 9
+    },
+    {
+      "line": [
+        [
+          10.3,
+          17.4
+        ],
+        [
+          19.4,
+          17.4
+        ]
+      ]
+    },
+    {
+      "box": [
+        4.9,
+        26.8,
+        3.2,
+        12.9
+      ],
+      "fill": "$card",
+      "radius": 0.5,
+      "free": true
+    },
+    {
+      "line": [
+        [
+          8.3,
+          34.2
+        ],
+        [
+          12.2,
+          34.2
+        ],
+        [
+          12.2,
+          32.8
+        ]
+      ]
+    },
+    {
+      "text": "Busy",
+      "at": [
+        12.4,
+        30.7
+      ],
+      "cap": 1.6,
+      "length": 4.4
+    },
+    {
+      "line": [
+        [
+          17,
+          38.6
+        ],
+        [
+          17.5,
+          38.6
+        ],
+        [
+          17.5,
+          36.6
+        ],
+        [
+          18.5,
+          36.6
+        ],
+        [
+          18.5,
+          38.6
+        ],
+        [
+          19,
+          38.6
+        ]
+      ],
+      "color": "$ink",
+      "weight": 0.3
+    },
+    {
+      "text": "Record",
+      "at": [
+        24,
+        37.5
+      ],
+      "cap": 2.3,
+      "length": 9,
+      "weight": 900
+    },
+    {
+      "text": "Clip",
+      "at": [
+        15.1,
+        44.7
+      ],
+      "cap": 1.9,
+      "length": 4
+    },
+    {
+      "text": "0dB",
+      "at": [
+        15.1,
+        61.9
+      ],
+      "cap": 1.8,
+      "length": 4
+    },
+    {
+      "line": [
+        [
+          6.3,
+          78.7
+        ],
+        [
+          7.1,
+          78.7
+        ]
+      ],
+      "color": "$ink",
+      "weight": 0.3
+    },
+    {
+      "ring": [
+        8,
+        78.7
+      ],
+      "r": 0.55,
+      "color": "$ink",
+      "weight": 0.3
+    },
+    {
+      "ring": [
+        9.1,
+        78.7
+      ],
+      "r": 0.55,
+      "color": "$ink",
+      "weight": 0.3
+    },
+    {
+      "text": "+20dB",
+      "at": [
+        23.6,
+        78.5
+      ],
+      "cap": 1.7,
+      "length": 5.6
+    },
+    {
+      "text": "Input Gain",
+      "at": [
+        15.2,
+        82.4
+      ],
+      "cap": 2.3,
+      "length": 13.8
+    },
+    {
+      "text": "IN",
+      "at": [
+        14.9,
+        89.4
+      ],
+      "cap": 2.3,
+      "length": 3.2
+    },
+    {
+      "text": "Left",
+      "at": [
+        7.9,
+        100.5
+      ],
+      "cap": 2,
+      "length": 4
+    },
+    {
+      "text": "Right",
+      "at": [
+        21.9,
+        100.5
+      ],
+      "cap": 2,
+      "length": 5
+    },
+    {
+      "text": "OUT",
+      "at": [
+        15.2,
+        103.7
+      ],
+      "cap": 2.3,
+      "length": 6.4
+    },
+    {
+      "text": "WAV RECORDER",
+      "at": [
+        15.3,
+        119.1
+      ],
+      "cap": 2.4,
+      "length": 25,
+      "weight": 900
+    },
+    {
+      "arc": "inputGain",
+      "r": 7.3,
+      "from": -144.91,
+      "to": -137.09,
+      "weight": 0.75
+    },
+    {
+      "arc": "inputGain",
+      "r": 7.3,
+      "from": -124.76,
+      "to": -116.95,
+      "weight": 0.75
+    },
+    {
+      "arc": "inputGain",
+      "r": 7.3,
+      "from": -104.62,
+      "to": -96.81,
+      "weight": 0.75
+    },
+    {
+      "arc": "inputGain",
+      "r": 7.3,
+      "from": -84.48,
+      "to": -76.67,
+      "weight": 0.75
+    },
+    {
+      "arc": "inputGain",
+      "r": 7.3,
+      "from": -64.33,
+      "to": -56.52,
+      "weight": 0.75
+    },
+    {
+      "arc": "inputGain",
+      "r": 7.3,
+      "from": -44.19,
+      "to": -36.38,
+      "weight": 0.75
+    },
+    {
+      "arc": "inputGain",
+      "r": 7.3,
+      "from": -24.05,
+      "to": -16.24,
+      "weight": 0.75
+    },
+    {
+      "arc": "inputGain",
+      "r": 7.3,
+      "from": 16.24,
+      "to": 24.05,
+      "weight": 0.75
+    },
+    {
+      "arc": "inputGain",
+      "r": 7.3,
+      "from": 36.38,
+      "to": 44.19,
+      "weight": 0.75
+    },
+    {
+      "arc": "inputGain",
+      "r": 7.3,
+      "from": 56.52,
+      "to": 64.33,
+      "weight": 0.75
+    },
+    {
+      "arc": "inputGain",
+      "r": 7.3,
+      "from": 76.67,
+      "to": 84.48,
+      "weight": 0.75
+    },
+    {
+      "arc": "inputGain",
+      "r": 7.3,
+      "from": 96.81,
+      "to": 104.62,
+      "weight": 0.75
+    },
+    {
+      "arc": "inputGain",
+      "r": 7.3,
+      "from": 116.95,
+      "to": 124.76,
+      "weight": 0.75
+    },
+    {
+      "arc": "inputGain",
+      "r": 7.3,
+      "from": 137.09,
+      "to": 144.91,
+      "weight": 0.75
+    },
+    {
+      "line": [
+        [
+          15.15,
+          63.5
+        ],
+        [
+          15.15,
+          65.3
+        ]
+      ],
+      "weight": 0.75
+    }
+  ],
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  }
+}

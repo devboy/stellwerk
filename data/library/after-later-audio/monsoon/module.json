@@ -1,0 +1,415 @@
+{
+  "id": "after-later-audio/monsoon",
+  "manufacturer": "After Later Audio",
+  "model": "Monsoon",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "description": "A version of the Clouds granular audio processor by Mutable Instruments with sliders for position, size, density and texture. Wet mix, stereo spread, feedback and reverb each have their own knob and CV input.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 120,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/0591/4309/4430/files/monsoon-guide-1.2.1.pdf",
+    "label": "Maker guide: about 120 mA from +12V and 10 mA from -12V"
+  },
+  "ports": [
+    {
+      "id": "wetCv",
+      "label": "WET CV",
+      "xMm": 9.7,
+      "yMm": 89.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 15
+    },
+    {
+      "id": "panCv",
+      "label": "PAN CV",
+      "xMm": 23.7,
+      "yMm": 89.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 160
+    },
+    {
+      "id": "feedbackCv",
+      "label": "FBK CV",
+      "xMm": 37.6,
+      "yMm": 89.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "reverbCv",
+      "label": "RVB CV",
+      "xMm": 51.7,
+      "yMm": 89.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 5.6,
+      "yMm": 100.3,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 15.35,
+      "yMm": 100.3,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "positionCv",
+      "label": "POS",
+      "xMm": 25.5,
+      "yMm": 100.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 95
+    },
+    {
+      "id": "densityCv",
+      "label": "DENS",
+      "xMm": 35.85,
+      "yMm": 100.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 25
+    },
+    {
+      "id": "sizeCv",
+      "label": "SIZE",
+      "xMm": 45.9,
+      "yMm": 100.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "textureCv",
+      "label": "TEXT",
+      "xMm": 55.8,
+      "yMm": 100.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "inL",
+      "label": "IN L",
+      "xMm": 5.6,
+      "yMm": 112.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 105
+    },
+    {
+      "id": "inR",
+      "label": "IN R",
+      "xMm": 15.35,
+      "yMm": 112.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 5
+    },
+    {
+      "id": "freezeIn",
+      "label": "FREEZE",
+      "xMm": 35.85,
+      "yMm": 112.3,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 15
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 45.9,
+      "yMm": 112.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 160
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 55.8,
+      "yMm": 112.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 70
+    }
+  ],
+  "controls": [
+    {
+      "id": "display",
+      "label": "DISP",
+      "xMm": 10,
+      "yMm": 13.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#1b1c1e",
+      "bezel": "#0c0c0d"
+    },
+    {
+      "id": "write",
+      "label": "WRITE",
+      "xMm": 50.85,
+      "yMm": 13.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#1b1c1e",
+      "bezel": "#0c0c0d"
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 9.75,
+      "yMm": 28.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "inGain",
+      "label": "IN GAIN",
+      "xMm": 9.75,
+      "yMm": 48.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "position",
+      "label": "POS",
+      "xMm": 25.65,
+      "yMm": 39.8,
+      "kind": "fader",
+      "default": 5,
+      "travelMm": 38.5,
+      "diameterMm": 2.4,
+      "capWidthMm": 2.4,
+      "capLengthMm": 3.8,
+      "color": "#b9b6b0",
+      "grip": "lit",
+      "markColor": "#e8c8a0"
+    },
+    {
+      "id": "density",
+      "label": "DENS",
+      "xMm": 35.5,
+      "yMm": 39.8,
+      "kind": "fader",
+      "default": 5,
+      "travelMm": 38.5,
+      "diameterMm": 2.4,
+      "capWidthMm": 2.4,
+      "capLengthMm": 3.8,
+      "color": "#b9b6b0",
+      "grip": "lit",
+      "markColor": "#e8c8a0"
+    },
+    {
+      "id": "size",
+      "label": "SIZE",
+      "xMm": 45.45,
+      "yMm": 39.8,
+      "kind": "fader",
+      "default": 5,
+      "travelMm": 38.5,
+      "diameterMm": 2.4,
+      "capWidthMm": 2.4,
+      "capLengthMm": 3.8,
+      "color": "#b9b6b0",
+      "grip": "lit",
+      "markColor": "#e8c8a0"
+    },
+    {
+      "id": "texture",
+      "label": "TEXT",
+      "xMm": 55.35,
+      "yMm": 39.8,
+      "kind": "fader",
+      "default": 5,
+      "travelMm": 38.5,
+      "diameterMm": 2.4,
+      "capWidthMm": 2.4,
+      "capLengthMm": 3.8,
+      "color": "#b9b6b0",
+      "grip": "lit",
+      "markColor": "#e8c8a0"
+    },
+    {
+      "id": "wet",
+      "label": "WET",
+      "xMm": 9.7,
+      "yMm": 73.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "pan",
+      "label": "PAN",
+      "xMm": 23.7,
+      "yMm": 73.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "feedback",
+      "label": "FBK",
+      "xMm": 37.6,
+      "yMm": 73.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "reverb",
+      "label": "RVB",
+      "xMm": 51.7,
+      "yMm": 73.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "freeze",
+      "label": "FREEZE",
+      "xMm": 25.45,
+      "yMm": 112.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.6,
+      "color": "#d9d6e4",
+      "bezel": "#0c0c0d"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 2.9
+    },
+    {
+      "x": 53.6,
+      "y": 2.9
+    },
+    {
+      "x": 7.8,
+      "y": 125.1
+    },
+    {
+      "x": 53.4,
+      "y": 125.1
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20260718133845/https://afterlateraudio.com/products/monsoon",
+      "label": "Maker product page (web archive copy; the shop refused requests): width, current, black and white panels"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0591/4309/4430/files/monsoon-guide-1.2.1.pdf",
+      "label": "Guide for the Monsoon: controls, inputs, outputs, current"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0591/4309/4430/products/Monsoon.png",
+      "label": "Maker product picture: positions, labels, colours"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0591/4309/4430/products/Monsoon-White-Gold-Module.png",
+      "label": "Maker picture of the white panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "white",
+      "name": "White"
+    }
+  ],
+  "defaultVariant": "black"
+}

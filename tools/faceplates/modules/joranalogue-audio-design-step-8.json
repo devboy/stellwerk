@@ -1,0 +1,506 @@
+{
+ "variants": {
+  "joranalogue-audio-design/step-8": {
+   "panel": "#d3d4d5",
+   "ink": "#19191b",
+   "band": "#1c1c1f",
+   "rev": "#f4f4f2",
+   "finish": "brushed"
+  }
+ },
+ "maker": "",
+ "name": "",
+ "screwStyle": "hole",
+ "title": {
+  "at": [
+   1.5,
+   9.9
+  ],
+  "cap": 0.5
+ },
+ "sign": {
+  "at": [
+   79.78,
+   9.9
+  ],
+  "cap": 0.5,
+  "length": 0.5
+ },
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 5.6,
+   "y": 101.5,
+   "d": 2.9,
+   "color": "#d8dbd2",
+   "lit": false
+  },
+  {
+   "x": 15.7,
+   "y": 101.5,
+   "d": 2.9,
+   "color": "#d8dbd2",
+   "lit": false
+  },
+  {
+   "x": 25.75,
+   "y": 101.5,
+   "d": 2.9,
+   "color": "#d8dbd2",
+   "lit": false
+  },
+  {
+   "x": 35.8,
+   "y": 101.5,
+   "d": 2.9,
+   "color": "#d8dbd2",
+   "lit": false
+  },
+  {
+   "x": 45.85,
+   "y": 101.5,
+   "d": 2.9,
+   "color": "#d8dbd2",
+   "lit": false
+  },
+  {
+   "x": 55.9,
+   "y": 101.5,
+   "d": 2.9,
+   "color": "#d8dbd2",
+   "lit": false
+  },
+  {
+   "x": 65.95,
+   "y": 101.5,
+   "d": 2.9,
+   "color": "#d8dbd2",
+   "lit": false
+  },
+  {
+   "x": 76,
+   "y": 101.5,
+   "d": 2.9,
+   "color": "#d8dbd2",
+   "lit": false
+  }
+ ],
+ "print": [
+  {
+   "box": [
+    -0.6,
+    -0.8,
+    82.48,
+    10.05
+   ],
+   "radius": 0,
+   "fill": "$band",
+   "color": "$band"
+  },
+  {
+   "box": [
+    -0.6,
+    119.33,
+    82.48,
+    10.4
+   ],
+   "radius": 0,
+   "fill": "$band",
+   "color": "$band"
+  },
+  {
+   "text": "STEP 8",
+   "at": [
+    40.64,
+    2.8
+   ],
+   "cap": 2.66,
+   "length": 12.85,
+   "weight": 600,
+   "color": "$rev"
+  },
+  {
+   "text": "SEQUENTIAL TRACKING/SAMPLING REGISTER",
+   "at": [
+    40.64,
+    6.8
+   ],
+   "cap": 1.85,
+   "length": 58.6,
+   "weight": 400,
+   "color": "$rev"
+  },
+  {
+   "text": "Joranalogue",
+   "at": [
+    40.64,
+    122.75
+   ],
+   "cap": 2.9,
+   "length": 25,
+   "weight": 500,
+   "color": "$rev"
+  },
+  {
+   "text": "AUDIO DESIGN",
+   "at": [
+    40.64,
+    126.3
+   ],
+   "cap": 1.8,
+   "length": 27.4,
+   "weight": 300,
+   "color": "$rev"
+  },
+  {
+   "text": "CYCLE",
+   "at": [
+    5.75,
+    22.5
+   ],
+   "cap": 1.8,
+   "length": 7.81,
+   "weight": 650
+  },
+  {
+   "text": "SHIFT",
+   "at": [
+    15.75,
+    22.5
+   ],
+   "cap": 1.8,
+   "length": 6.86,
+   "weight": 650
+  },
+  {
+   "text": "SOLO",
+   "at": [
+    25.35,
+    22.5
+   ],
+   "cap": 1.8,
+   "length": 6.37,
+   "weight": 650
+  },
+  {
+   "text": "ALL",
+   "at": [
+    37.45,
+    22.5
+   ],
+   "cap": 1.8,
+   "length": 4.37,
+   "weight": 650
+  },
+  {
+   "text": "TRACK",
+   "at": [
+    46.35,
+    22.5
+   ],
+   "cap": 1.8,
+   "length": 8.17,
+   "weight": 650
+  },
+  {
+   "text": "SMP.",
+   "at": [
+    56.7,
+    22.5
+   ],
+   "cap": 1.8,
+   "length": 5.99,
+   "weight": 650
+  },
+  {
+   "text": "+5",
+   "at": [
+    5.6,
+    70
+   ],
+   "cap": 1.8,
+   "length": 3.35,
+   "weight": 650
+  },
+  {
+   "shape": [
+    [
+     4,
+     71.2
+    ],
+    [
+     7.2,
+     71.2
+    ],
+    [
+     5.6,
+     73.84
+    ]
+   ],
+   "fill": "$ink",
+   "color": "$ink"
+  },
+  {
+   "text": "IN",
+   "at": [
+    5.6,
+    83.5
+   ],
+   "cap": 1.8,
+   "length": 2.36,
+   "weight": 650
+  },
+  {
+   "text": "STEP",
+   "at": [
+    15.7,
+    83.5
+   ],
+   "cap": 1.8,
+   "length": 6.26,
+   "weight": 650
+  },
+  {
+   "box": [
+    22.23,
+    82.3,
+    7.05,
+    2.4
+   ],
+   "radius": 0.6,
+   "fill": "$ink",
+   "color": "$ink"
+  },
+  {
+   "text": "STEP",
+   "at": [
+    25.75,
+    83.5
+   ],
+   "cap": 1.71,
+   "length": 5.95,
+   "color": "$rev",
+   "weight": 650
+  },
+  {
+   "text": "PAUSE",
+   "at": [
+    35.8,
+    83.5
+   ],
+   "cap": 1.8,
+   "length": 8.14,
+   "weight": 650
+  },
+  {
+   "text": "REV.",
+   "at": [
+    45.85,
+    83.5
+   ],
+   "cap": 1.8,
+   "length": 5.42,
+   "weight": 650
+  },
+  {
+   "text": "RESET",
+   "at": [
+    55.9,
+    83.5
+   ],
+   "cap": 1.8,
+   "length": 7.7,
+   "weight": 650
+  },
+  {
+   "text": "STAGE",
+   "at": [
+    65.95,
+    83.5
+   ],
+   "cap": 1.8,
+   "length": 7.94,
+   "weight": 650
+  },
+  {
+   "box": [
+    72.27,
+    82.3,
+    7.46,
+    2.4
+   ],
+   "radius": 0.6,
+   "fill": "$ink",
+   "color": "$ink"
+  },
+  {
+   "text": "SCAN",
+   "at": [
+    76,
+    83.5
+   ],
+   "cap": 1.71,
+   "length": 6.36,
+   "color": "$rev",
+   "weight": 650
+  },
+  {
+   "line": [
+    [
+     5.6,
+     103.2
+    ],
+    [
+     5.6,
+     107.6
+    ]
+   ],
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     15.7,
+     103.2
+    ],
+    [
+     15.7,
+     107.6
+    ]
+   ],
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     25.75,
+     103.2
+    ],
+    [
+     25.75,
+     107.6
+    ]
+   ],
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     35.8,
+     103.2
+    ],
+    [
+     35.8,
+     107.6
+    ]
+   ],
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     45.85,
+     103.2
+    ],
+    [
+     45.85,
+     107.6
+    ]
+   ],
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     55.9,
+     103.2
+    ],
+    [
+     55.9,
+     107.6
+    ]
+   ],
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     65.95,
+     103.2
+    ],
+    [
+     65.95,
+     107.6
+    ]
+   ],
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     76,
+     103.2
+    ],
+    [
+     76,
+     107.6
+    ]
+   ],
+   "weight": 0.4
+  },
+  {
+   "box": [
+    0.85,
+    95.95,
+    79.8,
+    2.5
+   ],
+   "radius": 0.6,
+   "fill": "$ink",
+   "color": "$ink"
+  },
+  {
+   "text": "ANALOGUE OUTPUTS",
+   "at": [
+    40.75,
+    97.2
+   ],
+   "cap": 1.8,
+   "length": 24.91,
+   "color": "$rev",
+   "weight": 500
+  },
+  {
+   "box": [
+    0.85,
+    116.2,
+    79.8,
+    2.5
+   ],
+   "radius": 0.6,
+   "fill": "$ink",
+   "color": "$ink"
+  },
+  {
+   "text": "GATE OUTPUTS",
+   "at": [
+    40.75,
+    117.45
+   ],
+   "cap": 1.8,
+   "length": 18.34,
+   "color": "$rev",
+   "weight": 500
+  }
+ ]
+}

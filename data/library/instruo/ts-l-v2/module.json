@@ -1,0 +1,296 @@
+{
+  "id": "instruo/ts-l-v2",
+  "manufacturer": "Instruō",
+  "model": "Tš-L v2",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 42,
+  "description": "Analog triangle-core oscillator with square or sub, triangle and sine outputs, a voltage controlled wavefolder and a second pulse width shaper. Linear and exponential FM, soft sync and an LFO mode make it a compact voice or modulation source.",
+  "does": [
+    "source",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.instruomodular.com/wp-content/uploads/2024/02/Ts-L-V2-Manual.pdf",
+    "label": "Instruō manual and product page: +12V 60mA, -12V 40mA"
+  },
+  "ports": [
+    {
+      "id": "vOct",
+      "label": "1V/OCT",
+      "xMm": 7.58,
+      "yMm": 29.92,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 7.08,
+      "yMm": 41.0,
+      "direction": "in",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 7.08,
+      "yMm": 51.67,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "square",
+      "label": "SQUARE",
+      "xMm": 5.42,
+      "yMm": 67.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "triangle",
+      "label": "TRIANGLE",
+      "xMm": 15.17,
+      "yMm": 67.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "sine",
+      "label": "SINE",
+      "xMm": 24.75,
+      "yMm": 67.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "pulse",
+      "label": "PULSE",
+      "xMm": 7.08,
+      "yMm": 78.08,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "fold",
+      "label": "FOLD",
+      "xMm": 23.17,
+      "yMm": 78.08,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "pwmCv",
+      "label": "PWM CV",
+      "xMm": 7.08,
+      "yMm": 87.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "foldCv",
+      "label": "FOLD CV",
+      "xMm": 23.0,
+      "yMm": 87.92,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "lfo",
+      "label": "LFO",
+      "xMm": 4.25,
+      "yMm": 13.08,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#f4f6ff"
+    },
+    {
+      "id": "coarse",
+      "label": "COARSE",
+      "xMm": 14.75,
+      "yMm": 15.83,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.5,
+      "color": "#ecede9",
+      "bodyColor": "#1a1a1c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "fine",
+      "label": "FINE",
+      "xMm": 22.5,
+      "yMm": 30.08,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "linExp",
+      "label": "LIN/EXP",
+      "xMm": 22.5,
+      "yMm": 40.83,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LIN",
+        "EXP"
+      ],
+      "default": "LIN",
+      "diameterMm": 5.5,
+      "axis": "horizontal",
+      "nut": "round"
+    },
+    {
+      "id": "fmAtt",
+      "label": "FM AMOUNT",
+      "xMm": 22.5,
+      "yMm": 51.42,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "sub",
+      "label": "SUB",
+      "xMm": 5.33,
+      "yMm": 59.33,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "-2 OCT",
+        "-1 OCT",
+        "UNISON"
+      ],
+      "default": "-1 OCT",
+      "diameterMm": 5.5,
+      "axis": "horizontal",
+      "nut": "round"
+    },
+    {
+      "id": "pwmCvAtt",
+      "label": "PWM CV AMOUNT",
+      "xMm": 7.33,
+      "yMm": 97.67,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "foldAtt",
+      "label": "FOLD",
+      "xMm": 23.0,
+      "yMm": 97.67,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "pwm",
+      "label": "PWM SHAPE",
+      "xMm": 7.17,
+      "yMm": 111.42,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "symmetry",
+      "label": "SYMMETRY",
+      "xMm": 22.67,
+      "yMm": 111.42,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.instruomodular.com/product/tsl/",
+      "label": "Instruō product page: depth 42 mm, current, panel photo"
+    },
+    {
+      "url": "https://www.instruomodular.com/wp-content/uploads/2024/02/Ts-L-V2-Manual.pdf",
+      "label": "Instruō manual: HP, depth 35 mm, current, inputs, outputs, controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.2,
+      "y": 3
+    },
+    {
+      "x": 7.2,
+      "y": 125.4
+    }
+  ]
+}

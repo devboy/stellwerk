@@ -1,0 +1,136 @@
+{
+  "id": "4ms-company/buffered-multiple",
+  "manufacturer": "4ms Company",
+  "model": "Buffered Multiple",
+  "aliases": [
+    "Buff Mult"
+  ],
+  "variant": "",
+  "hp": 3,
+  "panelHeightMm": 128.5,
+  "depthMm": 18,
+  "description": "Two buffered one-to-three multiples that chain into a single one-to-six, each with a two-colour lamp for positive and negative voltage. Useful for sharing clocks and control voltages and for seeing what a signal does.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 13,
+    "minus12Ma": 13,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://4mscompany.com/p.php?c=5&p=597",
+    "label": "Maker page: +12V 13mA, -12V 13mA, +5V not used"
+  },
+  "ports": [
+    {
+      "id": "inA",
+      "label": "In 1",
+      "xMm": 7.3,
+      "yMm": 15.8,
+      "direction": "in",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 7.3,
+      "yMm": 28,
+      "direction": "out",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 7.3,
+      "yMm": 40.1,
+      "direction": "out",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out3",
+      "label": "Out 3",
+      "xMm": 7.3,
+      "yMm": 52.3,
+      "direction": "out",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "inB",
+      "label": "In 2",
+      "xMm": 7.3,
+      "yMm": 64.4,
+      "direction": "in",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out4",
+      "label": "Out 4",
+      "xMm": 7.3,
+      "yMm": 76.5,
+      "direction": "out",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out5",
+      "label": "Out 5",
+      "xMm": 7.3,
+      "yMm": 88.7,
+      "direction": "out",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out6",
+      "label": "Out 6",
+      "xMm": 7.3,
+      "yMm": 101.2,
+      "direction": "out",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 3
+    },
+    {
+      "x": 7.3,
+      "y": 125.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://4mscompany.com/p.php?c=5&p=597",
+      "label": "4ms product page: size, depth, current, front photo"
+    },
+    {
+      "url": "https://4mscompany.com/media/BuffMult/manual/BUFFMULT-manual-1.1.1.pdf",
+      "label": "4ms Buff Mult manual v1.1.1: jacks, LEDs, normalling"
+    },
+    {
+      "url": "https://4mscompany.com/p.php?c=7&p=850",
+      "label": "4ms: black faceplate, photo of the bare panel used for positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "silver"
+}

@@ -1,0 +1,158 @@
+{
+  "id": "4ms-company/wav-recorder",
+  "manufacturer": "4ms Company",
+  "model": "WAV Recorder",
+  "aliases": [
+    "WAV"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Stereo recorder that writes line or modular signals to a microSD card as WAV files and plays them back. A trigger input starts and stops it, so a patch can be captured in time with a clock or several units started together.",
+  "does": [
+    "source",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 112,
+    "minus12Ma": 12,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://4mscompany.com/p.php?c=5&p=811",
+    "label": "Maker page: +12V 112mA, -12V 12mA, +5V not used"
+  },
+  "ports": [
+    {
+      "id": "recordTrig",
+      "label": "Record trigger",
+      "xMm": 23,
+      "yMm": 30,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "inL",
+      "label": "In Left",
+      "xMm": 7.7,
+      "yMm": 93.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "inR",
+      "label": "In Right",
+      "xMm": 22.2,
+      "yMm": 93.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "outL",
+      "label": "Out Left",
+      "xMm": 7.7,
+      "yMm": 108.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "outR",
+      "label": "Out Right",
+      "xMm": 22.2,
+      "yMm": 108.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "mode",
+      "label": "Record / Playback",
+      "xMm": 5.9,
+      "yMm": 17.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Playback",
+        "Record"
+      ],
+      "diameterMm": 6.6,
+      "default": 1
+    },
+    {
+      "id": "recordButton",
+      "label": "Record / Play",
+      "xMm": 23,
+      "yMm": 17.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "inputGain",
+      "label": "Input Gain",
+      "xMm": 15.1,
+      "yMm": 72.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://4mscompany.com/p.php?c=5&p=811",
+      "label": "4ms product page: size, depth, current, front photo"
+    },
+    {
+      "url": "https://4mscompany.com/media/REC/manual/WAV-Recorder-v1.2a.pdf",
+      "label": "4ms WAV Recorder manual v1.2a: controls, jacks"
+    },
+    {
+      "url": "https://4mscompany.com/p.php?c=7&p=852",
+      "label": "4ms: black faceplate, photo of the bare panel used for positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "silver"
+}

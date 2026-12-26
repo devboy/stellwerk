@@ -1,0 +1,187 @@
+{
+  "id": "monome/ansible",
+  "manufacturer": "Monome",
+  "model": "Ansible",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "description": "A companion module that turns a grid, an arc or a USB MIDI controller into a sequencer or voice interface for the rack, with four voltage and four trigger outputs. It can also extend a Teletype; on its own it does nothing.",
+  "does": [
+    "sequencer",
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 200,
+    "minus12Ma": 19,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20190824161501/https://market.monome.org/products/ansible",
+    "label": "Monome shop page (web archive): +12v - 200ma, -12v - 19ma, +5v - none"
+  },
+  "ports": [
+    {
+      "id": "trOut1",
+      "label": "TR 1",
+      "xMm": 8.85,
+      "yMm": 21.47,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "trOut2",
+      "label": "TR 2",
+      "xMm": 8.85,
+      "yMm": 34.58,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "trOut3",
+      "label": "TR 3",
+      "xMm": 8.85,
+      "yMm": 47.29,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "trOut4",
+      "label": "TR 4",
+      "xMm": 8.85,
+      "yMm": 60.4,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cvOut1",
+      "label": "CV 1",
+      "xMm": 21.55,
+      "yMm": 28.52,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 50
+    },
+    {
+      "id": "cvOut2",
+      "label": "CV 2",
+      "xMm": 21.55,
+      "yMm": 41.47,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 52
+    },
+    {
+      "id": "cvOut3",
+      "label": "CV 3",
+      "xMm": 21.55,
+      "yMm": 54.25,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cvOut4",
+      "label": "CV 4",
+      "xMm": 21.55,
+      "yMm": 67.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 28
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 8.44,
+      "yMm": 102.19,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 21.55,
+      "yMm": 102.19,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "key1",
+      "label": "KEY 1",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 8.77,
+      "yMm": 89.82,
+      "diameterMm": 5.41,
+      "color": "#161618"
+    },
+    {
+      "id": "key2",
+      "label": "KEY 2",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 21.47,
+      "yMm": 89.82,
+      "diameterMm": 5.41,
+      "color": "#161618"
+    },
+    {
+      "id": "modeKey",
+      "label": "MODE KEY",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 23.84,
+      "yMm": 118.17,
+      "diameterMm": 5.41,
+      "color": "#161618"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.54,
+      "y": 3.03
+    },
+    {
+      "x": 7.54,
+      "y": 125.88
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20190824161501/https://market.monome.org/products/ansible",
+      "label": "Monome shop page (web archive copy): 6 HP, current, inputs and outputs"
+    },
+    {
+      "url": "https://www.ctrl-mod.com/products/used-monome-ansible-2d06bb15-8a3e-4ba1-a640-dcab23fdede5",
+      "label": "Dealer photo of a used unit: panel layout and printed labels"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

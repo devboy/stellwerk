@@ -1,0 +1,665 @@
+{
+  "id": "4ms-company/spherical-wavetable-navigator",
+  "manufacturer": "4ms Company",
+  "model": "Spherical Wavetable Navigator",
+  "aliases": [
+    "SWN"
+  ],
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Six-voice wavetable synthesizer with a level slider, mute button and LFO per voice, navigating three-dimensional tables of waveforms by depth, latitude and longitude. Suited to slowly morphing drones, chords and evolving sequences, and able to record its own waveforms.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 185,
+    "minus12Ma": 30,
+    "plus5Ma": 60
+  },
+  "powerSource": {
+    "url": "https://4mscompany.com/p.php?c=5&p=820",
+    "label": "Maker page: +12V 185mA with the LED power jumper on 12V (+5V 0), 107mA with it on 5V (+5V 60mA); -12V 30mA. Larger figure per rail"
+  },
+  "ports": [
+    {
+      "id": "clkIn",
+      "label": "Clk In",
+      "xMm": 7.86,
+      "yMm": 32.02,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "nutColor": "#c9a24a"
+    },
+    {
+      "id": "vOctA",
+      "label": "1V/oct A",
+      "xMm": 21.57,
+      "yMm": 58.36,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "nutColor": "#c9a24a"
+    },
+    {
+      "id": "vOctB",
+      "label": "1V/oct B",
+      "xMm": 38.2,
+      "yMm": 58.36,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "nutColor": "#c9a24a"
+    },
+    {
+      "id": "vOctC",
+      "label": "1V/oct C",
+      "xMm": 54.63,
+      "yMm": 58.36,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "nutColor": "#c9a24a"
+    },
+    {
+      "id": "vOctD",
+      "label": "1V/oct D",
+      "xMm": 76.81,
+      "yMm": 58.36,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "nutColor": "#c9a24a"
+    },
+    {
+      "id": "vOctE",
+      "label": "1V/oct E",
+      "xMm": 93.24,
+      "yMm": 58.36,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "nutColor": "#c9a24a"
+    },
+    {
+      "id": "vOctF",
+      "label": "1V/oct F",
+      "xMm": 109.97,
+      "yMm": 58.36,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "nutColor": "#c9a24a"
+    },
+    {
+      "id": "lfoOutA",
+      "label": "LFO OUT A",
+      "xMm": 20.26,
+      "yMm": 72.44,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "lfoOutB",
+      "label": "LFO OUT B",
+      "xMm": 35.38,
+      "yMm": 72.44,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "lfoOutC",
+      "label": "LFO OUT C",
+      "xMm": 50.6,
+      "yMm": 72.44,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "lfoOutD",
+      "label": "LFO OUT D",
+      "xMm": 81.14,
+      "yMm": 72.44,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "lfoOutE",
+      "label": "LFO OUT E",
+      "xMm": 96.57,
+      "yMm": 72.44,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "lfoOutF",
+      "label": "LFO OUT F",
+      "xMm": 111.89,
+      "yMm": 72.44,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "lfoCv",
+      "label": "LFO CV",
+      "xMm": 65.82,
+      "yMm": 74.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "transposeCv",
+      "label": "Transpose",
+      "xMm": 124.08,
+      "yMm": 32.72,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "nutColor": "#c9a24a"
+    },
+    {
+      "id": "spreadCv",
+      "label": "Spread CV",
+      "xMm": 124.08,
+      "yMm": 47.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "waveformIn",
+      "label": "Waveform In",
+      "xMm": 7.86,
+      "yMm": 85.81,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "nutColor": "#c9a24a"
+    },
+    {
+      "id": "sphereCv",
+      "label": "Sphere CV",
+      "xMm": 26.41,
+      "yMm": 85.81,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "browseCv",
+      "label": "Browse CV",
+      "xMm": 41.33,
+      "yMm": 85.81,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "dispersionCv",
+      "label": "Dispersion CV",
+      "xMm": 16.53,
+      "yMm": 97.87,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "depthCv",
+      "label": "Depth CV",
+      "xMm": 32.05,
+      "yMm": 97.87,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "dispersionPatternCv",
+      "label": "Dispersion Pattern CV",
+      "xMm": 90.22,
+      "yMm": 85.81,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "latitudeCv",
+      "label": "Latitude CV",
+      "xMm": 99.79,
+      "yMm": 97.87,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "wtSpreadCv",
+      "label": "WT Spread CV",
+      "xMm": 115.11,
+      "yMm": 97.87,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "outL",
+      "label": "Audio Out L",
+      "xMm": 108.76,
+      "yMm": 85.81,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "outR",
+      "label": "Audio Out R",
+      "xMm": 123.68,
+      "yMm": 85.81,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "muteA",
+      "label": "Channel A",
+      "xMm": 21.97,
+      "yMm": 13.32,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.8,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "muteB",
+      "label": "Channel B",
+      "xMm": 38.5,
+      "yMm": 13.32,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.8,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "muteC",
+      "label": "Channel C",
+      "xMm": 55.04,
+      "yMm": 13.32,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.8,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "muteD",
+      "label": "Channel D",
+      "xMm": 76.61,
+      "yMm": 13.32,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.8,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "muteE",
+      "label": "Channel E",
+      "xMm": 93.14,
+      "yMm": 13.32,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.8,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "muteF",
+      "label": "Channel F",
+      "xMm": 109.87,
+      "yMm": 13.32,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.8,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "levelA",
+      "label": "Level A",
+      "xMm": 24.59,
+      "yMm": 35.34,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.6,
+      "travelMm": 22,
+      "capWidthMm": 2.6,
+      "capLengthMm": 4,
+      "color": "#222226",
+      "grip": "lit",
+      "markColor": "#f2f4ff"
+    },
+    {
+      "id": "levelB",
+      "label": "Level B",
+      "xMm": 41.02,
+      "yMm": 35.34,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.6,
+      "travelMm": 22,
+      "capWidthMm": 2.6,
+      "capLengthMm": 4,
+      "color": "#222226",
+      "grip": "lit",
+      "markColor": "#f2f4ff"
+    },
+    {
+      "id": "levelC",
+      "label": "Level C",
+      "xMm": 57.56,
+      "yMm": 35.34,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.6,
+      "travelMm": 22,
+      "capWidthMm": 2.6,
+      "capLengthMm": 4,
+      "color": "#222226",
+      "grip": "lit",
+      "markColor": "#f2f4ff"
+    },
+    {
+      "id": "levelD",
+      "label": "Level D",
+      "xMm": 74.19,
+      "yMm": 35.34,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.6,
+      "travelMm": 22,
+      "capWidthMm": 2.6,
+      "capLengthMm": 4,
+      "color": "#222226",
+      "grip": "lit",
+      "markColor": "#f2f4ff"
+    },
+    {
+      "id": "levelE",
+      "label": "Level E",
+      "xMm": 90.62,
+      "yMm": 35.34,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.6,
+      "travelMm": 22,
+      "capWidthMm": 2.6,
+      "capLengthMm": 4,
+      "color": "#222226",
+      "grip": "lit",
+      "markColor": "#f2f4ff"
+    },
+    {
+      "id": "levelF",
+      "label": "Level F",
+      "xMm": 107.25,
+      "yMm": 35.34,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.6,
+      "travelMm": 22,
+      "capWidthMm": 2.6,
+      "capLengthMm": 4,
+      "color": "#222226",
+      "grip": "lit",
+      "markColor": "#f2f4ff"
+    },
+    {
+      "id": "fine",
+      "label": "Fine",
+      "xMm": 65.82,
+      "yMm": 15.93,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.4,
+      "color": "#141416",
+      "capFinish": "plastic",
+      "bezel": "#b9bbbe"
+    },
+    {
+      "id": "vcaSwitch",
+      "label": "VCA / 1V/oct",
+      "xMm": 65.82,
+      "yMm": 52.83,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "1V/oct",
+        "VCA"
+      ],
+      "diameterMm": 7
+    },
+    {
+      "id": "lfoVca",
+      "label": "LFO to VCA",
+      "xMm": 7.86,
+      "yMm": 42.98,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "lfoType",
+      "label": "LFO type",
+      "xMm": 7.86,
+      "yMm": 52.63,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "octave",
+      "label": "Octave / Scale",
+      "xMm": 9.27,
+      "yMm": 17.44,
+      "kind": "encoder",
+      "diameterMm": 8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "transpose",
+      "label": "Transpose / Spread",
+      "xMm": 123.08,
+      "yMm": 16.94,
+      "kind": "encoder",
+      "diameterMm": 8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "lfoSpeed",
+      "label": "LFO Speed / Gain",
+      "xMm": 8.87,
+      "yMm": 64.9,
+      "kind": "encoder",
+      "diameterMm": 8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "lfoShape",
+      "label": "LFO Shape / Phase",
+      "xMm": 123.28,
+      "yMm": 63.49,
+      "kind": "encoder",
+      "diameterMm": 8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "loadPreset",
+      "label": "Load / Save Preset",
+      "xMm": 9.17,
+      "yMm": 111.25,
+      "kind": "encoder",
+      "diameterMm": 8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "depth",
+      "label": "Depth / Dispersion",
+      "xMm": 38.3,
+      "yMm": 111.25,
+      "kind": "encoder",
+      "diameterMm": 8,
+      "color": "#e68ae0",
+      "bodyColor": "#d9dbdc",
+      "grip": "smooth",
+      "mark": "none",
+      "capFinish": "clear"
+    },
+    {
+      "id": "latitude",
+      "label": "Latitude / Dispersion Pattern",
+      "xMm": 94.05,
+      "yMm": 111.25,
+      "kind": "encoder",
+      "diameterMm": 8,
+      "color": "#e68ae0",
+      "bodyColor": "#d9dbdc",
+      "grip": "smooth",
+      "mark": "none",
+      "capFinish": "clear"
+    },
+    {
+      "id": "longitude",
+      "label": "Longitude / WT Spread",
+      "xMm": 123.18,
+      "yMm": 111.25,
+      "kind": "encoder",
+      "diameterMm": 8,
+      "color": "#e68ae0",
+      "bodyColor": "#d9dbdc",
+      "grip": "smooth",
+      "mark": "none",
+      "capFinish": "clear"
+    },
+    {
+      "id": "browse",
+      "label": "Browse / Sphere",
+      "xMm": 65.82,
+      "yMm": 100.49,
+      "kind": "encoder",
+      "diameterMm": 12,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "grip": "scalloped",
+      "mark": "none",
+      "flutes": 8
+    }
+  ],
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "white",
+      "name": "White"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3.2
+    },
+    {
+      "x": 124.3,
+      "y": 3.2
+    },
+    {
+      "x": 7.4,
+      "y": 125.3
+    },
+    {
+      "x": 124.3,
+      "y": 125.3
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://4mscompany.com/p.php?c=5&p=820",
+      "label": "4ms product page: size, depth, current, front photo (black)"
+    },
+    {
+      "url": "https://4mscompany.com/media/SWN/manual/SWN-manual-2.2.pdf",
+      "label": "4ms SWN manual v2.2: jacks, encoders, buttons, sliders"
+    },
+    {
+      "url": "https://4mscompany.com/p.php?c=7&p=938",
+      "label": "4ms: white faceplate, photo of the bare panel used for positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "black"
+}

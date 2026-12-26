@@ -1,0 +1,188 @@
+{
+  "id": "der-mann-mit-der-maschine/p2b8",
+  "manufacturer": "Der Mann mit der Maschine",
+  "model": "DROID P2B8 Controller",
+  "variant": "",
+  "hp": 5,
+  "panelHeightMm": 128.5,
+  "description": "A controller expander for the DROID master with two potentiometers and eight illuminated buttons. What each one does is set in the DROID patch.",
+  "does": [
+    "connection",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 12,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://dermannmitdermaschine.de/download/droid-manual-blue-7.pdf",
+    "label": "Maker manual, hardware section: P2B8 controller, 12 mA on +12 V and none on -12 V."
+  },
+  "ports": [],
+  "controls": [
+    {
+      "id": "pot1",
+      "label": "Pot 1",
+      "xMm": 12.74,
+      "yMm": 17.67,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 15,
+      "min": 0,
+      "max": 1,
+      "color": "#dcdee0",
+      "bodyColor": "#151515",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#dcdee0",
+      "faceShare": 0.5
+    },
+    {
+      "id": "pot2",
+      "label": "Pot 2",
+      "xMm": 12.74,
+      "yMm": 42.67,
+      "kind": "knob",
+      "default": 0.5,
+      "diameterMm": 15,
+      "min": 0,
+      "max": 1,
+      "color": "#dcdee0",
+      "bodyColor": "#151515",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#dcdee0",
+      "faceShare": 0.5
+    },
+    {
+      "id": "button1",
+      "label": "Button 1",
+      "xMm": 6.41,
+      "yMm": 68.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.3,
+      "color": "#c6c8ca",
+      "bezel": "#9a9c9e",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "button2",
+      "label": "Button 2",
+      "xMm": 19.07,
+      "yMm": 68.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.3,
+      "color": "#c6c8ca",
+      "bezel": "#9a9c9e",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "button3",
+      "label": "Button 3",
+      "xMm": 6.41,
+      "yMm": 83.67,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.3,
+      "color": "#c6c8ca",
+      "bezel": "#9a9c9e",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "button4",
+      "label": "Button 4",
+      "xMm": 19.07,
+      "yMm": 83.67,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.3,
+      "color": "#c6c8ca",
+      "bezel": "#9a9c9e",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "button5",
+      "label": "Button 5",
+      "xMm": 6.41,
+      "yMm": 98.83,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.3,
+      "color": "#c6c8ca",
+      "bezel": "#9a9c9e",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "button6",
+      "label": "Button 6",
+      "xMm": 19.07,
+      "yMm": 98.83,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.3,
+      "color": "#c6c8ca",
+      "bezel": "#9a9c9e",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "button7",
+      "label": "Button 7",
+      "xMm": 6.41,
+      "yMm": 114,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.3,
+      "color": "#c6c8ca",
+      "bezel": "#9a9c9e",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "button8",
+      "label": "Button 8",
+      "xMm": 19.07,
+      "yMm": 114,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.3,
+      "color": "#c6c8ca",
+      "bezel": "#9a9c9e",
+      "capFinish": "plastic"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://dermannmitdermaschine.de/download/droid-manual-blue-7.pdf",
+      "label": "Maker manual (firmware blue-7): front panel rendering, hardware section with width, jacks, controls and current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.57,
+      "y": 3
+    },
+    {
+      "x": 7.57,
+      "y": 125.42
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 12.66,
+      "y": 76,
+      "diameterMm": 3,
+      "color": "#111111"
+    },
+    {
+      "x": 12.66,
+      "y": 106.33,
+      "diameterMm": 3,
+      "color": "#111111"
+    }
+  ]
+}

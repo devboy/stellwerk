@@ -1,0 +1,340 @@
+{
+  "id": "steady-state-fate/ultra-random-analog",
+  "manufacturer": "Steady State Fate",
+  "model": "Ultra-Random Analog",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 33,
+  "description": "A source of random voltages with two sample and holds on analog noise, a clock, random pulses, a slew section and a smoothly drifting output. Good for generative patches that need stepped, smooth and rhythmic chance from one place.",
+  "does": [
+    "modulation",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 76,
+    "minus12Ma": 47,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20260414084004/https://steadystatefate.com/products/ultra-random-analog",
+    "label": "Steady State Fate product page (web archive): 76 mA +12V, 47 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "rPulseOut",
+      "label": "R-PULSE OUT",
+      "xMm": 5.04,
+      "yMm": 84,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "input",
+      "label": "INPUT",
+      "xMm": 15.28,
+      "yMm": 84,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "clkFm",
+      "label": "CLK FM",
+      "xMm": 25.52,
+      "yMm": 84,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "rFluxInfluence",
+      "label": "R-FLUX INFLNCE",
+      "xMm": 35.77,
+      "yMm": 84,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "aIn",
+      "label": "A-IN",
+      "xMm": 45.93,
+      "yMm": 84,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "rPulseDensity",
+      "label": "R-PULSE DENSITY",
+      "xMm": 5.04,
+      "yMm": 97.69,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "intCv",
+      "label": "INT CV",
+      "xMm": 15.28,
+      "yMm": 97.69,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "extClk",
+      "label": "EXT CLK",
+      "xMm": 25.52,
+      "yMm": 97.69,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8
+    },
+    {
+      "id": "rFluxProb",
+      "label": "R-FLUX PROB",
+      "xMm": 35.77,
+      "yMm": 97.69,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "bIn",
+      "label": "B-IN",
+      "xMm": 45.93,
+      "yMm": 97.69,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "aOut",
+      "label": "A-OUT",
+      "xMm": 5.04,
+      "yMm": 111.29,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "integr8Out",
+      "label": "INTEGR8 OUT",
+      "xMm": 15.28,
+      "yMm": 111.29,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "toggleOut",
+      "label": "TOGGLE OUT",
+      "xMm": 25.52,
+      "yMm": 111.29,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "rFluxOut",
+      "label": "R-FLUX OUT",
+      "xMm": 35.77,
+      "yMm": 111.29,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "bOut",
+      "label": "B-OUT",
+      "xMm": 45.93,
+      "yMm": 111.29,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "clkOut",
+      "label": "CLK OUT",
+      "xMm": 25.52,
+      "yMm": 70.64,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "aLevel",
+      "label": "A-LEVEL",
+      "kind": "knob",
+      "xMm": 9.13,
+      "yMm": 17.55,
+      "diameterMm": 12.29,
+      "color": "#c4c6cc",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#c4c6cc",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      },
+      "default": 5
+    },
+    {
+      "id": "bLevel",
+      "label": "B-LEVEL",
+      "kind": "knob",
+      "xMm": 41.75,
+      "yMm": 17.55,
+      "diameterMm": 12.29,
+      "color": "#c4c6cc",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#c4c6cc",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      },
+      "default": 5
+    },
+    {
+      "id": "integr8",
+      "label": "INTEGR8",
+      "kind": "knob",
+      "xMm": 9.13,
+      "yMm": 37.65,
+      "diameterMm": 12.29,
+      "color": "#c4c6cc",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#c4c6cc",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      },
+      "default": 5
+    },
+    {
+      "id": "bSlew",
+      "label": "B-SLEW",
+      "kind": "knob",
+      "xMm": 41.75,
+      "yMm": 37.65,
+      "diameterMm": 12.29,
+      "color": "#c4c6cc",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#c4c6cc",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      },
+      "default": 5
+    },
+    {
+      "id": "pulseDensity",
+      "label": "PLS-DENSITY",
+      "kind": "knob",
+      "xMm": 9.13,
+      "yMm": 57.8,
+      "diameterMm": 12.29,
+      "color": "#c4c6cc",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#c4c6cc",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      },
+      "default": 5
+    },
+    {
+      "id": "clockRate",
+      "label": "CLOCK-RATE",
+      "kind": "knob",
+      "xMm": 41.75,
+      "yMm": 57.8,
+      "diameterMm": 12.29,
+      "color": "#c4c6cc",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#c4c6cc",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      },
+      "default": 5
+    },
+    {
+      "id": "pulseDivide",
+      "label": "PLS-DIV",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 4.87,
+      "yMm": 72.12,
+      "diameterMm": 5.6,
+      "color": "#e8e6f2",
+      "bezel": "#a81c3a"
+    },
+    {
+      "id": "clockRange",
+      "label": "CLK-RNG",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 46.01,
+      "yMm": 72.12,
+      "diameterMm": 5.6,
+      "color": "#e8e6f2",
+      "bezel": "#24465e"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.66,
+      "y": 3.28
+    },
+    {
+      "x": 43.47,
+      "y": 3.28
+    },
+    {
+      "x": 7.66,
+      "y": 125.22
+    },
+    {
+      "x": 44.54,
+      "y": 125.22
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20260414084004/https://steadystatefate.com/products/ultra-random-analog",
+      "label": "Steady State Fate product page (web archive copy): 10 HP, 33 mm deep, current"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/files/ssf-ultra-random-analog-manual.pdf",
+      "label": "Steady State Fate manual: jacks, controls, LEDs"
+    },
+    {
+      "url": "https://steadystatefate.com/products/ultra-random-analog",
+      "label": "Maker's product picture: front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

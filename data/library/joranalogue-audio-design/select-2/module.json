@@ -1,0 +1,195 @@
+{
+  "id": "joranalogue-audio-design/select-2",
+  "manufacturer": "Joranalogue Audio Design",
+  "model": "Select 2",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "A pair of gated precision voltage processors, each choosing between two inputs and scaling the result with a bipolar knob. Gate inputs hold the voltage, switch the source or force unity gain, which suits presets, track and hold and muting.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/select-2-user-manual.pdf",
+    "label": "Maker manual, maximum current draw: +12 V: 25 mA, -12 V: 25 mA"
+  },
+  "ports": [
+    {
+      "id": "aIn1",
+      "label": "A SIG. INPUT 1",
+      "xMm": 5.25,
+      "yMm": 43.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "aIn2",
+      "label": "A SIG. INPUT 2",
+      "xMm": 15.25,
+      "yMm": 43.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "aOut",
+      "label": "A OUT",
+      "xMm": 25.25,
+      "yMm": 43.7,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "aHold",
+      "label": "A HOLD",
+      "xMm": 5.25,
+      "yMm": 57.8,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "aSelect",
+      "label": "A SELECT",
+      "xMm": 15.25,
+      "yMm": 57.8,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "aUnity",
+      "label": "A UNITY",
+      "xMm": 25.25,
+      "yMm": 57.8,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "bIn1",
+      "label": "B SIG. INPUT 1",
+      "xMm": 5.25,
+      "yMm": 98.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "bIn2",
+      "label": "B SIG. INPUT 2",
+      "xMm": 15.25,
+      "yMm": 98.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "bOut",
+      "label": "B OUT",
+      "xMm": 25.25,
+      "yMm": 98.1,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "bHold",
+      "label": "B HOLD",
+      "xMm": 5.25,
+      "yMm": 111.9,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "bSelect",
+      "label": "B SELECT",
+      "xMm": 15.25,
+      "yMm": 111.9,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "bUnity",
+      "label": "B UNITY",
+      "xMm": 25.25,
+      "yMm": 111.9,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "gainA",
+      "label": "Polariser A",
+      "xMm": 15.25,
+      "yMm": 23.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "gainB",
+      "label": "Polariser B",
+      "xMm": 15.25,
+      "yMm": 77.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.65,
+      "y": 2.7
+    },
+    {
+      "x": 7.65,
+      "y": 125.8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/select-2-user-manual.pdf",
+      "label": "Maker manual: width, depth, current, jacks, controls, ranges"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/products/select-2-front-wide.png",
+      "label": "Maker front picture: positions, labels, colours"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

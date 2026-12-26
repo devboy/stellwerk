@@ -1,0 +1,105 @@
+{
+  "id": "music-thing-modular/mikrophonie",
+  "manufacturer": "Music Thing Modular",
+  "model": "Mikrophonie",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A microphone preamp with a piezo contact microphone built into the panel, with envelope and gate outputs. Tapping and scraping it brings room noise, touch and feedback into a patch.",
+  "does": [
+    "source",
+    "connection"
+  ],
+  "ports": [
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 4.99,
+      "yMm": 17.33,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 15.16,
+      "yMm": 17.33,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "gate",
+      "label": "Gate",
+      "xMm": 4.99,
+      "yMm": 32.67,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "env",
+      "label": "Envelope",
+      "xMm": 15.16,
+      "yMm": 32.67,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain",
+      "label": "Gain",
+      "xMm": 10.16,
+      "yMm": 51.92,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#c6c7c9",
+      "bodyColor": "#c0c1c3",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#141315"
+    },
+    {
+      "id": "touchPlate",
+      "label": "Contact mic plate",
+      "xMm": 10.16,
+      "yMm": 93.5,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "keycap": {
+        "widthMm": 17,
+        "heightMm": 29,
+        "flat": true
+      },
+      "color": "#8a7442"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.musicthing.co.uk/Mikrophonie/",
+      "label": "Maker product page: width, depth, current, functions, front drawing"
+    },
+    {
+      "url": "https://github.com/TomWhitwell/Mikrophonie",
+      "label": "Maker repository: design files and description"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 14.49,
+      "y": 3.08
+    },
+    {
+      "x": 14.49,
+      "y": 125.42
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "id": "music-thing-modular/volts",
+  "manufacturer": "Music Thing Modular",
+  "model": "Volts",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A small expander for the Turing Machine with five knobs that weigh five bits of its sequence into a second voltage output. It gives a melody or modulation that is related to the main one and changes with it.",
+  "does": [
+    "sequencer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 0,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.musicthing.co.uk/Turing-Volts-Expander/",
+    "label": "Maker product page: 0 mA; it connects to the Turing Machine by ribbon cable."
+  },
+  "ports": [
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 7.49,
+      "yMm": 111.25,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "bit1",
+      "label": "Bit 1",
+      "xMm": 13.49,
+      "yMm": 17.67,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.5,
+      "color": "#1b1a1c",
+      "bodyColor": "#1b1a1c",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "bit2",
+      "label": "Bit 2",
+      "xMm": 6.16,
+      "yMm": 34.58,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.5,
+      "color": "#1b1a1c",
+      "bodyColor": "#1b1a1c",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "bit3",
+      "label": "Bit 3",
+      "xMm": 13.49,
+      "yMm": 51.83,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.5,
+      "color": "#1b1a1c",
+      "bodyColor": "#1b1a1c",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "bit4",
+      "label": "Bit 4",
+      "xMm": 6.16,
+      "yMm": 69.17,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.5,
+      "color": "#1b1a1c",
+      "bodyColor": "#1b1a1c",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "bit5",
+      "label": "Bit 5",
+      "xMm": 13.49,
+      "yMm": 86.08,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.5,
+      "color": "#1b1a1c",
+      "bodyColor": "#1b1a1c",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#ffffff"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.musicthing.co.uk/Turing-Volts-Expander/",
+      "label": "Maker product page: width, depth, current, functions, front drawing"
+    },
+    {
+      "url": "https://github.com/TomWhitwell/Volts",
+      "label": "Maker repository: design files and description"
+    },
+    {
+      "url": "https://www.thonk.co.uk/wp-content/uploads/2016/04/Volts_Product.jpg",
+      "label": "Thonk, the maker's kit dealer: larger front drawing"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.33,
+      "y": 2.83
+    },
+    {
+      "x": 7.33,
+      "y": 125.08
+    }
+  ]
+}

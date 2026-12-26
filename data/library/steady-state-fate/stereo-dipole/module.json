@@ -1,0 +1,610 @@
+{
+  "id": "steady-state-fate/stereo-dipole",
+  "manufacturer": "Steady State Fate",
+  "model": "Stereo Dipole",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 23,
+  "description": "Four multimode filters arranged as two stereo channels, each with a single and a double peak output and switchable series or parallel routing. Good for stereo sweeps, formant and phasing sounds, or for processing two voices at once.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 150,
+    "minus12Ma": 150,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20251006053114/https://steadystatefate.com/products/stereo-dipole",
+    "label": "Steady State Fate product page (web archive): 150 mA +12V, 150 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "fmA",
+      "label": "FM-A",
+      "xMm": 6.42,
+      "yMm": 53.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "resCvA",
+      "label": "RES-A CV in",
+      "xMm": 6.42,
+      "yMm": 66.54,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "spreadCvA",
+      "label": "SPRD-A",
+      "xMm": 6.42,
+      "yMm": 79.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "vOctA",
+      "label": "V/OCT-A",
+      "xMm": 6.42,
+      "yMm": 96.05,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "inA",
+      "label": "A-IN",
+      "xMm": 6.42,
+      "yMm": 111.86,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "fmB",
+      "label": "FM-B",
+      "xMm": 95.09,
+      "yMm": 53.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "resCvB",
+      "label": "RES-B CV in",
+      "xMm": 95.09,
+      "yMm": 66.54,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "spreadCvB",
+      "label": "SPRD-B",
+      "xMm": 95.09,
+      "yMm": 79.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "vOctB",
+      "label": "V/OCT-B",
+      "xMm": 95.09,
+      "yMm": 96.05,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "inB",
+      "label": "B-IN",
+      "xMm": 95.09,
+      "yMm": 111.86,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "stereoFm",
+      "label": "ST-FM",
+      "xMm": 42.73,
+      "yMm": 84.66,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "stereoRes",
+      "label": "ST-RES",
+      "xMm": 58.79,
+      "yMm": 84.66,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 50.76,
+      "yMm": 97.52,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "poleA",
+      "label": "POLE-A",
+      "xMm": 19.04,
+      "yMm": 111.95,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "dipoleA",
+      "label": "DIPOLE-A",
+      "xMm": 31.5,
+      "yMm": 111.95,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "dipoleAb",
+      "label": "DIPOLE AB",
+      "xMm": 50.76,
+      "yMm": 111.95,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "dipoleB",
+      "label": "DIPOLE-B",
+      "xMm": 69.94,
+      "yMm": 111.95,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "poleB",
+      "label": "POLE-B",
+      "xMm": 82.47,
+      "yMm": 111.95,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "freqA",
+      "label": "FREQ-A",
+      "kind": "knob",
+      "xMm": 12.49,
+      "yMm": 17.5,
+      "diameterMm": 12.29,
+      "color": "#e6e6e9",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      },
+      "default": 5
+    },
+    {
+      "id": "freqB",
+      "label": "FREQ-B",
+      "kind": "knob",
+      "xMm": 89.11,
+      "yMm": 17.5,
+      "diameterMm": 12.29,
+      "color": "#e6e6e9",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      },
+      "default": 5
+    },
+    {
+      "id": "stereoFreq",
+      "label": "STEREO FREQ",
+      "kind": "knob",
+      "xMm": 50.76,
+      "yMm": 20.3,
+      "diameterMm": 13.77,
+      "color": "#e6e6e9",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      },
+      "default": 5
+    },
+    {
+      "id": "resA",
+      "label": "RES-A",
+      "kind": "knob",
+      "xMm": 28.71,
+      "yMm": 37.7,
+      "diameterMm": 11.56,
+      "color": "#e6e6e9",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      },
+      "default": 5
+    },
+    {
+      "id": "resB",
+      "label": "RES-B",
+      "kind": "knob",
+      "xMm": 72.8,
+      "yMm": 37.7,
+      "diameterMm": 11.56,
+      "color": "#e6e6e9",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      },
+      "default": 5
+    },
+    {
+      "id": "stereoRes",
+      "label": "STEREO RES",
+      "kind": "knob",
+      "xMm": 50.76,
+      "yMm": 50,
+      "diameterMm": 12.29,
+      "color": "#e6e6e9",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      },
+      "default": 5
+    },
+    {
+      "id": "spreadA",
+      "label": "SPREAD-A",
+      "kind": "knob",
+      "xMm": 23.06,
+      "yMm": 75.4,
+      "diameterMm": 11.56,
+      "color": "#e6e6e9",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      },
+      "default": 5
+    },
+    {
+      "id": "spreadB",
+      "label": "SPREAD-B",
+      "kind": "knob",
+      "xMm": 78.54,
+      "yMm": 75.4,
+      "diameterMm": 11.56,
+      "color": "#e6e6e9",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      },
+      "default": 5
+    },
+    {
+      "id": "driveA",
+      "label": "DRIVE-A",
+      "kind": "knob",
+      "xMm": 30.44,
+      "yMm": 17.6,
+      "diameterMm": 7.08,
+      "color": "#151517",
+      "bodyColor": "#151517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "default": 5
+    },
+    {
+      "id": "driveB",
+      "label": "DRIVE-B",
+      "kind": "knob",
+      "xMm": 71.49,
+      "yMm": 17.6,
+      "diameterMm": 7.08,
+      "color": "#151517",
+      "bodyColor": "#151517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "default": 5
+    },
+    {
+      "id": "fmLevelA",
+      "label": "FM LVL A",
+      "kind": "knob",
+      "xMm": 9.54,
+      "yMm": 37,
+      "diameterMm": 7.3,
+      "color": "#151517",
+      "bodyColor": "#151517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "default": 5
+    },
+    {
+      "id": "fmLevelB",
+      "label": "FM LVL B",
+      "kind": "knob",
+      "xMm": 91.98,
+      "yMm": 37,
+      "diameterMm": 7.3,
+      "color": "#151517",
+      "bodyColor": "#151517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "default": 5
+    },
+    {
+      "id": "resCvA",
+      "label": "RES CV A",
+      "kind": "knob",
+      "xMm": 24.37,
+      "yMm": 55.32,
+      "diameterMm": 7.08,
+      "color": "#151517",
+      "bodyColor": "#151517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "default": 5
+    },
+    {
+      "id": "resCvB",
+      "label": "RES CV B",
+      "kind": "knob",
+      "xMm": 77.31,
+      "yMm": 55.32,
+      "diameterMm": 7.08,
+      "color": "#151517",
+      "bodyColor": "#151517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "default": 5
+    },
+    {
+      "id": "stereoFmCv",
+      "label": "ST-FM CV",
+      "kind": "knob",
+      "xMm": 42.89,
+      "yMm": 69.09,
+      "diameterMm": 7.08,
+      "color": "#151517",
+      "bodyColor": "#151517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "default": 5
+    },
+    {
+      "id": "stereoResCv",
+      "label": "ST-RES CV",
+      "kind": "knob",
+      "xMm": 58.95,
+      "yMm": 69.09,
+      "diameterMm": 7.08,
+      "color": "#151517",
+      "bodyColor": "#151517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "default": 5
+    },
+    {
+      "id": "poleModeA",
+      "label": "POLE A filter type",
+      "kind": "switch",
+      "physicalType": "slide",
+      "xMm": 19.04,
+      "yMm": 95.8,
+      "diameterMm": 3.3,
+      "color": "#19191b",
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.4,
+      "options": [
+        "LP",
+        "BP",
+        "HP"
+      ],
+      "travelMm": 6.8
+    },
+    {
+      "id": "dipoleModeA",
+      "label": "DIPOLE A filter type",
+      "kind": "switch",
+      "physicalType": "slide",
+      "xMm": 31.5,
+      "yMm": 95.8,
+      "diameterMm": 3.3,
+      "color": "#19191b",
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.4,
+      "options": [
+        "LP",
+        "BP",
+        "HP"
+      ],
+      "travelMm": 6.8
+    },
+    {
+      "id": "dipoleModeB",
+      "label": "DIPOLE B filter type",
+      "kind": "switch",
+      "physicalType": "slide",
+      "xMm": 69.94,
+      "yMm": 95.8,
+      "diameterMm": 3.3,
+      "color": "#19191b",
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.4,
+      "options": [
+        "LP",
+        "BP",
+        "HP"
+      ],
+      "travelMm": 6.8
+    },
+    {
+      "id": "poleModeB",
+      "label": "POLE B filter type",
+      "kind": "switch",
+      "physicalType": "slide",
+      "xMm": 82.47,
+      "yMm": 95.8,
+      "diameterMm": 3.3,
+      "color": "#19191b",
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.4,
+      "options": [
+        "LP",
+        "BP",
+        "HP"
+      ],
+      "travelMm": 6.8
+    },
+    {
+      "id": "routingA",
+      "label": "A PARA / SERIES",
+      "kind": "switch",
+      "physicalType": "slide",
+      "xMm": 41.01,
+      "yMm": 107.77,
+      "diameterMm": 3.3,
+      "color": "#19191b",
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.4,
+      "options": [
+        "PARA",
+        "SERIES"
+      ],
+      "travelMm": 4.6
+    },
+    {
+      "id": "routingB",
+      "label": "B PARA / SERIES",
+      "kind": "switch",
+      "physicalType": "slide",
+      "xMm": 60.51,
+      "yMm": 107.77,
+      "diameterMm": 3.3,
+      "color": "#19191b",
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.4,
+      "options": [
+        "PARA",
+        "SERIES"
+      ],
+      "travelMm": 4.6
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.49,
+      "y": 3.03
+    },
+    {
+      "x": 94.19,
+      "y": 3.03
+    },
+    {
+      "x": 7.49,
+      "y": 125.47
+    },
+    {
+      "x": 94.19,
+      "y": 125.47
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20251006053114/https://steadystatefate.com/products/stereo-dipole",
+      "label": "Steady State Fate product page (web archive copy): 20 HP, 23 mm deep, current"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/files/ssf-stereo-dipole-cheat-sheet.pdf",
+      "label": "Steady State Fate cheat sheet: jacks, controls, LEDs"
+    },
+    {
+      "url": "https://steadystatefate.com/products/stereo-dipole",
+      "label": "Maker's product picture: front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black and Gold"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black"
+}

@@ -1,0 +1,320 @@
+{
+  "id": "after-later-audio/knit",
+  "manufacturer": "After Later Audio",
+  "model": "Knit",
+  "aliases": [
+    "Knit (uPlaits)"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "description": "A very small version of the Plaits macro oscillator by Mutable Instruments that keeps all of its functions. It suits tight cases that need a voice covering analogue-style, physical-modelling and percussion sounds.",
+  "does": [
+    "source",
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20250809211546/https://afterlateraudio.com/products/knit-uplaits",
+    "label": "Maker product page (web archive copy): 12V: 50mA, -12V: 5mA"
+  },
+  "ports": [
+    {
+      "id": "fmCv",
+      "label": "FM",
+      "xMm": 15.2,
+      "yMm": 73.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 15
+    },
+    {
+      "id": "timbCv",
+      "label": "TIMB",
+      "xMm": 5.3,
+      "yMm": 86,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 160
+    },
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "xMm": 15.25,
+      "yMm": 86,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "morphCv",
+      "label": "MORPH",
+      "xMm": 25.15,
+      "yMm": 86,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "vOct",
+      "label": "V/O",
+      "xMm": 5.3,
+      "yMm": 98.8,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 15.25,
+      "yMm": 98.8,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "harmCv",
+      "label": "HARM",
+      "xMm": 25.15,
+      "yMm": 98.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 95
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 5.3,
+      "yMm": 112,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 25
+    },
+    {
+      "id": "model",
+      "label": "MODEL",
+      "xMm": 15.25,
+      "yMm": 112,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "aux",
+      "label": "AUX",
+      "xMm": 25.15,
+      "yMm": 112,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 60
+    }
+  ],
+  "controls": [
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 5.6,
+      "yMm": 22.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "harm",
+      "label": "HARM",
+      "xMm": 25.15,
+      "yMm": 22.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "timb",
+      "label": "TIMB",
+      "xMm": 5.6,
+      "yMm": 37.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "morph",
+      "label": "MRPH",
+      "xMm": 25.15,
+      "yMm": 37.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "timbAtt",
+      "label": "TIMB CV amount",
+      "xMm": 5.7,
+      "yMm": 52.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "morphAtt",
+      "label": "MORPH CV amount",
+      "xMm": 25.05,
+      "yMm": 52.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "fmAtt",
+      "label": "FM amount",
+      "xMm": 15.4,
+      "yMm": 60.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "model1",
+      "label": "Model button 1",
+      "xMm": 5.35,
+      "yMm": 73.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.6,
+      "color": "#1b1c1e",
+      "bezel": "#0c0c0d"
+    },
+    {
+      "id": "model2",
+      "label": "Model button 2",
+      "xMm": 25.15,
+      "yMm": 73.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.6,
+      "color": "#1b1c1e",
+      "bezel": "#0c0c0d"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 2.75
+    },
+    {
+      "x": 22.8,
+      "y": 2.75
+    },
+    {
+      "x": 7.7,
+      "y": 125.3
+    },
+    {
+      "x": 22.8,
+      "y": 125.3
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 15.3,
+      "y": 13.8,
+      "diameterMm": 4.4,
+      "color": "#1c1c1e",
+      "drive": "hex"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250809211546/https://afterlateraudio.com/products/knit-uplaits",
+      "label": "Maker product page (web archive copy; the shop refused requests): width, current, panels"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0591/4309/4430/products/Knit-Black-Gold-N-ew-Product-Image.png",
+      "label": "Maker product picture: positions, labels, colours"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0591/4309/4430/products/KnitWhite_GoldProductImage.png",
+      "label": "Maker picture of the white and gold panel"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0591/4309/4430/products/Knit-Magpie-Image.png",
+      "label": "Maker picture of the magpie panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "magpie",
+      "name": "Magpie"
+    }
+  ],
+  "defaultVariant": "black"
+}

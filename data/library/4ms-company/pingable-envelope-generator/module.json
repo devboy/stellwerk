@@ -1,0 +1,493 @@
+{
+  "id": "4ms-company/pingable-envelope-generator",
+  "manufacturer": "4ms Company",
+  "model": "Pingable Envelope Generator",
+  "aliases": [
+    "PEG"
+  ],
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "Two envelope generators whose length follows a tapped or patched clock, with multiplication and division, skew, curve, scaling and self-cycling per channel. Useful for envelopes and looping shapes that stay in time with the rest of the patch.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 105,
+    "minus12Ma": 35,
+    "plus5Ma": 40
+  },
+  "powerSource": {
+    "url": "https://4mscompany.com/p.php?c=5&p=541",
+    "label": "Maker page: +12V 105mA with the 5V jumper internal (+5V 0), 60mA with it external (+5V 40mA); -12V 35mA. Larger figure per rail"
+  },
+  "ports": [
+    {
+      "id": "ch1Ping",
+      "label": "Red Ping",
+      "xMm": 6.3,
+      "yMm": 16.1,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2Ping",
+      "label": "Blue Ping",
+      "xMm": 94.5,
+      "yMm": 16.1,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "toggleCycle",
+      "label": "T",
+      "xMm": 51.3,
+      "yMm": 26.3,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1Qnt",
+      "label": "Red QNT",
+      "xMm": 34.1,
+      "yMm": 26.3,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2Qnt",
+      "label": "Blue QNT",
+      "xMm": 68,
+      "yMm": 26.3,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1Async",
+      "label": "Red Async",
+      "xMm": 42.8,
+      "yMm": 38.4,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2Async",
+      "label": "Blue Async",
+      "xMm": 59.9,
+      "yMm": 38.4,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1Env",
+      "label": "Red ENV",
+      "xMm": 16.3,
+      "yMm": 88.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2Env",
+      "label": "Blue ENV",
+      "xMm": 85,
+      "yMm": 88.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1Env5v",
+      "label": "Red +5V ENV",
+      "xMm": 8.9,
+      "yMm": 99.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1Eor",
+      "label": "EOR",
+      "xMm": 23.6,
+      "yMm": 99.1,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1Eof",
+      "label": "Red EOF",
+      "xMm": 38.8,
+      "yMm": 99.1,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2Eof",
+      "label": "Blue EOF",
+      "xMm": 62.9,
+      "yMm": 99.1,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2HalfR",
+      "label": "Half-R",
+      "xMm": 77.8,
+      "yMm": 99.1,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2Env5v",
+      "label": "Blue +5V ENV",
+      "xMm": 92.5,
+      "yMm": 99.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "or",
+      "label": "OR",
+      "xMm": 51.2,
+      "yMm": 105.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1DivCv",
+      "label": "Red Div CV",
+      "xMm": 8.9,
+      "yMm": 112.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1SkewCv",
+      "label": "Red Skew CV",
+      "xMm": 23.8,
+      "yMm": 112.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1CurveCv",
+      "label": "Red Curve CV",
+      "xMm": 38.9,
+      "yMm": 112.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2CurveCv",
+      "label": "Blue Curve CV",
+      "xMm": 63,
+      "yMm": 112.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2SkewCv",
+      "label": "Blue Skew CV",
+      "xMm": 77.8,
+      "yMm": 112.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2DivCv",
+      "label": "Blue Div CV",
+      "xMm": 92.7,
+      "yMm": 112.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "ch1PingKey",
+      "label": "Red Ping",
+      "xMm": 24.1,
+      "yMm": 16.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "ch1Cycle",
+      "label": "Red Cycle",
+      "xMm": 43,
+      "yMm": 15,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.2,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "ch1DivMult",
+      "label": "Red Ping Div/Mult",
+      "xMm": 11.3,
+      "yMm": 37.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch1Skew",
+      "label": "Red Skew",
+      "xMm": 33.9,
+      "yMm": 53.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch1Scale",
+      "label": "Red Scale",
+      "xMm": 11.5,
+      "yMm": 61,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch1Bipolar",
+      "label": "Red Bi-polar",
+      "xMm": 7.1,
+      "yMm": 76,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.6,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "ch1Curve",
+      "label": "Red Curve",
+      "xMm": 37.7,
+      "yMm": 76.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch2PingKey",
+      "label": "Blue Ping",
+      "xMm": 78.4,
+      "yMm": 16.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "ch2Cycle",
+      "label": "Blue Cycle",
+      "xMm": 59.6,
+      "yMm": 15,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.2,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "ch2DivMult",
+      "label": "Blue Ping Div/Mult",
+      "xMm": 90.5,
+      "yMm": 37.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch2Skew",
+      "label": "Blue Skew",
+      "xMm": 68.8,
+      "yMm": 53.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch2Scale",
+      "label": "Blue Scale",
+      "xMm": 90.4,
+      "yMm": 61,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch2Bipolar",
+      "label": "Blue Bi-polar",
+      "xMm": 94.7,
+      "yMm": 76,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.6,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "ch2Curve",
+      "label": "Blue Curve",
+      "xMm": 65.4,
+      "yMm": 76.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7,
+      "y": 3
+    },
+    {
+      "x": 94.6,
+      "y": 3
+    },
+    {
+      "x": 7,
+      "y": 125.4
+    },
+    {
+      "x": 94.6,
+      "y": 125.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://4mscompany.com/p.php?c=5&p=541",
+      "label": "4ms product page: size, depth, current, front photo"
+    },
+    {
+      "url": "https://4mscompany.com/peg/manuals/PEG_manual_v4.3.pdf",
+      "label": "4ms PEG manual v4.3: jacks, knobs, buttons, LEDs"
+    },
+    {
+      "url": "https://4mscompany.com/p.php?c=7&p=839",
+      "label": "4ms: black faceplate, photo of the bare panel used for positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "silver"
+}

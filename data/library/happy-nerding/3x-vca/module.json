@@ -1,0 +1,282 @@
+{
+  "id": "happy-nerding/3x-vca",
+  "manufacturer": "Happy Nerding",
+  "model": "3x VCA",
+  "aliases": [
+    "3xVCA",
+    "3x VCA - black"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Three linear DC-coupled VCAs, each with a level control and a bipolar CV amount on one concentric knob. Two switches pass a channel’s output on into the next, so it also works as a small voltage-controlled mixer.",
+  "does": [
+    "mixer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 60,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://happynerding.com/category/3xvca/",
+    "label": "Maker page: 60 mA +12V, 60 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 5.6,
+      "yMm": 86.25,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 80
+    },
+    {
+      "id": "cv1In",
+      "label": "CV 1",
+      "xMm": 15.35,
+      "yMm": 86.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 25.55,
+      "yMm": 86.25,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 5.6,
+      "yMm": 98,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 140
+    },
+    {
+      "id": "cv2In",
+      "label": "CV 2",
+      "xMm": 15.35,
+      "yMm": 98,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 140
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 25.55,
+      "yMm": 98,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 105
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 5.6,
+      "yMm": 109.75,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "cv3In",
+      "label": "CV 3",
+      "xMm": 15.35,
+      "yMm": 109.75,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 25
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 25.55,
+      "yMm": 109.75,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 100
+    }
+  ],
+  "controls": [
+    {
+      "id": "cv1",
+      "label": "VCA 1 CV amount (outer concentric)",
+      "xMm": 15.35,
+      "yMm": 18.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 16.21,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level1",
+      "label": "VCA 1 level (inner concentric)",
+      "xMm": 15.35,
+      "yMm": 18.9,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.41,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cv2",
+      "label": "VCA 2 CV amount (outer concentric)",
+      "xMm": 15.35,
+      "yMm": 42.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 16.21,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level2",
+      "label": "VCA 2 level (inner concentric)",
+      "xMm": 15.35,
+      "yMm": 42.1,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.41,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cv3",
+      "label": "VCA 3 CV amount (outer concentric)",
+      "xMm": 15.35,
+      "yMm": 65.35,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 16.21,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level3",
+      "label": "VCA 3 level (inner concentric)",
+      "xMm": 15.35,
+      "yMm": 65.35,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.41,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "mix1",
+      "label": "1 > 2 mix switch",
+      "xMm": 26.95,
+      "yMm": 30.3,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "mix",
+        "off"
+      ],
+      "default": "off",
+      "diameterMm": 3,
+      "capWidthMm": 5.2,
+      "capLengthMm": 4.2,
+      "travelMm": 3.4,
+      "color": "#1c1d1f"
+    },
+    {
+      "id": "mix2",
+      "label": "2 > 3 mix switch",
+      "xMm": 26.95,
+      "yMm": 53.25,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "mix",
+        "off"
+      ],
+      "default": "off",
+      "diameterMm": 3,
+      "capWidthMm": 5.2,
+      "capLengthMm": 4.2,
+      "travelMm": 3.4,
+      "color": "#1c1d1f"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.75,
+      "y": 3
+    },
+    {
+      "x": 7.85,
+      "y": 125.45
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://happynerding.com/category/3xvca/",
+      "label": "Happy Nerding product page: function, width, depth, current, silver and black fronts"
+    },
+    {
+      "url": "https://en.clockfacemodular.com/en/products/happy-nerding-3xvca-black-new",
+      "label": "Dealer page: which of the two knobs is level (inner) and which CV amount (outer)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver"
+}

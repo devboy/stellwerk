@@ -1,0 +1,247 @@
+{
+ "variants": {
+  "xaoc-devices/hel": {
+   "panel": "#dfe0e3",
+   "ink": "#1d1b20",
+   "finish": "brushed",
+   "black": "#1a1920",
+   "onBlack": "#f1f0f2",
+   "lamp": "#7d7f86"
+  }
+ },
+ "title": {
+  "text": "• HEL •",
+  "at": [
+   7.79,
+   7.27
+  ],
+  "cap": 2.9,
+  "length": 8.6
+ },
+ "sign": {
+  "at": [
+   7.79,
+   24.07
+  ],
+  "cap": 1.8,
+  "length": 11
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "1975 POLYPHONY",
+   "at": [
+    7.79,
+    10.52
+   ],
+   "cap": 1.9,
+   "length": 12.9
+  },
+  {
+   "text": "COMMANDER",
+   "at": [
+    7.79,
+    13.39
+   ],
+   "cap": 1.9,
+   "length": 9.6
+  },
+  {
+   "box": [
+    5.3,
+    34.96,
+    4.99,
+    4.69
+   ],
+   "fill": "$black",
+   "radius": 0.7,
+   "free": true
+  },
+  {
+   "text": "VOICES",
+   "at": [
+    7.79,
+    37.31
+   ],
+   "cap": 1.9,
+   "length": 4.4,
+   "color": "$onBlack"
+  },
+  {
+   "line": [
+    [
+     7.79,
+     39.65
+    ],
+    [
+     7.79,
+     43.59
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     7.79,
+     53.43
+    ],
+    [
+     7.79,
+     57.51
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     7.79,
+     67.35
+    ],
+    [
+     7.79,
+     71.44
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     7.79,
+     81.43
+    ],
+    [
+     7.79,
+     85.36
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     7.79,
+     95.35
+    ],
+    [
+     7.79,
+     106.4
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "ring": [
+    7.79,
+    111.4
+   ],
+   "r": 5.1,
+   "free": true,
+   "weight": "hair"
+  },
+  {
+   "ring": [
+    7.79,
+    90.36
+   ],
+   "r": 5.1,
+   "free": true,
+   "weight": "hair"
+  },
+  {
+   "ring": [
+    7.79,
+    76.43
+   ],
+   "r": 5.1,
+   "free": true,
+   "weight": "hair"
+  },
+  {
+   "ring": [
+    7.79,
+    62.51
+   ],
+   "r": 5.1,
+   "free": true,
+   "weight": "hair"
+  },
+  {
+   "ring": [
+    7.79,
+    48.43
+   ],
+   "r": 5.1,
+   "free": true,
+   "weight": "hair"
+  },
+  {
+   "text": "5",
+   "at": [
+    3.33,
+    55.24
+   ],
+   "cap": 2
+  },
+  {
+   "text": "4",
+   "at": [
+    3.33,
+    69.32
+   ],
+   "cap": 2
+  },
+  {
+   "text": "3",
+   "at": [
+    3.33,
+    83.24
+   ],
+   "cap": 2
+  },
+  {
+   "text": "2",
+   "at": [
+    3.33,
+    97.17
+   ],
+   "cap": 2
+  },
+  {
+   "text": "1",
+   "at": [
+    3.33,
+    118.21
+   ],
+   "cap": 2
+  },
+  {
+   "box": [
+    5.45,
+    117.0,
+    4.84,
+    2.57
+   ],
+   "fill": "$black",
+   "radius": 0.5,
+   "free": true
+  },
+  {
+   "text": "ROOT",
+   "at": [
+    7.87,
+    118.28
+   ],
+   "cap": 1.9,
+   "length": 3.9,
+   "color": "$onBlack"
+  }
+ ]
+}

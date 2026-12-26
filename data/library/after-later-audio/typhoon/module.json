@@ -1,0 +1,518 @@
+{
+  "id": "after-later-audio/typhoon",
+  "manufacturer": "After Later Audio",
+  "model": "Typhoon",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "description": "A larger take on the Clouds granular processor by Mutable Instruments running the SuperParasites firmware, with sliders, input and output mutes and level meters. It adds a separate VCA and direct controls for the firmware modes.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 160,
+    "minus12Ma": 35,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20261128132550/https://afterlateraudio.com/products/typhoon",
+    "label": "Maker product page (web archive copy): 12V: 160mA, -12V: 35mA"
+  },
+  "ports": [
+    {
+      "id": "mixCv",
+      "label": "MIX CV",
+      "xMm": 19.75,
+      "yMm": 89.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 15
+    },
+    {
+      "id": "panCv",
+      "label": "PAN CV",
+      "xMm": 33.75,
+      "yMm": 89.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 160
+    },
+    {
+      "id": "feedbackCv",
+      "label": "FBK CV",
+      "xMm": 47.7,
+      "yMm": 89.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "reverbCv",
+      "label": "RVB CV",
+      "xMm": 61.75,
+      "yMm": 89.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "vcaIn",
+      "label": "VCA IN",
+      "xMm": 5.3,
+      "yMm": 100.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "vcaAux",
+      "label": "AUX",
+      "xMm": 15.55,
+      "yMm": 100.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "positionCv",
+      "label": "POS",
+      "xMm": 25.65,
+      "yMm": 100.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 95
+    },
+    {
+      "id": "densityCv",
+      "label": "DENS",
+      "xMm": 35.75,
+      "yMm": 100.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 25
+    },
+    {
+      "id": "sizeCv",
+      "label": "SIZE",
+      "xMm": 46.05,
+      "yMm": 100.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "textureCv",
+      "label": "TEXT",
+      "xMm": 56.15,
+      "yMm": 100.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "trigOut",
+      "label": "TRIG 2",
+      "xMm": 66.1,
+      "yMm": 100.1,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 105
+    },
+    {
+      "id": "vcaOut",
+      "label": "VCA OUT",
+      "xMm": 76.35,
+      "yMm": 100.1,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 5
+    },
+    {
+      "id": "inL",
+      "label": "IN L",
+      "xMm": 5.3,
+      "yMm": 112.35,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 15
+    },
+    {
+      "id": "inR",
+      "label": "IN R",
+      "xMm": 15.3,
+      "yMm": 112.35,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 160
+    },
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 35.75,
+      "yMm": 112.35,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "pitchCv",
+      "label": "PITCH",
+      "xMm": 46.05,
+      "yMm": 112.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "freezeIn",
+      "label": "FREEZE",
+      "xMm": 56.15,
+      "yMm": 112.35,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 66.3,
+      "yMm": 112.35,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 76.35,
+      "yMm": 112.35,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 95
+    }
+  ],
+  "controls": [
+    {
+      "id": "inMute",
+      "label": "IN MUTE",
+      "xMm": 24.1,
+      "yMm": 13.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.4,
+      "color": "#1b1c1e",
+      "bezel": "#0c0c0d"
+    },
+    {
+      "id": "outMute",
+      "label": "OUT MUTE",
+      "xMm": 57.2,
+      "yMm": 13.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.4,
+      "color": "#1b1c1e",
+      "bezel": "#0c0c0d"
+    },
+    {
+      "id": "freeze",
+      "label": "FREEZE",
+      "xMm": 72.6,
+      "yMm": 16.75,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.6,
+      "color": "#d9dbe4",
+      "bezel": "#0c0c0d"
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 8.85,
+      "yMm": 17.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "inLevel",
+      "label": "IN",
+      "xMm": 8.75,
+      "yMm": 42.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "outLevel",
+      "label": "OUT",
+      "xMm": 72.6,
+      "yMm": 42.75,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "position",
+      "label": "POSITION",
+      "xMm": 22.95,
+      "yMm": 41.6,
+      "kind": "fader",
+      "default": 5,
+      "travelMm": 38.1,
+      "diameterMm": 2.4,
+      "capWidthMm": 2.4,
+      "capLengthMm": 3.8,
+      "color": "#b9b6b0",
+      "grip": "lit",
+      "markColor": "#e8c8a0"
+    },
+    {
+      "id": "density",
+      "label": "DENSITY",
+      "xMm": 35.05,
+      "yMm": 41.6,
+      "kind": "fader",
+      "default": 5,
+      "travelMm": 38.1,
+      "diameterMm": 2.4,
+      "capWidthMm": 2.4,
+      "capLengthMm": 3.8,
+      "color": "#b9b6b0",
+      "grip": "lit",
+      "markColor": "#e8c8a0"
+    },
+    {
+      "id": "size",
+      "label": "SIZE",
+      "xMm": 47.05,
+      "yMm": 41.6,
+      "kind": "fader",
+      "default": 5,
+      "travelMm": 38.1,
+      "diameterMm": 2.4,
+      "capWidthMm": 2.4,
+      "capLengthMm": 3.8,
+      "color": "#b9b6b0",
+      "grip": "lit",
+      "markColor": "#e8c8a0"
+    },
+    {
+      "id": "texture",
+      "label": "TEXTURE",
+      "xMm": 58.6,
+      "yMm": 41.6,
+      "kind": "fader",
+      "default": 5,
+      "travelMm": 38.1,
+      "diameterMm": 2.4,
+      "capWidthMm": 2.4,
+      "capLengthMm": 3.8,
+      "color": "#b9b6b0",
+      "grip": "lit",
+      "markColor": "#e8c8a0"
+    },
+    {
+      "id": "bank",
+      "label": "BANK",
+      "xMm": 5.1,
+      "yMm": 82.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.4,
+      "color": "#1b1c1e",
+      "bezel": "#0c0c0d"
+    },
+    {
+      "id": "time",
+      "label": "TIME",
+      "xMm": 76.35,
+      "yMm": 82.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.4,
+      "color": "#1b1c1e",
+      "bezel": "#0c0c0d"
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "xMm": 19.75,
+      "yMm": 72.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "pan",
+      "label": "PAN",
+      "xMm": 33.75,
+      "yMm": 72.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "feedback",
+      "label": "FBK",
+      "xMm": 47.7,
+      "yMm": 72.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "reverb",
+      "label": "RVB",
+      "xMm": 61.75,
+      "yMm": 72.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "trig",
+      "label": "TRIG button",
+      "xMm": 25.55,
+      "yMm": 112.35,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.4,
+      "color": "#1b1c1e",
+      "bezel": "#0c0c0d"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 2.85
+    },
+    {
+      "x": 73.9,
+      "y": 2.85
+    },
+    {
+      "x": 7.8,
+      "y": 125.6
+    },
+    {
+      "x": 73.8,
+      "y": 125.6
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 22.9,
+      "y": 21.15,
+      "diameterMm": 2.6,
+      "color": "#1c1c1e",
+      "drive": "hex"
+    },
+    {
+      "x": 58.4,
+      "y": 21.15,
+      "diameterMm": 2.6,
+      "color": "#1c1c1e",
+      "drive": "hex"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20261128132550/https://afterlateraudio.com/products/typhoon",
+      "label": "Maker product page (web archive copy; the shop refused requests): width, current, black, white and magpie panels"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0591/4309/4430/products/Typhoon-Black-Gold-Module.png",
+      "label": "Maker product picture: positions, labels, colours"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0591/4309/4430/products/Typhoon-White-Gold-Product-Image-scaled.jpg",
+      "label": "Maker picture of the white panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "white",
+      "name": "White"
+    }
+  ],
+  "defaultVariant": "black"
+}

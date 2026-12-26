@@ -1,0 +1,457 @@
+{
+  "id": "4ms-company/metamodule",
+  "manufacturer": "4ms Company",
+  "model": "MetaModule",
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Computer module that runs patches of virtual modules, with twelve assignable knobs, eight outputs, six audio or control inputs, two gate inputs, a screen, USB and a microSD slot. Useful for adding many voices and effects to a rack, or for playing patches built on a computer.",
+  "does": [
+    "source",
+    "effect",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 290,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://4mscompany.com/p.php?c=5&p=990",
+    "label": "Maker page: +12V 290mA maximum, -12V 40mA maximum, +5V not used"
+  },
+  "ports": [
+    {
+      "id": "gateIn1",
+      "label": "Gate In 1",
+      "xMm": 7.4,
+      "yMm": 96.2,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "gateIn2",
+      "label": "Gate In 2",
+      "xMm": 22.4,
+      "yMm": 96.2,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "in1",
+      "label": "Audio/CV In 1",
+      "xMm": 12,
+      "yMm": 114.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "in2",
+      "label": "Audio/CV In 2",
+      "xMm": 27,
+      "yMm": 114.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "in3",
+      "label": "Audio/CV In 3",
+      "xMm": 42.4,
+      "yMm": 114.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "in4",
+      "label": "Audio/CV In 4",
+      "xMm": 57.7,
+      "yMm": 114.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "in5",
+      "label": "Audio/CV In 5",
+      "xMm": 38.3,
+      "yMm": 99.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "in6",
+      "label": "Audio/CV In 6",
+      "xMm": 53,
+      "yMm": 99.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out1",
+      "label": "Audio/CV Out 1",
+      "xMm": 73.7,
+      "yMm": 114.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out2",
+      "label": "Audio/CV Out 2",
+      "xMm": 88.5,
+      "yMm": 114.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out3",
+      "label": "Audio/CV Out 3",
+      "xMm": 103.9,
+      "yMm": 114.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out4",
+      "label": "Audio/CV Out 4",
+      "xMm": 119.1,
+      "yMm": 114.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out5",
+      "label": "Audio/CV Out 5",
+      "xMm": 78.3,
+      "yMm": 99.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out6",
+      "label": "Audio/CV Out 6",
+      "xMm": 93.5,
+      "yMm": 99.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out7",
+      "label": "Audio/CV Out 7",
+      "xMm": 109.6,
+      "yMm": 99.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out8",
+      "label": "Audio/CV Out 8",
+      "xMm": 123.9,
+      "yMm": 99.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "knobA",
+      "label": "A",
+      "xMm": 10.3,
+      "yMm": 74.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "knobB",
+      "label": "B",
+      "xMm": 32.6,
+      "yMm": 70.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "knobC",
+      "label": "C",
+      "xMm": 54.2,
+      "yMm": 74.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "knobD",
+      "label": "D",
+      "xMm": 77.2,
+      "yMm": 74.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "knobE",
+      "label": "E",
+      "xMm": 98.9,
+      "yMm": 70.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "knobF",
+      "label": "F",
+      "xMm": 120.3,
+      "yMm": 74.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "knobUSmall",
+      "label": "u",
+      "xMm": 7.8,
+      "yMm": 20.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "knobVSmall",
+      "label": "v",
+      "xMm": 21.3,
+      "yMm": 38,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "knobWSmall",
+      "label": "w",
+      "xMm": 9.3,
+      "yMm": 55.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "knobXSmall",
+      "label": "x",
+      "xMm": 122.2,
+      "yMm": 31.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "knobYSmall",
+      "label": "y",
+      "xMm": 107,
+      "yMm": 42.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "knobZSmall",
+      "label": "z",
+      "xMm": 122.2,
+      "yMm": 54.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "encoder",
+      "label": "Encoder",
+      "xMm": 105.7,
+      "yMm": 17,
+      "kind": "encoder",
+      "diameterMm": 12.6,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "none"
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "xMm": 124.6,
+      "yMm": 14.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    }
+  ],
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "screens": [
+    {
+      "x": 37.1,
+      "y": 12.2,
+      "width": 57.7,
+      "height": 43.5,
+      "color": "#3c3c3e"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 3
+    },
+    {
+      "x": 124.6,
+      "y": 3
+    },
+    {
+      "x": 7.7,
+      "y": 125.4
+    },
+    {
+      "x": 124.6,
+      "y": 125.4
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 7,
+      "y": 12.6,
+      "diameterMm": 5.2,
+      "color": "#b9bbbe",
+      "drive": "hex"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://4mscompany.com/p.php?c=5&p=990",
+      "label": "4ms product page: size, depth, current, jacks, knobs, front photo"
+    },
+    {
+      "url": "https://4mscompany.com/p.php?c=7&p=1102",
+      "label": "4ms: silver faceplate, photo of the bare panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "black"
+}
