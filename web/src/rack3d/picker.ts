@@ -21,9 +21,12 @@ export type PickPanel = {
   sites: readonly PanelSite[];
   outlines: AnchorOutlines;
   bulks?: readonly Bulk[];
+  /** Whether the front is there at a place on it, where something may have taken a piece of it away. */
+  covers?(x: number, y: number): boolean;
   movable: boolean;
 };
-export type SurfaceHit = { panel: PickPanel; distance: number; point: THREE.Vector3; localX: number };
+/** `open` says that the panel has a gap there, through which one sees what lies behind. */
+export type SurfaceHit = { panel: PickPanel; distance: number; point: THREE.Vector3; localX: number; open: boolean };
 /** `exact` says that the pointer is on the part or inside its outline, not just close by. */
 export type SiteHit = { panel: PickPanel; site: PanelSite; distance: number; exact: boolean };
 export type PickResult = { surface: SurfaceHit | null; site: SiteHit | null };
@@ -132,8 +135,8 @@ export type Picker = {
 };
 
 export function createPicker(): Picker {
-  /** `tallest` is how far the highest part stands out of the panel. */
-  let entries: { panel: PickPanel; inverse: THREE.Matrix4; tallest: number }[] = [];
+  /** `tallest` is how far the highest part stands out of the panel, `deepest` how far below it the lowest ground lies. */
+  let entries: { panel: PickPanel; inverse: THREE.Matrix4; tallest: number; deepest: number }[] = [];
   let blockers: readonly RayBlocker[] = [];
   const local: LocalRay = { origin: new THREE.Vector3(), direction: new THREE.Vector3() };
   /** How long a millimetre of the panel the ray is in now is in the world. */
@@ -153,10 +156,10 @@ export function createPicker(): Picker {
     return x >= 0 && x <= width && y <= 0 && y >= -height ? t : Infinity;
   };
   /** Whether the ray passes within `margin` of the space the panel and its hardware occupy. */
-  const comesNear = ({ panel: { width, height }, tallest }: (typeof entries)[number], margin: number) => {
+  const comesNear = ({ panel: { width, height }, tallest, deepest }: (typeof entries)[number], margin: number) => {
     const { origin: o, direction: d } = local;
     const enterAt = (PANEL_FRONT_Z + tallest + margin - o.z) / d.z,
-      leaveAt = (PANEL_SURFACE_Z - o.z) / d.z;
+      leaveAt = (PANEL_SURFACE_Z - deepest - o.z) / d.z;
     const x0 = o.x + d.x * enterAt,
       x1 = o.x + d.x * leaveAt,
       y0 = o.y + d.y * enterAt,
@@ -175,22 +178,23 @@ export function createPicker(): Picker {
       solid = picker.blockerDistance(ray);
     const hidden = (panel: PickPanel, distance: number) =>
       solid < distance - DEPTH_TOLERANCE_MM ||
-      surfaces.some(surface => surface.panel !== panel && surface.distance < distance - DEPTH_TOLERANCE_MM);
+      surfaces.some(
+        surface => !surface.open && surface.panel !== panel && surface.distance < distance - DEPTH_TOLERANCE_MM,
+      );
     return { surfaces, solid, hidden };
   };
 
   const picker: Picker = {
     setPanels(panels) {
-      entries = panels.map(panel => ({
-        panel,
-        inverse: new THREE.Matrix4(),
-        tallest: Math.max(
-          0,
-          ...[...panel.sites, ...(panel.bulks ?? [])].map(
-            ({ base, volume }) => base - PANEL_FRONT_Z + (volume?.depth ?? 0),
-          ),
-        ),
-      }));
+      entries = panels.map(panel => {
+        const parts = [...panel.sites, ...(panel.bulks ?? [])];
+        return {
+          panel,
+          inverse: new THREE.Matrix4(),
+          tallest: Math.max(0, ...parts.map(({ base, volume }) => base - PANEL_FRONT_Z + (volume?.depth ?? 0))),
+          deepest: Math.max(0, ...parts.map(({ base }) => PANEL_FRONT_Z - base)),
+        };
+      });
       picker.refreshTransforms();
     },
     setBlockers(next) {
@@ -206,13 +210,17 @@ export function createPicker(): Picker {
         if (!enter(ray, inverse)) continue;
         const along = surfaceDistance(panel),
           distance = along * unit;
-        if (along < Infinity)
+        if (along < Infinity) {
+          const localX = local.origin.x + local.direction.x * along,
+            localY = local.origin.y + local.direction.y * along;
           hits.push({
             panel,
             distance,
             point: ray.at(distance, new THREE.Vector3()),
-            localX: local.origin.x + local.direction.x * along,
+            localX,
+            open: panel.covers?.(localX, localY) === false,
           });
+        }
       }
       return hits.sort((a, b) => a.distance - b.distance);
     },

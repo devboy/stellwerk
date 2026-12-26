@@ -66,10 +66,10 @@ export function fieldOutline(
 
 const OUT = new THREE.Vector3(0, 0, 1);
 
-/** Fills an outline, around a hole if there is one, at this height over the wall. */
-export function filled(into: Patch, outline: THREE.Vector2[], z: number, hole?: THREE.Vector2[]) {
-  const points = [...outline, ...(hole ?? [])].map(({ x, y }) => new THREE.Vector3(x, y, z));
-  for (const corners of THREE.ShapeUtils.triangulateShape(outline, hole ? [hole] : []))
+/** Fills an outline, around the holes in it, at this height over the wall. */
+export function filled(into: Patch, outline: THREE.Vector2[], z: number, holes: THREE.Vector2[][] = []) {
+  const points = [outline, ...holes].flat().map(({ x, y }) => new THREE.Vector3(x, y, z));
+  for (const corners of THREE.ShapeUtils.triangulateShape(outline, holes))
     triangle(
       into,
       corners.map(index => points[index]!),
@@ -127,11 +127,9 @@ export function shade(
   return { positions, colors };
 }
 
-/** Whether this point of the wall lies in its field. */
-export function inField(polygon: readonly THREE.Vector2[], recess: GearRecess, x: number, y: number) {
-  const outline = fieldOutline(polygon, marginsOf(recess), recess.cornerMm ?? 0);
-  return outline.every((from, index) => {
+/** Whether a point lies in a convex outline that runs counterclockwise. */
+export const holds = (outline: readonly THREE.Vector2[], x: number, y: number) =>
+  outline.every((from, index) => {
     const to = outline[(index + 1) % outline.length]!;
     return (to.x - from.x) * (y - from.y) - (to.y - from.y) * (x - from.x) >= 0;
   });
-}
