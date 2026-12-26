@@ -165,3 +165,38 @@ test('the ring under the pointer names the jack, whatever stands in front of it,
   });
   assert.equal(covered.ring(down(10, -100)), null);
 });
+
+test('what stands deep in a panel is found at its own height, through a gap in the panel before it', () => {
+  const deep = describePanelHardware(definition, instance, () => 28),
+    top = { ...panel('top'), sites: deep.sites, outlines: deep.outlines },
+    [knob] = deep.sites.filter(({ kind }) => kind === 'control').sort((a, b) => b.volume!.depth - a.volume!.depth) as [
+      (typeof deep.sites)[number],
+    ];
+  const from = new THREE.Vector3(knob.x, knob.y - 100, 20),
+    onto = new THREE.Vector3(knob.x, knob.y, knob.base + knob.volume!.depth);
+  const ray = new THREE.Ray(from, onto.sub(from).normalize());
+  assert.equal(pickerFor(top).pick(ray, 0).site?.site.id, knob.id);
+  // A front that faces the pointer, halfway to the knob.
+  const front = (covers: () => boolean) => ({
+    ...panel('front', object => {
+      object.position.set(knob.x - 25, knob.y - 50, 30);
+      object.rotation.x = Math.PI / 2;
+    }),
+    sites: [],
+    covers,
+  });
+  assert.equal(
+    pickerFor(
+      top,
+      front(() => true),
+    ).pick(ray, 0).site,
+    null,
+  );
+  assert.equal(
+    pickerFor(
+      top,
+      front(() => false),
+    ).pick(ray, 0).site?.site.id,
+    knob.id,
+  );
+});

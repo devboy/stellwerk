@@ -50,9 +50,18 @@ func TestADeviceThatCannotBeIsRefused(t *testing.T) {
 		"a field on the bottom": func(g *gear.Gear) {
 			g.Body.Recesses = []gear.GearRecess{{Side: "bottom", MarginsMM: rim(8), DepthMM: 2}}
 		},
-		"two fields on one side": func(g *gear.Gear) {
+		"two fields that overlap": func(g *gear.Gear) {
 			field := gear.GearRecess{Side: gear.RecessTop, MarginsMM: rim(8), DepthMM: 2}
 			g.Body.Recesses = []gear.GearRecess{field, field}
+		},
+		"two fields with no case between them": func(g *gear.Gear) {
+			g.Body.Recesses = []gear.GearRecess{
+				{Side: gear.RecessTop, MarginsMM: gear.RecessMargins{Top: 100}, DepthMM: 2},
+				{Side: gear.RecessTop, MarginsMM: gear.RecessMargins{Bottom: g.Body.DepthMM - 99.5}, DepthMM: 2},
+			}
+		},
+		"a field through the floor": func(g *gear.Gear) {
+			g.Body.Recesses = []gear.GearRecess{{Side: gear.RecessTop, MarginsMM: rim(8), DepthMM: g.Body.HeightMM}}
 		},
 		"a field without a rim": func(g *gear.Gear) {
 			g.Body.Recesses = []gear.GearRecess{{Side: gear.RecessTop, DepthMM: 2}}
@@ -60,9 +69,15 @@ func TestADeviceThatCannotBeIsRefused(t *testing.T) {
 		"round corners on a field that runs out": func(g *gear.Gear) {
 			g.Body.Recesses = []gear.GearRecess{{Side: gear.RecessTop, MarginsMM: cheeks, DepthMM: 2, CornerMM: 3}}
 		},
-		"a field beside one that runs out": func(g *gear.Gear) {
+		"round corners beside a field that runs out": func(g *gear.Gear) {
 			g.Body.Recesses = []gear.GearRecess{
 				{Side: gear.RecessTop, MarginsMM: cheeks, DepthMM: 2},
+				{Side: gear.RecessFront, MarginsMM: rim(8), DepthMM: 2, CornerMM: 3},
+			}
+		},
+		"a field in what another one took away": func(g *gear.Gear) {
+			g.Body.Recesses = []gear.GearRecess{
+				{Side: gear.RecessTop, MarginsMM: cheeks, DepthMM: 12},
 				{Side: gear.RecessFront, MarginsMM: rim(8), DepthMM: 2},
 			}
 		},
@@ -104,6 +119,18 @@ func TestAPanelMayLieBetweenCheeksAndRiseToTheFront(t *testing.T) {
 	g.Left = &gear.GearFace{Finish: "silver", Ports: []project.Port{}, Controls: []project.Control{}}
 	if got := g.Face(gear.Left).PanelHeightMM; got != g.Body.FrontHeightMM {
 		t.Errorf("a side wall is %g high, not as high as its front", got)
+	}
+}
+
+func TestAKeyWellMayLieDeepBesideAStripOfSockets(t *testing.T) {
+	g := octatrack(t)
+	g.Body.Recesses = []gear.GearRecess{
+		{Side: gear.RecessTop, MarginsMM: gear.RecessMargins{Top: 90}, DepthMM: 28},
+		{Side: gear.RecessTop, MarginsMM: gear.RecessMargins{Bottom: g.Body.DepthMM - 30}, DepthMM: 6},
+		{Side: gear.RecessFront, MarginsMM: gear.RecessMargins{Top: 32, Right: 8, Bottom: 6, Left: 8}, DepthMM: 2},
+	}
+	if err := g.Validate(); err != nil {
+		t.Error(err)
 	}
 }
 
