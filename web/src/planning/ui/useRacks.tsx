@@ -6,6 +6,7 @@ import { counted } from '../../model/counted';
 import type { Action, Feature, Workbench } from '../../workbench/api';
 import { canDelete, deletedGroups, goesWith } from '../model/racks';
 import { freeAmong, RACK_ID, versions } from '../model/workspace';
+import { useRecentRacks } from '../store/useRecentRacks';
 import { useRackSizes } from '../store/useRackSizes';
 import { useVersionProject } from '../store/useVersionProject';
 import type { Planner } from '../usePlanner';
@@ -27,6 +28,9 @@ function cablesInto(desk: Workbench['desk'], racks: readonly { id: string }[]) {
   return desk?.cables.filter(({ from, to }) => things.has(from.thing) || things.has(to.thing)).length ?? 0;
 }
 
+/** So many other racks are named in the menu of the one at hand; the rest are under All racks. */
+const OTHERS_NAMED = 4;
+
 export function useRacks(
   workbench: Workbench,
   planner: Planner | null,
@@ -39,6 +43,8 @@ export function useRacks(
     [here, setHere] = useState<string | null>(null),
     [showDeleted, setShowDeleted] = useState(false),
     [coming, setComing] = useState<Case | null>(null);
+  const recent = useRecentRacks(planner?.open.id ?? RACK_ID),
+    lately = (id: string) => recent.indexOf(id) + 1 || Infinity;
   const sizes = useRackSizes({ id: planner?.open.id ?? RACK_ID, project: workbench.project });
   const isOpen = workbench.sheet === RACKS,
     wanted = useRested(here),
@@ -107,6 +113,13 @@ export function useRacks(
   };
 
   const during = { during: RACKS, group: 'Plan', when: () => !renaming && !doomed } as const;
+  /** The racks of one's own that don't stand here, those open lately first; the top bar names only those that do. */
+  const standing = new Set([open.id, ...(workbench.desk?.things.flatMap(({ rack }) => rack ?? []) ?? [])]),
+    elsewhere = versions(workspace)
+      .filter(({ id }) => !standing.has(id))
+      .sort((a, b) => lately(a.id) - lately(b.id))
+      .slice(0, OTHERS_NAMED)
+      .map(({ id }) => id);
   const actions: Action[] = [
     {
       id: 'planning.racks',
@@ -195,6 +208,8 @@ export function useRacks(
       .map((version): Action => ({
         id: `planning.open.${version.id}`,
         title: `Open ${version.name}`,
+        // Named at the foot of the rack's menu.
+        inMenu: elsewhere.includes(version.id) ? version.name : undefined,
         words: 'rack variation switch',
         group: 'Plan',
         run: () => switchTo(version.id),
