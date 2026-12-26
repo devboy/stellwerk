@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react';
 import { frame, heldBack, type Bounds, type Camera, type Insets, type Size } from './camera';
+import { watchCovering } from '../views/covered';
 import { cameraFraming, coveredStage, openBelow } from './cameraFraming';
 import { CameraStore } from './cameraStore';
 import type { FlatStage } from './focusStage';
@@ -44,6 +45,7 @@ export function useRackCamera(
   const [store] = useState(() => new CameraStore(() => coveredStage(canvas.current!)));
   const subscribeSettled = useCallback((listener: () => void) => store.onSettle(listener), [store]);
   const settledScale = useSyncExternalStore(subscribeSettled, () => store.settled.scale);
+  useEffect(() => watchCovering(() => store.coverChanged()), [store]);
   const latest = useRef(layout);
   latest.current = layout;
   /** The camera that last showed the whole rack. While it is still the current one, a new window size fits the rack again. */

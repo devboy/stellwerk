@@ -62,6 +62,12 @@ export class CameraStore {
     this.#stage.focus = focus;
   }
 
+  /** Something came to lie over the canvas or left it: what is drawn under it is measured and drawn anew. */
+  coverChanged() {
+    this.#stage.covered = undefined;
+    this.#show();
+  }
+
   onFrame(listener: Listener) {
     return subscribe(this.#frameListeners, listener);
   }

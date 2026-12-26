@@ -42,15 +42,21 @@ export function createBreather(urgent: () => boolean): Breather {
   };
 }
 
-/** Runs a job written as a generator to its end, pausing wherever it yields. */
+/** A job in pieces. What it yields is waited for before it goes on. */
+export type Pieces<Result> = Generator<Promise<void> | void, Result>;
+
+/** Runs a job to its end, pausing wherever it yields. `onPiece` hears of each piece that is done. */
 export async function runInPieces<Result>(
-  job: Generator<void, Result>,
+  job: Pieces<Result>,
   breather: Breather,
   stopped: () => boolean,
+  onPiece?: () => void,
 ): Promise<Result | undefined> {
   while (!stopped()) {
     const step = job.next();
     if (step.done) return step.value;
+    await step.value;
+    onPiece?.();
     await breather.pause();
   }
   return undefined;
