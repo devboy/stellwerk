@@ -1711,6 +1711,7 @@
 	"expert-sleepers/es-9": [
 		"1840d2a2d1bd86f4",
 		"35c27dec440c4c47",
+		"4fd415b8d23c856d",
 		"6d017bb5d6796c90",
 		"74b7c0b06c9b76a7",
 		"bb566b2b033888be",
@@ -3084,10 +3085,12 @@
 	"oxi-instruments/oxi-pipe": [
 		"201be764eeeac0b0",
 		"69a39dc193b3c21a",
-		"b28a17f0d082dd7f"
+		"b28a17f0d082dd7f",
+		"f20e63163bf9cea6"
 	],
 	"oxi-instruments/pipe-mkii": [
 		"1f162535609de1e2",
+		"7a35c71af33de9dd",
 		"c19832c9847364d8",
 		"cc64caf6a17e308a"
 	],
@@ -3176,6 +3179,7 @@
 		"d3b4e083687d2168"
 	],
 	"plum-audio/rack-plumber-hd-1u": [
+		"2fe985b7ce1797bc",
 		"70d1b3d955f9c94f",
 		"c6720731a05d7267",
 		"cbd8574c939f4037"
