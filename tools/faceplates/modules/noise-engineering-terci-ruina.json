@@ -1,0 +1,260 @@
+{
+  "variants": {
+    "noise-engineering/terci-ruina/black": {
+      "panel": "#0e0e10",
+      "ink": "#f4f3ee",
+      "lamp": "#d9d8d2",
+      "finish": "anodised"
+    }
+  },
+  "maker": "Noise Engineering",
+  "screwStyle": "hole",
+  "sheen": 0,
+  "title": {
+    "text": "Terci",
+    "at": [
+      14.6,
+      5.9
+    ],
+    "cap": 2.1,
+    "length": 8.6
+  },
+  "sign": {
+    "text": "Noise Engineering",
+    "at": [
+      10.16,
+      119.2
+    ],
+    "cap": 1.4,
+    "length": 15.5
+  },
+  "type": {
+    "all": {
+      "weight": 720
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 4.2,
+      "y": 12.8,
+      "d": 3,
+      "color": "$lamp"
+    },
+    {
+      "x": 16.9,
+      "y": 31.9,
+      "d": 3,
+      "color": "$lamp"
+    },
+    {
+      "x": 4,
+      "y": 50.8,
+      "d": 3,
+      "color": "$lamp"
+    }
+  ],
+  "print": [
+    {
+      "line": [
+        [
+          4.2,
+          12.8
+        ],
+        [
+          11.7,
+          16.3
+        ]
+      ],
+      "weight": 1.0
+    },
+    {
+      "line": [
+        [
+          16.9,
+          31.9
+        ],
+        [
+          9.5,
+          35.2
+        ]
+      ],
+      "weight": 1.0
+    },
+    {
+      "line": [
+        [
+          4,
+          50.8
+        ],
+        [
+          11.7,
+          54.7
+        ]
+      ],
+      "weight": 1.0
+    },
+    {
+      "box": [
+        0.8,
+        24,
+        18.7,
+        4.8
+      ],
+      "fill": "$ink",
+      "radius": 0.8
+    },
+    {
+      "box": [
+        0.8,
+        42.2,
+        18.7,
+        4.8
+      ],
+      "fill": "$ink",
+      "radius": 0.8
+    },
+    {
+      "box": [
+        0.8,
+        65,
+        18.7,
+        4.8
+      ],
+      "fill": "$ink",
+      "radius": 0.8
+    },
+    {
+      "text": "Ruina",
+      "at": [
+        14.6,
+        8.7
+      ],
+      "cap": 2.1,
+      "length": 9,
+      "style": "title"
+    },
+    {
+      "text": "FB",
+      "at": [
+        16.1,
+        26.4
+      ],
+      "cap": 1.9,
+      "length": 3,
+      "color": "$panel"
+    },
+    {
+      "text": "FF",
+      "at": [
+        14.6,
+        44.6
+      ],
+      "cap": 1.9,
+      "length": 3,
+      "color": "$panel"
+    },
+    {
+      "text": "FZ",
+      "at": [
+        8.4,
+        67.4
+      ],
+      "cap": 1.9,
+      "length": 3,
+      "color": "$panel"
+    },
+    {
+      "text": "In",
+      "at": [
+        5.2,
+        75.8
+      ],
+      "cap": 1.9,
+      "length": 3
+    },
+    {
+      "text": "Out",
+      "at": [
+        14.9,
+        78.4
+      ],
+      "cap": 1.9,
+      "length": 4.6
+    },
+    {
+      "box": [
+        9.7,
+        75,
+        10,
+        42.2
+      ],
+      "radius": 1
+    },
+    {
+      "line": [
+        [
+          11.3,
+          87.6
+        ],
+        [
+          9.6,
+          92
+        ]
+      ],
+      "weight": 0.5
+    },
+    {
+      "shape": [
+        [
+          8.8,
+          94
+        ],
+        [
+          8.9,
+          90.9
+        ],
+        [
+          11.2,
+          91.8
+        ]
+      ],
+      "fill": "$ink"
+    },
+    {
+      "line": [
+        [
+          11.4,
+          101.6
+        ],
+        [
+          9.6,
+          103.4
+        ]
+      ],
+      "weight": 0.5
+    },
+    {
+      "shape": [
+        [
+          8.6,
+          104.6
+        ],
+        [
+          9.1,
+          101.7
+        ],
+        [
+          11.1,
+          103.3
+        ]
+      ],
+      "fill": "$ink"
+    }
+  ]
+}

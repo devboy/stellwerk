@@ -1,0 +1,142 @@
+{
+ "variants": {
+  "steady-state-fate/quantum-rainbow-2": {
+   "panel": "#161719",
+   "ink": "#f2f2f3",
+   "pale": "#d3e3f7",
+   "gold": "#d8b36a",
+   "plate": "#eef0f3",
+   "plateInk": "#1c2540",
+   "white": "#f4f4f6",
+   "finish": "satin"
+  }
+ },
+ "name": "RAINBOW 2",
+ "maker": "SSF",
+ "screwStyle": "hole",
+ "title": {
+  "at": [
+   13.6,
+   10.16
+  ],
+  "cap": 1.48,
+  "length": 11.47,
+  "slant": 12
+ },
+ "sign": {
+  "at": [
+   15.16,
+   125.39
+  ],
+  "cap": 3.11,
+  "length": 6.88,
+  "weight": 900
+ },
+ "parts": [
+  {
+   "match": [
+    "jack:*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "text": "WHITE",
+   "at": [
+    10.08,
+    25.24
+   ],
+   "cap": 1.97,
+   "length": 6.06,
+   "color": "$pale",
+   "slant": 12,
+   "weight": 800
+  },
+  {
+   "text": "PINK",
+   "at": [
+    10.08,
+    40.73
+   ],
+   "cap": 1.97,
+   "length": 6.06,
+   "color": "$pale",
+   "slant": 12,
+   "weight": 800
+  },
+  {
+   "text": "RED",
+   "at": [
+    10.08,
+    55.81
+   ],
+   "cap": 1.97,
+   "length": 4.43,
+   "color": "$pale",
+   "slant": 12,
+   "weight": 800
+  },
+  {
+   "text": "GREY",
+   "at": [
+    10.08,
+    71.38
+   ],
+   "cap": 1.97,
+   "length": 6.06,
+   "color": "$pale",
+   "slant": 12,
+   "weight": 800
+  },
+  {
+   "text": "BLUE",
+   "at": [
+    10.08,
+    86.95
+   ],
+   "cap": 1.97,
+   "length": 6.06,
+   "color": "$pale",
+   "slant": 12,
+   "weight": 800
+  },
+  {
+   "text": "PURPLE",
+   "at": [
+    10.08,
+    102.77
+   ],
+   "cap": 1.97,
+   "length": 8.85,
+   "color": "$pale",
+   "slant": 12,
+   "weight": 800
+  },
+  {
+   "text": "QUANTA",
+   "at": [
+    10.08,
+    118.34
+   ],
+   "cap": 1.97,
+   "length": 8.85,
+   "color": "$pale",
+   "slant": 12,
+   "weight": 800
+  },
+  {
+   "text": "QUANTUM",
+   "at": [
+    6.72,
+    8.03
+   ],
+   "cap": 1.48,
+   "length": 11.15,
+   "slant": 12,
+   "weight": 800,
+   "color": "$pale"
+  }
+ ]
+}

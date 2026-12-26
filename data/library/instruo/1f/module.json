@@ -1,0 +1,120 @@
+{
+  "id": "instruo/1f",
+  "manufacturer": "Instruō",
+  "model": "[1]f",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 27,
+  "description": "A single slider that crossfades two signals, attenuates or inverts one, or puts out a fixed offset voltage when nothing is patched. The path is DC coupled, so it serves both audio and control voltages.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 8,
+    "minus12Ma": 8,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.instruomodular.com/wp-content/uploads/2026/03/1f-Manual-2026.pdf",
+    "label": "Instruō manual and product page: +12V 8mA, -12V 8mA"
+  },
+  "ports": [
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 4.67,
+      "yMm": 15.58,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 4.83,
+      "yMm": 41.33,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 4.83,
+      "yMm": 55.83,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "polarity",
+      "label": "POLARITY",
+      "xMm": 3.75,
+      "yMm": 29.0,
+      "kind": "switch",
+      "physicalType": "slide",
+      "travelMm": 4.6,
+      "options": [
+        "−",
+        "+"
+      ],
+      "default": "+",
+      "diameterMm": 2.6,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#141416"
+    },
+    {
+      "id": "fader",
+      "label": "FADER",
+      "xMm": 4.83,
+      "yMm": 88.0,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.6,
+      "travelMm": 37.5,
+      "capWidthMm": 2.2,
+      "capLengthMm": 4.5,
+      "color": "#1b1b1d",
+      "grip": "lit",
+      "markColor": "#fff6c8"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.instruomodular.com/product/1f/",
+      "label": "Instruō product page: depth, current, panel photo"
+    },
+    {
+      "url": "https://www.instruomodular.com/wp-content/uploads/2026/03/1f-Manual-2026.pdf",
+      "label": "Instruō manual: HP, depth, current, inputs, output, switch, slider"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 3.08,
+      "y": 2.9
+    },
+    {
+      "x": 3.0,
+      "y": 125.6
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 4.83,
+      "y": 115.42,
+      "diameterMm": 4.4,
+      "color": "#1b1b1d",
+      "drive": "hex"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "id": "steady-state-fate/quantum-rainbow-2",
+  "manufacturer": "Steady State Fate",
+  "model": "Quantum Rainbow 2",
+  "aliases": ["QR2"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 23,
+  "description": "A noise source with seven outputs at once: white, pink, red, grey, blue and purple noise plus a crackling two-level noise. Good for percussion, wind effects and as a source of random voltage for sample and hold.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 23,
+    "minus12Ma": 23,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20220810053122/https://steadystatefate.com/products/quantum-rainbow-2",
+    "label": "Steady State Fate product page (web archive): 23 mA +12V, 23 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "white",
+      "label": "WHITE",
+      "xMm": 10.08,
+      "yMm": 17.87,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nut": "slotted",
+      "turnDeg": 167
+    },
+    {
+      "id": "pink",
+      "label": "PINK",
+      "xMm": 10.08,
+      "yMm": 33.44,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nut": "slotted",
+      "turnDeg": 137
+    },
+    {
+      "id": "red",
+      "label": "RED",
+      "xMm": 10.08,
+      "yMm": 48.93,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nut": "slotted",
+      "turnDeg": 78
+    },
+    {
+      "id": "grey",
+      "label": "GREY",
+      "xMm": 10.08,
+      "yMm": 64.33,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nut": "slotted",
+      "turnDeg": 4
+    },
+    {
+      "id": "blue",
+      "label": "BLUE",
+      "xMm": 10.08,
+      "yMm": 79.66,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nut": "slotted",
+      "turnDeg": 149
+    },
+    {
+      "id": "purple",
+      "label": "PURPLE",
+      "xMm": 10.08,
+      "yMm": 95.31,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nut": "slotted",
+      "turnDeg": 132
+    },
+    {
+      "id": "quanta",
+      "label": "QUANTA",
+      "xMm": 10.08,
+      "yMm": 111.13,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nut": "slotted",
+      "turnDeg": 10
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 7.54,
+      "y": 2.87
+    },
+    {
+      "x": 7.54,
+      "y": 125.55
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20220810053122/https://steadystatefate.com/products/quantum-rainbow-2",
+      "label": "Steady State Fate product page (web archive copy): 4 HP, 23 mm deep"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/files/ssf-quantum-rainbow-2-manual.pdf",
+      "label": "Steady State Fate manual: jacks, controls, LEDs"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/products/ssf-quantum-rainbow-2.png",
+      "label": "Maker's product picture: front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

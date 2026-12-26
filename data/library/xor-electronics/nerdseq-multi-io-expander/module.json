@@ -17,8 +17,8 @@
     "plus5Ma": 0
   },
   "powerSource": {
-    "url": "https://xor.eu/dl/nerdseq/manual/nerdseq-manual.pdf",
-    "label": "Maker manual, power: Power: ~20mA (+12V) 0mA (-12V) 0mA (5V)"
+    "url": "https://xor.eu/manual/",
+    "label": "Maker web manual, firmware V3.03, power: Power: ~20mA (+12V) 0mA (-12V) 0mA (5V)"
   },
   "ports": [
     {
@@ -99,8 +99,8 @@
       "label": "XOR product page: 6 HP, black/grey/mix panels, MIDI and I2C connections, buttons and encoder knob"
     },
     {
-      "url": "https://xor.eu/dl/nerdseq/manual/nerdseq-manual.pdf",
-      "label": "NerdSEQ manual V3.03: Multi-IO ports, TRS-A in and out, I2C front jack wiring, Edit knob, X/Y/Z buttons, 40 mm depth, rear connection"
+      "url": "https://xor.eu/manual/",
+      "label": "Maker web manual, firmware V3.03: Multi-IO ports, TRS-A in and out, I2C front jack wiring, Edit knob, X/Y/Z buttons, 40 mm depth, rear connection"
     },
     {
       "url": "https://shop.xor.eu/product/multi-io-expander/",

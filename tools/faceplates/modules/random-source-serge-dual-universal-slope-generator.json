@@ -1,0 +1,754 @@
+{
+ "variants": {
+  "random-source/serge-dual-universal-slope-generator": {
+   "panel": "#d8d9da",
+   "ink": "#161517",
+   "black": "#161416",
+   "red": "#b3232e",
+   "white": "#fbfbf8",
+   "finish": "brushed"
+  }
+ },
+ "name": "DUAL UNIVERSAL SLOPE GENERATOR",
+ "title": {
+  "text": "DUAL UNIVERSAL SLOPE GENERATOR",
+  "at": [
+   65.78,
+   3.69
+  ],
+  "cap": 3.1,
+  "length": 78.16,
+  "weight": 600
+ },
+ "sign": {
+  "text": "SERGE MODULAR BY RANDOM*SOURCE",
+  "at": [
+   65.78,
+   125.05
+  ],
+  "cap": 2.3,
+  "length": 55.58,
+  "weight": 800
+ },
+ "screwStyle": "oval",
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 25.4,
+   "y": 29.96,
+   "d": 5.6,
+   "color": "#c4262e"
+  },
+  {
+   "x": 85.97,
+   "y": 29.96,
+   "d": 5.6,
+   "color": "#d9a11c"
+  }
+ ],
+ "print": [
+  {
+   "ring": [
+    15.2,
+    18.24
+   ],
+   "r": 5.6,
+   "fill": "$white",
+   "color": "$white"
+  },
+  {
+   "ring": [
+    35.6,
+    18.24
+   ],
+   "r": 5.6,
+   "fill": "$red",
+   "color": "$red"
+  },
+  {
+   "ring": [
+    55.79,
+    18.24
+   ],
+   "r": 5.6,
+   "fill": "$red",
+   "color": "$red"
+  },
+  {
+   "ring": [
+    15.2,
+    41.03
+   ],
+   "r": 5.6,
+   "fill": "$white",
+   "color": "$white"
+  },
+  {
+   "ring": [
+    35.6,
+    41.03
+   ],
+   "r": 5.6,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    55.79,
+    41.03
+   ],
+   "r": 5.6,
+   "fill": "$red",
+   "color": "$red"
+  },
+  {
+   "ring": [
+    15.2,
+    64.04
+   ],
+   "r": 5.6,
+   "fill": "$white",
+   "color": "$white"
+  },
+  {
+   "ring": [
+    35.6,
+    64.04
+   ],
+   "r": 5.6,
+   "fill": "$white",
+   "color": "$white"
+  },
+  {
+   "ring": [
+    55.79,
+    64.04
+   ],
+   "r": 5.6,
+   "fill": "$white",
+   "color": "$white"
+  },
+  {
+   "box": [
+    5.43,
+    7.16,
+    60.13,
+    22.58
+   ],
+   "radius": 2.6,
+   "free": true
+  },
+  {
+   "box": [
+    5.43,
+    30.18,
+    60.13,
+    91.18
+   ],
+   "radius": 2.6,
+   "free": true
+  },
+  {
+   "line": [
+    [
+     21.06,
+     64.04
+    ],
+    [
+     29.31,
+     64.04
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     41.47,
+     64.04
+    ],
+    [
+     50.15,
+     64.04
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     21.93,
+     109.85
+    ],
+    [
+     24.53,
+     109.85
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     47.76,
+     109.85
+    ],
+    [
+     50.58,
+     109.85
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     15.2,
+     72.95
+    ],
+    [
+     15.2,
+     77.94
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     55.79,
+     72.95
+    ],
+    [
+     55.79,
+     77.94
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "arc": [
+    14.98,
+    87.06
+   ],
+   "r": 9.1,
+   "from": 215,
+   "to": 320,
+   "weight": "hair"
+  },
+  {
+   "arc": [
+    14.98,
+    87.06
+   ],
+   "r": 9.1,
+   "from": 40,
+   "to": 145,
+   "weight": "hair"
+  },
+  {
+   "arc": [
+    55.79,
+    87.06
+   ],
+   "r": 9.1,
+   "from": 215,
+   "to": 320,
+   "weight": "hair"
+  },
+  {
+   "arc": [
+    55.79,
+    87.06
+   ],
+   "r": 9.1,
+   "from": 40,
+   "to": 145,
+   "weight": "hair"
+  },
+  {
+   "text": "OUT",
+   "at": [
+    15.2,
+    27.57
+   ],
+   "cap": 2,
+   "length": 6.3,
+   "weight": 500
+  },
+  {
+   "text": "PULSE",
+   "at": [
+    35.6,
+    27.57
+   ],
+   "cap": 2,
+   "length": 8.9,
+   "weight": 500
+  },
+  {
+   "text": "END",
+   "at": [
+    55.79,
+    27.57
+   ],
+   "cap": 2,
+   "length": 6.3,
+   "weight": 500
+  },
+  {
+   "text": "1V/OCT",
+   "at": [
+    15.2,
+    50.15
+   ],
+   "cap": 2,
+   "length": 11.94,
+   "weight": 500
+  },
+  {
+   "text": "IN",
+   "at": [
+    35.6,
+    50.15
+   ],
+   "cap": 2,
+   "length": 3.26,
+   "weight": 500
+  },
+  {
+   "text": "TRIG IN",
+   "at": [
+    55.79,
+    50.15
+   ],
+   "cap": 2,
+   "length": 11.72,
+   "weight": 500
+  },
+  {
+   "text": "RISE",
+   "at": [
+    15.2,
+    95.74
+   ],
+   "cap": 2,
+   "length": 6.3,
+   "weight": 500
+  },
+  {
+   "text": "FALL",
+   "at": [
+    55.79,
+    95.74
+   ],
+   "cap": 2,
+   "length": 6.51,
+   "weight": 500
+  },
+  {
+   "text": "RISE",
+   "at": [
+    15.2,
+    118.75
+   ],
+   "cap": 2,
+   "length": 6.3,
+   "weight": 500
+  },
+  {
+   "text": "FALL",
+   "at": [
+    55.79,
+    118.75
+   ],
+   "cap": 2,
+   "length": 6.51,
+   "weight": 500
+  },
+  {
+   "text": "BOTH",
+   "at": [
+    35.6,
+    73.16
+   ],
+   "cap": 2,
+   "length": 8.03,
+   "weight": 500
+  },
+  {
+   "text": "CYCLE",
+   "at": [
+    35.39,
+    93.79
+   ],
+   "cap": 2,
+   "length": 8.03,
+   "weight": 500
+  },
+  {
+   "text": "EXPO",
+   "at": [
+    35.39,
+    116.58
+   ],
+   "cap": 2,
+   "length": 6.95,
+   "weight": 500
+  },
+  {
+   "ring": [
+    76.2,
+    18.24
+   ],
+   "r": 5.6,
+   "fill": "$white",
+   "color": "$white"
+  },
+  {
+   "ring": [
+    96.39,
+    18.24
+   ],
+   "r": 5.6,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    116.58,
+    18.24
+   ],
+   "r": 5.6,
+   "fill": "$red",
+   "color": "$red"
+  },
+  {
+   "ring": [
+    76.2,
+    41.03
+   ],
+   "r": 5.6,
+   "fill": "$white",
+   "color": "$white"
+  },
+  {
+   "ring": [
+    96.39,
+    41.03
+   ],
+   "r": 5.6,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    116.58,
+    41.03
+   ],
+   "r": 5.6,
+   "fill": "$red",
+   "color": "$red"
+  },
+  {
+   "ring": [
+    76.2,
+    64.04
+   ],
+   "r": 5.6,
+   "fill": "$white",
+   "color": "$white"
+  },
+  {
+   "ring": [
+    96.39,
+    64.04
+   ],
+   "r": 5.6,
+   "fill": "$white",
+   "color": "$white"
+  },
+  {
+   "ring": [
+    116.58,
+    64.04
+   ],
+   "r": 5.6,
+   "fill": "$white",
+   "color": "$white"
+  },
+  {
+   "box": [
+    66.22,
+    7.16,
+    59.92,
+    22.58
+   ],
+   "radius": 2.6,
+   "free": true
+  },
+  {
+   "box": [
+    66.22,
+    30.18,
+    59.92,
+    91.18
+   ],
+   "radius": 2.6,
+   "free": true
+  },
+  {
+   "line": [
+    [
+     82.06,
+     64.04
+    ],
+    [
+     90.31,
+     64.04
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     102.47,
+     64.04
+    ],
+    [
+     111.16,
+     64.04
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     82.93,
+     109.85
+    ],
+    [
+     85.54,
+     109.85
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     108.77,
+     109.85
+    ],
+    [
+     111.59,
+     109.85
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     76.2,
+     72.95
+    ],
+    [
+     76.2,
+     77.94
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     116.8,
+     72.95
+    ],
+    [
+     116.8,
+     77.94
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "arc": [
+    76.2,
+    87.06
+   ],
+   "r": 9.1,
+   "from": 215,
+   "to": 320,
+   "weight": "hair"
+  },
+  {
+   "arc": [
+    76.2,
+    87.06
+   ],
+   "r": 9.1,
+   "from": 40,
+   "to": 145,
+   "weight": "hair"
+  },
+  {
+   "arc": [
+    117.45,
+    87.06
+   ],
+   "r": 9.1,
+   "from": 215,
+   "to": 320,
+   "weight": "hair"
+  },
+  {
+   "arc": [
+    117.45,
+    87.06
+   ],
+   "r": 9.1,
+   "from": 40,
+   "to": 145,
+   "weight": "hair"
+  },
+  {
+   "text": "OUT",
+   "at": [
+    76.2,
+    27.57
+   ],
+   "cap": 2,
+   "length": 6.3,
+   "weight": 500
+  },
+  {
+   "text": "BP OUT",
+   "at": [
+    96.39,
+    27.57
+   ],
+   "cap": 2,
+   "length": 10.85,
+   "weight": 500
+  },
+  {
+   "text": "END",
+   "at": [
+    116.58,
+    27.57
+   ],
+   "cap": 2,
+   "length": 6.3,
+   "weight": 500
+  },
+  {
+   "text": "1V/OCT",
+   "at": [
+    76.2,
+    50.15
+   ],
+   "cap": 2,
+   "length": 11.94,
+   "weight": 500
+  },
+  {
+   "text": "IN",
+   "at": [
+    96.39,
+    50.15
+   ],
+   "cap": 2,
+   "length": 3.26,
+   "weight": 500
+  },
+  {
+   "text": "TRIG IN",
+   "at": [
+    116.58,
+    50.15
+   ],
+   "cap": 2,
+   "length": 11.72,
+   "weight": 500
+  },
+  {
+   "text": "RISE",
+   "at": [
+    76.2,
+    95.74
+   ],
+   "cap": 2,
+   "length": 6.3,
+   "weight": 500
+  },
+  {
+   "text": "FALL",
+   "at": [
+    116.37,
+    95.74
+   ],
+   "cap": 2,
+   "length": 6.51,
+   "weight": 500
+  },
+  {
+   "text": "RISE",
+   "at": [
+    76.2,
+    118.75
+   ],
+   "cap": 2,
+   "length": 6.3,
+   "weight": 500
+  },
+  {
+   "text": "FALL",
+   "at": [
+    116.37,
+    118.75
+   ],
+   "cap": 2,
+   "length": 6.51,
+   "weight": 500
+  },
+  {
+   "text": "BOTH",
+   "at": [
+    96.39,
+    73.16
+   ],
+   "cap": 2,
+   "length": 8.03,
+   "weight": 500
+  },
+  {
+   "text": "CYCLE",
+   "at": [
+    96.18,
+    93.79
+   ],
+   "cap": 2,
+   "length": 8.03,
+   "weight": 500
+  },
+  {
+   "text": "EXPO",
+   "at": [
+    96.18,
+    116.58
+   ],
+   "cap": 2,
+   "length": 6.95,
+   "weight": 500
+  }
+ ]
+}

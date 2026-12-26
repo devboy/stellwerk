@@ -1,0 +1,925 @@
+{
+  "id": "frap-tools/quad-stereo-channel",
+  "manufacturer": "Frap Tools",
+  "model": "QSC Quad Stereo Channel",
+  "aliases": ["QSC", "Quad Stereo Channel", "CGM QSC"],
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "Four stereo mixer channels for the CGM system with voltage-controlled level, two effect sends, pan or crossfade, mute, solo and pre-fader listen. A local stereo output and mono send outputs let it work on its own.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 170,
+    "minus12Ma": 170,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://frap.tools/docs/MANUALONE.pdf",
+    "label": "Maker manual (Manualone), CGM specifications: QSC draws 170 mA on +12 V and 170 mA on -12 V."
+  },
+  "ports": [
+    {
+      "id": "auxIn",
+      "label": "Mono aux",
+      "xMm": 6.29,
+      "yMm": 13.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "in1L",
+      "label": "Channel 1 input left",
+      "xMm": 19.53,
+      "yMm": 13.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "in1R",
+      "label": "Channel 1 input right",
+      "xMm": 19.53,
+      "yMm": 25.88,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "vca1Cv",
+      "label": "Channel 1 VCA CV",
+      "xMm": 19.53,
+      "yMm": 37.76,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "in2L",
+      "label": "Channel 2 input left",
+      "xMm": 32.63,
+      "yMm": 13.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "in2R",
+      "label": "Channel 2 input right",
+      "xMm": 32.63,
+      "yMm": 25.88,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "vca2Cv",
+      "label": "Channel 2 VCA CV",
+      "xMm": 32.63,
+      "yMm": 37.76,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "in3L",
+      "label": "Channel 3 input left",
+      "xMm": 45.57,
+      "yMm": 13.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "in3R",
+      "label": "Channel 3 input right",
+      "xMm": 45.57,
+      "yMm": 25.88,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "vca3Cv",
+      "label": "Channel 3 VCA CV",
+      "xMm": 45.57,
+      "yMm": 37.76,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "in4L",
+      "label": "Channel 4 input left",
+      "xMm": 58.51,
+      "yMm": 13.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "in4R",
+      "label": "Channel 4 input right",
+      "xMm": 58.51,
+      "yMm": 25.88,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "vca4Cv",
+      "label": "Channel 4 VCA CV",
+      "xMm": 58.51,
+      "yMm": 37.76,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "outL",
+      "label": "Local out left",
+      "xMm": 71.45,
+      "yMm": 13.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "outR",
+      "label": "Local out right",
+      "xMm": 85,
+      "yMm": 13.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "send1Out",
+      "label": "Send 1",
+      "xMm": 71.45,
+      "yMm": 25.88,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "send2Out",
+      "label": "Send 2",
+      "xMm": 84.39,
+      "yMm": 25.88,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "panLeftCv",
+      "label": "Channel 1 pan CV",
+      "xMm": 6.29,
+      "yMm": 25.88,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "send2Cv",
+      "label": "Channel 1 send 2 CV",
+      "xMm": 6.59,
+      "yMm": 37.76,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "send1Cv",
+      "label": "Channel 4 send 1 CV",
+      "xMm": 71.75,
+      "yMm": 37.76,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "panRightCv",
+      "label": "Channel 4 pan CV",
+      "xMm": 85,
+      "yMm": 37.76,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "Channel 1 level",
+      "xMm": 7.05,
+      "yMm": 51.31,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "send11",
+      "label": "Channel 1 send 1",
+      "xMm": 16.94,
+      "yMm": 63.03,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "send11Switch",
+      "label": "Channel 1 send 1 pre/post",
+      "xMm": 5.68,
+      "yMm": 65.01,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.4,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.3,
+      "color": "#141415",
+      "options": [
+        "post",
+        "pre"
+      ],
+      "default": "post"
+    },
+    {
+      "id": "send21",
+      "label": "Channel 1 send 2",
+      "xMm": 6.74,
+      "yMm": 75.06,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "send21Switch",
+      "label": "Channel 1 send 2 pre/post",
+      "xMm": 18.16,
+      "yMm": 77.04,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.4,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.3,
+      "color": "#141415",
+      "options": [
+        "post",
+        "pre"
+      ],
+      "default": "post"
+    },
+    {
+      "id": "pan1",
+      "label": "Channel 1 pan",
+      "xMm": 16.94,
+      "yMm": 87.24,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "pan1Switch",
+      "label": "Channel 1 pan / crossfade",
+      "xMm": 5.68,
+      "yMm": 89.22,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.4,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.3,
+      "color": "#141415",
+      "options": [
+        "pan",
+        "crossfade"
+      ],
+      "default": "pan"
+    },
+    {
+      "id": "solo1",
+      "label": "Channel 1 solo in place",
+      "xMm": 9.48,
+      "yMm": 97.44,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.4,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.3,
+      "color": "#141415",
+      "options": [
+        "off",
+        "solo"
+      ],
+      "default": "off",
+      "axis": "horizontal"
+    },
+    {
+      "id": "pfl1",
+      "label": "Channel 1 PFL",
+      "xMm": 18.77,
+      "yMm": 100.18,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 5,
+      "color": "#1a1b1e"
+    },
+    {
+      "id": "mute1",
+      "label": "Channel 1 mute",
+      "xMm": 18.62,
+      "yMm": 115.71,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 5,
+      "color": "#e0182c"
+    },
+    {
+      "id": "fader1",
+      "label": "Channel 1 main level",
+      "xMm": 7.5,
+      "yMm": 107.95,
+      "kind": "knob",
+      "default": 7,
+      "diameterMm": 12.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level2",
+      "label": "Channel 2 level",
+      "xMm": 29.58,
+      "yMm": 51.31,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "send12",
+      "label": "Channel 2 send 1",
+      "xMm": 39.33,
+      "yMm": 63.03,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "send12Switch",
+      "label": "Channel 2 send 1 pre/post",
+      "xMm": 28.21,
+      "yMm": 65.01,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.4,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.3,
+      "color": "#141415",
+      "options": [
+        "post",
+        "pre"
+      ],
+      "default": "post"
+    },
+    {
+      "id": "send22",
+      "label": "Channel 2 send 2",
+      "xMm": 29.58,
+      "yMm": 75.06,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "send22Switch",
+      "label": "Channel 2 send 2 pre/post",
+      "xMm": 40.54,
+      "yMm": 77.04,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.4,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.3,
+      "color": "#141415",
+      "options": [
+        "post",
+        "pre"
+      ],
+      "default": "post"
+    },
+    {
+      "id": "pan2",
+      "label": "Channel 2 pan",
+      "xMm": 39.48,
+      "yMm": 87.24,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "pan2Switch",
+      "label": "Channel 2 pan / crossfade",
+      "xMm": 28.21,
+      "yMm": 89.22,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.4,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.3,
+      "color": "#141415",
+      "options": [
+        "pan",
+        "crossfade"
+      ],
+      "default": "pan"
+    },
+    {
+      "id": "solo2",
+      "label": "Channel 2 solo in place",
+      "xMm": 32.02,
+      "yMm": 97.44,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.4,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.3,
+      "color": "#141415",
+      "options": [
+        "off",
+        "solo"
+      ],
+      "default": "off",
+      "axis": "horizontal"
+    },
+    {
+      "id": "pfl2",
+      "label": "Channel 2 PFL",
+      "xMm": 41.3,
+      "yMm": 100.18,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 5,
+      "color": "#1a1b1e"
+    },
+    {
+      "id": "mute2",
+      "label": "Channel 2 mute",
+      "xMm": 41.15,
+      "yMm": 115.71,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 5,
+      "color": "#e0182c"
+    },
+    {
+      "id": "fader2",
+      "label": "Channel 2 main level",
+      "xMm": 30.95,
+      "yMm": 107.95,
+      "kind": "knob",
+      "default": 7,
+      "diameterMm": 12.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level3",
+      "label": "Channel 3 level",
+      "xMm": 51.96,
+      "yMm": 51.31,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "send13",
+      "label": "Channel 3 send 1",
+      "xMm": 61.86,
+      "yMm": 63.03,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "send13Switch",
+      "label": "Channel 3 send 1 pre/post",
+      "xMm": 50.74,
+      "yMm": 65.01,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.4,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.3,
+      "color": "#141415",
+      "options": [
+        "post",
+        "pre"
+      ],
+      "default": "post"
+    },
+    {
+      "id": "send23",
+      "label": "Channel 3 send 2",
+      "xMm": 51.96,
+      "yMm": 75.06,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "send23Switch",
+      "label": "Channel 3 send 2 pre/post",
+      "xMm": 63.08,
+      "yMm": 77.04,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.4,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.3,
+      "color": "#141415",
+      "options": [
+        "post",
+        "pre"
+      ],
+      "default": "post"
+    },
+    {
+      "id": "pan3",
+      "label": "Channel 3 pan",
+      "xMm": 61.86,
+      "yMm": 87.24,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "pan3Switch",
+      "label": "Channel 3 pan / crossfade",
+      "xMm": 50.74,
+      "yMm": 89.22,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.4,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.3,
+      "color": "#141415",
+      "options": [
+        "pan",
+        "crossfade"
+      ],
+      "default": "pan"
+    },
+    {
+      "id": "solo3",
+      "label": "Channel 3 solo in place",
+      "xMm": 54.25,
+      "yMm": 97.44,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.4,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.3,
+      "color": "#141415",
+      "options": [
+        "off",
+        "solo"
+      ],
+      "default": "off",
+      "axis": "horizontal"
+    },
+    {
+      "id": "pfl3",
+      "label": "Channel 3 PFL",
+      "xMm": 63.69,
+      "yMm": 100.18,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 5,
+      "color": "#1a1b1e"
+    },
+    {
+      "id": "mute3",
+      "label": "Channel 3 mute",
+      "xMm": 63.53,
+      "yMm": 115.71,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 5,
+      "color": "#e0182c"
+    },
+    {
+      "id": "fader3",
+      "label": "Channel 3 main level",
+      "xMm": 53.48,
+      "yMm": 107.95,
+      "kind": "knob",
+      "default": 7,
+      "diameterMm": 12.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level4",
+      "label": "Channel 4 level",
+      "xMm": 74.5,
+      "yMm": 51.31,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "send14",
+      "label": "Channel 4 send 1",
+      "xMm": 84.7,
+      "yMm": 63.03,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "send14Switch",
+      "label": "Channel 4 send 1 pre/post",
+      "xMm": 73.13,
+      "yMm": 65.01,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.4,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.3,
+      "color": "#141415",
+      "options": [
+        "post",
+        "pre"
+      ],
+      "default": "post"
+    },
+    {
+      "id": "send24",
+      "label": "Channel 4 send 2",
+      "xMm": 74.8,
+      "yMm": 75.06,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "send24Switch",
+      "label": "Channel 4 send 2 pre/post",
+      "xMm": 85.61,
+      "yMm": 77.04,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.4,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.3,
+      "color": "#141415",
+      "options": [
+        "post",
+        "pre"
+      ],
+      "default": "post"
+    },
+    {
+      "id": "pan4",
+      "label": "Channel 4 pan",
+      "xMm": 84.7,
+      "yMm": 87.24,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "pan4Switch",
+      "label": "Channel 4 pan / crossfade",
+      "xMm": 73.13,
+      "yMm": 89.22,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.4,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.3,
+      "color": "#141415",
+      "options": [
+        "pan",
+        "crossfade"
+      ],
+      "default": "pan"
+    },
+    {
+      "id": "solo4",
+      "label": "Channel 4 solo in place",
+      "xMm": 76.63,
+      "yMm": 97.44,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.4,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.3,
+      "color": "#141415",
+      "options": [
+        "off",
+        "solo"
+      ],
+      "default": "off",
+      "axis": "horizontal"
+    },
+    {
+      "id": "pfl4",
+      "label": "Channel 4 PFL",
+      "xMm": 86.22,
+      "yMm": 100.18,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 5,
+      "color": "#1a1b1e"
+    },
+    {
+      "id": "mute4",
+      "label": "Channel 4 mute",
+      "xMm": 86.07,
+      "yMm": 115.71,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 5,
+      "color": "#e0182c"
+    },
+    {
+      "id": "fader4",
+      "label": "Channel 4 main level",
+      "xMm": 76.02,
+      "yMm": 107.95,
+      "kind": "knob",
+      "default": 7,
+      "diameterMm": 12.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://frap.tools/products/qsc/",
+      "label": "Maker product page: front picture"
+    },
+    {
+      "url": "https://frap.tools/docs/MANUALONE.pdf",
+      "label": "Maker manual (rev. 12, May 2024), CGM chapter: interface figure, functions, width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.81,
+      "y": 2.89
+    },
+    {
+      "x": 83.94,
+      "y": 2.89
+    },
+    {
+      "x": 7.66,
+      "y": 125.61
+    },
+    {
+      "x": 83.94,
+      "y": 125.61
+    }
+  ]
+}

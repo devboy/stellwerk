@@ -1,0 +1,283 @@
+{
+  "id": "tiptop-audio/z5000",
+  "manufacturer": "Tiptop Audio",
+  "model": "Z5000",
+  "variant": "white",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Stereo multi effect with 24 reverb, delay, pitch and modulation programs in three banks, voltage control of its parameters and of the clock that drives the processor. Good for adding space and grainy lo-fi texture to a mono source.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 130,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://tiptopaudio.com/zverb-echoz-z5000/",
+    "label": "Maker page: black panel +12V 130mA, -12V 20mA (larger figure); white panel +12V 100mA, -12V 20mA."
+  },
+  "ports": [
+    {
+      "id": "fbModCv",
+      "label": "FB/MOD CV",
+      "xMm": 6.72,
+      "yMm": 99.63,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "color": "#efeeea",
+      "nutColor": "#efeeea"
+    },
+    {
+      "id": "timeFidelityCv",
+      "label": "TIME/FIDELITY CV",
+      "xMm": 20.46,
+      "yMm": 99.63,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "color": "#efeeea",
+      "nutColor": "#efeeea"
+    },
+    {
+      "id": "filterCv",
+      "label": "FILTER CV",
+      "xMm": 34.1,
+      "yMm": 99.63,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "color": "#efeeea",
+      "nutColor": "#efeeea"
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 6.72,
+      "yMm": 112.39,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "color": "#e8df1c",
+      "nutColor": "#e8df1c"
+    },
+    {
+      "id": "outL",
+      "label": "L (MONO)",
+      "xMm": 20.46,
+      "yMm": 112.39,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "color": "#55b83a",
+      "nutColor": "#55b83a"
+    },
+    {
+      "id": "outR",
+      "label": "R",
+      "xMm": 34.1,
+      "yMm": 112.39,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "color": "#55b83a",
+      "nutColor": "#55b83a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "reverbs",
+      "label": "REVERBS",
+      "xMm": 6.72,
+      "yMm": 15.52,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#f1f1ef",
+      "bezel": "#b9babc"
+    },
+    {
+      "id": "delays",
+      "label": "DELAYS",
+      "xMm": 20.46,
+      "yMm": 15.52,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#f1f1ef",
+      "bezel": "#b9babc"
+    },
+    {
+      "id": "pMod",
+      "label": "P/MOD",
+      "xMm": 34.1,
+      "yMm": 15.52,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#f1f1ef",
+      "bezel": "#b9babc"
+    },
+    {
+      "id": "time",
+      "label": "TIME",
+      "xMm": 10.28,
+      "yMm": 31.83,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#f4f4f2",
+      "bodyColor": "#1a1b1d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "flutes": 6,
+      "mark": "tab",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.68
+    },
+    {
+      "id": "filter",
+      "label": "FILTER",
+      "xMm": 30.34,
+      "yMm": 31.83,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#f4f4f2",
+      "bodyColor": "#1a1b1d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "flutes": 6,
+      "mark": "tab",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.68
+    },
+    {
+      "id": "fbackMod",
+      "label": "FBACK/MOD",
+      "xMm": 10.28,
+      "yMm": 51.5,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#f4f4f2",
+      "bodyColor": "#1a1b1d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "flutes": 6,
+      "mark": "tab",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.68
+    },
+    {
+      "id": "fidelity",
+      "label": "FIDELITY",
+      "xMm": 30.34,
+      "yMm": 51.5,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#f4f4f2",
+      "bodyColor": "#1a1b1d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "flutes": 6,
+      "mark": "tab",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.68
+    },
+    {
+      "id": "inLevel",
+      "label": "IN",
+      "xMm": 10.28,
+      "yMm": 71.27,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#e8df1c",
+      "bodyColor": "#1a1b1d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "flutes": 6,
+      "mark": "tab",
+      "markColor": "#e8df1c",
+      "faceShare": 0.68
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "xMm": 30.34,
+      "yMm": 71.27,
+      "kind": "knob",
+      "diameterMm": 12.6,
+      "color": "#55b83a",
+      "bodyColor": "#1a1b1d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "flutes": 6,
+      "mark": "tab",
+      "markColor": "#55b83a",
+      "faceShare": 0.68
+    },
+    {
+      "id": "cvTarget",
+      "label": "TIME / FIDELITY CV target",
+      "xMm": 20.46,
+      "yMm": 83.82,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "FIDELITY",
+        "TIME"
+      ],
+      "default": "TIME",
+      "diameterMm": 6.5,
+      "nut": "round",
+      "color": "#1c1c1e"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tiptopaudio.com/zverb-echoz-z5000/",
+      "label": "Maker page: 8 HP, depth, current per panel colour, both faceplate pictures"
+    },
+    {
+      "url": "https://tiptopaudio.com/manuals/Tiptop_Audio_fx_manual.pdf",
+      "label": "Maker manual: controls, jacks, voltages"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "ports": {
+        "in": {
+          "color": "#efeeea",
+          "nutColor": "#efeeea"
+        },
+        "outL": {
+          "color": "#efeeea",
+          "nutColor": "#efeeea"
+        },
+        "outR": {
+          "color": "#efeeea",
+          "nutColor": "#efeeea"
+        }
+      },
+      "controls": {
+        "inLevel": {
+          "color": "#f4f4f2",
+          "markColor": "#f4f4f2"
+        },
+        "mix": {
+          "color": "#f4f4f2",
+          "markColor": "#f4f4f2"
+        }
+      }
+    }
+  ],
+  "defaultVariant": "white"
+}

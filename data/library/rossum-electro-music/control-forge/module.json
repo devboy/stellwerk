@@ -1,0 +1,494 @@
+{
+  "id": "rossum-electro-music/control-forge",
+  "manufacturer": "Rossum Electro-Music",
+  "model": "Control Forge",
+  "variant": "",
+  "hp": 22,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A programmable function generator with eight segments, many transition shapes, conditional jumps and stored presets that can be sequenced. Good for anything from complex envelopes to generative control voltage sequences.",
+  "does": [
+    "modulation",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 125,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20260813164731/https://www.rossum-electro.com/products/control-forge",
+    "label": "Rossum Electro-Music product page (web archive): draws 125 mA on +12V and 25 mA on -12V"
+  },
+  "ports": [
+    {
+      "id": "gateTrig",
+      "label": "GATE/TRIG",
+      "xMm": 7,
+      "yMm": 19.37,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "logic",
+      "label": "LOGIC",
+      "xMm": 7,
+      "yMm": 34.89,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 7,
+      "yMm": 50.41,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 7,
+      "yMm": 66.03,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "timeScaleCv",
+      "label": "TIME SCALE CV",
+      "xMm": 7,
+      "yMm": 81.65,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out",
+      "label": "+ OUTPUT",
+      "xMm": 104.86,
+      "yMm": 19.08,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex",
+      "turnDeg": 19
+    },
+    {
+      "id": "outInverted",
+      "label": "- OUTPUT",
+      "xMm": 104.86,
+      "yMm": 34.89,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex",
+      "turnDeg": 11
+    },
+    {
+      "id": "trigger1",
+      "label": "TRIGGER 1",
+      "xMm": 104.86,
+      "yMm": 50.51,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 9.6,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "trigger2",
+      "label": "TRIGGER 2",
+      "xMm": 104.86,
+      "yMm": 66.13,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 9.6,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "sequenceDec",
+      "label": "DEC",
+      "xMm": 38.04,
+      "yMm": 99.54,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.6,
+      "nut": "hex",
+      "turnDeg": 34
+    },
+    {
+      "id": "sequenceInc",
+      "label": "INC",
+      "xMm": 55.24,
+      "yMm": 99.54,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.6,
+      "nut": "hex",
+      "turnDeg": 42
+    },
+    {
+      "id": "sequenceReset",
+      "label": "RESET",
+      "xMm": 74.02,
+      "yMm": 99.54,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.6,
+      "nut": "hex",
+      "turnDeg": 22
+    }
+  ],
+  "controls": [
+    {
+      "id": "manualGate",
+      "label": "MANUAL GATE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 18.76,
+      "yMm": 19.37,
+      "diameterMm": 9.49,
+      "color": "#e9e9ea",
+      "bezel": "#c3c4c7"
+    },
+    {
+      "id": "data",
+      "label": "DATA / TIME SCALE",
+      "kind": "encoder",
+      "xMm": 72.44,
+      "yMm": 26.49,
+      "diameterMm": 18.78,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "mark": "none",
+      "grip": "knurled",
+      "bodyColor": "#2b2b2e",
+      "faceShare": 0.84,
+      "skirt": {
+        "color": "#b9babd",
+        "knob": 0.68
+      }
+    },
+    {
+      "id": "global",
+      "label": "GLOBAL / PAUSE / UTILITIES",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 88.94,
+      "yMm": 24.91,
+      "diameterMm": 8.5,
+      "color": "#19191b"
+    },
+    {
+      "id": "time",
+      "label": "TIME/CV 3",
+      "kind": "knob",
+      "xMm": 22.42,
+      "yMm": 54.17,
+      "diameterMm": 13.25,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#2b2b2e",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.84,
+      "default": 5
+    },
+    {
+      "id": "level",
+      "label": "LEVEL/CV 4",
+      "kind": "knob",
+      "xMm": 41.99,
+      "yMm": 54.17,
+      "diameterMm": 13.25,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#2b2b2e",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.84,
+      "default": 5
+    },
+    {
+      "id": "quantize",
+      "label": "MODE/QUANTIZE/QUANTIZE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 59.59,
+      "yMm": 53.67,
+      "diameterMm": 8.5,
+      "color": "#19191b"
+    },
+    {
+      "id": "randomness",
+      "label": "RANDOMNESS/RANDOMIZE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 88.94,
+      "yMm": 53.67,
+      "diameterMm": 8.5,
+      "color": "#19191b"
+    },
+    {
+      "id": "shape",
+      "label": "TRANSITION SHAPE/DEC",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 22.42,
+      "yMm": 69.98,
+      "diameterMm": 8.5,
+      "color": "#19191b"
+    },
+    {
+      "id": "jumpMode",
+      "label": "JUMP MODE/INC",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 38.93,
+      "yMm": 69.98,
+      "diameterMm": 8.5,
+      "color": "#19191b"
+    },
+    {
+      "id": "jumpTarget",
+      "label": "JUMP TARGET/RESET",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 55.63,
+      "yMm": 69.98,
+      "diameterMm": 8.5,
+      "color": "#19191b"
+    },
+    {
+      "id": "conditional",
+      "label": "CONDITIONAL VALUE/TR 1",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 72.34,
+      "yMm": 69.98,
+      "diameterMm": 8.5,
+      "color": "#19191b"
+    },
+    {
+      "id": "assign",
+      "label": "ASSIGN TRIGGERS/TR 2",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 88.94,
+      "yMm": 69.98,
+      "diameterMm": 8.5,
+      "color": "#19191b"
+    },
+    {
+      "id": "presetLoad",
+      "label": "PRESETS LOAD",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 18.47,
+      "yMm": 86.1,
+      "diameterMm": 8.5,
+      "color": "#19191b"
+    },
+    {
+      "id": "presetSave",
+      "label": "PRESETS SAVE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 18.47,
+      "yMm": 99.34,
+      "diameterMm": 8.5,
+      "color": "#19191b"
+    },
+    {
+      "id": "sequenceLoad",
+      "label": "SEQUENCER LOAD",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 38.04,
+      "yMm": 86.1,
+      "diameterMm": 8.5,
+      "color": "#19191b"
+    },
+    {
+      "id": "sequenceSave",
+      "label": "SEQUENCER SAVE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 55.93,
+      "yMm": 86.1,
+      "diameterMm": 8.5,
+      "color": "#19191b"
+    },
+    {
+      "id": "sequenceProgram",
+      "label": "SEQUENCER PROGRAM",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 73.62,
+      "yMm": 86.1,
+      "diameterMm": 8.5,
+      "color": "#19191b"
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 97.44,
+      "yMm": 86.1,
+      "diameterMm": 8.5,
+      "color": "#19191b"
+    },
+    {
+      "id": "key1",
+      "label": "1 [sp] ABC 1",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 6.8,
+      "yMm": 113.28,
+      "diameterMm": 9.69,
+      "color": "#e9e9ea",
+      "bezel": "#c3c4c7"
+    },
+    {
+      "id": "key2",
+      "label": "2 DEFG 2",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 20.64,
+      "yMm": 113.28,
+      "diameterMm": 9.69,
+      "color": "#e9e9ea",
+      "bezel": "#c3c4c7"
+    },
+    {
+      "id": "key3",
+      "label": "3 HIJK 3",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 34.58,
+      "yMm": 113.28,
+      "diameterMm": 9.69,
+      "color": "#e9e9ea",
+      "bezel": "#c3c4c7"
+    },
+    {
+      "id": "key4",
+      "label": "4 LMNO 4",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 48.52,
+      "yMm": 113.28,
+      "diameterMm": 9.69,
+      "color": "#e9e9ea",
+      "bezel": "#c3c4c7"
+    },
+    {
+      "id": "key5",
+      "label": "5 PQRS 5",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 62.45,
+      "yMm": 113.28,
+      "diameterMm": 9.69,
+      "color": "#e9e9ea",
+      "bezel": "#c3c4c7"
+    },
+    {
+      "id": "key6",
+      "label": "6 TUVW 6",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 76.49,
+      "yMm": 113.28,
+      "diameterMm": 9.69,
+      "color": "#e9e9ea",
+      "bezel": "#c3c4c7"
+    },
+    {
+      "id": "key7",
+      "label": "7 XYZ 7",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 90.43,
+      "yMm": 113.28,
+      "diameterMm": 9.69,
+      "color": "#e9e9ea",
+      "bezel": "#c3c4c7"
+    },
+    {
+      "id": "key8",
+      "label": "8 !?&# 890",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 104.36,
+      "yMm": 113.28,
+      "diameterMm": 9.69,
+      "color": "#e9e9ea",
+      "bezel": "#c3c4c7"
+    }
+  ],
+  "screens": [
+    {
+      "x": 28.94,
+      "y": 16.41,
+      "width": 29.65,
+      "height": 29.26,
+      "color": "#0d0f16"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.7,
+      "y": 2.57
+    },
+    {
+      "x": 104.56,
+      "y": 2.27
+    },
+    {
+      "x": 6.7,
+      "y": 126.13
+    },
+    {
+      "x": 104.56,
+      "y": 126.23
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20260813164731/https://www.rossum-electro.com/products/control-forge",
+      "label": "Rossum Electro-Music product page (web archive copy): 22 HP, 25 mm deep, current, jacks"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0277/4548/4865/files/CF_manual_102616-2.pdf",
+      "label": "Rossum Electro-Music Control Forge manual: controls"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0277/4548/4865/files/CF_QSG_091416.pdf",
+      "label": "Rossum Electro-Music quick start guide: current"
+    },
+    {
+      "url": "https://www.rossum-electro.com/cdn/shop/products/ControlForge_2048x1700_at300_940x_adobespark.png",
+      "label": "Maker's product picture (web archive copy): front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,278 @@
+{
+ "variants": {
+  "zvex/instant-lofi-junky": {
+   "panel": "#ececea",
+   "ink": "#141416",
+   "red": "#c3261f",
+   "frame": "#1c1c28",
+   "lamp": "#e0281c",
+   "finish": "satin"
+  }
+ },
+ "maker": "ZVEX",
+ "sign": {
+  "at": [
+   29,
+   125
+  ],
+  "cap": 2.6,
+  "length": 12,
+  "weight": 800,
+  "track": 0.1
+ },
+ "title": {
+  "text": "",
+  "at": [
+   25,
+   2.5
+  ],
+  "cap": 2
+ },
+ "screwStyle": "oval",
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 25.3,
+   "y": 13,
+   "d": 4.6,
+   "color": "$lamp"
+  },
+  {
+   "x": 25.3,
+   "y": 38.7,
+   "d": 4.6,
+   "color": "$lamp"
+  }
+ ],
+ "print": [
+  {
+   "box": [
+    38.6,
+    103.4,
+    11.3,
+    16
+   ],
+   "fill": "$frame",
+   "radius": 1.6
+  },
+  {
+   "text": "out",
+   "at": [
+    44.3,
+    117
+   ],
+   "cap": 2.4,
+   "color": "$panel",
+   "length": 6
+  },
+  {
+   "text": "comp lo-fi",
+   "at": [
+    11.4,
+    8.4
+   ],
+   "cap": 2.6,
+   "length": 18
+  },
+  {
+   "arc": [
+    11.1,
+    19.4
+   ],
+   "r": 10.6,
+   "from": -64,
+   "to": -40,
+   "arrow": "start",
+   "headStyle": "open"
+  },
+  {
+   "arc": [
+    11.1,
+    19.4
+   ],
+   "r": 10.6,
+   "from": 40,
+   "to": 64,
+   "arrow": "end",
+   "headStyle": "open"
+  },
+  {
+   "text": "speed",
+   "at": [
+    38.3,
+    8.4
+   ],
+   "cap": 2.6,
+   "length": 13
+  },
+  {
+   "text": "in",
+   "at": [
+    25.3,
+    33.9
+   ],
+   "cap": 2.6,
+   "length": 3
+  },
+  {
+   "text": "depth",
+   "at": [
+    10.9,
+    36.9
+   ],
+   "cap": 2.6,
+   "length": 13
+  },
+  {
+   "text": "dry/wet",
+   "at": [
+    38.2,
+    36.9
+   ],
+   "cap": 2.6,
+   "length": 16
+  },
+  {
+   "text": "INSTANT",
+   "at": [
+    12.6,
+    66
+   ],
+   "cap": 3.4,
+   "length": 20,
+   "weight": 800,
+   "rotate": -18
+  },
+  {
+   "text": "lo-fi",
+   "at": [
+    34.5,
+    78.5
+   ],
+   "cap": 4.6,
+   "length": 15,
+   "color": "$red",
+   "weight": 800
+  },
+  {
+   "text": "junky",
+   "at": [
+    35.5,
+    85.3
+   ],
+   "cap": 4.6,
+   "length": 18,
+   "color": "$red",
+   "weight": 800
+  },
+  {
+   "icon": "sine",
+   "at": [
+    2.6,
+    88.8
+   ],
+   "size": 2.2
+  },
+  {
+   "icon": "tri",
+   "at": [
+    5.5,
+    88.8
+   ],
+   "size": 2.2
+  },
+  {
+   "icon": "square",
+   "at": [
+    8.4,
+    88.8
+   ],
+   "size": 2.2
+  },
+  {
+   "text": "wave",
+   "at": [
+    5.6,
+    101.6
+   ],
+   "cap": 2.3,
+   "length": 9
+  },
+  {
+   "line": [
+    [
+     6.2,
+     103.6
+    ],
+    [
+     5.6,
+     105.6
+    ]
+   ]
+  },
+  {
+   "text": "c/lo-fi",
+   "at": [
+    19,
+    101.6
+   ],
+   "cap": 2.3,
+   "length": 10
+  },
+  {
+   "text": "speed",
+   "at": [
+    31.4,
+    101.6
+   ],
+   "cap": 2.3,
+   "length": 9.4
+  },
+  {
+   "text": "depth",
+   "at": [
+    44.6,
+    101.6
+   ],
+   "cap": 2.3,
+   "length": 10
+  },
+  {
+   "text": "ext",
+   "at": [
+    5.6,
+    116.8
+   ],
+   "cap": 2.3,
+   "length": 5
+  },
+  {
+   "text": "in",
+   "at": [
+    18.5,
+    116.8
+   ],
+   "cap": 2.3,
+   "length": 3
+  },
+  {
+   "text": "d/w",
+   "at": [
+    31.2,
+    116.8
+   ],
+   "cap": 2.3,
+   "length": 6.4
+  }
+ ]
+}

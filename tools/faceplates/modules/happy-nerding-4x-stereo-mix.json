@@ -1,0 +1,443 @@
+{
+  "variants": {
+    "happy-nerding/4x-stereo-mix/silver": {
+      "panel": "#d9d9d6",
+      "ink": "#17171c",
+      "chip": "#1d1e28",
+      "onChip": "#f0f0ee",
+      "lamp": "#8d9094",
+      "finish": "brushed"
+    },
+    "happy-nerding/4x-stereo-mix/black": {
+      "panel": "#18181b",
+      "ink": "#eeeeea",
+      "chip": "#e6eaee",
+      "onChip": "#18181b",
+      "lamp": "#c2bd8f",
+      "finish": "satin"
+    },
+    "happy-nerding/4x-stereo-mix/gold": {
+      "panel": "#1b1c22",
+      "ink": "#e6d2a0",
+      "chip": "#cdb073",
+      "onChip": "#1b1c22",
+      "lamp": "#b79a55",
+      "finish": "satin"
+    }
+  },
+  "maker": "Happy",
+  "sign": {
+    "at": [
+      14.4,
+      124.2
+    ],
+    "cap": 1.9,
+    "length": 8,
+    "weight": 800,
+    "slant": 10
+  },
+  "title": {
+    "text": "",
+    "at": [
+      3,
+      118
+    ],
+    "cap": 0.5
+  },
+  "parts": [
+    {
+      "match": "jack:*",
+      "unnamed": true
+    },
+    {
+      "match": "knob:*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 2.8,
+      "y": 53.1,
+      "d": 2.3,
+      "color": "$lamp"
+    },
+    {
+      "x": 17.9,
+      "y": 53.1,
+      "d": 2.3,
+      "color": "$lamp"
+    }
+  ],
+  "print": [
+    {
+      "dial": "level1",
+      "r": 8.3,
+      "count": 21,
+      "every": 2,
+      "length": 0.8,
+      "from": -150,
+      "to": 150,
+      "weight": 0.35
+    },
+    {
+      "dial": "level3",
+      "r": 8.3,
+      "count": 21,
+      "every": 2,
+      "length": 0.8,
+      "from": -150,
+      "to": 150,
+      "weight": 0.35
+    },
+    {
+      "box": [
+        0.7,
+        6.3,
+        18.9,
+        22.7
+      ],
+      "radius": 1.6,
+      "weight": 0.35
+    },
+    {
+      "box": [
+        0.7,
+        29.4,
+        18.9,
+        22
+      ],
+      "radius": 1.6,
+      "weight": 0.35
+    },
+    {
+      "box": [
+        0.7,
+        54.8,
+        18.9,
+        11.2
+      ],
+      "radius": 1.6,
+      "weight": 0.35
+    },
+    {
+      "box": [
+        0.7,
+        66.3,
+        18.9,
+        11.2
+      ],
+      "radius": 1.6,
+      "weight": 0.35
+    },
+    {
+      "box": [
+        0.7,
+        78,
+        18.9,
+        11.6
+      ],
+      "radius": 1.6,
+      "weight": 0.35
+    },
+    {
+      "box": [
+        0.7,
+        90.1,
+        18.9,
+        11.7
+      ],
+      "radius": 1.6,
+      "weight": 0.35
+    },
+    {
+      "box": [
+        0.7,
+        102.2,
+        18.9,
+        12.2
+      ],
+      "radius": 1.6,
+      "weight": 0.35,
+      "fill": "$chip"
+    },
+    {
+      "text": "1&2",
+      "at": [
+        9.9,
+        8.1
+      ],
+      "cap": 2.1,
+      "length": 5.6
+    },
+    {
+      "arc": [
+        4.7,
+        8.6
+      ],
+      "r": 1.2,
+      "from": -95,
+      "to": 95,
+      "arrow": "end",
+      "headStyle": "open",
+      "weight": 0.35
+    },
+    {
+      "arc": [
+        15.1,
+        8.7
+      ],
+      "r": 1.7,
+      "from": -95,
+      "to": 95,
+      "arrow": "end",
+      "headStyle": "open",
+      "weight": 0.35
+    },
+    {
+      "text": "3&4",
+      "at": [
+        9.9,
+        31.4
+      ],
+      "cap": 2.1,
+      "length": 5.6
+    },
+    {
+      "arc": [
+        4.7,
+        32
+      ],
+      "r": 1.2,
+      "from": -95,
+      "to": 95,
+      "arrow": "end",
+      "headStyle": "open",
+      "weight": 0.35
+    },
+    {
+      "arc": [
+        15.1,
+        32.1
+      ],
+      "r": 1.7,
+      "from": -95,
+      "to": 95,
+      "arrow": "end",
+      "headStyle": "open",
+      "weight": 0.35
+    },
+    {
+      "text": "0",
+      "at": [
+        3.9,
+        27.6
+      ],
+      "cap": 1.6
+    },
+    {
+      "text": "10",
+      "at": [
+        16.6,
+        27.6
+      ],
+      "cap": 1.6,
+      "length": 2.6
+    },
+    {
+      "text": "0",
+      "at": [
+        3.9,
+        50.25
+      ],
+      "cap": 1.6
+    },
+    {
+      "text": "10",
+      "at": [
+        16.6,
+        50.25
+      ],
+      "cap": 1.6,
+      "length": 2.6
+    },
+    {
+      "text": "MIX",
+      "at": [
+        10.1,
+        53.2
+      ],
+      "cap": 2.2,
+      "length": 5.2
+    },
+    {
+      "text": "L",
+      "at": [
+        5.3,
+        56.6
+      ],
+      "cap": 2.3
+    },
+    {
+      "text": "1",
+      "at": [
+        10.3,
+        56.6
+      ],
+      "cap": 2.3
+    },
+    {
+      "text": "R",
+      "at": [
+        15.6,
+        56.6
+      ],
+      "cap": 2.3
+    },
+    {
+      "text": "L",
+      "at": [
+        5.3,
+        67.9
+      ],
+      "cap": 2.3
+    },
+    {
+      "text": "2",
+      "at": [
+        10.3,
+        67.9
+      ],
+      "cap": 2.3
+    },
+    {
+      "text": "R",
+      "at": [
+        15.6,
+        67.9
+      ],
+      "cap": 2.3
+    },
+    {
+      "text": "L",
+      "at": [
+        5.3,
+        79.7
+      ],
+      "cap": 2.3
+    },
+    {
+      "text": "3",
+      "at": [
+        10.3,
+        79.7
+      ],
+      "cap": 2.3
+    },
+    {
+      "text": "R",
+      "at": [
+        15.6,
+        79.7
+      ],
+      "cap": 2.3
+    },
+    {
+      "text": "L",
+      "at": [
+        5.3,
+        91.8
+      ],
+      "cap": 2.3
+    },
+    {
+      "text": "4",
+      "at": [
+        10.3,
+        91.8
+      ],
+      "cap": 2.3
+    },
+    {
+      "text": "R",
+      "at": [
+        15.6,
+        91.8
+      ],
+      "cap": 2.3
+    },
+    {
+      "text": "L",
+      "at": [
+        5.3,
+        103.95
+      ],
+      "cap": 2.3,
+      "color": "$onChip"
+    },
+    {
+      "text": "MIX",
+      "at": [
+        10.3,
+        103.95
+      ],
+      "cap": 2.3,
+      "color": "$onChip",
+      "length": 6.2
+    },
+    {
+      "text": "R",
+      "at": [
+        15.6,
+        103.95
+      ],
+      "cap": 2.3,
+      "color": "$onChip"
+    },
+    {
+      "text": "4x",
+      "at": [
+        13.1,
+        1.6
+      ],
+      "cap": 2.1,
+      "length": 4.2,
+      "weight": 900
+    },
+    {
+      "text": "Mix",
+      "at": [
+        14.6,
+        4.2
+      ],
+      "cap": 1.9,
+      "length": 6.6,
+      "weight": 900
+    },
+    {
+      "box": [
+        16.6,
+        0.9,
+        1.4,
+        1.4
+      ],
+      "fill": "$ink",
+      "radius": 0.2
+    },
+    {
+      "text": "Nerding",
+      "at": [
+        14.6,
+        126.6
+      ],
+      "cap": 1.9,
+      "length": 10,
+      "weight": 800,
+      "slant": 10
+    }
+  ],
+  "type": {
+    "all": {
+      "weight": 750
+    }
+  }
+}

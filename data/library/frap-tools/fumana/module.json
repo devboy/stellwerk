@@ -1,0 +1,1106 @@
+{
+  "id": "frap-tools/fumana",
+  "manufacturer": "Frap Tools",
+  "model": "FUMANA",
+  "variant": "",
+  "hp": 42,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "A sixteen-band analogue filter bank with a fader, VCA input and envelope output per band, a second analysis bank for spectral transfer, and global tilt and scan controls. It works as a resonant EQ, a spectral processor or a vocoder.",
+  "does": [
+    "filter",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 430,
+    "minus12Ma": 390,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://frap.tools/docs/MANUALONE.pdf",
+    "label": "Maker manual (Manualone), FUMANA specifications: current draw 430 mA on +12 V and 390 mA on -12 V."
+  },
+  "ports": [
+    {
+      "id": "allEf",
+      "label": "All envelope followers",
+      "xMm": 7.4,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "all",
+      "label": "All",
+      "xMm": 21.78,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "odd",
+      "label": "Odd",
+      "xMm": 7.4,
+      "yMm": 28.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "even",
+      "label": "Even",
+      "xMm": 21.78,
+      "yMm": 28.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "modOdd",
+      "label": "Mod odd",
+      "xMm": 7.4,
+      "yMm": 41.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "modEven",
+      "label": "Mod even",
+      "xMm": 21.78,
+      "yMm": 41.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "mainOdd",
+      "label": "Main odd",
+      "xMm": 7.4,
+      "yMm": 54.31,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "mainEven",
+      "label": "Main even",
+      "xMm": 21.78,
+      "yMm": 54.31,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "unvoiced",
+      "label": "Unvoiced",
+      "xMm": 21.78,
+      "yMm": 67.62,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "band1",
+      "label": "Band 1",
+      "xMm": 36.46,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "vca1",
+      "label": "VCA 1 CV",
+      "xMm": 36.31,
+      "yMm": 75.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "ef1",
+      "label": "Envelope 1",
+      "xMm": 36.01,
+      "yMm": 88.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "band2",
+      "label": "Band 2",
+      "xMm": 47.78,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "vca2",
+      "label": "VCA 2 CV",
+      "xMm": 47.63,
+      "yMm": 75.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "ef2",
+      "label": "Envelope 2",
+      "xMm": 47.33,
+      "yMm": 88.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "band3",
+      "label": "Band 3",
+      "xMm": 58.95,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "vca3",
+      "label": "VCA 3 CV",
+      "xMm": 58.8,
+      "yMm": 75.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "ef3",
+      "label": "Envelope 3",
+      "xMm": 58.49,
+      "yMm": 88.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "band4",
+      "label": "Band 4",
+      "xMm": 70.42,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "vca4",
+      "label": "VCA 4 CV",
+      "xMm": 70.27,
+      "yMm": 75.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "ef4",
+      "label": "Envelope 4",
+      "xMm": 69.97,
+      "yMm": 88.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "band5",
+      "label": "Band 5",
+      "xMm": 81.59,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "vca5",
+      "label": "VCA 5 CV",
+      "xMm": 81.44,
+      "yMm": 75.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "ef5",
+      "label": "Envelope 5",
+      "xMm": 81.13,
+      "yMm": 88.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "band6",
+      "label": "Band 6",
+      "xMm": 92.91,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "vca6",
+      "label": "VCA 6 CV",
+      "xMm": 92.76,
+      "yMm": 75.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "ef6",
+      "label": "Envelope 6",
+      "xMm": 92.45,
+      "yMm": 88.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "band7",
+      "label": "Band 7",
+      "xMm": 104.23,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "vca7",
+      "label": "VCA 7 CV",
+      "xMm": 104.08,
+      "yMm": 75.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "ef7",
+      "label": "Envelope 7",
+      "xMm": 103.77,
+      "yMm": 88.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "band8",
+      "label": "Band 8",
+      "xMm": 115.55,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "vca8",
+      "label": "VCA 8 CV",
+      "xMm": 115.4,
+      "yMm": 75.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "ef8",
+      "label": "Envelope 8",
+      "xMm": 115.09,
+      "yMm": 88.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "band9",
+      "label": "Band 9",
+      "xMm": 126.87,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "vca9",
+      "label": "VCA 9 CV",
+      "xMm": 126.72,
+      "yMm": 75.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "ef9",
+      "label": "Envelope 9",
+      "xMm": 126.41,
+      "yMm": 88.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "band10",
+      "label": "Band 10",
+      "xMm": 138.19,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "vca10",
+      "label": "VCA 10 CV",
+      "xMm": 138.04,
+      "yMm": 75.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "ef10",
+      "label": "Envelope 10",
+      "xMm": 137.73,
+      "yMm": 88.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "band11",
+      "label": "Band 11",
+      "xMm": 149.51,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "vca11",
+      "label": "VCA 11 CV",
+      "xMm": 149.36,
+      "yMm": 75.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "ef11",
+      "label": "Envelope 11",
+      "xMm": 149.05,
+      "yMm": 88.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "band12",
+      "label": "Band 12",
+      "xMm": 160.99,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "vca12",
+      "label": "VCA 12 CV",
+      "xMm": 160.83,
+      "yMm": 75.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "ef12",
+      "label": "Envelope 12",
+      "xMm": 160.53,
+      "yMm": 88.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "band13",
+      "label": "Band 13",
+      "xMm": 172.15,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "vca13",
+      "label": "VCA 13 CV",
+      "xMm": 172,
+      "yMm": 75.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "ef13",
+      "label": "Envelope 13",
+      "xMm": 171.69,
+      "yMm": 88.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "band14",
+      "label": "Band 14",
+      "xMm": 183.63,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "vca14",
+      "label": "VCA 14 CV",
+      "xMm": 183.47,
+      "yMm": 75.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "ef14",
+      "label": "Envelope 14",
+      "xMm": 183.17,
+      "yMm": 88.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "band15",
+      "label": "Band 15",
+      "xMm": 194.79,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "vca15",
+      "label": "VCA 15 CV",
+      "xMm": 194.64,
+      "yMm": 75.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "ef15",
+      "label": "Envelope 15",
+      "xMm": 194.34,
+      "yMm": 88.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "band16",
+      "label": "Band 16",
+      "xMm": 206.42,
+      "yMm": 15.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "vca16",
+      "label": "VCA 16 CV",
+      "xMm": 206.27,
+      "yMm": 75.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "ef16",
+      "label": "Envelope 16",
+      "xMm": 205.96,
+      "yMm": 88.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "tiltCv",
+      "label": "Tilt CV",
+      "xMm": 36.01,
+      "yMm": 112.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "peakCv",
+      "label": "Peak/notch CV",
+      "xMm": 115.4,
+      "yMm": 112.74,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "centerCv",
+      "label": "Center CV",
+      "xMm": 127.03,
+      "yMm": 112.74,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "widthCv",
+      "label": "Width CV",
+      "xMm": 206.57,
+      "yMm": 113.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "unvoicedLevel",
+      "label": "Unvoiced level",
+      "xMm": 6.79,
+      "yMm": 67.92,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#161618",
+      "bodyColor": "#0e0e10",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "mainOddLevel",
+      "label": "Main odd level",
+      "xMm": 6.79,
+      "yMm": 82,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#161618",
+      "bodyColor": "#0e0e10",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "mainEvenLevel",
+      "label": "Main even level",
+      "xMm": 21.32,
+      "yMm": 82,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#161618",
+      "bodyColor": "#0e0e10",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "modOddLevel",
+      "label": "Mod odd level",
+      "xMm": 6.79,
+      "yMm": 96.22,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#161618",
+      "bodyColor": "#0e0e10",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "modEvenLevel",
+      "label": "Mod even level",
+      "xMm": 21.32,
+      "yMm": 96.22,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#161618",
+      "bodyColor": "#0e0e10",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "rise",
+      "label": "Envelope rise",
+      "xMm": 6.79,
+      "yMm": 110.45,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#161618",
+      "bodyColor": "#0e0e10",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "fall",
+      "label": "Envelope fall",
+      "xMm": 21.32,
+      "yMm": 110.45,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#161618",
+      "bodyColor": "#0e0e10",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "fader1",
+      "label": "Band 1 level",
+      "xMm": 36.16,
+      "yMm": 45.35,
+      "kind": "fader",
+      "default": 0.7,
+      "diameterMm": 1.8,
+      "travelMm": 36.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#1a1b1e",
+      "grip": "lit",
+      "markColor": "#dfe6f0"
+    },
+    {
+      "id": "fader2",
+      "label": "Band 2 level",
+      "xMm": 47.48,
+      "yMm": 45.35,
+      "kind": "fader",
+      "default": 1.1,
+      "diameterMm": 1.8,
+      "travelMm": 36.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#1a1b1e",
+      "grip": "lit",
+      "markColor": "#dfe6f0"
+    },
+    {
+      "id": "fader3",
+      "label": "Band 3 level",
+      "xMm": 58.65,
+      "yMm": 45.35,
+      "kind": "fader",
+      "default": 1.7,
+      "diameterMm": 1.8,
+      "travelMm": 36.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#1a1b1e",
+      "grip": "lit",
+      "markColor": "#dfe6f0"
+    },
+    {
+      "id": "fader4",
+      "label": "Band 4 level",
+      "xMm": 70.12,
+      "yMm": 45.35,
+      "kind": "fader",
+      "default": 2.4,
+      "diameterMm": 1.8,
+      "travelMm": 36.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#1a1b1e",
+      "grip": "lit",
+      "markColor": "#dfe6f0"
+    },
+    {
+      "id": "fader5",
+      "label": "Band 5 level",
+      "xMm": 81.29,
+      "yMm": 45.35,
+      "kind": "fader",
+      "default": 3,
+      "diameterMm": 1.8,
+      "travelMm": 36.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#1a1b1e",
+      "grip": "lit",
+      "markColor": "#dfe6f0"
+    },
+    {
+      "id": "fader6",
+      "label": "Band 6 level",
+      "xMm": 92.61,
+      "yMm": 45.35,
+      "kind": "fader",
+      "default": 3.6,
+      "diameterMm": 1.8,
+      "travelMm": 36.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#1a1b1e",
+      "grip": "lit",
+      "markColor": "#dfe6f0"
+    },
+    {
+      "id": "fader7",
+      "label": "Band 7 level",
+      "xMm": 103.93,
+      "yMm": 45.35,
+      "kind": "fader",
+      "default": 4.2,
+      "diameterMm": 1.8,
+      "travelMm": 36.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#1a1b1e",
+      "grip": "lit",
+      "markColor": "#dfe6f0"
+    },
+    {
+      "id": "fader8",
+      "label": "Band 8 level",
+      "xMm": 115.25,
+      "yMm": 45.35,
+      "kind": "fader",
+      "default": 4.9,
+      "diameterMm": 1.8,
+      "travelMm": 36.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#1a1b1e",
+      "grip": "lit",
+      "markColor": "#dfe6f0"
+    },
+    {
+      "id": "fader9",
+      "label": "Band 9 level",
+      "xMm": 126.57,
+      "yMm": 45.35,
+      "kind": "fader",
+      "default": 5.5,
+      "diameterMm": 1.8,
+      "travelMm": 36.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#1a1b1e",
+      "grip": "lit",
+      "markColor": "#dfe6f0"
+    },
+    {
+      "id": "fader10",
+      "label": "Band 10 level",
+      "xMm": 137.89,
+      "yMm": 45.35,
+      "kind": "fader",
+      "default": 6.1,
+      "diameterMm": 1.8,
+      "travelMm": 36.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#1a1b1e",
+      "grip": "lit",
+      "markColor": "#dfe6f0"
+    },
+    {
+      "id": "fader11",
+      "label": "Band 11 level",
+      "xMm": 149.21,
+      "yMm": 45.35,
+      "kind": "fader",
+      "default": 6.7,
+      "diameterMm": 1.8,
+      "travelMm": 36.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#1a1b1e",
+      "grip": "lit",
+      "markColor": "#dfe6f0"
+    },
+    {
+      "id": "fader12",
+      "label": "Band 12 level",
+      "xMm": 160.68,
+      "yMm": 45.35,
+      "kind": "fader",
+      "default": 7.4,
+      "diameterMm": 1.8,
+      "travelMm": 36.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#1a1b1e",
+      "grip": "lit",
+      "markColor": "#dfe6f0"
+    },
+    {
+      "id": "fader13",
+      "label": "Band 13 level",
+      "xMm": 171.85,
+      "yMm": 45.35,
+      "kind": "fader",
+      "default": 8,
+      "diameterMm": 1.8,
+      "travelMm": 36.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#1a1b1e",
+      "grip": "lit",
+      "markColor": "#dfe6f0"
+    },
+    {
+      "id": "fader14",
+      "label": "Band 14 level",
+      "xMm": 183.32,
+      "yMm": 45.35,
+      "kind": "fader",
+      "default": 8.6,
+      "diameterMm": 1.8,
+      "travelMm": 36.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#1a1b1e",
+      "grip": "lit",
+      "markColor": "#dfe6f0"
+    },
+    {
+      "id": "fader15",
+      "label": "Band 15 level",
+      "xMm": 194.49,
+      "yMm": 45.35,
+      "kind": "fader",
+      "default": 9.2,
+      "diameterMm": 1.8,
+      "travelMm": 36.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#1a1b1e",
+      "grip": "lit",
+      "markColor": "#dfe6f0"
+    },
+    {
+      "id": "fader16",
+      "label": "Band 16 level",
+      "xMm": 206.11,
+      "yMm": 45.35,
+      "kind": "fader",
+      "default": 9.7,
+      "diameterMm": 1.8,
+      "travelMm": 36.5,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.6,
+      "color": "#1a1b1e",
+      "grip": "lit",
+      "markColor": "#dfe6f0"
+    },
+    {
+      "id": "tiltAtt",
+      "label": "Tilt CV level",
+      "xMm": 51.76,
+      "yMm": 109.99,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#161618",
+      "bodyColor": "#0e0e10",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "peakAtt",
+      "label": "Peak/notch CV level",
+      "xMm": 99.95,
+      "yMm": 109.99,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#161618",
+      "bodyColor": "#0e0e10",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "centerAtt",
+      "label": "Center CV level",
+      "xMm": 142.48,
+      "yMm": 109.99,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#161618",
+      "bodyColor": "#0e0e10",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "widthAtt",
+      "label": "Width CV level",
+      "xMm": 190.82,
+      "yMm": 109.99,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#161618",
+      "bodyColor": "#0e0e10",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "tilt",
+      "label": "Tilt",
+      "xMm": 67.98,
+      "yMm": 107.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "peak",
+      "label": "Peak/notch",
+      "xMm": 84.04,
+      "yMm": 107.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "center",
+      "label": "Center",
+      "xMm": 158.54,
+      "yMm": 107.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "width",
+      "label": "Width",
+      "xMm": 174.75,
+      "yMm": 107.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "oddPhase",
+      "label": "Odd output phase",
+      "xMm": 109.89,
+      "yMm": 101.27,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "normal",
+        "inverted"
+      ],
+      "default": "normal",
+      "diameterMm": 2.6,
+      "travelMm": 3,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.4,
+      "color": "#141415"
+    },
+    {
+      "id": "evenPhase",
+      "label": "Even output phase",
+      "xMm": 132.53,
+      "yMm": 101.27,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "normal",
+        "inverted"
+      ],
+      "default": "normal",
+      "diameterMm": 2.6,
+      "travelMm": 3,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.4,
+      "color": "#141415"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://frap.tools/products/fumana/",
+      "label": "Maker product page: front picture"
+    },
+    {
+      "url": "https://frap.tools/docs/MANUALONE.pdf",
+      "label": "Maker manual (rev. 12, May 2024), FUMANA chapter: panel legend, width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 3.06
+    },
+    {
+      "x": 205.66,
+      "y": 2.6
+    },
+    {
+      "x": 7.4,
+      "y": 125.59
+    },
+    {
+      "x": 206.11,
+      "y": 125.44
+    }
+  ]
+}

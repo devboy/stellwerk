@@ -1,0 +1,335 @@
+{
+  "id": "nano-modules/quart",
+  "manufacturer": "NANO Modules",
+  "model": "QUART",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "Four attack and decay envelopes that turn into free running LFOs while their trigger input is open, each with three speed ranges. Good for percussive shapes and slow modulation in one place.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 6,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://nanoindustri.es/wp-content/uploads/2021/10/QUART-Manual.pdf",
+    "label": "NANO Modules manual: 25 mA +12V, 6 mA -12V, 0 mA +5V"
+  },
+  "ports": [
+    {
+      "id": "trig1",
+      "label": "T1",
+      "xMm": 6.97,
+      "yMm": 95.11,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "out1",
+      "label": "out 1",
+      "xMm": 6.97,
+      "yMm": 108.13,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 7
+    },
+    {
+      "id": "trig2",
+      "label": "T2",
+      "xMm": 18.97,
+      "yMm": 95.11,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 65
+    },
+    {
+      "id": "out2",
+      "label": "out 2",
+      "xMm": 18.97,
+      "yMm": 108.13,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 83
+    },
+    {
+      "id": "trig3",
+      "label": "T3",
+      "xMm": 31.06,
+      "yMm": 95.11,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 75
+    },
+    {
+      "id": "out3",
+      "label": "out 3",
+      "xMm": 31.06,
+      "yMm": 108.13,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "trig4",
+      "label": "T4",
+      "xMm": 43.15,
+      "yMm": 95.11,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "out4",
+      "label": "out 4",
+      "xMm": 43.15,
+      "yMm": 108.13,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 46
+    }
+  ],
+  "controls": [
+    {
+      "id": "rise1",
+      "label": "rise 1",
+      "kind": "knob",
+      "xMm": 9.68,
+      "yMm": 14.2,
+      "diameterMm": 13.86,
+      "color": "#f4f4f2",
+      "bodyColor": "#f4f4f2",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#161630",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "fall1",
+      "label": "fall 1",
+      "kind": "knob",
+      "xMm": 40.19,
+      "yMm": 14.54,
+      "diameterMm": 12.68,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "range1",
+      "label": "time range 1",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 24.89,
+      "yMm": 14.71,
+      "diameterMm": 5.24,
+      "axis": "horizontal",
+      "options": [
+        "SLOW",
+        "FAST",
+        "MEDIUM"
+      ],
+      "default": "FAST",
+      "nut": "round"
+    },
+    {
+      "id": "rise2",
+      "label": "rise 2",
+      "kind": "knob",
+      "xMm": 9.68,
+      "yMm": 35.51,
+      "diameterMm": 13.86,
+      "color": "#f4f4f2",
+      "bodyColor": "#f4f4f2",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#161630",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "fall2",
+      "label": "fall 2",
+      "kind": "knob",
+      "xMm": 40.19,
+      "yMm": 35.84,
+      "diameterMm": 12.68,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "range2",
+      "label": "time range 2",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 24.89,
+      "yMm": 36.01,
+      "diameterMm": 5.24,
+      "axis": "horizontal",
+      "options": [
+        "SLOW",
+        "FAST",
+        "MEDIUM"
+      ],
+      "default": "FAST",
+      "nut": "round"
+    },
+    {
+      "id": "rise3",
+      "label": "rise 3",
+      "kind": "knob",
+      "xMm": 9.68,
+      "yMm": 56.56,
+      "diameterMm": 13.86,
+      "color": "#f4f4f2",
+      "bodyColor": "#f4f4f2",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#161630",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "fall3",
+      "label": "fall 3",
+      "kind": "knob",
+      "xMm": 40.19,
+      "yMm": 56.9,
+      "diameterMm": 12.68,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "range3",
+      "label": "time range 3",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 24.89,
+      "yMm": 57.06,
+      "diameterMm": 5.24,
+      "axis": "horizontal",
+      "options": [
+        "SLOW",
+        "FAST",
+        "MEDIUM"
+      ],
+      "default": "FAST",
+      "nut": "round"
+    },
+    {
+      "id": "rise4",
+      "label": "rise 4",
+      "kind": "knob",
+      "xMm": 9.68,
+      "yMm": 77.69,
+      "diameterMm": 13.86,
+      "color": "#f4f4f2",
+      "bodyColor": "#f4f4f2",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#161630",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "fall4",
+      "label": "fall 4",
+      "kind": "knob",
+      "xMm": 40.19,
+      "yMm": 78.03,
+      "diameterMm": 12.68,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "range4",
+      "label": "time range 4",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 24.89,
+      "yMm": 78.2,
+      "diameterMm": 5.24,
+      "axis": "horizontal",
+      "options": [
+        "SLOW",
+        "FAST",
+        "MEDIUM"
+      ],
+      "default": "FAST",
+      "nut": "round"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.72,
+      "y": 2.28
+    },
+    {
+      "x": 43.15,
+      "y": 125.79
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://nanoindustri.es/product/quart",
+      "label": "NANO Modules product page: 10 HP"
+    },
+    {
+      "url": "https://nanoindustri.es/wp-content/uploads/2021/10/QUART-Manual.pdf",
+      "label": "NANO Modules manual: jacks, controls, 20 mm deep, current"
+    },
+    {
+      "url": "https://nanoindustri.es/wp-content/uploads/2021/11/Quart-Cenital-Cart.png",
+      "label": "Maker's product picture: front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

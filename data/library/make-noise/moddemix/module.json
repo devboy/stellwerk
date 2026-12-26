@@ -2,6 +2,7 @@
   "id": "make-noise/moddemix",
   "manufacturer": "Make Noise",
   "model": "modDemix",
+  "aliases": ["modDemix 2014"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,

@@ -1,0 +1,205 @@
+{
+ "variants": {
+  "polyend/poly-2": {
+   "panel": "#0e0e10",
+   "ink": "#f2f2f2",
+   "metal": "#c9cbce",
+   "hole": "#060607",
+   "usb": "#1b1b1e",
+   "finish": "powder"
+  }
+ },
+ "screwStyle": "oval",
+ "title": {
+  "text": "Polyend Poly 2",
+  "at": [
+   38.5,
+   7.5
+  ],
+  "cap": 3.5,
+  "weight": 750,
+  "length": 31
+ },
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  },
+  {
+   "match": "midiIn",
+   "label": [
+    "MIDI",
+    "In"
+   ],
+   "gap": 3.2,
+   "labelCap": 2,
+   "labelLength": 6.4
+  },
+  {
+   "match": "midiOut",
+   "label": [
+    "MIDI",
+    "Out"
+   ],
+   "gap": 3.2,
+   "labelCap": 2,
+   "labelLength": 6.4
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "text": "Gate 1-4",
+   "at": [
+    54.4,
+    45
+   ],
+   "cap": 2.1,
+   "align": "start",
+   "length": 11.8
+  },
+  {
+   "text": "Pitch 1-4",
+   "at": [
+    54.4,
+    56.9
+   ],
+   "cap": 2.1,
+   "align": "start",
+   "length": 12.2
+  },
+  {
+   "text": "CV 1-4",
+   "at": [
+    54.4,
+    72
+   ],
+   "cap": 2.1,
+   "align": "start",
+   "length": 9.2
+  },
+  {
+   "text": "CV 5-8",
+   "at": [
+    54.4,
+    84
+   ],
+   "cap": 2.1,
+   "align": "start",
+   "length": 9.2
+  },
+  {
+   "text": "CV 9-12",
+   "at": [
+    54.4,
+    95.9
+   ],
+   "cap": 2.1,
+   "align": "start",
+   "length": 10.8
+  },
+  {
+   "box": [
+    31.6,
+    103.9,
+    6.9,
+    13
+   ],
+   "fill": "$metal",
+   "radius": 0.8
+  },
+  {
+   "box": [
+    32.9,
+    105,
+    4.3,
+    10.8
+   ],
+   "fill": "$hole",
+   "radius": 0.3
+  },
+  {
+   "box": [
+    34.2,
+    106.2,
+    1.7,
+    8.4
+   ],
+   "fill": "$usb",
+   "radius": 0.2
+  },
+  {
+   "box": [
+    42.4,
+    105.6,
+    10.4,
+    10.8
+   ],
+   "fill": "$metal",
+   "radius": 0.7
+  },
+  {
+   "shape": [
+    [
+     43.8,
+     108.3
+    ],
+    [
+     45.6,
+     106.8
+    ],
+    [
+     49.6,
+     106.8
+    ],
+    [
+     51.4,
+     108.3
+    ],
+    [
+     51.4,
+     115
+    ],
+    [
+     43.8,
+     115
+    ]
+   ],
+   "fill": "$hole"
+  },
+  {
+   "box": [
+    45.5,
+    109.5,
+    4.2,
+    3.6
+   ],
+   "fill": "$usb",
+   "radius": 0.2
+  },
+  {
+   "text": "Host",
+   "at": [
+    35.3,
+    122
+   ],
+   "cap": 2,
+   "length": 6.6
+  },
+  {
+   "text": "USB",
+   "at": [
+    47.9,
+    122
+   ],
+   "cap": 2,
+   "length": 5.8
+  }
+ ],
+ "maker": ""
+}

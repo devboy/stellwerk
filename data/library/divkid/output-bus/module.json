@@ -1,0 +1,352 @@
+{
+  "id": "divkid/output-bus",
+  "manufacturer": "DivKid",
+  "model": "Output Bus",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "A summing mixer and output module with six stereo inputs, a soft-clipping master level, LED meters, balanced quarter-inch line outputs and two headphone sockets. It is meant as the last stage of a patch, and its sixth input can take line-level gear.",
+  "does": [
+    "mixer",
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 68,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/docs/Output_Bus/Output_Bus_User_Manual.pdf",
+    "label": "DivKid and Befaco manual: +12V 70mA, -12V 68mA."
+  },
+  "ports": [
+    {
+      "id": "modOutL",
+      "label": "Modular out L",
+      "xMm": 6.1,
+      "yMm": 14.75,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "nutColor": "#c01f2a",
+      "color": "#c01f2a",
+      "sleeveColor": "#c9cacc",
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "modOutR",
+      "label": "Modular out R",
+      "xMm": 18.1,
+      "yMm": 14.75,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "nutColor": "#c01f2a",
+      "color": "#c01f2a",
+      "sleeveColor": "#c9cacc",
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "in1L",
+      "label": "Input 1 L (mono)",
+      "xMm": 5.9,
+      "yMm": 27.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "nutColor": "#151517",
+      "color": "#151517",
+      "sleeveColor": "#c9cacc",
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "in1R",
+      "label": "Input 1 R",
+      "xMm": 18.5,
+      "yMm": 27.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "nutColor": "#151517",
+      "color": "#151517",
+      "sleeveColor": "#c9cacc",
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "in2L",
+      "label": "Input 2 L (mono)",
+      "xMm": 5.9,
+      "yMm": 38.45,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "nutColor": "#151517",
+      "color": "#151517",
+      "sleeveColor": "#c9cacc",
+      "nut": "slotted",
+      "turnDeg": 80
+    },
+    {
+      "id": "in2R",
+      "label": "Input 2 R",
+      "xMm": 18.5,
+      "yMm": 38.45,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "nutColor": "#151517",
+      "color": "#151517",
+      "sleeveColor": "#c9cacc",
+      "nut": "slotted",
+      "turnDeg": 140
+    },
+    {
+      "id": "in3L",
+      "label": "Input 3 L (mono)",
+      "xMm": 5.9,
+      "yMm": 49.0,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "nutColor": "#151517",
+      "color": "#151517",
+      "sleeveColor": "#c9cacc",
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "in3R",
+      "label": "Input 3 R",
+      "xMm": 18.5,
+      "yMm": 49.0,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "nutColor": "#151517",
+      "color": "#151517",
+      "sleeveColor": "#c9cacc",
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "in4L",
+      "label": "Input 4 L (mono)",
+      "xMm": 5.9,
+      "yMm": 59.35,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "nutColor": "#151517",
+      "color": "#151517",
+      "sleeveColor": "#c9cacc",
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "in4R",
+      "label": "Input 4 R",
+      "xMm": 18.5,
+      "yMm": 59.35,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "nutColor": "#151517",
+      "color": "#151517",
+      "sleeveColor": "#c9cacc",
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "in5L",
+      "label": "Input 5 L (mono)",
+      "xMm": 5.9,
+      "yMm": 69.85,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "nutColor": "#151517",
+      "color": "#151517",
+      "sleeveColor": "#c9cacc",
+      "nut": "slotted",
+      "turnDeg": 170
+    },
+    {
+      "id": "in5R",
+      "label": "Input 5 R",
+      "xMm": 18.5,
+      "yMm": 69.85,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "nutColor": "#151517",
+      "color": "#151517",
+      "sleeveColor": "#c9cacc",
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "in6L",
+      "label": "Input 6 L (mono)",
+      "xMm": 5.9,
+      "yMm": 80.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "nutColor": "#151517",
+      "color": "#151517",
+      "sleeveColor": "#c9cacc",
+      "nut": "slotted",
+      "turnDeg": 160
+    },
+    {
+      "id": "in6R",
+      "label": "Input 6 R",
+      "xMm": 18.5,
+      "yMm": 80.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "nutColor": "#151517",
+      "color": "#151517",
+      "sleeveColor": "#c9cacc",
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "lineOutL",
+      "label": "Line out L",
+      "xMm": 32.6,
+      "yMm": 15.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 12.3,
+      "socket": "6.35",
+      "nutColor": "#151517",
+      "color": "#151517",
+      "sleeveColor": "#c9cacc",
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "lineOutR",
+      "label": "Line out R",
+      "xMm": 32.6,
+      "yMm": 33.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 12.3,
+      "socket": "6.35",
+      "nutColor": "#151517",
+      "color": "#151517",
+      "sleeveColor": "#c9cacc",
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "phones635",
+      "label": "Phones 6.35 mm",
+      "xMm": 32.5,
+      "yMm": 54.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 12.3,
+      "socket": "6.35",
+      "nutColor": "#151517",
+      "color": "#151517",
+      "sleeveColor": "#c9cacc",
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "phones35",
+      "label": "Phones 3.5 mm",
+      "xMm": 32.0,
+      "yMm": 69.85,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "nutColor": "#c01f2a",
+      "color": "#c01f2a",
+      "sleeveColor": "#c9cacc",
+      "nut": "slotted",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "lineSynth",
+      "label": "Input 6 line / synth",
+      "xMm": 20.2,
+      "yMm": 93.05,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "Synth",
+        "Line"
+      ],
+      "default": "Line",
+      "travelMm": 6,
+      "capWidthMm": 2.4,
+      "capLengthMm": 3,
+      "color": "#1c1c1e",
+      "diameterMm": 3.2
+    },
+    {
+      "id": "phonesLevel",
+      "label": "Headphone level",
+      "xMm": 32.5,
+      "yMm": 87.85,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.5,
+      "color": "#8d9094",
+      "bodyColor": "#2a2a2d",
+      "mark": "dot",
+      "markColor": "#ffffff",
+      "grip": "smooth"
+    },
+    {
+      "id": "level",
+      "label": "Level",
+      "xMm": 26.6,
+      "yMm": 109.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 20,
+      "color": "#d0151d",
+      "bodyColor": "#b80f17",
+      "grip": "notched",
+      "flutes": 8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://divkidvideo.com/output-bus/",
+      "label": "Maker product page: width, depth, current, features"
+    },
+    {
+      "url": "https://www.befaco.org/docs/Output_Bus/Output_Bus_User_Manual.pdf",
+      "label": "Maker manual: controls, jacks"
+    },
+    {
+      "url": "https://www.befaco.org/output-bus/",
+      "label": "Befaco (co-maker) page: front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 125.4
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "id": "nonlinearcircuits/triple-sloth",
+  "manufacturer": "Nonlinearcircuits",
+  "model": "Triple Sloth",
+  "aliases": ["Triple Sloths V2", "Triple Sloths", "Sloths", "NLC1058"],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "white",
+  "description": "Three very slow chaos circuits, taking from half a minute to more than half an hour per cycle, each with three related outputs and two more that compare them. It suits patches that should drift and never quite repeat.",
+  "does": [
+    "modulation"
+  ],
+  "ports": [
+    {
+      "id": "apathyCv",
+      "label": "Apathy CV In",
+      "xMm": 8.4,
+      "yMm": 39.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "torporCv",
+      "label": "Torpor CV In",
+      "xMm": 32.4,
+      "yMm": 39.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "apathyX",
+      "label": "Apathy X",
+      "xMm": 8.4,
+      "yMm": 63.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "inertiaX",
+      "label": "Inertia X",
+      "xMm": 20.3,
+      "yMm": 63.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "torporX",
+      "label": "Torpor X",
+      "xMm": 32.4,
+      "yMm": 63.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "apathyY",
+      "label": "Apathy Y",
+      "xMm": 8.4,
+      "yMm": 78.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "inertiaY",
+      "label": "Inertia Y",
+      "xMm": 20.3,
+      "yMm": 78.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "torporY",
+      "label": "Torpor Y",
+      "xMm": 32.4,
+      "yMm": 78.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "apathyZ",
+      "label": "Apathy Z",
+      "xMm": 8.4,
+      "yMm": 93.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "inertiaZ",
+      "label": "Inertia Z",
+      "xMm": 20.3,
+      "yMm": 93.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "torporZ",
+      "label": "Torpor Z",
+      "xMm": 32.4,
+      "yMm": 93.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "minus",
+      "label": "Difference -",
+      "xMm": 13.3,
+      "yMm": 108.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "plus",
+      "label": "Difference +",
+      "xMm": 27.3,
+      "yMm": 108.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 90
+    }
+  ],
+  "controls": [
+    {
+      "id": "apathy",
+      "label": "Apathy",
+      "xMm": 9.7,
+      "yMm": 23.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "torpor",
+      "label": "Torpor",
+      "xMm": 30.7,
+      "yMm": 23.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#ffffff"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3.1
+    },
+    {
+      "x": 7.5,
+      "y": 125.7
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.nonlinearcircuits.com/modules/p/triple-sloth",
+      "label": "Maker page: width, outputs, knobs, CV inputs, front pictures of the white and black panel"
+    },
+    {
+      "url": "https://www.nonlinearcircuits.com/s/8HP-Sloth-build-and-BOM-new.pdf",
+      "label": "Maker build guide: the same functions and the current PCB version"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

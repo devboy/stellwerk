@@ -1,0 +1,235 @@
+{
+  "id": "happy-nerding/3x-stereo-mixer",
+  "manufacturer": "Happy Nerding",
+  "model": "3x Stereo Mixer",
+  "aliases": [
+    "3x St. Mixer",
+    "3xStereo Mixer"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Three-channel stereo mixer with a volume knob per channel and mute switches for the first two. The mix leaves on separate left and right jacks and on a stereo socket that can drive headphones.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://happynerding.com/category/3x-stereo-mixer/",
+    "label": "Maker page: 50 mA +12V, 50 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "in1L",
+      "label": "L 1",
+      "xMm": 5.15,
+      "yMm": 87.45,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 165
+    },
+    {
+      "id": "in1R",
+      "label": "R 1",
+      "xMm": 15.25,
+      "yMm": 87.45,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "in2L",
+      "label": "L 2",
+      "xMm": 5.15,
+      "yMm": 99.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "in2R",
+      "label": "R 2",
+      "xMm": 15.25,
+      "yMm": 99.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "in3L",
+      "label": "L 3",
+      "xMm": 5.15,
+      "yMm": 111.45,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 95
+    },
+    {
+      "id": "in3R",
+      "label": "R 3",
+      "xMm": 15.25,
+      "yMm": 111.45,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "mixL",
+      "label": "L",
+      "xMm": 25.7,
+      "yMm": 87.45,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 80
+    },
+    {
+      "id": "mixStereo",
+      "label": "L&R",
+      "xMm": 25.7,
+      "yMm": 99.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "mixR",
+      "label": "R",
+      "xMm": 25.7,
+      "yMm": 111.45,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 130
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "Channel 1 volume",
+      "xMm": 15.15,
+      "yMm": 19.9,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.6,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level2",
+      "label": "Channel 2 volume",
+      "xMm": 15.15,
+      "yMm": 43.7,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.6,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level3",
+      "label": "Channel 3 volume",
+      "xMm": 15.15,
+      "yMm": 66.45,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.6,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "mute1",
+      "label": "Channel 1 mute",
+      "xMm": 26.6,
+      "yMm": 31.2,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "mute",
+        "on"
+      ],
+      "default": "on",
+      "diameterMm": 3,
+      "capWidthMm": 5.2,
+      "capLengthMm": 4.2,
+      "travelMm": 7,
+      "color": "#1c1d1f"
+    },
+    {
+      "id": "mute2",
+      "label": "Channel 2 mute",
+      "xMm": 26.6,
+      "yMm": 54.9,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "mute",
+        "on"
+      ],
+      "default": "on",
+      "diameterMm": 3,
+      "capWidthMm": 5.2,
+      "capLengthMm": 4.2,
+      "travelMm": 7,
+      "color": "#1c1d1f"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.15,
+      "y": 3.05
+    },
+    {
+      "x": 6.35,
+      "y": 125.55
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://happynerding.com/category/3x-stereo-mixer/",
+      "label": "Happy Nerding product page: function, width, depth, current, silver and black fronts"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver"
+}

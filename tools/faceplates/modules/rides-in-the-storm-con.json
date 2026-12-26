@@ -1,0 +1,226 @@
+{
+ "variants": {
+  "rides-in-the-storm/con": {
+   "panel": "#141417",
+   "ink": "#e8e8e8",
+   "finish": "satin"
+  }
+ },
+ "name": "CON",
+ "screwStyle": "hole",
+ "maker": "RIDES",
+ "title": {
+  "at": [
+   5.08,
+   8.28
+  ],
+  "cap": 3.11,
+  "length": 8.2,
+  "weight": 800
+ },
+ "sign": {
+  "at": [
+   5.08,
+   118.26
+  ],
+  "cap": 0.98,
+  "length": 4.59
+ },
+ "parts": [
+  {
+   "match": [
+    "*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "text": "A",
+   "at": [
+    1.31,
+    11.39
+   ],
+   "cap": 1.97,
+   "weight": 800
+  },
+  {
+   "text": "B",
+   "at": [
+    1.97,
+    23.6
+   ],
+   "cap": 1.97,
+   "weight": 800
+  },
+  {
+   "text": "A",
+   "at": [
+    1.97,
+    35.57
+   ],
+   "cap": 1.97,
+   "weight": 800
+  },
+  {
+   "text": "B",
+   "at": [
+    1.97,
+    47.53
+   ],
+   "cap": 1.97,
+   "weight": 800
+  },
+  {
+   "text": "A",
+   "at": [
+    1.97,
+    71.22
+   ],
+   "cap": 1.97,
+   "weight": 800
+  },
+  {
+   "text": "B",
+   "at": [
+    1.97,
+    83.18
+   ],
+   "cap": 1.97,
+   "weight": 800
+  },
+  {
+   "text": "A",
+   "at": [
+    1.97,
+    94.98
+   ],
+   "cap": 1.97,
+   "weight": 800
+  },
+  {
+   "text": "B",
+   "at": [
+    1.97,
+    106.86
+   ],
+   "cap": 1.97,
+   "weight": 800
+  },
+  {
+   "text": "IN",
+   "at": [
+    7.95,
+    22.86
+   ],
+   "cap": 1.64,
+   "length": 2.46,
+   "weight": 800
+  },
+  {
+   "text": "OUT",
+   "at": [
+    6.8,
+    46.88
+   ],
+   "cap": 1.64,
+   "length": 4.75,
+   "weight": 800
+  },
+  {
+   "text": "IN",
+   "at": [
+    7.87,
+    82.53
+   ],
+   "cap": 1.64,
+   "length": 2.46,
+   "weight": 800
+  },
+  {
+   "text": "OUT",
+   "at": [
+    6.8,
+    106.29
+   ],
+   "cap": 1.64,
+   "length": 4.75,
+   "weight": 800
+  },
+  {
+   "text": "MOD to",
+   "at": [
+    5,
+    59.01
+   ],
+   "cap": 1.64,
+   "length": 8.03,
+   "weight": 800
+  },
+  {
+   "text": "LINE LV",
+   "at": [
+    5,
+    61.22
+   ],
+   "cap": 1.64,
+   "length": 8.2,
+   "weight": 800
+  },
+  {
+   "text": "LINE to",
+   "at": [
+    5,
+    65.89
+   ],
+   "cap": 1.64,
+   "length": 8.03,
+   "weight": 800
+  },
+  {
+   "text": "MOD LV",
+   "at": [
+    5,
+    68.1
+   ],
+   "cap": 1.64,
+   "length": 8.2,
+   "weight": 800
+  },
+  {
+   "line": [
+    [
+     0.65,
+     63.43
+    ],
+    [
+     9.34,
+     63.43
+    ]
+   ],
+   "weight": 0.5,
+   "radius": 0
+  },
+  {
+   "text": "IN THE",
+   "at": [
+    5.08,
+    119.73
+   ],
+   "cap": 0.9,
+   "length": 4.59,
+   "weight": 800
+  },
+  {
+   "text": "STORM",
+   "at": [
+    5.08,
+    121.12
+   ],
+   "cap": 0.9,
+   "length": 4.26,
+   "weight": 800
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "synthrotek/echo",
+  "manufacturer": "Synthrotek",
+  "model": "Echo",
+  "aliases": ["EKO"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "description": "A small delay with a short, voltage-controllable delay time, feedback that can run into self-oscillation and a mix control. Sweeping the time bends the repeats in pitch and reaches metallic, reverb-like sounds.",
+  "does": [
+    "effect"
+  ],
+  "ports": [
+    {
+      "id": "audioIn",
+      "label": "IN",
+      "xMm": 10.1,
+      "yMm": 88.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "hex"
+    },
+    {
+      "id": "rateCv",
+      "label": "RATE CV",
+      "xMm": 10.1,
+      "yMm": 100.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "hex"
+    },
+    {
+      "id": "audioOut",
+      "label": "OUT",
+      "xMm": 10.1,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "rate",
+      "label": "RATE",
+      "xMm": 10.1,
+      "yMm": 26.7,
+      "kind": "knob",
+      "diameterMm": 12.5,
+      "color": "#f1f1ee",
+      "bodyColor": "#f1f1ee",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#17171a"
+    },
+    {
+      "id": "feedback",
+      "label": "FEEDBACK",
+      "xMm": 10.1,
+      "yMm": 47,
+      "kind": "knob",
+      "diameterMm": 12.5,
+      "color": "#f1f1ee",
+      "bodyColor": "#f1f1ee",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#17171a"
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "xMm": 10.1,
+      "yMm": 67,
+      "kind": "knob",
+      "diameterMm": 12.5,
+      "color": "#f1f1ee",
+      "bodyColor": "#f1f1ee",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#17171a"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.synthrotek.com/products/modular-circuits/echo/",
+      "label": "Maker product page: 4 HP, delay range 30 to 190 ms, controls"
+    },
+    {
+      "url": "https://www.synthrotek.com/kit-assembly-instructions/modular-circuit-assembly-instructions/echo-assembly-instructions/",
+      "label": "Maker assembly instructions: jacks, bipolar rate CV, pictures of panel and built module"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

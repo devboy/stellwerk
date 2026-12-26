@@ -1,0 +1,344 @@
+{
+  "id": "divkid/divskip",
+  "manufacturer": "DivKid",
+  "model": "DivSkip",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "A four-channel trigger and gate processor with eight modes per channel, including probability, clock division and Euclidean patterns. Each channel has two outputs and push-to-mute knobs, for making rhythmic variations out of a clock or sequencer.",
+  "does": [
+    "utility",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 45,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://divkidvideo.com/divskip/",
+    "label": "Maker product page: +12V 45mA, -12V 15mA."
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "Probability CV 1",
+      "xMm": 5.25,
+      "yMm": 75.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "cv2",
+      "label": "Probability CV 2",
+      "xMm": 15.3,
+      "yMm": 75.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "cv3",
+      "label": "Probability CV 3",
+      "xMm": 25.35,
+      "yMm": 75.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 95
+    },
+    {
+      "id": "cv4",
+      "label": "Probability CV 4",
+      "xMm": 35.45,
+      "yMm": 75.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 95
+    },
+    {
+      "id": "trig1",
+      "label": "Trigger input 1",
+      "xMm": 5.25,
+      "yMm": 88.05,
+      "direction": "in",
+      "signal": "trigger/gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "trig2",
+      "label": "Trigger input 2",
+      "xMm": 15.3,
+      "yMm": 88.05,
+      "direction": "in",
+      "signal": "trigger/gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "trig3",
+      "label": "Trigger input 3",
+      "xMm": 25.35,
+      "yMm": 88.05,
+      "direction": "in",
+      "signal": "trigger/gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "trig4",
+      "label": "Trigger input 4",
+      "xMm": 35.45,
+      "yMm": 88.05,
+      "direction": "in",
+      "signal": "trigger/gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "outA1",
+      "label": "Trigger out A 1",
+      "xMm": 5.25,
+      "yMm": 100.35,
+      "direction": "out",
+      "signal": "trigger/gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 95
+    },
+    {
+      "id": "outA2",
+      "label": "Trigger out A 2",
+      "xMm": 15.3,
+      "yMm": 100.35,
+      "direction": "out",
+      "signal": "trigger/gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "outA3",
+      "label": "Trigger out A 3",
+      "xMm": 25.35,
+      "yMm": 100.35,
+      "direction": "out",
+      "signal": "trigger/gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 145
+    },
+    {
+      "id": "outA4",
+      "label": "Trigger out A 4",
+      "xMm": 35.45,
+      "yMm": 100.35,
+      "direction": "out",
+      "signal": "trigger/gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "outB1",
+      "label": "Trigger out B 1",
+      "xMm": 5.25,
+      "yMm": 113.15,
+      "direction": "out",
+      "signal": "trigger/gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "outB2",
+      "label": "Trigger out B 2",
+      "xMm": 15.3,
+      "yMm": 113.15,
+      "direction": "out",
+      "signal": "trigger/gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 175
+    },
+    {
+      "id": "outB3",
+      "label": "Trigger out B 3",
+      "xMm": 25.35,
+      "yMm": 113.15,
+      "direction": "out",
+      "signal": "trigger/gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 165
+    },
+    {
+      "id": "outB4",
+      "label": "Trigger out B 4",
+      "xMm": 35.45,
+      "yMm": 113.15,
+      "direction": "out",
+      "signal": "trigger/gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 170
+    }
+  ],
+  "controls": [
+    {
+      "id": "knob1",
+      "label": "Channel 1",
+      "xMm": 10.2,
+      "yMm": 17.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#f6f4ff",
+      "bodyColor": "#2c2546",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f6f4ff",
+      "skirt": {
+        "color": "#6a5f96",
+        "knob": 0.64,
+        "finish": "clear"
+      }
+    },
+    {
+      "id": "knob2",
+      "label": "Channel 2",
+      "xMm": 30.45,
+      "yMm": 17.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#f6f4ff",
+      "bodyColor": "#2c2546",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f6f4ff",
+      "skirt": {
+        "color": "#6a5f96",
+        "knob": 0.64,
+        "finish": "clear"
+      }
+    },
+    {
+      "id": "knob3",
+      "label": "Channel 3",
+      "xMm": 10.2,
+      "yMm": 41.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#f6f4ff",
+      "bodyColor": "#2c2546",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f6f4ff",
+      "skirt": {
+        "color": "#6a5f96",
+        "knob": 0.64,
+        "finish": "clear"
+      }
+    },
+    {
+      "id": "knob4",
+      "label": "Channel 4",
+      "xMm": 30.45,
+      "yMm": 41.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#f6f4ff",
+      "bodyColor": "#2c2546",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f6f4ff",
+      "skirt": {
+        "color": "#6a5f96",
+        "knob": 0.64,
+        "finish": "clear"
+      }
+    },
+    {
+      "id": "outputMode",
+      "label": "Trigger / Gate",
+      "xMm": 10.4,
+      "yMm": 59.7,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "axis": "horizontal",
+      "options": [
+        "Trigger",
+        "Gate"
+      ],
+      "default": "Gate",
+      "diameterMm": 7,
+      "nut": "round"
+    },
+    {
+      "id": "muteSet",
+      "label": "M1 / M2",
+      "xMm": 30.65,
+      "yMm": 59.7,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "axis": "horizontal",
+      "options": [
+        "M1",
+        "M2"
+      ],
+      "default": "M2",
+      "diameterMm": 7,
+      "nut": "round"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://divkidvideo.com/divskip/",
+      "label": "Maker product page: front picture, width, depth, current"
+    },
+    {
+      "url": "https://makingsoundmachines.com/divskip/manual/",
+      "label": "Making Sound Machines (co-maker) manual: controls, jacks, switches, LEDs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 5.9,
+      "y": 3
+    },
+    {
+      "x": 34.7,
+      "y": 3
+    },
+    {
+      "x": 5.9,
+      "y": 125.4
+    },
+    {
+      "x": 34.7,
+      "y": 125.4
+    }
+  ]
+}

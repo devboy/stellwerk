@@ -1,0 +1,306 @@
+{
+  "id": "synthesis-technology/e352-cloud-terrarium",
+  "manufacturer": "Synthesis Technology",
+  "model": "E352 Cloud Terrarium",
+  "aliases": [
+    "E352",
+    "Cloud Terrarium"
+  ],
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 128.5,
+  "depthMm": 41.9,
+  "description": "A digital wavetable oscillator with two outputs, a colour screen and several modes, from morphing through tables to detuned clouds, noise and sample playback. User wavetables load from a microSD card.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 65,
+    "minus12Ma": 24,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://synthtech.com/eurorack/E352/",
+    "label": "Maker page: +12V @65ma, -12V @24ma"
+  },
+  "ports": [
+    {
+      "id": "vOct",
+      "label": "1V / OCT",
+      "xMm": 64.66,
+      "yMm": 90.17,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "fmIn",
+      "label": "FM",
+      "xMm": 81.59,
+      "yMm": 90.17,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 98.52,
+      "yMm": 90.17,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 115.45,
+      "yMm": 90.17,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cvXIn",
+      "label": "CV X",
+      "xMm": 64.66,
+      "yMm": 108.51,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cvYIn",
+      "label": "CV Y",
+      "xMm": 81.59,
+      "yMm": 108.51,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cvZIn",
+      "label": "CV Z",
+      "xMm": 98.52,
+      "yMm": 108.51,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 115.45,
+      "yMm": 108.51,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "coarse",
+      "label": "COARSE",
+      "xMm": 64.66,
+      "yMm": 21.87,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68
+    },
+    {
+      "id": "fine",
+      "label": "FINE",
+      "xMm": 90.06,
+      "yMm": 21.87,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 115.33,
+      "yMm": 21.87,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68
+    },
+    {
+      "id": "parameterX",
+      "label": "PARAMETER X",
+      "xMm": 64.66,
+      "yMm": 45.03,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68
+    },
+    {
+      "id": "parameterY",
+      "label": "PARAMETER Y",
+      "xMm": 90.06,
+      "yMm": 45.03,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68
+    },
+    {
+      "id": "parameterZ",
+      "label": "PARAMETER Z",
+      "xMm": 115.33,
+      "yMm": 45.03,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68
+    },
+    {
+      "id": "cvXAmount",
+      "label": "CV X amount",
+      "xMm": 64.66,
+      "yMm": 68.19,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68
+    },
+    {
+      "id": "cvYAmount",
+      "label": "CV Y amount",
+      "xMm": 90.06,
+      "yMm": 68.19,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68
+    },
+    {
+      "id": "cvZAmount",
+      "label": "CV Z amount",
+      "xMm": 115.33,
+      "yMm": 68.19,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68
+    },
+    {
+      "id": "encoder",
+      "label": "Menu encoder",
+      "xMm": 26.92,
+      "yMm": 108.75,
+      "kind": "encoder",
+      "mark": "none",
+      "diameterMm": 15.6,
+      "color": "#19191b",
+      "bodyColor": "#121214",
+      "grip": "knurled",
+      "flutes": 8
+    }
+  ],
+  "screens": [
+    {
+      "x": 5.64,
+      "y": 16.22,
+      "width": 42.68,
+      "height": 60.31,
+      "color": "#0b1d3a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://synthtech.com/eurorack/E352/",
+      "label": "Maker page: width, depth, current, front picture"
+    },
+    {
+      "url": "https://synthtech.com/docs/e352_flyer.pdf",
+      "label": "Maker manual: jacks, controls, screen, card slot"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver"
+}

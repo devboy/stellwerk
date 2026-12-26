@@ -1,0 +1,255 @@
+{
+  "id": "dreadbox/ataxia",
+  "manufacturer": "Dreadbox",
+  "model": "Ataxia",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Two modulators on one set of four sliders, each working as a shaped envelope, a looping LFO with fade-in or an ADSR. Every channel has its own trigger, voltage control over time and level, and a final level knob.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 75,
+    "minus12Ma": 24,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20250113004839/https://www.dreadbox-fx.com/ataxia/",
+    "label": "Dreadbox product page (archived): 75mA @ +12V, 24mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "trig1",
+      "label": "TRIG 1",
+      "xMm": 6.15,
+      "yMm": 25.67,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "trig2",
+      "label": "TRIG 2",
+      "xMm": 18.9,
+      "yMm": 25.67,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "time1",
+      "label": "TIME 1",
+      "xMm": 31.65,
+      "yMm": 25.67,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "time2",
+      "label": "TIME 2",
+      "xMm": 44.48,
+      "yMm": 25.67,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "level1Cv",
+      "label": "LEVEL 1 CV",
+      "xMm": 31.65,
+      "yMm": 37.74,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "level2Cv",
+      "label": "LEVEL 2 CV",
+      "xMm": 44.48,
+      "yMm": 37.74,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 6.15,
+      "yMm": 108.74,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 31.65,
+      "yMm": 108.74,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "channel",
+      "label": "Channel",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 6.23,
+      "yMm": 37.74,
+      "diameterMm": 6.08,
+      "color": "#eee8ec"
+    },
+    {
+      "id": "mode",
+      "label": "Mode",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 18.9,
+      "yMm": 37.74,
+      "diameterMm": 6.08,
+      "color": "#eee8ec"
+    },
+    {
+      "id": "rise",
+      "label": "RISE / A",
+      "kind": "fader",
+      "xMm": 6.15,
+      "yMm": 78.18,
+      "default": 5,
+      "diameterMm": 2.4,
+      "travelMm": 36,
+      "capWidthMm": 3.2,
+      "capLengthMm": 5.4,
+      "color": "#141416",
+      "grip": "rounded",
+      "markColor": "#f2f2f4"
+    },
+    {
+      "id": "fall",
+      "label": "FALL / D",
+      "kind": "fader",
+      "xMm": 18.9,
+      "yMm": 78.18,
+      "default": 5,
+      "diameterMm": 2.4,
+      "travelMm": 36,
+      "capWidthMm": 3.2,
+      "capLengthMm": 5.4,
+      "color": "#141416",
+      "grip": "rounded",
+      "markColor": "#f2f2f4"
+    },
+    {
+      "id": "delay",
+      "label": "DELAY / S",
+      "kind": "fader",
+      "xMm": 31.65,
+      "yMm": 78.18,
+      "default": 5,
+      "diameterMm": 2.4,
+      "travelMm": 36,
+      "capWidthMm": 3.2,
+      "capLengthMm": 5.4,
+      "color": "#141416",
+      "grip": "rounded",
+      "markColor": "#f2f2f4"
+    },
+    {
+      "id": "curve",
+      "label": "MOD LFO / R",
+      "kind": "fader",
+      "xMm": 44.48,
+      "yMm": 78.18,
+      "default": 5,
+      "diameterMm": 2.4,
+      "travelMm": 36,
+      "capWidthMm": 3.2,
+      "capLengthMm": 5.4,
+      "color": "#141416",
+      "grip": "rounded",
+      "markColor": "#f2f2f4"
+    },
+    {
+      "id": "level1",
+      "label": "LEVEL 1",
+      "kind": "knob",
+      "xMm": 18.9,
+      "yMm": 108.74,
+      "default": 10,
+      "diameterMm": 6.75,
+      "color": "#8d7f87",
+      "bodyColor": "#a79aa1",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f4"
+    },
+    {
+      "id": "level2",
+      "label": "LEVEL 2",
+      "kind": "knob",
+      "xMm": 44.48,
+      "yMm": 108.74,
+      "default": 10,
+      "diameterMm": 6.75,
+      "color": "#8d7f87",
+      "bodyColor": "#a79aa1",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f4"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.42,
+      "y": 2.87
+    },
+    {
+      "x": 43.21,
+      "y": 2.87
+    },
+    {
+      "x": 7.42,
+      "y": 126.39
+    },
+    {
+      "x": 43.21,
+      "y": 126.39
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250113004839/https://www.dreadbox-fx.com/ataxia/",
+      "label": "Dreadbox's archived product page: 10 HP, 35 mm deep, current, discontinued"
+    },
+    {
+      "url": "https://dreadbox-fx.com/wp-content/uploads/2025/04/Ataxia_User_Manual.pdf",
+      "label": "Maker manual: panel drawing (print and positions), jacks, sliders, buttons"
+    },
+    {
+      "url": "https://dreadbox-fx.com/wp-content/uploads/2019/09/ataxia.jpg",
+      "label": "Maker photo of an earlier print: colours and hardware"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

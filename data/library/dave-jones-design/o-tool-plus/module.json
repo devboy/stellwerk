@@ -1,0 +1,182 @@
+{
+  "id": "dave-jones-design/o-tool-plus",
+  "manufacturer": "Dave Jones Design",
+  "model": "O'Tool Plus",
+  "aliases": ["O'Tool", "Jones O'Tool", "Jones O'Tool Oscilloscope"],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "A small colour screen that shows the signals in a rack as an oscilloscope, level meters, tuner, spectrum display or tempo counter. Each of its three inputs has a second jack that passes the signal on.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 80,
+    "minus12Ma": 22,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.jonesvideo.com/otool/Otool_Plus_UserManual.pdf",
+    "label": "Maker manual, rear jumper on internal 5 V: 80 mA +12 V, 22 mA -12 V (on external 5 V: 12 mA +12 V, 70 mA +5 V, 22 mA -12 V)"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 10.01,
+      "yMm": 84.49,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "in1Thru",
+      "label": "In 1 thru",
+      "xMm": 30.5,
+      "yMm": 84.49,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 10.01,
+      "yMm": 97.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "turnDeg": 5
+    },
+    {
+      "id": "in2Thru",
+      "label": "In 2 thru",
+      "xMm": 30.5,
+      "yMm": 97.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "triggerIn",
+      "label": "Trigger In",
+      "xMm": 10.01,
+      "yMm": 111.21,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "triggerThru",
+      "label": "Trigger thru",
+      "xMm": 30.5,
+      "yMm": 111.21,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "turnDeg": 25
+    }
+  ],
+  "controls": [
+    {
+      "id": "mode",
+      "label": "Mode / left button",
+      "xMm": 7.56,
+      "yMm": 68.68,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.8,
+      "color": "#141416",
+      "bezel": "#2a2a2c"
+    },
+    {
+      "id": "button2",
+      "label": "Right button",
+      "xMm": 16,
+      "yMm": 68.68,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.8,
+      "color": "#141416",
+      "bezel": "#2a2a2c"
+    },
+    {
+      "id": "button3",
+      "label": "Up button",
+      "xMm": 24.6,
+      "yMm": 68.68,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.8,
+      "color": "#141416",
+      "bezel": "#2a2a2c"
+    },
+    {
+      "id": "button4",
+      "label": "Down button",
+      "xMm": 33.21,
+      "yMm": 68.68,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.8,
+      "color": "#141416",
+      "bezel": "#2a2a2c"
+    }
+  ],
+  "screens": [
+    {
+      "x": 5.1,
+      "y": 18.52,
+      "width": 30.57,
+      "height": 37.7,
+      "color": "#08080b"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.64,
+      "y": 3.03
+    },
+    {
+      "x": 7.64,
+      "y": 125.47
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.jonesvideo.com/prod_otool.html",
+      "label": "Maker page: width, depth, power"
+    },
+    {
+      "url": "https://www.jonesvideo.com/otool/Otool_Plus_UserManual.pdf",
+      "label": "Maker manual for the Plus: jacks, buttons, power, faceplate picture"
+    },
+    {
+      "url": "https://www.jonesvideo.com/products/OTOOL_instructions.pdf",
+      "label": "Maker instructions of the first O'Tool: its faceplate picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "plus",
+      "name": "Plus"
+    },
+    {
+      "id": "original",
+      "name": "Original O'Tool"
+    }
+  ],
+  "defaultVariant": "plus"
+}

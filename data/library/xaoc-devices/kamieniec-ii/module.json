@@ -1,0 +1,217 @@
+{
+  "id": "xaoc-devices/kamieniec-ii",
+  "manufacturer": "Xaoc Devices",
+  "model": "Kamieniec II",
+  "aliases": ["Kamieniec", "Kamieniec 2"],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 31,
+  "description": "Analog phaser with two outputs of different character, voltage controlled frequency and resonance, and its own LFO with a separate output. It goes from gentle sweeps to self-oscillation and accepts an allpass expansion board for more stages.",
+  "does": [
+    "effect",
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 60,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20260314081314/http://xaocdevices.com/manuals/xaoc_kamieniec2_manual_A4.pdf",
+    "label": "Maker manual: +60mA / -60mA (+140 / -140 mA with the allpass expansion), 31mm"
+  },
+  "ports": [
+    {
+      "id": "resoCv",
+      "label": "RESO CV",
+      "xMm": 25.16,
+      "yMm": 69.41,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "lfoRate",
+      "label": "LFO RATE",
+      "xMm": 12.29,
+      "yMm": 97.36,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "voltage": "-5 to +5 V"
+    },
+    {
+      "id": "lfoReset",
+      "label": "LFO RESET",
+      "xMm": 25.08,
+      "yMm": 97.36,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "lfoOut",
+      "label": "LFO OUT",
+      "xMm": 37.94,
+      "yMm": 97.36,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "voltage": "10 Vpp"
+    },
+    {
+      "id": "input",
+      "label": "INPUT",
+      "xMm": 5.9,
+      "yMm": 111.29,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "extMod",
+      "label": "EXT MOD",
+      "xMm": 18.77,
+      "yMm": 111.29,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "outA",
+      "label": "OUTPUT A",
+      "xMm": 31.55,
+      "yMm": 111.29,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "voltage": "0 to 16 Vpp"
+    },
+    {
+      "id": "outB",
+      "label": "OUTPUT B",
+      "xMm": 44.42,
+      "yMm": 111.29,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "voltage": "0 to 16 Vpp"
+    }
+  ],
+  "controls": [
+    {
+      "id": "tuning",
+      "label": "TUNING FREQ",
+      "xMm": 25.16,
+      "yMm": 31.88,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 28.6,
+      "skirt": {
+        "color": "#17171a",
+        "knob": 0.67
+      },
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    },
+    {
+      "id": "resMode",
+      "label": "RESONANCE MODE",
+      "xMm": 11.06,
+      "yMm": 59.58,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "axis": "horizontal",
+      "options": [
+        "WASTED",
+        "K-HOLED",
+        "STONED"
+      ],
+      "default": "WASTED",
+      "diameterMm": 6.8
+    },
+    {
+      "id": "reso",
+      "label": "RESO",
+      "xMm": 39.09,
+      "yMm": 59.58,
+      "kind": "knob",
+      "default": 7,
+      "diameterMm": 13,
+      "color": "#c01820",
+      "bodyColor": "#c01820",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    },
+    {
+      "id": "rate",
+      "label": "RATE",
+      "xMm": 11.15,
+      "yMm": 80.89,
+      "kind": "knob",
+      "default": 3,
+      "diameterMm": 13,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    },
+    {
+      "id": "depth",
+      "label": "DEPTH",
+      "xMm": 39.01,
+      "yMm": 80.89,
+      "kind": "knob",
+      "default": 3,
+      "diameterMm": 13,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20260314081314/http://xaocdevices.com/manuals/xaoc_kamieniec2_manual_A4.pdf",
+      "label": "Xaoc Devices Kamieniec II operator's manual rev. 1977/2.0, archived copy: names, directions, ranges, controls, panel drawing, HP, depth, current"
+    },
+    {
+      "url": "https://web.archive.org/web/20170111045713/http://xaocdevices.com/main/kamieniec/",
+      "label": "Xaoc Devices Kamieniec product page of the first version, archived copy: photos of the family look"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 125.5
+    },
+    {
+      "x": 43.0,
+      "y": 3
+    },
+    {
+      "x": 43.0,
+      "y": 125.5
+    }
+  ]
+}

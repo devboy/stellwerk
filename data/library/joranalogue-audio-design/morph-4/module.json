@@ -1,0 +1,522 @@
+{
+  "id": "joranalogue-audio-design/morph-4",
+  "manufacturer": "Joranalogue Audio Design",
+  "model": "Morph 4",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Four VCAs whose gains follow a single morph control, each with its own position and width along that axis. It crossfades, scans and mixes audio or voltages, with extra sum, average, minimum and maximum outputs.",
+  "does": [
+    "mixer",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 110,
+    "minus12Ma": 110,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/morph-4-user-manual.pdf",
+    "label": "Maker manual, maximum current draw: +12 V: 110 mA, -12 V: 110 mA"
+  },
+  "ports": [
+    {
+      "id": "aIn",
+      "label": "A IN",
+      "xMm": 5.25,
+      "yMm": 84.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "aLevelCv",
+      "label": "A LEVEL CV",
+      "xMm": 15.35,
+      "yMm": 84.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "aPosCv",
+      "label": "A POS.",
+      "xMm": 15.35,
+      "yMm": 98.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "aOut",
+      "label": "A OUT",
+      "xMm": 5.25,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "aSpanCv",
+      "label": "A SPAN CV",
+      "xMm": 15.35,
+      "yMm": 111.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "bIn",
+      "label": "B IN",
+      "xMm": 25.45,
+      "yMm": 84.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "bLevelCv",
+      "label": "B LEVEL CV",
+      "xMm": 35.55,
+      "yMm": 84.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "bPosCv",
+      "label": "B POS.",
+      "xMm": 35.55,
+      "yMm": 98.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "bOut",
+      "label": "B OUT",
+      "xMm": 25.45,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "bSpanCv",
+      "label": "B SPAN CV",
+      "xMm": 35.55,
+      "yMm": 111.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cIn",
+      "label": "C IN",
+      "xMm": 45.65,
+      "yMm": 84.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cLevelCv",
+      "label": "C LEVEL CV",
+      "xMm": 55.75,
+      "yMm": 84.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cPosCv",
+      "label": "C POS.",
+      "xMm": 55.75,
+      "yMm": 98.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cOut",
+      "label": "C OUT",
+      "xMm": 45.65,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cSpanCv",
+      "label": "C SPAN CV",
+      "xMm": 55.75,
+      "yMm": 111.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "dIn",
+      "label": "D IN",
+      "xMm": 65.85,
+      "yMm": 84.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "dLevelCv",
+      "label": "D LEVEL CV",
+      "xMm": 75.95,
+      "yMm": 84.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "dPosCv",
+      "label": "D POS.",
+      "xMm": 75.95,
+      "yMm": 98.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "dOut",
+      "label": "D OUT",
+      "xMm": 65.85,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "dSpanCv",
+      "label": "D SPAN CV",
+      "xMm": 75.95,
+      "yMm": 111.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "morphCv",
+      "label": "MORPH MOD.",
+      "xMm": 90.95,
+      "yMm": 71,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "aPlusB",
+      "label": "A+B",
+      "xMm": 86.05,
+      "yMm": 84.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cPlusD",
+      "label": "C+D",
+      "xMm": 96.15,
+      "yMm": 84.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "add",
+      "label": "ADD",
+      "xMm": 86.05,
+      "yMm": 98.45,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "avg",
+      "label": "AVG",
+      "xMm": 96.15,
+      "yMm": 98.45,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "min",
+      "label": "MIN",
+      "xMm": 86.05,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "max",
+      "label": "MAX",
+      "xMm": 96.15,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "levelA",
+      "label": "A LEVEL",
+      "xMm": 10.45,
+      "yMm": 23.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "positionA",
+      "label": "A POSITION",
+      "xMm": 10.45,
+      "yMm": 43.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "spanA",
+      "label": "A SPAN",
+      "xMm": 10.45,
+      "yMm": 64.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelB",
+      "label": "B LEVEL",
+      "xMm": 30.6,
+      "yMm": 23.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "positionB",
+      "label": "B POSITION",
+      "xMm": 30.6,
+      "yMm": 43.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "spanB",
+      "label": "B SPAN",
+      "xMm": 30.6,
+      "yMm": 64.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelC",
+      "label": "C LEVEL",
+      "xMm": 50.7,
+      "yMm": 23.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "positionC",
+      "label": "C POSITION",
+      "xMm": 50.7,
+      "yMm": 43.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "spanC",
+      "label": "C SPAN",
+      "xMm": 50.7,
+      "yMm": 64.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelD",
+      "label": "D LEVEL",
+      "xMm": 70.9,
+      "yMm": 23.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "positionD",
+      "label": "D POSITION",
+      "xMm": 70.9,
+      "yMm": 43.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "spanD",
+      "label": "D SPAN",
+      "xMm": 70.9,
+      "yMm": 64.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "morph",
+      "label": "MORPH",
+      "xMm": 90.95,
+      "yMm": 33.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "morphMod",
+      "label": "MORPH MOD.",
+      "xMm": 90.95,
+      "yMm": 54.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.6
+    },
+    {
+      "x": 94.19999999999999,
+      "y": 2.6
+    },
+    {
+      "x": 7.4,
+      "y": 125.9
+    },
+    {
+      "x": 94.19999999999999,
+      "y": 125.9
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/morph-4-user-manual.pdf",
+      "label": "Maker manual: width, depth, current, jacks, controls, ranges"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/products/morph-4-front-wide.png",
+      "label": "Maker front picture: positions, labels, colours"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

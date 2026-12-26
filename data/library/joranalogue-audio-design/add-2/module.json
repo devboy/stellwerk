@@ -1,0 +1,126 @@
+{
+  "id": "joranalogue-audio-design/add-2",
+  "manufacturer": "Joranalogue Audio Design",
+  "model": "Add 2",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "description": "A very narrow precision adder and averager with two sections of three inputs each. With the lower section’s first input left free, the upper output feeds into it, so five signals can be combined into one.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20261128131751/https://joranalogue.com/products/add-2",
+    "label": "Maker product page (web archive copy): 2 HP | +12: 20 mA, −12: 20 mA"
+  },
+  "ports": [
+    {
+      "id": "a1",
+      "label": "A input 1",
+      "xMm": 5.08,
+      "yMm": 16,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "a2",
+      "label": "A input 2",
+      "xMm": 5.08,
+      "yMm": 29.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "a3",
+      "label": "A input 3",
+      "xMm": 5.08,
+      "yMm": 43.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "aOut",
+      "label": "A output",
+      "xMm": 5.08,
+      "yMm": 57.7,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "b1",
+      "label": "B input 1",
+      "xMm": 5.08,
+      "yMm": 71.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "b2",
+      "label": "B input 2",
+      "xMm": 5.08,
+      "yMm": 84.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "b3",
+      "label": "B input 3",
+      "xMm": 5.08,
+      "yMm": 98.45,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "bOut",
+      "label": "B output",
+      "xMm": 5.08,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 2.35,
+      "y": 2.45
+    },
+    {
+      "x": 2.4,
+      "y": 125.85
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20261128131751/https://joranalogue.com/products/add-2",
+      "label": "Maker product page (web archive copy): width, current, functions"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/products/add-2-front-wide.png",
+      "label": "Maker front picture: positions, labels, colours"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

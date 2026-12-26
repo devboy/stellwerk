@@ -1,0 +1,209 @@
+{
+  "id": "oscillosaurus/ornament-crime",
+  "manufacturer": "Oscillosaurus",
+  "model": "Ornament+Crime",
+  "aliases": ["O_C"],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "description": "An Oscillosaurus front panel for the Ornament+Crime circuit, a screen-based module whose firmware offers quantisers, sequencers, envelopes and other functions on four outputs. Good when one module has to fill changing roles.",
+  "does": [
+    "sequencer",
+    "modulation",
+    "utility"
+  ],
+  "ports": [
+    {
+      "id": "tr1",
+      "label": "TR1",
+      "xMm": 8.54,
+      "yMm": 93.3,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "tr2",
+      "label": "TR2",
+      "xMm": 17.93,
+      "yMm": 93.3,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "tr3",
+      "label": "TR3",
+      "xMm": 27.53,
+      "yMm": 93.3,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "tr4",
+      "label": "TR4",
+      "xMm": 37.02,
+      "yMm": 93.3,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv1",
+      "label": "CV1",
+      "xMm": 8.54,
+      "yMm": 105.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv2",
+      "label": "CV2",
+      "xMm": 17.93,
+      "yMm": 105.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv3",
+      "label": "CV3",
+      "xMm": 27.53,
+      "yMm": 105.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv4",
+      "label": "CV4",
+      "xMm": 37.02,
+      "yMm": 105.34,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outA",
+      "label": "A",
+      "xMm": 52.03,
+      "yMm": 93.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outB",
+      "label": "B",
+      "xMm": 61.52,
+      "yMm": 93.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outC",
+      "label": "C",
+      "xMm": 52.03,
+      "yMm": 105.34,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outD",
+      "label": "D",
+      "xMm": 61.52,
+      "yMm": 105.34,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "upButton",
+      "label": "Upper button",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 56.89,
+      "yMm": 19.13,
+      "diameterMm": 6.4,
+      "color": "#1b1c1e"
+    },
+    {
+      "id": "downButton",
+      "label": "Lower button",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 56.89,
+      "yMm": 38.12,
+      "diameterMm": 6.4,
+      "color": "#1b1c1e"
+    },
+    {
+      "id": "leftEncoder",
+      "label": "Left encoder",
+      "kind": "encoder",
+      "xMm": 13.07,
+      "yMm": 61.85,
+      "diameterMm": 12,
+      "color": "#1c1d1f",
+      "bodyColor": "#1c1d1f",
+      "mark": "none",
+      "grip": "knurled"
+    },
+    {
+      "id": "rightEncoder",
+      "label": "Right encoder",
+      "kind": "encoder",
+      "xMm": 56.89,
+      "yMm": 61.85,
+      "diameterMm": 12,
+      "color": "#1c1d1f",
+      "bodyColor": "#1c1d1f",
+      "mark": "none",
+      "grip": "knurled"
+    }
+  ],
+  "screens": [
+    {
+      "x": 8.1,
+      "y": 19.35,
+      "width": 32.78,
+      "height": 17.44,
+      "color": "#0c0d10"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.55,
+      "y": 3.13
+    },
+    {
+      "x": 63.62,
+      "y": 3.13
+    },
+    {
+      "x": 7.33,
+      "y": 125.64
+    },
+    {
+      "x": 63.4,
+      "y": 125.64
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://oscillosaurus.com/front-panels.html",
+      "label": "Oscillosaurus front panel page: 14 HP, retired, panel picture (places of all holes, printed names)"
+    },
+    {
+      "url": "https://ornament-and-cri.me/user-manual-v1_3/",
+      "label": "Ornament and Crime project manual: the two buttons right of the display (up, down), a left and a right encoder"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

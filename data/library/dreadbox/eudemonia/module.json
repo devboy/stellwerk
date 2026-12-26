@@ -1,0 +1,263 @@
+{
+  "id": "dreadbox/eudemonia",
+  "manufacturer": "Dreadbox",
+  "model": "Eudemonia",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "description": "A three-input mixer feeding a resonant low pass filter, a high pass filter and an exponential amplifier in one signal path. Good as the closing stage of a voice, shaping and gating several sources at once.",
+  "does": [
+    "filter",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 61,
+    "minus12Ma": 69,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://dreadbox-fx.com/eudemonia-eurorack-module/",
+    "label": "Dreadbox product page: Current Draw: 61mA (+12V), 69mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "cv",
+      "label": "CV",
+      "xMm": 6.38,
+      "yMm": 24.31,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in1",
+      "label": "MIXER 1",
+      "xMm": 18.89,
+      "yMm": 24.31,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in2",
+      "label": "MIXER 2",
+      "xMm": 31.71,
+      "yMm": 24.31,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in3",
+      "label": "MIXER 3",
+      "xMm": 44.53,
+      "yMm": 24.31,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "vOct",
+      "label": "1V/OCT",
+      "xMm": 6.38,
+      "yMm": 108.91,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "hpCv",
+      "label": "HP CV",
+      "xMm": 19.09,
+      "yMm": 108.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "vcaCv",
+      "label": "VCA CV",
+      "xMm": 31.6,
+      "yMm": 108.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 44.53,
+      "yMm": 108.91,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "cvAmount",
+      "label": "CV amount",
+      "kind": "knob",
+      "xMm": 6.38,
+      "yMm": 37.02,
+      "diameterMm": 6.97,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "default": 0
+    },
+    {
+      "id": "level1",
+      "label": "LEVEL 1",
+      "kind": "knob",
+      "xMm": 18.68,
+      "yMm": 37.02,
+      "diameterMm": 6.97,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "default": 0
+    },
+    {
+      "id": "level2",
+      "label": "LEVEL 2",
+      "kind": "knob",
+      "xMm": 31.5,
+      "yMm": 37.02,
+      "diameterMm": 6.97,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "default": 0
+    },
+    {
+      "id": "level3",
+      "label": "LEVEL 3",
+      "kind": "knob",
+      "xMm": 44.42,
+      "yMm": 37.02,
+      "diameterMm": 6.97,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "default": 0
+    },
+    {
+      "id": "lp",
+      "label": "LP",
+      "kind": "fader",
+      "xMm": 6.07,
+      "yMm": 77.22,
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 36,
+      "capWidthMm": 3.2,
+      "capLengthMm": 4.8,
+      "color": "#19191b",
+      "grip": "lit",
+      "markColor": "#e0322c"
+    },
+    {
+      "id": "hp",
+      "label": "HP",
+      "kind": "fader",
+      "xMm": 18.79,
+      "yMm": 77.22,
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 36,
+      "capWidthMm": 3.2,
+      "capLengthMm": 4.8,
+      "color": "#19191b",
+      "grip": "lit",
+      "markColor": "#e0322c"
+    },
+    {
+      "id": "reson",
+      "label": "RESON",
+      "kind": "fader",
+      "xMm": 31.5,
+      "yMm": 77.22,
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 36,
+      "capWidthMm": 3.2,
+      "capLengthMm": 4.8,
+      "color": "#19191b",
+      "grip": "lit",
+      "markColor": "#e0322c"
+    },
+    {
+      "id": "vca",
+      "label": "VCA",
+      "kind": "fader",
+      "xMm": 44.32,
+      "yMm": 77.22,
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 36,
+      "capWidthMm": 3.2,
+      "capLengthMm": 4.8,
+      "color": "#19191b",
+      "grip": "lit",
+      "markColor": "#e0322c"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.67
+    },
+    {
+      "x": 42.99,
+      "y": 2.67
+    },
+    {
+      "x": 7.4,
+      "y": 125.42
+    },
+    {
+      "x": 42.99,
+      "y": 125.42
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://dreadbox-fx.com/eudemonia-eurorack-module/",
+      "label": "Dreadbox product page: 10 HP, current, functions and front panel picture"
+    },
+    {
+      "url": "https://dreadbox-fx.com/wp-content/uploads/2025/04/Eudemonia_User_Manual.pdf",
+      "label": "Dreadbox user's manual: jacks, controls and their names"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

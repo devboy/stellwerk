@@ -1,0 +1,1973 @@
+{
+ "variants": {
+  "steady-state-fate/stereo-dipole": {
+   "panel": "#101012",
+   "ink": "#f2f2f3",
+   "plate": "#eef0f3",
+   "plateInk": "#1c2540",
+   "gold": "#d8b36a",
+   "finish": "satin",
+   "pFm": "#eef0f3",
+   "pRes": "#eef0f3",
+   "pSprd": "#eef0f3",
+   "pOct": "#eef0f3",
+   "pIn": "#eef0f3",
+   "pHp": "#eef0f3",
+   "out": "#d8b36a",
+   "outAb": "#d8b36a",
+   "arcRed": "#f2f2f3",
+   "arcBlue": "#f2f2f3",
+   "hub": "#d8b36a",
+   "mark": "#d8b36a",
+   "flow": "#f2f2f3",
+   "lamp": "#5f6e42",
+   "frame": "#d8b36a",
+   "lead": "#d8b36a",
+   "lampRim": "#d8b36a",
+   "pBp": "#eef0f3",
+   "pLp": "#eef0f3",
+   "pole": "#d8b36a",
+   "dipole": "#d8b36a"
+  },
+  "steady-state-fate/stereo-dipole/black": {
+   "panel": "#101012",
+   "ink": "#f2f2f3",
+   "plate": "#eef0f3",
+   "plateInk": "#1c2540",
+   "gold": "#d8b36a",
+   "finish": "satin",
+   "pFm": "#eef0f3",
+   "pRes": "#eef0f3",
+   "pSprd": "#eef0f3",
+   "pOct": "#eef0f3",
+   "pIn": "#eef0f3",
+   "pHp": "#eef0f3",
+   "out": "#d8b36a",
+   "outAb": "#d8b36a",
+   "arcRed": "#f2f2f3",
+   "arcBlue": "#f2f2f3",
+   "hub": "#d8b36a",
+   "mark": "#d8b36a",
+   "flow": "#f2f2f3",
+   "lamp": "#5f6e42",
+   "frame": "#d8b36a",
+   "lead": "#d8b36a",
+   "lampRim": "#d8b36a",
+   "pBp": "#eef0f3",
+   "pLp": "#eef0f3",
+   "pole": "#d8b36a",
+   "dipole": "#d8b36a"
+  },
+  "steady-state-fate/stereo-dipole/silver": {
+   "panel": "#dadadc",
+   "ink": "#161618",
+   "plate": "#eef0f3",
+   "plateInk": "#f4f4f6",
+   "gold": "#d8b36a",
+   "finish": "satin",
+   "pFm": "#8c1720",
+   "pRes": "#17466e",
+   "pSprd": "#0f4f52",
+   "pOct": "#144568",
+   "pIn": "#0f4459",
+   "pHp": "#b8161c",
+   "out": "#6e1238",
+   "outAb": "#552078",
+   "arcRed": "#a3141c",
+   "arcBlue": "#17466e",
+   "hub": "#dadadc",
+   "mark": "#5c1424",
+   "flow": "#7a2390",
+   "lamp": "#d8d3bd",
+   "frame": "#d8d8da",
+   "lead": "#161618",
+   "lampRim": "#8a8c90",
+   "pBp": "#96151b",
+   "pLp": "#761018",
+   "pole": "#8e0f45",
+   "dipole": "#5a0d22"
+  }
+ },
+ "name": "STEREO DIPOLE",
+ "maker": "SSF",
+ "screwStyle": "oval",
+ "title": {
+  "at": [
+   50.84,
+   3.28
+  ],
+  "cap": 2.95,
+  "length": 28.36,
+  "slant": 10
+ },
+ "sign": {
+  "at": [
+   50.76,
+   124.73
+  ],
+  "cap": 4.1,
+  "length": 9.83,
+  "weight": 900
+ },
+ "parts": [
+  {
+   "match": [
+    "jack:*",
+    "knob:*",
+    "slide:*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 40.92,
+   "y": 13.19,
+   "d": 5.57,
+   "color": "$lamp",
+   "lit": false
+  },
+  {
+   "x": 60.84,
+   "y": 13.19,
+   "d": 5.57,
+   "color": "$lamp",
+   "lit": false
+  }
+ ],
+ "print": [
+  {
+   "box": [
+    1.26,
+    52.86,
+    10.33,
+    7.54
+   ],
+   "free": true,
+   "fill": "$pFm",
+   "color": "$pFm",
+   "radius": 1
+  },
+  {
+   "text": "FM-A",
+   "at": [
+    6.42,
+    59.41
+   ],
+   "cap": 1.8,
+   "color": "$plateInk",
+   "weight": 700
+  },
+  {
+   "box": [
+    1.26,
+    66.3,
+    10.33,
+    7.54
+   ],
+   "free": true,
+   "fill": "$pRes",
+   "color": "$pRes",
+   "radius": 1
+  },
+  {
+   "text": "RES-A",
+   "at": [
+    6.42,
+    72.85
+   ],
+   "cap": 1.8,
+   "color": "$plateInk",
+   "weight": 700
+  },
+  {
+   "box": [
+    1.26,
+    79.66,
+    10.33,
+    7.54
+   ],
+   "free": true,
+   "fill": "$pSprd",
+   "color": "$pSprd",
+   "radius": 1
+  },
+  {
+   "text": "SPRD-A",
+   "at": [
+    6.42,
+    86.21
+   ],
+   "cap": 1.8,
+   "color": "$plateInk",
+   "weight": 700
+  },
+  {
+   "box": [
+    1.26,
+    95.8,
+    10.33,
+    7.54
+   ],
+   "free": true,
+   "fill": "$pOct",
+   "color": "$pOct",
+   "radius": 1
+  },
+  {
+   "text": "V/OCT-A",
+   "at": [
+    6.42,
+    102.36
+   ],
+   "cap": 1.8,
+   "color": "$plateInk",
+   "weight": 700
+  },
+  {
+   "box": [
+    1.26,
+    111.62,
+    10.33,
+    7.54
+   ],
+   "free": true,
+   "fill": "$pIn",
+   "color": "$pIn",
+   "radius": 1
+  },
+  {
+   "text": "A-IN",
+   "at": [
+    6.42,
+    118.17
+   ],
+   "cap": 1.8,
+   "color": "$plateInk",
+   "weight": 700
+  },
+  {
+   "box": [
+    89.93,
+    52.86,
+    10.33,
+    7.54
+   ],
+   "free": true,
+   "fill": "$pFm",
+   "color": "$pFm",
+   "radius": 1
+  },
+  {
+   "text": "FM-B",
+   "at": [
+    95.09,
+    59.41
+   ],
+   "cap": 1.8,
+   "color": "$plateInk",
+   "weight": 700
+  },
+  {
+   "box": [
+    89.93,
+    66.3,
+    10.33,
+    7.54
+   ],
+   "free": true,
+   "fill": "$pRes",
+   "color": "$pRes",
+   "radius": 1
+  },
+  {
+   "text": "RES-B",
+   "at": [
+    95.09,
+    72.85
+   ],
+   "cap": 1.8,
+   "color": "$plateInk",
+   "weight": 700
+  },
+  {
+   "box": [
+    89.93,
+    79.66,
+    10.33,
+    7.54
+   ],
+   "free": true,
+   "fill": "$pSprd",
+   "color": "$pSprd",
+   "radius": 1
+  },
+  {
+   "text": "SPRD-B",
+   "at": [
+    95.09,
+    86.21
+   ],
+   "cap": 1.8,
+   "color": "$plateInk",
+   "weight": 700
+  },
+  {
+   "box": [
+    89.93,
+    95.8,
+    10.33,
+    7.54
+   ],
+   "free": true,
+   "fill": "$pOct",
+   "color": "$pOct",
+   "radius": 1
+  },
+  {
+   "text": "V/OCT-B",
+   "at": [
+    95.09,
+    102.36
+   ],
+   "cap": 1.8,
+   "color": "$plateInk",
+   "weight": 700
+  },
+  {
+   "box": [
+    89.93,
+    111.62,
+    10.33,
+    7.54
+   ],
+   "free": true,
+   "fill": "$pIn",
+   "color": "$pIn",
+   "radius": 1
+  },
+  {
+   "text": "B-IN",
+   "at": [
+    95.09,
+    118.17
+   ],
+   "cap": 1.8,
+   "color": "$plateInk",
+   "weight": 700
+  },
+  {
+   "box": [
+    37.56,
+    84.41,
+    10.33,
+    7.54
+   ],
+   "free": true,
+   "fill": "$pFm",
+   "color": "$pFm",
+   "radius": 1
+  },
+  {
+   "text": "ST-FM",
+   "at": [
+    42.73,
+    90.97
+   ],
+   "cap": 1.8,
+   "color": "$plateInk",
+   "weight": 700
+  },
+  {
+   "box": [
+    53.63,
+    84.41,
+    10.33,
+    7.54
+   ],
+   "free": true,
+   "fill": "$pRes",
+   "color": "$pRes",
+   "radius": 1
+  },
+  {
+   "text": "ST-RES",
+   "at": [
+    58.79,
+    90.97
+   ],
+   "cap": 1.8,
+   "color": "$plateInk",
+   "weight": 700
+  },
+  {
+   "box": [
+    45.6,
+    97.28,
+    10.33,
+    7.54
+   ],
+   "free": true,
+   "fill": "$pOct",
+   "color": "$pOct",
+   "radius": 1
+  },
+  {
+   "text": "V/OCT",
+   "at": [
+    50.76,
+    103.83
+   ],
+   "cap": 1.8,
+   "color": "$plateInk",
+   "weight": 700
+  },
+  {
+   "ring": [
+    19.04,
+    111.95
+   ],
+   "r": 4.84,
+   "fill": "$pole",
+   "color": "$pole"
+  },
+  {
+   "text": "POLE-A",
+   "at": [
+    19.04,
+    118.58
+   ],
+   "cap": 1.8,
+   "length": 7.87,
+   "weight": 700
+  },
+  {
+   "ring": [
+    31.5,
+    111.95
+   ],
+   "r": 4.84,
+   "fill": "$dipole",
+   "color": "$dipole"
+  },
+  {
+   "text": "DIPOLE-A",
+   "at": [
+    31.5,
+    118.58
+   ],
+   "cap": 1.8,
+   "length": 10.49,
+   "weight": 700
+  },
+  {
+   "ring": [
+    50.76,
+    111.95
+   ],
+   "r": 4.84,
+   "fill": "$outAb",
+   "color": "$outAb"
+  },
+  {
+   "text": "DIPOLE AB",
+   "at": [
+    50.76,
+    118.58
+   ],
+   "cap": 1.8,
+   "length": 11.8,
+   "weight": 700
+  },
+  {
+   "ring": [
+    69.94,
+    111.95
+   ],
+   "r": 4.84,
+   "fill": "$dipole",
+   "color": "$dipole"
+  },
+  {
+   "text": "DIPOLE-B",
+   "at": [
+    69.94,
+    118.58
+   ],
+   "cap": 1.8,
+   "length": 10.49,
+   "weight": 700
+  },
+  {
+   "ring": [
+    82.47,
+    111.95
+   ],
+   "r": 4.84,
+   "fill": "$pole",
+   "color": "$pole"
+  },
+  {
+   "text": "POLE-B",
+   "at": [
+    82.47,
+    118.58
+   ],
+   "cap": 1.8,
+   "length": 7.87,
+   "weight": 700
+  },
+  {
+   "arc": [
+    12.49,
+    17.5
+   ],
+   "r": 8,
+   "from": -146,
+   "to": 146,
+   "weight": 0.45,
+   "color": "$ink"
+  },
+  {
+   "arc": [
+    12.49,
+    17.5
+   ],
+   "r": 6.24,
+   "from": -146,
+   "to": 146,
+   "weight": 0.2,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     9,
+     22.67
+    ],
+    [
+     8.02,
+     24.13
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     15.98,
+     22.67
+    ],
+    [
+     16.96,
+     24.13
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "color": "$ink",
+   "r": 6.7,
+   "count": 10,
+   "length": 1.1,
+   "from": -131.4,
+   "to": 131.4,
+   "dial": [
+    12.49,
+    17.5
+   ]
+  },
+  {
+   "color": "$ink",
+   "r": 6.4,
+   "count": 9,
+   "length": 1.4,
+   "from": -116.8,
+   "to": 116.8,
+   "dial": [
+    12.49,
+    17.5
+   ]
+  },
+  {
+   "arc": [
+    89.11,
+    17.5
+   ],
+   "r": 8,
+   "from": -146,
+   "to": 146,
+   "weight": 0.45,
+   "color": "$ink"
+  },
+  {
+   "arc": [
+    89.11,
+    17.5
+   ],
+   "r": 6.24,
+   "from": -146,
+   "to": 146,
+   "weight": 0.2,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     85.62,
+     22.67
+    ],
+    [
+     84.64,
+     24.13
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     92.6,
+     22.67
+    ],
+    [
+     93.58,
+     24.13
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "color": "$ink",
+   "r": 6.7,
+   "count": 10,
+   "length": 1.1,
+   "from": -131.4,
+   "to": 131.4,
+   "dial": [
+    89.11,
+    17.5
+   ]
+  },
+  {
+   "color": "$ink",
+   "r": 6.4,
+   "count": 9,
+   "length": 1.4,
+   "from": -116.8,
+   "to": 116.8,
+   "dial": [
+    89.11,
+    17.5
+   ]
+  },
+  {
+   "arc": [
+    50.76,
+    20.3
+   ],
+   "r": 9.4,
+   "from": -146,
+   "to": 146,
+   "weight": 0.45,
+   "color": "$ink"
+  },
+  {
+   "arc": [
+    50.76,
+    20.3
+   ],
+   "r": 7.33,
+   "from": -146,
+   "to": 146,
+   "weight": 0.2,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     46.66,
+     26.38
+    ],
+    [
+     45.5,
+     28.09
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     54.86,
+     26.38
+    ],
+    [
+     56.02,
+     28.09
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "color": "$ink",
+   "r": 8.1,
+   "count": 10,
+   "length": 1.1,
+   "from": -131.4,
+   "to": 131.4,
+   "dial": [
+    50.76,
+    20.3
+   ]
+  },
+  {
+   "color": "$ink",
+   "r": 7.8,
+   "count": 9,
+   "length": 1.4,
+   "from": -116.8,
+   "to": 116.8,
+   "dial": [
+    50.76,
+    20.3
+   ]
+  },
+  {
+   "arc": [
+    28.71,
+    37.7
+   ],
+   "r": 7.55,
+   "from": -146,
+   "to": 146,
+   "weight": 0.45,
+   "color": "$ink"
+  },
+  {
+   "arc": [
+    28.71,
+    37.7
+   ],
+   "r": 5.89,
+   "from": -146,
+   "to": 146,
+   "weight": 0.2,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     25.42,
+     42.58
+    ],
+    [
+     24.49,
+     43.96
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     32,
+     42.58
+    ],
+    [
+     32.93,
+     43.96
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "color": "$ink",
+   "r": 6.25,
+   "count": 10,
+   "length": 1.1,
+   "from": -131.4,
+   "to": 131.4,
+   "dial": [
+    28.71,
+    37.7
+   ]
+  },
+  {
+   "color": "$ink",
+   "r": 5.95,
+   "count": 9,
+   "length": 1.4,
+   "from": -116.8,
+   "to": 116.8,
+   "dial": [
+    28.71,
+    37.7
+   ]
+  },
+  {
+   "arc": [
+    72.8,
+    37.7
+   ],
+   "r": 7.55,
+   "from": -146,
+   "to": 146,
+   "weight": 0.45,
+   "color": "$ink"
+  },
+  {
+   "arc": [
+    72.8,
+    37.7
+   ],
+   "r": 5.89,
+   "from": -146,
+   "to": 146,
+   "weight": 0.2,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     69.51,
+     42.58
+    ],
+    [
+     68.58,
+     43.96
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     76.09,
+     42.58
+    ],
+    [
+     77.02,
+     43.96
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "color": "$ink",
+   "r": 6.25,
+   "count": 10,
+   "length": 1.1,
+   "from": -131.4,
+   "to": 131.4,
+   "dial": [
+    72.8,
+    37.7
+   ]
+  },
+  {
+   "color": "$ink",
+   "r": 5.95,
+   "count": 9,
+   "length": 1.4,
+   "from": -116.8,
+   "to": 116.8,
+   "dial": [
+    72.8,
+    37.7
+   ]
+  },
+  {
+   "arc": [
+    50.76,
+    50
+   ],
+   "r": 8,
+   "from": -146,
+   "to": 146,
+   "weight": 0.45,
+   "color": "$ink"
+  },
+  {
+   "arc": [
+    50.76,
+    50
+   ],
+   "r": 6.24,
+   "from": -146,
+   "to": 146,
+   "weight": 0.2,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     47.27,
+     55.17
+    ],
+    [
+     46.29,
+     56.63
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     54.25,
+     55.17
+    ],
+    [
+     55.23,
+     56.63
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "color": "$ink",
+   "r": 6.7,
+   "count": 10,
+   "length": 1.1,
+   "from": -131.4,
+   "to": 131.4,
+   "dial": [
+    50.76,
+    50
+   ]
+  },
+  {
+   "color": "$ink",
+   "r": 6.4,
+   "count": 9,
+   "length": 1.4,
+   "from": -116.8,
+   "to": 116.8,
+   "dial": [
+    50.76,
+    50
+   ]
+  },
+  {
+   "arc": [
+    23.06,
+    75.4
+   ],
+   "r": 7.55,
+   "from": -146,
+   "to": 146,
+   "weight": 0.45,
+   "color": "$ink"
+  },
+  {
+   "arc": [
+    23.06,
+    75.4
+   ],
+   "r": 5.89,
+   "from": -146,
+   "to": 146,
+   "weight": 0.2,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     19.77,
+     80.28
+    ],
+    [
+     18.84,
+     81.66
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     26.35,
+     80.28
+    ],
+    [
+     27.28,
+     81.66
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "color": "$ink",
+   "r": 6.25,
+   "count": 10,
+   "length": 1.1,
+   "from": -131.4,
+   "to": 131.4,
+   "dial": [
+    23.06,
+    75.4
+   ]
+  },
+  {
+   "color": "$ink",
+   "r": 5.95,
+   "count": 9,
+   "length": 1.4,
+   "from": -116.8,
+   "to": 116.8,
+   "dial": [
+    23.06,
+    75.4
+   ]
+  },
+  {
+   "arc": [
+    78.54,
+    75.4
+   ],
+   "r": 7.55,
+   "from": -146,
+   "to": 146,
+   "weight": 0.45,
+   "color": "$ink"
+  },
+  {
+   "arc": [
+    78.54,
+    75.4
+   ],
+   "r": 5.89,
+   "from": -146,
+   "to": 146,
+   "weight": 0.2,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     75.25,
+     80.28
+    ],
+    [
+     74.32,
+     81.66
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     81.83,
+     80.28
+    ],
+    [
+     82.76,
+     81.66
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "color": "$ink",
+   "r": 6.25,
+   "count": 10,
+   "length": 1.1,
+   "from": -131.4,
+   "to": 131.4,
+   "dial": [
+    78.54,
+    75.4
+   ]
+  },
+  {
+   "color": "$ink",
+   "r": 5.95,
+   "count": 9,
+   "length": 1.4,
+   "from": -116.8,
+   "to": 116.8,
+   "dial": [
+    78.54,
+    75.4
+   ]
+  },
+  {
+   "ring": [
+    30.44,
+    16.39
+   ],
+   "r": 3.88,
+   "color": "$hub",
+   "weight": 0.5
+  },
+  {
+   "arc": [
+    30.44,
+    17.6
+   ],
+   "r": 5.24,
+   "from": -140,
+   "to": 140,
+   "weight": 0.7,
+   "color": "$arcRed"
+  },
+  {
+   "ring": [
+    71.49,
+    16.39
+   ],
+   "r": 3.88,
+   "color": "$hub",
+   "weight": 0.5
+  },
+  {
+   "arc": [
+    71.49,
+    17.6
+   ],
+   "r": 5.24,
+   "from": -140,
+   "to": 140,
+   "weight": 0.7,
+   "color": "$arcRed"
+  },
+  {
+   "ring": [
+    9.54,
+    36.06
+   ],
+   "r": 4,
+   "color": "$hub",
+   "weight": 0.5
+  },
+  {
+   "arc": [
+    9.54,
+    37
+   ],
+   "r": 5.41,
+   "from": -140,
+   "to": 140,
+   "weight": 0.7,
+   "color": "$arcRed"
+  },
+  {
+   "ring": [
+    91.98,
+    36.06
+   ],
+   "r": 4,
+   "color": "$hub",
+   "weight": 0.5
+  },
+  {
+   "arc": [
+    91.98,
+    37
+   ],
+   "r": 5.41,
+   "from": -140,
+   "to": 140,
+   "weight": 0.7,
+   "color": "$arcRed"
+  },
+  {
+   "ring": [
+    24.37,
+    55.32
+   ],
+   "r": 3.88,
+   "color": "$hub",
+   "weight": 0.5
+  },
+  {
+   "arc": [
+    24.37,
+    55.32
+   ],
+   "r": 5.24,
+   "from": -140,
+   "to": 140,
+   "weight": 0.7,
+   "color": "$arcBlue"
+  },
+  {
+   "ring": [
+    77.31,
+    55.32
+   ],
+   "r": 3.88,
+   "color": "$hub",
+   "weight": 0.5
+  },
+  {
+   "arc": [
+    77.31,
+    55.32
+   ],
+   "r": 5.24,
+   "from": -140,
+   "to": 140,
+   "weight": 0.7,
+   "color": "$arcBlue"
+  },
+  {
+   "ring": [
+    42.89,
+    69.09
+   ],
+   "r": 3.88,
+   "color": "$hub",
+   "weight": 0.5
+  },
+  {
+   "arc": [
+    42.89,
+    69.09
+   ],
+   "r": 5.24,
+   "from": -140,
+   "to": 140,
+   "weight": 0.7,
+   "color": "$arcRed"
+  },
+  {
+   "ring": [
+    58.95,
+    69.09
+   ],
+   "r": 3.88,
+   "color": "$hub",
+   "weight": 0.5
+  },
+  {
+   "arc": [
+    58.95,
+    69.09
+   ],
+   "r": 5.24,
+   "from": -140,
+   "to": 140,
+   "weight": 0.7,
+   "color": "$arcBlue"
+  },
+  {
+   "box": [
+    8.96,
+    30.16,
+    1.15,
+    1.31
+   ],
+   "free": true,
+   "fill": "$panel",
+   "color": "$panel"
+  },
+  {
+   "box": [
+    91.41,
+    30.16,
+    1.15,
+    1.31
+   ],
+   "free": true,
+   "fill": "$panel",
+   "color": "$panel"
+  },
+  {
+   "box": [
+    16.83,
+    91.87,
+    4.43,
+    8.03
+   ],
+   "free": true,
+   "color": "$frame",
+   "radius": 0.6
+  },
+  {
+   "shape": [
+    [
+     18.22,
+     101.7
+    ],
+    [
+     19.86,
+     101.7
+    ],
+    [
+     19.04,
+     103.91
+    ]
+   ],
+   "fill": "$mark"
+  },
+  {
+   "box": [
+    29.29,
+    91.87,
+    4.43,
+    8.03
+   ],
+   "free": true,
+   "color": "$frame",
+   "radius": 0.6
+  },
+  {
+   "shape": [
+    [
+     30.68,
+     101.7
+    ],
+    [
+     32.32,
+     101.7
+    ],
+    [
+     31.5,
+     103.91
+    ]
+   ],
+   "fill": "$mark"
+  },
+  {
+   "box": [
+    67.72,
+    91.87,
+    4.43,
+    8.03
+   ],
+   "free": true,
+   "color": "$frame",
+   "radius": 0.6
+  },
+  {
+   "shape": [
+    [
+     69.12,
+     101.7
+    ],
+    [
+     70.76,
+     101.7
+    ],
+    [
+     69.94,
+     103.91
+    ]
+   ],
+   "fill": "$mark"
+  },
+  {
+   "box": [
+    80.26,
+    91.87,
+    4.43,
+    8.03
+   ],
+   "free": true,
+   "color": "$frame",
+   "radius": 0.6
+  },
+  {
+   "shape": [
+    [
+     81.65,
+     101.7
+    ],
+    [
+     83.29,
+     101.7
+    ],
+    [
+     82.47,
+     103.91
+    ]
+   ],
+   "fill": "$mark"
+  },
+  {
+   "box": [
+    38.71,
+    104.9,
+    4.59,
+    5.74
+   ],
+   "free": true,
+   "color": "$frame",
+   "radius": 0.6
+  },
+  {
+   "text": "SERIES",
+   "at": [
+    41.01,
+    102.36
+   ],
+   "cap": 1.39,
+   "length": 5.08,
+   "weight": 700
+  },
+  {
+   "text": "PARA",
+   "at": [
+    41.01,
+    112.77
+   ],
+   "cap": 1.39,
+   "length": 4.1,
+   "weight": 700
+  },
+  {
+   "box": [
+    58.22,
+    104.9,
+    4.59,
+    5.74
+   ],
+   "free": true,
+   "color": "$frame",
+   "radius": 0.6
+  },
+  {
+   "text": "SERIES",
+   "at": [
+    60.51,
+    102.36
+   ],
+   "cap": 1.39,
+   "length": 5.08,
+   "weight": 700
+  },
+  {
+   "text": "PARA",
+   "at": [
+    60.51,
+    112.77
+   ],
+   "cap": 1.39,
+   "length": 4.1,
+   "weight": 700
+  },
+  {
+   "ring": [
+    40.92,
+    13.19
+   ],
+   "r": 3.11,
+   "color": "$lampRim",
+   "weight": 0.5
+  },
+  {
+   "ring": [
+    60.84,
+    13.19
+   ],
+   "r": 3.11,
+   "color": "$lampRim",
+   "weight": 0.5
+  },
+  {
+   "box": [
+    23.31,
+    89.9,
+    3.93,
+    3.28
+   ],
+   "free": true,
+   "fill": "$pHp",
+   "color": "$pHp",
+   "radius": 1
+  },
+  {
+   "text": "HP",
+   "at": [
+    25.27,
+    91.54
+   ],
+   "cap": 1.56,
+   "color": "$plateInk",
+   "weight": 700
+  },
+  {
+   "box": [
+    23.31,
+    94.16,
+    3.93,
+    3.28
+   ],
+   "free": true,
+   "fill": "$pBp",
+   "color": "$pBp",
+   "radius": 1
+  },
+  {
+   "text": "BP",
+   "at": [
+    25.27,
+    95.8
+   ],
+   "cap": 1.56,
+   "color": "$plateInk",
+   "weight": 700
+  },
+  {
+   "box": [
+    23.31,
+    98.42,
+    3.93,
+    3.28
+   ],
+   "free": true,
+   "fill": "$pLp",
+   "color": "$pLp",
+   "radius": 1
+  },
+  {
+   "text": "LP",
+   "at": [
+    25.27,
+    100.06
+   ],
+   "cap": 1.56,
+   "color": "$plateInk",
+   "weight": 700
+  },
+  {
+   "box": [
+    74.2,
+    89.9,
+    3.93,
+    3.28
+   ],
+   "free": true,
+   "fill": "$pHp",
+   "color": "$pHp",
+   "radius": 1
+  },
+  {
+   "text": "HP",
+   "at": [
+    76.16,
+    91.54
+   ],
+   "cap": 1.56,
+   "color": "$plateInk",
+   "weight": 700
+  },
+  {
+   "box": [
+    74.2,
+    94.16,
+    3.93,
+    3.28
+   ],
+   "free": true,
+   "fill": "$pBp",
+   "color": "$pBp",
+   "radius": 1
+  },
+  {
+   "text": "BP",
+   "at": [
+    76.16,
+    95.8
+   ],
+   "cap": 1.56,
+   "color": "$plateInk",
+   "weight": 700
+  },
+  {
+   "box": [
+    74.2,
+    98.42,
+    3.93,
+    3.28
+   ],
+   "free": true,
+   "fill": "$pLp",
+   "color": "$pLp",
+   "radius": 1
+  },
+  {
+   "text": "LP",
+   "at": [
+    76.16,
+    100.06
+   ],
+   "cap": 1.56,
+   "color": "$plateInk",
+   "weight": 700
+  },
+  {
+   "shape": [
+    [
+     45.84,
+     107.77
+    ],
+    [
+     43.71,
+     106.86
+    ],
+    [
+     43.71,
+     108.67
+    ]
+   ],
+   "fill": "$mark"
+  },
+  {
+   "shape": [
+    [
+     55.35,
+     107.77
+    ],
+    [
+     57.48,
+     106.86
+    ],
+    [
+     57.48,
+     108.67
+    ]
+   ],
+   "fill": "$mark"
+  },
+  {
+   "line": [
+    [
+     41.01,
+     114.49
+    ],
+    [
+     41.01,
+     118.58
+    ],
+    [
+     37.97,
+     118.58
+    ]
+   ],
+   "weight": 0.5,
+   "radius": 0,
+   "color": "$lead"
+  },
+  {
+   "line": [
+    [
+     60.51,
+     114.49
+    ],
+    [
+     60.51,
+     118.58
+    ],
+    [
+     63.54,
+     118.58
+    ]
+   ],
+   "weight": 0.5,
+   "radius": 0,
+   "color": "$lead"
+  },
+  {
+   "line": [
+    [
+     23.88,
+     109.16
+    ],
+    [
+     26.67,
+     109.16
+    ]
+   ],
+   "weight": 0.3,
+   "radius": 0,
+   "color": "$flow",
+   "arrow": "end",
+   "headStyle": "open"
+  },
+  {
+   "line": [
+    [
+     77.64,
+     109.16
+    ],
+    [
+     74.85,
+     109.16
+    ]
+   ],
+   "weight": 0.3,
+   "radius": 0,
+   "color": "$flow",
+   "arrow": "end",
+   "headStyle": "open"
+  },
+  {
+   "line": [
+    [
+     23.88,
+     111.95
+    ],
+    [
+     26.67,
+     111.95
+    ]
+   ],
+   "weight": 0.3,
+   "radius": 0,
+   "color": "$flow",
+   "arrow": "end",
+   "headStyle": "open"
+  },
+  {
+   "line": [
+    [
+     77.64,
+     111.95
+    ],
+    [
+     74.85,
+     111.95
+    ]
+   ],
+   "weight": 0.3,
+   "radius": 0,
+   "color": "$flow",
+   "arrow": "end",
+   "headStyle": "open"
+  },
+  {
+   "line": [
+    [
+     23.88,
+     114.9
+    ],
+    [
+     26.67,
+     114.9
+    ]
+   ],
+   "weight": 0.3,
+   "radius": 0,
+   "color": "$flow",
+   "arrow": "end",
+   "headStyle": "open"
+  },
+  {
+   "line": [
+    [
+     77.64,
+     114.9
+    ],
+    [
+     74.85,
+     114.9
+    ]
+   ],
+   "weight": 0.3,
+   "radius": 0,
+   "color": "$flow",
+   "arrow": "end",
+   "headStyle": "open"
+  },
+  {
+   "text": "FREQ-A",
+   "at": [
+    12.49,
+    25.98
+   ],
+   "cap": 1.72,
+   "length": 8.03,
+   "weight": 700
+  },
+  {
+   "text": "FREQ-B",
+   "at": [
+    89.03,
+    25.98
+   ],
+   "cap": 1.72,
+   "length": 8.03,
+   "weight": 700
+  },
+  {
+   "text": "DRIVE-A",
+   "at": [
+    30.27,
+    22.95
+   ],
+   "cap": 1.72,
+   "length": 9.01,
+   "weight": 700
+  },
+  {
+   "text": "DRIVE-B",
+   "at": [
+    71.25,
+    22.95
+   ],
+   "cap": 1.72,
+   "length": 9.01,
+   "weight": 700
+  },
+  {
+   "text": "STEREO",
+   "at": [
+    50.84,
+    30.81
+   ],
+   "cap": 1.72,
+   "length": 8.36,
+   "weight": 700
+  },
+  {
+   "text": "FREQ",
+   "at": [
+    50.84,
+    33.19
+   ],
+   "cap": 1.72,
+   "length": 6.56,
+   "weight": 700
+  },
+  {
+   "text": "FM LVL",
+   "at": [
+    9.54,
+    42.45
+   ],
+   "cap": 1.72,
+   "length": 6.56,
+   "weight": 700
+  },
+  {
+   "text": "FM LVL",
+   "at": [
+    91.9,
+    42.45
+   ],
+   "cap": 1.72,
+   "length": 6.56,
+   "weight": 700
+  },
+  {
+   "text": "RES-A",
+   "at": [
+    28.71,
+    46.63
+   ],
+   "cap": 1.72,
+   "length": 6.23,
+   "weight": 700
+  },
+  {
+   "text": "RES-B",
+   "at": [
+    72.72,
+    46.63
+   ],
+   "cap": 1.72,
+   "length": 6.23,
+   "weight": 700
+  },
+  {
+   "text": "RES CV",
+   "at": [
+    24.29,
+    61.3
+   ],
+   "cap": 1.72,
+   "length": 6.56,
+   "weight": 700
+  },
+  {
+   "text": "RES CV",
+   "at": [
+    77.23,
+    61.3
+   ],
+   "cap": 1.72,
+   "length": 6.56,
+   "weight": 700
+  },
+  {
+   "text": "STEREO",
+   "at": [
+    50.76,
+    59.09
+   ],
+   "cap": 1.72,
+   "length": 8.36,
+   "weight": 700
+  },
+  {
+   "text": "RES",
+   "at": [
+    50.76,
+    61.46
+   ],
+   "cap": 1.72,
+   "length": 4.43,
+   "weight": 700
+  },
+  {
+   "text": "ST-FM CV",
+   "at": [
+    42.81,
+    75.15
+   ],
+   "cap": 1.72,
+   "length": 8.69,
+   "weight": 700
+  },
+  {
+   "text": "ST-RES CV",
+   "at": [
+    58.79,
+    75.15
+   ],
+   "cap": 1.72,
+   "length": 9.34,
+   "weight": 700
+  },
+  {
+   "text": "SPREAD-A",
+   "at": [
+    23.06,
+    84.9
+   ],
+   "cap": 1.72,
+   "length": 10.98,
+   "weight": 700
+  },
+  {
+   "text": "SPREAD-B",
+   "at": [
+    78.46,
+    84.9
+   ],
+   "cap": 1.72,
+   "length": 10.98,
+   "weight": 700
+  }
+ ]
+}

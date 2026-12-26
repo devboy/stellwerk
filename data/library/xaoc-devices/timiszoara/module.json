@@ -1,0 +1,253 @@
+{
+  "id": "xaoc-devices/timiszoara",
+  "manufacturer": "Xaoc Devices",
+  "model": "Timiszoara",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "description": "Stereo digital multi-effect with programs loaded from a memory card, three voltage controlled parameters and a voltage controlled wet/dry mix. Programs can be stepped or scanned from patch cables, and user-made effects can be added.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 120,
+    "minus12Ma": 45,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20240614050000/http://xaocdevices.com/manuals/xaoc_timiszoara_manual.pdf",
+    "label": "Maker manual, technical details: 10hp, +120/-45 mA"
+  },
+  "ports": [
+    {
+      "id": "param1Cv",
+      "label": "PARAM 1 CV",
+      "xMm": 5.96,
+      "yMm": 17.88,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "param2Cv",
+      "label": "PARAM 2 CV",
+      "xMm": 18.74,
+      "yMm": 17.88,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "param3Cv",
+      "label": "PARAM 3 CV",
+      "xMm": 31.64,
+      "yMm": 17.88,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "mixCv",
+      "label": "MIX CV",
+      "xMm": 44.42,
+      "yMm": 17.88,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "inL",
+      "label": "LEFT INPUT",
+      "xMm": 5.96,
+      "yMm": 97.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "inR",
+      "label": "RIGHT INPUT",
+      "xMm": 44.42,
+      "yMm": 97.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "scan",
+      "label": "SCAN PROGRAM",
+      "xMm": 18.74,
+      "yMm": 104.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "voltage": "-5 to +8 V"
+    },
+    {
+      "id": "next",
+      "label": "NEXT PROGRAM",
+      "xMm": 31.64,
+      "yMm": 104.45,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "outL",
+      "label": "LEFT OUTPUT",
+      "xMm": 5.96,
+      "yMm": 111.49,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "outR",
+      "label": "RIGHT OUTPUT",
+      "xMm": 44.42,
+      "yMm": 111.49,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "param1",
+      "label": "PARAM 1",
+      "xMm": 5.96,
+      "yMm": 40.41,
+      "kind": "fader",
+      "default": 7,
+      "diameterMm": 3,
+      "travelMm": 27,
+      "capWidthMm": 2.4,
+      "capLengthMm": 6,
+      "color": "#1a1920",
+      "grip": "lit",
+      "markColor": "#e8251f"
+    },
+    {
+      "id": "param2",
+      "label": "PARAM 2",
+      "xMm": 18.74,
+      "yMm": 40.41,
+      "kind": "fader",
+      "default": 4,
+      "diameterMm": 3,
+      "travelMm": 27,
+      "capWidthMm": 2.4,
+      "capLengthMm": 6,
+      "color": "#1a1920",
+      "grip": "lit",
+      "markColor": "#e8251f"
+    },
+    {
+      "id": "param3",
+      "label": "PARAM 3",
+      "xMm": 31.64,
+      "yMm": 40.41,
+      "kind": "fader",
+      "default": 8,
+      "diameterMm": 3,
+      "travelMm": 27,
+      "capWidthMm": 2.4,
+      "capLengthMm": 6,
+      "color": "#1a1920",
+      "grip": "lit",
+      "markColor": "#e8251f"
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "xMm": 44.42,
+      "yMm": 40.41,
+      "kind": "fader",
+      "default": 7,
+      "diameterMm": 3,
+      "travelMm": 27,
+      "capWidthMm": 2.4,
+      "capLengthMm": 6,
+      "color": "#1a1920",
+      "grip": "lit",
+      "markColor": "#e8251f"
+    },
+    {
+      "id": "program",
+      "label": "PROGRAM",
+      "xMm": 25.24,
+      "yMm": 86.14,
+      "kind": "encoder",
+      "diameterMm": 16,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "none"
+    },
+    {
+      "id": "levelL",
+      "label": "LEFT LEVEL",
+      "xMm": 5.96,
+      "yMm": 82.99,
+      "kind": "knob",
+      "default": 7,
+      "diameterMm": 6,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    },
+    {
+      "id": "levelR",
+      "label": "RIGHT LEVEL",
+      "xMm": 44.42,
+      "yMm": 82.99,
+      "kind": "knob",
+      "default": 7,
+      "diameterMm": 6,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20240614050000/http://xaocdevices.com/manuals/xaoc_timiszoara_manual.pdf",
+      "label": "Xaoc Devices Timiszoara operator's manual rev. 1970/1.2, archived copy: names, directions, controls, panel drawing, HP, current"
+    },
+    {
+      "url": "https://web.archive.org/web/20220509151034/http://xaocdevices.com/main/timiszoara/",
+      "label": "Xaoc Devices Timiszoara product page, archived copy: photos"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 125.5
+    },
+    {
+      "x": 43.0,
+      "y": 3
+    },
+    {
+      "x": 43.0,
+      "y": 125.5
+    }
+  ],
+  "screens": [
+    {
+      "x": 7.15,
+      "y": 60.67,
+      "width": 23.4,
+      "height": 13.44,
+      "color": "#14151a"
+    }
+  ]
+}

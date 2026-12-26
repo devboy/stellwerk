@@ -2,6 +2,7 @@
   "id": "erica-synths/mutant-brain",
   "manufacturer": "Erica Synths",
   "model": "Mutant Brain",
+  "aliases": ["Mutant Brain silver"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,
@@ -211,6 +212,10 @@
     {
       "url": "https://www.ericasynths.lv/service/file/download/product_id/1019/file_id/475/",
       "label": "Erica Synths user manual: jacks, controls, signal directions"
+    },
+    {
+      "url": "https://web.archive.org/web/20180504091513/http://www.hexinverter.net:80/mutant-brain",
+      "label": "Archived Hexinverter product page: photo of the silver faceplate"
     }
   ],
   "annotationStatus": "Places and sizes of jacks and controls are approximate.",
@@ -218,6 +223,63 @@
     {
       "id": "edition-noire",
       "name": "Édition Noire"
+    },
+    {
+      "id": "silver",
+      "name": "Silver",
+      "ports": {
+        "cvA": {
+          "color": "#c6c8ca"
+        },
+        "cvB": {
+          "color": "#c6c8ca"
+        },
+        "cvC": {
+          "color": "#c6c8ca"
+        },
+        "cvD": {
+          "color": "#c6c8ca"
+        },
+        "gate1": {
+          "color": "#c6c8ca"
+        },
+        "gate2": {
+          "color": "#c6c8ca"
+        },
+        "gate3": {
+          "color": "#c6c8ca"
+        },
+        "gate4": {
+          "color": "#c6c8ca"
+        },
+        "gate5": {
+          "color": "#c6c8ca"
+        },
+        "gate6": {
+          "color": "#c6c8ca"
+        },
+        "gate7": {
+          "color": "#c6c8ca"
+        },
+        "gate8": {
+          "color": "#c6c8ca"
+        },
+        "gate9": {
+          "color": "#c6c8ca"
+        },
+        "gate10": {
+          "color": "#c6c8ca"
+        },
+        "gate11": {
+          "color": "#c6c8ca"
+        },
+        "gate12": {
+          "color": "#c6c8ca"
+        },
+        "midiIn": {
+          "color": "#c6c8ca"
+        }
+      }
     }
   ],
   "defaultVariant": "edition-noire"

@@ -1,0 +1,664 @@
+{
+ "variants": {
+  "bastl-instruments/basil": {
+   "panel": "#141416",
+   "ink": "#f2f2ee",
+   "olive": "#77784f",
+   "finish": "satin"
+  }
+ },
+ "maker": "BASTL",
+ "sign": {
+  "at": [
+   20.1,
+   123.4
+  ],
+  "cap": 2.2,
+  "length": 14.2
+ },
+ "screwStyle": "oval",
+ "title": {
+  "text": "BASIL",
+  "at": [
+   20.2,
+   2.4
+  ],
+  "cap": 2.9,
+  "length": 14.6,
+  "weight": 700
+ },
+ "parts": [
+  {
+   "match": [
+    "jack:*",
+    "knob:*",
+    "button:*",
+    "fader:*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "FLEXIBLE",
+   "at": [
+    5.7,
+    5.7
+   ],
+   "cap": 1.53,
+   "length": 9.8
+  },
+  {
+   "text": "STEREO",
+   "at": [
+    17.6,
+    5.15
+   ],
+   "cap": 1.53,
+   "length": 7.4
+  },
+  {
+   "text": "SPACE",
+   "at": [
+    27.4,
+    5.5
+   ],
+   "cap": 1.53,
+   "length": 6
+  },
+  {
+   "text": "DELAY",
+   "at": [
+    36.6,
+    5.4
+   ],
+   "cap": 1.53,
+   "length": 6
+  },
+  {
+   "text": "FINE",
+   "at": [
+    4.85,
+    14.15
+   ],
+   "cap": 1.44,
+   "length": 4.7,
+   "color": "$panel",
+   "badge": {
+    "fill": "$olive",
+    "shape": "pill",
+    "width": 8.6,
+    "height": 2.55
+   }
+  },
+  {
+   "arc": [
+    19.8,
+    13.9
+   ],
+   "r": 8.7,
+   "from": 135,
+   "to": 270,
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     11.1,
+     13.9
+    ],
+    [
+     10.6,
+     13.9
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "icon": "left",
+   "at": [
+    10.2,
+    13.9
+   ],
+   "size": 1.5
+  },
+  {
+   "line": [
+    [
+     25.95,
+     20.05
+    ],
+    [
+     32.7,
+     20.05
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "text": "LONG",
+   "at": [
+    29.6,
+    21.4
+   ],
+   "cap": 1.44,
+   "length": 4.6
+  },
+  {
+   "text": "TIME",
+   "at": [
+    35.6,
+    15
+   ],
+   "cap": 1.44,
+   "length": 4.7,
+   "color": "$panel",
+   "badge": {
+    "fill": "$olive",
+    "shape": "pill",
+    "width": 8.6,
+    "height": 2.55
+   }
+  },
+  {
+   "text": "STEREO",
+   "at": [
+    35.6,
+    24.45
+   ],
+   "cap": 1.44,
+   "length": 7,
+   "color": "$panel",
+   "badge": {
+    "fill": "$olive",
+    "shape": "pill",
+    "width": 8.6,
+    "height": 2.55
+   }
+  },
+  {
+   "text": "DELAY",
+   "at": [
+    20.1,
+    24.4
+   ],
+   "cap": 1.9,
+   "length": 10.4,
+   "weight": 850
+  },
+  {
+   "text": "DRY",
+   "at": [
+    5.1,
+    37.05
+   ],
+   "cap": 1.8,
+   "length": 6.6,
+   "weight": 850
+  },
+  {
+   "text": "WET",
+   "at": [
+    35.3,
+    37.05
+   ],
+   "cap": 1.8,
+   "length": 7,
+   "weight": 850
+  },
+  {
+   "text": "SPEED",
+   "at": [
+    5,
+    42
+   ],
+   "cap": 1.44,
+   "length": 6
+  },
+  {
+   "text": "HALF",
+   "at": [
+    4.95,
+    45
+   ],
+   "cap": 1.44,
+   "length": 4.7,
+   "color": "$panel",
+   "badge": {
+    "fill": "$olive",
+    "shape": "pill",
+    "width": 8.6,
+    "height": 2.55
+   }
+  },
+  {
+   "text": "RANGE",
+   "at": [
+    4.95,
+    54.4
+   ],
+   "cap": 1.44,
+   "length": 6.1,
+   "color": "$panel",
+   "badge": {
+    "fill": "$olive",
+    "shape": "pill",
+    "width": 8.6,
+    "height": 2.55
+   }
+  },
+  {
+   "text": "LONG",
+   "at": [
+    4.9,
+    57.3
+   ],
+   "cap": 1.44,
+   "length": 4.7
+  },
+  {
+   "text": "FREEZE",
+   "at": [
+    35.6,
+    44.9
+   ],
+   "cap": 1.44,
+   "length": 7,
+   "color": "$panel",
+   "badge": {
+    "fill": "$olive",
+    "shape": "pill",
+    "width": 8.6,
+    "height": 2.55
+   }
+  },
+  {
+   "text": "LO-FI",
+   "at": [
+    35.6,
+    54.35
+   ],
+   "cap": 1.44,
+   "length": 5.8,
+   "color": "$panel",
+   "badge": {
+    "fill": "$olive",
+    "shape": "pill",
+    "width": 8.6,
+    "height": 2.55
+   }
+  },
+  {
+   "text": "LONG",
+   "at": [
+    35.8,
+    57.3
+   ],
+   "cap": 1.44,
+   "length": 4.7
+  },
+  {
+   "line": [
+    [
+     20.2,
+     43.1
+    ],
+    [
+     20.2,
+     44.4
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "text": "FEEDBACK",
+   "at": [
+    20.2,
+    57.1
+   ],
+   "cap": 1.8,
+   "length": 17.2,
+   "weight": 850
+  },
+  {
+   "line": [
+    [
+     5,
+     74.3
+    ],
+    [
+     5,
+     79.4
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "text": "BLUR",
+   "at": [
+    5,
+    81.4
+   ],
+   "cap": 1.44,
+   "length": 4.7,
+   "color": "$panel",
+   "badge": {
+    "fill": "$olive",
+    "shape": "pill",
+    "width": 8.6,
+    "height": 2.55
+   }
+  },
+  {
+   "text": "FILTER",
+   "at": [
+    12.65,
+    86.1
+   ],
+   "cap": 1.44,
+   "length": 6.6,
+   "color": "$panel",
+   "badge": {
+    "fill": "$olive",
+    "shape": "pill",
+    "width": 8.4,
+    "height": 2.55
+   }
+  },
+  {
+   "text": "TAPS",
+   "at": [
+    5.05,
+    90.75
+   ],
+   "cap": 1.44,
+   "length": 4.7,
+   "color": "$panel",
+   "badge": {
+    "fill": "$olive",
+    "shape": "pill",
+    "width": 8.6,
+    "height": 2.55
+   }
+  },
+  {
+   "text": "SPACE",
+   "at": [
+    28.8,
+    74.8
+   ],
+   "cap": 1.8,
+   "length": 10.8,
+   "weight": 850,
+   "rotate": -40
+  },
+  {
+   "text": "LONG:ASSIGN",
+   "at": [
+    7.15,
+    93.65
+   ],
+   "cap": 1.44,
+   "length": 13.4
+  },
+  {
+   "line": [
+    [
+     30.7,
+     79.6
+    ],
+    [
+     30.7,
+     81.2
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "text": "–",
+   "at": [
+    24.65,
+    89.9
+   ],
+   "cap": 1.44,
+   "length": 1.36
+  },
+  {
+   "text": "+",
+   "at": [
+    36.75,
+    89.9
+   ],
+   "cap": 1.53,
+   "length": 1.53
+  },
+  {
+   "text": "CTRL",
+   "at": [
+    30.5,
+    94.3
+   ],
+   "cap": 1.8,
+   "length": 8.5,
+   "weight": 850
+  },
+  {
+   "line": [
+    [
+     25.5,
+     93.6
+    ],
+    [
+     15.2,
+     93.6
+    ],
+    [
+     15.2,
+     96.4
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "ring": [
+    21.1,
+    95.4
+   ],
+   "r": 1.1,
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     20.5,
+     95.4
+    ],
+    [
+     21.700000000000003,
+     95.4
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     21.1,
+     94.80000000000001
+    ],
+    [
+     21.1,
+     96
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     20.2,
+     96.3
+    ],
+    [
+     19.2,
+     97.2
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "icon": "down",
+   "at": [
+    18.9,
+    97.45
+   ],
+   "size": 1.2,
+   "rotate": 45
+  },
+  {
+   "line": [
+    [
+     28.6,
+     97.4
+    ],
+    [
+     30.6,
+     97.4
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "icon": "right",
+   "at": [
+    31,
+    97.4
+   ],
+   "size": 1.4
+  },
+  {
+   "text": "SYNC",
+   "at": [
+    4.9,
+    107
+   ],
+   "cap": 1.53,
+   "length": 5.2
+  },
+  {
+   "text": "CTRL",
+   "at": [
+    15.2,
+    107
+   ],
+   "cap": 1.53,
+   "length": 5.1
+  },
+  {
+   "text": "L IN",
+   "at": [
+    25.4,
+    107
+   ],
+   "cap": 1.53,
+   "length": 4.6
+  },
+  {
+   "text": "R IN",
+   "at": [
+    35.4,
+    107
+   ],
+   "cap": 1.53,
+   "length": 4.6
+  },
+  {
+   "text": "DELAY",
+   "at": [
+    4.9,
+    119.2
+   ],
+   "cap": 1.53,
+   "length": 6.2
+  },
+  {
+   "text": "FEEDBACK",
+   "at": [
+    15.2,
+    119.2
+   ],
+   "cap": 1.53,
+   "length": 10
+  },
+  {
+   "text": "L OUT",
+   "at": [
+    25.4,
+    119.5
+   ],
+   "cap": 1.36,
+   "length": 5.6,
+   "color": "$panel",
+   "badge": {
+    "fill": "$ink",
+    "shape": "pill",
+    "width": 8.2,
+    "height": 2.55
+   }
+  },
+  {
+   "text": "R OUT",
+   "at": [
+    35.4,
+    119.5
+   ],
+   "cap": 1.36,
+   "length": 5.6,
+   "color": "$panel",
+   "badge": {
+    "fill": "$ink",
+    "shape": "pill",
+    "width": 8.2,
+    "height": 2.55
+   }
+  },
+  {
+   "text": "V/OCT",
+   "at": [
+    4.9,
+    121.7
+   ],
+   "cap": 1.53,
+   "length": 6.1
+  },
+  {
+   "text": "PIZZA",
+   "at": [
+    20.2,
+    126.3
+   ],
+   "cap": 2.9,
+   "length": 14.6,
+   "weight": 600
+  },
+  {
+   "line": [
+    [
+     21.0,
+     66.0
+    ],
+    [
+     22.3,
+     67.6
+    ]
+   ],
+   "weight": 0.3
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 600,
+   "width": 125
+  }
+ }
+}

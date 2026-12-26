@@ -1,0 +1,132 @@
+{
+ "variants": {
+  "joranalogue-audio-design/add-2": {
+   "panel": "#d3d4d5",
+   "ink": "#19191b",
+   "band": "#1c1c1f",
+   "rev": "#f4f4f2",
+   "finish": "brushed"
+  }
+ },
+ "maker": "",
+ "name": "",
+ "screwStyle": "hole",
+ "title": {
+  "at": [
+   1.5,
+   9.9
+  ],
+  "cap": 0.5
+ },
+ "sign": {
+  "at": [
+   8.66,
+   9.9
+  ],
+  "cap": 0.5,
+  "length": 0.5
+ },
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "box": [
+    -0.6,
+    -0.8,
+    11.36,
+    10.05
+   ],
+   "radius": 0,
+   "fill": "$band",
+   "color": "$band"
+  },
+  {
+   "box": [
+    -0.6,
+    119.33,
+    11.36,
+    10.4
+   ],
+   "radius": 0,
+   "fill": "$band",
+   "color": "$band"
+  },
+  {
+   "text": "ADD2",
+   "at": [
+    5.08,
+    7
+   ],
+   "cap": 2.6,
+   "length": 8.4,
+   "weight": 600,
+   "color": "$rev"
+  },
+  {
+   "text": "JORANALOGUE",
+   "at": [
+    5.08,
+    121.9
+   ],
+   "cap": 0.9,
+   "length": 8.6,
+   "weight": 500,
+   "color": "$rev"
+  },
+  {
+   "line": [
+    [
+     5.08,
+     16
+    ],
+    [
+     5.08,
+     111.8
+    ]
+   ],
+   "weight": 0.4
+  },
+  {
+   "shape": [
+    [
+     3.18,
+     62.18
+    ],
+    [
+     6.98,
+     62.18
+    ],
+    [
+     5.08,
+     65.31
+    ]
+   ],
+   "fill": "$ink",
+   "color": "$ink"
+  },
+  {
+   "dot": [
+    5.08,
+    57.7
+   ],
+   "r": 5
+  },
+  {
+   "dot": [
+    5.08,
+    111.8
+   ],
+   "r": 5
+  }
+ ]
+}

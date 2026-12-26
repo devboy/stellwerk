@@ -1,0 +1,550 @@
+{
+  "variants": {
+    "after-later-audio/uburst/black": {
+      "panel": "#111113",
+      "ink": "#f2f1ec",
+      "gold": "#d8bc84",
+      "goldInk": "#d8bc84",
+      "inset": "#111113",
+      "finish": "satin"
+    },
+    "after-later-audio/uburst/white": {
+      "panel": "#d3d4da",
+      "ink": "#262628",
+      "gold": "#e0c690",
+      "goldInk": "#8a6c2a",
+      "inset": "#d3d4da",
+      "finish": "satin"
+    }
+  },
+  "name": "uBurst",
+  "maker": "",
+  "screwStyle": "slot",
+  "title": {
+    "at": [
+      20.38,
+      3.06
+    ],
+    "cap": 2.95,
+    "length": 12.71,
+    "color": "$goldInk",
+    "weight": 850
+  },
+  "sign": {
+    "at": [
+      3,
+      120
+    ],
+    "cap": 0.3,
+    "length": 0.3
+  },
+  "parts": [
+    {
+      "match": [
+        "*"
+      ],
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 24.46,
+      "y": 22.59,
+      "d": 2.95,
+      "color": "#c9a98a",
+      "lit": false
+    },
+    {
+      "x": 24.46,
+      "y": 29.17,
+      "d": 2.95,
+      "color": "#c9a98a",
+      "lit": false
+    },
+    {
+      "x": 24.46,
+      "y": 35.76,
+      "d": 2.95,
+      "color": "#c9a98a",
+      "lit": false
+    },
+    {
+      "x": 24.46,
+      "y": 42.34,
+      "d": 2.95,
+      "color": "#c9a98a",
+      "lit": false
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        20.38,
+        107.27,
+        19.3,
+        14.08
+      ],
+      "free": true,
+      "radius": 1.5,
+      "weight": 0.45,
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        6.41,
+        14.19
+      ],
+      "r": 4.43,
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        34.11,
+        14.19
+      ],
+      "r": 4.43,
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        6.41,
+        28.72
+      ],
+      "r": 4.43,
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        34.11,
+        37.8
+      ],
+      "r": 4.43,
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        6.41,
+        43.25
+      ],
+      "r": 4.43,
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        34.11,
+        61.07
+      ],
+      "r": 4.43,
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "box": [
+        3.18,
+        0.8,
+        8.05,
+        4.75
+      ],
+      "free": true,
+      "radius": 2.3,
+      "weight": 0.6,
+      "color": "$gold"
+    },
+    {
+      "box": [
+        29.52,
+        0.8,
+        8.05,
+        4.75
+      ],
+      "free": true,
+      "radius": 2.3,
+      "weight": 0.6,
+      "color": "$gold"
+    },
+    {
+      "box": [
+        3.18,
+        123.52,
+        8.05,
+        4.75
+      ],
+      "free": true,
+      "radius": 2.3,
+      "weight": 0.6,
+      "color": "$gold"
+    },
+    {
+      "box": [
+        29.07,
+        123.52,
+        8.05,
+        4.75
+      ],
+      "free": true,
+      "radius": 2.3,
+      "weight": 0.6,
+      "color": "$gold"
+    },
+    {
+      "text": "VRB",
+      "at": [
+        19.92,
+        22.59
+      ],
+      "cap": 2.04,
+      "length": 4.54,
+      "weight": 800
+    },
+    {
+      "text": "8s",
+      "at": [
+        28.1,
+        22.59
+      ],
+      "cap": 2.04,
+      "length": 2.5,
+      "weight": 800
+    },
+    {
+      "text": "FBK",
+      "at": [
+        19.92,
+        29.17
+      ],
+      "cap": 2.04,
+      "length": 4.54,
+      "weight": 800
+    },
+    {
+      "text": "4s",
+      "at": [
+        28.1,
+        29.17
+      ],
+      "cap": 2.04,
+      "length": 2.5,
+      "weight": 800
+    },
+    {
+      "text": "PAN",
+      "at": [
+        19.92,
+        35.76
+      ],
+      "cap": 2.04,
+      "length": 4.54,
+      "weight": 800
+    },
+    {
+      "text": "2s",
+      "at": [
+        28.1,
+        35.76
+      ],
+      "cap": 2.04,
+      "length": 2.5,
+      "weight": 800
+    },
+    {
+      "text": "MIX",
+      "at": [
+        19.92,
+        42.34
+      ],
+      "cap": 2.04,
+      "length": 4.54,
+      "weight": 800
+    },
+    {
+      "text": "1s",
+      "at": [
+        28.1,
+        42.34
+      ],
+      "cap": 2.04,
+      "length": 2.5,
+      "weight": 800
+    },
+    {
+      "line": [
+        [
+          24.46,
+          44.04
+        ],
+        [
+          24.46,
+          72.65
+        ]
+      ],
+      "weight": 0.5,
+      "radius": 0,
+      "color": "$gold"
+    },
+    {
+      "line": [
+        [
+          33.66,
+          79.57
+        ],
+        [
+          33.66,
+          80.26
+        ],
+        [
+          34.91,
+          81.62
+        ],
+        [
+          34.91,
+          84.34
+        ]
+      ],
+      "weight": 0.5,
+      "radius": 0,
+      "color": "$gold"
+    },
+    {
+      "text": "BLEND",
+      "at": [
+        6.41,
+        21.68
+      ],
+      "cap": 2.04,
+      "length": 7.49,
+      "weight": 800
+    },
+    {
+      "text": "PITCH",
+      "at": [
+        33.89,
+        21.11
+      ],
+      "cap": 2.04,
+      "length": 6.81,
+      "weight": 800
+    },
+    {
+      "text": "TEXTURE",
+      "at": [
+        6.64,
+        36.1
+      ],
+      "cap": 2.04,
+      "length": 10.44,
+      "weight": 800
+    },
+    {
+      "text": "SIZE",
+      "at": [
+        33.89,
+        44.73
+      ],
+      "cap": 2.04,
+      "length": 4.99,
+      "weight": 800
+    },
+    {
+      "text": "DENSITY",
+      "at": [
+        6.41,
+        50.97
+      ],
+      "cap": 2.04,
+      "length": 9.76,
+      "weight": 800
+    },
+    {
+      "text": "POS",
+      "at": [
+        33.89,
+        54.71
+      ],
+      "cap": 2.04,
+      "length": 4.77,
+      "weight": 800
+    },
+    {
+      "box": [
+        0.74,
+        58.91,
+        11.81,
+        3.75
+      ],
+      "free": true,
+      "radius": 0.4,
+      "weight": 0.35
+    },
+    {
+      "text": "IN GAIN",
+      "at": [
+        6.64,
+        60.84
+      ],
+      "cap": 2.04,
+      "length": 10.22,
+      "weight": 800
+    },
+    {
+      "text": "write",
+      "at": [
+        16.06,
+        80.82
+      ],
+      "cap": 1.93,
+      "length": 5.45,
+      "weight": 800
+    },
+    {
+      "text": "mode",
+      "at": [
+        23.78,
+        80.82
+      ],
+      "cap": 1.93,
+      "length": 5.9,
+      "weight": 800
+    },
+    {
+      "text": "V/OCT",
+      "at": [
+        5.28,
+        93.54
+      ],
+      "cap": 1.93,
+      "length": 7.49,
+      "weight": 800
+    },
+    {
+      "text": "BLEND",
+      "at": [
+        15.04,
+        93.54
+      ],
+      "cap": 1.93,
+      "length": 7.49,
+      "weight": 800
+    },
+    {
+      "text": "TRG",
+      "at": [
+        25.14,
+        93.54
+      ],
+      "cap": 1.93,
+      "length": 4.31,
+      "weight": 800
+    },
+    {
+      "text": "FREEZE",
+      "at": [
+        34.79,
+        93.54
+      ],
+      "cap": 1.93,
+      "length": 8.63,
+      "weight": 800
+    },
+    {
+      "text": "TEXT",
+      "at": [
+        5.05,
+        105.68
+      ],
+      "cap": 1.93,
+      "length": 5.68,
+      "weight": 800
+    },
+    {
+      "text": "DENS",
+      "at": [
+        15.04,
+        105.68
+      ],
+      "cap": 1.93,
+      "length": 5.68,
+      "weight": 800
+    },
+    {
+      "text": "POS",
+      "at": [
+        25.03,
+        105.68
+      ],
+      "cap": 1.93,
+      "length": 4.54,
+      "weight": 800
+    },
+    {
+      "text": "SIZE",
+      "at": [
+        34.79,
+        105.68
+      ],
+      "cap": 1.93,
+      "length": 4.77,
+      "weight": 800
+    },
+    {
+      "text": "L",
+      "at": [
+        5.51,
+        119.08
+      ],
+      "cap": 1.93,
+      "weight": 800
+    },
+    {
+      "text": "IN",
+      "at": [
+        10.27,
+        119.08
+      ],
+      "cap": 1.93,
+      "length": 1.93,
+      "weight": 800
+    },
+    {
+      "text": "R",
+      "at": [
+        15.04,
+        119.08
+      ],
+      "cap": 1.93,
+      "weight": 800
+    },
+    {
+      "text": "L",
+      "at": [
+        23.78,
+        119.08
+      ],
+      "cap": 1.93,
+      "weight": 800
+    },
+    {
+      "text": "OUT",
+      "at": [
+        29.91,
+        119.08
+      ],
+      "cap": 1.93,
+      "length": 4.54,
+      "weight": 800
+    },
+    {
+      "text": "R",
+      "at": [
+        36.04,
+        119.08
+      ],
+      "cap": 1.93,
+      "weight": 800
+    }
+  ]
+}

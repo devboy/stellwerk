@@ -1,0 +1,114 @@
+{
+  "id": "xaoc-devices/nin",
+  "manufacturer": "Xaoc Devices",
+  "model": "Nin",
+  "variant": "",
+  "hp": 3,
+  "panelHeightMm": 128.5,
+  "description": "Expander for the Zadar envelope generator with a manual gate button and a second assignable control voltage input for each of its four channels. It runs from Zadar over a ribbon cable and adds hands-on triggering and more voltage control.",
+  "does": [
+    "modulation"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "asgnA",
+      "label": "ASGN2 A",
+      "xMm": 7.65,
+      "yMm": 69.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "asgnB",
+      "label": "ASGN2 B",
+      "xMm": 7.65,
+      "yMm": 83.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "asgnC",
+      "label": "ASGN2 C",
+      "xMm": 7.65,
+      "yMm": 97.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "asgnD",
+      "label": "ASGN2 D",
+      "xMm": 7.65,
+      "yMm": 111.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "trigA",
+      "label": "MANUAL TRIG A",
+      "xMm": 10.85,
+      "yMm": 15.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#1a1920"
+    },
+    {
+      "id": "trigB",
+      "label": "MANUAL TRIG B",
+      "xMm": 10.85,
+      "yMm": 26.35,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#1a1920"
+    },
+    {
+      "id": "trigC",
+      "label": "MANUAL TRIG C",
+      "xMm": 10.85,
+      "yMm": 36.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#1a1920"
+    },
+    {
+      "id": "trigD",
+      "label": "MANUAL TRIG D",
+      "xMm": 10.85,
+      "yMm": 47.25,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#1a1920"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20190714003332/http://xaocdevices.com/main/nin/",
+      "label": "Xaoc Devices Nin product page, archived copy: HP, no current draw of its own"
+    },
+    {
+      "url": "https://web.archive.org/web/20240614050153/http://xaocdevices.com/manuals/xaoc_nin_manual.pdf",
+      "label": "Xaoc Devices Nin operator's manual rev. 1973/X/1.1, archived copy: buttons, inputs, names, panel drawing"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 3
+    },
+    {
+      "x": 7.7,
+      "y": 125.5
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "id": "steady-state-fate/ultrafold",
+  "manufacturer": "Steady State Fate",
+  "model": "Ultrafold",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A voltage controlled wavefolder with drive, fold, symmetry shift and a bipolar feedback path that also takes an outside signal. Good for turning simple waves into bright, moving timbres or for harsh feedback sounds.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20221201180245/https://steadystatefate.com/products/ultrafold",
+    "label": "Steady State Fate product page (web archive): 30 mA +12V, 30 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "feedbackIn",
+      "label": "FDBK INPUT",
+      "xMm": 4.75,
+      "yMm": 97.85,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "feedbackCv",
+      "label": "FDBK CV",
+      "xMm": 14.91,
+      "yMm": 97.85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 68
+    },
+    {
+      "id": "shiftCv",
+      "label": "SHIFT CV",
+      "xMm": 25.07,
+      "yMm": 97.85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "foldCv",
+      "label": "FOLD CV",
+      "xMm": 4.75,
+      "yMm": 111.04,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 120
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 14.91,
+      "yMm": 111.04,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 25.07,
+      "yMm": 111.04,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 90
+    }
+  ],
+  "controls": [
+    {
+      "id": "fold",
+      "label": "WAVE FOLD",
+      "kind": "knob",
+      "xMm": 14.83,
+      "yMm": 17.54,
+      "diameterMm": 10.33,
+      "color": "#26272b",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f8",
+      "faceShare": 0.85,
+      "default": 5
+    },
+    {
+      "id": "shift",
+      "label": "WAVE SHIFT",
+      "kind": "knob",
+      "xMm": 14.83,
+      "yMm": 37.94,
+      "diameterMm": 10.33,
+      "color": "#26272b",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f8",
+      "faceShare": 0.85,
+      "default": 5
+    },
+    {
+      "id": "feedback",
+      "label": "FEEDBACK",
+      "kind": "knob",
+      "xMm": 14.83,
+      "yMm": 58.02,
+      "diameterMm": 10.33,
+      "color": "#26272b",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f8",
+      "faceShare": 0.85,
+      "default": 0,
+      "min": -5,
+      "max": 5
+    },
+    {
+      "id": "drive",
+      "label": "INPUT DRIVE",
+      "kind": "knob",
+      "xMm": 14.83,
+      "yMm": 78.1,
+      "diameterMm": 10.33,
+      "color": "#26272b",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f8",
+      "faceShare": 0.85,
+      "default": 5
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.21,
+      "y": 3.44
+    },
+    {
+      "x": 7.21,
+      "y": 124.81
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20221201180245/https://steadystatefate.com/products/ultrafold",
+      "label": "Steady State Fate product page (web archive copy): 6 HP, 25 mm deep"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/files/ssf-ULTRAFOLD-manual.pdf",
+      "label": "Steady State Fate manual: jacks, controls, LEDs"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/products/ssf-ultrafold.png",
+      "label": "Maker's product picture: front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

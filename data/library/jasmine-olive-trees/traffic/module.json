@@ -1,0 +1,281 @@
+{
+  "id": "jasmine-olive-trees/traffic",
+  "manufacturer": "Jasmine & Olive Trees",
+  "model": "Traffic",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 23,
+  "description": "A three channel voltage selector: each trigger input picks its own set of three trimmed voltages, and a further output sends all the triggers on. It lets one oscillator or drum voice play several different sounds from a trigger sequencer.",
+  "does": [
+    "utility",
+    "sequencer"
+  ],
+  "ports": [
+    {
+      "id": "trig1",
+      "label": "Trig 1",
+      "xMm": 6.3,
+      "yMm": 14,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trig2",
+      "label": "Trig 2",
+      "xMm": 20.3,
+      "yMm": 14,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trig3",
+      "label": "Trig 3",
+      "xMm": 34.3,
+      "yMm": 14,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cvA",
+      "label": "CV A",
+      "xMm": 34.5,
+      "yMm": 49.5,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cvB",
+      "label": "CV B",
+      "xMm": 34.5,
+      "yMm": 81.5,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cvC",
+      "label": "CV C",
+      "xMm": 34.5,
+      "yMm": 113.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trigSum",
+      "label": "Trig sum",
+      "xMm": 13.2,
+      "yMm": 113.7,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "cvA1",
+      "label": "CV A 1",
+      "xMm": 6.3,
+      "yMm": 32.3,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#101014",
+      "bodyColor": "#101014",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "cvA2",
+      "label": "CV A 2",
+      "xMm": 20.3,
+      "yMm": 32.3,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#101014",
+      "bodyColor": "#101014",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "cvA3",
+      "label": "CV A 3",
+      "xMm": 34.3,
+      "yMm": 32.3,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#101014",
+      "bodyColor": "#101014",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "cvB1",
+      "label": "CV B 1",
+      "xMm": 6.3,
+      "yMm": 64.4,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#101014",
+      "bodyColor": "#101014",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "cvB2",
+      "label": "CV B 2",
+      "xMm": 20.3,
+      "yMm": 64.4,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#101014",
+      "bodyColor": "#101014",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "cvB3",
+      "label": "CV B 3",
+      "xMm": 34.3,
+      "yMm": 64.4,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#101014",
+      "bodyColor": "#101014",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "cvC1",
+      "label": "CV C 1",
+      "xMm": 6.3,
+      "yMm": 96.5,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#101014",
+      "bodyColor": "#101014",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "cvC2",
+      "label": "CV C 2",
+      "xMm": 20.3,
+      "yMm": 96.5,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#101014",
+      "bodyColor": "#101014",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "cvC3",
+      "label": "CV C 3",
+      "xMm": 34.3,
+      "yMm": 96.5,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#101014",
+      "bodyColor": "#101014",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "mode",
+      "label": "Mode",
+      "xMm": 13.2,
+      "yMm": 49.4,
+      "kind": "switch",
+      "options": [
+        "Groove",
+        "??",
+        "Base"
+      ],
+      "default": "Base",
+      "diameterMm": 6.6
+    },
+    {
+      "id": "range",
+      "label": "Range",
+      "xMm": 12.8,
+      "yMm": 81.4,
+      "kind": "switch",
+      "options": [
+        "Uni",
+        "Bi"
+      ],
+      "default": "Bi",
+      "diameterMm": 6.6
+    }
+  ],
+  "screws": [
+    {
+      "x": 8.1,
+      "y": 3
+    },
+    {
+      "x": 32.6,
+      "y": 3
+    },
+    {
+      "x": 8.1,
+      "y": 125.6
+    },
+    {
+      "x": 32.6,
+      "y": 125.6
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://jasmineandolivetrees.com/pages/traffic-manual",
+      "label": "Maker manual: jacks, knobs, switches, size 8 HP, depth 23 mm, output range; states no current"
+    },
+    {
+      "url": "https://jasmineandolivetrees.com/products/traffic",
+      "label": "Maker product page (archived copy https://web.archive.org/web/20250106023000/https://jasmineandolivetrees.com/products/traffic): size, depth, front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

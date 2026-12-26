@@ -1,0 +1,212 @@
+{
+  "id": "instruo/tain",
+  "manufacturer": "Instruō",
+  "model": "tàin",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 27,
+  "description": "Two-channel analogue switch whose jacks work in both directions, so each channel routes one signal to two places or picks between two. A button or a trigger changes the state, momentarily or latching, up to audio rate.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.instruomodular.com/wp-content/uploads/2020/09/tain-Manual-A5.pdf",
+    "label": "Instruō manual and product page: +12V 10mA, -12V 5mA"
+  },
+  "ports": [
+    {
+      "id": "trigA",
+      "label": "SWITCH IN A",
+      "xMm": 14.92,
+      "yMm": 29.34,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "a1",
+      "label": "I/O A1",
+      "xMm": 4.59,
+      "yMm": 42.37,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "aCommon",
+      "label": "I/O A COMMON",
+      "xMm": 15.24,
+      "yMm": 51.47,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "a2",
+      "label": "I/O A2",
+      "xMm": 4.75,
+      "yMm": 60.48,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "bCommon",
+      "label": "I/O B COMMON",
+      "xMm": 14.83,
+      "yMm": 70.23,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "b1",
+      "label": "I/O B1",
+      "xMm": 5.16,
+      "yMm": 79.49,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "b2",
+      "label": "I/O B2",
+      "xMm": 15.08,
+      "yMm": 88.26,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "trigB",
+      "label": "SWITCH IN B",
+      "xMm": 4.75,
+      "yMm": 100.96,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "switchA",
+      "label": "SWITCH A",
+      "xMm": 12.05,
+      "yMm": 15.82,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.8,
+      "color": "#f4f6ff"
+    },
+    {
+      "id": "modeA",
+      "label": "MODE A",
+      "xMm": 4.59,
+      "yMm": 26.88,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "LATCH",
+        "MOMENTARY"
+      ],
+      "default": "MOMENTARY",
+      "travelMm": 5.4,
+      "diameterMm": 2.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.6,
+      "color": "#141416"
+    },
+    {
+      "id": "refA",
+      "label": "REFERENCE A",
+      "xMm": 1.97,
+      "yMm": 51.38,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 2.8,
+      "color": "#c6a96a",
+      "bodyColor": "#24406e",
+      "capFinish": "metal",
+      "drive": "slot"
+    },
+    {
+      "id": "refB",
+      "label": "REFERENCE B",
+      "xMm": 17.78,
+      "yMm": 79.08,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 2.8,
+      "color": "#c6a96a",
+      "bodyColor": "#24406e",
+      "capFinish": "metal",
+      "drive": "slot"
+    },
+    {
+      "id": "modeB",
+      "label": "MODE B",
+      "xMm": 14.83,
+      "yMm": 103.26,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "LATCH",
+        "MOMENTARY"
+      ],
+      "default": "MOMENTARY",
+      "travelMm": 5.4,
+      "diameterMm": 2.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.6,
+      "color": "#141416"
+    },
+    {
+      "id": "switchB",
+      "label": "SWITCH B",
+      "xMm": 7.38,
+      "yMm": 114.16,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.8,
+      "color": "#f4f6ff"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.instruomodular.com/product/tain/",
+      "label": "Instruō product page: HP, depth, current, panel photo"
+    },
+    {
+      "url": "https://www.instruomodular.com/wp-content/uploads/2020/09/tain-Manual-A5.pdf",
+      "label": "Instruō manual: jacks, controls, switch modes"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "tain"
+  ],
+  "screws": [
+    {
+      "x": 7.21,
+      "y": 2.7
+    },
+    {
+      "x": 7.38,
+      "y": 125.47
+    }
+  ]
+}

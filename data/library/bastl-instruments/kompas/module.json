@@ -1,0 +1,183 @@
+{
+  "id": "bastl-instruments/kompas",
+  "manufacturer": "Bastl Instruments",
+  "model": "Kompas",
+  "variant": "",
+  "hp": 5,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Three-channel probabilistic trigger pattern generator that creates a new looping pattern whenever a channel's amount is changed, by hand or by CV. Useful for evolving drum and gate patterns driven by one clock.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://bastl-instruments.com/content/files/manual-kompas-web.pdf",
+    "label": "Maker manual, power: power consumption 12V: 30mA; -12V: 0mA; 5V 0mA (product page: +12V: < 30mA)"
+  },
+  "ports": [
+    {
+      "id": "reset",
+      "label": "Reset",
+      "xMm": 7,
+      "yMm": 75.95,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "clock",
+      "label": "Clock",
+      "xMm": 18.8,
+      "yMm": 75.95,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "latitudeCv",
+      "label": "Latitude CV",
+      "xMm": 7,
+      "yMm": 88,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "latitudeTrig",
+      "label": "Latitude Trigger",
+      "xMm": 18.8,
+      "yMm": 88,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "altitudeCv",
+      "label": "Altitude CV",
+      "xMm": 7,
+      "yMm": 99.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "altitudeTrig",
+      "label": "Altitude Trigger",
+      "xMm": 18.8,
+      "yMm": 99.7,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "longitudeCv",
+      "label": "Longitude CV",
+      "xMm": 7,
+      "yMm": 111.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "longitudeTrig",
+      "label": "Longitude Trigger",
+      "xMm": 18.8,
+      "yMm": 111.6,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "latitude",
+      "label": "Latitude",
+      "xMm": 12.7,
+      "yMm": 14.55,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.4,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "faceShare": 0.82
+    },
+    {
+      "id": "altitude",
+      "label": "Altitude",
+      "xMm": 12.7,
+      "yMm": 35.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.4,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "faceShare": 0.82
+    },
+    {
+      "id": "longitude",
+      "label": "Longitude",
+      "xMm": 12.7,
+      "yMm": 55.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.4,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "faceShare": 0.82
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://bastl-instruments.com/eurorack/modules/kompas",
+      "label": "Bastl product page: name, functions, width, depth, current"
+    },
+    {
+      "url": "https://bastl-instruments.com/content/files/manual-kompas-web.pdf",
+      "label": "Bastl user manual: jacks, controls, directions, ranges"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 2.6
+    },
+    {
+      "x": 7.6,
+      "y": 126
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 3.05,
+      "y": 14.1,
+      "diameterMm": 5.6,
+      "color": "#c3c3c0",
+      "drive": "hex"
+    }
+  ]
+}

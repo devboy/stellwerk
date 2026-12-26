@@ -1,0 +1,472 @@
+{
+  "id": "joranalogue-audio-design/step-8",
+  "manufacturer": "Joranalogue Audio Design",
+  "model": "Step 8",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "An eight-stage analogue register that works as a sequential switch, shift register, track-and-hold or voltage sequencer. Each stage has a level slider, an analogue output and a gate output, and stepping can be clocked, reversed, paused or addressed by voltage.",
+  "does": [
+    "sequencer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 110,
+    "minus12Ma": 45,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/step-8-user-manual.pdf",
+    "label": "Maker manual, maximum current draw: +12 V: 110 mA, -12 V: 45 mA"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 5.6,
+      "yMm": 77.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "stepIn",
+      "label": "STEP",
+      "xMm": 15.7,
+      "yMm": 77.8,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "stepOut",
+      "label": "STEP out",
+      "xMm": 25.75,
+      "yMm": 77.8,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "pause",
+      "label": "PAUSE",
+      "xMm": 35.8,
+      "yMm": 77.8,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "reverse",
+      "label": "REV.",
+      "xMm": 45.85,
+      "yMm": 77.8,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 55.9,
+      "yMm": 77.8,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "stage",
+      "label": "STAGE",
+      "xMm": 65.95,
+      "yMm": 77.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "scan",
+      "label": "SCAN",
+      "xMm": 76,
+      "yMm": 77.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out1",
+      "label": "Analogue output 1",
+      "xMm": 5.6,
+      "yMm": 91.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "gate1",
+      "label": "Gate output 1",
+      "xMm": 5.6,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out2",
+      "label": "Analogue output 2",
+      "xMm": 15.7,
+      "yMm": 91.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "gate2",
+      "label": "Gate output 2",
+      "xMm": 15.7,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out3",
+      "label": "Analogue output 3",
+      "xMm": 25.75,
+      "yMm": 91.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "gate3",
+      "label": "Gate output 3",
+      "xMm": 25.75,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out4",
+      "label": "Analogue output 4",
+      "xMm": 35.8,
+      "yMm": 91.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "gate4",
+      "label": "Gate output 4",
+      "xMm": 35.8,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out5",
+      "label": "Analogue output 5",
+      "xMm": 45.85,
+      "yMm": 91.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "gate5",
+      "label": "Gate output 5",
+      "xMm": 45.85,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out6",
+      "label": "Analogue output 6",
+      "xMm": 55.9,
+      "yMm": 91.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "gate6",
+      "label": "Gate output 6",
+      "xMm": 55.9,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out7",
+      "label": "Analogue output 7",
+      "xMm": 65.95,
+      "yMm": 91.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "gate7",
+      "label": "Gate output 7",
+      "xMm": 65.95,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out8",
+      "label": "Analogue output 8",
+      "xMm": 76,
+      "yMm": 91.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "gate8",
+      "label": "Gate output 8",
+      "xMm": 76,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "cycleShift",
+      "label": "CYCLE/SHIFT",
+      "xMm": 10.6,
+      "yMm": 16.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "CYCLE",
+        "SHIFT"
+      ],
+      "default": "CYCLE",
+      "diameterMm": 7.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "soloAll",
+      "label": "SOLO/ALL",
+      "xMm": 30.7,
+      "yMm": 16.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SOLO",
+        "ALL"
+      ],
+      "default": "ALL",
+      "diameterMm": 7.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "trackSample",
+      "label": "TRACK/SMP.",
+      "xMm": 50.9,
+      "yMm": 16.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "TRACK",
+        "SMP."
+      ],
+      "default": "TRACK",
+      "diameterMm": 7.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "stepButton",
+      "label": "STEP",
+      "xMm": 71,
+      "yMm": 16.85,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 12,
+      "color": "#1c1c1f",
+      "bezel": "#141416"
+    },
+    {
+      "id": "stage1",
+      "label": "Stage 1",
+      "xMm": 5.6,
+      "yMm": 47.45,
+      "kind": "fader",
+      "default": 0,
+      "travelMm": 38.7,
+      "diameterMm": 2.3,
+      "capWidthMm": 2.8,
+      "capLengthMm": 6,
+      "color": "#232326",
+      "grip": "lit",
+      "markColor": "#e8401c"
+    },
+    {
+      "id": "stage2",
+      "label": "Stage 2",
+      "xMm": 15.7,
+      "yMm": 47.45,
+      "kind": "fader",
+      "default": 0,
+      "travelMm": 38.7,
+      "diameterMm": 2.3,
+      "capWidthMm": 2.8,
+      "capLengthMm": 6,
+      "color": "#232326",
+      "grip": "lit",
+      "markColor": "#e8401c"
+    },
+    {
+      "id": "stage3",
+      "label": "Stage 3",
+      "xMm": 25.75,
+      "yMm": 47.45,
+      "kind": "fader",
+      "default": 0,
+      "travelMm": 38.7,
+      "diameterMm": 2.3,
+      "capWidthMm": 2.8,
+      "capLengthMm": 6,
+      "color": "#232326",
+      "grip": "lit",
+      "markColor": "#e8401c"
+    },
+    {
+      "id": "stage4",
+      "label": "Stage 4",
+      "xMm": 35.8,
+      "yMm": 47.45,
+      "kind": "fader",
+      "default": 0,
+      "travelMm": 38.7,
+      "diameterMm": 2.3,
+      "capWidthMm": 2.8,
+      "capLengthMm": 6,
+      "color": "#232326",
+      "grip": "lit",
+      "markColor": "#e8401c"
+    },
+    {
+      "id": "stage5",
+      "label": "Stage 5",
+      "xMm": 45.85,
+      "yMm": 47.45,
+      "kind": "fader",
+      "default": 0,
+      "travelMm": 38.7,
+      "diameterMm": 2.3,
+      "capWidthMm": 2.8,
+      "capLengthMm": 6,
+      "color": "#232326",
+      "grip": "lit",
+      "markColor": "#e8401c"
+    },
+    {
+      "id": "stage6",
+      "label": "Stage 6",
+      "xMm": 55.9,
+      "yMm": 47.45,
+      "kind": "fader",
+      "default": 0,
+      "travelMm": 38.7,
+      "diameterMm": 2.3,
+      "capWidthMm": 2.8,
+      "capLengthMm": 6,
+      "color": "#232326",
+      "grip": "lit",
+      "markColor": "#e8401c"
+    },
+    {
+      "id": "stage7",
+      "label": "Stage 7",
+      "xMm": 65.95,
+      "yMm": 47.45,
+      "kind": "fader",
+      "default": 0,
+      "travelMm": 38.7,
+      "diameterMm": 2.3,
+      "capWidthMm": 2.8,
+      "capLengthMm": 6,
+      "color": "#232326",
+      "grip": "lit",
+      "markColor": "#e8401c"
+    },
+    {
+      "id": "stage8",
+      "label": "Stage 8",
+      "xMm": 76,
+      "yMm": 47.45,
+      "kind": "fader",
+      "default": 0,
+      "travelMm": 38.7,
+      "diameterMm": 2.3,
+      "capWidthMm": 2.8,
+      "capLengthMm": 6,
+      "color": "#232326",
+      "grip": "lit",
+      "markColor": "#e8401c"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.65,
+      "y": 2.85
+    },
+    {
+      "x": 73.8,
+      "y": 2.85
+    },
+    {
+      "x": 7.65,
+      "y": 125.7
+    },
+    {
+      "x": 73.8,
+      "y": 125.7
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/step-8-user-manual.pdf",
+      "label": "Maker manual: width, depth, current, jacks, controls, ranges"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/products/step-8-front-wide.png",
+      "label": "Maker front picture: positions, labels, colours"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

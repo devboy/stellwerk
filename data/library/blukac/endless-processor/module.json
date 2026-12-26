@@ -1,0 +1,314 @@
+{
+  "id": "blukac/endless-processor",
+  "manufacturer": "Blukač",
+  "model": "Endless Processor",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A two-channel sustainer that captures a short piece of the incoming sound and holds it as a continuous, click-free tone, with five layers per channel. Useful for drones, chords and pads built from any source.",
+  "does": [
+    "effect",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 125,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://blukac.com/files/Endless_Processor_Manual_v1_3.pdf",
+    "label": "Maker manual: +12V 125 mA / -12V 10 mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 11.2,
+      "yMm": 16.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 69.7,
+      "yMm": 16.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 11.2,
+      "yMm": 33.0,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 69.7,
+      "yMm": 33.0,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "memoryCv",
+      "label": "Memory CV",
+      "xMm": 40.4,
+      "yMm": 33.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "volume1Cv",
+      "label": "Volume 1 CV",
+      "xMm": 27.0,
+      "yMm": 83.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "volume2Cv",
+      "label": "Volume 2 CV",
+      "xMm": 53.9,
+      "yMm": 83.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "clearTrig",
+      "label": "Clear trigger",
+      "xMm": 11.2,
+      "yMm": 92.6,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "infinityTrig",
+      "label": "Infinity trigger",
+      "xMm": 33.8,
+      "yMm": 110.1,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "layerCv",
+      "label": "Layer CV",
+      "xMm": 69.7,
+      "yMm": 110.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "fadeIn",
+      "label": "FADE IN",
+      "xMm": 29.8,
+      "yMm": 16.3,
+      "kind": "knob",
+      "diameterMm": 6.2,
+      "color": "#3a3b3f",
+      "bodyColor": "#2c2d31",
+      "grip": "knurled",
+      "mark": "dot",
+      "markColor": "#d8d8d8"
+    },
+    {
+      "id": "fadeOut",
+      "label": "FADE OUT",
+      "xMm": 49.2,
+      "yMm": 16.3,
+      "kind": "knob",
+      "diameterMm": 6.2,
+      "color": "#3a3b3f",
+      "bodyColor": "#2c2d31",
+      "grip": "knurled",
+      "mark": "dot",
+      "markColor": "#d8d8d8"
+    },
+    {
+      "id": "lvl1",
+      "label": "LVL 1",
+      "xMm": 11.4,
+      "yMm": 48.6,
+      "kind": "knob",
+      "diameterMm": 6.2,
+      "color": "#3a3b3f",
+      "bodyColor": "#2c2d31",
+      "grip": "knurled",
+      "mark": "dot",
+      "markColor": "#d8d8d8",
+      "default": 0
+    },
+    {
+      "id": "lvl2",
+      "label": "LVL 2",
+      "xMm": 69.6,
+      "yMm": 48.6,
+      "kind": "knob",
+      "diameterMm": 6.2,
+      "color": "#3a3b3f",
+      "bodyColor": "#2c2d31",
+      "grip": "knurled",
+      "mark": "dot",
+      "markColor": "#d8d8d8",
+      "default": 0
+    },
+    {
+      "id": "memory",
+      "label": "MEMORY",
+      "xMm": 51.2,
+      "yMm": 54.5,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f2"
+    },
+    {
+      "id": "volume1",
+      "label": "VOLUME 1",
+      "xMm": 11.3,
+      "yMm": 68.7,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f2"
+    },
+    {
+      "id": "volume2",
+      "label": "VOLUME 2",
+      "xMm": 69.6,
+      "yMm": 68.7,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f2"
+    },
+    {
+      "id": "layer",
+      "label": "LAYER",
+      "xMm": 69.6,
+      "yMm": 92.6,
+      "kind": "knob",
+      "min": 1,
+      "max": 5,
+      "default": 1,
+      "diameterMm": 12.4,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f2"
+    },
+    {
+      "id": "channel",
+      "label": "CHANNEL",
+      "xMm": 29.8,
+      "yMm": 55.3,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 7.5,
+      "axis": "horizontal",
+      "options": [
+        "1",
+        "2"
+      ],
+      "default": "1"
+    },
+    {
+      "id": "infinity",
+      "label": "INFINITY",
+      "xMm": 42.1,
+      "yMm": 92.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#ecc93c"
+    },
+    {
+      "id": "clear",
+      "label": "CLEAR",
+      "xMm": 11.3,
+      "yMm": 110.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#d8303a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://blukac.com/endless-processor.html",
+      "label": "Maker product page: front photo (angled), colours"
+    },
+    {
+      "url": "https://blukac.com/files/Endless_Processor_Manual_v1_3.pdf",
+      "label": "Maker manual v1.3: 16HP, depth 25mm (45mm with expansion board), current, functions, panel drawing"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 3.5
+    },
+    {
+      "x": 73.5,
+      "y": 3.5
+    },
+    {
+      "x": 7.3,
+      "y": 125
+    },
+    {
+      "x": 73.5,
+      "y": 125
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

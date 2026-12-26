@@ -1,6 +1,7 @@
 {
   "variants": {
-    "erica-synths/mutant-brain/edition-noire": {"panel":"#1a191b","ink":"#d9d9d6","gold":"#e6d3a2","lamp":"#77756f","black":"#101012","finish":"powder","net":"#8d929a"}
+    "erica-synths/mutant-brain/edition-noire": {"panel":"#1a191b","ink":"#d9d9d6","gold":"#e6d3a2","tie":"#e6d3a2","lead":"#d9d9d6","lamp":"#77756f","black":"#101012","finish":"powder","rim":"#e6d3a2","noire":"#e6d3a2","band":"none","head":"none","frame":"none"},
+    "erica-synths/mutant-brain/silver": {"panel":"#cdced0","ink":"#1b1b1d","gold":"#b2501f","tie":"none","lead":"none","lamp":"#ee9a33","black":"none","finish":"brushed","rim":"none","noire":"none","band":"#b2501f","head":"#b4b6b8","frame":"#1b1b1d"}
   },
   "title": {"text":"Mutant Brain","at":[20.2,9.3],"cap":3,"length":22,"weight":700},
   "screwStyle": "hole",
@@ -29,8 +30,26 @@
     {"x":34.2,"y":20.6,"d":2.9,"color":"$lamp"}
   ],
   "print": [
-    {"text":"Édition Noire","at":[20.2,5.3],"cap":1.8,"length":14.4,"color":"$gold","weight":700},
-    {"line":[[7.6,20.6],[11.8,20.6]],"weight":0.25},
+    {"line":[[9.75,39.6],[5.85,49.75]],"weight":"heavy","color":"$tie"},
+    {"line":[[30.45,39.6],[34.2,49.75]],"weight":"heavy","color":"$tie"},
+    {"line":[[9.55,60.8],[6.15,70.9],[9.6,80.95],[5.9,90.9],[9.7,101.05],[6.1,111.15]],"weight":"heavy","color":"$tie"},
+    {"line":[[30.65,60.8],[34.2,70.9],[30.75,80.95],[34.2,90.9],[30.7,101.05],[34.2,111.15]],"weight":"heavy","color":"$tie"},
+    {"shape":[[7.65,39.6],[3.75,49.75],[7.95,49.75],[11.85,39.6]],"fill":"$band"},
+    {"shape":[[28.35,39.6],[32.1,49.75],[36.3,49.75],[32.55,39.6]],"fill":"$band"},
+    {"shape":[[7.45,60.8],[4.05,70.9],[7.5,80.95],[3.8,90.9],[7.6,101.05],[4.0,111.15],[8.2,111.15],[11.8,101.05],[8.0,90.9],[11.7,80.95],[8.25,70.9],[11.65,60.8]],"fill":"$band"},
+    {"shape":[[28.55,60.8],[32.1,70.9],[28.65,80.95],[32.1,90.9],[28.6,101.05],[32.1,111.15],[36.3,111.15],[32.8,101.05],[36.3,90.9],[32.85,80.95],[36.3,70.9],[32.75,60.8]],"fill":"$band"},
+    {"line":[[4,13.8],[4,11.4],[36,11.4],[36,13.8]],"radius":0.9,"weight":0.35,"color":"$frame"},
+    {"ring":[30.9,13.8],"r":2.4,"fill":"$head"},
+    {"ring":[9.8,30.9],"r":2.4,"fill":"$head"},
+    {"ring":[19.4,106.2],"r":2.4,"fill":"$head"},
+    {"line":[[29.7,13.8],[32.1,13.8]],"weight":0.45,"color":"$frame"},
+    {"line":[[30.9,12.6],[30.9,15.0]],"weight":0.45,"color":"$frame"},
+    {"line":[[8.6,30.9],[11.0,30.9]],"weight":0.45,"color":"$frame"},
+    {"line":[[9.8,29.7],[9.8,32.1]],"weight":0.45,"color":"$frame"},
+    {"line":[[18.2,106.2],[20.6,106.2]],"weight":0.45,"color":"$frame"},
+    {"line":[[19.4,105.0],[19.4,107.4]],"weight":0.45,"color":"$frame"},
+    {"text":"Édition Noire","at":[20.2,5.3],"cap":1.8,"length":14.4,"color":"$noire","weight":700},
+    {"line":[[7.6,20.6],[11.8,20.6]],"weight":0.25,"color":"$lead"},
     {"ring":[29,14.9],"r":2.7,"fill":"$black"},
     {"ring":[11.8,29.1],"r":2.7,"fill":"$black"},
     {"ring":[34.35,27.4],"r":4.3,"fill":"$gold"},
@@ -56,13 +75,10 @@
     {"text":"10","at":[37.300000000000004,101],"cap":1.9},
     {"text":"11","at":[13.2,111.1],"cap":1.9},
     {"text":"12","at":[27.1,111.1],"cap":1.9},
-    {"ring":[7.4,2.9],"r":2.6,"fill":"$gold"},
-    {"ring":[32.9,2.9],"r":2.6,"fill":"$gold"},
-    {"ring":[7.4,125.5],"r":2.6,"fill":"$gold"},
-    {"ring":[32.9,125.5],"r":2.6,"fill":"$gold"}
+    {"ring":[7.4,2.9],"r":2.6,"fill":"$rim"},
+    {"ring":[32.9,2.9],"r":2.6,"fill":"$rim"},
+    {"ring":[7.4,125.5],"r":2.6,"fill":"$rim"},
+    {"ring":[32.9,125.5],"r":2.6,"fill":"$rim"}
   ],
-  "type": {"all":{"weight":500}},
-  "motifs": [
-    {"motif":"mesh","color":"$net","areas":[[0.5,9,39.64,110]],"seed":12,"cell":8.5}
-  ]
+  "type": {"all":{"weight":500}}
 }

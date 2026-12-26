@@ -1,0 +1,251 @@
+{
+  "id": "divkid/stereo-strip",
+  "manufacturer": "DivKid",
+  "model": "Stereo Strip",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 33,
+  "description": "A stereo channel strip with a three-band EQ, voltage-controlled pan and level, a mute switch and level switching at both ends. It shapes stereo patches and can bring line-level gear in or out of the case.",
+  "does": [
+    "mixer",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 63,
+    "minus12Ma": 63,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://divkidvideo.com/stereo-strip/",
+    "label": "Maker product page: 63 mA on +12 V and 63 mA on -12 V."
+  },
+  "ports": [
+    {
+      "id": "inL",
+      "label": "In left (mono)",
+      "xMm": 5.23,
+      "yMm": 14.67,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nutColor": "#1a1b1d",
+      "color": "#1a1b1d"
+    },
+    {
+      "id": "inR",
+      "label": "In right",
+      "xMm": 5.23,
+      "yMm": 26.32,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nutColor": "#1a1b1d",
+      "color": "#1a1b1d"
+    },
+    {
+      "id": "levelCv",
+      "label": "Level CV",
+      "xMm": 14.98,
+      "yMm": 14.67,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nutColor": "#1a1b1d",
+      "color": "#1a1b1d"
+    },
+    {
+      "id": "panCv",
+      "label": "Pan CV",
+      "xMm": 14.98,
+      "yMm": 26.32,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nutColor": "#1a1b1d",
+      "color": "#1a1b1d"
+    },
+    {
+      "id": "outL",
+      "label": "Out left",
+      "xMm": 25.25,
+      "yMm": 14.67,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nutColor": "#c92a32",
+      "color": "#c92a32"
+    },
+    {
+      "id": "outR",
+      "label": "Out right",
+      "xMm": 25.25,
+      "yMm": 26.32,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nutColor": "#c92a32",
+      "color": "#c92a32"
+    }
+  ],
+  "controls": [
+    {
+      "id": "low",
+      "label": "Low",
+      "xMm": 4.97,
+      "yMm": 50.2,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2,
+      "travelMm": 26.5,
+      "capWidthMm": 4.4,
+      "capLengthMm": 5.2,
+      "color": "#c92a32",
+      "grip": "ball"
+    },
+    {
+      "id": "mid",
+      "label": "Mid",
+      "xMm": 14.98,
+      "yMm": 50.2,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2,
+      "travelMm": 26.5,
+      "capWidthMm": 4.4,
+      "capLengthMm": 5.2,
+      "color": "#c92a32",
+      "grip": "ball"
+    },
+    {
+      "id": "high",
+      "label": "High",
+      "xMm": 25.16,
+      "yMm": 50.2,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2,
+      "travelMm": 26.5,
+      "capWidthMm": 4.4,
+      "capLengthMm": 5.2,
+      "color": "#c92a32",
+      "grip": "ball"
+    },
+    {
+      "id": "inLevel",
+      "label": "Input level",
+      "xMm": 4.54,
+      "yMm": 77.07,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "line",
+        "eurorack"
+      ],
+      "default": "eurorack",
+      "diameterMm": 2.8,
+      "travelMm": 4,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.6,
+      "color": "#c9cacd"
+    },
+    {
+      "id": "outLevel",
+      "label": "Output level",
+      "xMm": 25.85,
+      "yMm": 77.07,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "line",
+        "eurorack"
+      ],
+      "default": "eurorack",
+      "diameterMm": 2.8,
+      "travelMm": 4,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.6,
+      "color": "#c9cacd"
+    },
+    {
+      "id": "pan",
+      "label": "Pan",
+      "xMm": 15.15,
+      "yMm": 73.79,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#f4f4f2",
+      "bodyColor": "#e6e6e4",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "line",
+      "markColor": "#141415",
+      "flutes": 8
+    },
+    {
+      "id": "mute",
+      "label": "Mute",
+      "xMm": 6.52,
+      "yMm": 91.22,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "mute",
+        "on"
+      ],
+      "default": "on",
+      "diameterMm": 6.6,
+      "nut": "round",
+      "collar": "#141415"
+    },
+    {
+      "id": "panAmount",
+      "label": "Pan CV amount",
+      "xMm": 22.83,
+      "yMm": 91.91,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8.5,
+      "color": "#f4f4f2",
+      "bodyColor": "#17181a",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141415"
+    },
+    {
+      "id": "level",
+      "label": "Level",
+      "xMm": 15.07,
+      "yMm": 111.5,
+      "kind": "knob",
+      "default": 7,
+      "diameterMm": 17.5,
+      "color": "#77797e",
+      "bodyColor": "#6a6c71",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://divkidvideo.com/stereo-strip/",
+      "label": "Maker product page: front picture, width, depth, current, functions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.73,
+      "y": 2.85
+    },
+    {
+      "x": 7.73,
+      "y": 125.74
+    }
+  ]
+}

@@ -161,6 +161,7 @@ export function findModules(
   const textOf = ({ definition, names }: Candidate) => ({
     names,
     maker: definition.manufacturer,
+    kinds: definition.does ?? [],
     description: definition.description,
   });
   const found = wanted.flatMap(item => {

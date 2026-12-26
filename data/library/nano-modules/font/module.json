@@ -1,0 +1,179 @@
+{
+  "id": "nano-modules/font",
+  "manufacturer": "NANO Modules",
+  "model": "FONT",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "A voltage controlled two-pole filter with low pass and band pass outputs at once, CV over cutoff and resonance and volt per octave tracking. Good for smooth filtering or as a sine oscillator when it self-oscillates.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 22,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://nanoindustri.es/wp-content/uploads/2021/10/FONT-Manual.pdf",
+    "label": "NANO Modules manual: 22 mA +12V, 25 mA -12V, 0 mA +5V"
+  },
+  "ports": [
+    {
+      "id": "cvf",
+      "label": "CVF",
+      "xMm": 5.24,
+      "yMm": 95.88,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 10
+    },
+    {
+      "id": "oct",
+      "label": "OCT",
+      "xMm": 15.32,
+      "yMm": 95.88,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 175
+    },
+    {
+      "id": "cvr",
+      "label": "CVR",
+      "xMm": 25.4,
+      "yMm": 95.88,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 22
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 5.24,
+      "yMm": 108.75,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 96
+    },
+    {
+      "id": "lp2",
+      "label": "LP2",
+      "xMm": 15.32,
+      "yMm": 108.75,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 164
+    },
+    {
+      "id": "bp2",
+      "label": "BP2",
+      "xMm": 25.4,
+      "yMm": 108.75,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 44
+    }
+  ],
+  "controls": [
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "kind": "knob",
+      "xMm": 15.49,
+      "yMm": 18.19,
+      "diameterMm": 18.52,
+      "color": "#0d0d10",
+      "bodyColor": "#111114",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "res",
+      "label": "RES",
+      "kind": "knob",
+      "xMm": 15.08,
+      "yMm": 45.16,
+      "diameterMm": 13.44,
+      "color": "#f4f4f2",
+      "bodyColor": "#f4f4f2",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#161630",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "cvfAmount",
+      "label": "CVF amount",
+      "kind": "knob",
+      "xMm": 5.9,
+      "yMm": 70.07,
+      "diameterMm": 6.72,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "cvrAmount",
+      "label": "CVR amount",
+      "kind": "knob",
+      "xMm": 24.34,
+      "yMm": 70.07,
+      "diameterMm": 6.72,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82,
+      "default": 5
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.13,
+      "y": 2.7
+    },
+    {
+      "x": 23.35,
+      "y": 125.55
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://nanoindustri.es/product/font",
+      "label": "NANO Modules product page: 6 HP"
+    },
+    {
+      "url": "https://nanoindustri.es/wp-content/uploads/2021/10/FONT-Manual.pdf",
+      "label": "NANO Modules manual: jacks, controls, 20 mm deep, current"
+    },
+    {
+      "url": "https://nanoindustri.es/wp-content/uploads/2021/10/FONT-Cart-4.jpg",
+      "label": "Maker's product picture: front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

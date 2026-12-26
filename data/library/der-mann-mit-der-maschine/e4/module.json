@@ -1,0 +1,99 @@
+{
+  "id": "der-mann-mit-der-maschine/e4",
+  "manufacturer": "Der Mann mit der Maschine",
+  "model": "E4 Encoder Controller",
+  "aliases": ["E4", "DROID E4"],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "description": "A controller expander for the DROID master with four push encoders, each framed by 32 colour LEDs. The DROID patch decides what the encoders set and what the lights show.",
+  "does": [
+    "connection",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 220,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://dermannmitdermaschine.de/download/droid-manual-blue-7.pdf",
+    "label": "Maker manual, hardware section: E4 controller, 53 mA typical and 220 mA with all LEDs white on +12 V; none on -12 V."
+  },
+  "ports": [],
+  "controls": [
+    {
+      "id": "encoder1",
+      "label": "Encoder 1",
+      "xMm": 15.24,
+      "yMm": 22.33,
+      "kind": "encoder",
+      "diameterMm": 14.5,
+      "color": "#dcdee0",
+      "bodyColor": "#151515",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none",
+      "faceShare": 0.52
+    },
+    {
+      "id": "encoder2",
+      "label": "Encoder 2",
+      "xMm": 15.24,
+      "yMm": 50.17,
+      "kind": "encoder",
+      "diameterMm": 14.5,
+      "color": "#dcdee0",
+      "bodyColor": "#151515",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none",
+      "faceShare": 0.52
+    },
+    {
+      "id": "encoder3",
+      "label": "Encoder 3",
+      "xMm": 15.24,
+      "yMm": 77.92,
+      "kind": "encoder",
+      "diameterMm": 14.5,
+      "color": "#dcdee0",
+      "bodyColor": "#151515",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none",
+      "faceShare": 0.52
+    },
+    {
+      "id": "encoder4",
+      "label": "Encoder 4",
+      "xMm": 15.24,
+      "yMm": 106,
+      "kind": "encoder",
+      "diameterMm": 14.5,
+      "color": "#dcdee0",
+      "bodyColor": "#151515",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none",
+      "faceShare": 0.52
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://dermannmitdermaschine.de/download/droid-manual-blue-7.pdf",
+      "label": "Maker manual (firmware blue-7): front panel rendering, hardware section with width, jacks, controls and current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.49,
+      "y": 2.92
+    },
+    {
+      "x": 7.49,
+      "y": 125.42
+    }
+  ]
+}

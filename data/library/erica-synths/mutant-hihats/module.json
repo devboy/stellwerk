@@ -1,0 +1,243 @@
+{
+  "id": "erica-synths/mutant-hihats",
+  "manufacturer": "Erica Synths",
+  "model": "Mutant Hihats",
+  "variant": "",
+  "hp": 13,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "Open and closed hi-hat voice after the classic electronic circuit, with its own drive for each and a shared filter. An external sound can replace the internal noise source, and a switch sets how the two hats cut each other off.",
+  "does": [
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 23,
+    "minus12Ma": 17,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/hexinverter-mutant-hihats-3279/",
+    "label": "Erica Synths product page: power consumption +23mA, -17mA"
+  },
+  "ports": [
+    {
+      "id": "decayCv",
+      "label": "Decay CV",
+      "xMm": 12.11,
+      "yMm": 69.33,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "extIn",
+      "label": "EXT IN",
+      "xMm": 53.99,
+      "yMm": 69.33,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "ohTrig",
+      "label": "TRIG open",
+      "xMm": 12.11,
+      "yMm": 89.74,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "chTrig",
+      "label": "TRIG closed",
+      "xMm": 53.99,
+      "yMm": 89.74,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "ohOut",
+      "label": "OUT open",
+      "xMm": 12.11,
+      "yMm": 107.52,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "acc",
+      "label": "ACC",
+      "xMm": 33.01,
+      "yMm": 107.52,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "chOut",
+      "label": "OUT closed",
+      "xMm": 53.99,
+      "yMm": 107.52,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 90
+    }
+  ],
+  "controls": [
+    {
+      "id": "ohDrive",
+      "label": "DRIVE open",
+      "xMm": 12.11,
+      "yMm": 23.6,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#9d9ea0",
+      "markColor": "#232326",
+      "bodyColor": "#242427",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "flutes": 6,
+      "faceShare": 0.8,
+      "mark": "line"
+    },
+    {
+      "id": "cutoff",
+      "label": "CUTOFF",
+      "xMm": 33.01,
+      "yMm": 23.6,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#e8e9ea",
+      "markColor": "#232326",
+      "bodyColor": "#242427",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "flutes": 6,
+      "faceShare": 0.8,
+      "mark": "line"
+    },
+    {
+      "id": "chDrive",
+      "label": "DRIVE closed",
+      "xMm": 53.99,
+      "yMm": 23.6,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#9d9ea0",
+      "markColor": "#232326",
+      "bodyColor": "#242427",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "flutes": 6,
+      "faceShare": 0.8,
+      "mark": "line"
+    },
+    {
+      "id": "decayCvAmount",
+      "label": "Decay CV amount",
+      "xMm": 12.11,
+      "yMm": 46.38,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#121214",
+      "markColor": "#bcbdbf",
+      "bodyColor": "#242427",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "flutes": 6,
+      "faceShare": 0.8,
+      "mark": "line"
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 33.01,
+      "yMm": 46.38,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#e8e9ea",
+      "markColor": "#232326",
+      "bodyColor": "#242427",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "flutes": 6,
+      "faceShare": 0.8,
+      "mark": "line"
+    },
+    {
+      "id": "ext",
+      "label": "EXT / noise level",
+      "xMm": 53.99,
+      "yMm": 46.38,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#e8e9ea",
+      "markColor": "#232326",
+      "bodyColor": "#242427",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "flutes": 6,
+      "faceShare": 0.8,
+      "mark": "line"
+    },
+    {
+      "id": "exclusive",
+      "label": "Exclusive mode",
+      "xMm": 32.93,
+      "yMm": 69.17,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "fade",
+        "off",
+        "excl"
+      ],
+      "default": "excl",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "filter",
+      "label": "FILTER",
+      "xMm": 32.93,
+      "yMm": 89.33,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "on",
+      "diameterMm": 8.2
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/hexinverter-mutant-hihats-3279/",
+      "label": "Erica Synths product page: width, depth, current"
+    },
+    {
+      "url": "https://hexinverter.net/mutant-hihats",
+      "label": "Hexinverter product page: front picture, width, depth, current"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/1023/file_id/592/",
+      "label": "Hexinverter user manual v1.09: jacks, controls, switch positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,156 @@
+{
+  "id": "joranalogue-audio-design/receive-2",
+  "manufacturer": "Joranalogue Audio Design",
+  "model": "Receive 2",
+  "aliases": ["RX 2"],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "A two-channel balanced line input module that brings outside sources up to modular level with up to 40 dB of gain. Each channel takes XLR or 6.35 mm plugs, has its own LED level meter and output, and a third jack carries the mix of both.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 35,
+    "minus12Ma": 35,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/receive-2-user-manual.pdf",
+    "label": "Maker manual, maximum current draw: +12 V: 35 mA, -12 V: 35 mA"
+  },
+  "ports": [
+    {
+      "id": "outA",
+      "label": "OUT A",
+      "xMm": 25.25,
+      "yMm": 30,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "outB",
+      "label": "OUT B",
+      "xMm": 25.25,
+      "yMm": 43.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "xMm": 25.25,
+      "yMm": 57.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "inA",
+      "label": "A",
+      "xMm": 15.24,
+      "yMm": 78,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 22,
+      "nut": "round"
+    },
+    {
+      "id": "inB",
+      "label": "B",
+      "xMm": 15.24,
+      "yMm": 105.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 22,
+      "nut": "round"
+    }
+  ],
+  "controls": [
+    {
+      "id": "gainA",
+      "label": "A GAIN",
+      "xMm": 10.25,
+      "yMm": 30,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "gainB",
+      "label": "B GAIN",
+      "xMm": 10.25,
+      "yMm": 50.4,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.65,
+      "y": 2.3
+    },
+    {
+      "x": 7.7,
+      "y": 126.1
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 5.3,
+      "y": 67.8,
+      "diameterMm": 4.7,
+      "color": "#b9bcc0",
+      "drive": "hex"
+    },
+    {
+      "x": 25.3,
+      "y": 87.9,
+      "diameterMm": 4.7,
+      "color": "#b9bcc0",
+      "drive": "hex"
+    },
+    {
+      "x": 5.3,
+      "y": 95.3,
+      "diameterMm": 4.7,
+      "color": "#b9bcc0",
+      "drive": "hex"
+    },
+    {
+      "x": 25.3,
+      "y": 115.4,
+      "diameterMm": 4.7,
+      "color": "#b9bcc0",
+      "drive": "hex"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/receive-2-user-manual.pdf",
+      "label": "Maker manual: width, depth, current, jacks, controls, ranges"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/products/receive-2-front-wide.png",
+      "label": "Maker front picture: positions, labels, colours"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

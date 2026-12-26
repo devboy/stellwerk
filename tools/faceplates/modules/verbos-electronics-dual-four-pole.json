@@ -1,0 +1,518 @@
+{
+ "variants": {
+  "verbos-electronics/dual-four-pole": {
+   "fleck": "#767a82",
+   "panel": "#a4a9b8",
+   "ink": "#15181f",
+   "grey": "#a7a8b1",
+   "black": "#16181c",
+   "white": "#e8e8ee",
+   "red": "#df3f2b",
+   "block": "#d5281f",
+   "finish": "powder"
+  }
+ },
+ "name": "Dual Four Pole",
+ "title": {
+  "at": [
+   14.05,
+   3.18
+  ],
+  "cap": 2.1,
+  "length": 23,
+  "align": "start",
+  "weight": 620,
+  "slant": 0,
+  "text": "Dual Four Pole"
+ },
+ "sign": {
+  "at": [
+   14.05,
+   125.51
+  ],
+  "cap": 2.1,
+  "length": 30.6,
+  "align": "start",
+  "weight": 620,
+  "slant": 0
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "shape": [
+    [
+     0.3,
+     5.3
+    ],
+    [
+     106.4,
+     5.3
+    ],
+    [
+     106.4,
+     122.6
+    ],
+    [
+     0.3,
+     122.6
+    ]
+   ],
+   "fill": "$black",
+   "color": "$black",
+   "radius": 0.1,
+   "speckle": "$fleck"
+  },
+  {
+   "shape": [
+    [
+     0,
+     5.75
+    ],
+    [
+     52.44,
+     5.75
+    ],
+    [
+     52.44,
+     122.2
+    ],
+    [
+     0,
+     122.2
+    ]
+   ],
+   "fill": "$grey",
+   "color": "$grey",
+   "radius": 0.1
+  },
+  {
+   "dial": "hpFreq",
+   "r": 17.2,
+   "count": 21,
+   "from": -149,
+   "to": 149,
+   "length": 0.01,
+   "weight": 1.8,
+   "color": "$ink"
+  },
+  {
+   "dial": "lpFreq",
+   "r": 17.2,
+   "count": 21,
+   "from": -149,
+   "to": 149,
+   "length": 0.01,
+   "weight": 1.8,
+   "color": "$white"
+  },
+  {
+   "dial": "hpRes",
+   "r": 8.8,
+   "count": 11,
+   "from": -150,
+   "to": 150,
+   "length": 0.01,
+   "weight": 0.9,
+   "color": "$ink"
+  },
+  {
+   "dial": "lpRes",
+   "r": 8.8,
+   "count": 11,
+   "from": -150,
+   "to": 150,
+   "length": 0.01,
+   "weight": 0.9,
+   "color": "$white"
+  },
+  {
+   "line": [
+    [
+     9.56,
+     74.76
+    ],
+    [
+     19.84,
+     74.76
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     85.9,
+     74.32
+    ],
+    [
+     95.89,
+     74.32
+    ]
+   ],
+   "weight": "hair",
+   "color": "$white"
+  },
+  {
+   "arc": "hpCv1Amount",
+   "r": 8.4,
+   "from": -38,
+   "to": 38,
+   "arrow": "both",
+   "head": 1.7,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     "hpCv1Amount",
+     0,
+     -9.7
+    ],
+    [
+     "hpCv1Amount",
+     0,
+     -6.5
+    ]
+   ],
+   "color": "$ink",
+   "weight": "rule"
+  },
+  {
+   "line": [
+    [
+     "hpCv1Amount",
+     0,
+     6.5
+    ],
+    [
+     "hpCv1Amount",
+     0,
+     11.76
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "arc": "hpCv2Amount",
+   "r": 8.4,
+   "from": -38,
+   "to": 38,
+   "arrow": "both",
+   "head": 1.7,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     "hpCv2Amount",
+     0,
+     -9.7
+    ],
+    [
+     "hpCv2Amount",
+     0,
+     -6.5
+    ]
+   ],
+   "color": "$ink",
+   "weight": "rule"
+  },
+  {
+   "line": [
+    [
+     "hpCv2Amount",
+     0,
+     6.5
+    ],
+    [
+     "hpCv2Amount",
+     0,
+     11.76
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "arc": "lpCv1Amount",
+   "r": 8.4,
+   "from": -38,
+   "to": 38,
+   "arrow": "both",
+   "head": 1.7,
+   "color": "$white"
+  },
+  {
+   "line": [
+    [
+     "lpCv1Amount",
+     0,
+     -9.7
+    ],
+    [
+     "lpCv1Amount",
+     0,
+     -6.5
+    ]
+   ],
+   "color": "$white",
+   "weight": "rule"
+  },
+  {
+   "line": [
+    [
+     "lpCv1Amount",
+     0,
+     6.5
+    ],
+    [
+     "lpCv1Amount",
+     0,
+     11.76
+    ]
+   ],
+   "color": "$white",
+   "weight": "hair"
+  },
+  {
+   "arc": "lpCv2Amount",
+   "r": 8.4,
+   "from": -38,
+   "to": 38,
+   "arrow": "both",
+   "head": 1.7,
+   "color": "$white"
+  },
+  {
+   "line": [
+    [
+     "lpCv2Amount",
+     0,
+     -9.7
+    ],
+    [
+     "lpCv2Amount",
+     0,
+     -6.5
+    ]
+   ],
+   "color": "$white",
+   "weight": "rule"
+  },
+  {
+   "line": [
+    [
+     "lpCv2Amount",
+     0,
+     6.5
+    ],
+    [
+     "lpCv2Amount",
+     0,
+     11.76
+    ]
+   ],
+   "color": "$white",
+   "weight": "hair"
+  },
+  {
+   "shape": [
+    [
+     1.01,
+     9.98
+    ],
+    [
+     11.01,
+     9.98
+    ],
+    [
+     11.01,
+     19.81
+    ],
+    [
+     1.01,
+     19.81
+    ]
+   ],
+   "fill": "$black",
+   "color": "$black",
+   "radius": 0.1
+  },
+  {
+   "line": [
+    [
+     94.59,
+     9.54
+    ],
+    [
+     104.87,
+     9.54
+    ],
+    [
+     104.87,
+     19.81
+    ],
+    [
+     94.59,
+     19.81
+    ],
+    [
+     94.59,
+     9.54
+    ]
+   ],
+   "color": "$white",
+   "weight": "rule"
+  },
+  {
+   "text": "HIPASS",
+   "at": [
+    26.65,
+    14.03
+   ],
+   "cap": 3,
+   "length": 13.6
+  },
+  {
+   "text": "LOWPASS",
+   "at": [
+    79.52,
+    14.03
+   ],
+   "cap": 3,
+   "length": 18,
+   "color": "$white"
+  },
+  {
+   "text": "FREQUENCY",
+   "at": [
+    26.94,
+    57.26
+   ],
+   "cap": 3,
+   "length": 23
+  },
+  {
+   "text": "FREQUENCY",
+   "at": [
+    79.81,
+    57.12
+   ],
+   "cap": 3,
+   "length": 23,
+   "color": "$white"
+  },
+  {
+   "text": "output",
+   "at": [
+    6.08,
+    22.56
+   ],
+   "cap": 2.1,
+   "length": 7.2
+  },
+  {
+   "text": "output",
+   "at": [
+    99.51,
+    22.27
+   ],
+   "cap": 2.1,
+   "length": 7.2,
+   "color": "$white"
+  },
+  {
+   "text": "resonance",
+   "at": [
+    7.97,
+    81.55
+   ],
+   "cap": 2.1,
+   "length": 11.6
+  },
+  {
+   "text": "resonance",
+   "at": [
+    98.35,
+    81.41
+   ],
+   "cap": 2.1,
+   "length": 11.6,
+   "color": "$white"
+  },
+  {
+   "text": "input",
+   "at": [
+    5.65,
+    119.87
+   ],
+   "cap": 2.1,
+   "length": 6.4
+  },
+  {
+   "text": "c.v. inputs",
+   "at": [
+    30.56,
+    119.87
+   ],
+   "cap": 2.1,
+   "length": 12.6
+  },
+  {
+   "text": "c.v. inputs",
+   "at": [
+    75.32,
+    119.73
+   ],
+   "cap": 2.1,
+   "length": 12.6,
+   "color": "$white"
+  },
+  {
+   "text": "input",
+   "at": [
+    100.38,
+    119.58
+   ],
+   "cap": 2.1,
+   "length": 6.4,
+   "color": "$white"
+  },
+  {
+   "text": "(normal from",
+   "at": [
+    98.21,
+    103.24
+   ],
+   "cap": 1.5,
+   "length": 12.4,
+   "color": "$white"
+  },
+  {
+   "text": "hipass output)",
+   "at": [
+    98.93,
+    106.28
+   ],
+   "cap": 1.5,
+   "length": 14,
+   "color": "$white"
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 700,
+   "slant": 10
+  },
+  "maker": {
+   "slant": 0
+  }
+ },
+ "screwStyle": "oval"
+}

@@ -1,0 +1,605 @@
+{
+  "id": "tiptop-audio/buchla-207t",
+  "manufacturer": "Tiptop Audio",
+  "model": "Buchla 207t",
+  "aliases": ["207t Mixer/Preamplifier"],
+  "variant": "",
+  "hp": 28,
+  "panelHeightMm": 128.5,
+  "depthMm": 28,
+  "description": "Six-input mixer with left and right outputs, a separate monitor bus, panning with voltage control on the two outer channels and a microphone preamplifier. The Eurorack version of the Buchla 200 series mixer.",
+  "does": [
+    "mixer",
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 90,
+    "minus12Ma": 85,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://tiptopaudio.com/manuals/Buchla_&_Tiptop_Audio_207t.pdf",
+    "label": "Maker manual: Power: +12V 90mA / -12V 85mA"
+  },
+  "ports": [
+    {
+      "id": "assignCvA",
+      "label": "Channel A assignment CV",
+      "xMm": 9.43,
+      "yMm": 16.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "assignCvF",
+      "label": "Channel F assignment CV",
+      "xMm": 101.15,
+      "yMm": 16.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "outL",
+      "label": "L signal out",
+      "xMm": 116.21,
+      "yMm": 16.53,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "outR",
+      "label": "R signal out",
+      "xMm": 135.16,
+      "yMm": 16.53,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "monitorL",
+      "label": "Monitor out 1",
+      "xMm": 116.21,
+      "yMm": 41.79,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "monitorR",
+      "label": "Monitor out 2",
+      "xMm": 135.16,
+      "yMm": 41.79,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "expL",
+      "label": "Expansion in L",
+      "xMm": 116.21,
+      "yMm": 60.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "expR",
+      "label": "Expansion in R",
+      "xMm": 135.16,
+      "yMm": 60.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "inA",
+      "label": "Input A",
+      "xMm": 9.16,
+      "yMm": 112.43,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "inB",
+      "label": "Input B",
+      "xMm": 27.21,
+      "yMm": 112.43,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "inC",
+      "label": "Input C",
+      "xMm": 44.63,
+      "yMm": 112.43,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "inD",
+      "label": "Input D",
+      "xMm": 65.68,
+      "yMm": 112.43,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "inE",
+      "label": "Input E",
+      "xMm": 83.09,
+      "yMm": 112.43,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "inF",
+      "label": "Input F",
+      "xMm": 101.15,
+      "yMm": 112.43,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "preOut",
+      "label": "Preamp output",
+      "xMm": 116.21,
+      "yMm": 112.43,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "micIn",
+      "label": "Preamp input",
+      "xMm": 133.26,
+      "yMm": 108.48,
+      "direction": "in",
+      "signal": "audio",
+      "socket": "6.35",
+      "diameterMm": 13.4,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "assignB",
+      "label": "Channel B assignment",
+      "xMm": 25.13,
+      "yMm": 16.44,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "mark": "line",
+      "markColor": "#111111",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "assignC",
+      "label": "Channel C assignment",
+      "xMm": 45.18,
+      "yMm": 16.44,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "mark": "line",
+      "markColor": "#111111",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "assignD",
+      "label": "Channel D assignment",
+      "xMm": 65.04,
+      "yMm": 16.44,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "mark": "line",
+      "markColor": "#111111",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "assignE",
+      "label": "Channel E assignment",
+      "xMm": 85.09,
+      "yMm": 16.44,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "mark": "line",
+      "markColor": "#111111",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "levelA",
+      "label": "Level A",
+      "xMm": 9.16,
+      "yMm": 51.19,
+      "kind": "fader",
+      "diameterMm": 2,
+      "travelMm": 36.6,
+      "capWidthMm": 3,
+      "capLengthMm": 4.6,
+      "color": "#1c5fb0",
+      "grip": "ball",
+      "default": 5
+    },
+    {
+      "id": "levelB",
+      "label": "Level B",
+      "xMm": 27.21,
+      "yMm": 51.19,
+      "kind": "fader",
+      "diameterMm": 2,
+      "travelMm": 36.6,
+      "capWidthMm": 3,
+      "capLengthMm": 4.6,
+      "color": "#1c5fb0",
+      "grip": "ball",
+      "default": 5
+    },
+    {
+      "id": "levelC",
+      "label": "Level C",
+      "xMm": 44.63,
+      "yMm": 51.19,
+      "kind": "fader",
+      "diameterMm": 2,
+      "travelMm": 36.6,
+      "capWidthMm": 3,
+      "capLengthMm": 4.6,
+      "color": "#1c5fb0",
+      "grip": "ball",
+      "default": 5
+    },
+    {
+      "id": "levelD",
+      "label": "Level D",
+      "xMm": 65.68,
+      "yMm": 51.19,
+      "kind": "fader",
+      "diameterMm": 2,
+      "travelMm": 36.6,
+      "capWidthMm": 3,
+      "capLengthMm": 4.6,
+      "color": "#1c5fb0",
+      "grip": "ball",
+      "default": 5
+    },
+    {
+      "id": "levelE",
+      "label": "Level E",
+      "xMm": 83.09,
+      "yMm": 51.19,
+      "kind": "fader",
+      "diameterMm": 2,
+      "travelMm": 36.6,
+      "capWidthMm": 3,
+      "capLengthMm": 4.6,
+      "color": "#1c5fb0",
+      "grip": "ball",
+      "default": 5
+    },
+    {
+      "id": "levelF",
+      "label": "Level F",
+      "xMm": 101.15,
+      "yMm": 51.19,
+      "kind": "fader",
+      "diameterMm": 2,
+      "travelMm": 36.6,
+      "capWidthMm": 3,
+      "capLengthMm": 4.6,
+      "color": "#1c5fb0",
+      "grip": "ball",
+      "default": 5
+    },
+    {
+      "id": "progA",
+      "label": "PROG A",
+      "xMm": 9.16,
+      "yMm": 80.19,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "diameterMm": 6.4,
+      "color": "#2463b5",
+      "nut": "round"
+    },
+    {
+      "id": "progB",
+      "label": "PROG B",
+      "xMm": 27.21,
+      "yMm": 80.19,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "diameterMm": 6.4,
+      "color": "#2463b5",
+      "nut": "round"
+    },
+    {
+      "id": "progC",
+      "label": "PROG C",
+      "xMm": 44.63,
+      "yMm": 80.19,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "diameterMm": 6.4,
+      "color": "#2463b5",
+      "nut": "round"
+    },
+    {
+      "id": "progD",
+      "label": "PROG D",
+      "xMm": 65.68,
+      "yMm": 80.19,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "diameterMm": 6.4,
+      "color": "#2463b5",
+      "nut": "round"
+    },
+    {
+      "id": "progE",
+      "label": "PROG E",
+      "xMm": 83.09,
+      "yMm": 80.19,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "diameterMm": 6.4,
+      "color": "#2463b5",
+      "nut": "round"
+    },
+    {
+      "id": "progF",
+      "label": "PROG F",
+      "xMm": 101.15,
+      "yMm": 80.19,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "diameterMm": 6.4,
+      "color": "#2463b5",
+      "nut": "round"
+    },
+    {
+      "id": "monA",
+      "label": "MON A",
+      "xMm": 9.16,
+      "yMm": 96.35,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "diameterMm": 6.4,
+      "color": "#e7b81e",
+      "nut": "round"
+    },
+    {
+      "id": "monB",
+      "label": "MON B",
+      "xMm": 27.21,
+      "yMm": 96.35,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "diameterMm": 6.4,
+      "color": "#e7b81e",
+      "nut": "round"
+    },
+    {
+      "id": "monC",
+      "label": "MON C",
+      "xMm": 44.63,
+      "yMm": 96.35,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "diameterMm": 6.4,
+      "color": "#e7b81e",
+      "nut": "round"
+    },
+    {
+      "id": "monD",
+      "label": "MON D",
+      "xMm": 65.68,
+      "yMm": 96.35,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "diameterMm": 6.4,
+      "color": "#e7b81e",
+      "nut": "round"
+    },
+    {
+      "id": "monE",
+      "label": "MON E",
+      "xMm": 83.09,
+      "yMm": 96.35,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "diameterMm": 6.4,
+      "color": "#e7b81e",
+      "nut": "round"
+    },
+    {
+      "id": "monF",
+      "label": "MON F",
+      "xMm": 101.15,
+      "yMm": 96.35,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "diameterMm": 6.4,
+      "color": "#e7b81e",
+      "nut": "round"
+    },
+    {
+      "id": "gainRange",
+      "label": "Preamp gain range",
+      "xMm": 116.11,
+      "yMm": 89.19,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "55",
+        "70"
+      ],
+      "default": "55",
+      "diameterMm": 6.4,
+      "color": "#2463b5",
+      "nut": "round"
+    },
+    {
+      "id": "preampGain",
+      "label": "PREAMP gain",
+      "xMm": 132.9,
+      "yMm": 83.22,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "mark": "line",
+      "markColor": "#111111",
+      "faceShare": 0.78
+    }
+  ],
+  "screws": [
+    {
+      "x": 8.89,
+      "y": 2.85
+    },
+    {
+      "x": 133.35,
+      "y": 2.85
+    },
+    {
+      "x": 8.89,
+      "y": 125.47
+    },
+    {
+      "x": 133.35,
+      "y": 125.47
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tiptopaudio.com/buchla/",
+      "label": "Maker page: identity, faceplate picture"
+    },
+    {
+      "url": "https://tiptopaudio.com/manuals/Buchla_&_Tiptop_Audio_207t.pdf",
+      "label": "Maker manual: 28 HP, depth, current, jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

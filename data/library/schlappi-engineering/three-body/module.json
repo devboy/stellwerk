@@ -1,0 +1,751 @@
+{
+  "id": "schlappi-engineering/three-body",
+  "manufacturer": "Schlappi Engineering",
+  "model": "Three Body",
+  "variant": "",
+  "hp": 30,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Three digital oscillators wired to each other for phase and frequency modulation, each free running or locked to a ratio of another. It makes clangorous and evolving tones and also works as three separate oscillators.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 95,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://schlappiengineering.com/products/three-body",
+    "label": "Schlappi product page (archived copy): 95mA on +12V (less than 200mA on startup) and 50mA on -12V"
+  },
+  "ports": [
+    {
+      "id": "phaseIn1",
+      "label": "PHASE 1 IN",
+      "xMm": 5.92,
+      "yMm": 98.89,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "fm1",
+      "label": "FM 1",
+      "xMm": 16.77,
+      "yMm": 98.89,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "fmIndex1Cv",
+      "label": "FM INDEX 1",
+      "xMm": 27.42,
+      "yMm": 98.89,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "sync1",
+      "label": "SYNC 1",
+      "xMm": 38.27,
+      "yMm": 98.89,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "fm2",
+      "label": "FM 2",
+      "xMm": 49.12,
+      "yMm": 98.89,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "phase1",
+      "label": "PHASE 1",
+      "xMm": 59.97,
+      "yMm": 98.89,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "phase1IndexCv",
+      "label": "PHASE 1 INDEX",
+      "xMm": 70.82,
+      "yMm": 98.89,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "phase2",
+      "label": "PHASE 2",
+      "xMm": 81.37,
+      "yMm": 98.89,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "phase2IndexCv",
+      "label": "PHASE 2 INDEX",
+      "xMm": 92.22,
+      "yMm": 98.89,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "sync2",
+      "label": "SYNC 2",
+      "xMm": 103.08,
+      "yMm": 98.89,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "phaseIn3",
+      "label": "PHASE 3 IN",
+      "xMm": 113.93,
+      "yMm": 98.89,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "fm3",
+      "label": "FM 3",
+      "xMm": 124.78,
+      "yMm": 98.89,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "fmIndex3Cv",
+      "label": "FM INDEX 3",
+      "xMm": 135.63,
+      "yMm": 98.89,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "sync3",
+      "label": "SYNC 3",
+      "xMm": 146.48,
+      "yMm": 98.89,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "sine1",
+      "label": "SINE 1",
+      "xMm": 5.92,
+      "yMm": 112.37,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "tri1",
+      "label": "TRIANGLE 1",
+      "xMm": 16.77,
+      "yMm": 112.37,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "saw1",
+      "label": "SAW 1",
+      "xMm": 27.42,
+      "yMm": 112.37,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "square1",
+      "label": "SQUARE 1",
+      "xMm": 38.27,
+      "yMm": 112.37,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "sine2",
+      "label": "SINE 2",
+      "xMm": 49.12,
+      "yMm": 112.37,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "cosine2",
+      "label": "COSINE 2",
+      "xMm": 59.97,
+      "yMm": 112.37,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "tri2",
+      "label": "TRIANGLE 2",
+      "xMm": 70.82,
+      "yMm": 112.37,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "saw2",
+      "label": "SAW 2",
+      "xMm": 81.37,
+      "yMm": 112.37,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "cosaw2",
+      "label": "COSAW 2",
+      "xMm": 92.22,
+      "yMm": 112.37,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "square2",
+      "label": "SQUARE 2",
+      "xMm": 103.08,
+      "yMm": 112.37,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "sine3",
+      "label": "SINE 3",
+      "xMm": 113.93,
+      "yMm": 112.37,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "tri3",
+      "label": "TRIANGLE 3",
+      "xMm": 124.78,
+      "yMm": 112.37,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "saw3",
+      "label": "SAW 3",
+      "xMm": 135.63,
+      "yMm": 112.37,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "square3",
+      "label": "SQUARE 3",
+      "xMm": 146.48,
+      "yMm": 112.37,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "transpose",
+      "label": "TRANSPOSE",
+      "xMm": 7.03,
+      "yMm": 69.98,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "vOct1",
+      "label": "V/OCT RATIO 1",
+      "xMm": 7.03,
+      "yMm": 83.37,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "vOct2",
+      "label": "V/OCT RATIO 2",
+      "xMm": 107.23,
+      "yMm": 82.96,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "vOct3",
+      "label": "V/OCT RATIO 3",
+      "xMm": 145.17,
+      "yMm": 83.16,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.0
+    }
+  ],
+  "controls": [
+    {
+      "id": "coarse1",
+      "label": "COARSE MULT 1",
+      "kind": "knob",
+      "xMm": 25.49,
+      "yMm": 22.11,
+      "diameterMm": 13.0,
+      "color": "#d4d5d8",
+      "bodyColor": "#d4d5d8",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#17171a",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "fine1",
+      "label": "FINE DIV 1",
+      "kind": "knob",
+      "xMm": 50.84,
+      "yMm": 38.54,
+      "diameterMm": 13.0,
+      "color": "#d4d5d8",
+      "bodyColor": "#d4d5d8",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#17171a",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "fmIndex1",
+      "label": "FM INDEX 1",
+      "kind": "knob",
+      "xMm": 25.49,
+      "yMm": 48.68,
+      "diameterMm": 13.0,
+      "color": "#d4d5d8",
+      "bodyColor": "#d4d5d8",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#17171a",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "phaseCv1",
+      "label": "PHASE CV 1",
+      "kind": "knob",
+      "xMm": 25.49,
+      "yMm": 75.36,
+      "diameterMm": 13.0,
+      "color": "#d4d5d8",
+      "bodyColor": "#d4d5d8",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#17171a",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "phase1Index",
+      "label": "PHASE 1 INDEX",
+      "kind": "knob",
+      "xMm": 50.84,
+      "yMm": 64.1,
+      "diameterMm": 13.0,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "coarse2",
+      "label": "COARSE MULT 2",
+      "kind": "knob",
+      "xMm": 76.2,
+      "yMm": 22.11,
+      "diameterMm": 13.0,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "fine2",
+      "label": "FINE DIV 2",
+      "kind": "knob",
+      "xMm": 76.2,
+      "yMm": 48.48,
+      "diameterMm": 13.0,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "fmCv2",
+      "label": "FM CV 2",
+      "kind": "knob",
+      "xMm": 76.4,
+      "yMm": 75.05,
+      "diameterMm": 13.0,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "phase2Index",
+      "label": "PHASE 2 INDEX",
+      "kind": "knob",
+      "xMm": 102.87,
+      "yMm": 64.1,
+      "diameterMm": 13.0,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "coarse3",
+      "label": "COARSE MULT 3",
+      "kind": "knob",
+      "xMm": 128.23,
+      "yMm": 22.11,
+      "diameterMm": 13.0,
+      "color": "#d4d5d8",
+      "bodyColor": "#d4d5d8",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#17171a",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "fine3",
+      "label": "FINE DIV 3",
+      "kind": "knob",
+      "xMm": 102.57,
+      "yMm": 38.54,
+      "diameterMm": 13.0,
+      "color": "#d4d5d8",
+      "bodyColor": "#d4d5d8",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#17171a",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "fmIndex3",
+      "label": "FM INDEX 3",
+      "kind": "knob",
+      "xMm": 128.23,
+      "yMm": 48.88,
+      "diameterMm": 13.0,
+      "color": "#d4d5d8",
+      "bodyColor": "#d4d5d8",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#17171a",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "phaseCv3",
+      "label": "PHASE CV 3",
+      "kind": "knob",
+      "xMm": 128.13,
+      "yMm": 75.05,
+      "diameterMm": 13.0,
+      "color": "#d4d5d8",
+      "bodyColor": "#d4d5d8",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#17171a",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "type1",
+      "label": "TYPE 1",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 7.03,
+      "yMm": 30.93,
+      "diameterMm": 5.6,
+      "options": [
+        "RATIO",
+        "FREE"
+      ],
+      "default": "FREE",
+      "nut": "round"
+    },
+    {
+      "id": "fmMode1",
+      "label": "FM MODE 1",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 7.03,
+      "yMm": 43.81,
+      "diameterMm": 5.6,
+      "options": [
+        "LIN",
+        "EXP"
+      ],
+      "default": "EXP",
+      "nut": "round"
+    },
+    {
+      "id": "range1",
+      "label": "RANGE 1",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 7.03,
+      "yMm": 57.0,
+      "diameterMm": 5.6,
+      "options": [
+        "LOW/DIV",
+        "HI/MULT"
+      ],
+      "default": "HI/MULT",
+      "nut": "round"
+    },
+    {
+      "id": "type3",
+      "label": "TYPE 3",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 145.17,
+      "yMm": 30.93,
+      "diameterMm": 5.6,
+      "options": [
+        "RATIO",
+        "FREE"
+      ],
+      "default": "FREE",
+      "nut": "round"
+    },
+    {
+      "id": "fmMode3",
+      "label": "FM MODE 3",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 145.17,
+      "yMm": 43.81,
+      "diameterMm": 5.6,
+      "options": [
+        "LIN",
+        "EXP"
+      ],
+      "default": "EXP",
+      "nut": "round"
+    },
+    {
+      "id": "range3",
+      "label": "RANGE 3",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 145.17,
+      "yMm": 57.0,
+      "diameterMm": 5.6,
+      "options": [
+        "LOW/DIV",
+        "HI/MULT"
+      ],
+      "default": "HI/MULT",
+      "nut": "round"
+    },
+    {
+      "id": "type2",
+      "label": "TYPE 2",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 45.98,
+      "yMm": 81.95,
+      "diameterMm": 5.6,
+      "options": [
+        "RATIO",
+        "FREE"
+      ],
+      "default": "FREE",
+      "nut": "round"
+    },
+    {
+      "id": "fmMode2",
+      "label": "FM MODE 2",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 56.02,
+      "yMm": 81.95,
+      "diameterMm": 5.6,
+      "options": [
+        "LIN",
+        "EXP"
+      ],
+      "default": "EXP",
+      "nut": "round"
+    },
+    {
+      "id": "range2",
+      "label": "RANGE 2",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 97.09,
+      "yMm": 81.95,
+      "diameterMm": 5.6,
+      "options": [
+        "LOW/DIV",
+        "HI/MULT"
+      ],
+      "default": "HI/MULT",
+      "nut": "round"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.54,
+      "y": 2.74
+    },
+    {
+      "x": 144.86,
+      "y": 2.74
+    },
+    {
+      "x": 7.54,
+      "y": 125.46
+    },
+    {
+      "x": 144.86,
+      "y": 125.46
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20241226223820/https://schlappiengineering.com/products/three-body",
+      "label": "Schlappi Engineering product page (web archive): 30HP, 30mm depth, current, front pictures silver and black"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0549/4538/2479/files/three_body_manual_01302023a.pdf?v=1675128787",
+      "label": "Schlappi Engineering Three Body manual: jacks, switches, voltages"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "controls": {
+        "coarse1": {
+          "color": "#17171a",
+          "bodyColor": "#17171a",
+          "markColor": "#f4f4f2"
+        },
+        "fine1": {
+          "color": "#17171a",
+          "bodyColor": "#17171a",
+          "markColor": "#f4f4f2"
+        },
+        "fmIndex1": {
+          "color": "#17171a",
+          "bodyColor": "#17171a",
+          "markColor": "#f4f4f2"
+        },
+        "phaseCv1": {
+          "color": "#17171a",
+          "bodyColor": "#17171a",
+          "markColor": "#f4f4f2"
+        },
+        "phase1Index": {
+          "color": "#d4d5d8",
+          "bodyColor": "#d4d5d8",
+          "markColor": "#17171a"
+        },
+        "coarse2": {
+          "color": "#d4d5d8",
+          "bodyColor": "#d4d5d8",
+          "markColor": "#17171a"
+        },
+        "fine2": {
+          "color": "#d4d5d8",
+          "bodyColor": "#d4d5d8",
+          "markColor": "#17171a"
+        },
+        "fmCv2": {
+          "color": "#d4d5d8",
+          "bodyColor": "#d4d5d8",
+          "markColor": "#17171a"
+        },
+        "phase2Index": {
+          "color": "#d4d5d8",
+          "bodyColor": "#d4d5d8",
+          "markColor": "#17171a"
+        },
+        "coarse3": {
+          "color": "#17171a",
+          "bodyColor": "#17171a",
+          "markColor": "#f4f4f2"
+        },
+        "fine3": {
+          "color": "#17171a",
+          "bodyColor": "#17171a",
+          "markColor": "#f4f4f2"
+        },
+        "fmIndex3": {
+          "color": "#17171a",
+          "bodyColor": "#17171a",
+          "markColor": "#f4f4f2"
+        },
+        "phaseCv3": {
+          "color": "#17171a",
+          "bodyColor": "#17171a",
+          "markColor": "#f4f4f2"
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver"
+}

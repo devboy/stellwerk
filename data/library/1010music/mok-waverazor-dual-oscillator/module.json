@@ -5,7 +5,6 @@
   "variant": "",
   "hp": 26,
   "panelHeightMm": 128.5,
-  "depthMm": 25,
   "description": "Dual digital oscillator that slices waveforms into segments for complex timbres, with touch screen editing, CV inputs and MIDI. Discontinued.",
   "does": [
     "source"
@@ -352,10 +351,6 @@
     {
       "url": "https://1010music.com/wp-content/uploads/2019/09/Waverazor_Dual_Oscillator_Manual.pdf",
       "label": "Waverazor Dual Oscillator Manual v1.0: jacks, directions, signals, controls"
-    },
-    {
-      "url": "https://www.perfectcircuit.com/1010-music-waverazor.html",
-      "label": "Perfect Circuit dealer page: depth 25 mm"
     }
   ],
   "annotationStatus": "Places and sizes of jacks and controls are approximate.",

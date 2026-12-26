@@ -1,0 +1,276 @@
+{
+  "id": "happy-nerding/6xmix",
+  "manufacturer": "Happy Nerding",
+  "model": "6xMIX",
+  "aliases": [
+    "6x MIX"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Six-channel AC-coupled mixer in three pairs, each pair with its own output and lamp and a concentric knob for its two inputs. Switches pass a pair on into the next for two, four or six inputs to one output.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://happynerding.com/category/6xmix/",
+    "label": "Maker page: 50 mA +12V, 50 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "a1In",
+      "label": "A 1",
+      "xMm": 5.5,
+      "yMm": 85.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 80
+    },
+    {
+      "id": "b1In",
+      "label": "B 1",
+      "xMm": 15.15,
+      "yMm": 85.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "mix1Out",
+      "label": "A+B 1",
+      "xMm": 24.95,
+      "yMm": 85.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "a2In",
+      "label": "A 2",
+      "xMm": 5.5,
+      "yMm": 97.55,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "b2In",
+      "label": "B 2",
+      "xMm": 15.15,
+      "yMm": 97.55,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 105
+    },
+    {
+      "id": "mix2Out",
+      "label": "A+B 2",
+      "xMm": 24.95,
+      "yMm": 97.55,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "a3In",
+      "label": "A 3",
+      "xMm": 5.5,
+      "yMm": 109.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 140
+    },
+    {
+      "id": "b3In",
+      "label": "B 3",
+      "xMm": 15.15,
+      "yMm": 109.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 25
+    },
+    {
+      "id": "mix3Out",
+      "label": "A+B 3",
+      "xMm": 24.95,
+      "yMm": 109.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 100
+    }
+  ],
+  "controls": [
+    {
+      "id": "levelB1",
+      "label": "Channel 1 B level (outer concentric)",
+      "xMm": 14.85,
+      "yMm": 19.1,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 16.2,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelA1",
+      "label": "Channel 1 A level (inner concentric)",
+      "xMm": 14.85,
+      "yMm": 19.1,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.4,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelB2",
+      "label": "Channel 2 B level (outer concentric)",
+      "xMm": 14.85,
+      "yMm": 42.05,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 16.2,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelA2",
+      "label": "Channel 2 A level (inner concentric)",
+      "xMm": 14.85,
+      "yMm": 42.05,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.4,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelB3",
+      "label": "Channel 3 B level (outer concentric)",
+      "xMm": 14.85,
+      "yMm": 65.0,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 16.2,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelA3",
+      "label": "Channel 3 A level (inner concentric)",
+      "xMm": 14.85,
+      "yMm": 65.0,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.4,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "mix1",
+      "label": "1 > 2 mix switch",
+      "xMm": 26.45,
+      "yMm": 30.3,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "mix",
+        "off"
+      ],
+      "default": "off",
+      "diameterMm": 3,
+      "capWidthMm": 5.2,
+      "capLengthMm": 4.2,
+      "travelMm": 7,
+      "color": "#1c1d1f"
+    },
+    {
+      "id": "mix2",
+      "label": "2 > 3 mix switch",
+      "xMm": 26.45,
+      "yMm": 53.35,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "mix",
+        "off"
+      ],
+      "default": "off",
+      "diameterMm": 3,
+      "capWidthMm": 5.2,
+      "capLengthMm": 4.2,
+      "travelMm": 7,
+      "color": "#1c1d1f"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.35,
+      "y": 3.4
+    },
+    {
+      "x": 7.35,
+      "y": 125.45
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://happynerding.com/category/6xmix/",
+      "label": "Happy Nerding product page: function, inner knob is A and outer is B, width, depth, current, silver and black fronts"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver"
+}

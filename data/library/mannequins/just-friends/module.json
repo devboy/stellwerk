@@ -1,0 +1,349 @@
+{
+  "id": "mannequins/just-friends",
+  "manufacturer": "Mannequins",
+  "model": "Just Friends",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Six linked slope generators that act as envelopes, LFOs or oscillators, their rates spread from one another by a single control. It suits related rhythms and modulation at slow speeds and harmonic voices at audio speed.",
+  "does": [
+    "modulation",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 96,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://github.com/whimsicalraps/Mannequins-Technical-Maps/blob/master/just-friends/just-friends.pdf",
+    "label": "Maker's technical map: 96mA @ +12V, 30mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "run",
+      "label": "RUN",
+      "xMm": 6.82,
+      "yMm": 83.57,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "rampCv",
+      "label": "RAMP CV",
+      "xMm": 18.25,
+      "yMm": 77.23,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "fmCv",
+      "label": "FM IN",
+      "xMm": 29.68,
+      "yMm": 70.89,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "timeCv",
+      "label": "V/8 TIME",
+      "xMm": 41.2,
+      "yMm": 77.23,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "intoneCv",
+      "label": "INTONE CV",
+      "xMm": 29.68,
+      "yMm": 83.57,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "curveCv",
+      "label": "CURVE CV",
+      "xMm": 52.63,
+      "yMm": 83.57,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "xMm": 64.14,
+      "yMm": 83.57,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "trig1",
+      "label": "TRIGGER IDENTITY",
+      "xMm": 6.82,
+      "yMm": 96.25,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "trig2",
+      "label": "TRIGGER 2N",
+      "xMm": 18.25,
+      "yMm": 96.25,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "trig3",
+      "label": "TRIGGER 3N",
+      "xMm": 29.68,
+      "yMm": 96.25,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "trig4",
+      "label": "TRIGGER 4N",
+      "xMm": 41.2,
+      "yMm": 96.25,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "trig5",
+      "label": "TRIGGER 5N",
+      "xMm": 52.63,
+      "yMm": 96.25,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "trig6",
+      "label": "TRIGGER 6N",
+      "xMm": 64.14,
+      "yMm": 96.25,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "out1",
+      "label": "IDENTITY",
+      "xMm": 6.82,
+      "yMm": 113.13,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "out2",
+      "label": "2N",
+      "xMm": 18.25,
+      "yMm": 113.13,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "out3",
+      "label": "3N",
+      "xMm": 29.68,
+      "yMm": 113.13,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "out4",
+      "label": "4N",
+      "xMm": 41.2,
+      "yMm": 113.13,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "out5",
+      "label": "5N",
+      "xMm": 52.63,
+      "yMm": 113.13,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "out6",
+      "label": "6N",
+      "xMm": 64.14,
+      "yMm": 113.13,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "intone",
+      "label": "INTONE",
+      "xMm": 18.96,
+      "yMm": 19.38,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "smooth"
+    },
+    {
+      "id": "time",
+      "label": "TIME",
+      "xMm": 52.63,
+      "yMm": 26.34,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 20.2,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "notched"
+    },
+    {
+      "id": "ramp",
+      "label": "RAMP",
+      "xMm": 11.37,
+      "yMm": 43.21,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "smooth"
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 36.64,
+      "yMm": 51.25,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13.8,
+      "color": "#f1f1ee",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#8a8b8e",
+      "grip": "smooth",
+      "faceShare": 0.72
+    },
+    {
+      "id": "curve",
+      "label": "CURVE",
+      "xMm": 58.96,
+      "yMm": 63.21,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "smooth"
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 6.82,
+      "yMm": 70.89,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "axis": "horizontal",
+      "options": [
+        "transient",
+        "sustain",
+        "cycle"
+      ],
+      "default": "transient",
+      "diameterMm": 4.6,
+      "nut": "round"
+    },
+    {
+      "id": "range",
+      "label": "sound/shape",
+      "xMm": 18.25,
+      "yMm": 63.57,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "shape",
+        "sound"
+      ],
+      "default": "shape",
+      "diameterMm": 4.6,
+      "nut": "round"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/whimsicalraps/Mannequins-Technical-Maps/blob/master/just-friends/just-friends.pdf",
+      "label": "Maker's technical map: HP, depth, current, functions"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0714/9931/files/JFv2-Manual-6x17-web.pdf",
+      "label": "Maker's user manual: jacks, switches, current"
+    },
+    {
+      "url": "https://github.com/whimsicalraps/MannequinsPanels/blob/master/JustFriends.pdf",
+      "label": "Maker's panel drawing: places and printed names"
+    },
+    {
+      "url": "https://www.elevatorsound.com/product/mannequins-just-friends-eurorack-manifold-envelope-generator-utility-module",
+      "label": "Authorised dealer photo: knobs, colours, lamps"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

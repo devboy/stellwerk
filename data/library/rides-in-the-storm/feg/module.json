@@ -1,0 +1,199 @@
+{
+  "id": "rides-in-the-storm/feg",
+  "manufacturer": "Rides in the Storm",
+  "model": "FEG",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "An analog ADSR envelope with a snappy exponential curve, loop and one-shot modes, a manual gate button, voltage control of two time ranges and an inverted output. Good for percussive shapes and looping modulation.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://rides-in-the-storm.de/modules/feg",
+    "label": "Maker page: Power consumption: +30mA/-20mA"
+  },
+  "ports": [
+    {
+      "id": "trigGate",
+      "label": "TRIG GATE in",
+      "xMm": 4.87,
+      "yMm": 15.9,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 50
+    },
+    {
+      "id": "speedCv",
+      "label": "S/F 1V in",
+      "xMm": 15.12,
+      "yMm": 15.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 2
+    },
+    {
+      "id": "env",
+      "label": "OUT",
+      "xMm": 4.87,
+      "yMm": 112.68,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "inverse",
+      "label": "INV",
+      "xMm": 15.12,
+      "yMm": 112.68,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "attack",
+      "label": "attack",
+      "kind": "knob",
+      "xMm": 10.12,
+      "yMm": 31.96,
+      "diameterMm": 11.15,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "grip": "faceted",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#e8e8e8",
+      "faceShare": 0.9,
+      "default": 5
+    },
+    {
+      "id": "decay",
+      "label": "decay",
+      "kind": "knob",
+      "xMm": 10.12,
+      "yMm": 56.38,
+      "diameterMm": 11.15,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "grip": "faceted",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#e8e8e8",
+      "faceShare": 0.9,
+      "default": 5
+    },
+    {
+      "id": "sustain",
+      "label": "sustain",
+      "kind": "knob",
+      "xMm": 10.12,
+      "yMm": 79.74,
+      "diameterMm": 11.15,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "grip": "faceted",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#e8e8e8",
+      "faceShare": 0.9,
+      "default": 5
+    },
+    {
+      "id": "release",
+      "label": "release",
+      "kind": "knob",
+      "xMm": 10.12,
+      "yMm": 103.91,
+      "diameterMm": 11.15,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "grip": "faceted",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#e8e8e8",
+      "faceShare": 0.9,
+      "default": 5
+    },
+    {
+      "id": "man",
+      "label": "MAN manual gate",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 4.63,
+      "yMm": 41.96,
+      "diameterMm": 6.88,
+      "color": "#c81c22"
+    },
+    {
+      "id": "fastSlow",
+      "label": "F/S fast/slow",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 15.28,
+      "yMm": 41.96,
+      "diameterMm": 6.88,
+      "color": "#161618"
+    },
+    {
+      "id": "loop",
+      "label": "LOOP",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 4.87,
+      "yMm": 87.69,
+      "diameterMm": 6.88,
+      "color": "#e6e3da"
+    },
+    {
+      "id": "oneShot",
+      "label": "1SHOT",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 15.2,
+      "yMm": 87.69,
+      "diameterMm": 6.88,
+      "color": "#e6e3da"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3.03
+    },
+    {
+      "x": 12.5,
+      "y": 125.47
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://rides-in-the-storm.de/modules/feg",
+      "label": "Rides in the Storm module page: 4 HP, current"
+    },
+    {
+      "url": "https://framerusercontent.com/assets/V5cBvePa6GkdIBWjgyqCXLEjxk.pdf",
+      "label": "Rides in the Storm manual: jacks and controls"
+    },
+    {
+      "url": "https://framerusercontent.com/images/jVnoIeab787YvNGmYvZmKCZYeI.webp",
+      "label": "Maker's product picture: front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

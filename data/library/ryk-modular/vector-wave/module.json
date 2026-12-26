@@ -16,8 +16,8 @@
     "plus5Ma": 0
   },
   "powerSource": {
-    "url": "https://www.dropbox.com/s/hoifnqrvonp6qck/Vector_Wave_Manual_V1.24.pdf?dl=0",
-    "label": "Maker manual, power: Power consumption 60 mA +12V 5 mA -12V 0 mA 5V"
+    "url": "https://www.analoguehaven.com/ryk-modular/vector-wave/manual.pdf",
+    "label": "User manual V1.24 (copy at Analogue Haven), power: Power consumption 60 mA +12V 5 mA -12V 0 mA 5V"
   },
   "ports": [
     {
@@ -264,11 +264,7 @@
     },
     {
       "url": "https://www.analoguehaven.com/ryk-modular/vector-wave/manual.pdf",
-      "label": "User manual, firmware 1.24 (hosted by Analogue Haven): names, jacks, 17 HP, 25 mm"
-    },
-    {
-      "url": "https://www.dropbox.com/s/hoifnqrvonp6qck/Vector_Wave_Manual_V1.24.pdf?dl=0",
-      "label": "Maker manual, power: Power consumption 60 mA +12V 5 mA -12V 0 mA 5V"
+      "label": "User manual, firmware 1.24 (hosted by Analogue Haven): names, jacks, 17 HP, 25 mm, current"
     }
   ],
   "screens": [

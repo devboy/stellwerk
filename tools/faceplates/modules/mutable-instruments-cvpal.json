@@ -1,0 +1,137 @@
+{
+  "variants": {
+    "mutable-instruments/cvpal": {
+      "panel": "#e7e6e7",
+      "ink": "#1d1d1f",
+      "grey": "#77787b",
+      "pale": "#b9babc",
+      "well": "#6d6e71",
+      "onWell": "#f4f3ee",
+      "rose": "#c8325a",
+      "teal": "#00939b",
+      "lamp": "#c9574f",
+      "finish": "satin"
+    }
+  },
+  "maker": "Mutable Instruments",
+  "screwStyle": "hole",
+  "type": {
+    "all": {
+      "weight": 750
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 10.13,
+      "y": 42.65,
+      "d": 4.6,
+      "color": "#4fae5a"
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        4.5,
+        21.33,
+        11.27,
+        12.23
+      ],
+      "fill": "$ink",
+      "radius": 0.3
+    },
+    {
+      "box": [
+        5.85,
+        23.02,
+        8.57,
+        8.85
+      ],
+      "fill": "$grey",
+      "radius": 0.3
+    },
+    {
+      "text": "USB",
+      "at": [
+        10.13,
+        36.11
+      ],
+      "cap": 2.1,
+      "length": 5.4
+    },
+    {
+      "text": "OUT 1",
+      "at": [
+        10.13,
+        62.03
+      ],
+      "cap": 2.1,
+      "length": 8
+    },
+    {
+      "text": "OUT 2",
+      "at": [
+        10.13,
+        76.08
+      ],
+      "cap": 2.1,
+      "length": 8
+    },
+    {
+      "text": "GATE 1",
+      "at": [
+        10.13,
+        90.01
+      ],
+      "cap": 2.1,
+      "length": 9.6
+    },
+    {
+      "text": "GATE 2",
+      "at": [
+        10.13,
+        103.94
+      ],
+      "cap": 2.1,
+      "length": 9.6
+    },
+    {
+      "line": [
+        [
+          1.44,
+          119.21
+        ],
+        [
+          19.19,
+          119.21
+        ]
+      ],
+      "color": "$pale",
+      "weight": 0.7
+    }
+  ],
+  "title": {
+    "text": "CVpal",
+    "at": [
+      10.16,
+      14.8
+    ],
+    "cap": 2.9,
+    "length": 10.4,
+    "weight": 450
+  },
+  "sign": {
+    "text": "Mutable",
+    "at": [
+      14.6,
+      3.2
+    ],
+    "cap": 1.5,
+    "length": 7.6
+  }
+}

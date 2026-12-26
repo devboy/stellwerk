@@ -1,0 +1,138 @@
+{
+  "id": "rides-in-the-storm/con",
+  "manufacturer": "Rides in the Storm",
+  "model": "CON",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "description": "Two channels that bring line level signals up to modular level and two that bring modular level down to line level. Good for getting outside instruments into a patch and sending the result to a mixer.",
+  "does": [
+    "connection",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://rides-in-the-storm.de/modules/con",
+    "label": "Maker page: Power consumption: +/- 10mA"
+  },
+  "ports": [
+    {
+      "id": "modInA",
+      "label": "mod to line: A in",
+      "xMm": 5,
+      "yMm": 15.98,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 32
+    },
+    {
+      "id": "modInB",
+      "label": "mod to line: B in",
+      "xMm": 5,
+      "yMm": 28.68,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 34
+    },
+    {
+      "id": "lineOutA",
+      "label": "mod to line: A out",
+      "xMm": 5,
+      "yMm": 40.57,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "lineOutB",
+      "label": "mod to line: B out",
+      "xMm": 5,
+      "yMm": 52.69,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "lineInA",
+      "label": "line to mod: A in",
+      "xMm": 5,
+      "yMm": 76.46,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "lineInB",
+      "label": "line to mod: B in",
+      "xMm": 5,
+      "yMm": 88.26,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 36
+    },
+    {
+      "id": "modOutA",
+      "label": "line to mod: A out",
+      "xMm": 5,
+      "yMm": 100.06,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 33
+    },
+    {
+      "id": "modOutB",
+      "label": "line to mod: B out",
+      "xMm": 5,
+      "yMm": 112.27,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 6
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 7.62,
+      "y": 3.2
+    },
+    {
+      "x": 2.79,
+      "y": 125.39
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://rides-in-the-storm.de/modules/con",
+      "label": "Rides in the Storm module page: 2 HP, current"
+    },
+    {
+      "url": "https://framerusercontent.com/assets/LCMF5GvPc1Yk3FUDJiYgHiCRk.pdf",
+      "label": "Rides in the Storm manual: jacks and controls"
+    },
+    {
+      "url": "https://framerusercontent.com/images/qOdqKj4AqwpuJZInUwdtu3tTHk.webp",
+      "label": "Maker's product picture: front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

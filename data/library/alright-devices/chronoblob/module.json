@@ -1,0 +1,272 @@
+{
+  "id": "alright-devices/chronoblob",
+  "manufacturer": "Alright Devices",
+  "model": "Chronoblob",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "A digital delay that follows an external clock or sweeps freely, with voltage control of time and feedback, a send and return in the feedback path and a hold function that loops the buffer. Good for echoes, pitch smears and stutters.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 90,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "http://docs.alrightdevices.com/chronoblob_manual_1.1.0.pdf",
+    "label": "Maker manual: +12V / 90mA, -12V / 30mA"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 6.35,
+      "yMm": 92.61,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "send",
+      "label": "SEND",
+      "xMm": 18.88,
+      "yMm": 92.61,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "return",
+      "label": "RETURN",
+      "xMm": 31.51,
+      "yMm": 92.61,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 44.13,
+      "yMm": 92.61,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "timeCv",
+      "label": "TIME CV",
+      "xMm": 6.35,
+      "yMm": 111.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "fdbkCv",
+      "label": "FDBK CV",
+      "xMm": 18.88,
+      "yMm": 111.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 95
+    },
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 31.51,
+      "yMm": 111.7,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "holdGate",
+      "label": "HOLD gate",
+      "xMm": 44.13,
+      "yMm": 111.7,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 50
+    }
+  ],
+  "controls": [
+    {
+      "id": "time",
+      "label": "TIME",
+      "kind": "knob",
+      "xMm": 13.23,
+      "yMm": 24.59,
+      "default": 5,
+      "diameterMm": 14.59,
+      "color": "#f6f6f4",
+      "bodyColor": "#1b1b1d",
+      "grip": "fluted",
+      "flutes": 8,
+      "mark": "tab",
+      "markColor": "#f6f6f4",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1b1b1d",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "feedback",
+      "label": "FDBK",
+      "kind": "knob",
+      "xMm": 38.47,
+      "yMm": 24.59,
+      "default": 5,
+      "diameterMm": 14.59,
+      "color": "#f6f6f4",
+      "bodyColor": "#1b1b1d",
+      "grip": "fluted",
+      "flutes": 8,
+      "mark": "tab",
+      "markColor": "#f6f6f4",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1b1b1d",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "timeAtt",
+      "label": "TIME CV amount",
+      "kind": "knob",
+      "xMm": 12.82,
+      "yMm": 49.58,
+      "default": 0,
+      "diameterMm": 14.59,
+      "color": "#f6f6f4",
+      "bodyColor": "#1b1b1d",
+      "grip": "fluted",
+      "flutes": 8,
+      "mark": "tab",
+      "markColor": "#f6f6f4",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1b1b1d",
+        "knob": 0.82
+      },
+      "min": -5,
+      "max": 5
+    },
+    {
+      "id": "dryWet",
+      "label": "DRY/WET",
+      "kind": "knob",
+      "xMm": 37.98,
+      "yMm": 49.58,
+      "default": 5,
+      "diameterMm": 14.59,
+      "color": "#f6f6f4",
+      "bodyColor": "#1b1b1d",
+      "grip": "fluted",
+      "flutes": 8,
+      "mark": "tab",
+      "markColor": "#f6f6f4",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1b1b1d",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "hold",
+      "label": "HOLD",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 9.62,
+      "yMm": 77.2,
+      "diameterMm": 5.41,
+      "color": "#19191b",
+      "bezel": "#19191b"
+    },
+    {
+      "id": "range",
+      "label": "RANGE",
+      "kind": "switch",
+      "physicalType": "slide",
+      "xMm": 25.28,
+      "yMm": 71.13,
+      "options": [
+        "SHORT",
+        "LONG"
+      ],
+      "default": "LONG",
+      "diameterMm": 3.4,
+      "travelMm": 4.4,
+      "color": "#141416",
+      "capWidthMm": 3,
+      "capLengthMm": 2.2
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "kind": "switch",
+      "physicalType": "slide",
+      "xMm": 40.93,
+      "yMm": 71.13,
+      "options": [
+        "CROSSFADE",
+        "RESAMPLE"
+      ],
+      "default": "RESAMPLE",
+      "diameterMm": 3.4,
+      "travelMm": 4.4,
+      "color": "#141416",
+      "capWidthMm": 3,
+      "capLengthMm": 2.2
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.82,
+      "y": 2.79
+    },
+    {
+      "x": 42.98,
+      "y": 2.79
+    },
+    {
+      "x": 7.82,
+      "y": 124.73
+    },
+    {
+      "x": 42.98,
+      "y": 124.73
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://alrightdevices.bigcartel.com/product/chronoblob",
+      "label": "Maker shop page: discontinued, 10 HP, depth, current, photo"
+    },
+    {
+      "url": "http://docs.alrightdevices.com/chronoblob_manual_1.1.0.pdf",
+      "label": "Maker manual: controls, jacks, switch positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

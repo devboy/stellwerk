@@ -1,0 +1,248 @@
+{
+  "id": "threetom-modular/steves-ms-22",
+  "manufacturer": "ThreeTom Modular",
+  "model": "Steve's MS-22",
+  "aliases": ["MS-22", "MS22 Dual VCF"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "A voltage controlled low-pass and high-pass filter in series, after the Korg MS-20, with switches that send one modulation input to spread, resonance and gain. It goes from band-pass sweeps to pings and screaming self-oscillation in very little width.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 100,
+    "minus12Ma": 100,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.threetom.com/wp-content/uploads/2019/12/MS-22-manual-31-12-2019.pdf",
+    "label": "ThreeTom manual: +12V 100mA max, -12V 100mA max"
+  },
+  "ports": [
+    {
+      "id": "fcv",
+      "label": "FCV",
+      "xMm": 5.23,
+      "yMm": 99.85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "acv",
+      "label": "ACV",
+      "xMm": 15.05,
+      "yMm": 99.85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 5.23,
+      "yMm": 112.94,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 15.05,
+      "yMm": 112.94,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "link",
+      "label": "LPF-HPF link",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 3.85,
+      "yMm": 14.5,
+      "diameterMm": 4,
+      "collar": "#a8202c",
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "options": [
+        "50%",
+        "0%",
+        "100%"
+      ],
+      "default": 1,
+      "nut": "round"
+    },
+    {
+      "id": "spreadMod",
+      "label": "HPF mod",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 3.85,
+      "yMm": 28.58,
+      "diameterMm": 4,
+      "collar": "#a8202c",
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "options": [
+        "-",
+        "0",
+        "+"
+      ],
+      "default": 1,
+      "nut": "round"
+    },
+    {
+      "id": "resonanceMod",
+      "label": "Resonance mod",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 3.85,
+      "yMm": 42.65,
+      "diameterMm": 4,
+      "collar": "#a8202c",
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "options": [
+        "-",
+        "0",
+        "+"
+      ],
+      "default": 1,
+      "nut": "round"
+    },
+    {
+      "id": "gainMod",
+      "label": "Gain mod",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 3.85,
+      "yMm": 56.73,
+      "diameterMm": 4,
+      "collar": "#a8202c",
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "options": [
+        "-",
+        "0",
+        "+"
+      ],
+      "default": 1,
+      "nut": "round"
+    },
+    {
+      "id": "frequency",
+      "label": "Frequency",
+      "kind": "knob",
+      "xMm": 12.97,
+      "yMm": 14.4,
+      "default": 5,
+      "diameterMm": 10,
+      "color": "#1c1d1f",
+      "bodyColor": "#1c1d1f",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "spread",
+      "label": "Spread",
+      "kind": "knob",
+      "xMm": 12.97,
+      "yMm": 28.58,
+      "default": 5,
+      "diameterMm": 10,
+      "color": "#1c1d1f",
+      "bodyColor": "#1c1d1f",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "resonance",
+      "label": "Resonance",
+      "kind": "knob",
+      "xMm": 12.97,
+      "yMm": 42.65,
+      "default": 5,
+      "diameterMm": 10,
+      "color": "#1c1d1f",
+      "bodyColor": "#1c1d1f",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "gain",
+      "label": "Gain",
+      "kind": "knob",
+      "xMm": 12.97,
+      "yMm": 56.73,
+      "default": 5,
+      "diameterMm": 10,
+      "color": "#1c1d1f",
+      "bodyColor": "#1c1d1f",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "acvAmount",
+      "label": "ACV amount",
+      "kind": "knob",
+      "xMm": 12.77,
+      "yMm": 70.71,
+      "default": 5,
+      "diameterMm": 10,
+      "color": "#1c1d1f",
+      "bodyColor": "#1c1d1f",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "fcvAmount",
+      "label": "FCV amount",
+      "kind": "knob",
+      "xMm": 12.77,
+      "yMm": 84.78,
+      "default": 5,
+      "diameterMm": 10,
+      "color": "#1c1d1f",
+      "bodyColor": "#1c1d1f",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "screws": [
+    {
+      "x": 3.94,
+      "y": 3
+    },
+    {
+      "x": 3.85,
+      "y": 125.63
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.threetom.com/product/steves-ms-22-dual-vcf-module/",
+      "label": "ThreeTom product page: 4 HP, 45 mm, jacks, controls, panel pictures"
+    },
+    {
+      "url": "https://www.threetom.com/wp-content/uploads/2019/12/MS-22-manual-31-12-2019.pdf",
+      "label": "ThreeTom manual: front panel parts, signal paths (they put the FCV attenuator below the ACV one; its parts table has them swapped), switch functions, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

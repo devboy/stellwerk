@@ -1,0 +1,986 @@
+{
+ "variants": {
+  "bastl-instruments/crust": {
+   "panel": "#1b1a20",
+   "ink": "#eeeeec",
+   "olive": "#8a8148",
+   "finish": "brushed"
+  }
+ },
+ "maker": "BASTL",
+ "sign": {
+  "at": [
+   19.8,
+   123.4
+  ],
+  "cap": 2.2,
+  "length": 12.6
+ },
+ "screwStyle": "oval",
+ "title": {
+  "text": "CRUST",
+  "at": [
+   20.3,
+   2.6
+  ],
+  "cap": 2.9,
+  "length": 15.4,
+  "weight": 700
+ },
+ "parts": [
+  {
+   "match": [
+    "jack:*",
+    "knob:*",
+    "button:*",
+    "fader:*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "HARD HITTING DRUM & BEYOND",
+   "at": [
+    18.4,
+    5.4
+   ],
+   "cap": 1.44,
+   "length": 34.4
+  },
+  {
+   "text": "OCTAVE",
+   "at": [
+    5,
+    14.25
+   ],
+   "cap": 1.44,
+   "length": 7,
+   "color": "$panel",
+   "badge": {
+    "fill": "$olive",
+    "shape": "pill",
+    "width": 8.5,
+    "height": 2.55
+   }
+  },
+  {
+   "text": "TUNE",
+   "at": [
+    5,
+    17.15
+   ],
+   "cap": 1.44,
+   "length": 4.6
+  },
+  {
+   "arc": [
+    20.6,
+    14
+   ],
+   "r": 8.7,
+   "from": 138,
+   "to": 249,
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     12.5,
+     17.15
+    ],
+    [
+     9.6,
+     17.15
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "icon": "left",
+   "at": [
+    9,
+    17.15
+   ],
+   "size": 1.5
+  },
+  {
+   "line": [
+    [
+     26.4,
+     20.5
+    ],
+    [
+     32.6,
+     20.1
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "text": "LONG",
+   "at": [
+    29.4,
+    21.6
+   ],
+   "cap": 1.44,
+   "length": 4.6
+  },
+  {
+   "text": "SEMI",
+   "at": [
+    35.5,
+    12.9
+   ],
+   "cap": 1.44,
+   "length": 4.6
+  },
+  {
+   "text": "SWEEP",
+   "at": [
+    35.5,
+    15.45
+   ],
+   "cap": 1.44,
+   "length": 6,
+   "color": "$panel",
+   "badge": {
+    "fill": "$olive",
+    "shape": "pill",
+    "width": 8.6,
+    "height": 2.55
+   }
+  },
+  {
+   "text": "DETUNE",
+   "at": [
+    35.5,
+    24.75
+   ],
+   "cap": 1.44,
+   "length": 7,
+   "color": "$panel",
+   "badge": {
+    "fill": "$olive",
+    "shape": "pill",
+    "width": 8.6,
+    "height": 2.55
+   }
+  },
+  {
+   "text": "FINE",
+   "at": [
+    35.5,
+    27.55
+   ],
+   "cap": 1.44,
+   "length": 4.7
+  },
+  {
+   "text": "PITCH",
+   "at": [
+    20.3,
+    24.6
+   ],
+   "cap": 1.8,
+   "length": 9.6,
+   "weight": 850
+  },
+  {
+   "box": [
+    5.7,
+    31.75,
+    29.3,
+    2.8
+   ],
+   "fill": "$ink",
+   "radius": 0.2
+  },
+  {
+   "line": [
+    [
+     6,
+     33.2
+    ],
+    [
+     3,
+     33.2
+    ],
+    [
+     5,
+     40.3
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     34.8,
+     33.2
+    ],
+    [
+     38,
+     33.2
+    ],
+    [
+     35.5,
+     40.4
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "text": "LAYER",
+   "at": [
+    20.25,
+    38.6
+   ],
+   "cap": 1.8,
+   "length": 10,
+   "weight": 850
+  },
+  {
+   "text": "TONE",
+   "at": [
+    5.25,
+    41.9
+   ],
+   "cap": 1.8,
+   "length": 8.7,
+   "weight": 850
+  },
+  {
+   "text": "NOISE",
+   "at": [
+    35.2,
+    42
+   ],
+   "cap": 1.8,
+   "length": 9.6,
+   "weight": 850
+  },
+  {
+   "text": "DUAL",
+   "at": [
+    5,
+    45.05
+   ],
+   "cap": 1.44,
+   "length": 4.7,
+   "color": "$panel",
+   "badge": {
+    "fill": "$olive",
+    "shape": "pill",
+    "width": 8.5,
+    "height": 2.55
+   }
+  },
+  {
+   "text": "RING",
+   "at": [
+    5.1,
+    54.4
+   ],
+   "cap": 1.44,
+   "length": 4.7,
+   "color": "$panel",
+   "badge": {
+    "fill": "$olive",
+    "shape": "pill",
+    "width": 8.5,
+    "height": 2.55
+   }
+  },
+  {
+   "text": "FM",
+   "at": [
+    11.5,
+    49.85
+   ],
+   "cap": 1.44,
+   "length": 2.3
+  },
+  {
+   "line": [
+    [
+     9.6,
+     45
+    ],
+    [
+     11.4,
+     45
+    ],
+    [
+     11.4,
+     48.2
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     11.4,
+     51.5
+    ],
+    [
+     11.4,
+     54.5
+    ],
+    [
+     9.6,
+     54.5
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "text": "CLAP",
+   "at": [
+    35.5,
+    45.05
+   ],
+   "cap": 1.44,
+   "length": 4.7,
+   "color": "$panel",
+   "badge": {
+    "fill": "$olive",
+    "shape": "pill",
+    "width": 8.5,
+    "height": 2.55
+   }
+  },
+  {
+   "text": "METAL",
+   "at": [
+    35.5,
+    54.5
+   ],
+   "cap": 1.44,
+   "length": 6,
+   "color": "$panel",
+   "badge": {
+    "fill": "$olive",
+    "shape": "pill",
+    "width": 8.5,
+    "height": 2.55
+   }
+  },
+  {
+   "text": "BIT",
+   "at": [
+    29.3,
+    49.85
+   ],
+   "cap": 1.44,
+   "length": 3.4
+  },
+  {
+   "line": [
+    [
+     31.1,
+     45
+    ],
+    [
+     29.3,
+     45
+    ],
+    [
+     29.3,
+     48.2
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     29.3,
+     51.5
+    ],
+    [
+     29.3,
+     54.5
+    ],
+    [
+     31.1,
+     54.5
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "text": "AD | D",
+   "at": [
+    19.75,
+    44
+   ],
+   "cap": 1.44,
+   "length": 5.4
+  },
+  {
+   "text": "ENV",
+   "at": [
+    20.25,
+    57.35
+   ],
+   "cap": 1.8,
+   "length": 6.5,
+   "weight": 850
+  },
+  {
+   "text": "TRIG",
+   "at": [
+    3.4,
+    57.45
+   ],
+   "cap": 1.44,
+   "length": 4.6
+  },
+  {
+   "line": [
+    [
+     6.3,
+     57.45
+    ],
+    [
+     8.2,
+     57.45
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "icon": "right",
+   "at": [
+    8.6,
+    57.45
+   ],
+   "size": 1.4
+  },
+  {
+   "line": [
+    [
+     13.6,
+     78.6
+    ],
+    [
+     34.7,
+     60.6
+    ]
+   ],
+   "weight": 2.7
+  },
+  {
+   "line": [
+    [
+     5,
+     74.4
+    ],
+    [
+     5,
+     79.9
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "box": [
+    0.5999999999999996,
+    79.9,
+    9,
+    3
+   ],
+   "fill": "$ink",
+   "radius": 1.5
+  },
+  {
+   "text": "FILTER",
+   "at": [
+    5.1,
+    81.4
+   ],
+   "cap": 1.44,
+   "length": 6.6,
+   "color": "$panel",
+   "badge": {
+    "fill": "$olive",
+    "shape": "pill",
+    "width": 8.3,
+    "height": 2.55
+   }
+  },
+  {
+   "box": [
+    0.5999999999999996,
+    89.4,
+    9,
+    3
+   ],
+   "fill": "$ink",
+   "radius": 1.5
+  },
+  {
+   "text": "SHAPE",
+   "at": [
+    5.1,
+    90.9
+   ],
+   "cap": 1.44,
+   "length": 6,
+   "color": "$panel",
+   "badge": {
+    "fill": "$olive",
+    "shape": "pill",
+    "width": 8.3,
+    "height": 2.55
+   }
+  },
+  {
+   "box": [
+    9.6,
+    84.7,
+    9,
+    3
+   ],
+   "fill": "$ink",
+   "radius": 1.5
+  },
+  {
+   "text": "CLIP",
+   "at": [
+    14.1,
+    86.2
+   ],
+   "cap": 1.44,
+   "length": 4.4,
+   "color": "$panel",
+   "badge": {
+    "fill": "$olive",
+    "shape": "pill",
+    "width": 8.3,
+    "height": 2.55
+   }
+  },
+  {
+   "line": [
+    [
+     8.9,
+     80.2
+    ],
+    [
+     10.6,
+     77.9
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "text": "LP",
+   "at": [
+    12.3,
+    76.25
+   ],
+   "cap": 1.44,
+   "length": 2.4,
+   "weight": 700,
+   "rotate": -40,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     14.2,
+     74.55
+    ],
+    [
+     30.2,
+     60.9
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "text": "HP",
+   "at": [
+    32.35,
+    59.2
+   ],
+   "cap": 1.44,
+   "length": 2.6,
+   "weight": 700,
+   "rotate": -40,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     34.2,
+     57.8
+    ],
+    [
+     36,
+     56.2
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     9.3,
+     90.3
+    ],
+    [
+     9.6,
+     87.9
+    ],
+    [
+     10,
+     87.6
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     11.6,
+     84.4
+    ],
+    [
+     14.4,
+     82.7
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "text": "BODY",
+   "at": [
+    17.4,
+    80.5
+   ],
+   "cap": 1.44,
+   "length": 5.4,
+   "weight": 700,
+   "rotate": -40
+  },
+  {
+   "line": [
+    [
+     20,
+     78.6
+    ],
+    [
+     31.9,
+     67.9
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "text": "TRANS",
+   "at": [
+    35.1,
+    65.55
+   ],
+   "cap": 1.44,
+   "length": 6.6,
+   "weight": 700,
+   "rotate": -40
+  },
+  {
+   "text": "TIMBRE",
+   "at": [
+    28.3,
+    75.1
+   ],
+   "cap": 1.8,
+   "length": 11.4,
+   "weight": 850,
+   "rotate": -40
+  },
+  {
+   "text": "LONG:ASSIGN",
+   "at": [
+    7.2,
+    93.75
+   ],
+   "cap": 1.44,
+   "length": 13.2
+  },
+  {
+   "line": [
+    [
+     30.6,
+     79.6
+    ],
+    [
+     30.6,
+     80.9
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "text": "–",
+   "at": [
+    24.75,
+    89.9
+   ],
+   "cap": 1.44,
+   "length": 1.36
+  },
+  {
+   "text": "+",
+   "at": [
+    36.8,
+    89.9
+   ],
+   "cap": 1.53,
+   "length": 1.53
+  },
+  {
+   "text": "CTRL",
+   "at": [
+    30.4,
+    94
+   ],
+   "cap": 1.8,
+   "length": 8.5,
+   "weight": 850
+  },
+  {
+   "line": [
+    [
+     25.4,
+     93.65
+    ],
+    [
+     15.2,
+     93.65
+    ],
+    [
+     15.2,
+     96.4
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "ring": [
+    21.1,
+    95.5
+   ],
+   "r": 1.1,
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     20.5,
+     95.5
+    ],
+    [
+     21.700000000000003,
+     95.5
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     21.1,
+     94.9
+    ],
+    [
+     21.1,
+     96.1
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     20.2,
+     96.4
+    ],
+    [
+     19.2,
+     97.3
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "icon": "down",
+   "at": [
+    18.9,
+    97.55
+   ],
+   "size": 1.2,
+   "rotate": 45
+  },
+  {
+   "line": [
+    [
+     27.7,
+     97.4
+    ],
+    [
+     30.6,
+     97.4
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "icon": "right",
+   "at": [
+    31,
+    97.4
+   ],
+   "size": 1.4
+  },
+  {
+   "text": "LAYER",
+   "at": [
+    4.9,
+    107
+   ],
+   "cap": 1.53,
+   "length": 6
+  },
+  {
+   "text": "CTRL",
+   "at": [
+    15.2,
+    107
+   ],
+   "cap": 1.53,
+   "length": 5.1
+  },
+  {
+   "text": "VELOCITY",
+   "at": [
+    25.4,
+    107
+   ],
+   "cap": 1.53,
+   "length": 9.6
+  },
+  {
+   "text": "TRIG",
+   "at": [
+    35.4,
+    107
+   ],
+   "cap": 1.53,
+   "length": 4.8
+  },
+  {
+   "text": "PITCH",
+   "at": [
+    4.9,
+    119.2
+   ],
+   "cap": 1.53,
+   "length": 6
+  },
+  {
+   "text": "ENV CV",
+   "at": [
+    15.2,
+    119.2
+   ],
+   "cap": 1.53,
+   "length": 7
+  },
+  {
+   "text": "ENV OUT",
+   "at": [
+    25.4,
+    119.5
+   ],
+   "cap": 1.36,
+   "length": 7.6,
+   "color": "$panel",
+   "badge": {
+    "fill": "$ink",
+    "shape": "pill",
+    "width": 10,
+    "height": 2.55
+   }
+  },
+  {
+   "text": "DRUM",
+   "at": [
+    35.4,
+    119.5
+   ],
+   "cap": 1.36,
+   "length": 4.8,
+   "color": "$panel",
+   "badge": {
+    "fill": "$ink",
+    "shape": "pill",
+    "width": 7.4,
+    "height": 2.55
+   }
+  },
+  {
+   "text": "V/OCT",
+   "at": [
+    4.9,
+    121.1
+   ],
+   "cap": 1.53,
+   "length": 6.1
+  },
+  {
+   "text": "PIZZA",
+   "at": [
+    20.25,
+    126.3
+   ],
+   "cap": 2.9,
+   "length": 14.6,
+   "weight": 600
+  },
+  {
+   "ring": [
+    35.5,
+    49.65
+   ],
+   "r": 2.95,
+   "weight": 0.35
+  },
+  {
+   "line": [
+    [
+     35.5,
+     52.6
+    ],
+    [
+     40.1,
+     52.6
+    ],
+    [
+     39.6,
+     53.15
+    ]
+   ],
+   "weight": 0.3
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 600,
+   "width": 125
+  }
+ }
+}

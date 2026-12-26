@@ -1,0 +1,298 @@
+{
+  "id": "polyend/poly-2",
+  "manufacturer": "Polyend",
+  "model": "Poly 2",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "A polyphonic MIDI to CV converter with a small screen, taking notes from a MIDI jack or either of two USB ports and sending gates, pitches and freely assigned voltages. Use it to play up to eight voices of a modular from a keyboard, sequencer or computer.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 160,
+    "minus12Ma": 14,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://polyend.com/manuals/poly2-manual/",
+    "label": "Maker manual, power consumption: 160mA at +12VDC, 14mA at -12VDC"
+  },
+  "ports": [
+    {
+      "id": "gate1",
+      "label": "Gate 1",
+      "xMm": 12,
+      "yMm": 44.8,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.7,
+      "nut": "round",
+      "nutColor": "#17171a"
+    },
+    {
+      "id": "gate2",
+      "label": "Gate 2",
+      "xMm": 24.3,
+      "yMm": 44.8,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.7,
+      "nut": "round",
+      "nutColor": "#17171a"
+    },
+    {
+      "id": "gate3",
+      "label": "Gate 3",
+      "xMm": 36.5,
+      "yMm": 44.8,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.7,
+      "nut": "round",
+      "nutColor": "#17171a"
+    },
+    {
+      "id": "gate4",
+      "label": "Gate 4",
+      "xMm": 48.7,
+      "yMm": 44.8,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.7,
+      "nut": "round",
+      "nutColor": "#17171a"
+    },
+    {
+      "id": "pitch1",
+      "label": "Pitch 1",
+      "xMm": 12,
+      "yMm": 56.6,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.7,
+      "nut": "round",
+      "nutColor": "#17171a"
+    },
+    {
+      "id": "pitch2",
+      "label": "Pitch 2",
+      "xMm": 24.3,
+      "yMm": 56.6,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.7,
+      "nut": "round",
+      "nutColor": "#17171a"
+    },
+    {
+      "id": "pitch3",
+      "label": "Pitch 3",
+      "xMm": 36.5,
+      "yMm": 56.6,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.7,
+      "nut": "round",
+      "nutColor": "#17171a"
+    },
+    {
+      "id": "pitch4",
+      "label": "Pitch 4",
+      "xMm": 48.7,
+      "yMm": 56.6,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.7,
+      "nut": "round",
+      "nutColor": "#17171a"
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 12,
+      "yMm": 71.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "round",
+      "nutColor": "#17171a"
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 24.3,
+      "yMm": 71.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "round",
+      "nutColor": "#17171a"
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "xMm": 36.5,
+      "yMm": 71.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "round",
+      "nutColor": "#17171a"
+    },
+    {
+      "id": "cv4",
+      "label": "CV 4",
+      "xMm": 48.7,
+      "yMm": 71.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "round",
+      "nutColor": "#17171a"
+    },
+    {
+      "id": "cv5",
+      "label": "CV 5",
+      "xMm": 12,
+      "yMm": 83.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "round",
+      "nutColor": "#17171a"
+    },
+    {
+      "id": "cv6",
+      "label": "CV 6",
+      "xMm": 24.3,
+      "yMm": 83.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "round",
+      "nutColor": "#17171a"
+    },
+    {
+      "id": "cv7",
+      "label": "CV 7",
+      "xMm": 36.5,
+      "yMm": 83.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "round",
+      "nutColor": "#17171a"
+    },
+    {
+      "id": "cv8",
+      "label": "CV 8",
+      "xMm": 48.7,
+      "yMm": 83.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "round",
+      "nutColor": "#17171a"
+    },
+    {
+      "id": "cv9",
+      "label": "CV 9",
+      "xMm": 12,
+      "yMm": 95.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "round",
+      "nutColor": "#17171a"
+    },
+    {
+      "id": "cv10",
+      "label": "CV 10",
+      "xMm": 24.3,
+      "yMm": 95.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "round",
+      "nutColor": "#17171a"
+    },
+    {
+      "id": "cv11",
+      "label": "CV 11",
+      "xMm": 36.5,
+      "yMm": 95.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "round",
+      "nutColor": "#17171a"
+    },
+    {
+      "id": "cv12",
+      "label": "CV 12",
+      "xMm": 48.7,
+      "yMm": 95.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "round",
+      "nutColor": "#17171a"
+    },
+    {
+      "id": "midiIn",
+      "label": "MIDI In",
+      "xMm": 12,
+      "yMm": 110.8,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 7.7,
+      "nut": "round",
+      "nutColor": "#17171a"
+    },
+    {
+      "id": "midiOut",
+      "label": "MIDI Out",
+      "xMm": 24.3,
+      "yMm": 110.8,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 7.7,
+      "nut": "round",
+      "nutColor": "#17171a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "encoder",
+      "label": "Menu encoder (push to select)",
+      "xMm": 52.4,
+      "yMm": 25.4,
+      "kind": "encoder",
+      "diameterMm": 12.8,
+      "color": "#17171a",
+      "bodyColor": "#111114",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "mark": "none",
+      "grip": "smooth"
+    }
+  ],
+  "screens": [
+    {
+      "x": 12.7,
+      "y": 18.7,
+      "width": 22.8,
+      "height": 13.4,
+      "color": "#0b0b10"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://polyend.com/manuals/poly2-manual/",
+      "label": "Maker manual: inputs, outputs, size 14 HP and 24 mm deep, current draw, front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
