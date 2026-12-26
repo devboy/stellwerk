@@ -2,11 +2,12 @@
   "id": "doepfer/a-148v",
   "manufacturer": "Doepfer",
   "model": "A-148v",
+  "aliases": ["A-148", "A-148 Dual S&H"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,
   "depthMm": 30,
-  "description": "Two sample and hold circuits that capture an input voltage on each trigger, switchable to track and hold, with LEDs showing output polarity.",
+  "description": "Two sample and hold circuits that capture an input voltage on each trigger, with LEDs showing output polarity. A jumper sets each one to sample and hold or track and hold; the lower one comes as track and hold.",
   "does": [
     "utility",
     "modulation"
@@ -24,61 +25,87 @@
     {
       "id": "upperTrigIn",
       "label": "Upper Trig. In",
-      "xMm": 11.354,
-      "yMm": 16.333,
+      "xMm": 13.3,
+      "yMm": 16.5,
       "direction": "in",
-      "diameterMm": 9.6
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 14,
+      "sleeveColor": "#27272a"
     },
     {
       "id": "upperSampleIn",
       "label": "Upper Smp. In",
-      "xMm": 11.375,
-      "yMm": 29.792,
+      "xMm": 13.3,
+      "yMm": 29.9,
       "direction": "in",
-      "diameterMm": 9.6
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 22,
+      "sleeveColor": "#27272a"
     },
     {
       "id": "upperSampleHoldOut",
       "label": "Upper S&H Out",
-      "xMm": 11.417,
-      "yMm": 43.354,
+      "xMm": 13.3,
+      "yMm": 43.4,
       "direction": "out",
-      "diameterMm": 9.6
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 8,
+      "sleeveColor": "#27272a"
     },
     {
       "id": "lowerTrigIn",
       "label": "Lower Trig. In",
-      "xMm": 11.417,
-      "yMm": 70.521,
+      "xMm": 13.3,
+      "yMm": 70.6,
       "direction": "in",
-      "diameterMm": 9.6
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 18,
+      "sleeveColor": "#27272a"
     },
     {
       "id": "lowerSampleIn",
       "label": "Lower Smp. In",
-      "xMm": 11.438,
-      "yMm": 84.104,
+      "xMm": 13.3,
+      "yMm": 84,
       "direction": "in",
-      "diameterMm": 9.6
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 12,
+      "sleeveColor": "#27272a"
     },
     {
       "id": "lowerSampleHoldOut",
       "label": "Lower S&H Out",
-      "xMm": 11.354,
-      "yMm": 97.896,
+      "xMm": 13.3,
+      "yMm": 97.7,
       "direction": "out",
-      "diameterMm": 9.6
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 24,
+      "sleeveColor": "#27272a"
     }
   ],
   "controls": [],
   "sources": [
     {
       "url": "https://www.doepfer.de/a148.htm",
-      "label": "Doepfer A-148 product description; S&H sections and bipolar indicator LEDs"
+      "label": "Doepfer A-148 product page: 4 HP, depth 30 mm, current, S&H sections, LEDs, jumpers, vintage edition"
+    },
+    {
+      "url": "https://www.doepfer.de/a100_man/A148_man.pdf",
+      "label": "Doepfer user manual: jacks, LEDs and jumper settings"
     }
   ],
   "annotationStatus": "Places and sizes of jacks and controls are approximate.",
   "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
     {
       "id": "vintage",
       "name": "Vintage Edition"

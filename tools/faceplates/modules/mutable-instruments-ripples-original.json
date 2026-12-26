@@ -1,0 +1,205 @@
+{
+ "variants": {
+  "mutable-instruments/ripples-original": {
+   "panel": "#e7e6e7",
+   "ink": "#1d1d1f",
+   "grey": "#77787b",
+   "well": "#646c79",
+   "onWell": "#f4f3ee",
+   "pale": "#b9babc",
+   "rose": "#aa1f57",
+   "teal": "#00a0a8",
+   "orange": "#e98a2b",
+   "lamp": "#dbd9d0",
+   "finish": "satin"
+  }
+ },
+ "maker": "Mutable",
+ "name": "Ripples",
+ "type": {
+  "all": {
+   "weight": 750
+  }
+ },
+ "screwStyle": "hole",
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "text": "Instruments",
+   "at": [19.78,126.14],
+   "cap": 2.3,
+   "length": 17.78,
+   "weight": 450,
+   "align": "start"
+  },
+  {
+   "line": [
+    [8.86,28.06],
+    [8.86,76.89]
+   ],
+   "color": "$ink",
+   "weight": 0.38,
+   "dash": "dotted"
+  },
+  {
+   "line": [
+    [20.64,52.47],
+    [20.64,76.89]
+   ],
+   "color": "$ink",
+   "weight": 0.38,
+   "dash": "dotted"
+  },
+  {
+   "line": [
+    [31.99,71.53],
+    [31.99,76.89]
+   ],
+   "color": "$ink",
+   "weight": 0.38,
+   "dash": "dotted"
+  },
+  {
+   "line": [
+    [31.99,54.29],
+    [31.99,56.65]
+   ],
+   "color": "$ink",
+   "weight": 0.4
+  },
+  {
+   "dot": [26.96,55.79],
+   "r": 1.45,
+   "color": "$ink"
+  },
+  {
+   "text": "−",
+   "at": [26.96,55.79],
+   "cap": 1.7,
+   "length": 1.61,
+   "color": "$onWell"
+  },
+  {
+   "dot": [37.03,55.79],
+   "r": 1.45,
+   "color": "$ink"
+  },
+  {
+   "text": "+",
+   "at": [37.03,55.79],
+   "cap": 1.7,
+   "length": 1.61,
+   "color": "$onWell"
+  },
+  {
+   "text": "RES",
+   "at": [8.33,80.31],
+   "cap": 2.03,
+   "length": 4.5,
+   "color": "$onWell",
+   "badge": {
+    "fill": "$rose",
+    "shape": "box",
+    "width": 7.6,
+    "height": 3.3,
+    "radius": 0.8
+   }
+  },
+  {
+   "text": "FREQ",
+   "at": [20.32,80.31],
+   "cap": 2.03,
+   "length": 6.64
+  },
+  {
+   "text": "FM",
+   "at": [32.42,80.31],
+   "cap": 2.03,
+   "length": 3.21,
+   "color": "$onWell",
+   "badge": {
+    "fill": "$teal",
+    "shape": "box",
+    "width": 5.9,
+    "height": 3.3,
+    "radius": 0.8
+   }
+  },
+  {
+   "box": [
+    14.64,
+    91.34,
+    23.77,
+    26.13
+   ],
+   "fill": "$well",
+   "radius": 1.2
+  },
+  {
+   "text": "IN",
+   "at": [8.33,93.38],
+   "cap": 2.03,
+   "length": 2.57
+  },
+  {
+   "text": "GAIN",
+   "at": [8.33,105.26],
+   "cap": 2.03,
+   "length": 6.21
+  },
+  {
+   "text": "BP2",
+   "at": [20.32,93.38],
+   "cap": 2.03,
+   "length": 4.93,
+   "color": "$onWell"
+  },
+  {
+   "text": "LP2",
+   "at": [32.42,93.38],
+   "cap": 2.03,
+   "length": 4.71,
+   "color": "$onWell"
+  },
+  {
+   "text": "LP4",
+   "at": [20.32,105.26],
+   "cap": 2.03,
+   "length": 4.5,
+   "color": "$onWell"
+  },
+  {
+   "text": "LP4>VCA",
+   "at": [32.31,105.26],
+   "cap": 2.03,
+   "length": 10.71,
+   "color": "$onWell"
+  },
+  {
+   "line": [
+    [1.58,119.4],
+    [39.06,119.4]
+   ],
+   "color": "$pale",
+   "weight": 0.7
+  }
+ ],
+ "title": {
+  "at": [29.21,4.28],
+  "cap": 4.0,
+  "length": 19.7,
+  "weight": 450
+ },
+ "sign": {
+  "at": [19.78,123.15],
+  "cap": 2.6,
+  "length": 11.56,
+  "align": "start"
+ }
+}

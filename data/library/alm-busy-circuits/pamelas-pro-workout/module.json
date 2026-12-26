@@ -1,0 +1,193 @@
+{
+  "id": "alm-busy-circuits/pamelas-pro-workout",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "Pamela's PRO Workout",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "A programmable master clock with eight outputs that can each make triggers, rhythms, modulation shapes or quantised notes in time with it. It suits a patch that needs many related timing and control signals from a small space.",
+  "does": [
+    "sequencer",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://busycircuits.com/pages/alm034",
+    "label": "Maker page, power: +12v 60mA / -12v 10mA"
+  },
+  "ports": [
+    {
+      "id": "clockIn",
+      "label": "Clk",
+      "xMm": 5.1,
+      "yMm": 19.4,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "runIn",
+      "label": "Run",
+      "xMm": 15.2,
+      "yMm": 19.4,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cvIn1",
+      "label": "CV 1",
+      "xMm": 25.4,
+      "yMm": 19.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cvIn2",
+      "label": "CV 2",
+      "xMm": 35.6,
+      "yMm": 19.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out1",
+      "label": "Output 1",
+      "xMm": 5.1,
+      "yMm": 91.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out2",
+      "label": "Output 2",
+      "xMm": 15.2,
+      "yMm": 91.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out3",
+      "label": "Output 3",
+      "xMm": 25.4,
+      "yMm": 91.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out4",
+      "label": "Output 4",
+      "xMm": 35.6,
+      "yMm": 91.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out5",
+      "label": "Output 5",
+      "xMm": 5.1,
+      "yMm": 108.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out6",
+      "label": "Output 6",
+      "xMm": 15.2,
+      "yMm": 108.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out7",
+      "label": "Output 7",
+      "xMm": 25.4,
+      "yMm": 108.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out8",
+      "label": "Output 8",
+      "xMm": 35.6,
+      "yMm": 108.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "encoder",
+      "label": "Program knob (turn and push)",
+      "xMm": 30.5,
+      "yMm": 63.6,
+      "kind": "encoder",
+      "diameterMm": 15.8,
+      "color": "#0a6fb4",
+      "bodyColor": "#18181a",
+      "grip": "notched",
+      "mark": "none",
+      "faceShare": 0.82,
+      "skirt": {
+        "color": "#18181a",
+        "knob": 0.86
+      }
+    },
+    {
+      "id": "startStop",
+      "label": "Start / Stop",
+      "xMm": 10.1,
+      "yMm": 63.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.2,
+      "color": "#f6c400",
+      "bezel": "#18181a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://busycircuits.com/pages/alm034",
+      "label": "Maker product page: size, depth, power, inputs and outputs, front picture"
+    },
+    {
+      "url": "https://assets.busycircuits.com/docs/alm034-manual.pdf",
+      "label": "Maker manual 0.41: panel layout, jack labels, controls and signal ranges"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.9,
+      "y": 3.2
+    },
+    {
+      "x": 7.9,
+      "y": 125.4
+    }
+  ],
+  "screens": [
+    {
+      "x": 7.8,
+      "y": 33.4,
+      "width": 24.7,
+      "height": 14.6,
+      "color": "#4a1418"
+    }
+  ]
+}

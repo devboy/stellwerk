@@ -1,0 +1,211 @@
+{
+  "id": "doepfer/a-120",
+  "manufacturer": "Doepfer",
+  "model": "A-120",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 65,
+  "description": "Voltage-controlled 24 dB low-pass filter with a transistor ladder, where the cut-off can be set by hand and modulated from three CV inputs. Resonance rises to self-oscillation near its maximum.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.doepfer.de/a120.htm",
+    "label": "Maker page, power: Strombedarf/Current: +30mA (+12V) / -20mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "cv1-in",
+      "label": "CV1 In",
+      "xMm": 6.9,
+      "yMm": 24,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv2-in",
+      "label": "CV2 In",
+      "xMm": 6.9,
+      "yMm": 44.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 4,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv3-in",
+      "label": "CV3 In",
+      "xMm": 6.9,
+      "yMm": 64.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 14,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "audio-in",
+      "label": "Audio In",
+      "xMm": 6.9,
+      "yMm": 84.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 28,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "audio-out",
+      "label": "Audio Out",
+      "xMm": 6.9,
+      "yMm": 104.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 18,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "frq",
+      "label": "Frq.",
+      "xMm": 27.5,
+      "yMm": 23.8,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "mark": "line"
+    },
+    {
+      "id": "cv2",
+      "label": "CV2",
+      "xMm": 27.5,
+      "yMm": 44.1,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "mark": "line"
+    },
+    {
+      "id": "cv3",
+      "label": "CV3",
+      "xMm": 27.5,
+      "yMm": 64.4,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "mark": "line"
+    },
+    {
+      "id": "lev",
+      "label": "Lev.",
+      "xMm": 27.5,
+      "yMm": 84.7,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "mark": "line"
+    },
+    {
+      "id": "res",
+      "label": "Res.",
+      "xMm": 27.5,
+      "yMm": 105,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "mark": "line"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.doepfer.de/a120.htm",
+      "label": "Doepfer A-120 product page (inputs, outputs, controls, 8 HP, depth 65 mm, current)"
+    },
+    {
+      "url": "https://www.doepfer.de/a100_man/A120_man.pdf",
+      "label": "Doepfer A-120 manual (panel layout, jacks, controls)"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

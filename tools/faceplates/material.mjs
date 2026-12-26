@@ -206,6 +206,9 @@ export function flecks(color) {
   };
 }
 
+/** Half the length of each sort of slot. */
+const SLOT_HALF_MM = { slot: 3, oval: 2.2 };
+
 /** A mounting hole or slot seen through: the dark behind it, shaded under its upper edge, lit on its lower one. */
 export function drawScrewHole({ x, y }, style = 'slot') {
   if (style === 'hole') {
@@ -220,18 +223,19 @@ export function drawScrewHole({ x, y }, style = 'slot') {
       })
     );
   }
+  const half = SLOT_HALF_MM[style];
   return (
-    rect(x - 3, y - 1.6, 6, 3.2, { rx: 1.6, fill: '#0a0b0c' }) +
-    rect(x - 2.5, y - 0.3, 5, 1.6, { rx: 0.8, fill: '#26282a' }) +
+    rect(x - half, y - 1.6, half * 2, 3.2, { rx: 1.6, fill: '#0a0b0c' }) +
+    rect(x - half + 0.5, y - 0.3, half * 2 - 1, 1.6, { rx: 0.8, fill: '#26282a' }) +
     el('path', {
-      d: `M${x - 3} ${y}A1.6 1.6 0 0 0 ${x - 1.4} ${y + 1.6}H${x + 1.4}A1.6 1.6 0 0 0 ${x + 3} ${y}`,
+      d: `M${x - half} ${y}A1.6 1.6 0 0 0 ${x - half + 1.6} ${y + 1.6}H${x + half - 1.6}A1.6 1.6 0 0 0 ${x + half} ${y}`,
       fill: 'none',
       stroke: '#fff',
       'stroke-opacity': 0.5,
       'stroke-width': 0.3,
     }) +
     el('path', {
-      d: `M${x - 3} ${y}A1.6 1.6 0 0 1 ${x - 1.4} ${y - 1.6}H${x + 1.4}A1.6 1.6 0 0 1 ${x + 3} ${y}`,
+      d: `M${x - half} ${y}A1.6 1.6 0 0 1 ${x - half + 1.6} ${y - 1.6}H${x + half - 1.6}A1.6 1.6 0 0 1 ${x + half} ${y}`,
       fill: 'none',
       stroke: '#000',
       'stroke-opacity': 0.55,

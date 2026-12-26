@@ -6,6 +6,7 @@ import type { Shape } from './hardwareShapes.ts';
 /** Hardware that meets the panel in a circle. Slots and keys lie flat in it. */
 const ROUND: ReadonlySet<Shape> = new Set([
   'nut',
+  'smoothNut',
   'hexNut',
   'jackCollar',
   'screw',
@@ -16,7 +17,10 @@ const ROUND: ReadonlySet<Shape> = new Set([
   'knobSmooth',
   'knobFluted',
   'knobScalloped',
+  'knobNotched',
   'knobFaceted',
+  // The foot under a knob.
+  'capInsert',
 ]);
 /** As it is before anyone has turned or pulled anything; settings move no footprint. */
 const UNTOUCHED = { values: {} } as unknown as Instance;
@@ -30,7 +34,7 @@ export function panelFinish(definition: Definition, standing: boolean): PanelFin
       position: [x, y, z],
       scale: [width, height],
     } of describePanelHardware(definition, UNTOUCHED).parts) {
-      if (!ROUND.has(shape) || width !== height || z !== PANEL_FRONT_Z) continue;
+      if (!ROUND.has(shape.split('/')[0] as Shape) || width !== height || z !== PANEL_FRONT_Z) continue;
       const key = `${x}:${y}`;
       // Parts stacked on one spot cast one shade, that of the widest.
       if (width / 2 > (shades.get(key)?.radius ?? 0)) shades.set(key, { x, y: -y, radius: width / 2 });

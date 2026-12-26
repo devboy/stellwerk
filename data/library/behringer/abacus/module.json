@@ -1,0 +1,452 @@
+{
+  "id": "behringer/abacus",
+  "manufacturer": "Behringer",
+  "model": "Abacus",
+  "aliases": ["Abacus Music Computer"],
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "Two voltage-controlled rise and fall generators around a four-channel mixer with sum, OR and inverted outputs. It works as envelope, oscillator, slew limiter or voltage processor.",
+  "does": [
+    "modulation",
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.behringer.com/en/products/0720-ACO",
+    "label": "Behringer product page: \"60 mA at +12 V and 50 mA at -12 V\""
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 7.7,
+      "yMm": 15.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "trig1",
+      "label": "TRIG 1",
+      "xMm": 19.08,
+      "yMm": 15.35,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 44.67,
+      "yMm": 15.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 56.76,
+      "yMm": 15.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "trig4",
+      "label": "TRIG 4",
+      "xMm": 82.43,
+      "yMm": 15.35,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 93.81,
+      "yMm": 15.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "rise1Cv",
+      "label": "RISE 1 CV",
+      "xMm": 7.7,
+      "yMm": 28.76,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "both1Cv",
+      "label": "BOTH 1 CV",
+      "xMm": 7.7,
+      "yMm": 40.06,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "fall1Cv",
+      "label": "FALL 1 CV",
+      "xMm": 7.7,
+      "yMm": 51.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "cycle1In",
+      "label": "CYCLE 1 trigger",
+      "xMm": 7.7,
+      "yMm": 64.85,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "rise4Cv",
+      "label": "RISE 4 CV",
+      "xMm": 93.81,
+      "yMm": 28.76,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "both4Cv",
+      "label": "BOTH 4 CV",
+      "xMm": 93.81,
+      "yMm": 40.06,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "fall4Cv",
+      "label": "FALL 4 CV",
+      "xMm": 93.81,
+      "yMm": 51.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "cycle4In",
+      "label": "CYCLE 4 trigger",
+      "xMm": 93.81,
+      "yMm": 64.85,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 33.55,
+      "yMm": 95.02,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 45.02,
+      "yMm": 95.02,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 56.4,
+      "yMm": 95.02,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 67.78,
+      "yMm": 95.02,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "eor",
+      "label": "EOR",
+      "xMm": 7.61,
+      "yMm": 113.55,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "unity1",
+      "label": "ƒ 1",
+      "xMm": 19.08,
+      "yMm": 113.55,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "or",
+      "label": "OR",
+      "xMm": 39.29,
+      "yMm": 113.55,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "sum",
+      "label": "SUM",
+      "xMm": 50.76,
+      "yMm": 113.55,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "inv",
+      "label": "INV",
+      "xMm": 62.14,
+      "yMm": 113.55,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "unity4",
+      "label": "ƒ 4",
+      "xMm": 82.43,
+      "yMm": 113.55,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "eoc",
+      "label": "EOC",
+      "xMm": 93.9,
+      "yMm": 113.55,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "rise1",
+      "label": "RISE 1",
+      "xMm": 26.05,
+      "yMm": 28.67,
+      "kind": "knob",
+      "diameterMm": 13.2,
+      "color": "#313236",
+      "bodyColor": "#28292c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.92
+    },
+    {
+      "id": "fall1",
+      "label": "FALL 1",
+      "xMm": 26.05,
+      "yMm": 51.35,
+      "kind": "knob",
+      "diameterMm": 13.2,
+      "color": "#313236",
+      "bodyColor": "#28292c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.92
+    },
+    {
+      "id": "response1",
+      "label": "response 1 (LOG/LIN/EXP)",
+      "xMm": 26.14,
+      "yMm": 74.38,
+      "kind": "knob",
+      "diameterMm": 13.2,
+      "color": "#313236",
+      "bodyColor": "#28292c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.92
+    },
+    {
+      "id": "cycle1",
+      "label": "CYCLE 1",
+      "xMm": 13.35,
+      "yMm": 89.29,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.2,
+      "color": "#3f4145",
+      "bezel": "#e8432b"
+    },
+    {
+      "id": "rise4",
+      "label": "RISE 4",
+      "xMm": 75.55,
+      "yMm": 28.67,
+      "kind": "knob",
+      "diameterMm": 13.2,
+      "color": "#313236",
+      "bodyColor": "#28292c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.92
+    },
+    {
+      "id": "fall4",
+      "label": "FALL 4",
+      "xMm": 75.55,
+      "yMm": 51.35,
+      "kind": "knob",
+      "diameterMm": 13.2,
+      "color": "#313236",
+      "bodyColor": "#28292c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.92
+    },
+    {
+      "id": "response4",
+      "label": "response 4 (LOG/LIN/EXP)",
+      "xMm": 75.64,
+      "yMm": 74.38,
+      "kind": "knob",
+      "diameterMm": 13.2,
+      "color": "#313236",
+      "bodyColor": "#28292c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.92
+    },
+    {
+      "id": "cycle4",
+      "label": "CYCLE 4",
+      "xMm": 88.25,
+      "yMm": 89.29,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.2,
+      "color": "#3f4145",
+      "bezel": "#e8432b"
+    },
+    {
+      "id": "attenuverter1",
+      "label": "attenuverter 1",
+      "xMm": 40.87,
+      "yMm": 40.06,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#333438",
+      "bodyColor": "#1f2022",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#e8e8e8"
+    },
+    {
+      "id": "attenuverter2",
+      "label": "attenuverter 2",
+      "xMm": 40.87,
+      "yMm": 62.91,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#333438",
+      "bodyColor": "#1f2022",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#e8e8e8"
+    },
+    {
+      "id": "attenuverter3",
+      "label": "attenuverter 3",
+      "xMm": 60.55,
+      "yMm": 62.91,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#333438",
+      "bodyColor": "#1f2022",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#e8e8e8"
+    },
+    {
+      "id": "attenuverter4",
+      "label": "attenuverter 4",
+      "xMm": 60.55,
+      "yMm": 40.06,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#333438",
+      "bodyColor": "#1f2022",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#e8e8e8"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ACO",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/af36385d1cdc4845966521d91ce5305f/QSG_BE_0720-ACO_ABACUS_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

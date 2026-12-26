@@ -1,0 +1,235 @@
+{
+  "id": "befaco/stmix",
+  "manufacturer": "Befaco",
+  "model": "STMix",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "Four-channel stereo mixer with a level knob per channel and an extra stereo input that goes straight to the output. It is DC coupled, so it also mixes control voltages, and it can feed a Befaco Hexmix from the back.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 8,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/stmix/",
+    "label": "Befaco product page: Current needs: +12V: 8mA, -12V: 10mA"
+  },
+  "ports": [
+    {
+      "id": "ch1L",
+      "label": "1 L(M)",
+      "xMm": 6.2,
+      "yMm": 12.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "ch1R",
+      "label": "1 R",
+      "xMm": 6.2,
+      "yMm": 22.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "ch2L",
+      "label": "2 L(M)",
+      "xMm": 6.2,
+      "yMm": 36.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "ch2R",
+      "label": "2 R",
+      "xMm": 6.2,
+      "yMm": 46.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "ch3L",
+      "label": "3 L(M)",
+      "xMm": 6.2,
+      "yMm": 59.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "ch3R",
+      "label": "3 R",
+      "xMm": 6.2,
+      "yMm": 69.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "ch4L",
+      "label": "4 L(M)",
+      "xMm": 6.2,
+      "yMm": 82.0,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "ch4R",
+      "label": "4 R",
+      "xMm": 6.2,
+      "yMm": 92.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "auxL",
+      "label": "AUX IN L",
+      "xMm": 6.2,
+      "yMm": 105.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "auxR",
+      "label": "AUX IN R",
+      "xMm": 6.2,
+      "yMm": 115.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 24.4,
+      "yMm": 105.3,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "color": "#c4202c"
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 24.4,
+      "yMm": 115.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "color": "#c4202c"
+    }
+  ],
+  "controls": [
+    {
+      "id": "ch1Level",
+      "label": "1 level",
+      "xMm": 21.7,
+      "yMm": 17.7,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#f4f4f1",
+      "bodyColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#111112"
+    },
+    {
+      "id": "ch2Level",
+      "label": "2 level",
+      "xMm": 21.7,
+      "yMm": 41.0,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#f4f4f1",
+      "bodyColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#111112"
+    },
+    {
+      "id": "ch3Level",
+      "label": "3 level",
+      "xMm": 21.7,
+      "yMm": 64.2,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#5a5b60",
+      "bodyColor": "#5a5b60",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "ch4Level",
+      "label": "4 level",
+      "xMm": 21.7,
+      "yMm": 87.4,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#0f0f11",
+      "bodyColor": "#0f0f11",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 3
+    },
+    {
+      "x": 7.7,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/stmix/",
+      "label": "Befaco product page: width, depth, current, front picture"
+    },
+    {
+      "url": "https://befaco.org/docs/StMix/StMix_User_Manual.pdf",
+      "label": "Befaco user manual: jacks, knobs, DC coupling, right output copy of mono signals"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

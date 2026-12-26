@@ -71,29 +71,56 @@ type Port struct {
 	Voltage      string        `json:"voltage,omitempty" yaml:"voltage,omitempty"`
 	DiameterMM   float64       `json:"diameterMm,omitempty" yaml:"diameterMm,omitempty"`
 	Color        string        `json:"color,omitempty" yaml:"color,omitempty"`
-	// Nut is "hex" for a six-sided nut, TurnDeg how far it or a socket's flange is turned.
-	Nut     string  `json:"nut,omitempty" yaml:"nut,omitempty"`
-	TurnDeg float64 `json:"turnDeg,omitempty" yaml:"turnDeg,omitempty"`
+	// Nut is "hex" for a six-sided nut or "slotted" for a smooth round one with two notches, TurnDeg how far it or a socket's flange is turned.
+	Nut string `json:"nut,omitempty" yaml:"nut,omitempty"`
+	// SleeveColor is the threaded collar inside the nut, around the hole, where it is not bare metal.
+	SleeveColor string  `json:"sleeveColor,omitempty" yaml:"sleeveColor,omitempty"`
+	TurnDeg     float64 `json:"turnDeg,omitempty" yaml:"turnDeg,omitempty"`
+	// NutColor is the finish of a nut that is not bare metal.
+	NutColor string `json:"nutColor,omitempty" yaml:"nutColor,omitempty"`
 	// Socket is "din" where the jack is a five-pin DIN socket; DiameterMM is then its flange.
 	Socket string `json:"socket,omitempty" yaml:"socket,omitempty"`
 	// Kept marks a jack the library no longer has, which a rack holds on to for its cable.
 	Kept bool `json:"kept,omitempty" yaml:"kept,omitempty"`
 }
 
-// Keycap is the cap of a rectangular button or touch key.
+// Display is the glass of a screen.
+type Display struct {
+	X      float64 `json:"x" yaml:"x"`
+	Y      float64 `json:"y" yaml:"y"`
+	Width  float64 `json:"width" yaml:"width"`
+	Height float64 `json:"height" yaml:"height"`
+	// Color tints the glass; without it the glass is dark.
+	Color string `json:"color,omitempty" yaml:"color,omitempty"`
+}
+
+// ScrewHead is a screw seen on the panel that holds no rail, unlike the mounting screws.
+type ScrewHead struct {
+	X          float64 `json:"x" yaml:"x"`
+	Y          float64 `json:"y" yaml:"y"`
+	DiameterMM float64 `json:"diameterMm" yaml:"diameterMm"`
+	Color      string  `json:"color,omitempty" yaml:"color,omitempty"`
+}
+
+// Keycap is the cap of a rectangular button or touch key, or the rocker of a switch.
 type Keycap struct {
 	WidthMM  float64 `json:"widthMm" yaml:"widthMm"`
 	HeightMM float64 `json:"heightMm" yaml:"heightMm"`
 	// Oval rounds the ends fully; Dish is a shallow round hollow for the finger.
 	Oval bool `json:"oval,omitempty" yaml:"oval,omitempty"`
 	Dish bool `json:"dish,omitempty" yaml:"dish,omitempty"`
+	// Point makes the key a triangle pointing "left" or "right".
+	Point string `json:"point,omitempty" yaml:"point,omitempty"`
 }
 
-// Skirt is a numbered dial under a knob. DiameterMM is then the dial's, and Knob the share of it the knob takes.
+// Skirt is the wider round foot of a knob. DiameterMM is then the skirt's, and Knob the share of it the knob takes.
 type Skirt struct {
 	Color string  `json:"color" yaml:"color"`
-	Ink   string  `json:"ink" yaml:"ink"`
 	Knob  float64 `json:"knob" yaml:"knob"`
+	// Ink makes it a dial numbered in this colour, which stands still; without it the skirt turns with the knob.
+	Ink string `json:"ink,omitempty" yaml:"ink,omitempty"`
+	// Dot marks where a turning skirt points.
+	Dot string `json:"dot,omitempty" yaml:"dot,omitempty"`
 }
 
 type Control struct {
@@ -122,7 +149,7 @@ type Control struct {
 	CapFinish  Finish `json:"capFinish,omitempty" yaml:"capFinish,omitempty"`
 	BodyColor  string `json:"bodyColor,omitempty" yaml:"bodyColor,omitempty"`
 	BodyFinish Finish `json:"bodyFinish,omitempty" yaml:"bodyFinish,omitempty"`
-	// Grip is the outline of a knob, or "ball" for an oval fader cap; Flutes how many cuts it has.
+	// Grip is the outline of a knob, or for a fader cap "ball" (oval), "lit" (a lamp in it) or "rounded"; Flutes how many cuts it has.
 	Grip   string `json:"grip,omitempty" yaml:"grip,omitempty"`
 	Flutes int    `json:"flutes,omitempty" yaml:"flutes,omitempty"`
 	// Mark is how a knob shows where it points.
@@ -161,7 +188,10 @@ type Definition struct {
 	ModelAsset       *Asset       `json:"modelAsset,omitempty" yaml:"modelAsset,omitempty"`
 	AnnotationStatus string       `json:"annotationStatus,omitempty" yaml:"annotationStatus,omitempty"`
 	// Screens are the glass areas in panel millimetres.
-	Screens *[]RectMm `json:"screens,omitempty" yaml:"screens,omitempty"`
+	Screens    *[]Display  `json:"screens,omitempty" yaml:"screens,omitempty"`
+	ScrewHeads []ScrewHead `json:"screwHeads,omitempty" yaml:"screwHeads,omitempty"`
+	// ScrewColor is the finish of the mounting screws where they are not bare metal.
+	ScrewColor string `json:"screwColor,omitempty" yaml:"screwColor,omitempty"`
 	// Screws are the mounting screws in panel millimetres. Absent places them by width; empty means none.
 	Screws *[]PointMm `json:"screws,omitempty" yaml:"screws,omitempty"`
 	// StandIn marks a module that is not in the library. It has only what the rack knows about it.
@@ -243,7 +273,7 @@ type CaseLimits struct {
 }
 
 type Case struct {
-	// Body is the kind of case: missing or BodyLake for the own one, BodyTravel for a travel case.
+	// Body is the kind of case: missing or BodyLake for the own one, BodyTravel for a travel case, BodyFold for one in two halves.
 	Body               CaseBody           `json:"body,omitempty" yaml:"body,omitempty"`
 	Name               string             `json:"name" yaml:"name"`
 	Banks              []Bank             `json:"banks" yaml:"banks"`

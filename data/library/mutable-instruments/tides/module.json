@@ -1,0 +1,295 @@
+{
+  "id": "mutable-instruments/tides",
+  "manufacturer": "Mutable Instruments",
+  "model": "Tides",
+  "aliases": ["Tides original"],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Digital function generator that works as an envelope, LFO or oscillator, with controls for the shape, slope and smoothness of its waveform. It can lock to a clock and gives end-of-phase gates alongside unipolar and bipolar outputs.",
+  "does": [
+    "modulation",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 55,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/tides_original/manual/",
+    "label": "Maker manual, power: drawing 5mA from the -12V rail and 55mA from the +12V rail."
+  },
+  "ports": [
+    {
+      "id": "shapeCv",
+      "label": "SHAPE CV",
+      "xMm": 11.35,
+      "yMm": 78.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "slopeCv",
+      "label": "SLOPE CV",
+      "xMm": 35.45,
+      "yMm": 78.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "smoothnessCv",
+      "label": "SMOOTHNESS CV",
+      "xMm": 59.8,
+      "yMm": 78.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 11.25,
+      "yMm": 96.85,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "freeze",
+      "label": "FREEZE",
+      "xMm": 23.35,
+      "yMm": 96.85,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 35.45,
+      "yMm": 96.85,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 47.6,
+      "yMm": 96.85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "xMm": 59.95,
+      "yMm": 96.85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "clock",
+      "label": "CLOCK",
+      "xMm": 11.15,
+      "yMm": 111.35,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "highTide",
+      "label": "HIGH TIDE",
+      "xMm": 23.45,
+      "yMm": 111.35,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "lowTide",
+      "label": "LOW TIDE",
+      "xMm": 35.55,
+      "yMm": 111.35,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "uni",
+      "label": "UNI",
+      "xMm": 47.55,
+      "yMm": 111.35,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "bi",
+      "label": "BI",
+      "xMm": 59.45,
+      "yMm": 111.35,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "mode",
+      "label": "Mode",
+      "xMm": 11.35,
+      "yMm": 22.25,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "range",
+      "label": "Range",
+      "xMm": 11.4,
+      "yMm": 36.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "xMm": 35.8,
+      "yMm": 29.5,
+      "kind": "knob",
+      "min": -4,
+      "max": 4,
+      "default": 0,
+      "diameterMm": 18.2,
+      "color": "#00939b",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#00939b",
+      "faceShare": 0.76,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "fmAmount",
+      "label": "FM",
+      "xMm": 59.75,
+      "yMm": 29.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#00939b",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#00939b",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "shape",
+      "label": "SHAPE",
+      "xMm": 11.55,
+      "yMm": 59.35,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "slope",
+      "label": "SLOPE",
+      "xMm": 35.6,
+      "yMm": 59.35,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "smoothness",
+      "label": "SMOOTHNESS",
+      "xMm": 59.7,
+      "yMm": 59.35,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 63.6,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    },
+    {
+      "x": 63.6,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/tides_original/",
+      "label": "Maker documentation page, width and depth: 14HP, 25mm; front view picture used to place parts"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/tides_original/manual/",
+      "label": "Maker manual: controls, jacks, signal directions, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

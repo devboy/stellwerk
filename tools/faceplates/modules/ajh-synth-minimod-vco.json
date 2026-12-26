@@ -1,0 +1,894 @@
+{
+ "variants": {
+  "ajh-synth/minimod-vco/black": {
+   "panel": "#15161a",
+   "ink": "#eef0f0",
+   "finish": "powder"
+  },
+  "ajh-synth/minimod-vco/silver": {
+   "panel": "#dcdee0",
+   "ink": "#1d2024",
+   "finish": "brushed"
+  }
+ },
+ "maker": "AJH SYNTH",
+ "name": "MINI MOD",
+ "title": {
+  "at": [
+   35.9,
+   5
+  ],
+  "cap": 5,
+  "length": 27
+ },
+ "sign": {
+  "at": [
+   35.9,
+   121.7
+  ],
+  "cap": 3.4,
+  "length": 24,
+  "weight": 700
+ },
+ "screwStyle": "oval",
+ "parts": [
+  {
+   "match": [
+    "expCvIn",
+    "pwmCvIn",
+    "sharkOut",
+    "sawOut",
+    "sync",
+    "vOct",
+    "linCvIn",
+    "triOut",
+    "squareOut",
+    "expCvLevel",
+    "linCvLevel",
+    "tune",
+    "syncLevel",
+    "pwmCv",
+    "pwmShape",
+    "octave",
+    "s1s2"
+   ],
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "VINTAGE  TRANSISTOR CORE VCO",
+   "at": [
+    35.9,
+    11.3
+   ],
+   "cap": 2.6,
+   "length": 45.5,
+   "weight": 500
+  },
+  {
+   "text": "LO",
+   "at": [
+    20,
+    26.6
+   ],
+   "cap": 2,
+   "length": 3.4
+  },
+  {
+   "text": "32'",
+   "at": [
+    23.5,
+    19.7
+   ],
+   "cap": 2,
+   "length": 3.4
+  },
+  {
+   "text": "16'",
+   "at": [
+    32,
+    15.7
+   ],
+   "cap": 2,
+   "length": 3.4
+  },
+  {
+   "text": "8'",
+   "at": [
+    40,
+    15.7
+   ],
+   "cap": 2,
+   "length": 2.2
+  },
+  {
+   "text": "4'",
+   "at": [
+    46.6,
+    19.7
+   ],
+   "cap": 2,
+   "length": 2.2
+  },
+  {
+   "text": "2'",
+   "at": [
+    50.8,
+    26.6
+   ],
+   "cap": 2,
+   "length": 2.2
+  },
+  {
+   "line": [
+    [
+     24.79,
+     27.64
+    ],
+    [
+     23.23,
+     27.28
+    ]
+   ]
+  },
+  {
+   "line": [
+    [
+     27.7,
+     22.28
+    ],
+    [
+     26.55,
+     21.17
+    ]
+   ]
+  },
+  {
+   "line": [
+    [
+     32.95,
+     19.19
+    ],
+    [
+     32.54,
+     17.64
+    ]
+   ]
+  },
+  {
+   "line": [
+    [
+     38.85,
+     19.19
+    ],
+    [
+     39.26,
+     17.64
+    ]
+   ]
+  },
+  {
+   "line": [
+    [
+     44.1,
+     22.28
+    ],
+    [
+     45.25,
+     21.17
+    ]
+   ]
+  },
+  {
+   "line": [
+    [
+     47.01,
+     27.64
+    ],
+    [
+     48.57,
+     27.28
+    ]
+   ]
+  },
+  {
+   "text": "EXP CV",
+   "at": [
+    14,
+    45
+   ],
+   "cap": 2.3,
+   "length": 10
+  },
+  {
+   "text": "LIN CV",
+   "at": [
+    35.9,
+    45
+   ],
+   "cap": 2.3,
+   "length": 9.4
+  },
+  {
+   "text": "TUNE",
+   "at": [
+    58.3,
+    45
+   ],
+   "cap": 2.3,
+   "length": 7.4
+  },
+  {
+   "text": "SYNC LEVEL",
+   "at": [
+    14,
+    68
+   ],
+   "cap": 2.3,
+   "length": 16.6
+  },
+  {
+   "text": "PWM CV",
+   "at": [
+    35.9,
+    68
+   ],
+   "cap": 2.3,
+   "length": 11.4
+  },
+  {
+   "text": "PWM SHAPE",
+   "at": [
+    58.3,
+    68
+   ],
+   "cap": 2.3,
+   "length": 17.4
+  },
+  {
+   "text": "0",
+   "at": [
+    8.7,
+    63.5
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "2",
+   "at": [
+    4.9,
+    55.6
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "4",
+   "at": [
+    9.4,
+    47.7
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "6",
+   "at": [
+    18.9,
+    47.7
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "8",
+   "at": [
+    23.4,
+    55.6
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "10",
+   "at": [
+    19.7,
+    63.5
+   ],
+   "cap": 1.7,
+   "length": 2.2,
+   "style": "small"
+  },
+  {
+   "text": "0",
+   "at": [
+    30.6,
+    63.5
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "2",
+   "at": [
+    26.8,
+    55.6
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "4",
+   "at": [
+    31.3,
+    47.7
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "6",
+   "at": [
+    40.8,
+    47.7
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "8",
+   "at": [
+    45.3,
+    55.6
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "10",
+   "at": [
+    41.6,
+    63.5
+   ],
+   "cap": 1.7,
+   "length": 2.2,
+   "style": "small"
+  },
+  {
+   "text": "0",
+   "at": [
+    8.7,
+    86.9
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "2",
+   "at": [
+    4.9,
+    79
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "4",
+   "at": [
+    9.4,
+    71.1
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "6",
+   "at": [
+    18.9,
+    71.1
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "8",
+   "at": [
+    23.4,
+    79
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "10",
+   "at": [
+    19.7,
+    86.9
+   ],
+   "cap": 1.7,
+   "length": 2.2,
+   "style": "small"
+  },
+  {
+   "text": "0",
+   "at": [
+    30.6,
+    86.9
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "2",
+   "at": [
+    26.8,
+    79
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "4",
+   "at": [
+    31.3,
+    71.1
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "6",
+   "at": [
+    40.8,
+    71.1
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "8",
+   "at": [
+    45.3,
+    79
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "10",
+   "at": [
+    41.6,
+    86.9
+   ],
+   "cap": 1.7,
+   "length": 2.2,
+   "style": "small"
+  },
+  {
+   "text": "-7",
+   "at": [
+    49.7,
+    60.9
+   ],
+   "cap": 1.7,
+   "length": 2.2,
+   "style": "small"
+  },
+  {
+   "text": "-5",
+   "at": [
+    48.2,
+    55.6
+   ],
+   "cap": 1.7,
+   "length": 2.2,
+   "style": "small"
+  },
+  {
+   "text": "-3",
+   "at": [
+    49.5,
+    51.2
+   ],
+   "cap": 1.7,
+   "length": 2.2,
+   "style": "small"
+  },
+  {
+   "text": "-1",
+   "at": [
+    52.6,
+    47.7
+   ],
+   "cap": 1.7,
+   "length": 2.2,
+   "style": "small"
+  },
+  {
+   "text": "1",
+   "at": [
+    63.5,
+    47.7
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "3",
+   "at": [
+    67.3,
+    51.2
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "5",
+   "at": [
+    68.5,
+    55.6
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "7",
+   "at": [
+    66.9,
+    60.9
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "-5",
+   "at": [
+    52.7,
+    86.7
+   ],
+   "cap": 1.7,
+   "length": 2.2,
+   "style": "small"
+  },
+  {
+   "text": "-3",
+   "at": [
+    49.1,
+    79
+   ],
+   "cap": 1.7,
+   "length": 2.2,
+   "style": "small"
+  },
+  {
+   "text": "-1",
+   "at": [
+    52.6,
+    71.1
+   ],
+   "cap": 1.7,
+   "length": 2.2,
+   "style": "small"
+  },
+  {
+   "text": "1",
+   "at": [
+    63.5,
+    71.1
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "3",
+   "at": [
+    67.7,
+    79
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "text": "5",
+   "at": [
+    63.2,
+    86.7
+   ],
+   "cap": 1.7,
+   "length": 1.1,
+   "style": "small"
+  },
+  {
+   "dial": "expCvLevel",
+   "r": 7.1,
+   "count": 51,
+   "length": 0.5,
+   "from": -145,
+   "to": 145,
+   "every": 5
+  },
+  {
+   "shape": [
+    [
+     13,
+     46.6
+    ],
+    [
+     15,
+     46.6
+    ],
+    [
+     14,
+     48.2
+    ]
+   ]
+  },
+  {
+   "dial": "linCvLevel",
+   "r": 7.1,
+   "count": 51,
+   "length": 0.5,
+   "from": -145,
+   "to": 145,
+   "every": 5
+  },
+  {
+   "shape": [
+    [
+     34.9,
+     46.6
+    ],
+    [
+     36.9,
+     46.6
+    ],
+    [
+     35.9,
+     48.2
+    ]
+   ]
+  },
+  {
+   "dial": "tune",
+   "r": 7.1,
+   "count": 51,
+   "length": 0.5,
+   "from": -145,
+   "to": 145,
+   "every": 5
+  },
+  {
+   "shape": [
+    [
+     57.3,
+     46.6
+    ],
+    [
+     59.3,
+     46.6
+    ],
+    [
+     58.3,
+     48.2
+    ]
+   ]
+  },
+  {
+   "dial": "syncLevel",
+   "r": 7.1,
+   "count": 51,
+   "length": 0.5,
+   "from": -145,
+   "to": 145,
+   "every": 5
+  },
+  {
+   "shape": [
+    [
+     13,
+     70
+    ],
+    [
+     15,
+     70
+    ],
+    [
+     14,
+     71.6
+    ]
+   ]
+  },
+  {
+   "dial": "pwmCv",
+   "r": 7.1,
+   "count": 51,
+   "length": 0.5,
+   "from": -145,
+   "to": 145,
+   "every": 5
+  },
+  {
+   "shape": [
+    [
+     34.9,
+     70
+    ],
+    [
+     36.9,
+     70
+    ],
+    [
+     35.9,
+     71.6
+    ]
+   ]
+  },
+  {
+   "dial": "pwmShape",
+   "r": 7.1,
+   "count": 51,
+   "length": 0.5,
+   "from": -145,
+   "to": 145,
+   "every": 5
+  },
+  {
+   "shape": [
+    [
+     57.3,
+     70
+    ],
+    [
+     59.3,
+     70
+    ],
+    [
+     58.3,
+     71.6
+    ]
+   ]
+  },
+  {
+   "text": "S1-S2",
+   "at": [
+    10.4,
+    91.4
+   ],
+   "cap": 2.2,
+   "length": 7.4
+  },
+  {
+   "text": "EXP-CV",
+   "at": [
+    23.1,
+    91.4
+   ],
+   "cap": 2.2,
+   "length": 9.8
+  },
+  {
+   "text": "PWM-CV",
+   "at": [
+    35.9,
+    91.4
+   ],
+   "cap": 2.2,
+   "length": 11.4
+  },
+  {
+   "text": "SYNC",
+   "at": [
+    10.5,
+    104.3
+   ],
+   "cap": 2.2,
+   "length": 7.2
+  },
+  {
+   "text": "1 V/OCT",
+   "at": [
+    23.1,
+    104.3
+   ],
+   "cap": 2.2,
+   "length": 11
+  },
+  {
+   "text": "LIN-CV",
+   "at": [
+    35.9,
+    104.3
+   ],
+   "cap": 2.2,
+   "length": 9.4
+  },
+  {
+   "line": [
+    [
+     46.2,
+     92.9
+    ],
+    [
+     48.9,
+     89.6
+    ],
+    [
+     48.9,
+     91.3
+    ],
+    [
+     50.4,
+     92.9
+    ]
+   ]
+  },
+  {
+   "line": [
+    [
+     58.6,
+     92.9
+    ],
+    [
+     62.6,
+     89.6
+    ],
+    [
+     62.6,
+     92.9
+    ]
+   ]
+  },
+  {
+   "line": [
+    [
+     46.2,
+     105.8
+    ],
+    [
+     48.3,
+     102.9
+    ],
+    [
+     50.4,
+     105.8
+    ]
+   ]
+  },
+  {
+   "icon": "square",
+   "at": [
+    60.8,
+    104.3
+   ],
+   "size": 3.6
+  }
+ ]
+}

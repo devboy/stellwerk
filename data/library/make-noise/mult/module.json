@@ -1,0 +1,120 @@
+{
+  "id": "make-noise/mult",
+  "manufacturer": "Make Noise",
+  "model": "Mult",
+  "aliases": ["Multiple"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "A passive multiple with nine sockets in three linked groups that copy one signal to several places. Patching the two ringed sockets splits the links, and gates can be combined through it.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "powerSource": {
+    "url": "https://www.makenoisemusic.com/modules/mult/",
+    "label": "Maker product page, specifications: Power: No Power Required"
+  },
+  "ports": [
+    {
+      "id": "m1",
+      "label": "Mult 1",
+      "xMm": 9.78,
+      "yMm": 16.39,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "m2",
+      "label": "Mult 2",
+      "xMm": 9.78,
+      "yMm": 28.27,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "m3",
+      "label": "Mult 3",
+      "xMm": 9.78,
+      "yMm": 40.48,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "m4",
+      "label": "Mult 4",
+      "xMm": 9.78,
+      "yMm": 52.45,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "m5",
+      "label": "Mult 5",
+      "xMm": 9.78,
+      "yMm": 64.74,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "m6",
+      "label": "Mult 6",
+      "xMm": 9.78,
+      "yMm": 76.62,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "m7",
+      "label": "Mult 7",
+      "xMm": 9.78,
+      "yMm": 88.34,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "m8",
+      "label": "Mult 8",
+      "xMm": 9.78,
+      "yMm": 100.06,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "m9",
+      "label": "Mult 9",
+      "xMm": 9.78,
+      "yMm": 111.62,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 7.57,
+      "y": 3
+    },
+    {
+      "x": 7.57,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/mult/",
+      "label": "Maker product page: width, depth, power, front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

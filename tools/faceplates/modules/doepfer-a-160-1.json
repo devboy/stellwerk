@@ -1,0 +1,24 @@
+{
+  "variants":{"doepfer/a-160-1":{"panel":"#e2e3e5","ink":"#1a1b1d","finish":"brushed"}},
+  "maker":"Doepfer",
+  "screwStyle":"hole",
+  "name":"A160-1",
+  "parts":[{"match":"jack:*","unnamed":true}],
+  "title":{"at":[15.3,2.6],"cap":2.1,"length":8.8,"weight":550},
+  "sign":{"at":[10,120],"cap":2.6,"length":15},
+  "leds":[{"x":2.8,"y":43.1,"d":3,"color":"#e0281c","lit":false},{"x":2.8,"y":56.7,"d":3,"color":"#e0281c","lit":false},{"x":2.8,"y":70.3,"d":3,"color":"#e0281c","lit":false},{"x":2.8,"y":83.9,"d":3,"color":"#e0281c","lit":false},{"x":2.8,"y":97.5,"d":3,"color":"#e0281c","lit":false},{"x":2.8,"y":111.1,"d":3,"color":"#e0281c","lit":false}],
+  "type":{"all":{"weight":500}},
+  "print":[
+    {"text":"CLOCK DIV.","at":[10,8.2],"cap":2.4,"length":17.4,"weight":500},
+    {"text":"Trig.","at":[3.7,15.1],"cap":2,"length":5.6,"weight":450},
+    {"text":"In","at":[3.7,18.3],"cap":2,"length":2.2,"weight":450},
+    {"text":"Res.","at":[3.7,28.5],"cap":2,"length":5.8,"weight":450},
+    {"text":"In","at":[3.7,31.7],"cap":2,"length":2.2,"weight":450},
+    {"text":"/2","at":[3.4,47.7],"cap":2,"length":2.6,"weight":450},
+    {"text":"/4","at":[3.4,61.3],"cap":2,"length":2.6,"weight":450},
+    {"text":"/8","at":[3.4,74.9],"cap":2,"length":2.6,"weight":450},
+    {"text":"/16","at":[3.8,88.5],"cap":2,"length":4.4,"weight":450},
+    {"text":"/32","at":[3.8,102.1],"cap":2,"length":4.4,"weight":450},
+    {"text":"/64","at":[3.8,115.7],"cap":2,"length":4.4,"weight":450}
+  ]
+}

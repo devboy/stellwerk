@@ -1,0 +1,415 @@
+{
+  "id": "mutable-instruments/marbles",
+  "manufacturer": "Mutable Instruments",
+  "model": "Marbles",
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Random source that produces three related gate streams and three related voltages, with a clock, loop memory and scale quantiser. Good for generative rhythms and melodies that can be locked or left to drift.",
+  "does": [
+    "modulation",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 80,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/marbles/manual/",
+    "label": "Maker manual, power: The module draws 80mA from the +12V rail, and 20mA from the -12V rail."
+  },
+  "ports": [
+    {
+      "id": "tBiasCv",
+      "label": "t BIAS CV",
+      "xMm": 9.37,
+      "yMm": 81.92,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "xBiasCv",
+      "label": "X BIAS CV",
+      "xMm": 81.65,
+      "yMm": 81.92,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "tClock",
+      "label": "t CLOCK",
+      "xMm": 9.37,
+      "yMm": 96.59,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "rateCv",
+      "label": "RATE CV",
+      "xMm": 21.36,
+      "yMm": 96.59,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "jitterCv",
+      "label": "JITTER CV",
+      "xMm": 33.46,
+      "yMm": 96.59,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "dejaVuCv",
+      "label": "DEJA VU CV",
+      "xMm": 45.45,
+      "yMm": 96.59,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "stepsCv",
+      "label": "STEPS CV",
+      "xMm": 57.55,
+      "yMm": 96.59,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "spreadCv",
+      "label": "SPREAD CV",
+      "xMm": 69.65,
+      "yMm": 96.59,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "xClock",
+      "label": "X CLOCK",
+      "xMm": 81.75,
+      "yMm": 96.59,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "t1",
+      "label": "t1",
+      "xMm": 9.37,
+      "yMm": 111.37,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "t2",
+      "label": "t2",
+      "xMm": 21.36,
+      "yMm": 111.37,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "t3",
+      "label": "t3",
+      "xMm": 33.57,
+      "yMm": 111.37,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "y",
+      "label": "Y",
+      "xMm": 45.56,
+      "yMm": 111.37,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "x1",
+      "label": "X1",
+      "xMm": 57.66,
+      "yMm": 111.37,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "x2",
+      "label": "X2",
+      "xMm": 69.76,
+      "yMm": 111.37,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "x3",
+      "label": "X3",
+      "xMm": 81.86,
+      "yMm": 111.37,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "tDejaVu",
+      "label": "t deja vu",
+      "xMm": 16.33,
+      "yMm": 17.45,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.8,
+      "color": "#f4f3ee",
+      "bezel": "#d6d5d2"
+    },
+    {
+      "id": "xDejaVu",
+      "label": "X deja vu",
+      "xMm": 74.79,
+      "yMm": 17.45,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.8,
+      "color": "#f4f3ee",
+      "bezel": "#d6d5d2"
+    },
+    {
+      "id": "tModel",
+      "label": "t model",
+      "xMm": 6.9,
+      "yMm": 38.66,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "xMode",
+      "label": "X diversity / Y",
+      "xMm": 84.43,
+      "yMm": 38.66,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "tRange",
+      "label": "Clock range",
+      "xMm": 26.71,
+      "yMm": 59.54,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "xRange",
+      "label": "Voltage range",
+      "xMm": 64.73,
+      "yMm": 59.54,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "external",
+      "label": "External processing",
+      "xMm": 45.77,
+      "yMm": 67.03,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "dejaVu",
+      "label": "DEJA VU",
+      "xMm": 45.56,
+      "yMm": 21.42,
+      "kind": "knob",
+      "diameterMm": 14.6,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "rate",
+      "label": "RATE",
+      "xMm": 23.18,
+      "yMm": 34.7,
+      "kind": "knob",
+      "diameterMm": 18.6,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.76,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "spread",
+      "label": "SPREAD",
+      "xMm": 67.94,
+      "yMm": 34.7,
+      "kind": "knob",
+      "diameterMm": 18.6,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.76,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "tBias",
+      "label": "t BIAS",
+      "xMm": 8.94,
+      "yMm": 57.93,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "length",
+      "label": "LENGTH",
+      "xMm": 45.35,
+      "yMm": 50.44,
+      "kind": "knob",
+      "min": 1,
+      "max": 16,
+      "diameterMm": 14.6,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "xBias",
+      "label": "X BIAS",
+      "xMm": 81.86,
+      "yMm": 57.93,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "jitter",
+      "label": "JITTER",
+      "xMm": 31.32,
+      "yMm": 73.35,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "steps",
+      "label": "STEPS",
+      "xMm": 59.8,
+      "yMm": 73.35,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/marbles/",
+      "label": "Maker documentation page: width and depth; front view picture used to place parts"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/marbles/manual/",
+      "label": "Maker manual: controls, jacks, signal directions, power"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/marbles/downloads/marbles_quickstart.pdf",
+      "label": "Maker printed quick start: front panel names and power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

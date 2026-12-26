@@ -17,6 +17,7 @@ export function KnobLookFields({ control, onChange, disabled }: Props) {
       <option value="">As pictured</option>
       <option value="plastic">Plastic</option>
       <option value="metal">Metal</option>
+      {field === 'capFinish' && <option value="clear">Clear, lit</option>}
     </SelectField>
   );
   return (

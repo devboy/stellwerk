@@ -1,0 +1,327 @@
+{
+  "id": "mutable-instruments/rings",
+  "manufacturer": "Mutable Instruments",
+  "model": "Rings",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Resonator that turns clicks, noise or any incoming audio into pitched, string-like or struck-object tones with one, two or four voices. Useful as a physical-modelling voice that needs only a note signal to play.",
+  "does": [
+    "source",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 120,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/rings/manual/",
+    "label": "Maker manual, power: Rings draws 5mA from the -12V rail and 120mA from the +12V rail."
+  },
+  "ports": [
+    {
+      "id": "frequencyCv",
+      "label": "FREQUENCY CV",
+      "xMm": 22.44,
+      "yMm": 96.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "structureCv",
+      "label": "STRUCTURE CV",
+      "xMm": 48.46,
+      "yMm": 96.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "brightnessCv",
+      "label": "BRIGHTNESS CV",
+      "xMm": 9.49,
+      "yMm": 96.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "dampingCv",
+      "label": "DAMPING CV",
+      "xMm": 35.51,
+      "yMm": 96.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "positionCv",
+      "label": "POSITION CV",
+      "xMm": 61.42,
+      "yMm": 96.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "strum",
+      "label": "STRUM",
+      "xMm": 9.49,
+      "yMm": 111.69,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 22.44,
+      "yMm": 111.69,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 35.51,
+      "yMm": 111.69,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "odd",
+      "label": "ODD",
+      "xMm": 48.46,
+      "yMm": 111.69,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "even",
+      "label": "EVEN",
+      "xMm": 61.42,
+      "yMm": 111.69,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "polyphony",
+      "label": "Polyphony",
+      "xMm": 7.34,
+      "yMm": 16.17,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "resonatorType",
+      "label": "Resonator type",
+      "xMm": 63.56,
+      "yMm": 16.17,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "xMm": 19.34,
+      "yMm": 33.52,
+      "kind": "knob",
+      "diameterMm": 18.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.76,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "structure",
+      "label": "STRUCTURE",
+      "xMm": 52.1,
+      "yMm": 33.52,
+      "kind": "knob",
+      "diameterMm": 18.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.76,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "brightness",
+      "label": "BRIGHTNESS",
+      "xMm": 11.63,
+      "yMm": 60.82,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "damping",
+      "label": "DAMPING",
+      "xMm": 35.61,
+      "yMm": 60.82,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "position",
+      "label": "POSITION",
+      "xMm": 59.71,
+      "yMm": 60.82,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "brightnessAmount",
+      "label": "BRIGHTNESS CV amount",
+      "xMm": 9.49,
+      "yMm": 81.17,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "frequencyAmount",
+      "label": "FREQUENCY CV amount",
+      "xMm": 22.44,
+      "yMm": 81.17,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "dampingAmount",
+      "label": "DAMPING CV amount",
+      "xMm": 35.51,
+      "yMm": 81.17,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "structureAmount",
+      "label": "STRUCTURE CV amount",
+      "xMm": 48.46,
+      "yMm": 81.17,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "positionAmount",
+      "label": "POSITION CV amount",
+      "xMm": 61.42,
+      "yMm": 81.17,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/rings/",
+      "label": "Maker documentation page: width and depth; front view picture used to place parts"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/rings/manual/",
+      "label": "Maker manual: controls, jacks, signal directions, power"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/rings/downloads/rings_quickstart.pdf",
+      "label": "Maker printed quick start: front panel names and power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

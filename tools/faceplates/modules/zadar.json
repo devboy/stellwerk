@@ -2,7 +2,7 @@
   "variants": {
     "xaoc-devices/zadar": {"panel":"#dadbde","ink":"#1d1b20","finish":"brushed","black":"#1a1920","onBlack":"#f1f0f2","glass":"#0c0d14","scr":"#7fd4e8","scrDim":"#2d5663"}
   },
-  "title": {"text":"ZADAR","at":[25.7,7.1],"cap":2.9,"length":10.3},
+  "title": {"text":"• ZADAR •","at":[25.7,7.1],"cap":2.9,"length":14},
   "sign": {"at":[25.8,124.8],"cap":2.3},
   "parts": [
     {"match":"encoder-*","unnamed":true},
@@ -60,12 +60,16 @@
     {"line":[[12.6,78.6],[12.6,118.5]],"color":"$ink","weight":"hair"},
     {"dot":[12.6,78.6],"r":0.3,"color":"$ink"},
     {"dot":[12.6,118.5],"r":0.3,"color":"$ink"},
-    {"line":[[25.65,73.3],[25.65,118.5]],"color":"$ink","weight":"hair"},
-    {"dot":[25.65,73.3],"r":0.3,"color":"$ink"},
+    {"line":[[25.65,68.1],[25.65,118.5]],"color":"$ink","weight":"hair"},
+    {"curve":[[19.1,66.3],[23,68.6],[28,68.6],[31.8,66.3]],"color":"$ink","weight":"hair"},
     {"dot":[25.65,118.5],"r":0.3,"color":"$ink"},
     {"line":[[38.95,78.6],[38.95,118.5]],"color":"$ink","weight":"hair"},
     {"dot":[38.95,78.6],"r":0.3,"color":"$ink"},
     {"dot":[38.95,118.5],"r":0.3,"color":"$ink"},
+    {"ring":[6,111.56],"r":5,"color":"$black","free":true,"fill":"$black"},
+    {"ring":[19.1,111.56],"r":5,"color":"$black","free":true,"fill":"$black"},
+    {"ring":[32.25,111.56],"r":5,"color":"$black","free":true,"fill":"$black"},
+    {"ring":[45.35,111.56],"r":5,"color":"$black","free":true,"fill":"$black"},
     {"ring":[6,83.45],"r":5.3,"color":"$ink","weight":"hair","free":true},
     {"ring":[6,97.5],"r":5.3,"color":"$ink","weight":"hair","free":true},
     {"ring":[19.1,83.45],"r":5.3,"color":"$ink","weight":"hair","free":true},

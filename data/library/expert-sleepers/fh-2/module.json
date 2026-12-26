@@ -1,0 +1,204 @@
+{
+  "id": "expert-sleepers/fh-2",
+  "manufacturer": "Expert Sleepers",
+  "model": "FH-2",
+  "aliases": ["FH-2 factotum"],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 48,
+  "description": "A MIDI and USB host interface that turns messages from keyboards and controllers into control voltages and gates on eight assignable outputs. It also generates LFOs, envelopes, clocks and Euclidean patterns of its own.",
+  "does": [
+    "connection",
+    "modulation",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 118,
+    "minus12Ma": 48,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://expert-sleepers.co.uk/downloads/manuals/fh2_user_manual_1.2.pdf",
+    "label": "Maker manual: draws 118mA on the +12V rail and 48mA on the -12V rail."
+  },
+  "ports": [
+    {
+      "id": "x",
+      "label": "X",
+      "xMm": 30.4,
+      "yMm": 45.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 10.9,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0"
+    },
+    {
+      "id": "y",
+      "label": "Y",
+      "xMm": 30.4,
+      "yMm": 58.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 10.9,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0"
+    },
+    {
+      "id": "out1",
+      "label": "Output 1",
+      "xMm": 10,
+      "yMm": 71.3,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 10.9,
+      "nut": "hex",
+      "sleeveColor": "#b4bcd0"
+    },
+    {
+      "id": "out2",
+      "label": "Output 2",
+      "xMm": 10,
+      "yMm": 84.3,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 10.9,
+      "nut": "hex",
+      "sleeveColor": "#b4bcd0"
+    },
+    {
+      "id": "out3",
+      "label": "Output 3",
+      "xMm": 10,
+      "yMm": 97.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 10.9,
+      "nut": "hex",
+      "sleeveColor": "#b4bcd0"
+    },
+    {
+      "id": "out4",
+      "label": "Output 4",
+      "xMm": 10,
+      "yMm": 110.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 10.9,
+      "nut": "hex",
+      "sleeveColor": "#b4bcd0"
+    },
+    {
+      "id": "out5",
+      "label": "Output 5",
+      "xMm": 30.4,
+      "yMm": 71.3,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 10.9,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0"
+    },
+    {
+      "id": "out6",
+      "label": "Output 6",
+      "xMm": 30.4,
+      "yMm": 84.3,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 10.9,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0"
+    },
+    {
+      "id": "out7",
+      "label": "Output 7",
+      "xMm": 30.4,
+      "yMm": 97.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 10.9,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0"
+    },
+    {
+      "id": "out8",
+      "label": "Output 8",
+      "xMm": 30.4,
+      "yMm": 110.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 10.9,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0"
+    }
+  ],
+  "controls": [
+    {
+      "id": "encoder",
+      "label": "Encoder",
+      "xMm": 31.2,
+      "yMm": 31.2,
+      "kind": "encoder",
+      "diameterMm": 12.2,
+      "color": "#26272b",
+      "bodyColor": "#1b1c1f",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "leftButton",
+      "label": "Left button",
+      "xMm": 8.2,
+      "yMm": 28.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.8,
+      "color": "#141416",
+      "bezel": "#232427"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://expert-sleepers.co.uk/fh2.html",
+      "label": "Maker product page: width, depth, current"
+    },
+    {
+      "url": "https://expert-sleepers.co.uk/downloads/manuals/fh2_user_manual_1.2.pdf",
+      "label": "Maker manual: inputs, outputs, controls, USB sockets"
+    },
+    {
+      "url": "https://www.flickr.com/photos/expertsleepers/42701684342",
+      "label": "Maker front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 10.4,
+      "y": 12.5,
+      "width": 24.8,
+      "height": 7.7
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.3,
+      "y": 3
+    },
+    {
+      "x": 34.4,
+      "y": 3
+    },
+    {
+      "x": 6.3,
+      "y": 125.4
+    },
+    {
+      "x": 34.4,
+      "y": 125.4
+    }
+  ]
+}

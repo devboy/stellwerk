@@ -1,0 +1,237 @@
+{
+  "id": "make-noise/x-pan",
+  "manufacturer": "Make Noise",
+  "model": "X-PAN",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "A DC-coupled stereo mixer with two voltage-controlled crossfade and pan channels and a stereo aux input with its own VCA. It places mono and stereo voices in the stereo field, or routes control voltages.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 145,
+    "minus12Ma": 110,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoisemusic.com/modules/x-pan/",
+    "label": "Maker product page, specifications: Power: 145mA@ +12V 110mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "ch1A",
+      "label": "Ch A 1",
+      "xMm": 7.17,
+      "yMm": 15.41,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1XfadeCv",
+      "label": "X-Fade 1",
+      "xMm": 19.14,
+      "yMm": 15.41,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1B",
+      "label": "Ch B 1",
+      "xMm": 30.61,
+      "yMm": 15.41,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1PanCv",
+      "label": "Pan 1",
+      "xMm": 43.89,
+      "yMm": 15.41,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2A",
+      "label": "Ch A 2",
+      "xMm": 7.17,
+      "yMm": 53.43,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2XfadeCv",
+      "label": "X-Fade 2",
+      "xMm": 19.14,
+      "yMm": 53.43,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2B",
+      "label": "Ch B 2",
+      "xMm": 30.61,
+      "yMm": 53.43,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2PanCv",
+      "label": "Pan 2",
+      "xMm": 43.89,
+      "yMm": 53.43,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "auxLevelCv",
+      "label": "Aux Level CV",
+      "xMm": 7.58,
+      "yMm": 87.11,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "auxL",
+      "label": "Aux M",
+      "xMm": 7.58,
+      "yMm": 100.31,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "auxR",
+      "label": "Aux St",
+      "xMm": 7.58,
+      "yMm": 111.86,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "lOut",
+      "label": "L-Out",
+      "xMm": 43.4,
+      "yMm": 100.39,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "rOut",
+      "label": "R-Out",
+      "xMm": 43.4,
+      "yMm": 113.58,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "ch1Xfade",
+      "label": "X-Fade 1",
+      "xMm": 19.79,
+      "yMm": 33.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "ch1Pan",
+      "label": "Pan 1",
+      "xMm": 39.95,
+      "yMm": 33.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "ch2Xfade",
+      "label": "X-Fade 2",
+      "xMm": 19.79,
+      "yMm": 70.56,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "ch2Pan",
+      "label": "Pan 2",
+      "xMm": 39.95,
+      "yMm": 70.56,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "auxLevel",
+      "label": "Aux Level",
+      "xMm": 24.22,
+      "yMm": 92.03,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/x-pan/",
+      "label": "Maker product page: width, depth, power, front picture"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/x-pan/x-pan-manual.pdf",
+      "label": "Maker manual: jacks, controls, ranges, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

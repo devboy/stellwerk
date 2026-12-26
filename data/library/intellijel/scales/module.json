@@ -1,0 +1,297 @@
+{
+  "id": "intellijel/scales",
+  "manufacturer": "Intellijel",
+  "model": "Scales",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 39,
+  "description": "Two-channel note quantizer that holds incoming voltages to a scale set on a small button keyboard, with transposing and interval options. It can also run the second output as a step sequencer.",
+  "does": [
+    "utility",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 35,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/scales_manual_1.01_2021.05.11.pdf",
+    "label": "Maker manual, specifications: Current Draw 35 mA @ +12V | 5 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "outA",
+      "label": "OUT A",
+      "xMm": 7.36,
+      "yMm": 15.49,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trigOut",
+      "label": "TRIG OUT",
+      "xMm": 20.44,
+      "yMm": 15.49,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outB",
+      "label": "OUT B",
+      "xMm": 33.55,
+      "yMm": 15.49,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "pitchIn",
+      "label": "PITCH",
+      "xMm": 7.36,
+      "yMm": 28.85,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trigIn",
+      "label": "TRIG IN",
+      "xMm": 20.44,
+      "yMm": 28.85,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "shift",
+      "label": "SHIFT",
+      "xMm": 33.55,
+      "yMm": 28.85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "noteB",
+      "label": "PRE (B)",
+      "xMm": 14.78,
+      "yMm": 41.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#8a90a6",
+      "bezel": "#666b7c"
+    },
+    {
+      "id": "noteASharp",
+      "label": "Shift DIATONIC (A#)",
+      "xMm": 5.93,
+      "yMm": 46.22,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#8a90a6",
+      "bezel": "#666b7c"
+    },
+    {
+      "id": "noteA",
+      "label": "POST (A)",
+      "xMm": 14.78,
+      "yMm": 50.73,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#8a90a6",
+      "bezel": "#666b7c"
+    },
+    {
+      "id": "noteGSharp",
+      "label": "OUT A mode (G#)",
+      "xMm": 5.93,
+      "yMm": 55.15,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#8a90a6",
+      "bezel": "#666b7c"
+    },
+    {
+      "id": "noteG",
+      "label": "OUT B mode (G)",
+      "xMm": 14.78,
+      "yMm": 59.74,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#8a90a6",
+      "bezel": "#666b7c"
+    },
+    {
+      "id": "noteFSharp",
+      "label": "ROOT mode (F#)",
+      "xMm": 5.93,
+      "yMm": 64.17,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#8a90a6",
+      "bezel": "#666b7c"
+    },
+    {
+      "id": "noteF",
+      "label": "SCALE (F)",
+      "xMm": 14.78,
+      "yMm": 68.76,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#8a90a6",
+      "bezel": "#666b7c"
+    },
+    {
+      "id": "noteE",
+      "label": "A → TRIG (E)",
+      "xMm": 14.78,
+      "yMm": 77.69,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#8a90a6",
+      "bezel": "#666b7c"
+    },
+    {
+      "id": "noteDSharp",
+      "label": "B → TRIG (D#)",
+      "xMm": 5.93,
+      "yMm": 82.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#8a90a6",
+      "bezel": "#666b7c"
+    },
+    {
+      "id": "noteD",
+      "label": "CHROMATIC (D)",
+      "xMm": 14.78,
+      "yMm": 86.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#8a90a6",
+      "bezel": "#666b7c"
+    },
+    {
+      "id": "noteCSharp",
+      "label": "OUT B DIATONIC (C#)",
+      "xMm": 5.93,
+      "yMm": 91.21,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#8a90a6",
+      "bezel": "#666b7c"
+    },
+    {
+      "id": "noteC",
+      "label": "DUAL / SEQ (C)",
+      "xMm": 14.78,
+      "yMm": 95.64,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#8a90a6",
+      "bezel": "#666b7c"
+    },
+    {
+      "id": "learn",
+      "label": "LEARN",
+      "xMm": 11.18,
+      "yMm": 105.14,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#8a90a6",
+      "bezel": "#666b7c"
+    },
+    {
+      "id": "config",
+      "label": "CONFIG",
+      "xMm": 29.29,
+      "yMm": 105.14,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#8a90a6",
+      "bezel": "#666b7c"
+    },
+    {
+      "id": "root",
+      "label": "ROOT",
+      "xMm": 6.75,
+      "yMm": 114.24,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#8a90a6",
+      "bezel": "#666b7c"
+    },
+    {
+      "id": "interval",
+      "label": "INTRVL",
+      "xMm": 15.76,
+      "yMm": 114.24,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#8a90a6",
+      "bezel": "#666b7c"
+    },
+    {
+      "id": "save",
+      "label": "SAVE",
+      "xMm": 24.78,
+      "yMm": 114.24,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#8a90a6",
+      "bezel": "#666b7c"
+    },
+    {
+      "id": "load",
+      "label": "LOAD",
+      "xMm": 33.79,
+      "yMm": 114.24,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#8a90a6",
+      "bezel": "#666b7c"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/scales/",
+      "label": "Maker product page: 8 HP, depth, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/scales_manual_1.01_2021.05.11.pdf",
+      "label": "Maker manual 1.01: jack and button names, directions, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screwHeads": [
+    {
+      "x": 20.27,
+      "y": 105.39,
+      "diameterMm": 5.2
+    }
+  ]
+}

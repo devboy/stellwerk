@@ -1,10 +1,18 @@
 import type { Case, Row } from '../generated/contracts.ts';
 
-/** A case in the sizes it can be chosen in. Without `base`, the kind has none to choose. */
-export type CaseSize = { hp: number; rows: number; base?: boolean };
+/**
+ * A case in the sizes it can be chosen in. Without `base`, the kind has none to choose. With an `angle` the case is one
+ * of two equal halves: `rows` are those of each, and the angle is that of the upper half over the desk.
+ */
+export type CaseSize = { hp: number; rows: number; base?: boolean; angle?: number };
 
 type Range = { min: number; max: number };
-export type SizeRange = { hp: Range; rows: Range; /** Widths that are commonly built. */ commonHp: readonly number[] };
+export type SizeRange = {
+  hp: Range;
+  rows: Range;
+  /** Widths that are commonly built. */ commonHp: readonly number[];
+  angle?: Range;
+};
 
 /** How one kind of case is made in other sizes. */
 export type CaseSizing = {
@@ -15,18 +23,30 @@ export type CaseSizing = {
   like(value: Case): CaseSize;
   /** The case with the banks and rows of this size. Rows that stay keep their ids. */
   resized(value: Case, size: CaseSize): Case;
+  /** How many rows in all a case of this kind can have, fewest first. */
+  totals: readonly number[];
+  /** The size that has this many rows in all. */
+  holding(hp: number, total: number): CaseSize;
 };
 
 export const sameSize = (a: CaseSize | undefined, b: CaseSize | undefined) =>
-  a?.hp === b?.hp && a?.rows === b?.rows && a?.base === b?.base;
+  a?.hp === b?.hp && a?.rows === b?.rows && a?.base === b?.base && a?.angle === b?.angle;
+
+/** The rows of a size in words, such as "2 + 2 rows" or "1 row with base". */
+export function rowsWords({ rows, base, angle }: CaseSize): string {
+  if (angle !== undefined) return `${rows} + ${rows} rows`;
+  return `${rows} row${rows === 1 ? '' : 's'}${base ? ' with base' : ''}`;
+}
+
+export const span = ({ min, max }: Range): number[] => Array.from({ length: max - min + 1 }, (_, index) => min + index);
 
 export const clamp = (value: number, { min, max }: Range) => Math.min(max, Math.max(min, Math.round(value)));
 
 export const widestHp = ({ rows }: Case) => Math.max(...rows.map(row => row.capacityHp));
 
-/** The rows that stand upright, top to bottom. */
+/** The rows that stand, upright or leaning back a little, top to bottom. */
 export function uprightRows({ banks, rows }: Case): Row[] {
-  const upright = new Set(banks.filter(bank => bank.tiltDeg === 0).map(bank => bank.id));
+  const upright = new Set(banks.filter(bank => bank.tiltDeg < 45).map(bank => bank.id));
   return rows.filter(row => upright.has(row.bankId)).sort((a, b) => a.offsetMm - b.offsetMm);
 }
 

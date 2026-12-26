@@ -12,6 +12,12 @@ const (
 	TravelMinRows, TravelMaxRows = 1, 6
 )
 
+// A folding case has two halves of the same width. The upper one stands on the lower one and leans back.
+const (
+	FoldMinRows, FoldMaxRows = 1, 3
+	FoldMaxTiltDeg           = 30
+)
+
 // travelBanks are the banks of a travel case and how far each leans back. The last two are its base.
 var travelBanks = map[string]float64{"bank-upright": 0, "bank-angled": 45, "bank-flat": 90}
 
@@ -20,6 +26,8 @@ func validateBody(c Case) error {
 	switch c.Body {
 	case "", BodyLake:
 		return nil
+	case BodyFold:
+		return validateFold(c)
 	case BodyTravel:
 	default:
 		return fmt.Errorf("unknown case body %q", c.Body)
@@ -36,18 +44,45 @@ func validateBody(c Case) error {
 	if !banks["bank-upright"] || banks["bank-angled"] != banks["bank-flat"] {
 		return errors.New("a Doepfer case has an upright part, with or without both banks of its base")
 	}
-	rows := map[string]int{}
-	for _, row := range c.Rows {
-		rows[row.BankID]++
-		if row.CapacityHP != c.Rows[0].CapacityHP || row.CapacityHP != math.Trunc(row.CapacityHP) || row.CapacityHP < TravelMinHP || row.CapacityHP > TravelMaxHP {
-			return fmt.Errorf("all rows of a Doepfer case have the same width from %d to %d HP", TravelMinHP, TravelMaxHP)
-		}
+	rows, err := rowsOfOneWidth(c, "Doepfer case")
+	if err != nil {
+		return err
 	}
 	if rows["bank-upright"] < TravelMinRows || rows["bank-upright"] > TravelMaxRows {
 		return fmt.Errorf("a Doepfer case has %d to %d upright rows", TravelMinRows, TravelMaxRows)
 	}
 	if banks["bank-angled"] && (rows["bank-angled"] != 1 || rows["bank-flat"] != 1) {
 		return errors.New("the base of a Doepfer case has one angled and one flat row")
+	}
+	return nil
+}
+
+// rowsOfOneWidth counts the rows of each bank of a case that comes in sizes.
+func rowsOfOneWidth(c Case, kind string) (map[string]int, error) {
+	rows := map[string]int{}
+	for _, row := range c.Rows {
+		rows[row.BankID]++
+		if row.CapacityHP != c.Rows[0].CapacityHP || row.CapacityHP != math.Trunc(row.CapacityHP) || row.CapacityHP < TravelMinHP || row.CapacityHP > TravelMaxHP {
+			return nil, fmt.Errorf("all rows of a %s have the same width from %d to %d HP", kind, TravelMinHP, TravelMaxHP)
+		}
+	}
+	return rows, nil
+}
+
+// validateFold makes sure that rows and angle of a folding case can be read from its banks and rows alone.
+func validateFold(c Case) error {
+	if len(c.Banks) != 2 || c.Banks[0].ID != "bank-upper" || c.Banks[1].ID != "bank-lower" {
+		return errors.New("a folding case has an upper and a lower half")
+	}
+	if upper, lower := c.Banks[0].TiltDeg, c.Banks[1].TiltDeg; upper < 0 || upper > FoldMaxTiltDeg || lower != 90 {
+		return fmt.Errorf("the lower half of a folding case lies flat and the upper one leans back by at most %d degrees", FoldMaxTiltDeg)
+	}
+	rows, err := rowsOfOneWidth(c, "folding case")
+	if err != nil {
+		return err
+	}
+	if upper := rows["bank-upper"]; upper != rows["bank-lower"] || upper < FoldMinRows || upper > FoldMaxRows {
+		return fmt.Errorf("both halves of a folding case have the same %d to %d rows", FoldMinRows, FoldMaxRows)
 	}
 	return nil
 }

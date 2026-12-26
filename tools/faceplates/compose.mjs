@@ -1,6 +1,6 @@
 // Puts a faceplate together: panel, ornament, print, screws, parts and lights.
 import { collisions, isFree, unnamed } from './check.mjs';
-import { drawFlat, drawLed, drawPart, drawScreen, hardwareDefs } from './hardware.mjs';
+import { drawFlat, drawLed, drawPart, drawScreen, drawScrewHead, hardwareDefs } from './hardware.mjs';
 import { drawScrewHole, plateLight } from './material.mjs';
 import { faceplate, reach, ruleIssues } from './model.mjs';
 import { drawMotifs } from './motifs.mjs';
@@ -92,6 +92,10 @@ function ornament(plate, motifs, keepouts) {
   return mask + group([drawMotifs(plate, motifs, keepouts)], { mask: 'url(#ornament)' });
 }
 
+/** Mounting screws of a colour are part of the look; bare ones are left to their holes. */
+const coloured = ({ screws, screwColor }) =>
+  screwColor ? screws.map(screw => ({ ...screw, diameterMm: 5.4, color: screwColor })) : [];
+
 /**
  * The drawing of one module as SVG, the same without the hardware that stands on the plate, and what is wrong with it.
  * The material under it comes from `plate`.
@@ -119,6 +123,8 @@ export function compose(definition, description, look = definition.id) {
       ...plate.screens.map(drawScreen),
       ...print.svg,
       ...plate.screws.map(screw => drawScrewHole(screw, own.screwStyle)),
+      // A view that builds the parts itself builds these too.
+      ...(hardware === drawPart ? [...coloured(plate), ...plate.screwHeads].map(drawScrewHead) : []),
       ...inOrder.map(hardware),
       ...print.top,
       ...leds.map(drawLed),

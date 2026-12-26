@@ -1,0 +1,933 @@
+{
+  "id": "intellijel/metropolis",
+  "manufacturer": "Intellijel",
+  "model": "Metropolis",
+  "variant": "",
+  "hp": 34,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Eight-stage pitch and gate sequencer in which each stage has its own slider for pitch, pulse count and gate mode. It is made for quickly playing and reshaping short patterns, with slides, skips, ratchets and several playing directions.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 195,
+    "minus12Ma": 8,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/metropolis_manual_1.30_2020.05.12.pdf",
+    "label": "Maker manual, specifications: Current Draw 195 mA @ +12V, 8 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "auxA",
+      "label": "AUX A",
+      "xMm": 8.28,
+      "yMm": 15.05,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 23.87,
+      "yMm": 15.05,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 39.25,
+      "yMm": 15.05,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 54.74,
+      "yMm": 15.05,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "auxB",
+      "label": "AUX B",
+      "xMm": 70.33,
+      "yMm": 15.05,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 23.87,
+      "yMm": 28.01,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "clkIn",
+      "label": "CLK IN",
+      "xMm": 39.25,
+      "yMm": 28.01,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "clkOut",
+      "label": "CLK OUT",
+      "xMm": 54.85,
+      "yMm": 28.01,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "auxAAttenuator",
+      "label": "AUX A attenuator",
+      "xMm": 7.73,
+      "yMm": 45.36,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#222327",
+      "bodyColor": "#222327",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "auxBAttenuator",
+      "label": "AUX B attenuator",
+      "xMm": 70.22,
+      "yMm": 45.36,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#222327",
+      "bodyColor": "#222327",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "auxAButton",
+      "label": "AUX A",
+      "xMm": 11.68,
+      "yMm": 61.06,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#232327"
+    },
+    {
+      "id": "run",
+      "label": "RUN",
+      "xMm": 22.77,
+      "yMm": 61.06,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#e0353f",
+      "bezel": "#b32a33"
+    },
+    {
+      "id": "resetButton",
+      "label": "RESET",
+      "xMm": 33.76,
+      "yMm": 61.06,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#e0353f",
+      "bezel": "#b32a33"
+    },
+    {
+      "id": "prev",
+      "label": "PREV",
+      "xMm": 44.74,
+      "yMm": 61.06,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#e0353f",
+      "bezel": "#b32a33"
+    },
+    {
+      "id": "next",
+      "label": "NEXT",
+      "xMm": 55.72,
+      "yMm": 61.06,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#e0353f",
+      "bezel": "#b32a33"
+    },
+    {
+      "id": "auxBButton",
+      "label": "AUX B",
+      "xMm": 66.71,
+      "yMm": 61.06,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#232327"
+    },
+    {
+      "id": "bpm",
+      "label": "BPM",
+      "xMm": 11.68,
+      "yMm": 72.05,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#c9c9c2",
+      "bezel": "#bdbdb6"
+    },
+    {
+      "id": "swing",
+      "label": "SWING",
+      "xMm": 22.77,
+      "yMm": 72.05,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#c9c9c2",
+      "bezel": "#bdbdb6"
+    },
+    {
+      "id": "intExt",
+      "label": "INT/EXT",
+      "xMm": 33.76,
+      "yMm": 72.05,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#c9c9c2",
+      "bezel": "#bdbdb6"
+    },
+    {
+      "id": "div",
+      "label": "DIV",
+      "xMm": 44.74,
+      "yMm": 72.05,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#c9c9c2",
+      "bezel": "#bdbdb6"
+    },
+    {
+      "id": "save",
+      "label": "SAVE",
+      "xMm": 55.72,
+      "yMm": 72.05,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#232327"
+    },
+    {
+      "id": "load",
+      "label": "LOAD",
+      "xMm": 66.71,
+      "yMm": 72.05,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#232327"
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 11.68,
+      "yMm": 83.03,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#f4f4f0",
+      "bezel": "#ecece8"
+    },
+    {
+      "id": "stages",
+      "label": "STAGES",
+      "xMm": 22.77,
+      "yMm": 83.03,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#f4f4f0",
+      "bezel": "#ecece8"
+    },
+    {
+      "id": "stepDiv",
+      "label": "STEP/DIV",
+      "xMm": 33.76,
+      "yMm": 83.03,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#f4f4f0",
+      "bezel": "#ecece8"
+    },
+    {
+      "id": "scale",
+      "label": "SCALE",
+      "xMm": 44.74,
+      "yMm": 83.03,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#f4f4f0",
+      "bezel": "#ecece8"
+    },
+    {
+      "id": "root",
+      "label": "ROOT",
+      "xMm": 55.72,
+      "yMm": 83.03,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#f4f4f0",
+      "bezel": "#ecece8"
+    },
+    {
+      "id": "config",
+      "label": "CONFIG",
+      "xMm": 66.71,
+      "yMm": 83.03,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#232327"
+    },
+    {
+      "id": "exit",
+      "label": "EXIT",
+      "xMm": 27.06,
+      "yMm": 112.68,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#232327"
+    },
+    {
+      "id": "gateTime",
+      "label": "GATE TIME",
+      "xMm": 14.65,
+      "yMm": 105.44,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#1c1d20",
+      "grip": "smooth",
+      "faceShare": 0.66,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "data",
+      "label": "DATA",
+      "xMm": 38.81,
+      "yMm": 105.44,
+      "kind": "encoder",
+      "mark": "none",
+      "diameterMm": 14.2,
+      "color": "#1c1d20",
+      "bodyColor": "#1c1d20",
+      "grip": "smooth",
+      "faceShare": 0.72
+    },
+    {
+      "id": "slideTime",
+      "label": "SLIDE TIME",
+      "xMm": 63.08,
+      "yMm": 105.44,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#1c1d20",
+      "grip": "smooth",
+      "faceShare": 0.66,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "pitch1",
+      "label": "Pitch stage 1",
+      "xMm": 82.3,
+      "yMm": 27.13,
+      "kind": "fader",
+      "diameterMm": 3,
+      "travelMm": 27,
+      "color": "#a81a10",
+      "markColor": "#ff7a60",
+      "capWidthMm": 2.6,
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "pitch2",
+      "label": "Pitch stage 2",
+      "xMm": 93.32,
+      "yMm": 27.13,
+      "kind": "fader",
+      "diameterMm": 3,
+      "travelMm": 27,
+      "color": "#a81a10",
+      "markColor": "#ff7a60",
+      "capWidthMm": 2.6,
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "pitch3",
+      "label": "Pitch stage 3",
+      "xMm": 104.33,
+      "yMm": 27.13,
+      "kind": "fader",
+      "diameterMm": 3,
+      "travelMm": 27,
+      "color": "#a81a10",
+      "markColor": "#ff7a60",
+      "capWidthMm": 2.6,
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "pitch4",
+      "label": "Pitch stage 4",
+      "xMm": 115.35,
+      "yMm": 27.13,
+      "kind": "fader",
+      "diameterMm": 3,
+      "travelMm": 27,
+      "color": "#a81a10",
+      "markColor": "#ff7a60",
+      "capWidthMm": 2.6,
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "pitch5",
+      "label": "Pitch stage 5",
+      "xMm": 126.37,
+      "yMm": 27.13,
+      "kind": "fader",
+      "diameterMm": 3,
+      "travelMm": 27,
+      "color": "#a81a10",
+      "markColor": "#ff7a60",
+      "capWidthMm": 2.6,
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "pitch6",
+      "label": "Pitch stage 6",
+      "xMm": 137.38,
+      "yMm": 27.13,
+      "kind": "fader",
+      "diameterMm": 3,
+      "travelMm": 27,
+      "color": "#a81a10",
+      "markColor": "#ff7a60",
+      "capWidthMm": 2.6,
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "pitch7",
+      "label": "Pitch stage 7",
+      "xMm": 148.4,
+      "yMm": 27.13,
+      "kind": "fader",
+      "diameterMm": 3,
+      "travelMm": 27,
+      "color": "#a81a10",
+      "markColor": "#ff7a60",
+      "capWidthMm": 2.6,
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "pitch8",
+      "label": "Pitch stage 8",
+      "xMm": 159.41,
+      "yMm": 27.13,
+      "kind": "fader",
+      "diameterMm": 3,
+      "travelMm": 27,
+      "color": "#a81a10",
+      "markColor": "#ff7a60",
+      "capWidthMm": 2.6,
+      "capLengthMm": 4.6
+    },
+    {
+      "id": "pulseCount1",
+      "label": "Pulse count stage 1",
+      "xMm": 82.3,
+      "yMm": 65.13,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "diameterMm": 4.4,
+      "travelMm": 25,
+      "color": "#26272b",
+      "capWidthMm": 4.3,
+      "capLengthMm": 5.4
+    },
+    {
+      "id": "pulseCount2",
+      "label": "Pulse count stage 2",
+      "xMm": 93.32,
+      "yMm": 65.13,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "diameterMm": 4.4,
+      "travelMm": 25,
+      "color": "#26272b",
+      "capWidthMm": 4.3,
+      "capLengthMm": 5.4
+    },
+    {
+      "id": "pulseCount3",
+      "label": "Pulse count stage 3",
+      "xMm": 104.33,
+      "yMm": 65.13,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "diameterMm": 4.4,
+      "travelMm": 25,
+      "color": "#26272b",
+      "capWidthMm": 4.3,
+      "capLengthMm": 5.4
+    },
+    {
+      "id": "pulseCount4",
+      "label": "Pulse count stage 4",
+      "xMm": 115.35,
+      "yMm": 65.13,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "diameterMm": 4.4,
+      "travelMm": 25,
+      "color": "#26272b",
+      "capWidthMm": 4.3,
+      "capLengthMm": 5.4
+    },
+    {
+      "id": "pulseCount5",
+      "label": "Pulse count stage 5",
+      "xMm": 126.37,
+      "yMm": 65.13,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "diameterMm": 4.4,
+      "travelMm": 25,
+      "color": "#26272b",
+      "capWidthMm": 4.3,
+      "capLengthMm": 5.4
+    },
+    {
+      "id": "pulseCount6",
+      "label": "Pulse count stage 6",
+      "xMm": 137.38,
+      "yMm": 65.13,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "diameterMm": 4.4,
+      "travelMm": 25,
+      "color": "#26272b",
+      "capWidthMm": 4.3,
+      "capLengthMm": 5.4
+    },
+    {
+      "id": "pulseCount7",
+      "label": "Pulse count stage 7",
+      "xMm": 148.4,
+      "yMm": 65.13,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "diameterMm": 4.4,
+      "travelMm": 25,
+      "color": "#26272b",
+      "capWidthMm": 4.3,
+      "capLengthMm": 5.4
+    },
+    {
+      "id": "pulseCount8",
+      "label": "Pulse count stage 8",
+      "xMm": 159.41,
+      "yMm": 65.13,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "diameterMm": 4.4,
+      "travelMm": 25,
+      "color": "#26272b",
+      "capWidthMm": 4.3,
+      "capLengthMm": 5.4
+    },
+    {
+      "id": "gateMode1",
+      "label": "Gate mode stage 1",
+      "xMm": 82.3,
+      "yMm": 95.11,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "REST",
+        "SINGLE",
+        "REPEAT",
+        "HOLD"
+      ],
+      "diameterMm": 4.3,
+      "travelMm": 12.3,
+      "color": "#26272b",
+      "capWidthMm": 4.2,
+      "capLengthMm": 5.6
+    },
+    {
+      "id": "gateMode2",
+      "label": "Gate mode stage 2",
+      "xMm": 93.32,
+      "yMm": 95.11,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "REST",
+        "SINGLE",
+        "REPEAT",
+        "HOLD"
+      ],
+      "diameterMm": 4.3,
+      "travelMm": 12.3,
+      "color": "#26272b",
+      "capWidthMm": 4.2,
+      "capLengthMm": 5.6
+    },
+    {
+      "id": "gateMode3",
+      "label": "Gate mode stage 3",
+      "xMm": 104.33,
+      "yMm": 95.11,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "REST",
+        "SINGLE",
+        "REPEAT",
+        "HOLD"
+      ],
+      "diameterMm": 4.3,
+      "travelMm": 12.3,
+      "color": "#26272b",
+      "capWidthMm": 4.2,
+      "capLengthMm": 5.6
+    },
+    {
+      "id": "gateMode4",
+      "label": "Gate mode stage 4",
+      "xMm": 115.35,
+      "yMm": 95.11,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "REST",
+        "SINGLE",
+        "REPEAT",
+        "HOLD"
+      ],
+      "diameterMm": 4.3,
+      "travelMm": 12.3,
+      "color": "#26272b",
+      "capWidthMm": 4.2,
+      "capLengthMm": 5.6
+    },
+    {
+      "id": "gateMode5",
+      "label": "Gate mode stage 5",
+      "xMm": 126.37,
+      "yMm": 95.11,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "REST",
+        "SINGLE",
+        "REPEAT",
+        "HOLD"
+      ],
+      "diameterMm": 4.3,
+      "travelMm": 12.3,
+      "color": "#26272b",
+      "capWidthMm": 4.2,
+      "capLengthMm": 5.6
+    },
+    {
+      "id": "gateMode6",
+      "label": "Gate mode stage 6",
+      "xMm": 137.38,
+      "yMm": 95.11,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "REST",
+        "SINGLE",
+        "REPEAT",
+        "HOLD"
+      ],
+      "diameterMm": 4.3,
+      "travelMm": 12.3,
+      "color": "#26272b",
+      "capWidthMm": 4.2,
+      "capLengthMm": 5.6
+    },
+    {
+      "id": "gateMode7",
+      "label": "Gate mode stage 7",
+      "xMm": 148.4,
+      "yMm": 95.11,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "REST",
+        "SINGLE",
+        "REPEAT",
+        "HOLD"
+      ],
+      "diameterMm": 4.3,
+      "travelMm": 12.3,
+      "color": "#26272b",
+      "capWidthMm": 4.2,
+      "capLengthMm": 5.6
+    },
+    {
+      "id": "gateMode8",
+      "label": "Gate mode stage 8",
+      "xMm": 159.41,
+      "yMm": 95.11,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "REST",
+        "SINGLE",
+        "REPEAT",
+        "HOLD"
+      ],
+      "diameterMm": 4.3,
+      "travelMm": 12.3,
+      "color": "#26272b",
+      "capWidthMm": 4.2,
+      "capLengthMm": 5.6
+    },
+    {
+      "id": "slideSkip1",
+      "label": "Slide / skip stage 1",
+      "xMm": 82.3,
+      "yMm": 115.21,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#f4f4f0",
+      "bezel": "#ecece8"
+    },
+    {
+      "id": "slideSkip2",
+      "label": "Slide / skip stage 2",
+      "xMm": 93.32,
+      "yMm": 115.21,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#f4f4f0",
+      "bezel": "#ecece8"
+    },
+    {
+      "id": "slideSkip3",
+      "label": "Slide / skip stage 3",
+      "xMm": 104.33,
+      "yMm": 115.21,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#f4f4f0",
+      "bezel": "#ecece8"
+    },
+    {
+      "id": "slideSkip4",
+      "label": "Slide / skip stage 4",
+      "xMm": 115.35,
+      "yMm": 115.21,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#f4f4f0",
+      "bezel": "#ecece8"
+    },
+    {
+      "id": "slideSkip5",
+      "label": "Slide / skip stage 5",
+      "xMm": 126.37,
+      "yMm": 115.21,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#f4f4f0",
+      "bezel": "#ecece8"
+    },
+    {
+      "id": "slideSkip6",
+      "label": "Slide / skip stage 6",
+      "xMm": 137.38,
+      "yMm": 115.21,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#f4f4f0",
+      "bezel": "#ecece8"
+    },
+    {
+      "id": "slideSkip7",
+      "label": "Slide / skip stage 7",
+      "xMm": 148.4,
+      "yMm": 115.21,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#f4f4f0",
+      "bezel": "#ecece8"
+    },
+    {
+      "id": "slideSkip8",
+      "label": "Slide / skip stage 8",
+      "xMm": 159.41,
+      "yMm": 115.21,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#f4f4f0",
+      "bezel": "#ecece8"
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 167.31,
+      "y": 12.3,
+      "diameterMm": 5.2
+    },
+    {
+      "x": 167.42,
+      "y": 116.42,
+      "diameterMm": 5.2
+    }
+  ],
+  "screens": [
+    {
+      "x": 20.69,
+      "y": 40.86,
+      "width": 37.45,
+      "height": 9.77
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20181214222933/https://intellijel.com/shop/eurorack/metropolis/",
+      "label": "Archived maker product page: 34 HP, depth, current"
+    },
+    {
+      "url": "https://intellijel.com/wp-content/uploads/2018/07/Metropolis-2018.jpg",
+      "label": "Maker front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/metropolis_manual_1.30_2020.05.12.pdf",
+      "label": "Maker manual v1.30: jack and control names, directions, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

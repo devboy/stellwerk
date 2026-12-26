@@ -1,0 +1,202 @@
+{
+  "id": "mutable-instruments/peaks",
+  "manufacturer": "Mutable Instruments",
+  "model": "Peaks",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Two-channel trigger processor that answers gates or button presses with envelopes, LFOs, tap-tempo modulation or drum sounds. It fits patches that need several kinds of modulation or simple percussion in little space.",
+  "does": [
+    "modulation",
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 2,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/peaks/manual/",
+    "label": "Maker manual, power: drawing 2mA from the -12V rail and 60mA from the +12V rail."
+  },
+  "ports": [
+    {
+      "id": "trig1",
+      "label": "TRIG1",
+      "xMm": 7.2,
+      "yMm": 82.05,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trig2",
+      "label": "TRIG2",
+      "xMm": 7.2,
+      "yMm": 111.35,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out1",
+      "label": "OUT1",
+      "xMm": 21.9,
+      "yMm": 111.35,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out2",
+      "label": "OUT2",
+      "xMm": 33.2,
+      "yMm": 111.35,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "split",
+      "label": "SPLIT",
+      "xMm": 5.35,
+      "yMm": 19.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "function",
+      "label": "Function",
+      "xMm": 5.45,
+      "yMm": 32.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "trigButton1",
+      "label": "TRIG1 button",
+      "xMm": 7.2,
+      "yMm": 67.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8,
+      "color": "#f4f3ee",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "trigButton2",
+      "label": "TRIG2 button",
+      "xMm": 7.2,
+      "yMm": 97.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8,
+      "color": "#f4f3ee",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "knob1",
+      "label": "1",
+      "xMm": 27.65,
+      "yMm": 23.9,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "knob2",
+      "label": "2",
+      "xMm": 27.65,
+      "yMm": 45.95,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "knob3",
+      "label": "3",
+      "xMm": 27.65,
+      "yMm": 67.65,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "knob4",
+      "label": "4",
+      "xMm": 27.65,
+      "yMm": 89.85,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.65,
+      "y": 3
+    },
+    {
+      "x": 7.65,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/peaks/",
+      "label": "Maker documentation page, width and depth: 8HP, 25mm; front view picture used to place parts"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/peaks/manual/",
+      "label": "Maker manual: controls, jacks, signal directions, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

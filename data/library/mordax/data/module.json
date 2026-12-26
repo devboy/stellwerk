@@ -1,0 +1,320 @@
+{
+  "id": "mordax/data",
+  "manufacturer": "Mordax",
+  "model": "DATA",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Screen-based tool with four-channel oscilloscope, tuner, spectrum views, waveform and voltage generators and a clock. It is useful for measuring signals in a patch and for supplying test signals, modulation or clocks.",
+  "does": [
+    "utility",
+    "modulation",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 250,
+    "minus12Ma": 60,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.mordax.net/products/data",
+    "label": "Mordax product page: average about 250mA +12V, 60mA -12V"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 8.77,
+      "yMm": 99.41,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 20.9,
+      "yMm": 99.41,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 32.86,
+      "yMm": 99.41,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 44.91,
+      "yMm": 99.41,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "thru1",
+      "label": "THRU 1",
+      "xMm": 8.77,
+      "yMm": 113.17,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "thru2",
+      "label": "THRU 2",
+      "xMm": 20.9,
+      "yMm": 113.17,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "thru3",
+      "label": "THRU 3",
+      "xMm": 32.86,
+      "yMm": 113.17,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "thru4",
+      "label": "THRU 4",
+      "xMm": 44.91,
+      "yMm": 113.17,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 60.81,
+      "yMm": 99.41,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 72.77,
+      "yMm": 99.41,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 60.81,
+      "yMm": 113.17,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 72.77,
+      "yMm": 113.17,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "top1",
+      "label": "Top button 1",
+      "xMm": 13.11,
+      "yMm": 17.46,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#101013",
+      "keycap": {
+        "widthMm": 5.4,
+        "heightMm": 9.8
+      }
+    },
+    {
+      "id": "top2",
+      "label": "Top button 2",
+      "xMm": 26.22,
+      "yMm": 17.46,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#101013",
+      "keycap": {
+        "widthMm": 5.4,
+        "heightMm": 9.8
+      }
+    },
+    {
+      "id": "top3",
+      "label": "Top button 3",
+      "xMm": 39.25,
+      "yMm": 17.46,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#101013",
+      "keycap": {
+        "widthMm": 5.4,
+        "heightMm": 9.8
+      }
+    },
+    {
+      "id": "top4",
+      "label": "Top button 4",
+      "xMm": 52.28,
+      "yMm": 17.46,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#101013",
+      "keycap": {
+        "widthMm": 5.4,
+        "heightMm": 9.8
+      }
+    },
+    {
+      "id": "top5",
+      "label": "Top right button",
+      "xMm": 68.92,
+      "yMm": 17.46,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#101013",
+      "keycap": {
+        "widthMm": 5.4,
+        "heightMm": 9.8
+      }
+    },
+    {
+      "id": "bottom1",
+      "label": "Bottom button 1",
+      "xMm": 13.11,
+      "yMm": 81.79,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#101013",
+      "keycap": {
+        "widthMm": 5.4,
+        "heightMm": 9.8
+      }
+    },
+    {
+      "id": "bottom2",
+      "label": "Bottom button 2",
+      "xMm": 26.22,
+      "yMm": 81.79,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#101013",
+      "keycap": {
+        "widthMm": 5.4,
+        "heightMm": 9.8
+      }
+    },
+    {
+      "id": "bottom3",
+      "label": "Bottom button 3",
+      "xMm": 39.25,
+      "yMm": 81.79,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#101013",
+      "keycap": {
+        "widthMm": 5.4,
+        "heightMm": 9.8
+      }
+    },
+    {
+      "id": "bottom4",
+      "label": "Bottom button 4",
+      "xMm": 52.28,
+      "yMm": 81.79,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#101013",
+      "keycap": {
+        "widthMm": 5.4,
+        "heightMm": 9.8
+      }
+    },
+    {
+      "id": "encoder",
+      "label": "Encoder",
+      "xMm": 69.99,
+      "yMm": 84.24,
+      "kind": "encoder",
+      "diameterMm": 12.2,
+      "color": "#f4f4f2",
+      "bodyColor": "#18181a",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "none",
+      "faceShare": 0.8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mordax.net/products/data",
+      "label": "Mordax product page: HP, depth, current, inputs, through jacks and outputs, colours, panel pictures"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 10.0,
+      "y": 27.86,
+      "width": 57.86,
+      "height": 42.78
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.9
+    },
+    {
+      "x": 74.1,
+      "y": 2.9
+    },
+    {
+      "x": 7.4,
+      "y": 125.7
+    },
+    {
+      "x": 74.1,
+      "y": 125.7
+    }
+  ],
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black"
+}

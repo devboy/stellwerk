@@ -329,6 +329,66 @@
       "grip": "smooth",
       "mark": "none",
       "markColor": "#f1f1ee"
+    },
+    {
+      "id": "plate1",
+      "label": "Touch Plate 1",
+      "xMm": 12.5,
+      "yMm": 106.3,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 22,
+      "keycap": {
+        "widthMm": 22,
+        "heightMm": 34.4
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
+    },
+    {
+      "id": "plate2",
+      "label": "Touch Plate 2",
+      "xMm": 37.95,
+      "yMm": 106.3,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 22,
+      "keycap": {
+        "widthMm": 22,
+        "heightMm": 34.4
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
+    },
+    {
+      "id": "plate3",
+      "label": "Touch Plate 3",
+      "xMm": 63.4,
+      "yMm": 106.3,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 22,
+      "keycap": {
+        "widthMm": 22,
+        "heightMm": 34.4
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
+    },
+    {
+      "id": "plate4",
+      "label": "Touch Plate 4",
+      "xMm": 88.65,
+      "yMm": 106.3,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 22,
+      "keycap": {
+        "widthMm": 22,
+        "heightMm": 34.4
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
     }
   ],
   "sources": [

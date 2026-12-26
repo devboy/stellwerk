@@ -14,7 +14,7 @@ import {
 } from './flightParts.ts';
 import { standard } from '../surfaceMaterial.ts';
 import { CAVITY_CLEAR_MM, type CaseKit } from './kit.ts';
-import { laminateGrain } from './laminate.ts';
+import { add, board, caseLaminate, faceFrame, type Build, type Span } from './boards.ts';
 import { BACK_MM, EDGE_MM, FOOT_HEIGHT_MM, FRONT_MM, travelShape, type Base, type Upright } from './travelShape.ts';
 
 /** The travel case: black laminate on plywood, held by aluminium edges and steel corners. */
@@ -30,62 +30,21 @@ const LATCH = { aboveDesk: 300, belowTop: 84 };
 type Finishes = FlightFinishes & { laminate: THREE.Material; side: THREE.Material; strip: THREE.Material };
 
 function finishesOf(kit: CaseKit): Finishes {
-  /** Black laminate; `glow` stands for the light the walls throw back at the ends of the case, which face no lamp. */
-  const laminate = (name: string, glow: number) =>
-    kit.material(name, () =>
-      standard({
-        color: 0x151617,
-        emissive: 0x151617,
-        emissiveIntensity: glow,
-        metalness: 0,
-        roughness: 0.47,
-        normalMap: laminateGrain(),
-        normalScale: new THREE.Vector2(0.55, 0.55),
-      }),
-    );
   return {
     ...flightFinishes(kit),
-    laminate: laminate('travel-laminate', 0),
-    side: laminate('travel-side', 0.5),
+    laminate: caseLaminate(kit, 'travel-laminate', 0),
+    side: caseLaminate(kit, 'travel-side', 0.5),
     strip: kit.material('travel-strip', () => standard({ color: 0x08090a, metalness: 0.1, roughness: 0.3 })),
   };
 }
 
-type Span = readonly [number, number];
-type Build = { object: THREE.Group; fittings: Fittings; finishes: Finishes };
-
-function add(
-  { object }: Build,
-  geometry: THREE.BufferGeometry,
-  material: THREE.Material | THREE.Material[],
-  name: string,
-) {
-  const part = new THREE.Mesh(geometry, material);
-  part.name = name;
-  part.userData = { kind: 'cabinet-structure' };
-  object.add(part);
-  return part;
-}
-
-/** A board between two bounds on every axis. */
-function board(
-  build: Build,
-  x: Span,
-  y: Span,
-  z: Span,
-  name: string,
-  material: THREE.Material | THREE.Material[] = build.finishes.laminate,
-) {
-  const geometry = new THREE.BoxGeometry(x[1] - x[0], y[1] - y[0], z[1] - z[0]).translate(
-    (x[0] + x[1]) / 2,
-    (y[0] + y[1]) / 2,
-    (z[0] + z[1]) / 2,
-  );
-  return add(build, millimetreUVs(geometry), material, name);
-}
-
 /** The screws that hold a black strip in front of a board. */
-function stripScrews(build: Build, halfWidth: number, at: (x: number) => THREE.Vector3, normal: THREE.Vector3) {
+function stripScrews(
+  build: Build<Finishes>,
+  halfWidth: number,
+  at: (x: number) => THREE.Vector3,
+  normal: THREE.Vector3,
+) {
   const count = Math.max(2, Math.round(halfWidth / 130) + 1);
   for (let index = 0; index < count; index += 1) {
     rivet(build.fittings, build.finishes, at((halfWidth - 14) * ((index / (count - 1)) * 2 - 1)), normal);
@@ -98,24 +57,8 @@ const AHEAD = point(0, 0, 1),
   ABOVE = point(0, 1, 0),
   BELOW = point(0, -1, 0);
 
-/** The frame of the front or the back face of a case part, `x` wide on each side. */
-function faceFrame(
-  { object, fittings, finishes }: Build,
-  x: number,
-  [bottom, top]: Span,
-  z: number,
-  normal: THREE.Vector3,
-) {
-  const side = normal.z;
-  edge(object, fittings, finishes, {
-    normal,
-    closed: true,
-    path: [point(-x * side, bottom, z), point(x * side, bottom, z), point(x * side, top, z), point(-x * side, top, z)],
-  });
-}
-
 /** The upright part: open at the front, where its lid would go. */
-function upright(build: Build, shape: Upright, standing: boolean) {
+function upright(build: Build<Finishes>, shape: Upright, standing: boolean) {
   const { halfWidth: hx, rowsWidth, top, bottom, rowsTop, panelsBottom } = shape,
     { object, fittings, finishes } = build;
   const inside = rowsWidth / 2 + CAVITY_CLEAR_MM,
@@ -173,7 +116,7 @@ function upright(build: Build, shape: Upright, standing: boolean) {
 
 /** The base: two stepped sides that follow the angle, and the boards between them. */
 function base(
-  build: Build,
+  build: Build<Finishes>,
   { halfWidth: hx, deck, front, flatY, panelsFront, profile }: Base,
   rowsWidth: number,
   angledTop: number,

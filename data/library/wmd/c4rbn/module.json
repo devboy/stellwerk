@@ -1,0 +1,194 @@
+{
+  "id": "wmd/c4rbn",
+  "manufacturer": "WMD",
+  "model": "C4RBN",
+  "aliases": ["Carbon"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "Analog state-variable filter with simultaneous two-pole outputs and a second stage that gives a four-pole output with wavefolding. Input saturation and a ping input make it work both as a dirty filter and as a plucked percussive voice.",
+  "does": [
+    "filter",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 92,
+    "minus12Ma": 82,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://wmdevices.com/cdn/shop/files/C4RBN_Manual_v1.1.pdf",
+    "label": "Maker manual v1.1: Power: +92mA, -82mA (depth 38mm with cables)"
+  },
+  "ports": [
+    {
+      "id": "sat",
+      "label": "SAT",
+      "xMm": 4.9,
+      "yMm": 70.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "ping",
+      "label": "PING",
+      "xMm": 14.8,
+      "yMm": 70.7,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 4.9,
+      "yMm": 81.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "resCv",
+      "label": "RES",
+      "xMm": 14.8,
+      "yMm": 81.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 4.9,
+      "yMm": 92.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 14.8,
+      "yMm": 92.4,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "bp",
+      "label": "BP",
+      "xMm": 4.9,
+      "yMm": 103.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "hp",
+      "label": "HP",
+      "xMm": 14.8,
+      "yMm": 103.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "lp",
+      "label": "LP",
+      "xMm": 4.9,
+      "yMm": 113.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "fourPole",
+      "label": "4P",
+      "xMm": 14.8,
+      "yMm": 113.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 10.3,
+      "yMm": 17.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.4,
+      "color": "#3f434a",
+      "bodyColor": "#3a3e45",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "fmAmount",
+      "label": "FM",
+      "xMm": 10.2,
+      "yMm": 36.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.4,
+      "color": "#3f434a",
+      "bodyColor": "#3a3e45",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "res",
+      "label": "RES",
+      "xMm": 10,
+      "yMm": 57.8,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.4,
+      "color": "#3f434a",
+      "bodyColor": "#3a3e45",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "poleMode",
+      "label": "HP/BP/LP",
+      "xMm": 4,
+      "yMm": 47.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#f0f0ee"
+    },
+    {
+      "id": "foldSat",
+      "label": "FOLD/SAT",
+      "xMm": 16.4,
+      "yMm": 47.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#f0f0ee"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wmdevices.com/c4rbn",
+      "label": "WMD online manual: jacks, controls, width, depth, current, front render"
+    },
+    {
+      "url": "https://wmdevices.com/cdn/shop/files/C4RBN_Manual_v1.1.pdf",
+      "label": "WMD manual PDF: the same facts"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

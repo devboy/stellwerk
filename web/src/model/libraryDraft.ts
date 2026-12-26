@@ -83,8 +83,9 @@ export function controlWithKind(control: Control, kind: Control['kind']): Contro
     delete next.angleDeg;
   }
   if (!takesColor(next)) delete next.color;
+  // A key can have a clear, lit cap too.
+  if (!isRound(next) && next.kind !== 'button') delete next.capFinish;
   if (!isRound(next)) {
-    delete next.capFinish;
     delete next.bodyColor;
     delete next.bodyFinish;
   }

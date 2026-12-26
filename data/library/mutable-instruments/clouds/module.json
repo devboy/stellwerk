@@ -1,0 +1,312 @@
+{
+  "id": "mutable-instruments/clouds",
+  "manufacturer": "Mutable Instruments",
+  "model": "Clouds",
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Granular audio processor that records incoming stereo audio into a short buffer and rebuilds it from overlapping grains, which can be transposed, smeared or frozen. It suits pads, textures and reverb-like washes made from any live source.",
+  "does": [
+    "effect",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 120,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/clouds/manual/",
+    "label": "Maker manual, power: drawing 10mA from the -12V rail and 120mA from the +12V rail."
+  },
+  "ports": [
+    {
+      "id": "freezeGate",
+      "label": "FREEZE",
+      "xMm": 8.82,
+      "yMm": 96.48,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 23.34,
+      "yMm": 96.48,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "positionCv",
+      "label": "POS",
+      "xMm": 38.08,
+      "yMm": 96.48,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "sizeCv",
+      "label": "SIZE",
+      "xMm": 52.71,
+      "yMm": 96.48,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 67.45,
+      "yMm": 96.48,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "blendCv",
+      "label": "BLEND",
+      "xMm": 81.97,
+      "yMm": 96.48,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inL",
+      "label": "IN L",
+      "xMm": 8.82,
+      "yMm": 111.15,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inR",
+      "label": "IN R",
+      "xMm": 23.34,
+      "yMm": 111.15,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "densityCv",
+      "label": "DENS",
+      "xMm": 38.08,
+      "yMm": 111.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "textureCv",
+      "label": "TEXT",
+      "xMm": 52.71,
+      "yMm": 111.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 67.45,
+      "yMm": 111.15,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 81.97,
+      "yMm": 111.15,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "freeze",
+      "label": "FREEZE",
+      "xMm": 8.82,
+      "yMm": 19.81,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.8,
+      "color": "#f4f3ee",
+      "bezel": "#d6d5d2"
+    },
+    {
+      "id": "blendMode",
+      "label": "Blend parameter / audio quality",
+      "xMm": 74.12,
+      "yMm": 19.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "loadSave",
+      "label": "Load / save",
+      "xMm": 83.59,
+      "yMm": 19.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "position",
+      "label": "POSITION",
+      "xMm": 17.75,
+      "yMm": 41.01,
+      "kind": "knob",
+      "diameterMm": 18.2,
+      "color": "#a3124c",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#a3124c",
+      "faceShare": 0.76,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "size",
+      "label": "SIZE",
+      "xMm": 45.5,
+      "yMm": 41.01,
+      "kind": "knob",
+      "diameterMm": 18.2,
+      "color": "#00939b",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#00939b",
+      "faceShare": 0.76,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 73.37,
+      "yMm": 41.01,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.76,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "inGain",
+      "label": "IN GAIN",
+      "xMm": 12.16,
+      "yMm": 68.75,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#a3124c",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#a3124c",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "density",
+      "label": "DENSITY",
+      "xMm": 34.21,
+      "yMm": 68.75,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.3,
+      "color": "#a3124c",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#a3124c",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "texture",
+      "label": "TEXTURE",
+      "xMm": 56.69,
+      "yMm": 68.75,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#00939b",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#00939b",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "blend",
+      "label": "BLEND",
+      "xMm": 78.96,
+      "yMm": 68.75,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/clouds/",
+      "label": "Maker documentation page, width and depth: 18HP, 25mm; front view picture used to place parts"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/clouds/manual/",
+      "label": "Maker manual: controls, jacks, signal directions, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

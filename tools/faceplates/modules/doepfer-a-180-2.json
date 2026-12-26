@@ -1,0 +1,22 @@
+{
+  "variants":{"doepfer/a-180-2/silver":{"panel":"#e2e3e5","ink":"#1a1b1d","finish":"brushed"},"doepfer/a-180-2/vintage":{"panel":"#17181a","ink":"#f2f2ef","finish":"brushed"}},
+  "maker":"Doepfer",
+  "screwStyle":"hole",
+  "name":"A-180-2",
+  "title":{"at":[5,7.8],"cap":2.1,"length":9,"weight":500},
+  "sign":{"at":[5,121],"cap":2,"length":9},
+  "parts":[
+    {"match":["jack:*"],"unnamed":true}
+  ],
+  "print":[
+    {"text":"Multipl.","at":[5,10.85],"cap":2.1,"length":8.6,"weight":500},
+    {"line":[[5,21.6],[5,26.049999999999997]],"weight":0.7},
+    {"line":[[5,35.25],[5,39.699999999999996]],"weight":0.7},
+    {"line":[[5,48.9],[5,53.3]],"weight":0.7},
+    {"line":[[5,76.14999999999999],[5,80.60000000000001]],"weight":0.7},
+    {"line":[[5,89.8],[5,94.25]],"weight":0.7},
+    {"line":[[5,103.44999999999999],[5,107.9]],"weight":0.7}
+  ],
+  "type":{"all":{"weight":500}},
+  "leds":[]
+}

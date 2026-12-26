@@ -135,6 +135,9 @@ func validFaces(d Definition) error {
 	if !validScreens(d) {
 		return fmt.Errorf("invalid screen area on %s", d.ID)
 	}
+	if !validScrewHeads(d) {
+		return fmt.Errorf("invalid screw head on %s", d.ID)
+	}
 	if !validScrews(d) {
 		return fmt.Errorf("invalid screw position on %s", d.ID)
 	}

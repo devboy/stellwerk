@@ -2,7 +2,7 @@
   "id": "erica-synths/pico-output",
   "manufacturer": "Erica Synths",
   "model": "Pico Output",
-  "aliases": ["Pico Out"],
+  "aliases": ["Pico Out", "Pico Audio Output"],
   "variant": "",
   "hp": 3,
   "panelHeightMm": 128.5,

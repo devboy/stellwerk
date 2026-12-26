@@ -1,0 +1,157 @@
+{
+  "id": "doepfer/a-145",
+  "manufacturer": "Doepfer",
+  "model": "A-145",
+  "aliases": ["A-145-1", "A-145 LFO"],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 55,
+  "description": "Low frequency oscillator with inverted and rising sawtooth, sine, triangle and square outputs, three speed ranges reaching into audio rates and a reset input. A basic modulation source for filters, pitch and pulse width.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a145.htm",
+    "label": "Maker page, power: Strombedarf/Current: +30mA (+12V) / -20mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "invSawOut",
+      "label": "Inverted Saw",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 7.1,
+      "yMm": 20.5,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 16,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "sawOut",
+      "label": "Saw",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 7.1,
+      "yMm": 35.75,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 8,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "sineOut",
+      "label": "Sine",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 7.1,
+      "yMm": 51,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "triangleOut",
+      "label": "Triangle",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 7.1,
+      "yMm": 66.25,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 12,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "squareOut",
+      "label": "Square",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 7.1,
+      "yMm": 81.5,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 6,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "resetIn",
+      "label": "Reset In",
+      "direction": "in",
+      "signal": "trigger",
+      "xMm": 7.1,
+      "yMm": 101.2,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 14,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "frequ",
+      "label": "Frequ.",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "xMm": 27.6,
+      "yMm": 83.8,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
+    },
+    {
+      "id": "frequRange",
+      "label": "Frequ. Range",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "M",
+        "H",
+        "L"
+      ],
+      "default": "H",
+      "xMm": 21,
+      "yMm": 101.6,
+      "diameterMm": 5.6,
+      "axis": "horizontal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a145.htm",
+      "label": "Doepfer product page: 8 HP, depth 55 mm, waveforms, ranges, reset"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A145_man.pdf",
+      "label": "Doepfer user manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

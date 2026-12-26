@@ -1,0 +1,562 @@
+{
+  "id": "make-noise/dpo",
+  "manufacturer": "Make Noise",
+  "model": "DPO",
+  "aliases": ["Dual Prismatic Oscillator", "Dual Primary Oscillator"],
+  "variant": "",
+  "hp": 28,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Two analog oscillators that can modulate each other through shared FM and modulation buses, with a wave shaping and folding section on the second one. It covers complex and percussive voices in one module.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 70,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoise-manuals.com/dpo/dpo-manual.pdf",
+    "label": "Maker manual, power: requiring 70mA of +12VDC and 70mA of -12VDC"
+  },
+  "ports": [
+    {
+      "id": "triA",
+      "label": "Triangle Out A",
+      "xMm": 7.3,
+      "yMm": 15.45,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "sawA",
+      "label": "Saw Out A",
+      "xMm": 19.35,
+      "yMm": 15.45,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "sineA",
+      "label": "Sine Out A",
+      "xMm": 31.35,
+      "yMm": 15.45,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "sineB",
+      "label": "Sine Out B",
+      "xMm": 57.4,
+      "yMm": 15.45,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "squareB",
+      "label": "Square Out B",
+      "xMm": 69.6,
+      "yMm": 15.45,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "final",
+      "label": "Final",
+      "xMm": 81.65,
+      "yMm": 15.45,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "shapeCv",
+      "label": "Shape CV In",
+      "xMm": 135.1,
+      "yMm": 15.95,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "angleCv",
+      "label": "Angle CV In",
+      "xMm": 135,
+      "yMm": 41.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "followCv",
+      "label": "Follow CV In",
+      "xMm": 43.9,
+      "yMm": 30.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "expoA",
+      "label": "Expo A",
+      "xMm": 7.15,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "vOctA",
+      "label": "1V/Oct A",
+      "xMm": 19.3,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "linA",
+      "label": "Lin A",
+      "xMm": 31.35,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "fmIndexCv",
+      "label": "FM Bus Index CV In",
+      "xMm": 44.5,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "linB",
+      "label": "Lin B",
+      "xMm": 57.45,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "xLock",
+      "label": "X-Lock",
+      "xMm": 63.6,
+      "yMm": 101.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "vOctB",
+      "label": "1V/Oct B",
+      "xMm": 69.5,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "expoB",
+      "label": "Expo B",
+      "xMm": 81.4,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "modExtSrc",
+      "label": "Mod Bus Ext. Src",
+      "xMm": 95.7,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "modIndexCv",
+      "label": "Mod Bus Index CV In",
+      "xMm": 107.7,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "strike",
+      "label": "Strike",
+      "xMm": 122.85,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "foldCv",
+      "label": "Fold CV In",
+      "xMm": 134.85,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "freqA",
+      "label": "Freq A",
+      "xMm": 17.2,
+      "yMm": 39.3,
+      "kind": "knob",
+      "diameterMm": 18.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "freqB",
+      "label": "Freq B",
+      "xMm": 70,
+      "yMm": 39.3,
+      "kind": "knob",
+      "diameterMm": 18.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "fineA",
+      "label": "Fine Tune A",
+      "xMm": 26.5,
+      "yMm": 59.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#1c1c20",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#2e2e34"
+    },
+    {
+      "id": "fineB",
+      "label": "Fine Tune B",
+      "xMm": 60.8,
+      "yMm": 59.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#1c1c20",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#2e2e34"
+    },
+    {
+      "id": "scaleTrimA",
+      "label": "1V/Oct Scale Trim A",
+      "xMm": 8.3,
+      "yMm": 52.5,
+      "kind": "knob",
+      "diameterMm": 2.6,
+      "color": "#b8914a",
+      "bodyColor": "#3a3024",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#2a2012"
+    },
+    {
+      "id": "scaleTrimB",
+      "label": "1V/Oct Scale Trim B",
+      "xMm": 78.5,
+      "yMm": 52.5,
+      "kind": "knob",
+      "diameterMm": 2.6,
+      "color": "#b8914a",
+      "bodyColor": "#3a3024",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#2a2012"
+    },
+    {
+      "id": "follow",
+      "label": "Follow",
+      "xMm": 43.4,
+      "yMm": 49.5,
+      "kind": "knob",
+      "diameterMm": 9.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "shape",
+      "label": "Shape",
+      "xMm": 99.35,
+      "yMm": 21.7,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "shapeAtt",
+      "label": "Shape CV Att.",
+      "xMm": 119.65,
+      "yMm": 21.7,
+      "kind": "knob",
+      "diameterMm": 9.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "angle",
+      "label": "Angle",
+      "xMm": 99.35,
+      "yMm": 47.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "angleAtt",
+      "label": "Angle CV Att.",
+      "xMm": 119.65,
+      "yMm": 47.5,
+      "kind": "knob",
+      "diameterMm": 9.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "expoAttA",
+      "label": "Expo Att. A",
+      "xMm": 9.7,
+      "yMm": 71.7,
+      "kind": "knob",
+      "diameterMm": 9.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "linAttA",
+      "label": "Lin Att. A",
+      "xMm": 9.7,
+      "yMm": 92,
+      "kind": "knob",
+      "diameterMm": 9.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "expoAttB",
+      "label": "Expo Att. B",
+      "xMm": 77.3,
+      "yMm": 71.7,
+      "kind": "knob",
+      "diameterMm": 9.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "linAttB",
+      "label": "Lin Att. B",
+      "xMm": 77.3,
+      "yMm": 92,
+      "kind": "knob",
+      "diameterMm": 9.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "fmIndex",
+      "label": "FM Bus Index",
+      "xMm": 43.4,
+      "yMm": 71.7,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "fmIndexAtt",
+      "label": "FM Bus Index CV Att.",
+      "xMm": 43.4,
+      "yMm": 92,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 9.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "modIndex",
+      "label": "Mod Bus Index",
+      "xMm": 99.25,
+      "yMm": 71.9,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "modIndexAtt",
+      "label": "Mod Bus Index CV Att.",
+      "xMm": 99.1,
+      "yMm": 92,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 9.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "fold",
+      "label": "Fold",
+      "xMm": 127.55,
+      "yMm": 71.7,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "foldAtt",
+      "label": "Fold CV Att.",
+      "xMm": 127.4,
+      "yMm": 92,
+      "kind": "knob",
+      "diameterMm": 9.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "coreMode",
+      "label": "LFO / Sync / Lock",
+      "xMm": 26.25,
+      "yMm": 86.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.6,
+      "color": "#16161a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/dpo/",
+      "label": "Maker product page: HP, depth, power, panel photo"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/dpo/dpo-manual.pdf",
+      "label": "Maker manual: jack and control functions and directions"
+    },
+    {
+      "url": "https://web.archive.org/web/20140904062039/http://www.makenoisemusic.com/images/newfaceplates/dpo_900.jpg",
+      "label": "Maker photo, archived: silver faceplate"
+    }
+  ],
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "silver",
+      "name": "Silver",
+      "controls": {
+        "shape": {
+          "color": "#2556b4",
+          "markColor": "#2556b4"
+        },
+        "angle": {
+          "color": "#2556b4",
+          "markColor": "#2556b4"
+        },
+        "fmIndex": {
+          "color": "#2556b4",
+          "markColor": "#2556b4"
+        },
+        "modIndex": {
+          "color": "#2556b4",
+          "markColor": "#2556b4"
+        },
+        "fold": {
+          "color": "#2556b4",
+          "markColor": "#2556b4"
+        },
+        "freqA": {
+          "color": "#232327",
+          "markColor": "#232327"
+        },
+        "freqB": {
+          "color": "#232327",
+          "markColor": "#232327"
+        }
+      }
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "black"
+}

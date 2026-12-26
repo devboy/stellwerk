@@ -1,0 +1,43 @@
+{
+  "variants": {"behringer/902":{"panel":"#161618","ink":"#f4f4f4","rail":"#c6c8ca","finish":"satin"}},
+  "maker": "behringer",
+  "title": {"text":"902","at":[20.23,120.59],"cap":2.5,"length":3.98,"weight":600},
+  "sign": {"at":[20.23,125.44],"cap":2.7,"length":14.9,"weight":500},
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "print": [
+    {"shape":[[0.14,0.0],[1.7,0.0],[1.7,128.55],[0.14,128.55]],"fill":"$rail","color":"$rail"},
+    {"shape":[[38.94,0.0],[40.5,0.0],[40.5,128.55],[38.94,128.55]],"fill":"$rail","color":"$rail"},
+    {"text":"VOLTAGE CONTROLLED","at":[20.32,8.4],"cap":2.8,"length":29.71,"weight":600},
+    {"text":"AMPLIFIER","at":[20.32,12.3],"cap":2.8,"length":13.69,"weight":600},
+    {"text":"CONTROL MODE","at":[20.23,21.48],"cap":1.95,"length":17.33,"weight":600},
+    {"text":"LIN","at":[8.54,28.15],"cap":1.95,"length":3.64,"weight":600},
+    {"text":"EXP","at":[32.62,28.15],"cap":1.95,"length":4.16,"weight":600},
+    {"text":"FIXED CONTROL VOLTAGE","at":[20.23,44.44],"cap":1.95,"length":27.98,"weight":600},
+    {"text":"0","at":[15.56,65.23],"cap":1.75,"length":1.13,"weight":600},
+    {"line":[[16.68,63.39],[16.16,64.29]]},
+    {"text":"1","at":[10.88,58.65],"cap":1.75,"length":1.13,"weight":600},
+    {"line":[[13.15,58.35],[12.13,58.53]]},
+    {"text":"2","at":[12.96,50.94],"cap":1.75,"length":1.13,"weight":600},
+    {"line":[[14.75,52.41],[13.95,51.74]]},
+    {"text":"3","at":[20.32,47.47],"cap":1.75,"length":1.13,"weight":600},
+    {"line":[[20.32,49.81],[20.32,48.77]]},
+    {"text":"4","at":[27.6,50.94],"cap":1.75,"length":1.13,"weight":600},
+    {"line":[[25.89,52.41],[26.69,51.74]]},
+    {"text":"5","at":[29.76,58.65],"cap":1.75,"length":1.13,"weight":600},
+    {"line":[[27.49,58.35],[28.51,58.53]]},
+    {"text":"6","at":[25.08,65.23],"cap":1.75,"length":1.13,"weight":600},
+    {"line":[[23.96,63.39],[24.48,64.29]]},
+    {"line":[[1.78,69.48],[38.86,69.48]],"weight":"frame"},
+    {"line":[[1.78,94.86],[38.86,94.86]],"weight":"frame"},
+    {"line":[[20.32,69.48],[20.32,94.86]],"weight":"frame"},
+    {"text":"SIG IN","at":[11.48,71.73],"cap":1.95,"length":6.32,"weight":600},
+    {"text":"SIG OUT","at":[29.24,71.73],"cap":1.95,"length":8.58,"weight":600},
+    {"text":"CONTROL INPUTS","at":[20.32,96.85],"cap":1.95,"length":19.23,"weight":600},
+    {"text":"+","at":[6.46,74.33],"cap":2.6,"length":1.95,"weight":600},
+    {"text":"−","at":[34.61,74.33],"cap":2.6,"length":1.95,"weight":600},
+    {"text":"−","at":[6.46,86.37],"cap":2.6,"length":1.95,"weight":600},
+    {"text":"+","at":[34.75,86.37],"cap":2.6,"length":1.95,"weight":600}
+  ]
+}

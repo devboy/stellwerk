@@ -1,0 +1,570 @@
+{
+ "variants": {
+  "mordax/data": {
+   "panel": "#121214",
+   "ink": "#f2f2f0",
+   "disc": "#f2f2f0",
+   "band": "#121214",
+   "head": "#f2f2f0",
+   "frame": "#f2f2f0",
+   "finish": "satin",
+   "rule": "#f2f2f0"
+  },
+  "mordax/data/silver": {
+   "panel": "#d9dadd",
+   "ink": "#141416",
+   "disc": "#141416",
+   "band": "#121214",
+   "head": "#f2f2f0",
+   "frame": "#d9dadd",
+   "finish": "brushed",
+   "rule": "#d9dadd"
+  }
+ },
+ "name": "",
+ "title": {
+  "at": [
+   40.64,
+   50
+  ],
+  "cap": 0.3
+ },
+ "sign": {
+  "at": [
+   42.86,
+   125.96
+  ],
+  "cap": 2.4,
+  "length": 14
+ },
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ },
+ "parts": [
+  {
+   "match": [
+    "jack:*",
+    "encoder",
+    "button:*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "box": [
+    0.0,
+    0.0,
+    81.21,
+    10.0
+   ],
+   "fill": "$band",
+   "color": "$band",
+   "radius": 0,
+   "free": true,
+   "weight": 0.05
+  },
+  {
+   "box": [
+    0.0,
+    24.83,
+    81.21,
+    3.03
+   ],
+   "fill": "$band",
+   "color": "$band",
+   "radius": 0,
+   "free": true,
+   "weight": 0.05
+  },
+  {
+   "box": [
+    0.0,
+    70.64,
+    81.21,
+    3.36
+   ],
+   "fill": "$band",
+   "color": "$band",
+   "radius": 0,
+   "free": true,
+   "weight": 0.05
+  },
+  {
+   "box": [
+    0.0,
+    27.86,
+    10.0,
+    42.78
+   ],
+   "fill": "$band",
+   "color": "$band",
+   "radius": 0,
+   "free": true,
+   "weight": 0.05
+  },
+  {
+   "box": [
+    67.85,
+    27.86,
+    13.36,
+    42.78
+   ],
+   "fill": "$band",
+   "color": "$band",
+   "radius": 0,
+   "free": true,
+   "weight": 0.05
+  },
+  {
+   "line": [
+    [
+     0,
+     10.0
+    ],
+    [
+     81.28,
+     10.0
+    ]
+   ],
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     0,
+     24.83
+    ],
+    [
+     81.28,
+     24.83
+    ]
+   ],
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     0,
+     74.0
+    ],
+    [
+     81.28,
+     74.0
+    ]
+   ],
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     0,
+     122.52
+    ],
+    [
+     81.28,
+     122.52
+    ]
+   ],
+   "weight": 0.4,
+   "color": "$rule"
+  },
+  {
+   "box": [
+    9.67,
+    11.92,
+    6.88,
+    11.06
+   ],
+   "radius": 0.8,
+   "free": true,
+   "weight": 0.4,
+   "color": "$frame"
+  },
+  {
+   "box": [
+    9.67,
+    76.25,
+    6.88,
+    11.06
+   ],
+   "radius": 0.8,
+   "free": true,
+   "weight": 0.4,
+   "color": "$frame"
+  },
+  {
+   "box": [
+    22.78,
+    11.92,
+    6.88,
+    11.06
+   ],
+   "radius": 0.8,
+   "free": true,
+   "weight": 0.4,
+   "color": "$frame"
+  },
+  {
+   "box": [
+    22.78,
+    76.25,
+    6.88,
+    11.06
+   ],
+   "radius": 0.8,
+   "free": true,
+   "weight": 0.4,
+   "color": "$frame"
+  },
+  {
+   "box": [
+    35.81,
+    11.92,
+    6.88,
+    11.06
+   ],
+   "radius": 0.8,
+   "free": true,
+   "weight": 0.4,
+   "color": "$frame"
+  },
+  {
+   "box": [
+    35.81,
+    76.25,
+    6.88,
+    11.06
+   ],
+   "radius": 0.8,
+   "free": true,
+   "weight": 0.4,
+   "color": "$frame"
+  },
+  {
+   "box": [
+    48.84,
+    11.92,
+    6.88,
+    11.06
+   ],
+   "radius": 0.8,
+   "free": true,
+   "weight": 0.4,
+   "color": "$frame"
+  },
+  {
+   "box": [
+    48.84,
+    76.25,
+    6.88,
+    11.06
+   ],
+   "radius": 0.8,
+   "free": true,
+   "weight": 0.4,
+   "color": "$frame"
+  },
+  {
+   "box": [
+    64.66,
+    10.98,
+    8.52,
+    12.95
+   ],
+   "radius": 0.8,
+   "free": true,
+   "weight": 0.4
+  },
+  {
+   "ring": [
+    8.77,
+    99.41
+   ],
+   "r": 5.33,
+   "weight": 0.45
+  },
+  {
+   "ring": [
+    8.77,
+    113.17
+   ],
+   "r": 5.49,
+   "fill": "$disc",
+   "color": "$disc"
+  },
+  {
+   "shape": [
+    [
+     7.79,
+     105.39
+    ],
+    [
+     9.75,
+     105.39
+    ],
+    [
+     8.77,
+     107.11
+    ]
+   ],
+   "fill": "$ink",
+   "color": "$ink",
+   "radius": 0
+  },
+  {
+   "text": "1",
+   "at": [
+    3.93,
+    93.18
+   ],
+   "cap": 1.9,
+   "length": 1.1
+  },
+  {
+   "ring": [
+    20.9,
+    99.41
+   ],
+   "r": 5.33,
+   "weight": 0.45
+  },
+  {
+   "ring": [
+    20.9,
+    113.17
+   ],
+   "r": 5.49,
+   "fill": "$disc",
+   "color": "$disc"
+  },
+  {
+   "shape": [
+    [
+     19.91,
+     105.39
+    ],
+    [
+     21.88,
+     105.39
+    ],
+    [
+     20.9,
+     107.11
+    ]
+   ],
+   "fill": "$ink",
+   "color": "$ink",
+   "radius": 0
+  },
+  {
+   "text": "2",
+   "at": [
+    16.06,
+    93.18
+   ],
+   "cap": 1.9,
+   "length": 1.1
+  },
+  {
+   "ring": [
+    32.86,
+    99.41
+   ],
+   "r": 5.33,
+   "weight": 0.45
+  },
+  {
+   "ring": [
+    32.86,
+    113.17
+   ],
+   "r": 5.49,
+   "fill": "$disc",
+   "color": "$disc"
+  },
+  {
+   "shape": [
+    [
+     31.88,
+     105.39
+    ],
+    [
+     33.85,
+     105.39
+    ],
+    [
+     32.86,
+     107.11
+    ]
+   ],
+   "fill": "$ink",
+   "color": "$ink",
+   "radius": 0
+  },
+  {
+   "text": "3",
+   "at": [
+    28.03,
+    93.18
+   ],
+   "cap": 1.9,
+   "length": 1.1
+  },
+  {
+   "ring": [
+    44.91,
+    99.41
+   ],
+   "r": 5.33,
+   "weight": 0.45
+  },
+  {
+   "ring": [
+    44.91,
+    113.17
+   ],
+   "r": 5.49,
+   "fill": "$disc",
+   "color": "$disc"
+  },
+  {
+   "shape": [
+    [
+     43.93,
+     105.39
+    ],
+    [
+     45.89,
+     105.39
+    ],
+    [
+     44.91,
+     107.11
+    ]
+   ],
+   "fill": "$ink",
+   "color": "$ink",
+   "radius": 0
+  },
+  {
+   "text": "4",
+   "at": [
+    40.07,
+    93.18
+   ],
+   "cap": 1.9,
+   "length": 1.1
+  },
+  {
+   "ring": [
+    60.81,
+    99.41
+   ],
+   "r": 5.49,
+   "fill": "$disc",
+   "color": "$disc"
+  },
+  {
+   "text": "1",
+   "at": [
+    56.05,
+    93.18
+   ],
+   "cap": 1.9,
+   "length": 1.1
+  },
+  {
+   "ring": [
+    72.77,
+    99.41
+   ],
+   "r": 5.49,
+   "fill": "$disc",
+   "color": "$disc"
+  },
+  {
+   "text": "2",
+   "at": [
+    68.02,
+    93.18
+   ],
+   "cap": 1.9,
+   "length": 1.1
+  },
+  {
+   "ring": [
+    60.81,
+    113.17
+   ],
+   "r": 5.49,
+   "fill": "$disc",
+   "color": "$disc"
+  },
+  {
+   "text": "3",
+   "at": [
+    56.05,
+    107.35
+   ],
+   "cap": 1.9,
+   "length": 1.1
+  },
+  {
+   "ring": [
+    72.77,
+    113.17
+   ],
+   "r": 5.49,
+   "fill": "$disc",
+   "color": "$disc"
+  },
+  {
+   "text": "4",
+   "at": [
+    68.02,
+    107.35
+   ],
+   "cap": 1.9,
+   "length": 1.1
+  },
+  {
+   "text": "DATA",
+   "at": [
+    26.06,
+    5.41
+   ],
+   "cap": 6.6,
+   "length": 24.3,
+   "weight": 800,
+   "color": "$head"
+  },
+  {
+   "text": "Multifunction Tool",
+   "at": [
+    39.75,
+    5.74
+   ],
+   "cap": 1.5,
+   "length": 17.5,
+   "align": "start",
+   "weight": 700,
+   "color": "$head"
+  },
+  {
+   "text": "Signal Analyzer / Generator",
+   "at": [
+    39.75,
+    7.62
+   ],
+   "cap": 1.5,
+   "length": 27.5,
+   "align": "start",
+   "weight": 700,
+   "color": "$head"
+  }
+ ],
+ "maker": "MORDAX"
+}

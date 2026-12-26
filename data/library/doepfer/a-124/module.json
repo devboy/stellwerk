@@ -1,0 +1,270 @@
+{
+  "id": "doepfer/a-124",
+  "manufacturer": "Doepfer",
+  "model": "A-124",
+  "aliases": ["A-124 Wasp Filter", "A-124 VCF 5", "A-124SE"],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Twelve-decibel multimode filter built on the unusual circuit of the Wasp synthesizer, with a band-pass output and a second output that blends from low-pass through notch to high-pass. It does not self-oscillate and suits gritty, distorted filtering.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a124.htm",
+    "label": "Maker page, power: Strombedarf/Current: +40mA (+12V) / -10mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "audioIn",
+      "label": "Audio In",
+      "direction": "in",
+      "signal": "audio",
+      "xMm": 7,
+      "yMm": 23.5,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 6,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv1",
+      "label": "CV1",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 7,
+      "yMm": 43.8,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 14,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv2",
+      "label": "CV2",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 7,
+      "yMm": 64.1,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "bpOut",
+      "label": "BP Out",
+      "direction": "out",
+      "signal": "audio",
+      "xMm": 7,
+      "yMm": 84.4,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 8,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "lpHpOut",
+      "label": "LP/HP Out",
+      "direction": "out",
+      "signal": "audio",
+      "xMm": 7,
+      "yMm": 104.7,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 16,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "lev",
+      "label": "Lev.",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "xMm": 27.45,
+      "yMm": 23.8,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
+    },
+    {
+      "id": "frq",
+      "label": "Frq.",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "xMm": 27.45,
+      "yMm": 44.1,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
+    },
+    {
+      "id": "cv2Amount",
+      "label": "CV2",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "xMm": 27.45,
+      "yMm": 64.45,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
+    },
+    {
+      "id": "res",
+      "label": "Res.",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "xMm": 27.45,
+      "yMm": 84.75,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
+    },
+    {
+      "id": "mix",
+      "label": "Mix",
+      "kind": "knob",
+      "default": 5,
+      "xMm": 27.45,
+      "yMm": 105.05,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a124.htm",
+      "label": "Doepfer product page: 8 HP, depth 45 mm, inputs, outputs, controls, special edition"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A124_man.pdf",
+      "label": "Doepfer user manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "se",
+      "name": "Special Edition",
+      "controls": {
+        "lev": {
+          "color": "#f4cc12",
+          "capFinish": "plastic",
+          "bodyColor": "#efc610",
+          "markColor": "#17181a",
+          "skirt": {
+            "color": "#e0b80c"
+          }
+        },
+        "frq": {
+          "color": "#f4cc12",
+          "capFinish": "plastic",
+          "bodyColor": "#efc610",
+          "markColor": "#17181a",
+          "skirt": {
+            "color": "#e0b80c"
+          }
+        },
+        "cv2Amount": {
+          "color": "#f4cc12",
+          "capFinish": "plastic",
+          "bodyColor": "#efc610",
+          "markColor": "#17181a",
+          "skirt": {
+            "color": "#e0b80c"
+          }
+        },
+        "res": {
+          "color": "#f4cc12",
+          "capFinish": "plastic",
+          "bodyColor": "#efc610",
+          "markColor": "#17181a",
+          "skirt": {
+            "color": "#e0b80c"
+          }
+        },
+        "mix": {
+          "color": "#f4cc12",
+          "capFinish": "plastic",
+          "bodyColor": "#efc610",
+          "markColor": "#17181a",
+          "skirt": {
+            "color": "#e0b80c"
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

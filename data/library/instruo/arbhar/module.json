@@ -1,0 +1,435 @@
+{
+  "id": "instruo/arbhar",
+  "manufacturer": "Instruō",
+  "model": "arbhar",
+  "aliases": ["Arbhar V2", "arbhar 2.0"],
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 42,
+  "description": "Granular audio processor that records into six ten-second layers and plays them back as clouds of grains, with a built-in microphone. It is useful for freezing and reshaping sound, textures and wavetable-like tones.",
+  "does": [
+    "effect",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 250,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.instruomodular.com/product/arbhar/",
+    "label": "Instruō product page and manual: +12V 250mA, -12V 30mA"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 6.32,
+      "yMm": 20.87,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "onset",
+      "label": "ONSET",
+      "xMm": 6.32,
+      "yMm": 33.77,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 85.75,
+      "yMm": 21.63,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 85.75,
+      "yMm": 33.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "pulseOut",
+      "label": "Pulse OUT",
+      "xMm": 6.2,
+      "yMm": 49.45,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 9.4,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "vOct",
+      "label": "1V/OCT",
+      "xMm": 6.2,
+      "yMm": 64.0,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.4,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "intensityCv",
+      "label": "Intensity CV",
+      "xMm": 85.75,
+      "yMm": 49.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "lengthCv",
+      "label": "Length CV",
+      "xMm": 85.75,
+      "yMm": 64.63,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "scanCv",
+      "label": "Scan CV",
+      "xMm": 85.62,
+      "yMm": 79.93,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "captureIn",
+      "label": "Capture pulse",
+      "xMm": 20.11,
+      "yMm": 110.29,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9.4,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "strikeIn",
+      "label": "Strike",
+      "xMm": 33.01,
+      "yMm": 110.16,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.4,
+      "color": "#c6a96a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "inputLevel",
+      "label": "Input Level",
+      "xMm": 22.77,
+      "yMm": 18.34,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#ecede9",
+      "bodyColor": "#1a1a1c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "dryWet",
+      "label": "DRY / WET",
+      "xMm": 45.78,
+      "yMm": 17.33,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#ecede9",
+      "bodyColor": "#1a1a1c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "outputLevel",
+      "label": "Output Level",
+      "xMm": 68.42,
+      "yMm": 18.34,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#ecede9",
+      "bodyColor": "#1a1a1c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "sense",
+      "label": "SENSE",
+      "xMm": 36.05,
+      "yMm": 31.62,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "hold",
+      "label": "HOLD",
+      "xMm": 56.16,
+      "yMm": 31.62,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "pitchDeviation",
+      "label": "Pitch Deviation",
+      "xMm": 23.02,
+      "yMm": 41.48,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "grainWindow",
+      "label": "Grain Window",
+      "xMm": 46.04,
+      "yMm": 48.31,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "dub",
+      "label": "DUB",
+      "xMm": 71.71,
+      "yMm": 36.68,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "grainDirection",
+      "label": "Grain Direction %",
+      "xMm": 68.93,
+      "yMm": 54.64,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 23.15,
+      "yMm": 59.19,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#ecede9",
+      "bodyColor": "#1a1a1c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "intensity",
+      "label": "INTENSITY",
+      "xMm": 46.16,
+      "yMm": 66.02,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.6,
+      "color": "#ecede9",
+      "bodyColor": "#1a1a1c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "length",
+      "label": "LENGTH",
+      "xMm": 69.18,
+      "yMm": 72.72,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#ecede9",
+      "bodyColor": "#1a1a1c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "layer",
+      "label": "Layer α–Ω",
+      "xMm": 18.84,
+      "yMm": 89.29,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13.2,
+      "color": "#ecede9",
+      "bodyColor": "#1a1a1c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "spray",
+      "label": "SPRAY",
+      "xMm": 45.66,
+      "yMm": 95.11,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13.8,
+      "color": "#ecede9",
+      "bodyColor": "#1a1a1c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "scan",
+      "label": "SCAN",
+      "xMm": 74.24,
+      "yMm": 103.08,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 29.4,
+      "color": "#ecede9",
+      "bodyColor": "#1a1a1c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.82,
+      "skirt": {
+        "color": "#151517",
+        "knob": 0.5
+      }
+    },
+    {
+      "id": "shift",
+      "label": "SHIFT",
+      "xMm": 5.69,
+      "yMm": 101.31,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.3,
+      "color": "#111113"
+    },
+    {
+      "id": "capture",
+      "label": "CAPTURE",
+      "xMm": 7.08,
+      "yMm": 113.96,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#d6d7d5"
+    },
+    {
+      "id": "strike",
+      "label": "Strike",
+      "xMm": 45.91,
+      "yMm": 114.21,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#d6d7d5"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.instruomodular.com/product/arbhar/",
+      "label": "Instruō product page: HP, depth, current, panel photo"
+    },
+    {
+      "url": "https://www.instruomodular.com/wp-content/uploads/2024/01/Arbhar-Manual-Firmware-2.0-web.pdf",
+      "label": "Instruō manual (firmware 2.0): jack and control names, directions, behaviour"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.8
+    },
+    {
+      "x": 84.2,
+      "y": 2.8
+    },
+    {
+      "x": 7.4,
+      "y": 125.6
+    },
+    {
+      "x": 84.2,
+      "y": 125.6
+    }
+  ]
+}

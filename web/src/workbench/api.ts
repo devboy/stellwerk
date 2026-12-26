@@ -57,6 +57,8 @@ export type Action = {
   title: string;
   /** What it is called in a menu whose heading already says what it is about. */
   inMenu?: string;
+  /** What there is to know before choosing it, under its name in a menu. */
+  detail?: string;
   /** For something that is on or off. */
   checked?: boolean;
   /** It takes something away. */

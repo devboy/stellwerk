@@ -1,0 +1,22 @@
+{
+  "variants":{"doepfer/a-180-1":{"panel":"#e2e3e5","ink":"#1a1b1d","finish":"brushed"}},
+  "maker":"Doepfer",
+  "screwStyle":"hole",
+  "name":"A180",
+  "title":{"at":[15.6,2.6],"cap":2.3,"length":8,"weight":550},
+  "sign":{"at":[10.2,121.4],"cap":2.5,"length":16},
+  "parts":[
+    {"match":["jack:*"],"unnamed":true}
+  ],
+  "print":[
+    {"text":"MULTIPLES","at":[10.16,7.7],"cap":2.4,"length":16.6,"weight":550},
+    {"line":[[10.1,20.95],[10.1,24.2]],"weight":0.7},
+    {"line":[[10.1,34.8],[10.1,38.050000000000004]],"weight":0.7},
+    {"line":[[10.1,48.65],[10.1,51.900000000000006]],"weight":0.7},
+    {"line":[[10.1,76.35],[10.1,79.60000000000001]],"weight":0.7},
+    {"line":[[10.1,90.2],[10.1,93.45]],"weight":0.7},
+    {"line":[[10.1,104.05],[10.1,107.3]],"weight":0.7}
+  ],
+  "type":{"all":{"weight":500}},
+  "leds":[]
+}

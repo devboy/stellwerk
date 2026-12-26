@@ -1,0 +1,90 @@
+{
+  "id": "make-noise/brains",
+  "manufacturer": "Make Noise",
+  "model": "BRAINS",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 36,
+  "description": "Clocked step controller that turns one or two Pressure Points into a four or eight step sequencer with run, reset and direction control. It works only together with Pressure Points.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoise-manuals.com/brains/brains-manual.pdf",
+    "label": "Maker manual, power: requiring 10mA of +12VDC and 0 mA of -12VDC"
+  },
+  "ports": [
+    {
+      "id": "clock",
+      "label": "CLK",
+      "xMm": 10.3,
+      "yMm": 18.7,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "reset",
+      "label": "RST",
+      "xMm": 10.3,
+      "yMm": 35.9,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "run",
+      "label": "RUN",
+      "xMm": 10.3,
+      "yMm": 56.2,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "direction",
+      "label": "DIR",
+      "xMm": 10.3,
+      "yMm": 76,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "touchGate",
+      "label": "T-GATE",
+      "xMm": 10.3,
+      "yMm": 93.2,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "touchClock",
+      "label": "T-CLK",
+      "xMm": 10.3,
+      "yMm": 112.1,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/retired/retired-modules/brains/",
+      "label": "Maker product page (retired): HP, depth, power, panel photo"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/brains/brains-manual.pdf",
+      "label": "Maker manual: jack functions and directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

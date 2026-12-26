@@ -90,7 +90,14 @@ function jack(definition, port, rings) {
     d: port.diameterMm ?? portRadius(definition, port, rings) * 2,
     name: port.label,
     direction: port.direction,
-    ...said({ color: port.color, nut: port.nut, turn: port.turnDeg, socket: port.socket }),
+    ...said({
+      color: port.color,
+      nut: port.nut,
+      sleeve: port.sleeveColor,
+      nutColor: port.nutColor,
+      turn: port.turnDeg,
+      socket: port.socket,
+    }),
   };
 }
 
@@ -117,6 +124,7 @@ function actuator(definition, control, rings) {
       bezel: control.bezel,
       collar: control.collar,
       metal: control.capFinish && control.capFinish === 'metal',
+      clear: control.capFinish && control.capFinish === 'clear',
       angleDeg: control.axis === 'horizontal' ? 90 : control.angleDeg,
     }),
   };
@@ -132,12 +140,23 @@ function actuator(definition, control, rings) {
     };
   const d = control.diameterMm ?? roundControlRadius(definition, control) * 2;
   if (control.kind === 'button') {
-    const key = keycap && { key: [keycap.widthMm, keycap.heightMm], oval: keycap.oval, dish: keycap.dish };
+    const key = keycap && {
+      key: [keycap.widthMm, keycap.heightMm],
+      oval: keycap.oval,
+      dish: keycap.dish,
+      point: keycap.point,
+    };
     return { ...HARDWARE.button, ...part, ...key, shape: type === 'touchpad' ? 'touchpad' : 'button', d };
   }
   if (control.kind === 'touchpoint') return { ...part, shape: 'touchpoint', d };
   if (control.kind === 'switch' && type !== 'rotary-selector')
-    return { ...part, shape: 'toggle', d, lean: asDrawn(control).lean };
+    return {
+      ...part,
+      ...(keycap && { key: [keycap.widthMm, keycap.heightMm] }),
+      shape: 'toggle',
+      d,
+      lean: asDrawn(control).lean,
+    };
   const { turn } = asDrawn(control);
   return { ...HARDWARE.knob, ...part, shape: control.kind === 'joystick' ? 'joystick' : 'knob', d, turn };
 }
@@ -195,6 +214,8 @@ export function faceplate(definition, description = {}) {
       ]),
     ),
     screws: panelScrews(definition),
+    screwHeads: definition.screwHeads ?? [],
+    screwColor: definition.screwColor,
     screens: definition.screens ?? [],
     parts,
     byId: new Map(parts.map(part => [part.id, part])),

@@ -1,0 +1,144 @@
+{
+  "id": "doepfer/a-160-1",
+  "manufacturer": "Doepfer",
+  "model": "A-160-1",
+  "aliases": ["A-160", "Clock Divider", "Clock/Trigger Divider"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Binary clock divider with outputs from half to one sixty-fourth of the incoming clock, plus a reset input. Use it to get slower related pulses for rhythms and sequencing.",
+  "does": [
+    "sequencer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.doepfer.de/a160.htm",
+    "label": "Maker page, power: Strombedarf/Current: +40mA (+12V) / -0mA (-12V)"
+  },
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "ports": [
+    {
+      "id": "trigIn",
+      "label": "Trig. In",
+      "xMm": 13.1,
+      "yMm": 15.9,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 10.6,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 5
+    },
+    {
+      "id": "resetIn",
+      "label": "Res. In",
+      "xMm": 13.1,
+      "yMm": 29.5,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 10.6,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 11
+    },
+    {
+      "id": "div2",
+      "label": "/2",
+      "xMm": 13.1,
+      "yMm": 43.1,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 10.6,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 22
+    },
+    {
+      "id": "div4",
+      "label": "/4",
+      "xMm": 13.1,
+      "yMm": 56.7,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 10.6,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 17
+    },
+    {
+      "id": "div8",
+      "label": "/8",
+      "xMm": 13.1,
+      "yMm": 70.3,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 10.6,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 9
+    },
+    {
+      "id": "div16",
+      "label": "/16",
+      "xMm": 13.1,
+      "yMm": 83.9,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 10.6,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 26
+    },
+    {
+      "id": "div32",
+      "label": "/32",
+      "xMm": 13.1,
+      "yMm": 97.5,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 10.6,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 14
+    },
+    {
+      "id": "div64",
+      "label": "/64",
+      "xMm": 13.1,
+      "yMm": 111.1,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 10.6,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 7
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.doepfer.de/a160.htm",
+      "label": "Doepfer A-160-1 product page (jacks, 4 HP, depth 40 mm, current, picture)"
+    },
+    {
+      "url": "https://www.doepfer.de/a100_man/A160_man.pdf",
+      "label": "Doepfer A-160 manual (jacks, LEDs)"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

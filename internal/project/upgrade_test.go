@@ -1,7 +1,9 @@
 package project
 
 import (
+	"encoding/json"
 	"slices"
+	"strings"
 	"testing"
 )
 
@@ -28,5 +30,22 @@ func TestUpgradeTurnsContactPortsIntoTouchPointsAndLeavesOutTheirCables(t *testi
 	}
 	if len(p.Patch.Connections) != 1 || p.Patch.Connections[0].ID != "keep" || !slices.Equal(p.Patch.Paths[0].ConnectionIDs, []string{"keep"}) {
 		t.Fatalf("patch: %+v", p.Patch)
+	}
+}
+
+func TestAScreenSavedWithoutAColourStillOpens(t *testing.T) {
+	saved := `{"id":"d","manufacturer":"m","model":"n","hp":4,"panelHeightMm":128.5,"ports":[],"controls":[],"sources":[],
+		"screens":[{"x":1,"y":10,"width":8,"height":6}]}`
+	var d Definition
+	decoder := json.NewDecoder(strings.NewReader(saved))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(&d); err != nil {
+		t.Fatal(err)
+	}
+	if err := ValidateDefinition(d); err != nil {
+		t.Fatal(err)
+	}
+	if want := (Display{X: 1, Y: 10, Width: 8, Height: 6}); len(*d.Screens) != 1 || (*d.Screens)[0] != want {
+		t.Fatalf("screens: %+v", *d.Screens)
 	}
 }

@@ -1,0 +1,348 @@
+{
+  "id": "expert-sleepers/es-9",
+  "manufacturer": "Expert Sleepers",
+  "model": "ES-9",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 50,
+  "description": "A USB audio interface in module form with fourteen DC-coupled inputs, eight DC-coupled outputs, balanced main outputs, a headphone output and optical S/PDIF. It connects a computer or tablet to the rack for recording, mixing and sending control voltages.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 451,
+    "minus12Ma": 133,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://expert-sleepers.co.uk/downloads/manuals/es9_user_manual_1.3.pdf",
+    "label": "Maker manual, power requirements: draws up to 451mA on the +12V rail and 133mA on the -12V rail (at 96kHz), does not use the 5V rail."
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "Output 1",
+      "xMm": 10.3,
+      "yMm": 18.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b9bcc6"
+    },
+    {
+      "id": "out2",
+      "label": "Output 2",
+      "xMm": 10.3,
+      "yMm": 31.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b9bcc6"
+    },
+    {
+      "id": "out3",
+      "label": "Output 3",
+      "xMm": 10.3,
+      "yMm": 44.7,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b9bcc6"
+    },
+    {
+      "id": "out4",
+      "label": "Output 4",
+      "xMm": 10.3,
+      "yMm": 57.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b9bcc6"
+    },
+    {
+      "id": "out5",
+      "label": "Output 5",
+      "xMm": 10.3,
+      "yMm": 70.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b9bcc6"
+    },
+    {
+      "id": "out6",
+      "label": "Output 6",
+      "xMm": 10.3,
+      "yMm": 84,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b9bcc6"
+    },
+    {
+      "id": "out7",
+      "label": "Output 7",
+      "xMm": 10.3,
+      "yMm": 97.1,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b9bcc6"
+    },
+    {
+      "id": "out8",
+      "label": "Output 8",
+      "xMm": 10.3,
+      "yMm": 110.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b9bcc6"
+    },
+    {
+      "id": "in1",
+      "label": "Input 1",
+      "xMm": 28.3,
+      "yMm": 18.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b9bcc6"
+    },
+    {
+      "id": "in2",
+      "label": "Input 2",
+      "xMm": 28.3,
+      "yMm": 31.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b9bcc6"
+    },
+    {
+      "id": "in3",
+      "label": "Input 3",
+      "xMm": 28.3,
+      "yMm": 44.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b9bcc6"
+    },
+    {
+      "id": "in4",
+      "label": "Input 4",
+      "xMm": 28.3,
+      "yMm": 57.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b9bcc6"
+    },
+    {
+      "id": "in5",
+      "label": "Input 5",
+      "xMm": 28.3,
+      "yMm": 70.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b9bcc6"
+    },
+    {
+      "id": "in6",
+      "label": "Input 6",
+      "xMm": 28.3,
+      "yMm": 84,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b9bcc6"
+    },
+    {
+      "id": "in7",
+      "label": "Input 7",
+      "xMm": 28.3,
+      "yMm": 97.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b9bcc6"
+    },
+    {
+      "id": "in8",
+      "label": "Input 8",
+      "xMm": 28.3,
+      "yMm": 110.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b9bcc6"
+    },
+    {
+      "id": "in9",
+      "label": "Input 9",
+      "xMm": 46.1,
+      "yMm": 44.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b9bcc6"
+    },
+    {
+      "id": "in10",
+      "label": "Input 10",
+      "xMm": 46.1,
+      "yMm": 57.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b9bcc6"
+    },
+    {
+      "id": "in11",
+      "label": "Input 11",
+      "xMm": 46.1,
+      "yMm": 70.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b9bcc6"
+    },
+    {
+      "id": "in12",
+      "label": "Input 12",
+      "xMm": 46.1,
+      "yMm": 84,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b9bcc6"
+    },
+    {
+      "id": "in13",
+      "label": "Input 13",
+      "xMm": 46.1,
+      "yMm": 97.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b9bcc6"
+    },
+    {
+      "id": "in14",
+      "label": "Input 14",
+      "xMm": 46.1,
+      "yMm": 110.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b9bcc6"
+    },
+    {
+      "id": "headphones",
+      "label": "Headphones",
+      "xMm": 66.1,
+      "yMm": 20.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 16.6,
+      "color": "#17181b",
+      "sleeveColor": "#202125",
+      "nutColor": "#151517"
+    },
+    {
+      "id": "mainL",
+      "label": "Main output L",
+      "xMm": 66.1,
+      "yMm": 87.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 16.6,
+      "color": "#17181b",
+      "sleeveColor": "#202125",
+      "nutColor": "#151517"
+    },
+    {
+      "id": "mainR",
+      "label": "Main output R",
+      "xMm": 66.1,
+      "yMm": 108.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 16.6,
+      "color": "#17181b",
+      "sleeveColor": "#202125",
+      "nutColor": "#151517"
+    }
+  ],
+  "controls": [
+    {
+      "id": "headphoneVolume",
+      "label": "Headphone volume",
+      "xMm": 46.7,
+      "yMm": 20.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.6,
+      "color": "#2a2b30",
+      "bodyColor": "#2a2b30",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f4"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://expert-sleepers.co.uk/es9.html",
+      "label": "Maker product page: width, depth with power cable, current, jacks"
+    },
+    {
+      "url": "https://expert-sleepers.co.uk/downloads/manuals/es9_user_manual_1.3.pdf",
+      "label": "Maker manual: front picture, inputs, outputs, control, LEDs, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 6.4,
+      "y": 3
+    },
+    {
+      "x": 74.9,
+      "y": 3
+    },
+    {
+      "x": 6.4,
+      "y": 125.5
+    },
+    {
+      "x": 74.9,
+      "y": 125.5
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "id": "mutable-instruments/ripples-original",
+  "manufacturer": "Mutable Instruments",
+  "model": "Ripples",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Analog low-pass and band-pass filter with voltage control of cutoff and resonance, plus a built-in VCA on one output. A self-oscillating filter that can finish a subtractive voice without a separate amplifier.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 35,
+    "minus12Ma": 35,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/ripples_original/manual/",
+    "label": "Maker manual, power: It requires a +/- 12V power supply, consuming 35mA from each supply rail."
+  },
+  "ports": [
+    {
+      "id": "resCv",
+      "label": "RES",
+      "xMm": 8.11,
+      "yMm": 86.74,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 20.21,
+      "yMm": 86.74,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 32.21,
+      "yMm": 86.74,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 8.11,
+      "yMm": 99.59,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gain",
+      "label": "GAIN",
+      "xMm": 8.11,
+      "yMm": 111.69,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "bp2",
+      "label": "BP2",
+      "xMm": 20.21,
+      "yMm": 99.59,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "lp2",
+      "label": "LP2",
+      "xMm": 32.21,
+      "yMm": 99.59,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "lp4",
+      "label": "LP4",
+      "xMm": 20.21,
+      "yMm": 111.69,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "lp4Vca",
+      "label": "LP4>VCA",
+      "xMm": 32.21,
+      "yMm": 111.69,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "resonance",
+      "label": "Resonance",
+      "xMm": 8.86,
+      "yMm": 20.35,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#a3124c",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#a3124c",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "frequency",
+      "label": "Frequency",
+      "xMm": 20.64,
+      "yMm": 42.62,
+      "kind": "knob",
+      "diameterMm": 18.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.76,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "fmAmount",
+      "label": "FM attenuverter",
+      "xMm": 31.99,
+      "yMm": 64.25,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#00939b",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#00939b",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/ripples_original/",
+      "label": "Maker documentation page: width and depth; front view picture used to place parts"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/ripples_original/manual/",
+      "label": "Maker manual: controls, jacks, signal directions, power"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/ripples_original/downloads/ripples1_quickstart.pdf",
+      "label": "Maker printed quick start: front panel names and power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

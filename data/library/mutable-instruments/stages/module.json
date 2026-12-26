@@ -1,0 +1,452 @@
+{
+  "id": "mutable-instruments/stages",
+  "manufacturer": "Mutable Instruments",
+  "model": "Stages",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Six segments that can act alone or be grouped by patching their gates into envelopes, LFOs, step sequences and other modulation shapes. A compact source of control voltages that changes role with the patch.",
+  "does": [
+    "modulation",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 80,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/stages/manual/",
+    "label": "Maker manual, power: The module draws 80mA from the +12V rail, and 20mA from the -12V rail."
+  },
+  "ports": [
+    {
+      "id": "timeCv1",
+      "label": "TIME/LEVEL CV 1",
+      "xMm": 7.18,
+      "yMm": 81.92,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "timeCv2",
+      "label": "TIME/LEVEL CV 2",
+      "xMm": 18.53,
+      "yMm": 81.92,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "timeCv3",
+      "label": "TIME/LEVEL CV 3",
+      "xMm": 29.99,
+      "yMm": 81.92,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "timeCv4",
+      "label": "TIME/LEVEL CV 4",
+      "xMm": 41.45,
+      "yMm": 81.92,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "timeCv5",
+      "label": "TIME/LEVEL CV 5",
+      "xMm": 52.8,
+      "yMm": 81.92,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "timeCv6",
+      "label": "TIME/LEVEL CV 6",
+      "xMm": 64.15,
+      "yMm": 81.92,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate1",
+      "label": "GATE 1",
+      "xMm": 7.18,
+      "yMm": 96.38,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate2",
+      "label": "GATE 2",
+      "xMm": 18.53,
+      "yMm": 96.38,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate3",
+      "label": "GATE 3",
+      "xMm": 29.99,
+      "yMm": 96.38,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate4",
+      "label": "GATE 4",
+      "xMm": 41.45,
+      "yMm": 96.38,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate5",
+      "label": "GATE 5",
+      "xMm": 52.8,
+      "yMm": 96.38,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate6",
+      "label": "GATE 6",
+      "xMm": 64.15,
+      "yMm": 96.38,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 7.18,
+      "yMm": 111.15,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 18.53,
+      "yMm": 111.15,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 29.99,
+      "yMm": 111.15,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 41.45,
+      "yMm": 111.15,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out5",
+      "label": "OUT 5",
+      "xMm": 52.8,
+      "yMm": 111.15,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out6",
+      "label": "OUT 6",
+      "xMm": 64.15,
+      "yMm": 111.15,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "shape1",
+      "label": "SHAPE/TIME 1",
+      "xMm": 7.08,
+      "yMm": 17.13,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "shape2",
+      "label": "SHAPE/TIME 2",
+      "xMm": 18.43,
+      "yMm": 17.13,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "shape3",
+      "label": "SHAPE/TIME 3",
+      "xMm": 29.88,
+      "yMm": 17.13,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "shape4",
+      "label": "SHAPE/TIME 4",
+      "xMm": 41.34,
+      "yMm": 17.13,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "shape5",
+      "label": "SHAPE/TIME 5",
+      "xMm": 52.69,
+      "yMm": 17.13,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "shape6",
+      "label": "SHAPE/TIME 6",
+      "xMm": 63.94,
+      "yMm": 17.13,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "type1",
+      "label": "Segment 1 type",
+      "xMm": 7.08,
+      "yMm": 35.02,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "type2",
+      "label": "Segment 2 type",
+      "xMm": 18.43,
+      "yMm": 35.02,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "type3",
+      "label": "Segment 3 type",
+      "xMm": 29.88,
+      "yMm": 35.02,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "type4",
+      "label": "Segment 4 type",
+      "xMm": 41.34,
+      "yMm": 35.02,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "type5",
+      "label": "Segment 5 type",
+      "xMm": 52.69,
+      "yMm": 35.02,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "type6",
+      "label": "Segment 6 type",
+      "xMm": 64.04,
+      "yMm": 35.02,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "level1",
+      "label": "TIME/LEVEL 1",
+      "xMm": 7.08,
+      "yMm": 56.43,
+      "kind": "fader",
+      "diameterMm": 3.2,
+      "travelMm": 27.2,
+      "capWidthMm": 2.4,
+      "capLengthMm": 6.6,
+      "color": "#2b2b2e",
+      "grip": "lit",
+      "markColor": "#dbd9d0"
+    },
+    {
+      "id": "level2",
+      "label": "TIME/LEVEL 2",
+      "xMm": 18.43,
+      "yMm": 56.43,
+      "kind": "fader",
+      "diameterMm": 3.2,
+      "travelMm": 27.2,
+      "capWidthMm": 2.4,
+      "capLengthMm": 6.6,
+      "color": "#2b2b2e",
+      "grip": "lit",
+      "markColor": "#dbd9d0"
+    },
+    {
+      "id": "level3",
+      "label": "TIME/LEVEL 3",
+      "xMm": 29.88,
+      "yMm": 56.43,
+      "kind": "fader",
+      "diameterMm": 3.2,
+      "travelMm": 27.2,
+      "capWidthMm": 2.4,
+      "capLengthMm": 6.6,
+      "color": "#2b2b2e",
+      "grip": "lit",
+      "markColor": "#dbd9d0"
+    },
+    {
+      "id": "level4",
+      "label": "TIME/LEVEL 4",
+      "xMm": 41.34,
+      "yMm": 56.43,
+      "kind": "fader",
+      "diameterMm": 3.2,
+      "travelMm": 27.2,
+      "capWidthMm": 2.4,
+      "capLengthMm": 6.6,
+      "color": "#2b2b2e",
+      "grip": "lit",
+      "markColor": "#dbd9d0"
+    },
+    {
+      "id": "level5",
+      "label": "TIME/LEVEL 5",
+      "xMm": 52.69,
+      "yMm": 56.43,
+      "kind": "fader",
+      "diameterMm": 3.2,
+      "travelMm": 27.2,
+      "capWidthMm": 2.4,
+      "capLengthMm": 6.6,
+      "color": "#2b2b2e",
+      "grip": "lit",
+      "markColor": "#dbd9d0"
+    },
+    {
+      "id": "level6",
+      "label": "TIME/LEVEL 6",
+      "xMm": 64.04,
+      "yMm": 56.43,
+      "kind": "fader",
+      "diameterMm": 3.2,
+      "travelMm": 27.2,
+      "capWidthMm": 2.4,
+      "capLengthMm": 6.6,
+      "color": "#2b2b2e",
+      "grip": "lit",
+      "markColor": "#dbd9d0"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/stages/",
+      "label": "Maker documentation page: width and depth; front view picture used to place parts"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/stages/manual/",
+      "label": "Maker manual: controls, jacks, signal directions, power"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/stages/downloads/stages_quickstart.pdf",
+      "label": "Maker printed quick start: front panel names and power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screwHeads": [
+    {
+      "x": 24.21,
+      "y": 28.27,
+      "diameterMm": 5.6,
+      "color": "#aab4b8"
+    },
+    {
+      "x": 47.12,
+      "y": 28.27,
+      "diameterMm": 5.6,
+      "color": "#aab4b8"
+    }
+  ]
+}

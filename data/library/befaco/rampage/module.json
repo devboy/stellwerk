@@ -1,0 +1,463 @@
+{
+  "id": "befaco/rampage",
+  "manufacturer": "Befaco",
+  "model": "Rampage",
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "Two slope generators, each usable as an envelope, LFO, oscillator or slew limiter, with a shared section that compares and mixes the pair. It suits voltage-controlled envelopes, gate extraction and patches where two functions react to each other.",
+  "does": [
+    "modulation",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 110,
+    "minus12Ma": 90,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/rampage-2/",
+    "label": "Maker page, power: Current needs: +12V: 110mA, -12V: 90mA"
+  },
+  "ports": [
+    {
+      "id": "inA",
+      "label": "IN A",
+      "xMm": 9.1,
+      "yMm": 14.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "trigA",
+      "label": "TRIGG A",
+      "xMm": 22.0,
+      "yMm": 16.8,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "trigB",
+      "label": "TRIGG B",
+      "xMm": 69.5,
+      "yMm": 16.8,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "inB",
+      "label": "IN B",
+      "xMm": 82.2,
+      "yMm": 14.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "bGtA",
+      "label": "B>A",
+      "xMm": 45.8,
+      "yMm": 49.4,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.2,
+      "color": "#c4202c"
+    },
+    {
+      "id": "min",
+      "label": "MIN",
+      "xMm": 34.9,
+      "yMm": 57.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "color": "#c4202c"
+    },
+    {
+      "id": "max",
+      "label": "MAX",
+      "xMm": 56.8,
+      "yMm": 57.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "color": "#c4202c"
+    },
+    {
+      "id": "outA",
+      "label": "OUT A",
+      "xMm": 39.2,
+      "yMm": 70.3,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "color": "#c4202c"
+    },
+    {
+      "id": "outB",
+      "label": "OUT B",
+      "xMm": 52.7,
+      "yMm": 70.3,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "color": "#c4202c"
+    },
+    {
+      "id": "riseCvA",
+      "label": "RISE CV A",
+      "xMm": 7.2,
+      "yMm": 95.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "fallCvA",
+      "label": "FALL CV A",
+      "xMm": 27.2,
+      "yMm": 95.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "riseCvB",
+      "label": "RISE CV B",
+      "xMm": 64.3,
+      "yMm": 95.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "fallCvB",
+      "label": "FALL CV B",
+      "xMm": 84.6,
+      "yMm": 95.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "cycleGateA",
+      "label": "CYCLE A",
+      "xMm": 39.1,
+      "yMm": 102.7,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "cycleGateB",
+      "label": "CYCLE B",
+      "xMm": 52.9,
+      "yMm": 102.7,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "expCvA",
+      "label": "EXP. CV A",
+      "xMm": 17.0,
+      "yMm": 105.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "expCvB",
+      "label": "EXP. CV B",
+      "xMm": 74.8,
+      "yMm": 105.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "risingA",
+      "label": "RISING A",
+      "xMm": 7.2,
+      "yMm": 114.7,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.2,
+      "color": "#c4202c"
+    },
+    {
+      "id": "fallingA",
+      "label": "FALLING A",
+      "xMm": 27.5,
+      "yMm": 114.7,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.2,
+      "color": "#c4202c"
+    },
+    {
+      "id": "eocA",
+      "label": "EOC A",
+      "xMm": 39.5,
+      "yMm": 114.7,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 9.2,
+      "color": "#c4202c"
+    },
+    {
+      "id": "eocB",
+      "label": "EOC B",
+      "xMm": 52.4,
+      "yMm": 114.7,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 9.2,
+      "color": "#c4202c"
+    },
+    {
+      "id": "risingB",
+      "label": "RISING B",
+      "xMm": 64.2,
+      "yMm": 114.7,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.2,
+      "color": "#c4202c"
+    },
+    {
+      "id": "fallingB",
+      "label": "FALLING B",
+      "xMm": 84.6,
+      "yMm": 114.7,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.2,
+      "color": "#c4202c"
+    }
+  ],
+  "controls": [
+    {
+      "id": "rangeA",
+      "label": "RANGE A",
+      "xMm": 36.7,
+      "yMm": 16.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Medium",
+        "High",
+        "Low"
+      ],
+      "default": "High",
+      "diameterMm": 6.8,
+      "color": "#c4202c"
+    },
+    {
+      "id": "rangeB",
+      "label": "RANGE B",
+      "xMm": 54.8,
+      "yMm": 16.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Medium",
+        "High",
+        "Low"
+      ],
+      "default": "High",
+      "diameterMm": 6.8,
+      "color": "#c4202c"
+    },
+    {
+      "id": "balance",
+      "label": "BALANCE",
+      "xMm": 45.7,
+      "yMm": 31.2,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 12.2,
+      "color": "#55575b",
+      "bodyColor": "#55575b",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0ec"
+    },
+    {
+      "id": "trigButtonA",
+      "label": "TRIGG A button",
+      "xMm": 29.0,
+      "yMm": 32.0,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7,
+      "color": "#e0303a"
+    },
+    {
+      "id": "trigButtonB",
+      "label": "TRIGG B button",
+      "xMm": 62.4,
+      "yMm": 32.0,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7,
+      "color": "#e0303a"
+    },
+    {
+      "id": "shapeA",
+      "label": "SHAPE A",
+      "xMm": 13.8,
+      "yMm": 34.9,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 7.8,
+      "color": "#f1f0ec",
+      "bodyColor": "#f1f0ec",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141416"
+    },
+    {
+      "id": "shapeB",
+      "label": "SHAPE B",
+      "xMm": 78.1,
+      "yMm": 34.9,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 7.8,
+      "color": "#f1f0ec",
+      "bodyColor": "#f1f0ec",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141416"
+    },
+    {
+      "id": "riseA",
+      "label": "RISE A",
+      "xMm": 7.8,
+      "yMm": 65.0,
+      "kind": "fader",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 35.2,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 3.9,
+      "capLengthMm": 5.4
+    },
+    {
+      "id": "fallA",
+      "label": "FALL A",
+      "xMm": 21.7,
+      "yMm": 65.0,
+      "kind": "fader",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 35.2,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 3.9,
+      "capLengthMm": 5.4
+    },
+    {
+      "id": "riseB",
+      "label": "RISE B",
+      "xMm": 70.1,
+      "yMm": 65.0,
+      "kind": "fader",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 35.2,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 3.9,
+      "capLengthMm": 5.4
+    },
+    {
+      "id": "fallB",
+      "label": "FALL B",
+      "xMm": 83.4,
+      "yMm": 65.0,
+      "kind": "fader",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 35.2,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 3.9,
+      "capLengthMm": 5.4
+    },
+    {
+      "id": "cycleA",
+      "label": "CYCLE A",
+      "xMm": 38.9,
+      "yMm": 86.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "One shot",
+        "Cycle"
+      ],
+      "default": "One shot",
+      "diameterMm": 6.8,
+      "color": "#c4202c"
+    },
+    {
+      "id": "cycleB",
+      "label": "CYCLE B",
+      "xMm": 52.4,
+      "yMm": 86.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "One shot",
+        "Cycle"
+      ],
+      "default": "One shot",
+      "diameterMm": 6.8,
+      "color": "#c4202c"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/rampage-2/",
+      "label": "Befaco product page: width 18 HP, depth 26 mm, current, front view"
+    },
+    {
+      "url": "https://befaco.org/docs/Rampage/Rampage_User_Manual.pdf",
+      "label": "Befaco Rampage user manual: jacks, controls, switch positions, signals"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

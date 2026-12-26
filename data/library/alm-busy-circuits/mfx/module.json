@@ -1,0 +1,157 @@
+{
+  "id": "alm-busy-circuits/mfx",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "MFX",
+  "aliases": ["ALM032 MFX", "ALM-032"],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "Stereo digital effects processor with a small screen and a selection of delays, reverbs, modulation, distortion and utility programs. Parameters can be assigned to CV and some programs follow an external clock.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://assets.busycircuits.com/docs/alm032-manual.pdf",
+    "label": "Maker manual: Supply: +12V 50mA Max / -12v 15mA"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 5.1,
+      "yMm": 20.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 15.4,
+      "yMm": 20.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "xMm": 25.5,
+      "yMm": 20.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "clk",
+      "label": "Clk",
+      "xMm": 5.1,
+      "yMm": 93.6,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "inL",
+      "label": "L(m)",
+      "xMm": 15.6,
+      "yMm": 93.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "inR",
+      "label": "R",
+      "xMm": 25.6,
+      "yMm": 93.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "outL",
+      "label": "L Out",
+      "xMm": 15.6,
+      "yMm": 108.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "outR",
+      "label": "R Out",
+      "xMm": 25.6,
+      "yMm": 108.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9
+    }
+  ],
+  "controls": [
+    {
+      "id": "back",
+      "label": "Back",
+      "xMm": 4.9,
+      "yMm": 60.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.8,
+      "color": "#1b1b1d",
+      "bezel": "#101012"
+    },
+    {
+      "id": "program",
+      "label": "Program",
+      "xMm": 21.7,
+      "yMm": 63.2,
+      "kind": "encoder",
+      "diameterMm": 15.2,
+      "color": "#202022",
+      "bodyColor": "#18181a",
+      "grip": "notched",
+      "mark": "none",
+      "faceShare": 0.82,
+      "skirt": {
+        "color": "#18181a",
+        "knob": 0.86
+      }
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 3
+    },
+    {
+      "x": 7.7,
+      "y": 125.5
+    }
+  ],
+  "screens": [
+    {
+      "x": 6.2,
+      "y": 35.3,
+      "width": 18.1,
+      "height": 13.6,
+      "color": "#1f4a2a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://busycircuits.com/pages/alm032",
+      "label": "ALM product page: name and features, panel photo"
+    },
+    {
+      "url": "https://assets.busycircuits.com/docs/alm032-manual.pdf",
+      "label": "ALM user guide: jacks, controls, signal directions, size, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,190 @@
+{
+  "id": "expert-sleepers/es-8",
+  "manufacturer": "Expert Sleepers",
+  "model": "ES-8",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 50,
+  "description": "A USB audio interface in module form with four DC-coupled inputs, eight DC-coupled outputs and optical ADAT connections. It lets a computer or tablet exchange audio and control voltages directly with the rack.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 198,
+    "minus12Ma": 52,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://expert-sleepers.co.uk/es8.html",
+    "label": "Maker product page: current draw 198mA on the +12V rail, 52mA on the -12V rail (at 96kHz)."
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "Output 1",
+      "xMm": 30.7,
+      "yMm": 17.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0"
+    },
+    {
+      "id": "out2",
+      "label": "Output 2",
+      "xMm": 30.7,
+      "yMm": 31,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0"
+    },
+    {
+      "id": "out3",
+      "label": "Output 3",
+      "xMm": 30.7,
+      "yMm": 44.1,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0"
+    },
+    {
+      "id": "out4",
+      "label": "Output 4",
+      "xMm": 30.7,
+      "yMm": 57.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0"
+    },
+    {
+      "id": "out5",
+      "label": "Output 5",
+      "xMm": 30.7,
+      "yMm": 70.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0"
+    },
+    {
+      "id": "out6",
+      "label": "Output 6",
+      "xMm": 30.7,
+      "yMm": 83.3,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0"
+    },
+    {
+      "id": "out7",
+      "label": "Output 7",
+      "xMm": 30.7,
+      "yMm": 96.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0"
+    },
+    {
+      "id": "out8",
+      "label": "Output 8",
+      "xMm": 30.7,
+      "yMm": 109.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0"
+    },
+    {
+      "id": "in1",
+      "label": "Input 1",
+      "xMm": 11.8,
+      "yMm": 70.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b4bcd0"
+    },
+    {
+      "id": "in2",
+      "label": "Input 2",
+      "xMm": 11.8,
+      "yMm": 83.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b4bcd0"
+    },
+    {
+      "id": "in3",
+      "label": "Input 3",
+      "xMm": 11.8,
+      "yMm": 96.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b4bcd0"
+    },
+    {
+      "id": "in4",
+      "label": "Input 4",
+      "xMm": 11.8,
+      "yMm": 109.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#b4bcd0"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://expert-sleepers.co.uk/es8.html",
+      "label": "Maker product page: width, depth, current, jacks"
+    },
+    {
+      "url": "https://expert-sleepers.co.uk/es8usermanual.html",
+      "label": "Maker manual: panel diagram with sockets and indicators"
+    },
+    {
+      "url": "https://www.flickr.com/photos/expertsleepers/28890880022",
+      "label": "Maker front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 6.3,
+      "y": 3
+    },
+    {
+      "x": 34.3,
+      "y": 3
+    },
+    {
+      "x": 6.3,
+      "y": 125.4
+    },
+    {
+      "x": 34.3,
+      "y": 125.4
+    }
+  ]
+}

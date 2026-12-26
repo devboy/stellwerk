@@ -1,0 +1,369 @@
+{
+  "id": "make-noise/erbe-verb",
+  "manufacturer": "Make Noise",
+  "model": "Erbe-Verb",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "A voltage-controlled stereo reverb whose single continuously variable algorithm runs from tiny boxes to endless spaces. Size, decay, tone and modulation can all be played by control voltage, clocked or reversed.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 149,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoisemusic.com/retired/retired-modules/erbe-verb/",
+    "label": "Maker product page, specifications: Power: 149mA@ +12V 15mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 7.45,
+      "yMm": 15.16,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "mixCv",
+      "label": "Mix",
+      "xMm": 47.85,
+      "yMm": 16.72,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "lOut",
+      "label": "L (Mono) Out",
+      "xMm": 93.58,
+      "yMm": 15.08,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "rOut",
+      "label": "R-Out",
+      "xMm": 93.5,
+      "yMm": 26.88,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "reverseGate",
+      "label": "Reverse",
+      "xMm": 7.37,
+      "yMm": 55.4,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "tempo",
+      "label": "Tempo",
+      "xMm": 7.37,
+      "yMm": 92.36,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvOut",
+      "label": "CV Out",
+      "xMm": 7.45,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "sizeCv",
+      "label": "Size",
+      "xMm": 23.18,
+      "yMm": 113.67,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "speedCv",
+      "label": "Spd",
+      "xMm": 35.15,
+      "yMm": 113.67,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "depthCv",
+      "label": "Dpth",
+      "xMm": 46.54,
+      "yMm": 113.67,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "preDelayCv",
+      "label": "Pre",
+      "xMm": 58.42,
+      "yMm": 113.67,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "tiltCv",
+      "label": "Tilt",
+      "xMm": 70.31,
+      "yMm": 113.67,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "absorbCv",
+      "label": "Absrb",
+      "xMm": 82.03,
+      "yMm": 113.67,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "decayCv",
+      "label": "Dcy",
+      "xMm": 94.4,
+      "yMm": 113.67,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "In Level",
+      "xMm": 27.2,
+      "yMm": 18.68,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "mix",
+      "label": "Mix",
+      "xMm": 67.68,
+      "yMm": 18.52,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "size",
+      "label": "Size",
+      "xMm": 27.69,
+      "yMm": 45.73,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 19.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "speed",
+      "label": "Speed",
+      "xMm": 50.64,
+      "yMm": 45.16,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "preDelay",
+      "label": "Pre-Delay",
+      "xMm": 71.45,
+      "yMm": 45.16,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "absorb",
+      "label": "Absorb",
+      "xMm": 91.61,
+      "yMm": 45.16,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "depth",
+      "label": "Depth",
+      "xMm": 50.64,
+      "yMm": 69.74,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "tilt",
+      "label": "Tilt",
+      "xMm": 71.29,
+      "yMm": 69.74,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "decay",
+      "label": "Decay",
+      "xMm": 91.86,
+      "yMm": 69.74,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "sizeAtt",
+      "label": "Size CV",
+      "xMm": 27.12,
+      "yMm": 83.43,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "depthAtt",
+      "label": "Depth CV",
+      "xMm": 50.8,
+      "yMm": 92.36,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "tiltAtt",
+      "label": "Tilt CV",
+      "xMm": 71.29,
+      "yMm": 92.36,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "decayAtt",
+      "label": "Decay CV",
+      "xMm": 91.53,
+      "yMm": 92.36,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "reverse",
+      "label": "Reverse",
+      "xMm": 9.66,
+      "yMm": 70.56,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#1c1c1f"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/retired/retired-modules/erbe-verb/",
+      "label": "Maker product page: width, depth, power, front picture"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/erbe-verb/erbe-verb-manual.pdf",
+      "label": "Maker manual: jacks, controls, ranges, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

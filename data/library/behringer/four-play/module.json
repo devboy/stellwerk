@@ -1,0 +1,381 @@
+{
+  "id": "behringer/four-play",
+  "manufacturer": "Behringer",
+  "model": "Four Play",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 41.3,
+  "description": "Four voltage-controlled amplifiers with a level knob, a variable response curve and a switchable input boost on each channel. Unpatched outputs cascade into the last one, so it also serves as a mixer.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 100,
+    "minus12Ma": 100,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.behringer.com/en/products/0720-ACI",
+    "label": "Behringer product page: \"12 HP, 100 mA +12V, 100 mA -12V\""
+  },
+  "ports": [
+    {
+      "id": "cv1In",
+      "label": "CV IN 1",
+      "xMm": 7.61,
+      "yMm": 26.49,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "cv2In",
+      "label": "CV IN 2",
+      "xMm": 7.61,
+      "yMm": 48.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "cv3In",
+      "label": "CV IN 3",
+      "xMm": 7.61,
+      "yMm": 69.71,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "cv4In",
+      "label": "CV IN 4",
+      "xMm": 7.61,
+      "yMm": 91.32,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 10.96,
+      "yMm": 102.97,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 23.95,
+      "yMm": 102.97,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 36.93,
+      "yMm": 102.97,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 50.0,
+      "yMm": 102.97,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 10.96,
+      "yMm": 113.83,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 23.95,
+      "yMm": 113.83,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 36.93,
+      "yMm": 113.83,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    },
+    {
+      "id": "out4Mix",
+      "label": "4/MIX",
+      "xMm": 50.0,
+      "yMm": 113.83,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "cv1Amount",
+      "label": "CV attenuator 1",
+      "xMm": 20.94,
+      "yMm": 17.31,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#333438",
+      "bodyColor": "#1f2022",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#e8e8e8"
+    },
+    {
+      "id": "boost1",
+      "label": "BOOST 1",
+      "xMm": 33.48,
+      "yMm": 12.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "diameterMm": 6,
+      "axis": "horizontal",
+      "color": "#d5d7d9"
+    },
+    {
+      "id": "curve1",
+      "label": "response curve 1",
+      "xMm": 33.57,
+      "yMm": 21.72,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#333438",
+      "bodyColor": "#1f2022",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#e8e8e8"
+    },
+    {
+      "id": "level1",
+      "label": "LEVEL 1",
+      "xMm": 52.73,
+      "yMm": 17.22,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#313236",
+      "bodyColor": "#28292c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.92
+    },
+    {
+      "id": "cv2Amount",
+      "label": "CV attenuator 2",
+      "xMm": 20.94,
+      "yMm": 38.92,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#333438",
+      "bodyColor": "#1f2022",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#e8e8e8"
+    },
+    {
+      "id": "boost2",
+      "label": "BOOST 2",
+      "xMm": 33.48,
+      "yMm": 34.41,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "diameterMm": 6,
+      "axis": "horizontal",
+      "color": "#d5d7d9"
+    },
+    {
+      "id": "curve2",
+      "label": "response curve 2",
+      "xMm": 33.57,
+      "yMm": 43.33,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#333438",
+      "bodyColor": "#1f2022",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#e8e8e8"
+    },
+    {
+      "id": "level2",
+      "label": "LEVEL 2",
+      "xMm": 52.73,
+      "yMm": 38.83,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#313236",
+      "bodyColor": "#28292c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.92
+    },
+    {
+      "id": "cv3Amount",
+      "label": "CV attenuator 3",
+      "xMm": 20.94,
+      "yMm": 60.53,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#333438",
+      "bodyColor": "#1f2022",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#e8e8e8"
+    },
+    {
+      "id": "boost3",
+      "label": "BOOST 3",
+      "xMm": 33.48,
+      "yMm": 56.02,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "diameterMm": 6,
+      "axis": "horizontal",
+      "color": "#d5d7d9"
+    },
+    {
+      "id": "curve3",
+      "label": "response curve 3",
+      "xMm": 33.57,
+      "yMm": 64.94,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#333438",
+      "bodyColor": "#1f2022",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#e8e8e8"
+    },
+    {
+      "id": "level3",
+      "label": "LEVEL 3",
+      "xMm": 52.73,
+      "yMm": 60.44,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#313236",
+      "bodyColor": "#28292c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.92
+    },
+    {
+      "id": "cv4Amount",
+      "label": "CV attenuator 4",
+      "xMm": 20.94,
+      "yMm": 82.13,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#333438",
+      "bodyColor": "#1f2022",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#e8e8e8"
+    },
+    {
+      "id": "boost4",
+      "label": "BOOST 4",
+      "xMm": 33.48,
+      "yMm": 77.63,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "diameterMm": 6,
+      "axis": "horizontal",
+      "color": "#d5d7d9"
+    },
+    {
+      "id": "curve4",
+      "label": "response curve 4",
+      "xMm": 33.57,
+      "yMm": 86.55,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#333438",
+      "bodyColor": "#1f2022",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#e8e8e8"
+    },
+    {
+      "id": "level4",
+      "label": "LEVEL 4",
+      "xMm": 52.73,
+      "yMm": 82.05,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#313236",
+      "bodyColor": "#28292c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.92
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ACI",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/d2e0e7b8c5e9410e9139314f1f3a41f7/QSG_BE_0720-ACI_FOUR-PLAY_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

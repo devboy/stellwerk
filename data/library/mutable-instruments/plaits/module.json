@@ -1,0 +1,266 @@
+{
+  "id": "mutable-instruments/plaits",
+  "manufacturer": "Mutable Instruments",
+  "model": "Plaits",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Digital oscillator voice with sixteen selectable synthesis models, from classic waveforms and FM to speech, physical modelling and drums. A built-in low-pass gate and decay envelope let a single trigger play it without other modules.",
+  "does": [
+    "source",
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/plaits/manual/",
+    "label": "Maker manual, power: The module draws 50mA from the +12V rail, and 5mA from the -12V rail."
+  },
+  "ports": [
+    {
+      "id": "modelCv",
+      "label": "MODEL",
+      "xMm": 7.23,
+      "yMm": 96.48,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "timbreCv",
+      "label": "TIMBRE CV",
+      "xMm": 18.88,
+      "yMm": 96.48,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 30.53,
+      "yMm": 96.48,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "morphCv",
+      "label": "MORPH CV",
+      "xMm": 41.86,
+      "yMm": 96.48,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "harmo",
+      "label": "HARMO",
+      "xMm": 53.3,
+      "yMm": 96.48,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 7.23,
+      "yMm": 111.15,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "xMm": 18.88,
+      "yMm": 111.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 30.53,
+      "yMm": 111.15,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 42.08,
+      "yMm": 111.15,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "aux",
+      "label": "AUX",
+      "xMm": 53.41,
+      "yMm": 111.15,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "modelBank1",
+      "label": "Model bank 1 (pitched)",
+      "xMm": 26.11,
+      "yMm": 16.92,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "modelBank2",
+      "label": "Model bank 2 (noise and percussion)",
+      "xMm": 34.96,
+      "yMm": 16.92,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "xMm": 12.25,
+      "yMm": 28.7,
+      "kind": "knob",
+      "diameterMm": 18.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.76,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "harmonics",
+      "label": "HARMONICS",
+      "xMm": 48.88,
+      "yMm": 29.13,
+      "kind": "knob",
+      "diameterMm": 18.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.76,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "timbre",
+      "label": "TIMBRE",
+      "xMm": 11.01,
+      "yMm": 56.22,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "morph",
+      "label": "MORPH",
+      "xMm": 50.17,
+      "yMm": 56.22,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "timbreAttenuverter",
+      "label": "TIMBRE attenuverter",
+      "xMm": 11.01,
+      "yMm": 80.53,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee"
+    },
+    {
+      "id": "fmAttenuverter",
+      "label": "FM attenuverter",
+      "xMm": 30.48,
+      "yMm": 80.53,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee"
+    },
+    {
+      "id": "morphAttenuverter",
+      "label": "MORPH attenuverter",
+      "xMm": 49.95,
+      "yMm": 80.53,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/plaits/",
+      "label": "Maker documentation page, width and depth: 12HP, 25mm; front view picture used to place parts"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/plaits/manual/",
+      "label": "Maker manual: controls, jacks, signal directions, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

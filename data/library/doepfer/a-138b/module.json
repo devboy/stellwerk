@@ -1,0 +1,301 @@
+{
+  "id": "doepfer/a-138b",
+  "manufacturer": "Doepfer",
+  "model": "A-138b",
+  "aliases": ["A-138 Mixer exp"],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Four-channel mixer with logarithmic level knobs and an output level knob, suited to mixing audio. It also sums control voltages, and can serve as the last stage before an amplifier or external mixer.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.doepfer.de/a138.htm",
+    "label": "Maker page, power: Strombedarf/Current: +10mA (+12V) / -10mA (-12V)"
+  },
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "ports": [
+    {
+      "id": "in1",
+      "label": "Input 1",
+      "xMm": 6.8,
+      "yMm": 23.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 5
+    },
+    {
+      "id": "in2",
+      "label": "Input 2",
+      "xMm": 6.8,
+      "yMm": 44.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 11
+    },
+    {
+      "id": "in3",
+      "label": "Input 3",
+      "xMm": 6.8,
+      "yMm": 64.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 22
+    },
+    {
+      "id": "in4",
+      "label": "Input 4",
+      "xMm": 6.8,
+      "yMm": 84.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 17
+    },
+    {
+      "id": "out",
+      "label": "Output",
+      "xMm": 6.8,
+      "yMm": 105,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 9
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "In1",
+      "xMm": 27,
+      "yMm": 23.8,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
+    },
+    {
+      "id": "level2",
+      "label": "In2",
+      "xMm": 27,
+      "yMm": 44.1,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
+    },
+    {
+      "id": "level3",
+      "label": "In3",
+      "xMm": 27,
+      "yMm": 64.4,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
+    },
+    {
+      "id": "level4",
+      "label": "In4",
+      "xMm": 27,
+      "yMm": 84.7,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
+    },
+    {
+      "id": "outLevel",
+      "label": "Out",
+      "xMm": 27,
+      "yMm": 105,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition",
+      "controls": {
+        "level1": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.68,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "level2": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.68,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "level3": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.68,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "level4": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.68,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "outLevel": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.68,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "sources": [
+    {
+      "url": "https://www.doepfer.de/a138.htm",
+      "label": "Doepfer A-138 product page (A-138a and A-138b: inputs, output, attenuators, 8 HP, depth 35 mm, current, pictures)"
+    },
+    {
+      "url": "https://www.doepfer.de/a100_man/A138_man.pdf",
+      "label": "Doepfer A-138 manual (jacks, attenuators, output control, linear or logarithmic pots)"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

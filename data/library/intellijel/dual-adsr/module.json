@@ -1,0 +1,366 @@
+{
+  "id": "intellijel/dual-adsr",
+  "manufacturer": "Intellijel",
+  "model": "Dual ADSR",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "Two slider-controlled attack, decay, sustain and release envelope generators, each with a manual gate button and three time ranges. Cycling turns either one into a looping modulation source, and the first gate input also drives the second when nothing is patched there.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 49,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/dual-adsr_manual_2021.08.04.pdf",
+    "label": "Maker manual, specifications: Current Draw 60 mA @ +12V, 49 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "gate1",
+      "label": "GATE 1",
+      "xMm": 6.7,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "retrig1",
+      "label": "RETRIG 1",
+      "xMm": 17.69,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "level1",
+      "label": "LEVEL 1",
+      "xMm": 28.75,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "env1",
+      "label": "OUT 1",
+      "xMm": 6.7,
+      "yMm": 113.42,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "invEnv1",
+      "label": "INVERTED OUT 1",
+      "xMm": 17.69,
+      "yMm": 113.42,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "eod1",
+      "label": "EOD 1",
+      "xMm": 28.75,
+      "yMm": 113.42,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate2",
+      "label": "GATE 2",
+      "xMm": 42.76,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "retrig2",
+      "label": "RETRIG 2",
+      "xMm": 53.74,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "level2",
+      "label": "LEVEL 2",
+      "xMm": 64.81,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "env2",
+      "label": "OUT 2",
+      "xMm": 42.76,
+      "yMm": 113.42,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "invEnv2",
+      "label": "INVERTED OUT 2",
+      "xMm": 53.74,
+      "yMm": 113.42,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "eod2",
+      "label": "EOD 2",
+      "xMm": 64.81,
+      "yMm": 113.42,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "gateButton1",
+      "label": "Gate button 1",
+      "xMm": 11.58,
+      "yMm": 15.32,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#e0474c",
+      "bezel": "#b3383d"
+    },
+    {
+      "id": "cycle1",
+      "label": "CYCLE 1",
+      "xMm": 4.66,
+      "yMm": 25.32,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "diameterMm": 3.7,
+      "travelMm": 4.3,
+      "capWidthMm": 3.5,
+      "capLengthMm": 2.8,
+      "color": "#2b2c31"
+    },
+    {
+      "id": "rate1",
+      "label": "RATE 1",
+      "xMm": 4.66,
+      "yMm": 42.37,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "SLOW",
+        "MED",
+        "FAST"
+      ],
+      "default": "MED",
+      "diameterMm": 3.8,
+      "travelMm": 6.4,
+      "capWidthMm": 3.6,
+      "capLengthMm": 2.8,
+      "color": "#2b2c31"
+    },
+    {
+      "id": "attack1",
+      "label": "Attack 1",
+      "xMm": 19.12,
+      "yMm": 33.27,
+      "kind": "fader",
+      "diameterMm": 3,
+      "travelMm": 26.8,
+      "color": "#76777b",
+      "markColor": "#f2f2f2",
+      "capWidthMm": 8.2,
+      "capLengthMm": 9.8
+    },
+    {
+      "id": "decay1",
+      "label": "Decay 1",
+      "xMm": 34.12,
+      "yMm": 33.27,
+      "kind": "fader",
+      "diameterMm": 3,
+      "travelMm": 26.8,
+      "color": "#76777b",
+      "markColor": "#f2f2f2",
+      "capWidthMm": 8.2,
+      "capLengthMm": 9.8
+    },
+    {
+      "id": "sustain1",
+      "label": "Sustain 1",
+      "xMm": 49.16,
+      "yMm": 33.27,
+      "kind": "fader",
+      "diameterMm": 3,
+      "travelMm": 26.8,
+      "color": "#76777b",
+      "markColor": "#f2f2f2",
+      "capWidthMm": 8.2,
+      "capLengthMm": 9.8
+    },
+    {
+      "id": "release1",
+      "label": "Release 1",
+      "xMm": 64.15,
+      "yMm": 33.27,
+      "kind": "fader",
+      "diameterMm": 3,
+      "travelMm": 26.8,
+      "color": "#76777b",
+      "markColor": "#f2f2f2",
+      "capWidthMm": 8.2,
+      "capLengthMm": 9.8
+    },
+    {
+      "id": "gateButton2",
+      "label": "Gate button 2",
+      "xMm": 11.58,
+      "yMm": 56.22,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#e0474c",
+      "bezel": "#b3383d"
+    },
+    {
+      "id": "cycle2",
+      "label": "CYCLE 2",
+      "xMm": 4.66,
+      "yMm": 66.3,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "diameterMm": 3.7,
+      "travelMm": 4.3,
+      "capWidthMm": 3.5,
+      "capLengthMm": 2.8,
+      "color": "#2b2c31"
+    },
+    {
+      "id": "rate2",
+      "label": "RATE 2",
+      "xMm": 4.66,
+      "yMm": 83.34,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "SLOW",
+        "MED",
+        "FAST"
+      ],
+      "default": "MED",
+      "diameterMm": 3.8,
+      "travelMm": 6.4,
+      "capWidthMm": 3.6,
+      "capLengthMm": 2.8,
+      "color": "#2b2c31"
+    },
+    {
+      "id": "attack2",
+      "label": "Attack 2",
+      "xMm": 19.12,
+      "yMm": 74.25,
+      "kind": "fader",
+      "diameterMm": 3,
+      "travelMm": 26.8,
+      "color": "#76777b",
+      "markColor": "#f2f2f2",
+      "capWidthMm": 8.2,
+      "capLengthMm": 9.8
+    },
+    {
+      "id": "decay2",
+      "label": "Decay 2",
+      "xMm": 34.12,
+      "yMm": 74.25,
+      "kind": "fader",
+      "diameterMm": 3,
+      "travelMm": 26.8,
+      "color": "#76777b",
+      "markColor": "#f2f2f2",
+      "capWidthMm": 8.2,
+      "capLengthMm": 9.8
+    },
+    {
+      "id": "sustain2",
+      "label": "Sustain 2",
+      "xMm": 49.16,
+      "yMm": 74.25,
+      "kind": "fader",
+      "diameterMm": 3,
+      "travelMm": 26.8,
+      "color": "#76777b",
+      "markColor": "#f2f2f2",
+      "capWidthMm": 8.2,
+      "capLengthMm": 9.8
+    },
+    {
+      "id": "release2",
+      "label": "Release 2",
+      "xMm": 64.15,
+      "yMm": 74.25,
+      "kind": "fader",
+      "diameterMm": 3,
+      "travelMm": 26.8,
+      "color": "#76777b",
+      "markColor": "#f2f2f2",
+      "capWidthMm": 8.2,
+      "capLengthMm": 9.8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20181230001408/https://intellijel.com/shop/eurorack/dual-adsr/",
+      "label": "Archived maker product page: 14 HP, depth, current"
+    },
+    {
+      "url": "https://intellijel.com/wp-content/uploads/2018/07/Dual-ADSR-2018.jpg",
+      "label": "Maker front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/dual-adsr_manual_2021.08.04.pdf",
+      "label": "Maker manual: jack and control names, directions, ranges, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screwHeads": [
+    {
+      "x": 3.67,
+      "y": 12.78,
+      "diameterMm": 5.2
+    },
+    {
+      "x": 67.84,
+      "y": 12.62,
+      "diameterMm": 5.2
+    },
+    {
+      "x": 3.67,
+      "y": 53.76,
+      "diameterMm": 5.2
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "id": "mannequins/three-sisters",
+  "manufacturer": "Mannequins",
+  "model": "Three Sisters",
+  "aliases": ["Sisters"],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Three linked resonant filters for low, centre and high bands, moved together by one frequency knob and spread apart by another. It serves as a filter, a spectral mixer for several sources or a self-oscillating sine voice.",
+  "does": [
+    "filter",
+    "mixer",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 100,
+    "minus12Ma": 93,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://github.com/whimsicalraps/Mannequins-Technical-Maps/blob/main/three-sisters/three-sisters.md",
+    "label": "Maker's technical map: 100mA @ +12v, 93mA @ -12v"
+  },
+  "ports": [
+    {
+      "id": "freqCv",
+      "label": "V/8 FREQ",
+      "xMm": 7.9,
+      "yMm": 79.2,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "qualityCv",
+      "label": "QUALITY",
+      "xMm": 19.3,
+      "yMm": 85.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "spanCv",
+      "label": "SPAN",
+      "xMm": 30.7,
+      "yMm": 79.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "fmCv",
+      "label": "FM",
+      "xMm": 42.1,
+      "yMm": 85.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "highIn",
+      "label": "HIGH IN",
+      "xMm": 7.9,
+      "yMm": 99.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "allIn",
+      "label": "ALL IN",
+      "xMm": 19.3,
+      "yMm": 99.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "lowIn",
+      "label": "LOW IN",
+      "xMm": 7.9,
+      "yMm": 112.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "centreIn",
+      "label": "CENTRE IN",
+      "xMm": 19.3,
+      "yMm": 112.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "highOut",
+      "label": "HIGH OUT",
+      "xMm": 30.7,
+      "yMm": 99.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "allOut",
+      "label": "ALL OUT",
+      "xMm": 42.1,
+      "yMm": 99.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "lowOut",
+      "label": "LOW OUT",
+      "xMm": 30.7,
+      "yMm": 112.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "centreOut",
+      "label": "CENTRE OUT",
+      "xMm": 42.1,
+      "yMm": 112.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 40.8,
+      "yMm": 14.8,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#8a8b8e",
+      "grip": "smooth",
+      "faceShare": 0.72
+    },
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 19.3,
+      "yMm": 26.3,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 20.2,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "notched"
+    },
+    {
+      "id": "span",
+      "label": "SPAN",
+      "xMm": 36.5,
+      "yMm": 49.0,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "smooth"
+    },
+    {
+      "id": "quality",
+      "label": "QUALITY",
+      "xMm": 13.6,
+      "yMm": 62.4,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "smooth"
+    },
+    {
+      "id": "mode",
+      "label": "crossover/formant",
+      "xMm": 42.1,
+      "yMm": 72.5,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "formant",
+        "crossover"
+      ],
+      "default": "crossover",
+      "diameterMm": 5.4
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.2,
+      "y": 3
+    },
+    {
+      "x": 42.8,
+      "y": 3
+    },
+    {
+      "x": 7.2,
+      "y": 125.3
+    },
+    {
+      "x": 42.8,
+      "y": 125.3
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/whimsicalraps/Mannequins-Technical-Maps/blob/main/three-sisters/three-sisters.md",
+      "label": "Maker's technical map: HP, depth, current, jacks and controls"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0714/9931/files/SISTERS-Manual-large2-outline.pdf",
+      "label": "Maker's user guide: jacks, knobs, switch"
+    },
+    {
+      "url": "https://github.com/whimsicalraps/MannequinsPanels/blob/master/ThreeSisters.pdf",
+      "label": "Maker's panel drawing: places and printed names"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

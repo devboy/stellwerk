@@ -27,21 +27,25 @@ func shapeOf(c Control) string {
 }
 
 func validPortLook(p Port) bool {
-	return (p.Color == "" || hexColor.MatchString(p.Color)) && (p.Nut == "" || p.Nut == "hex") && (p.Socket == "" || p.Socket == "din") &&
+	return optionalColor(p.Color) && optionalColor(p.SleeveColor) && optionalColor(p.NutColor) && (p.SleeveColor == "" && p.NutColor == "" || p.Socket == "") &&
+		(p.Nut == "" || p.Nut == "hex" || p.Nut == "slotted") && (p.Socket == "" || p.Socket == "din") &&
 		finite(p.TurnDeg) && p.TurnDeg >= -360 && p.TurnDeg <= 360
 }
 
 var (
-	grips = []string{"", "knurled", "fluted", "scalloped", "smooth", "beak", "faceted", "ball"}
-	marks = []string{"", "line", "dot", "tab", "lug", "triangle", "none"}
+	grips = []string{"", "knurled", "fluted", "scalloped", "notched", "smooth", "beak", "faceted", "bar", "ball", "lit", "rounded"}
+	marks = []string{"", "line", "dot", "pip", "tab", "bar", "lug", "triangle", "none"}
 )
+
+var points = []string{"", "left", "right"}
 
 func optionalColor(color string) bool { return color == "" || hexColor.MatchString(color) }
 
 // validShape checks what only some sorts of control have to their outline.
 func validShape(c Control, shape string, round bool) bool {
 	slotted := shape == "slide" || shape == "fader"
-	if !slices.Contains(grips, c.Grip) || c.Grip == "ball" && !slotted || c.Grip != "" && c.Grip != "ball" && !round || c.Flutes < 0 || c.Flutes > 64 || c.Flutes != 0 && !round {
+	capGrip := c.Grip == "ball" || c.Grip == "lit" || c.Grip == "rounded"
+	if !slices.Contains(grips, c.Grip) || capGrip && !slotted || c.Grip != "" && !capGrip && !round || c.Flutes < 0 || c.Flutes > 64 || c.Flutes != 0 && !round {
 		return false
 	}
 	if !slices.Contains(marks, c.Mark) || (c.Mark != "" || c.MarkColor != "" || c.FaceShare != 0 || c.Skirt != nil) && !round && !slotted {
@@ -50,10 +54,10 @@ func validShape(c Control, shape string, round bool) bool {
 	if !finite(c.FaceShare) || c.FaceShare < 0 || c.FaceShare > 1 || !optionalColor(c.MarkColor) || !optionalColor(c.Bezel) || !optionalColor(c.Collar) {
 		return false
 	}
-	if s := c.Skirt; s != nil && (!round || !hexColor.MatchString(s.Color) || !hexColor.MatchString(s.Ink) || !(s.Knob > 0 && s.Knob < 1)) {
+	if s := c.Skirt; s != nil && (!round || !hexColor.MatchString(s.Color) || !optionalColor(s.Ink) || !optionalColor(s.Dot) || s.Ink != "" && s.Dot != "" || !(s.Knob > 0 && s.Knob < 1)) {
 		return false
 	}
-	if k := c.Keycap; k != nil && (c.Kind != KindButton || !(k.WidthMM > 0 && k.WidthMM <= 100 && k.HeightMM > 0 && k.HeightMM <= 100)) {
+	if k := c.Keycap; k != nil && (c.Kind != KindButton && shape != "toggle" || !(k.WidthMM > 0 && k.WidthMM <= 100 && k.HeightMM > 0 && k.HeightMM <= 100) || !slices.Contains(points, k.Point) || k.Point != "" && (k.Oval || c.Kind != KindButton)) {
 		return false
 	}
 	return (c.Bezel == "" || c.Kind == KindButton) && (c.Collar == "" || shape == "toggle")
@@ -79,7 +83,10 @@ func validControlHardware(c Control) error {
 	if c.Color != "" && (!levered && !round && !capped || !hexColor.MatchString(c.Color)) {
 		return fmt.Errorf("invalid control color %s", c.ID)
 	}
-	if (c.CapFinish != "" || c.BodyColor != "" || c.BodyFinish != "") && (!round || !validFinish(c.CapFinish) || !validFinish(c.BodyFinish) || c.BodyColor != "" && !hexColor.MatchString(c.BodyColor)) {
+	if c.CapFinish != "" && (!round && !capped || !validFinish(c.CapFinish)) {
+		return fmt.Errorf("invalid cap finish %s", c.ID)
+	}
+	if (c.BodyColor != "" || c.BodyFinish != "") && (!round || !validFinish(c.BodyFinish) || c.BodyFinish == FinishClear || c.BodyColor != "" && !hexColor.MatchString(c.BodyColor)) {
 		return fmt.Errorf("invalid knob look %s", c.ID)
 	}
 	if (c.StartDeg != nil || c.EndDeg != nil) && (shape != "rotary-selector" || !validSweep(c.StartDeg, c.EndDeg)) {
@@ -121,14 +128,26 @@ func validScreens(d Definition) bool {
 	const slack = 1e-9
 	width := d.HP * HPMillimetres
 	for _, r := range *d.Screens {
-		if !finite(r.X) || !finite(r.Y) || !finite(r.Width) || !finite(r.Height) || r.X < 0 || r.Y < 0 || r.Width <= 0 || r.Height <= 0 || r.X+r.Width > width+slack || r.Y+r.Height > d.PanelHeightMM+slack {
+		if !optionalColor(r.Color) || !finite(r.X) || !finite(r.Y) || !finite(r.Width) || !finite(r.Height) || r.X < 0 || r.Y < 0 || r.Width <= 0 || r.Height <= 0 || r.X+r.Width > width+slack || r.Y+r.Height > d.PanelHeightMM+slack {
 			return false
 		}
 	}
 	return len(*d.Screens) <= maxScreens
 }
 
+func validScrewHeads(d Definition) bool {
+	for _, head := range d.ScrewHeads {
+		if !finite(head.X) || !finite(head.Y) || head.X < 0 || head.Y < 0 || head.X > d.HP*HPMillimetres || head.Y > d.PanelHeightMM || !(head.DiameterMM > 0 && head.DiameterMM <= 20) || !optionalColor(head.Color) {
+			return false
+		}
+	}
+	return len(d.ScrewHeads) <= maxScrews
+}
+
 func validScrews(d Definition) bool {
+	if !optionalColor(d.ScrewColor) {
+		return false
+	}
 	if d.Screws == nil {
 		return true
 	}

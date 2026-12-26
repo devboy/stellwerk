@@ -1,0 +1,102 @@
+{
+  "id": "intellijel/mult",
+  "manufacturer": "Intellijel",
+  "model": "Mult",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 27,
+  "description": "Passive multiple with two separate groups of four connected jacks. It copies a signal to up to three places in each group and needs no power.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "upper1",
+      "label": "Upper 1",
+      "xMm": 5.08,
+      "yMm": 21.14,
+      "direction": "both",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "upper2",
+      "label": "Upper 2",
+      "xMm": 5.08,
+      "yMm": 33.52,
+      "direction": "both",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "upper3",
+      "label": "Upper 3",
+      "xMm": 5.08,
+      "yMm": 46.22,
+      "direction": "both",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "upper4",
+      "label": "Upper 4",
+      "xMm": 5.08,
+      "yMm": 58.51,
+      "direction": "both",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "lower1",
+      "label": "Lower 1",
+      "xMm": 5.08,
+      "yMm": 71.13,
+      "direction": "both",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "lower2",
+      "label": "Lower 2",
+      "xMm": 5.08,
+      "yMm": 83.51,
+      "direction": "both",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "lower3",
+      "label": "Lower 3",
+      "xMm": 5.08,
+      "yMm": 95.56,
+      "direction": "both",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "lower4",
+      "label": "Lower 4",
+      "xMm": 5.08,
+      "yMm": 109.08,
+      "direction": "both",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 2.5,
+      "y": 3
+    },
+    {
+      "x": 2.5,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/mult/",
+      "label": "Maker product page: 2 HP, passive, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/mult_manual_2018.03.26.pdf",
+      "label": "Maker manual: two groups of four jacks, maximum depth 27 mm, no current draw"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

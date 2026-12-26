@@ -1,0 +1,258 @@
+{
+  "id": "doepfer/a-110-1",
+  "manufacturer": "Doepfer",
+  "model": "A-110-1",
+  "aliases": ["A-110", "A-110 VCO", "A-110-1 Standard VCO"],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 55,
+  "description": "Standard analogue oscillator with saw, square, triangle and sine outputs, tuned by a switchable octave range and CV inputs for pitch and pulse width. Its pulse width can be set by hand or modulated from the CV inputs.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 90,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.doepfer.de/a110.htm",
+    "label": "Maker page, power: Strombedarf/Current: +90mA (+12V) / -20mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "sync-in",
+      "label": "Sync In",
+      "xMm": 6.9,
+      "yMm": 16.7,
+      "direction": "in",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv1-in",
+      "label": "CV1 In",
+      "xMm": 6.9,
+      "yMm": 31.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 15,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv2-in",
+      "label": "CV2 In",
+      "xMm": 6.9,
+      "yMm": 52.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 8,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "pwm1-in",
+      "label": "PW CV1 In",
+      "xMm": 6.9,
+      "yMm": 72.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 4,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "pwm2-in",
+      "label": "PW CV2 In",
+      "xMm": 6.9,
+      "yMm": 92.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "saw-out",
+      "label": "Saw Out",
+      "xMm": 6.7,
+      "yMm": 109.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 14,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "square-out",
+      "label": "Square Out",
+      "xMm": 19.3,
+      "yMm": 109.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 28,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "triangle-out",
+      "label": "Triangle Out",
+      "xMm": 32,
+      "yMm": 109.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 22,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "sine-out",
+      "label": "Sine Out",
+      "xMm": 45,
+      "yMm": 109.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 18,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "range",
+      "label": "Range",
+      "xMm": 20,
+      "yMm": 16.7,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": -2,
+      "max": 2,
+      "step": 1,
+      "default": 0,
+      "diameterMm": 9.8,
+      "color": "#c0c2c7",
+      "bodyColor": "#b0b2b8",
+      "grip": "smooth",
+      "faceShare": 0.82,
+      "markColor": "#1c1d1f",
+      "startDeg": 22,
+      "endDeg": 158
+    },
+    {
+      "id": "tune",
+      "label": "Tune",
+      "xMm": 27.5,
+      "yMm": 31.8,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "mark": "line"
+    },
+    {
+      "id": "cv2",
+      "label": "CV2",
+      "xMm": 27.5,
+      "yMm": 52.1,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "mark": "line"
+    },
+    {
+      "id": "pw",
+      "label": "PW",
+      "xMm": 27.5,
+      "yMm": 72.4,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "mark": "line"
+    },
+    {
+      "id": "pw-cv2",
+      "label": "PW CV2",
+      "xMm": 27.5,
+      "yMm": 92.7,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "mark": "line"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.doepfer.de/a110.htm",
+      "label": "Doepfer A-110-1 product page (inputs, outputs, controls, 10 HP, depth 55 mm, current)"
+    },
+    {
+      "url": "https://www.doepfer.de/a100_man/a110_man.pdf",
+      "label": "Doepfer A-110 manual (panel layout, jacks, controls)"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

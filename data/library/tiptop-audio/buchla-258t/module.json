@@ -1,0 +1,340 @@
+{
+  "id": "tiptop-audio/buchla-258t",
+  "manufacturer": "Tiptop Audio",
+  "model": "Buchla 258t",
+  "aliases": ["258t", "Model 258t", "Dual Oscillator Model 258t"],
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Two independent analog oscillators in the Buchla 200 series design, one morphing from sine to saw and the other from sine to square under voltage control. Each has its own FM, pitch tracking and scalable control input.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://tiptopaudio.com/manuals/Buchla_%26_Tiptop_Audio_258t.pdf",
+    "label": "Maker manual: Size: 18HP - Depth: 45mm - Power: +12V 70mA / -12V 40mA"
+  },
+  "ports": [
+    {
+      "id": "osc1Process",
+      "label": "1 processing",
+      "xMm": 14.2,
+      "yMm": 16.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416"
+    },
+    {
+      "id": "osc1Fm",
+      "label": "1 FM",
+      "xMm": 27.2,
+      "yMm": 16.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.3
+    },
+    {
+      "id": "osc1ShapeCv",
+      "label": "1 waveshape CV",
+      "xMm": 40.1,
+      "yMm": 16.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416"
+    },
+    {
+      "id": "osc1VOct",
+      "label": "1 1V/OCT",
+      "xMm": 53.0,
+      "yMm": 16.4,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.3,
+      "color": "#b4b6b9"
+    },
+    {
+      "id": "osc1OutA",
+      "label": "1 OUTPUT A",
+      "xMm": 65.4,
+      "yMm": 16.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.3
+    },
+    {
+      "id": "osc1OutB",
+      "label": "1 OUTPUT B",
+      "xMm": 79.8,
+      "yMm": 16.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.3
+    },
+    {
+      "id": "osc2Process",
+      "label": "2 processing",
+      "xMm": 14.2,
+      "yMm": 72.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416"
+    },
+    {
+      "id": "osc2Fm",
+      "label": "2 FM",
+      "xMm": 27.2,
+      "yMm": 72.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.3
+    },
+    {
+      "id": "osc2ShapeCv",
+      "label": "2 waveshape CV",
+      "xMm": 40.1,
+      "yMm": 72.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416"
+    },
+    {
+      "id": "osc2VOct",
+      "label": "2 1V/OCT",
+      "xMm": 53.0,
+      "yMm": 72.9,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.3,
+      "color": "#b4b6b9"
+    },
+    {
+      "id": "osc2OutA",
+      "label": "2 OUTPUT A",
+      "xMm": 65.4,
+      "yMm": 72.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.3
+    },
+    {
+      "id": "osc2OutB",
+      "label": "2 OUTPUT B",
+      "xMm": 79.8,
+      "yMm": 72.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.3
+    }
+  ],
+  "controls": [
+    {
+      "id": "osc1ProcessAmount",
+      "label": "1 -/+",
+      "xMm": 14.2,
+      "yMm": 53.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "notched",
+      "flutes": 4,
+      "markColor": "#1a1a20",
+      "faceShare": 0.78
+    },
+    {
+      "id": "osc1FmAmount",
+      "label": "1 FM",
+      "xMm": 27.2,
+      "yMm": 33.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "notched",
+      "flutes": 4,
+      "markColor": "#1a1a20",
+      "faceShare": 0.78
+    },
+    {
+      "id": "osc1Shape",
+      "label": "1 shape (saw)",
+      "xMm": 40.1,
+      "yMm": 53.1,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "notched",
+      "flutes": 4,
+      "markColor": "#1a1a20",
+      "faceShare": 0.78
+    },
+    {
+      "id": "osc1Fine",
+      "label": "1 FINE",
+      "xMm": 53.2,
+      "yMm": 33.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "notched",
+      "flutes": 4,
+      "markColor": "#1a1a20",
+      "faceShare": 0.78
+    },
+    {
+      "id": "osc1Freq",
+      "label": "1 FREQ",
+      "xMm": 72.5,
+      "yMm": 49.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 23.2,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "notched",
+      "flutes": 4,
+      "mark": "none",
+      "faceShare": 0.78,
+      "skirt": {
+        "color": "#0f4a80",
+        "knob": 0.51,
+        "dot": "#f2f2f4"
+      }
+    },
+    {
+      "id": "osc2ProcessAmount",
+      "label": "2 -/+",
+      "xMm": 14.2,
+      "yMm": 109.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "notched",
+      "flutes": 4,
+      "markColor": "#1a1a20",
+      "faceShare": 0.78
+    },
+    {
+      "id": "osc2FmAmount",
+      "label": "2 FM",
+      "xMm": 27.2,
+      "yMm": 89.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "notched",
+      "flutes": 4,
+      "markColor": "#1a1a20",
+      "faceShare": 0.78
+    },
+    {
+      "id": "osc2Shape",
+      "label": "2 shape (square)",
+      "xMm": 40.1,
+      "yMm": 109.4,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "notched",
+      "flutes": 4,
+      "markColor": "#1a1a20",
+      "faceShare": 0.78
+    },
+    {
+      "id": "osc2Fine",
+      "label": "2 FINE",
+      "xMm": 53.2,
+      "yMm": 89.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "notched",
+      "flutes": 4,
+      "markColor": "#1a1a20",
+      "faceShare": 0.78
+    },
+    {
+      "id": "osc2Freq",
+      "label": "2 FREQ",
+      "xMm": 72.5,
+      "yMm": 105.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 23.2,
+      "color": "#c6c6ca",
+      "bodyColor": "#0f4a80",
+      "capFinish": "metal",
+      "grip": "notched",
+      "flutes": 4,
+      "mark": "none",
+      "faceShare": 0.78,
+      "skirt": {
+        "color": "#0f4a80",
+        "knob": 0.51,
+        "dot": "#f2f2f4"
+      }
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.7,
+      "y": 2.7
+    },
+    {
+      "x": 83.4,
+      "y": 2.7
+    },
+    {
+      "x": 6.7,
+      "y": 125.2
+    },
+    {
+      "x": 83.4,
+      "y": 125.2
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tiptopaudio.com/buchla",
+      "label": "Tiptop Audio Buchla page: panel picture"
+    },
+    {
+      "url": "https://tiptopaudio.com/manuals/Buchla_%26_Tiptop_Audio_258t.pdf",
+      "label": "Tiptop Audio manual: jacks, controls, size, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

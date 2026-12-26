@@ -2,6 +2,7 @@
   "id": "make-noise/optomix",
   "manufacturer": "Make Noise",
   "model": "Optomix",
+  "aliases": ["Optomix rev2 2016"],
   "variant": "Rev2",
   "hp": 8,
   "panelHeightMm": 128.5,
@@ -204,6 +205,10 @@
     {
       "url": "https://www.makenoise-manuals.com/optomix/optomix-manual.pdf",
       "label": "Maker manual: jack and control names and directions"
+    },
+    {
+      "url": "https://web.archive.org/web/20131221235616/http://makenoisemusic.com/images/newfaceplates/optomix_600.jpg",
+      "label": "Maker photo, archived: silver faceplate"
     }
   ],
   "annotationStatus": "Places and sizes of jacks and controls are approximate.",
@@ -216,5 +221,16 @@
       "x": 7.5,
       "y": 125.6
     }
-  ]
+  ],
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black"
 }

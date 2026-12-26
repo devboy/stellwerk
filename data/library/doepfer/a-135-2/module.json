@@ -1,0 +1,385 @@
+{
+  "id": "doepfer/a-135-2",
+  "manufacturer": "Doepfer",
+  "model": "A-135-2",
+  "aliases": ["Quad VCA / VC Mixer", "Quad VCA / Voltage Controlled Mixer", "A-135-2 Quad VCA / VC Mixer"],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Four linear voltage-controlled amplifiers that also feed a mixer, each with a manual level and a CV attenuator. One mix output drops channels whose own output is patched, the other always sums all four.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.doepfer.de/a1352.htm",
+    "label": "Maker page, power: Strombedarf/Current: +40mA (+12V) / -40mA (-12V)"
+  },
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "ports": [
+    {
+      "id": "cv1In",
+      "label": "CV 1",
+      "xMm": 4.9,
+      "yMm": 80.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "cv2In",
+      "label": "CV 2",
+      "xMm": 15.1,
+      "yMm": 80.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "cv3In",
+      "label": "CV 3",
+      "xMm": 25.3,
+      "yMm": 80.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "cv4In",
+      "label": "CV 4",
+      "xMm": 35.4,
+      "yMm": 80.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 4.9,
+      "yMm": 91.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 15.1,
+      "yMm": 91.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "in3",
+      "label": "In 3",
+      "xMm": 25.3,
+      "yMm": 91.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "in4",
+      "label": "In 4",
+      "xMm": 35.4,
+      "yMm": 91.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 4.9,
+      "yMm": 101.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 15.1,
+      "yMm": 101.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "out3",
+      "label": "Out 3",
+      "xMm": 25.3,
+      "yMm": 101.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "out4",
+      "label": "Out 4",
+      "xMm": 35.4,
+      "yMm": 101.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "selectedOut",
+      "label": "Selected",
+      "xMm": 4.9,
+      "yMm": 112.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "allOut",
+      "label": "All",
+      "xMm": 35.5,
+      "yMm": 112.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "sleeveColor": "#1f2023"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "L1",
+      "xMm": 10.1,
+      "yMm": 17.4,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#b4b6bb",
+      "bodyColor": "#a9abb0",
+      "grip": "smooth",
+      "faceShare": 0.55,
+      "mark": "tab",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#cdcfd3",
+        "knob": 0.85
+      }
+    },
+    {
+      "id": "level2",
+      "label": "L2",
+      "xMm": 30.3,
+      "yMm": 17.4,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#b4b6bb",
+      "bodyColor": "#a9abb0",
+      "grip": "smooth",
+      "faceShare": 0.55,
+      "mark": "tab",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#cdcfd3",
+        "knob": 0.85
+      }
+    },
+    {
+      "id": "level3",
+      "label": "L3",
+      "xMm": 10.1,
+      "yMm": 35.0,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#b4b6bb",
+      "bodyColor": "#a9abb0",
+      "grip": "smooth",
+      "faceShare": 0.55,
+      "mark": "tab",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#cdcfd3",
+        "knob": 0.85
+      }
+    },
+    {
+      "id": "level4",
+      "label": "L4",
+      "xMm": 30.3,
+      "yMm": 35.0,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#b4b6bb",
+      "bodyColor": "#a9abb0",
+      "grip": "smooth",
+      "faceShare": 0.55,
+      "mark": "tab",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#cdcfd3",
+        "knob": 0.85
+      }
+    },
+    {
+      "id": "cvAtt1",
+      "label": "CV1",
+      "xMm": 10.2,
+      "yMm": 52.8,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 7.8,
+      "color": "#1d1e20",
+      "bodyColor": "#151517",
+      "grip": "knurled",
+      "faceShare": 0.75,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cvAtt2",
+      "label": "CV2",
+      "xMm": 30.5,
+      "yMm": 52.8,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 7.8,
+      "color": "#1d1e20",
+      "bodyColor": "#151517",
+      "grip": "knurled",
+      "faceShare": 0.75,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cvAtt3",
+      "label": "CV3",
+      "xMm": 10.2,
+      "yMm": 67.1,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 7.8,
+      "color": "#1d1e20",
+      "bodyColor": "#151517",
+      "grip": "knurled",
+      "faceShare": 0.75,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cvAtt4",
+      "label": "CV4",
+      "xMm": 30.5,
+      "yMm": 67.1,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 7.8,
+      "color": "#1d1e20",
+      "bodyColor": "#151517",
+      "grip": "knurled",
+      "faceShare": 0.75,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition",
+      "controls": {
+        "level1": {
+          "color": "#222325",
+          "bodyColor": "#161719",
+          "markColor": "#d8d9dc",
+          "skirt": {
+            "color": "#1d1e20"
+          }
+        },
+        "level2": {
+          "color": "#222325",
+          "bodyColor": "#161719",
+          "markColor": "#d8d9dc",
+          "skirt": {
+            "color": "#1d1e20"
+          }
+        },
+        "level3": {
+          "color": "#222325",
+          "bodyColor": "#161719",
+          "markColor": "#d8d9dc",
+          "skirt": {
+            "color": "#1d1e20"
+          }
+        },
+        "level4": {
+          "color": "#222325",
+          "bodyColor": "#161719",
+          "markColor": "#d8d9dc",
+          "skirt": {
+            "color": "#1d1e20"
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "sources": [
+    {
+      "url": "https://www.doepfer.de/a1352.htm",
+      "label": "Doepfer A-135-2 product page (jacks, controls, 8 HP, depth 45 mm, current, pictures)"
+    },
+    {
+      "url": "https://www.doepfer.de/a100_man/A135_2_jumpers.pdf",
+      "label": "Doepfer A-135-2 jumper sheet (internal options)"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

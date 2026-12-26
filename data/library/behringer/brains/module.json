@@ -1,0 +1,268 @@
+{
+  "id": "behringer/brains",
+  "manufacturer": "Behringer",
+  "model": "Brains",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 42,
+  "description": "A digital oscillator with many selectable synthesis models, from classic waveforms to physical modelling and drums, and a small display that shows the output wave. Useful as a voice that can change character from one patch to the next.",
+  "does": [
+    "source",
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 130,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.behringer.com/en/products/0720-ABP",
+    "label": "Behringer product page: \"draws 130 mA at +12 V and 10 mA at -12 V\""
+  },
+  "ports": [
+    {
+      "id": "timbreCv",
+      "label": "TIMBRE CV",
+      "xMm": 10.1,
+      "yMm": 85.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "color": "#141416"
+    },
+    {
+      "id": "harmonicsCv",
+      "label": "HARMONICS CV",
+      "xMm": 30.4,
+      "yMm": 99.13,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "color": "#141416"
+    },
+    {
+      "id": "fmCv",
+      "label": "FM CV",
+      "xMm": 50.7,
+      "yMm": 99.13,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "color": "#141416"
+    },
+    {
+      "id": "morphCv",
+      "label": "MORPH CV",
+      "xMm": 71.09,
+      "yMm": 85.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "color": "#141416"
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 10.1,
+      "yMm": 99.13,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "color": "#141416"
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 71.09,
+      "yMm": 99.13,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "color": "#141416"
+    },
+    {
+      "id": "modelCv",
+      "label": "MODEL",
+      "xMm": 10.1,
+      "yMm": 112.28,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "color": "#141416"
+    },
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 30.4,
+      "yMm": 112.28,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.4,
+      "color": "#141416"
+    },
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "xMm": 50.7,
+      "yMm": 112.28,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "color": "#141416"
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 71.09,
+      "yMm": 112.28,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.4,
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "bank",
+      "label": "BANK",
+      "xMm": 10.19,
+      "yMm": 34.78,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.2,
+      "color": "#75787d",
+      "bezel": "#39b7ff"
+    },
+    {
+      "id": "model",
+      "label": "MODEL button",
+      "xMm": 71.0,
+      "yMm": 34.78,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.2,
+      "color": "#4a4c50",
+      "bezel": "#77797e"
+    },
+    {
+      "id": "timbre",
+      "label": "TIMBRE",
+      "xMm": 10.1,
+      "yMm": 54.02,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#333438",
+      "bodyColor": "#2b2c2f",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.92
+    },
+    {
+      "id": "harmonics",
+      "label": "HARMONICS",
+      "xMm": 30.4,
+      "yMm": 67.35,
+      "kind": "knob",
+      "diameterMm": 13.2,
+      "color": "#333438",
+      "bodyColor": "#2b2c2f",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.92
+    },
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 50.79,
+      "yMm": 67.35,
+      "kind": "knob",
+      "diameterMm": 13.2,
+      "color": "#333438",
+      "bodyColor": "#2b2c2f",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.92
+    },
+    {
+      "id": "morph",
+      "label": "MORPH",
+      "xMm": 71.09,
+      "yMm": 54.02,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#333438",
+      "bodyColor": "#2b2c2f",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.92
+    },
+    {
+      "id": "timbreAmount",
+      "label": "TIMBRE CV amount",
+      "xMm": 10.1,
+      "yMm": 71.94,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#333438",
+      "bodyColor": "#1f2022",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#c9cacc"
+    },
+    {
+      "id": "fmAmount",
+      "label": "FM",
+      "xMm": 50.7,
+      "yMm": 85.18,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#333438",
+      "bodyColor": "#1f2022",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#c9cacc"
+    },
+    {
+      "id": "morphAmount",
+      "label": "MORPH CV amount",
+      "xMm": 71.09,
+      "yMm": 71.94,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#333438",
+      "bodyColor": "#1f2022",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#c9cacc"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ABP",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/278b4e3cd5b94c6aab7156879d84c838/QSG_BE_0720-ABP_BRAINS_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 28.72,
+      "y": 10.68,
+      "width": 23.83,
+      "height": 13.24
+    }
+  ]
+}

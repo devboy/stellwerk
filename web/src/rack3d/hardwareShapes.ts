@@ -1,9 +1,15 @@
 import * as THREE from 'three';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
+/** The shapes that are cut or faceted around; `name/8` is one of them with that many. */
+export type CutShape = 'knobFluted' | 'knobScalloped' | 'knobNotched' | 'knobFaceted' | 'capFaceted';
+
 /** Unit hardware shapes: diameter (or side) 1 in X/Y, standing on z = 0 and reaching z = 1. */
 export type Shape =
+  | CutShape
+  | `${CutShape}/${number}`
   | 'nut'
+  | 'smoothNut'
   | 'jackCollar'
   | 'disc'
   | 'ring'
@@ -23,15 +29,12 @@ export type Shape =
   | 'screw'
   | 'ball'
   | 'hexNut'
-  | 'knobFluted'
-  | 'knobScalloped'
-  | 'knobFaceted'
-  | 'capFaceted'
   | 'keycap'
   | 'ballCap';
 
 type ProfilePoint = readonly [radius: number, height: number, fluted?: boolean];
-type Fluting = { count: number; depth: number };
+/** `sharpness` is how narrow the cuts are; below 1 they are broad notches with narrow lands. */
+type Fluting = { count: number; depth: number; sharpness?: number };
 
 /** Turns a radius/height profile around Z. Fluted points are cut inward at regular angles, like a knurl. */
 function turned(profile: readonly ProfilePoint[], segments: number, fluting?: Fluting): THREE.BufferGeometry {
@@ -40,7 +43,10 @@ function turned(profile: readonly ProfilePoint[], segments: number, fluting?: Fl
   for (const [radius, height, fluted] of profile) {
     for (let index = 0; index < segments; index += 1) {
       const angle = (index / segments) * Math.PI * 2;
-      const cut = fluted && fluting ? 1 - fluting.depth * Math.pow(0.5 - 0.5 * Math.cos(angle * fluting.count), 2) : 1;
+      const cut =
+        fluted && fluting
+          ? 1 - fluting.depth * Math.pow(0.5 - 0.5 * Math.cos(angle * fluting.count), fluting.sharpness ?? 2)
+          : 1;
       positions.push(Math.cos(angle) * radius * cut, Math.sin(angle) * radius * cut, height);
     }
   }
@@ -150,7 +156,19 @@ function keycap() {
   });
 }
 
-const BUILDERS: Record<Shape, () => THREE.BufferGeometry> = {
+const BUILDERS: Record<Exclude<Shape, `${CutShape}/${number}`>, (count?: number) => THREE.BufferGeometry> = {
+  smoothNut: () =>
+    turned(
+      [
+        [0.5, 0],
+        [0.5, 0.74],
+        [0.455, 1],
+        [0.345, 1],
+        [0.31, 0.86],
+        [0.31, 0.05],
+      ],
+      48,
+    ),
   nut: () =>
     turned(
       [
@@ -189,10 +207,11 @@ const BUILDERS: Record<Shape, () => THREE.BufferGeometry> = {
   ring: () => new THREE.RingGeometry(0.4825, 0.5, 48),
   knob: () => turned(KNOB_PROFILE, 72, { count: 18, depth: 0.075 }),
   knobSmooth: () => turned(KNOB_PROFILE, 40),
-  knobFluted: () => turned(KNOB_PROFILE, 72, { count: 9, depth: 0.16 }),
-  knobScalloped: () => turned(KNOB_PROFILE, 72, { count: 6, depth: 0.2 }),
-  knobFaceted: () => turned(KNOB_PROFILE, 8),
-  capFaceted: () =>
+  knobFluted: (count = 9) => cutKnob(count, 0.16 * shallower(9, count, 0.5)),
+  knobScalloped: (count = 6) => cutKnob(count, 0.2 * shallower(6, count)),
+  knobNotched: (count = 10) => cutKnob(count, 0.1 * shallower(10, count), 0.25),
+  knobFaceted: (count = 8) => turned(KNOB_PROFILE, count),
+  capFaceted: (count = 8) =>
     turned(
       [
         [0.5, 0],
@@ -200,7 +219,7 @@ const BUILDERS: Record<Shape, () => THREE.BufferGeometry> = {
         [0.47, 1],
         [0, 1],
       ],
-      8,
+      count,
     ),
   keycap,
   // Half a ball's height stands below the plate, as on the oval caps of long faders.
@@ -317,13 +336,23 @@ const BUILDERS: Record<Shape, () => THREE.BufferGeometry> = {
 
 export type ShapeLibrary = { get(shape: Shape): THREE.BufferGeometry; dispose(): void };
 
+/** More cuts than usual are shallower ones, as in the drawing. */
+function shallower(usual: number, count: number, falloff = 1.5) {
+  return Math.min(1, (usual / count) ** falloff);
+}
+
+function cutKnob(count: number, depth: number, sharpness?: number) {
+  return turned(KNOB_PROFILE, Math.max(72, count * 8), { count, depth, sharpness });
+}
+
 export function createShapeLibrary(): ShapeLibrary {
   const geometries = new Map<Shape, THREE.BufferGeometry>();
   return {
     get(shape) {
       let geometry = geometries.get(shape);
       if (!geometry) {
-        geometry = BUILDERS[shape]();
+        const [name, count] = shape.split('/') as [keyof typeof BUILDERS, string?];
+        geometry = BUILDERS[name](count ? Number(count) : undefined);
         geometries.set(shape, geometry);
       }
       return geometry;

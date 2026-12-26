@@ -1,0 +1,128 @@
+{
+  "id": "make-noise/lxd",
+  "manufacturer": "Make Noise",
+  "model": "LxD",
+  "aliases": ["Low Strike Duo", "LxD (Low Strike Duo)"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 36,
+  "description": "Two vactrol low pass gates, a resonant 12 dB one feeding a smooth 6 dB one by default. Gates at the strike inputs pluck them, so they work as filter and amplifier in one.",
+  "does": [
+    "filter",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoise-manuals.com/lxd/lxd-manual.pdf",
+    "label": "Maker manual, power: 25mA of +12V and 25mA of -12V"
+  },
+  "ports": [
+    {
+      "id": "ch1In",
+      "label": "In 1",
+      "xMm": 9.47,
+      "yMm": 15.57,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1Cv",
+      "label": "CV 1",
+      "xMm": 9.47,
+      "yMm": 27.86,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1Strike",
+      "label": "Strike 1",
+      "xMm": 9.47,
+      "yMm": 40.16,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1Out",
+      "label": "Out 1",
+      "xMm": 9.47,
+      "yMm": 51.79,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2In",
+      "label": "In 2",
+      "xMm": 9.47,
+      "yMm": 75.81,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2Cv",
+      "label": "CV 2",
+      "xMm": 9.47,
+      "yMm": 87.69,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2Strike",
+      "label": "Strike 2",
+      "xMm": 9.47,
+      "yMm": 100.39,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2Out",
+      "label": "Out 2",
+      "xMm": 9.47,
+      "yMm": 112.11,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 7.66,
+      "y": 3
+    },
+    {
+      "x": 7.66,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/lxd/",
+      "label": "Maker product page: width, depth, power, front picture"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/lxd/lxd-manual.pdf",
+      "label": "Maker manual: jacks, controls, ranges, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

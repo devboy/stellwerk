@@ -2,6 +2,7 @@
   "id": "make-noise/wogglebug",
   "manufacturer": "Make Noise",
   "model": "Wogglebug",
+  "aliases": ["Richter Wogglebug 2014"],
   "variant": "",
   "hp": 10,
   "panelHeightMm": 128.5,

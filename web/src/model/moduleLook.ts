@@ -1,4 +1,4 @@
-import type { Control, Definition, Port, Variant } from '../generated/contracts.ts';
+import type { Control, ControlLook, Definition, Port, PortLook, Variant } from '../generated/contracts.ts';
 
 /** How a module looks with one of its faceplates. The counterpart of `Definition.Shown` in Go; views get it from `indexProject`. */
 
@@ -57,13 +57,18 @@ export function withoutAddedPictures(definition: Definition): Definition {
   return plain;
 }
 
-function lookAnchor<Anchor extends Port | Control>(anchor: Anchor, look: Partial<Anchor> | undefined): Anchor {
-  return look
-    ? {
-        ...anchor,
-        ...Object.fromEntries(Object.entries(look).filter(([, value]) => value !== undefined && value !== '')),
-      }
-    : anchor;
+const named = (look: object) =>
+  Object.fromEntries(Object.entries(look).filter(([, value]) => value !== undefined && value !== ''));
+
+function lookAnchor(anchor: Port, look: PortLook | undefined): Port;
+function lookAnchor(anchor: Control, look: ControlLook | undefined): Control;
+function lookAnchor(anchor: Port | Control, look: PortLook | ControlLook | undefined): Port | Control {
+  if (!look) return anchor;
+  const { skirt, ...own } = look as ControlLook,
+    shown = { ...anchor, ...named(own) };
+  // A faceplate recolours a skirt; the shape of it is the module's.
+  if (skirt && 'skirt' in anchor && anchor.skirt) return { ...shown, skirt: { ...anchor.skirt, ...named(skirt) } };
+  return shown;
 }
 
 /**
@@ -84,11 +89,11 @@ export function withPanel(definition: Definition, variant: string | undefined): 
       finish: chosen.finish || definition.finish,
       ...(chosen.panelAsset ? { panelAsset: chosen.panelAsset } : {}),
       screws: chosen.screws ?? definition.screws,
+      screens: chosen.screens ?? definition.screens,
+      screwColor: chosen.screwColor || definition.screwColor,
       ports: chosen.ports ? definition.ports.map(port => lookAnchor(port, chosen.ports![port.id])) : definition.ports,
       controls: chosen.controls
-        ? definition.controls.map(control =>
-            lookAnchor(control, chosen.controls![control.id] as Partial<Control> | undefined),
-          )
+        ? definition.controls.map(control => lookAnchor(control, chosen.controls![control.id]))
         : definition.controls,
     };
     known.set(chosen, look);

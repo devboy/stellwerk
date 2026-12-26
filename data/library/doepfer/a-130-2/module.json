@@ -1,0 +1,259 @@
+{
+  "id": "doepfer/a-130-2",
+  "manufacturer": "Doepfer",
+  "model": "A-130-2",
+  "aliases": ["A-130-2 Dual VCA"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 50,
+  "description": "Two voltage-controlled amplifiers in a narrow panel, each with a manual gain knob and a switch for linear response, exponential response or mute. Both pass audio as well as control voltages.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1302.htm",
+    "label": "Maker page, power: Strombedarf/Current: +30mA (+12V) / -30mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 5.2,
+      "yMm": 90,
+      "diameterMm": 9.4,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 15.2,
+      "yMm": 90,
+      "diameterMm": 9.4,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in1",
+      "label": "In 1",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 5.2,
+      "yMm": 101.2,
+      "diameterMm": 9.4,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 15.2,
+      "yMm": 101.2,
+      "diameterMm": 9.4,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 5.2,
+      "yMm": 112,
+      "diameterMm": 9.4,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 15.2,
+      "yMm": 112,
+      "diameterMm": 9.4,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain1",
+      "label": "Gain 1",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "xMm": 8.7,
+      "yMm": 18.8,
+      "diameterMm": 11.4,
+      "color": "#a3a6ad",
+      "bodyColor": "#c3c5ca",
+      "grip": "smooth",
+      "faceShare": 0.85,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#c6c8ce",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "cv1Amount",
+      "label": "CV 1",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "xMm": 8.7,
+      "yMm": 34,
+      "diameterMm": 11.4,
+      "color": "#a3a6ad",
+      "bodyColor": "#c3c5ca",
+      "grip": "smooth",
+      "faceShare": 0.85,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#c6c8ce",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "gain2",
+      "label": "Gain 2",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "xMm": 8.7,
+      "yMm": 49.2,
+      "diameterMm": 11.4,
+      "color": "#a3a6ad",
+      "bodyColor": "#c3c5ca",
+      "grip": "smooth",
+      "faceShare": 0.85,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#c6c8ce",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "cv2Amount",
+      "label": "CV 2",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "xMm": 8.7,
+      "yMm": 64.4,
+      "diameterMm": 11.4,
+      "color": "#a3a6ad",
+      "bodyColor": "#c3c5ca",
+      "grip": "smooth",
+      "faceShare": 0.85,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#c6c8ce",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "response1",
+      "label": "lin./off/exp. 1",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "exp.",
+        "off",
+        "lin."
+      ],
+      "default": "off",
+      "xMm": 5.2,
+      "yMm": 77.8,
+      "diameterMm": 5
+    },
+    {
+      "id": "response2",
+      "label": "lin./off/exp. 2",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "exp.",
+        "off",
+        "lin."
+      ],
+      "default": "off",
+      "xMm": 15.2,
+      "yMm": 77.8,
+      "diameterMm": 5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1302.htm",
+      "label": "Doepfer product page: 4 HP, depth 50 mm, controls, inputs, outputs, vintage edition"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition",
+      "controls": {
+        "gain1": {
+          "color": "#222326",
+          "bodyColor": "#141416",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416"
+          }
+        },
+        "cv1Amount": {
+          "color": "#222326",
+          "bodyColor": "#141416",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416"
+          }
+        },
+        "gain2": {
+          "color": "#222326",
+          "bodyColor": "#141416",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416"
+          }
+        },
+        "cv2Amount": {
+          "color": "#222326",
+          "bodyColor": "#141416",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416"
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

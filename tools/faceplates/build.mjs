@@ -33,6 +33,7 @@ async function codeKey() {
     'web/src/hardware/controlOutline.ts',
     'web/src/hardware/controlPhysicalType.ts',
     'web/src/hardware/controlPose.ts',
+    'web/src/hardware/hardwareColor.ts',
     'web/src/model/moduleLook.ts',
     'web/src/hardware/panelPoint.ts',
     'web/src/hardware/panelScrews.ts',

@@ -24,7 +24,9 @@ export type Port = {
   diameterMm?: number;
   color?: string;
   nut?: string;
+  sleeveColor?: string;
   turnDeg?: number;
+  nutColor?: string;
   socket?: string;
   kept?: boolean;
 };
@@ -34,14 +36,16 @@ export type PhysicalBinding = {
 };
 export type Skirt = {
   color: string;
-  ink: string;
   knob: number;
+  ink?: string;
+  dot?: string;
 };
 export type Keycap = {
   widthMm: number;
   heightMm: number;
   oval?: boolean;
   dish?: boolean;
+  point?: string;
 };
 export type Control = {
   id: string;
@@ -63,9 +67,9 @@ export type Control = {
   capWidthMm?: number;
   capLengthMm?: number;
   color?: string;
-  capFinish?: 'plastic' | 'metal';
+  capFinish?: 'plastic' | 'metal' | 'clear';
   bodyColor?: string;
-  bodyFinish?: 'plastic' | 'metal';
+  bodyFinish?: 'plastic' | 'metal' | 'clear';
   grip?: string;
   flutes?: number;
   mark?: string;
@@ -113,23 +117,48 @@ export type Asset = {
   originalFrame?: PanelAssetOriginalFrame;
   permission?: 'unclear' | 'own' | 'open-licence' | 'maker';
 };
+export type Display = {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  color?: string;
+};
+export type ScrewHead = {
+  x: number;
+  y: number;
+  diameterMm: number;
+  color?: string;
+};
 export type PointMm = {
   x: number;
   y: number;
 };
 export type PortLook = {
   color?: string;
+  sleeveColor?: string;
+  nutColor?: string;
   xMm?: number;
   yMm?: number;
 };
+export type SkirtLook = {
+  color?: string;
+  ink?: string;
+  dot?: string;
+};
 export type ControlLook = {
   color?: string;
-  capFinish?: 'plastic' | 'metal';
+  capFinish?: 'plastic' | 'metal' | 'clear';
   bodyColor?: string;
-  bodyFinish?: 'plastic' | 'metal';
+  bodyFinish?: 'plastic' | 'metal' | 'clear';
   markColor?: string;
   bezel?: string;
   collar?: string;
+  skirt?: SkirtLook;
+  grip?: string;
+  flutes?: number;
+  mark?: string;
+  faceShare?: number;
   xMm?: number;
   yMm?: number;
 };
@@ -142,6 +171,8 @@ export type Variant = {
   ports?: Record<string, PortLook>;
   controls?: Record<string, ControlLook>;
   screws?: PointMm[];
+  screens?: Display[];
+  screwColor?: string;
 };
 export type Definition = {
   id: string;
@@ -163,7 +194,9 @@ export type Definition = {
   panelAsset?: Asset;
   modelAsset?: Asset;
   annotationStatus?: string;
-  screens?: RectMm[];
+  screens?: Display[];
+  screwHeads?: ScrewHead[];
+  screwColor?: string;
   screws?: PointMm[];
   standIn?: boolean;
   imported?: boolean;
@@ -226,7 +259,7 @@ export type CaseLimits = {
   depthAboveSupplyMm?: number;
 };
 export type Case = {
-  body?: 'lake' | 'travel';
+  body?: 'lake' | 'travel' | 'fold';
   name: string;
   banks: Bank[];
   rows: Row[];
@@ -567,6 +600,8 @@ export const MAX_TEXT_BYTES = 4096;
 export const MAX_NOTE_BYTES = 4000;
 /** The sizes a travel case is made in. */
 export const TRAVEL_LIMITS = { hp: { min: 42, max: 208 }, rows: { min: 1, max: 6 } } as const;
+/** The rows of each half of a folding case and how far its upper one leans back. It is as wide as a travel case. */
+export const FOLD_LIMITS = { rows: { min: 1, max: 3 }, tiltDeg: { max: 30 } } as const;
 /** Parts of an address that carry a secret. */
 export const UNSAFE_QUERY_KEYS: readonly string[] = ['access_token', 'api_key', 'apikey', 'authorization', 'key', 'password', 'secret', 'signature', 'token'];
 /** The kind of control each type of hardware is for. */

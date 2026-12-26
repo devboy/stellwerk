@@ -1,0 +1,578 @@
+{
+  "id": "strymon/magneto",
+  "manufacturer": "Strymon",
+  "model": "Magneto",
+  "variant": "",
+  "hp": 28,
+  "panelHeightMm": 128.5,
+  "depthMm": 41,
+  "description": "Stereo four-head tape-style delay that also works as a looper, phrase sampler and spring reverb, with a clock output for each head. It is useful for rhythmic echoes, long loops and self-oscillating tones.",
+  "does": [
+    "effect",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 210,
+    "minus12Ma": 210,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.strymon.net/product/magneto/",
+    "label": "Strymon product page: +12V 210mA, -12V 210mA, +5V 0mA"
+  },
+  "ports": [
+    {
+      "id": "inLeft",
+      "label": "LEFT IN",
+      "xMm": 5.98,
+      "yMm": 16.87,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "inRight",
+      "label": "RIGHT IN",
+      "xMm": 5.98,
+      "yMm": 32.37,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "outLeft",
+      "label": "LEFT OUT",
+      "xMm": 5.98,
+      "yMm": 48.33,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "outRight",
+      "label": "RIGHT OUT",
+      "xMm": 5.98,
+      "yMm": 63.93,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "send",
+      "label": "SEND",
+      "xMm": 5.98,
+      "yMm": 79.53,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "return",
+      "label": "RETURN",
+      "xMm": 5.98,
+      "yMm": 95.49,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "speedCv",
+      "label": "SPEED",
+      "xMm": 136.11,
+      "yMm": 16.87,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "wetCv",
+      "label": "WET",
+      "xMm": 136.11,
+      "yMm": 32.37,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "repeatsCv",
+      "label": "REPEATS",
+      "xMm": 136.11,
+      "yMm": 48.33,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "clk1Out",
+      "label": "CLK 1 OUT",
+      "xMm": 136.11,
+      "yMm": 63.93,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8
+    },
+    {
+      "id": "clk2Out",
+      "label": "CLK 2 OUT",
+      "xMm": 136.11,
+      "yMm": 79.53,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8
+    },
+    {
+      "id": "clk3Out",
+      "label": "CLK 3 OUT",
+      "xMm": 136.11,
+      "yMm": 95.49,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8
+    },
+    {
+      "id": "clk4Out",
+      "label": "CLK 4 OUT",
+      "xMm": 136.11,
+      "yMm": 111.17,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8
+    },
+    {
+      "id": "clkIn",
+      "label": "CLK IN",
+      "xMm": 5.62,
+      "yMm": 111.17,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8
+    },
+    {
+      "id": "recGate",
+      "label": "REC GATE",
+      "xMm": 22.22,
+      "yMm": 111.17,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "shiftIn",
+      "label": "SHIFT",
+      "xMm": 36.36,
+      "yMm": 111.17,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "infiniteIn",
+      "label": "∞",
+      "xMm": 50.06,
+      "yMm": 111.17,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "reverseIn",
+      "label": "◀▶",
+      "xMm": 64.11,
+      "yMm": 111.17,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "restartIn",
+      "label": "▮▶",
+      "xMm": 78.08,
+      "yMm": 111.17,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "pauseIn",
+      "label": "▮▮",
+      "xMm": 91.77,
+      "yMm": 111.17,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "tapIn",
+      "label": "TAP",
+      "xMm": 105.64,
+      "yMm": 111.17,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "springCv",
+      "label": "SPRING",
+      "xMm": 119.61,
+      "yMm": 111.17,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "dry",
+      "label": "DRY",
+      "xMm": 21.4,
+      "yMm": 14.78,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "recLevel",
+      "label": "REC LVL",
+      "xMm": 21.4,
+      "yMm": 36.36,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "speed",
+      "label": "SPEED / PITCH",
+      "xMm": 70.73,
+      "yMm": 19.77,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.8,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "wet",
+      "label": "WET",
+      "xMm": 119.79,
+      "yMm": 14.78,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "repeats",
+      "label": "REPEATS",
+      "xMm": 119.79,
+      "yMm": 36.27,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "level1",
+      "label": "Playback Level 1",
+      "xMm": 38.54,
+      "yMm": 52.05,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "level2",
+      "label": "Playback Level 2",
+      "xMm": 59.94,
+      "yMm": 52.05,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "level3",
+      "label": "Playback Level 3",
+      "xMm": 80.98,
+      "yMm": 52.05,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "level4",
+      "label": "Playback Level 4",
+      "xMm": 102.74,
+      "yMm": 52.05,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "lowCut",
+      "label": "LOW CUT",
+      "xMm": 21.31,
+      "yMm": 87.69,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "tapeAge",
+      "label": "TAPE AGE",
+      "xMm": 45.79,
+      "yMm": 87.69,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "crinkle",
+      "label": "CRINKLE",
+      "xMm": 70.82,
+      "yMm": 87.69,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "wowFlutter",
+      "label": "WOW & FLUTTER",
+      "xMm": 95.4,
+      "yMm": 87.69,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "spring",
+      "label": "SPRING",
+      "xMm": 119.7,
+      "yMm": 87.69,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "modes",
+      "label": "MODES",
+      "xMm": 40.17,
+      "yMm": 22.04,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#8cc832"
+    },
+    {
+      "id": "tap",
+      "label": "TAP",
+      "xMm": 101.56,
+      "yMm": 22.04,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#8cc832"
+    },
+    {
+      "id": "feedback1",
+      "label": "FEEDBACK 1 / ∞",
+      "xMm": 40.08,
+      "yMm": 72.63,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#8cc832"
+    },
+    {
+      "id": "feedback2",
+      "label": "FEEDBACK 2 / ◀▶",
+      "xMm": 60.66,
+      "yMm": 72.63,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#8cc832"
+    },
+    {
+      "id": "feedback3",
+      "label": "FEEDBACK 3 / ▮▶",
+      "xMm": 81.16,
+      "yMm": 72.63,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#8cc832"
+    },
+    {
+      "id": "feedback4",
+      "label": "FEEDBACK 4 / ▮▮",
+      "xMm": 101.56,
+      "yMm": 72.63,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#8cc832"
+    },
+    {
+      "id": "transport",
+      "label": "TRANSPORT",
+      "xMm": 58.94,
+      "yMm": 97.84,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#a9aaac"
+    },
+    {
+      "id": "heads",
+      "label": "HEADS",
+      "xMm": 25.75,
+      "yMm": 63.93,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "shift",
+        "triplet",
+        "even"
+      ],
+      "default": "even",
+      "diameterMm": 8
+    },
+    {
+      "id": "pan",
+      "label": "PAN",
+      "xMm": 115.89,
+      "yMm": 63.93,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LRRL",
+        "center",
+        "LRLR"
+      ],
+      "default": "center",
+      "diameterMm": 8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.strymon.net/product/magneto/",
+      "label": "Strymon product page: HP, depth, current, panel photo"
+    },
+    {
+      "url": "https://www.strymon.net/manuals/Magneto_UserManual_REVB.pdf",
+      "label": "Strymon manual rev B: jack and control names, directions, ranges of CV"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.16,
+      "y": 2.99
+    },
+    {
+      "x": 135.02,
+      "y": 2.99
+    },
+    {
+      "x": 6.8,
+      "y": 125.59
+    },
+    {
+      "x": 135.02,
+      "y": 125.59
+    }
+  ]
+}

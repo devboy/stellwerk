@@ -1,0 +1,250 @@
+{
+ "variants": {
+  "mutable-instruments/peaks": {
+   "panel": "#e7e6e7",
+   "ink": "#1d1d1f",
+   "grey": "#77787b",
+   "well": "#646c79",
+   "onWell": "#f4f3ee",
+   "pale": "#b9babc",
+   "rose": "#aa1f57",
+   "teal": "#00a0a8",
+   "lamp": "#dbd9d0",
+   "green": "#86c9a0",
+   "finish": "satin"
+  }
+ },
+ "maker": "Mutable",
+ "name": "Peaks",
+ "type": {
+  "all": {
+   "weight": 750
+  }
+ },
+ "screwStyle": "hole",
+ "title": {
+  "at": [
+   27.8,
+   4.5
+  ],
+  "cap": 3.9,
+  "length": 15.1,
+  "weight": 450
+ },
+ "sign": {
+  "at": [
+   24.6,
+   123.9
+  ],
+  "cap": 2.0,
+  "length": 13
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 5.45,
+   "y": 26.2,
+   "d": 3.0,
+   "color": "$green"
+  },
+  {
+   "x": 5.45,
+   "y": 39.0,
+   "d": 3.0,
+   "color": "$green"
+  },
+  {
+   "x": 5.45,
+   "y": 44.4,
+   "d": 3.0,
+   "color": "$green"
+  },
+  {
+   "x": 5.45,
+   "y": 49.8,
+   "d": 3.0,
+   "color": "$green"
+  },
+  {
+   "x": 5.45,
+   "y": 55.2,
+   "d": 3.0,
+   "color": "$green"
+  }
+ ],
+ "print": [
+  {
+   "text": "1",
+   "at": [
+    27.65,
+    13.9
+   ],
+   "cap": 1.9,
+   "length": 1.0
+  },
+  {
+   "text": "2",
+   "at": [
+    27.65,
+    36.35
+   ],
+   "cap": 1.9,
+   "length": 1.4
+  },
+  {
+   "text": "3",
+   "at": [
+    27.65,
+    58.0
+   ],
+   "cap": 1.9,
+   "length": 1.4
+  },
+  {
+   "text": "4",
+   "at": [
+    27.65,
+    80.1
+   ],
+   "cap": 1.9,
+   "length": 1.4
+  },
+  {
+   "text": "SPLIT",
+   "at": [
+    8.1,
+    26.2
+   ],
+   "cap": 2.0,
+   "length": 7.2,
+   "align": "start"
+  },
+  {
+   "text": "ENV",
+   "at": [
+    8.1,
+    39.0
+   ],
+   "cap": 2.0,
+   "length": 5.0,
+   "align": "start"
+  },
+  {
+   "text": "LFO",
+   "at": [
+    8.1,
+    44.4
+   ],
+   "cap": 2.0,
+   "length": 4.8,
+   "align": "start"
+  },
+  {
+   "text": "TAP",
+   "at": [
+    8.1,
+    49.8
+   ],
+   "cap": 2.0,
+   "length": 5.0,
+   "align": "start"
+  },
+  {
+   "text": "DRUM",
+   "at": [
+    8.1,
+    55.2
+   ],
+   "cap": 2.0,
+   "length": 7.8,
+   "align": "start"
+  },
+  {
+   "text": "TRIG1",
+   "at": [
+    7.3,
+    75.5
+   ],
+   "cap": 2.0,
+   "length": 7.6
+  },
+  {
+   "text": "TRIG2",
+   "at": [
+    7.3,
+    104.4
+   ],
+   "cap": 2.0,
+   "length": 7.9
+  },
+  {
+   "box": [
+    17.0,
+    102.3,
+    10.1,
+    14.4
+   ],
+   "fill": "$well",
+   "radius": 1
+  },
+  {
+   "box": [
+    28.3,
+    102.3,
+    10.1,
+    14.4
+   ],
+   "fill": "$well",
+   "radius": 1
+  },
+  {
+   "text": "OUT1",
+   "at": [
+    22.0,
+    104.4
+   ],
+   "cap": 2.0,
+   "length": 6.6,
+   "color": "$onWell"
+  },
+  {
+   "text": "OUT2",
+   "at": [
+    33.4,
+    104.4
+   ],
+   "cap": 2.0,
+   "length": 6.9,
+   "color": "$onWell"
+  },
+  {
+   "line": [
+    [
+     2.2,
+     119.2
+    ],
+    [
+     38.4,
+     119.2
+    ]
+   ],
+   "color": "$pale",
+   "weight": 0.6
+  },
+  {
+   "text": "Instruments",
+   "at": [
+    24.6,
+    126.6
+   ],
+   "cap": 1.8,
+   "length": 16,
+   "weight": 500
+  }
+ ]
+}
