@@ -86,13 +86,13 @@ export function GuideSheet({
           <Empty title="Nothing to do" text="Both are built the same way." />
         ) : (
           <>
+            {!listed.on && (
+              <GuideWords step={step} project={shown?.project ?? workbench.project} wholeNote={wholeNote.on} />
+            )}
             {index === 0 && !listed.on && (
               <p className="guide__what k-small">
                 <strong>{title}</strong>: one cable after the other, to follow at the real rack.
               </p>
-            )}
-            {!listed.on && (
-              <GuideWords step={step} project={shown?.project ?? workbench.project} wholeNote={wholeNote.on} />
             )}
             <div className="guide__progress">
               <strong>

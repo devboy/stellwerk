@@ -20,10 +20,12 @@ const SIDE_BY_SIDE = 2;
 const entries = (things: readonly BarThing[], group: string): MenuEntry[] =>
   things.map(({ id, name, atHand, go }) => ({ id, group, label: name, checked: atHand, find: true, run: go }));
 
-function ThingList({ label, name, list }: { label: string; name: string; list: MenuEntry[] }) {
+type ListProps = { label: string; name: string; list: MenuEntry[]; align?: 'start' | 'end' };
+
+function ThingList({ label, name, list, align = 'start' }: ListProps) {
   return (
     <span className="desk-bar__list">
-      <MenuButton label={label} name={name} align="start" entries={list}>
+      <MenuButton label={label} name={name} align={align} entries={list}>
         <span>{label}</span>
       </MenuButton>
     </span>
@@ -64,6 +66,8 @@ export function DeskBar({ racks, gear, add, atHand }: BarThings & { /** The rack
             <ThingList
               label={`+${together}`}
               name="What else is on the desk"
+              // It stands near the right edge of a narrow window.
+              align="end"
               list={[...entries(others, 'Racks'), ...entries(gear, 'Gear')]}
             />
           )
