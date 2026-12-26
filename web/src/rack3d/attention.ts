@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { springStep, SPRINGS, type Moving } from '../design/motion.ts';
 import './displayRange.ts';
+import { define } from './surfaceMaterial.ts';
 import { SHARED_VALUES, shareWithMaterials } from './sharedValues.ts';
 
 /** A box that stands in the light, in the space of the object it belongs to and moves with. `soft` is how far its light reaches out beyond it. It lights whatever is in it, or only the `module` it belongs to. */
@@ -75,7 +76,10 @@ const declarations = /* glsl */ `
   ${lookup(MOST_WIDE, 'attentionEdges[ i ].x')}
 #endif
 #ifdef OWN_LIGHT
-  uniform float ownLight;
+  // Whoever draws many at once defines it instead, as each of them has its own.
+  #ifndef ownLight
+    uniform float ownLight;
+  #endif
   /** What reaches far across the scene is equally bright along all of its length, whatever it passes. */
   float litThroughout() { return mix( attentionRoom[ 0 ].y > 0.5 ? attentionBoxes[ 0 ].w : attentionRoom[ 0 ].x, 1.0, ownLight ); }
 #endif
@@ -131,9 +135,7 @@ void main() {
 
 /** For what belongs to a module: each of its parts is in the light as a whole or not at all, which doesn't have to be found out pixel by pixel. */
 export function litAsOne<Material extends THREE.MeshStandardMaterial>(material: Material): Material {
-  Object.assign(material, {
-    defines: { ...(material as { defines?: Record<string, string> }).defines, LIT_AS_ONE: '' },
-  });
+  define(material, { LIT_AS_ONE: '' });
   return material;
 }
 
@@ -144,9 +146,7 @@ export function litAsOne<Material extends THREE.MeshStandardMaterial>(material: 
 export function withOwnLight(materials: readonly THREE.MeshStandardMaterial[]): { value: number } {
   const ownLight = { value: 0 };
   for (const material of materials) {
-    Object.assign(material, {
-      defines: { ...(material as { defines?: Record<string, string> }).defines, OWN_LIGHT: '' },
-    });
+    define(material, { OWN_LIGHT: '' });
     const own = material.onBeforeCompile;
     material.onBeforeCompile = (shader, renderer) => {
       own.call(material, shader, renderer);

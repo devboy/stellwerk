@@ -91,6 +91,14 @@ export function shared<Material extends THREE.MeshStandardMaterial>(material: Ma
 
 export const standard = (parameters: THREE.MeshStandardMaterialParameters, sides?: BothSides) =>
   shared(new THREE.MeshStandardMaterial(parameters), sides);
+/** Adds to what a material's shader is built with. */
+export function define(
+  material: THREE.Material & { defines?: Record<string, unknown> },
+  more: Record<string, unknown>,
+) {
+  material.defines = { ...material.defines, ...more };
+}
+
 /** A surface under a layer of clear lacquer. */
 export const coated = (parameters: THREE.MeshPhysicalMaterialParameters) =>
   shared(new THREE.MeshPhysicalMaterial(parameters));
