@@ -2,7 +2,7 @@
   "id": "doepfer/a-151",
   "manufacturer": "Doepfer",
   "model": "A-151",
-  "aliases": ["A-151 Quad Sequential Switch"],
+  "aliases": ["A-151 Quad Sequential Switch", "A-151v"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

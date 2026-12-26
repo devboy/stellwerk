@@ -2,6 +2,7 @@
   "id": "instruo/lubadh",
   "manufacturer": "Instruō",
   "model": "Lúbadh",
+  "aliases": ["Lubadh"],
   "variant": "",
   "hp": 20,
   "panelHeightMm": 128.5,

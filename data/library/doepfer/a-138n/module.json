@@ -2,6 +2,7 @@
   "id": "doepfer/a-138n",
   "manufacturer": "Doepfer",
   "model": "A-138n",
+  "aliases": ["Narrow Mixer", "A-138nV"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

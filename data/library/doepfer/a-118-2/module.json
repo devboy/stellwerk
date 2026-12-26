@@ -2,6 +2,7 @@
   "id": "doepfer/a-118-2",
   "manufacturer": "Doepfer",
   "model": "A-118-2",
+  "aliases": ["A-118-2 Noise/Random/S&H"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

@@ -2,6 +2,7 @@
   "id": "erica-synths/pico-mixer",
   "manufacturer": "Erica Synths",
   "model": "Pico Mixer",
+  "aliases": ["Pico MIX", "Pico CV Mixer"],
   "variant": "",
   "hp": 3,
   "panelHeightMm": 128.5,

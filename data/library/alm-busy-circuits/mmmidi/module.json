@@ -2,9 +2,7 @@
   "id": "alm-busy-circuits/mmmidi",
   "manufacturer": "ALM Busy Circuits",
   "model": "mmMidi",
-  "aliases": [
-    "mmMidi mkII"
-  ],
+  "aliases": ["mmMidi mkII", "ALM023"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

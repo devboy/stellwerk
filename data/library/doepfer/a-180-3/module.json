@@ -2,6 +2,7 @@
   "id": "doepfer/a-180-3",
   "manufacturer": "Doepfer",
   "model": "A-180-3",
+  "aliases": ["Dual Buffered Multiple", "Dual Buffered Multiple / Bus Access"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

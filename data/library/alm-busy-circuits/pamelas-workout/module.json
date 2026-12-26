@@ -2,6 +2,7 @@
   "id": "alm-busy-circuits/pamelas-workout",
   "manufacturer": "ALM Busy Circuits",
   "model": "Pamela's Workout",
+  "aliases": ["ALM001"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

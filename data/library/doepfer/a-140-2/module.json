@@ -2,6 +2,7 @@
   "id": "doepfer/a-140-2",
   "manufacturer": "Doepfer",
   "model": "A-140-2",
+  "aliases": ["Dual Mini ADSR", "Dual ADSR"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

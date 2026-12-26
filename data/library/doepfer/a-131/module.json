@@ -2,6 +2,7 @@
   "id": "doepfer/a-131",
   "manufacturer": "Doepfer",
   "model": "A-131",
+  "aliases": ["Exp. VCA", "A-131 VCA"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

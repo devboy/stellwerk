@@ -2,6 +2,7 @@
   "id": "doepfer/a-130-8",
   "manufacturer": "Doepfer",
   "model": "A-130-8",
+  "aliases": ["A-130-8 Octal VCA", "A-130-8 Octal Linear VCA"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,

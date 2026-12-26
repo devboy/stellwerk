@@ -2,6 +2,7 @@
   "id": "doepfer/a-199",
   "manufacturer": "Doepfer",
   "model": "A-199",
+  "aliases": ["Spring Reverb", "Federhall", "A-199 SPRV"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

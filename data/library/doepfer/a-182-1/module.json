@@ -2,6 +2,7 @@
   "id": "doepfer/a-182-1",
   "manufacturer": "Doepfer",
   "model": "A-182-1",
+  "aliases": ["A-182-1 Switched Multiples"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,

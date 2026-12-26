@@ -2,6 +2,7 @@
   "id": "alm-busy-circuits/o-a-x2",
   "manufacturer": "ALM Busy Circuits",
   "model": "O/A/x2",
+  "aliases": ["ALM010"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

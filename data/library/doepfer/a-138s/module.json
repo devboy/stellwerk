@@ -2,6 +2,7 @@
   "id": "doepfer/a-138s",
   "manufacturer": "Doepfer",
   "model": "A-138s",
+  "aliases": ["Mini Stereo Mixer", "A-138sV"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

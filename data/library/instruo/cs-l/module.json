@@ -2,6 +2,7 @@
   "id": "instruo/cs-l",
   "manufacturer": "Instruō",
   "model": "Cš-L",
+  "aliases": ["Cs-L"],
   "variant": "",
   "hp": 26,
   "panelHeightMm": 128.5,

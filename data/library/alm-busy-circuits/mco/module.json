@@ -2,9 +2,7 @@
   "id": "alm-busy-circuits/mco",
   "manufacturer": "ALM Busy Circuits",
   "model": "MCO",
-  "aliases": [
-    "MCO mk II"
-  ],
+  "aliases": ["MCO mk II", "ALM046"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,

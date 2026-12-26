@@ -2,6 +2,7 @@
   "id": "alm-busy-circuits/pexp-1",
   "manufacturer": "ALM Busy Circuits",
   "model": "Pexp-1",
+  "aliases": ["ALM017-EX1"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

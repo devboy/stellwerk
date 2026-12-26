@@ -2,6 +2,7 @@
   "id": "alm-busy-circuits/beasts-chalkboard",
   "manufacturer": "ALM Busy Circuits",
   "model": "Beast's Chalkboard",
+  "aliases": ["ALM002"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,
