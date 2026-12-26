@@ -30,9 +30,8 @@ export type DeskDoings = {
   };
   control: { turn(notches: number): void; forget: (() => void) | null } | null;
   nextThing: (() => void) | null;
-  /** Shows the whole desk. */
-  wholeDesk(): void;
-  atRack: boolean;
+  /** Frames the rack, and the next time the whole desk. */
+  frame(): void;
 };
 
 const ARROWS = [
@@ -235,15 +234,15 @@ export function deskActions(d: DeskDoings): Action[] {
       keys: ['y'],
       run: d.nextThing,
     });
-  if (d.shown && d.atRack)
+  if (d.shown)
     actions.push({
       id: 'desk.frame',
-      title: 'Show the whole desk',
+      title: 'Show the rack, and again the whole desk',
       words: 'camera overview',
       group: 'Look around',
       keys: ['0'],
       when: () => d.empty,
-      run: d.wholeDesk,
+      run: d.frame,
     });
   return actions;
 }

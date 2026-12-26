@@ -82,7 +82,8 @@ export function useDesk({
   const { select, selection } = selected;
   const [chosen, setChosen] = useState<Chosen>(null);
   /** The desk cable whose note is being written. */
-  const [noting, setNoting] = useState<string | null>(null);
+  const [noting, setNoting] = useState<string | null>(null),
+    framedRack = useRef(false);
   const choosing = sheet === DESK_CHOICE || sheet === 'search';
   const state = useDeskState(desk, rack, project, rackName, choosing, sheet === DESK_CHOICE);
   const { things, standing, parts, gear, atHand } = state;
@@ -374,8 +375,10 @@ export function useDesk({
             choose(next === atHand ? null : { on: 'thing', thing: next });
           }
         : null,
-    wholeDesk: () => camera({ to: 'desk' }),
-    atRack: true,
+    frame() {
+      framedRack.current = !framedRack.current;
+      camera({ to: framedRack.current ? 'rack' : 'desk' });
+    },
   };
 
   const name = (end: DeskEnd) => endName(parts, end);
