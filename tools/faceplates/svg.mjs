@@ -9,6 +9,7 @@ export function el(name, attributes = {}, children) {
   let tag = `<${name}`;
   for (const [key, value] of Object.entries(attributes)) {
     if (value === undefined || value === false) continue;
+    if (value === true) throw new TypeError(`<${name}> needs a value for ${key}, not true`);
     tag += ` ${key}="${typeof value === 'number' ? number(value) : String(value).replace(/[&<>"]/g, c => ESCAPES[c])}"`;
   }
   return children === undefined
