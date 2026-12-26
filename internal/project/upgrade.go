@@ -2,6 +2,7 @@ package project
 
 import (
 	"maps"
+	"math"
 	"slices"
 )
 
@@ -14,6 +15,7 @@ func Upgrade(p *Project) {
 		upgradeDefinition(&p.Definitions[i])
 	}
 	dropCablesToTouchPoints(p)
+	nameShallowRows(p)
 }
 
 // UpgradeDefinitions does the same for modules that come without a rack.
@@ -79,5 +81,37 @@ func dropCablesToTouchPoints(p *Project) {
 	p.Patch.Paths = slices.Clone(p.Patch.Paths)
 	for i := range p.Patch.Paths {
 		p.Patch.Paths[i].ConnectionIDs = slices.DeleteFunc(slices.Clone(p.Patch.Paths[i].ConnectionIDs), func(id string) bool { return dropped[id] })
+	}
+}
+
+// A version without 1U writes a 1U row back without its format. The pitch of the row still says that it is one, and the
+// modules in it, or else in the rack, say which kind.
+func nameShallowRows(p *Project) {
+	unnamed := func(r Row) bool { return r.Format == Format3U && math.Abs(r.PitchMM-ShallowPitchMM) < 0.5 }
+	if !slices.ContainsFunc(p.Case.Rows, unnamed) {
+		return
+	}
+	formats := map[string]RowFormat{}
+	for _, d := range p.Definitions {
+		formats[d.ID] = d.Format()
+	}
+	of := map[string]RowFormat{}
+	for _, instance := range p.Instances {
+		of[instance.ID] = formats[instance.DefinitionID]
+	}
+	inRow, inRack := map[string]RowFormat{}, FormatIntellijel
+	for _, at := range p.Case.Placements {
+		if format := of[at.InstanceID]; format != Format3U {
+			inRow[at.RowID], inRack = format, format
+		}
+	}
+	p.Case.Rows = slices.Clone(p.Case.Rows)
+	for i, row := range p.Case.Rows {
+		if !unnamed(row) {
+			continue
+		}
+		if p.Case.Rows[i].Format = inRow[row.ID]; p.Case.Rows[i].Format == Format3U {
+			p.Case.Rows[i].Format = inRack
+		}
 	}
 }
