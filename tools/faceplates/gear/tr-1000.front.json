@@ -1,0 +1,18 @@
+{
+  "sign": false,
+  "title": false,
+  "variants": {
+    "roland/tr-1000.front": {
+      "panel": "#1b1c1e",
+      "ink": "#e9eaea",
+      "finish": "powder"
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": []
+}
