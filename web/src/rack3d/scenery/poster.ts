@@ -1,17 +1,13 @@
 import * as THREE from 'three';
-import type { WorkspaceLayout } from '../workspaceLayout.ts';
+import { POSTER, type WorkspaceLayout } from '../workspaceLayout.ts';
 import type { StudioAssets } from './studioAssets.ts';
 import { disposeMeshes, shapedPiece, type SceneryPiece } from './sceneryParts.ts';
 import { createFrameFinishes, framed, printPaper } from './wallFrame.ts';
 
 /** A 50 x 70 cm sheet, the largest that fits between rack and speaker in the first view. */
 const PRINT = { width: 500, height: 707 };
-/** In front of the absorbers on the back wall. */
-const ON_THE_PANELS = 64;
 /** Higher than this above the floor, a case takes the poster up with it. */
 const USUAL_CASE_TOP = 1300;
-/** Where the speakers stand beside a case of the usual width. */
-const USUAL_SPEAKER_X = 700;
 /** A picture narrower than this has no room beside the rack, so the poster hangs above it. */
 export const NARROW = 1.25;
 
@@ -28,11 +24,10 @@ export function buildPoster(layout: WorkspaceLayout, assets: StudioAssets): Post
   let narrow = false,
     current = layout;
 
-  const spot = ({ room, floorY, caseTop, clearOfTall }: WorkspaceLayout): [number, number, number] => [
-    // Beside a wider case it moves out twice as far as the case takes the speaker, or that would cover its edge.
-    narrow ? -clearOfTall : clearOfTall * 2 - USUAL_SPEAKER_X,
+  const spot = ({ room, floorY, caseTop, poster }: WorkspaceLayout): [number, number, number] => [
+    narrow ? poster.narrow : poster.wide,
     floorY + (narrow ? 1450 : 1050) + Math.max(0, caseTop - floorY - USUAL_CASE_TOP),
-    room.minZ + ON_THE_PANELS,
+    room.minZ + POSTER.onPanels,
   ];
 
   const piece = shapedPiece('studio-poster', layout, {
