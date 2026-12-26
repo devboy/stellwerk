@@ -43,7 +43,10 @@ export function ProjectBar({
           ) : (
             <RackMenu
               {...(title ?? { text: document?.name ?? patchName(project.name) })}
-              entries={menuEntries(rackMenu(headingOf(title?.text ?? document?.name ?? project.name, project)), actions)}
+              entries={menuEntries(
+                rackMenu(headingOf(title?.text ?? document?.name ?? project.name, project)),
+                actions,
+              )}
             />
           )
         }
@@ -62,24 +65,13 @@ export function ProjectBar({
 }
 
 /** The name of the rack in view, which opens the racks to switch to and what can be done with this one. */
-function RackMenu({
-  mark,
-  text,
-  locked,
-  entries,
-}: NonNullable<Feature['title']> & { entries: readonly MenuEntry[] }) {
+function RackMenu({ mark, text, locked, entries }: NonNullable<Feature['title']> & { entries: readonly MenuEntry[] }) {
   const words = useRef<HTMLSpanElement>(null),
     cut = useIsCut(words);
   const spoken = `${mark ? `${mark} ` : ''}${text}${locked ? ', locked' : ''}, rack menu`;
   return (
     <h1 data-testid="rack-menu">
-      <MenuButton
-        label="Rack"
-        name={spoken}
-        align="start"
-        tip={cut ? text : undefined}
-        entries={entries}
-      >
+      <MenuButton label="Rack" name={spoken} align="start" tip={cut ? text : undefined} entries={entries}>
         {mark && <span className="rack-mark">{mark}</span>}
         {locked && <Icon name="lock" size={18} />}
         <span ref={words} className="rack-name">

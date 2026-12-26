@@ -15,20 +15,13 @@ type Options = {
 export function deskChanges({ change, standing, cables, gear, say }: Options) {
   /** Puts a new thing on the next free place and gives its id; no question is asked. */
   async function put(thing: { gear: string } | { rack: string }, name: string, size: Size): Promise<string | null> {
-    const place = freePlace(
-      size,
-      'rack' in thing,
-      obstaclesOf(standing),
-    );
+    const place = freePlace(size, 'rack' in thing, obstaclesOf(standing));
     if (!place) {
       say('There is no room left on the desk');
       return null;
     }
     const id = crypto.randomUUID();
-    const done = await change(
-      [{ put: { thing: { id, ...thing, place: inSteps(place) } } }],
-      `Added the ${name}`,
-    );
+    const done = await change([{ put: { thing: { id, ...thing, place: inSteps(place) } } }], `Added the ${name}`);
     return done ? id : null;
   }
   return {

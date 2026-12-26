@@ -41,7 +41,12 @@ function Name({ thing: { name, go } }: { thing: BarThing }) {
 }
 
 /** What stands on the desk: the racks, the gear, and the way to more. The rack at hand brings its own menu. */
-export function DeskBar({ racks, gear, add, atHand }: BarThings & { /** The rack at hand's name. */ atHand: ReactNode }) {
+export function DeskBar({
+  racks,
+  gear,
+  add,
+  atHand,
+}: BarThings & { /** The rack at hand's name. */ atHand: ReactNode }) {
   const narrow = useMedia(NARROW);
   const others = racks.filter(rack => !rack.atHand);
   const together = narrow ? others.length + gear.length : 0;
