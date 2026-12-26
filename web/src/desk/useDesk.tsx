@@ -401,6 +401,8 @@ export function useDesk(options: Options) {
   return {
     around,
     scene,
+    /** The desk is still being looked for, or something on it is still being read. */
+    coming: !store.deskSought || (!!desk && state.coming),
     rackForDesk: asked.current !== null,
     plusAt: quiet ? plusAt : null,
     plusNear,

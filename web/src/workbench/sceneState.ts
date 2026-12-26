@@ -102,6 +102,7 @@ export function sceneState({
     resizingCase: !!casing?.resizing,
     pullsPlugs: !sheet && !shown,
     desk: casing ? null : desk.scene,
+    deskComing: !casing && desk.coming,
     plusAt: desk.plusAt,
     plusNear: desk.plusNear,
 

@@ -125,6 +125,18 @@ export function createFrame(parts: FrameParts, due: Due) {
     return room.lighting().update();
   };
 
+  /** Draws also what the camera does not look at or through, so that nothing is left to be met for the first time. */
+  const drawWhole = () => {
+    room.fadeAll();
+    const culled: THREE.Object3D[] = [];
+    scene.traverse(object => {
+      if (!object.frustumCulled) return;
+      object.frustumCulled = false;
+      culled.push(object);
+    });
+    picture.draw(scene, rig.camera);
+    for (const object of culled) object.frustumCulled = true;
+  };
   return {
     updateShadows,
     prepare(now: number) {
@@ -173,7 +185,7 @@ export function createFrame(parts: FrameParts, due: Due) {
       }
       if (handMoves || standMoves || roomMoves) changed();
     },
-    draw() {
+    draw(whole = false) {
       drawnAt = performance.now();
       renderer.info.reset();
       sharpen();
@@ -189,7 +201,8 @@ export function createFrame(parts: FrameParts, due: Due) {
       surroundings.hideSpeakers(room.look(rig.camera, rig.pose().target));
       reporting.report();
       views.tellPlaces(rig.camera, host.clientWidth, host.clientHeight);
-      picture.draw(scene, rig.camera);
+      if (whole) drawWhole();
+      else picture.draw(scene, rig.camera);
       scene.matrixWorldAutoUpdate = true;
       pipeline.drew();
     },

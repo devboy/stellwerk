@@ -100,7 +100,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     in3D: view === '3D',
   });
   // What is only looked at takes the place of one's own desk.
-  const desk = lookedAt ? { ...ownDesk, scene: lookedAt } : ownDesk;
+  const desk = shown?.table ? { ...ownDesk, scene: lookedAt ?? ownDesk.scene, coming: !lookedAt } : ownDesk;
   const table = desk.scene;
   const wiring = useMemo(
     (): Wiring | null =>

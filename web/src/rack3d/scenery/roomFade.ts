@@ -24,6 +24,8 @@ const SUBJECT_MM = 300;
 export type RoomFade = {
   /** Fades what is marked under `root` for a camera at `eye` that looks at `target`. */
   see(root: THREE.Object3D, layout: WorkspaceLayout, eye: THREE.Vector3, target: THREE.Vector3): void;
+  /** Makes all that can fade half see-through until the next look, so that it can be drawn that way ahead of time. */
+  half(root: THREE.Object3D): void;
   /** Shows everything whole again. */
   clear(root: THREE.Object3D): void;
   dispose(): void;
@@ -79,6 +81,7 @@ export function createRoomFade(): RoomFade {
       const surroundings: Surroundings = { room, subject };
       each(root, thing => opacityOf(thing.userData.fading, box.setFromObject(thing), eye, target, surroundings));
     },
+    half: root => each(root, () => 0.5),
     clear: root => each(root, () => 1),
     dispose() {
       for (const { faded } of twins.values()) faded.dispose();
