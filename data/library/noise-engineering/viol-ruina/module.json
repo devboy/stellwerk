@@ -73,6 +73,7 @@
       "label": "Flow",
       "xMm": 3.9,
       "yMm": 22.3,
+      "turnDeg": 3,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -110,6 +111,7 @@
       "label": "Mod",
       "xMm": 16.3,
       "yMm": 42.4,
+      "turnDeg": 3,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

@@ -622,14 +622,30 @@
       "name": "Golden",
       "controls": {
         "modFreq": {
-          "grip": "notched",
+          "grip": "scalloped",
+          "flutes": 8,
+          "diameterMm": 29,
+          "mark": "none",
           "color": "#161618",
-          "bodyColor": "#161618"
+          "bodyColor": "#161618",
+          "skirt": {
+            "color": "#161618",
+            "knob": 0.66,
+            "dot": "#f4f4f2"
+          }
         },
         "carFreq": {
-          "grip": "notched",
+          "grip": "scalloped",
+          "flutes": 8,
+          "diameterMm": 29,
+          "mark": "none",
           "color": "#161618",
-          "bodyColor": "#161618"
+          "bodyColor": "#161618",
+          "skirt": {
+            "color": "#161618",
+            "knob": 0.66,
+            "dot": "#f4f4f2"
+          }
         },
         "modExpAmount": {
           "color": "#17171a",

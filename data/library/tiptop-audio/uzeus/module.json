@@ -17,6 +17,7 @@
       "label": "Power ON / OFF",
       "xMm": 15.977,
       "yMm": 66.577,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

@@ -81,6 +81,11 @@ const CLEAR_FLANGE_HEIGHT = 1;
 /** How wide the hole of a quarter-inch jack is. */
 const QUARTER_INCH_MM = 6.35;
 const JACK_SEAT = PANEL_FRONT_Z + NUT_HEIGHT;
+const BNC_HEIGHT = 7;
+const WHITE_INSULATOR = colorValue('#e9e9e6');
+/** What a jack is built as, by its socket; without one it is a small jack. */
+const socketParts = (socket: string | undefined) =>
+  socket === 'bnc' ? bncParts : socket?.startsWith('din') ? dinParts : jackParts;
 const CAP_BLACK = colorValue(BLACK_CAP);
 
 const knobHeight = (diameter: number) => Math.min(16, Math.max(5.5, diameter * 0.55 + 3));
@@ -158,6 +163,38 @@ function jackParts(x: number, y: number, diameter: number, port: Port): Hardware
       scale: [diameter, diameter, NUT_HEIGHT * 0.7],
     });
   return parts;
+}
+
+/** A bayonet socket: a metal barrel with its two studs, a white insulator and the hole for the pin. */
+function bncParts(x: number, y: number, diameter: number, { turnDeg = 0 }: Port): HardwarePart[] {
+  const top = PANEL_FRONT_Z + BNC_HEIGHT;
+  const studs = [turnDeg - 90, turnDeg + 90].map((degrees): HardwarePart => {
+    const angle = (degrees * Math.PI) / 180;
+    return {
+      shape: 'button',
+      finish: 'nickel',
+      position: [x + Math.sin(angle) * diameter * 0.36, y + Math.cos(angle) * diameter * 0.36, top - 2],
+      scale: [diameter * 0.16, diameter * 0.16, 1.4],
+    };
+  });
+  return [
+    { shape: 'hexNut', finish: 'nickel', position: [x, y, PANEL_FRONT_Z], scale: [diameter, diameter, NUT_HEIGHT] },
+    {
+      shape: 'sleeve',
+      finish: 'nickel',
+      position: [x, y, PANEL_FRONT_Z],
+      scale: [diameter * 0.66, diameter * 0.66, BNC_HEIGHT],
+    },
+    ...studs,
+    {
+      shape: 'sleeve',
+      finish: 'paint',
+      color: WHITE_INSULATOR,
+      position: [x, y, PANEL_FRONT_Z],
+      scale: [diameter * 0.46, diameter * 0.46, BNC_HEIGHT - 1],
+    },
+    { shape: 'disc', finish: 'bore', position: [x, y, top - 0.95], scale: [diameter * 0.2, diameter * 0.2, 1] },
+  ];
 }
 
 /**
@@ -315,7 +352,7 @@ function flangeParts(
           },
         ] satisfies HardwarePart[])
       : []),
-    ...(mark === 'tab'
+    ...(mark === 'tab' || mark === 'stripe'
       ? [
           {
             shape: 'indicator',
@@ -323,7 +360,7 @@ function flangeParts(
             color: markColor ? colorValue(markColor) : look.pointer,
             position: at(share * 0.42, top - 0.2),
             turn: -turn,
-            scale: [diameter * share * 0.18, diameter * (0.49 - share * 0.42), 0.4],
+            scale: [diameter * share * (mark === 'tab' ? 0.18 : 0.06), diameter * (0.49 - share * 0.42), 0.4],
           } satisfies HardwarePart,
         ]
       : []),
@@ -400,6 +437,18 @@ function pointerParts(
       },
     ];
   }
+  // A thin line on the grip, from the face to the rim.
+  if (mark === 'stripe')
+    return [
+      {
+        shape: 'indicator',
+        finish: 'paint',
+        color,
+        position: at(faceShare / 2, top - 0.1),
+        turn: -turn,
+        scale: [Math.max(0.35, diameter * 0.05), diameter * (0.49 - faceShare / 2), 0.5],
+      },
+    ];
   // Its tip points outwards, to the edge of the face.
   if (mark === 'triangle')
     return [
@@ -497,12 +546,11 @@ function toggleParts(
   y: number,
   radius: number,
   lean: number,
-  color?: string,
-  collar?: string,
-  round?: boolean,
+  { color, collar, nut: kind, nutColor }: Control,
 ): HardwarePart[] {
   const nut = radius * 2,
-    reach = Math.min(8.5, radius * 2.6);
+    reach = Math.min(8.5, radius * 2.6),
+    finished = nutColor ? ({ finish: 'metal', color: colorValue(nutColor) } as const) : ({ finish: 'nickel' } as const);
   return [
     ...(collar
       ? [
@@ -515,12 +563,12 @@ function toggleParts(
           } satisfies HardwarePart,
         ]
       : []),
-    ...(round
+    ...(kind === 'round'
       ? ([
-          { shape: 'smoothNut', finish: 'nickel', position: [x, y, PANEL_FRONT_Z], scale: [nut, nut, 2.4] },
+          { shape: 'smoothNut', ...finished, position: [x, y, PANEL_FRONT_Z], scale: [nut, nut, 2.4] },
           { shape: 'disc', finish: 'steel', position: [x, y, PANEL_FRONT_Z + 1.6], scale: [nut * 0.64, nut * 0.64, 1] },
         ] satisfies HardwarePart[])
-      : [{ shape: 'toggleNut', finish: 'nickel', position: [x, y, PANEL_FRONT_Z], scale: [nut, nut, 3] } as const]),
+      : [{ shape: 'toggleNut', ...finished, position: [x, y, PANEL_FRONT_Z], scale: [nut, nut, 3] } as const]),
     {
       shape: 'bat',
       ...(color ? ({ finish: 'plastic', color: colorValue(color) } as const) : ({ finish: 'nickel' } as const)),
@@ -916,8 +964,9 @@ export function describePanelHardware(definition: Definition, instance: Instance
       sites.push({ ...site, volume: null });
       continue;
     }
-    parts.push(...(port.socket?.startsWith('din') ? dinParts : jackParts)(x, y, diameter, port));
-    sites.push({ ...site, volume: { shape: 'round', width: diameter, height: diameter, depth: NUT_HEIGHT } });
+    parts.push(...socketParts(port.socket)(x, y, diameter, port));
+    const depth = port.socket === 'bnc' ? BNC_HEIGHT : NUT_HEIGHT;
+    sites.push({ ...site, volume: { shape: 'round', width: diameter, height: diameter, depth } });
   }
 
   const firstControlPart = parts.length;
@@ -995,7 +1044,7 @@ export function describePanelHardware(definition: Definition, instance: Instance
         parts.push(...turned(built, x, y, angle));
         volume = keyVolume(control.keycap, 4);
       } else if (diameter > 0) {
-        const built = toggleParts(x, y, diameter / 2, lean, control.color, control.collar, control.nut === 'round');
+        const built = toggleParts(x, y, diameter / 2, lean, control);
         parts.push(...turned(built, x, y, travelDeg(control)));
         volume = round(diameter, 5);
       }

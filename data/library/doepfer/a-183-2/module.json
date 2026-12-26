@@ -105,6 +105,7 @@
       "label": "Att./Pol.",
       "xMm": 10.3,
       "yMm": 61.9,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "default": "Pol.",

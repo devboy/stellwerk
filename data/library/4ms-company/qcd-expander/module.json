@@ -140,6 +140,7 @@
       "label": "Red mode",
       "xMm": 52.5,
       "yMm": 17,
+      "turnDeg": 2,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -204,6 +205,7 @@
       "label": "Black mode",
       "xMm": 52.5,
       "yMm": 43.2,
+      "turnDeg": 29,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -268,6 +270,7 @@
       "label": "Blue mode",
       "xMm": 52.5,
       "yMm": 69.9,
+      "turnDeg": 44,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -332,6 +335,7 @@
       "label": "Green mode",
       "xMm": 52.5,
       "yMm": 96.7,
+      "turnDeg": 29,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -380,7 +384,18 @@
     },
     {
       "id": "black",
-      "name": "Black"
+      "name": "Black",
+      "controls": {
+        "ch1Mode": {
+          "turnDeg": 52
+        },
+        "ch2Mode": {
+          "turnDeg": 12
+        },
+        "ch3Mode": {
+          "turnDeg": 29
+        }
+      }
     }
   ],
   "screws": [

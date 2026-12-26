@@ -233,6 +233,7 @@
       "label": "+1 OCT/-1 OCT",
       "xMm": 30.25,
       "yMm": 95.8,
+      "turnDeg": 33,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -248,6 +249,7 @@
       "label": "COLOUR",
       "xMm": 41.15,
       "yMm": 95.8,
+      "turnDeg": 29,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -263,6 +265,7 @@
       "label": "WAVE",
       "xMm": 52.2,
       "yMm": 95.8,
+      "turnDeg": 38,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

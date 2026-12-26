@@ -209,8 +209,32 @@ export function flecks(color) {
 /** Half the length of each sort of slot. */
 const SLOT_HALF_MM = { slot: 3, oval: 2.2 };
 
+/** Half the width of a mounting notch that is open to the edge of the panel. */
+const NOTCH_HALF_MM = 1.8;
+
+/** A notch from the upper or lower edge, whichever is nearer, round at its inner end. */
+function notch({ x, y }, height) {
+  const r = NOTCH_HALF_MM,
+    upper = y < height / 2,
+    edge = upper ? 0 : height,
+    // Its inner end is the hole's lower edge and catches the light above, and is in shade below.
+    turn = upper ? 0 : 1;
+  const end = `A${r} ${r} 0 0 ${turn} ${x + r} ${y}`;
+  return (
+    el('path', { d: `M${x - r} ${edge}V${y}${end}V${edge}Z`, fill: '#0a0b0c' }) +
+    el('path', {
+      d: `M${x - r} ${y}${end}`,
+      fill: 'none',
+      stroke: upper ? '#fff' : '#000',
+      'stroke-opacity': upper ? 0.45 : 0.55,
+      'stroke-width': 0.3,
+    })
+  );
+}
+
 /** A mounting hole or slot seen through: the dark behind it, shaded under its upper edge, lit on its lower one. */
-export function drawScrewHole({ x, y }, style = 'slot') {
+export function drawScrewHole({ x, y }, style = 'slot', height) {
+  if (style === 'notch') return notch({ x, y }, height);
   if (style === 'hole') {
     return (
       circle(x, y, 1.75, { fill: '#08090a' }) +

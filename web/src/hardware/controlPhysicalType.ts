@@ -35,9 +35,9 @@ export const takesSlot = (control: ControlPhysicalDescriptor): boolean =>
 /** Its moving part is a lever or a cap, which can be made in a colour. */
 export const takesColor = (control: ControlPhysicalDescriptor): boolean => takesAxis(control) || isRound(control);
 
-/** Its positions are printed round it, so the angles of the first and last can be given. */
+/** Its dial or positions are printed round it, so the angles of both ends of its turn can be given. */
 export const takesSweep = (control: ControlPhysicalDescriptor): boolean =>
-  resolveControlPhysicalType(control) === 'rotary-selector';
+  control.kind === 'knob' || resolveControlPhysicalType(control) === 'rotary-selector';
 
 const MAX_RENDERED_ROTARY_DETENTS = 12;
 

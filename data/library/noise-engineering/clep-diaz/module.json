@@ -98,6 +98,7 @@
       "label": "step/rand/lfo",
       "xMm": 9.81,
       "yMm": 12.81,
+      "turnDeg": 32,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -114,6 +115,7 @@
       "label": "up/updn/dn",
       "xMm": 9.81,
       "yMm": 21.75,
+      "turnDeg": 32,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

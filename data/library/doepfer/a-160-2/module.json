@@ -138,6 +138,7 @@
       "label": "GATE / Cst / TRG",
       "xMm": 3.9,
       "yMm": 13.8,
+      "turnDeg": 31,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -153,6 +154,7 @@
       "label": "2-128 / Prime / 2-8",
       "xMm": 3.9,
       "yMm": 27.4,
+      "turnDeg": 31,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -171,7 +173,12 @@
     },
     {
       "id": "vintage",
-      "name": "Vintage Edition"
+      "name": "Vintage Edition",
+      "controls": {
+        "divisionSet": {
+          "turnDeg": 0
+        }
+      }
     }
   ],
   "defaultVariant": "silver",

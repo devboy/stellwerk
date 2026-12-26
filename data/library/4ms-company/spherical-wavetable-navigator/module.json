@@ -473,6 +473,7 @@
       "label": "VCA / 1V/oct",
       "xMm": 65.82,
       "yMm": 52.83,
+      "turnDeg": 60,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

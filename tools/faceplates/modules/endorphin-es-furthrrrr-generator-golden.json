@@ -1,14 +1,13 @@
 {
  "variants": {
   "endorphin-es/furthrrrr-generator/golden": {
-   "panel": "#d3c096",
+   "panel": "#dcb655",
    "ink": "#3a1f2a",
    "disc": "#18181b",
    "screw": "#f4f4f4",
    "finish": "brushed",
    "red": "#8e1f2c",
-   "blue": "#1d5f9e",
-   "flange": "#121214"
+   "blue": "#1d5f9e"
   }
  },
  "maker": "Endorphines",
@@ -2019,7 +2018,7 @@
    "color": "$red"
   },
   {
-   "text": "Ab",
+   "text": "A♭",
    "at": [
     8.35,
     80.24
@@ -2031,7 +2030,7 @@
    "color": "$blue"
   },
   {
-   "text": "A#",
+   "text": "A♯",
    "at": [
     43.23,
     80.24
@@ -2043,7 +2042,7 @@
    "color": "$red"
   },
   {
-   "text": "Ab",
+   "text": "A♭",
    "at": [
     85.1,
     80.24
@@ -2055,7 +2054,7 @@
    "color": "$blue"
   },
   {
-   "text": "A#",
+   "text": "A♯",
    "at": [
     119.98,
     80.24
@@ -2377,24 +2376,6 @@
    "weight": 500,
    "length": 10.0,
    "color": "$blue"
-  },
-  {
-   "ring": [
-    25.09,
-    71.17
-   ],
-   "r": 14.6,
-   "fill": "$flange",
-   "color": "$flange"
-  },
-  {
-   "ring": [
-    102.42,
-    71.17
-   ],
-   "r": 14.6,
-   "fill": "$flange",
-   "color": "$flange"
   }
  ]
 }

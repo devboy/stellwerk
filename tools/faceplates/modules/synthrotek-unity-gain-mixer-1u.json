@@ -20,7 +20,7 @@
     ],
     "cap": 1
   },
-  "screwStyle": "slot",
+  "screwStyle": "notch",
   "type": {
     "all": {
       "weight": 800
