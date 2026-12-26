@@ -82,6 +82,7 @@ export function useRacks(
     {
       id: 'planning.racks',
       title: 'All racks',
+      inMenu: 'All racks',
       words: 'variations switch open manage rename delete versions',
       group: 'Plan',
       keys: ['b'],
@@ -126,6 +127,7 @@ export function useRacks(
       look: 'remove',
       words: 'remove trash',
       group: 'Plan',
+      detail: canDelete(workspace, open.id) ? undefined : 'Your only rack can’t be deleted',
       when: () => canDelete(workspace, open.id),
       run: () => askToDelete(open.id),
     },
@@ -170,31 +172,12 @@ export function useRacks(
       })),
   ];
 
-  /** The list at the top of the rack menu. */
-  const racks: MenuEntry[] = families.flatMap(({ rack, variations }) =>
-    [rack, ...variations].map(version => {
-      const size = sizes.of(version.id);
-      return {
-        id: version.id,
-        group: 'Racks',
-        label: version.name,
-        fact: size && counted(size.modules, 'module'),
-        checked: version.id === open.id,
-        inset: version !== rack,
-        find: true,
-        run: () => switchTo(version.id),
-      };
-    }),
-  );
-
   return {
     actions,
     title: {
       mark: families.some(({ variations }) => variations.some(({ id }) => id === open.id)) ? 'Variation' : undefined,
       text: open.name,
       locked: planner.locked,
-      racks,
-      onMenu: readSizes,
       naming:
         naming === open.id
           ? {
