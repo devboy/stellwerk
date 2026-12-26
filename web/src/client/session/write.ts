@@ -7,7 +7,7 @@ import { messageOf, type SessionStore } from './store.ts';
 export type Write = {
   what: 'change' | 'undo' | 'redo';
   target?: Project;
-  operation(revision: string, rack: string | undefined): Promise<RackState>;
+  operation(revision: string): Promise<RackState>;
   matches?(stored: Project): boolean;
   unsaved: { recoveryDraft?: Project; recoveryImportFile?: File };
 };
@@ -16,13 +16,12 @@ export type Write = {
  * One write, and whatever became of it. True if the change is saved. Otherwise the unsaved copy is kept, and the history
  * forgotten if the stored project is no longer the one it leads to.
  */
-export function createWrite(racks: Racks, store: SessionStore, history: SessionHistory) {
+export function createWrite(rack: string | undefined, racks: Racks, store: SessionStore, history: SessionHistory) {
   return async ({ what, target, operation, matches, unsaved }: Write): Promise<boolean> => {
-    const previous = store.state().snapshot?.project,
-      rack = store.state().document?.rack;
+    const previous = store.state().snapshot?.project;
     store.set({ saveState: 'saving' });
     try {
-      history.adopt(await operation(store.state().snapshot!.revision, rack));
+      history.adopt(await operation(store.state().snapshot!.revision));
       store.set({ saveState: 'saved' });
       return true;
     } catch (cause) {
@@ -30,11 +29,8 @@ export function createWrite(racks: Racks, store: SessionStore, history: SessionH
       try {
         stored = await racks.loadRack({ rack });
       } catch {
-        store.set({
-          needsReload: true,
-          saveState: 'uncertain',
-          error: `The app got no answer, so your ${what} may not be saved. Reload to check.`,
-        });
+        store.set({ needsReload: true, saveState: 'uncertain' });
+        store.fail(`The app got no answer, so your ${what} may not be saved. Reload to check.`);
         store.recover(unsaved);
         history.forget();
         return false;
@@ -42,17 +38,17 @@ export function createWrite(racks: Racks, store: SessionStore, history: SessionH
       history.adopt(stored);
       const outcome = reconcile({ previous, target, stored: stored.project, matches });
       if (outcome === 'applied') {
-        store.set({ saveState: 'saved', error: 'Your change is saved, although the connection was interrupted.' });
+        store.set({ saveState: 'saved' });
+        store.fail('Your change is saved, although the connection was interrupted.');
         return true;
       }
       store.recover(unsaved);
-      if (outcome === 'refused') store.set({ saveState: 'rejected', error: messageOf(cause) });
-      else {
-        store.set({
-          needsReload: true,
-          saveState: 'uncertain',
-          error: `The project was changed elsewhere. Your ${what} was not applied. Reload to continue.`,
-        });
+      if (outcome === 'refused') {
+        store.set({ saveState: 'rejected' });
+        store.fail(messageOf(cause));
+      } else {
+        store.set({ needsReload: true, saveState: 'uncertain' });
+        store.fail(`The project was changed elsewhere. Your ${what} was not applied. Reload to continue.`);
         history.forget();
       }
       return false;

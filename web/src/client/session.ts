@@ -1,12 +1,14 @@
 /**
- * The open rack and everything that changes it: opening, saving, undo and redo, imports, and what to do when a save does
- * not work. It knows no view; `useProject` is how React sees it.
+ * One rack and everything that changes it: opening, saving, undo and redo, imports, and what to do when a save does not
+ * work. Several can be open beside each other; `desk/racks` holds them. It knows no view.
  */
 import type { ImportedModules, ModuleChoice, ModuleImport, Project, RackSave, RackState } from '../generated/contracts';
 import { RACK_ID } from '../planning/model/workspace.ts';
+import type { Way } from './desk/journal.ts';
 import type { KeptHistory } from './historyStore';
 import { preserveProjectReferences, sameContent } from '../model/preserveProjectReferences.ts';
 import { createSessionHistory } from './session/history.ts';
+import { createPage, type Page } from './session/page.ts';
 import { createSessionStore, messageOf } from './session/store.ts';
 import { createWrite } from './session/write.ts';
 
@@ -48,50 +50,47 @@ export type SessionState = History & {
   recoveryFrom: Document | null;
 };
 
-const START: SessionState = {
+export const START = {
   snapshot: null,
   document: null,
   busy: false,
-  error: '',
-  saveState: 'unknown',
+  saveState: 'unknown' as SaveState,
   needsReload: false,
   past: [],
   future: [],
   lastChange: null,
-  recoveryDraft: null,
-  recoveryImportFile: null,
-  recoveryFrom: null,
 };
 
-export function createSession(racks: Racks, histories: Histories) {
+/** The session of one rack; `rack` is undefined for the live one. */
+export function createSession(rack: string | undefined, racks: Racks, histories: Histories, page: Page = createPage()) {
   /** Another window has changed something while this one was busy. */
   let behind = false;
-  const store = createSessionStore(START, () => {
+  const store = createSessionStore(START, page, () => {
     if (behind) void follow();
   });
-  const { set, run } = store;
-  const history = createSessionHistory(store, histories);
-  const write = createWrite(racks, store, history);
+  const { set } = store;
+  const history = createSessionHistory(rack, store, histories);
+  const write = createWrite(rack, racks, store, history);
 
   const writable = () => {
     const { snapshot, needsReload } = store.state();
     return snapshot && !needsReload ? snapshot.project : null;
   };
-  const save = (madeIn: string, project: Project) => (revision: string, rack: string | undefined) =>
-    racks.saveRack({ rack, revision, madeIn, project });
+  const save = (project: Project) => (revision: string) =>
+    racks.saveRack({ rack, revision, madeIn: rack ?? RACK_ID, project });
+  const name = () => store.state().document?.name ?? 'your rack';
 
-  /** Opens a project; null is the live rack. */
-  const open = (wanted: Document | null) =>
-    run(async () => {
-      const rack = wanted?.rack;
+  const read = () =>
+    store.run(async () => {
       const [current, stored] = await Promise.all([racks.loadRack({ rack }), histories.read(rack)]);
       // A history also belongs to a rack with the same content, whose modules the library may have changed since. The
       // core brings each step up to date as it is saved.
       const kept =
         stored && (stored.etag === current.revision || sameContent(stored.project, current.project)) ? stored : null;
+      const { snapshot } = store.state(),
+        base = snapshot?.revision === current.revision ? snapshot.project : (kept?.project ?? snapshot?.project);
       set({
-        snapshot: kept ? preserveProjectReferences(kept.project, current) : current,
-        document: wanted,
+        snapshot: base ? preserveProjectReferences(base, current) : current,
         needsReload: false,
         saveState: 'saved',
       });
@@ -99,10 +98,13 @@ export function createSession(racks: Racks, histories: Histories) {
       else history.forget();
       return true;
     }, true);
+  /** Reads the rack and its history. Again, it brings the session up to date and keeps what did not change. */
+  let reading: Promise<boolean> | null = null;
+  const load = () => (reading ??= read().finally(() => (reading = null)));
 
   /** Takes over what another window has saved, with the history it kept. Nothing happens if the open rack is the same. */
   async function follow(): Promise<void> {
-    const { busy, snapshot, needsReload, document } = store.state();
+    const { busy, snapshot, needsReload } = store.state();
     if (busy) {
       behind = true;
       return;
@@ -110,79 +112,72 @@ export function createSession(racks: Racks, histories: Histories) {
     behind = false;
     // An unsaved copy or a conflict is dealt with first; reloading then brings everything up to date.
     if (!snapshot || needsReload || store.recovering()) return;
-    const rack = document?.rack,
-      { revision } = snapshot;
+    const { revision } = snapshot;
     try {
       const current = await racks.loadRack({ rack });
       const stored = current.revision === revision ? null : await histories.read(rack);
       // Something done here meanwhile counts more; it is judged against what is stored when it is saved.
       const now = store.state();
-      if (
-        current.revision === revision ||
-        now.busy ||
-        now.snapshot!.revision !== revision ||
-        now.document?.rack !== rack
-      )
-        return;
+      if (current.revision === revision || now.busy || now.snapshot!.revision !== revision) return;
       history.adopt(current);
       history.show(stored?.etag === current.revision ? stored : { past: [], future: [] });
     } catch (cause) {
-      set({ error: messageOf(cause) });
+      store.fail(messageOf(cause));
     }
   }
 
-  const step = (how: 'undone' | 'redone', madeIn: string) =>
-    run(async () => {
+  /** One step of its own history back or forth. An unsaved copy holds it up, unless it takes back half of a step. */
+  const step = (way: Way, despiteRecovery = false) =>
+    store.run(async () => {
       const project = writable(),
         { past, future } = store.state(),
-        target = (how === 'undone' ? past : future).at(-1);
+        target = (way === 'undo' ? past : future).at(-1);
       if (!project || !target) return false;
-      if (
-        !(await write({
-          what: how === 'undone' ? 'undo' : 'redo',
-          target,
-          operation: save(madeIn, target),
-          unsaved: { recoveryDraft: target },
-        }))
-      )
+      if (!(await write({ what: way, target, operation: save(target), unsaved: { recoveryDraft: target } })))
         return false;
-      history.stepped(how, past, future, project, target);
+      history.stepped(way === 'undo' ? 'undone' : 'redone', past, future, project, target);
       return true;
-    });
+    }, despiteRecovery);
 
   /** A file that went in is no longer an unsaved one. */
   const done = (file: File) => {
-    if (store.state().recoveryImportFile === file) store.recover({ recoveryImportFile: null });
+    if (store.state().recoveryImportFile === file) page.set({ recoveryImportFile: null });
   };
 
   return {
     subscribe: store.subscribe,
     state: store.state,
-    open,
-    reload: () => open(store.state().document),
+    name,
+    /** Is told which rack it is and how it is called, as it comes to hand. What was said about it before is past. */
+    take(document: Document | null) {
+      set({ document, lastChange: null, saveState: store.state().snapshot ? 'saved' : store.state().saveState });
+    },
+    load,
+    ready: () => !!store.state().snapshot && !store.state().needsReload,
+    busy: () => store.state().busy,
     follow,
-    commit: (madeIn: string, change: Change, lead?: ReadonlySet<string>, named?: { title: string }) =>
-      run(async () => {
+    has: (way: Way) => store.state()[way === 'undo' ? 'past' : 'future'].length > 0,
+    revision: () => store.state().snapshot?.revision,
+    /** Brings the rack up to date and says why it cannot be changed, or null. */
+    async obstacle(): Promise<string | null> {
+      await follow();
+      if (store.recovering()) return 'Download or discard the unsaved copy before changing anything else.';
+      return store.state().needsReload ? `${name()} has to be loaded again first` : null;
+    },
+    step,
+    commit: (change: Change, lead?: ReadonlySet<string>, named?: { title: string }) =>
+      store.run(async () => {
         const project = writable();
         if (!project) return false;
         const next = change(project);
         if (next === project) return false;
-        if (
-          !(await write({
-            what: 'change',
-            target: next,
-            operation: save(madeIn, next),
-            unsaved: { recoveryDraft: next },
-          }))
-        )
+        if (!(await write({ what: 'change', target: next, operation: save(next), unsaved: { recoveryDraft: next } })))
           return false;
         history.changed(project, next, { ...named, lead });
         return true;
       }),
-    undo: (madeIn: string) => step('undone', madeIn),
-    redo: (madeIn: string) => step('redone', madeIn),
     applyBundle: (bundle: File, choices: ModuleChoice[], target: Project, matches: (stored: Project) => boolean) =>
-      run(async () => {
+      store.run(async () => {
         const project = writable();
         if (!project) return false;
         const applied = await write({
@@ -190,7 +185,7 @@ export function createSession(racks: Racks, histories: Histories) {
           target,
           matches,
           unsaved: { recoveryImportFile: bundle },
-          operation: async (revision, rack) => ({
+          operation: async revision => ({
             ...(await racks.importModules({ rack, revision, madeIn: rack ?? RACK_ID, bundle, choices })),
             warnings: [],
           }),
@@ -200,8 +195,6 @@ export function createSession(racks: Racks, histories: Histories) {
         done(bundle);
         return true;
       }),
-    discardRecovery: () => set({ recoveryDraft: null, recoveryImportFile: null, recoveryFrom: null, error: '' }),
-    dismissError: () => set({ error: '' }),
     dismissLastChange: () => set({ lastChange: null }),
   };
 }
