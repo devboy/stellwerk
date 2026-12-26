@@ -47,13 +47,6 @@ type RackSave struct {
 	Project project.Project `json:"project" wire:"body"`
 }
 
-type RackImport struct {
-	Rack     string `json:"rack,omitempty" wire:"rack"`
-	Revision string `json:"revision" wire:"revision"`
-	MadeIn   string `json:"madeIn,omitempty" wire:"made-in"`
-	YAML     []byte `json:"yaml" wire:"raw,application/yaml"`
-}
-
 type CSVUpload struct {
 	CSV []byte `json:"csv" wire:"part,file"`
 }

@@ -12,7 +12,6 @@ import (
 type Racks interface {
 	LoadRack(context.Context, RackQuery) (RackState, error)
 	SaveRack(context.Context, RackSave) (RackState, error)
-	ImportRack(context.Context, RackImport) (RackState, error)
 	ExportRack(context.Context, RackQuery) (File, error)
 }
 

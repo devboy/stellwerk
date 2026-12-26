@@ -79,50 +79,7 @@ func TestConditionalServiceWritesRejectStaleRevision(t *testing.T) {
 	if err != nil || got.Name != "first" {
 		t.Fatalf("stale save changed current project: %q (%v)", got.Name, err)
 	}
-	encoded, err := EncodeYAML(second)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if _, _, _, err = s.ImportYAMLIfMatch(encoded, revision); err == nil {
-		t.Fatal("stale import unexpectedly succeeded")
-	}
-	_, _, nextRevision, err := s.Snapshot()
-	if err != nil {
-		t.Fatal(err)
-	}
-	if _, _, _, err = s.ImportYAMLIfMatch(encoded, nextRevision); err != nil {
-		t.Fatalf("matching import failed: %v", err)
-	}
 }
-func TestServiceFailedImportIsAtomicAndReloads(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "project.json")
-	s, e := filestore.OpenProject(path, "")
-	if e != nil {
-		t.Fatal(e)
-	}
-	p := Fixture()
-	if e = save(s, p); e != nil {
-		t.Fatal(e)
-	}
-	if _, _, _, e = s.ImportYAMLIfMatch([]byte("version: 1\nunknown: true\n"), ""); e == nil {
-		t.Fatal("invalid import accepted")
-	}
-	reloaded, e := filestore.OpenProject(path, "")
-	if e != nil {
-		t.Fatal(e)
-	}
-	got, _, _, e := reloaded.Snapshot()
-	if e != nil {
-		t.Fatal(e)
-	}
-	if got.Name != "test" {
-		t.Fatalf("failed import changed saved state: %s", got.Name)
-	}
-	if _, e = os.Stat(path); e != nil {
-		t.Fatal(e)
-	}
-}
-
 func TestSaveMayMakeAnOverFullRowLessFull(t *testing.T) {
 	p := Fixture()
 	p.Case.Rows[0].CapacityHP = 3 // both 4 HP modules together are far too wide

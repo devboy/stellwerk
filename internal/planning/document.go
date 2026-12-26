@@ -77,10 +77,3 @@ func (d Document) SaveIfMatch(p project.Project, etag string) ([]string, string,
 	warnings, revision, err := d.Service.SaveIfAllowed(p, d.untag(etag), d.allows)
 	return warnings, d.tag(revision), err
 }
-
-func (d Document) ImportYAMLIfMatch(data []byte, etag string) ([]string, project.Project, string, error) {
-	d.store.mu.Lock()
-	defer d.store.mu.Unlock()
-	warnings, p, revision, err := d.Service.ImportYAMLIfAllowed(data, d.untag(etag), d.allows)
-	return warnings, p, d.tag(revision), err
-}
