@@ -29,7 +29,8 @@ export function createDeskCamera({ director, overlay }: Watched) {
     const stands = next?.inHand ? stood : placesOf(next);
     if (stands !== stood) director.refit();
     stood = stands;
-    const raised = next?.revealRaised ? next.things.find(thing => thing.id === next.raised) : undefined;
+    const keyed = next?.cableInHand && !next.pointedBack && next.chosen?.on === 'jack' ? next.chosen.thing : null,
+      raised = next?.things.find(thing => thing.id === keyed);
     if (raised?.kind === 'gear' && raised.id !== shown) {
       director.unreveal();
       director.reveal(backCorners(raised).map(corner => corner.applyMatrix4(overlay.matrixWorld)));

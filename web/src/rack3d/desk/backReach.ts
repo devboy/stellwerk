@@ -36,6 +36,5 @@ export function backReach(thing: ThingView & { kind: 'gear' }, toScreen: ToScree
     body: hullOf(body),
     plate: hullOf([a, b, c, d]),
     full: hullOf([...body, a, b, c, d]),
-    edge: [a, c],
   };
 }
