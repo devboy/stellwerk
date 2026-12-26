@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { Swatch } from '../design';
-import { PALETTE } from '../model/commands';
+import { colorName, PALETTE } from '../model/cableColor';
 
-/** The seven colours with their numbers, and any other one. */
+/** The colours a cable comes in, with their numbers, and any other one. */
 export function ColorRow({ value, onPick }: { value: string | undefined; onPick(color: string): void }) {
   const custom = useRef<HTMLInputElement>(null),
     pick = useRef(onPick),
@@ -24,7 +24,7 @@ export function ColorRow({ value, onPick }: { value: string | undefined; onPick(
         <Swatch
           key={color}
           color={color}
-          name={`Colour ${index + 1}`}
+          name={`Colour ${index + 1}, ${colorName(color)}`}
           on={value === color}
           onClick={() => {
             if (color !== value) onPick(color);

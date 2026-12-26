@@ -2,7 +2,6 @@ import type { Project } from '../generated/contracts.ts';
 import { indexProject } from '../model/projectIndex.ts';
 import type { Cabinet } from './cabinet.ts';
 import type { Floor } from './cableShading.ts';
-import { EXTERNAL_BOX } from './externalGear.ts';
 import { panelSize } from './faceplates.ts';
 import { isParked, MODULE_DEPTH_MM } from './moduleObject.ts';
 import { boxSolid, extrudedSolid, type Obstacle } from './obstacles.ts';
@@ -11,6 +10,7 @@ import { SPEAKER } from './scenery/speakers.ts';
 import {
   DESK_THICKNESS,
   planRack,
+  type Bounds3,
   type GearFootprint,
   type GearSlot,
   type RackLayout,
@@ -19,7 +19,7 @@ import {
 
 /** Cables cross a populated panel on top of its knobs, not through them. */
 const KNOB_CLEARANCE = 9;
-const GEAR_HEIGHT = Math.max(EXTERNAL_BOX.height, MODULE_DEPTH_MM + 3);
+const GEAR_HEIGHT = MODULE_DEPTH_MM + 3;
 
 /** Footprints of everything that lies beside the case, in project order, followed by what is about to join it. */
 function gearFootprints(project: Project, alsoParked: ReadonlySet<string> = new Set()): GearFootprint[] {
@@ -33,8 +33,6 @@ function gearFootprints(project: Project, alsoParked: ReadonlySet<string> = new 
     const definition = drawn(instance);
     if (!definition) return [];
     const { width, height } = panelSize(definition);
-    if (instance.status === 'external')
-      return [{ id: instance.id, width: width + EXTERNAL_BOX.rim * 2, depth: height + EXTERNAL_BOX.rim * 2 }];
     return isParked(instance, placements.has(instance.id)) || alsoParked.has(instance.id)
       ? [{ id: instance.id, width, depth: height }]
       : [];
@@ -44,7 +42,7 @@ function gearFootprints(project: Project, alsoParked: ReadonlySet<string> = new 
 /** `before` is the layout until now; gear stays where it lay, whatever comes or goes around it. */
 export function planBeside(
   project: Project,
-  cabinet: Cabinet,
+  cabinet: { bounds: Bounds3 },
   before?: RackLayout,
   alsoParked?: ReadonlySet<string>,
 ): RackLayout {

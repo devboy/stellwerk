@@ -1,3 +1,4 @@
+import { rimStyle } from '../../model/cableColor.ts';
 import type { ReactNode } from 'react';
 import type { PublicCable, PublicJack, PublicPatch } from './publicPatch.ts';
 import { RackDrawing } from './RackDrawing.tsx';
@@ -70,7 +71,12 @@ const End = ({ module, jack }: PublicJack): ReactNode => (
 function Cable({ cable, index }: { cable: PublicCable; index: number }) {
   return (
     <li>
-      <button type="button" data-shows={index} aria-pressed="false" style={{ color: cable.color }}>
+      <button
+        type="button"
+        data-shows={index}
+        aria-pressed="false"
+        style={{ color: cable.color, ...rimStyle(cable.color) }}
+      >
         <i aria-hidden="true" />
         <End {...cable.from} />
         <End {...cable.to} />
@@ -94,7 +100,12 @@ function CableList({ patch: { groups, cables } }: Pick<PageProps, 'patch'>) {
         <section key={name}>
           <h3>
             {color ? (
-              <button type="button" data-shows={own.join(' ')} aria-pressed="false" style={{ color }}>
+              <button
+                type="button"
+                data-shows={own.join(' ')}
+                aria-pressed="false"
+                style={{ color, ...rimStyle(color) }}
+              >
                 <i aria-hidden="true" />
                 <span>{name}</span>
               </button>
@@ -161,6 +172,25 @@ export function SharePage(props: PageProps) {
               <img src="turn/1.jpg" alt="The rack from the side" loading="lazy" draggable={false} />
               <button type="button">Look around</button>
               <p hidden>Drag to look around</p>
+            </section>
+          )}
+          {patch.desk && (
+            <section className="modules">
+              <h2>On the desk</h2>
+              <ul>
+                {patch.desk.gear.map(({ maker, model, count }) => (
+                  <li key={`${maker} ${model}`}>
+                    <b>{count > 1 ? `${count} × ${model}` : model}</b> {maker}
+                  </li>
+                ))}
+              </ul>
+              <ul>
+                {patch.desk.cables.map(({ from, to, color }, index) => (
+                  <li key={index} style={{ color }}>
+                    {from} → {to}
+                  </li>
+                ))}
+              </ul>
             </section>
           )}
           <section className="modules">

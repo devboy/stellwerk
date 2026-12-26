@@ -7,7 +7,7 @@ import type { useProject } from '../client/useProject';
 import { SPEAKERS, type DeskEnd, type DeskOp, type Project } from '../generated/contracts.ts';
 import { endName, portAt, SPEAKER_JACKS } from '../model/desk/cables.ts';
 import { gearControls, gearPorts } from '../hardware/gearFace.ts';
-import { deskFor } from '../model/desk/deskSize.ts';
+import { deskUnder } from '../model/desk/deskSize.ts';
 import { rectAround, type Point } from '../model/desk/outline.ts';
 import { plusPlace } from '../model/desk/plusPlace.ts';
 import { positioningOf } from '../model/knobPosition.ts';
@@ -22,10 +22,11 @@ import { deskChanges } from './changes.ts';
 import { meaningOfClick } from './clicks.ts';
 import { deskActions } from './deskActions.ts';
 import { DeskPlus } from './DeskChoice.tsx';
+import type { BarThings } from './DeskBar.tsx';
 import { landing, type Asked } from './landing.ts';
 import { DeskMenus } from './DeskMenus.tsx';
 import { deskDoings } from './doings.ts';
-import { outlineOf } from './layout.ts';
+import { outlinesOf } from './layout.ts';
 import { patchLines } from './patchList.ts';
 import { cableViews, thingViews } from './sceneViews.ts';
 import { spokenDesk } from './spoken.ts';
@@ -33,6 +34,7 @@ import { useChosen } from './useChosen.ts';
 import { useDeskCable } from './useDeskCable.ts';
 import { useDeskState } from './useDeskState.ts';
 import { useGearTurning } from './useGearTurning.ts';
+import { useSpeakerStep } from './useSpeakerStep.ts';
 import { useThingHand } from './useThingHand.ts';
 
 /** The sheet with what can be put on the desk. */
@@ -95,7 +97,7 @@ export function useDesk(options: Options) {
     return device ? { gear: device, values: thing!.values ?? {} } : null;
   };
   const turning = useGearTurning(deviceAt, change);
-  /** What is pointed at, as far as a back folds up for it. */
+  /** The device whose back the pointer has folded up. */
   const [pointed, setPointed] = useState<string | null>(null);
   /** The desk cable whose note is being written. */
   const [noting, setNoting] = useState<string | null>(null),
@@ -201,16 +203,21 @@ export function useDesk(options: Options) {
           selectedThing: thingHand.now?.thing.id ?? (chosen?.on === 'thing' ? chosen.thing : null),
           selectedCable: chosen?.on === 'cable' ? chosen.cable : null,
           chosen: chosen && (chosen.on === 'jack' || chosen.on === 'control') ? chosen : null,
-          raised: hand.hand.kind === 'cable' ? (pointed ?? (chosen?.on === 'jack' ? chosen.thing : null)) : null,
+          raised:
+            hand.hand.kind === 'cable'
+              ? (pointed ?? (chosen?.on === 'jack' ? chosen.thing : null))
+              : hand.hand.kind === 'empty'
+                ? pointed
+                : null,
+          revealRaised: !pointed,
           inHand: thingHand.now ? { thing: thingHand.now.thing.id, fits: !thingHand.why, why: thingHand.why } : null,
           cableInHand:
             hand.hand.kind === 'cable'
               ? { plugged: cable.plugged, color: cable.color, cable: cable.moving?.id ?? null }
               : null,
-          size: desk!.size ?? null,
           invites: cable.invites,
           onDeskClick: click,
-          onDeskPoint: target => setPointed(target && 'thing' in target ? target.thing : null),
+          onRaiseBack: setPointed,
           deskTurnOf(target) {
             // A drag over a device that is not chosen moves the picture, so that nothing is turned in passing.
             if (!empty || target.on !== 'control' || chosenDevice !== target.thing) return null;
@@ -236,10 +243,8 @@ export function useDesk(options: Options) {
 
   const plusAt = useMemo((): Point | null => {
     if (!standing.length || !project) return null;
-    const outlines = standing.map(outlineOf),
-      first = rectAround(outlines[0]!),
-      top = deskFor(first, outlines.slice(1).map(rectAround), (first.minX + first.maxX) / 2);
-    return plusPlace(outlines, top);
+    const outlines = standing.flatMap(outlinesOf);
+    return plusPlace(outlines, deskUnder(outlines));
   }, [standing]);
   const quiet = empty && !chosen && selected.selection.kind === 'nothing' && !focusedId && !sheet && !lookOnly;
   const openChoice = () => {
@@ -253,6 +258,7 @@ export function useDesk(options: Options) {
       standing,
       atHand,
       shown,
+      quiet,
       lookOnly,
       hand: hand.hand.kind,
       held: thingHand.now?.thing.id ?? null,
@@ -273,6 +279,7 @@ export function useDesk(options: Options) {
       },
       take: thing => take(thing, null),
       takeAway,
+      takeRackAway: () => takeAway(atHand),
       openRack,
       nudge: thingHand.nudge,
       turnThing: thingHand.turn,
@@ -294,6 +301,19 @@ export function useDesk(options: Options) {
       },
     },
   );
+
+  const speakerActions = useSpeakerStep({
+    project,
+    desk,
+    rack,
+    rackName,
+    selection: selected.selection,
+    focusedId,
+    available: empty && !lookOnly && options.canChange,
+    camera,
+    notify,
+    changeTogether: step => changeDesk(operations => operations.changeTogether(step)),
+  });
 
   const chosenEnd: DeskEnd | null = chosen?.on === 'jack' ? { thing: chosen.thing, port: chosen.id } : null,
     chosenPort = chosenEnd && portAt(parts, chosenEnd);
@@ -325,7 +345,7 @@ export function useDesk(options: Options) {
           onTakeAway={takeAway}
         />
       ),
-    actions: deskActions(doings),
+    actions: [...speakerActions, ...deskActions(doings)],
     /** Set while a thing is moved, with why it does not fit where it is. */
     held: thingHand.now ? { thing: thingHand.now.thing.id, name: thingHand.now.name, why: thingHand.why } : null,
     cableFrom,
@@ -367,12 +387,33 @@ export function useDesk(options: Options) {
       return true;
     },
     putBack: thingHand.putBack,
+    /** What the bar at the top names; the rack at hand is always among the racks. */
+    bar: {
+      racks: standing.flatMap(({ thing, name }) =>
+        thing.rack ? [{ id: thing.id, name, atHand: thing.id === atHand, go: () => openRack(thing.id) }] : [],
+      ),
+      gear: standing.flatMap(({ thing, name }) =>
+        thing.gear
+          ? [
+              {
+                id: thing.id,
+                name,
+                go() {
+                  choose({ on: 'thing', thing: thing.id });
+                  camera({ to: 'desk' });
+                },
+              },
+            ]
+          : [],
+      ),
+      add: openChoice,
+    } satisfies BarThings,
     choice: {
       gear: [...gear.values()],
       racks: state.offers,
       /** A rack that is asked for now is to stand on this desk. */
-      askForRack() {
-        asked.current = { desk, rack, standing, known: new Set([rack, ...state.ownRacks]) };
+      askForRack(wanted = true) {
+        asked.current = wanted ? { desk, rack, standing, known: new Set([rack, ...state.ownRacks]) } : null;
       },
       putGear,
       putRack(id: string) {

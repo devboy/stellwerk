@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { interfaceScale } from '../../design/scale.ts';
-import { PALETTE } from '../../model/commands.ts';
+import { PALETTE } from '../../model/cableColor.ts';
 import type { Scene3DProps } from './updates.ts';
 import { createCaseKit } from '../body/kit.ts';
 import { createCableLayer } from '../cableLayer.ts';
@@ -70,7 +70,6 @@ export function assembleRack(host: HTMLElement, { props, changed, moved, onHand,
   // What works on one rack works on whichever is at hand.
   const model = following(() => things.hand()),
     modules = following(() => things.hand().modules),
-    external = following(() => things.hand().external),
     batches = following(() => things.hand().batches);
   const cables = createCableLayer(),
     counts = createStackCounts(),
@@ -118,7 +117,6 @@ export function assembleRack(host: HTMLElement, { props, changed, moved, onHand,
     rig,
     model,
     modules,
-    external,
     batches,
     things,
     speakers,

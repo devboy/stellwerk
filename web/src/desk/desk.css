@@ -1,12 +1,16 @@
 /* Devices and cases are drawn at one scale, so that their sizes compare. */
 .desk-choice { display: grid; gap: var(--gap-3); }
+.desk-choice section { display: grid; gap: var(--gap-2); }
+.desk-choice__over { justify-self: start; }
 .desk-choice section > div { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-2); align-items: end; }
-.desk-offer { display: grid; gap: 4px; justify-items: start; align-content: end; padding: var(--gap-2); border: 1px solid transparent; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.desk-offer { display: grid; gap: 4px; justify-items: start; align-content: end; padding: var(--gap-2); border: 1px solid transparent; border-radius: 6px; scroll-margin-top: 56px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .desk-offer:hover, .desk-offer:focus-visible { border-color: var(--light-3); }
 .desk-offer__outline { width: calc(var(--width) * 0.3px); height: calc(var(--depth) * 0.3px); border: 1px solid var(--light-3); border-radius: 2px; }
 .desk-offer__top { width: calc(var(--width) * 0.3px); max-width: 100%; }
 .desk-offer__top .thumbnail { width: 100%; }
 .desk-offer small { color: var(--light-3); }
-.desk-plus { display: inline-flex; border-radius: 50%; opacity: 0.6; }
-.desk-plus:hover, .desk-plus:focus-within { opacity: 1; }
-.desk-plugs { color: var(--light-3); }
+.desk-plus { display: inline-flex; }
+/* Like the handles of the case; it answers from a little further off than it is drawn. */
+.desk-plus button { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--light); box-shadow: 0 0 0 1.5px rgb(0 0 0 / .55), var(--shadow-near); color: var(--ink); }
+.desk-plus button:hover { background: var(--light); color: var(--ink); }
+.desk-plus button::before { content: ''; position: absolute; inset: -14px; border-radius: 50%; }

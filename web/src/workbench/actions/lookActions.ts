@@ -19,8 +19,11 @@ const ARROWS: Record<Direction, [hp: number, rows: number]> = {
 };
 
 /** Selecting by keys, looking closer, and where the camera stands. */
-export function lookActions(w: WorkbenchInside, { empty, primary, jack, knob, carriesModules }: Chosen): Action[] {
+export function lookActions(w: WorkbenchInside, chosen: Chosen): Action[] {
+  const { empty, primary, jack, knob, carriesCable, cables, carriesModules } = chosen;
   const { project, selection } = w;
+  /** With a cable in the hand or chosen, the numbers are its colours. */
+  const colouring = carriesCable || cables.length > 0;
   /** A cable that was just plugged in is selected instead of its module, but in focus the module is still the one meant. */
   const here = primary ?? w.focusedId;
   const stepJack = (step: 1 | -1) => {
@@ -118,6 +121,7 @@ export function lookActions(w: WorkbenchInside, { empty, primary, jack, knob, ca
       words: 'fit home',
       group: 'Look around',
       keys: ['0'],
+      when: () => !colouring,
       run: () => w.camera({ to: 'rack' }),
       hint: w.lost ? { label: 'Whole rack', rank: -1 } : undefined,
     },
@@ -145,7 +149,7 @@ export function lookActions(w: WorkbenchInside, { empty, primary, jack, knob, ca
       words: 'actual size zoom',
       group: 'Look around',
       keys: ['9'],
-      when: () => w.view === '2D',
+      when: () => w.view === '2D' && !colouring,
       run: () => w.camera({ to: 'actual' }),
     },
     ...(

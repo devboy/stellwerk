@@ -10,6 +10,9 @@
 .studio:has(.k-sheet--beside) .top-left { z-index: calc(var(--over-sheet) + 1); }
 .top-right { right: calc(var(--edge) - 6px); }
 .top-left h1 { display: flex; font-size: var(--text-m); font-weight: 620; }
+.desk-bar__name { color: var(--light-3); font: inherit; }
+.desk-bar__at-hand .k-menu-trigger:not([aria-expanded='true']) { background: var(--lit); }
+.top-left h1 .k-menu-trigger, .desk-bar__list .k-menu-trigger { color: var(--light); }
 .rack-name { max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 1279px) { .rack-name { max-width: 112px; } }
 /* On a phone the two bars don't fit beside each other. */
@@ -62,9 +65,10 @@
 
 .drag-tip { position: fixed; z-index: var(--over-notice); margin: 22px 0 0 14px; padding: 9px 14px; border-radius: var(--round); pointer-events: none; }
 .edge-holder { position: absolute; z-index: var(--over-labels); left: var(--edge); bottom: 22px; display: flex; align-items: flex-start; padding-top: 5px; }
-.edge-holder__rail { position: absolute; top: 9px; left: -6px; width: calc(7 * 17px + 12px); height: 4px; border-radius: 2px; background: linear-gradient(#8b8d90, #3a3c3f); box-shadow: 0 2px 5px rgb(0 0 0 / .6); }
+.edge-holder__rail { position: absolute; top: 9px; left: -6px; height: 4px; border-radius: 2px; background: linear-gradient(#8b8d90, #3a3c3f); box-shadow: 0 2px 5px rgb(0 0 0 / .6); }
 .edge-holder button { position: relative; width: 17px; padding: 0; border: 0; background: none; cursor: pointer; }
 .edge-holder svg { display: block; overflow: visible; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .5)); }
+.edge-holder button :is(path, rect) { filter: drop-shadow(0 0 .8px var(--rim, transparent)); }
 .edge-holder path { fill: none; stroke-width: 2.6; stroke-linecap: round; }
 .edge-holder button :is(path, rect) { transition: transform var(--quick) var(--settle); }
 .edge-holder button:is(:hover, :focus-visible) .edge-holder__front { transform: translateY(-7px); }
@@ -78,6 +82,7 @@
 .cable-menu__name { display: flex; flex-wrap: wrap; gap: 0 6px; font-weight: 600; }
 .cable-menu__name i { color: var(--light-3); font-style: normal; }
 .cable-menu__warning { color: var(--warn); }
+.cable-menu__plugs { color: var(--light-3); }
 .cable-menu__row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .cable-tags { display: grid; gap: var(--gap-2); }
 .cable-tags .cable-menu__row { gap: 6px 10px; }
@@ -131,6 +136,7 @@
 .studio:is([data-covered], [data-sheet='signal']) .focus-sheet { display: none; }
 .studio[data-covered] :is(.floating, .focus-sheet) { display: none; }
 .search-column { width: var(--list-width); max-height: 100%; display: flex; flex-direction: column; }
+.search-column__over { align-self: flex-start; margin-bottom: var(--gap-2); }
 /* A narrow window, also a zoomed one: the field keeps its words, and the bar gets the whole width, above the holder. */
 @media (max-width: 900px) {
   .search-place .k-search__line input { font-size: var(--text-l); }
@@ -141,9 +147,16 @@
 .nothing-found { margin: var(--gap-3) 0; color: var(--light-2); }
 .nothing-found .chip-button { color: var(--light); text-decoration: underline; text-underline-offset: 3px; }
 .hand-colours { display: inline-flex; gap: 2px; margin-left: var(--gap-1); }
+/* A phone has no number keys and no room for them: the dots alone, on a line of their own where it takes one. */
+@media (max-width: 600px) {
+  .hint-place .in-hand { flex-wrap: wrap; justify-content: center; row-gap: 0; }
+  .hand-colours { gap: 0; margin: 0; }
+  .hand-colours button { padding: 6px 5px; }
+  .hand-colours button span { display: none; }
+}
 .hand-colours button { display: inline-flex; align-items: center; gap: 4px; padding: 4px 6px; border: 0; border-radius: var(--round); background: none; color: var(--light); font: 600 var(--text-s)/1 var(--font); cursor: pointer; }
 .hand-colours button:is(:hover, :focus-visible, [aria-pressed=true]) { background: var(--lit-more); outline: none; }
-.hand-colours i { width: 12px; height: 12px; border-radius: 50%; background: var(--colour); box-shadow: 0 0 0 1px rgb(0 0 0 / .5); }
+.hand-colours i { width: 12px; height: 12px; border-radius: 50%; background: var(--colour); box-shadow: 0 0 0 1px var(--rim, rgb(0 0 0 / .5)); }
 
 /* The opening moment belongs to the rack alone. Then the controls come. */
 :is(.hint-place, .top-left, .top-right, .edge-holder, .look-card) { transition: opacity var(--travel); }

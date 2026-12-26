@@ -71,6 +71,7 @@ export function LargeSheets({ workbench, store, editor, onCaseDirty }: Props) {
         rack={workbench.document?.rack}
         open={sheet === 'library' || sheet === 'library:import' || !!opened}
         startOn={sheet === 'library:import' ? 'import' : 'grid'}
+        moduleFile={workbench.moduleFile}
         disabled={disabled}
         editor={editor}
         onClose={() => openSheet(null)}

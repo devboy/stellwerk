@@ -78,6 +78,11 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     onChange: showing.clear,
   });
   const lookedAt = useLookedAtDesk(shown?.table);
+  const [moduleFile, setModuleFile] = useState<File | null>(null);
+  // It is looked into once: the library opens without it the next time.
+  useEffect(() => {
+    if (sheet !== 'library:import') setModuleFile(null);
+  }, [sheet]);
   const ownDesk = useDesk({
     store,
     hand,
@@ -164,6 +169,12 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
         reload: load,
         patchName: shown?.name ?? pluggedIn ?? document?.name ?? patchName(saved.name),
         desk: store.desk?.revision ? store.desk.desk : null,
+        putNextRackOnDesk: wanted => desk.choice.askForRack(wanted),
+        moduleFile,
+        openModuleFile(file) {
+          setModuleFile(file);
+          openSheet('library:import');
+        },
         changeTogether: step => editing.changeDesk(operations => operations.changeTogether(step)),
         openDocument(next) {
           hand.putBack();

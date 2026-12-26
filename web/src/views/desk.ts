@@ -2,9 +2,9 @@
  * What both views get of a desk and what they ask of it. Lengths are millimetres of the desk's top, counted from the
  * middle of the first thing: x to the right, z towards the listener. A scene without a desk is one rack, as ever.
  */
-import type { DeskCable, DeskEnd, DeskSize, Gear, Place, Project } from '../generated/contracts';
+import type { DeskCable, DeskEnd, Gear, Place, Project } from '../generated/contracts';
 import type { CableSide } from '../model/cableInHand.ts';
-import type { Point, Size } from '../model/desk/outline.ts';
+import type { Footprint, Point } from '../model/desk/outline.ts';
 import type { Turn } from './rackGesture.ts';
 
 export type Values = Readonly<Record<string, number | string | boolean>>;
@@ -16,7 +16,7 @@ export type ThingView = {
   /** Where it stands now; the thing in hand stands where it is aimed. */
   place: Place;
   /** What it takes of the desk's top, not turned. */
-  footprint: Size;
+  footprint: Footprint;
 } & (
   | { kind: 'rack'; /** The rack at hand is also the scene's own project. */ project: Project }
   | {
@@ -29,8 +29,10 @@ export type ThingView = {
 export type DeskCableView = DeskCable & {
   /** An end whose jack is gone: the cable lies loose beside that thing. */
   loose: Readonly<Record<CableSide, boolean>>;
-  /** As in "3.5 to 6.35 mm" where its two plugs differ, else null. */
-  plugs: string | null;
+  /** As in "MIDI, DIN to 3.5 mm TRS" or "3.5 to 6.35 mm", where there is something to say. */
+  words: string | null;
+  /** What deserves a second look about it, or null. */
+  hint: string | null;
 };
 
 /** A cable in the hand on a desk. While `plugged` is on another thing than the rack at hand, it is drawn from there. */
@@ -63,12 +65,12 @@ export type DeskState = {
   selectedCable: string | null;
   /** The jack or control chosen on gear. */
   chosen: { thing: string; on: 'jack' | 'control'; id: string } | null;
-  /** The one device whose back is folded up: the one pointed at or chosen while a cable is in the hand. */
+  /** The one device whose back is folded up. */
   raised: string | null;
+  /** It was folded up by keys, so the camera has to see to it that it is in the picture. */
+  revealRaised: boolean;
   inHand: ThingInHand | null;
   cableInHand: DeskCableInHand | null;
-  /** A size that was set; without one the desk is as large as its things need. */
-  size: DeskSize | null;
   /** Whether the cable in hand could well go into this jack, so that it is ringed. */
   invites(end: DeskEnd): boolean;
 };
@@ -76,7 +78,8 @@ export type DeskState = {
 export type DeskActions = {
   /** A click, told apart from a drag as on the rack. With a thing in hand, any click puts it down. */
   onDeskClick(target: DeskTarget, shift: boolean): void;
-  onDeskPoint(target: DeskTarget | null): void;
+  /** The back of this device is to fold up, as the pointer asks, or none. */
+  onRaiseBack(thing: string | null): void;
   /** A drag on this would turn it, or null. */
   deskTurnOf(target: DeskTarget): Turn | null;
   /** A plug of a cable between things is dragged out, whether that cable was chosen before or not. */

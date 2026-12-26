@@ -13,6 +13,8 @@ import type { FoundModules } from '../views/scene';
 import { tookPanel, useLastPanels } from '../views/lastPanels';
 import { findModules, type FoundModule } from './searchTerms';
 import { searchPlace } from '../views/searchPlace';
+import { DESK_CHOICE } from '../desk/useDesk';
+import { ADD_TO_DESK } from '../desk/words';
 
 type Row = Result & { found: FoundModule };
 /** The panel chosen in the list for one module. It holds until the words ask for another. */
@@ -186,6 +188,9 @@ export function ModuleSearch({ workbench }: { workbench: WorkbenchInside }) {
       }}
     >
       <div className="search-column" data-covers="left">
+        <button type="button" className="chip-button search-column__over" onClick={() => openSheet(DESK_CHOICE)}>
+          {ADD_TO_DESK}
+        </button>
         <Search
           label="Add a module"
           placeholder="Name, maker, 8hp, fits"

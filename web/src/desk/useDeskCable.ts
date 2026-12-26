@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import type { DeskCable, DeskEnd, DeskOp, Endpoint, Project } from '../generated/contracts.ts';
 import { otherSide, pluggedSide, type CableSide } from '../model/cableInHand.ts';
 import { addCable, removeCables } from '../model/commands.ts';
-import { cableHome, endName, portAt, sameEnd, unpluggable, usualPair, type DeskParts } from '../model/desk/cables.ts';
+import { unpluggable, usualPair } from '../model/cableWords.ts';
+import { cableHome, endName, portAt, sameEnd, type DeskParts } from '../model/desk/cables.ts';
 import type { HandControl } from '../workbench/useHand.ts';
 
 type Options = {

@@ -1,5 +1,10 @@
 package project
 
+import (
+	"slices"
+	"strings"
+)
+
 // The words and limits a project is written in. The TypeScript contract takes them from here.
 
 const (
@@ -84,13 +89,14 @@ const (
 	StatusOwned   InstanceStatus = "owned"
 	StatusOffRack InstanceStatus = "off-rack"
 	StatusPlanned InstanceStatus = "planned"
-	// StatusExternal is gear beside the rack, StatusSourceOnly a record of a source that is no real module.
-	StatusExternal   InstanceStatus = "external"
+	// StatusSourceOnly is a record of a source that is no real module.
 	StatusSourceOnly InstanceStatus = "source-only"
+	// Only read from earlier files, see Upgrade.
+	statusExternal InstanceStatus = "external"
 )
 
 func (InstanceStatus) Values() []InstanceStatus {
-	return []InstanceStatus{StatusOwned, StatusOffRack, StatusPlanned, StatusExternal, StatusSourceOnly}
+	return []InstanceStatus{StatusOwned, StatusOffRack, StatusPlanned, StatusSourceOnly}
 }
 
 type PortDirection string
@@ -180,3 +186,51 @@ type (
 func (Rotation) Values() []Rotation { return []Rotation{0, 180} }
 
 func (Orientation) Values() []Orientation { return []Orientation{0, 90, 180, 270} }
+
+// MidiType is how a MIDI jack that is no DIN socket is wired.
+type MidiType string
+
+const (
+	MidiTypeA          MidiType = "A"
+	MidiTypeB          MidiType = "B"
+	MidiTypeSwitchable MidiType = "switchable"
+	// MidiTypeBoth takes either by itself, without a switch.
+	MidiTypeBoth MidiType = "both"
+)
+
+func (MidiType) Values() []MidiType {
+	return []MidiType{MidiTypeA, MidiTypeB, MidiTypeSwitchable, MidiTypeBoth}
+}
+
+// SignalMIDI is how a signal names MIDI, alone or beside others, as in "clock / MIDI" or "USB / MIDI".
+const SignalMIDI = "MIDI"
+
+// MIDI reports whether the jack carries MIDI.
+func (p Port) MIDI() bool {
+	return slices.ContainsFunc(strings.Split(p.Signal, "/"), func(part string) bool { return strings.TrimSpace(part) == SignalMIDI })
+}
+
+// Socket is what a port takes. One without a socket takes a 3.5 mm plug.
+type Socket string
+
+const (
+	SocketDIN      Socket = "din"
+	SocketDINRing  Socket = "din-ring"
+	Socket635      Socket = "6.35"
+	SocketRCA      Socket = "rca"
+	SocketXLR      Socket = "xlr"
+	SocketCombo    Socket = "combo"
+	SocketBNC      Socket = "bnc"
+	SocketUSBA     Socket = "usb-a"
+	SocketUSBB     Socket = "usb-b"
+	SocketUSBC     Socket = "usb-c"
+	SocketUSBMini  Socket = "usb-mini"
+	SocketUSBMicro Socket = "usb-micro"
+	SocketHDMI     Socket = "hdmi"
+	SocketHDMIMini Socket = "hdmi-mini"
+	SocketTOSLINK  Socket = "toslink"
+)
+
+func (Socket) Values() []Socket {
+	return []Socket{SocketDIN, SocketDINRing, Socket635, SocketRCA, SocketXLR, SocketCombo, SocketBNC, SocketUSBA, SocketUSBB, SocketUSBC, SocketUSBMini, SocketUSBMicro, SocketHDMI, SocketHDMIMini, SocketTOSLINK}
+}

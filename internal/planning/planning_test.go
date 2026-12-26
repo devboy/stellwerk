@@ -789,3 +789,52 @@ func TestHandingOverMakesNoListAndLeavesTheRackAsItIs(t *testing.T) {
 		t.Fatal("a list was written", err)
 	}
 }
+
+// Racks of the first version hold the stereo monitor as "external" gear beside the case, in variations and patches too.
+func TestARackAndAVariationWithAnExternalMonitorOpenWithItOnTheDesk(t *testing.T) {
+	old := rackProject()
+	jack := func(id string) project.Port { return project.Port{ID: id, Label: id, Direction: "in"} }
+	old.Definitions = append(old.Definitions, project.Definition{ID: "monitor", Manufacturer: "Generic", Model: "External stereo monitor", HP: 8, PanelHeightMM: 80,
+		Ports: []project.Port{jack("inputL"), jack("inputR")}, Controls: []project.Control{}, Sources: []project.Source{}})
+	old.Instances = append(old.Instances, project.Instance{ID: "m", DefinitionID: "monitor", Status: "external", Values: map[string]any{}})
+	old.Patch.Connections = []project.Connection{{ID: "c1", From: project.Endpoint{InstanceID: "a", PortID: "out"}, To: project.Endpoint{InstanceID: "m", PortID: "inputL"}, Color: "#fff", Annotation: "note"}}
+	old.Patch.Paths = []project.Path{{ID: "left", Label: "Left", Color: "#fff", ConnectionIDs: []string{"c1"}}}
+
+	f := newFolder(t)
+	saved := NewWorkspace()
+	saved.Versions = append(saved.Versions, RackVersion{ID: "variation", Name: "Variation"})
+	saved.Patches = []SavedPatch{{ID: "patch", Name: "Mix", Patch: old.Patch, Modules: []PatchedModule{{InstanceID: "m", Name: "External stereo monitor", Jacks: map[string]string{"inputL": "Monitor input L"}, Values: map[string]any{}}}}}
+	if err := os.MkdirAll(filepath.Join(f.dir, "planning", "versions"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	for name, content := range map[string]any{"project.json": old, "planning/versions/variation.json": old, "planning/workspace.json": saved} {
+		data, err := json.Marshal(content)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(f.dir, name), data, 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	s := f.start(t)
+	workspace, _ := list(t, s)
+	if got := workspace.Patches[0].Patch; len(got.Connections) != 1 || len(got.Paths) != 1 {
+		t.Fatalf("saved patch: %+v", got)
+	}
+	for _, id := range []string{RackID, "variation"} {
+		document, err := s.Document(id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		p, _, revision, _ := document.Snapshot()
+		if p.Instances[2].Status != project.StatusOffRack || len(p.Patch.Connections) != 1 || p.Patch.Connections[0].Annotation != "note" || len(p.Patch.Paths) != 1 {
+			t.Fatalf("%s: %+v %+v", id, p.Instances[2], p.Patch)
+		}
+		// It goes like any module on the desk.
+		p.Instances, p.Patch = p.Instances[:2], project.Patch{Connections: []project.Connection{}, Paths: []project.Path{}}
+		if _, _, err := document.SaveIfMatch(p, revision); err != nil {
+			t.Fatalf("%s: %v", id, err)
+		}
+	}
+}

@@ -8,9 +8,7 @@
   "panelHeightMm": 128.5,
   "depthMm": 50,
   "description": "An ADAT optical input turned into eight DC-coupled outputs, so a computer audio interface can drive the rack with audio or control voltages. Each socket lights to show the voltage on it.",
-  "does": [
-    "connection"
-  ],
+  "does": ["connection"],
   "power": {
     "plus12Ma": 148,
     "minus12Ma": 18,
@@ -20,6 +18,15 @@
     "url": "https://expert-sleepers.co.uk/es3.html",
     "label": "Maker product page: current draw 148mA on the +12V rail, 18mA on the -12V rail."
   },
+  "sockets": [
+    {
+      "socket": "toslink",
+      "x": 10.55,
+      "y": 39.1,
+      "widthMm": 10,
+      "turnDeg": 270
+    }
+  ],
   "ports": [
     {
       "id": "out1",

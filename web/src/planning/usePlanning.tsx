@@ -106,6 +106,7 @@ export function usePlanning(workbench: Workbench): Feature {
     title: linked.title ?? racks.title,
     forPatch: patches.forPatch,
     opens: file.opens,
+    saves: file.saves,
     layer: (
       <>
         {guide.sheet ?? compare.sheet ?? racks.sheet ?? patches.sheet ?? facts.sheet}

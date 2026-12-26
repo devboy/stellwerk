@@ -3,7 +3,7 @@ import { backend } from '../../backend';
 import type { Case, Project, Sheet } from '../../generated/contracts';
 import { freeAmong, versions } from '../model/workspace';
 import { rackNameFor } from '../model/rackSheet';
-import type { Action, Workbench } from '../../workbench/api';
+import type { Workbench } from '../../workbench/api';
 import type { Planner } from '../usePlanner';
 import { useScenery } from '../ui/useScenery';
 import { ImportRackSheet, type Choices } from './ImportRackSheet';
@@ -82,17 +82,8 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
   };
   if (!planner) return { actions: [], sheet: null, start, choose };
 
-  const actions: Action[] = [
-    {
-      id: 'planning.import',
-      title: 'Import a rack from ModularGrid…',
-      words: 'csv data sheet file modular grid',
-      group: 'Plan',
-      run: start,
-    },
-  ];
   return {
-    actions,
+    actions: [],
     start,
     choose,
     sheet: workbench.sheet === RACK_IMPORT && (

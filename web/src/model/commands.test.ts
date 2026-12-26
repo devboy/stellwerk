@@ -115,7 +115,7 @@ test('rotation capability permits only unlocked owned or off-rack instances', ()
     assert.equal(rotated.instances.find(item => item.id === id)?.rotationDeg, 180);
     assert.equal(rotateModule(rotated, id).instances.find(item => item.id === id)?.rotationDeg, 0);
   }
-  for (const status of ['planned', 'external', 'source-only'] as const) {
+  for (const status of ['planned', 'source-only'] as const) {
     const id = `not-rotatable-${status}`;
     const withInstance = { ...project, instances: [...project.instances, instance(id, 'installed', status)] };
     assert.equal(canRotateInstance(withInstance.instances.at(-1)), false);

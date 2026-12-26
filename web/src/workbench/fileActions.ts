@@ -1,30 +1,19 @@
-import type { Project } from '../generated/contracts.ts';
-import { backend } from '../backend/index.ts';
-import { formatPatchRecall } from '../model/recall.ts';
 import type { Action, Workbench } from './api.ts';
 
-export function download(name: string, content: Blob) {
+/** Hands a file to the user, under the name chosen for it if there is one, and gives the name it went by. */
+export function download({ name, content }: { name: string; content: Blob }, chosen?: string): string {
+  const called = chosen ? chosen + name.slice(name.lastIndexOf('.')) : name;
   const url = URL.createObjectURL(content),
     anchor = document.createElement('a');
   anchor.href = url;
-  anchor.download = name;
+  anchor.download = called;
   anchor.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return called;
 }
-const recall = (project: Project) =>
-  download('stellwerk-patch-recall.txt', new Blob([formatPatchRecall(project)], { type: 'text/plain;charset=utf-8' }));
 
-/** Everything about files and the longer jobs that have their own sheet. */
-export function fileActions({ project, document, openSheet, notify }: Workbench): Action[] {
-  const exportYAML = async () => {
-    try {
-      const { name, content } = await backend().exportRack({ rack: document?.rack });
-      download(name, content);
-      notify({ text: 'Project exported. Your own panel pictures are not in the file.' });
-    } catch (cause) {
-      notify({ text: cause instanceof Error ? cause.message : String(cause), tone: 'problem' });
-    }
-  };
+/** The longer jobs that have their own sheet. */
+export function fileActions({ openSheet }: Workbench): Action[] {
   return [
     {
       id: 'library',
@@ -34,20 +23,6 @@ export function fileActions({ project, document, openSheet, notify }: Workbench)
       run: () => openSheet('library'),
     },
     { id: 'case', title: 'Case settings', words: 'rows geometry hp', group: 'Studio', run: () => openSheet('case') },
-    {
-      id: 'export',
-      title: 'Export this rack as YAML',
-      words: 'save file download',
-      group: 'Studio',
-      run: () => void exportYAML(),
-    },
-    {
-      id: 'recall',
-      title: 'Export the patch as text',
-      words: 'recall list download',
-      group: 'Studio',
-      run: () => recall(project),
-    },
     {
       id: 'about',
       title: 'About Stellwerk',

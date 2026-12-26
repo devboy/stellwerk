@@ -66,7 +66,7 @@
 .k-slider input::-webkit-slider-thumb { appearance: none; width: 8px; height: 20px; border-radius: 2px; background: var(--light); box-shadow: 0 0 0 4px var(--dusk); }
 .k-slider input::-moz-range-thumb { width: 8px; height: 20px; border: 0; border-radius: 2px; background: var(--light); }
 
-.k-swatch { display: inline-block; flex: none; box-sizing: border-box; width: 12px; height: 12px; border: 0; border-radius: 50%; }
+.k-swatch { display: inline-block; flex: none; box-sizing: border-box; width: 12px; height: 12px; border: 0; border-radius: 50%; box-shadow: 0 0 0 1px var(--rim, transparent); }
 button.k-swatch { position: relative; width: 22px; height: 22px; padding: 0; cursor: pointer; transition: transform var(--quick) var(--settle); }
 button.k-swatch::after { content: ''; position: absolute; inset: -5px; }
 button.k-swatch:hover { transform: scale(1.12); }

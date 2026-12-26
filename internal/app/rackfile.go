@@ -53,11 +53,7 @@ func (a App) SaveDeskFile(_ context.Context, q contract.DeskQuery) (contract.Fil
 		table.Racks[thing.Rack] = rack
 		racks, names = append(racks, rack.Project), append(names, rack.Name)
 	}
-	name := table.Desk.Name
-	if name == "" {
-		name = "Desk " + strings.Join(names, " ")
-	}
-	return a.packed(archive.Archive{Kind: archive.KindDesk, Table: &table}, racks, fileName(name), time.Now())
+	return a.packed(archive.Archive{Kind: archive.KindDesk, Table: &table}, racks, fileName("Desk "+strings.Join(names, " ")), time.Now())
 }
 
 // keptDesk is a desk worth handing on, by its id.
@@ -200,7 +196,7 @@ func (a App) ReadRackFile(_ context.Context, q contract.FileLook) (contract.File
 			if err := a.knows(table.Desk); err != nil {
 				return none, err
 			}
-			none.Name, none.SavedAt, none.Desk = table.Desk.Name, file.SavedAt, &table.Desk
+			none.SavedAt, none.Desk = file.SavedAt, &table.Desk
 			for _, thing := range table.Desk.Things {
 				if thing.Rack != "" {
 					none.Members = append(none.Members, contract.FileMember{ID: thing.Rack, Name: table.Racks[thing.Rack].Name})

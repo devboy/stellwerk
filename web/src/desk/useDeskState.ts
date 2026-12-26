@@ -2,8 +2,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { backend } from '../backend/index.ts';
 import { useGear } from '../client/gear.ts';
 import type { Desk, Project, Thing } from '../generated/contracts.ts';
+import { deskOfOne } from '../model/desk/ownDesk.ts';
 import { RACK_ID } from '../planning/model/workspace.ts';
-import { partsOf, standingOf } from './layout.ts';
+import { partsOf, present, standingOf } from './layout.ts';
 import { useFootprints } from './useFootprints.ts';
 import { useOwnRacks } from './useOwnRacks.ts';
 
@@ -36,7 +37,7 @@ export function useDeskState(
   const things: readonly Thing[] = desk?.things ?? [];
   const catalog = useGear(wantsGear || things.some(thing => thing.gear));
   const gear = useMemo(() => new Map(catalog.map(device => [device.id, device])), [catalog]);
-  const own = useOwnRacks(choosing || things.some(thing => thing.rack && thing.rack !== rack)),
+  const { racks: own, deleted } = useOwnRacks(choosing || things.some(thing => thing.rack && thing.rack !== rack)),
     offered = choosing ? own.filter(({ id }) => id !== rack && !things.some(thing => thing.rack === id)) : [];
   const read = useOfferedRacks(offered.map(({ id }) => id));
   const racks = useMemo(
@@ -47,21 +48,21 @@ export function useDeskState(
   const atHand = things.find(thing => thing.rack === rack);
   /** The rack at hand stands on every desk, also before there is one. */
   const onDesk = useMemo(
-    (): readonly Thing[] => (atHand ? things : [{ id: rack, rack, place: { x: 0, z: 0 } }, ...things]),
+    (): readonly Thing[] => (atHand ? things : [...deskOfOne(rack).things, ...things]),
     [atHand, things, rack],
   );
   const standing = useMemo(
     () =>
-      standingOf(onDesk, gear, footprints, id =>
+      standingOf(present(onDesk, rack, deleted), gear, footprints, id =>
         // A rack is called what the list calls it, which also tells two variations apart.
         id === rack ? rackName : (own.find(other => other.id === id)?.name ?? racks.get(id)?.name ?? ''),
       ),
-    [onDesk, gear, footprints, racks, own, rack, rackName],
+    [onDesk, deleted, gear, footprints, racks, own, rack, rackName],
   );
   const parts = useMemo(() => partsOf(onDesk, racks, gear), [onDesk, racks, gear]);
   /** The racks that could be put on the desk, with what they would take of it. */
   const offers = offered.flatMap(({ id, name }) => {
-    const size = footprints.get(id);
+    const size = footprints.get(id)?.size;
     return size ? [{ id, name, detail: `${racks.get(id)!.instances.length} modules`, ...size }] : [];
   });
   return {

@@ -60,6 +60,9 @@ export function useDeskFileSheet(workbench: Workbench, planner: Planner | null) 
     [choices, setChoices] = useState<ReadonlyMap<string, RackChoice>>(new Map()),
     [takesDesk, setTakesDesk] = useState(true);
   const { openSheet } = workbench;
+  /** Whether theirs would change the locked modules of one's own. */
+  const lockedOut = ({ found, seen }: Member) =>
+    !!planner && !!seen && isLocked(planner.workspace, found.target!) && !sameBuild(seen, found.taken!);
 
   const ask = async (arrival: DeskArrival, savedAt: string) => {
     const lost = await Promise.all(
@@ -68,7 +71,7 @@ export function useDeskFileSheet(workbench: Workbench, planner: Planner | null) 
         .map(async ({ id, found, seen }) => [id, await lostOnDesk(found.target!, seen!, found.taken!)] as const),
     );
     setAsked({ arrival, savedAt, lost: new Map(lost) });
-    setChoices(new Map(arrival.members.map(member => [member.id, proposed(member)])));
+    setChoices(new Map(arrival.members.map(member => [member.id, proposed(member, lockedOut(member))])));
     setTakesDesk(true);
     openSheet(DESK_FILE);
     workbench.camera({ to: 'desk' });
@@ -121,7 +124,7 @@ export function useDeskFileSheet(workbench: Workbench, planner: Planner | null) 
           {members.map(member => {
             const { id, found, seen } = member,
               comparison = seen ? compareRacks(seen, found.taken!) : null,
-              locked = !!seen && isLocked(planner.workspace, found.target!) && !sameBuild(seen, found.taken!),
+              locked = lockedOut(member),
               name = versions.find(version => version.id === found.target)?.name ?? found.name;
             return (
               <section key={id} className="planning-group">

@@ -3,6 +3,7 @@ import { indexProject } from '../../model/projectIndex.ts';
 import { namesOnCable } from '../../model/tags.ts';
 import { cableKey, compareRacks, type ModuleChange } from './compareRacks.ts';
 import { createPlaces, inReadingOrder, type Places } from './places.ts';
+import { connectionWords } from '../../model/commands.ts';
 
 export type StepEnd = {
   jack: Endpoint;
@@ -24,6 +25,8 @@ export type Step = {
   tags?: readonly string[];
   ends?: readonly [StepEnd, StepEnd];
   cableId?: string;
+  /** What plugs into the two jacks, where that is worth saying. */
+  plugs?: string;
   /** The modules it happens at. */
   instanceIds: readonly string[];
   /** Whether the old or the new state shows where it happens. */
@@ -46,6 +49,7 @@ function cableStep(kind: keyof typeof VERBS, cable: Connection, places: Places, 
     key: `${kind}:${cableKey(cable)}`,
     kind,
     ends,
+    plugs: connectionWords(project, cable) ?? undefined,
     cableId: cable.id,
     color: cable.color,
     note: cable.annotation,

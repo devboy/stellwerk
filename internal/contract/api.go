@@ -79,6 +79,7 @@ type Archives interface {
 
 // RackFiles hand a rack, or a desk of them, to somebody else and take theirs in.
 type RackFiles interface {
+	IdentifyFile(context.Context, FileUpload) (FileIdentity, error)
 	SaveRackFile(context.Context, RackQuery) (File, error)
 	ReadRackFile(context.Context, FileLook) (FileContent, error)
 	OpenRackFile(context.Context, FileOpening) (PlanningState, error)

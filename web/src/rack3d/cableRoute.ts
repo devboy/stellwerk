@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { Port } from '../generated/contracts.ts';
 import type { Obstacle } from './obstacles.ts';
 
 /**
@@ -11,7 +12,7 @@ export type CableAnchor = {
   exit?: THREE.Vector3;
   onPlug?: boolean;
   /** What the jack takes, as a port says it; a 3.5 mm jack says nothing. */
-  socket?: string;
+  socket?: Port['socket'];
 };
 
 const POINTS = 44;

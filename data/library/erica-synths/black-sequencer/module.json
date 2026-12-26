@@ -168,6 +168,7 @@
       "yMm": 43.3,
       "direction": "in",
       "signal": "MIDI",
+      "midiType": "B",
       "diameterMm": 8.4,
       "color": "#f2f2ee"
     },
@@ -178,6 +179,7 @@
       "yMm": 43.3,
       "direction": "out",
       "signal": "MIDI",
+      "midiType": "B",
       "diameterMm": 8.4,
       "color": "#f2f2ee"
     },

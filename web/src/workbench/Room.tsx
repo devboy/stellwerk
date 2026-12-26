@@ -154,6 +154,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
           <>
             <ProjectBar
               workbench={workbench}
+              desk={view.desk.bar}
               title={features.find(({ title }) => title)?.title}
               state={state}
               actions={[...view.desk.actions, ...features.flatMap(feature => feature.actions), ...files]}

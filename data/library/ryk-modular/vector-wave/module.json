@@ -104,6 +104,7 @@
       "yMm": 113.03,
       "direction": "in",
       "signal": "MIDI",
+      "midiType": "switchable",
       "diameterMm": 7.4
     }
   ],

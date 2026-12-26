@@ -209,6 +209,7 @@
       "yMm": 97.34,
       "direction": "in",
       "signal": "MIDI",
+      "midiType": "A",
       "diameterMm": 7.4
     },
     {
@@ -218,6 +219,7 @@
       "yMm": 97.34,
       "direction": "out",
       "signal": "MIDI",
+      "midiType": "A",
       "diameterMm": 7.4
     },
     {
@@ -244,7 +246,7 @@
       "xMm": 10.7,
       "yMm": 70.3,
       "direction": "both",
-      "signal": "USB",
+      "signal": "USB / MIDI",
       "diameterMm": 12,
       "socket": "usb-b",
       "color": "#3a3d40"
@@ -255,7 +257,7 @@
       "xMm": 11.4,
       "yMm": 84.2,
       "direction": "both",
-      "signal": "USB",
+      "signal": "USB / MIDI",
       "diameterMm": 13.2,
       "socket": "usb-a",
       "color": "#c9731f"

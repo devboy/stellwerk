@@ -145,11 +145,7 @@ func run(operation string, params []byte, blobs map[string][]byte, kept store) m
 	}
 	records, pictures := map[string]any{}, map[string]any{}
 	for name, data := range changed.Records {
-		if data == nil {
-			records[name] = nil
-		} else {
-			records[name] = string(data)
-		}
+		records[name] = string(data)
 	}
 	for path, data := range changed.Pictures {
 		pictures[path] = array(data)

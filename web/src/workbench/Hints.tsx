@@ -6,7 +6,7 @@ import { isOffered } from '../model/offeredRows';
 import type { Placement } from '../generated/contracts';
 import { heldCable } from '../model/cableInHand';
 import { createNames } from '../model/names';
-import { PALETTE } from '../model/commands';
+import { colorKey, colorName, PALETTE, rimStyle } from '../model/cableColor';
 import type { Action, ActionGroup, Workbench } from './api';
 import type { WorkbenchInside } from './coreActions';
 import { hintsOf, keyNames } from './keys';
@@ -39,13 +39,13 @@ function CableInHandLead({
           <button
             key={item}
             type="button"
-            aria-label={`Colour ${index + 1}`}
+            aria-label={`Colour ${index + 1}, ${colorName(item)}`}
             aria-pressed={item === held?.color}
             onClick={() => color(item)}
-            style={{ '--colour': item } as CSSProperties}
+            style={{ '--colour': item, ...rimStyle(item) } as CSSProperties}
           >
             <i />
-            {index + 1}
+            <span>{colorKey(index)}</span>
           </button>
         ))}
       </span>
