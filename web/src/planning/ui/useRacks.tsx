@@ -19,6 +19,12 @@ const NEW_RACK = 'planning.new-rack';
  * Switching between racks and looking after them: the list at the top of the rack menu, the screen with all of them,
  * the screen for a new one, and the question before one is deleted.
  */
+/** How many cables of the desk end in one of these racks. */
+function cablesInto(desk: Workbench['desk'], racks: readonly { id: string }[]) {
+  const things = new Set(desk?.things.filter(thing => racks.some(({ id }) => id === thing.rack)).map(({ id }) => id));
+  return desk?.cables.filter(({ from, to }) => things.has(from.thing) || things.has(to.thing)).length ?? 0;
+}
+
 export function useRacks(
   workbench: Workbench,
   planner: Planner | null,
@@ -222,6 +228,7 @@ export function useRacks(
         planner={planner}
         sizes={sizes}
         id={doomed}
+        between={cablesInto(workbench.desk, goesWith(workspace, doomed))}
         onDelete={() => {
           setDoomed(null);
           void planner.remove(doomed);

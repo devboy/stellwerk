@@ -156,6 +156,8 @@ export interface Workbench {
   /** Whether modules and case of the open rack are locked, as far as the workbench has heard. */
   modulesLocked: boolean;
   undo(): void;
+  /** The next Undo does this, until anything else is changed: for what no rack or desk keeps, as a deletion. */
+  undoWith(restore: () => Promise<boolean>): void;
   redo(): void;
   /** The saved states around the present one, oldest first; the last of `future` is the next redo. */
   history: { past: readonly Project[]; future: readonly Project[] };

@@ -397,3 +397,27 @@ test('a rack taken off a desk gets another one, and the desk it left stays as it
   await settled();
   assert.deepEqual(onDesk(), ['one', 'b']);
 });
+
+test('after a rack is deleted the next Undo brings it back, and nothing older is touched', async () => {
+  const { racks, take, rename, name } = open();
+  await take('rack');
+  await racks.changeDesk([beside('b')], 'Put b on the desk');
+  await racks.commit(rename('a1'));
+  let back = 0;
+  racks.undoWith(async () => {
+    back++;
+    return true;
+  });
+  assert.deepEqual(await racks.upcoming('undo'), []);
+  await racks.undo();
+  assert.deepEqual([back, name('rack')], [1, 'a1']);
+  await racks.undo();
+  assert.deepEqual([back, name('rack')], [1, 'rack 0'], 'then the steps before it');
+  racks.undoWith(async () => {
+    back++;
+    return true;
+  });
+  await racks.commit(rename('a2'));
+  await racks.undo();
+  assert.deepEqual([back, name('rack')], [1, 'rack 0'], 'anything done since comes first');
+});
