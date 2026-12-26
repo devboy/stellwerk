@@ -9,7 +9,6 @@ const things: Thing[] = [
 ];
 const cable: DeskCable = { id: 'c', from: { thing: 'octa', port: 'out' }, to: { thing: 'speakers', port: 'left' } };
 const now = (over: Partial<Parameters<typeof meaningOfClick>[1]> = {}): Parameters<typeof meaningOfClick>[1] => ({
-  holdsThing: false,
   hand: 'empty',
   chosen: null,
   rack: 'rack',
@@ -17,10 +16,6 @@ const now = (over: Partial<Parameters<typeof meaningOfClick>[1]> = {}): Paramete
   cable: id => (id === cable.id ? cable : undefined),
   gone: () => false,
   ...over,
-});
-
-test('with a thing in the hand any click puts it down', () => {
-  assert.deepEqual(meaningOfClick({ on: 'jack', thing: 'octa', id: 'out' }, now({ holdsThing: true })), { do: 'put' });
 });
 
 test('a cable in the hand goes into a jack, also into one that has a plug', () => {

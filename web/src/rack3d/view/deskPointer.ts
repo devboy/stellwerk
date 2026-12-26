@@ -53,6 +53,8 @@ export type DeskPointer = {
    */
   under(ray: THREE.Ray, dragged: boolean): { target: DeskTarget; snap: Endpoint | null } | null;
   take(event: PointerEvent, ray: (at: { x: number; y: number }) => THREE.Ray): boolean;
+  /** Moves the thing in hand to where the ray meets the desk. */
+  carry(ray: THREE.Ray): void;
 };
 
 type Hit = { target: DeskTarget; distance: number };
@@ -209,16 +211,20 @@ export function createDeskPointer({
       // What the rack at hand hides of the others is hidden from the pointer too.
       others.setBlockers(shown ? things.standing().flatMap(({ unit }) => unit.blockers()) : []);
     },
+    carry(ray) {
+      const wanted = onTop(ray);
+      if (wanted) desk()?.onAimThing(wanted);
+    },
     take(event, rayAt) {
       const shown = desk();
-      if (!shown) return false;
-      const at = { x: event.clientX, y: event.clientY },
-        held = shown.inHand;
+      // With a thing in the hand every press is the rack's, which carries it as it carries modules.
+      if (!shown || shown.inHand) return false;
+      const at = { x: event.clientX, y: event.clientY };
       switch (event.type) {
         case 'pointerdown': {
           if (event.button !== 0 || !event.isPrimary) return false;
           const ray = rayAt(at),
-            found = held ? { target: { on: 'desk' } as DeskTarget } : hit(ray);
+            found = hit(ray);
           beside = !found && free(ray) ? at : null;
           if (!found || found.target.on === 'plug') return false;
           canvas.setPointerCapture(event.pointerId);
@@ -229,7 +235,7 @@ export function createDeskPointer({
             lastY: at.y,
             dragged: false,
             target: found.target,
-            turn: held ? null : shown.deskTurnOf(found.target),
+            turn: shown.deskTurnOf(found.target),
           };
           return true;
         }
@@ -248,12 +254,6 @@ export function createDeskPointer({
             return true;
           }
           if (event.buttons) return false;
-          if (held) {
-            const wanted = onTop(rayAt(at));
-            if (wanted) shown.onAimThing(wanted);
-            canvas.style.cursor = 'grabbing';
-            return true;
-          }
           const ray = rayAt(at),
             found = hit(ray);
           point(found?.target ?? null);

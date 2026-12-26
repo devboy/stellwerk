@@ -2,13 +2,13 @@ import * as THREE from 'three';
 import type { CableSide } from '../model/cableInHand.ts';
 import type { Endpoint } from '../generated/contracts.ts';
 import type { PlugTarget } from '../model/patchTarget.ts';
-import { cursorOver, jackOf, type HandFull, type PointerAt } from '../views/rackGesture.ts';
+import { cursorOver, jackOf, type PointerAt } from '../views/rackGesture.ts';
 import { coveredBy } from '../views/covering.ts';
 import { wheelTravel } from '../views/wheelTravel.ts';
 import { capturing, listenBeyondView, sampleOf } from '../views/pressDom.ts';
 import { createPressMachine } from '../views/pressMachine.ts';
 import type { SceneProps } from '../views/scene.ts';
-import { handlersOf } from '../views/deskHandlers.ts';
+import { handlersOf, handOf } from '../views/deskHandlers.ts';
 import type { Point } from '../model/moduleInHand.ts';
 import type { ScreenBox } from '../overlays/placement.ts';
 import { aimAlong, type Aimed } from './aim.ts';
@@ -74,9 +74,6 @@ export type PointerInput = {
   followPress(pointerId: number, start: PointerAt, time: number): boolean;
   dispose(): void;
 };
-
-export const handOf = ({ cableInHand, modulesInHand }: SceneProps): HandFull =>
-  cableInHand ? 'cable' : modulesInHand ? 'modules' : 'empty';
 
 /** The pointer on the 3D picture: what it is on, at most once per frame, and what the shared press needs from the view. */
 export function createPointerInput(world: PointerWorld): PointerInput {
@@ -203,6 +200,13 @@ export function createPointerInput(world: PointerWorld): PointerInput {
     const full = hand();
     // A place that was offered stays until the pointer really moves.
     if (full === 'modules' && rested && drop && drop.aim.on !== 'nowhere') return;
+    // A thing only goes along with a pointer that moves: taking it by the keys or by a click leaves it where it is.
+    if (full === 'thing') {
+      if (!rested) world.desk.carry(rayAt(at));
+      canvas.style.cursor = 'grabbing';
+      world.onHover(null);
+      return;
+    }
     if (full === 'modules') {
       world.onCarry(rayAt(at));
       canvas.style.cursor = 'grabbing';
@@ -310,13 +314,13 @@ export function createPointerInput(world: PointerWorld): PointerInput {
     refresh() {
       press.cableChanged(world.props().cableInHand?.kind ?? null);
       if (!press.holds()) {
-        pending ??= last ?? (hand() === 'empty' ? null : middle());
+        pending ??= last ?? (hand() === 'empty' || hand() === 'thing' ? null : middle());
         world.schedule();
       }
     },
     followPress(pointerId, start, time) {
       if (!press.grip(pointerId, start, time)) return false;
-      pending = start;
+      pending = last = start;
       world.schedule();
       return true;
     },

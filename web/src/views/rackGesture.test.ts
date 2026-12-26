@@ -72,6 +72,7 @@ test('a cable in hand goes into jacks and back to the holder, and a miss keeps i
 });
 
 test('modules in hand are put down by any click, but not by the other buttons or with Space', () => {
+  assert.deepEqual(clicks({ hand: 'thing' }), clicks({ hand: 'modules' }));
   assert.ok(clicks({ hand: 'modules' }).every(click => click === 'put-down'));
   assert.ok(clicks({ hand: 'modules', secondary: true }).every(click => click === null));
   assert.ok(clicks({ hand: 'modules', panning: true }).every(click => click === null));

@@ -153,7 +153,6 @@ export function useDesk(options: Options) {
 
   function click(target: DeskTarget) {
     const meaning = meaningOfClick(target, {
-      holdsThing: !!thingHand.now,
       hand: hand.hand.kind,
       chosen,
       rack,
@@ -162,8 +161,6 @@ export function useDesk(options: Options) {
       gone: end => portAt(parts, end) === null,
     });
     switch (meaning.do) {
-      case 'put':
-        return void thingHand.put();
       case 'keep-module':
         return say('A module stays in its rack for now');
       case 'plug':
@@ -337,26 +334,11 @@ export function useDesk(options: Options) {
       cable: chosenCable ? { from: name(chosenCable.from), to: name(chosenCable.to) } : null,
       plugs: hand.hand.kind === 'cable',
     }),
-    /** What the rack in view does while something of the desk is in the hand. */
-    rackHandlers: (): Partial<SceneProps> => {
-      if (cable.takesRackJack && !thingHand.now)
-        return { onPlugIn: cable.plugRack, onDropPlug: jack => (jack ? cable.plugRack(jack) : hand.putBack()) };
-      if (!thingHand.now) return {};
-      const put = () => void thingHand.put();
-      return {
-        onSelect: put,
-        onSelectPart: put,
-        onSelectCable: put,
-        onClear: put,
-        onPutDown: put,
-        onFocus: () => {},
-        onTakeModules: () => {},
-        onTakeCable: () => {},
-        onPullPlug: () => {},
-        onTakeLoose: () => {},
-        turnOf: () => null,
-      };
-    },
+    /** What the rack in view does while the cable in hand comes from another thing. */
+    rackHandlers: (): Partial<SceneProps> =>
+      cable.takesRackJack && !thingHand.now
+        ? { onPlugIn: cable.plugRack, onDropPlug: jack => (jack ? cable.plugRack(jack) : hand.putBack()) }
+        : {},
     /** A jack of the rack was chosen with the keyboard: true if the desk takes the cable there. */
     plugRack: (jack: Parameters<typeof cable.plugRack>[0]) => cable.takesRackJack && (cable.plugRack(jack), true),
     /** One step back on the desk; false if there was nothing of its own. */

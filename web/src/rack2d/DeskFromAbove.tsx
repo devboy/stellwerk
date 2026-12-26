@@ -1,4 +1,4 @@
-import type { PointerEvent } from 'react';
+import { useImperativeHandle, useRef, type Ref } from 'react';
 import { deskUnder } from '../model/desk/deskSize.ts';
 import { middleOf, outlineAt, rectAround, sizeOf, type Outline } from '../model/desk/outline.ts';
 import type { DeskScene } from '../views/desk';
@@ -12,8 +12,16 @@ const EDGE_MM = 40;
 
 const corners = (outline: Outline) => outline.map(({ x, z }) => `${x},${z}`).join(' ');
 
-/** While a thing is in the hand the desk is seen from above: its grid, what stands where, and whether this place will do. */
-export function DeskFromAbove({ desk, inHand }: { desk: DeskScene; inHand: NonNullable<DeskScene['inHand']> }) {
+/** Where the thing in hand is wanted, told by where the pointer is over the window. */
+export type Above = { aim(at: { clientX: number; clientY: number }): void };
+
+type Props = { ref: Ref<Above>; desk: DeskScene; inHand: NonNullable<DeskScene['inHand']> };
+
+/**
+ * While a thing is in the hand the desk is seen from above: its grid, what stands where, and whether this place will do.
+ * It takes no pointer: presses and moves are those of the view below, which carries a thing as it carries modules.
+ */
+export function DeskFromAbove({ ref, desk, inHand }: Props) {
   const shapes = desk.things.map(thing => ({ thing, outline: outlineAt(thing.footprint, thing.place) }));
   const [first, ...rest] = shapes.map(({ outline }) => rectAround(outline));
   const surface = deskUnder(
@@ -32,24 +40,22 @@ export function DeskFromAbove({ desk, inHand }: { desk: DeskScene; inHand: NonNu
       { length: Math.floor(to / LINE_MM) - Math.ceil(from / LINE_MM) + 1 },
       (_, i) => (Math.ceil(from / LINE_MM) + i) * LINE_MM,
     );
-  const aim = (event: PointerEvent<SVGSVGElement>) => {
-    const to = event.currentTarget.getScreenCTM()!.inverse(),
-      at = new DOMPoint(event.clientX, event.clientY).matrixTransform(to);
-    desk.onAimThing({ x: at.x, z: at.y });
-  };
+  const picture = useRef<SVGSVGElement>(null);
+  useImperativeHandle(ref, () => ({
+    aim({ clientX, clientY }) {
+      const to = picture.current!.getScreenCTM()!.inverse(),
+        at = new DOMPoint(clientX, clientY).matrixTransform(to);
+      desk.onAimThing({ x: at.x, z: at.y });
+    },
+  }));
   return (
     <svg
+      ref={picture}
       className="rack2d-above"
       viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`}
       data-testid="desk-from-above"
       role="group"
       aria-label="The desk from above"
-      onPointerMove={aim}
-      onPointerDown={event => {
-        if (event.button !== 0) return;
-        aim(event);
-        desk.onPutThing();
-      }}
     >
       <rect
         className="rack2d-above-desk"
