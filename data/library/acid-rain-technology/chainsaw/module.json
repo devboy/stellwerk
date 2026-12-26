@@ -1,0 +1,185 @@
+{
+  "id": "acid-rain-technology/chainsaw",
+  "manufacturer": "Acid Rain Technology",
+  "model": "Chainsaw",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "A digital oscillator with three voices of seven detuned waves each, morphing from stacked saws to stacked squares, with stereo outputs. Good for wide chords, leads and thick basses from a narrow module.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 110,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/0053/9151/5766/files/Chainsaw_Manual_1.1.pdf",
+    "label": "Acid Rain Technology manual: 110 mA +12V, 10 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "detuneCv",
+      "label": "detune CV",
+      "xMm": 5.04,
+      "yMm": 75.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "shapeCv",
+      "label": "saw to square CV",
+      "xMm": 15.04,
+      "yMm": 75.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "vOct1",
+      "label": "v/o 1",
+      "xMm": 5.04,
+      "yMm": 87.61,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 15.04,
+      "yMm": 87.61,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "vOct2",
+      "label": "v/o 2",
+      "xMm": 5.04,
+      "yMm": 100.06,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "outL",
+      "label": "out L",
+      "xMm": 15.04,
+      "yMm": 100.06,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "vOct3",
+      "label": "v/o 3",
+      "xMm": 5.04,
+      "yMm": 112.52,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "outR",
+      "label": "out R",
+      "xMm": 15.04,
+      "yMm": 112.52,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    }
+  ],
+  "controls": [
+    {
+      "id": "pitch",
+      "label": "pitch (push: coarse/fine)",
+      "kind": "encoder",
+      "xMm": 9.96,
+      "yMm": 17.05,
+      "diameterMm": 11.4,
+      "color": "#ececee",
+      "bodyColor": "#55565a",
+      "grip": "fluted",
+      "flutes": 14,
+      "faceShare": 0.86,
+      "mark": "none"
+    },
+    {
+      "id": "detune",
+      "label": "detune",
+      "kind": "knob",
+      "xMm": 9.96,
+      "yMm": 38.52,
+      "diameterMm": 11.4,
+      "color": "#ececee",
+      "bodyColor": "#55565a",
+      "grip": "fluted",
+      "flutes": 14,
+      "faceShare": 0.86,
+      "mark": "line",
+      "markColor": "#4a4b4e",
+      "default": 0
+    },
+    {
+      "id": "shape",
+      "label": "saw to square",
+      "kind": "knob",
+      "xMm": 9.96,
+      "yMm": 60.07,
+      "diameterMm": 11.4,
+      "color": "#ececee",
+      "bodyColor": "#55565a",
+      "grip": "fluted",
+      "flutes": 14,
+      "faceShare": 0.86,
+      "mark": "line",
+      "markColor": "#4a4b4e",
+      "default": 0
+    }
+  ],
+  "screws": [
+    {
+      "x": 12.5,
+      "y": 3.36
+    },
+    {
+      "x": 12.5,
+      "y": 125.22
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20190822023904/https://acidraintechnology.com/products/chainsaw",
+      "label": "Acid Rain Technology product page (web archive copy): 4 HP, 35 mm deep"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0053/9151/5766/files/Chainsaw_Manual_1.1.pdf",
+      "label": "Acid Rain Technology manual: jacks, controls, current"
+    },
+    {
+      "url": "https://web.archive.org/web/20221201121927im_/https://cdn.shopify.com/s/files/1/0053/9151/5766/products/Chainsaw_Black_2000px_1024x1024@2x.jpg",
+      "label": "Maker's product picture (web archive copy): front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,136 @@
+{
+  "id": "acid-rain-technology/navigator",
+  "manufacturer": "Acid Rain Technology",
+  "model": "Navigator",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "An attenuverter with a knob and an attenuator with a long fader that can be mixed together, both fed with 5 V when nothing is patched. Good for offsetting and scaling a modulation by hand.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 11,
+    "minus12Ma": 8,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/0053/9151/5766/files/Navigator_Manual.pdf",
+    "label": "Acid Rain Technology manual: 11 mA +12V, 8 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "attenuverter in",
+      "xMm": 4.92,
+      "yMm": 15.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "out1",
+      "label": "attenuverter out",
+      "xMm": 14.91,
+      "yMm": 15.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "in2",
+      "label": "attenuator in",
+      "xMm": 4.92,
+      "yMm": 28.36,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "out2",
+      "label": "attenuator out",
+      "xMm": 14.91,
+      "yMm": 28.36,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    }
+  ],
+  "controls": [
+    {
+      "id": "attenuverter",
+      "label": "attenuverter",
+      "kind": "knob",
+      "xMm": 10,
+      "yMm": 44.75,
+      "diameterMm": 11.4,
+      "color": "#ececee",
+      "bodyColor": "#55565a",
+      "grip": "fluted",
+      "flutes": 14,
+      "faceShare": 0.86,
+      "mark": "line",
+      "markColor": "#4a4b4e",
+      "default": 0
+    },
+    {
+      "id": "attenuator",
+      "label": "attenuator / offset",
+      "kind": "fader",
+      "xMm": 10,
+      "yMm": 87.11,
+      "travelMm": 49.99,
+      "diameterMm": 2.95,
+      "capWidthMm": 8.03,
+      "capLengthMm": 10,
+      "color": "#2e2f33",
+      "grip": "rounded",
+      "markColor": "#f0f0ee",
+      "default": 5
+    }
+  ],
+  "screws": [
+    {
+      "x": 12.45,
+      "y": 3.36
+    },
+    {
+      "x": 12.45,
+      "y": 125.22
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 10,
+      "y": 115.14,
+      "diameterMm": 4.26,
+      "color": "#141416",
+      "drive": "hex"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20190921130835/https://acidraintechnology.com/products/navigator",
+      "label": "Acid Rain Technology product page (web archive copy): 4 HP, 25 mm deep"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0053/9151/5766/files/Navigator_Manual.pdf",
+      "label": "Acid Rain Technology manual: jacks, controls, current"
+    },
+    {
+      "url": "https://web.archive.org/web/20230123073947im_/https://cdn.shopify.com/s/files/1/0053/9151/5766/products/Navigator_Black_2000px_1024x1024@2x.jpg",
+      "label": "Maker's product picture (web archive copy): front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

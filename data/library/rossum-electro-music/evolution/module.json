@@ -1,0 +1,348 @@
+{
+  "id": "rossum-electro-music/evolution",
+  "manufacturer": "Rossum Electro-Music",
+  "model": "Evolution",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A voltage controlled ladder filter whose slope and character can be changed beyond the classic four pole design, with attenuverters on every parameter. Good for warm low pass work and for unusual filter colours.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 85,
+    "minus12Ma": 75,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20221003020946/https://www.rossum-electro.com/fqlzron/wp-content/uploads/2015/12/evolution_manual_011816-2.pdf",
+    "label": "Rossum Electro-Music Evolution manual: 85 mA +12V, 75 mA -12V (maximum)"
+  },
+  "ports": [
+    {
+      "id": "freqCv3",
+      "label": "FREQ CV3",
+      "xMm": 10.11,
+      "yMm": 55.97,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "freqCv2",
+      "label": "FREQ CV 2",
+      "xMm": 10.11,
+      "yMm": 86.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "qCv2",
+      "label": "Q CV 2",
+      "xMm": 30.52,
+      "yMm": 86.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "genusCv2",
+      "label": "GENUS CV 2",
+      "xMm": 50.92,
+      "yMm": 86.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "speciesCv2",
+      "label": "SPECIES CV 2",
+      "xMm": 71.33,
+      "yMm": 86.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex",
+      "turnDeg": 50
+    },
+    {
+      "id": "vOct",
+      "label": "1V/OCT",
+      "xMm": 10.11,
+      "yMm": 100.39,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.6,
+      "nut": "hex",
+      "turnDeg": 48
+    },
+    {
+      "id": "qCv1",
+      "label": "Q CV 1",
+      "xMm": 30.52,
+      "yMm": 100.39,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "genusCv1",
+      "label": "GENUS CV 1",
+      "xMm": 50.92,
+      "yMm": 100.39,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "speciesCv1",
+      "label": "SPECIES CV 1",
+      "xMm": 71.33,
+      "yMm": 100.39,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex",
+      "turnDeg": 48
+    },
+    {
+      "id": "in",
+      "label": "INPUT",
+      "xMm": 10.11,
+      "yMm": 113.91,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "hex",
+      "turnDeg": 55
+    },
+    {
+      "id": "out",
+      "label": "OUTPUT",
+      "xMm": 71.33,
+      "yMm": 113.91,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "kind": "knob",
+      "xMm": 10.11,
+      "yMm": 19.5,
+      "diameterMm": 12.2,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#2b2b2e",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.84,
+      "default": 5
+    },
+    {
+      "id": "q",
+      "label": "Q",
+      "kind": "knob",
+      "xMm": 30.52,
+      "yMm": 19.5,
+      "diameterMm": 12.2,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#2b2b2e",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.84,
+      "default": 5
+    },
+    {
+      "id": "genus",
+      "label": "GENUS",
+      "kind": "knob",
+      "xMm": 50.92,
+      "yMm": 19.5,
+      "diameterMm": 12.2,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#2b2b2e",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.84,
+      "default": 5
+    },
+    {
+      "id": "species",
+      "label": "SPECIES",
+      "kind": "knob",
+      "xMm": 71.33,
+      "yMm": 19.5,
+      "diameterMm": 12.2,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#2b2b2e",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.84,
+      "default": 5
+    },
+    {
+      "id": "freqCv3Amount",
+      "label": "FREQ CV3 amount",
+      "kind": "knob",
+      "xMm": 10.11,
+      "yMm": 40.32,
+      "diameterMm": 12.2,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#2b2b2e",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.84,
+      "default": 5
+    },
+    {
+      "id": "qCompensation",
+      "label": "Q LEVEL COMPENSATION",
+      "kind": "knob",
+      "xMm": 30.52,
+      "yMm": 40.32,
+      "diameterMm": 12.2,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#2b2b2e",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.84,
+      "default": 5
+    },
+    {
+      "id": "freqCv2Amount",
+      "label": "FREQ CV 2 amount",
+      "kind": "knob",
+      "xMm": 10.11,
+      "yMm": 71.13,
+      "diameterMm": 12.2,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#2b2b2e",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.84,
+      "default": 0,
+      "min": -5,
+      "max": 5
+    },
+    {
+      "id": "qCv2Amount",
+      "label": "Q CV 2 amount",
+      "kind": "knob",
+      "xMm": 30.52,
+      "yMm": 71.13,
+      "diameterMm": 12.2,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#2b2b2e",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.84,
+      "default": 0,
+      "min": -5,
+      "max": 5
+    },
+    {
+      "id": "genusCv2Amount",
+      "label": "GENUS CV 2 amount",
+      "kind": "knob",
+      "xMm": 50.92,
+      "yMm": 71.13,
+      "diameterMm": 12.2,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#2b2b2e",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.84,
+      "default": 0,
+      "min": -5,
+      "max": 5
+    },
+    {
+      "id": "speciesCv2Amount",
+      "label": "SPECIES CV 2 amount",
+      "kind": "knob",
+      "xMm": 71.33,
+      "yMm": 71.13,
+      "diameterMm": 12.2,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#2b2b2e",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.84,
+      "default": 0,
+      "min": -5,
+      "max": 5
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.49,
+      "y": 2.79
+    },
+    {
+      "x": 7.49,
+      "y": 125.71
+    },
+    {
+      "x": 73.79,
+      "y": 2.79
+    },
+    {
+      "x": 73.79,
+      "y": 125.71
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20160127050307/http://www.rossum-electro.com:80/products/evolution/",
+      "label": "Rossum Electro-Music product page (web archive copy): 16 HP, 25 mm deep, current"
+    },
+    {
+      "url": "https://web.archive.org/web/20221003020946/https://www.rossum-electro.com/fqlzron/wp-content/uploads/2015/12/evolution_manual_011816-2.pdf",
+      "label": "Rossum Electro-Music Evolution manual (web archive copy): jacks, controls, LEDs"
+    },
+    {
+      "url": "https://www.rossum-electro.com/cdn/shop/products/Evolution_2048x1700_at300_940x_adobespark.png",
+      "label": "Maker's product picture (web archive copy): front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

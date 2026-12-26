@@ -1,0 +1,209 @@
+{
+  "id": "acid-rain-technology/junction",
+  "manufacturer": "Acid Rain Technology",
+  "model": "Junction",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Four attenuverters whose inputs and outputs cascade downwards, so one part serves as a multiple, a mixer or a source of fixed voltages. Good for trimming modulations to the right size and sign.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 23,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/0053/9151/5766/files/Junction_Manual.pdf",
+    "label": "Acid Rain Technology manual: 23 mA +12V, 20 mA -12V (the product page says 11 and 8 mA)"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "input 1",
+      "xMm": 5.08,
+      "yMm": 75.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "out1",
+      "label": "output 1",
+      "xMm": 15,
+      "yMm": 75.15,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "in2",
+      "label": "input 2",
+      "xMm": 5.08,
+      "yMm": 87.61,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "out2",
+      "label": "output 2",
+      "xMm": 15,
+      "yMm": 87.61,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "in3",
+      "label": "input 3",
+      "xMm": 5.08,
+      "yMm": 100.06,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "out3",
+      "label": "output 3",
+      "xMm": 15,
+      "yMm": 100.06,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "in4",
+      "label": "input 4",
+      "xMm": 5.08,
+      "yMm": 112.52,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "out4",
+      "label": "output 4",
+      "xMm": 15,
+      "yMm": 112.52,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "slotted",
+      "turnDeg": 50
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "attenuverter 1",
+      "kind": "knob",
+      "xMm": 10,
+      "yMm": 14.1,
+      "diameterMm": 6.06,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "grip": "knurled",
+      "mark": "tab",
+      "markColor": "#f0f0ee",
+      "faceShare": 0.7,
+      "default": 5
+    },
+    {
+      "id": "level2",
+      "label": "attenuverter 2",
+      "kind": "knob",
+      "xMm": 10,
+      "yMm": 30.32,
+      "diameterMm": 6.06,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "grip": "knurled",
+      "mark": "tab",
+      "markColor": "#f0f0ee",
+      "faceShare": 0.7,
+      "default": 5
+    },
+    {
+      "id": "level3",
+      "label": "attenuverter 3",
+      "kind": "knob",
+      "xMm": 10,
+      "yMm": 46.55,
+      "diameterMm": 6.06,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "grip": "knurled",
+      "mark": "tab",
+      "markColor": "#f0f0ee",
+      "faceShare": 0.7,
+      "default": 5
+    },
+    {
+      "id": "level4",
+      "label": "attenuverter 4",
+      "kind": "knob",
+      "xMm": 10,
+      "yMm": 62.77,
+      "diameterMm": 6.06,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "grip": "knurled",
+      "mark": "tab",
+      "markColor": "#f0f0ee",
+      "faceShare": 0.7,
+      "default": 5
+    }
+  ],
+  "screws": [
+    {
+      "x": 12.45,
+      "y": 3.36
+    },
+    {
+      "x": 12.45,
+      "y": 125.22
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 17.13,
+      "y": 12.37,
+      "diameterMm": 4.59,
+      "color": "#141416",
+      "drive": "hex"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20210921075842/https://acidraintechnology.com/products/junction",
+      "label": "Acid Rain Technology product page (web archive copy): 4 HP, 25 mm deep"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0053/9151/5766/files/Junction_Manual.pdf",
+      "label": "Acid Rain Technology manual: jacks, controls, current"
+    },
+    {
+      "url": "https://web.archive.org/web/20210921075842im_/https://cdn.shopify.com/s/files/1/0053/9151/5766/products/Junction_Black_2000px_1024x1024@2x.jpg",
+      "label": "Maker's product picture (web archive copy): front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

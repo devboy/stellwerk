@@ -1,0 +1,209 @@
+{
+  "id": "steady-state-fate/adsrvca",
+  "manufacturer": "Steady State Fate",
+  "model": "ADSRVCA",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "An ADSR envelope generator with a built-in VCA that can loop or fire one-shot, with two speed ranges and normal and inverted outputs. Good for shaping a whole voice in one place or, in loop mode, as an LFO.",
+  "does": [
+    "modulation",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 36,
+    "minus12Ma": 16,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20220810061404/https://steadystatefate.com/products/adsrvca",
+    "label": "Steady State Fate product page (web archive): 36 mA +12V, 16 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "vcaCv",
+      "label": "VCA CV",
+      "xMm": 5,
+      "yMm": 88.92,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "vcaIn",
+      "label": "IN",
+      "xMm": 5,
+      "yMm": 100.39,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 10
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 15.4,
+      "yMm": 100.39,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 105
+    },
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 26.22,
+      "yMm": 100.39,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 88
+    },
+    {
+      "id": "vcaOut",
+      "label": "OUT",
+      "xMm": 5,
+      "yMm": 111.21,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "envInverted",
+      "label": "-ENV",
+      "xMm": 15.4,
+      "yMm": 111.21,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "env",
+      "label": "+ENV",
+      "xMm": 26.22,
+      "yMm": 111.21,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 85
+    }
+  ],
+  "controls": [
+    {
+      "id": "attack",
+      "label": "ATTACK",
+      "kind": "knob",
+      "xMm": 15.24,
+      "yMm": 17.46,
+      "diameterMm": 10.33,
+      "color": "#26272b",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f8",
+      "faceShare": 0.85,
+      "default": 5
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "kind": "knob",
+      "xMm": 15.24,
+      "yMm": 35.98,
+      "diameterMm": 10.33,
+      "color": "#26272b",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f8",
+      "faceShare": 0.85,
+      "default": 5
+    },
+    {
+      "id": "sustain",
+      "label": "SUSTAIN",
+      "kind": "knob",
+      "xMm": 15.24,
+      "yMm": 54.5,
+      "diameterMm": 10.33,
+      "color": "#26272b",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f8",
+      "faceShare": 0.85,
+      "default": 5
+    },
+    {
+      "id": "release",
+      "label": "RELEASE",
+      "kind": "knob",
+      "xMm": 15.24,
+      "yMm": 73.02,
+      "diameterMm": 10.33,
+      "color": "#26272b",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f8",
+      "faceShare": 0.85,
+      "default": 5
+    },
+    {
+      "id": "adLoop",
+      "label": "AD/LOOP",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 16.31,
+      "yMm": 88.92,
+      "diameterMm": 5.24,
+      "color": "#1c2030"
+    },
+    {
+      "id": "hiLo",
+      "label": "HI/LO",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 25.98,
+      "yMm": 88.92,
+      "diameterMm": 5.24,
+      "color": "#1c2030"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 2.7
+    },
+    {
+      "x": 7.45,
+      "y": 125.47
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20220810061404/https://steadystatefate.com/products/adsrvca",
+      "label": "Steady State Fate product page (web archive copy): 6 HP, 25 mm deep"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/files/ssf-ADSRVCA-manual.pdf",
+      "label": "Steady State Fate manual: jacks, controls, LEDs"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/products/ssf-ADSRVCA.png",
+      "label": "Maker's product picture: front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

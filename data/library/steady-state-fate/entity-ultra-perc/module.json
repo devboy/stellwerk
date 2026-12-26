@@ -1,0 +1,456 @@
+{
+  "id": "steady-state-fate/entity-ultra-perc",
+  "manufacturer": "Steady State Fate",
+  "model": "Entity Ultra-Perc",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 23,
+  "description": "A percussion voice with two resonator cores that can be detuned, a separate filtered noise section and an input for outside signals. Good for snares, toms, claps and metallic hits, and also as a resonant processor.",
+  "does": [
+    "drum",
+    "source",
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 125,
+    "minus12Ma": 125,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/files/EUP_manual_beta.pdf",
+    "label": "Steady State Fate manual (beta): max power consumption +/- 125mA"
+  },
+  "ports": [
+    {
+      "id": "bodyDecayCv",
+      "label": "B-DECAY",
+      "xMm": 24.09,
+      "yMm": 83.67,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "harmCv",
+      "label": "HARM",
+      "xMm": 35.64,
+      "yMm": 83.67,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 32
+    },
+    {
+      "id": "noiseDecayCv",
+      "label": "N-DECAY",
+      "xMm": 47.44,
+      "yMm": 83.67,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 80
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 6.06,
+      "yMm": 97.36,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 8
+    },
+    {
+      "id": "delayCv",
+      "label": "DELAY",
+      "xMm": 17.78,
+      "yMm": 97.36,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 117
+    },
+    {
+      "id": "detuneCv",
+      "label": "DETUNE",
+      "xMm": 29.66,
+      "yMm": 97.36,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 63
+    },
+    {
+      "id": "noiseTrig",
+      "label": "N-TRIG",
+      "xMm": 41.38,
+      "yMm": 97.36,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "noiseVca",
+      "label": "N-VCA",
+      "xMm": 53.18,
+      "yMm": 97.36,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 2
+    },
+    {
+      "id": "extIn",
+      "label": "EXT IN",
+      "xMm": 64.9,
+      "yMm": 97.36,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 138
+    },
+    {
+      "id": "lengthCv",
+      "label": "LENGTH",
+      "xMm": 6.06,
+      "yMm": 110.88,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "gainCv",
+      "label": "GAIN",
+      "xMm": 17.78,
+      "yMm": 110.88,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 106
+    },
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 29.66,
+      "yMm": 110.88,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 92
+    },
+    {
+      "id": "noiseFreqCv",
+      "label": "N-FREQ",
+      "xMm": 41.38,
+      "yMm": 110.88,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 144
+    },
+    {
+      "id": "duck",
+      "label": "DUCK",
+      "xMm": 53.18,
+      "yMm": 110.88,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 87
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 64.98,
+      "yMm": 110.88,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 106
+    }
+  ],
+  "controls": [
+    {
+      "id": "length",
+      "label": "LENGTH",
+      "kind": "knob",
+      "xMm": 9.01,
+      "yMm": 16.8,
+      "diameterMm": 10.98,
+      "color": "#f0f0ee",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.7,
+      "default": 5
+    },
+    {
+      "id": "masterTune",
+      "label": "MASTER TUNE",
+      "kind": "knob",
+      "xMm": 30.48,
+      "yMm": 16.8,
+      "diameterMm": 10.98,
+      "color": "#f0f0ee",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.7,
+      "default": 5
+    },
+    {
+      "id": "detune",
+      "label": "DETUNE",
+      "kind": "knob",
+      "xMm": 62.11,
+      "yMm": 16.96,
+      "diameterMm": 10.98,
+      "color": "#f0f0ee",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.7,
+      "default": 5
+    },
+    {
+      "id": "bodyBias",
+      "label": "BODY BIAS",
+      "kind": "knob",
+      "xMm": 9.01,
+      "yMm": 38.76,
+      "diameterMm": 10.98,
+      "color": "#f0f0ee",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.7,
+      "default": 5
+    },
+    {
+      "id": "harmonics",
+      "label": "HARMONICS",
+      "kind": "knob",
+      "xMm": 30.56,
+      "yMm": 38.76,
+      "diameterMm": 10.98,
+      "color": "#f0f0ee",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.7,
+      "default": 5
+    },
+    {
+      "id": "noiseFreq",
+      "label": "NOISE FREQ",
+      "kind": "knob",
+      "xMm": 62.03,
+      "yMm": 39.17,
+      "diameterMm": 10.98,
+      "color": "#f0f0ee",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.7,
+      "default": 5
+    },
+    {
+      "id": "bodyDecay",
+      "label": "BODY DECAY",
+      "kind": "knob",
+      "xMm": 9.17,
+      "yMm": 60.64,
+      "diameterMm": 10.98,
+      "color": "#f0f0ee",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.7,
+      "default": 5
+    },
+    {
+      "id": "fmDepth",
+      "label": "FM DEPTH",
+      "kind": "knob",
+      "xMm": 30.56,
+      "yMm": 60.73,
+      "diameterMm": 10.98,
+      "color": "#f0f0ee",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.7,
+      "default": 0,
+      "min": -5,
+      "max": 5
+    },
+    {
+      "id": "noiseDecay",
+      "label": "NOISE DECAY",
+      "kind": "knob",
+      "xMm": 62.03,
+      "yMm": 61.05,
+      "diameterMm": 10.98,
+      "color": "#f0f0ee",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.7,
+      "default": 5
+    },
+    {
+      "id": "trigDelay",
+      "label": "TRIG DELAY",
+      "kind": "knob",
+      "xMm": 7.86,
+      "yMm": 79.9,
+      "diameterMm": 8.2,
+      "color": "#151517",
+      "bodyColor": "#151517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.85,
+      "default": 0
+    },
+    {
+      "id": "noiseBias",
+      "label": "NOISE BIAS",
+      "kind": "knob",
+      "xMm": 62.69,
+      "yMm": 79.9,
+      "diameterMm": 8.2,
+      "color": "#151517",
+      "bodyColor": "#151517",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.85,
+      "default": 5
+    },
+    {
+      "id": "cal",
+      "label": "V/OCT trimmer",
+      "kind": "knob",
+      "xMm": 15.89,
+      "yMm": 11.72,
+      "diameterMm": 2.46,
+      "drive": "slot",
+      "color": "#c69a3e",
+      "default": 5
+    },
+    {
+      "id": "detuneMode",
+      "label": "detune filter mode",
+      "kind": "switch",
+      "physicalType": "slide",
+      "xMm": 45.64,
+      "yMm": 17.95,
+      "diameterMm": 2.95,
+      "travelMm": 6.39,
+      "capWidthMm": 2.46,
+      "capLengthMm": 2.46,
+      "color": "#18181a",
+      "options": [
+        "LO",
+        "MID",
+        "HI"
+      ],
+      "default": 1
+    },
+    {
+      "id": "noiseMode",
+      "label": "noise filter mode",
+      "kind": "switch",
+      "physicalType": "slide",
+      "xMm": 45.64,
+      "yMm": 39.42,
+      "diameterMm": 2.95,
+      "travelMm": 6.39,
+      "capWidthMm": 2.46,
+      "capLengthMm": 2.46,
+      "color": "#18181a",
+      "options": [
+        "LP",
+        "HP",
+        "BODY"
+      ],
+      "default": 1
+    },
+    {
+      "id": "trigButton",
+      "label": "trigger button",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 45.64,
+      "yMm": 67.86,
+      "diameterMm": 5.24,
+      "color": "#a9a7a2"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.53,
+      "y": 2.87
+    },
+    {
+      "x": 7.53,
+      "y": 125.47
+    },
+    {
+      "x": 63.75,
+      "y": 2.87
+    },
+    {
+      "x": 63.75,
+      "y": 125.47
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/files/EUP_manual_beta.pdf",
+      "label": "Steady State Fate Ultra-Perc manual (beta): jacks, controls, 14 HP, 23 mm deep, current"
+    },
+    {
+      "url": "https://web.archive.org/web/20230321195310/https://steadystatefate.com/products/entity-ultra-perc",
+      "label": "Steady State Fate product page (web archive copy): 14 HP, 23 mm deep"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/products/EUP_webglam.gif",
+      "label": "Maker's product picture: front panel"
+    },
+    {
+      "url": "https://schneidersladen.de/en/steady-state-fate-entity-ultra-perc",
+      "label": "SchneidersLaden dealer page: front photo of the sold module (slide switches, metal button, knob shapes)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

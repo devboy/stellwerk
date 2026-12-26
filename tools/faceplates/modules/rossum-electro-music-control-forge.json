@@ -1,0 +1,1242 @@
+{
+ "variants": {
+  "rossum-electro-music/control-forge": {
+   "panel": "#d0d1d3",
+   "ink": "#1c1d21",
+   "blue": "#1668b4",
+   "finish": "satin",
+   "washer": "#e6e5e2",
+   "washerEdge": "#75777b"
+  }
+ },
+ "name": "CONTROL FORGE",
+ "maker": "rossum electro-music",
+ "screwStyle": "hole",
+ "title": {
+  "at": [
+   55.63,
+   5.14
+  ],
+  "cap": 3.06,
+  "length": 34.99,
+  "weight": 800,
+  "color": "$blue"
+ },
+ "sign": {
+  "at": [
+   55.63,
+   124.94
+  ],
+  "cap": 3.56,
+  "length": 51.4,
+  "weight": 500
+ },
+ "parts": [
+  {
+   "match": [
+    "*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 13.82,
+   "y": 34.89,
+   "d": 2.97,
+   "color": "#8e1a1a",
+   "lit": false
+  },
+  {
+   "x": 66.6,
+   "y": 51.1,
+   "d": 3.16,
+   "color": "#5d1216",
+   "lit": false
+  },
+  {
+   "x": 66.6,
+   "y": 56.34,
+   "d": 3.16,
+   "color": "#e02424",
+   "lit": true
+  },
+  {
+   "x": 97.44,
+   "y": 96.87,
+   "d": 3.16,
+   "color": "#e02424",
+   "lit": true
+  },
+  {
+   "x": 97.44,
+   "y": 101.91,
+   "d": 3.16,
+   "color": "#5d1216",
+   "lit": false
+  }
+ ],
+ "print": [
+  {
+   "ring": [
+    7,
+    19.37
+   ],
+   "r": 4.95,
+   "fill": "$washer",
+   "color": "$washerEdge",
+   "weight": 0.25
+  },
+  {
+   "ring": [
+    7,
+    34.89
+   ],
+   "r": 4.95,
+   "fill": "$washer",
+   "color": "$washerEdge",
+   "weight": 0.25
+  },
+  {
+   "ring": [
+    7,
+    50.41
+   ],
+   "r": 4.95,
+   "fill": "$washer",
+   "color": "$washerEdge",
+   "weight": 0.25
+  },
+  {
+   "ring": [
+    7,
+    66.03
+   ],
+   "r": 4.95,
+   "fill": "$washer",
+   "color": "$washerEdge",
+   "weight": 0.25
+  },
+  {
+   "ring": [
+    7,
+    81.65
+   ],
+   "r": 4.95,
+   "fill": "$washer",
+   "color": "$washerEdge",
+   "weight": 0.25
+  },
+  {
+   "ring": [
+    104.86,
+    19.08
+   ],
+   "r": 4.95,
+   "fill": "$washer",
+   "color": "$washerEdge",
+   "weight": 0.25
+  },
+  {
+   "ring": [
+    104.86,
+    34.89
+   ],
+   "r": 4.95,
+   "fill": "$washer",
+   "color": "$washerEdge",
+   "weight": 0.25
+  },
+  {
+   "ring": [
+    104.86,
+    50.51
+   ],
+   "r": 4.95,
+   "fill": "$washer",
+   "color": "$washerEdge",
+   "weight": 0.25
+  },
+  {
+   "ring": [
+    104.86,
+    66.13
+   ],
+   "r": 4.95,
+   "fill": "$washer",
+   "color": "$washerEdge",
+   "weight": 0.25
+  },
+  {
+   "ring": [
+    38.04,
+    99.54
+   ],
+   "r": 4.95,
+   "fill": "$washer",
+   "color": "$washerEdge",
+   "weight": 0.25
+  },
+  {
+   "ring": [
+    55.24,
+    99.54
+   ],
+   "r": 4.95,
+   "fill": "$washer",
+   "color": "$washerEdge",
+   "weight": 0.25
+  },
+  {
+   "ring": [
+    74.02,
+    99.54
+   ],
+   "r": 4.95,
+   "fill": "$washer",
+   "color": "$washerEdge",
+   "weight": 0.25
+  },
+  {
+   "text": "INPUTS",
+   "at": [
+    7.2,
+    12.16
+   ],
+   "cap": 2.17,
+   "length": 9.69,
+   "weight": 500
+  },
+  {
+   "text": "OUTPUTS",
+   "at": [
+    104.17,
+    12.16
+   ],
+   "cap": 2.17,
+   "length": 12.06,
+   "weight": 500
+  },
+  {
+   "text": "GATE/",
+   "at": [
+    7,
+    26
+   ],
+   "cap": 1.88,
+   "length": 6.72,
+   "weight": 500
+  },
+  {
+   "text": "TRIG",
+   "at": [
+    7,
+    28.37
+   ],
+   "cap": 1.88,
+   "length": 5.14,
+   "weight": 500
+  },
+  {
+   "text": "LOGIC",
+   "at": [
+    7,
+    41.91
+   ],
+   "cap": 1.88,
+   "length": 6.72,
+   "weight": 500
+  },
+  {
+   "text": "CV 1",
+   "at": [
+    7,
+    57.43
+   ],
+   "cap": 1.88,
+   "length": 4.55,
+   "weight": 500
+  },
+  {
+   "text": "CV 2",
+   "at": [
+    7,
+    73.05
+   ],
+   "cap": 1.88,
+   "length": 4.55,
+   "weight": 500
+  },
+  {
+   "text": "TIME",
+   "at": [
+    7,
+    88.67
+   ],
+   "cap": 1.88,
+   "length": 5.34,
+   "weight": 500
+  },
+  {
+   "text": "SCALE",
+   "at": [
+    7,
+    91.14
+   ],
+   "cap": 1.88,
+   "length": 7.31,
+   "weight": 500
+  },
+  {
+   "text": "CV",
+   "at": [
+    7,
+    93.61
+   ],
+   "cap": 1.88,
+   "length": 2.77,
+   "weight": 500
+  },
+  {
+   "text": "+ OUTPUT",
+   "at": [
+    104.86,
+    26.49
+   ],
+   "cap": 1.98,
+   "length": 12.06,
+   "weight": 500
+  },
+  {
+   "text": "- OUTPUT",
+   "at": [
+    104.86,
+    41.91
+   ],
+   "cap": 1.98,
+   "length": 11.27,
+   "weight": 500
+  },
+  {
+   "text": "TRIGGER 1",
+   "at": [
+    104.86,
+    57.53
+   ],
+   "cap": 1.98,
+   "length": 11.66,
+   "weight": 500
+  },
+  {
+   "text": "TRIGGER 2",
+   "at": [
+    104.86,
+    73.25
+   ],
+   "cap": 1.98,
+   "length": 11.86,
+   "weight": 500
+  },
+  {
+   "text": "MANUAL",
+   "at": [
+    18.76,
+    26
+   ],
+   "cap": 1.88,
+   "length": 9.69,
+   "weight": 500
+  },
+  {
+   "text": "GATE",
+   "at": [
+    18.76,
+    28.47
+   ],
+   "cap": 1.88,
+   "length": 5.73,
+   "weight": 500
+  },
+  {
+   "text": "DATA /",
+   "at": [
+    72.54,
+    37.86
+   ],
+   "cap": 2.17,
+   "length": 8.11,
+   "weight": 500
+  },
+  {
+   "text": "TIME SCALE",
+   "at": [
+    72.24,
+    41.42
+   ],
+   "cap": 2.17,
+   "length": 15.22,
+   "weight": 500,
+   "color": "$blue"
+  },
+  {
+   "text": "GLOBAL /",
+   "at": [
+    89.14,
+    31.24
+   ],
+   "cap": 1.98,
+   "length": 10.48,
+   "weight": 500
+  },
+  {
+   "text": "PAUSE /",
+   "at": [
+    89.04,
+    33.61
+   ],
+   "cap": 1.98,
+   "length": 9.09,
+   "weight": 500,
+   "color": "$blue"
+  },
+  {
+   "text": "UTILITIES",
+   "at": [
+    88.94,
+    36.18
+   ],
+   "cap": 1.98,
+   "length": 11.07,
+   "weight": 500,
+   "color": "$blue"
+  },
+  {
+   "dot": [
+    14.91,
+    53.97
+   ],
+   "r": 0.4,
+   "color": "$blue"
+  },
+  {
+   "dot": [
+    15.91,
+    50.21
+   ],
+   "r": 0.4,
+   "color": "$blue"
+  },
+  {
+   "dot": [
+    18.66,
+    47.46
+   ],
+   "r": 0.4,
+   "color": "$blue"
+  },
+  {
+   "dot": [
+    22.42,
+    46.46
+   ],
+   "r": 0.4,
+   "color": "$blue"
+  },
+  {
+   "dot": [
+    26.18,
+    47.46
+   ],
+   "r": 0.4,
+   "color": "$blue"
+  },
+  {
+   "dot": [
+    28.93,
+    50.21
+   ],
+   "r": 0.4,
+   "color": "$blue"
+  },
+  {
+   "dot": [
+    29.93,
+    53.97
+   ],
+   "r": 0.4,
+   "color": "$blue"
+  },
+  {
+   "dot": [
+    28.93,
+    57.73
+   ],
+   "r": 0.4,
+   "color": "$blue"
+  },
+  {
+   "dot": [
+    34.48,
+    53.97
+   ],
+   "r": 0.4,
+   "color": "$blue"
+  },
+  {
+   "dot": [
+    35.49,
+    50.21
+   ],
+   "r": 0.4,
+   "color": "$blue"
+  },
+  {
+   "dot": [
+    38.24,
+    47.46
+   ],
+   "r": 0.4,
+   "color": "$blue"
+  },
+  {
+   "dot": [
+    41.99,
+    46.46
+   ],
+   "r": 0.4,
+   "color": "$blue"
+  },
+  {
+   "dot": [
+    45.75,
+    47.46
+   ],
+   "r": 0.4,
+   "color": "$blue"
+  },
+  {
+   "dot": [
+    48.5,
+    50.21
+   ],
+   "r": 0.4,
+   "color": "$blue"
+  },
+  {
+   "dot": [
+    49.5,
+    53.97
+   ],
+   "r": 0.4,
+   "color": "$blue"
+  },
+  {
+   "dot": [
+    48.5,
+    57.73
+   ],
+   "r": 0.4,
+   "color": "$blue"
+  },
+  {
+   "text": "TIME/",
+   "at": [
+    20.34,
+    62.67
+   ],
+   "cap": 1.98,
+   "length": 6.92,
+   "weight": 500
+  },
+  {
+   "text": "CV 3",
+   "at": [
+    26.47,
+    62.67
+   ],
+   "cap": 1.98,
+   "length": 4.55,
+   "weight": 500,
+   "color": "$blue"
+  },
+  {
+   "text": "LEVEL/",
+   "at": [
+    39.22,
+    62.67
+   ],
+   "cap": 1.98,
+   "length": 7.91,
+   "weight": 500
+  },
+  {
+   "text": "CV 4",
+   "at": [
+    46.44,
+    62.67
+   ],
+   "cap": 1.98,
+   "length": 4.35,
+   "weight": 500,
+   "color": "$blue"
+  },
+  {
+   "line": [
+    [
+     48.22,
+     53.87
+    ],
+    [
+     55.34,
+     53.87
+    ]
+   ],
+   "weight": 0.3,
+   "radius": 0,
+   "color": "$blue"
+  },
+  {
+   "text": "RELATIVE",
+   "at": [
+    74.41,
+    51.3
+   ],
+   "cap": 1.88,
+   "length": 10.68,
+   "weight": 500
+  },
+  {
+   "text": "ABSOLUTE",
+   "at": [
+    75.01,
+    56.54
+   ],
+   "cap": 1.88,
+   "length": 12.06,
+   "weight": 500
+  },
+  {
+   "text": "MODE/QUANTIZE/",
+   "at": [
+    59.88,
+    59.9
+   ],
+   "cap": 1.88,
+   "length": 20.16,
+   "weight": 500
+  },
+  {
+   "text": "QUANTIZE",
+   "at": [
+    59.59,
+    62.37
+   ],
+   "cap": 1.88,
+   "length": 11.47,
+   "weight": 500,
+   "color": "$blue"
+  },
+  {
+   "text": "RANDOMNESS/",
+   "at": [
+    89.14,
+    59.9
+   ],
+   "cap": 1.88,
+   "length": 17.4,
+   "weight": 500
+  },
+  {
+   "text": "RANDOMIZE",
+   "at": [
+    88.94,
+    62.37
+   ],
+   "cap": 1.88,
+   "length": 13.64,
+   "weight": 500,
+   "color": "$blue"
+  },
+  {
+   "text": "TRANSITION",
+   "at": [
+    22.42,
+    75.91
+   ],
+   "cap": 1.88,
+   "length": 14.04,
+   "weight": 500
+  },
+  {
+   "text": "SHAPE/",
+   "at": [
+    19.95,
+    78.29
+   ],
+   "cap": 1.88,
+   "length": 7.71,
+   "weight": 500
+  },
+  {
+   "text": "DEC",
+   "at": [
+    27.17,
+    78.29
+   ],
+   "cap": 1.88,
+   "length": 4.15,
+   "weight": 500,
+   "color": "$blue"
+  },
+  {
+   "text": "JUMP",
+   "at": [
+    38.93,
+    75.91
+   ],
+   "cap": 1.88,
+   "length": 6.33,
+   "weight": 500
+  },
+  {
+   "text": "MODE/",
+   "at": [
+    36.95,
+    78.29
+   ],
+   "cap": 1.88,
+   "length": 7.31,
+   "weight": 500
+  },
+  {
+   "text": "INC",
+   "at": [
+    42.98,
+    78.29
+   ],
+   "cap": 1.88,
+   "length": 3.56,
+   "weight": 500,
+   "color": "$blue"
+  },
+  {
+   "text": "JUMP",
+   "at": [
+    55.63,
+    75.91
+   ],
+   "cap": 1.88,
+   "length": 6.33,
+   "weight": 500
+  },
+  {
+   "text": "TARGET/",
+   "at": [
+    52.17,
+    78.29
+   ],
+   "cap": 1.88,
+   "length": 9.69,
+   "weight": 500
+  },
+  {
+   "text": "RESET",
+   "at": [
+    60.77,
+    78.29
+   ],
+   "cap": 1.88,
+   "length": 6.72,
+   "weight": 500,
+   "color": "$blue"
+  },
+  {
+   "text": "CONDITIONAL",
+   "at": [
+    72.34,
+    75.91
+   ],
+   "cap": 1.88,
+   "length": 15.62,
+   "weight": 500
+  },
+  {
+   "text": "VALUE/",
+   "at": [
+    69.77,
+    78.29
+   ],
+   "cap": 1.88,
+   "length": 8.3,
+   "weight": 500
+  },
+  {
+   "text": "TR 1",
+   "at": [
+    76.59,
+    78.29
+   ],
+   "cap": 1.88,
+   "length": 3.95,
+   "weight": 500,
+   "color": "$blue"
+  },
+  {
+   "text": "ASSIGN",
+   "at": [
+    88.94,
+    75.91
+   ],
+   "cap": 1.88,
+   "length": 8.5,
+   "weight": 500
+  },
+  {
+   "text": "TRIGGERS/",
+   "at": [
+    86.57,
+    78.29
+   ],
+   "cap": 1.88,
+   "length": 12.26,
+   "weight": 500
+  },
+  {
+   "text": "TR 2",
+   "at": [
+    95.27,
+    78.29
+   ],
+   "cap": 1.88,
+   "length": 4.15,
+   "weight": 500,
+   "color": "$blue"
+  },
+  {
+   "text": "LOAD",
+   "at": [
+    26.28,
+    86.39
+   ],
+   "cap": 1.98,
+   "length": 6.13,
+   "weight": 500
+  },
+  {
+   "text": "LOAD",
+   "at": [
+    46.34,
+    86.39
+   ],
+   "cap": 1.98,
+   "length": 6.13,
+   "weight": 500
+  },
+  {
+   "text": "SAVE",
+   "at": [
+    63.74,
+    86.39
+   ],
+   "cap": 1.98,
+   "length": 5.73,
+   "weight": 500
+  },
+  {
+   "text": "PROGRAM",
+   "at": [
+    84.3,
+    86.39
+   ],
+   "cap": 1.98,
+   "length": 11.47,
+   "weight": 500
+  },
+  {
+   "text": "SAVE",
+   "at": [
+    26.18,
+    99.44
+   ],
+   "cap": 1.98,
+   "length": 5.73,
+   "weight": 500
+  },
+  {
+   "text": "PRESETS",
+   "at": [
+    20.44,
+    92.62
+   ],
+   "cap": 2.08,
+   "length": 11.66,
+   "weight": 500,
+   "color": "$blue"
+  },
+  {
+   "text": "PRESET SEQUENCER",
+   "at": [
+    61.66,
+    92.62
+   ],
+   "cap": 2.08,
+   "length": 26.69,
+   "weight": 500,
+   "color": "$blue"
+  },
+  {
+   "text": "MODE",
+   "at": [
+    97.44,
+    92.52
+   ],
+   "cap": 2.08,
+   "length": 7.31,
+   "weight": 500,
+   "color": "$blue"
+  },
+  {
+   "text": "DEC",
+   "at": [
+    46.44,
+    99.64
+   ],
+   "cap": 1.98,
+   "length": 4.35,
+   "weight": 500
+  },
+  {
+   "text": "INC",
+   "at": [
+    64.03,
+    99.64
+   ],
+   "cap": 1.98,
+   "length": 3.95,
+   "weight": 500
+  },
+  {
+   "text": "RESET",
+   "at": [
+    83.41,
+    99.64
+   ],
+   "cap": 1.98,
+   "length": 7.31,
+   "weight": 500
+  },
+  {
+   "text": "PLAY",
+   "at": [
+    102.39,
+    96.87
+   ],
+   "cap": 1.88,
+   "length": 5.54,
+   "weight": 500,
+   "color": "$blue"
+  },
+  {
+   "text": "PROGRAM",
+   "at": [
+    104.96,
+    102.11
+   ],
+   "cap": 1.88,
+   "length": 10.68,
+   "weight": 500
+  },
+  {
+   "line": [
+    [
+     31.42,
+     82.44
+    ],
+    [
+     31.42,
+     103.99
+    ]
+   ],
+   "weight": 0.3,
+   "radius": 0,
+   "color": "$blue"
+  },
+  {
+   "line": [
+    [
+     30.33,
+     82.44
+    ],
+    [
+     32.5,
+     82.44
+    ]
+   ],
+   "weight": 0.3,
+   "radius": 0,
+   "color": "$blue"
+  },
+  {
+   "line": [
+    [
+     30.33,
+     103.99
+    ],
+    [
+     32.5,
+     103.99
+    ]
+   ],
+   "weight": 0.3,
+   "radius": 0,
+   "color": "$blue"
+  },
+  {
+   "line": [
+    [
+     91.71,
+     82.44
+    ],
+    [
+     91.71,
+     103.99
+    ]
+   ],
+   "weight": 0.3,
+   "radius": 0,
+   "color": "$blue"
+  },
+  {
+   "line": [
+    [
+     90.62,
+     82.44
+    ],
+    [
+     92.8,
+     82.44
+    ]
+   ],
+   "weight": 0.3,
+   "radius": 0,
+   "color": "$blue"
+  },
+  {
+   "line": [
+    [
+     90.62,
+     103.99
+    ],
+    [
+     92.8,
+     103.99
+    ]
+   ],
+   "weight": 0.3,
+   "radius": 0,
+   "color": "$blue"
+  },
+  {
+   "text": "1",
+   "at": [
+    6.8,
+    107.05
+   ],
+   "cap": 1.88,
+   "weight": 500
+  },
+  {
+   "text": "[sp] ABC 1",
+   "at": [
+    6.8,
+    119.8
+   ],
+   "cap": 1.88,
+   "length": 11.07,
+   "weight": 500
+  },
+  {
+   "text": "2",
+   "at": [
+    20.64,
+    107.05
+   ],
+   "cap": 1.88,
+   "weight": 500
+  },
+  {
+   "text": "DEFG 2",
+   "at": [
+    20.64,
+    119.8
+   ],
+   "cap": 1.88,
+   "length": 7.91,
+   "weight": 500
+  },
+  {
+   "text": "3",
+   "at": [
+    34.58,
+    107.05
+   ],
+   "cap": 1.88,
+   "weight": 500
+  },
+  {
+   "text": "HIJK 3",
+   "at": [
+    34.58,
+    119.8
+   ],
+   "cap": 1.88,
+   "length": 6.92,
+   "weight": 500
+  },
+  {
+   "text": "4",
+   "at": [
+    48.52,
+    107.05
+   ],
+   "cap": 1.88,
+   "weight": 500
+  },
+  {
+   "text": "LMNO 4",
+   "at": [
+    48.52,
+    119.8
+   ],
+   "cap": 1.88,
+   "length": 8.5,
+   "weight": 500
+  },
+  {
+   "text": "5",
+   "at": [
+    62.45,
+    107.05
+   ],
+   "cap": 1.88,
+   "weight": 500
+  },
+  {
+   "text": "PQRS 5",
+   "at": [
+    62.45,
+    119.8
+   ],
+   "cap": 1.88,
+   "length": 7.91,
+   "weight": 500
+  },
+  {
+   "text": "6",
+   "at": [
+    76.49,
+    107.05
+   ],
+   "cap": 1.88,
+   "weight": 500
+  },
+  {
+   "text": "TUVW 6",
+   "at": [
+    76.49,
+    119.8
+   ],
+   "cap": 1.88,
+   "length": 8.5,
+   "weight": 500
+  },
+  {
+   "text": "7",
+   "at": [
+    90.43,
+    107.05
+   ],
+   "cap": 1.88,
+   "weight": 500
+  },
+  {
+   "text": "XYZ 7",
+   "at": [
+    90.43,
+    119.8
+   ],
+   "cap": 1.88,
+   "length": 6.13,
+   "weight": 500
+  },
+  {
+   "text": "8",
+   "at": [
+    104.36,
+    107.05
+   ],
+   "cap": 1.88,
+   "weight": 500
+  },
+  {
+   "text": "!?&# 890",
+   "at": [
+    104.36,
+    119.8
+   ],
+   "cap": 1.88,
+   "length": 10.08,
+   "weight": 500
+  },
+  {
+   "line": [
+    [
+     6.9,
+     122.27
+    ],
+    [
+     12.24,
+     122.27
+    ]
+   ],
+   "weight": 0.3,
+   "radius": 0,
+   "color": "$blue"
+  },
+  {
+   "line": [
+    [
+     15.6,
+     122.27
+    ],
+    [
+     20.84,
+     122.27
+    ]
+   ],
+   "weight": 0.3,
+   "radius": 0,
+   "color": "$blue"
+  },
+  {
+   "text": "Aa",
+   "at": [
+    13.82,
+    122.37
+   ],
+   "cap": 1.88,
+   "length": 2.77,
+   "weight": 500
+  },
+  {
+   "text": "Programmable Universal CV Generator",
+   "at": [
+    55.93,
+    9.39
+   ],
+   "cap": 2.67,
+   "length": 56.94,
+   "weight": 400
+  }
+ ]
+}

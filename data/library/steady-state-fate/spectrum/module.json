@@ -1,0 +1,316 @@
+{
+  "id": "steady-state-fate/spectrum",
+  "manufacturer": "Steady State Fate",
+  "model": "Spectrum",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A saw core analog oscillator with sine, triangle, saw, pulse, hybrid and sub octave outputs, an octave switch and an LFO mode. Good as a main voice with many waveforms to mix, or as a slow modulation source.",
+  "does": [
+    "source",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 80,
+    "minus12Ma": 55,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20220810055156/https://steadystatefate.com/products/spectrum",
+    "label": "Steady State Fate product page (web archive): 80 mA +12V, 55 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "pwm",
+      "label": "PWM",
+      "xMm": 25.44,
+      "yMm": 89.98,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 16
+    },
+    {
+      "id": "crpOut",
+      "label": "CRP/ESP",
+      "xMm": 5.2,
+      "yMm": 98.01,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "pulseOut",
+      "label": "PULSE",
+      "xMm": 15.36,
+      "yMm": 98.01,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 35.68,
+      "yMm": 98.01,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 152
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 45.85,
+      "yMm": 98.01,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "vOct",
+      "label": "1V/OCT",
+      "xMm": 25.44,
+      "yMm": 104.65,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 140
+    },
+    {
+      "id": "sineOut",
+      "label": "SINE",
+      "xMm": 5.2,
+      "yMm": 111.37,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 170
+    },
+    {
+      "id": "triOut",
+      "label": "TRI",
+      "xMm": 15.36,
+      "yMm": 111.37,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 175
+    },
+    {
+      "id": "sawOut",
+      "label": "SAW",
+      "xMm": 35.68,
+      "yMm": 111.37,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 148
+    },
+    {
+      "id": "subOut",
+      "label": "SUB",
+      "xMm": 45.85,
+      "yMm": 111.37,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 75
+    }
+  ],
+  "controls": [
+    {
+      "id": "fine",
+      "label": "FINE TUNE",
+      "kind": "knob",
+      "xMm": 41.75,
+      "yMm": 17.37,
+      "diameterMm": 10.33,
+      "color": "#26272b",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f8",
+      "faceShare": 0.85,
+      "default": 5
+    },
+    {
+      "id": "coarse",
+      "label": "COARSE TUNE",
+      "kind": "knob",
+      "xMm": 25.28,
+      "yMm": 37.78,
+      "diameterMm": 10.33,
+      "color": "#26272b",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f8",
+      "faceShare": 0.85,
+      "default": 5
+    },
+    {
+      "id": "pulseWidth",
+      "label": "PULSEWIDTH",
+      "kind": "knob",
+      "xMm": 9.21,
+      "yMm": 57.45,
+      "diameterMm": 10.33,
+      "color": "#26272b",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f8",
+      "faceShare": 0.85,
+      "default": 5
+    },
+    {
+      "id": "fmLevel",
+      "label": "FM LEVEL",
+      "kind": "knob",
+      "xMm": 41.75,
+      "yMm": 57.45,
+      "diameterMm": 10.33,
+      "color": "#26272b",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f8",
+      "faceShare": 0.85,
+      "default": 5
+    },
+    {
+      "id": "pwmLevel",
+      "label": "PWM CV LEVEL",
+      "kind": "knob",
+      "xMm": 25.36,
+      "yMm": 73.26,
+      "diameterMm": 10.33,
+      "color": "#26272b",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f8",
+      "faceShare": 0.85,
+      "default": 5
+    },
+    {
+      "id": "cal",
+      "label": "CAL 1V/OCT trimmer",
+      "kind": "knob",
+      "xMm": 28.31,
+      "yMm": 10.82,
+      "diameterMm": 3.28,
+      "drive": "slot",
+      "color": "#c69a3e",
+      "default": 5
+    },
+    {
+      "id": "octaveDown",
+      "label": "OCTAVE DOWN",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 5.69,
+      "yMm": 20.08,
+      "diameterMm": 5.41,
+      "color": "#18181a"
+    },
+    {
+      "id": "octaveUp",
+      "label": "OCTAVE UP",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 15.28,
+      "yMm": 20.08,
+      "diameterMm": 5.41,
+      "color": "#18181a"
+    },
+    {
+      "id": "lfo",
+      "label": "LFO",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 5.77,
+      "yMm": 37.78,
+      "diameterMm": 5.41,
+      "color": "#18181a"
+    },
+    {
+      "id": "subMode",
+      "label": "SUB",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 44.54,
+      "yMm": 37.78,
+      "diameterMm": 5.41,
+      "color": "#18181a"
+    },
+    {
+      "id": "crpEsp",
+      "label": "CRP/ESP",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 5.85,
+      "yMm": 78.1,
+      "diameterMm": 5.41,
+      "color": "#18181a"
+    },
+    {
+      "id": "fmMode",
+      "label": "FM linear/exponential",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 44.54,
+      "yMm": 77.85,
+      "diameterMm": 5.41,
+      "color": "#18181a"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.74,
+      "y": 2.87
+    },
+    {
+      "x": 42.98,
+      "y": 2.87
+    },
+    {
+      "x": 7.74,
+      "y": 125.3
+    },
+    {
+      "x": 42.98,
+      "y": 125.3
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20220810055156/https://steadystatefate.com/products/spectrum",
+      "label": "Steady State Fate product page (web archive copy): 10 HP, 25 mm deep"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/files/ssf-spectrum-manual.pdf",
+      "label": "Steady State Fate manual: jacks, controls, LEDs"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/products/ssf-spectrum.png",
+      "label": "Maker's product picture: front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

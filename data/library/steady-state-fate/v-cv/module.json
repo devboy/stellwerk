@@ -1,0 +1,127 @@
+{
+  "id": "steady-state-fate/v-cv",
+  "manufacturer": "Steady State Fate",
+  "model": "V-CV",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 23,
+  "description": "The expander for the Vortices mixer that adds voltage control over the levels of its three stereo and four mono inputs. Good for automating a mix from envelopes or slow modulation.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 0,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/files/ssf-vortices-manual.pdf",
+    "label": "Steady State Fate Vortices manual, V-CV: \"+0mA, -0mA\""
+  },
+  "ports": [
+    {
+      "id": "st1Cv",
+      "label": "stereo 1 CV",
+      "xMm": 5.16,
+      "yMm": 17.21,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 158
+    },
+    {
+      "id": "st2Cv",
+      "label": "stereo 2 CV",
+      "xMm": 5.16,
+      "yMm": 31.06,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 155
+    },
+    {
+      "id": "st3Cv",
+      "label": "stereo 3 CV",
+      "xMm": 5.16,
+      "yMm": 44.99,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 61
+    },
+    {
+      "id": "mono1Cv",
+      "label": "mono 1 CV",
+      "xMm": 5.16,
+      "yMm": 71.22,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "mono2Cv",
+      "label": "mono 2 CV",
+      "xMm": 5.16,
+      "yMm": 85.07,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 112
+    },
+    {
+      "id": "mono3Cv",
+      "label": "mono 3 CV",
+      "xMm": 5.16,
+      "yMm": 98.92,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 13
+    },
+    {
+      "id": "mono4Cv",
+      "label": "mono 4 CV",
+      "xMm": 5.16,
+      "yMm": 112.85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 140
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 7.62,
+      "y": 2.95
+    },
+    {
+      "x": 7.62,
+      "y": 125.63
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/files/ssf-vortices-manual.pdf",
+      "label": "Steady State Fate Vortices manual: V-CV jacks, 2 HP, 23 mm deep"
+    },
+    {
+      "url": "https://web.archive.org/web/20220810052333/https://steadystatefate.com/products/vortices",
+      "label": "Steady State Fate Vortices product page (web archive copy)"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/products/ssf-vortices-v-cv_b36a6788-1573-46f7-a115-f38ad539257a.png",
+      "label": "Maker's product picture: front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
