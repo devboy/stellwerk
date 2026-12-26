@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "novation/launch-control-xl.right": {
+      "panel": "#1b1c1e",
+      "ink": "#f1f1ee",
+      "black": "#17181a",
+      "finish": "powder",
+      "slot": "#050506"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "print": [
+    {
+      "box": [219.5, 9, 7, 3],
+      "fill": "$slot",
+      "color": "$slot",
+      "radius": 1.2
+    }
+  ]
+}
