@@ -16,6 +16,7 @@ test('gear is found by maker, name and kind, every word of it', () => {
   assert.deepEqual(found('drum machine'), ['TR-8S', 'Syntakt']);
   assert.deepEqual(found('elektron drum'), ['Syntakt']);
   assert.deepEqual(found('digi'), ['Digitakt II']);
+  assert.deepEqual(found('tr8'), ['TR-8S']);
 });
 
 test('makers and their devices stand in the order of the alphabet', () => {

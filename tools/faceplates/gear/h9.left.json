@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "eventide/h9.left": {
+      "panel": "#eeeeec",
+      "ink": "#3a3b40",
+      "inset": "#17171a",
+      "pale": "#c9cbce",
+      "off": "#5b2326",
+      "ring": "#2c1b1e",
+      "steel": "#c3c5c8",
+      "nut": "#97999d",
+      "finish": "satin"
+    }
+  },
+  "maker": "Eventide",
+  "name": "H9",
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "print": [
+    {
+      "shape": [
+        [14.5, 46.5],
+        [18.5, 13.6],
+        [121.0, 25.8],
+        [121.0, 46.5]
+      ],
+      "fill": "$inset",
+      "color": "$inset",
+      "radius": 1.5
+    },
+    {
+      "text": "In",
+      "at": [39.3, 31.6],
+      "cap": 2.0,
+      "color": "$pale"
+    },
+    {
+      "text": "Out / Thru",
+      "at": [89.0, 31.6],
+      "cap": 2.0,
+      "color": "$pale"
+    },
+    {
+      "text": "MIDI",
+      "at": [61.2, 42.4],
+      "cap": 2.0,
+      "color": "$inset",
+      "badge": {
+        "fill": "$pale",
+        "shape": "box",
+        "width": 9,
+        "height": 4.4,
+        "r": 0.8
+      }
+    }
+  ],
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ]
+}

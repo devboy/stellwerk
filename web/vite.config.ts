@@ -8,7 +8,7 @@ import { interfacePixels } from './tools/interfacePixels.ts';
 import { licences } from './tools/licences/plugin.ts';
 import { linkPreview } from './tools/linkPreview.ts';
 import { openingStill } from './tools/openingStill.ts';
-import { startLogo } from './tools/startLogo.ts';
+import { startScreen } from './tools/startScreen.ts';
 
 const root = join(import.meta.dirname, 'public');
 
@@ -42,7 +42,11 @@ function commit() {
   }
 }
 
-const { homepage, version } = JSON.parse(readFileSync(join(import.meta.dirname, 'package.json'), 'utf8')) as {
+const { description, homepage, version } = JSON.parse(
+  readFileSync(join(import.meta.dirname, 'package.json'), 'utf8'),
+) as {
+  /** What the app is, in the one sentence that says it everywhere. */
+  description: string;
   homepage: string;
   version: string;
 };
@@ -54,10 +58,17 @@ export default defineConfig(({ mode }) => ({
   define: {
     __ASSET_VERSION__: JSON.stringify(publicVersion()),
     __PUBLIC_PAGE__: JSON.stringify(homepage),
+    __APP_DESCRIPTION__: JSON.stringify(description),
     __APP_VERSION__: JSON.stringify(version),
     __APP_COMMIT__: JSON.stringify(commit()),
     __WALL_PICTURES__: wallPictures(),
   },
   worker: { format: 'es' },
-  plugins: [licences(), startLogo(), openingStill(), linkPreview(homepage), contentSecurityPolicy()],
+  plugins: [
+    licences(),
+    startScreen(description),
+    openingStill(),
+    linkPreview(homepage, description),
+    contentSecurityPolicy(),
+  ],
 }));
