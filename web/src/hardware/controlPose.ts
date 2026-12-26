@@ -67,10 +67,11 @@ export const showsValue = (control: Control, value: WrittenValue) =>
   ((control.kind === 'fader' || control.physicalType === 'slide') && wayTo(control, value) !== null);
 
 /**
- * How a drawn faceplate shows a control that stands in it: where the library says it does, and else at its low end.
+ * How a drawn faceplate shows a control that stands in it: as it is seen with nothing noted. A slider or fader stands
+ * where the library says it does, everything else as in 3D, with knobs up and levers at their low end.
  */
 export const asDrawn = (control: Control) => ({
-  turn: turnAt(control, control.default ?? control.options?.[0] ?? control.min ?? 0) ?? 0,
-  lean: leanAt(control, control.default) ?? -1,
+  turn: pointerAt(control, undefined),
+  lean: -1,
   travel: wayTo(control, control.default) ?? 0,
 });

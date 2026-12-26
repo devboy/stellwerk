@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { Control } from '../generated/contracts.ts';
-import { detentAngles, leanAt, pointerAt, showsValue, turnAt, wayTo } from './controlPose.ts';
+import { asDrawn, detentAngles, leanAt, pointerAt, showsValue, turnAt, wayTo } from './controlPose.ts';
 
 const control = (more: Partial<Control>): Control => ({ id: 'a', label: 'A', xMm: 1, yMm: 1, kind: 'knob', ...more });
 const degrees = (radians: number | null) => (radians === null ? null : Math.round((radians * 180) / Math.PI));
@@ -45,6 +45,11 @@ test('without a setting a selector rests at its first position and a knob points
   assert.equal(degrees(pointerAt(selector({ startDeg: -60, endDeg: 90 }), undefined)), -60);
   assert.equal(degrees(pointerAt(selector(), 'noon')), -150);
   assert.equal(pointerAt(control({}), undefined), 0);
+});
+
+test('a drawn faceplate shows an unnoted knob where 3D does, whatever its range or default', () => {
+  for (const knob of [control({}), control({ default: 0, min: 0, max: 10 }), selector()])
+    assert.equal(asDrawn(knob).turn, pointerAt(knob, undefined));
 });
 
 test('a horizontal toggle stands at its noted setting, the first option being its low end', () => {
