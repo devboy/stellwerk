@@ -4,12 +4,13 @@ import { counted } from '../../model/counted.ts';
 
 /** Which modules in the rack are deeper than the case is known to take. */
 export function DepthFacts({
-  depth: { limitMm, aboveSupplyMm, tooDeep, notAboveSupply, unknown },
+  depth: { limitMm, aboveSupplyMm, shallower, tooDeep, notAboveSupply, unknown },
 }: {
   depth: RackDepth;
 }) {
   const room = [
     limitMm && `at least ${limitMm} mm behind the panels`,
+    ...shallower.map(({ part, limitMm }) => `${limitMm} mm in the ${part.toLowerCase()} part`),
     aboveSupplyMm && `${aboveSupplyMm} mm above a supply wherever those sit`,
   ]
     .filter(Boolean)
@@ -33,7 +34,7 @@ export function DepthFacts({
           {open && `: ${open}`}.
         </p>
         <ul>
-          {tooDeep.map(({ name, place, depthMm }) => (
+          {tooDeep.map(({ name, place, depthMm, limitMm }) => (
             <li key={`${name} ${place}`}>
               Over {limitMm} mm: {name} at {place}, {depthMm} mm
             </li>
