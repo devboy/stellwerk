@@ -1,0 +1,1504 @@
+{
+  "variants": {
+    "elektron/octatrack-mkii.top": {
+      "panel": "#77797c",
+      "ink": "#f2f2ee",
+      "soft": "#c6c8c9",
+      "red": "#c8352f",
+      "lamp": "#4b2422",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": {
+    "at": [318, 14.5],
+    "cap": 2.6
+  },
+  "type": {
+    "all": {
+      "weight": 620
+    }
+  },
+  "parts": [
+    {
+      "match": "t*",
+      "label": "Mute",
+      "gap": 1.1,
+      "labelCap": 1.7,
+      "labelColor": "$soft"
+    },
+    {
+      "match": ["tempo", "trig*"],
+      "label": ""
+    },
+    {
+      "match": ["headphonesVolume", "crossfader"],
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 43.2,
+      "y": 37.5,
+      "d": 2.7,
+      "color": "$lamp"
+    },
+    {
+      "x": 51.2,
+      "y": 37.5,
+      "d": 2.7,
+      "color": "$lamp"
+    },
+    {
+      "x": 59.2,
+      "y": 37.5,
+      "d": 2.7,
+      "color": "$lamp"
+    },
+    {
+      "x": 67.2,
+      "y": 37.5,
+      "d": 2.7,
+      "color": "$lamp"
+    },
+    {
+      "x": 75.2,
+      "y": 37.5,
+      "d": 2.7,
+      "color": "$lamp"
+    },
+    {
+      "x": 83.2,
+      "y": 37.5,
+      "d": 2.7,
+      "color": "$lamp"
+    },
+    {
+      "x": 215.8,
+      "y": 12.5,
+      "d": 2.7,
+      "color": "$lamp"
+    },
+    {
+      "x": 79.2,
+      "y": 63.5,
+      "d": 2.7,
+      "color": "$lamp"
+    },
+    {
+      "x": 241.8,
+      "y": 116.4,
+      "d": 2.7,
+      "color": "$lamp"
+    },
+    {
+      "x": 306.8,
+      "y": 116.4,
+      "d": 2.7,
+      "color": "$lamp"
+    },
+    {
+      "x": 314.2,
+      "y": 139.5,
+      "d": 2.7,
+      "color": "$lamp"
+    },
+    {
+      "x": 319.7,
+      "y": 139.5,
+      "d": 2.7,
+      "color": "$lamp"
+    },
+    {
+      "x": 325.2,
+      "y": 139.5,
+      "d": 2.7,
+      "color": "$lamp"
+    },
+    {
+      "x": 330.7,
+      "y": 139.5,
+      "d": 2.7,
+      "color": "$lamp"
+    }
+  ],
+  "print": [
+    {
+      "text": "Phones",
+      "at": [17.1, 4.4],
+      "cap": 1.8,
+      "color": "$soft"
+    },
+    {
+      "text": "Main Out",
+      "at": [35.6, 4.4],
+      "cap": 1.8,
+      "color": "$soft"
+    },
+    {
+      "text": "Cue Out",
+      "at": [53.2, 4.4],
+      "cap": 1.8,
+      "color": "$soft"
+    },
+    {
+      "text": "Input A B",
+      "at": [72.9, 4.4],
+      "cap": 1.8,
+      "color": "$soft"
+    },
+    {
+      "text": "Input C D",
+      "at": [90.2, 4.4],
+      "cap": 1.8,
+      "color": "$soft"
+    },
+    {
+      "text": "MIDI In",
+      "at": [112, 4.4],
+      "cap": 1.8,
+      "color": "$soft"
+    },
+    {
+      "text": "MIDI Out",
+      "at": [131.8, 4.4],
+      "cap": 1.8,
+      "color": "$soft"
+    },
+    {
+      "text": "MIDI Thru",
+      "at": [151.7, 4.4],
+      "cap": 1.8,
+      "color": "$soft"
+    },
+    {
+      "text": "Compact Flash",
+      "at": [197, 4.4],
+      "cap": 1.8,
+      "color": "$soft"
+    },
+    {
+      "text": "USB",
+      "at": [240.5, 4.4],
+      "cap": 1.8,
+      "color": "$soft"
+    },
+    {
+      "text": "DC In",
+      "at": [280.8, 4.4],
+      "cap": 1.8,
+      "color": "$soft"
+    },
+    {
+      "text": "Power",
+      "at": [309.7, 4.4],
+      "cap": 1.8,
+      "color": "$soft"
+    },
+    {
+      "text": "Card Status",
+      "at": [215.8, 16.6],
+      "cap": 1.8
+    },
+    {
+      "text": "Headphones",
+      "at": [22.8, 41.4],
+      "cap": 1.8
+    },
+    {
+      "text": "A",
+      "at": [43.2, 32.6],
+      "cap": 1.8
+    },
+    {
+      "text": "B",
+      "at": [51.2, 32.6],
+      "cap": 1.8
+    },
+    {
+      "text": "C",
+      "at": [59.2, 32.6],
+      "cap": 1.8
+    },
+    {
+      "text": "D",
+      "at": [67.2, 32.6],
+      "cap": 1.8
+    },
+    {
+      "text": "Int",
+      "at": [79.2, 32.6],
+      "cap": 1.8
+    },
+    {
+      "line": [
+        [74, 32.6],
+        [76.6, 32.6]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [81.8, 32.6],
+        [84.4, 32.6]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [79.2, 66],
+        [79.2, 67.6]
+      ],
+      "weight": "hair"
+    },
+    {
+      "text": "REC1",
+      "at": "rec1",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "REC2",
+      "at": "rec2",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "REC3",
+      "at": "rec3",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "Setup 1",
+      "at": [47.2, 56.3],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "Setup 2",
+      "at": [63.2, 56.3],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "Rec Edit",
+      "at": [79.2, 56.3],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "Pickup +",
+      "at": [47.2, 59.5],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "Pickup",
+      "at": [62, 59.5],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "icon": "right",
+      "at": [67.6, 59.5],
+      "size": 1.5,
+      "color": "$soft"
+    },
+    {
+      "text": "Erase",
+      "at": [79.2, 59.5],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "T1",
+      "at": "t1",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "T2",
+      "at": "t2",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "T3",
+      "at": "t3",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "T4",
+      "at": "t4",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "T5",
+      "at": "t5",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "T6",
+      "at": "t6",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "T7",
+      "at": "t7",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "T8",
+      "at": "t8",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "MIDI",
+      "at": "midi",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "MIDI Control",
+      "at": [15.2, 62.6],
+      "cap": 1.6,
+      "color": "$soft"
+    },
+    {
+      "text": "PROJ",
+      "at": "proj",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "Save Proj",
+      "at": [15.2, 82.4],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "PART",
+      "at": "part",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "Edit",
+      "at": [31.2, 82.4],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "AED",
+      "at": "aed",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "Slice",
+      "at": [47.2, 82.4],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "MIX",
+      "at": "mix",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "Click",
+      "at": [63.2, 82.4],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "ARR",
+      "at": "arr",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "Arr Mode",
+      "at": [79.2, 82.4],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "SRC",
+      "at": "src",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "Note",
+      "at": [128.9, 103.7],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "AMP",
+      "at": "amp",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "Arp",
+      "at": [144.9, 103.7],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "LFO",
+      "at": "lfo",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "LFO",
+      "at": [160.9, 103.7],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "FX1",
+      "at": "fx1",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "Ctrl 1",
+      "at": [176.9, 103.7],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "FX2",
+      "at": "fx2",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "Ctrl 2",
+      "at": [192.9, 103.7],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "line": [
+        [123.3, 107.4],
+        [155.5, 107.4]
+      ],
+      "weight": "rule",
+      "color": "$soft"
+    },
+    {
+      "line": [
+        [166.3, 107.4],
+        [198.5, 107.4]
+      ],
+      "weight": "rule",
+      "color": "$soft"
+    },
+    {
+      "text": "Setup",
+      "at": [160.9, 107.4],
+      "cap": 1.8,
+      "color": "$soft"
+    },
+    {
+      "text": "FUNC",
+      "at": "func",
+      "cap": 2.1,
+      "over": true,
+      "color": "$panel"
+    },
+    {
+      "text": "CUE",
+      "at": "cue",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "PTN",
+      "at": "ptn",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "BANK",
+      "at": "bank",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "Reload Part",
+      "at": [47.4, 107.9],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "Pattern Settings",
+      "at": [18.5, 132],
+      "cap": 1.7,
+      "color": "$soft",
+      "length": 18
+    },
+    {
+      "text": "Trig Edit",
+      "at": [47.4, 132],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "YES",
+      "at": "yes",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "NO",
+      "at": "no",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "Arm",
+      "at": [72.2, 116.2],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "Disarm",
+      "at": [72.2, 132.2],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "icon": "up",
+      "at": "up",
+      "size": 4,
+      "over": true
+    },
+    {
+      "icon": "down",
+      "at": "down",
+      "size": 4,
+      "over": true
+    },
+    {
+      "icon": "left",
+      "at": "left",
+      "size": 4,
+      "over": true
+    },
+    {
+      "icon": "right",
+      "at": "right",
+      "size": 4,
+      "over": true
+    },
+    {
+      "text": "Trig Mode",
+      "at": [104.4, 116.2],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "Trig Mode",
+      "at": [104.4, 132.2],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "Nudge −",
+      "at": [88.3, 132.2],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "Nudge +",
+      "at": [120.3, 132.2],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "ring": "record",
+      "r": 2,
+      "fill": "$red",
+      "over": true
+    },
+    {
+      "shape": [
+        ["play", -1.7, -2.1],
+        ["play", 2.3, 0],
+        ["play", -1.7, 2.1]
+      ],
+      "over": true
+    },
+    {
+      "shape": [
+        ["stop", -1.9, -1.9],
+        ["stop", 1.9, -1.9],
+        ["stop", 1.9, 1.9],
+        ["stop", -1.9, 1.9]
+      ],
+      "over": true
+    },
+    {
+      "text": "Copy",
+      "at": [151.3, 132.2],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "Clear",
+      "at": [170.4, 132.2],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "Paste",
+      "at": [189.5, 132.2],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "Level",
+      "at": [243.7, 51.7],
+      "cap": 1.9
+    },
+    {
+      "text": "Cursor Pos",
+      "at": [243.7, 54.9],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "A",
+      "at": [270.6, 51.7],
+      "cap": 1.9
+    },
+    {
+      "text": "Start Pos",
+      "at": [270.6, 54.900000000000006],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "B",
+      "at": [297.6, 51.7],
+      "cap": 1.9
+    },
+    {
+      "text": "Loop Pos",
+      "at": [297.6, 54.900000000000006],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "C",
+      "at": [324.6, 51.7],
+      "cap": 1.9
+    },
+    {
+      "text": "End Pos",
+      "at": [324.6, 54.900000000000006],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "D",
+      "at": [270.6, 78.9],
+      "cap": 1.9
+    },
+    {
+      "text": "Zoom",
+      "at": [268.8, 82.1],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "icon": "up",
+      "at": [274.2, 81.2],
+      "size": 1.5,
+      "color": "$soft"
+    },
+    {
+      "icon": "down",
+      "at": [274.2, 83.0],
+      "size": 1.5,
+      "color": "$soft"
+    },
+    {
+      "text": "E",
+      "at": [297.6, 78.9],
+      "cap": 1.9
+    },
+    {
+      "text": "Scroll",
+      "at": [295.8, 82.1],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "icon": "left",
+      "at": [301.0, 82.1],
+      "size": 1.5,
+      "color": "$soft"
+    },
+    {
+      "icon": "right",
+      "at": [302.8, 82.1],
+      "size": 1.5,
+      "color": "$soft"
+    },
+    {
+      "text": "F",
+      "at": [324.6, 78.9],
+      "cap": 1.9
+    },
+    {
+      "text": "Zoom",
+      "at": [322.8, 82.1],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "icon": "left",
+      "at": [328.0, 82.1],
+      "size": 1.5,
+      "color": "$soft"
+    },
+    {
+      "icon": "right",
+      "at": [329.8, 82.1],
+      "size": 1.5,
+      "color": "$soft"
+    },
+    {
+      "text": "TEMPO",
+      "at": "tempo",
+      "cap": 1.7,
+      "over": true
+    },
+    {
+      "text": "Tap Tempo",
+      "at": [243.7, 78],
+      "cap": 1.7
+    },
+    {
+      "text": "Pickup Sync",
+      "at": [243.7, 81.2],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "A",
+      "at": "sceneA",
+      "cap": 4.2,
+      "over": true,
+      "weight": 500
+    },
+    {
+      "text": "B",
+      "at": "sceneB",
+      "cap": 4.2,
+      "over": true,
+      "weight": 500
+    },
+    {
+      "text": "Mute",
+      "at": [226.1, 127.4],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "Mute",
+      "at": [322.5, 127.4],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "line": [
+        [252.7, 105.5],
+        [252.7, 113.4]
+      ],
+      "weight": 0.5
+    },
+    {
+      "line": [
+        [252.7, 127.5],
+        [252.7, 119.6]
+      ],
+      "weight": 0.5
+    },
+    {
+      "line": [
+        [255.51, 107.6],
+        [255.51, 113.4]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [255.51, 125.4],
+        [255.51, 119.6]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [258.32, 107.6],
+        [258.32, 113.4]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [258.32, 125.4],
+        [258.32, 119.6]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [261.14, 107.6],
+        [261.14, 113.4]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [261.14, 125.4],
+        [261.14, 119.6]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [263.95, 107.6],
+        [263.95, 113.4]
+      ],
+      "weight": 0.5
+    },
+    {
+      "line": [
+        [263.95, 125.4],
+        [263.95, 119.6]
+      ],
+      "weight": 0.5
+    },
+    {
+      "line": [
+        [266.76, 107.6],
+        [266.76, 113.4]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [266.76, 125.4],
+        [266.76, 119.6]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [269.57, 107.6],
+        [269.57, 113.4]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [269.57, 125.4],
+        [269.57, 119.6]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [272.39, 107.6],
+        [272.39, 113.4]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [272.39, 125.4],
+        [272.39, 119.6]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [275.2, 105.5],
+        [275.2, 113.4]
+      ],
+      "weight": 0.5
+    },
+    {
+      "line": [
+        [275.2, 127.5],
+        [275.2, 119.6]
+      ],
+      "weight": 0.5
+    },
+    {
+      "line": [
+        [278.01, 107.6],
+        [278.01, 113.4]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [278.01, 125.4],
+        [278.01, 119.6]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [280.82, 107.6],
+        [280.82, 113.4]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [280.82, 125.4],
+        [280.82, 119.6]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [283.64, 107.6],
+        [283.64, 113.4]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [283.64, 125.4],
+        [283.64, 119.6]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [286.45, 107.6],
+        [286.45, 113.4]
+      ],
+      "weight": 0.5
+    },
+    {
+      "line": [
+        [286.45, 125.4],
+        [286.45, 119.6]
+      ],
+      "weight": 0.5
+    },
+    {
+      "line": [
+        [289.26, 107.6],
+        [289.26, 113.4]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [289.26, 125.4],
+        [289.26, 119.6]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [292.07, 107.6],
+        [292.07, 113.4]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [292.07, 125.4],
+        [292.07, 119.6]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [294.89, 107.6],
+        [294.89, 113.4]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [294.89, 125.4],
+        [294.89, 119.6]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [297.7, 105.5],
+        [297.7, 113.4]
+      ],
+      "weight": 0.5
+    },
+    {
+      "line": [
+        [297.7, 127.5],
+        [297.7, 119.6]
+      ],
+      "weight": 0.5
+    },
+    {
+      "text": "1",
+      "at": ["trig1", 0, -1.1],
+      "cap": 4.4,
+      "over": true,
+      "weight": 500
+    },
+    {
+      "line": [
+        ["trig1", -2.6, 3.5],
+        ["trig1", 2.6, 3.5]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "box": [11.8, 143.8, 13.6, 13.6],
+      "radius": 0.6,
+      "weight": "frame",
+      "over": true
+    },
+    {
+      "text": "T1",
+      "at": ["trig1", 0, 11],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "2",
+      "at": ["trig2", 0, -1.1],
+      "cap": 4.4,
+      "over": true,
+      "weight": 500
+    },
+    {
+      "line": [
+        ["trig2", -2.6, 3.5],
+        ["trig2", 2.6, 3.5]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "text": "T2",
+      "at": ["trig2", 0, 11],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "3",
+      "at": ["trig3", 0, -1.1],
+      "cap": 4.4,
+      "over": true,
+      "weight": 500
+    },
+    {
+      "line": [
+        ["trig3", -2.6, 3.5],
+        ["trig3", 2.6, 3.5]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "text": "T3",
+      "at": ["trig3", 0, 11],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "4",
+      "at": ["trig4", 0, -1.1],
+      "cap": 4.4,
+      "over": true,
+      "weight": 500
+    },
+    {
+      "line": [
+        ["trig4", -2.6, 3.5],
+        ["trig4", 2.6, 3.5]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "text": "T4",
+      "at": ["trig4", 0, 11],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "5",
+      "at": ["trig5", 0, -1.1],
+      "cap": 4.4,
+      "over": true,
+      "weight": 500
+    },
+    {
+      "line": [
+        ["trig5", -2.6, 3.5],
+        ["trig5", 2.6, 3.5]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "box": [87.78, 143.8, 13.6, 13.6],
+      "radius": 0.6,
+      "weight": "frame",
+      "over": true
+    },
+    {
+      "text": "T5",
+      "at": ["trig5", 0, 11],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "6",
+      "at": ["trig6", 0, -1.1],
+      "cap": 4.4,
+      "over": true,
+      "weight": 500
+    },
+    {
+      "line": [
+        ["trig6", -2.6, 3.5],
+        ["trig6", 2.6, 3.5]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "text": "T6",
+      "at": ["trig6", 0, 11],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "7",
+      "at": ["trig7", 0, -1.1],
+      "cap": 4.4,
+      "over": true,
+      "weight": 500
+    },
+    {
+      "line": [
+        ["trig7", -2.6, 3.5],
+        ["trig7", 2.6, 3.5]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "text": "T7",
+      "at": ["trig7", 0, 11],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "8",
+      "at": ["trig8", 0, -1.1],
+      "cap": 4.4,
+      "over": true,
+      "weight": 500
+    },
+    {
+      "line": [
+        ["trig8", -2.6, 3.5],
+        ["trig8", 2.6, 3.5]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "text": "T8",
+      "at": ["trig8", 0, 11],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "9",
+      "at": ["trig9", 0, -1.1],
+      "cap": 4.4,
+      "over": true,
+      "weight": 500
+    },
+    {
+      "line": [
+        ["trig9", -2.6, 3.5],
+        ["trig9", 2.6, 3.5]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "box": [163.76, 143.8, 13.6, 13.6],
+      "radius": 0.6,
+      "weight": "frame",
+      "over": true
+    },
+    {
+      "text": "T1",
+      "at": ["trig9", 0, 11],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "10",
+      "at": ["trig10", 0, -1.1],
+      "cap": 4.4,
+      "over": true,
+      "weight": 500
+    },
+    {
+      "line": [
+        ["trig10", -2.6, 3.5],
+        ["trig10", 2.6, 3.5]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "text": "T2",
+      "at": ["trig10", 0, 11],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "11",
+      "at": ["trig11", 0, -1.1],
+      "cap": 4.4,
+      "over": true,
+      "weight": 500
+    },
+    {
+      "line": [
+        ["trig11", -2.6, 3.5],
+        ["trig11", 2.6, 3.5]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "text": "T3",
+      "at": ["trig11", 0, 11],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "12",
+      "at": ["trig12", 0, -1.1],
+      "cap": 4.4,
+      "over": true,
+      "weight": 500
+    },
+    {
+      "line": [
+        ["trig12", -2.6, 3.5],
+        ["trig12", 2.6, 3.5]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "text": "T4",
+      "at": ["trig12", 0, 11],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "13",
+      "at": ["trig13", 0, -1.1],
+      "cap": 4.4,
+      "over": true,
+      "weight": 500
+    },
+    {
+      "line": [
+        ["trig13", -2.6, 3.5],
+        ["trig13", 2.6, 3.5]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "box": [239.74, 143.8, 13.6, 13.6],
+      "radius": 0.6,
+      "weight": "frame",
+      "over": true
+    },
+    {
+      "text": "T5",
+      "at": ["trig13", 0, 11],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "14",
+      "at": ["trig14", 0, -1.1],
+      "cap": 4.4,
+      "over": true,
+      "weight": 500
+    },
+    {
+      "line": [
+        ["trig14", -2.6, 3.5],
+        ["trig14", 2.6, 3.5]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "text": "T6",
+      "at": ["trig14", 0, 11],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "15",
+      "at": ["trig15", 0, -1.1],
+      "cap": 4.4,
+      "over": true,
+      "weight": 500
+    },
+    {
+      "line": [
+        ["trig15", -2.6, 3.5],
+        ["trig15", 2.6, 3.5]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "text": "T7",
+      "at": ["trig15", 0, 11],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "16",
+      "at": ["trig16", 0, -1.1],
+      "cap": 4.4,
+      "over": true,
+      "weight": 500
+    },
+    {
+      "line": [
+        ["trig16", -2.6, 3.5],
+        ["trig16", 2.6, 3.5]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "text": "T8",
+      "at": ["trig16", 0, 11],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "line": [
+        [9.7, 165.2],
+        [76.3, 165.2]
+      ],
+      "weight": "rule",
+      "color": "$soft"
+    },
+    {
+      "line": [
+        [93.4, 165.2],
+        [160.1, 165.2]
+      ],
+      "weight": "rule",
+      "color": "$soft"
+    },
+    {
+      "line": [
+        [161.7, 165.2],
+        [226.5, 165.2]
+      ],
+      "weight": "rule",
+      "color": "$soft"
+    },
+    {
+      "line": [
+        [254.1, 165.2],
+        [311.7, 165.2]
+      ],
+      "weight": "rule",
+      "color": "$soft"
+    },
+    {
+      "text": "Track Trigs",
+      "at": [84.8, 165.2],
+      "cap": 1.8,
+      "color": "$soft"
+    },
+    {
+      "text": "Sample/MIDI Trigs",
+      "at": [240.3, 165.2],
+      "cap": 1.8,
+      "color": "$soft"
+    },
+    {
+      "text": "PAGE",
+      "at": "page",
+      "cap": 2.1,
+      "over": true
+    },
+    {
+      "text": "Scale",
+      "at": [322.4, 158.2],
+      "cap": 1.7,
+      "color": "$soft"
+    },
+    {
+      "text": "1:4",
+      "at": [314.2, 135.6],
+      "cap": 1.7
+    },
+    {
+      "text": "2:4",
+      "at": [319.7, 135.6],
+      "cap": 1.7
+    },
+    {
+      "text": "3:4",
+      "at": [325.2, 135.6],
+      "cap": 1.7
+    },
+    {
+      "text": "4:4",
+      "at": [330.7, 135.6],
+      "cap": 1.7
+    }
+  ]
+}

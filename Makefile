@@ -1,4 +1,4 @@
-.PHONY: check check-content check-go check-types check-node check-format format build run site still smoke smoke-browser smoke-server
+.PHONY: check check-content check-go check-types check-node check-format format build run site still gear-page smoke smoke-browser smoke-server
 
 # The app as plain files, without a server: build/site, to be served below BASE.
 #   PROJECT  the first rack with its modules; without one, the demonstration rack
@@ -42,20 +42,26 @@ format: web/node_modules
 
 build: web/node_modules
 	npm --prefix web run build
-	node tools/faceplates/build.mjs web/dist/faces data/library
+	node tools/faceplates/build.mjs web/dist/faces --gear data/gear data/library
 	go build -o build/stellwerk ./cmd/stellwerk
 
 site: web/node_modules
 	npm --prefix web run build -- --mode static --base=$(BASE) --outDir ../build/site --emptyOutDir
 	GOOS=js GOARCH=wasm go build -trimpath -ldflags='-s -w' -o build/site/core.wasm ./cmd/stellwerk-wasm
 	cp "$$(go env GOROOT)/lib/wasm/wasm_exec.js" build/site/
-	node tools/faceplates/build.mjs build/site/faces data/library
+	node tools/faceplates/build.mjs build/site/faces --gear data/gear data/library
 	go run ./cmd/site -project "$(PROJECT)"
 
 # The pictures the public page shows while it loads and in a link to it. Render them anew after the look has changed.
 still: web/node_modules
 	$(MAKE) site BASE=/
 	node web/tools/still.mjs build/site web/tools/opening.webp web/tools/preview.jpg
+
+# A page to look at devices with, in 3D and in 2D beside their measures: build/gear/gear.html. It is no part of the app.
+# `node --experimental-strip-types web/tools/gearPictures.ts build/gear <out dir> <maker>/<model>` takes pictures of one.
+gear-page: web/node_modules
+	npm --prefix web run build -- --mode gear --base=/ --outDir ../build/gear --emptyOutDir
+	FACES_CACHE=build/gear-faces node tools/faceplates/build.mjs build/gear/faces --gear data/gear
 
 # One run of each mode in the installed Chrome, not part of `check`. CHROME names another one.
 smoke:

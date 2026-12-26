@@ -211,6 +211,9 @@ const notches = (x, y, r, turned) =>
     },
   );
 
+/** Half the height of a USB-B socket, of its width. */
+const USB_B = 0.44;
+
 /** How wide the hole of a quarter-inch jack is, in millimetres. */
 const QUARTER_INCH = 6.35;
 
@@ -248,10 +251,86 @@ const sleeve = (x, y, r, color) =>
   circle(x, y, r * 0.66, { fill: 'none', stroke: 'url(#relief)', 'stroke-width': r * 0.08 }) +
   circle(x, y, r * 0.36, { fill: BORE, stroke: '#fff', 'stroke-opacity': 0.22, 'stroke-width': r * 0.05 });
 
+/** Where the three pins or holes of an XLR socket sit, its key being at the top. */
+const XLR_PINS = [60, 180, 300];
+
+/**
+ * An XLR socket: a wide black ring around a dark insert with a notch for the key, pins in an output and holes in an
+ * input. A combined one takes a quarter-inch plug in its middle as well.
+ */
+function xlr({ x, y, d, color = '#17181a', direction, socket }) {
+  const r = d / 2,
+    input = direction !== 'out';
+  return [
+    shadow(x, y, r, 0.8),
+    circle(x, y, r, { fill: color, stroke: '#000', 'stroke-width': 0.2 }),
+    circle(x, y, r * 0.93, { fill: 'none', stroke: 'url(#relief)', 'stroke-width': r * 0.1 }),
+    circle(x, y, r * 0.78, { fill: input ? '#232528' : BORE, stroke: '#4c4f52', 'stroke-width': r * 0.02 }),
+    rect(x - r * 0.12, y - r * 0.78, r * 0.24, r * 0.16, { rx: r * 0.03, fill: input ? BORE : '#4c4f52' }),
+    ...XLR_PINS.map(angle =>
+      circle(...around([x, y], r * 0.46, angle), r * 0.1, {
+        fill: input ? BORE : 'url(#nickel)',
+        stroke: input ? '#6d7073' : '#2e3134',
+        'stroke-width': r * 0.025,
+      }),
+    ),
+    socket === 'combo'
+      ? circle(x, y, QUARTER_INCH / 2 + 0.5, { fill: '#2b2d30' }) + circle(x, y, QUARTER_INCH / 2, { fill: BORE })
+      : '',
+  ].join('');
+}
+
+/** A phono jack: a bright shell around an insulator in the colour of its channel. */
+function rca({ x, y, d, color = '#e9e9e6' }) {
+  const r = d / 2;
+  return [
+    shadow(x, y, r, 1.1),
+    circle(x, y, r, { fill: 'url(#nickel)', stroke: '#3c3f42', 'stroke-width': 0.18 }),
+    circle(x, y, r * 0.76, { fill: color, stroke: METAL.edge, 'stroke-width': 0.14 }),
+    circle(x, y, r * 0.76, { fill: 'url(#face)' }),
+    circle(x, y, r * 0.36, { fill: BORE, stroke: METAL.mid, 'stroke-width': r * 0.08 }),
+  ].join('');
+}
+
+/** A square USB socket, two corners cut off at the top, or the flat oval one; `d` is its width. */
+function usb({ x, y, d, socket }) {
+  const metal = { fill: 'url(#nickel)', stroke: '#3c3f42', 'stroke-width': 0.18 };
+  if (socket === 'usb-c') {
+    const oval = (w, h, attributes) => rect(x - w / 2, y - h / 2, w, h, { rx: h / 2, ...attributes });
+    return (
+      oval(d, d * 0.36, metal) + oval(d * 0.9, d * 0.27, { fill: BORE }) + oval(d * 0.66, d * 0.08, { fill: '#3a3d40' })
+    );
+  }
+  const [w, h] = [d * 0.72, d * 0.66],
+    cut = w * 0.18;
+  const hole = [
+    [x - w / 2, y + h / 2],
+    [x - w / 2, y - h / 2 + cut],
+    [x - w / 2 + cut, y - h / 2],
+    [x + w / 2 - cut, y - h / 2],
+    [x + w / 2, y - h / 2 + cut],
+    [x + w / 2, y + h / 2],
+  ];
+  return [
+    rect(x - d / 2, y - d * USB_B, d, d * USB_B * 2, { rx: 0.4, ...metal }),
+    path(`M${spots(hole)}Z`, { fill: BORE }),
+    rect(x - w * 0.3, y - h * 0.2, w * 0.6, h * 0.4, { rx: 0.2, fill: '#d9d9d4' }),
+  ].join('');
+}
+
+const SOCKETS = {
+  din: dinSocket,
+  'din-ring': dinRing,
+  6.35: quarterInch,
+  xlr,
+  combo: xlr,
+  rca,
+  'usb-b': usb,
+  'usb-c': usb,
+};
+
 function jack(part) {
-  if (part.socket === 'din') return dinSocket(part);
-  if (part.socket === 'din-ring') return dinRing(part);
-  if (part.socket === '6.35') return quarterInch(part);
+  if (part.socket) return SOCKETS[part.socket](part);
   const { x, y, d, color, nut: kind, turn: turned = 8, sleeve: collar, nutColor } = part,
     r = d / 2,
     nut = color ? r * 0.7 : r,
@@ -729,7 +808,6 @@ function button({ x, y, d, cap, color, clear, bezel = '#141517' }) {
   ].join('');
 }
 
-/** A rectangular keycap, as wide and tall as `key` says. */
 /** A triangular key: the same rim and face as a rectangular one, its tip to the side `point` names. */
 function arrowKey({ x, y, key: [width, height], face, point, clear, bezel }) {
   const side = point === 'left' ? -1 : 1;
@@ -753,6 +831,25 @@ function arrowKey({ x, y, key: [width, height], face, point, clear, bezel }) {
   ].join('');
 }
 
+/** A soft pad to be played: matt, thick at its edge and without the gloss of a key. */
+function pad({ x, y, key: [width, height], face, bezel }) {
+  const round = Math.min(width, height) * 0.12;
+  const block = (inset, attributes) =>
+    rect(x - width / 2 + inset, y - height / 2 + inset, width - inset * 2, height - inset * 2, {
+      rx: Math.max(0.4, round - inset / 2),
+      ...attributes,
+    });
+  return [
+    rect(x - width / 2 + 0.3, y - height / 2 + 0.8, width, height, { rx: round, fill: '#000', 'fill-opacity': 0.32 }),
+    block(0, { fill: bezel }),
+    block(0.6, { fill: face }),
+    block(0.6, { fill: 'url(#relief)', 'fill-opacity': 0.55 }),
+    block(2.2, { fill: face }),
+    block(2.2, { fill: '#fff', 'fill-opacity': 0.04 }),
+  ].join('');
+}
+
+/** A rectangular keycap, as wide and tall as `key` says. */
 function keycap(part) {
   const { x, y, key, cap, color, clear, oval, dish, point, bezel = '#141517' } = part,
     [width, height] = key;
@@ -766,6 +863,7 @@ function keycap(part) {
       'stroke-width': part.bezel && 0.3,
     });
   if (point) return arrowKey({ ...part, face, bezel });
+  if (part.grip === 'pad') return pad({ ...part, face, bezel });
   const block = (inset, attributes) =>
     rect(x - width / 2 + inset, y - height / 2 + inset, width - inset * 2, height - inset * 2, {
       rx: oval ? Math.min(width, height) / 2 - inset : Math.min(width, height) * 0.1,
@@ -853,6 +951,24 @@ function slotted({ x, y, shape, slot, color, markColor, grip: kind, rest = 0 }) 
         block({ fill: 'url(#relief)' }),
         block({ fill: 'url(#gloss)', 'fill-opacity': 0.6 }),
         rect(left + 0.15, along - capLength * 0.09, capWidth - 0.3, capLength * 0.18, { fill: ink }),
+      ],
+      { transform: turned },
+    );
+  }
+  // A tall cap, its flanks hollowed for a finger on each side of the travel.
+  if (kind === 'crossfader') {
+    const block = attributes => rect(left, top, capWidth, capLength, { rx: capLength * 0.24, ...attributes });
+    const flank = (from, attributes) =>
+      rect(left + capWidth * 0.04, from, capWidth * 0.92, capLength * 0.3, { rx: capLength * 0.14, ...attributes });
+    return group(
+      [
+        ...track,
+        rect(left + 0.4, top + 1, capWidth, capLength, { rx: capLength * 0.24, fill: '#000', 'fill-opacity': 0.34 }),
+        block({ fill: cap }),
+        block({ fill: 'none', stroke: 'url(#relief)', 'stroke-width': 0.6 }),
+        flank(top + capLength * 0.05, { fill: '#fff', 'fill-opacity': 0.1 }),
+        flank(top + capLength * 0.65, { fill: '#000', 'fill-opacity': 0.35 }),
+        rect(left + capWidth * 0.04, along - capLength * 0.05, capWidth * 0.92, capLength * 0.1, { fill: ink }),
       ],
       { transform: turned },
     );
@@ -1019,7 +1135,19 @@ export function drawFlat(part) {
   return part.shape === 'touchpad' ? touchpad(part) : '';
 }
 
-export function drawLed({ x, y, d = 2.6, color, lit }) {
+/** The top of a key in its own colour, for lettering that lies on it: a view that builds the key lays this on its cap. */
+export const drawCapTop = ({ x, y, key: [width, height], color, cap }) =>
+  rect(x - width / 2, y - height / 2, width, height, { rx: 0.6, fill: color ?? cap });
+
+/** A lamp, round or a bar `w` wide and `h` high. */
+export function drawLed({ x, y, d = 2.6, w, h, color, lit }) {
+  if (w)
+    return [
+      lit ? rect(x - w / 2 - 0.5, y - h / 2 - 0.5, w + 1, h + 1, { rx: 0.7, fill: color, 'fill-opacity': 0.28 }) : '',
+      rect(x - w / 2 - 0.15, y - h / 2 - 0.15, w + 0.3, h + 0.3, { rx: 0.35, fill: '#000', 'fill-opacity': 0.42 }),
+      rect(x - w / 2, y - h / 2, w, h, { rx: 0.25, fill: color }),
+      rect(x - w / 2, y - h / 2, w, h, { rx: 0.25, fill: 'url(#gloss)' }),
+    ].join('');
   const r = d / 2;
   return [
     lit

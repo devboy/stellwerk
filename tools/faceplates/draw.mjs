@@ -1,6 +1,6 @@
-// Usage: node tools/faceplates/draw.mjs <out dir> [options] [module id or module/faceplate…]
+// Usage: node tools/faceplates/draw.mjs <out dir> [options] [module id, module/faceplate or gear id.top or .back…]
 //
-// For every described face of data/library, or only those named: writes <id>.svg and <id>.png and lists what is wrong:
+// For every described face of data/library and data/gear, or only those named: writes <id>.svg and <id>.png and lists what is wrong:
 // lettering that touches lettering, hardware, lines or frames, parts without a label, and rules that fit nothing.
 //
 //   --photos dir       puts the drawing next to the module's photograph, taken from that project folder, in
@@ -19,7 +19,7 @@ import { parseArgs } from 'node:util';
 import { HP_MM } from '../../web/src/generated/contracts.ts';
 import { compose } from './compose.mjs';
 import { descriptions } from './descriptions.mjs';
-import { faces, modules } from './library.mjs';
+import { faces, gear, gearFaces, modules } from './library.mjs';
 import { render } from './render.mjs';
 import { overview, sheet } from './sheet.mjs';
 
@@ -47,7 +47,7 @@ if (!out)
   throw new Error(
     'Usage: draw.mjs <out dir> [--photos dir] [--grid] [--zoom x,y,w,h] [--parts] [--all] [--set] [--overview file] [module id…]',
   );
-const library = fileURLToPath(new URL('../../data/library', import.meta.url));
+const data = fileURLToPath(new URL('../../data', import.meta.url));
 const project = values.photos && JSON.parse(await readFile(path.join(values.photos, 'project.json'), 'utf8'));
 await mkdir(out, { recursive: true });
 
@@ -62,7 +62,11 @@ function photo({ id, defaultVariant }) {
 
 const drawn = [],
   pairs = [];
-for (const { key, look, definition, description } of faces(await modules([library]), await descriptions())) {
+const all = [
+  ...faces(await modules([path.join(data, 'library')]), await descriptions()),
+  ...gearFaces(await gear(path.join(data, 'gear')), await descriptions('gear')),
+];
+for (const { key, look, definition, description } of all) {
   if (wanted.length ? !wanted.includes(key) && !wanted.includes(definition.id) : !values.all && !description) continue;
   const width = definition.hp * HP_MM,
     height = definition.panelHeightMm;
