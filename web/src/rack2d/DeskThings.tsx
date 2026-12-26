@@ -1,9 +1,11 @@
 import { LIGHT } from '../design/scene';
+import { SPEAKERS } from '../generated/contracts';
 import type { DeskScene } from '../views/desk';
 import type { StageSituation } from '../views/stageLight';
 import type { Activate } from './anchorKeys';
 import type { BoardThing } from './board';
 import { GearView } from './GearView';
+import { SpeakerView } from './SpeakerView';
 import { labelFont, RackScene } from './RackScene';
 
 const NONE: ReadonlySet<string> = new Set();
@@ -46,7 +48,16 @@ export function DeskThings({ desk, others, scale, faceplateOpacity, cables }: Pr
           desk.onDeskClick({ on: 'thing', thing: id }, event.shiftKey);
         }}
       >
-        {other.kind === 'gear' ? (
+        {other.kind === 'gear' && other.thing.id === SPEAKERS ? (
+          other.layout.parts.map(part => (
+            <SpeakerView
+              key={part.side}
+              part={part}
+              chosen={desk.chosen?.thing === SPEAKERS && desk.chosen.id === part.side}
+              activate={activate}
+            />
+          ))
+        ) : other.kind === 'gear' ? (
           <GearView
             gear={other}
             chosen={desk.chosen}
