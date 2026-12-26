@@ -17,9 +17,10 @@ import { createScreen } from '../screen.ts';
 import { pixelRatioFor, type Sharpness } from '../sharpness.ts';
 import { createStackCounts } from '../stackCounts.ts';
 import { createHandShadow } from '../hand/shadow.ts';
-import { createHardware } from './hardware.ts';
+import { createHardwareLibraries } from './hardware.ts';
 import { createPipeline, type PipelineEvents } from './pipeline.ts';
 import { createRackModel } from './rackModel.ts';
+import { createSurroundings } from './surroundings.ts';
 
 const EXPOSURE = 1;
 
@@ -40,44 +41,51 @@ export function assembleRack(host: HTMLElement, { props, changed, moved, ...pipe
   renderer.debug.checkShaderErrors = import.meta.env.DEV;
   host.appendChild(renderer.domElement);
   const picture = createPictureRenderer(screen, EXPOSURE);
+  // Everything that stands on the desk, apart from the desk and the room, which it must not reflect.
   const scene = new THREE.Scene(),
-    rack = new THREE.Group();
-  rack.name = 'rack';
-  scene.add(rack);
+    instruments = new THREE.Group();
+  instruments.name = 'rack';
+  scene.add(instruments);
   const pipeline = createPipeline(renderer, pipelineEvents),
-    hardware = createHardware(pipeline.faceplates);
+    libraries = createHardwareLibraries(pipeline.faceplates),
+    caseKit = createCaseKit(),
+    model = createRackModel({
+      libraries,
+      caseKit,
+      project: () => props().project,
+      faceplateOpacity: () => props().presentation?.faceplateOpacity ?? 1,
+    });
   const cables = createCableLayer(),
     counts = createStackCounts(),
     held = createHeldCable(cables.factory.createBody),
     frames = createHighlightFrames();
-  hardware.add(rack);
-  rack.add(cables.object, held.object, counts.object, frames.object);
+  instruments.add(model.object, cables.object, held.object, counts.object, frames.object);
   const stand = createCableStand(PALETTE),
+    holder = new THREE.Group(),
     lights = createJackLights();
-  scene.add(stand.object, lights.object);
+  holder.add(stand.object);
+  scene.add(holder, lights.object);
   const room = createRoom(scene, renderer, pipeline, changed),
     handShadow = createHandShadow(renderer);
   const picker = createPicker(),
     rig = createCameraRig(moved);
-  const caseKit = createCaseKit(),
-    model = createRackModel({
-      rack,
-      caseKit,
-      modules: hardware.modules,
-      external: hardware.external,
-      stand,
-      room,
-      picker,
-      props,
-    });
+  const surroundings = createSurroundings({
+    // The one rack is the first thing on its desk, so it stands in the middle of it.
+    racks: () => [{ rack: model, place: { x: 0, z: 0 } }],
+    stand,
+    holder,
+    room,
+    picker,
+    studioVisible: () => props().studioEnvironment,
+  });
 
   return {
     renderer,
     picture,
     scene,
-    rack,
+    instruments,
     pipeline,
-    hardware,
+    libraries,
     cables,
     counts,
     held,
@@ -89,6 +97,7 @@ export function assembleRack(host: HTMLElement, { props, changed, moved, ...pipe
     picker,
     rig,
     model,
+    surroundings,
     /** Fits the picture to the size of its place. */
     resize(width: number, height: number, sharpness: Sharpness) {
       picture.setSize(width, height, pixelRatioFor(sharpness, window.devicePixelRatio));
@@ -101,14 +110,14 @@ export function assembleRack(host: HTMLElement, { props, changed, moved, ...pipe
       rig.setAspect(width / height);
     },
     dispose() {
-      hardware.dispose();
+      model.dispose();
+      libraries.dispose();
       held.dispose();
       counts.dispose();
       cables.dispose();
       frames.dispose();
       lights.dispose();
       stand.dispose();
-      model.dispose();
       caseKit.dispose();
       room.dispose();
       handShadow.dispose();

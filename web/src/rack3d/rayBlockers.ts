@@ -1,9 +1,20 @@
-import type { Ray } from 'three';
+import { Matrix4, Ray } from 'three';
 import type { ProfilePoint } from './cabinetProfile.ts';
 import type { SurfaceRect } from './workspaceLayout.ts';
 
 /** Distance along the ray to the first surface of a solid, or Infinity. Used instead of testing its triangles. */
 export type RayBlocker = (ray: Ray) => number;
+
+const UNMOVED = new Matrix4();
+
+/** A blocker that was described in the frame of something that stands at `at` in the world. */
+export function blockerAt(blocker: RayBlocker, at: Matrix4): RayBlocker {
+  if (at.equals(UNMOVED)) return blocker;
+  const back = at.clone().invert(),
+    local = new Ray();
+  // Neither turning nor moving changes how far away something is.
+  return ray => blocker(local.copy(ray).applyMatrix4(back));
+}
 
 type Axes = { ox: number; oy: number; oz: number; dx: number; dy: number; dz: number };
 

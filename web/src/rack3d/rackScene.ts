@@ -4,7 +4,7 @@ import { watchCovering } from '../views/covered.ts';
 import { skipArrival } from './arrival.ts';
 import { createBreather, runAtOnce } from './backgroundWork.ts';
 import { createCarriedModules } from './carriedModules.ts';
-import { planDesk } from './deskGear.ts';
+import { planBeside } from './deskGear.ts';
 import { createFrameLoop, type FrameObserver } from './frameLoop.ts';
 import { gpuCaughtUp } from './gpuFence.ts';
 import type { LentScene } from './lentScene.ts';
@@ -111,9 +111,9 @@ export function createRackScene(
       renderer,
       picture,
       scene,
-      rack,
+      instruments,
       pipeline,
-      hardware,
+      libraries,
       cables,
       counts,
       held,
@@ -125,17 +125,20 @@ export function createRackScene(
       picker,
       rig,
       model,
+      surroundings,
     } = assembly,
-    { batches, modules, external } = hardware;
+    { modules, external, batches } = model;
+  const stands = () => model.object.matrixWorld;
   const carried = createCarriedModules({
     modules,
     picker,
     rig,
     props,
     cabinet: () => model.cabinet,
-    dropArea: () => ({ ...model.layout.dropArea, topY: model.layout.desk.topY }),
+    stands,
+    dropArea: () => ({ ...model.layout.dropArea, topY: model.layout.topY }),
     deskSlots: alsoParked =>
-      alsoParked ? planDesk(props().project, model.cabinet, model.layout, alsoParked).gear : model.layout.gear,
+      alsoParked ? planBeside(props().project, model.cabinet, model.layout, alsoParked).gear : model.layout.gear,
   });
 
   const views = createViews({
@@ -144,14 +147,15 @@ export function createRackScene(
     cables,
     rig,
     canvas: renderer.domElement,
-    kit: hardware.kit,
-    shapes: hardware.shapes,
+    kit: libraries.kit,
+    shapes: libraries.shapes,
     unfold: batches.unfold,
     props,
+    stands,
     caseBounds: () => model.cabinet.bounds,
     desk: () => {
       const { min, max } = model.cabinet.bounds;
-      return { topY: model.layout.desk.topY, caseFrontZ: max.z, centerX: (min.x + max.x) / 2 };
+      return { topY: model.layout.topY, caseFrontZ: max.z, centerX: (min.x + max.x) / 2 };
     },
     viewport: () => ({ width: Math.max(1, host.clientWidth), height: Math.max(1, host.clientHeight) }),
     updateMatrices: () => positions.update(),
@@ -163,7 +167,7 @@ export function createRackScene(
     pointerIsFree: () => active && !costume.worn(),
   });
   scene.add(views.objects.world);
-  rack.add(views.objects.rack);
+  model.object.add(views.objects.rack);
 
   const patching = createPatching({
     cables,
@@ -171,17 +175,13 @@ export function createRackScene(
     counts,
     stand,
     picker,
-    modules,
-    external,
     model,
+    surroundings,
     props,
     moving: carried.moving,
   });
   const positions = createModulePositions({
-    rack,
-    batches,
-    modules,
-    external,
+    instruments,
     carried,
     handShadow,
     model,
@@ -194,8 +194,6 @@ export function createRackScene(
     placed: () => revealDesk(),
   });
   const look = createLook({
-    scene,
-    rack,
     rig,
     model,
     patching,
@@ -226,9 +224,9 @@ export function createRackScene(
   const director = createCameraDirector({
     host,
     rig,
-    stand,
     model,
-    rack,
+    surroundings,
+    instruments,
     views: views.camera,
     arrival: look.arrival,
     props,
@@ -265,12 +263,13 @@ export function createRackScene(
       camera: rig.camera,
       picker,
       cables,
-      stand,
+      holderBounds: surroundings.holderBounds,
       rows: model.rowSurface,
       props,
       panel: id => model.panels.get(id),
       patching,
       cabinet: () => (model.isBuilt ? model.cabinet : undefined),
+      stands,
       hovered: look.hovered,
       besideFocus: views.besideFocus,
       elsewhere: views.occupied,
@@ -281,12 +280,13 @@ export function createRackScene(
     costume,
     renderer,
     scene,
-    rack,
+    instruments,
     rig,
     room,
     cables,
     stand,
     model,
+    surroundings,
     look,
     views,
     pipeline,
@@ -304,13 +304,14 @@ export function createRackScene(
   /** Brings everything in line with the props. It can pause wherever it yields, as long as nothing is drawn meanwhile. */
   function* applyProps(): Generator<void, void> {
     due.rack = false;
-    yield* model.arrangeSurroundings();
+    yield* surroundings.arrange();
     yield* applyRack();
   }
   function* applyRack(): Generator<void, void> {
     views.remember();
     yield* model.syncModules(false);
     model.adoptPanels();
+    picker.setPanels([...model.panels.values()]);
     yield;
     views.handOver();
     positions.show(true);
@@ -327,7 +328,7 @@ export function createRackScene(
       renderer,
       picture,
       scene,
-      rack,
+      instruments,
       rig,
       room,
       host,
@@ -358,9 +359,10 @@ export function createRackScene(
     picture,
     scene,
     camera: rig.camera,
-    rack,
+    instruments,
     room,
     model,
+    surroundings,
     cables,
     pipeline,
     props,
@@ -378,7 +380,7 @@ export function createRackScene(
     director.refit();
     if (active && props().animations) look.arrival.begin(rig.pose());
     else skipArrival();
-    room.updateReflections(rack);
+    room.updateReflections(instruments);
     do await gpuCaughtUp(renderer.getContext() as WebGL2RenderingContext);
     while (!disposed && frame.updateShadows());
     if (disposed) return;

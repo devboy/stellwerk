@@ -26,6 +26,8 @@ export type FocusWorld = {
   /** How far a jack comes forward in an unfolded module. Its plug comes along. */
   jackForwardMm: number;
   updateMatrices(): void;
+  /** Where the rack stands in the world. Modules are laid out in its frame; cables are in the world. */
+  stands(): THREE.Matrix4;
 };
 
 export type FocusRequest = {
@@ -142,6 +144,7 @@ export function createFocusView({
   unfold,
   jackForwardMm,
   updateMatrices,
+  stands,
 }: FocusWorld): FocusView {
   let shown: FocusRequest | null = null,
     own: ReadonlySet<string> = new Set(),
@@ -211,8 +214,9 @@ export function createFocusView({
             return plugTail(anchorIn(jack, rack.asSeen(other, frames.get(other)!)));
           })
         : [];
-      const to = start && end ? hangCable(start, end, cable.index % 2, panels, lowest) : null,
-        from = before?.get(cable.id);
+      const to = start && end ? hangCable(start, end, cable.index % 2, panels, lowest) : null;
+      to?.forEach(point => point.applyMatrix4(stands()));
+      const from = before?.get(cable.id);
       cables.shape(cable.id, to);
       if (from?.some(point => point.lengthSq() > 0) && (to || wasOwn.has(cable.id)))
         (change ??= { part: 0, lines: new Map() }).lines.set(cable.id, {

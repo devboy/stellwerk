@@ -1,11 +1,9 @@
 import * as THREE from 'three';
 import { createSmoothLine } from './smoothLine.ts';
 import type { Point3, RopeEnd } from '../hardware/rope.ts';
-import { withOwnLight } from './attention.ts';
+import { createCableFinish, setOpacity, type CablePaint } from './cableFinish.ts';
 import type { CableAnchor } from './cableRoute.ts';
 import type { CableRims, RimLook } from './cableRim.ts';
-import { coated, standard } from './surfaceMaterial.ts';
-import { createRubber } from './cableRubber.ts';
 import type { ContactShadows } from './contactShadows.ts';
 import { DRAW_ORDER } from './drawOrder.ts';
 import { PLUG_TAIL, type PlugShapes } from './plugShapes.ts';
@@ -37,10 +35,42 @@ export type CableBody = {
   rim(look: RimLook | null): void;
   /** Draws the jacket in another material, with a wider shell around it. Null gives it its own look again. */
   dress(coat: CableCoat | null): void;
+  look: CableLook;
   dispose(): void;
 };
 
 export type CableCoat = { jacket: THREE.Material; halo: THREE.Material };
+
+/** What one plug shows. */
+export type PlugLook = {
+  /** Where it and the shadow under it are, in the space of the cable. */
+  place: THREE.Matrix4;
+  shadowPlace: THREE.Matrix4;
+  stackable: boolean;
+  /** Whether the contact below it can be seen. */
+  contact: boolean;
+  /** How dark it makes the panel around it, from 0 to 1. */
+  shadow: number;
+};
+
+/** What it takes to draw a cable along with all the others that look like any other. */
+export type CableLook = {
+  object: THREE.Object3D;
+  /** `position`, `normal`, `cableTangent` and `cableShade`; each counts its own changes. */
+  jacket: THREE.BufferGeometry;
+  plugs: readonly PlugLook[];
+  paint: CablePaint;
+  /** Counts the changes of everything here but the jacket. */
+  readonly version: number;
+  /** Whether nothing sets the plugs apart from those of other cables, and likewise the jacket. */
+  readonly plugsAlike: boolean;
+  readonly jacketAlike: boolean;
+  /** Leaves these to whoever draws them with others, or draws them itself again. */
+  drawTogether(plugs: boolean, jacket: boolean): void;
+};
+
+/** Cameras see layer 0 only. What a cable leaves to be drawn with others goes here, and still casts shadows and is pointed at. */
+export const DRAWN_TOGETHER = 3;
 
 /** How much light is left on a cable that stands back. */
 const DUSK = 0.16;
@@ -85,14 +115,6 @@ export function ropeEnd(anchor: CableAnchor, lift = 0): RopeEnd {
   return { at: position, direction: normal };
 }
 
-/** Cable materials always blend, so dimming one never makes the renderer compile another shader. */
-function setOpacity(material: THREE.Material, opacity: number) {
-  material.opacity = opacity;
-  material.depthWrite = opacity >= 1;
-  // Nothing shows through a solid one, which spares the graphics card what is hidden behind it.
-  material.blending = opacity >= 1 ? THREE.NoBlending : THREE.NormalBlending;
-}
-
 /** Lays down a dimmed cable's depth first, so only its nearest surface shows and not every rib inside it. */
 const silhouette = new THREE.MeshBasicMaterial({ transparent: true, colorWrite: false });
 
@@ -131,10 +153,8 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
   geometry.setAttribute('cableTangent', tangents);
   geometry.setAttribute('cableShade', shades);
   geometry.setIndex(indices);
-  const { material: jacket, light: sheen } = createRubber({ transparent: true });
-  const moulding = coated({ transparent: true, roughness: 0.5, clearcoat: 0.18, clearcoatRoughness: 0.45 });
-  const metal = standard({ transparent: true, color: 0xd3d1ca, metalness: 1, roughness: 0.2 });
-  const ownLight = withOwnLight([jacket, moulding, metal]);
+  const finish = createCableFinish(),
+    { jacket, moulding, metal } = finish;
   const solids: THREE.Mesh[] = [],
     silhouettes: THREE.Mesh[] = [];
   let rimMeshes: THREE.Mesh[] = [],
@@ -169,9 +189,17 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
     const shadow = contacts.plug();
     // Just above the panel the plug's jack is in.
     shadow.position.y = PLUG_INSERTION - 1.7;
+    shadow.updateMatrix();
     plug.add(shadow);
     whole.add(plug);
-    return { plug, kinds, contact, shadow, seated: 1 };
+    const look: PlugLook = {
+      place: plug.matrix,
+      shadowPlace: new THREE.Matrix4(),
+      stackable: false,
+      contact: false,
+      shadow: 1,
+    };
+    return { plug, kinds, contact, shadow, look, seated: 1 };
   });
 
   const centers = Array.from({ length: RINGS + 1 }, () => new THREE.Vector3());
@@ -285,24 +313,27 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
   let level = 1,
     opacity = 1;
   const own = new THREE.Color(),
-    bare = metal.color.clone();
+    worn: CablePaint = { color: new THREE.Color(), light: 1, emission: 0, ownLight: 0 };
+  let version = 0;
   /** A cable that matters less right now falls into dusk; it never becomes see-through, which would look washed out. */
   let glowing = 0;
   /** What stands in the light alone has shadows of its neighbours on it and nothing around that would brighten them. */
   const shine = () => {
-    for (const material of [jacket, moulding])
-      material.emissive.copy(material.color).multiplyScalar(Math.max(glowing, ownLight.value * FILL));
+    worn.emission = Math.max(glowing, worn.ownLight * FILL);
+    finish.dye(worn);
+    version += 1;
   };
   /** A plug throws no shadow on a panel while it is out of its jack or faded. */
   const seat = () => {
-    for (const { shadow, seated } of plugs) contacts.setStrength(shadow, seated * opacity);
+    for (const { shadow, look, seated } of plugs) {
+      look.shadow = seated * opacity;
+      contacts.setStrength(shadow, look.shadow);
+    }
   };
   const paint = () => {
     const light = THREE.MathUtils.lerp(DUSK, 1, level);
-    jacket.color.copy(own).multiplyScalar(light);
-    moulding.color.copy(own).multiplyScalar(light);
-    metal.color.copy(bare).multiplyScalar(light);
-    sheen.value = light;
+    worn.color.copy(own).multiplyScalar(light);
+    worn.light = light;
     seat();
     for (const material of [jacket, moulding, metal]) setOpacity(material, opacity);
     const solid = opacity >= 1;
@@ -313,9 +344,32 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
     shine();
   };
 
+  const look: CableLook = {
+    object,
+    jacket: geometry,
+    plugs: plugs.map(slot => slot.look),
+    paint: worn,
+    get version() {
+      return version;
+    },
+    get plugsAlike() {
+      return opacity >= 1 && !rimMeshes.length;
+    },
+    get jacketAlike() {
+      return look.plugsAlike && span.material === jacket;
+    },
+    drawTogether(together, sheath) {
+      const layer = (mesh: THREE.Object3D, away: boolean) => mesh.layers.set(away ? DRAWN_TOGETHER : 0);
+      layer(span, sheath);
+      for (const mesh of solids) if (mesh !== span) layer(mesh, together);
+      for (const { shadow } of plugs) layer(shadow, together);
+    },
+  };
+
   return {
     object,
     centers,
+    look,
     get revision() {
       return revision;
     },
@@ -340,8 +394,13 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
         slot.seated = onPlug ? 0 : THREE.MathUtils.clamp(1 - lifts[index]! / 4, 0, 1);
         kinds.straight.visible = !exit;
         kinds.stackable.visible = !!exit;
+        plug.updateMatrix();
+        slot.look.shadowPlace.multiplyMatrices(plug.matrix, slot.shadow.matrix);
+        slot.look.stackable = !!exit;
+        slot.look.contact = contact.visible;
       });
       seat();
+      version += 1;
       drawJacket(points);
     },
     style(color) {
@@ -353,7 +412,7 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
       paint();
     },
     inLight(kept) {
-      ownLight.value = kept ? 1 : 0;
+      worn.ownLight = kept ? 1 : 0;
       shine();
     },
     glow(strength) {
@@ -364,11 +423,11 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
       opacity = next;
       paint();
     },
-    rim(look) {
+    rim(edge) {
       for (const mesh of rimMeshes) mesh.removeFromParent();
-      rimMeshes = look
+      rimMeshes = edge
         ? solids.flatMap(source =>
-            rims.materials(look).map((material, layer) => {
+            rims.materials(edge).map((material, layer) => {
               const mesh = new THREE.Mesh(source.geometry, material);
               mesh.frustumCulled = source.frustumCulled;
               mesh.renderOrder = DRAW_ORDER.rim + layer;
@@ -377,15 +436,18 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
             }),
           )
         : [];
-      for (const mesh of solids) mesh.renderOrder = look ? DRAW_ORDER.outlined : DRAW_ORDER.cable;
+      for (const mesh of solids) mesh.renderOrder = edge ? DRAW_ORDER.outlined : DRAW_ORDER.cable;
+      version += 1;
     },
     dress(coat) {
       span.material = coat?.jacket ?? jacket;
+      version += 1;
       if (!coat) {
         halo?.removeFromParent();
         return;
       }
-      ownLight.value = 1;
+      worn.ownLight = 1;
+      finish.dye(worn);
       if (!halo) {
         halo = new THREE.Mesh(geometry, coat.halo);
         halo.frustumCulled = false;

@@ -10,7 +10,10 @@ const LOOKS = { across: 16, down: 10 },
 
 const middles = (count: number) => Array.from({ length: count }, (_, index) => (index + 0.5) / count);
 
-export type RackSight = { inView(camera: THREE.Camera, cabinet: Cabinet): boolean };
+export type RackSight = {
+  /** `at` is where the rack of this case stands in the world. */
+  inView(camera: THREE.Camera, cabinet: Cabinet, at: THREE.Matrix4): boolean;
+};
 
 /** Whether the user still has the rack before them: close up it fills the picture, from afar it is all there. */
 export function createRackSight(picker: Pick<Picker, 'surfaces' | 'blockerDistance'>): RackSight {
@@ -24,8 +27,8 @@ export function createRackSight(picker: Pick<Picker, 'surfaces' | 'blockerDistan
     const [nearest] = picker.surfaces(caster.ray);
     return !!nearest && picker.blockerDistance(caster.ray) > nearest.distance - DEPTH_MM;
   };
-  const inPicture = (camera: THREE.Camera, x: number, y: number, z: number) => {
-    point.set(x, y, z).project(camera);
+  const inPicture = (camera: THREE.Camera, at: THREE.Matrix4, x: number, y: number, z: number) => {
+    point.set(x, y, z).applyMatrix4(at).project(camera);
     return Math.abs(point.x) < 1 && Math.abs(point.y) < 1 && Math.abs(point.z) < 1;
   };
   const share = (across: number, down: number, holds: (across: number, down: number) => boolean) => {
@@ -34,13 +37,13 @@ export function createRackSight(picker: Pick<Picker, 'surfaces' | 'blockerDistan
   };
 
   return {
-    inView(camera, cabinet) {
+    inView(camera, cabinet, at) {
       const { min, max } = cabinet.bounds,
         least = there ? GONE : BACK;
       const filled = share(LOOKS.across, LOOKS.down, (x, y) => seesModule(camera, x, y));
       const inside = share(6, 6, (x, y) => {
         const height = min.y + (max.y - min.y) * y;
-        return inPicture(camera, min.x + (max.x - min.x) * x, height, caseFrontAt(cabinet, height));
+        return inPicture(camera, at, min.x + (max.x - min.x) * x, height, caseFrontAt(cabinet, height));
       });
       return (there = filled > least.filled || inside > least.inside);
     },
