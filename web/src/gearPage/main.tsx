@@ -22,6 +22,8 @@ const viewsOf = ({ size: { widthMm: w, heightMm: h, depthMm: d }, body, back }: 
   const jacks = back.ports.map(({ xMm }) => body.widthMm / 2 - xMm),
     x = jacks.length ? jacks.reduce((sum, at) => sum + at) / jacks.length : 0;
   return {
+    // Someone sitting at the desk.
+    seat: { from: [-130, 470, d / 2 + 520], at: [0, h * 0.2, 0] },
     angle: { from: [-w * 0.65, w * 0.9, d / 2 + w], at: [0, h * 0.2, 0] },
     above: { from: [0, w * 1.75, 1], at: [0, 0, 0] },
     behind: { from: [w * 0.3, w * 0.5, -w * 1.45], at: [0, h * 0.4, 0], light: [900, 1500, -1300] },
@@ -33,7 +35,7 @@ const viewsOf = ({ size: { widthMm: w, heightMm: h, depthMm: d }, body, back }: 
 function Page() {
   const asked = new URLSearchParams(window.location.search);
   const [device] = useState(() => DEVICES.find(({ id }) => id === asked.get('gear')) ?? DEVICES[0]!),
-    [name, setName] = useState(asked.get('view') ?? 'angle'),
+    [name, setName] = useState(asked.get('view') ?? 'seat'),
     views = viewsOf(device);
   // Settings, to see that what is noted shows: &values={"crossfader":64}.
   const [values] = useState(() => JSON.parse(asked.get('values') ?? '{}') as GearValues);
@@ -46,7 +48,7 @@ function Page() {
     stage.current = opened;
     return opened.close;
   }, [device, values]);
-  useEffect(() => stage.current?.look(views[name] ?? views.angle!), [name, device, values]);
+  useEffect(() => stage.current?.look(views[name] ?? views.seat!), [name, device, values]);
   return (
     <main className="gear-page">
       <nav>

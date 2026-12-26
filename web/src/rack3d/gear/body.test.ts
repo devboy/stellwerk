@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import * as THREE from 'three';
 import type { GearBody } from '../../generated/contracts.ts';
 import { PANEL_SURFACE_Z } from '../hardwareParts.ts';
-import { bodyGeometry, putSide, standOf } from './body.ts';
+import { bodyGeometry, putSide, shadeGeometry, standOf, wallFrame, wallOutline } from './body.ts';
 
 const sloped: GearBody = {
   widthMm: 380,
@@ -55,4 +55,67 @@ test('each side faces outwards with its first corner where someone looking at it
   assert.ok(at('back', 0, 0, 10).z < at('back', 0, 0, 0).z);
   assert.ok(at('front', 0, 0, 10).z > at('front', 0, 0, 0).z);
   assert.ok(at('front', 0, 0, 0).y > at('front', 0, -23, 0).y);
+});
+
+const inside = { ...sloped, recess: { sides: ['front', 'left'], marginMm: 6, depthMm: 2, cornerMm: 3 } } as GearBody & {
+  recess: NonNullable<GearBody['recess']>;
+};
+
+/** How deep below the wall each point of a geometry lies that is over or in it, and where on it. */
+function below(geometry: THREE.BufferGeometry, wall: 'front' | 'left' | 'right') {
+  const into = wallFrame(wall, inside, stand).invert(),
+    position = geometry.getAttribute('position');
+  return Array.from({ length: position.count }, (_, index) =>
+    new THREE.Vector3().fromBufferAttribute(position, index).applyMatrix4(into),
+  );
+}
+
+test('a field is sunk into the walls that have one, with a rim as wide as said along the slope too', () => {
+  const body = bodyGeometry(inside, stand);
+  for (const wall of ['front', 'left'] as const) {
+    const outline = wallOutline(wall, inside, stand),
+      floor = below(body, wall).filter(({ z }) => Math.abs(z + 2) < 1e-6);
+    assert.ok(floor.length > 3, wall);
+    const nearest = Math.min(
+      ...floor.flatMap(({ x, y }) =>
+        outline.map((from, index) => {
+          const to = outline[(index + 1) % outline.length]!;
+          return ((to.x - from.x) * (y - from.y) - (to.y - from.y) * (x - from.x)) / to.distanceTo(from);
+        }),
+      ),
+    );
+    assert.ok(Math.abs(nearest - 6) < 1e-4, `${wall}: ${nearest}`);
+  }
+  assert.ok(!below(body, 'right').some(({ z }) => Math.abs(z + 2) < 1e-6));
+});
+
+test('the case is closed: every edge of its triangles is shared by two', () => {
+  for (const body of [sloped, { ...sloped, edgeMm: 0 }]) {
+    const position = bodyGeometry(body, stand).getAttribute('position'),
+      edges = new Map<string, number>();
+    const at = (index: number) =>
+      [position.getX(index), position.getY(index), position.getZ(index)].map(value => Math.round(value * 100)).join();
+    for (let index = 0; index < position.count; index += 3)
+      for (const [from, to] of [
+        [0, 1],
+        [1, 2],
+        [2, 0],
+      ] as const) {
+        const [a, b] = [at(index + from), at(index + to)];
+        if (a !== b) edges.set([a, b].sort().join('|'), (edges.get([a, b].sort().join('|')) ?? 0) + 1);
+      }
+    assert.deepEqual(
+      [...edges].filter(([, count]) => count !== 2),
+      [],
+    );
+  }
+});
+
+test('the shade of a field lies between its floor and its rim and fades away from the wall', () => {
+  const shaded = shadeGeometry(inside, stand),
+    color = shaded.getAttribute('color'),
+    depths = below(shaded, 'front').filter(({ z }) => Math.abs(z) < 3);
+  assert.ok(depths.length && depths.every(({ z }) => z > -2 && z < -1.5));
+  const dark = Array.from({ length: color.count }, (_, index) => color.getW(index));
+  assert.ok(Math.min(...dark) === 0 && Math.max(...dark) > 0.4);
 });

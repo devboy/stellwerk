@@ -41,6 +41,7 @@ the data sheet gives the scale. Look at drawings and photographs, never trace th
 | `body.heightMm`                | the height of the back, without feet                                                                                   |
 | `body.frontHeightMm`           | only where the top slopes down to the front                                                                            |
 | `body.edgeMm`, `feetMm`        | how far edges are rounded, how high the feet are                                                                       |
+| `body.recess`                  | a flat field sunk into sides of the case: `{ sides, marginMm, depthMm, cornerMm }`; `sides` any of `front`, `left`, `right`, `marginMm` from every edge. What stands in it stands on its floor |
 | `body.color`, `finish`         | paint; `finish` is `metal` for bare metal                                                                              |
 | `top`, `back`, `front`         | `{ finish, ports, controls, screens, screwHeads }`; `front` only if something is there                                 |
 | `sources`                      | where the figures are from                                                                                             |

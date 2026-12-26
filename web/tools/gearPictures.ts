@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { chromium } from 'playwright-core';
 import { serveFolder } from '../smoke/staticSite.ts';
 
-const VIEWS = ['above', 'behind', 'angle', 'jacks', 'keys'];
+const VIEWS = ['seat', 'above', 'behind', 'angle', 'jacks', 'keys'];
 
 const [page, out, gear, values = '{}'] = process.argv.slice(2);
 if (!page || !out || !gear) throw new Error('usage: gearPictures.ts <built page> <out dir> <maker>/<model> [values]');
