@@ -7,8 +7,9 @@ import type { CableBody } from './cableBody.ts';
 import { jacketDistance, type PickCable } from './cablePicker.ts';
 import type { CableAnchor } from './cableRoute.ts';
 import type { RimLook } from './cableRim.ts';
-import { createCableShading, type Floor } from './cableShading.ts';
-import { createCableFactory, type CableFactory, type CableMotion, type CableRender } from './cables.ts';
+import { createCableShading, type CableShading, type Floor, type ShadedCable } from './cableShading.ts';
+import { createCableFactory, type CableFactory, type CableMotion, type CableRender, type CableSet } from './cables.ts';
+import { anchorIn, obstaclesIn, type CableFrame } from './cableFrames.ts';
 import { createCableTrips } from './cableTrips.ts';
 import { endpointKey, seatKey, type CableSeats } from './cableSeats.ts';
 import type { Obstacle } from './obstacles.ts';
@@ -18,6 +19,10 @@ export type HandedCable = { cableId: string; points: readonly Point3[]; lifts: r
 
 export type CableLayerInput = {
   connections: readonly Connection[];
+  /** The frame each cable lives in; null is the desk's, which is the world. */
+  frame(connection: Connection): CableFrame | null;
+  /** Cables with an end on a thing that is being carried. Between things they only stretch after it for now. */
+  stretched: ReadonlySet<string>;
   seats: CableSeats;
   obstacles: readonly Obstacle[];
   /** Level surfaces under the rack, which cables resting on them shade. */
@@ -29,12 +34,28 @@ export type CableLayerInput = {
   loose: { ids: ReadonlySet<string>; obstacles: readonly Obstacle[]; swings: boolean };
 };
 
+/** What is in one frame: its cables, drawn and shaded together, all moved by one matrix. */
+type Space = CableSet & {
+  group: THREE.Group;
+  shading: CableShading;
+  inverse: THREE.Matrix4;
+  /** Counts how often it has moved. */
+  moved: number;
+  floors: readonly Floor[];
+  floorsKey: string;
+  obstacles: Map<readonly Obstacle[], readonly Obstacle[]>;
+};
+
 type Cable = {
+  space: Space;
   render: CableRender;
   routeIndex: number;
   jacks: string;
   look: string;
-  obstacles: readonly Obstacle[];
+  /** What it was hung over: the obstacles themselves between things, the shape of its thing within one. */
+  over: readonly Obstacle[] | string | null;
+  /** Its line as the world has it, worked out again once it or its frame has changed. */
+  inWorld: { revision: number; moved: number; centers: THREE.Vector3[] } | null;
   /** How much it stands out now, and how much it should. */
   level: number;
   wanted: number;
@@ -86,6 +107,21 @@ export type CableLayer = {
 };
 
 const FADE_S = 0.14;
+const IDENTITY = new THREE.Matrix4();
+
+/** A level surface as a frame sees it. Things only turn about the upright, a quarter at a time. */
+function floorIn(inverse: THREE.Matrix4, { minX, maxX, minZ, maxZ, y }: Floor): Floor {
+  const a = new THREE.Vector3(minX, y, minZ).applyMatrix4(inverse),
+    b = new THREE.Vector3(maxX, y, maxZ).applyMatrix4(inverse);
+  const round = (value: number) => Math.round(value * 10) / 10;
+  return {
+    minX: round(Math.min(a.x, b.x)),
+    maxX: round(Math.max(a.x, b.x)),
+    minZ: round(Math.min(a.z, b.z)),
+    maxZ: round(Math.max(a.z, b.z)),
+    y: round(a.y),
+  };
+}
 
 const near = (a: THREE.Vector3, b: THREE.Vector3) =>
   Math.abs(a.x - b.x) < 1e-4 && Math.abs(a.y - b.y) < 1e-4 && Math.abs(a.z - b.z) < 1e-4;
@@ -99,16 +135,74 @@ export function createCableLayer(): CableLayer {
   object.name = 'patch-cables';
   const factory = createCableFactory(),
     trips = createCableTrips();
-  const shading = createCableShading(factory.contacts);
-  object.add(shading.object, factory.together);
-  let floors: readonly Floor[] = [];
-  const cables = new Map<string, Cable>();
-  /** Those that can be seen shade each other and what lies under them. */
-  const shade = () =>
-    shading.update(
-      [...cables.values()].flatMap(({ render, shown }) => (shown && render.object.visible ? [render] : [])),
-      floors,
-    );
+  const spaces = new Map<string, Space>(),
+    cables = new Map<string, Cable>();
+  const spaceFor = (frame: CableFrame | null) => {
+    const key = frame?.key ?? 'desk';
+    let space = spaces.get(key);
+    if (!space) {
+      const group = new THREE.Group(),
+        set = factory.createSet(),
+        shading = createCableShading(factory.contacts);
+      group.matrixAutoUpdate = false;
+      group.add(shading.object, set.together);
+      object.add(group);
+      space = {
+        ...set,
+        group,
+        shading,
+        inverse: new THREE.Matrix4(),
+        moved: 0,
+        floors: [],
+        floorsKey: '',
+        obstacles: new Map(),
+      };
+      spaces.set(key, space);
+    }
+    return space;
+  };
+  /** Takes each space to where its frame is now, with the surfaces under it as they are seen from there. */
+  const place = (space: Space, matrix: THREE.Matrix4, floors: readonly Floor[]) => {
+    const carried = !space.group.matrix.equals(matrix);
+    if (carried) {
+      space.group.matrix.copy(matrix);
+      space.group.matrixWorldNeedsUpdate = true;
+      space.inverse.copy(matrix).invert();
+      space.moved += 1;
+    }
+    space.obstacles.clear();
+    // While it is carried about, its cables keep the shadows they have.
+    if (carried && space.floorsKey) return;
+    const seen = floors.map(floor => floorIn(space.inverse, floor)),
+      key = JSON.stringify(seen);
+    if (key === space.floorsKey) return;
+    space.floorsKey = key;
+    space.floors = seen;
+  };
+  const localObstacles = (space: Space, obstacles: readonly Obstacle[]) => {
+    let local = space.obstacles.get(obstacles);
+    if (!local) space.obstacles.set(obstacles, (local = obstaclesIn(space.group.matrix, space.inverse, obstacles)));
+    return local;
+  };
+  const inWorld = (cable: Cable) => {
+    const { render, space } = cable;
+    if (cable.inWorld?.revision !== render.revision || cable.inWorld.moved !== space.moved)
+      cable.inWorld = {
+        revision: render.revision,
+        moved: space.moved,
+        centers: render.centers.map(point => point.clone().applyMatrix4(space.group.matrix)),
+      };
+    return cable.inWorld.centers;
+  };
+  /** Those that can be seen shade each other and what lies under them, frame by frame. */
+  const shade = () => {
+    for (const space of spaces.values()) {
+      const seen: ShadedCable[] = [];
+      for (const cable of cables.values())
+        if (cable.space === space && cable.shown && cable.render.object.visible) seen.push(cable.render);
+      space.shading.update(seen, space.floors);
+    }
+  };
   const waiting = new Map<string, () => void>();
   const movedAt = new Map<string, number>();
   let missing: string[] = [],
@@ -123,7 +217,7 @@ export function createCableLayer(): CableLayer {
     if (cable.shown && cable.render.object.visible && !cable.held) trips.leave(cable.render);
     else {
       trips.forget(cable.render);
-      object.remove(cable.render.object);
+      cable.render.object.removeFromParent();
       cable.render.dispose();
     }
     cables.delete(id);
@@ -141,21 +235,27 @@ export function createCableLayer(): CableLayer {
   return {
     object,
     factory,
-    sync({ connections, seats, obstacles, floors: under, inHand, handed, loose }) {
-      floors = under;
+    sync({ connections, frame, stretched, seats, obstacles, floors, inHand, handed, loose }) {
       missing = [];
+      const placed = new Set<Space>();
       const present = new Set(connections.map(({ id }) => id));
       for (const id of [...cables.keys()]) if (!present.has(id)) remove(id);
       for (const connection of connections) {
         const { id } = connection,
-          known = cables.get(id);
+          own = frame(connection),
+          space = spaceFor(own);
+        if (!placed.has(space)) place(space, own?.matrix ?? IDENTITY, floors);
+        placed.add(space);
+        // One whose ends came to be in another frame is made anew there.
+        if (cables.get(id) && cables.get(id)!.space !== space) remove(id);
+        const known = cables.get(id);
         if (id === inHand) {
           if (known) known.render.object.visible = false;
           waiting.delete(id);
           continue;
         }
-        const start = seats.plugs.get(seatKey(id, 'from')),
-          end = seats.plugs.get(seatKey(id, 'to'));
+        const seated = [seats.plugs.get(seatKey(id, 'from')), seats.plugs.get(seatKey(id, 'to'))] as const;
+        const [start, end] = seated.map(anchor => anchor && anchorIn(space.inverse, anchor));
         if (!start || !end) {
           missing.push(id);
           if (known) known.render.object.visible = false;
@@ -164,21 +264,25 @@ export function createCableLayer(): CableLayer {
         const look = connection.color ?? '#c68d57';
         const stays = !!known && sameSeat(known.hungFrom.from, start) && sameSeat(known.hungFrom.to, end),
           jacks = `${endpointKey(connection.from)}|${endpointKey(connection.to)}`;
-        const render = known?.render ?? factory.create(),
+        const render = known?.render ?? space.create(),
           routeIndex = known?.routeIndex ?? freeRouteIndex();
+        const over = own ? own.shape : obstacles,
+          around = localObstacles(space, obstacles),
+          dragged = !own && stretched.has(id);
         if (!known) {
-          object.add(render.object);
+          space.group.add(render.object);
           render.object.visible = false;
         }
         const swinging = known && render.swinging(),
           swings = known && render.hanging() && loose.ids.has(id);
         if (swings) {
-          render.swing(start, end, loose.obstacles, loose.swings);
+          render.swing(start, end, localObstacles(space, loose.obstacles), loose.swings);
           render.inLight(true);
           movedAt.delete(id);
           waiting.delete(id);
         } else if (handed?.cableId === id) {
-          render.receive(handed.points, handed.lifts, start, end, routeIndex, obstacles);
+          const points = handed.points.map(({ x, y, z }) => new THREE.Vector3(x, y, z).applyMatrix4(space.inverse));
+          render.receive(points, handed.lifts, start, end, routeIndex, around);
           render.object.visible = true;
           movedAt.set(id, performance.now());
           waiting.delete(id);
@@ -187,18 +291,21 @@ export function createCableLayer(): CableLayer {
           waiting.set(id, () => {
             // What stands out may have changed while it waited.
             render.inLight(cables.get(id)!.standsOut);
-            render.receive(render.swinging() ?? render.centers, [0, 0], start, end, routeIndex, obstacles);
+            render.receive(render.swinging() ?? render.centers, [0, 0], start, end, routeIndex, around);
             movedAt.set(id, performance.now());
           });
-        } else if (!known || !stays || known.obstacles !== obstacles) {
+        } else if (known && dragged && render.object.visible) {
+          // It hangs properly once the thing is down.
+          if (!stays) render.stretch(start, end);
+          waiting.delete(id);
+        } else if (!known || !stays || known.over !== over) {
           // A plug that only came to sit higher or lower in its stack lets the cable follow smoothly.
-          const restacked =
-            known && render.object.visible && !stays && known.jacks === jacks && known.obstacles === obstacles;
+          const restacked = known && render.object.visible && !stays && known.jacks === jacks && known.over === over;
           const line = restacked ? render.centers.map(point => point.clone()) : null;
           if (!line) render.stretch(start, end);
           waiting.set(id, () => {
-            if (line) render.receive(line, [0, 0], start, end, routeIndex, obstacles);
-            else render.route(start, end, routeIndex, obstacles);
+            if (line) render.receive(line, [0, 0], start, end, routeIndex, around);
+            else render.route(start, end, routeIndex, around);
             render.object.visible = true;
             if (known || !started) movedAt.set(id, performance.now());
             else trips.arrive(render);
@@ -206,12 +313,15 @@ export function createCableLayer(): CableLayer {
         } else if (!waiting.has(id)) render.object.visible = true;
         if (known?.look !== look) render.style(look);
         cables.set(id, {
+          space,
           render,
           routeIndex,
           hungFrom: stays ? known.hungFrom : { from: start, to: end },
           jacks,
           look,
-          obstacles,
+          // A stretched one has still to be hung over what is there once it is down.
+          over: dragged ? null : over,
+          inWorld: known?.inWorld ?? null,
           level: known?.level ?? 1,
           wanted: known?.wanted ?? 1,
           shown: known?.shown ?? true,
@@ -233,8 +343,8 @@ export function createCableLayer(): CableLayer {
         cable.standsOut = standsOut;
         cable.wanted = wanted;
         cable.shown = visible;
-        if (visible) object.add(cable.render.object);
-        else object.remove(cable.render.object);
+        if (visible) cable.space.group.add(cable.render.object);
+        else cable.render.object.removeFromParent();
         changed = true;
       }
       return changed;
@@ -292,8 +402,16 @@ export function createCableLayer(): CableLayer {
       return movedAt.size > 0 || fading || swinging || travelling;
     },
     *pickable() {
-      for (const [id, { render, plugs, held, shown }] of cables)
-        if (shown && render.object.visible) yield { id, centers: render.centers, plugs: held ?? plugs };
+      for (const [id, cable] of cables) {
+        const { render, plugs, held, shown, space } = cable;
+        if (!shown || !render.object.visible) continue;
+        const on = held ?? plugs;
+        yield {
+          id,
+          centers: inWorld(cable),
+          plugs: { from: anchorIn(space.group.matrix, on.from), to: anchorIn(space.group.matrix, on.to) },
+        };
+      }
     },
     plugUnder(ray) {
       const raycaster = new THREE.Raycaster();
@@ -302,9 +420,10 @@ export function createCableLayer(): CableLayer {
       raycaster.layers.enableAll();
       let met: { cableId: string; side: CableSide; distance: number } | null = null,
         jacket = Infinity;
-      for (const [cableId, { render, shown }] of cables) {
+      for (const [cableId, cable] of cables) {
+        const { render, shown } = cable;
         if (!shown || !render.object.visible) continue;
-        jacket = Math.min(jacket, jacketDistance(ray, render.centers));
+        jacket = Math.min(jacket, jacketDistance(ray, inWorld(cable)));
         for (const [side, end] of [
           ['from', 'start'],
           ['to', 'end'],
@@ -315,13 +434,17 @@ export function createCableLayer(): CableLayer {
       }
       return met && met.distance <= jacket ? met : null;
     },
-    line: id => cables.get(id)?.render.centers ?? null,
+    line(id) {
+      const cable = cables.get(id);
+      return cable ? inWorld(cable) : null;
+    },
     puppets: () =>
       new Map(
         [...cables]
           .filter(([, { shown }]) => shown)
-          .map(([id, { render, plugs }]) => {
+          .map(([id, { render, plugs, space }]) => {
             const { line = [], ends = [plugs.from, plugs.to] } = render.hanging() ?? {},
+              { matrix } = space.group,
               cable = () => cables.get(id);
             return [
               id,
@@ -332,15 +455,20 @@ export function createCableLayer(): CableLayer {
                 glow: render.glow,
                 dress: render.dress,
                 fade: render.fade,
-                line: line.map(point => point.clone()),
-                plugs: { from: ends[0], to: ends[1] },
+                line: line.map(point => point.clone().applyMatrix4(matrix)),
+                plugs: { from: anchorIn(matrix, ends[0]), to: anchorIn(matrix, ends[1]) },
                 pose(points, on, lifts) {
-                  const own = cable();
-                  if (own && own.held?.from !== on[0]) {
-                    trips.forget(render);
-                    own.held = { from: on[0], to: on[1] };
+                  const own = cable(),
+                    local = [anchorIn(space.inverse, on[0]), anchorIn(space.inverse, on[1])] as const;
+                  if (own) {
+                    if (!own.held) trips.forget(render);
+                    own.held = { from: local[0], to: local[1] };
                   }
-                  render.pose(points, on, lifts);
+                  render.pose(
+                    points.map(({ x, y, z }) => new THREE.Vector3(x, y, z).applyMatrix4(space.inverse)),
+                    local,
+                    lifts,
+                  );
                 },
                 rest() {
                   const own = cable();
@@ -370,7 +498,8 @@ export function createCableLayer(): CableLayer {
       }
       cables.clear();
       trips.dispose();
-      shading.dispose();
+      for (const { shading } of spaces.values()) shading.dispose();
+      spaces.clear();
       factory.dispose();
     },
   };

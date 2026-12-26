@@ -76,6 +76,8 @@ export async function testSet() {
     obstacles: [],
     floors: [],
     inHand: null,
+    frame: () => null,
+    stretched: new Set(),
     handed: null,
     loose: { ids: new Set(), obstacles: [], swings: false },
   });
