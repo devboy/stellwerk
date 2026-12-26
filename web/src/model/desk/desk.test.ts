@@ -175,9 +175,11 @@ test('speakers move out with what stands on the desk', () => {
     speakerPlaces(desk, [case104]).map(({ x }) => x),
     [-700, 700],
   );
-  const [left, right] = speakerPlaces(desk, [case104, rect(340, 184, 900)]);
-  assert.ok(right!.x > rectAround(cornersOf(rect(340, 184, 900))).maxX);
-  assert.equal(left!.x, -right!.x);
+  const gear = rect(340, 184, 900),
+    grown = deskFor(case104, [gear]),
+    [left, right] = speakerPlaces(grown, [case104, gear]);
+  assert.ok(right!.x > rectAround(cornersOf(gear)).maxX);
+  assert.equal(left!.x, -700);
 });
 
 test('the cactus and the headphones are on top of nothing, and leave the desk only when it is full', () => {
