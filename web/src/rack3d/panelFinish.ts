@@ -6,6 +6,7 @@ import type { Shape } from './hardwareShapes.ts';
 /** Hardware that meets the panel in a circle. Slots and keys lie flat in it. */
 const ROUND: ReadonlySet<Shape> = new Set([
   'nut',
+  'smoothNut',
   'hexNut',
   'jackCollar',
   'screw',

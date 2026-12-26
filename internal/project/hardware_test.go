@@ -22,7 +22,7 @@ func TestHardwareFieldsAreAcceptedOnlyWhereTheyMeanSomething(t *testing.T) {
 		d.Ports = []Port{p}
 		return d
 	}
-	screens := func(r ...RectMm) Definition { d := hardwareModule(); d.Screens = &r; return d }
+	screens := func(r ...Display) Definition { d := hardwareModule(); d.Screens = &r; return d }
 	screws := func(p ...PointMm) Definition { d := hardwareModule(); d.Screws = &p; return d }
 	selector := func(start, end *float64) Definition {
 		return control(Control{Kind: "switch", PhysicalType: "rotary-selector", StartDeg: start, EndDeg: end})
@@ -46,7 +46,16 @@ func TestHardwareFieldsAreAcceptedOnlyWhereTheyMeanSomething(t *testing.T) {
 		"rocker":               control(Control{Kind: "switch", Axis: "horizontal", Keycap: &Keycap{WidthMM: 18, HeightMM: 11}}),
 		"bar knob":             control(Control{Kind: "switch", PhysicalType: "rotary-selector", Grip: "bar"}),
 		"lit fader cap":        control(Control{Kind: "fader", Grip: "lit", MarkColor: "#b9bbc1"}),
-		"screens":              screens(RectMm{X: 1, Y: 2, Width: 19.32, Height: 10}),
+		"tinted glass":         screens(Display{X: 1, Y: 2, Width: 5, Height: 5, Color: "#3a1a2a"}),
+		"black nut":            port(Port{Nut: "hex", NutColor: "#141416"}),
+		"clear key":            control(Control{Kind: "button", CapFinish: "clear", Color: "#e04030"}),
+		"clear knob":           control(Control{Kind: "encoder", CapFinish: "clear"}),
+		"arrow key":            control(Control{Kind: "button", Keycap: &Keycap{WidthMM: 9, HeightMM: 9, Point: "left"}}),
+		"bar pointer":          control(Control{Kind: "knob", Mark: "bar", Skirt: &Skirt{Color: "#3a3c40", Knob: 0.8}}),
+		"two dots":             control(Control{Kind: "knob", Mark: "pip", Grip: "scalloped", Skirt: &Skirt{Color: "#141416", Dot: "#ffffff", Knob: 0.76}}),
+		"slotted nut":          port(Port{Nut: "slotted"}),
+		"rounded fader cap":    control(Control{Kind: "fader", Grip: "rounded"}),
+		"screens":              screens(Display{X: 1, Y: 2, Width: 19.32, Height: 10}),
 		"no screens":           screens(),
 		"screws on one side":   screws(PointMm{X: 7.5, Y: 3}, PointMm{X: 7.5, Y: 125.5}),
 		"no screws":            screws(),
@@ -66,6 +75,9 @@ func TestHardwareFieldsAreAcceptedOnlyWhereTheyMeanSomething(t *testing.T) {
 		t.Errorf("a faceplate recolours its own copy: %+v %+v", got, shown.Ports[0])
 	}
 	valid["recoloured faceplate"] = own
+	headed := hardwareModule()
+	headed.ScrewHeads, headed.ScrewColor = []ScrewHead{{X: 10, Y: 40, DiameterMM: 7}}, "#141416"
+	valid["screw heads"] = headed
 	for name, d := range valid {
 		if err := ValidateDefinition(d); err != nil {
 			t.Errorf("%s should validate: %v", name, err)
@@ -100,8 +112,12 @@ func TestHardwareFieldsAreAcceptedOnlyWhereTheyMeanSomething(t *testing.T) {
 		"lit knob":                 control(Control{Kind: "knob", Grip: "lit"}),
 		"bar fader":                control(Control{Kind: "fader", Grip: "bar"}),
 		"a skirt from a faceplate": faceplate(nil),
-		"screen past the edge":     screens(RectMm{X: 10, Y: 2, Width: 11, Height: 10}),
-		"screen without a height":  screens(RectMm{X: 1, Y: 2, Width: 5}),
+		"clear body":               control(Control{Kind: "knob", BodyFinish: "clear"}),
+		"arrow on a switch":        control(Control{Kind: "switch", Keycap: &Keycap{WidthMM: 9, HeightMM: 9, Point: "left"}}),
+		"arrow up":                 control(Control{Kind: "button", Keycap: &Keycap{WidthMM: 9, HeightMM: 9, Point: "up"}}),
+		"screen past the edge":     screens(Display{X: 10, Y: 2, Width: 11, Height: 10}),
+		"screen without a height":  screens(Display{X: 1, Y: 2, Width: 5}),
+		"head without a size":      func() Definition { d := hardwareModule(); d.ScrewHeads = []ScrewHead{{X: 10, Y: 40}}; return d }(),
 		"screw off the panel":      screws(PointMm{X: 21, Y: 3}),
 	}
 	for name, d := range invalid {

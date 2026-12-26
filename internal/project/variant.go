@@ -21,12 +21,15 @@ type Variant struct {
 	Ports      map[string]PortLook    `json:"ports,omitempty" yaml:"ports,omitempty"`
 	Controls   map[string]ControlLook `json:"controls,omitempty" yaml:"controls,omitempty"`
 	Screws     *[]PointMm             `json:"screws,omitempty" yaml:"screws,omitempty"`
+	Screens    *[]Display             `json:"screens,omitempty" yaml:"screens,omitempty"`
+	ScrewColor string                 `json:"screwColor,omitempty" yaml:"screwColor,omitempty"`
 }
 
 // PortLook is how a jack differs on a faceplate.
 type PortLook struct {
 	Color       string   `json:"color,omitempty" yaml:"color,omitempty"`
 	SleeveColor string   `json:"sleeveColor,omitempty" yaml:"sleeveColor,omitempty"`
+	NutColor    string   `json:"nutColor,omitempty" yaml:"nutColor,omitempty"`
 	XMM         *float64 `json:"xMm,omitempty" yaml:"xMm,omitempty"`
 	YMM         *float64 `json:"yMm,omitempty" yaml:"yMm,omitempty"`
 }
@@ -49,8 +52,13 @@ type ControlLook struct {
 	Collar     string `json:"collar,omitempty" yaml:"collar,omitempty"`
 	// Skirt recolours the skirt the control has; it gives none to a control without one.
 	Skirt *SkirtLook `json:"skirt,omitempty" yaml:"skirt,omitempty"`
-	XMM   *float64   `json:"xMm,omitempty" yaml:"xMm,omitempty"`
-	YMM   *float64   `json:"yMm,omitempty" yaml:"yMm,omitempty"`
+	// Other knobs come with some faceplates; where and how large they are stays the module's.
+	Grip      string   `json:"grip,omitempty" yaml:"grip,omitempty"`
+	Flutes    int      `json:"flutes,omitempty" yaml:"flutes,omitempty"`
+	Mark      string   `json:"mark,omitempty" yaml:"mark,omitempty"`
+	FaceShare float64  `json:"faceShare,omitempty" yaml:"faceShare,omitempty"`
+	XMM       *float64 `json:"xMm,omitempty" yaml:"xMm,omitempty"`
+	YMM       *float64 `json:"yMm,omitempty" yaml:"yMm,omitempty"`
 }
 
 func moved(x, y *float64, fromX, fromY float64) (float64, float64) {
@@ -94,10 +102,15 @@ func (d Definition) Shown(variant string) Definition {
 	if chosen.Screws != nil {
 		d.Screws = chosen.Screws
 	}
+	if chosen.Screens != nil {
+		d.Screens = chosen.Screens
+	}
+	d.ScrewColor = cmp.Or(chosen.ScrewColor, d.ScrewColor)
 	ports := append([]Port{}, d.Ports...)
 	for i, p := range ports {
 		look := chosen.Ports[p.ID]
 		ports[i].Color, ports[i].SleeveColor = cmp.Or(look.Color, p.Color), cmp.Or(look.SleeveColor, p.SleeveColor)
+		ports[i].NutColor = cmp.Or(look.NutColor, p.NutColor)
 		ports[i].XMM, ports[i].YMM = moved(look.XMM, look.YMM, p.XMM, p.YMM)
 	}
 	controls := append([]Control{}, d.Controls...)
@@ -106,6 +119,8 @@ func (d Definition) Shown(variant string) Definition {
 		controls[i].Color, controls[i].CapFinish = cmp.Or(look.Color, c.Color), cmp.Or(look.CapFinish, c.CapFinish)
 		controls[i].BodyColor, controls[i].BodyFinish = cmp.Or(look.BodyColor, c.BodyColor), cmp.Or(look.BodyFinish, c.BodyFinish)
 		controls[i].MarkColor, controls[i].Bezel, controls[i].Collar = cmp.Or(look.MarkColor, c.MarkColor), cmp.Or(look.Bezel, c.Bezel), cmp.Or(look.Collar, c.Collar)
+		controls[i].Grip, controls[i].Flutes = cmp.Or(look.Grip, c.Grip), cmp.Or(look.Flutes, c.Flutes)
+		controls[i].Mark, controls[i].FaceShare = cmp.Or(look.Mark, c.Mark), cmp.Or(look.FaceShare, c.FaceShare)
 		controls[i].Skirt = recoloured(c.Skirt, look.Skirt)
 		controls[i].XMM, controls[i].YMM = moved(look.XMM, look.YMM, c.XMM, c.YMM)
 	}

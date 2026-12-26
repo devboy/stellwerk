@@ -1,12 +1,12 @@
 import type { Control } from '../generated/contracts.ts';
-import { colorValue, hexColor, markOn } from '../hardware/hardwareColor.ts';
+import { CLEAR_CAP, colorValue, hexColor, markOn } from '../hardware/hardwareColor.ts';
 
-export type BodyFinish = 'plastic' | 'metal';
+export type KnobFinish = NonNullable<Control['capFinish']>;
 export type ControlAppearance = {
   body: number;
-  bodyFinish: BodyFinish;
+  bodyFinish: KnobFinish;
   cap: number;
-  capFinish: BodyFinish;
+  capFinish: KnobFinish;
   pointer: number;
 };
 
@@ -27,11 +27,11 @@ export function statedAppearance(
 ): ControlAppearance {
   const surface = (
     stated: string | undefined,
-    finish: BodyFinish | undefined,
+    finish: KnobFinish | undefined,
     tint: number,
-    plainFinish: BodyFinish,
+    plainFinish: KnobFinish,
   ) => ({
-    tint: stated ? colorValue(stated) : finish === 'metal' ? SILVER : tint,
+    tint: stated ? colorValue(stated) : finish === 'metal' ? SILVER : finish === 'clear' ? colorValue(CLEAR_CAP) : tint,
     finish: finish ?? (stated ? 'plastic' : plainFinish),
   });
   const cap = surface(color, capFinish, plain.cap, plain.capFinish),

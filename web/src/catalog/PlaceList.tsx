@@ -2,13 +2,13 @@ import { Button, IconButton } from '../design';
 import { FormSection } from '../views/ui/FormSection';
 import { NumberField } from '../views/ui/NumberField';
 
-type Props<Place> = {
+type Props<Field extends string, Place> = {
   title: string;
   hint: string;
   /** What one of them is called. */
   item: string;
   /** Its millimetre fields and their names. */
-  fields: readonly (readonly [field: keyof Place & string, name: string])[];
+  fields: readonly (readonly [field: Field, name: string])[];
   /** A new one. */
   blank: Place;
   places: readonly Place[];
@@ -17,7 +17,7 @@ type Props<Place> = {
 };
 
 /** A list of places on the panel, such as its displays or its screws. */
-export function PlaceList<Place extends Record<keyof Place, number>>({
+export function PlaceList<Field extends string, Place extends Record<Field, number>>({
   title,
   hint,
   item,
@@ -26,7 +26,7 @@ export function PlaceList<Place extends Record<keyof Place, number>>({
   places,
   onChange,
   disabled,
-}: Props<Place>) {
+}: Props<Field, Place>) {
   return (
     <FormSection title={title} hint={hint}>
       {places.map((place, index) => (

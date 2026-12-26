@@ -258,11 +258,11 @@ const DRAW = {
       { from = -140, to = 140 } = mark;
     out.svg.push(path(arc(centre, mark.r, from, to), stroke(plate, mark)));
     // An arrow points on past the end it sits on.
-    for (const [wanted, angle, onward] of [
-      ['from', from, -1],
-      ['to', to, 1],
+    for (const [ends, angle, onward] of [
+      [['start', 'from', 'both'], from, -1],
+      [['end', 'to', 'both'], to, 1],
     ]) {
-      if (mark.arrow === wanted || mark.arrow === 'both')
+      if (ends.includes(mark.arrow))
         out.svg.push(
           head(
             plate,

@@ -41,7 +41,7 @@ func informedOne(d, facts project.Definition) project.Definition {
 			p.DiameterMM = cmp.Or(fact.DiameterMM, p.DiameterMM)
 			p.Color, p.SleeveColor = cmp.Or(fact.Color, p.Color), cmp.Or(fact.SleeveColor, p.SleeveColor)
 			p.Nut, p.Socket = cmp.Or(fact.Nut, p.Nut), cmp.Or(fact.Socket, p.Socket)
-			p.TurnDeg = cmp.Or(fact.TurnDeg, p.TurnDeg)
+			p.TurnDeg, p.NutColor = cmp.Or(fact.TurnDeg, p.TurnDeg), cmp.Or(fact.NutColor, p.NutColor)
 		}
 	}
 	d.Controls = append([]project.Control{}, d.Controls...)

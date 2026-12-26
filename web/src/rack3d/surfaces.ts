@@ -9,6 +9,7 @@ export type Finish =
   | 'steel'
   | 'metal'
   | 'plastic'
+  | 'clear'
   | 'button'
   | 'rubber'
   | 'brass'
@@ -37,6 +38,8 @@ const FINISHES: Record<Finish, THREE.MeshStandardMaterialParameters> = {
   metal: { color: 0xffffff, metalness: 1, roughness: 0.32 },
   plastic: { color: 0xffffff, metalness: 0, roughness: 0.42 },
   button: { color: 0xffffff, metalness: 0, roughness: 0.3 },
+  // A lamp behind a clear cap: it gives light of its own, in the cap's colour.
+  clear: { color: 0xffffff, metalness: 0, roughness: 0.16, emissive: 0xffffff, emissiveIntensity: 0.55 },
   rubber: { color: 0x0f1011, metalness: 0, roughness: 0.82 },
   brass: { color: 0xc99a4e, metalness: 1, roughness: 0.28 },
   bore: { color: 0x040404, metalness: 0, roughness: 0.95 },
@@ -47,6 +50,21 @@ const FINISHES: Record<Finish, THREE.MeshStandardMaterialParameters> = {
   panelEdge: { color: 0xc4c7ca, metalness: 1, roughness: 0.36 },
   schematicFace: { color: 0x2b3a3f, metalness: 0.35, roughness: 0.5 },
 };
+
+/** Colours the light a surface gives like the surface itself, so that one material serves lamps of every colour. */
+function tintLight(material: THREE.MeshStandardMaterial) {
+  const own = material.onBeforeCompile;
+  material.onBeforeCompile = (shader, renderer) => {
+    own.call(material, shader, renderer);
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <emissivemap_fragment>',
+      `#include <emissivemap_fragment>
+#ifdef USE_COLOR
+totalEmissiveRadiance *= vColor.rgb;
+#endif`,
+    );
+  };
+}
 
 export type SurfaceLibrary = { get(finish: Finish): THREE.MeshStandardMaterial; dispose(): void };
 
@@ -62,6 +80,7 @@ export function createSurfaceLibrary(): SurfaceLibrary {
           material.onBeforeCompile = shader => {
             shader.fragmentShader = ADDS_LIGHT + shader.fragmentShader;
           };
+        if (finish === 'clear') tintLight(material);
         materials.set(finish, material);
       }
       return material;

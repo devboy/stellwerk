@@ -3,6 +3,8 @@
 /** A cap or grip that no colour is given for. */
 export const BLACK_CAP = '#141517';
 const LIGHT_MARK = '#f0efe9';
+/** A clear cap without a colour. */
+export const CLEAR_CAP = '#d6dade';
 
 /** The share of a coloured jack's diameter that its metal nut takes; the collar is the rest. */
 export const JACK_NUT_SHARE = 0.68;

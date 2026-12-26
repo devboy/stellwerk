@@ -86,6 +86,8 @@ function crosses(box, [from, to]) {
 
 export const screwBox = ({ x, y }) => ({ x0: x - 3, x1: x + 3, y0: y - 1.7, y1: y + 1.7 });
 
+const headBox = ({ x, y, diameterMm: d }) => ({ x0: x - d / 2, x1: x + d / 2, y0: y - d / 2, y1: y + d / 2 });
+
 /** Whether a text could be set here: clear of the edges, screws, parts and the other texts. */
 export function isFree(plate, box, texts) {
   return (
@@ -94,6 +96,7 @@ export function isFree(plate, box, texts) {
     box.y0 >= 0.4 &&
     box.y1 <= plate.height - 0.4 &&
     !plate.screws.some(screw => meet(box, screwBox(screw))) &&
+    !plate.screwHeads.some(head => meet(box, headBox(head))) &&
     !plate.parts.some(part => hits(box, part)) &&
     !texts.some(text => meet(box, text))
   );
@@ -136,6 +139,8 @@ export function collisions(plate, { texts, lines, frames }) {
     if (!text.over)
       for (const part of plate.parts)
         if (hits(text, part)) found.push(`"${text.text}"${at} touches ${part.shape} ${part.id}`);
+    for (const head of plate.screwHeads)
+      if (meet(text, headBox(head))) found.push(`"${text.text}"${at} runs into a screw head`);
     for (const screw of plate.screws)
       if (meet(text, screwBox(screw))) found.push(`"${text.text}"${at} runs into a screw`);
     if (!text.badge && frames.some(frame => straddles(text, frame))) found.push(`"${text.text}"${at} touches a frame`);

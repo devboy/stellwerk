@@ -89,6 +89,8 @@ export function withPanel(definition: Definition, variant: string | undefined): 
       finish: chosen.finish || definition.finish,
       ...(chosen.panelAsset ? { panelAsset: chosen.panelAsset } : {}),
       screws: chosen.screws ?? definition.screws,
+      screens: chosen.screens ?? definition.screens,
+      screwColor: chosen.screwColor || definition.screwColor,
       ports: chosen.ports ? definition.ports.map(port => lookAnchor(port, chosen.ports![port.id])) : definition.ports,
       controls: chosen.controls
         ? definition.controls.map(control => lookAnchor(control, chosen.controls![control.id]))

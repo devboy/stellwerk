@@ -9,6 +9,7 @@ export type Shape =
   | CutShape
   | `${CutShape}/${number}`
   | 'nut'
+  | 'smoothNut'
   | 'jackCollar'
   | 'disc'
   | 'ring'
@@ -156,6 +157,18 @@ function keycap() {
 }
 
 const BUILDERS: Record<Exclude<Shape, `${CutShape}/${number}`>, (count?: number) => THREE.BufferGeometry> = {
+  smoothNut: () =>
+    turned(
+      [
+        [0.5, 0],
+        [0.5, 0.74],
+        [0.455, 1],
+        [0.345, 1],
+        [0.31, 0.86],
+        [0.31, 0.05],
+      ],
+      48,
+    ),
   nut: () =>
     turned(
       [

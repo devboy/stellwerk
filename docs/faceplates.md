@@ -37,21 +37,30 @@ you have looked at it.
 
 What a part is, how large it is and what colour it has goes into `module.json`, because the 3D view builds its bodies
 from the same fields. A colour that differs between faceplates goes into that variant: of a jack
-`color` and `sleeveColor`; of a control `color`, `bodyColor`, `capFinish`, `bodyFinish`, `markColor`, `bezel`, `collar`
-and `skirt` (its `color`, `ink`, `dot`).
+`color`, `sleeveColor` and `nutColor`; of a control `color`, `bodyColor`, `capFinish`, `bodyFinish`, `markColor`,
+`bezel`, `collar` and `skirt` (its `color`, `ink`, `dot`), and for other knobs `grip`, `flutes`, `mark`, `faceShare`;
+of the module `screws`, `screwColor` and `screens`.
 
-| field                                           | on             | meaning                                                                                                                                                                                                                                           |
-| ----------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `diameterMm`                                    | jack, control  | size as seen on the panel (nut, knob, button, toggle nut); for a fader, the slot width                                                                                                                                                            |
-| `color`, `bodyColor`                            |                | cap or coloured collar; grip of a knob                                                                                                                                                                                                            |
-| `capFinish`, `bodyFinish`                       | knob           | `metal` or `plastic`                                                                                                                                                                                                                              |
-| `grip`, `flutes`                                | knob, fader    | `knurled`, `fluted`, `scalloped`, `notched` (a ring of broad shallow notches), `smooth`, `beak`, `faceted`, `bar` (a handle across it); for a fader cap `ball` (oval) or `lit` (a lamp of `markColor` in it). `flutes` counts the cuts or facets  |
-| `mark`, `markColor`, `faceShare`                | knob           | pointer: `line`, `dot`, `tab`, `lug`, `none`; share of the radius the face takes                                                                                                                                                                  |
-| `skirt`                                         | knob           | `{ color, knob, ink, dot }`: a wider round foot; `knob` is the share of `diameterMm` the knob on it takes. With `ink` a numbered dial that stands still; without, a flange that turns with the knob, a `tab` running to its rim, `dot` marking it |
-| `keycap`, `bezel`                               | button, switch | `{ widthMm, heightMm, oval, dish }`; rim colour. A switch with a keycap is a rocker                                                                                                                                                               |
-| `collar`                                        | toggle         | ring under the lever                                                                                                                                                                                                                              |
-| `nut`, `turnDeg`, `socket`                      | jack           | `hex` nut and its turn; `din` socket                                                                                                                                                                                                              |
-| `capWidthMm`, `capLengthMm`, `axis`, `angleDeg` | slot, lever    | cap size and direction of travel                                                                                                                                                                                                                  |
+The module itself also says what else is on the panel:
+
+| field        | meaning                                                                         |
+| ------------ | ------------------------------------------------------------------------------- |
+| `screens`    | `{ x, y, width, height, color }`: the glass of a display, dark without a colour |
+| `screws`     | mounting places; `screwColor` for screws that are not bare metal                |
+| `screwHeads` | `{ x, y, diameterMm, color }`: screws that are seen but hold no rail            |
+
+| field                                                 | on             | meaning                                                                                                                                                                                                                                           |
+| ----------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `diameterMm`                                          | jack, control  | size as seen on the panel (nut, knob, button, toggle nut); for a fader, the slot width                                                                                                                                                            |
+| `color`, `bodyColor`                                  |                | cap or coloured collar; grip of a knob                                                                                                                                                                                                            |
+| `capFinish`, `bodyFinish`                             | knob, button   | `metal` or `plastic`; a `capFinish` `clear` (buttons too) is a see-through cap with a lamp in it, lit in `color`                                                                                                                                  |
+| `grip`, `flutes`                                      | knob, fader    | `knurled`, `fluted`, `scalloped`, `notched` (a ring of broad shallow notches), `smooth`, `beak`, `faceted`, `bar` (a handle across it); for a fader cap `ball` (oval) `lit` (a lamp of `markColor` in it) or `rounded` (a smooth cap with a line of `markColor`). `flutes` counts the cuts or facets  |
+| `mark`, `markColor`, `faceShare`                      | knob           | pointer: `line`, `dot` (on the face), `pip` (dot on the grip), `tab`, `bar` (raised, out to the rim of a skirt), `lug`, `triangle`, `none`; share of the radius the face takes                                                                    |
+| `skirt`                                               | knob           | `{ color, knob, ink, dot }`: a wider round foot; `knob` is the share of `diameterMm` the knob on it takes. With `ink` a numbered dial that stands still; without, a flange that turns with the knob, a `tab` running to its rim, `dot` marking it |
+| `keycap`, `bezel`                                     | button, switch | `{ widthMm, heightMm, oval, dish, point }`; rim colour. `point` `left` or `right` makes a triangular key. A switch with a keycap is a rocker; a `touchpad` with one is a flat strip or plate for a finger                                         |
+| `collar`                                              | toggle         | ring under the lever                                                                                                                                                                                                                              |
+| `nut`, `turnDeg`, `socket`, `sleeveColor`, `nutColor` | jack           | `nut` `hex`, or `slotted` (a smooth round one with two notches), and its turn; `din` socket; `sleeveColor` of a threaded collar around the hole, `nutColor` of a nut that is not bare metal                                                                                                              |
+| `capWidthMm`, `capLengthMm`, `axis`, `angleDeg`       | slot, lever    | cap size and direction of travel                                                                                                                                                                                                                  |
 
 Positions, ids, jack names and settings are the library's too. Never move a part in a description.
 
@@ -70,6 +79,9 @@ One file per layout, named after the module. All lengths in millimetres from the
   "parts": [ … ], "leds": [ … ], "print": [ … ], "motifs": [ … ]
 }
 ```
+
+`type` sets the lettering by style, except the maker's name, which is set alike on every face: `type.maker` is ignored.
+Where one face has to set it otherwise, give `sign` its `weight`, `width`, `slant` or `track`.
 
 **Colours.** Every colour in `parts`, `leds`, `print` and `motifs` is written `"$role"` and defined in the palette under
 `variants`, so that a black and a silver faceplate share one layout: add an entry named `<maker>/<model>/<variant>` with
@@ -101,17 +113,17 @@ in front, such as `"down"`), `badge` (`{ fill, shape: box|pill|circle, width, he
 -90 reads upward), `slant`, `over` (on top of the parts, for lettering on keys). `text` may be a list of lines. Always
 give `cap` (height of a capital) and `length`: the font's width follows the length.
 
-| mark      | form                                                                                                                           |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| line      | `{ "line": [p, p, …], "radius", "dash": "dashed\|dotted", "weight": "hair\|rule\|frame\|heavy", "arrow": "end\|start\|both" }` |
-| curve     | `{ "curve": [p, c1, c2, p], "arrow" }`                                                                                         |
-| shape     | `{ "shape": [p, …], "fill", "radius", "color", "opacity", "speckle" }`: a filled area                                          |
-| box       | `{ "box": [x,y,w,h], "fill", "radius", "free": true }` or `{ "around": [ids], "padX", "padTop", "padBottom" }`                 |
-| ring, arc | `{ "ring": p, "r", "fill" }`, `{ "arc": p, "r", "from", "to", "dots", "arrow" }` (degrees clockwise from 12)                   |
-| dial      | `{ "dial": p, "r", "count", "length", "every", "from", "to", "numbers", "cap" }`: ticks around a knob                          |
-| scale     | `{ "scale": "faderId", "side": "left\|right", "count", "offset", "length", "every", "numbers", "cap" }`                        |
-| icon      | `{ "icon": name, "at": p, "size" }`: `saw ramp tri square pulse sine steps random exp lin glide down up left right peaks:LH`   |
-| dot       | `{ "dot": p, "r" }`                                                                                                            |
+| mark      | form                                                                                                                             |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| line      | `{ "line": [p, p, …], "radius", "dash": "dashed\|dotted", "weight": "hair\|rule\|frame\|heavy", "arrow": "end\|start\|both" }`   |
+| curve     | `{ "curve": [p, c1, c2, p], "arrow" }`                                                                                           |
+| shape     | `{ "shape": [p, …], "fill", "radius", "color", "opacity", "speckle" }`: a filled area                                            |
+| box       | `{ "box": [x,y,w,h], "fill", "radius", "free": true }` or `{ "around": [ids], "padX", "padTop", "padBottom" }`                   |
+| ring, arc | `{ "ring": p, "r", "fill" }`, `{ "arc": p, "r", "from", "to", "dots", "arrow": "start\|end\|both" }` (degrees clockwise from 12) |
+| dial      | `{ "dial": p, "r", "count", "length", "every", "from", "to", "numbers", "cap" }`: ticks around a knob                            |
+| scale     | `{ "scale": "faderId", "side": "left\|right", "count", "offset", "length", "every", "numbers", "cap" }`                          |
+| icon      | `{ "icon": name, "at": p, "size" }`: `saw ramp tri square pulse sine steps random exp lin glide down up left right peaks:LH`     |
+| dot       | `{ "dot": p, "r" }`                                                                                                              |
 
 Points may also be `{ "x": "partA", "y": "partB" }`. Repeat marks per channel with
 `{ "each": "cv*", "marks": [ … "vca*Level" … ] }` (`*` is what matched, `"@"` the matched part itself).

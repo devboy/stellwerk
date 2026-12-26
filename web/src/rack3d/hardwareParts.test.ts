@@ -265,6 +265,26 @@ test('a switch with a keycap rocks, pressed at the end its value says', () => {
   assert.equal(rock('lin').sites[0]!.volume!.width, 18);
 });
 
+test('a clear cap has a lamp, a pointed key is a triangle, and screw heads and nuts take their colours', () => {
+  const lit = slotted({ kind: 'button', diameterMm: 9, capFinish: 'clear', color: '#e04030' }).parts;
+  assert.ok(lit.some(part => part.finish === 'clear' && part.color === 0xe04030));
+  const arrow = slotted({ kind: 'button', keycap: { widthMm: 9, heightMm: 8, point: 'left' } }).parts;
+  assert.deepEqual(
+    arrow.filter(part => part.shape === 'triangle').map(part => part.turn),
+    [Math.PI / 2, Math.PI / 2],
+  );
+  const port = { id: 'p', label: '', xMm: 10, yMm: 100, direction: 'in', nutColor: '#141416' } as Port;
+  const { parts } = describePanelHardware(
+    { ...definitionWith([]), ports: [port], screws: [], screwHeads: [{ x: 5, y: 40, diameterMm: 7 }] },
+    instance,
+  );
+  assert.equal(parts.find(part => part.shape === 'nut')!.color, 0x141416);
+  assert.deepEqual(
+    parts.filter(part => part.shape === 'screw').map(part => part.scale[0]),
+    [7],
+  );
+});
+
 test('a knob looks as the library says, and else is black plastic', () => {
   const look = (control: Partial<Control>) =>
     describePanelHardware(definitionWith([{ diameterMm: 10, ...control }]), instance)

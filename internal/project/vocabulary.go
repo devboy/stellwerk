@@ -163,9 +163,11 @@ type Finish string
 const (
 	FinishPlastic Finish = "plastic"
 	FinishMetal   Finish = "metal"
+	// FinishClear is a see-through cap with a lamp in it, in the cap's colour.
+	FinishClear Finish = "clear"
 )
 
-func (Finish) Values() []Finish { return []Finish{FinishPlastic, FinishMetal} }
+func (Finish) Values() []Finish { return []Finish{FinishPlastic, FinishMetal, FinishClear} }
 
 // Rotation is how a module is turned in its row, Orientation how a source picture was turned.
 type (

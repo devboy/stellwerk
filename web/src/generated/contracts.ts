@@ -26,6 +26,7 @@ export type Port = {
   nut?: string;
   sleeveColor?: string;
   turnDeg?: number;
+  nutColor?: string;
   socket?: string;
 };
 export type PhysicalBinding = {
@@ -43,6 +44,7 @@ export type Keycap = {
   heightMm: number;
   oval?: boolean;
   dish?: boolean;
+  point?: string;
 };
 export type Control = {
   id: string;
@@ -64,9 +66,9 @@ export type Control = {
   capWidthMm?: number;
   capLengthMm?: number;
   color?: string;
-  capFinish?: 'plastic' | 'metal';
+  capFinish?: 'plastic' | 'metal' | 'clear';
   bodyColor?: string;
-  bodyFinish?: 'plastic' | 'metal';
+  bodyFinish?: 'plastic' | 'metal' | 'clear';
   grip?: string;
   flutes?: number;
   mark?: string;
@@ -114,6 +116,19 @@ export type Asset = {
   originalFrame?: PanelAssetOriginalFrame;
   permission?: 'unclear' | 'own' | 'open-licence' | 'maker';
 };
+export type Display = {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  color?: string;
+};
+export type ScrewHead = {
+  x: number;
+  y: number;
+  diameterMm: number;
+  color?: string;
+};
 export type PointMm = {
   x: number;
   y: number;
@@ -121,6 +136,7 @@ export type PointMm = {
 export type PortLook = {
   color?: string;
   sleeveColor?: string;
+  nutColor?: string;
   xMm?: number;
   yMm?: number;
 };
@@ -131,13 +147,17 @@ export type SkirtLook = {
 };
 export type ControlLook = {
   color?: string;
-  capFinish?: 'plastic' | 'metal';
+  capFinish?: 'plastic' | 'metal' | 'clear';
   bodyColor?: string;
-  bodyFinish?: 'plastic' | 'metal';
+  bodyFinish?: 'plastic' | 'metal' | 'clear';
   markColor?: string;
   bezel?: string;
   collar?: string;
   skirt?: SkirtLook;
+  grip?: string;
+  flutes?: number;
+  mark?: string;
+  faceShare?: number;
   xMm?: number;
   yMm?: number;
 };
@@ -150,6 +170,8 @@ export type Variant = {
   ports?: Record<string, PortLook>;
   controls?: Record<string, ControlLook>;
   screws?: PointMm[];
+  screens?: Display[];
+  screwColor?: string;
 };
 export type Definition = {
   id: string;
@@ -171,7 +193,9 @@ export type Definition = {
   panelAsset?: Asset;
   modelAsset?: Asset;
   annotationStatus?: string;
-  screens?: RectMm[];
+  screens?: Display[];
+  screwHeads?: ScrewHead[];
+  screwColor?: string;
   screws?: PointMm[];
   standIn?: boolean;
   variants?: Variant[];
