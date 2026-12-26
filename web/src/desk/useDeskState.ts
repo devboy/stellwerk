@@ -77,6 +77,16 @@ export function useDeskState(
     const size = footprints.get(id);
     return size ? [{ id, name, detail: `${racks.get(id)!.instances.length} modules`, ...size }] : [];
   });
-  return { things: onDesk, standing, parts, racks, gear, offers, atHand: atHand?.id ?? rack };
+  return {
+    things: onDesk,
+    standing,
+    parts,
+    racks,
+    gear,
+    offers,
+    atHand: atHand?.id ?? rack,
+    /** All racks in the list, as far as they have been read. */
+    ownRacks: own.map(({ id }) => id),
+  };
 }
 export type DeskState = ReturnType<typeof useDeskState>;

@@ -21,6 +21,7 @@ import { deskChanges } from './changes.ts';
 import { meaningOfClick } from './clicks.ts';
 import { deskActions } from './deskActions.ts';
 import { DeskPlus } from './DeskChoice.tsx';
+import { landing, type Asked } from './landing.ts';
 import { DeskMenus } from './DeskMenus.tsx';
 import { deskDoings } from './doings.ts';
 import { outlineOf } from './layout.ts';
@@ -49,7 +50,9 @@ type Options = {
   camera: Workbench['camera'];
   notify: Workbench['notify'];
   change: Workbench['change'];
-  changeDesk(work: (operations: Pick<Store, 'changeDesk' | 'changeBoth'>) => Promise<boolean>): Promise<boolean>;
+  changeDesk(
+    work: (operations: Pick<Store, 'changeDesk' | 'changeBoth' | 'changeTogether'>) => Promise<boolean>,
+  ): Promise<boolean>;
 };
 
 export function useDesk(options: Options) {
@@ -116,6 +119,18 @@ export function useDesk(options: Options) {
     choose(null);
     void changes.removeCable(id);
   };
+  /** Set from asking for a rack that isn't there yet until it stands on the desk it was asked for from. */
+  const asked = useRef<Asked | null>(null);
+  const landed = standing.find(item => item.thing.rack === rack);
+  useEffect(() => {
+    const from = asked.current;
+    if (!from || rack === from.rack || !landed) return;
+    asked.current = null;
+    if (from.known.has(rack)) return;
+    const step = landing(from, rack, landed.name, landed.size, () => crypto.randomUUID());
+    if (!step) return say('There is no room left on the desk');
+    void changeDesk(operations => operations.changeTogether(step)).then(done => done && camera({ to: 'desk' }));
+  }, [rack, !!landed]);
   /** Takes the rack that stands there to hand; the first one goes by no document of its own. */
   const openRack = (thing: string) => {
     const there = standing.find(item => item.thing.id === thing),
@@ -220,7 +235,10 @@ export function useDesk(options: Options) {
     return plusPlace(outlines, top);
   }, [standing]);
   const quiet = empty && !chosen && selected.selection.kind === 'nothing' && !focusedId && !sheet && !lookOnly;
-  const openChoice = () => openSheet(DESK_CHOICE);
+  const openChoice = () => {
+    asked.current = null;
+    openSheet(DESK_CHOICE);
+  };
 
   const doings = deskDoings(
     {
@@ -344,6 +362,10 @@ export function useDesk(options: Options) {
     choice: {
       gear: [...gear.values()],
       racks: state.offers,
+      /** A rack that is asked for now is to stand on this desk. */
+      askForRack() {
+        asked.current = { desk, rack, standing, known: new Set([rack, ...state.ownRacks]) };
+      },
       putGear,
       putRack(id: string) {
         const offer = state.offers.find(item => item.id === id);

@@ -40,7 +40,7 @@ const WARM = 4;
 
 const DESK = 'desk/';
 /** A desk that comes into being is named after its first rack, so that two windows make the same one. */
-const newDeskOf = (rack: string) => `on-${rack}`.slice(0, 64);
+export const newDeskOf = (rack: string) => `on-${rack}`.slice(0, 64);
 
 export function createRacks(racks: Racks, histories: Histories, desks: DeskKeeping) {
   const page = createPage();
@@ -257,7 +257,7 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
         },
       }));
       if (ops.length) parts.push({ id: key, make: held => (held as DeskDocument).apply(ops, title) });
-      return !parts.length || hub.together(parts);
+      return !parts.length || gathered(hub.together(parts));
     },
     /** The racks the next step that way would change, each as it is and as it would be. A step of a desk has none. */
     async upcoming(way: Way): Promise<{ rack: string; now: Project; then: Project }[]> {

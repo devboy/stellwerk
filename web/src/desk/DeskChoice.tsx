@@ -14,13 +14,15 @@ type Props = {
   racks: readonly Outline[];
   onGear(id: string): void;
   onRack(id: string): void;
+  /** A rack that isn't in the list yet; absent while only gear can be put beside a rack. */
+  elsewhere?: { onNew(): void; onFile(): void };
   onClose(): void;
 };
 
 const ARROWS: Readonly<Record<string, number>> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -2, ArrowDown: 2 };
 
 /** What can be put on the desk, each with what it takes of it, to scale. */
-export function DeskChoice({ gear, racks, onGear, onRack, onClose }: Props) {
+export function DeskChoice({ gear, racks, onGear, onRack, elsewhere, onClose }: Props) {
   const list = useRef<HTMLDivElement>(null),
     [sought, setSought] = useState('');
   const here = gear.length > 0,
@@ -52,7 +54,7 @@ export function DeskChoice({ gear, racks, onGear, onRack, onClose }: Props) {
     <Sheet title="Put on the desk" detail="Everything is to scale" onClose={onClose}>
       <div ref={list} className="desk-choice" data-testid="desk-choice" onKeyDown={move}>
         {searched && <TextField label="Find" type="text" autoFocus value={sought} onChange={setSought} />}
-        {racks.length > 0 && (
+        {(racks.length > 0 || elsewhere) && (
           <section aria-label="A rack">
             <h3 className="k-heading">A rack</h3>
             <div>
@@ -69,6 +71,18 @@ export function DeskChoice({ gear, racks, onGear, onRack, onClose }: Props) {
                     </>,
                   ),
                 )}
+              {elsewhere && (
+                <>
+                  <button type="button" className="desk-offer" onClick={elsewhere.onNew}>
+                    <strong>New rack…</strong>
+                    <small>An empty case</small>
+                  </button>
+                  <button type="button" className="desk-offer" onClick={elsewhere.onFile}>
+                    <strong>From a file…</strong>
+                    <small>Yours or somebody’s</small>
+                  </button>
+                </>
+              )}
             </div>
           </section>
         )}
