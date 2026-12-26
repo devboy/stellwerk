@@ -1,0 +1,148 @@
+[
+  {
+    "hp": 84,
+    "rows": 2,
+    "base": false,
+    "model": "A-100P6",
+    "limits": {
+      "supplyMa": {
+        "plus12Ma": 2000,
+        "minus12Ma": 1200,
+        "plus5Ma": 4000
+      },
+      "supplySource": {
+        "url": "https://doepfer.de/a100_cases_e.htm",
+        "label": "Maker page, A-100P6: one A-100PSU3"
+      },
+      "moduleDepthMm": 100,
+      "depthAboveSupplyMm": 70
+    }
+  },
+  {
+    "hp": 84,
+    "rows": 3,
+    "base": false,
+    "model": "A-100P9",
+    "limits": {
+      "supplyMa": {
+        "plus12Ma": 2000,
+        "minus12Ma": 1200,
+        "plus5Ma": 4000
+      },
+      "supplySource": {
+        "url": "https://doepfer.de/a100_cases_e.htm",
+        "label": "Maker page, A-100P9: one A-100PSU3"
+      },
+      "moduleDepthMm": 100,
+      "depthAboveSupplyMm": 70
+    }
+  },
+  {
+    "hp": 168,
+    "rows": 2,
+    "base": false,
+    "model": "A-100PMS6",
+    "limits": {
+      "supplyMa": {
+        "plus12Ma": 4000,
+        "minus12Ma": 2400,
+        "plus5Ma": 8000
+      },
+      "supplySource": {
+        "url": "https://doepfer.de/a100_cases_e.htm",
+        "label": "Maker page, A-100PMS6: 2 A-100PSU3 together"
+      },
+      "moduleDepthMm": 100,
+      "depthAboveSupplyMm": 70
+    }
+  },
+  {
+    "hp": 168,
+    "rows": 2,
+    "base": true,
+    "model": "A-100PMS6 + A-100PMB",
+    "limits": {
+      "supplyMa": {
+        "plus12Ma": 8000,
+        "minus12Ma": 4800,
+        "plus5Ma": 16000
+      },
+      "supplySource": {
+        "url": "https://doepfer.de/a100_cases_e.htm",
+        "label": "Maker page, A-100PMS6 + A-100PMB: 4 A-100PSU3 together, two of them in the base"
+      }
+    }
+  },
+  {
+    "hp": 168,
+    "rows": 3,
+    "base": false,
+    "model": "A-100PMS9",
+    "limits": {
+      "supplyMa": {
+        "plus12Ma": 4000,
+        "minus12Ma": 2400,
+        "plus5Ma": 8000
+      },
+      "supplySource": {
+        "url": "https://doepfer.de/a100_cases_e.htm",
+        "label": "Maker page, A-100PMS9: 2 A-100PSU3 together"
+      },
+      "moduleDepthMm": 100,
+      "depthAboveSupplyMm": 70
+    }
+  },
+  {
+    "hp": 168,
+    "rows": 3,
+    "base": true,
+    "model": "A-100PMS9 + A-100PMB",
+    "limits": {
+      "supplyMa": {
+        "plus12Ma": 8000,
+        "minus12Ma": 4800,
+        "plus5Ma": 16000
+      },
+      "supplySource": {
+        "url": "https://doepfer.de/a100_cases_e.htm",
+        "label": "Maker page, A-100PMS9 + A-100PMB: 4 A-100PSU3 together, two of them in the base"
+      }
+    }
+  },
+  {
+    "hp": 168,
+    "rows": 4,
+    "base": false,
+    "model": "A-100PMS12",
+    "limits": {
+      "supplyMa": {
+        "plus12Ma": 8000,
+        "minus12Ma": 4800,
+        "plus5Ma": 16000
+      },
+      "supplySource": {
+        "url": "https://doepfer.de/a100_cases_e.htm",
+        "label": "Maker page, A-100PMS12: 4 A-100PSU3 together"
+      },
+      "moduleDepthMm": 100,
+      "depthAboveSupplyMm": 70
+    }
+  },
+  {
+    "hp": 168,
+    "rows": 4,
+    "base": true,
+    "model": "A-100PMS12 + A-100PMB",
+    "limits": {
+      "supplyMa": {
+        "plus12Ma": 12000,
+        "minus12Ma": 7200,
+        "plus5Ma": 24000
+      },
+      "supplySource": {
+        "url": "https://doepfer.de/a100_cases_e.htm",
+        "label": "Maker page, A-100PMS12 + A-100PMB: 6 A-100PSU3 together, two of them in the base"
+      }
+    }
+  }
+]

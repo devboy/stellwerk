@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
-import { LAKE_CASE } from '../model/libraryCases.ts';
+import { LAKE_BUILT } from '../model/libraryCases.ts';
 import type { Case, Project } from '../generated/contracts.ts';
 import { PALETTE } from '../model/commands.ts';
 import { travelCase } from '../model/travelCase.ts';
@@ -12,7 +12,7 @@ import { DESK_LAMP } from './scenery/fixtures.ts';
 import { SPEAKER } from './scenery/speakers.ts';
 import { planWorkspace, type WorkspaceLayout } from './workspaceLayout.ts';
 
-const own = { case: { banks: LAKE_CASE.banks, rows: LAKE_CASE.rows } } as Project;
+const own = { case: { banks: LAKE_BUILT.banks, rows: LAKE_BUILT.rows } } as Project;
 const travel = [42, 84, 104, 126, 168, 208].flatMap(hp =>
   [1, 2, 3, 4, 5, 6].flatMap(rows =>
     [false, true].map(base => ({
@@ -158,7 +158,7 @@ test('a fixed case keeps its arrangement', () => {
   assert.deepEqual([layout.desk.minX, layout.desk.minZ, layout.desk.maxZ].map(Math.round), [-1000, -223, 677]);
   assert.deepEqual(
     layout.speakers.map(({ x }) => Math.round(x * 10) / 10),
-    [-704, 704],
+    [-704.5, 704.5],
   );
   const stand = createCableStand(PALETTE);
   stand.arrange(cabinet, layout.desk.topY);

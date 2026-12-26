@@ -5,7 +5,7 @@ import type { ModuleInPicture } from '../../views/focus/followModule.ts';
 import { HP_MM } from '../../generated/contracts.ts';
 import type { SceneProps } from '../../views/scene.ts';
 import type { JacksToKeepClear, ScreenBox } from '../../overlays/placement.ts';
-import { UPRIGHT_BANK } from '../../model/travelCase.ts';
+import { uprightRows } from '../../model/caseSizes.ts';
 import type { RowOnScreen } from '../../casing/places.ts';
 import type { Cabinet } from '../cabinet.ts';
 import type { CableLayer } from '../cableLayer.ts';
@@ -170,24 +170,22 @@ export function createReporting(seen: Seen, reports: Reports): { report(): void;
     const view = viewportOf(host),
       { left, top } = host.getBoundingClientRect();
     report(
-      project.case.rows
-        .filter(row => row.bankId === UPRIGHT_BANK)
-        .flatMap(({ id, capacityHp }) => {
-          const surface = rows(id),
-            corners = surface && rowInPicture(surface, capacityHp * HP_MM, camera, view);
-          return corners
-            ? [
-                {
-                  id,
-                  hp: capacityHp,
-                  corners: corners.map(at => ({
-                    x: at.left + left,
-                    y: at.top + top,
-                  })) as unknown as RowOnScreen['corners'],
-                },
-              ]
-            : [];
-        }),
+      uprightRows(project.case).flatMap(({ id, capacityHp }) => {
+        const surface = rows(id),
+          corners = surface && rowInPicture(surface, capacityHp * HP_MM, camera, view);
+        return corners
+          ? [
+              {
+                id,
+                hp: capacityHp,
+                corners: corners.map(at => ({
+                  x: at.left + left,
+                  y: at.top + top,
+                })) as unknown as RowOnScreen['corners'],
+              },
+            ]
+          : [];
+      }),
     );
   };
   return {

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
-import { LAKE_CASE } from '../model/libraryCases.ts';
+import { LAKE_BUILT } from '../model/libraryCases.ts';
 import type { Project } from '../generated/contracts.ts';
 import { HP_MM } from '../generated/contracts.ts';
 import { createCaseKit } from './body/kit.ts';
@@ -9,8 +9,8 @@ import { MOUNTING_RAIL_HEIGHT_MM } from './body/lake.ts';
 import { buildCabinet } from './cabinet.ts';
 import type { ProfilePoint } from './cabinetProfile.ts';
 
-const banks = LAKE_CASE.banks;
-const project = { case: { banks: LAKE_CASE.banks, rows: LAKE_CASE.rows } } as Project;
+const banks = LAKE_BUILT.banks;
+const project = { case: { banks: LAKE_BUILT.banks, rows: LAKE_BUILT.rows } } as Project;
 
 function containsSidePoint(outline: readonly ProfilePoint[], point: ProfilePoint): boolean {
   let inside = false;

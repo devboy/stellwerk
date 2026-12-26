@@ -1,10 +1,9 @@
 import type { Case, Project } from '../generated/contracts.ts';
 import type { RackMark } from '../model/marks.ts';
-import { notFitting, recase, sameCase } from '../model/caseChange.ts';
+import { notFitting, recase, sameCase, sizeOf } from '../model/caseChange.ts';
 import { HP_MM } from '../generated/contracts.ts';
 import { indexProject } from '../model/projectIndex.ts';
-import { TRAVEL_LIMITS } from '../generated/contracts.ts';
-import { COMMON_HP, travelSize } from '../model/travelCase.ts';
+import { clamp, type SizeRange } from '../model/caseSizes.ts';
 
 /** The case as it was when case mode began, and as it is being made. */
 export type CaseDraft = { from: Case; to: Case };
@@ -21,14 +20,13 @@ export const followSaved = (draft: CaseDraft, saved: Case): CaseDraft =>
 /** This close to a common width, in HP, a drag settles on it. */
 const CATCH_HP = 1.5;
 
-export function snapHp(wanted: number): number {
-  const whole = Math.round(Math.min(TRAVEL_LIMITS.hp.max, Math.max(TRAVEL_LIMITS.hp.min, wanted)));
-  return COMMON_HP.find(common => Math.abs(common - wanted) <= CATCH_HP) ?? whole;
+export function snapHp(wanted: number, { hp, commonHp }: SizeRange): number {
+  return commonHp.find(common => Math.abs(common - wanted) <= CATCH_HP) ?? clamp(wanted, hp);
 }
 
 /** The next common width or end of the range in this direction. */
-export function commonHpBeyond(hp: number, direction: 1 | -1): number {
-  const stops = [TRAVEL_LIMITS.hp.min, ...COMMON_HP, TRAVEL_LIMITS.hp.max];
+export function commonHpBeyond(hp: number, direction: 1 | -1, range: SizeRange): number {
+  const stops = [range.hp.min, ...range.commonHp, range.hp.max];
   return (direction > 0 ? stops.find(stop => stop > hp) : stops.findLast(stop => stop < hp)) ?? hp;
 }
 
@@ -56,7 +54,7 @@ export function previewOf(
       capacityHp: Math.max(row.capacityHp, ...project.case.rows.map(before => before.capacityHp)),
     })),
   }).project;
-  const size = travelSize(to),
+  const size = sizeOf(to),
     shift = draggedFromHp === null || !size ? 0 : ((size.hp - draggedFromHp) / 2) * HP_MM;
   return {
     project: {

@@ -1,4 +1,5 @@
 import { TRAVEL_LIMITS, type Bank, type Case, type Row } from '../generated/contracts.ts';
+import { clamp, newRowId, widestHp, type CaseSizing } from './caseSizes.ts';
 
 export type TravelSize = { hp: number; rows: number; base: boolean };
 
@@ -19,11 +20,7 @@ const SEAM_MM = 40;
 /** Where the 45 degree row ends below and in front of where it begins. */
 const SLOPE_MM = Math.round(PITCH_MM * Math.SQRT1_2 * 100) / 100;
 
-export const newRowId = () => `row-${crypto.randomUUID().slice(0, 8)}`;
-
 const round = (mm: number) => Math.round(mm * 100) / 100;
-const clamp = (value: number, { min, max }: { min: number; max: number }) =>
-  Math.min(max, Math.max(min, Math.round(value)));
 
 const clampTravelSize = ({ hp, rows, base }: TravelSize): TravelSize => ({
   hp: clamp(hp, TRAVEL_LIMITS.hp),
@@ -107,3 +104,14 @@ export function travelSize({ body, banks, rows }: Case): TravelSize | undefined 
   const upright = rows.filter(row => row.bankId === UPRIGHT_BANK);
   return { hp: upright[0]!.capacityHp, rows: upright.length, base: banks.some(bank => bank.id === ANGLED_BANK) };
 }
+
+/** A travel case has any width, one to six upright rows, and a base or none. */
+export const travelSizing: CaseSizing = {
+  range: { ...TRAVEL_LIMITS, commonHp: COMMON_HP },
+  sizeOf: travelSize,
+  like: value => travelSize(value) ?? { hp: widestHp(value), rows: value.rows.length - 2, base: true },
+  resized(value, size) {
+    const now = travelSize(value);
+    return { ...value, ...travelCase({ ...size, base: size.base ?? now?.base ?? true }, value) };
+  },
+};
