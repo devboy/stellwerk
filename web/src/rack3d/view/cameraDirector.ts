@@ -288,6 +288,8 @@ export function createCameraDirector({
         wake();
         return;
       case 'actual':
+      case 'desk':
+      case 'thing':
         return;
       default:
         nudge(wanted.to);

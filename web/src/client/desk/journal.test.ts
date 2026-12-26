@@ -1,0 +1,116 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { createHub, type HeldDocument } from './hub.ts';
+import type { Way } from './journal.ts';
+
+/** A document that holds one word. Like a desk it keeps, of each step, what takes it back. */
+function fake(id: string) {
+  const past: string[] = [],
+    future: string[] = [];
+  let value = '';
+  const document = {
+    value: () => value,
+    set(next: string) {
+      past.push(value);
+      future.length = 0;
+      value = next;
+      return Promise.resolve(true);
+    },
+    elsewhere(next: string) {
+      value = next;
+    },
+    broken: false,
+    name: () => id,
+    has: (way: Way) => (way === 'undo' ? past : future).length > 0,
+    revision: () => value,
+    obstacle: async () => null,
+    async step(way: Way) {
+      if (document.broken) return false;
+      const [from, to] = way === 'undo' ? [past, future] : [future, past];
+      to.push(value);
+      value = from.pop()!;
+      return true;
+    },
+    load: async () => true,
+    ready: () => true,
+    busy: () => false,
+    follow: async () => {},
+    subscribe: () => () => {},
+  } satisfies HeldDocument & Record<string, unknown>;
+  return document;
+}
+
+async function desk() {
+  const documents = new Map<string, ReturnType<typeof fake>>(),
+    refusals: string[] = [];
+  const at = (id: string) => documents.get(id) ?? documents.set(id, fake(id)).get(id)!;
+  const hub = createHub({ create: at, warm: 4, refuse: why => refusals.push(why) });
+  hub.share('desk/1', ['desk/1', 'low', 'high']);
+  await hub.take('low');
+  const set = (id: string, value: string) => ({ id, make: (document: ReturnType<typeof fake>) => document.set(value) });
+  const values = () => ['desk/1', 'low', 'high'].map(id => at(id).value());
+  return { hub, at, set, values, refusals };
+}
+
+test('on a desk steps are taken back in the order they were made, whichever document is at hand', async () => {
+  const { hub, set, values } = await desk();
+  await hub.together([set('low', 'a')]);
+  await hub.together([set('desk/1', 'moved')]);
+  await hub.together([set('high', 'b')]);
+  await hub.step('undo');
+  assert.deepEqual(values(), ['moved', 'a', '']);
+  await hub.take('high');
+  await hub.step('undo');
+  await hub.step('undo');
+  assert.deepEqual(values(), ['', '', '']);
+  await hub.step('redo');
+  await hub.step('redo');
+  assert.deepEqual(values(), ['moved', 'a', '']);
+});
+
+test('after something new nothing on the desk can be made again', async () => {
+  const { hub, set, values } = await desk();
+  await hub.together([set('low', 'a')]);
+  await hub.together([set('high', 'b')]);
+  await hub.step('undo');
+  await hub.take('high');
+  await hub.together([set('low', 'c')]);
+  assert.equal(await hub.step('redo'), false);
+  assert.deepEqual(values(), ['', 'c', '']);
+});
+
+test('a step of two parts is one step', async () => {
+  const { hub, set, values } = await desk();
+  await hub.together([set('high', 'newer'), set('desk/1', 'replugged')]);
+  await hub.step('undo');
+  assert.deepEqual(values(), ['', '', '']);
+  await hub.step('redo');
+  assert.deepEqual(values(), ['replugged', '', 'newer']);
+});
+
+test('nothing is taken back if one part was changed elsewhere or cannot be saved, and it says why', async () => {
+  const { hub, at, set, values, refusals } = await desk();
+  await hub.together([set('high', 'newer'), set('desk/1', 'replugged')]);
+  at('high').elsewhere('theirs');
+  assert.equal(await hub.step('undo'), false);
+  assert.deepEqual(values(), ['replugged', '', 'theirs']);
+  at('high').elsewhere('newer');
+  // The rack is taken back after the desk; its failure brings the desk's part back.
+  at('high').broken = true;
+  assert.equal(await hub.step('undo'), false);
+  assert.deepEqual(values(), ['replugged', '', 'newer']);
+  assert.deepEqual(refusals, [
+    'high was changed elsewhere since, so nothing was changed',
+    'high could not be saved, so nothing was changed',
+  ]);
+  at('high').broken = false;
+  assert.equal(await hub.step('undo'), true);
+});
+
+test('a step whose second part cannot be made leaves nothing behind', async () => {
+  const { hub, set, values } = await desk();
+  const refused = { id: 'desk/1', make: async () => false };
+  assert.equal(await hub.together([set('high', 'newer'), refused]), false);
+  assert.deepEqual(values(), ['', '', '']);
+  assert.equal(await hub.step('redo'), false);
+});
