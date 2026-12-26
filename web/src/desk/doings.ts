@@ -1,5 +1,6 @@
 /** What can be done on the desk right now, by what is chosen and what is in the hands. */
 import { SPEAKERS, type DeskCable, type DeskEnd, type Port } from '../generated/contracts.ts';
+import { studioId } from '../views/desk.ts';
 import type { DeskDoings } from './deskActions.ts';
 import type { Standing } from './layout.ts';
 import type { Chosen } from './useChosen.ts';
@@ -12,6 +13,8 @@ export type Situation = {
   shown: boolean;
   quiet: boolean;
   lookOnly: boolean;
+  /** Whether the pointer is on the cable holder. */
+  pointsHolder(): boolean;
   /** The device looked at closely. */
   closeUp: string | null;
   hand: 'empty' | 'cable' | 'modules';
@@ -73,6 +76,7 @@ export function deskDoings(now: Situation, acts: Acts): DeskDoings {
     quiet: now.quiet,
     roams,
     shown: now.shown,
+    holder: { pointed: now.pointsHolder, take: () => acts.take(studioId('holder')) },
     takeRackAway: acts.canTakeAway(now.atHand) ? acts.takeRackAway : null,
     choose: acts.choose,
     thing:
