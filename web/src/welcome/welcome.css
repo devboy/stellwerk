@@ -1,9 +1,13 @@
 .welcome {
   position: absolute;
   z-index: var(--over-notice);
+  left: 50%;
+  bottom: 84px;
+  translate: -50%;
   display: grid;
   gap: var(--gap-2);
   box-sizing: border-box;
+  width: min(860px, calc(100% - 32px));
   padding: var(--gap-3) var(--gap-4);
   animation: k-rise var(--move) var(--settle) backwards;
 }
@@ -11,53 +15,24 @@
   margin: 0;
   font-weight: 580;
 }
+.welcome .planning-rows {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-2);
+}
 .welcome .planning-rows .k-row {
   align-items: flex-start;
 }
 .welcome .k-row__text > * {
   white-space: normal;
 }
-.welcome--a {
-  left: 50%;
-  bottom: 84px;
-  translate: -50%;
-  width: min(860px, calc(100% - 32px));
-}
-.welcome--a .planning-rows {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gap-2);
-}
-.welcome--b {
-  left: var(--edge);
-  top: 76px;
-  width: min(320px, calc(100% - 2 * var(--edge)));
-}
-/* Over the start screen, under the logo. */
-.welcome--c {
-  position: fixed;
-  z-index: 101;
-  left: 50%;
-  top: calc(50% + 40px);
-  translate: -50%;
-  width: min(400px, calc(100% - 32px));
-}
-:root:has(.welcome--c) #start {
-  padding-bottom: 220px;
-}
-:root:has(.welcome--c) #start i {
-  display: none;
-}
 @media (max-width: 700px) {
-  .welcome--a,
-  .welcome--b {
-    left: 50%;
-    top: auto;
-    bottom: 84px;
-    translate: -50%;
-    width: calc(100% - 24px);
-  }
-  .welcome--a .planning-rows {
+  .welcome .planning-rows {
     grid-template-columns: minmax(0, 1fr);
     gap: 1px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome {
+    animation: none;
   }
 }

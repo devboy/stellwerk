@@ -27,6 +27,8 @@ A panel that stays beside the rack (the list of cables, "All racks", "Space and 
 
 A newcomer gets one line at the start of the action bar, one step at a time, and each goes by doing it: looking around (drag, scroll or a click on a module), then taking a cable, then adding a module, and once that was done it names the way to gear and racks, once. After the first plug it offers the sounds once. It is never over the rack and never a second line. Done or closed, it does not come back in this browser. Who takes a cable straight away is not sent back to looking around. Rules in `workbench/lessons.ts`.
 
+On the first visit of the public page a card stands low over the picture once the flight has landed: "Start your own rack", "Bring your ModularGrid rack" and "Just look around". The rack can be turned and clicked beside it. It stays until one is chosen or Escape, also over a reload; opening a file or a shared link ends it, too. After looking around, "New rack" is named beside the + until the page is left. It never comes to who has been here, came with a link or is on a phone; "Show the welcome again" is in About.
+
 ## Names, grips and the cable menu
 
 Everything that floats at the pointer or at a plug is placed by one rule in `web/src/overlays`, the same in 2D and 3D: nothing lies on anything else, everything stays inside the picture, a grip stays on what it takes and a name makes way. A name keeps its side while the pointer or the camera moves. A module's name is written once: where it is on the rack already (on the selected module, in 2D, in focus), the name of a knob or jack stands alone.

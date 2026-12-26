@@ -28,6 +28,7 @@ import { ViewBar } from './ViewBar';
 import './workbench.css';
 import { LookCard } from './LookCard';
 import { Welcome } from '../welcome/Welcome';
+import { useNewRackInSight } from '../welcome/inSight';
 import { rackSummary, spokenState } from './spoken';
 import { useFirstSteps } from './useFirstSteps';
 
@@ -68,6 +69,12 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
     />
   );
   const labels = useKeys(actions);
+  const run = (id: string) =>
+    features
+      .flatMap(feature => feature.actions)
+      .find(action => action.id === id)
+      ?.run();
+  const newRackInSight = useNewRackInSight();
   useTestHook(workbench, scene, actions, busy);
 
   const focused = focusOf(workbench),
@@ -156,6 +163,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
             <ProjectBar
               workbench={workbench}
               desk={view.desk.bar}
+              onNewRack={newRackInSight ? () => run('planning.new') : undefined}
               title={features.find(({ title }) => title)?.title}
               state={state}
               actions={[...view.desk.actions, ...features.flatMap(feature => feature.actions), ...files]}
@@ -189,13 +197,10 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
       )}
       <Welcome
         lookOnly={lookOnly}
-        turnedAway={sheet !== null || !!workbench.shown}
-        run={id =>
-          features
-            .flatMap(feature => feature.actions)
-            .find(action => action.id === id)
-            ?.run()
-        }
+        sheet={workbench.sheet}
+        looking={!!workbench.shown}
+        ready={features.some(feature => feature.actions.some(action => action.id === 'planning.new'))}
+        run={run}
         openSheet={openSheet}
       />
       {/* A phone has the one card and nothing else over the picture. */}

@@ -11,7 +11,7 @@ const CHOICES: readonly { id: WelcomeChoice; title: string; detail: string; icon
     detail: 'Export it there as CSV, choose the file here.',
     icon: 'rack',
   },
-  { id: 'look', title: 'Just look around', detail: 'The demo rack stays.', icon: 'close' },
+  { id: 'look', title: 'Just look around', detail: 'Close this and explore.', icon: 'close' },
 ];
 
 /** The three ways on from a first visit. The first one has the keyboard. */
