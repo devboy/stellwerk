@@ -27,6 +27,7 @@ import { useWorkbench } from './useWorkbench';
 import { ViewBar } from './ViewBar';
 import './workbench.css';
 import { LookCard } from './LookCard';
+import { Welcome } from '../welcome/Welcome';
 import { rackSummary, spokenState } from './spoken';
 import { useFirstSteps } from './useFirstSteps';
 
@@ -186,6 +187,17 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
           </>
         )
       )}
+      <Welcome
+        lookOnly={lookOnly}
+        turnedAway={sheet !== null || !!workbench.shown}
+        run={id =>
+          features
+            .flatMap(feature => feature.actions)
+            .find(action => action.id === id)
+            ?.run()
+        }
+        openSheet={openSheet}
+      />
       {/* A phone has the one card and nothing else over the picture. */}
       {!lookOnly && (
         <div style={waiting}>
