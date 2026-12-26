@@ -80,9 +80,9 @@ A tag is any word. A cable can have any number of them, and there is nothing els
 
 ## The signal world
 
-The light runs as long as the world is open. A hidden tab gets no frames; with animations off it stands still. The flow is a quiet second to the modules: a cable keeps its thickness, and only the light inside it moves, in its own colour, so that rhythm, edges and fineness tell the kinds apart without colour:
+The light runs as long as the world is open. A hidden tab gets no frames; with animations off it stands still. The flow is a quiet second to the modules: a cable keeps its thickness, and only the light inside it moves, in its own colour (a lighter shade of it where the cable is dark), so that rhythm, edges and fineness tell the kinds apart without colour:
 
-- Audio: an evenly lit cable with a finer line trembling inside.
+- Audio: a bright line trembling inside a cable that is faintly lit all along.
 - CV: slow, soft changes between darker and lighter.
 - Gate: calm light that is on or off, with a dim cable between; a trigger is a short one.
 - Clock: small sparks, equally far apart, all clocks in step.

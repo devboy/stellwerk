@@ -1,5 +1,5 @@
 import { useMemo, type CSSProperties } from 'react';
-import { KINDS, type SignalKind } from './signalKinds';
+import { KINDS, lightOf, type SignalKind } from './signalKinds';
 
 /** The sample is drawn this small against the cable, and this large across it, in pixels. */
 const PX_PER_MM = 0.4,
@@ -16,7 +16,7 @@ function picture(kind: SignalKind, color: string): string {
   canvas.width = Math.round(periodMm * PX_PER_MM * FINE);
   canvas.height = HEIGHT * FINE;
   context.scale(FINE, FINE);
-  context.fillStyle = color;
+  context.fillStyle = `#${lightOf(color).getHexString()}`;
   const line = Math.max(1, Math.min(BODY, 2 * lineMm * PX_PER_MM_ACROSS));
   for (let column = 0; column < canvas.width; column += 1) {
     const { light, sway } = shade(((column + 0.5) / canvas.width) * periodMm),
