@@ -39,7 +39,7 @@ func informedOne(d, facts project.Definition) project.Definition {
 		if fact, found := ports[d.Ports[i].ID]; found {
 			p := &d.Ports[i]
 			p.DiameterMM = cmp.Or(fact.DiameterMM, p.DiameterMM)
-			p.Color = cmp.Or(fact.Color, p.Color)
+			p.Color, p.SleeveColor = cmp.Or(fact.Color, p.Color), cmp.Or(fact.SleeveColor, p.SleeveColor)
 			p.Nut, p.Socket = cmp.Or(fact.Nut, p.Nut), cmp.Or(fact.Socket, p.Socket)
 			p.TurnDeg = cmp.Or(fact.TurnDeg, p.TurnDeg)
 		}

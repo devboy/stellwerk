@@ -33,47 +33,76 @@ func TestHardwareFieldsAreAcceptedOnlyWhereTheyMeanSomething(t *testing.T) {
 		"coloured slide":       control(Control{Kind: "switch", PhysicalType: "slide", Color: "#1F5FBF"}),
 		"coloured fader":       control(Control{Kind: "fader", Color: "#f0efe9"}),
 		"coloured jack":        port(Port{Color: "#c8232c"}),
+		"jack with a sleeve":   port(Port{Nut: "hex", SleeveColor: "#141416"}),
 		"selector with angles": selector(floatPtr(-60), floatPtr(0)),
 		"joystick":             control(Control{Kind: "joystick", DiameterMM: 12, Default: "up left"}),
 		"knob look":            control(Control{Kind: "knob", Color: "#c8232c", CapFinish: "plastic", BodyColor: "#141517", BodyFinish: "metal"}),
 		"encoder look":         control(Control{Kind: "encoder", BodyFinish: "metal"}),
 		"tilted toggle":        control(Control{Kind: "switch", AngleDeg: -45}),
 		"tilted wide fader":    control(Control{Kind: "fader", AngleDeg: 45, CapWidthMM: 9, CapLengthMM: 3}),
+		"numbered dial":        control(Control{Kind: "knob", Skirt: &Skirt{Color: "#dfe0e1", Ink: "#17181a", Knob: 0.6}}),
+		"notched on a flange":  control(Control{Kind: "encoder", Grip: "notched", Skirt: &Skirt{Color: "#1d1d1f", Knob: 0.8}}),
+		"dotted flange":        control(Control{Kind: "knob", Skirt: &Skirt{Color: "#6a6c6e", Dot: "#f4f3ee", Knob: 0.8}}),
+		"rocker":               control(Control{Kind: "switch", Axis: "horizontal", Keycap: &Keycap{WidthMM: 18, HeightMM: 11}}),
+		"bar knob":             control(Control{Kind: "switch", PhysicalType: "rotary-selector", Grip: "bar"}),
+		"lit fader cap":        control(Control{Kind: "fader", Grip: "lit", MarkColor: "#b9bbc1"}),
 		"screens":              screens(RectMm{X: 1, Y: 2, Width: 19.32, Height: 10}),
 		"no screens":           screens(),
 		"screws on one side":   screws(PointMm{X: 7.5, Y: 3}, PointMm{X: 7.5, Y: 125.5}),
 		"no screws":            screws(),
 	}
+	faceplate := func(skirt *Skirt) Definition {
+		d := control(Control{Kind: "knob", Skirt: skirt})
+		d.Ports = port(Port{Nut: "hex"}).Ports
+		d.DefaultVariant, d.Variants = "dark", []Variant{{ID: "dark", Name: "Dark",
+			Ports:    map[string]PortLook{"p": {SleeveColor: "#c8232c"}},
+			Controls: map[string]ControlLook{"c": {Skirt: &SkirtLook{Color: "#101010"}}},
+		}}
+		return d
+	}
+	own := faceplate(&Skirt{Color: "#dfe0e1", Knob: 0.8})
+	shown := own.Shown("dark")
+	if got := shown.Controls[0].Skirt; got.Color != "#101010" || got.Knob != 0.8 || own.Controls[0].Skirt.Color != "#dfe0e1" || shown.Ports[0].SleeveColor != "#c8232c" {
+		t.Errorf("a faceplate recolours its own copy: %+v %+v", got, shown.Ports[0])
+	}
+	valid["recoloured faceplate"] = own
 	for name, d := range valid {
 		if err := ValidateDefinition(d); err != nil {
 			t.Errorf("%s should validate: %v", name, err)
 		}
 	}
 	invalid := map[string]Definition{
-		"sideways selector":       control(Control{Kind: "switch", PhysicalType: "rotary-selector", Axis: "horizontal"}),
-		"tilted and sideways":     control(Control{Kind: "switch", Axis: "horizontal", AngleDeg: 45}),
-		"tilted knob":             control(Control{Kind: "knob", AngleDeg: 45}),
-		"past half a turn":        control(Control{Kind: "fader", AngleDeg: 270}),
-		"cap on a toggle":         control(Control{Kind: "switch", CapWidthMM: 5}),
-		"negative cap":            control(Control{Kind: "fader", CapLengthMM: -1}),
-		"sideways button":         control(Control{Kind: "button", Axis: "horizontal"}),
-		"travel on a toggle":      control(Control{Kind: "switch", Axis: "horizontal", TravelMM: 5}),
-		"coloured touchpad":       control(Control{Kind: "button", PhysicalType: "touchpad", Color: "#1f5fbf"}),
-		"metal lever":             control(Control{Kind: "switch", CapFinish: "metal"}),
-		"body colour on a fader":  control(Control{Kind: "fader", BodyColor: "#141517"}),
-		"unknown finish":          control(Control{Kind: "knob", BodyFinish: "wood"}),
-		"named colour":            control(Control{Kind: "switch", Color: "blue"}),
-		"short colour":            port(Port{Color: "#fff"}),
-		"contact port":            port(Port{PhysicalType: "contact"}),
-		"one angle":               selector(floatPtr(-60), nil),
-		"angles backwards":        selector(floatPtr(60), floatPtr(-60)),
-		"a full circle":           selector(floatPtr(0), floatPtr(360)),
-		"angles on a knob":        control(Control{Kind: "knob", StartDeg: floatPtr(-60), EndDeg: floatPtr(60)}),
-		"joystick with a range":   control(Control{Kind: "joystick", Min: floatPtr(0), Max: floatPtr(1)}),
-		"joystick physical type":  control(Control{Kind: "joystick", PhysicalType: "toggle"}),
-		"screen past the edge":    screens(RectMm{X: 10, Y: 2, Width: 11, Height: 10}),
-		"screen without a height": screens(RectMm{X: 1, Y: 2, Width: 5}),
-		"screw off the panel":     screws(PointMm{X: 21, Y: 3}),
+		"sideways selector":        control(Control{Kind: "switch", PhysicalType: "rotary-selector", Axis: "horizontal"}),
+		"tilted and sideways":      control(Control{Kind: "switch", Axis: "horizontal", AngleDeg: 45}),
+		"tilted knob":              control(Control{Kind: "knob", AngleDeg: 45}),
+		"past half a turn":         control(Control{Kind: "fader", AngleDeg: 270}),
+		"cap on a toggle":          control(Control{Kind: "switch", CapWidthMM: 5}),
+		"negative cap":             control(Control{Kind: "fader", CapLengthMM: -1}),
+		"sideways button":          control(Control{Kind: "button", Axis: "horizontal"}),
+		"travel on a toggle":       control(Control{Kind: "switch", Axis: "horizontal", TravelMM: 5}),
+		"coloured touchpad":        control(Control{Kind: "button", PhysicalType: "touchpad", Color: "#1f5fbf"}),
+		"metal lever":              control(Control{Kind: "switch", CapFinish: "metal"}),
+		"body colour on a fader":   control(Control{Kind: "fader", BodyColor: "#141517"}),
+		"unknown finish":           control(Control{Kind: "knob", BodyFinish: "wood"}),
+		"named colour":             control(Control{Kind: "switch", Color: "blue"}),
+		"short colour":             port(Port{Color: "#fff"}),
+		"contact port":             port(Port{PhysicalType: "contact"}),
+		"sleeve on a socket":       port(Port{Socket: "din", SleeveColor: "#141416"}),
+		"one angle":                selector(floatPtr(-60), nil),
+		"angles backwards":         selector(floatPtr(60), floatPtr(-60)),
+		"a full circle":            selector(floatPtr(0), floatPtr(360)),
+		"angles on a knob":         control(Control{Kind: "knob", StartDeg: floatPtr(-60), EndDeg: floatPtr(60)}),
+		"joystick with a range":    control(Control{Kind: "joystick", Min: floatPtr(0), Max: floatPtr(1)}),
+		"joystick physical type":   control(Control{Kind: "joystick", PhysicalType: "toggle"}),
+		"a dot on a still dial":    control(Control{Kind: "knob", Skirt: &Skirt{Color: "#dfe0e1", Ink: "#17181a", Dot: "#f4f3ee", Knob: 0.6}}),
+		"a knob wider than skirt":  control(Control{Kind: "knob", Skirt: &Skirt{Color: "#dfe0e1", Knob: 1.2}}),
+		"rocker on a knob":         control(Control{Kind: "knob", Keycap: &Keycap{WidthMM: 18, HeightMM: 11}}),
+		"lit knob":                 control(Control{Kind: "knob", Grip: "lit"}),
+		"bar fader":                control(Control{Kind: "fader", Grip: "bar"}),
+		"a skirt from a faceplate": faceplate(nil),
+		"screen past the edge":     screens(RectMm{X: 10, Y: 2, Width: 11, Height: 10}),
+		"screen without a height":  screens(RectMm{X: 1, Y: 2, Width: 5}),
+		"screw off the panel":      screws(PointMm{X: 21, Y: 3}),
 	}
 	for name, d := range invalid {
 		if err := ValidateDefinition(d); err == nil {

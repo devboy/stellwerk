@@ -1,4 +1,4 @@
-import type { Control, Definition, Instance, Keycap, Port } from '../generated/contracts.ts';
+import type { Control, Definition, Instance, Keycap, Port, Skirt } from '../generated/contracts.ts';
 import { concentricControlRings } from '../hardware/concentricControls.ts';
 import {
   anchorOutlines,
@@ -14,7 +14,7 @@ import { isIndependentPhysicalControl } from '../hardware/physicalControlBinding
 import { statedAppearance, DEFAULT_APPEARANCE, type ControlAppearance } from './controlAppearance.ts';
 import { slotTravel, travelDeg, turnedBy, type Slot } from '../hardware/controlFootprint.ts';
 import { panelScrews } from '../hardware/panelScrews.ts';
-import type { Shape } from './hardwareShapes.ts';
+import type { CutShape, Shape } from './hardwareShapes.ts';
 import type { Finish } from './surfaces.ts';
 
 type Triple = readonly [number, number, number];
@@ -74,13 +74,15 @@ const NUT_HEIGHT = 1.9;
 /** How high the brass of a touch point stands, as a share of its width. */
 const TOUCH_POINT_RISE = 0.45;
 const SKIRT_HEIGHT = 5;
+const FLANGE_HEIGHT = 2;
 const JACK_SEAT = PANEL_FRONT_Z + NUT_HEIGHT;
 const CAP_BLACK = colorValue(BLACK_CAP);
 
 const knobHeight = (diameter: number) => Math.min(16, Math.max(5.5, diameter * 0.55 + 3));
 
 /** A coloured jack is a collar with a smaller nut in it; together they are as wide as a metal one. */
-function jackParts(x: number, y: number, diameter: number, { color, nut: kind, turnDeg = 8 }: Port): HardwarePart[] {
+function jackParts(x: number, y: number, diameter: number, port: Port): HardwarePart[] {
+  const { color, nut: kind, sleeveColor, turnDeg = 8 } = port;
   const nut = color ? diameter * JACK_NUT_SHARE : diameter;
   const parts: HardwarePart[] = [
     // A six-sided nut stands with a corner 30 degrees from upright when it is not turned.
@@ -91,13 +93,31 @@ function jackParts(x: number, y: number, diameter: number, { color, nut: kind, t
       scale: [nut, nut, NUT_HEIGHT],
       ...(kind === 'hex' ? { turn: ((30 - turnDeg) * Math.PI) / 180 } : {}),
     },
-    {
-      shape: 'sleeve',
-      finish: 'rubber',
-      position: [x, y, PANEL_FRONT_Z],
-      scale: [nut * 0.64, nut * 0.64, NUT_HEIGHT * 0.8],
-    },
-    { shape: 'disc', finish: 'bore', position: [x, y, PANEL_FRONT_Z + 0.2], scale: [nut * 0.62, nut * 0.62, 1] },
+    ...(sleeveColor
+      ? ([
+          {
+            shape: 'capInsert',
+            finish: 'plastic',
+            color: colorValue(sleeveColor),
+            position: [x, y, PANEL_FRONT_Z],
+            scale: [nut * 0.69, nut * 0.69, NUT_HEIGHT * 1.15],
+          },
+          {
+            shape: 'disc',
+            finish: 'bore',
+            position: [x, y, PANEL_FRONT_Z + NUT_HEIGHT * 1.15 + 0.02],
+            scale: [nut * 0.36, nut * 0.36, 1],
+          },
+        ] satisfies HardwarePart[])
+      : ([
+          {
+            shape: 'sleeve',
+            finish: 'rubber',
+            position: [x, y, PANEL_FRONT_Z],
+            scale: [nut * 0.64, nut * 0.64, NUT_HEIGHT * 0.8],
+          },
+          { shape: 'disc', finish: 'bore', position: [x, y, PANEL_FRONT_Z + 0.2], scale: [nut * 0.62, nut * 0.62, 1] },
+        ] satisfies HardwarePart[])),
   ];
   if (color)
     parts.push({
@@ -142,14 +162,69 @@ function dinParts(x: number, y: number, diameter: number, { color, turnDeg = 0 }
   ];
 }
 
-const GRIP_SHAPES: Partial<Record<string, Shape>> = {
+const GRIP_SHAPES: Partial<Record<string, CutShape | 'knob' | 'knobSmooth'>> = {
   knurled: 'knob',
   fluted: 'knobFluted',
   scalloped: 'knobScalloped',
+  notched: 'knobNotched',
   faceted: 'knobFaceted',
   smooth: 'knobSmooth',
   beak: 'knobSmooth',
+  bar: 'knobSmooth',
 };
+const FACE_SHARES: Partial<Record<string, number>> = { smooth: 0.74, bar: 0.42 };
+/** How far a handle stands above its knob. */
+const BAR_HEIGHT = 2.4;
+
+/** A turning foot under a knob: its disc, the dot on it, and the stretch of a tab that runs on to its rim. */
+function flangeParts(
+  x: number,
+  y: number,
+  diameter: number,
+  { color, knob: share, dot }: Skirt,
+  { mark, markColor }: Control,
+  look: ControlAppearance,
+  turn: number,
+): HardwarePart[] {
+  const top = PANEL_FRONT_Z + FLANGE_HEIGHT;
+  const at = (reach: number, z: number): Triple => [
+    x + Math.sin(turn) * diameter * reach,
+    y + Math.cos(turn) * diameter * reach,
+    z,
+  ];
+  return [
+    {
+      shape: 'capInsert',
+      finish: 'plastic',
+      color: colorValue(color),
+      position: [x, y, PANEL_FRONT_Z],
+      scale: [diameter, diameter, FLANGE_HEIGHT],
+    },
+    ...(dot
+      ? [
+          {
+            shape: 'disc',
+            finish: 'paint',
+            color: colorValue(dot),
+            position: at((1 + share) / 4, top + 0.05),
+            scale: [diameter * (1 - share) * 0.3, diameter * (1 - share) * 0.3, 1],
+          } satisfies HardwarePart,
+        ]
+      : []),
+    ...(mark === 'tab'
+      ? [
+          {
+            shape: 'indicator',
+            finish: 'paint',
+            color: markColor ? colorValue(markColor) : look.pointer,
+            position: at(share * 0.42, top - 0.2),
+            turn: -turn,
+            scale: [diameter * share * 0.18, diameter * (0.49 - share * 0.42), 0.4],
+          } satisfies HardwarePart,
+        ]
+      : []),
+  ];
+}
 
 /** The line, dot, tab or lug that shows where a knob points, `reach` being the radius it starts or sits at. */
 function pointerParts(
@@ -232,22 +307,39 @@ function knobParts(
   turn: number,
   line = { from: 0.14, to: 0.395 },
 ): HardwarePart[] {
-  const { grip, faceShare = grip === 'smooth' ? 0.74 : 0.7 } = control;
+  const { grip, flutes, faceShare = FACE_SHARES[grip ?? ''] ?? 0.7 } = control;
   const capDiameter = diameter * faceShare,
+    bar = grip === 'bar',
+    // A handle takes the upper part of the knob's height.
+    bodyHeight = bar ? height - BAR_HEIGHT : height,
     top = base + height;
+  const body = GRIP_SHAPES[grip ?? ''] ?? (look.bodyFinish === 'plastic' ? 'knob' : 'knobSmooth');
+  const cut = (shape: CutShape): Shape => (flutes ? `${shape}/${flutes}` : shape);
   const parts: HardwarePart[] = [
     {
-      shape: GRIP_SHAPES[grip ?? ''] ?? (look.bodyFinish === 'plastic' ? 'knob' : 'knobSmooth'),
+      shape: body === 'knob' || body === 'knobSmooth' ? body : cut(body),
       finish: look.bodyFinish,
       color: look.body,
       position: [x, y, base],
-      scale: [diameter, diameter, height],
+      scale: [diameter, diameter, bodyHeight],
     },
-    ...pointerParts(x, y, top, diameter, control, look, turn, line),
+    ...(bar
+      ? [
+          {
+            shape: 'box',
+            finish: look.bodyFinish,
+            color: look.body,
+            position: [x, y, base + bodyHeight],
+            scale: [diameter * 0.3, diameter * 0.94, BAR_HEIGHT],
+            turn: -turn,
+          } satisfies HardwarePart,
+        ]
+      : []),
+    ...pointerParts(x, y, top, diameter, control, look, turn, bar ? { from: faceShare * 0.57, to: 0.46 } : line),
   ];
   if (look.cap !== look.body) {
     parts.push({
-      shape: grip === 'faceted' ? 'capFaceted' : 'capInsert',
+      shape: grip === 'faceted' ? cut('capFaceted') : 'capInsert',
       finish: look.capFinish,
       color: look.cap,
       position: [x, y, top - 0.15],
@@ -336,6 +428,31 @@ function keyParts(
           } satisfies HardwarePart,
         ]
       : []),
+  ];
+}
+
+/** A rocker on its frame, the end it leans to pressed in. Laid out to travel bottom to top, like a lever. */
+function rockerParts(
+  x: number,
+  y: number,
+  { widthMm, heightMm }: Keycap,
+  lean: number,
+  angleDeg: number,
+  look: ControlAppearance,
+  bezel?: string,
+): HardwarePart[] {
+  const sideways = Math.abs(Math.sin((angleDeg * Math.PI) / 180)) > 0.7;
+  const [across, along] = sideways ? [heightMm, widthMm] : [widthMm, heightMm];
+  return [
+    { shape: 'keycap', ...rim(bezel), position: [x, y, PANEL_FRONT_Z], scale: [across, along, 1.1] },
+    {
+      shape: 'keycap',
+      finish: look.capFinish === 'metal' ? 'metal' : 'button',
+      color: look.cap,
+      position: [x, y, PANEL_FRONT_Z + 0.4],
+      scale: [across - 1.4, along - 1.4, 3],
+      tilt: -0.17 * lean,
+    },
   ];
 }
 
@@ -430,6 +547,35 @@ function ballParts(
       color: colorValue(color),
       position: [x, capY, PANEL_FRONT_Z + 2],
       scale: [capWidth, capLength, 5],
+    },
+  ];
+}
+
+/** A plain block on a flat slot with a lamp in it, in the mark's colour. */
+function litParts(
+  x: number,
+  y: number,
+  { width, length, capWidth, capLength }: Slot,
+  travel: number,
+  color = BLACK_CAP,
+  markColor = markOn(color),
+): HardwarePart[] {
+  const capY = y + (travel - 0.5) * (length - capLength);
+  return [
+    { shape: 'box', finish: 'bore', position: [x, y, PANEL_FRONT_Z], scale: [width, length, 0.12] },
+    {
+      shape: 'box',
+      finish: 'plastic',
+      color: colorValue(color),
+      position: [x, capY, PANEL_FRONT_Z],
+      scale: [capWidth, capLength, 3],
+    },
+    {
+      shape: 'box',
+      finish: 'paint',
+      color: colorValue(markColor),
+      position: [x, capY, PANEL_FRONT_Z + 3],
+      scale: [capWidth * 0.6, capLength * 0.6, 0.6],
     },
   ];
 }
@@ -554,13 +700,17 @@ export function describePanelHardware(definition: Definition, instance: Instance
     if (slot) {
       if (slot.width > 0 && slot.length > 0) {
         const slide = physicalType === 'slide';
-        const built = (control.grip === 'ball' ? ballParts : slide ? slideParts : faderParts)(
-          x,
-          y,
-          slot,
-          slotTravel(control, instance),
-          control.color,
-        );
+        const travel = slotTravel(control, instance);
+        const built =
+          control.grip === 'lit'
+            ? litParts(x, y, slot, travel, control.color, control.markColor)
+            : (control.grip === 'ball' ? ballParts : slide ? slideParts : faderParts)(
+                x,
+                y,
+                slot,
+                travel,
+                control.color,
+              );
         volume = slotted(built, slot.angleDeg, Math.max(slot.width, slot.capWidth), slot.length, slide ? 2.8 : 4);
       }
     } else if (control.kind === 'button') {
@@ -590,15 +740,15 @@ export function describePanelHardware(definition: Definition, instance: Instance
         volume = round(diameter, 2.7);
       }
     } else if (control.kind === 'switch' && physicalType !== 'rotary-selector') {
-      if (diameter > 0) {
-        const built = toggleParts(
-          x,
-          y,
-          diameter / 2,
-          leanAt(control, instance.values[control.id]) ?? -1,
-          control.color,
-          control.collar,
-        );
+      const lean = leanAt(control, instance.values[control.id]) ?? -1;
+      if (control.keycap) {
+        const angle = travelDeg(control),
+          built = rockerParts(x, y, control.keycap, lean, angle, lookOf(control), control.bezel);
+        parts.push(...turned(built, x, y, angle));
+        const { widthMm: width, heightMm: height } = control.keycap;
+        volume = { shape: 'box', width, height, depth: 4, angleDeg: 0 };
+      } else if (diameter > 0) {
+        const built = toggleParts(x, y, diameter / 2, lean, control.color, control.collar);
         parts.push(...turned(built, x, y, travelDeg(control)));
         volume = round(diameter, 5);
       }
@@ -621,28 +771,21 @@ export function describePanelHardware(definition: Definition, instance: Instance
     } else {
       if (diameter > 0) {
         const stacked = !!ring && ring.innerRadiusMm > 0;
-        // A numbered dial is flat print under a smaller knob.
+        // A numbered dial is flat print under a smaller knob; a plain skirt is a foot the knob stands on.
         const across = control.skirt ? diameter * control.skirt.knob : diameter;
-        const lowerTier = ring && !stacked ? SKIRT_HEIGHT : 0;
+        const foot = control.skirt && !control.skirt.ink ? control.skirt : undefined;
+        const lowerTier = (ring && !stacked ? SKIRT_HEIGHT : 0) + (foot ? FLANGE_HEIGHT : 0);
         const height = stacked ? SKIRT_HEIGHT : knobHeight(across);
+        const look = lookOf(control),
+          turn = pointerAt(control, instance.values[control.id]),
+          full = foot ? diameter : across;
+        if (foot) parts.push(...flangeParts(x, y, diameter, foot, control, look, turn));
         const line = stacked
           ? { from: Math.min(0.36, ring.innerRadiusMm / (ring.outerRadiusMm * 2) + 0.02), to: 0.4 }
           : undefined;
-        parts.push(
-          ...knobParts(
-            x,
-            y,
-            PANEL_FRONT_Z + lowerTier,
-            across,
-            height,
-            control,
-            lookOf(control),
-            pointerAt(control, instance.values[control.id]),
-            line,
-          ),
-        );
-        parts.push(...detentParts(x, y, across / 2, detentAngles(control)));
-        volume = round(across, lowerTier + height);
+        parts.push(...knobParts(x, y, PANEL_FRONT_Z + lowerTier, across, height, control, look, turn, line));
+        parts.push(...detentParts(x, y, full / 2, detentAngles(control)));
+        volume = round(full, lowerTier + height);
       }
     }
     if (volume?.shape === 'round' && !builtDiameters.has(control.id)) builtDiameters.set(control.id, volume.width);

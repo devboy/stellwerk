@@ -232,6 +232,39 @@ test('a measured cap is as wide and long as said, and a toggle can lean another 
   assert.ok(diagonal.x < -0.1 && diagonal.y > 0.1 && Math.abs(diagonal.x + diagonal.y) < 1e-6);
 });
 
+test('a plain skirt is a foot the knob stands on, a numbered one stays flat print', () => {
+  const knob = { diameterMm: 20, grip: 'notched', mark: 'tab' } as const;
+  const built = (ink?: string) => slotted({ ...knob, skirt: { color: '#1d1d1f', knob: 0.8, ...(ink && { ink }) } });
+  const width = (ink?: string) => built(ink).sites[0]!.volume!.width;
+  assert.deepEqual([width(), width('#000000')], [20, 16]);
+  const reach = (ink?: string) =>
+    Math.max(
+      ...built(ink)
+        .parts.filter(part => part.shape === 'indicator')
+        .map(part => Math.hypot(part.position[0] - 20, part.position[1] + 60) + part.scale[1]),
+    );
+  assert.ok(Math.abs(reach() - 9.8) < 1e-9 && reach('#000000') < 8);
+});
+
+test('a jack can have a coloured sleeve in its nut, and a knob as many flutes in 3D as said', () => {
+  const port = { id: 'p', label: '', xMm: 10, yMm: 100, direction: 'in', nut: 'hex', sleeveColor: '#141416' } as Port;
+  const { parts } = describePanelHardware({ ...definitionWith([]), ports: [port] }, instance);
+  assert.ok(parts.some(part => part.finish === 'plastic' && part.color === 0x141416));
+  const shapes = slotted({ diameterMm: 15, grip: 'fluted', flutes: 16 }).parts.map(part => part.shape);
+  assert.ok(shapes.includes('knobFluted/16'));
+});
+
+test('a switch with a keycap rocks, pressed at the end its value says', () => {
+  const rock = (value: string) =>
+    slotted(
+      { kind: 'switch', axis: 'horizontal', options: ['lin', 'exp'], keycap: { widthMm: 18, heightMm: 11 } },
+      value,
+    );
+  const cap = (value: string) => rock(value).parts.findLast(part => part.shape === 'keycap')!;
+  assert.equal(cap('lin').tilt, -cap('exp').tilt!);
+  assert.equal(rock('lin').sites[0]!.volume!.width, 18);
+});
+
 test('a knob looks as the library says, and else is black plastic', () => {
   const look = (control: Partial<Control>) =>
     describePanelHardware(definitionWith([{ diameterMm: 10, ...control }]), instance)

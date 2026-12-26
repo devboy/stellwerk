@@ -4,6 +4,7 @@ import type { Definition, Instance, Project } from '../generated/contracts.ts';
 import { choosePanel } from './commands.ts';
 import { describeChange } from './changeSummary.ts';
 import { sameBuild } from '../planning/model/build.ts';
+import { withPanel } from './moduleLook.ts';
 import { indexProject } from './projectIndex.ts';
 import { patched } from './testProject.ts';
 
@@ -45,6 +46,16 @@ test('a module is looked up with the faceplate it has', () => {
   // One the module no longer has is the default.
   const gone = { ...project, instances: project.instances.map(instance => ({ ...instance, variant: 'gold' })) };
   assert.equal(indexProject(gone).definitionOf(id!)!.variant, 'Silver');
+});
+
+test('a faceplate recolours a skirt and keeps its shape', () => {
+  const definition = {
+    defaultVariant: 'dark',
+    variants: [{ id: 'dark', name: 'Dark', controls: { c: { skirt: { color: '#101010' } } } }],
+    ports: [],
+    controls: [{ id: 'c', skirt: { color: '#dfe0e1', knob: 0.8 } }],
+  } as unknown as Definition;
+  assert.deepEqual(withPanel(definition, 'dark').controls[0]!.skirt, { color: '#101010', knob: 0.8 });
 });
 
 test('choosing a panel keeps everything else, is one named change, and is a change of the build', () => {

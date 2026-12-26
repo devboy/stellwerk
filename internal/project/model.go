@@ -72,13 +72,15 @@ type Port struct {
 	DiameterMM   float64       `json:"diameterMm,omitempty" yaml:"diameterMm,omitempty"`
 	Color        string        `json:"color,omitempty" yaml:"color,omitempty"`
 	// Nut is "hex" for a six-sided nut, TurnDeg how far it or a socket's flange is turned.
-	Nut     string  `json:"nut,omitempty" yaml:"nut,omitempty"`
-	TurnDeg float64 `json:"turnDeg,omitempty" yaml:"turnDeg,omitempty"`
+	Nut string `json:"nut,omitempty" yaml:"nut,omitempty"`
+	// SleeveColor is the threaded collar inside the nut, around the hole, where it is not bare metal.
+	SleeveColor string  `json:"sleeveColor,omitempty" yaml:"sleeveColor,omitempty"`
+	TurnDeg     float64 `json:"turnDeg,omitempty" yaml:"turnDeg,omitempty"`
 	// Socket is "din" where the jack is a five-pin DIN socket; DiameterMM is then its flange.
 	Socket string `json:"socket,omitempty" yaml:"socket,omitempty"`
 }
 
-// Keycap is the cap of a rectangular button or touch key.
+// Keycap is the cap of a rectangular button or touch key, or the rocker of a switch.
 type Keycap struct {
 	WidthMM  float64 `json:"widthMm" yaml:"widthMm"`
 	HeightMM float64 `json:"heightMm" yaml:"heightMm"`
@@ -87,11 +89,14 @@ type Keycap struct {
 	Dish bool `json:"dish,omitempty" yaml:"dish,omitempty"`
 }
 
-// Skirt is a numbered dial under a knob. DiameterMM is then the dial's, and Knob the share of it the knob takes.
+// Skirt is the wider round foot of a knob. DiameterMM is then the skirt's, and Knob the share of it the knob takes.
 type Skirt struct {
 	Color string  `json:"color" yaml:"color"`
-	Ink   string  `json:"ink" yaml:"ink"`
 	Knob  float64 `json:"knob" yaml:"knob"`
+	// Ink makes it a dial numbered in this colour, which stands still; without it the skirt turns with the knob.
+	Ink string `json:"ink,omitempty" yaml:"ink,omitempty"`
+	// Dot marks where a turning skirt points.
+	Dot string `json:"dot,omitempty" yaml:"dot,omitempty"`
 }
 
 type Control struct {
@@ -120,7 +125,7 @@ type Control struct {
 	CapFinish  Finish `json:"capFinish,omitempty" yaml:"capFinish,omitempty"`
 	BodyColor  string `json:"bodyColor,omitempty" yaml:"bodyColor,omitempty"`
 	BodyFinish Finish `json:"bodyFinish,omitempty" yaml:"bodyFinish,omitempty"`
-	// Grip is the outline of a knob, or "ball" for an oval fader cap; Flutes how many cuts it has.
+	// Grip is the outline of a knob, or for a fader cap "ball" (oval) or "lit" (a lamp in it); Flutes how many cuts it has.
 	Grip   string `json:"grip,omitempty" yaml:"grip,omitempty"`
 	Flutes int    `json:"flutes,omitempty" yaml:"flutes,omitempty"`
 	// Mark is how a knob shows where it points.

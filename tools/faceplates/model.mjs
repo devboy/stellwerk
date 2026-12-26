@@ -90,7 +90,7 @@ function jack(definition, port, rings) {
     d: port.diameterMm ?? portRadius(definition, port, rings) * 2,
     name: port.label,
     direction: port.direction,
-    ...said({ color: port.color, nut: port.nut, turn: port.turnDeg, socket: port.socket }),
+    ...said({ color: port.color, nut: port.nut, sleeve: port.sleeveColor, turn: port.turnDeg, socket: port.socket }),
   };
 }
 
@@ -137,7 +137,13 @@ function actuator(definition, control, rings) {
   }
   if (control.kind === 'touchpoint') return { ...part, shape: 'touchpoint', d };
   if (control.kind === 'switch' && type !== 'rotary-selector')
-    return { ...part, shape: 'toggle', d, lean: asDrawn(control).lean };
+    return {
+      ...part,
+      ...(keycap && { key: [keycap.widthMm, keycap.heightMm] }),
+      shape: 'toggle',
+      d,
+      lean: asDrawn(control).lean,
+    };
   const { turn } = asDrawn(control);
   return { ...HARDWARE.knob, ...part, shape: control.kind === 'joystick' ? 'joystick' : 'knob', d, turn };
 }

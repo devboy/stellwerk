@@ -25,22 +25,32 @@ type Variant struct {
 
 // PortLook is how a jack differs on a faceplate.
 type PortLook struct {
-	Color string   `json:"color,omitempty" yaml:"color,omitempty"`
-	XMM   *float64 `json:"xMm,omitempty" yaml:"xMm,omitempty"`
-	YMM   *float64 `json:"yMm,omitempty" yaml:"yMm,omitempty"`
+	Color       string   `json:"color,omitempty" yaml:"color,omitempty"`
+	SleeveColor string   `json:"sleeveColor,omitempty" yaml:"sleeveColor,omitempty"`
+	XMM         *float64 `json:"xMm,omitempty" yaml:"xMm,omitempty"`
+	YMM         *float64 `json:"yMm,omitempty" yaml:"yMm,omitempty"`
+}
+
+// SkirtLook is how the colours of a skirt differ on a faceplate.
+type SkirtLook struct {
+	Color string `json:"color,omitempty" yaml:"color,omitempty"`
+	Ink   string `json:"ink,omitempty" yaml:"ink,omitempty"`
+	Dot   string `json:"dot,omitempty" yaml:"dot,omitempty"`
 }
 
 // ControlLook is how a control differs on a faceplate.
 type ControlLook struct {
-	Color      string   `json:"color,omitempty" yaml:"color,omitempty"`
-	CapFinish  Finish   `json:"capFinish,omitempty" yaml:"capFinish,omitempty"`
-	BodyColor  string   `json:"bodyColor,omitempty" yaml:"bodyColor,omitempty"`
-	BodyFinish Finish   `json:"bodyFinish,omitempty" yaml:"bodyFinish,omitempty"`
-	MarkColor  string   `json:"markColor,omitempty" yaml:"markColor,omitempty"`
-	Bezel      string   `json:"bezel,omitempty" yaml:"bezel,omitempty"`
-	Collar     string   `json:"collar,omitempty" yaml:"collar,omitempty"`
-	XMM        *float64 `json:"xMm,omitempty" yaml:"xMm,omitempty"`
-	YMM        *float64 `json:"yMm,omitempty" yaml:"yMm,omitempty"`
+	Color      string `json:"color,omitempty" yaml:"color,omitempty"`
+	CapFinish  Finish `json:"capFinish,omitempty" yaml:"capFinish,omitempty"`
+	BodyColor  string `json:"bodyColor,omitempty" yaml:"bodyColor,omitempty"`
+	BodyFinish Finish `json:"bodyFinish,omitempty" yaml:"bodyFinish,omitempty"`
+	MarkColor  string `json:"markColor,omitempty" yaml:"markColor,omitempty"`
+	Bezel      string `json:"bezel,omitempty" yaml:"bezel,omitempty"`
+	Collar     string `json:"collar,omitempty" yaml:"collar,omitempty"`
+	// Skirt recolours the skirt the control has; it gives none to a control without one.
+	Skirt *SkirtLook `json:"skirt,omitempty" yaml:"skirt,omitempty"`
+	XMM   *float64   `json:"xMm,omitempty" yaml:"xMm,omitempty"`
+	YMM   *float64   `json:"yMm,omitempty" yaml:"yMm,omitempty"`
 }
 
 func moved(x, y *float64, fromX, fromY float64) (float64, float64) {
@@ -51,6 +61,15 @@ func moved(x, y *float64, fromX, fromY float64) (float64, float64) {
 		fromY = *y
 	}
 	return fromX, fromY
+}
+
+func recoloured(skirt *Skirt, look *SkirtLook) *Skirt {
+	if skirt == nil || look == nil {
+		return skirt
+	}
+	shown := *skirt
+	shown.Color, shown.Ink, shown.Dot = cmp.Or(look.Color, shown.Color), cmp.Or(look.Ink, shown.Ink), cmp.Or(look.Dot, shown.Dot)
+	return &shown
 }
 
 // Shown is the module as a variant of it looks. No variant, or one it does not have, gives the default one.
@@ -78,7 +97,7 @@ func (d Definition) Shown(variant string) Definition {
 	ports := append([]Port{}, d.Ports...)
 	for i, p := range ports {
 		look := chosen.Ports[p.ID]
-		ports[i].Color = cmp.Or(look.Color, p.Color)
+		ports[i].Color, ports[i].SleeveColor = cmp.Or(look.Color, p.Color), cmp.Or(look.SleeveColor, p.SleeveColor)
 		ports[i].XMM, ports[i].YMM = moved(look.XMM, look.YMM, p.XMM, p.YMM)
 	}
 	controls := append([]Control{}, d.Controls...)
@@ -87,6 +106,7 @@ func (d Definition) Shown(variant string) Definition {
 		controls[i].Color, controls[i].CapFinish = cmp.Or(look.Color, c.Color), cmp.Or(look.CapFinish, c.CapFinish)
 		controls[i].BodyColor, controls[i].BodyFinish = cmp.Or(look.BodyColor, c.BodyColor), cmp.Or(look.BodyFinish, c.BodyFinish)
 		controls[i].MarkColor, controls[i].Bezel, controls[i].Collar = cmp.Or(look.MarkColor, c.MarkColor), cmp.Or(look.Bezel, c.Bezel), cmp.Or(look.Collar, c.Collar)
+		controls[i].Skirt = recoloured(c.Skirt, look.Skirt)
 		controls[i].XMM, controls[i].YMM = moved(look.XMM, look.YMM, c.XMM, c.YMM)
 	}
 	d.Ports, d.Controls = ports, controls
@@ -104,12 +124,12 @@ func validVariants(d Definition) error {
 	if len(d.Variants) > maxVariants {
 		return fmt.Errorf("definition %s has too many variants", d.ID)
 	}
-	ports, controls := map[string]bool{}, map[string]bool{}
+	ports, controls := map[string]bool{}, map[string]Control{}
 	for _, p := range d.Ports {
 		ports[p.ID] = true
 	}
 	for _, c := range d.Controls {
-		controls[c.ID] = true
+		controls[c.ID] = c
 	}
 	seen := map[string]bool{}
 	for _, v := range d.Variants {
@@ -122,8 +142,12 @@ func validVariants(d Definition) error {
 				return fmt.Errorf("variant %s of %s names a jack the module does not have: %s", v.ID, d.ID, port)
 			}
 		}
-		for control := range v.Controls {
-			if !controls[control] {
+		for control, look := range v.Controls {
+			own, found := controls[control]
+			if look.Skirt != nil && own.Skirt == nil && found {
+				return fmt.Errorf("variant %s of %s recolours a skirt the control does not have: %s", v.ID, d.ID, control)
+			}
+			if !found {
 				return fmt.Errorf("variant %s of %s names a control the module does not have: %s", v.ID, d.ID, control)
 			}
 		}

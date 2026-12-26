@@ -24,6 +24,7 @@ export type Port = {
   diameterMm?: number;
   color?: string;
   nut?: string;
+  sleeveColor?: string;
   turnDeg?: number;
   socket?: string;
 };
@@ -33,8 +34,9 @@ export type PhysicalBinding = {
 };
 export type Skirt = {
   color: string;
-  ink: string;
   knob: number;
+  ink?: string;
+  dot?: string;
 };
 export type Keycap = {
   widthMm: number;
@@ -118,8 +120,14 @@ export type PointMm = {
 };
 export type PortLook = {
   color?: string;
+  sleeveColor?: string;
   xMm?: number;
   yMm?: number;
+};
+export type SkirtLook = {
+  color?: string;
+  ink?: string;
+  dot?: string;
 };
 export type ControlLook = {
   color?: string;
@@ -129,6 +137,7 @@ export type ControlLook = {
   markColor?: string;
   bezel?: string;
   collar?: string;
+  skirt?: SkirtLook;
   xMm?: number;
   yMm?: number;
 };
