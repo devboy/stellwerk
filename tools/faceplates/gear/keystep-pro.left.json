@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "arturia/keystep-pro.left": {
+      "panel": "#e8eaed",
+      "ink": "#232a33",
+      "inlay": "#1f262e",
+      "finish": "satin"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "print": [
+    {
+      "box": [12, 12, 183, 22],
+      "fill": "$inlay",
+      "color": "$inlay",
+      "radius": 2
+    }
+  ]
+}
