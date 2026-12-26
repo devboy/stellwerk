@@ -7,6 +7,8 @@ export type EnvironmentMaps = {
   /** No light at all, in the format of a studio capture: materials compiled with one also work with the other. */
   dark(): THREE.Texture;
   captureStudio(scene: THREE.Scene, eye: THREE.Vector3): THREE.Texture;
+  /** Compiles the shaders a capture draws with, without holding up the main thread. */
+  compileStudio(scene: THREE.Scene): Promise<unknown>;
   dispose(): void;
 };
 
@@ -65,6 +67,17 @@ export function createEnvironmentMaps(renderer: THREE.WebGLRenderer): Environmen
       return neutral.texture;
     },
     dark: darkMap,
+    compileStudio(scene) {
+      // Shaders differ by what they draw into and how tones are mapped there, so both are as in a capture.
+      const probe = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType }),
+        toneMapping = renderer.toneMapping;
+      renderer.toneMapping = THREE.NoToneMapping;
+      renderer.setRenderTarget(probe);
+      const compiled = renderer.compileAsync(scene, new THREE.PerspectiveCamera());
+      renderer.setRenderTarget(null);
+      renderer.toneMapping = toneMapping;
+      return compiled.finally(() => probe.dispose());
+    },
     captureStudio(scene, eye) {
       // The first pass sees direct light only; feeding it back once adds the room's own bounce.
       scene.environment = darkMap();

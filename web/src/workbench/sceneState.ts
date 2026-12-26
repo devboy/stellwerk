@@ -103,6 +103,7 @@ export function sceneState({
     pullsPlugs: !sheet && !shown,
     desk: casing ? null : desk.scene,
     plusAt: desk.plusAt,
+    plusNear: desk.plusNear,
 
     onAim: hand.aim,
     onPoint: reports.onPoint,

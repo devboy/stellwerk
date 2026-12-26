@@ -20,10 +20,19 @@ export function useLookedAtDesk(table: LinkedTable | undefined): DeskScene | nul
     const { things, cables } = knownDesk(table.desk, new Set(gear.keys())).desk,
       standing = standingOf(things, gear, footprints, rack => racks.get(rack)!.name),
       atHand = standing.find(({ thing }) => thing.rack);
-    // Until every case is measured there is nothing to stand anything beside.
+    // Somebody else's desk is shown whole or not at all.
     if (!atHand || standing.length < things.length) return null;
+    const views = thingViews({
+      atHand: atHand.thing.id,
+      standing,
+      gear,
+      racks,
+      aimed: null,
+      valuesOf: (_, kept) => kept,
+    });
+    if (!views) return null;
     return {
-      things: thingViews({ standing, gear, racks, aimed: null, valuesOf: (_, kept) => kept }),
+      things: views,
       atHand: atHand.thing.id,
       cables: cableViews(cables, partsOf(things, racks, gear)),
       selectedThing: null,

@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "akai/mpc-one.front": {
+      "ink": "#f0f0ec",
+      "finish": "satin",
+      "black": "#141416",
+      "white": "#f0f0ec",
+      "hole": "#050506",
+      "lamp": "#4a1a1c",
+      "metal": "#b9bbbe",
+      "case": "#0c0c0e",
+      "panel": "#1d1d1f"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "text": "AKAI",
+      "at": [43.01, 22.3],
+      "cap": 3.4,
+      "weight": 750
+    },
+    {
+      "text": "SD CARD",
+      "at": [227.96, 16.07],
+      "cap": 1.92
+    },
+    {
+      "text": "PHONES",
+      "at": [249.67, 16.07],
+      "cap": 1.92
+    },
+    {
+      "line": [
+        [226.53, 19.08],
+        [228.78, 19.08],
+        [229.4, 19.89],
+        [229.4, 22.3],
+        [226.53, 22.3],
+        [226.53, 19.08]
+      ],
+      "weight": "hair"
+    },
+    {
+      "shape": [
+        [216.7, 25.92],
+        [240.66, 25.92],
+        [240.66, 28.53],
+        [216.7, 28.53]
+      ],
+      "fill": "$hole",
+      "radius": 0.4
+    }
+  ]
+}

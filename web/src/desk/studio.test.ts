@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { DeskOp, StudioThing } from '../generated/contracts.ts';
-import { inMillimetres, type Standing } from './layout.ts';
+import { freePlace } from '../model/desk/freePlace.ts';
+import { inMillimetres, inSteps, obstaclesOf, type Standing } from './layout.ts';
 import { arrangement, givingWay, studioStanding } from './studio.ts';
 
 const rackAt = (x: number, z: number, id = 'rack'): Standing => ({
@@ -55,4 +56,12 @@ test('what was taken off stays off', () => {
   const studio = studioStanding([rackAt(0, 0)], [{ kind: 'lamp', off: true }]);
   assert.ok(!studio.some(item => item.studio === 'lamp'));
   assert.deepEqual(arrangement(studio, [{ kind: 'lamp', off: true }])[0], { kind: 'lamp', off: true });
+});
+
+test('a new thing lands where it would without a cactus there, and the cactus steps aside', () => {
+  const rack = rackAt(0, 0),
+    added = inSteps(freePlace(rack.size, false, obstaclesOf([rack]))!),
+    studio = studioStanding([rack], [{ kind: 'cactus', place: added }]),
+    ops = givingWay(studio, [rack, rackAt(added.x, added.z, 'other')]);
+  assert.notDeepEqual(ops.find(op => op.studio!.kind === 'cactus')!.studio!.place, added);
 });

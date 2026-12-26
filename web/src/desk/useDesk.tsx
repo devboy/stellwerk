@@ -239,8 +239,8 @@ export function useDesk(options: Options) {
   }
 
   const views = useMemo(
-    () => thingViews({ standing, gear, racks: state.racks, aimed: thingHand.now, valuesOf: turning.valuesOf }),
-    [standing, gear, state.racks, thingHand.now?.thing.id, thingHand.now?.place, turning.draft],
+    () => thingViews({ atHand, standing, gear, racks: state.racks, aimed: thingHand.now, valuesOf: turning.valuesOf }),
+    [atHand, standing, gear, state.racks, thingHand.now?.thing.id, thingHand.now?.place, turning.draft],
   );
   const lines = useMemo(() => cableViews(cables, parts), [cables, parts]);
   const around = useMemo(
@@ -266,7 +266,7 @@ export function useDesk(options: Options) {
   }, [desk?.studio, studio, thingHand.now?.thing.id, thingHand.now?.place]);
   // In 3D the studio stands around a rack by itself too, and is there to be taken.
   const scene: DeskScene | null =
-    (shown || options.in3D) && project
+    (shown || options.in3D) && project && views
       ? {
           things: views,
           atHand,
@@ -322,6 +322,7 @@ export function useDesk(options: Options) {
     const outlines = standing.flatMap(outlinesOf);
     return plusPlace(outlines, deskUnder(outlines));
   }, [standing]);
+  const [plusNear, setPlusNear] = useState(false);
   const quiet =
     empty && !chosen && !closeUp && selected.selection.kind === 'nothing' && !focusedId && !sheet && !lookOnly;
   const openChoice = () => {
@@ -408,7 +409,8 @@ export function useDesk(options: Options) {
     scene,
     rackForDesk: asked.current !== null,
     plusAt: quiet ? plusAt : null,
-    plus: quiet ? <DeskPlus onClick={openChoice} /> : null,
+    plusNear,
+    plus: quiet ? <DeskPlus onClick={openChoice} onNear={setPlusNear} /> : null,
     menu:
       !shown || !empty || sheet ? null : (
         <DeskMenus
