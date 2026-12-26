@@ -122,7 +122,11 @@ function Stepper({
 export function CaseBar({ cases, chosen, size, range, model, like, cost, onCase, onSize, onDone, onBack }: Props) {
   return (
     <div className="case-bar-place" data-covers="bottom">
-      <div className="case-bar k-bar k-ui" role="toolbar" aria-label="Case">
+      <div
+        className={`case-bar k-bar k-ui${size?.depth === undefined ? '' : ' case-bar--many'}`}
+        role="toolbar"
+        aria-label="Case"
+      >
         <Choice
           label="Case"
           value={chosen}
