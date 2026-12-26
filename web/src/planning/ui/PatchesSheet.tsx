@@ -3,7 +3,7 @@ import { Button, Empty, IconButton, ListRow, Sheet, TextArea } from '../../desig
 import { useSavedText } from '../../views/useSavedText';
 import { counted } from '../../model/counted.ts';
 import type { Project } from '../../generated/contracts';
-import { placePatch } from '../model/savedPatch';
+import { cableCount, patchSize, placePatch } from '../model/savedPatch';
 import { deletedOnes, freeAmong } from '../model/workspace';
 import type { Planner } from '../usePlanner';
 import { NameForm, Rows, RowWithTools, when } from './parts';
@@ -69,7 +69,8 @@ export function PatchesSheet({
 }: Props) {
   const { patches, openPatch, unsavedCables } = planner,
     deleted = deletedOnes(planner.workspace).patches,
-    cables = project.patch.connections.length;
+    { around } = planner.workbench,
+    cables = cableCount(project, around);
   const saveForm = (action: string) => (
     <NameForm
       label="Name of the patch"
@@ -113,7 +114,7 @@ export function PatchesSheet({
         )}
         <Rows label="Saved patches">
           {patches.map(patch => {
-            const { missing } = placePatch(project, patch);
+            const { missing } = placePatch(project, patch, around);
             return (
               <RowWithTools
                 key={patch.id}
@@ -182,8 +183,8 @@ export function PatchesSheet({
                   icon="cable"
                   on={patch === openPatch}
                   detail={[
-                    counted(patch.patch.connections.length, 'cable'),
-                    missing.length && `${missing.length} without a place in this rack`,
+                    counted(patchSize(patch), 'cable'),
+                    missing.length && `${missing.length} without a place here`,
                     when(patch.updatedAt),
                   ]
                     .filter(Boolean)
