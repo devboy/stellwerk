@@ -32,7 +32,7 @@
 .about-sheet a { color: var(--light); text-underline-offset: 3px; }
 .about-sheet .k-small { color: var(--light-3); }
 .look-card { position: absolute; z-index: var(--over-notice); left: 50%; bottom: 24px; display: grid; justify-items: start; gap: var(--gap-3); width: min(360px, calc(100% - 32px)); padding: var(--gap-4); border-radius: var(--round-2); transform: translateX(-50%); }
-.look-card p { margin: 0; line-height: 1.45; }
+.look-card :is(h2, p) { margin: 0; line-height: 1.45; }
 /* Here the card says who this is, so the name stays beside the mark. */
 .look-card .k-wordmark { display: block; }
 /* A phone on its side has no height to spare: the card steps out of the rack's way, to the left. */

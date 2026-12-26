@@ -30,7 +30,7 @@ Enter with nothing selected selects the first module, the arrows go on from ther
 
 ## Phones
 
-A phone or small tablet (coarse pointer in a narrow or low window) gets the picture to look at, to turn with one finger and to bring closer or slide with two: no bars, no selecting, and one card that says to open it on a computer.
+A phone or small tablet (coarse pointer in a narrow or low window) gets the picture to look at, to turn with one finger and to bring closer or slide with two: no bars, no selecting, and one card that says to open it on a computer. For a rack from a link, the same card names it, offers nothing but to look, and the rack stands clear of it.
 
 ## The bar at the top left
 
