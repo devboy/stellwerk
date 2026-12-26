@@ -75,3 +75,14 @@ button.k-swatch[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--ink), 0 0 0 5
 .k-chip > button[aria-label] { display: grid; padding: 2px; border: 0; background: none; cursor: pointer; }
 .k-chip[data-tone] { min-height: 26px; padding: 0 4px 0 9px; border: 1px solid transparent; border-radius: 99px; background: var(--lit); color: var(--light); }
 .k-chip[data-tone='partly'] { border-style: dashed; border-color: var(--light-3); background: none; color: var(--light-2); }
+
+.k-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-2); }
+.k-cards label { position: relative; display: grid; cursor: pointer; }
+.k-cards input { position: absolute; opacity: 0; pointer-events: none; }
+.k-cards__card { display: grid; align-content: start; gap: 4px; padding: var(--gap-3); border: 2px solid var(--hairline-faint); border-radius: var(--round); }
+.k-cards__card strong { padding-right: 24px; font-weight: 600; }
+.k-cards__card small { font-size: var(--text-s); color: var(--light-2); }
+.k-cards label:hover .k-cards__card { border-color: var(--hairline); }
+.k-cards input:checked + .k-cards__card { border-color: var(--light); background: var(--lit-more); }
+.k-cards input:checked + .k-cards__card::after { content: '✓'; position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 12px; background: var(--light); color: var(--ink); font-weight: 700; }
+.k-cards input:focus-visible + .k-cards__card { outline: 2px solid var(--light); outline-offset: 3px; }

@@ -325,6 +325,7 @@ export function useDesk(options: Options) {
 
   return {
     scene,
+    rackForDesk: asked.current !== null,
     plusAt: quiet ? plusAt : null,
     plus: quiet ? <DeskPlus onClick={openChoice} /> : null,
     menu:

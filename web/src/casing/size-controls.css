@@ -1,0 +1,8 @@
+.size-control { display: flex; align-items: center; gap: var(--gap-2); }
+.size-control > span { color: var(--light-2); }
+.size-control > output { min-width: 1.4em; text-align: center; font-weight: 580; }
+.size-control__field { display: flex; align-items: center; gap: 6px; margin: 0 var(--gap-2) 0 0; color: var(--light-2); }
+.size-control__field input { box-sizing: border-box; width: 56px; min-height: 34px; padding: 4px 8px; border: 0; border-radius: var(--round); background: var(--dusk-3); color: var(--light); font: inherit; text-align: right; font-weight: 580; }
+.size-control__common { min-width: 40px; min-height: 34px; padding: 0 9px; border: 0; border-radius: var(--round); background: none; color: var(--light-3); font: inherit; font-weight: 540; cursor: pointer; }
+.size-control__common:hover { background: var(--lit-more); color: var(--light); }
+.size-control__common[aria-pressed='true'] { background: var(--lit); color: var(--light); }
