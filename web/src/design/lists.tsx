@@ -8,7 +8,7 @@ export type RowContent = {
   title: string;
   /** A few quiet words after the title, on its line. */ note?: string;
   detail?: string;
-  /** At the right end: a width, a count. */ fact?: string;
+  /** At the right end: a width, a count. */ fact?: ReactNode;
   icon?: IconName;
   picture?: ReactNode;
   keys?: readonly string[];
@@ -193,34 +193,73 @@ export function Search<Item extends Result>({
 }
 
 export type MenuEntry = {
+  /** Tells entries with the same words apart. */ id?: string;
   label: string;
   /** Entries that follow each other with the same words here stand together under them. */ group?: string;
   icon?: IconName;
   keys?: readonly string[];
   look?: 'remove';
   disabled?: boolean;
+  /** A few quiet words at the right end. */ fact?: string;
+  /** Has a tick while true. */ checked?: boolean;
+  /** Belongs to the one above it. */ inset?: boolean;
+  /** One of many things to choose from, which typing narrows down once there are many. */ find?: boolean;
   run(): void;
 };
+
+/** How many things to choose from are listed before a menu offers to narrow them down. */
+const MANY = 8;
+
+/** Whether every word typed begins a word of the name. */
+const fits = (name: string, typed: string) => {
+  const words = name.toLocaleLowerCase().split(/\s+/);
+  return typed
+    .toLocaleLowerCase()
+    .split(/\s+/)
+    .every(part => words.some(word => word.startsWith(part)));
+};
+
+/** An entry with a tick of its own: one of many has it in front, something switched on at the end. */
+function MenuRow({ label, icon, keys, fact, checked, find }: MenuEntry) {
+  const tick = <Icon name="check" size={16} />;
+  return (
+    <Row
+      title={label}
+      icon={icon}
+      keys={keys}
+      picture={find ? <span className="k-menu__tick">{checked && tick}</span> : undefined}
+      fact={!find && checked !== undefined ? <span className="k-menu__tick">{checked && tick}</span> : fact}
+    />
+  );
+}
 
 /** A few things to do with one object, right beside it. Whoever shows it places it, and takes it away on `onClose`. */
 function ObjectMenu({
   label,
   entries,
+  find,
   onClose,
-  children,
 }: {
   label: string;
   entries: readonly MenuEntry[];
+  /** What the field says that narrows many entries down. */ find?: string;
   onClose(): void;
-  children?: ReactNode;
 }) {
   const root = useRef<HTMLDivElement>(null),
-    all = () => [...root.current!.querySelectorAll<HTMLElement>('[role=menuitem]:not(:disabled)')],
+    field = useRef<HTMLInputElement>(null),
+    all = () => [...root.current!.querySelectorAll<HTMLElement>('[role^=menuitem]:not(:disabled)')],
     id = useId();
+  const [typed, setTyped] = useState('');
+  const many = !!find && entries.filter(entry => entry.find).length > MANY,
+    query = typed.trim(),
+    listed = query ? entries.filter(entry => !entry.find || fits(entry.label, query)) : entries;
   // Before the menu leaves the page, so that the focus can still be handed back from it.
   useLayoutEffect(() => {
     const cameFrom = document.activeElement as HTMLElement | null;
-    all()[0]?.focus({ preventScroll: true });
+    (root.current!.querySelector<HTMLElement>('[role=menuitemradio][aria-checked=true]') ?? all()[0])?.focus({
+      preventScroll: true,
+    });
+    root.current!.querySelector('[aria-checked=true]')?.scrollIntoView({ block: 'nearest' });
     // The button that opens it closes it itself.
     const leave = (event: PointerEvent) => {
       if (!(root.current!.closest('.k-menu-button') ?? root.current!).contains(event.target as Node)) onClose();
@@ -231,62 +270,88 @@ function ObjectMenu({
       if (root.current?.contains(document.activeElement)) cameFrom?.focus({ preventScroll: true });
     };
   }, []);
+  const choose = ({ run }: MenuEntry) => {
+    onClose();
+    run();
+  };
+  const press = (event: KeyboardEvent) => {
+    const by = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0,
+      entriesNow = all(),
+      at = entriesNow.indexOf(document.activeElement as HTMLElement),
+      isLetter = event.key.length === 1 && event.key !== ' ' && !event.metaKey && !event.ctrlKey && !event.altKey;
+    // Tab goes on to what follows the button.
+    if (event.key === 'Tab') {
+      onClose();
+      return;
+    }
+    if (event.key === 'Escape') onClose();
+    else if (by)
+      entriesNow[at < 0 && by < 0 ? entriesNow.length - 1 : (at + by + entriesNow.length) % entriesNow.length]?.focus();
+    else if (event.key === 'Enter' && event.target === field.current) {
+      const first = listed.find(entry => entry.find);
+      if (first) choose(first);
+    } else if (isLetter && many) {
+      // The letter goes into the field, which has the keyboard before it is typed.
+      field.current!.focus();
+      event.stopPropagation();
+      return;
+    } else if (isLetter) {
+      const named = listed.find(
+        ({ keys, disabled }) => !disabled && keys?.length === 1 && keys[0]!.toLowerCase() === event.key.toLowerCase(),
+      );
+      if (!named) return;
+      choose(named);
+    } else return;
+    event.preventDefault();
+    event.stopPropagation();
+  };
   const groups: MenuEntry[][] = [];
-  for (const entry of entries) {
+  for (const entry of listed) {
     const last = groups.at(-1);
     if (last && last[0]!.group === entry.group) last.push(entry);
     else groups.push([entry]);
   }
   return (
-    <div
-      ref={root}
-      className="k-menu k-solid k-ui"
-      role="menu"
-      aria-label={label}
-      onKeyDown={event => {
-        const by = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0,
-          entriesNow = all();
-        // Tab goes on to what follows the button.
-        if (event.key === 'Tab') {
-          onClose();
-          return;
-        }
-        if (event.key === 'Escape') onClose();
-        else if (by)
-          entriesNow[
-            (entriesNow.indexOf(document.activeElement as HTMLElement) + by + entriesNow.length) % entriesNow.length
-          ]?.focus();
-        else return;
-        event.preventDefault();
-        event.stopPropagation();
-      }}
-    >
-      {children}
+    <div ref={root} className="k-menu k-solid k-ui" role="menu" aria-label={label} onKeyDown={press}>
+      {many && (
+        <input
+          ref={field}
+          className="k-menu__find"
+          type="text"
+          aria-label={find}
+          placeholder={find}
+          autoComplete="off"
+          spellCheck={false}
+          value={typed}
+          onChange={event => setTyped(event.target.value)}
+        />
+      )}
       {groups.map((group, index) => {
-        const heading = group[0]!.group;
+        const heading = group[0]!.group,
+          choices = group[0]!.find;
         return (
           <div
             key={index}
             className="k-menu__group"
+            data-choices={choices || undefined}
             role="group"
             aria-labelledby={heading ? `${id}-${index}` : undefined}
           >
             {heading && <p id={`${id}-${index}`}>{heading}</p>}
-            {group.map(({ label: title, look, disabled, run, icon, keys }) => (
+            {group.map(entry => (
               <button
-                key={title}
+                key={entry.id ?? entry.label}
                 type="button"
-                role="menuitem"
+                role={entry.checked === undefined ? 'menuitem' : entry.find ? 'menuitemradio' : 'menuitemcheckbox'}
+                aria-checked={entry.checked}
                 tabIndex={-1}
                 className="k-row"
-                data-look={look}
-                disabled={disabled}
-                onClick={() => {
-                  onClose();
-                  run();
-                }}
+                data-look={entry.look}
+                data-inset={entry.inset || undefined}
+                disabled={entry.disabled}
+                onClick={() => choose(entry)}
               >
-                <Row title={title} icon={icon} keys={keys} />
+                <MenuRow {...entry} />
               </button>
             ))}
           </div>
@@ -307,6 +372,8 @@ export function MenuButton({
   name = label,
   tip,
   align = 'end',
+  find,
+  onOpen,
   children,
 }: {
   label: string;
@@ -315,17 +382,23 @@ export function MenuButton({
   /** What the button with `children` is called. */ name?: string;
   tip?: string;
   /** Which end of the menu stays with that of the button. */ align?: 'start' | 'end';
+  /** What the field says that narrows many entries down. */ find?: string;
+  onOpen?(): void;
   children?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const show = (wanted: boolean) => {
+    if (wanted && !open) onOpen?.();
+    setOpen(wanted);
+  };
   const opens = {
     'aria-haspopup': 'menu',
     'aria-expanded': open,
-    onClick: () => setOpen(was => !was),
+    onClick: () => show(!open),
     onKeyDown: (event: KeyboardEvent) => {
       if (event.key === 'ArrowDown') {
         event.preventDefault();
-        setOpen(true);
+        show(true);
       }
     },
   } as const;
@@ -341,7 +414,7 @@ export function MenuButton({
       ) : (
         <IconButton icon={icon} label={label} {...opens} />
       )}
-      {open && <ObjectMenu label={label} entries={entries} onClose={() => setOpen(false)} />}
+      {open && <ObjectMenu label={label} entries={entries} find={find} onClose={() => setOpen(false)} />}
     </span>
   );
 }

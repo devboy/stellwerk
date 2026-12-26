@@ -21,7 +21,6 @@ import { ProjectBar, type SaveState } from './ProjectBar';
 import { useKeys } from './useKeys';
 import { LargeSheets } from './LargeSheets';
 import { NoticePlace } from './NoticePlace';
-import { useProjectImport } from './useProjectImport';
 import { useDragTip } from './DragTip';
 import { TagLine } from './TagLine';
 import { useWorkbench } from './useWorkbench';
@@ -47,21 +46,11 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
   const { sheet, openSheet, notify, hand } = workbench;
   const editor = useDefinitionEditor();
   const [importDraft, setImportDraft] = useState(false),
-    [caseDirty, setCaseDirty] = useState(false),
-    [contextVersion, setContextVersion] = useState(0);
-  const importing = useProjectImport(store.importFile, () => {
-    editor.close();
-    setContextVersion(version => version + 1);
-    workbench.select({ kind: 'nothing' });
-    notify({ text: 'Project imported' });
-  });
+    [caseDirty, setCaseDirty] = useState(false);
 
   const features = useFeatures(workbench, view),
     alone = features.find(({ exclusive }) => exclusive);
-  const files = fileActions(workbench, () => {
-      importing.ask();
-      workbench.putBack();
-    }),
+  const files = fileActions(workbench),
     actions = gather([...coreActions(workbench), ...files], features, sheet);
   const { display } = view,
     { lookOnly } = display;
@@ -188,26 +177,14 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
           (!alone || feature === alone) && feature.layer && <ErrorBoundary key={index}>{feature.layer}</ErrorBoundary>,
       )}
 
-      <input
-        ref={importing.input}
-        type="file"
-        accept=".yaml,.yml,.json,application/yaml,text/yaml"
-        aria-label="Choose a project file"
-        hidden
-        onChange={event => {
-          importing.choose(event.target.files?.[0] ?? null);
-          event.target.value = '';
-        }}
-      />
       <LargeSheets
         workbench={workbench}
         store={store}
         editor={editor}
-        contextVersion={contextVersion}
         onImportDraft={setImportDraft}
         onCaseDirty={setCaseDirty}
       />
-      <NoticePlace store={store} view={view} workbench={workbench} importing={importing} />
+      <NoticePlace store={store} view={view} workbench={workbench} />
       {(importDraft || caseDirty || editor.dirty) && sheet === null && (
         <p className="drafts k-ui k-small">Unsaved work in the {caseDirty ? 'case settings' : 'library'}</p>
       )}

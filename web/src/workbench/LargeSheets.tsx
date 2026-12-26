@@ -12,14 +12,12 @@ type Props = {
   workbench: Workbench;
   store: ReturnType<typeof useProject>;
   editor: DefinitionEditor;
-  /** Counts up when another project takes this one's place, so that nothing typed for the old one stays. */
-  contextVersion: number;
   onImportDraft(open: boolean): void;
   onCaseDirty(dirty: boolean): void;
 };
 
 /** The module library and the case settings. They stay there while closed, so that drafts survive. */
-export function LargeSheets({ workbench, store, editor, contextVersion, onImportDraft, onCaseDirty }: Props) {
+export function LargeSheets({ workbench, store, editor, onImportDraft, onCaseDirty }: Props) {
   const { project, sheet, openSheet, change, notify } = workbench,
     disabled = !workbench.canChange || store.busy;
   const opened = definitionOfSheet(sheet);
@@ -68,7 +66,6 @@ export function LargeSheets({ workbench, store, editor, contextVersion, onImport
         onImportDraft={onImportDraft}
       />
       <CaseSettings
-        key={contextVersion}
         project={project}
         warnings={store.warnings}
         open={sheet === 'case'}

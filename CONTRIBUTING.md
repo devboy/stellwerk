@@ -18,7 +18,7 @@ The rules are Go and run twice: in the server on your computer, and as WebAssemb
 | --- | --- |
 | `contract` | everything the web app asks for, with requests, answers and errors; `cmd/contractgen` writes its TypeScript into `web/src/generated`, never edited by hand |
 | `app` | carries out the contract over whatever storage it is given |
-| `project`, `planning`, `library` | the rules of a rack, of its versions and saved patches, and of the module library; no HTTP |
+| `project`, `planning`, `library` | the rules of a rack, of its variations and saved patches, and of the module library; no HTTP |
 | `sharelink`, `sharepage`, `archive`, `modulebundle`, `modulargridcsv`, `panelimage` | what goes in and out: links, share pages, the file with everything, module bundles, CSV, pictures |
 | `filestore`, `durable`, `panelasset`, `share` | what is kept in files: racks, pictures, share pages |
 | `httpapi`, `browser` | the two ways to the contract: HTTP (`cmd/stellwerk`) and WebAssembly (`cmd/stellwerk-wasm`) |
@@ -34,7 +34,7 @@ The rules are Go and run twice: in the server on your computer, and as WebAssemb
 | `views`, `design`, `overlays`, `frames`, `sound` | what the views share: pointer and hand, the look, names at the pointer, pacing, sounds |
 | `rack2d`, `rack3d`, `view3d` | the flat view, the 3D engine, and the React component around it |
 | `spatial` | the views that rearrange the 3D rack: focus, search, signal world, history |
-| `casing`, `catalog`, `planning`, `share`, `keeping` | features: the case, the library, versions and patches, sharing and photos, data kept in the browser |
+| `casing`, `catalog`, `planning`, `share`, `keeping` | features: the case, the library, racks and patches, sharing and photos, data kept in the browser |
 
 One change, a module moved, goes through `views/pressMachine.ts`, `workbench/useHand.ts`, `model/moduleInHand.ts`, `client/session.ts`, `backend`, then `contract`, `app`, `project` and `filestore` or `browser`.
 

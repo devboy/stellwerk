@@ -12,6 +12,7 @@
 .top-left h1 { display: flex; font-size: var(--text-m); font-weight: 620; }
 .rack-name { max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 1279px) { .rack-name { max-width: 112px; } }
+.rack-naming { box-sizing: border-box; width: 240px; min-height: 36px; padding: 0 10px; border: 0; border-radius: var(--round-2); background: var(--lit-more); color: var(--light); font: inherit; }
 .rack-mark { padding: 1px 7px; border-radius: var(--round); background: var(--light); color: var(--ink); font-size: var(--text-s); font-weight: 600; }
 .rack-state { padding: 0 6px; color: var(--light-3); font-size: var(--text-s); white-space: nowrap; }
 .rack-state[data-problem] { color: var(--warn); }
@@ -117,7 +118,7 @@
 .studio[data-exclusive] :is(.floating, .focus-sheet) { display: none; }
 /* While something lies over the whole picture, or it shows something else than the open rack, nothing in it is pointed at. */
 .studio[data-sheet='planning.guide'] .rack2d-module:not(:focus-visible) > .rack2d-panel-instance > .rack2d-panel { stroke: none; }
-.studio:is([data-sheet='planning.guide'], [data-sheet='planning.versions'], [data-sheet='planning.compare']) :is(.floating--label, .grip) { display: none; }
+.studio:is([data-sheet='planning.guide'], [data-sheet='planning.racks'], [data-sheet='planning.compare']) :is(.floating--label, .grip) { display: none; }
 .studio:is([data-covered], [data-sheet='signal']) .focus-sheet { display: none; }
 .studio[data-covered] :is(.floating, .focus-sheet) { display: none; }
 .search-column { width: var(--list-width); max-height: 100%; display: flex; flex-direction: column; }

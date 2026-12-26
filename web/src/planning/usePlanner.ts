@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { PlanningWorkspace, Project, RackVersion, SavedPatch } from '../generated/contracts';
+import type { Case, PlanningWorkspace, Project, RackVersion, SavedPatch } from '../generated/contracts';
 import type { Workbench } from '../workbench/api';
 import { isOpenPatch, type PlacedPatch } from './model/savedPatch';
 import { isLocked, RACK_ID, savedPatches } from './model/workspace';
 import { sameBuild } from './model/build';
+import { rackFamilies, type RackFamily } from './model/racks';
 import { plannerContext } from './planner/context';
 import { patchActions } from './planner/patchActions';
 import { useDeletedElsewhere } from './planner/useDeletedElsewhere';
 import { useLeftovers } from './planner/useLeftovers';
 import { useShownVersion } from './planner/useShownVersion';
-import { versionActions } from './planner/versionActions';
+import { rackActions } from './planner/rackActions';
 import { rackOfVersion } from './store/planningClient';
 import { useOutsideChange } from './store/useOutsideChange';
 import { usePlanningWorkspace } from './store/usePlanningWorkspace';
@@ -17,11 +18,13 @@ import { usePlanningWorkspace } from './store/usePlanningWorkspace';
 /** What could not be placed when a patch was opened. */
 export type Leftovers = Omit<PlacedPatch, 'project'> & { patchName: string };
 
-/** Everything that can be done with versions and saved patches, in words the sheets and keys share. */
+/** Everything that can be done with racks and saved patches, in words the sheets and keys share. */
 export type Planner = {
   workbench: Workbench;
   workspace: PlanningWorkspace;
+  /** Every rack and variation; the open one also if it has just been deleted. */
   versions: readonly RackVersion[];
+  families: readonly RackFamily[];
   patches: readonly SavedPatch[];
   open: RackVersion;
   locked: boolean;
@@ -29,19 +32,26 @@ export type Planner = {
   allowsWhileLocked(before: Project, after: Project): boolean;
   /** What another program did to the real rack while it was locked, or null. */
   changedOutside: string | null;
-  openVersion(id: string): Promise<boolean>;
-  startIdea(fromId: string, name: string): Promise<boolean>;
-  keepCopy(fromId: string, name: string): Promise<boolean>;
-  /** Starts an empty rack with the same module library and opens case mode, to choose its case. */
-  newRack(name: string): Promise<boolean>;
+  openRack(id: string): Promise<boolean>;
+  /** Opens a copy of this as a new variation, and gives back its id. */
+  duplicate(id: string): Promise<string | null>;
+  /** Starts an empty rack in this case, with the module library of the open one. */
+  newRack(name: string, inCase: Case): Promise<boolean>;
+  /** Adds the rack of a project file and opens it. */
+  addFile(file: File): Promise<boolean>;
+  /** Keeps the rack of a share link as a rack of its own and opens it. */
+  keepLinked(link: string, name: string): Promise<boolean>;
   rename(id: string, name: string): Promise<boolean>;
+  /** Deletes a variation, or a rack with its variations. It can be brought back. */
   remove(id: string): Promise<boolean>;
-  restore(id: string): Promise<boolean>;
-  /** Rebuilds the rack itself like this version, and keeps how it was as a version. */
-  makeCurrent(id: string): Promise<boolean>;
+  restore(ids: readonly string[]): Promise<boolean>;
+  /** Makes a variation a rack of its own. */
+  detach(id: string): Promise<boolean>;
+  /** Rebuilds one rack like another, and keeps how it was as a variation of it. */
+  makeLike(targetId: string, sourceId: string): Promise<boolean>;
   /** Whether the modules of the rack are locked and it would have to be built differently first. */
-  needsRebuilding(id: string): Promise<boolean>;
-  /** Locks the modules of the open version in place, or lets them move again. */
+  needsRebuilding(targetId: string, sourceId: string): Promise<boolean>;
+  /** Locks the modules of the open rack in place, or lets them move again. */
   setLocked(locked: boolean): Promise<boolean>;
   /** Takes what another program did to the real rack as right. */
   acceptChange(): Promise<boolean>;
@@ -60,8 +70,6 @@ export type Planner = {
   clearCables(): Promise<boolean>;
   leftovers: Leftovers | null;
   forgetLeftovers(): void;
-  /** Keeps the rack of a share link as a version of its own and opens it. */
-  keepLinked(link: string, name: string): Promise<boolean>;
 };
 export type PlannerState = { planner: Planner | null; problem: string | null; retry(): void; restore(): void };
 
@@ -75,7 +83,7 @@ export function usePlanner(workbench: Workbench): PlannerState {
   const shown = useShownVersion(latest, workspace);
   const leftovers = useLeftovers(openId, project);
 
-  /** The two ways the rack is meant to be built after an idea was taken over: undo and redo go between them, also while it is locked. */
+  /** The two ways the rack is meant to be built after one rack was made like another: undo and redo go between them, also while it is locked. */
   const [takenOver, setTakenOver] = useState<readonly Project[]>([]);
   const allowsWhileLocked = useCallback(
     (before: Project, after: Project) => sameBuild(before, after) || takenOver.some(agreed => sameBuild(agreed, after)),
@@ -101,6 +109,7 @@ export function usePlanner(workbench: Workbench): PlannerState {
       workbench,
       workspace,
       versions,
+      families: rackFamilies(workspace),
       patches: savedPatches(workspace),
       open: workspace.versions.find(item => item.id === openId) ?? workspace.versions[0]!,
       locked: isLocked(workspace, openId),
@@ -110,7 +119,7 @@ export function usePlanner(workbench: Workbench): PlannerState {
       unsavedCables: project.patch.connections.length > 0 && !openPatch,
       leftovers: leftovers.found,
       forgetLeftovers: leftovers.forget,
-      ...versionActions(context, setTakenOver),
+      ...rackActions(context, setTakenOver),
       ...patchActions(context, project, leftovers),
     };
   };

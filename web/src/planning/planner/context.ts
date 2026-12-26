@@ -4,12 +4,12 @@ import type { Workbench } from '../../workbench/api';
 import type { usePlanningWorkspace } from '../store/usePlanningWorkspace';
 import type { ShownVersion } from './useShownVersion';
 
-/** What the actions on versions and patches are made of: the workbench as it is now, the stored list, and how to say things. */
+/** What the actions on racks and patches are made of: the workbench as it is now, the stored list, and how to say things. */
 export type PlannerContext = ShownVersion & {
   latest: RefObject<Workbench>;
   store: ReturnType<typeof usePlanningWorkspace>;
   workspace: PlanningWorkspace;
-  /** The version on the workbench. */
+  /** The rack on the workbench. */
   openId: string;
   say(text: string, undo?: () => void): void;
   /** One change of the stored list. */

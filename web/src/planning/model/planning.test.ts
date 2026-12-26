@@ -8,7 +8,7 @@ import { comparisonPicture } from './comparisonPicture.ts';
 import { historyStates } from './historyStates.ts';
 import { capturePatch, clearPatch, isOpenPatch, placePatch } from './savedPatch.ts';
 import { describeRebuilt } from './describeRebuilt.ts';
-import { isOwnRack, RACK_ID } from './workspace.ts';
+
 import { rackDuring, unpatched } from './rackDuring.ts';
 import { patchSteps, rebuildSteps } from './steps.ts';
 
@@ -244,14 +244,6 @@ test('a comparison tells what is different about the case', () => {
     [`${row.label}, width`],
   );
   assert.ok(!isSame(compareRacks(before, after)));
-});
-
-test('only copies are marked as tries: the rack and a rack started empty stand for themselves', () => {
-  const version = (id: string, fromId?: string) => ({ id, name: id, createdAt: '', fromId });
-  assert.deepEqual(
-    [version(RACK_ID), version('empty'), version('copy', RACK_ID), version('copy-of-empty', 'empty')].map(isOwnRack),
-    [true, true, false, false],
-  );
 });
 
 test('a saved control value that does not fit any more is left out and named', () => {

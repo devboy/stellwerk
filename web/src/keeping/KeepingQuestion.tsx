@@ -18,7 +18,7 @@ export function KeepingQuestion({ sheet, file, files, storage: { said, kept, dis
   const { busy, opened } = files;
   if (sheet === OPENING && file)
     return (
-      <Ask title={`Open ${file.name}?`} text="It takes the place of every rack, version and saved patch here.">
+      <Ask title={`Open ${file.name}?`} text="It takes the place of every rack and saved patch here.">
         <Button disabled={busy} onClick={() => void files.save()}>
           Save mine first
         </Button>

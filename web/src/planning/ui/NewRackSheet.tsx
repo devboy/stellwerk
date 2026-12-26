@@ -1,0 +1,81 @@
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import type { Case } from '../../generated/contracts';
+import { Button, ListRow, Sheet, TextField } from '../../design';
+import { entryOf, otherCase } from '../../model/caseChange';
+import { counted } from '../../model/counted';
+import { CASES } from '../../model/libraryCases';
+import { travelSize } from '../../model/travelCase';
+import { Rows } from './parts';
+
+const inWords = (value: Case) => {
+  const size = travelSize(value);
+  return size
+    ? `${size.hp} HP, ${counted(size.rows, 'row')}${size.base ? ' and a base' : ''}`
+    : counted(value.rows.length, 'row');
+};
+
+/** The cases of the library and, if the open rack has one of its own, that one; each empty and sized like the open one. */
+function choicesFor(open: Case): { chosen: number; cases: Case[] } {
+  const entry = entryOf(open),
+    cases = CASES.map(item => otherCase(open, item));
+  if (!entry) cases.unshift(open);
+  return {
+    chosen: entry ? CASES.indexOf(entry) : 0,
+    cases: cases.map(value => ({ ...value, placements: [] })),
+  };
+}
+
+/** A name and a case is all a new rack needs. */
+export function NewRackSheet({
+  open,
+  proposal,
+  onStart,
+  onClose,
+}: {
+  /** The case of the open rack. */ open: Case;
+  proposal: string;
+  /** Resolves once the rack is there, or could not be started. */ onStart(
+    name: string,
+    inCase: Case,
+  ): Promise<unknown>;
+  onClose(): void;
+}) {
+  const [{ cases, chosen: first }] = useState(() => choicesFor(open)),
+    [chosen, setChosen] = useState(first),
+    [name, setName] = useState(proposal),
+    [busy, setBusy] = useState(false),
+    form = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    const input = form.current?.querySelector('input');
+    input?.focus({ preventScroll: true });
+    input?.select();
+  }, []);
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    if (busy || !name.trim()) return;
+    setBusy(true);
+    void onStart(name.trim(), cases[chosen]!).finally(() => setBusy(false));
+  };
+  return (
+    <Sheet size="beside" title="New rack" onClose={onClose}>
+      <form ref={form} className="planning-new" data-testid="planning-new" onSubmit={submit}>
+        <TextField label="Name" type="text" value={name} maxLength={200} autoComplete="off" onChange={setName} />
+        <Rows label="Case">
+          {cases.map((value, index) => (
+            <ListRow
+              key={value.name}
+              title={value.name}
+              detail={inWords(value)}
+              icon="rack"
+              on={index === chosen}
+              onClick={() => setChosen(index)}
+            />
+          ))}
+        </Rows>
+        <Button look="main" submit disabled={busy || !name.trim()}>
+          Start
+        </Button>
+      </form>
+    </Sheet>
+  );
+}

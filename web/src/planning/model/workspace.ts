@@ -2,15 +2,13 @@ import type { PlanningWorkspace, RackVersion, SavedPatch } from '../../generated
 import type { PatchContent } from './savedPatch.ts';
 import { freeName } from '../../model/names.ts';
 
-/** The version whose content is the project file itself. It is always there. */
+/** The version whose content is the project file itself. It is always listed. */
 export const RACK_ID = 'rack';
 
 export const versions = ({ versions: all }: PlanningWorkspace): RackVersion[] =>
   all.filter(({ deletedAt }) => !deletedAt);
 export const savedPatches = ({ patches }: PlanningWorkspace): SavedPatch[] =>
   patches.filter(({ deletedAt }) => !deletedAt);
-/** The rack you own and every rack started empty stand for themselves; the others are copies made to try something. */
-export const isOwnRack = ({ id, fromId }: RackVersion) => id === RACK_ID || !fromId;
 export const deletedOnes = ({ versions: all, patches }: PlanningWorkspace) => ({
   versions: all.filter(({ deletedAt }) => deletedAt),
   patches: patches.filter(({ deletedAt }) => deletedAt),
@@ -37,10 +35,16 @@ const changePatch = (
 
 export const renameVersion = (workspace: PlanningWorkspace, id: string, name: string) =>
   changeVersion(workspace, id, version => ({ ...version, name }));
-export const deleteVersion = (workspace: PlanningWorkspace, id: string) =>
-  changeVersion(workspace, id, version => ({ ...version, deletedAt: now() }));
-export const restoreVersion = (workspace: PlanningWorkspace, id: string) =>
-  changeVersion(workspace, id, version => without(version, 'deletedAt'));
+/** Makes a variation a rack of its own. */
+export const detachVersion = (workspace: PlanningWorkspace, id: string) =>
+  changeVersion(workspace, id, version => without(version, 'fromId'));
+/** Marks them as deleted at the same moment, so that they can be brought back together. */
+export function deleteVersions(workspace: PlanningWorkspace, ids: readonly string[]): PlanningWorkspace {
+  const deletedAt = now();
+  return ids.reduce((next, id) => changeVersion(next, id, version => ({ ...version, deletedAt })), workspace);
+}
+export const restoreVersions = (workspace: PlanningWorkspace, ids: readonly string[]) =>
+  ids.reduce((next, id) => changeVersion(next, id, version => without(version, 'deletedAt')), workspace);
 
 export const markRealRack = (workspace: PlanningWorkspace, versionId: string): PlanningWorkspace => ({
   ...workspace,

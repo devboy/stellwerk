@@ -133,6 +133,10 @@ type VersionCopy struct {
 	Name     string `json:"name"`
 	// Empty leaves out all modules and cables: a new rack.
 	Empty bool `json:"empty,omitempty"`
+	// Case is what a new rack stands in; without one, the case of the rack it starts from.
+	Case *project.Case `json:"case,omitempty"`
+	// YAML is the text of a project file; the new rack then holds its project. Without a name it is called like that.
+	YAML string `json:"yaml,omitempty"`
 	// Link is the code of a share link; the new version then holds its rack, and FromID is not used.
 	Link string `json:"link,omitempty"`
 }
