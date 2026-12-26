@@ -21,7 +21,7 @@ make run
 
 Then open http://127.0.0.1:8123. What you change is saved in `.studio/`.
 
-To hang posters of your own in the studio, put up to four pictures (JPG, PNG or WebP, up to 12 MB each) into `.studio/posters/` and reload. They hang in the order of their names and stay on your computer.
+To hang posters of your own in the studio, put up to four pictures (JPG, PNG or WebP, up to 12 MB each) into `.studio/posters/` and reload. They hang in the order of their names and stay on your computer. Files whose names differ only in the last part, such as `1-night-front.jpg` and `2-night-lineup.jpg`, hang side by side.
 
 ## Add a module
 

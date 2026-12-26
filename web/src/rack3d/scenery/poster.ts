@@ -8,7 +8,9 @@ import { lineHeight } from './wallRow.ts';
 /** A 50 x 70 cm sheet, the largest that fits between rack and speaker in the first view. */
 const PRINT = { width: 500, height: 707 };
 /** A picture narrower than this has no room beside the rack, so the poster hangs above it. */
-const NARROW = 1.25;
+export const NARROW = 1.25;
+/** The height of the line there, above the floor. */
+export const ABOVE_THE_CASE = 1450;
 
 export type Poster = SceneryPiece & {
   /** Hangs it where a picture of this aspect has it in sight. Returns whether it moved. */
@@ -25,7 +27,7 @@ export function buildPoster(layout: WorkspaceLayout, assets: StudioAssets): Post
 
   const spot = (next: WorkspaceLayout): [number, number, number] => [
     narrow ? next.poster.narrow : next.poster.wide,
-    lineHeight(next, narrow ? 1450 : undefined),
+    lineHeight(next, narrow ? ABOVE_THE_CASE : undefined),
     next.room.minZ + POSTER.onPanels,
   ];
 

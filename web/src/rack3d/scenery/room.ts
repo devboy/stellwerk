@@ -149,8 +149,8 @@ function roomMeshes(layout: WorkspaceLayout, finishes: Finishes): THREE.Group {
 
   const line = (group: THREE.Group, x: number) =>
     group.add(wallBox({ width: TRIM, height, depth: 9 }, finishes.timber, 'trim-line', [x, height / 2, 0]));
-  const absorber = (group: THREE.Group, x: number, w: number, h: number, y: number) => {
-    const count = Math.max(1, Math.round(w / 620)),
+  const absorber = (group: THREE.Group, x: number, w: number, h: number, y: number, pieces?: number) => {
+    const count = pieces ?? Math.max(1, Math.round(w / 620)),
       each = w / count;
     for (let index = 0; index < count; index += 1) {
       group.add(
@@ -185,7 +185,9 @@ function roomMeshes(layout: WorkspaceLayout, finishes: Finishes): THREE.Group {
     // Positive wall-local x runs toward the back on the left wall and toward the front on the right wall.
     const along = (z: number) => sign * (centerZ - z);
     for (const z of SIDE_WALL.piers) pier(group, along(room.minZ + z));
-    for (const z of SIDE_WALL.panels) absorber(group, along(room.minZ + z), SIDE_WALL.panel, 1500, 1330);
+    // One panel each, from pier to pier: what hangs on it has no seam behind.
+    for (const { from, to } of SIDE_WALL.panels)
+      absorber(group, along(room.minZ + (from + to) / 2), to - from + 12, 1500, 1330, 1);
     for (const z of [980, 1680, 3120, 3820, 5180, 5880]) line(group, along(room.minZ + z));
   }
   const { minX, maxX } = layout.desk;

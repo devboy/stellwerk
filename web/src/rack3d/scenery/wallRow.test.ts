@@ -6,19 +6,21 @@ import { createCaseKit } from '../body/kit.ts';
 import { buildCabinet } from '../cabinet.ts';
 import { planWorkspace } from '../workspaceLayout.ts';
 import { SIDE_WALL } from './sideWall.ts';
-import { wallRow, type Hung } from './wallRow.ts';
+import { AIR, lineHeight, wallRow, type Hung } from './wallRow.ts';
 
 const cabinet = buildCabinet({ case: { banks: LAKE_BUILT.banks, rows: LAKE_BUILT.rows } } as Project, createCaseKit());
-const listed: Hung[] = [
-  { width: 512, wall: 'right' },
-  { width: 512, wall: 'right' },
-  { width: 592, wall: 'left' },
-  { width: 492, wall: 'left' },
+/** What the `wall` branch lists, and two of the user's own. */
+const frames: Hung[] = [
+  { width: 472, wall: 'right' },
+  { width: 492, wall: 'right', group: 'tresor' },
+  { width: 492, wall: 'right', group: 'tresor' },
+  { width: 592, wall: 'left', group: 'berghain' },
+  { width: 492, wall: 'left', group: 'berghain' },
+  { width: 702, wall: 'right' },
+  { width: 470, wall: 'right' },
 ];
-const own: Hung = { width: 702, wall: 'right' };
-const frames = [...listed, own, own, own, own];
 
-test('on every desk the pictures hang on the side walls, on one line, apart and clear of the piers', () => {
+test('on every desk pictures hang on one line with air around them, and a group side by side on one wall', () => {
   for (let at = -2400; at <= 2400; at += 100) {
     const layout = planWorkspace(cabinet.bounds, undefined, [
       {
@@ -29,18 +31,33 @@ test('on every desk the pictures hang on the side walls, on one line, apart and 
     const { room } = layout;
     const spots = wallRow(layout, frames);
     assert.equal(spots.filter(Boolean).length, frames.length, `all hung at ${at}`);
-    const row = spots.map((spot, index) => ({ ...spot!, width: frames[index]!.width }));
-    assert.equal(new Set(row.map(spot => spot.y)).size, 1, `one line at ${at}`);
+    const row = spots.map((spot, index) => ({ ...spot!, ...frames[index]! }));
+    const edges = [0, ...SIDE_WALL.piers.flatMap(z => [z - SIDE_WALL.pier / 2, z + SIDE_WALL.pier / 2])];
     row.forEach((spot, index) => {
-      assert.notEqual(spot.turn, 0, `on a side wall at ${at}`);
+      assert.ok(Math.abs(spot.y - lineHeight(layout)) <= 30, `on the line at ${at}`);
       const from = spot.z - room.minZ - spot.width / 2,
         to = from + spot.width;
-      assert.ok(from >= 0 && to <= room.maxZ - room.minZ, `wall at ${at}: ${from}`);
-      for (const pier of SIDE_WALL.piers)
-        assert.ok(to <= pier - SIDE_WALL.pier / 2 || from >= pier + SIDE_WALL.pier / 2, `pier at ${at}: ${from}`);
-      for (const other of row.slice(index + 1))
-        if (other.turn === spot.turn)
-          assert.ok(Math.abs(spot.z - other.z) >= (spot.width + other.width) / 2, `overlap at ${at}: ${from}`);
+      for (const edge of [...edges, room.maxZ - room.minZ])
+        assert.ok(edge <= from - AIR.edge || edge >= to + AIR.edge, `air to the edge ${edge} at ${at}: ${from}`);
+      for (const other of row.slice(index + 1)) {
+        if (other.turn !== spot.turn) continue;
+        const air = Math.abs(spot.z - other.z) - (spot.width + other.width) / 2,
+          least = spot.group && spot.group === other.group ? AIR.together : AIR.apart;
+        assert.ok(air >= least - 1e-6, `${air} between two at ${at}`);
+      }
     });
+    for (const [one, two] of [
+      [1, 2],
+      [3, 4],
+    ] as const) {
+      assert.equal(row[one]!.turn, row[two]!.turn, `one wall at ${at}`);
+      const air = Math.abs(row[one]!.z - row[two]!.z) - (row[one]!.width + row[two]!.width) / 2;
+      assert.ok(Math.abs(air - AIR.together) < 1e-6, `side by side at ${at}`);
+    }
   }
+});
+
+test('a picture that no free stretch holds with its air is left off', () => {
+  const [spot] = wallRow(planWorkspace(cabinet.bounds), [{ width: 2000, wall: 'right' }]);
+  assert.equal(spot, undefined);
 });
