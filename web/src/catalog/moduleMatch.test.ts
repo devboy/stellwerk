@@ -17,6 +17,7 @@ test('a word that begins a kind finds the module by it, singular or plural, with
   assert.equal(matchModule(['dr'], drum)!.excerpt, null);
   assert.equal(matchModule(['utilities'], module(['A'], 'B', '', ['utility']))!.field, 'kind');
   assert.equal(matchModule(['vca'], module(['A'], 'B', '', ['mixer']))!.field, 'kind');
+  assert.equal(matchModule(['s'], drum), null);
 });
 
 test('a kind is found before a mere mention of the same word in a description', () => {

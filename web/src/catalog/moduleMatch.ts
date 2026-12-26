@@ -36,8 +36,8 @@ const STANDS_FOR = [
 /** About how much of a description is shown before and after what was found in it. */
 const EXCERPT = { before: 14, length: 44 };
 
-/** Plural and singular alike: "drums" is "drum", "utilities" is "utility". */
-const stem = (word: string): string => word.replace(/ies$/, 'y').replace(/s$/, '');
+/** Plural and singular alike: "drums" is "drum", "utilities" is "utility". The first letters of a word stay as they are. */
+const stem = (word: string): string => (word.length > 3 ? word.replace(/ies$/, 'y').replace(/s$/, '') : word);
 
 /** The words that find each kind: its key and the words of its label, which "and" is not. */
 const KIND_WORDS = Object.fromEntries(
