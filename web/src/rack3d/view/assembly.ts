@@ -99,6 +99,7 @@ export function assembleRack(host: HTMLElement, { props, changed, moved, ...pipe
       lights.setViewport(...lines);
       cables.factory.rims.setViewport(lines[0]);
       rig.setAspect(width / height);
+      if (room.shape(width / height)) changed();
     },
     dispose() {
       hardware.dispose();

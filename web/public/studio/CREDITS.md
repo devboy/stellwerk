@@ -79,3 +79,9 @@ All assets are CC0 1.0 unless noted. Hashes are SHA-256 of the files as shipped.
 - `roughness.webp` 8ab58ca35240914b911660a3793ff263ecb6afc7d883eb3eb2badf6cf44f68a9
 
 Rug note: Caucasian "Dragon Carpet", not Persian. Normal and roughness maps are procedurally generated, not from the photo.
+
+## poster
+- Source: the poster of the Otium night, 6 April 2024, Cologne, reduced to a small picture
+- Licence: not covered by the licence of the project; the poster belongs to its makers and is used with the owner's permission
+
+- `color.webp` 2f11481ac01f025ba5142cae6946117632a2ccbefd5d2d0c0c6616de78351881
