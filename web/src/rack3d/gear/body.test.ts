@@ -11,10 +11,12 @@ import {
   putSide,
   shadeGeometry,
   shellBlocks,
+  sideCovers,
   sideFrame,
   solidBlocks,
   standOf,
   wholeSide,
+  type GearStand,
 } from './body.ts';
 
 const sloped: GearBody = {
@@ -126,14 +128,7 @@ test('a panel between cheeks runs from edge to edge below them, and leaves nothi
     ...sloped,
     recesses: [{ side: 'top', marginsMm: { left: 20, right: 20 }, depthMm: 7 }],
   };
-  const out = sideFrame('top', cheeks, stand),
-    mesh = new THREE.Mesh(bodyGeometry(cheeks, stand));
-  /** How far below the top one meets the case, straight down at this place. */
-  const deep = (x: number, y: number) => {
-    const from = new THREE.Vector3(x, -y, 50).applyMatrix4(out),
-      down = new THREE.Vector3(0, 0, -1).transformDirection(out);
-    return new THREE.Raycaster(from, down).intersectObject(mesh)[0]!.distance - 50;
-  };
+  const deep = depthAt(cheeks, stand);
   const length = Math.hypot(220, 39);
   for (const y of [6, length / 2, length - 6]) {
     for (const x of [21, 190, 359]) assert.ok(Math.abs(deep(x, y) - 7) < 1e-3, `${x} ${y}: ${deep(x, y)}`);
@@ -150,6 +145,61 @@ test('a panel between cheeks runs from edge to edge below them, and leaves nothi
   );
   const high = across.map(({ points }) => Math.max(...points.map(({ y }) => y)));
   assert.ok(high[0]! < high[1]! - 6 && across.every(({ points }) => Math.min(...points.map(({ y }) => y)) === 0));
+});
+
+/** How far below the top one meets a case, straight down at a place on it. */
+function depthAt(body: GearBody, at: GearStand) {
+  const out = sideFrame('top', body, at),
+    down = new THREE.Vector3(0, 0, -1).transformDirection(out),
+    mesh = new THREE.Mesh(bodyGeometry(body, at));
+  return (x: number, y: number) =>
+    new THREE.Raycaster(new THREE.Vector3(x, -y, 50).applyMatrix4(out), down).intersectObject(mesh)[0]!.distance - 50;
+}
+
+test('several fields lie on one side, a deep one that runs out over its edges beside shallow ones', () => {
+  const synth: GearBody = {
+    ...sloped,
+    recesses: [
+      { side: 'top', marginsMm: { top: 120 }, depthMm: 15 },
+      { side: 'top', marginsMm: { bottom: 200 }, depthMm: 6 },
+      { side: 'top', marginsMm: { top: 60, right: 300, bottom: 130, left: 20 }, depthMm: 3 },
+    ],
+  };
+  const deep = depthAt(synth, stand);
+  for (const [x, y, wanted] of [
+    [190, 10, 6],
+    [10, 10, 6],
+    [190, 60, 0],
+    [50, 75, 3],
+    [10, 75, 0],
+    [190, 110, 0],
+    [190, 180, 15],
+    [5, 180, 15],
+  ] as const)
+    assert.ok(Math.abs(deep(x, y) - wanted) < 0.01, `${x} ${y}: ${deep(x, y)}`);
+  // The deep one takes the upper piece of the front away, over its whole width, and none of the back but the strip.
+  const slope = Math.cos(Math.atan2(39, 220)),
+    front = sideCovers('front', synth, stand),
+    back = sideCovers('back', synth, stand);
+  assert.ok(!front(190, -15 / slope + 1) && front(190, -15 / slope - 1));
+  assert.ok(!back(190, -5) && back(190, -7));
+});
+
+test('hollows on one side each keep their place', () => {
+  const box: GearBody = {
+    ...sloped,
+    recesses: [
+      { ...field, side: 'top', marginsMm: { top: 10, right: 200, bottom: 10, left: 10 } },
+      { ...field, side: 'top', depthMm: 4, marginsMm: { top: 10, right: 10, bottom: 10, left: 200 } },
+    ],
+  };
+  const deep = depthAt(box, stand);
+  for (const [x, wanted] of [
+    [90, 2],
+    [190, 0],
+    [290, 4],
+  ] as const)
+    assert.ok(Math.abs(deep(x, 110) - wanted) < 0.01, `${x}: ${deep(x, 110)}`);
 });
 
 test('one can point at what stands low in a field, for the case hides only what lies below its floor', () => {

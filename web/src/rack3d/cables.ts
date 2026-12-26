@@ -52,13 +52,17 @@ export type CableRender = Pick<
 };
 /** Which movements to play: the sway after a module moved, and the way from the user's hand to its final shape. */
 export type CableMotion = { sways: boolean; arrives: boolean };
-export type CableFactory = {
+/** Cables that are drawn together, and so have to be in one frame. */
+export type CableSet = {
   create(): CableRender;
+  /** Draws the cables made with `create`; it belongs where they are. */
+  together: THREE.Object3D;
+};
+export type CableFactory = {
+  createSet(): CableSet;
   createBody(): CableBody;
   rims: CableRims;
   contacts: ContactShadows;
-  /** Draws the cables made with `create` together; it belongs where they are. */
-  together: THREE.Object3D;
   /** One of each thing cables are drawn with, for building the shaders before they are needed. */
   samples(): readonly THREE.Object3D[];
   dispose(): void;
@@ -242,23 +246,34 @@ function createCable(body: CableBody, leave: () => void): CableRender {
 export function createCableFactory(): CableFactory {
   const shapes = createPlugShapes(),
     rims = createCableRims(),
-    contacts = createContactShadows(),
-    batch = createCableBatch(shapes, contacts);
+    contacts = createContactShadows();
+  const batches: ReturnType<typeof createCableBatch>[] = [];
+  const createBatch = () => {
+    const batch = createCableBatch(shapes, contacts);
+    batches.push(batch);
+    return batch;
+  };
   const createBody = () => createCableBody(shapes, rims, contacts);
-  let alone: CableBody | null = null;
+  let alone: CableBody | null = null,
+    sampled: ReturnType<typeof createBatch> | null = null;
   return {
-    create() {
-      const body = createBody();
-      return createCable(body, batch.add(body.look));
+    createSet() {
+      const batch = createBatch();
+      return {
+        create() {
+          const body = createBody();
+          return createCable(body, batch.add(body.look));
+        },
+        together: batch.object,
+      };
     },
     createBody,
     rims,
     contacts,
-    together: batch.object,
-    samples: () => [(alone ??= createBody()).object, ...batch.samples()],
+    samples: () => [(alone ??= createBody()).object, ...(sampled ??= createBatch()).samples()],
     dispose() {
       alone?.dispose();
-      batch.dispose();
+      for (const batch of batches) batch.dispose();
       shapes.dispose();
       rims.dispose();
       contacts.dispose();

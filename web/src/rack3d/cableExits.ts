@@ -13,6 +13,8 @@ export type CoveredPlug = {
   normal: THREE.Vector3;
   /** Where its cable goes. */
   toward: THREE.Vector3 | null;
+  /** Where its thing stands. Angles are chosen as the thing sees them, so that moving it changes none. */
+  stand?: THREE.Matrix4 | null;
 };
 
 const CABLE_RADIUS = 1.75,
@@ -73,11 +75,13 @@ export function exitSolids({ seat, normal }: Pick<CoveredPlug, 'seat' | 'normal'
   };
 }
 
-/** Down the panel, or towards the player on a flat one. */
-function downOn(normal: THREE.Vector3): THREE.Vector3 {
+/** Down the panel, or towards the front of its thing on a flat one. */
+function downOn(normal: THREE.Vector3, stand?: THREE.Matrix4 | null): THREE.Vector3 {
   const down = new THREE.Vector3(0, -1, 0).addScaledVector(normal, normal.y);
-  if (down.lengthSq() < 0.05) down.set(0, 0, 1).addScaledVector(normal, -normal.z);
-  return down.normalize();
+  if (down.lengthSq() >= 0.05) return down.normalize();
+  down.set(0, 0, 1);
+  if (stand) down.transformDirection(stand);
+  return down.addScaledVector(normal, -down.dot(normal)).normalize();
 }
 
 /** Jacks closer together than this stand in a block, where hands alternate the angles of what they stack. */
@@ -90,10 +94,14 @@ const COLUMN_MM = 10.16,
  * How a hand would turn it in a block of jacks: cornerwise, where there is air above the neighbours, left or right by
  * the column, and down or up by the row, so that neither two neighbours nor two of a stack meet.
  */
-function byHand({ seat, normal }: CoveredPlug, down: THREE.Vector3, level: number): THREE.Vector3 {
-  const right = normal.clone().cross(down);
-  const column = Math.floor(seat.dot(right) / COLUMN_MM),
-    row = Math.floor(seat.dot(down) / ROW_MM);
+function byHand({ seat, normal, stand }: CoveredPlug, down: THREE.Vector3, level: number): THREE.Vector3 {
+  const right = normal.clone().cross(down),
+    within = seat.clone();
+  if (stand) within.sub(new THREE.Vector3().setFromMatrixPosition(stand));
+  // Rounded, so that a jack on the edge of a column stays in it however its thing is turned.
+  const pitches = (along: THREE.Vector3, pitch: number) => Math.floor(Math.round(within.dot(along) * 10) / 10 / pitch);
+  const column = pitches(right, COLUMN_MM),
+    row = pitches(down, ROW_MM);
   const side = right.multiplyScalar(column % 2 ? 1 : -1);
   return side.addScaledVector(down, (row + level + Math.floor(column / 2)) % 2 ? -1 : 1).normalize();
 }
@@ -123,7 +131,7 @@ export function chooseExits(
     const flares = others.map(({ flare }) => flare),
       roots = others.map(({ root }) => root);
     const own = chosen.filter(({ jack }) => jack === plug.jack);
-    const down = downOn(plug.normal),
+    const down = downOn(plug.normal, plug.stand),
       wanted = plug.toward && plug.toward.clone().sub(plug.seat).projectOnPlane(plug.normal);
     const jackAt = columns.get(plug.jack)!.from,
       inBlock = [...columns].some(([jack, { from }]) => jack !== plug.jack && from.distanceTo(jackAt) < BLOCK_MM);
