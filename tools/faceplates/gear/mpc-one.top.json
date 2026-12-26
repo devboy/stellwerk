@@ -1,0 +1,517 @@
+{
+  "variants": {
+    "akai/mpc-one.top": {
+      "ink": "#f0f0ec",
+      "finish": "satin",
+      "black": "#141416",
+      "white": "#f0f0ec",
+      "hole": "#050506",
+      "lamp": "#4a1a1c",
+      "metal": "#b9bbbe",
+      "case": "#0c0c0e",
+      "panel": "#1d1d1f",
+      "second": "#e0444a",
+      "well": "#0b0b0c"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 237.02,
+      "y": 48.81,
+      "d": 2.2,
+      "color": "$lamp"
+    },
+    {
+      "x": 242.59,
+      "y": 48.81,
+      "d": 2.2,
+      "color": "$lamp"
+    },
+    {
+      "x": 248.54,
+      "y": 48.81,
+      "d": 2.2,
+      "color": "$lamp"
+    },
+    {
+      "x": 254.12,
+      "y": 48.81,
+      "d": 2.2,
+      "color": "$lamp"
+    },
+    {
+      "x": 167.47,
+      "y": 237.35,
+      "d": 1.6,
+      "color": "$lamp"
+    },
+    {
+      "x": 189.61,
+      "y": 237.35,
+      "d": 1.6,
+      "color": "$lamp"
+    },
+    {
+      "x": 233.89,
+      "y": 237.35,
+      "d": 1.6,
+      "color": "$lamp"
+    }
+  ],
+  "print": [
+    {
+      "text": "MPC ONE",
+      "at": [92.77, 10.43],
+      "cap": 3.4,
+      "weight": 750
+    },
+    {
+      "text": "AKAI",
+      "at": [242.39, 25.34],
+      "cap": 3.4,
+      "weight": 750
+    },
+    {
+      "text": "Q-LINK",
+      "at": [245.14, 56.26],
+      "cap": 2.1
+    },
+    {
+      "text": "BANK",
+      "at": [244.9, 90.92],
+      "cap": 2.24
+    },
+    {
+      "line": [
+        [227.45, 90.92],
+        [238.59, 90.92]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [251.21, 90.92],
+        [263.09, 90.92]
+      ],
+      "weight": "hair"
+    },
+    {
+      "text": "A",
+      "at": [234.08, 97.99],
+      "cap": 1.96
+    },
+    {
+      "text": "E",
+      "at": [234.01, 109.17],
+      "cap": 1.82,
+      "color": "$second",
+      "over": false
+    },
+    {
+      "text": "B",
+      "at": [256.35, 97.99],
+      "cap": 1.96
+    },
+    {
+      "text": "F",
+      "at": [256.27, 109.17],
+      "cap": 1.82,
+      "color": "$second",
+      "over": false
+    },
+    {
+      "text": "C",
+      "at": [233.95, 117.37],
+      "cap": 1.96
+    },
+    {
+      "text": "G",
+      "at": [233.88, 128.55],
+      "cap": 1.82,
+      "color": "$second",
+      "over": false
+    },
+    {
+      "text": "D",
+      "at": [256.21, 117.37],
+      "cap": 1.96
+    },
+    {
+      "text": "H",
+      "at": [256.12, 128.55],
+      "cap": 1.82,
+      "color": "$second",
+      "over": false
+    },
+    {
+      "text": "MAIN",
+      "at": [167.11, 139.35],
+      "cap": 1.82
+    },
+    {
+      "text": "GRID",
+      "at": [167.07, 150.53],
+      "cap": 1.82,
+      "color": "$second",
+      "over": false
+    },
+    {
+      "text": "BROWSE",
+      "at": [189.35, 139.35],
+      "cap": 1.82
+    },
+    {
+      "text": "SAVE",
+      "at": [189.29, 150.53],
+      "cap": 1.82,
+      "color": "$second",
+      "over": false
+    },
+    {
+      "text": ["TRACK", "MIX"],
+      "at": [211.59, 136.86],
+      "cap": 1.82
+    },
+    {
+      "text": "PAD MIX",
+      "at": [211.51, 150.53],
+      "cap": 1.82,
+      "color": "$second",
+      "over": false
+    },
+    {
+      "text": ["TRACK", "MUTE"],
+      "at": [233.82, 136.86],
+      "cap": 1.82
+    },
+    {
+      "text": "PAD MUTE",
+      "at": [233.73, 150.53],
+      "cap": 1.82,
+      "color": "$second",
+      "over": false
+    },
+    {
+      "text": ["NEXT", "SEQ"],
+      "at": [256.42, 136.86],
+      "cap": 1.82
+    },
+    {
+      "text": "XYFX",
+      "at": [256.33, 150.53],
+      "cap": 1.82,
+      "color": "$second",
+      "over": false
+    },
+    {
+      "text": "MENU",
+      "at": [167.4, 161.71],
+      "cap": 1.82
+    },
+    {
+      "text": "PREFS",
+      "at": [167.35, 172.89],
+      "cap": 1.82,
+      "color": "$second",
+      "over": false
+    },
+    {
+      "text": ["TAP", "TEMPO"],
+      "at": [256.62, 159.59],
+      "cap": 1.82
+    },
+    {
+      "text": "MASTER",
+      "at": [256.53, 172.89],
+      "cap": 1.82,
+      "color": "$second",
+      "over": false
+    },
+    {
+      "text": "UNDO",
+      "at": [256.44, 184.07],
+      "cap": 1.82
+    },
+    {
+      "text": "REDO",
+      "at": [256.36, 195.24],
+      "cap": 1.82,
+      "color": "$second",
+      "over": false
+    },
+    {
+      "text": "SHIFT",
+      "at": [167.26, 195.24],
+      "cap": 1.82,
+      "color": "$second",
+      "over": false
+    },
+    {
+      "ring": [212.11, 176.24],
+      "r": 19.3,
+      "fill": "$well"
+    },
+    {
+      "text": "−",
+      "at": [200.89, 197.48],
+      "cap": 2.52
+    },
+    {
+      "text": "+",
+      "at": [223.07, 197.48],
+      "cap": 2.52
+    },
+    {
+      "text": ["STEP", "SEQ"],
+      "at": [167.56, 212.87],
+      "cap": 1.82
+    },
+    {
+      "text": "AUTOMATION",
+      "at": [167.49, 231.76],
+      "cap": 1.82,
+      "color": "$second",
+      "over": false
+    },
+    {
+      "text": "TC",
+      "at": [189.72, 215.36],
+      "cap": 1.82
+    },
+    {
+      "text": "ON/OFF",
+      "at": [189.64, 231.76],
+      "cap": 1.82,
+      "color": "$second",
+      "over": false
+    },
+    {
+      "text": "SAMPLER",
+      "at": [211.88, 215.36],
+      "cap": 1.82
+    },
+    {
+      "text": "LOOPER",
+      "at": [211.79, 231.76],
+      "cap": 1.82,
+      "color": "$second",
+      "over": false
+    },
+    {
+      "text": "SAMPLE EDIT",
+      "at": [234.04, 215.36],
+      "cap": 1.82
+    },
+    {
+      "text": "Q-LINK EDIT",
+      "at": [233.94, 231.76],
+      "cap": 1.82,
+      "color": "$second",
+      "over": false
+    },
+    {
+      "text": ["PROGRAM", "EDIT"],
+      "at": [256.59, 212.87],
+      "cap": 1.82
+    },
+    {
+      "text": ["MIDI", "CONTROL"],
+      "at": [256.45, 232.96],
+      "cap": 1.82,
+      "color": "$second",
+      "over": false
+    },
+    {
+      "text": "REC",
+      "at": [167.44, 244.05],
+      "cap": 1.82,
+      "color": "$white"
+    },
+    {
+      "text": "OVER DUB",
+      "at": [189.58, 244.05],
+      "cap": 1.82,
+      "color": "$white"
+    },
+    {
+      "text": "STOP",
+      "at": [212.08, 244.05],
+      "cap": 1.82,
+      "color": "$white"
+    },
+    {
+      "text": "PLAY",
+      "at": [234.22, 244.05],
+      "cap": 1.82,
+      "color": "$white"
+    },
+    {
+      "text": "PLAY START",
+      "at": [256.36, 244.05],
+      "cap": 1.82,
+      "color": "$white"
+    },
+    {
+      "text": "FULL LEVEL",
+      "at": [17.05, 139.35],
+      "cap": 1.82
+    },
+    {
+      "text": "HALF LEVEL",
+      "at": [17.08, 150.53],
+      "cap": 1.82,
+      "color": "$second",
+      "over": false
+    },
+    {
+      "text": "16 LEVELS",
+      "at": [17.1, 162.08],
+      "cap": 1.82
+    },
+    {
+      "text": "NOTES",
+      "at": [17.12, 173.26],
+      "cap": 1.82,
+      "color": "$second",
+      "over": false
+    },
+    {
+      "text": "COPY",
+      "at": [17.15, 184.81],
+      "cap": 1.82
+    },
+    {
+      "text": "DELETE",
+      "at": [17.17, 195.99],
+      "cap": 1.82,
+      "color": "$second",
+      "over": false
+    },
+    {
+      "text": "ERASE",
+      "at": [17.21, 216.11],
+      "cap": 1.82
+    },
+    {
+      "text": ["NOTE", "REPEAT"],
+      "at": [17.26, 241.56],
+      "cap": 1.82
+    },
+    {
+      "text": "LATCH",
+      "at": [17.3, 260.82],
+      "cap": 1.82,
+      "color": "$second",
+      "over": false
+    },
+    {
+      "text": "PAD 1",
+      "at": [36.47, 260.08],
+      "cap": 1.82,
+      "align": "start"
+    },
+    {
+      "text": "PAD 2",
+      "at": [65.97, 260.08],
+      "cap": 1.82,
+      "align": "start"
+    },
+    {
+      "text": "PAD 3",
+      "at": [95.84, 260.08],
+      "cap": 1.82,
+      "align": "start"
+    },
+    {
+      "text": "PAD 4",
+      "at": [126.08, 260.08],
+      "cap": 1.82,
+      "align": "start"
+    },
+    {
+      "text": "PAD 5",
+      "at": [36.43, 229.52],
+      "cap": 1.82,
+      "align": "start"
+    },
+    {
+      "text": "PAD 6",
+      "at": [65.97, 229.52],
+      "cap": 1.82,
+      "align": "start"
+    },
+    {
+      "text": "PAD 7",
+      "at": [95.87, 229.52],
+      "cap": 1.82,
+      "align": "start"
+    },
+    {
+      "text": "PAD 8",
+      "at": [126.15, 229.52],
+      "cap": 1.82,
+      "align": "start"
+    },
+    {
+      "text": "PAD 9",
+      "at": [36.4, 199.34],
+      "cap": 1.82,
+      "align": "start"
+    },
+    {
+      "text": "PAD 10",
+      "at": [65.97, 199.34],
+      "cap": 1.82,
+      "align": "start"
+    },
+    {
+      "text": "PAD 11",
+      "at": [95.91, 199.34],
+      "cap": 1.82,
+      "align": "start"
+    },
+    {
+      "text": "PAD 12",
+      "at": [126.22, 199.34],
+      "cap": 1.82,
+      "align": "start"
+    },
+    {
+      "text": "PAD 13",
+      "at": [36.36, 169.16],
+      "cap": 1.82,
+      "align": "start"
+    },
+    {
+      "text": "PAD 14",
+      "at": [65.96, 169.16],
+      "cap": 1.82,
+      "align": "start"
+    },
+    {
+      "text": "PAD 15",
+      "at": [95.94, 169.16],
+      "cap": 1.82,
+      "align": "start"
+    },
+    {
+      "text": "PAD 16",
+      "at": [126.29, 169.16],
+      "cap": 1.82,
+      "align": "start"
+    }
+  ]
+}

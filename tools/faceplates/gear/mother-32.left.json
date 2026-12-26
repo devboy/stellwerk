@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "moog-music/mother-32.left": {
+      "panel": "#6a4128",
+      "ink": "#e6e6e3",
+      "finish": "powder",
+      "wood": "#6a4128"
+    }
+  },
+  "maker": "MOOG",
+  "name": "Mother-32",
+  "title": false,
+  "sign": false,
+  "print": [
+    {
+      "box": [0, 0, 127, 95],
+      "fill": "$wood",
+      "color": "$wood"
+    }
+  ]
+}

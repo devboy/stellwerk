@@ -7,6 +7,8 @@ import type { DeskCableView, ThingView } from '../views/desk.ts';
 import type { Standing } from './layout.ts';
 
 type Things = {
+  /** The thing everything else is measured and drawn against: the rack at hand. */
+  atHand: string;
   standing: readonly Standing[];
   gear: ReadonlyMap<string, Gear>;
   racks: ReadonlyMap<string, Project>;
@@ -16,8 +18,9 @@ type Things = {
   valuesOf(thing: string, kept: Readonly<Record<string, Position>>): Readonly<Record<string, Position>>;
 };
 
-export const thingViews = ({ standing, gear, racks, aimed, valuesOf }: Things): ThingView[] =>
-  standing.flatMap(({ thing, name, size, beside, place }): ThingView[] => {
+/** Null until the thing at hand is among them: its case is measured late, later than a device may arrive. */
+export function thingViews({ atHand, standing, gear, racks, aimed, valuesOf }: Things): ThingView[] | null {
+  const views = standing.flatMap(({ thing, name, size, beside, place }): ThingView[] => {
     const base = {
       id: thing.id,
       name,
@@ -31,6 +34,8 @@ export const thingViews = ({ standing, gear, racks, aimed, valuesOf }: Things): 
     const project = racks.get(thing.rack!);
     return project ? [{ ...base, kind: 'rack', project }] : [];
   });
+  return views.some(({ id }) => id === atHand) ? views : null;
+}
 
 export const cableViews = (cables: readonly DeskCable[], parts: DeskParts): DeskCableView[] =>
   cables.map(cable => {

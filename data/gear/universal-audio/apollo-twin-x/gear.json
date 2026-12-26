@@ -1,0 +1,404 @@
+{
+  "id": "universal-audio/apollo-twin-x",
+  "manufacturer": "Universal Audio",
+  "model": "Apollo Twin X",
+  "description": "Desktop Thunderbolt audio interface, the Gen 2 Twin X (DUO and QUAD alike), with one big level knob, two mic/line inputs, Hi-Z and headphones in front, silver",
+  "kind": ["interface"],
+  "size": {
+    "widthMm": 160.3,
+    "heightMm": 65.8,
+    "depthMm": 156.1
+  },
+  "body": {
+    "widthMm": 160.3,
+    "depthMm": 149.6,
+    "heightMm": 58,
+    "frontHeightMm": 33,
+    "edgeMm": 1.5,
+    "feetMm": 2.4,
+    "color": "#b0b1b3"
+  },
+  "top": {
+    "finish": "silver",
+    "ports": [],
+    "controls": [
+      {
+        "id": "level",
+        "label": "Level",
+        "xMm": 80.12,
+        "yMm": 67.41,
+        "kind": "encoder",
+        "diameterMm": 44.25,
+        "color": "#c6c7c9",
+        "bodyColor": "#a9aaad",
+        "capFinish": "metal",
+        "bodyFinish": "metal",
+        "grip": "smooth",
+        "faceShare": 0.93,
+        "mark": "none",
+        "riseMm": 16.5
+      },
+      {
+        "id": "preamp",
+        "label": "Preamp",
+        "xMm": 32.29,
+        "yMm": 110.0,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.38,
+        "color": "#c9cacc",
+        "capFinish": "metal",
+        "bezel": "#77787b",
+        "keycap": {
+          "widthMm": 8.97,
+          "heightMm": 5.38,
+          "oval": true
+        }
+      },
+      {
+        "id": "monitor",
+        "label": "Monitor",
+        "xMm": 127.8,
+        "yMm": 110.0,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.38,
+        "color": "#c9cacc",
+        "capFinish": "metal",
+        "bezel": "#77787b",
+        "keycap": {
+          "widthMm": 8.97,
+          "heightMm": 5.38,
+          "oval": true
+        }
+      },
+      {
+        "id": "option1",
+        "label": "Input / Talk",
+        "xMm": 49.78,
+        "yMm": 125.32,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.08,
+        "color": "#c9cacc",
+        "capFinish": "metal",
+        "bezel": "#77787b",
+        "keycap": {
+          "widthMm": 8.67,
+          "heightMm": 5.08,
+          "oval": true
+        }
+      },
+      {
+        "id": "option2",
+        "label": "High-pass / Dim",
+        "xMm": 61.88,
+        "yMm": 125.32,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.08,
+        "color": "#c9cacc",
+        "capFinish": "metal",
+        "bezel": "#77787b",
+        "keycap": {
+          "widthMm": 8.67,
+          "heightMm": 5.08,
+          "oval": true
+        }
+      },
+      {
+        "id": "option3",
+        "label": "+48V / Alt",
+        "xMm": 73.99,
+        "yMm": 125.32,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.08,
+        "color": "#c9cacc",
+        "capFinish": "metal",
+        "bezel": "#77787b",
+        "keycap": {
+          "widthMm": 8.67,
+          "heightMm": 5.08,
+          "oval": true
+        }
+      },
+      {
+        "id": "option4",
+        "label": "Pad / Fcn",
+        "xMm": 86.1,
+        "yMm": 125.32,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.08,
+        "color": "#c9cacc",
+        "capFinish": "metal",
+        "bezel": "#77787b",
+        "keycap": {
+          "widthMm": 8.67,
+          "heightMm": 5.08,
+          "oval": true
+        }
+      },
+      {
+        "id": "option5",
+        "label": "Polarity / Mono",
+        "xMm": 98.21,
+        "yMm": 125.32,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.08,
+        "color": "#c9cacc",
+        "capFinish": "metal",
+        "bezel": "#77787b",
+        "keycap": {
+          "widthMm": 8.67,
+          "heightMm": 5.08,
+          "oval": true
+        }
+      },
+      {
+        "id": "option6",
+        "label": "Link / Mute",
+        "xMm": 110.31,
+        "yMm": 125.32,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 5.08,
+        "color": "#c9cacc",
+        "capFinish": "metal",
+        "bezel": "#77787b",
+        "keycap": {
+          "widthMm": 8.67,
+          "heightMm": 5.08,
+          "oval": true
+        }
+      }
+    ]
+  },
+  "back": {
+    "finish": "silver",
+    "ports": [
+      {
+        "id": "lineOut3",
+        "label": "Line out 3",
+        "xMm": 60.89,
+        "yMm": 26.22,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 13,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c4c5c7"
+      },
+      {
+        "id": "lineOut4",
+        "label": "Line out 4",
+        "xMm": 60.89,
+        "yMm": 42.84,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 13,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c4c5c7"
+      },
+      {
+        "id": "monitorL",
+        "label": "Monitor L",
+        "xMm": 78.94,
+        "yMm": 26.22,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 13,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c4c5c7"
+      },
+      {
+        "id": "monitorR",
+        "label": "Monitor R",
+        "xMm": 78.94,
+        "yMm": 42.84,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 13,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#c4c5c7"
+      },
+      {
+        "id": "micLine2",
+        "label": "Mic / line 2",
+        "xMm": 104.15,
+        "yMm": 34.67,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 24,
+        "socket": "combo"
+      },
+      {
+        "id": "micLine1",
+        "label": "Mic / line 1",
+        "xMm": 131.81,
+        "yMm": 34.67,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 24,
+        "socket": "combo"
+      }
+    ],
+    "controls": [
+      {
+        "id": "power",
+        "label": "Power",
+        "xMm": 21.63,
+        "yMm": 44.7,
+        "kind": "switch",
+        "axis": "horizontal",
+        "options": ["On", "Off"],
+        "default": "Off",
+        "diameterMm": 10.03,
+        "keycap": {
+          "widthMm": 17.19,
+          "heightMm": 10.03
+        },
+        "color": "#141416"
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 7.59,
+        "y": 19.77,
+        "diameterMm": 4.87,
+        "drive": "hex",
+        "color": "#b9babd"
+      },
+      {
+        "x": 7.59,
+        "y": 49.14,
+        "diameterMm": 4.87,
+        "drive": "hex",
+        "color": "#b9babd"
+      },
+      {
+        "x": 33.95,
+        "y": 20.92,
+        "diameterMm": 4.87,
+        "drive": "hex",
+        "color": "#b9babd"
+      },
+      {
+        "x": 46.99,
+        "y": 20.92,
+        "diameterMm": 4.87,
+        "drive": "hex",
+        "color": "#b9babd"
+      },
+      {
+        "x": 93.98,
+        "y": 22.92,
+        "diameterMm": 4.87,
+        "drive": "hex",
+        "color": "#b9babd"
+      },
+      {
+        "x": 114.18,
+        "y": 46.28,
+        "diameterMm": 4.87,
+        "drive": "hex",
+        "color": "#b9babd"
+      },
+      {
+        "x": 121.49,
+        "y": 22.92,
+        "diameterMm": 4.87,
+        "drive": "hex",
+        "color": "#b9babd"
+      },
+      {
+        "x": 141.69,
+        "y": 46.28,
+        "diameterMm": 4.87,
+        "drive": "hex",
+        "color": "#b9babd"
+      },
+      {
+        "x": 152.72,
+        "y": 19.77,
+        "diameterMm": 4.87,
+        "drive": "hex",
+        "color": "#b9babd"
+      },
+      {
+        "x": 152.72,
+        "y": 49.14,
+        "diameterMm": 4.87,
+        "drive": "hex",
+        "color": "#b9babd"
+      }
+    ],
+    "sockets": [
+      {
+        "socket": "toslink",
+        "x": 21.63,
+        "y": 26.93,
+        "widthMm": 10
+      },
+      {
+        "socket": "usb-c",
+        "x": 40.69,
+        "y": 30.52,
+        "widthMm": 9
+      }
+    ]
+  },
+  "front": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "hiZ",
+        "label": "Hi-Z instrument in",
+        "xMm": 21.11,
+        "yMm": 14,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#b8a77c"
+      },
+      {
+        "id": "phones",
+        "label": "Headphones",
+        "xMm": 139.0,
+        "yMm": 14,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 12,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#b8a77c"
+      }
+    ],
+    "controls": []
+  },
+  "sources": [
+    {
+      "url": "https://www.uaudio.com/products/apollo-twin-x",
+      "label": "Universal Audio's Apollo Twin X product page and its top, front and rear pictures (Gen 2, silver): connectors, places, colours, heights and slope, measured"
+    },
+    {
+      "url": "https://www.economik.com/products/apollo-twin-x-duo-with-uad-analog-classics",
+      "label": "Studio Economik, dealer, physical specifications: 160.34 x 65.81 x 149.59 mm, 156.10 mm deep with knob and jacks"
+    }
+  ]
+}

@@ -1,0 +1,420 @@
+{
+  "id": "roland/tb-3",
+  "manufacturer": "Roland",
+  "model": "TB-3",
+  "description": "Bass line synthesizer and sequencer of the first AIRA series with a pressure-sensitive touch pad",
+  "kind": ["synth", "sequencer"],
+  "size": {
+    "widthMm": 240,
+    "heightMm": 57,
+    "depthMm": 173
+  },
+  "body": {
+    "widthMm": 240,
+    "depthMm": 168,
+    "heightMm": 43,
+    "frontHeightMm": 28,
+    "edgeMm": 1.5,
+    "feetMm": 3,
+    "color": "#161719"
+  },
+  "top": {
+    "finish": "black",
+    "ports": [],
+    "controls": [
+      {
+        "id": "volume",
+        "label": "Volume",
+        "xMm": 37.63,
+        "yMm": 41.47,
+        "kind": "knob",
+        "diameterMm": 12.5,
+        "color": "#161719",
+        "bodyColor": "#0e0f10",
+        "grip": "fluted",
+        "flutes": 28,
+        "faceShare": 0.8,
+        "mark": "line",
+        "riseMm": 15,
+        "markColor": "#f4f4f2",
+        "min": 0,
+        "max": 127,
+        "default": 0
+      },
+      {
+        "id": "cutoff",
+        "label": "Cutoff",
+        "xMm": 59.72,
+        "yMm": 41.47,
+        "kind": "knob",
+        "diameterMm": 12.5,
+        "color": "#161719",
+        "bodyColor": "#0e0f10",
+        "grip": "fluted",
+        "flutes": 28,
+        "faceShare": 0.8,
+        "mark": "line",
+        "riseMm": 15,
+        "markColor": "#f4f4f2",
+        "min": 0,
+        "max": 127,
+        "default": 0
+      },
+      {
+        "id": "resonance",
+        "label": "Resonance",
+        "xMm": 81.65,
+        "yMm": 41.47,
+        "kind": "knob",
+        "diameterMm": 12.5,
+        "color": "#161719",
+        "bodyColor": "#0e0f10",
+        "grip": "fluted",
+        "flutes": 28,
+        "faceShare": 0.8,
+        "mark": "line",
+        "riseMm": 15,
+        "markColor": "#f4f4f2",
+        "min": 0,
+        "max": 127,
+        "default": 0
+      },
+      {
+        "id": "accent",
+        "label": "Accent",
+        "xMm": 103.59,
+        "yMm": 41.47,
+        "kind": "knob",
+        "diameterMm": 12.5,
+        "color": "#161719",
+        "bodyColor": "#0e0f10",
+        "grip": "fluted",
+        "flutes": 28,
+        "faceShare": 0.8,
+        "mark": "line",
+        "riseMm": 15,
+        "markColor": "#f4f4f2",
+        "min": 0,
+        "max": 127,
+        "default": 0
+      },
+      {
+        "id": "effect",
+        "label": "Effect",
+        "xMm": 125.52,
+        "yMm": 41.47,
+        "kind": "knob",
+        "diameterMm": 12.5,
+        "color": "#161719",
+        "bodyColor": "#0e0f10",
+        "grip": "fluted",
+        "flutes": 28,
+        "faceShare": 0.8,
+        "mark": "line",
+        "riseMm": 15,
+        "markColor": "#f4f4f2",
+        "min": 0,
+        "max": 127,
+        "default": 0
+      },
+      {
+        "id": "value",
+        "label": "Value",
+        "xMm": 202.21,
+        "yMm": 41.47,
+        "kind": "encoder",
+        "diameterMm": 14.5,
+        "color": "#161719",
+        "bodyColor": "#0e0f10",
+        "grip": "fluted",
+        "flutes": 28,
+        "faceShare": 0.8,
+        "mark": "none",
+        "riseMm": 15
+      },
+      {
+        "id": "tempo",
+        "label": "Tempo",
+        "xMm": 150.34,
+        "yMm": 41.31,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8.01,
+        "keycap": {
+          "widthMm": 17.61,
+          "heightMm": 8.01
+        },
+        "color": "#2b2e2e",
+        "bezel": "#060707"
+      },
+      {
+        "id": "keyboard",
+        "label": "Keyboard",
+        "xMm": 37.79,
+        "yMm": 61.0,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8.01,
+        "keycap": {
+          "widthMm": 12.81,
+          "heightMm": 8.01
+        },
+        "color": "#2b2e2e",
+        "bezel": "#060707"
+      },
+      {
+        "id": "xyPlay",
+        "label": "XY play",
+        "xMm": 55.88,
+        "yMm": 61.0,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8.01,
+        "keycap": {
+          "widthMm": 12.49,
+          "heightMm": 8.01
+        },
+        "color": "#2b2e2e",
+        "bezel": "#060707"
+      },
+      {
+        "id": "envMod",
+        "label": "Env mod",
+        "xMm": 74.13,
+        "yMm": 61.0,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8.01,
+        "keycap": {
+          "widthMm": 12.49,
+          "heightMm": 8.01
+        },
+        "color": "#2b2e2e",
+        "bezel": "#060707"
+      },
+      {
+        "id": "ptnSelect",
+        "label": "Pattern select",
+        "xMm": 92.06,
+        "yMm": 61.0,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8.01,
+        "keycap": {
+          "widthMm": 12.49,
+          "heightMm": 8.01
+        },
+        "color": "#2b2e2e",
+        "bezel": "#060707"
+      },
+      {
+        "id": "stepRec",
+        "label": "Step record",
+        "xMm": 150.34,
+        "yMm": 61.0,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8.01,
+        "keycap": {
+          "widthMm": 17.61,
+          "heightMm": 8.01
+        },
+        "color": "#2b2e2e",
+        "bezel": "#060707"
+      },
+      {
+        "id": "realtimeRec",
+        "label": "Realtime record",
+        "xMm": 176.28,
+        "yMm": 61.0,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8.01,
+        "keycap": {
+          "widthMm": 17.93,
+          "heightMm": 8.01
+        },
+        "color": "#2b2e2e",
+        "bezel": "#060707"
+      },
+      {
+        "id": "scatter",
+        "label": "Scatter",
+        "xMm": 119.92,
+        "yMm": 60.84,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8.81,
+        "keycap": {
+          "widthMm": 24.34,
+          "heightMm": 8.81
+        },
+        "color": "#2b2e2e",
+        "bezel": "#2c9a58"
+      },
+      {
+        "id": "startStop",
+        "label": "Start / stop",
+        "xMm": 202.21,
+        "yMm": 61.0,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 8.33,
+        "keycap": {
+          "widthMm": 17.93,
+          "heightMm": 8.33
+        },
+        "color": "#2b2e2e",
+        "bezel": "#2c9a58"
+      },
+      {
+        "id": "pad",
+        "label": "Touch pad",
+        "xMm": 120.08,
+        "yMm": 112.56,
+        "kind": "button",
+        "physicalType": "touchpad",
+        "diameterMm": 59.88,
+        "keycap": {
+          "widthMm": 149.22,
+          "heightMm": 59.88,
+          "flat": true
+        },
+        "color": "#1d1f22",
+        "bezel": "#050505"
+      }
+    ],
+    "screens": [
+      {
+        "x": 163.79,
+        "y": 35.7,
+        "width": 24.98,
+        "height": 12.49,
+        "color": "#2a0d0d"
+      }
+    ]
+  },
+  "back": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "usb",
+        "label": "USB (audio and MIDI)",
+        "xMm": 49.72,
+        "yMm": 23.86,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB / MIDI",
+        "diameterMm": 12,
+        "socket": "usb-b"
+      },
+      {
+        "id": "midiOut",
+        "label": "MIDI out",
+        "xMm": 122.23,
+        "yMm": 19.55,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 18.5,
+        "socket": "din-ring",
+        "color": "#141517"
+      },
+      {
+        "id": "midiIn",
+        "label": "MIDI in",
+        "xMm": 142.09,
+        "yMm": 19.55,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 18.5,
+        "socket": "din-ring",
+        "color": "#141517"
+      },
+      {
+        "id": "outR",
+        "label": "Out R",
+        "xMm": 168.57,
+        "yMm": 22.63,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 11.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#101112"
+      },
+      {
+        "id": "outL",
+        "label": "Out L / mono",
+        "xMm": 184.43,
+        "yMm": 22.63,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 11.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#101112"
+      },
+      {
+        "id": "phones",
+        "label": "Phones",
+        "xMm": 200.74,
+        "yMm": 22.63,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 11.4,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#101112"
+      }
+    ],
+    "controls": [
+      {
+        "id": "power",
+        "label": "Power",
+        "xMm": 70.2,
+        "yMm": 23.8,
+        "kind": "switch",
+        "physicalType": "slide",
+        "axis": "horizontal",
+        "options": ["on", "off"],
+        "default": "off",
+        "diameterMm": 4.5,
+        "travelMm": 10,
+        "capWidthMm": 4.5,
+        "capLengthMm": 5,
+        "color": "#2a2c2f"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://www.roland.com/global/products/tb-3/specifications/",
+      "label": "Roland TB-3 specifications: size, controls, connectors"
+    },
+    {
+      "url": "https://cdn.roland.com/assets/images/products/gallery/tb-3_top_gal.jpg",
+      "label": "Roland's TB-3 picture (top): places, colours and heights, measured"
+    },
+    {
+      "url": "https://cdn.roland.com/assets/images/products/gallery/tb-3_back_gal.jpg",
+      "label": "Roland's TB-3 picture (back): places, colours and heights, measured"
+    },
+    {
+      "url": "https://cdn.roland.com/assets/media/pdf/TB-3_OM.pdf",
+      "label": "Roland TB-3 owner's manual: names of the controls"
+    },
+    {
+      "url": "https://r2.gear4music.com/media/43/438748/1200/preview.jpg",
+      "label": "Gear4music's picture of the TB-3 from the side: the top falls towards the front, height in front measured"
+    },
+    {
+      "url": "https://medias.audiofanzine.com/images/normal/roland-tb-3-6909106.jpg",
+      "label": "Audiofanzine user's picture of a TB-3 switched off: the touch pad is one dark surface"
+    }
+  ]
+}

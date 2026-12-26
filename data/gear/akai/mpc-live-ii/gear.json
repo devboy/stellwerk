@@ -1,0 +1,1200 @@
+{
+  "id": "akai/mpc-live-ii",
+  "manufacturer": "Akai",
+  "model": "MPC Live II",
+  "description": "Standalone sampler and sequencer with pads, speakers and battery, black",
+  "kind": ["sampler", "sequencer", "drum-machine"],
+  "size": {
+    "widthMm": 411.5,
+    "heightMm": 45.7,
+    "depthMm": 243.8
+  },
+  "body": {
+    "widthMm": 411.5,
+    "depthMm": 243.8,
+    "heightMm": 43.7,
+    "edgeMm": 2,
+    "feetMm": 2,
+    "color": "#1a1a1d"
+  },
+  "top": {
+    "finish": "black",
+    "ports": [],
+    "controls": [
+      {
+        "id": "master",
+        "label": "Master volume",
+        "xMm": 23.45,
+        "yMm": 20.79,
+        "kind": "knob",
+        "diameterMm": 17,
+        "color": "#b4b6b8",
+        "bodyColor": "#111113",
+        "grip": "knurled",
+        "faceShare": 0.76,
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "mark": "line",
+        "markColor": "#f0f0ec"
+      },
+      {
+        "id": "bankA",
+        "label": "Pad bank A / E",
+        "xMm": 51.44,
+        "yMm": 12.26,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.06,
+        "keycap": {
+          "widthMm": 15.46,
+          "heightMm": 9.06
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "bankB",
+        "label": "Pad bank B / F",
+        "xMm": 70.89,
+        "yMm": 12.26,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.06,
+        "keycap": {
+          "widthMm": 15.46,
+          "heightMm": 9.06
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "bankC",
+        "label": "Pad bank C / G",
+        "xMm": 90.62,
+        "yMm": 12.26,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.06,
+        "keycap": {
+          "widthMm": 15.46,
+          "heightMm": 9.06
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "bankD",
+        "label": "Pad bank D / H",
+        "xMm": 110.07,
+        "yMm": 12.26,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.06,
+        "keycap": {
+          "widthMm": 15.46,
+          "heightMm": 9.06
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "noteRepeat",
+        "label": "Note repeat",
+        "xMm": 51.17,
+        "yMm": 28.78,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.59,
+        "keycap": {
+          "widthMm": 15.19,
+          "heightMm": 9.59
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "fullLevel",
+        "label": "Full level",
+        "xMm": 70.63,
+        "yMm": 28.78,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.59,
+        "keycap": {
+          "widthMm": 15.19,
+          "heightMm": 9.59
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "sixteenLevels",
+        "label": "16 levels",
+        "xMm": 90.62,
+        "yMm": 28.78,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.59,
+        "keycap": {
+          "widthMm": 15.19,
+          "heightMm": 9.59
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "erase",
+        "label": "Erase",
+        "xMm": 110.07,
+        "yMm": 28.78,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.59,
+        "keycap": {
+          "widthMm": 15.19,
+          "heightMm": 9.59
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "undo",
+        "label": "Undo",
+        "xMm": 138.06,
+        "yMm": 12.53,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.33,
+        "keycap": {
+          "widthMm": 15.19,
+          "heightMm": 9.33
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "copy",
+        "label": "Copy",
+        "xMm": 157.24,
+        "yMm": 12.53,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.33,
+        "keycap": {
+          "widthMm": 15.19,
+          "heightMm": 9.33
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "stepSeq",
+        "label": "Step seq",
+        "xMm": 137.79,
+        "yMm": 28.78,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.33,
+        "keycap": {
+          "widthMm": 15.19,
+          "heightMm": 9.33
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "tc",
+        "label": "TC",
+        "xMm": 157.24,
+        "yMm": 28.78,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.33,
+        "keycap": {
+          "widthMm": 15.19,
+          "heightMm": 9.33
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "pad1",
+        "label": "Pad 1",
+        "xMm": 34.11,
+        "yMm": 173.77,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 30.65,
+        "keycap": {
+          "widthMm": 31.45,
+          "heightMm": 30.65
+        },
+        "color": "#1d1d20",
+        "bezel": "#0b0b0c",
+        "grip": "pad"
+      },
+      {
+        "id": "pad2",
+        "label": "Pad 2",
+        "xMm": 72.23,
+        "yMm": 173.77,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 30.65,
+        "keycap": {
+          "widthMm": 31.45,
+          "heightMm": 30.65
+        },
+        "color": "#1d1d20",
+        "bezel": "#0b0b0c",
+        "grip": "pad"
+      },
+      {
+        "id": "pad3",
+        "label": "Pad 3",
+        "xMm": 110.6,
+        "yMm": 173.77,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 30.65,
+        "keycap": {
+          "widthMm": 31.45,
+          "heightMm": 30.65
+        },
+        "color": "#1d1d20",
+        "bezel": "#0b0b0c",
+        "grip": "pad"
+      },
+      {
+        "id": "pad4",
+        "label": "Pad 4",
+        "xMm": 149.52,
+        "yMm": 173.77,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 30.65,
+        "keycap": {
+          "widthMm": 31.45,
+          "heightMm": 30.65
+        },
+        "color": "#1d1d20",
+        "bezel": "#0b0b0c",
+        "grip": "pad"
+      },
+      {
+        "id": "pad5",
+        "label": "Pad 5",
+        "xMm": 34.11,
+        "yMm": 135.66,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 30.65,
+        "keycap": {
+          "widthMm": 31.45,
+          "heightMm": 30.65
+        },
+        "color": "#1d1d20",
+        "bezel": "#0b0b0c",
+        "grip": "pad"
+      },
+      {
+        "id": "pad6",
+        "label": "Pad 6",
+        "xMm": 72.23,
+        "yMm": 135.66,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 30.65,
+        "keycap": {
+          "widthMm": 31.45,
+          "heightMm": 30.65
+        },
+        "color": "#1d1d20",
+        "bezel": "#0b0b0c",
+        "grip": "pad"
+      },
+      {
+        "id": "pad7",
+        "label": "Pad 7",
+        "xMm": 110.6,
+        "yMm": 135.66,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 30.65,
+        "keycap": {
+          "widthMm": 31.45,
+          "heightMm": 30.65
+        },
+        "color": "#1d1d20",
+        "bezel": "#0b0b0c",
+        "grip": "pad"
+      },
+      {
+        "id": "pad8",
+        "label": "Pad 8",
+        "xMm": 149.52,
+        "yMm": 135.66,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 30.65,
+        "keycap": {
+          "widthMm": 31.45,
+          "heightMm": 30.65
+        },
+        "color": "#1d1d20",
+        "bezel": "#0b0b0c",
+        "grip": "pad"
+      },
+      {
+        "id": "pad9",
+        "label": "Pad 9",
+        "xMm": 34.11,
+        "yMm": 97.81,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 30.65,
+        "keycap": {
+          "widthMm": 31.45,
+          "heightMm": 30.65
+        },
+        "color": "#1d1d20",
+        "bezel": "#0b0b0c",
+        "grip": "pad"
+      },
+      {
+        "id": "pad10",
+        "label": "Pad 10",
+        "xMm": 72.23,
+        "yMm": 97.81,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 30.65,
+        "keycap": {
+          "widthMm": 31.45,
+          "heightMm": 30.65
+        },
+        "color": "#1d1d20",
+        "bezel": "#0b0b0c",
+        "grip": "pad"
+      },
+      {
+        "id": "pad11",
+        "label": "Pad 11",
+        "xMm": 110.6,
+        "yMm": 97.81,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 30.65,
+        "keycap": {
+          "widthMm": 31.45,
+          "heightMm": 30.65
+        },
+        "color": "#1d1d20",
+        "bezel": "#0b0b0c",
+        "grip": "pad"
+      },
+      {
+        "id": "pad12",
+        "label": "Pad 12",
+        "xMm": 149.52,
+        "yMm": 97.81,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 30.65,
+        "keycap": {
+          "widthMm": 31.45,
+          "heightMm": 30.65
+        },
+        "color": "#1d1d20",
+        "bezel": "#0b0b0c",
+        "grip": "pad"
+      },
+      {
+        "id": "pad13",
+        "label": "Pad 13",
+        "xMm": 34.11,
+        "yMm": 59.43,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 30.65,
+        "keycap": {
+          "widthMm": 31.45,
+          "heightMm": 30.65
+        },
+        "color": "#1d1d20",
+        "bezel": "#0b0b0c",
+        "grip": "pad"
+      },
+      {
+        "id": "pad14",
+        "label": "Pad 14",
+        "xMm": 72.23,
+        "yMm": 59.43,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 30.65,
+        "keycap": {
+          "widthMm": 31.45,
+          "heightMm": 30.65
+        },
+        "color": "#1d1d20",
+        "bezel": "#0b0b0c",
+        "grip": "pad"
+      },
+      {
+        "id": "pad15",
+        "label": "Pad 15",
+        "xMm": 110.6,
+        "yMm": 59.43,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 30.65,
+        "keycap": {
+          "widthMm": 31.45,
+          "heightMm": 30.65
+        },
+        "color": "#1d1d20",
+        "bezel": "#0b0b0c",
+        "grip": "pad"
+      },
+      {
+        "id": "pad16",
+        "label": "Pad 16",
+        "xMm": 149.52,
+        "yMm": 59.43,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 30.65,
+        "keycap": {
+          "widthMm": 31.45,
+          "heightMm": 30.65
+        },
+        "color": "#1d1d20",
+        "bezel": "#0b0b0c",
+        "grip": "pad"
+      },
+      {
+        "id": "qlinkKey",
+        "label": "Q-Link",
+        "xMm": 380.85,
+        "yMm": 12.79,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.06,
+        "keycap": {
+          "widthMm": 15.99,
+          "heightMm": 9.06
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "qlink1",
+        "label": "Q-Link 1",
+        "xMm": 381.65,
+        "yMm": 46.64,
+        "kind": "encoder",
+        "diameterMm": 16,
+        "color": "#55565a",
+        "bodyColor": "#111113",
+        "grip": "knurled",
+        "faceShare": 0.76,
+        "mark": "none"
+      },
+      {
+        "id": "qlink2",
+        "label": "Q-Link 2",
+        "xMm": 381.65,
+        "yMm": 76.76,
+        "kind": "encoder",
+        "diameterMm": 16,
+        "color": "#55565a",
+        "bodyColor": "#111113",
+        "grip": "knurled",
+        "faceShare": 0.76,
+        "mark": "none"
+      },
+      {
+        "id": "qlink3",
+        "label": "Q-Link 3",
+        "xMm": 381.65,
+        "yMm": 107.67,
+        "kind": "encoder",
+        "diameterMm": 16,
+        "color": "#55565a",
+        "bodyColor": "#111113",
+        "grip": "knurled",
+        "faceShare": 0.76,
+        "mark": "none"
+      },
+      {
+        "id": "qlink4",
+        "label": "Q-Link 4",
+        "xMm": 381.65,
+        "yMm": 138.59,
+        "kind": "encoder",
+        "diameterMm": 16,
+        "color": "#55565a",
+        "bodyColor": "#111113",
+        "grip": "knurled",
+        "faceShare": 0.76,
+        "mark": "none"
+      },
+      {
+        "id": "data",
+        "label": "Data wheel",
+        "xMm": 383.52,
+        "yMm": 179.63,
+        "kind": "encoder",
+        "diameterMm": 28,
+        "color": "#6c6d71",
+        "bodyColor": "#111113",
+        "grip": "knurled",
+        "faceShare": 0.76,
+        "mark": "none"
+      },
+      {
+        "id": "shift",
+        "label": "Shift",
+        "xMm": 203.88,
+        "yMm": 164.71,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11.99,
+        "keycap": {
+          "widthMm": 15.19,
+          "heightMm": 11.99
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "tap",
+        "label": "Tap tempo",
+        "xMm": 203.88,
+        "yMm": 183.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11.99,
+        "keycap": {
+          "widthMm": 15.19,
+          "heightMm": 11.99
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "menu",
+        "label": "Menu",
+        "xMm": 231.6,
+        "yMm": 164.71,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11.99,
+        "keycap": {
+          "widthMm": 15.19,
+          "heightMm": 11.99
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "main",
+        "label": "Main",
+        "xMm": 251.32,
+        "yMm": 164.71,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11.99,
+        "keycap": {
+          "widthMm": 15.19,
+          "heightMm": 11.99
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "mix",
+        "label": "Mix",
+        "xMm": 271.05,
+        "yMm": 164.71,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11.99,
+        "keycap": {
+          "widthMm": 15.19,
+          "heightMm": 11.99
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "mute",
+        "label": "Mute",
+        "xMm": 290.5,
+        "yMm": 164.71,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11.99,
+        "keycap": {
+          "widthMm": 15.19,
+          "heightMm": 11.99
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "nextSeq",
+        "label": "Next seq",
+        "xMm": 309.96,
+        "yMm": 164.71,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11.99,
+        "keycap": {
+          "widthMm": 15.19,
+          "heightMm": 11.99
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "rec",
+        "label": "Record",
+        "xMm": 231.6,
+        "yMm": 183.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11.99,
+        "keycap": {
+          "widthMm": 15.19,
+          "heightMm": 11.99
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "overdub",
+        "label": "Overdub",
+        "xMm": 251.32,
+        "yMm": 183.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11.99,
+        "keycap": {
+          "widthMm": 15.19,
+          "heightMm": 11.99
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "stop",
+        "label": "Stop",
+        "xMm": 270.78,
+        "yMm": 183.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11.99,
+        "keycap": {
+          "widthMm": 15.19,
+          "heightMm": 11.99
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "play",
+        "label": "Play",
+        "xMm": 290.5,
+        "yMm": 183.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11.99,
+        "keycap": {
+          "widthMm": 15.19,
+          "heightMm": 11.99
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "playStart",
+        "label": "Play start",
+        "xMm": 309.96,
+        "yMm": 183.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11.99,
+        "keycap": {
+          "widthMm": 15.19,
+          "heightMm": 11.99
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "plus",
+        "label": "Plus",
+        "xMm": 337.41,
+        "yMm": 164.71,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11.99,
+        "keycap": {
+          "widthMm": 15.19,
+          "heightMm": 11.99
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "minus",
+        "label": "Minus",
+        "xMm": 337.41,
+        "yMm": 183.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 11.99,
+        "keycap": {
+          "widthMm": 15.19,
+          "heightMm": 11.99
+        },
+        "color": "#252528",
+        "bezel": "#0b0b0c"
+      }
+    ],
+    "screens": [
+      {
+        "x": 182.3,
+        "y": 29.32,
+        "width": 176.43,
+        "height": 111.4,
+        "color": "#0a0a0b"
+      },
+      {
+        "x": 194.56,
+        "y": 37.05,
+        "width": 152.18,
+        "height": 95.41,
+        "color": "#15171a"
+      }
+    ]
+  },
+  "back": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "phones",
+        "label": "Phones",
+        "xMm": 30.96,
+        "yMm": 32.87,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#1b1b1d"
+      },
+      {
+        "id": "masterL",
+        "label": "Master out L",
+        "xMm": 61.92,
+        "yMm": 15.93,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 12.8,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#1b1b1d"
+      },
+      {
+        "id": "masterR",
+        "label": "Master out R",
+        "xMm": 61.92,
+        "yMm": 31.36,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 12.8,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#1b1b1d"
+      },
+      {
+        "id": "out3",
+        "label": "Out 3",
+        "xMm": 80.71,
+        "yMm": 15.93,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 12.8,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#1b1b1d"
+      },
+      {
+        "id": "out4",
+        "label": "Out 4",
+        "xMm": 80.71,
+        "yMm": 31.36,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 12.8,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#1b1b1d"
+      },
+      {
+        "id": "out5",
+        "label": "Out 5",
+        "xMm": 96.06,
+        "yMm": 15.93,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 12.8,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#1b1b1d"
+      },
+      {
+        "id": "out6",
+        "label": "Out 6",
+        "xMm": 96.06,
+        "yMm": 31.36,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 12.8,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#1b1b1d"
+      },
+      {
+        "id": "phonoL",
+        "label": "Phono in L",
+        "xMm": 148.72,
+        "yMm": 18.21,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 9.6,
+        "socket": "rca",
+        "color": "#e8e8e6"
+      },
+      {
+        "id": "phonoR",
+        "label": "Phono in R",
+        "xMm": 148.72,
+        "yMm": 31.36,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 9.6,
+        "socket": "rca",
+        "color": "#c22a2a"
+      },
+      {
+        "id": "inL",
+        "label": "Line in L",
+        "xMm": 167.51,
+        "yMm": 15.43,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 13.2,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#1b1b1d"
+      },
+      {
+        "id": "inR",
+        "label": "Line in R",
+        "xMm": 167.51,
+        "yMm": 31.36,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 13.2,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#1b1b1d"
+      },
+      {
+        "id": "cvGate1",
+        "label": "CV/Gate 1/5",
+        "xMm": 220.7,
+        "yMm": 10.37,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "CV / gate",
+        "diameterMm": 6.6,
+        "nutColor": "#1b1b1d"
+      },
+      {
+        "id": "cvGate2",
+        "label": "CV/Gate 2/6",
+        "xMm": 232.61,
+        "yMm": 10.37,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "CV / gate",
+        "diameterMm": 6.6,
+        "nutColor": "#1b1b1d"
+      },
+      {
+        "id": "cvGate3",
+        "label": "CV/Gate 3/7",
+        "xMm": 245.05,
+        "yMm": 10.37,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "CV / gate",
+        "diameterMm": 6.6,
+        "nutColor": "#1b1b1d"
+      },
+      {
+        "id": "cvGate4",
+        "label": "CV/Gate 4/8",
+        "xMm": 256.96,
+        "yMm": 10.37,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "CV / gate",
+        "diameterMm": 6.6,
+        "nutColor": "#1b1b1d"
+      },
+      {
+        "id": "midiOutB",
+        "label": "MIDI out B",
+        "xMm": 190.0,
+        "yMm": 29.33,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 16.6,
+        "socket": "din-ring",
+        "color": "#2a2a2e"
+      },
+      {
+        "id": "midiOutA",
+        "label": "MIDI out A",
+        "xMm": 211.44,
+        "yMm": 29.33,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 16.6,
+        "socket": "din-ring",
+        "color": "#2a2a2e"
+      },
+      {
+        "id": "midiIn2",
+        "label": "MIDI in 2",
+        "xMm": 233.14,
+        "yMm": 29.33,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 16.6,
+        "socket": "din-ring",
+        "color": "#2a2a2e"
+      },
+      {
+        "id": "midiIn1",
+        "label": "MIDI in 1",
+        "xMm": 253.78,
+        "yMm": 29.33,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 16.6,
+        "socket": "din-ring",
+        "color": "#2a2a2e"
+      },
+      {
+        "id": "usbHost1",
+        "label": "USB device in (host) 1",
+        "xMm": 289.77,
+        "yMm": 24.53,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB / MIDI",
+        "diameterMm": 14,
+        "socket": "usb-a",
+        "color": "#2566c4"
+      },
+      {
+        "id": "usbHost2",
+        "label": "USB device in (host) 2",
+        "xMm": 289.77,
+        "yMm": 32.62,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB / MIDI",
+        "diameterMm": 14,
+        "socket": "usb-a",
+        "color": "#2566c4"
+      },
+      {
+        "id": "usbComputer",
+        "label": "USB computer",
+        "xMm": 309.35,
+        "yMm": 29.08,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB / MIDI",
+        "diameterMm": 12,
+        "socket": "usb-b",
+        "color": "#2566c4"
+      }
+    ],
+    "controls": [
+      {
+        "id": "speakers",
+        "label": "Speakers on / off",
+        "xMm": 46.31,
+        "yMm": 33.63,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7,
+        "keycap": {
+          "widthMm": 7,
+          "heightMm": 7,
+          "oval": true
+        },
+        "color": "#c4c6c8",
+        "bezel": "#0b0b0c"
+      },
+      {
+        "id": "recVolume",
+        "label": "Rec volume",
+        "xMm": 114.06,
+        "yMm": 32.87,
+        "kind": "knob",
+        "diameterMm": 9.6,
+        "color": "#19191b",
+        "bodyColor": "#111113",
+        "grip": "smooth",
+        "faceShare": 0.76,
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "mark": "line",
+        "markColor": "#f0f0ec"
+      },
+      {
+        "id": "linePhono",
+        "label": "Input line / phono",
+        "xMm": 130.73,
+        "yMm": 33.63,
+        "kind": "switch",
+        "physicalType": "slide",
+        "axis": "horizontal",
+        "options": ["phono", "line"],
+        "default": "line",
+        "diameterMm": 2.4,
+        "travelMm": 6,
+        "capWidthMm": 3,
+        "capLengthMm": 2.6,
+        "color": "#c9cbce"
+      },
+      {
+        "id": "power",
+        "label": "Power",
+        "xMm": 377.63,
+        "yMm": 30.34,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9,
+        "keycap": {
+          "widthMm": 9,
+          "heightMm": 9,
+          "oval": true
+        },
+        "color": "#c4c6c8",
+        "bezel": "#0b0b0c"
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 130.99,
+        "y": 22.0,
+        "diameterMm": 9,
+        "color": "#b9bbbe"
+      },
+      {
+        "x": 328.41,
+        "y": 29.08,
+        "diameterMm": 8,
+        "color": "#4a4b4f"
+      },
+      {
+        "x": 15.08,
+        "y": 13.4,
+        "diameterMm": 5,
+        "color": "#26272a"
+      },
+      {
+        "x": 134.96,
+        "y": 12.9,
+        "diameterMm": 5,
+        "color": "#26272a"
+      },
+      {
+        "x": 155.34,
+        "y": 25.29,
+        "diameterMm": 5,
+        "color": "#26272a"
+      },
+      {
+        "x": 267.28,
+        "y": 11.89,
+        "diameterMm": 5,
+        "color": "#26272a"
+      },
+      {
+        "x": 284.74,
+        "y": 12.64,
+        "diameterMm": 5,
+        "color": "#26272a"
+      },
+      {
+        "x": 393.77,
+        "y": 12.9,
+        "diameterMm": 5,
+        "color": "#26272a"
+      }
+    ]
+  },
+  "front": {
+    "finish": "black",
+    "ports": [],
+    "controls": []
+  },
+  "left": {
+    "finish": "black",
+    "ports": [],
+    "controls": []
+  },
+  "sources": [
+    {
+      "url": "https://www.akaipro.com/mpcliveii",
+      "label": "Maker's product page: top photograph, features"
+    },
+    {
+      "url": "https://cdn.inmusicbrands.com/akai/214SMPCSTEMS/215ST/MPC%20X%2C%20X%20SE%2C%20Live%2C%20Live%20II%2C%20One%2C%20One%2B%2C%20Key%2061%2C%20Key%2037%2C%20Studio%20mk2%2C%20Touch%20-%20User%20Guide%20-%20v2.15.pdf",
+      "label": "Maker's user guide v2.15: size (411.5 x 243.8 x 45.7 mm), MPC Live II top and rear panels, connections, CV/Gate, speakers"
+    },
+    {
+      "url": "https://www.zzounds.com/item--AKAMPCLIVE2",
+      "label": "Dealer's photographs of the Live II (maker's pictures): top, rear, front left"
+    }
+  ]
+}
