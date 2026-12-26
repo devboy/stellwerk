@@ -9,8 +9,8 @@ import { travelCase, travelSizing, type TravelSize } from './travelCase.ts';
 export type CaseBody = NonNullable<Case['body']>;
 export const bodyOf = (value: Case): CaseBody => value.body ?? 'lake';
 
-/** What the maker says about one size: its name for it, and what the case then has and takes. */
-export type MakersFacts = Partial<Pick<Case, 'specification' | 'limits'>> & { model?: string };
+/** What the maker says about one size: its name for it, and what the case then takes. */
+export type MakersFacts = Partial<Pick<Case, 'limits'>> & { model?: string };
 
 export type LibraryCase = {
   name: string;
@@ -68,12 +68,13 @@ export const LAKE_CASE: LibraryCase = {
         id: value.rows[index]?.id ?? (taken.has(row.id) ? newRowId() : row.id),
       })),
       placements: value.placements,
+      specification: LAKE_BUILT.specification!,
       sourceNotes: value.sourceNotes.length ? value.sourceNotes : LAKE_BUILT.sourceNotes,
     };
   },
   makes(size) {
     return sameSize(size, sizing.sizeOf(LAKE_BUILT))
-      ? { model: LAKE_BUILT.specification!.model, specification: LAKE_BUILT.specification, limits: LAKE_BUILT.limits }
+      ? { model: LAKE_BUILT.specification!.model, limits: LAKE_BUILT.limits }
       : { limits: anySize };
   },
 };

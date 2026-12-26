@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ListRow, Sheet } from '../../design';
+import { makersWord } from '../../model/caseChange';
 import { drawOf } from '../../model/power';
 import { indexProject } from '../../model/projectIndex';
 import { oneModule } from '../../model/selection';
@@ -107,7 +108,11 @@ export function useFactsSheet(workbench: Workbench) {
               </li>
             ))}
           </ul>
-          <PowerFacts power={facts.power} supplies={project.case.specification?.powerSupplyCount ?? 0} chosen={added} />
+          <PowerFacts
+            power={facts.power}
+            supplies={makersWord(project.case)?.build?.powerSupplyCount ?? 0}
+            chosen={added}
+          />
           <DepthFacts depth={facts.depth} />
           <Rows label="Waiting modules">
             {facts.planned.length > 0 && (

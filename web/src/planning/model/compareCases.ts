@@ -1,5 +1,5 @@
 import type { Bank, Project, Row } from '../../generated/contracts.ts';
-import { entryOf } from '../../model/caseChange.ts';
+import { entryOf, makersWord } from '../../model/caseChange.ts';
 import { RAILS } from '../../model/power.ts';
 
 /** One fact about the case that is not the same in both. */
@@ -12,7 +12,9 @@ const position = ({ xMm, yMm, zMm }: Bank) => `${xMm} / ${yMm} / ${zMm} mm`;
 
 /** Facts are found again by the ids of rows and banks, so a new name is one change and not a row that went and one that came. */
 function factsOf({ case: of }: Project): Facts {
-  const { name, rows, banks, specification, limits } = of;
+  const { name, rows, banks, limits } = of,
+    word = makersWord(of),
+    specification = word?.build;
   const ofRow = ({ id, label, capacityHp, offsetMm, pitchMm }: Row, index: number) => [
     [`row ${id} name`, label],
     [`row ${id} width`, `${capacityHp} HP`],
@@ -40,7 +42,7 @@ function factsOf({ case: of }: Project): Facts {
           ['bus boards', `${specification.busBoardCount}`],
         ]
       : []),
-    ...(specification?.finish ? [['finish', specification.finish]] : []),
+    ...(word?.finish ? [['finish', word.finish]] : []),
     ...RAILS.flatMap(({ rail, name }) =>
       limits?.supplyMa?.[rail] === undefined ? [] : [[`${name} supply`, `${limits.supplyMa[rail]} mA`]],
     ),

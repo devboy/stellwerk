@@ -1,3 +1,4 @@
+import { makersWord } from './caseChange.ts';
 import { notedPositions } from './knobPosition.ts';
 import { drawWords } from './power.ts';
 import { indexProject } from './projectIndex.ts';
@@ -33,9 +34,13 @@ function namesIn({ instances, definitionOf, drawn, placements, rows }: ProjectIn
 
 function caseLines({ case: rackCase }: Project): string[] {
   const lines = ['Case dimensions and provenance:'],
-    spec = rackCase.specification;
+    word = makersWord(rackCase),
+    spec = word?.build;
+  if (word)
+    lines.push(
+      `  ${[word.manufacturer, spec?.model].filter(Boolean).join(' ')}${word.finish ? `, ${word.finish}` : ''}`,
+    );
   if (spec) {
-    lines.push(`  ${spec.manufacturer} ${spec.model}${spec.finish ? `, ${spec.finish}` : ''}`);
     lines.push(`  Open: ${formatDimensions(spec.openMm)}; closed: ${formatDimensions(spec.closedMm)}.`);
     lines.push(
       `  Hardware recorded: ${spec.powerSupplyCount} × ${spec.powerSupplyLabel}; ${spec.busBoardCount} bus boards.`,

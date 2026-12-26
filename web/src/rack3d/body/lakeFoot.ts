@@ -46,6 +46,14 @@ const curve = (from: ProfilePoint, corner: ProfilePoint, to: ProfilePoint): Prof
     };
   });
 
+/** The back between an upright part and the angled one below it, rounded as the edges of the cheeks are. */
+export function backCurve(from: ProfilePoint, to: ProfilePoint, tiltDeg: number): ProfilePoint[] {
+  // The corner is where the line straight down from `from` meets the line of the angled back through `to`.
+  const slope = 1 / Math.tan((tiltDeg * Math.PI) / 180),
+    corner = { y: to.y + (to.z - from.z) * slope, z: from.z };
+  return curve(from, corner, to);
+}
+
 /**
  * The foot under an end of the case, or none where no angled part hangs below an upright one. `members` are the banks of
  * the end from the top down, `rear` the back of their cheek from the lowest bank up.
@@ -87,11 +95,11 @@ export function footShape(
 export function addFoot(
   object: THREE.Group,
   fittings: Fittings,
-  finishes: LakeFinishes & { shell: THREE.Material },
+  finishes: LakeFinishes & { cheek: THREE.Material[] },
   { outline, seam: [from, to], back, ground }: FootShape,
   { x, side, bankId }: { x: number; side: number; bankId: string },
 ) {
-  const foot = new THREE.Mesh(cheekGeometry(outline, x), finishes.shell);
+  const foot = new THREE.Mesh(cheekGeometry(outline, x), finishes.cheek);
   foot.name = `cabinet-foot:${side < 0 ? 'left' : 'right'}`;
   foot.userData = { kind: 'cabinet-structure', role: 'side', bankId };
   object.add(foot);
