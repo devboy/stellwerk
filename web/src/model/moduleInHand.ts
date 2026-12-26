@@ -139,15 +139,22 @@ export function heldInPlace(
   return null;
 }
 
-/** Modules without a common place stand side by side, so that they can move as a block. */
+/**
+ * Modules without a common place stand side by side, so that they can move as a block. Those of each row format have a
+ * line of their own, in the order the case has its formats from the top.
+ */
 function sideBySide(project: Project, ids: readonly string[]): Formation {
-  const { definitionOf } = indexProject(project);
-  let end = 0;
+  const { definitionOf } = indexProject(project),
+    order = project.case.rows.map(row => row.format),
+    format = (id: string) => formatOf(definitionOf(id) ?? { panelHeightMm: 0 }),
+    lines = [...new Set(ids.map(format))].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  const ends = lines.map(() => 0);
   return new Map(
     ids.map(id => {
-      const hp = end;
-      end += definitionOf(id)?.hp ?? 0;
-      return [id, { rows: 0, hp }];
+      const rows = lines.indexOf(format(id)),
+        hp = ends[rows]!;
+      ends[rows] = hp + (definitionOf(id)?.hp ?? 0);
+      return [id, { rows, hp }];
     }),
   );
 }
