@@ -1,0 +1,310 @@
+{
+  "variants": {
+    "elektron/analog-rytm.back": {
+      "panel": "#222327",
+      "ink": "#f2f2ee",
+      "soft": "#c6c8c9",
+      "red": "#d8675f",
+      "lamp": "#6a5b46",
+      "dark": "#08090a",
+      "stripe": "#a5403a",
+      "strip": "#e4e4e0",
+      "finish": "powder"
+    }
+  },
+  "type": {
+    "all": {
+      "weight": 620
+    }
+  },
+  "leds": [],
+  "print": [
+    {
+      "text": "Power",
+      "at": [34.3, 18.9],
+      "cap": 1.9
+    },
+    {
+      "text": "12 V DC, 2 A",
+      "at": [61.1, 20.0],
+      "cap": 1.8
+    },
+    {
+      "text": "USB",
+      "at": [99.8, 22.4],
+      "cap": 1.9
+    },
+    {
+      "box": [57.3, 23.5, 9.4, 11.7],
+      "fill": "$dark",
+      "radius": 0.6
+    },
+    {
+      "ring": [62, 29.4],
+      "r": 2.9,
+      "weight": 0.5,
+      "color": "$soft"
+    },
+    {
+      "ring": [62, 29.4],
+      "r": 0.8,
+      "fill": "$soft"
+    },
+    {
+      "ring": [56.4, 23.0],
+      "r": 1.2,
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [55.7, 23.0],
+        [57.1, 23.0]
+      ],
+      "weight": "hair"
+    },
+    {
+      "ring": [68, 23.0],
+      "r": 1.2,
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [67.3, 23.0],
+        [68.7, 23.0]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [68, 22.3],
+        [68, 23.7]
+      ],
+      "weight": "hair"
+    },
+    {
+      "ring": [62.2, 23.0],
+      "r": 1.3,
+      "weight": "hair"
+    },
+    {
+      "ring": [62.2, 23.0],
+      "r": 0.45,
+      "fill": "$ink"
+    },
+    {
+      "line": [
+        [57.6, 23.0],
+        [62.2, 23.0]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [63.5, 23.0],
+        [66.8, 23.0]
+      ],
+      "weight": "hair"
+    },
+    {
+      "ring": ["power", -4.6, 0],
+      "r": 1.2,
+      "over": true
+    },
+    {
+      "line": [
+        ["power", 4.6, -1.4],
+        ["power", 4.6, 1.4]
+      ],
+      "over": true
+    },
+    {
+      "text": "Thru",
+      "at": [133.7, 15.7],
+      "cap": 1.9
+    },
+    {
+      "text": "Out",
+      "at": [153.5, 15.7],
+      "cap": 1.9
+    },
+    {
+      "text": "In",
+      "at": [173.5, 15.7],
+      "cap": 1.9
+    },
+    {
+      "text": "MIDI",
+      "at": [153.5, 13.0],
+      "cap": 1.9
+    },
+    {
+      "text": "Sync Out B",
+      "at": [133.7, 39.3],
+      "cap": 1.9
+    },
+    {
+      "text": "Sync Out A",
+      "at": [153.5, 39.3],
+      "cap": 1.9
+    },
+    {
+      "line": [
+        [127.8, 13.0],
+        [149.1, 13.0]
+      ],
+      "weight": "hair",
+      "color": "$soft"
+    },
+    {
+      "line": [
+        [158.3, 13.0],
+        [179.3, 13.0]
+      ],
+      "weight": "hair",
+      "color": "$soft"
+    },
+    {
+      "text": "Individual Outputs",
+      "at": [226.3, 12.8],
+      "cap": 1.9
+    },
+    {
+      "line": [
+        [198.3, 12.8],
+        [212.2, 12.8]
+      ],
+      "weight": "hair",
+      "color": "$soft"
+    },
+    {
+      "line": [
+        [240.4, 12.8],
+        [254.3, 12.8]
+      ],
+      "weight": "hair",
+      "color": "$soft"
+    },
+    {
+      "text": "Tip:",
+      "at": [193.5, 21.5],
+      "cap": 1.9
+    },
+    {
+      "text": "Ring:",
+      "at": [192.4, 38.9],
+      "cap": 1.9
+    },
+    {
+      "text": "CY/CB",
+      "at": [203.7, 21.5],
+      "cap": 1.8
+    },
+    {
+      "text": "RS/CP",
+      "at": [203.7, 38.9],
+      "cap": 1.8
+    },
+    {
+      "text": "CH/OH",
+      "at": [218.9, 21.5],
+      "cap": 1.8
+    },
+    {
+      "text": "MT/HT",
+      "at": [218.9, 38.9],
+      "cap": 1.8
+    },
+    {
+      "text": "SD",
+      "at": [233.7, 21.5],
+      "cap": 1.8
+    },
+    {
+      "text": "LT",
+      "at": [233.7, 38.9],
+      "cap": 1.8
+    },
+    {
+      "text": "BD",
+      "at": [249.1, 21.5],
+      "cap": 1.8
+    },
+    {
+      "text": "BT",
+      "at": [249.1, 38.9],
+      "cap": 1.8
+    },
+    {
+      "text": "In Left",
+      "at": [264.3, 21.5],
+      "cap": 1.8
+    },
+    {
+      "text": "In Right",
+      "at": [264.3, 38.9],
+      "cap": 1.8
+    },
+    {
+      "text": "Output",
+      "at": [287.0, 20.0],
+      "cap": 1.9
+    },
+    {
+      "line": [
+        [275.4, 20.0],
+        [281.1, 20.0]
+      ],
+      "weight": "hair",
+      "color": "$soft"
+    },
+    {
+      "line": [
+        [293.0, 20.0],
+        [298.9, 20.0]
+      ],
+      "weight": "hair",
+      "color": "$soft"
+    },
+    {
+      "text": "Right",
+      "at": [279.3, 39.3],
+      "cap": 1.8
+    },
+    {
+      "text": "Left",
+      "at": [294.6, 39.3],
+      "cap": 1.8
+    },
+    {
+      "text": "Headphones",
+      "at": [309.8, 39.3],
+      "cap": 1.8
+    },
+    {
+      "text": "8 Voice Drum Computer",
+      "at": [77.0, 9.6],
+      "cap": 1.8,
+      "length": 31.5,
+      "align": "start"
+    },
+    {
+      "text": "By Elektron",
+      "at": [77.0, 12.8],
+      "cap": 1.8,
+      "length": 15.7,
+      "align": "start"
+    }
+  ],
+  "title": {
+    "at": [25.7, 11.7],
+    "cap": 4.4,
+    "align": "start",
+    "weight": 640
+  },
+  "sign": {
+    "at": [282.2, 11.7],
+    "cap": 3.4,
+    "align": "start"
+  },
+  "parts": []
+}
