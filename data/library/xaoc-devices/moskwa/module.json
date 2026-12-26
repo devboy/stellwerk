@@ -1,0 +1,409 @@
+{
+  "id": "xaoc-devices/moskwa",
+  "manufacturer": "Xaoc Devices",
+  "model": "Moskwa",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Eight-step sequencer with one voltage knob and one gate button per step, unipolar or bipolar output, slew and three play directions. Clock, reset, pause and direction can be driven from outside, so it can lead a patch or follow one.",
+  "does": [
+    "sequencer"
+  ],
+  "ports": [
+    {
+      "id": "direction",
+      "label": "DIRECTION",
+      "xMm": 7.87,
+      "yMm": 111.54,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 19.83,
+      "yMm": 111.54,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "pause",
+      "label": "PAUSE",
+      "xMm": 31.8,
+      "yMm": 111.54,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "clockIn",
+      "label": "CLOCK IN",
+      "xMm": 69.82,
+      "yMm": 111.54,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "gateOut",
+      "label": "GATE OUT",
+      "xMm": 81.87,
+      "yMm": 111.54,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cvOut",
+      "label": "CV OUT",
+      "xMm": 93.84,
+      "yMm": 111.54,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "polarity",
+      "label": "POLARITY",
+      "xMm": 10.9,
+      "yMm": 16.96,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "UNI",
+        "BI"
+      ],
+      "default": "UNI",
+      "diameterMm": 7.5,
+      "axis": "horizontal"
+    },
+    {
+      "id": "playMode",
+      "label": "PLAY MODE",
+      "xMm": 90.8,
+      "yMm": 16.96,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "STD",
+        "RDM",
+        "PND"
+      ],
+      "default": "STD",
+      "diameterMm": 7.5,
+      "axis": "horizontal"
+    },
+    {
+      "id": "step1",
+      "label": "STEP 1",
+      "xMm": 50.81,
+      "yMm": 24.26,
+      "kind": "knob",
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2",
+      "default": 5,
+      "diameterMm": 13
+    },
+    {
+      "id": "step2",
+      "label": "STEP 2",
+      "xMm": 79.09,
+      "yMm": 35.98,
+      "kind": "knob",
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2",
+      "default": 5,
+      "diameterMm": 13
+    },
+    {
+      "id": "step3",
+      "label": "STEP 3",
+      "xMm": 90.8,
+      "yMm": 64.25,
+      "kind": "knob",
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2",
+      "default": 5,
+      "diameterMm": 13
+    },
+    {
+      "id": "step4",
+      "label": "STEP 4",
+      "xMm": 79.09,
+      "yMm": 92.61,
+      "kind": "knob",
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2",
+      "default": 5,
+      "diameterMm": 13
+    },
+    {
+      "id": "step5",
+      "label": "STEP 5",
+      "xMm": 50.81,
+      "yMm": 104.24,
+      "kind": "knob",
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2",
+      "default": 5,
+      "diameterMm": 13
+    },
+    {
+      "id": "step6",
+      "label": "STEP 6",
+      "xMm": 22.54,
+      "yMm": 92.61,
+      "kind": "knob",
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2",
+      "default": 5,
+      "diameterMm": 13
+    },
+    {
+      "id": "step7",
+      "label": "STEP 7",
+      "xMm": 10.82,
+      "yMm": 64.25,
+      "kind": "knob",
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2",
+      "default": 5,
+      "diameterMm": 13
+    },
+    {
+      "id": "step8",
+      "label": "STEP 8",
+      "xMm": 22.54,
+      "yMm": 35.98,
+      "kind": "knob",
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2",
+      "default": 5,
+      "diameterMm": 13
+    },
+    {
+      "id": "gate1",
+      "label": "GATE 1",
+      "xMm": 64.42,
+      "yMm": 31.47,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#e8494d",
+      "bezel": "#1a1920",
+      "capFinish": "clear"
+    },
+    {
+      "id": "gate2",
+      "label": "GATE 2",
+      "xMm": 83.76,
+      "yMm": 50.65,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#e8494d",
+      "bezel": "#1a1920",
+      "capFinish": "clear"
+    },
+    {
+      "id": "gate3",
+      "label": "GATE 3",
+      "xMm": 83.76,
+      "yMm": 77.77,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#e8494d",
+      "bezel": "#1a1920",
+      "capFinish": "clear"
+    },
+    {
+      "id": "gate4",
+      "label": "GATE 4",
+      "xMm": 64.42,
+      "yMm": 97.11,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#e8494d",
+      "bezel": "#1a1920",
+      "capFinish": "clear"
+    },
+    {
+      "id": "gate5",
+      "label": "GATE 5",
+      "xMm": 37.21,
+      "yMm": 97.11,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#e8494d",
+      "bezel": "#1a1920",
+      "capFinish": "clear"
+    },
+    {
+      "id": "gate6",
+      "label": "GATE 6",
+      "xMm": 18.03,
+      "yMm": 77.77,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#e8494d",
+      "bezel": "#1a1920",
+      "capFinish": "clear"
+    },
+    {
+      "id": "gate7",
+      "label": "GATE 7",
+      "xMm": 18.03,
+      "yMm": 50.65,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#e8494d",
+      "bezel": "#1a1920",
+      "capFinish": "clear"
+    },
+    {
+      "id": "gate8",
+      "label": "GATE 8",
+      "xMm": 37.21,
+      "yMm": 31.47,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#e8494d",
+      "bezel": "#1a1920",
+      "capFinish": "clear"
+    },
+    {
+      "id": "rate",
+      "label": "RATE",
+      "xMm": 50.81,
+      "yMm": 46.63,
+      "kind": "knob",
+      "color": "#d5232a",
+      "bodyColor": "#d5232a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2",
+      "default": 5,
+      "diameterMm": 13
+    },
+    {
+      "id": "length",
+      "label": "RESET",
+      "xMm": 35.57,
+      "yMm": 73.18,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 0,
+      "max": 7,
+      "step": 1,
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#d5232a",
+      "bodyColor": "#d5232a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2",
+      "capFinish": "plastic",
+      "startDeg": -150,
+      "endDeg": 150
+    },
+    {
+      "id": "slew",
+      "label": "SLEW",
+      "xMm": 66.14,
+      "yMm": 73.18,
+      "kind": "knob",
+      "color": "#d5232a",
+      "bodyColor": "#d5232a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2",
+      "default": 0,
+      "diameterMm": 13
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20150407005241/http://xaocdevices.com/main/moskwa/",
+      "label": "Xaoc Devices product page, archived copy: 20 HP, 25 mm, current draw 50 mA without rails"
+    },
+    {
+      "url": "https://web.archive.org/web/20151009050950/http://xaocdevices.com/manuals/xaoc_moskwa_manual.pdf",
+      "label": "Xaoc Devices operator's manual 65/2.0, archived copy: jacks, controls, ranges, panel drawing"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.79,
+      "y": 2.95
+    },
+    {
+      "x": 7.79,
+      "y": 125.47
+    },
+    {
+      "x": 93.75,
+      "y": 2.95
+    },
+    {
+      "x": 93.75,
+      "y": 125.47
+    }
+  ]
+}

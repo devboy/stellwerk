@@ -1,0 +1,296 @@
+{
+  "id": "xaoc-devices/samara-ii",
+  "manufacturer": "Xaoc Devices",
+  "model": "Samara II",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "description": "Four attenuating and inverting channels with switchable offsets that also mix in pairs or all together. A further section takes minimum and maximum, clamps, scans or samples the four signals.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20190720004906/http://xaocdevices.com/main/samara2/",
+    "label": "Maker page: Current draw: +50mA/-20mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1 / SCAN",
+      "xMm": 6.08,
+      "yMm": 69.49,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in2",
+      "label": "IN 2 / SH TRG",
+      "xMm": 18.95,
+      "yMm": 69.49,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 31.81,
+      "yMm": 69.49,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in4",
+      "label": "IN 4 / SH TRG",
+      "xMm": 44.68,
+      "yMm": 69.49,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "invIn1",
+      "label": "INV IN 1",
+      "xMm": 6.08,
+      "yMm": 83.51,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "invIn2",
+      "label": "INV IN 2",
+      "xMm": 18.95,
+      "yMm": 83.51,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "invIn3",
+      "label": "INV IN 3",
+      "xMm": 31.81,
+      "yMm": 83.51,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "invIn4",
+      "label": "INV IN 4",
+      "xMm": 44.68,
+      "yMm": 83.51,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 6.08,
+      "yMm": 97.52,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 18.95,
+      "yMm": 97.52,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 31.81,
+      "yMm": 97.52,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 44.68,
+      "yMm": 97.52,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out12",
+      "label": "1+2",
+      "xMm": 6.08,
+      "yMm": 111.62,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "min",
+      "label": "MIN / FUNC A",
+      "xMm": 18.95,
+      "yMm": 111.62,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "max",
+      "label": "MAX / FUNC B",
+      "xMm": 31.81,
+      "yMm": 111.62,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "outAll",
+      "label": "3+4 / ALL",
+      "xMm": 44.68,
+      "yMm": 111.62,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "LEVEL 1",
+      "xMm": 11.24,
+      "yMm": 24.18,
+      "kind": "knob",
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2",
+      "default": 5,
+      "diameterMm": 13
+    },
+    {
+      "id": "offset1",
+      "label": "OFFSET 1",
+      "xMm": 25.34,
+      "yMm": 16.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.8,
+      "color": "#d6d7da",
+      "bezel": "#1a1920"
+    },
+    {
+      "id": "level3",
+      "label": "LEVEL 3",
+      "xMm": 39.35,
+      "yMm": 24.18,
+      "kind": "knob",
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2",
+      "default": 5,
+      "diameterMm": 13
+    },
+    {
+      "id": "offset3",
+      "label": "OFFSET 3",
+      "xMm": 25.34,
+      "yMm": 31.39,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.8,
+      "color": "#d6d7da",
+      "bezel": "#1a1920"
+    },
+    {
+      "id": "level2",
+      "label": "LEVEL 2",
+      "xMm": 11.24,
+      "yMm": 45.57,
+      "kind": "knob",
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2",
+      "default": 5,
+      "diameterMm": 13
+    },
+    {
+      "id": "level4",
+      "label": "LEVEL 4",
+      "xMm": 39.35,
+      "yMm": 45.57,
+      "kind": "knob",
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2",
+      "default": 5,
+      "diameterMm": 13
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 25.34,
+      "yMm": 54.91,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.6,
+      "color": "#1a1920",
+      "bezel": "#1a1920"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20190720004906/http://xaocdevices.com/main/samara2/",
+      "label": "Xaoc Devices product page, archived copy: 10 HP, +50/-20 mA, panel photo"
+    },
+    {
+      "url": "https://web.archive.org/web/20211116042132/http://xaocdevices.com/manuals/xaoc_samara_ii_manual.pdf",
+      "label": "Xaoc Devices operator's manual rev. 1962/2.0, archived copy: jacks, controls, modes, panel drawing"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.64,
+      "y": 3.03
+    },
+    {
+      "x": 7.64,
+      "y": 125.47
+    },
+    {
+      "x": 43.12,
+      "y": 3.03
+    },
+    {
+      "x": 43.12,
+      "y": 125.47
+    }
+  ]
+}

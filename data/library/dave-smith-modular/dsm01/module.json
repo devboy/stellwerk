@@ -1,0 +1,166 @@
+{
+  "id": "dave-smith-modular/dsm01",
+  "manufacturer": "Dave Smith Modular",
+  "model": "DSM01 Curtis Filter",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 27,
+  "description": "A resonant low pass filter around the Curtis chip, switchable between two slopes, with an input boost and its own VCA. It gives filter and amplifier of a classic polysynth voice in one module.",
+  "does": [
+    "filter",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 36,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://sequential.com/product/dsm01-curtis-filter-module",
+    "label": "Sequential product page: current draw +12V @ 36mA, -12V @ 25mA"
+  },
+  "ports": [
+    {
+      "id": "freqCv",
+      "label": "FREQUENCY CV",
+      "xMm": 7.99,
+      "yMm": 19.18,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nutColor": "#47474c"
+    },
+    {
+      "id": "resonanceCv",
+      "label": "RESONANCE CV",
+      "xMm": 7.99,
+      "yMm": 45.76,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nutColor": "#47474c"
+    },
+    {
+      "id": "vcaCv",
+      "label": "VCA CV",
+      "xMm": 7.99,
+      "yMm": 72.33,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nutColor": "#47474c"
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 6.62,
+      "yMm": 105.21,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nutColor": "#47474c"
+    },
+    {
+      "id": "vcfOut",
+      "label": "VCF OUT",
+      "xMm": 20.32,
+      "yMm": 105.21,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nutColor": "#47474c"
+    },
+    {
+      "id": "vcaOut",
+      "label": "VCA OUT",
+      "xMm": 34.02,
+      "yMm": 105.21,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nutColor": "#47474c"
+    }
+  ],
+  "controls": [
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "kind": "knob",
+      "xMm": 29.64,
+      "yMm": 18.91,
+      "diameterMm": 11.6,
+      "color": "#4a4a4d",
+      "bodyColor": "#2a2a2c",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "resonance",
+      "label": "RESONANCE",
+      "kind": "knob",
+      "xMm": 29.64,
+      "yMm": 45.48,
+      "diameterMm": 11.6,
+      "color": "#4a4a4d",
+      "bodyColor": "#2a2a2c",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "slope",
+      "label": "SLOPE",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 29.64,
+      "yMm": 66.85,
+      "diameterMm": 5.6,
+      "options": [
+        "-12",
+        "-24"
+      ],
+      "default": "-12",
+      "axis": "horizontal",
+      "nut": "round"
+    },
+    {
+      "id": "boost",
+      "label": "BOOST",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 29.64,
+      "yMm": 81.1,
+      "diameterMm": 5.6,
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "axis": "horizontal",
+      "nut": "round"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.72,
+      "y": 3.01
+    },
+    {
+      "x": 7.72,
+      "y": 125.21
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://sequential.com/product/dsm01-curtis-filter-module",
+      "label": "Sequential DSM01 product page: 8 HP, depth 27 mm, current, jacks, controls, front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

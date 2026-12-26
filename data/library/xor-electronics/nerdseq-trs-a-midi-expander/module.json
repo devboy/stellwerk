@@ -71,8 +71,8 @@
       "label": "Dealer page, depth: Depth: 15mm"
     },
     {
-      "url": "https://xor.eu/dl/nerdseq/manual/nerdseq-manual.pdf",
-      "label": "Maker manual, width: 2HP width"
+      "url": "https://xor.eu/manual/",
+      "label": "Maker web manual, firmware V3.03, width: 2HP width"
     }
   ],
   "annotationStatus": "Places and sizes of jacks and controls are approximate."

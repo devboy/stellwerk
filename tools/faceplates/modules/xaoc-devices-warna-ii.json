@@ -1,0 +1,613 @@
+{
+ "variants": {
+  "xaoc-devices/warna-ii": {
+   "panel": "#dfe0e3",
+   "ink": "#1d1b20",
+   "finish": "brushed",
+   "black": "#1a1920",
+   "onBlack": "#f1f0f2",
+   "lamp": "#7d7f86"
+  }
+ },
+ "title": {
+  "text": "• WARNA •",
+  "at": [
+   15.19,
+   7.38
+  ],
+  "cap": 2.9,
+  "length": 14.92
+ },
+ "sign": {
+  "at": [
+   18.39,
+   124.65
+  ],
+  "cap": 1.6,
+  "length": 10
+ },
+ "leds": [
+  {
+   "x": 26.91,
+   "y": 27.78,
+   "d": 3,
+   "color": "$lamp"
+  },
+  {
+   "x": 26.91,
+   "y": 64.82,
+   "d": 3,
+   "color": "$lamp"
+  },
+  {
+   "x": 26.91,
+   "y": 101.87,
+   "d": 3,
+   "color": "$lamp"
+  }
+ ],
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "1983 VOLTAGE DISTRIBUTOR II",
+   "at": [
+    15.19,
+    10.65
+   ],
+   "cap": 1.97,
+   "length": 21.64
+  },
+  {
+   "ring": [
+    15.19,
+    27.7
+   ],
+   "r": 11.72,
+   "free": true,
+   "weight": 0.3
+  },
+  {
+   "ring": [
+    15.19,
+    64.82
+   ],
+   "r": 11.72,
+   "free": true,
+   "weight": 0.3
+  },
+  {
+   "ring": [
+    15.19,
+    101.87
+   ],
+   "r": 11.72,
+   "free": true,
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     15.19,
+     32.78
+    ],
+    [
+     15.19,
+     44.25
+    ]
+   ],
+   "weight": 0.25
+  },
+  {
+   "line": [
+    [
+     15.19,
+     85.39
+    ],
+    [
+     15.19,
+     96.7
+    ]
+   ],
+   "weight": 0.25
+  },
+  {
+   "arc": [
+    15.19,
+    46.3
+   ],
+   "r": 11.72,
+   "from": 62,
+   "to": 118,
+   "weight": 0.25
+  },
+  {
+   "arc": [
+    15.19,
+    83.34
+   ],
+   "r": 11.72,
+   "from": 62,
+   "to": 118,
+   "weight": 0.25
+  },
+  {
+   "arc": [
+    15.19,
+    46.3
+   ],
+   "r": 11.72,
+   "from": 242,
+   "to": 298,
+   "weight": 0.25
+  },
+  {
+   "arc": [
+    15.19,
+    83.34
+   ],
+   "r": 11.72,
+   "from": 242,
+   "to": 298,
+   "weight": 0.25
+  },
+  {
+   "line": [
+    [
+     11.59,
+     24.09
+    ],
+    [
+     8.96,
+     21.47
+    ]
+   ],
+   "weight": 0.25,
+   "arrow": "end"
+  },
+  {
+   "line": [
+    [
+     18.8,
+     24.09
+    ],
+    [
+     21.42,
+     21.47
+    ]
+   ],
+   "weight": 0.25,
+   "arrow": "end"
+  },
+  {
+   "line": [
+    [
+     11.59,
+     31.31
+    ],
+    [
+     8.96,
+     33.93
+    ]
+   ],
+   "weight": 0.25,
+   "arrow": "end"
+  },
+  {
+   "line": [
+    [
+     18.8,
+     31.31
+    ],
+    [
+     21.42,
+     33.93
+    ]
+   ],
+   "weight": 0.25,
+   "arrow": "end"
+  },
+  {
+   "line": [
+    [
+     8.96,
+     58.6
+    ],
+    [
+     11.59,
+     61.22
+    ]
+   ],
+   "weight": 0.25,
+   "arrow": "end"
+  },
+  {
+   "line": [
+    [
+     21.42,
+     58.6
+    ],
+    [
+     18.8,
+     61.22
+    ]
+   ],
+   "weight": 0.25,
+   "arrow": "end"
+  },
+  {
+   "line": [
+    [
+     8.96,
+     71.05
+    ],
+    [
+     11.59,
+     68.43
+    ]
+   ],
+   "weight": 0.25,
+   "arrow": "end"
+  },
+  {
+   "line": [
+    [
+     21.42,
+     71.05
+    ],
+    [
+     18.8,
+     68.43
+    ]
+   ],
+   "weight": 0.25,
+   "arrow": "end"
+  },
+  {
+   "line": [
+    [
+     11.59,
+     98.26
+    ],
+    [
+     8.96,
+     95.64
+    ]
+   ],
+   "weight": 0.25,
+   "arrow": "end"
+  },
+  {
+   "line": [
+    [
+     18.8,
+     98.26
+    ],
+    [
+     21.42,
+     95.64
+    ]
+   ],
+   "weight": 0.25,
+   "arrow": "end"
+  },
+  {
+   "line": [
+    [
+     11.59,
+     105.47
+    ],
+    [
+     8.96,
+     108.09
+    ]
+   ],
+   "weight": 0.25,
+   "arrow": "end"
+  },
+  {
+   "line": [
+    [
+     18.8,
+     105.47
+    ],
+    [
+     21.42,
+     108.09
+    ]
+   ],
+   "weight": 0.25,
+   "arrow": "end"
+  },
+  {
+   "ring": [
+    15.19,
+    27.7
+   ],
+   "r": 5.0,
+   "free": true,
+   "fill": "$panel",
+   "weight": 0.25
+  },
+  {
+   "ring": [
+    15.19,
+    64.82
+   ],
+   "r": 5.0,
+   "free": true,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    15.19,
+    101.87
+   ],
+   "r": 5.0,
+   "free": true,
+   "fill": "$panel",
+   "weight": 0.25
+  },
+  {
+   "ring": [
+    5.44,
+    17.87
+   ],
+   "r": 5.0,
+   "free": true,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    5.44,
+    37.45
+   ],
+   "r": 5.0,
+   "free": true,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    5.44,
+    92.03
+   ],
+   "r": 5.0,
+   "free": true,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    5.44,
+    111.62
+   ],
+   "r": 5.0,
+   "free": true,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    5.44,
+    55.07
+   ],
+   "r": 5.0,
+   "free": true,
+   "fill": "$panel",
+   "weight": 0.25
+  },
+  {
+   "ring": [
+    5.44,
+    74.49
+   ],
+   "r": 5.0,
+   "free": true,
+   "fill": "$panel",
+   "weight": 0.25
+  },
+  {
+   "ring": [
+    24.95,
+    17.87
+   ],
+   "r": 5.0,
+   "free": true,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    24.95,
+    37.45
+   ],
+   "r": 5.0,
+   "free": true,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    24.95,
+    92.03
+   ],
+   "r": 5.0,
+   "free": true,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    24.95,
+    111.62
+   ],
+   "r": 5.0,
+   "free": true,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    24.95,
+    55.07
+   ],
+   "r": 5.0,
+   "free": true,
+   "fill": "$panel",
+   "weight": 0.25
+  },
+  {
+   "ring": [
+    24.95,
+    74.49
+   ],
+   "r": 5.0,
+   "free": true,
+   "fill": "$panel",
+   "weight": 0.25
+  },
+  {
+   "ring": [
+    3.47,
+    27.7
+   ],
+   "r": 2.54,
+   "free": true,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "text": "MULT",
+   "at": [
+    3.47,
+    27.7
+   ],
+   "cap": 1.64,
+   "length": 3.44,
+   "color": "$onBlack"
+  },
+  {
+   "ring": [
+    3.47,
+    64.82
+   ],
+   "r": 2.54,
+   "free": true,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "text": "MIXER",
+   "at": [
+    3.47,
+    64.82
+   ],
+   "cap": 1.64,
+   "length": 3.77,
+   "color": "$onBlack"
+  },
+  {
+   "ring": [
+    3.47,
+    101.87
+   ],
+   "r": 2.54,
+   "free": true,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "text": "MULT",
+   "at": [
+    3.47,
+    101.87
+   ],
+   "cap": 1.64,
+   "length": 3.44,
+   "color": "$onBlack"
+  },
+  {
+   "ring": [
+    8.06,
+    46.3
+   ],
+   "r": 1.8,
+   "free": true,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "text": "+",
+   "at": [
+    8.06,
+    46.3
+   ],
+   "cap": 1.97,
+   "color": "$onBlack"
+  },
+  {
+   "ring": [
+    22.16,
+    46.3
+   ],
+   "r": 1.8,
+   "free": true,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "text": "−",
+   "at": [
+    22.16,
+    46.3
+   ],
+   "cap": 1.97,
+   "color": "$onBlack"
+  },
+  {
+   "ring": [
+    8.06,
+    83.34
+   ],
+   "r": 1.8,
+   "free": true,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "text": "+",
+   "at": [
+    8.06,
+    83.34
+   ],
+   "cap": 1.97,
+   "color": "$onBlack"
+  },
+  {
+   "ring": [
+    22.16,
+    83.34
+   ],
+   "r": 1.8,
+   "free": true,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "text": "−",
+   "at": [
+    22.16,
+    83.34
+   ],
+   "cap": 1.97,
+   "color": "$onBlack"
+  }
+ ]
+}

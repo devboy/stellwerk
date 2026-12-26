@@ -1,0 +1,308 @@
+{
+  "id": "calsynth/nanorings",
+  "manufacturer": "CalSynth",
+  "model": "nanoRings",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "description": "An eight HP build of the Rings resonator by Mutable Instruments with the same functions as the original. It turns triggers, noise or audio into plucked, struck and bowed tones.",
+  "does": [
+    "source",
+    "effect"
+  ],
+  "ports": [
+    {
+      "id": "posCv",
+      "label": "POSITION",
+      "xMm": 7.07,
+      "yMm": 91.05,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in",
+      "label": "INPUT",
+      "xMm": 33.87,
+      "yMm": 91.05,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "brightCv",
+      "label": "BRIGHT",
+      "xMm": 5.91,
+      "yMm": 102.97,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "dampCv",
+      "label": "DAMP",
+      "xMm": 15.19,
+      "yMm": 102.97,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vOct",
+      "label": "V OCT",
+      "xMm": 25.21,
+      "yMm": 102.97,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "strum",
+      "label": "STRUM",
+      "xMm": 34.71,
+      "yMm": 102.97,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "shapeCv",
+      "label": "SHAPE",
+      "xMm": 5.91,
+      "yMm": 115,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fmCv",
+      "label": "FM",
+      "xMm": 15.19,
+      "yMm": 115,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "odd",
+      "label": "ODD",
+      "xMm": 25.21,
+      "yMm": 115,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "even",
+      "label": "EVEN",
+      "xMm": 34.71,
+      "yMm": 115,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "freqAtt",
+      "label": "FREQ CV amount",
+      "kind": "knob",
+      "xMm": 9.81,
+      "yMm": 15.3,
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "kind": "knob",
+      "xMm": 31.02,
+      "yMm": 15.3,
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#161618",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "shapeAtt",
+      "label": "SHAPE CV amount",
+      "kind": "knob",
+      "xMm": 9.81,
+      "yMm": 32.07,
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "shape",
+      "label": "SHAPE",
+      "kind": "knob",
+      "xMm": 31.02,
+      "yMm": 32.07,
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#161618",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "brightAtt",
+      "label": "BRIGHT CV amount",
+      "kind": "knob",
+      "xMm": 9.81,
+      "yMm": 47.9,
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "bright",
+      "label": "BRIGHT",
+      "kind": "knob",
+      "xMm": 31.02,
+      "yMm": 47.9,
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#161618",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "dampAtt",
+      "label": "DAMP CV amount",
+      "kind": "knob",
+      "xMm": 9.81,
+      "yMm": 63.3,
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "damp",
+      "label": "DAMP",
+      "kind": "knob",
+      "xMm": 31.02,
+      "yMm": 63.3,
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#161618",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "posAtt",
+      "label": "POSITION CV amount",
+      "kind": "knob",
+      "xMm": 9.81,
+      "yMm": 78.6,
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "pos",
+      "label": "POSITION",
+      "kind": "knob",
+      "xMm": 31.02,
+      "yMm": 78.6,
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#161618",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "type",
+      "label": "POLY",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 20.26,
+      "yMm": 40.09,
+      "diameterMm": 5.2,
+      "color": "#161618"
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 20.26,
+      "yMm": 55.49,
+      "diameterMm": 5.2,
+      "color": "#161618"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.39,
+      "y": 3.27
+    },
+    {
+      "x": 7.7,
+      "y": 125.44
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 20.26,
+      "y": 13.82,
+      "diameterMm": 5,
+      "color": "#1c1c1e",
+      "drive": "hex"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20200809060957/https://calsynth.com/products/nanorings-8hp-mutable-rings-black-matte-aluminum",
+      "label": "CalSynth product page (web archive; the shop refused requests): 8 HP, black panel picture"
+    },
+    {
+      "url": "https://web.archive.org/web/20200809054124/https://calsynth.com/products/nanorings-8hp-mutable-rings-silver-aluminum",
+      "label": "CalSynth product page (web archive): silver panel picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

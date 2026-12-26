@@ -1,0 +1,151 @@
+{
+  "id": "frequency-central/system-x-envelope",
+  "manufacturer": "Frequency Central",
+  "model": "System X Envelope",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "A compact ADSR envelope after the Roland System-100M 140 module, with normal and inverted outputs and a range switch. It is known for very snappy attacks and suits percussive patches as well as slow swells.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 7,
+    "minus12Ma": 7,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20250818174653/https://frequencycentral.co.uk/product/system-x-envelope/",
+    "label": "Frequency Central product page: 12V 7mA, -12V 7mA, 5V 0mA"
+  },
+  "ports": [
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 5.1,
+      "yMm": 96.7,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "norm",
+      "label": "NORM",
+      "xMm": 5.1,
+      "yMm": 111.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "inv",
+      "label": "INV",
+      "xMm": 15.2,
+      "yMm": 111.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "attack",
+      "label": "ATTACK",
+      "kind": "knob",
+      "xMm": 10.3,
+      "yMm": 19.97,
+      "diameterMm": 13,
+      "color": "#dddde0",
+      "bodyColor": "#d6d6da",
+      "grip": "scalloped",
+      "flutes": 9,
+      "mark": "line",
+      "markColor": "#141416",
+      "default": 0
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "kind": "knob",
+      "xMm": 10.3,
+      "yMm": 37.9,
+      "diameterMm": 13,
+      "color": "#dddde0",
+      "bodyColor": "#d6d6da",
+      "grip": "scalloped",
+      "flutes": 9,
+      "mark": "line",
+      "markColor": "#141416",
+      "default": 0
+    },
+    {
+      "id": "sustain",
+      "label": "SUSTAIN",
+      "kind": "knob",
+      "xMm": 10.3,
+      "yMm": 55.75,
+      "diameterMm": 13,
+      "color": "#dddde0",
+      "bodyColor": "#d6d6da",
+      "grip": "scalloped",
+      "flutes": 9,
+      "mark": "line",
+      "markColor": "#141416",
+      "default": 0
+    },
+    {
+      "id": "release",
+      "label": "RELEASE",
+      "kind": "knob",
+      "xMm": 10.3,
+      "yMm": 73.6,
+      "diameterMm": 13,
+      "color": "#dddde0",
+      "bodyColor": "#d6d6da",
+      "grip": "scalloped",
+      "flutes": 9,
+      "mark": "line",
+      "markColor": "#141416",
+      "default": 0
+    },
+    {
+      "id": "range",
+      "label": "RANGE",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 15.2,
+      "yMm": 96.9,
+      "diameterMm": 8.8,
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "options": [
+        "down",
+        "up"
+      ],
+      "default": 0
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250818174653/https://frequencycentral.co.uk/product/system-x-envelope/",
+      "label": "Frequency Central product page (web archive copy): 4 HP, 45 mm, current, panel picture"
+    },
+    {
+      "url": "https://web.archive.org/web/2025/https://frequencycentral.co.uk/wp-content/uploads/System-X-Envelope-2020-Build-Doc.pdf",
+      "label": "Frequency Central build document: parts (SPDT range switch, LED, three jacks)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

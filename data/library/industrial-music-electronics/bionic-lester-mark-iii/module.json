@@ -1,0 +1,451 @@
+{
+  "id": "industrial-music-electronics/bionic-lester-mark-iii",
+  "manufacturer": "Industrial Music Electronics",
+  "model": "Bionic Lester Mark III",
+  "variant": "",
+  "hp": 15,
+  "panelHeightMm": 128.5,
+  "description": "Dual digital state-variable filter whose mode morphs from lowpass through bandpass, highpass and notch to comb, with an overdrive stage, presets and links between the two sides. Good for aggressive filtering, stereo work and comb feedback.",
+  "does": [
+    "filter",
+    "effect"
+  ],
+  "ports": [
+    {
+      "id": "cv3A",
+      "label": "A CV 3",
+      "xMm": 7.47,
+      "yMm": 39.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv2A",
+      "label": "A CV 2",
+      "xMm": 19.98,
+      "yMm": 39.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cutoffCvA",
+      "label": "A Cutoff CV",
+      "xMm": 33.34,
+      "yMm": 39.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv3B",
+      "label": "B CV 3",
+      "xMm": 7.21,
+      "yMm": 49,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv2B",
+      "label": "B CV 2",
+      "xMm": 19.89,
+      "yMm": 49,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cutoffCvB",
+      "label": "B Cutoff CV",
+      "xMm": 33.17,
+      "yMm": 49,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "presetCv",
+      "label": "Preset CV",
+      "xMm": 70.18,
+      "yMm": 96.63,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "inA",
+      "label": "Filter Input A",
+      "xMm": 6.53,
+      "yMm": 109.91,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "inB",
+      "label": "Filter Input B",
+      "xMm": 18.44,
+      "yMm": 109.91,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "mixOut",
+      "label": "Mix",
+      "xMm": 49.02,
+      "yMm": 110.08,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "outA",
+      "label": "Filter Output A",
+      "xMm": 59.56,
+      "yMm": 110.08,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "outB",
+      "label": "Filter Output B",
+      "xMm": 70.01,
+      "yMm": 110.08,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "modeA",
+      "label": "A Mode",
+      "xMm": 8.41,
+      "yMm": 16.45,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "resonanceA",
+      "label": "A Resonance",
+      "xMm": 35.48,
+      "yMm": 18.5,
+      "kind": "knob",
+      "diameterMm": 15.6,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "cutoffA",
+      "label": "A Cutoff",
+      "xMm": 63.58,
+      "yMm": 23.64,
+      "kind": "knob",
+      "diameterMm": 18.6,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "cv2AmountA",
+      "label": "A CV 2 amount",
+      "xMm": 19.98,
+      "yMm": 26.3,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#1d1d21",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cutoffAmountA",
+      "label": "A Cutoff CV amount",
+      "xMm": 47.56,
+      "yMm": 35.72,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#1d1d21",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cutoffAmountB",
+      "label": "B Cutoff CV amount",
+      "xMm": 47.56,
+      "yMm": 51.49,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#1d1d21",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cv2AmountB",
+      "label": "B CV 2 amount",
+      "xMm": 19.98,
+      "yMm": 60.22,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#1d1d21",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "modeB",
+      "label": "B Mode",
+      "xMm": 8.33,
+      "yMm": 69.82,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "link",
+      "label": "LINK",
+      "xMm": 19.89,
+      "yMm": 72.39,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#ff5a60",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "resonanceB",
+      "label": "B Resonance",
+      "xMm": 35.31,
+      "yMm": 67.68,
+      "kind": "knob",
+      "diameterMm": 15.6,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "cutoffB",
+      "label": "B Cutoff",
+      "xMm": 63.84,
+      "yMm": 62.11,
+      "kind": "knob",
+      "diameterMm": 18.6,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "gainA",
+      "label": "A Gain",
+      "xMm": 5.67,
+      "yMm": 87.04,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "gainB",
+      "label": "B Gain",
+      "xMm": 22.55,
+      "yMm": 87.04,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "preset",
+      "label": "Preset",
+      "xMm": 35.14,
+      "yMm": 82.75,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#8d8a90",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "encoder",
+      "label": "Preset/Edit",
+      "xMm": 39.34,
+      "yMm": 97.32,
+      "kind": "encoder",
+      "diameterMm": 13.8,
+      "color": "#1d1d21",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "mark": "none"
+    },
+    {
+      "id": "presetAmount",
+      "label": "Preset CV amount",
+      "xMm": 55.27,
+      "yMm": 96.63,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#1d1d21",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "mix",
+      "label": "Mix A/B",
+      "xMm": 35.06,
+      "yMm": 110.77,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#1d1d21",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.79,
+      "y": 2.57
+    },
+    {
+      "x": 68.04,
+      "y": 2.83
+    },
+    {
+      "x": 6.61,
+      "y": 125.93
+    },
+    {
+      "x": 68.04,
+      "y": 125.93
+    }
+  ],
+  "screens": [
+    {
+      "x": 40.88,
+      "y": 78.04,
+      "width": 27.41,
+      "height": 10.02,
+      "color": "#3a1d04"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.industrialmusicelectronics.com/products/bionic-lester-mark-iii/",
+      "label": "Maker product page: identity, functions, 15 HP; front picture used to place parts"
+    },
+    {
+      "url": "https://www.industrialmusicelectronics.com/products/bionic-lester-mark-iii/lestermk3manual.pdf",
+      "label": "Maker manual: controls, jacks, voltages"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

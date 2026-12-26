@@ -1,0 +1,268 @@
+{
+  "id": "happy-nerding/4x-stereo-mix",
+  "manufacturer": "Happy Nerding",
+  "model": "4x Stereo Mix",
+  "aliases": [
+    "4x St. Mixer",
+    "4xMIX"
+  ],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Narrow four-channel stereo mixer with two dual concentric level knobs: the inner caps set channels 1 and 3, the outer rings channels 2 and 4. Right inputs take the left signal when left empty, and the DC-coupled path also mixes control voltages.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 65,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://happynerding.com/category/4x-st-mixer/",
+    "label": "Maker page: +65 mA, -50 mA"
+  },
+  "ports": [
+    {
+      "id": "in1L",
+      "label": "1 L",
+      "xMm": 5.5,
+      "yMm": 62.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 200
+    },
+    {
+      "id": "in1R",
+      "label": "1 R",
+      "xMm": 15.7,
+      "yMm": 62.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "in2L",
+      "label": "2 L",
+      "xMm": 5.5,
+      "yMm": 74,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "in2R",
+      "label": "2 R",
+      "xMm": 15.7,
+      "yMm": 74,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 200
+    },
+    {
+      "id": "in3L",
+      "label": "3 L",
+      "xMm": 5.5,
+      "yMm": 85.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "in3R",
+      "label": "3 R",
+      "xMm": 15.7,
+      "yMm": 85.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 210
+    },
+    {
+      "id": "in4L",
+      "label": "4 L",
+      "xMm": 5.5,
+      "yMm": 98,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 210
+    },
+    {
+      "id": "in4R",
+      "label": "4 R",
+      "xMm": 15.7,
+      "yMm": 98,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "mixL",
+      "label": "MIX L",
+      "xMm": 5.5,
+      "yMm": 110.3,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 160
+    },
+    {
+      "id": "mixR",
+      "label": "MIX R",
+      "xMm": 15.7,
+      "yMm": 110.3,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 20
+    }
+  ],
+  "controls": [
+    {
+      "id": "level2",
+      "label": "Channel 2 level (outer concentric)",
+      "xMm": 10.2,
+      "yMm": 19.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 16.2,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level1",
+      "label": "Channel 1 level (inner concentric)",
+      "xMm": 10.2,
+      "yMm": 19.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.6,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level4",
+      "label": "Channel 4 level (outer concentric)",
+      "xMm": 10.2,
+      "yMm": 42.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 16.2,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level3",
+      "label": "Channel 3 level (inner concentric)",
+      "xMm": 10.2,
+      "yMm": 42.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.6,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "ports": {
+        "in1L": {
+          "nutColor": "#a9956a"
+        },
+        "in1R": {
+          "nutColor": "#a9956a"
+        },
+        "in2L": {
+          "nutColor": "#a9956a"
+        },
+        "in2R": {
+          "nutColor": "#a9956a"
+        },
+        "in3L": {
+          "nutColor": "#a9956a"
+        },
+        "in3R": {
+          "nutColor": "#a9956a"
+        },
+        "in4L": {
+          "nutColor": "#a9956a"
+        },
+        "in4R": {
+          "nutColor": "#a9956a"
+        },
+        "mixL": {
+          "nutColor": "#a9956a"
+        },
+        "mixR": {
+          "nutColor": "#a9956a"
+        }
+      }
+    },
+    {
+      "id": "gold",
+      "name": "Black and gold"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.2,
+      "y": 3
+    },
+    {
+      "x": 6.2,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://happynerding.com/category/4x-st-mixer/",
+      "label": "Maker page: 4 HP, depth 35, current, normalling, DC coupling, photo of the three faceplates"
+    },
+    {
+      "url": "https://synthanatomy.com/2021/03/happy-nerding-4x-st-mixer-new-4hp-quad-stereo-mixer-for-eurorack.html",
+      "label": "Synth Anatomy: two double knobs, small ones set channels 1 and 3, big ones 2 and 4"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "silver"
+}

@@ -1,0 +1,356 @@
+{
+  "id": "after-later-audio/resonate",
+  "manufacturer": "After Later Audio",
+  "model": "Resonate",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "description": "A hardware copy of Mutable Instruments Rings: a resonator that rings like struck or bowed strings and bars when excited by a trigger or audio, with up to four voices.",
+  "does": [
+    "source",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 110,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20250712165104/https://afterlateraudio.com/products/resonate",
+    "label": "Maker shop page (archived): 12V: 110mA, -12V: 5mA"
+  },
+  "ports": [
+    {
+      "id": "brightnessCv",
+      "label": "BRIGHTNESS CV",
+      "xMm": 9.09,
+      "yMm": 97.56,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 22.17,
+      "yMm": 97.56,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 57
+    },
+    {
+      "id": "dampingCv",
+      "label": "DAMPING CV",
+      "xMm": 35.26,
+      "yMm": 97.56,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 94
+    },
+    {
+      "id": "structureCv",
+      "label": "STRUCTURE CV",
+      "xMm": 48.35,
+      "yMm": 97.56,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 131
+    },
+    {
+      "id": "positionCv",
+      "label": "POSITION CV",
+      "xMm": 61.44,
+      "yMm": 97.56,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 168
+    },
+    {
+      "id": "strum",
+      "label": "STRUM",
+      "xMm": 9.09,
+      "yMm": 111.99,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "vOct",
+      "label": "1V/OCT",
+      "xMm": 22.17,
+      "yMm": 111.99,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "input",
+      "label": "INPUT",
+      "xMm": 35.26,
+      "yMm": 111.99,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "odd",
+      "label": "ODD",
+      "xMm": 48.35,
+      "yMm": 111.99,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "even",
+      "label": "EVEN",
+      "xMm": 61.44,
+      "yMm": 111.99,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 15
+    }
+  ],
+  "controls": [
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "kind": "knob",
+      "xMm": 18.61,
+      "yMm": 35.1,
+      "default": 5,
+      "diameterMm": 12.49,
+      "color": "#c9334f",
+      "bodyColor": "#222225",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#4a4a4e"
+    },
+    {
+      "id": "structure",
+      "label": "STRUCTURE",
+      "kind": "knob",
+      "xMm": 52.07,
+      "yMm": 35.1,
+      "default": 5,
+      "diameterMm": 12.49,
+      "color": "#62d3c4",
+      "bodyColor": "#222225",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#4a4a4e"
+    },
+    {
+      "id": "brightness",
+      "label": "BRIGHTNESS",
+      "kind": "knob",
+      "xMm": 11.17,
+      "yMm": 62.91,
+      "default": 5,
+      "diameterMm": 12.49,
+      "color": "#e4e4e6",
+      "bodyColor": "#222225",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#4a4a4e"
+    },
+    {
+      "id": "damping",
+      "label": "DAMPING",
+      "kind": "knob",
+      "xMm": 35.26,
+      "yMm": 62.91,
+      "default": 5,
+      "diameterMm": 12.49,
+      "color": "#e4e4e6",
+      "bodyColor": "#222225",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#4a4a4e"
+    },
+    {
+      "id": "position",
+      "label": "POSITION",
+      "kind": "knob",
+      "xMm": 59.36,
+      "yMm": 62.91,
+      "default": 5,
+      "diameterMm": 12.49,
+      "color": "#e4e4e6",
+      "bodyColor": "#222225",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#4a4a4e"
+    },
+    {
+      "id": "brightnessAtt",
+      "label": "BRIGHTNESS CV amount",
+      "kind": "knob",
+      "xMm": 9.09,
+      "yMm": 81.95,
+      "default": 0,
+      "diameterMm": 6.84,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "smooth",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "min": -5,
+      "max": 5
+    },
+    {
+      "id": "frequencyAtt",
+      "label": "FREQUENCY CV amount",
+      "kind": "knob",
+      "xMm": 22.17,
+      "yMm": 81.95,
+      "default": 0,
+      "diameterMm": 6.84,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "smooth",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "min": -5,
+      "max": 5
+    },
+    {
+      "id": "dampingAtt",
+      "label": "DAMPING CV amount",
+      "kind": "knob",
+      "xMm": 35.26,
+      "yMm": 81.95,
+      "default": 0,
+      "diameterMm": 6.84,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "smooth",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "min": -5,
+      "max": 5
+    },
+    {
+      "id": "structureAtt",
+      "label": "STRUCTURE CV amount",
+      "kind": "knob",
+      "xMm": 48.35,
+      "yMm": 81.95,
+      "default": 0,
+      "diameterMm": 6.84,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "smooth",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "min": -5,
+      "max": 5
+    },
+    {
+      "id": "positionAtt",
+      "label": "POSITION CV amount",
+      "kind": "knob",
+      "xMm": 61.44,
+      "yMm": 81.95,
+      "default": 0,
+      "diameterMm": 6.84,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "smooth",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "min": -5,
+      "max": 5
+    },
+    {
+      "id": "poly",
+      "label": "POLY",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 7.15,
+      "yMm": 17.25,
+      "diameterMm": 5.65,
+      "color": "#18181b"
+    },
+    {
+      "id": "type",
+      "label": "TYPE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 63.52,
+      "yMm": 17.25,
+      "diameterMm": 5.65,
+      "color": "#18181b"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 2.97
+    },
+    {
+      "x": 63.37,
+      "y": 2.97
+    },
+    {
+      "x": 7.45,
+      "y": 125.53
+    },
+    {
+      "x": 63.37,
+      "y": 125.53
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250712165104/https://afterlateraudio.com/products/resonate",
+      "label": "Maker shop page (archived; the live shop answered 429): 14 HP, current, photo. No depth stated"
+    },
+    {
+      "url": "https://web.archive.org/web/20251010160817/https://afterlateraudio.com/products/resonate-aluminum-panel",
+      "label": "Maker shop page (archived) for the aluminium panel: its render"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black and gold"
+    },
+    {
+      "id": "silver",
+      "name": "Aluminium"
+    }
+  ],
+  "defaultVariant": "black"
+}

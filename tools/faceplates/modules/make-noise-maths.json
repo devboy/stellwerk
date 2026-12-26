@@ -1,6 +1,6 @@
 {
   "variants": {
-    "make-noise/maths": {"panel":"#19191c","ink":"#eeede8","gold":"#c3a362","patch":"#e4e6e3","finish":"satin"}
+    "make-noise/maths/black": {"panel":"#19191c","ink":"#eeede8","gold":"#c3a362","patch":"#e4e6e3","finish":"satin"}
   },
   "maker": "Make Noise",
   "screwStyle": "hole",

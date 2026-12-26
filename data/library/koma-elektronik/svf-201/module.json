@@ -1,0 +1,229 @@
+{
+  "id": "koma-elektronik/svf-201",
+  "manufacturer": "KOMA Elektronik",
+  "model": "SVF-201",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "A state variable filter built around vactrols, with low, band and high pass outputs and a mix output that sweeps between the three by knob or voltage. It gives soft, smooth filter movement.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 80,
+    "minus12Ma": 11,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://koma-elektronik.com/new/product/svf201-analog-state-variable-filter",
+    "label": "KOMA product page: 80 mA @ +12V. 11 mA @ -12V."
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "INPUT",
+      "xMm": 8.52,
+      "yMm": 95.17,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cutoffCv",
+      "label": "CUTOFF CV",
+      "xMm": 22.97,
+      "yMm": 95.17,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "resonanceCv",
+      "label": "RESONANCE CV",
+      "xMm": 37.42,
+      "yMm": 95.17,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "selectCv",
+      "label": "SELECT CV",
+      "xMm": 52.06,
+      "yMm": 95.17,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "lpOut",
+      "label": "LP OUT",
+      "xMm": 8.52,
+      "yMm": 113.67,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "bpOut",
+      "label": "BP OUT",
+      "xMm": 22.97,
+      "yMm": 113.67,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "hpOut",
+      "label": "HP OUT",
+      "xMm": 37.42,
+      "yMm": 113.67,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "mixOut",
+      "label": "MIX OUT",
+      "xMm": 52.06,
+      "yMm": 113.67,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.8,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "cutoff",
+      "label": "CUTOFF",
+      "kind": "knob",
+      "xMm": 19.11,
+      "yMm": 24.08,
+      "diameterMm": 30.0,
+      "color": "#2b2523",
+      "bodyColor": "#141213",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "resonance",
+      "label": "RESONANCE",
+      "kind": "knob",
+      "xMm": 47.05,
+      "yMm": 52.02,
+      "diameterMm": 20.5,
+      "color": "#2b2523",
+      "bodyColor": "#141213",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 0,
+      "capFinish": "metal"
+    },
+    {
+      "id": "inputLevel",
+      "label": "INPUT LEVEL",
+      "kind": "knob",
+      "xMm": 8.32,
+      "yMm": 79.95,
+      "diameterMm": 6.6,
+      "color": "#1a1a1c",
+      "bodyColor": "#1a1a1c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 0
+    },
+    {
+      "id": "cutoffAmount",
+      "label": "CUTOFF CV AMOUNT",
+      "kind": "knob",
+      "xMm": 22.97,
+      "yMm": 79.95,
+      "diameterMm": 6.6,
+      "color": "#1a1a1c",
+      "bodyColor": "#1a1a1c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 0
+    },
+    {
+      "id": "resonanceAmount",
+      "label": "RESONANCE CV AMOUNT",
+      "kind": "knob",
+      "xMm": 37.42,
+      "yMm": 79.95,
+      "diameterMm": 6.6,
+      "color": "#1a1a1c",
+      "bodyColor": "#1a1a1c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 0
+    },
+    {
+      "id": "select",
+      "label": "SELECT",
+      "kind": "knob",
+      "xMm": 51.67,
+      "yMm": 79.95,
+      "diameterMm": 6.6,
+      "color": "#1a1a1c",
+      "bodyColor": "#1a1a1c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 0
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.36,
+      "y": 2.89
+    },
+    {
+      "x": 53.79,
+      "y": 2.89
+    },
+    {
+      "x": 7.36,
+      "y": 125.42
+    },
+    {
+      "x": 53.79,
+      "y": 125.42
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://koma-elektronik.com/new/product/svf201-analog-state-variable-filter",
+      "label": "KOMA product page: 12 HP, depth 40 mm, current, panel, front picture"
+    },
+    {
+      "url": "https://koma-elektronik.com/new/wp-content/uploads/2015/08/SVF-201_A2.pdf",
+      "label": "KOMA SVF-201 user manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

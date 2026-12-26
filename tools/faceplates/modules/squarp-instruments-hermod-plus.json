@@ -1,0 +1,698 @@
+{
+ "variants": {
+  "squarp-instruments/hermod-plus": {
+   "panel": "#101012",
+   "ink": "#f4f4f6",
+   "field": "#44454a",
+   "green": "#78c29a",
+   "yellow": "#e2c96a",
+   "dim": "#8a8c90",
+   "metal": "#b9bcc0",
+   "usb": "#c9731f",
+   "finish": "satin",
+   "red": "#e8776c",
+   "blue": "#35a7d6",
+   "capInk": "#5c5d64"
+  }
+ },
+ "name": "Hermod+",
+ "maker": "",
+ "screwStyle": "oval",
+ "title": {
+  "at": [
+   43.91,
+   5.98
+  ],
+  "cap": 4.2,
+  "length": 26,
+  "weight": 700
+ },
+ "sign": {
+  "at": [
+   103.16,
+   122.33
+  ],
+  "cap": 0.4,
+  "length": 0.4
+ },
+ "type": {
+  "all": {
+   "weight": 600
+  }
+ },
+ "parts": [
+  {
+   "match": [
+    "jack:*",
+    "knob:*",
+    "button:*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "box": [
+    102.42,
+    15.12,
+    29.59,
+    8.2
+   ],
+   "free": true,
+   "fill": "$field",
+   "color": "$field",
+   "radius": 3.6
+  },
+  {
+   "box": [
+    102.25,
+    27.61,
+    29.45,
+    8.21
+   ],
+   "free": true,
+   "fill": "$field",
+   "color": "$field",
+   "radius": 3.6
+  },
+  {
+   "box": [
+    102.07,
+    40.48,
+    29.31,
+    8.2
+   ],
+   "free": true,
+   "fill": "$field",
+   "color": "$field",
+   "radius": 3.6
+  },
+  {
+   "box": [
+    101.9,
+    53.34,
+    29.16,
+    8.21
+   ],
+   "free": true,
+   "fill": "$field",
+   "color": "$field",
+   "radius": 3.6
+  },
+  {
+   "box": [
+    101.72,
+    66.58,
+    29.02,
+    8.2
+   ],
+   "free": true,
+   "fill": "$field",
+   "color": "$field",
+   "radius": 3.6
+  },
+  {
+   "box": [
+    101.54,
+    79.63,
+    28.89,
+    8.2
+   ],
+   "free": true,
+   "fill": "$field",
+   "color": "$field",
+   "radius": 3.6
+  },
+  {
+   "box": [
+    101.37,
+    93.06,
+    28.74,
+    8.2
+   ],
+   "free": true,
+   "fill": "$field",
+   "color": "$field",
+   "radius": 3.6
+  },
+  {
+   "box": [
+    101.19,
+    106.29,
+    28.6,
+    8.21
+   ],
+   "free": true,
+   "fill": "$field",
+   "color": "$field",
+   "radius": 3.6
+  },
+  {
+   "box": [
+    12.53,
+    90.07,
+    8.61,
+    11.56
+   ],
+   "free": true,
+   "fill": "$field",
+   "color": "$field",
+   "radius": 3.6
+  },
+  {
+   "box": [
+    1.68,
+    103.5,
+    19.69,
+    11.56
+   ],
+   "free": true,
+   "fill": "$field",
+   "color": "$field",
+   "radius": 3.6
+  },
+  {
+   "text": "1",
+   "at": [
+    109.54,
+    17.73
+   ],
+   "cap": 3,
+   "length": 1.6,
+   "weight": 600
+  },
+  {
+   "text": "2",
+   "at": [
+    109.48,
+    30.22
+   ],
+   "cap": 3,
+   "length": 1.6,
+   "weight": 600
+  },
+  {
+   "text": "3",
+   "at": [
+    109.42,
+    43.09
+   ],
+   "cap": 3,
+   "length": 1.6,
+   "weight": 600
+  },
+  {
+   "text": "4",
+   "at": [
+    109.36,
+    55.95
+   ],
+   "cap": 3,
+   "length": 1.6,
+   "weight": 600
+  },
+  {
+   "text": "5",
+   "at": [
+    109.29,
+    69.19
+   ],
+   "cap": 3,
+   "length": 1.6,
+   "weight": 600
+  },
+  {
+   "text": "6",
+   "at": [
+    109.23,
+    82.24
+   ],
+   "cap": 3,
+   "length": 1.6,
+   "weight": 600
+  },
+  {
+   "text": "7",
+   "at": [
+    109.16,
+    95.67
+   ],
+   "cap": 3,
+   "length": 1.6,
+   "weight": 600
+  },
+  {
+   "text": "8",
+   "at": [
+    109.09,
+    108.9
+   ],
+   "cap": 3,
+   "length": 1.6,
+   "weight": 600
+  },
+  {
+   "text": "cv",
+   "at": [
+    115.36,
+    8.59
+   ],
+   "cap": 2.2,
+   "length": 3.2,
+   "weight": 600
+  },
+  {
+   "line": [
+    [
+     115.36,
+     10.6
+    ],
+    [
+     115.36,
+     13.4
+    ]
+   ],
+   "weight": "hair",
+   "dash": "dotted",
+   "color": "$dim"
+  },
+  {
+   "text": "gate",
+   "at": [
+    126.32,
+    8.59
+   ],
+   "cap": 2.2,
+   "length": 6,
+   "weight": 600
+  },
+  {
+   "line": [
+    [
+     126.32,
+     10.6
+    ],
+    [
+     126.32,
+     13.4
+    ]
+   ],
+   "weight": "hair",
+   "dash": "dotted",
+   "color": "$dim"
+  },
+  {
+   "text": "A/B",
+   "at": [
+    5.6,
+    50.73
+   ],
+   "cap": 2.1,
+   "length": 6,
+   "weight": 600
+  },
+  {
+   "text": "C/D",
+   "at": [
+    16.76,
+    50.73
+   ],
+   "cap": 2.1,
+   "length": 6,
+   "weight": 600
+  },
+  {
+   "text": "usb in",
+   "at": [
+    8.3,
+    78.89
+   ],
+   "cap": 2,
+   "length": 7,
+   "weight": 600
+  },
+  {
+   "text": "out",
+   "at": [
+    15.2,
+    78.89
+   ],
+   "cap": 1.8,
+   "length": 3.8,
+   "weight": 700,
+   "color": "$panel",
+   "badge": {
+    "fill": "$dim",
+    "shape": "pill",
+    "width": 5.6,
+    "height": 3
+   }
+  },
+  {
+   "text": "midi in",
+   "at": [
+    5.79,
+    91.56
+   ],
+   "cap": 2,
+   "length": 9,
+   "weight": 600
+  },
+  {
+   "text": "midi",
+   "at": [
+    16.77,
+    91.56
+   ],
+   "cap": 2,
+   "length": 6,
+   "weight": 600
+  },
+  {
+   "text": "reset",
+   "at": [
+    6.08,
+    104.99
+   ],
+   "cap": 2,
+   "length": 8,
+   "weight": 600
+  },
+  {
+   "text": "clock",
+   "at": [
+    16.84,
+    104.99
+   ],
+   "cap": 2,
+   "length": 8,
+   "weight": 600
+  },
+  {
+   "text": "modular brain",
+   "at": [
+    77.39,
+    6.73
+   ],
+   "cap": 3,
+   "length": 24,
+   "weight": 600
+  },
+  {
+   "text": "bpm",
+   "at": [
+    78.31,
+    51.29
+   ],
+   "cap": 1.8,
+   "length": 4.5,
+   "weight": 600
+  },
+  {
+   "line": [
+    [
+     69.01,
+     52.97
+    ],
+    [
+     69.01,
+     51.29
+    ],
+    [
+     74.41,
+     51.29
+    ]
+   ],
+   "weight": "hair",
+   "dash": "dotted"
+  },
+  {
+   "line": [
+    [
+     82.22,
+     51.29
+    ],
+    [
+     87.42,
+     51.29
+    ],
+    [
+     87.41,
+     52.97
+    ]
+   ],
+   "weight": "hair",
+   "dash": "dotted"
+  },
+  {
+   "text": "engineered by",
+   "at": [
+    46.48,
+    122.33
+   ],
+   "cap": 1.8,
+   "length": 15,
+   "weight": 600
+  },
+  {
+   "text": "Squarp instruments",
+   "at": [
+    69.48,
+    122.33
+   ],
+   "cap": 2.8,
+   "length": 27,
+   "weight": 600
+  },
+  {
+   "box": [
+    4.62,
+    64.71,
+    12.21,
+    11.19
+   ],
+   "free": true,
+   "fill": "$metal",
+   "color": "$metal",
+   "radius": 0.5
+  },
+  {
+   "box": [
+    6.52,
+    66.77,
+    8.5,
+    7.64
+   ],
+   "free": true,
+   "fill": "$panel",
+   "color": "$panel",
+   "radius": 1.6
+  },
+  {
+   "box": [
+    4.82,
+    81.31,
+    13.24,
+    5.78
+   ],
+   "free": true,
+   "fill": "$usb",
+   "color": "$metal",
+   "radius": 0.5
+  },
+  {
+   "text": "step",
+   "at": [
+    30.21,
+    42.3
+   ],
+   "cap": 2.4,
+   "length": 6.4,
+   "weight": 600,
+   "over": true,
+   "color": "$capInk"
+  },
+  {
+   "text": "effects",
+   "at": [
+    49.25,
+    42.3
+   ],
+   "cap": 2.4,
+   "length": 10,
+   "weight": 600,
+   "over": true,
+   "color": "$capInk"
+  },
+  {
+   "text": "track",
+   "at": [
+    67.16,
+    42.3
+   ],
+   "cap": 2.4,
+   "length": 8,
+   "weight": 600,
+   "over": true,
+   "color": "$capInk"
+  },
+  {
+   "text": "seq",
+   "at": [
+    85.07,
+    42.3
+   ],
+   "cap": 2.4,
+   "length": 5,
+   "weight": 600,
+   "over": true,
+   "color": "$capInk"
+  },
+  {
+   "text": "X",
+   "at": [
+    27.98,
+    55.21
+   ],
+   "cap": 2.6,
+   "length": 2.4,
+   "weight": 600,
+   "over": true
+  },
+  {
+   "text": "Y",
+   "at": [
+    46.36,
+    55.21
+   ],
+   "cap": 2.6,
+   "length": 2.4,
+   "weight": 600,
+   "over": true
+  },
+  {
+   "shape": [
+    [
+     66.97,
+     55.58
+    ],
+    [
+     71.97,
+     57.82
+    ],
+    [
+     66.97,
+     60.24
+    ]
+   ],
+   "fill": "$green",
+   "color": "$green",
+   "over": true
+  },
+  {
+   "dot": [
+    87.37,
+    57.82
+   ],
+   "r": 2.2,
+   "color": "$dim",
+   "over": true
+  },
+  {
+   "text": "zoom",
+   "at": [
+    30,
+    58.4
+   ],
+   "cap": 1.2,
+   "length": 4.4,
+   "weight": 700,
+   "over": true,
+   "color": "$green"
+  },
+  {
+   "text": "rack",
+   "at": [
+    35.6,
+    58.4
+   ],
+   "cap": 1.2,
+   "length": 4.2,
+   "weight": 700,
+   "over": true,
+   "color": "$red"
+  },
+  {
+   "text": "voices",
+   "at": [
+    30,
+    60.5
+   ],
+   "cap": 1.2,
+   "length": 5,
+   "weight": 700,
+   "over": true,
+   "color": "$yellow"
+  },
+  {
+   "text": "song",
+   "at": [
+    35.6,
+    60.5
+   ],
+   "cap": 1.2,
+   "length": 4.2,
+   "weight": 700,
+   "over": true,
+   "color": "$blue"
+  },
+  {
+   "text": "length",
+   "at": [
+    48.18,
+    58.4
+   ],
+   "cap": 1.2,
+   "length": 5,
+   "weight": 700,
+   "over": true,
+   "color": "$green"
+  },
+  {
+   "text": "matrix",
+   "at": [
+    53.78,
+    58.4
+   ],
+   "cap": 1.2,
+   "length": 5,
+   "weight": 700,
+   "over": true,
+   "color": "$red"
+  },
+  {
+   "text": "settings",
+   "at": [
+    48.18,
+    60.5
+   ],
+   "cap": 1.2,
+   "length": 6,
+   "weight": 700,
+   "over": true,
+   "color": "$yellow"
+  },
+  {
+   "text": "run",
+   "at": [
+    53.78,
+    60.5
+   ],
+   "cap": 1.2,
+   "length": 2.8,
+   "weight": 700,
+   "over": true,
+   "color": "$blue"
+  }
+ ]
+}

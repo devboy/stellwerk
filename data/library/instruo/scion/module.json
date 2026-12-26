@@ -1,0 +1,424 @@
+{
+  "id": "instruo/scion",
+  "manufacturer": "Instruō",
+  "model": "SCÍON",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 27,
+  "description": "Random voltage source driven by biofeedback: it reads tiny changes in conductance from a plant, skin or the touch plate and turns them into four voltages and four gates. Slew, attenuators, hold buttons and a density fader shape how lively and how wide the results are.",
+  "does": [
+    "modulation",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.instruomodular.com/wp-content/uploads/2021/06/SCION-Manual-Web.pdf",
+    "label": "Instruō manual and product page: +12V 70mA, -12V 10mA"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV OUT 1",
+      "xMm": 10.41,
+      "yMm": 14.34,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "cv2",
+      "label": "CV OUT 2",
+      "xMm": 26.72,
+      "yMm": 14.34,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "cv3",
+      "label": "CV OUT 3",
+      "xMm": 44.09,
+      "yMm": 14.34,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "cv4",
+      "label": "CV OUT 4",
+      "xMm": 60.4,
+      "yMm": 14.34,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "gate1",
+      "label": "GATE OUT 1",
+      "xMm": 6.06,
+      "yMm": 26.06,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "gate2",
+      "label": "GATE OUT 2",
+      "xMm": 18.68,
+      "yMm": 26.06,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "gate3",
+      "label": "GATE OUT 3",
+      "xMm": 52.04,
+      "yMm": 26.06,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "gate4",
+      "label": "GATE OUT 4",
+      "xMm": 64.74,
+      "yMm": 26.06,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "sensor",
+      "label": "SENSOR",
+      "xMm": 10.65,
+      "yMm": 41.22,
+      "direction": "in",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "sensitivityCv",
+      "label": "SENSITIVITY CV",
+      "xMm": 60.23,
+      "yMm": 40.81,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "densityCv",
+      "label": "DENSITY CV",
+      "xMm": 10.65,
+      "yMm": 56.14,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "raw",
+      "label": "RAW SIGNAL",
+      "xMm": 60.23,
+      "yMm": 56.14,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "gateIn1",
+      "label": "GATE IN 1",
+      "xMm": 6.15,
+      "yMm": 101.62,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "gateIn2",
+      "label": "GATE IN 2",
+      "xMm": 22.7,
+      "yMm": 101.62,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "gateIn3",
+      "label": "GATE IN 3",
+      "xMm": 48.11,
+      "yMm": 101.62,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "gateIn4",
+      "label": "GATE IN 4",
+      "xMm": 64.74,
+      "yMm": 101.62,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "sensitivity",
+      "label": "SENSITIVITY",
+      "xMm": 35.32,
+      "yMm": 31.55,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.0,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "slew1",
+      "label": "SLEW 1",
+      "xMm": 7.38,
+      "yMm": 71.95,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.0,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "slew2",
+      "label": "SLEW 2",
+      "xMm": 22.78,
+      "yMm": 71.95,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.0,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "slew3",
+      "label": "SLEW 3",
+      "xMm": 48.19,
+      "yMm": 71.95,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.0,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "slew4",
+      "label": "SLEW 4",
+      "xMm": 63.68,
+      "yMm": 71.95,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.0,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "att1",
+      "label": "ATT 1",
+      "xMm": 11.72,
+      "yMm": 87.03,
+      "kind": "knob",
+      "default": 10,
+      "diameterMm": 7.0,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "att2",
+      "label": "ATT 2",
+      "xMm": 25.9,
+      "yMm": 87.03,
+      "kind": "knob",
+      "default": 10,
+      "diameterMm": 7.0,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "att3",
+      "label": "ATT 3",
+      "xMm": 44.99,
+      "yMm": 86.87,
+      "kind": "knob",
+      "default": 10,
+      "diameterMm": 7.0,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "att4",
+      "label": "ATT 4",
+      "xMm": 59.17,
+      "yMm": 86.7,
+      "kind": "knob",
+      "default": 10,
+      "diameterMm": 7.0,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "density",
+      "label": "DENSITY",
+      "xMm": 35.32,
+      "yMm": 62.45,
+      "kind": "fader",
+      "default": 7,
+      "diameterMm": 2.8,
+      "travelMm": 27.5,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#19191b",
+      "grip": "lit",
+      "markColor": "#f4f6ff"
+    },
+    {
+      "id": "hold1",
+      "label": "HOLD 1",
+      "xMm": 10.41,
+      "yMm": 113.91,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.3,
+      "color": "#d6d7d5"
+    },
+    {
+      "id": "hold2",
+      "label": "HOLD 2",
+      "xMm": 27.04,
+      "yMm": 113.91,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.3,
+      "color": "#d6d7d5"
+    },
+    {
+      "id": "hold3",
+      "label": "HOLD 3",
+      "xMm": 43.52,
+      "yMm": 113.91,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.3,
+      "color": "#d6d7d5"
+    },
+    {
+      "id": "hold4",
+      "label": "HOLD 4",
+      "xMm": 60.23,
+      "yMm": 113.91,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.3,
+      "color": "#d6d7d5"
+    },
+    {
+      "id": "leaf",
+      "label": "LEAF",
+      "xMm": 51.22,
+      "yMm": 119.24,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "keycap": {
+        "widthMm": 6.4,
+        "heightMm": 15.5,
+        "oval": true,
+        "flat": true
+      },
+      "color": "#c6a96a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.instruomodular.com/product/scion/",
+      "label": "Instruō product page: HP, depth, current, panel photo"
+    },
+    {
+      "url": "https://www.instruomodular.com/wp-content/uploads/2021/06/SCION-Manual-Web.pdf",
+      "label": "Instruō manual: jacks, controls, ranges"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "SCION",
+    "Scion"
+  ],
+  "screws": [
+    {
+      "x": 7.13,
+      "y": 2.62
+    },
+    {
+      "x": 63.51,
+      "y": 2.62
+    },
+    {
+      "x": 7.13,
+      "y": 125.22
+    },
+    {
+      "x": 63.43,
+      "y": 125.22
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "id": "tiptop-audio/mixz",
+  "manufacturer": "Tiptop Audio",
+  "model": "MIXZ",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 36,
+  "description": "Two four-channel mixers that can be chained into one of eight channels, with a switch that adds the drum modules sending audio over the power bus. Discontinued.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 14,
+    "minus12Ma": 14,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20171229041351/http://tiptopaudio.com/mixz/",
+    "label": "Maker page (archived): Power: +12V 14ma / -12V 14ma"
+  },
+  "ports": [
+    {
+      "id": "a1",
+      "label": "Mixer A input 1",
+      "xMm": 7.95,
+      "yMm": 14.83,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#1d1d1f"
+    },
+    {
+      "id": "a2",
+      "label": "Mixer A input 2",
+      "xMm": 7.95,
+      "yMm": 32.62,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#1d1d1f"
+    },
+    {
+      "id": "a3",
+      "label": "Mixer A input 3",
+      "xMm": 7.95,
+      "yMm": 50.61,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#1d1d1f"
+    },
+    {
+      "id": "a4",
+      "label": "Mixer A input 4",
+      "xMm": 7.95,
+      "yMm": 68.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#1d1d1f"
+    },
+    {
+      "id": "outA",
+      "label": "OUT A",
+      "xMm": 43.05,
+      "yMm": 41.32,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#1d1d1f"
+    },
+    {
+      "id": "b1",
+      "label": "Mixer B input 1",
+      "xMm": 7.95,
+      "yMm": 98.06,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#1d1d1f"
+    },
+    {
+      "id": "b2",
+      "label": "Mixer B input 2",
+      "xMm": 7.95,
+      "yMm": 112.39,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#1d1d1f"
+    },
+    {
+      "id": "b3",
+      "label": "Mixer B input 3",
+      "xMm": 43.05,
+      "yMm": 98.06,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#1d1d1f"
+    },
+    {
+      "id": "b4",
+      "label": "Mixer B input 4",
+      "xMm": 43.05,
+      "yMm": 112.39,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#1d1d1f"
+    },
+    {
+      "id": "outB",
+      "label": "OUT B",
+      "xMm": 25.25,
+      "yMm": 105.17,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#1d1d1f"
+    }
+  ],
+  "controls": [
+    {
+      "id": "a1Level",
+      "label": "Mixer A level 1",
+      "xMm": 25.65,
+      "yMm": 14.83,
+      "kind": "knob",
+      "diameterMm": 7,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "a2Level",
+      "label": "Mixer A level 2",
+      "xMm": 25.65,
+      "yMm": 32.62,
+      "kind": "knob",
+      "diameterMm": 7,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "a3Level",
+      "label": "Mixer A level 3",
+      "xMm": 25.65,
+      "yMm": 50.61,
+      "kind": "knob",
+      "diameterMm": 7,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "a4Level",
+      "label": "Mixer A level 4",
+      "xMm": 25.65,
+      "yMm": 68.4,
+      "kind": "knob",
+      "diameterMm": 7,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "bGain",
+      "label": "Mixer B gain",
+      "xMm": 25.65,
+      "yMm": 87.18,
+      "kind": "knob",
+      "diameterMm": 7,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "busMix",
+      "label": "BUS MIX",
+      "xMm": 7.46,
+      "yMm": 81.65,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "on",
+        "off"
+      ],
+      "default": "on",
+      "diameterMm": 6.5,
+      "nut": "round",
+      "color": "#1c1c1e"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20171229041351/http://tiptopaudio.com/mixz/",
+      "label": "Archived maker page: 10 HP, 36 mm depth, current, faceplate picture"
+    },
+    {
+      "url": "https://web.archive.org/web/20161220093324/http://www.tiptopaudio.com/manuals/mixz.pdf",
+      "label": "Maker manual (archived): mixers A and B, Bus Mix"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

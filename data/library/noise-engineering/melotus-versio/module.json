@@ -1,0 +1,300 @@
+{
+  "id": "noise-engineering/melotus-versio",
+  "manufacturer": "Noise Engineering",
+  "model": "Melotus Versio",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 38.1,
+  "description": "Stereo granular processor on the Versio platform for grain delays, frozen textures and accompaniment, with reverse or random playback and a filter that adds sub or shimmer tones. Good for turning any audio into slow, drifting layers.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 125,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://noiseengineering.us/manuals/melotus-versio/",
+    "label": "Maker manual, power: newer hardware requires 125mA +12v and 10mA -12v, older 70mA +12v and 70mA -12v; no +5v."
+  },
+  "ports": [
+    {
+      "id": "blendCv",
+      "label": "Blend CV",
+      "xMm": 4.47,
+      "yMm": 83.66,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "toneCv",
+      "label": "Tone CV",
+      "xMm": 18.22,
+      "yMm": 83.16,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "regenCv",
+      "label": "Regen CV",
+      "xMm": 31.72,
+      "yMm": 83.34,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cohereCv",
+      "label": "Cohere CV",
+      "xMm": 44.72,
+      "yMm": 83.41,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "sparseCv",
+      "label": "Sparse CV",
+      "xMm": 4.41,
+      "yMm": 97.09,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "lengthCv",
+      "label": "Length CV",
+      "xMm": 18.03,
+      "yMm": 96.97,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "delayCv",
+      "label": "Delay CV",
+      "xMm": 31.47,
+      "yMm": 97.41,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "flow",
+      "label": "Flow",
+      "xMm": 44.69,
+      "yMm": 96.88,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "voltage": "above +2 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "inL",
+      "label": "In L",
+      "xMm": 4.66,
+      "yMm": 111.16,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "inR",
+      "label": "In R",
+      "xMm": 18.03,
+      "yMm": 111.41,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "outL",
+      "label": "Out L",
+      "xMm": 31.66,
+      "yMm": 111.16,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "outR",
+      "label": "Out R",
+      "xMm": 44.72,
+      "yMm": 111.53,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "blend",
+      "label": "Blend",
+      "xMm": 7.5,
+      "yMm": 18.6,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "regen",
+      "label": "Regen",
+      "xMm": 43.4,
+      "yMm": 18.6,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "tone",
+      "label": "Tone",
+      "xMm": 24.9,
+      "yMm": 28.8,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "sparse",
+      "label": "Sparse",
+      "xMm": 7.4,
+      "yMm": 39.6,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "delay",
+      "label": "Delay",
+      "xMm": 43.6,
+      "yMm": 39.7,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "length",
+      "label": "Length",
+      "xMm": 24.84,
+      "yMm": 49.28,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "cohere",
+      "label": "Cohere",
+      "xMm": 43.78,
+      "yMm": 60.53,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "direction",
+      "label": "Rev/???/Fwd",
+      "xMm": 7.69,
+      "yMm": 58.12,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Fwd",
+        "???",
+        "Rev"
+      ],
+      "default": "???",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mode",
+      "label": "Clk/Hld/Frz",
+      "xMm": 7.94,
+      "yMm": 67.81,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Frz",
+        "Hld",
+        "Clk"
+      ],
+      "default": "Hld",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "flowButton",
+      "label": "Flow",
+      "xMm": 25.91,
+      "yMm": 69.41,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#141416"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://noiseengineering.us/products/melotus-versio/",
+      "label": "Noise Engineering product page: identity"
+    },
+    {
+      "url": "https://noiseengineering.us/manuals/melotus-versio/",
+      "label": "Noise Engineering manual: HP, depth, jacks, controls, power; its panel picture was used to place parts"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

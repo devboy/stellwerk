@@ -1,0 +1,204 @@
+{
+  "id": "oxi-instruments/pipe-mkii",
+  "manufacturer": "OXI Instruments",
+  "model": "Pipe MKII",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "description": "A passive breakout for the OXI ONE MKII sequencer that brings its eight CV and eight gate outputs, clock and reset into the rack over one HDMI cable. It only works with that sequencer.",
+  "does": [
+    "connection",
+    "sequencer"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 5.18,
+      "yMm": 17.03,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 15.1,
+      "yMm": 17.03,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "xMm": 25.16,
+      "yMm": 17.03,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "cv4",
+      "label": "CV 4",
+      "xMm": 5.18,
+      "yMm": 31.66,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "cv5",
+      "label": "CV 5",
+      "xMm": 15.1,
+      "yMm": 31.66,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "cv6",
+      "label": "CV 6",
+      "xMm": 25.16,
+      "yMm": 31.66,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "cv7",
+      "label": "CV 7",
+      "xMm": 8.4,
+      "yMm": 43.19,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "cv8",
+      "label": "CV 8",
+      "xMm": 21.81,
+      "yMm": 43.19,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "gate1",
+      "label": "GATE 1",
+      "xMm": 5.18,
+      "yMm": 60.63,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "gate2",
+      "label": "GATE 2",
+      "xMm": 15.1,
+      "yMm": 60.63,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "gate3",
+      "label": "GATE 3",
+      "xMm": 25.16,
+      "yMm": 60.63,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "gate4",
+      "label": "GATE 4",
+      "xMm": 5.18,
+      "yMm": 75.11,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "gate5",
+      "label": "GATE 5",
+      "xMm": 15.1,
+      "yMm": 75.11,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "gate6",
+      "label": "GATE 6",
+      "xMm": 25.16,
+      "yMm": 75.11,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "gate7",
+      "label": "GATE 7",
+      "xMm": 8.4,
+      "yMm": 86.65,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "gate8",
+      "label": "GATE 8",
+      "xMm": 21.81,
+      "yMm": 86.65,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "clockOut",
+      "label": "CLOCK OUT",
+      "xMm": 8.4,
+      "yMm": 98.72,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8
+    },
+    {
+      "id": "resetOut",
+      "label": "RESET OUT",
+      "xMm": 21.95,
+      "yMm": 98.72,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 7.73,
+      "y": 2.82
+    },
+    {
+      "x": 7.73,
+      "y": 125.55
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oxiinstruments.com/oxi-one-mkii-manual/connectivity/",
+      "label": "OXI ONE MKII manual: Pipe MKII is 6 HP, passive, outputs 8 CV, 8 gates, clock and reset"
+    },
+    {
+      "url": "https://web.archive.org/web/20251204152312/https://oxiinstruments.com/product/oxi-pipe-mkii-breakout-module/",
+      "label": "OXI shop page (web archive): 6 HP, 0 mA"
+    },
+    {
+      "url": "https://eu.elevatorsound.com/product/oxi-instruments-pipe-mkii-eurorack-breakout-module-oxi-one-mkii/",
+      "label": "Elevator Sound: the maker's front panel artwork"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

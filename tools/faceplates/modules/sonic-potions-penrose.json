@@ -1,0 +1,320 @@
+{
+ "variants": {
+  "sonic-potions/penrose": {
+   "panel": "#e8e9ec",
+   "ink": "#1c3049",
+   "navy": "#1c3049",
+   "teal": "#6fc4bd",
+   "white": "#ffffff",
+   "green": "#8cc63f",
+   "finish": "satin"
+  }
+ },
+ "maker": "sonic potions",
+ "name": "PENROSE",
+ "screwStyle": "hole",
+ "title": {
+  "at": [
+   18.84,
+   3.15
+  ],
+  "cap": 2.5,
+  "weight": 700,
+  "length": 15.59,
+  "color": "$green",
+  "over": true
+ },
+ "sign": {
+  "at": [
+   20.04,
+   125.05
+  ],
+  "cap": 1.3,
+  "length": 14.39
+ },
+ "parts": [
+  {
+   "match": [
+    "jack:*",
+    "button:*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 7.59,
+   "y": 80.52,
+   "d": 3.0,
+   "color": "#59c43c",
+   "lit": true
+  }
+ ],
+ "print": [
+  {
+   "box": [
+    1.45,
+    65.97,
+    12.6,
+    7.5
+   ],
+   "radius": 1.0,
+   "fill": "$teal",
+   "color": "$teal",
+   "free": true
+  },
+  {
+   "box": [
+    16.29,
+    61.78,
+    12.89,
+    7.5
+   ],
+   "radius": 1.0,
+   "fill": "$navy",
+   "color": "$navy",
+   "free": true
+  },
+  {
+   "box": [
+    1.45,
+    56.68,
+    12.6,
+    7.5
+   ],
+   "radius": 1.0,
+   "fill": "$teal",
+   "color": "$teal",
+   "free": true
+  },
+  {
+   "box": [
+    16.29,
+    52.78,
+    12.89,
+    7.5
+   ],
+   "radius": 1.0,
+   "fill": "$navy",
+   "color": "$navy",
+   "free": true
+  },
+  {
+   "box": [
+    1.45,
+    47.68,
+    12.6,
+    7.5
+   ],
+   "radius": 1.0,
+   "fill": "$teal",
+   "color": "$teal",
+   "free": true
+  },
+  {
+   "box": [
+    1.45,
+    38.68,
+    12.6,
+    7.5
+   ],
+   "radius": 1.0,
+   "fill": "$teal",
+   "color": "$teal",
+   "free": true
+  },
+  {
+   "box": [
+    16.29,
+    43.78,
+    12.89,
+    7.5
+   ],
+   "radius": 1.0,
+   "fill": "$navy",
+   "color": "$navy",
+   "free": true
+  },
+  {
+   "box": [
+    1.45,
+    29.69,
+    12.6,
+    7.5
+   ],
+   "radius": 1.0,
+   "fill": "$teal",
+   "color": "$teal",
+   "free": true
+  },
+  {
+   "box": [
+    16.29,
+    25.19,
+    12.89,
+    7.5
+   ],
+   "radius": 1.0,
+   "fill": "$navy",
+   "color": "$navy",
+   "free": true
+  },
+  {
+   "box": [
+    1.45,
+    20.69,
+    12.6,
+    7.5
+   ],
+   "radius": 1.0,
+   "fill": "$teal",
+   "color": "$teal",
+   "free": true
+  },
+  {
+   "box": [
+    16.29,
+    16.19,
+    12.89,
+    7.5
+   ],
+   "radius": 1.0,
+   "fill": "$teal",
+   "color": "$teal",
+   "free": true
+  },
+  {
+   "box": [
+    1.45,
+    11.55,
+    12.6,
+    7.5
+   ],
+   "radius": 1.0,
+   "fill": "$teal",
+   "color": "$teal",
+   "free": true
+  },
+  {
+   "box": [
+    1.6,
+    0.6,
+    27.29,
+    7.5
+   ],
+   "radius": 2.0,
+   "fill": "$navy",
+   "color": "$navy",
+   "free": true
+  },
+  {
+   "box": [
+    1.3,
+    104.96,
+    27.89,
+    14.99
+   ],
+   "radius": 2.0,
+   "fill": "$teal",
+   "color": "$teal",
+   "free": true
+  },
+  {
+   "ring": [
+    7.59,
+    80.52
+   ],
+   "r": 4.05,
+   "color": "$teal"
+  },
+  {
+   "line": [
+    [
+     1.15,
+     87.27
+    ],
+    [
+     29.33,
+     87.27
+    ]
+   ],
+   "weight": "rule",
+   "color": "$navy"
+  },
+  {
+   "line": [
+    [
+     1.15,
+     121.15
+    ],
+    [
+     29.33,
+     121.15
+    ]
+   ],
+   "weight": "rule",
+   "color": "$navy"
+  },
+  {
+   "text": "quantizer",
+   "at": [
+    18.09,
+    6.15
+   ],
+   "cap": 1.5,
+   "slant": 0,
+   "weight": 700,
+   "length": 11.1,
+   "color": "$white",
+   "over": true
+  },
+  {
+   "text": "IN",
+   "at": [
+    7.59,
+    102.86
+   ],
+   "cap": 1.8,
+   "slant": 0,
+   "weight": 700,
+   "length": 2.4,
+   "color": "$navy"
+  },
+  {
+   "text": "TRIG",
+   "at": [
+    22.59,
+    102.86
+   ],
+   "cap": 1.8,
+   "slant": 0,
+   "weight": 700,
+   "length": 5.4,
+   "color": "$navy"
+  },
+  {
+   "text": "OUT",
+   "at": [
+    7.59,
+    118.6
+   ],
+   "cap": 1.8,
+   "slant": 0,
+   "weight": 700,
+   "length": 4.95,
+   "color": "$navy"
+  },
+  {
+   "text": "GATE",
+   "at": [
+    22.59,
+    118.6
+   ],
+   "cap": 1.8,
+   "slant": 0,
+   "weight": 700,
+   "length": 6.3,
+   "color": "$navy"
+  }
+ ]
+}

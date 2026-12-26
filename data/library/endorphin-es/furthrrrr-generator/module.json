@@ -1,0 +1,687 @@
+{
+  "id": "endorphin-es/furthrrrr-generator",
+  "manufacturer": "Endorphin.es",
+  "model": "Furthrrrr Generator",
+  "variant": "",
+  "hp": 30,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "A dual analog oscillator in the West Coast tradition, with a modulator, a carrier, a modulation bus between them and a waveshaper with three controls. It suits additive-style timbres, frequency and amplitude modulation and metallic sounds.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 180,
+    "minus12Ma": 215,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.endorphin.es/modules/p/furthrrrr-generator",
+    "label": "Endorphin.es product page, power consumption: 180 mA +12V, 215 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "modSineOut",
+      "label": "MOD SINE",
+      "xMm": 25.44,
+      "yMm": 15.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "modSawOut",
+      "label": "MOD SAW",
+      "xMm": 40.56,
+      "yMm": 15.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "modSquareOut",
+      "label": "MOD SQUARE",
+      "xMm": 25.44,
+      "yMm": 30.82,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "extIn",
+      "label": "EXT IN",
+      "xMm": 40.56,
+      "yMm": 30.82,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "carSineOut",
+      "label": "CAR SINE",
+      "xMm": 86.49,
+      "yMm": 15.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "carSawOut",
+      "label": "CAR SAW",
+      "xMm": 101.61,
+      "yMm": 15.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "carSquareOut",
+      "label": "CAR SQUARE",
+      "xMm": 86.49,
+      "yMm": 30.82,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "noiseOut",
+      "label": "NOISE",
+      "xMm": 101.61,
+      "yMm": 30.82,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "finalOut1",
+      "label": "FINAL OUT 1",
+      "xMm": 117.08,
+      "yMm": 15.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "finalOut2",
+      "label": "FINAL OUT 2",
+      "xMm": 117.08,
+      "yMm": 30.82,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "modSoftSync",
+      "label": "MOD SOFT SYNC",
+      "xMm": 25.44,
+      "yMm": 45.35,
+      "direction": "in",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "modHardSync",
+      "label": "MOD HARD SYNC",
+      "xMm": 40.56,
+      "yMm": 45.35,
+      "direction": "in",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "carSoftSync",
+      "label": "CAR SOFT SYNC",
+      "xMm": 86.72,
+      "yMm": 45.35,
+      "direction": "in",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "carHardSync",
+      "label": "CAR HARD SYNC",
+      "xMm": 117.08,
+      "yMm": 45.35,
+      "direction": "in",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "symmetryCv",
+      "label": "SYMM./PWM CV",
+      "xMm": 139.52,
+      "yMm": 30.82,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "orderCv",
+      "label": "ORDER CV",
+      "xMm": 139.52,
+      "yMm": 61.87,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "modExpCv",
+      "label": "MOD EXP. CV",
+      "xMm": 10.09,
+      "yMm": 114.89,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "modVOct",
+      "label": "MOD 1V/OCT",
+      "xMm": 25.21,
+      "yMm": 114.89,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "modLinFm",
+      "label": "MOD LIN. FM",
+      "xMm": 39.98,
+      "yMm": 114.89,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "indexCv",
+      "label": "INDEX CV",
+      "xMm": 62.88,
+      "yMm": 114.89,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "carExpCv",
+      "label": "CAR EXP. CV",
+      "xMm": 86.14,
+      "yMm": 114.89,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "carVOct",
+      "label": "CAR 1V/OCT",
+      "xMm": 101.38,
+      "yMm": 114.89,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "carLinFm",
+      "label": "CAR LIN. FM",
+      "xMm": 116.84,
+      "yMm": 114.89,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "furthrrrrCv",
+      "label": "FURTHRRRR CV",
+      "xMm": 139.52,
+      "yMm": 114.89,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0
+    }
+  ],
+  "controls": [
+    {
+      "id": "modFreq",
+      "label": "MODULATOR FREQUENCY",
+      "kind": "knob",
+      "xMm": 25.09,
+      "yMm": 71.52,
+      "diameterMm": 24.8,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "carFreq",
+      "label": "CARRIER FREQUENCY",
+      "kind": "knob",
+      "xMm": 102.42,
+      "yMm": 71.52,
+      "diameterMm": 24.8,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "moodIndex",
+      "label": "MOOD INDEX",
+      "kind": "knob",
+      "xMm": 62.65,
+      "yMm": 77.68,
+      "diameterMm": 11.0,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "symmetry",
+      "label": "SYMMETRY/PW",
+      "kind": "knob",
+      "xMm": 140.92,
+      "yMm": 15.12,
+      "diameterMm": 11.0,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "order",
+      "label": "ORDER",
+      "kind": "knob",
+      "xMm": 140.8,
+      "yMm": 45.82,
+      "diameterMm": 11.0,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "furthrrrr",
+      "label": "FURTHRRRR",
+      "kind": "knob",
+      "xMm": 140.57,
+      "yMm": 77.68,
+      "diameterMm": 11.0,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "modExpAmount",
+      "label": "MOD EXP. CV AMOUNT",
+      "kind": "knob",
+      "xMm": 10.67,
+      "yMm": 100.24,
+      "diameterMm": 11.0,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "modLinAmount",
+      "label": "MOD LIN. FM AMOUNT",
+      "kind": "knob",
+      "xMm": 36.6,
+      "yMm": 100.24,
+      "diameterMm": 11.0,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "indexAmount",
+      "label": "INDEX CV AMOUNT",
+      "kind": "knob",
+      "xMm": 62.65,
+      "yMm": 100.24,
+      "diameterMm": 11.0,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "carExpAmount",
+      "label": "CAR EXP. CV AMOUNT",
+      "kind": "knob",
+      "xMm": 88.35,
+      "yMm": 100.24,
+      "diameterMm": 11.0,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "carLinAmount",
+      "label": "CAR LIN. FM AMOUNT",
+      "kind": "knob",
+      "xMm": 114.52,
+      "yMm": 100.24,
+      "diameterMm": 11.0,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "furthrrrrAmount",
+      "label": "FURTHRRRR CV AMOUNT",
+      "kind": "knob",
+      "xMm": 139.98,
+      "yMm": 100.24,
+      "diameterMm": 11.0,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "moodWave",
+      "label": "MOOD WAVE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 10.55,
+      "yMm": 30.7,
+      "diameterMm": 9.6,
+      "color": "#1c1d20",
+      "bezel": "#111214"
+    },
+    {
+      "id": "lowRange",
+      "label": "LOW RANGE",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 10.21,
+      "yMm": 45.24,
+      "diameterMm": 7.6,
+      "options": [
+        "LOW",
+        "NORMAL"
+      ],
+      "default": "NORMAL"
+    },
+    {
+      "id": "balancedMod",
+      "label": "BALANCED MOD.",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 58.93,
+      "yMm": 15.7,
+      "diameterMm": 7.6,
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "axis": "horizontal"
+    },
+    {
+      "id": "amplitudeMod",
+      "label": "AMPLITUDE MOD.",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 58.93,
+      "yMm": 30.58,
+      "diameterMm": 7.6,
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "axis": "horizontal"
+    },
+    {
+      "id": "frequencyMod",
+      "label": "FREQUENCY MOD.",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 58.93,
+      "yMm": 45.47,
+      "diameterMm": 7.6,
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "axis": "horizontal"
+    },
+    {
+      "id": "furthrrrrMod",
+      "label": "FURTHRRRR MOD.",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 58.93,
+      "yMm": 60.59,
+      "diameterMm": 7.6,
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "axis": "horizontal"
+    },
+    {
+      "id": "lock",
+      "label": "LOCK",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 101.73,
+      "yMm": 45.35,
+      "diameterMm": 7.6,
+      "options": [
+        "SOFT",
+        "OFF",
+        "HARD"
+      ],
+      "default": "OFF",
+      "axis": "horizontal"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.76,
+      "y": 2.67
+    },
+    {
+      "x": 144.64,
+      "y": 2.67
+    },
+    {
+      "x": 7.53,
+      "y": 125.71
+    },
+    {
+      "x": 144.64,
+      "y": 125.71
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.endorphin.es/modules/p/furthrrrr-generator",
+      "label": "Endorphin.es product page: HP, depth, current, faceplate colours and pictures"
+    },
+    {
+      "url": "https://endorphines.info/manuals/Furthrrrr_Generator_manual_200608.pdf",
+      "label": "Endorphin.es manual: jacks, controls, LEDs, CV ranges"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "ports": {
+        "modSineOut": {
+          "nutColor": "#cdb46a"
+        },
+        "modSawOut": {
+          "nutColor": "#cdb46a"
+        },
+        "modSquareOut": {
+          "nutColor": "#cdb46a"
+        },
+        "extIn": {
+          "nutColor": "#cdb46a"
+        },
+        "carSineOut": {
+          "nutColor": "#cdb46a"
+        },
+        "carSawOut": {
+          "nutColor": "#cdb46a"
+        },
+        "carSquareOut": {
+          "nutColor": "#cdb46a"
+        },
+        "noiseOut": {
+          "nutColor": "#cdb46a"
+        },
+        "finalOut1": {
+          "nutColor": "#cdb46a"
+        },
+        "finalOut2": {
+          "nutColor": "#cdb46a"
+        },
+        "modSoftSync": {
+          "nutColor": "#cdb46a"
+        },
+        "modHardSync": {
+          "nutColor": "#cdb46a"
+        },
+        "carSoftSync": {
+          "nutColor": "#cdb46a"
+        },
+        "carHardSync": {
+          "nutColor": "#cdb46a"
+        },
+        "symmetryCv": {
+          "nutColor": "#cdb46a"
+        },
+        "orderCv": {
+          "nutColor": "#cdb46a"
+        },
+        "modExpCv": {
+          "nutColor": "#cdb46a"
+        },
+        "modVOct": {
+          "nutColor": "#cdb46a"
+        },
+        "modLinFm": {
+          "nutColor": "#cdb46a"
+        },
+        "indexCv": {
+          "nutColor": "#cdb46a"
+        },
+        "carExpCv": {
+          "nutColor": "#cdb46a"
+        },
+        "carVOct": {
+          "nutColor": "#cdb46a"
+        },
+        "carLinFm": {
+          "nutColor": "#cdb46a"
+        },
+        "furthrrrrCv": {
+          "nutColor": "#cdb46a"
+        }
+      }
+    },
+    {
+      "id": "golden",
+      "name": "Golden",
+      "controls": {
+        "modFreq": {
+          "grip": "notched",
+          "color": "#161618",
+          "bodyColor": "#161618"
+        },
+        "carFreq": {
+          "grip": "notched",
+          "color": "#161618",
+          "bodyColor": "#161618"
+        },
+        "modExpAmount": {
+          "color": "#17171a",
+          "bodyColor": "#17171a",
+          "grip": "notched"
+        },
+        "carExpAmount": {
+          "color": "#17171a",
+          "bodyColor": "#17171a",
+          "grip": "notched"
+        },
+        "moodIndex": {
+          "color": "#a81f30",
+          "bodyColor": "#a81f30",
+          "grip": "notched"
+        },
+        "modLinAmount": {
+          "color": "#a81f30",
+          "bodyColor": "#a81f30",
+          "grip": "notched"
+        },
+        "carLinAmount": {
+          "color": "#a81f30",
+          "bodyColor": "#a81f30",
+          "grip": "notched"
+        },
+        "symmetry": {
+          "color": "#a81f30",
+          "bodyColor": "#a81f30",
+          "grip": "notched"
+        },
+        "furthrrrr": {
+          "color": "#a81f30",
+          "bodyColor": "#a81f30",
+          "grip": "notched"
+        },
+        "order": {
+          "color": "#1e3f6e",
+          "bodyColor": "#1e3f6e",
+          "grip": "notched"
+        },
+        "indexAmount": {
+          "color": "#1e3f6e",
+          "bodyColor": "#1e3f6e",
+          "grip": "notched"
+        },
+        "furthrrrrAmount": {
+          "color": "#1e3f6e",
+          "bodyColor": "#1e3f6e",
+          "grip": "notched"
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver"
+}

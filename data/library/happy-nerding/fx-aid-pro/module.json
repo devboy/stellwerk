@@ -1,0 +1,266 @@
+{
+  "id": "happy-nerding/fx-aid-pro",
+  "manufacturer": "Happy Nerding",
+  "model": "FX AID Pro",
+  "aliases": [
+    "FX AID Pro_black"
+  ],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Stereo digital effects unit with a display that names the loaded effect and its three parameters, each with its own knob and CV input. An encoder picks from a user-arranged bank, and there are knobs for input level and dry/wet blend.",
+  "does": [
+    "effect"
+  ],
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV1",
+      "xMm": 11.6,
+      "yMm": 16.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "cv2",
+      "label": "CV2",
+      "xMm": 35.6,
+      "yMm": 16.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "cv3",
+      "label": "CV3",
+      "xMm": 59.4,
+      "yMm": 16.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "inL",
+      "label": "L In",
+      "xMm": 6.9,
+      "yMm": 110,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "inR",
+      "label": "R In",
+      "xMm": 16.6,
+      "yMm": 110,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "srr",
+      "label": "SRR",
+      "xMm": 30.4,
+      "yMm": 110,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "dwCv",
+      "label": "D/W",
+      "xMm": 40.3,
+      "yMm": 110,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "outL",
+      "label": "L Out",
+      "xMm": 54,
+      "yMm": 110,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "outR",
+      "label": "R Out",
+      "xMm": 63.8,
+      "yMm": 110,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "param1",
+      "label": "1",
+      "xMm": 10.6,
+      "yMm": 53.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "param2",
+      "label": "2",
+      "xMm": 35.6,
+      "yMm": 53.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "param3",
+      "label": "3",
+      "xMm": 60.8,
+      "yMm": 53.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "inLevel",
+      "label": "IN",
+      "xMm": 10.6,
+      "yMm": 82,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "program",
+      "label": "Nº",
+      "xMm": 35.6,
+      "yMm": 82,
+      "kind": "encoder",
+      "diameterMm": 12.4,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "none"
+    },
+    {
+      "id": "dryWet",
+      "label": "D/W",
+      "xMm": 60.5,
+      "yMm": 82,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "screens": [
+    {
+      "x": 7.6,
+      "y": 22.6,
+      "width": 56.2,
+      "height": 16.6,
+      "color": "#0d0d1c"
+    }
+  ],
+  "screws": [
+    {
+      "x": 8.1,
+      "y": 3
+    },
+    {
+      "x": 63,
+      "y": 3
+    },
+    {
+      "x": 8.1,
+      "y": 125.5
+    },
+    {
+      "x": 63,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://happynerding.com/fx-aid-pro/",
+      "label": "Maker page: 14 HP, features, photo of black and silver"
+    },
+    {
+      "url": "https://happynerding.com/wp-content/uploads/2022/05/FxAidPro-04-08.pdf",
+      "label": "Maker's manual: front panel drawing, jacks and CV ranges"
+    },
+    {
+      "url": "https://www.elevatorsound.com/product/happy-nerding-fx-aid-pro-eurorack-stereo-multi-fx-module-black/",
+      "label": "Elevator Sound (dealer linked by the maker): depth 35; current given as TBC, so left out"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "silver"
+}

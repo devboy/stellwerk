@@ -1,0 +1,921 @@
+{
+  "variants": {
+    "dreadbox/ataxia": {
+      "panel": "#c93c80",
+      "ink": "#c4ded6",
+      "accent": "#c4ded6",
+      "dark": "#c93c80",
+      "finish": "satin",
+      "soft": "#b4dcd0"
+    }
+  },
+  "name": "ATAXIA",
+  "maker": "dreadbox",
+  "screwStyle": "hole",
+  "title": {
+    "at": [
+      25.4,
+      8.36
+    ],
+    "cap": 3.88,
+    "length": 22.8,
+    "color": "$accent"
+  },
+  "sign": {
+    "at": [
+      25.06,
+      126.56
+    ],
+    "cap": 2.87,
+    "length": 25.33,
+    "weight": 500
+  },
+  "parts": [
+    {
+      "match": [
+        "jack:*",
+        "knob:*",
+        "fader:*",
+        "button:*"
+      ],
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "box": [
+        6.23,
+        35.8,
+        12.66,
+        3.88
+      ],
+      "free": true,
+      "fill": "$soft",
+      "color": "$soft",
+      "radius": 0
+    },
+    {
+      "ring": [
+        6.23,
+        37.74
+      ],
+      "r": 4.64,
+      "fill": "$soft",
+      "color": "$soft"
+    },
+    {
+      "ring": [
+        18.9,
+        37.74
+      ],
+      "r": 4.64,
+      "fill": "$soft",
+      "color": "$soft"
+    },
+    {
+      "ring": [
+        18.9,
+        108.74
+      ],
+      "r": 4.81,
+      "fill": "$soft",
+      "color": "$soft"
+    },
+    {
+      "ring": [
+        44.48,
+        108.74
+      ],
+      "r": 4.81,
+      "fill": "$soft",
+      "color": "$soft"
+    },
+    {
+      "text": "DUAL MODULATOR",
+      "at": [
+        25.06,
+        13.76
+      ],
+      "cap": 1.44,
+      "length": 27.02,
+      "weight": 700
+    },
+    {
+      "text": "TRIG 1",
+      "at": [
+        5.98,
+        18.49
+      ],
+      "cap": 1.94,
+      "length": 7.26,
+      "weight": 700
+    },
+    {
+      "text": "TRIG 2",
+      "at": [
+        19.07,
+        18.49
+      ],
+      "cap": 1.94,
+      "length": 7.43,
+      "weight": 700
+    },
+    {
+      "text": "TIME 1",
+      "at": [
+        31.56,
+        18.49
+      ],
+      "cap": 1.94,
+      "length": 7.6,
+      "weight": 700
+    },
+    {
+      "text": "TIME 2",
+      "at": [
+        44.4,
+        18.49
+      ],
+      "cap": 1.94,
+      "length": 7.77,
+      "weight": 700
+    },
+    {
+      "line": [
+        [
+          31.73,
+          30.56
+        ],
+        [
+          31.73,
+          32.84
+        ]
+      ],
+      "weight": 0.7,
+      "radius": 0
+    },
+    {
+      "line": [
+        [
+          44.48,
+          30.56
+        ],
+        [
+          44.48,
+          32.84
+        ]
+      ],
+      "weight": 0.7,
+      "radius": 0
+    },
+    {
+      "text": "ADSR",
+      "at": [
+        12.57,
+        32.34
+      ],
+      "cap": 1.69,
+      "length": 8.44,
+      "weight": 900
+    },
+    {
+      "ring": [
+        4.38,
+        44.66
+      ],
+      "r": 0.93,
+      "weight": 0.35
+    },
+    {
+      "ring": [
+        4.38,
+        48.29
+      ],
+      "r": 0.93,
+      "fill": "$accent",
+      "color": "$accent"
+    },
+    {
+      "ring": [
+        16.87,
+        44.66
+      ],
+      "r": 0.93,
+      "weight": 0.35
+    },
+    {
+      "ring": [
+        16.87,
+        48.29
+      ],
+      "r": 0.93,
+      "fill": "$accent",
+      "color": "$accent"
+    },
+    {
+      "text": "1",
+      "at": [
+        6.83,
+        44.75
+      ],
+      "cap": 1.86,
+      "weight": 700
+    },
+    {
+      "text": "2",
+      "at": [
+        6.83,
+        48.38
+      ],
+      "cap": 1.86,
+      "weight": 700
+    },
+    {
+      "text": "MOD",
+      "at": [
+        21.52,
+        44.75
+      ],
+      "cap": 1.86,
+      "length": 5.4,
+      "weight": 700
+    },
+    {
+      "text": "LFO",
+      "at": [
+        21.01,
+        48.38
+      ],
+      "cap": 1.86,
+      "length": 4.22,
+      "weight": 700
+    },
+    {
+      "text": "LEVEL 1",
+      "at": [
+        32.15,
+        44.75
+      ],
+      "cap": 1.86,
+      "length": 8.78,
+      "weight": 700
+    },
+    {
+      "text": "LEVEL 2",
+      "at": [
+        44.82,
+        44.75
+      ],
+      "cap": 1.86,
+      "length": 9.03,
+      "weight": 700
+    },
+    {
+      "line": [
+        [
+          5.39,
+          51.42
+        ],
+        [
+          7.25,
+          51.42
+        ],
+        [
+          8.94,
+          53.27
+        ]
+      ],
+      "weight": 0.3,
+      "radius": 0
+    },
+    {
+      "line": [
+        [
+          3.45,
+          53.27
+        ],
+        [
+          5.31,
+          51.5
+        ]
+      ],
+      "weight": 1,
+      "radius": 0
+    },
+    {
+      "line": [
+        [
+          15.69,
+          53.27
+        ],
+        [
+          17.55,
+          51.42
+        ],
+        [
+          19.41,
+          51.42
+        ]
+      ],
+      "weight": 0.3,
+      "radius": 0
+    },
+    {
+      "line": [
+        [
+          19.57,
+          51.5
+        ],
+        [
+          21.43,
+          53.27
+        ]
+      ],
+      "weight": 1,
+      "radius": 0
+    },
+    {
+      "line": [
+        [
+          28.95,
+          53.27
+        ],
+        [
+          30.72,
+          51.5
+        ]
+      ],
+      "weight": 0.3,
+      "radius": 0
+    },
+    {
+      "line": [
+        [
+          30.89,
+          51.42
+        ],
+        [
+          32.49,
+          51.42
+        ]
+      ],
+      "weight": 1,
+      "radius": 0
+    },
+    {
+      "line": [
+        [
+          32.66,
+          51.5
+        ],
+        [
+          34.43,
+          53.27
+        ]
+      ],
+      "weight": 0.3,
+      "radius": 0
+    },
+    {
+      "text": "MOD",
+      "at": [
+        44.48,
+        52.26
+      ],
+      "cap": 2.03,
+      "length": 5.91,
+      "weight": 700,
+      "slant": 10
+    },
+    {
+      "line": [
+        [
+          3.28,
+          54.54
+        ],
+        [
+          46.93,
+          54.54
+        ]
+      ],
+      "weight": 0.3,
+      "radius": 0,
+      "dash": "dashed"
+    },
+    {
+      "text": "RISE",
+      "at": [
+        6.15,
+        56.57
+      ],
+      "cap": 2.28,
+      "length": 5.74,
+      "weight": 700
+    },
+    {
+      "text": "FALL",
+      "at": [
+        18.9,
+        56.57
+      ],
+      "cap": 2.28,
+      "length": 5.91,
+      "weight": 700
+    },
+    {
+      "text": "DELAY",
+      "at": [
+        31.65,
+        56.57
+      ],
+      "cap": 2.28,
+      "length": 8.44,
+      "weight": 700
+    },
+    {
+      "text": "LFO",
+      "at": [
+        44.48,
+        56.57
+      ],
+      "cap": 2.28,
+      "length": 4.73,
+      "weight": 700,
+      "slant": 10
+    },
+    {
+      "box": [
+        7.5,
+        62.05,
+        10.13,
+        1.35
+      ],
+      "free": true,
+      "fill": "$soft",
+      "color": "$soft",
+      "radius": 0
+    },
+    {
+      "box": [
+        20.25,
+        62.05,
+        10.13,
+        1.35
+      ],
+      "free": true,
+      "fill": "$soft",
+      "color": "$soft",
+      "radius": 0
+    },
+    {
+      "box": [
+        7.5,
+        65.24,
+        10.13,
+        1.23
+      ],
+      "free": true,
+      "fill": "$soft",
+      "color": "$soft",
+      "radius": 0
+    },
+    {
+      "box": [
+        20.25,
+        65.24,
+        10.13,
+        1.23
+      ],
+      "free": true,
+      "fill": "$soft",
+      "color": "$soft",
+      "radius": 0
+    },
+    {
+      "box": [
+        7.5,
+        68.42,
+        10.13,
+        1.11
+      ],
+      "free": true,
+      "fill": "$soft",
+      "color": "$soft",
+      "radius": 0
+    },
+    {
+      "box": [
+        20.25,
+        68.42,
+        10.13,
+        1.11
+      ],
+      "free": true,
+      "fill": "$soft",
+      "color": "$soft",
+      "radius": 0
+    },
+    {
+      "box": [
+        7.5,
+        71.6,
+        10.13,
+        1
+      ],
+      "free": true,
+      "fill": "$soft",
+      "color": "$soft",
+      "radius": 0
+    },
+    {
+      "box": [
+        20.25,
+        71.6,
+        10.13,
+        1
+      ],
+      "free": true,
+      "fill": "$soft",
+      "color": "$soft",
+      "radius": 0
+    },
+    {
+      "box": [
+        7.5,
+        74.7,
+        10.13,
+        0.88
+      ],
+      "free": true,
+      "fill": "$soft",
+      "color": "$soft",
+      "radius": 0
+    },
+    {
+      "box": [
+        20.25,
+        74.7,
+        10.13,
+        0.88
+      ],
+      "free": true,
+      "fill": "$soft",
+      "color": "$soft",
+      "radius": 0
+    },
+    {
+      "box": [
+        7.5,
+        77.89,
+        10.13,
+        0.76
+      ],
+      "free": true,
+      "fill": "$soft",
+      "color": "$soft",
+      "radius": 0
+    },
+    {
+      "box": [
+        20.25,
+        77.89,
+        10.13,
+        0.76
+      ],
+      "free": true,
+      "fill": "$soft",
+      "color": "$soft",
+      "radius": 0
+    },
+    {
+      "box": [
+        7.5,
+        80.98,
+        10.13,
+        0.64
+      ],
+      "free": true,
+      "fill": "$soft",
+      "color": "$soft",
+      "radius": 0
+    },
+    {
+      "box": [
+        20.25,
+        80.98,
+        10.13,
+        0.64
+      ],
+      "free": true,
+      "fill": "$soft",
+      "color": "$soft",
+      "radius": 0
+    },
+    {
+      "box": [
+        7.5,
+        84.08,
+        10.13,
+        0.52
+      ],
+      "free": true,
+      "fill": "$soft",
+      "color": "$soft",
+      "radius": 0
+    },
+    {
+      "box": [
+        20.25,
+        84.08,
+        10.13,
+        0.52
+      ],
+      "free": true,
+      "fill": "$soft",
+      "color": "$soft",
+      "radius": 0
+    },
+    {
+      "box": [
+        7.5,
+        87.27,
+        10.13,
+        0.41
+      ],
+      "free": true,
+      "fill": "$soft",
+      "color": "$soft",
+      "radius": 0
+    },
+    {
+      "box": [
+        20.25,
+        87.27,
+        10.13,
+        0.41
+      ],
+      "free": true,
+      "fill": "$soft",
+      "color": "$soft",
+      "radius": 0
+    },
+    {
+      "box": [
+        7.5,
+        90.36,
+        10.13,
+        0.29
+      ],
+      "free": true,
+      "fill": "$soft",
+      "color": "$soft",
+      "radius": 0
+    },
+    {
+      "box": [
+        20.25,
+        90.36,
+        10.13,
+        0.29
+      ],
+      "free": true,
+      "fill": "$soft",
+      "color": "$soft",
+      "radius": 0
+    },
+    {
+      "box": [
+        7.5,
+        93.46,
+        10.13,
+        0.17
+      ],
+      "free": true,
+      "fill": "$soft",
+      "color": "$soft",
+      "radius": 0
+    },
+    {
+      "box": [
+        20.25,
+        93.46,
+        10.13,
+        0.17
+      ],
+      "free": true,
+      "fill": "$soft",
+      "color": "$soft",
+      "radius": 0
+    },
+    {
+      "box": [
+        36.46,
+        59.4,
+        5.23,
+        37.8
+      ],
+      "free": true,
+      "fill": "$soft",
+      "color": "$soft",
+      "radius": 0
+    },
+    {
+      "curve": [
+        [
+          37.98,
+          64.93
+        ],
+        [
+          37.98,
+          63.24
+        ],
+        [
+          38.66,
+          62.56
+        ],
+        [
+          40.34,
+          62.56
+        ]
+      ],
+      "weight": 0.5,
+      "color": "$dark"
+    },
+    {
+      "line": [
+        [
+          40.34,
+          62.56
+        ],
+        [
+          40.34,
+          64.93
+        ]
+      ],
+      "weight": 0.5,
+      "radius": 0,
+      "color": "$dark"
+    },
+    {
+      "line": [
+        [
+          37.9,
+          79.45
+        ],
+        [
+          40.26,
+          77.17
+        ],
+        [
+          40.26,
+          79.45
+        ]
+      ],
+      "weight": 0.5,
+      "radius": 0,
+      "color": "$dark"
+    },
+    {
+      "curve": [
+        [
+          37.9,
+          93.8
+        ],
+        [
+          39.5,
+          93.8
+        ],
+        [
+          40.26,
+          93.04
+        ],
+        [
+          40.26,
+          91.44
+        ]
+      ],
+      "weight": 0.5,
+      "color": "$dark"
+    },
+    {
+      "line": [
+        [
+          40.26,
+          91.44
+        ],
+        [
+          40.26,
+          93.8
+        ]
+      ],
+      "weight": 0.5,
+      "radius": 0,
+      "color": "$dark"
+    },
+    {
+      "text": "A",
+      "at": [
+        6.15,
+        99.2
+      ],
+      "cap": 1.77,
+      "weight": 900
+    },
+    {
+      "text": "D",
+      "at": [
+        18.9,
+        99.2
+      ],
+      "cap": 1.77,
+      "weight": 900
+    },
+    {
+      "text": "S",
+      "at": [
+        31.65,
+        99.2
+      ],
+      "cap": 1.77,
+      "weight": 900
+    },
+    {
+      "text": "R",
+      "at": [
+        44.48,
+        99.2
+      ],
+      "cap": 1.77,
+      "weight": 900
+    },
+    {
+      "line": [
+        [
+          11.3,
+          108.91
+        ],
+        [
+          13.83,
+          108.91
+        ]
+      ],
+      "weight": 0.7,
+      "radius": 0
+    },
+    {
+      "line": [
+        [
+          37.14,
+          108.91
+        ],
+        [
+          39.67,
+          108.91
+        ]
+      ],
+      "weight": 0.7,
+      "radius": 0
+    },
+    {
+      "text": "OUT 1",
+      "at": [
+        5.47,
+        116.26
+      ],
+      "cap": 1.94,
+      "length": 6.59,
+      "weight": 700
+    },
+    {
+      "text": "LEVEL 1",
+      "at": [
+        18.05,
+        116.26
+      ],
+      "cap": 1.94,
+      "length": 8.86,
+      "weight": 700
+    },
+    {
+      "text": "OUT 2",
+      "at": [
+        31.06,
+        116.26
+      ],
+      "cap": 1.94,
+      "length": 6.75,
+      "weight": 700
+    },
+    {
+      "text": "LEVEL 2",
+      "at": [
+        44.57,
+        116.26
+      ],
+      "cap": 1.94,
+      "length": 9.03,
+      "weight": 700
+    }
+  ]
+}

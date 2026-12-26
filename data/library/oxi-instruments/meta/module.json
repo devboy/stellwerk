@@ -1,0 +1,246 @@
+{
+  "id": "oxi-instruments/meta",
+  "manufacturer": "OXI Instruments",
+  "model": "Meta",
+  "aliases": [
+    "Meta-FX"
+  ],
+  "variant": "",
+  "variants": [
+    {
+      "id": "original",
+      "name": "Original"
+    },
+    {
+      "id": "black",
+      "name": "Black Edition"
+    }
+  ],
+  "defaultVariant": "original",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 22,
+  "description": "A stereo effects module for live transitions, with six scenes such as reverb, riser, filter, looper, delay and gate, each worked by one large knob. It sits at the end of a mix for builds and drops in a set.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 110,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://docs.oxiinstruments.com/oxi-meta-manual/overview/",
+    "label": "OXI Meta manual: +12V 110 mA, -12V 20 mA, +5V 0 mA"
+  },
+  "ports": [
+    {
+      "id": "inL",
+      "label": "L IN",
+      "xMm": 5.17,
+      "yMm": 15.71,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "clk",
+      "label": "CLK",
+      "xMm": 15.16,
+      "yMm": 15.71,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8
+    },
+    {
+      "id": "outL",
+      "label": "L OUT",
+      "xMm": 25.31,
+      "yMm": 15.71,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "inR",
+      "label": "R IN",
+      "xMm": 5.17,
+      "yMm": 28.81,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "ctrlCv",
+      "label": "CTRL",
+      "xMm": 15.16,
+      "yMm": 28.81,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "outR",
+      "label": "R OUT",
+      "xMm": 25.31,
+      "yMm": 28.81,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "fxCv",
+      "label": "FX",
+      "xMm": 5.17,
+      "yMm": 41.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "fx",
+      "label": "FX",
+      "kind": "knob",
+      "xMm": 15.16,
+      "yMm": 61.06,
+      "diameterMm": 15,
+      "color": "#1a1b1d",
+      "bodyColor": "#151517",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "off",
+      "label": "OFF",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 25.14,
+      "yMm": 76.12,
+      "diameterMm": 5.6,
+      "color": "#e4e4e2",
+      "bezel": "#d6d6d3"
+    },
+    {
+      "id": "space",
+      "label": "SPACE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 5.5,
+      "yMm": 86.92,
+      "diameterMm": 5.6,
+      "color": "#e4e4e2",
+      "bezel": "#d6d6d3"
+    },
+    {
+      "id": "riser",
+      "label": "RISER",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 15.32,
+      "yMm": 86.92,
+      "diameterMm": 5.6,
+      "color": "#e4e4e2",
+      "bezel": "#d6d6d3"
+    },
+    {
+      "id": "filter",
+      "label": "FILTER",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 25.14,
+      "yMm": 86.92,
+      "diameterMm": 5.6,
+      "color": "#e4e4e2",
+      "bezel": "#d6d6d3"
+    },
+    {
+      "id": "loop",
+      "label": "LOOP",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 5.5,
+      "yMm": 98.05,
+      "diameterMm": 5.6,
+      "color": "#e4e4e2",
+      "bezel": "#d6d6d3"
+    },
+    {
+      "id": "delay",
+      "label": "DELAY",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 15.32,
+      "yMm": 98.05,
+      "diameterMm": 5.6,
+      "color": "#e4e4e2",
+      "bezel": "#d6d6d3"
+    },
+    {
+      "id": "gater",
+      "label": "GATER",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 25.14,
+      "yMm": 98.05,
+      "diameterMm": 5.6,
+      "color": "#e4e4e2",
+      "bezel": "#d6d6d3"
+    },
+    {
+      "id": "tap",
+      "label": "TAP",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 5.5,
+      "yMm": 109.02,
+      "diameterMm": 5.6,
+      "color": "#e4e4e2",
+      "bezel": "#d6d6d3"
+    },
+    {
+      "id": "ctrl",
+      "label": "CTRL amount",
+      "kind": "knob",
+      "xMm": 20.72,
+      "yMm": 113.11,
+      "diameterMm": 10,
+      "color": "#1a1b1d",
+      "bodyColor": "#151517",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.79,
+      "y": 2.95
+    },
+    {
+      "x": 7.79,
+      "y": 125.39
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://oxiinstruments.com/oxi-meta",
+      "label": "OXI product page: 6 HP, scenes, panel pictures"
+    },
+    {
+      "url": "https://oxiinstruments.com/products/oxi-meta-black-eurorack-effects-module-for-performance",
+      "label": "OXI shop: Black Edition panel picture"
+    },
+    {
+      "url": "https://docs.oxiinstruments.com/oxi-meta-manual/overview/",
+      "label": "OXI Meta manual: 6 HP, 22 mm, current, inputs, outputs, controls and front panel figure"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

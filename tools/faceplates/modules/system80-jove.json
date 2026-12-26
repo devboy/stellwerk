@@ -1,0 +1,385 @@
+{
+ "variants": {
+  "system80/jove": {
+   "panel": "#0c0c0e",
+   "ink": "#f4f4f2",
+   "red": "#f04a2c",
+   "finish": "powder"
+  }
+ },
+ "maker": "System80",
+ "name": "JOVE",
+ "screwStyle": "oval",
+ "title": {
+  "at": [
+   35.19,
+   5.03
+  ],
+  "cap": 7.2,
+  "weight": 800,
+  "length": 24.32,
+  "color": "$red"
+ },
+ "sign": {
+  "at": [
+   35.4,
+   64.67
+  ],
+  "cap": 2.0,
+  "weight": 500,
+  "length": 13.42
+ },
+ "parts": [
+  {
+   "match": [
+    "jack:*",
+    "button:*",
+    "knob:*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 35.61,
+   "y": 15.2,
+   "d": 3.2,
+   "color": "#6a1016"
+  },
+  {
+   "x": 35.61,
+   "y": 20.12,
+   "d": 3.2,
+   "color": "#6a1016"
+  },
+  {
+   "x": 35.61,
+   "y": 25.15,
+   "d": 3.2,
+   "color": "#6a1016"
+  },
+  {
+   "x": 35.61,
+   "y": 30.19,
+   "d": 3.2,
+   "color": "#6a1016"
+  }
+ ],
+ "print": [
+  {
+   "dial": [
+    17.27,
+    20.44
+   ],
+   "r": 9.0,
+   "count": 11,
+   "length": 1.6,
+   "from": -140,
+   "to": 140,
+   "weight": "frame",
+   "color": "$red"
+  },
+  {
+   "dial": [
+    17.69,
+    48.74
+   ],
+   "r": 6.8,
+   "count": 11,
+   "length": 1.6,
+   "from": -140,
+   "to": 140,
+   "weight": "frame",
+   "color": "$red"
+  },
+  {
+   "dial": [
+    17.69,
+    75.05
+   ],
+   "r": 6.8,
+   "count": 11,
+   "length": 1.6,
+   "from": -140,
+   "to": 140,
+   "weight": "frame",
+   "color": "$red"
+  },
+  {
+   "dial": [
+    53.43,
+    48.74
+   ],
+   "r": 6.8,
+   "count": 11,
+   "length": 1.6,
+   "from": -140,
+   "to": 140,
+   "weight": "frame",
+   "color": "$ink"
+  },
+  {
+   "dial": [
+    53.43,
+    75.05
+   ],
+   "r": 6.8,
+   "count": 11,
+   "length": 1.6,
+   "from": -140,
+   "to": 140,
+   "weight": "frame",
+   "color": "$ink"
+  },
+  {
+   "ring": [
+    15.7,
+    84.0
+   ],
+   "r": 19.0,
+   "color": "$red",
+   "weight": "frame"
+  },
+  {
+   "ring": [
+    53.64,
+    48.95
+   ],
+   "r": 15.09,
+   "color": "$ink",
+   "weight": "frame"
+  },
+  {
+   "ring": [
+    56.0,
+    83.6
+   ],
+   "r": 19.0,
+   "color": "$ink",
+   "weight": "frame"
+  },
+  {
+   "text": "LP24",
+   "at": [
+    38.86,
+    15.41
+   ],
+   "cap": 2.1,
+   "slant": 0,
+   "weight": 700,
+   "length": 6.92,
+   "align": "start"
+  },
+  {
+   "text": "LP12",
+   "at": [
+    38.86,
+    20.44
+   ],
+   "cap": 2.1,
+   "slant": 0,
+   "weight": 700,
+   "length": 6.92,
+   "align": "start"
+  },
+  {
+   "text": "BP",
+   "at": [
+    38.86,
+    25.47
+   ],
+   "cap": 2.1,
+   "slant": 0,
+   "weight": 700,
+   "length": 3.77,
+   "align": "start"
+  },
+  {
+   "text": "HP",
+   "at": [
+    38.86,
+    30.5
+   ],
+   "cap": 2.1,
+   "slant": 0,
+   "weight": 700,
+   "length": 3.98,
+   "align": "start"
+  },
+  {
+   "text": "MODE",
+   "at": [
+    52.8,
+    30.5
+   ],
+   "cap": 2.1,
+   "slant": 0,
+   "weight": 700,
+   "length": 8.8
+  },
+  {
+   "text": "FREQUENCY",
+   "at": [
+    17.79,
+    35.43
+   ],
+   "cap": 2.1,
+   "slant": 0,
+   "weight": 700,
+   "length": 18.03
+  },
+  {
+   "text": "RESONANCE",
+   "at": [
+    17.9,
+    59.85
+   ],
+   "cap": 2.1,
+   "slant": 0,
+   "weight": 700,
+   "length": 18.34
+  },
+  {
+   "text": "LEVEL 2",
+   "at": [
+    53.01,
+    59.85
+   ],
+   "cap": 2.1,
+   "slant": 0,
+   "weight": 700,
+   "length": 11.53
+  },
+  {
+   "text": "CV 1",
+   "at": [
+    22.41,
+    89.61
+   ],
+   "cap": 3.6,
+   "slant": 0,
+   "weight": 700,
+   "length": 9.96,
+   "color": "$red"
+  },
+  {
+   "text": "CV 2",
+   "at": [
+    48.29,
+    89.72
+   ],
+   "cap": 3.6,
+   "slant": 0,
+   "weight": 700,
+   "length": 10.48
+  },
+  {
+   "text": "RES CV",
+   "at": [
+    9.83,
+    117.29
+   ],
+   "cap": 2.1,
+   "slant": 0,
+   "weight": 700,
+   "length": 10.9
+  },
+  {
+   "text": "IN 1",
+   "at": [
+    24.4,
+    117.29
+   ],
+   "cap": 2.1,
+   "slant": 0,
+   "weight": 700,
+   "length": 5.14
+  },
+  {
+   "text": "IN 2",
+   "at": [
+    47.35,
+    117.29
+   ],
+   "cap": 2.1,
+   "slant": 0,
+   "weight": 700,
+   "length": 5.45
+  },
+  {
+   "text": "OUT",
+   "at": [
+    61.61,
+    117.18
+   ],
+   "cap": 2.1,
+   "slant": 0,
+   "weight": 700,
+   "length": 6.18
+  },
+  {
+   "line": [
+    [
+     11.85,
+     84.15
+    ],
+    [
+     12.6,
+     86.13
+    ],
+    [
+     13.15,
+     85.08
+    ],
+    [
+     14.5,
+     85.08
+    ],
+    [
+     14.9,
+     84.12
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "line": [
+    [
+     21.25,
+     86.13
+    ],
+    [
+     21.92,
+     84.18
+    ],
+    [
+     22.45,
+     85.12
+    ],
+    [
+     23.8,
+     85.12
+    ],
+    [
+     24.25,
+     86.13
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "line": [
+    [
+     17.69,
+     66.65
+    ],
+    [
+     17.69,
+     68.25
+    ]
+   ],
+   "weight": "frame",
+   "color": "$ink"
+  }
+ ]
+}

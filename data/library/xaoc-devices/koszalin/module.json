@@ -1,0 +1,254 @@
+{
+  "id": "xaoc-devices/koszalin",
+  "manufacturer": "Xaoc Devices",
+  "model": "Koszalin",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "description": "Stereo digital frequency shifter with separate outputs for the signal shifted up and down, three shift ranges and linear through-zero and exponential FM. Internal feedback under voltage control turns it into barber-pole and resonant effects.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 140,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20220813094726/http://xaocdevices.com/main/koszalin/",
+    "label": "Maker page: Current draw: +140mA/-30mA"
+  },
+  "ports": [
+    {
+      "id": "linFm",
+      "label": "LIN TZ FM",
+      "xMm": 6.11,
+      "yMm": 62.45,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "expFm",
+      "label": "EXP FM",
+      "xMm": 44.71,
+      "yMm": 62.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "regenCv",
+      "label": "REGEN CV",
+      "xMm": 6.11,
+      "yMm": 97.52,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "inL",
+      "label": "INPUT L",
+      "xMm": 19.22,
+      "yMm": 97.52,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "inR",
+      "label": "INPUT R",
+      "xMm": 31.85,
+      "yMm": 97.52,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "densityCv",
+      "label": "DENSITY CV",
+      "xMm": 44.71,
+      "yMm": 97.52,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "downL",
+      "label": "DOWN SHIFTED OUT L",
+      "xMm": 6.11,
+      "yMm": 111.62,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "downR",
+      "label": "DOWN SHIFTED OUT R",
+      "xMm": 19.22,
+      "yMm": 111.62,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "upL",
+      "label": "UP SHIFTED OUT L",
+      "xMm": 31.85,
+      "yMm": 111.62,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "upR",
+      "label": "UP SHIFTED OUT R",
+      "xMm": 44.71,
+      "yMm": 111.62,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "regenRoute",
+      "label": "REGEN ROUTING",
+      "xMm": 6.69,
+      "yMm": 14.51,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "DOWN",
+        "UP",
+        "COMBI"
+      ],
+      "default": "DOWN",
+      "travelMm": 6.0,
+      "diameterMm": 2.6,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.4,
+      "color": "#1a1920",
+      "axis": "horizontal"
+    },
+    {
+      "id": "range",
+      "label": "RANGE",
+      "xMm": 43.89,
+      "yMm": 14.51,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "X1",
+        "X10",
+        "X100"
+      ],
+      "default": "X1",
+      "travelMm": 6.0,
+      "diameterMm": 2.6,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.4,
+      "color": "#1a1920",
+      "axis": "horizontal"
+    },
+    {
+      "id": "shift",
+      "label": "SHIFT",
+      "xMm": 25.45,
+      "yMm": 37.53,
+      "kind": "knob",
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2",
+      "default": 0,
+      "diameterMm": 28.2,
+      "min": -50,
+      "max": 50,
+      "skirt": {
+        "color": "#17171a",
+        "knob": 0.7
+      }
+    },
+    {
+      "id": "linFmAmount",
+      "label": "LIN TZ FM AMOUNT",
+      "xMm": 25.45,
+      "yMm": 67.61,
+      "kind": "knob",
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2",
+      "default": 0,
+      "diameterMm": 6
+    },
+    {
+      "id": "regen",
+      "label": "REGEN",
+      "xMm": 11.44,
+      "yMm": 80.89,
+      "kind": "knob",
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2",
+      "default": 0,
+      "diameterMm": 13
+    },
+    {
+      "id": "density",
+      "label": "DENSITY",
+      "xMm": 39.38,
+      "yMm": 80.89,
+      "kind": "knob",
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2",
+      "default": 5,
+      "diameterMm": 13
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20220813094726/http://xaocdevices.com/main/koszalin/",
+      "label": "Xaoc Devices product page, archived copy: 10 HP, +140/-30 mA, panel photo"
+    },
+    {
+      "url": "https://web.archive.org/web/20220723172752/http://xaocdevices.com/manuals/xaoc_koszalin_manual.pdf",
+      "label": "Xaoc Devices operator's manual rev. 1964/1.0, archived copy: jacks, controls, ranges, panel drawing"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.59,
+      "y": 3.03
+    },
+    {
+      "x": 7.59,
+      "y": 125.47
+    },
+    {
+      "x": 43.15,
+      "y": 3.03
+    },
+    {
+      "x": 43.15,
+      "y": 125.47
+    }
+  ]
+}

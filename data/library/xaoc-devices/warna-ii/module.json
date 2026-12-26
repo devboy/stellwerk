@@ -1,0 +1,213 @@
+{
+  "id": "xaoc-devices/warna-ii",
+  "manufacturer": "Xaoc Devices",
+  "model": "Warna II",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Two buffered one-to-four multiples with polarity switches and a unity-gain four-input mixer that is fed by the multiples until something else is patched. A precise way to copy, invert and add control voltages or audio.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20260516112317/http://xaocdevices.com/manuals/xaoc_warna2_manual_A4.pdf",
+    "label": "Manual: total current draw +50mA / -50mA"
+  },
+  "ports": [
+    {
+      "id": "inA",
+      "label": "MULT A IN",
+      "xMm": 15.19,
+      "yMm": 27.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "outA1",
+      "label": "MULT A OUT 1",
+      "xMm": 5.44,
+      "yMm": 17.87,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "outA2",
+      "label": "MULT A OUT 2",
+      "xMm": 24.95,
+      "yMm": 17.87,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "outA3",
+      "label": "MULT A OUT 3",
+      "xMm": 5.44,
+      "yMm": 37.45,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "outA4",
+      "label": "MULT A OUT 4",
+      "xMm": 24.95,
+      "yMm": 37.45,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "inB",
+      "label": "MULT B IN",
+      "xMm": 15.19,
+      "yMm": 101.87,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "outB1",
+      "label": "MULT B OUT 1",
+      "xMm": 5.44,
+      "yMm": 92.03,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "outB2",
+      "label": "MULT B OUT 2",
+      "xMm": 24.95,
+      "yMm": 92.03,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "outB3",
+      "label": "MULT B OUT 3",
+      "xMm": 5.44,
+      "yMm": 111.62,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "outB4",
+      "label": "MULT B OUT 4",
+      "xMm": 24.95,
+      "yMm": 111.62,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "mix1",
+      "label": "MIXER IN 1",
+      "xMm": 5.44,
+      "yMm": 55.07,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "mix2",
+      "label": "MIXER IN 2",
+      "xMm": 24.95,
+      "yMm": 55.07,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "mix3",
+      "label": "MIXER IN 3",
+      "xMm": 5.44,
+      "yMm": 74.49,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "mix4",
+      "label": "MIXER IN 4",
+      "xMm": 24.95,
+      "yMm": 74.49,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "mixOut",
+      "label": "MIXER OUT",
+      "xMm": 15.19,
+      "yMm": 64.82,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "polarityA",
+      "label": "MULT A POLARITY",
+      "xMm": 15.19,
+      "yMm": 46.3,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "+",
+        "−"
+      ],
+      "default": "−",
+      "diameterMm": 5.5,
+      "axis": "horizontal"
+    },
+    {
+      "id": "polarityB",
+      "label": "MULT B POLARITY",
+      "xMm": 15.19,
+      "yMm": 83.34,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "+",
+        "−"
+      ],
+      "default": "−",
+      "diameterMm": 5.5,
+      "axis": "horizontal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20171120123155/http://xaocdevices.com/main/warna2/",
+      "label": "Xaoc Devices product page, archived copy: 6 HP, panel photo"
+    },
+    {
+      "url": "https://web.archive.org/web/20260516112317/http://xaocdevices.com/manuals/xaoc_warna2_manual_A4.pdf",
+      "label": "Xaoc Devices operator's manual rev. 1983/2.2, archived copy: 30 mm, +50/-50 mA, jacks, panel drawing"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.41,
+      "y": 2.95
+    },
+    {
+      "x": 7.41,
+      "y": 125.47
+    }
+  ]
+}

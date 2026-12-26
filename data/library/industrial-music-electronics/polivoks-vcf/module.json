@@ -1,0 +1,215 @@
+{
+  "id": "industrial-music-electronics/polivoks-vcf",
+  "manufacturer": "Industrial Music Electronics",
+  "model": "Polivoks VCF",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "description": "Analog filter rebuilding the circuit of the Soviet Polivoks synthesizer, with a two-input mixer, lowpass and bandpass outputs and two cutoff CV inputs. It overdrives into thick bass and unstable, howling resonance.",
+  "does": [
+    "filter"
+  ],
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV I",
+      "xMm": 9.34,
+      "yMm": 47.63,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv2",
+      "label": "CV II",
+      "xMm": 9.34,
+      "yMm": 63.56,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "in1",
+      "label": "Audio Input 1",
+      "xMm": 9,
+      "yMm": 79.33,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "in2",
+      "label": "Audio Input 2",
+      "xMm": 9.08,
+      "yMm": 93.89,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "lowPass",
+      "label": "Low Pass",
+      "xMm": 13.02,
+      "yMm": 110.68,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "bandPass",
+      "label": "Band Pass",
+      "xMm": 36.75,
+      "yMm": 110.68,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "cutoff",
+      "label": "Cutoff Frequency",
+      "xMm": 15.51,
+      "yMm": 25.87,
+      "kind": "knob",
+      "diameterMm": 20.5,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "cvAmount",
+      "label": "CV I amount",
+      "xMm": 40.69,
+      "yMm": 31.7,
+      "kind": "knob",
+      "diameterMm": 11,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      },
+      "default": 5
+    },
+    {
+      "id": "resonance",
+      "label": "Resonance",
+      "xMm": 39.2,
+      "yMm": 59.45,
+      "kind": "knob",
+      "diameterMm": 15,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "mix1",
+      "label": "Mixer 1",
+      "xMm": 23.9,
+      "yMm": 90.46,
+      "kind": "knob",
+      "diameterMm": 11,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "mix2",
+      "label": "Mixer 2",
+      "xMm": 41.64,
+      "yMm": 90.46,
+      "kind": "knob",
+      "diameterMm": 11,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.97,
+      "y": 3.6
+    },
+    {
+      "x": 43.61,
+      "y": 3.6
+    },
+    {
+      "x": 7.97,
+      "y": 124.9
+    },
+    {
+      "x": 43.61,
+      "y": 124.9
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 45.58,
+      "y": 22.44,
+      "diameterMm": 3.8,
+      "drive": "hex"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.industrialmusicelectronics.com/products/iron-curtain-electronics-vcf/",
+      "label": "Maker product page: identity, 10 HP, functions; front picture used to place parts"
+    },
+    {
+      "url": "https://www.industrialmusicelectronics.com/products/iron-curtain-electronics-vcf/polivoksVCFmk2quickstart.pdf",
+      "label": "Maker quickstart sheet (2013): controls, jacks; its panel picture gave the English lettering"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
