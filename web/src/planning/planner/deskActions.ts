@@ -80,7 +80,7 @@ export function deskFileActions(context: PlannerContext): DeskActions {
           listed = workspace.versions.find(version => version.id === first);
         await show({ id: first, name: added.get(first) ?? listed!.name, createdAt: '' });
         latest.current.camera({ to: 'desk' });
-        say(`${name} is here`, changes ? () => latest.current.undo() : undefined);
+        say(`${name} ${members.length > 1 ? 'are' : 'is'} here`, changes ? () => latest.current.undo() : undefined);
         return true;
       }),
   };
