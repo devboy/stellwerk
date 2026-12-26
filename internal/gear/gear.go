@@ -30,6 +30,42 @@ type Gear struct {
 	Left    *GearFace        `json:"left,omitempty"`
 	Right   *GearFace        `json:"right,omitempty"`
 	Sources []project.Source `json:"sources"`
+	// Kind is what the device is, the main thing first, in the words one looks for it by.
+	Kind []Kind `json:"kind,omitempty"`
+}
+
+// Kind is one of the words a device is looked for by.
+type Kind string
+
+const (
+	KindSynth       Kind = "synth"
+	KindDrumMachine Kind = "drum-machine"
+	KindSampler     Kind = "sampler"
+	KindSequencer   Kind = "sequencer"
+	KindGroovebox   Kind = "groovebox"
+	KindMixer       Kind = "mixer"
+	KindEffect      Kind = "effect"
+	KindInterface   Kind = "interface"
+	KindController  Kind = "controller"
+	KindRecorder    Kind = "recorder"
+	KindClock       Kind = "clock"
+	KindUtility     Kind = "utility"
+)
+
+func (Kind) Values() []Kind {
+	return []Kind{KindSynth, KindDrumMachine, KindSampler, KindSequencer, KindGroovebox, KindMixer, KindEffect, KindInterface, KindController, KindRecorder, KindClock, KindUtility}
+}
+
+// maxKinds is how many words one device can have.
+const maxKinds = 3
+
+func validKinds(g Gear) error {
+	for i, kind := range g.Kind {
+		if len(g.Kind) > maxKinds || !slices.Contains(kind.Values(), kind) || slices.Contains(g.Kind[:i], kind) {
+			return fmt.Errorf("%s has an invalid or repeated kind %q", g.ID, kind)
+		}
+	}
+	return nil
 }
 
 // GearBody is the case alone, in few enough figures to build it from.
@@ -146,6 +182,9 @@ func (b GearBody) topMM() float64 { return math.Hypot(b.DepthMM, b.HeightMM-b.fr
 
 // Validate checks one device.
 func (g Gear) Validate() error {
+	if err := validKinds(g); err != nil {
+		return err
+	}
 	b, s := g.Body, g.Size
 	if g.Description == "" || len(g.Sources) == 0 {
 		return fmt.Errorf("%s says what it is and where its figures are from", g.ID)

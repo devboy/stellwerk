@@ -99,7 +99,8 @@ export function useDesk(options: Options) {
   };
   const turning = useGearTurning(deviceAt, change);
   /** The device whose back the pointer has folded up. */
-  const [pointed, setPointed] = useState<string | null>(null);
+  const [pointed, setPointed] = useState<string | null>(null),
+    [hovered, setHovered] = useState<string | null>(null);
   /** The desk cable whose note is being written. */
   const [noting, setNoting] = useState<string | null>(null),
     framedRack = useRef(false);
@@ -248,6 +249,8 @@ export function useDesk(options: Options) {
           invites: cable.invites,
           onDeskClick: click,
           onRaiseBack: setPointed,
+          pointedThing: empty ? hovered : null,
+          onPointThing: setHovered,
           onLookAt: lookAt,
           deskTurnOf(target) {
             // A drag over a device that is not chosen moves the picture, so that nothing is turned in passing.

@@ -62,6 +62,8 @@ export type DeskState = {
   cables: readonly DeskCableView[];
   /** The chosen thing, which shows its grip. */
   selectedThing: string | null;
+  /** The thing whose body is pointed at, which is named. */
+  pointedThing: string | null;
   selectedCable: string | null;
   /** The jack or control chosen on gear. */
   chosen: { thing: string; on: 'jack' | 'control'; id: string } | null;
@@ -82,6 +84,7 @@ export type DeskActions = {
   onDeskClick(target: DeskTarget, shift: boolean): void;
   /** The back of this device is to fold up, as the pointer asks, or none. */
   onRaiseBack(thing: string | null): void;
+  onPointThing(thing: string | null): void;
   /** A double-click on a thing: a device is looked at closely, or left again. */
   onLookAt(thing: string): void;
   /** A drag on this would turn it, or null. */

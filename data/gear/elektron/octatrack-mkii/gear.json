@@ -3,6 +3,7 @@
   "manufacturer": "Elektron",
   "model": "Octatrack MKII",
   "description": "Eight-track sampler and sequencer with a crossfader",
+  "kind": ["sampler", "sequencer"],
   "size": {
     "widthMm": 340,
     "heightMm": 63,
