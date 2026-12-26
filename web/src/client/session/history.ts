@@ -7,12 +7,13 @@ import type { RackState } from '../../generated/contracts';
 import type { SessionStore } from './store.ts';
 
 const HISTORY_LIMIT = 60;
+/** Counted across all racks, so that two changes never have the same number. */
+let serial = 0;
 
-/** Undo and redo of the open rack: kept beside it, and told about as the last change. */
-export function createSessionHistory(store: SessionStore, histories: Histories) {
+/** Undo and redo of one rack: kept beside it, and told about as the last change. */
+export function createSessionHistory(rack: string | undefined, store: SessionStore, histories: Histories) {
   /** Kept beside the state that undo or redo goes to. */
   const about = new WeakMap<Project, About>();
-  let serial = 0;
   /** What of it has to outlive a reload. */
   const arrivedAt = ({ past, future }: History) =>
     new Map(
@@ -25,9 +26,8 @@ export function createSessionHistory(store: SessionStore, histories: Histories) 
   /** Takes over the history that goes with the project just saved. */
   const record = (history: History, saved: Project) => {
     show(history);
-    const { document, snapshot } = store.state();
     const arrived = arrivedAt(history);
-    void histories.keep(document?.rack, { etag: snapshot!.revision, project: saved, ...history, arrived });
+    void histories.keep(rack, { etag: store.state().snapshot!.revision, project: saved, ...history, arrived });
   };
   const tell = (how: LastChange['how'], before: Project, after: Project, known: About = {}) => {
     about.set(how === 'undone' ? after : before, known);
