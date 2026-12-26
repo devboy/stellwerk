@@ -1,7 +1,14 @@
 import type { Project } from '../generated/contracts.ts';
 
 /** Undo and redo steps that belong to one saved state of the project, identified by the server's hash of it. */
-export type KeptHistory = { etag: string; project: Project; past: Project[]; future: Project[] };
+export type KeptHistory = {
+  etag: string;
+  project: Project;
+  past: Project[];
+  future: Project[];
+  /** By the state undo or redo goes to, what a file brought with that step. Missing in histories of older versions. */
+  arrived?: Map<Project, readonly string[]>;
+};
 
 const DATABASE = 'stellwerk-history',
   STORE = 'history',
@@ -52,6 +59,23 @@ export async function keepHistory(rack: string | undefined, history: KeptHistory
 export async function readHistory(rack: string | undefined): Promise<KeptHistory | null> {
   try {
     return (await withStore<KeptHistory | undefined>('readonly', store => store.get(keyOf(rack)))) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** What a desk keeps beside itself, by its own keys in the same store: its history and its journal. */
+export async function keepDeskRecord(key: string, record: unknown): Promise<void> {
+  try {
+    await withStore('readwrite', store => store.put(record, key));
+  } catch (error) {
+    console.warn('Undo history of the desk was not kept.', error);
+  }
+}
+
+export async function readDeskRecord<Kept>(key: string): Promise<Kept | null> {
+  try {
+    return (await withStore<Kept | undefined>('readonly', store => store.get(key))) ?? null;
   } catch {
     return null;
   }

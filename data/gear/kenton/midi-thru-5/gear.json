@@ -1,0 +1,119 @@
+{
+  "id": "kenton/midi-thru-5",
+  "manufacturer": "Kenton",
+  "model": "MIDI THRU-5",
+  "description": "One MIDI input to five thru outputs, in a small aluminium box",
+  "size": {
+    "widthMm": 101,
+    "heightMm": 35,
+    "depthMm": 47
+  },
+  "body": {
+    "widthMm": 96,
+    "depthMm": 47,
+    "heightMm": 31,
+    "edgeMm": 1.5,
+    "feetMm": 4,
+    "color": "#e3e3e4",
+    "finish": "metal"
+  },
+  "top": {
+    "finish": "silver",
+    "ports": [],
+    "controls": []
+  },
+  "back": {
+    "finish": "silver",
+    "ports": [
+      {
+        "id": "midiThru5",
+        "label": "MIDI Thru 5",
+        "xMm": 17.1,
+        "yMm": 13.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 16.2,
+        "socket": "din-ring",
+        "color": "#1c1d1f"
+      },
+      {
+        "id": "midiIn",
+        "label": "MIDI In",
+        "xMm": 79.1,
+        "yMm": 13.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 16.2,
+        "socket": "din-ring",
+        "color": "#1c1d1f"
+      }
+    ],
+    "controls": []
+  },
+  "sources": [
+    {
+      "url": "https://kentonuk.com/wp-content/uploads/2026/12/Thru5-v1.02-20261217.pdf",
+      "label": "Operating manual p. 3: sizes (box 96 x 31 mm; 101 x 35 with screws and feet)"
+    },
+    {
+      "url": "https://kentonuk.com/product/thru-5/",
+      "label": "Maker's product page and photos of every face: depth, sockets, print"
+    }
+  ],
+  "front": {
+    "finish": "silver",
+    "ports": [
+      {
+        "id": "midiThru1",
+        "label": "MIDI Thru 1",
+        "xMm": 17.2,
+        "yMm": 13.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 16.2,
+        "socket": "din-ring",
+        "color": "#1c1d1f"
+      },
+      {
+        "id": "midiThru2",
+        "label": "MIDI Thru 2",
+        "xMm": 37.8,
+        "yMm": 13.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 16.2,
+        "socket": "din-ring",
+        "color": "#1c1d1f"
+      },
+      {
+        "id": "midiThru3",
+        "label": "MIDI Thru 3",
+        "xMm": 58.4,
+        "yMm": 13.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 16.2,
+        "socket": "din-ring",
+        "color": "#1c1d1f"
+      },
+      {
+        "id": "midiThru4",
+        "label": "MIDI Thru 4",
+        "xMm": 79.1,
+        "yMm": 13.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 16.2,
+        "socket": "din-ring",
+        "color": "#1c1d1f"
+      }
+    ],
+    "controls": []
+  }
+}

@@ -8,6 +8,7 @@ import type { Look } from './look.ts';
 import type { Pipeline } from './pipeline.ts';
 import type { RackModel } from './rackModel.ts';
 import type { SpecialViews } from './specialViews.ts';
+import type { Surroundings } from './surroundings.ts';
 import type { Scene3DProps } from './updates.ts';
 
 const LOADING_UPLOAD_MS = 10;
@@ -45,12 +46,13 @@ export type LendingParts = {
   costume: ReturnType<typeof createCostume>;
   renderer: THREE.WebGLRenderer;
   scene: THREE.Scene;
-  rack: THREE.Object3D;
+  instruments: THREE.Object3D;
   rig: CameraRig;
   room: Room;
   cables: CableLayer;
   stand: CableStand;
   model: RackModel;
+  surroundings: Surroundings;
   look: Look;
   views: SpecialViews;
   pipeline: Pipeline;
@@ -67,7 +69,21 @@ export type LendingParts = {
 
 /** Hands the scene to someone who takes pictures of it. */
 export function createLending(parts: LendingParts) {
-  const { costume, renderer, scene, rack, rig, room, cables, stand, model, look, views, pipeline } = parts,
+  const {
+      costume,
+      renderer,
+      scene,
+      instruments,
+      rig,
+      room,
+      cables,
+      stand,
+      model,
+      surroundings,
+      look,
+      views,
+      pipeline,
+    } = parts,
     { attention } = look;
 
   /** Goes on loading while the scene is lent, when no frame does. Returns whether there is more to come. */
@@ -83,7 +99,7 @@ export function createLending(parts: LendingParts) {
     if (!waiting) {
       cables.animate(performance.now(), { sways: false, arrives: false });
       attention.step(0, false);
-      room.updateReflections(rack);
+      room.updateReflections(instruments);
     }
     return waiting;
   };
@@ -129,7 +145,7 @@ export function createLending(parts: LendingParts) {
       load: loadMore,
       sharpen: parts.sharpen,
       pose: rig.pose,
-      layout: () => model.layout,
+      layout: () => surroundings.layout,
       panels: () => model.panels,
       lighting: room.lighting,
       collectShadowCasters: room.collectShadowCasters,

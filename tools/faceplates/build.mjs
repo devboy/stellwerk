@@ -1,21 +1,23 @@
 #!/usr/bin/env node
-// Draws every face of a library into the pictures the app loads.
+// Draws every face of a library, and of the gear, into the pictures the app loads.
 //
-// Usage: node tools/faceplates/build.mjs <out dir> <library dir>…
+// Usage: node tools/faceplates/build.mjs <out dir> [--gear <gear dir>] <library dir>…
 //
 // Writes a close and a small copy of each face, the same without the hardware for views that build their own, and
 // index.json with the version and panel colour of each by "maker/model" or "maker/model/variant"; the app knows the
-// names (backend/drawnFaces.ts), so the list stays small with many faces. Pictures are kept in build/faces (or
-// FACES_CACHE) by what they were made of, so only what changed is drawn again. A written file keeps its name from
-// build to build, so that a page still open after a new version is out finds it; the index tells them apart with ?v=.
+// names (backend/drawnFaces.ts), so the list stays small with many faces. Gear goes into gear/ with an index of its
+// own, which is only read once someone wants gear. Pictures are kept in build/faces (or FACES_CACHE) by what they were
+// made of, so only what changed is drawn again. A written file keeps its name from build to build, so that a page still
+// open after a new version is out finds it; the index tells them apart with ?v=.
 import { createHash } from 'node:crypto';
 import { copyFile, link, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { availableParallelism } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
 import { Worker } from 'node:worker_threads';
 import { descriptions } from './descriptions.mjs';
-import { faces, modules } from './library.mjs';
+import { faces, gear, gearFaces, modules } from './library.mjs';
 import { toneOf } from './tone.mjs';
 
 const repository = fileURLToPath(new URL('../../', import.meta.url));
@@ -33,6 +35,7 @@ async function codeKey() {
     'web/src/hardware/controlOutline.ts',
     'web/src/hardware/controlPhysicalType.ts',
     'web/src/hardware/controlPose.ts',
+    'web/src/hardware/gearFace.ts',
     'web/src/hardware/hardwareColor.ts',
     'web/src/model/moduleLook.ts',
     'web/src/hardware/panelPoint.ts',
@@ -73,44 +76,57 @@ async function inParallel(jobs) {
   );
 }
 
-const [out, ...libraries] = process.argv.slice(2);
-if (!out || !libraries.length) throw new Error('Usage: build.mjs <out dir> <library dir>…');
+const {
+  values,
+  positionals: [out, ...libraries],
+} = parseArgs({ allowPositionals: true, options: { gear: { type: 'string' } } });
+if (!out || !(libraries.length || values.gear))
+  throw new Error('Usage: build.mjs <out dir> [--gear <gear dir>] <library dir>…');
 const started = performance.now();
 const cache = process.env.FACES_CACHE || path.join(repository, 'build/faces');
 await mkdir(cache, { recursive: true });
 const code = await codeKey(),
   kept = new Set(await readdir(cache)),
   current = new Map(),
-  index = {},
+  indexes = new Map(),
   jobs = [];
-for (const { key, look, definition, description } of faces(await modules(libraries), await descriptions())) {
-  const hash = createHash('sha256')
-    .update(code)
-    .update(JSON.stringify([look, definition, description ?? null]))
-    .digest('hex')
-    .slice(0, 12);
-  const stem = key.replaceAll('/', '--'),
-    files = {};
-  for (const [size, ending] of Object.entries(SIZES)) {
-    files[size] = `${stem}-${hash}${ending}.webp`;
-    current.set(files[size], `${stem}${ending}.webp`);
-  }
-  index[key] = [hash, toneOf(description, look)];
-  if (!Object.values(files).every(name => kept.has(name))) {
-    jobs.push({
-      look,
-      definition,
-      description,
-      files: Object.fromEntries(Object.entries(files).map(([size, name]) => [size, path.join(cache, name)])),
-    });
+
+/** Notes the pictures of these faces for a folder of the output, and what has to be drawn for them. */
+function collect(folder, wanted) {
+  const index = {};
+  indexes.set(folder, index);
+  for (const { key, look, definition, description } of wanted) {
+    const hash = createHash('sha256')
+      .update(code)
+      .update(JSON.stringify([look, definition, description ?? null]))
+      .digest('hex')
+      .slice(0, 12);
+    const stem = key.replaceAll('/', '--'),
+      files = {};
+    for (const [size, ending] of Object.entries(SIZES)) {
+      files[size] = `${stem}-${hash}${ending}.webp`;
+      current.set(files[size], path.join(folder, `${stem}${ending}.webp`));
+    }
+    index[key] = [hash, toneOf(description, look)];
+    if (!Object.values(files).every(name => kept.has(name))) {
+      jobs.push({
+        look,
+        definition,
+        description,
+        files: Object.fromEntries(Object.entries(files).map(([size, name]) => [size, path.join(cache, name)])),
+      });
+    }
   }
 }
+
+collect('', faces(await modules(libraries), await descriptions()));
+if (values.gear) collect('gear', gearFaces(await gear(values.gear), await descriptions('gear')));
 await inParallel(jobs);
 for (const name of kept) if (!current.has(name) && name.endsWith('.webp')) await rm(path.join(cache, name));
 
 // The folder is this tool's own: whatever an earlier run left there goes.
 await rm(out, { recursive: true, force: true });
-await mkdir(out, { recursive: true });
+for (const folder of indexes.keys()) await mkdir(path.join(out, folder), { recursive: true });
 await Promise.all(
   [...current].map(([kept, name]) =>
     link(path.join(cache, kept), path.join(out, name)).catch(() =>
@@ -118,7 +134,9 @@ await Promise.all(
     ),
   ),
 );
-await writeFile(path.join(out, 'index.json'), JSON.stringify(index));
-console.log(
-  `Drew ${jobs.length} of ${Object.keys(index).length} faces in ${((performance.now() - started) / 1000).toFixed(1)} s`,
-);
+let count = 0;
+for (const [folder, index] of indexes) {
+  await writeFile(path.join(out, folder, 'index.json'), JSON.stringify(index));
+  count += Object.keys(index).length;
+}
+console.log(`Drew ${jobs.length} of ${count} faces in ${((performance.now() - started) / 1000).toFixed(1)} s`);

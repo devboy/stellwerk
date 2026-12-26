@@ -6,6 +6,7 @@ import { moduleIds, NOTHING, oneCable, oneModule, toggleCable, toggleModule } fr
 import { CASE_MODE, type CasePreview, type Workbench } from './api';
 import { type Shown } from '../model/marks';
 import type { HandControl } from './useHand';
+import type { DeskControl } from '../desk/useDesk';
 import type { Turning } from './useTurning';
 import { positioningOf } from '../model/knobPosition';
 import { indexProject } from '../model/projectIndex';
@@ -33,6 +34,7 @@ type Parts = {
   turning: Turning;
   /** Knobs and switches can be noted: it is the project itself that is looked at, and it can be changed. */
   turns: boolean;
+  desk: DeskControl;
 } & Pick<
   RackViewProps,
   | 'highlightedCables'
@@ -65,6 +67,7 @@ export function sceneState({
   lookOnly,
   turning,
   turns,
+  desk,
   ...display
 }: Parts): RackViewProps {
   const { selection, part, select, selectedCables } = selected;
@@ -98,6 +101,8 @@ export function sceneState({
     reportCase: casing?.report ?? null,
     resizingCase: !!casing?.resizing,
     pullsPlugs: !sheet && !shown,
+    desk: casing ? null : desk.scene,
+    plusAt: desk.plusAt,
 
     onAim: hand.aim,
     onPoint: reports.onPoint,
@@ -163,6 +168,7 @@ export function sceneState({
     onOpenCase: () => {
       if (!shown && hand.hand.kind === 'empty') openSheet(CASE_MODE);
     },
+    ...desk.rackHandlers(),
     // While the case is being made, the rack is only its preview; on a phone it is only there to be looked at.
     ...((casing || lookOnly) && ONLY_LOOKING),
   };

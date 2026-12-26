@@ -121,6 +121,7 @@ type Showing = Pick<
   | 'marks'
   | 'reportCase'
   | 'cableFact'
+  | 'desk'
 >;
 
 export type OverlayContent = {
@@ -132,7 +133,22 @@ export type OverlayContent = {
   pulls: string | null;
   /** Written beside what the pointer is on. */
   pointed: Label | null;
+  /** The chosen thing of the desk that shows a grip to move it with, and what is written on the one in hand. */
+  thing: { takes: string | null; label: Label | null };
 };
+
+/** What floats over a thing of the desk: its grip while it is chosen, and in the hand whether it fits. */
+function thingContent({ desk, cableInHand, modulesInHand }: Showing): OverlayContent['thing'] {
+  const { inHand = null, selectedThing = null, things = [] } = desk ?? {};
+  if (!inHand) return { takes: cableInHand || modulesInHand ? null : selectedThing, label: null };
+  const name = things.find(({ id }) => id === inHand.thing)?.name;
+  return {
+    takes: null,
+    label: name
+      ? { title: name, detail: inHand.fits ? 'fits here' : (inHand.why ?? 'no room here'), warning: !inHand.fits }
+      : null,
+  };
+}
 
 /**
  * What floats over a view. There is one title per module, so `writesNames` says whether the view writes module names on
@@ -156,6 +172,7 @@ export function overlayContent(showing: Showing, pointed: RackTarget, writesName
     writesNames || !!focusedId || (!!title && showing.selectedIds.size === 1 && moduleOf(pointed) === selected);
   return {
     title,
+    thing: thingContent(showing),
     takes: selected,
     pulls:
       empty && !marks.length && selectedCableId && project.patch.connections.some(({ id }) => id === selectedCableId)

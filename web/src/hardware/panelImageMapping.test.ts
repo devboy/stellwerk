@@ -79,3 +79,15 @@ test('fits physical contain rectangle before independent canvas axis mapping', (
   assert.ok(Math.abs(canvas.y - physical.y * (2048 / 128.5)) < 1e-12);
   assert.ok(Math.abs(canvas.height - physical.height * (2048 / 128.5)) < 1e-12);
 });
+
+test('a picture that fills its panel is taken whatever the two are divided by', () => {
+  const refused: string[] = [];
+  for (let width = 60; width < 400; width += 7.5)
+    for (let height = 20; height < 180; height += 2.9) {
+      const envelope = { width, height },
+        pixels = { width: Math.floor((width / height) * 662), height: 662 },
+        rect = fitSourceContainRectMm(pixels, envelope);
+      if (!rect || !mapEnvelopeRectToCanvasPx(rect, envelope, pixels)) refused.push(`${width} x ${height}`);
+    }
+  assert.deepEqual(refused, []);
+});

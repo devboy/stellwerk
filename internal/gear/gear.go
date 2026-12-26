@@ -1,10 +1,11 @@
-// Package gear is what stands beside racks: devices with a top to play and a back to plug into. Their faces are made of
+// Package gear is what stands beside racks: devices with a top to play and a back, some a front too, to plug into. Their faces are made of
 // the same jacks, controls and screens as a module, so they are checked, drawn and built by the same rules.
 package gear
 
 import (
 	"fmt"
 	"math"
+	"slices"
 
 	"github.com/devboy/stellwerk/internal/project"
 )
@@ -17,12 +18,15 @@ type Gear struct {
 	Model        string `json:"model"`
 	// Description says in a few words what it is.
 	Description string `json:"description"`
-	// Size is what it takes up with everything that sticks out: knobs, jacks and feet.
-	Size    project.Dimensions3 `json:"size"`
-	Body    GearBody            `json:"body"`
-	Top     GearFace            `json:"top"`
-	Back    GearFace            `json:"back"`
-	Sources []project.Source    `json:"sources"`
+	// Size is what it takes up with everything that sticks out: knobs, jacks and feet. What it is deeper than the body
+	// sticks out at the back.
+	Size project.Dimensions3 `json:"size"`
+	Body GearBody            `json:"body"`
+	Top  GearFace            `json:"top"`
+	Back GearFace            `json:"back"`
+	// Front is there if the front edge carries something, such as a headphone socket.
+	Front   *GearFace        `json:"front,omitempty"`
+	Sources []project.Source `json:"sources"`
 }
 
 // GearBody is the case alone, in few enough figures to build it from.
@@ -32,17 +36,50 @@ type GearBody struct {
 	// HeightMM is that of the back, without the feet. FrontHeightMM is given where the top slopes down to the front.
 	HeightMM      float64 `json:"heightMm"`
 	FrontHeightMM float64 `json:"frontHeightMm,omitempty"`
-	// EdgeMM rounds the edges, CornerMM the corners seen from above.
-	EdgeMM   float64 `json:"edgeMm,omitempty"`
-	CornerMM float64 `json:"cornerMm,omitempty"`
-	FeetMM   float64 `json:"feetMm,omitempty"`
-	Color    string  `json:"color"`
+	// EdgeMM rounds every edge.
+	EdgeMM float64 `json:"edgeMm,omitempty"`
+	FeetMM float64 `json:"feetMm,omitempty"`
+	Color  string  `json:"color"`
 	// Finish is what it is made of; without one it is painted.
 	Finish project.Finish `json:"finish,omitempty"`
+	Recess *GearRecess    `json:"recess,omitempty"`
+}
+
+// GearRecess is a flat field sunk into sides of the case, the same distance from every edge of each.
+type GearRecess struct {
+	Sides    []RecessSide `json:"sides"`
+	MarginMM float64      `json:"marginMm"`
+	DepthMM  float64      `json:"depthMm"`
+	// CornerMM rounds the corners of the field.
+	CornerMM float64 `json:"cornerMm,omitempty"`
+}
+
+// RecessSide is a side of the case, left and right as seen from the front.
+type RecessSide string
+
+const (
+	RecessFront RecessSide = "front"
+	RecessLeft  RecessSide = "left"
+	RecessRight RecessSide = "right"
+)
+
+func (RecessSide) Values() []RecessSide { return []RecessSide{RecessFront, RecessLeft, RecessRight} }
+
+const maxRecessMM = 10
+
+// fits reports whether the field leaves a rim and has room on the lowest side of the body.
+func (r GearRecess) fits(b GearBody) bool {
+	for i, side := range r.Sides {
+		if !slices.Contains(side.Values(), side) || slices.Contains(r.Sides[:i], side) {
+			return false
+		}
+	}
+	room := min(b.WidthMM, b.DepthMM, b.frontMM())/2 - r.MarginMM
+	return len(r.Sides) > 0 && r.MarginMM > b.EdgeMM && r.DepthMM > 0 && r.DepthMM <= maxRecessMM && r.CornerMM >= 0 && r.CornerMM < room
 }
 
 // GearFace is what a side of the case carries, measured from its top left corner as someone looking at it sees it: the
-// top from the front, the back from behind.
+// top and the front from the front, the back from behind.
 type GearFace struct {
 	Finish     string              `json:"finish"`
 	Ports      []project.Port      `json:"ports"`
@@ -55,17 +92,27 @@ type GearFace struct {
 type Side string
 
 const (
-	Top  Side = "top"
-	Back Side = "back"
+	Top   Side = "top"
+	Back  Side = "back"
+	Front Side = "front"
 )
 
-var sides = []Side{Top, Back}
+// Sides are those the device has something on.
+func (g Gear) Sides() []Side {
+	if g.Front == nil {
+		return []Side{Top, Back}
+	}
+	return []Side{Top, Back, Front}
+}
 
 // Face is a side as the panel of a module, which is how everything that knows panels takes it.
 func (g Gear) Face(side Side) project.Definition {
 	face, height := g.Back, g.Body.HeightMM
-	if side == Top {
+	switch side {
+	case Top:
 		face, height = g.Top, g.Body.topMM()
+	case Front:
+		face, height = *g.Front, g.Body.frontMM()
 	}
 	screens, screws := face.Screens, []project.PointMm{}
 	return project.Definition{
@@ -76,13 +123,15 @@ func (g Gear) Face(side Side) project.Definition {
 	}
 }
 
-// topMM is how deep the top is along its slope.
-func (b GearBody) topMM() float64 {
+func (b GearBody) frontMM() float64 {
 	if b.FrontHeightMM == 0 {
-		return b.DepthMM
+		return b.HeightMM
 	}
-	return math.Hypot(b.DepthMM, b.HeightMM-b.FrontHeightMM)
+	return b.FrontHeightMM
 }
+
+// topMM is how deep the top is along its slope.
+func (b GearBody) topMM() float64 { return math.Hypot(b.DepthMM, b.HeightMM-b.frontMM()) }
 
 // Validate checks one device.
 func (g Gear) Validate() error {
@@ -90,15 +139,15 @@ func (g Gear) Validate() error {
 	if g.Description == "" || len(g.Sources) == 0 {
 		return fmt.Errorf("%s says what it is and where its figures are from", g.ID)
 	}
-	if !(b.WidthMM > 0 && b.DepthMM > 0 && b.HeightMM > 0 && b.FrontHeightMM >= 0 && b.FrontHeightMM <= b.HeightMM && b.EdgeMM >= 0 && b.CornerMM >= 0 && b.FeetMM >= 0) ||
-		2*b.EdgeMM > b.HeightMM || 2*b.CornerMM > min(b.WidthMM, b.DepthMM) || !project.ValidHexColor(b.Color) || !b.Finish.Valid() {
+	if !(b.WidthMM > 0 && b.DepthMM > 0 && b.HeightMM > 0 && b.FrontHeightMM >= 0 && b.FrontHeightMM <= b.HeightMM && b.EdgeMM >= 0 && b.FeetMM >= 0) ||
+		2*b.EdgeMM > min(b.WidthMM, b.DepthMM, b.HeightMM) || !project.ValidHexColor(b.Color) || !b.Finish.Valid() || b.Recess != nil && !b.Recess.fits(b) {
 		return fmt.Errorf("%s has an impossible body", g.ID)
 	}
 	if s.WidthMM < b.WidthMM || s.DepthMM < b.DepthMM || s.HeightMM < b.HeightMM+b.FeetMM || s.WidthMM > 1000 || s.DepthMM > 1000 || s.HeightMM > 1000 {
 		return fmt.Errorf("%s does not fit into its own size", g.ID)
 	}
 	ids := map[string]bool{}
-	for _, side := range sides {
+	for _, side := range g.Sides() {
 		face := g.Face(side)
 		if err := project.ValidateDefinition(face); err != nil {
 			return err
@@ -123,7 +172,7 @@ func (g Gear) Validate() error {
 // ValidateValues checks settings against the controls of the device.
 func (g Gear) ValidateValues(values map[string]any) error {
 	left := len(values)
-	for _, side := range sides {
+	for _, side := range g.Sides() {
 		for _, control := range g.Face(side).Controls {
 			value, given := values[control.ID]
 			if !given {

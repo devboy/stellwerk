@@ -1,0 +1,111 @@
+/**
+ * What the desk shows on and above its top while something is done with its things: the squares and the outline of the
+ * thing in hand, its lift, and the folded-up back of a device. It hangs in the world in desk coordinates: millimetres
+ * from the middle of the first thing, x to the right, z towards the listener, y = 0 the top of the desk.
+ */
+import * as THREE from 'three';
+import type { Rect } from '../../model/desk/outline.ts';
+import type { DeskState, DeskTarget } from '../../views/desk.ts';
+import { createFlap } from './flap.ts';
+import { createFootprint } from './footprint.ts';
+import { createGrid } from './grid.ts';
+import type { DeskLibraries } from './libraries.ts';
+import { createLift } from './lift.ts';
+
+export type DeskOverlay = ReturnType<typeof createDeskOverlay>;
+
+export function createDeskOverlay(libraries: DeskLibraries) {
+  const object = new THREE.Group(),
+    grid = createGrid(),
+    footprint = createFootprint(),
+    lift = createLift(),
+    flaps = new Map<string, ReturnType<typeof createFlap>>();
+  object.name = 'desk-overlay';
+  object.add(grid.object, footprint.object);
+  let last: number | null = null,
+    changed = false;
+
+  const drop = (id: string) => {
+    const flap = flaps.get(id)!;
+    object.remove(flap.object);
+    flap.dispose();
+    flaps.delete(id);
+  };
+
+  const backs = (state: DeskState, moves: boolean) => {
+    const things = new Map(state.things.map(thing => [thing.id, thing]));
+    if (state.raised && !flaps.has(state.raised)) {
+      const thing = things.get(state.raised);
+      if (thing?.kind === 'gear') {
+        const flap = createFlap(libraries, thing.id, thing.gear, thing.values);
+        flaps.set(thing.id, flap);
+        object.add(flap.object);
+      }
+    }
+    for (const [id, flap] of flaps) {
+      const thing = things.get(id);
+      if (!thing) {
+        drop(id);
+        continue;
+      }
+      flap.place(thing);
+      flap.mark({
+        cables: state.cables,
+        skipped: state.cableInHand?.cable ?? null,
+        invites: port => state.invites({ thing: id, port }),
+      });
+      flap.raise(id === state.raised, moves);
+      if (flap.down) drop(id);
+    }
+  };
+
+  return {
+    object,
+    /** `desk` is the top, `moves` whether the user lets things move. */
+    update(state: DeskState, desk: Rect, moves: boolean) {
+      const { inHand } = state,
+        held = inHand ? (state.things.find(({ id }) => id === inHand.thing) ?? null) : null;
+      grid.show(held ? desk : null, moves);
+      footprint.show(held, !!inHand?.fits);
+      lift.carry(held?.id ?? null, moves);
+      backs(state, moves);
+      changed = true;
+    },
+    /** How far above the desk a thing is just now; what draws the things lifts them by it. */
+    liftOf: (thing: string) => lift.of(thing),
+    /** Moves what is under way on to `now`. True as long as the picture has to be drawn again. */
+    animate(now: number): boolean {
+      // The first frame after standing still is one frame long, however long ago the last one was.
+      const ms = last === null ? 16 : Math.min(now - last, 50);
+      let moving = lift.step(ms);
+      moving = grid.step(ms) || moving;
+      for (const [id, flap] of flaps) {
+        moving = flap.step(ms) || moving;
+        if (flap.down) drop(id);
+      }
+      last = moving ? now : null;
+      const draw = moving || changed;
+      changed = false;
+      return draw;
+    },
+    /** The jack or plug of a folded-up back that the pointer is on. `ray` is in the world. */
+    pick(ray: THREE.Ray): { distance: number; target: DeskTarget } | null {
+      let best: { distance: number; target: DeskTarget } | null = null;
+      for (const [thing, flap] of flaps) {
+        const found = flap.pick(ray);
+        if (!found || (best && best.distance <= found.distance)) continue;
+        const { plug, port } = found.jack;
+        best = {
+          distance: found.distance,
+          target: plug ? { on: 'plug', cable: plug.cable, side: plug.side } : { on: 'jack', thing, id: port.id },
+        };
+      }
+      return best;
+    },
+    dispose() {
+      for (const id of [...flaps.keys()]) drop(id);
+      grid.dispose();
+      footprint.dispose();
+    },
+  };
+}

@@ -167,9 +167,9 @@ export function buildPlants(layout: WorkspaceLayout, assets: StudioAssets): Scen
     }
   });
   const arrange = (next: WorkspaceLayout) => {
-    const { floorPlant, deskPlant, desk } = next;
+    const { floorPlant, deskPlant } = next;
     floorSpot.position.set(floorPlant.x, standingHeight(next, floorPlant.x, floorPlant.z), floorPlant.z);
-    deskSpot.position.set(deskPlant.x, desk.topY, deskPlant.z);
+    deskSpot.position.set(deskPlant.x, deskPlant.y, deskPlant.z);
   };
   arrange(layout);
   return {

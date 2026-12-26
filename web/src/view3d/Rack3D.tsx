@@ -121,7 +121,10 @@ export function Rack3D(props: Rack3DProps) {
             content={overlayContent(props, targetOf(project, hovered), false)}
             large={!!cableInHand}
             menu={menuCableId ? props.cableMenu : null}
+            plus={props.plus}
+            deskMenu={props.deskMenu}
             onTake={id => props.onTakeModules(id, null)}
+            onTakeThing={id => props.desk?.onTakeThing(id, null)}
             onPull={props.onPullPlug}
             onCarry={carry}
           />

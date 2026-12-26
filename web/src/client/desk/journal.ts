@@ -20,14 +20,20 @@ export type Undoable = {
 
 /** What one step did to one document: its revision before and after. */
 export type Part = { id: string; from: string | undefined; to: string | undefined };
-export type Outcome = { done: boolean; documents: readonly string[]; refused?: string };
+export type Outcome = { done: boolean; refused?: string };
+/** A journal as it is kept, for a reload and for another window. */
+export type Stacks = Record<Way, (readonly Part[])[]> & { recorded: boolean };
+export type KeptStacks = { read(): Promise<Stacks | null>; keep(stacks: Stacks): Promise<void> };
 
-const NOTHING: Outcome = { done: false, documents: [] };
+const NOTHING: Outcome = { done: false };
 const other = (way: Way): Way => (way === 'undo' ? 'redo' : 'undo');
 
-export function createJournal(document: (id: string) => Promise<Undoable | null>) {
-  const stacks: Record<Way, (readonly Part[])[]> = { undo: [], redo: [] };
-  let recorded = false;
+export function createJournal(document: (id: string) => Promise<Undoable | null>, kept?: KeptStacks) {
+  let stacks: Stacks = { undo: [], redo: [], recorded: false };
+  const read = async () => {
+    stacks = (await kept?.read()) ?? stacks;
+  };
+  const keep = () => kept?.keep(stacks);
 
   /** Why a step of several parts cannot be taken as a whole, or null. */
   async function whyNot(way: Way, parts: readonly Part[], documents: readonly (Undoable | null)[]) {
@@ -44,20 +50,23 @@ export function createJournal(document: (id: string) => Promise<Undoable | null>
 
   return {
     /** A step was made. Without parts it was taken back at once, and only what could be made again is past. */
-    did(parts: readonly Part[]) {
-      recorded = true;
+    async did(parts: readonly Part[]) {
+      await read();
+      stacks.recorded = true;
       stacks.redo = [];
       if (parts.length) stacks.undo.push(parts);
+      await keep();
     },
     /**
      * Takes one step back or forth. Without one on record, the document at hand takes one of its own: from before the
      * page was loaded, or before it came to the desk. `alone` is a document that shares no desk.
      */
     async step(way: Way, atHand: string, alone: boolean): Promise<Outcome> {
+      await read();
       for (;;) {
         const listed = stacks[way].at(-1);
         // After something new nothing of the desk can be made again, whatever a document still holds.
-        if (!listed && way === 'redo' && recorded && !alone) return NOTHING;
+        if (!listed && way === 'redo' && stacks.recorded && !alone) return NOTHING;
         const parts = listed ?? [{ id: atHand, from: undefined, to: undefined }];
         const documents = await Promise.all(parts.map(({ id }) => document(id)));
         if (parts.length === 1) {
@@ -92,7 +101,8 @@ export function createJournal(document: (id: string) => Promise<Undoable | null>
         }
         if (listed) stacks[way].pop();
         stacks[other(way)].push(marks);
-        return { done: true, documents: parts.map(({ id }) => id) };
+        await keep();
+        return { done: true };
       }
     },
   };

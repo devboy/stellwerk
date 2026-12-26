@@ -1,5 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { Case, Choice, PlanningWorkspace, Project, RackVersion, SavedPatch } from '../generated/contracts';
+import type {
+  Case,
+  Choice,
+  FileContent,
+  PlanningWorkspace,
+  Project,
+  RackVersion,
+  SavedPatch,
+} from '../generated/contracts';
 import type { Workbench } from '../workbench/api';
 import { isOpenPatch, type PlacedPatch } from './model/savedPatch';
 import { isLocked, RACK_ID, savedPatches } from './model/workspace';
@@ -39,8 +47,19 @@ export type Planner = {
   newRack(name: string, inCase: Case): Promise<boolean>;
   /** Starts a rack with the modules of a ModularGrid file in this case. */
   importRack(name: string, inCase: Case, csv: string, choices: Record<string, Choice>): Promise<boolean>;
-  /** Adds the rack of a project file and opens it. */
-  addFile(file: File): Promise<boolean>;
+  /** Adds the rack of a project file and opens it, and gives it back as listed. */
+  addFile(file: File): Promise<RackVersion | null>;
+  /** Saves this rack as a file for somebody else. */
+  saveRackFile(): Promise<boolean>;
+  /** Adds the rack of a .stellwerk file, on its own or as a variation of the target, and opens it. */
+  receiveFile(file: File, as: 'new' | 'variation', target: string): Promise<boolean>;
+  /** Opens the rack that has what is in this file already. */
+  showKnown(file: File, target: string): Promise<boolean>;
+  /**
+   * Makes a rack what the file has, as one change that Undo takes back. `seen` is the rack as it was shown; `spare` the
+   * rack the file had come in as, which goes then.
+   */
+  takeFile(file: File, found: FileContent, seen: Project, spare?: string): Promise<boolean>;
   /** Keeps the rack of a share link as a rack of its own and opens it. */
   keepLinked(link: string, name: string): Promise<boolean>;
   rename(id: string, name: string): Promise<boolean>;

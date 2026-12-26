@@ -110,7 +110,7 @@ func TestAnOlderDataFolderKeepsItsRacksAndOffersTheWholeLibrary(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	planner := filestore.OpenPlanning(filepath.Join(dir, "planning"), seed, nil)
+	planner := filestore.OpenPlanning(filepath.Join(dir, "planning"), seed, nil, filestore.OpenDesks(filepath.Join(dir, "planning", "desks")))
 	_, revision, err := planner.Snapshot()
 	if err != nil {
 		t.Fatal(err)

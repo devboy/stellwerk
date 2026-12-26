@@ -40,7 +40,9 @@ const { homepage, version } = JSON.parse(readFileSync(join(import.meta.dirname, 
   version: string;
 };
 
-export default defineConfig({
+/** `--mode gear` builds the page to look at devices with instead of the app, which knows nothing of it. */
+export default defineConfig(({ mode }) => ({
+  build: mode === 'gear' ? { rollupOptions: { input: join(import.meta.dirname, 'gear.html') } } : {},
   css: { postcss: { plugins: [interfacePixels()] } },
   define: {
     __ASSET_VERSION__: JSON.stringify(publicVersion()),
@@ -50,4 +52,4 @@ export default defineConfig({
   },
   worker: { format: 'es' },
   plugins: [licences(), openingStill(), linkPreview(homepage), contentSecurityPolicy()],
-});
+}));

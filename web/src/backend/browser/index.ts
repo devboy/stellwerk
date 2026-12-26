@@ -29,7 +29,11 @@ export function browserBackend(base: URL): AppBackend {
   const worker = workerClient(base);
   let warmed = false;
   const operations = operationsOver(async (name, request) => {
-    const [, answer] = await Promise.all([drawn, worker.ask(name, request)]);
+    const [, answer] = await Promise.all([
+      drawn,
+      worker.ask(name, request),
+      name === 'loadGear' ? pictures.gearReady(fetch) : undefined,
+    ]);
     if (answer && typeof answer === 'object' && ('project' in answer || 'path' in answer)) await findOwn();
     if (!warmed && name === 'loadRack') {
       warmed = true;

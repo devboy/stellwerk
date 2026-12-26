@@ -8,11 +8,12 @@ type MenuPlan = readonly (readonly [heading: string, ids: readonly string[]])[];
 /** What follows the list of racks in the rack menu: a new one, and what belongs to the rack that is open. */
 export const RACK_MENU: MenuPlan = [
   // Whoever comes back to nothing looks here for the racks, so the way to a saved file is here too.
-  ['', ['planning.new', 'planning.import', 'files.openAll']],
+  ['', ['planning.new', 'planning.import', 'files.open', 'desk.put.open']],
   [
     'This rack',
     [
       'planning.rename',
+      'files.saveRack',
       'planning.duplicate',
       'planning.compare',
       'case.mode',
@@ -32,10 +33,10 @@ export const STUDIO_MENU: MenuPlan = [
     [
       'planning.racks',
       'library',
-      'import',
+      'files.open',
+      'files.saveRack',
       'export',
       'files.saveAll',
-      'files.openAll',
       'files.keep',
       'recall',
       'display',

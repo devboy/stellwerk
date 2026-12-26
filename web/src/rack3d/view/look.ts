@@ -20,8 +20,6 @@ import type { RackModel } from './rackModel.ts';
 import type { SpecialViews } from './specialViews.ts';
 
 export type LookParts = {
-  scene: THREE.Scene;
-  rack: THREE.Object3D;
   rig: CameraRig;
   model: RackModel;
   patching: Patching;
@@ -53,8 +51,6 @@ const hoverKey = (target: HoverTarget | null) =>
 
 /** How the rack looks without anything moving: what is highlighted, which cables stand out, and where the light is. */
 export function createLook({
-  scene,
-  rack,
   rig,
   model,
   patching,
@@ -84,8 +80,8 @@ export function createLook({
     return attention.show(
       views.relight(
         attentionFor(situation, {
-          rack: { object: rack, bounds: model.cabinet.bounds },
-          closeUp: staged ? { object: scene, bounds: staged } : null,
+          rack: { object: model.object, bounds: model.cabinet.bounds },
+          closeUp: staged ? { object: model.object, bounds: staged } : null,
           panelOf: id => model.panels.get(id),
         }),
       ),

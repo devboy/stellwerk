@@ -117,9 +117,10 @@ func newDisplays(cacheDir string, store *panelasset.Store) *panelasset.Displays 
 
 // newAPI serves the contract over the files of the data folder, which add the rack and its versions to the ports.
 func newAPI(dataDir string, rack *project.Service, ports app.Ports) http.Handler {
-	versions := filestore.OpenPlanning(filepath.Join(dataDir, "planning"), rack, ports.Library)
-	ports.Versions = versions
-	ports.Desks = filestore.OpenDesks(filepath.Join(dataDir, "planning", "desks"))
+	planned := filepath.Join(dataDir, "planning")
+	desks := filestore.OpenDesks(filepath.Join(planned, "desks"))
+	versions := filestore.OpenPlanning(planned, rack, ports.Library, desks)
+	ports.Versions, ports.Desks = versions, desks
 	ports.Rack = func(id string) (app.Rack, error) {
 		if id == "" {
 			return versions.Rack(), nil

@@ -33,7 +33,8 @@ export type FrameParts = {
   renderer: THREE.WebGLRenderer;
   picture: PictureRenderer;
   scene: THREE.Scene;
-  rack: THREE.Object3D;
+  /** Everything on the desk, which is left out of the reflections of the room. */
+  instruments: THREE.Object3D;
   rig: CameraRig;
   room: Room;
   host: HTMLElement;
@@ -65,7 +66,7 @@ export function createFrame(parts: FrameParts, due: Due) {
     renderer,
     picture,
     scene,
-    rack,
+    instruments,
     rig,
     room,
     host,
@@ -159,7 +160,7 @@ export function createFrame(parts: FrameParts, due: Due) {
       renderer.info.reset();
       sharpen();
       frames.follow();
-      if (!props().resizingCase) room.updateReflections(rack);
+      if (!props().resizingCase) room.updateReflections(instruments);
       // Everything is where it belongs now, for all that is drawn from here on.
       scene.updateMatrixWorld();
       scene.matrixWorldAutoUpdate = false;

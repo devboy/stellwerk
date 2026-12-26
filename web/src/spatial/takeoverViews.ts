@@ -64,6 +64,7 @@ export type TakeoverHost = Omit<ViewKit, 'rack' | 'cables' | 'director'> & {
   modules: ModuleLayer;
   external: ExternalGear;
   cables: CableLayer;
+  stands(): THREE.Matrix4;
   /** Clears away what else has the rack or stands in front of it, before one of these views takes it over. */
   makeRoom(): void;
 };
@@ -73,9 +74,10 @@ export function createTakeoverViews({
   external,
   cables: cableLayer,
   makeRoom,
+  stands,
   ...scene
 }: TakeoverHost): TakeoverViews {
-  const rack = createMovableRack(modules, external),
+  const rack = createMovableRack(modules, external, stands),
     cables = createFollowingCables(rack, cableLayer),
     director = createDirector(rack);
   const kit: ViewKit = { ...scene, rack, cables, director };

@@ -2,7 +2,17 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
 import { focusLayout } from '../design/layouts/focusLayout.ts';
-import { closeLimits, inRoom, seenFrom, type CameraLimits, type CloseShot } from './cameraLimits.ts';
+import {
+  closeLimits,
+  inRoom,
+  limitsAt,
+  movedPose,
+  roomLimits,
+  seenFrom,
+  type CameraLimits,
+  type CloseShot,
+  type Room,
+} from './cameraLimits.ts';
 import type { CameraPose } from './cameraRig.ts';
 
 const ASPECT = 1.6,
@@ -91,4 +101,22 @@ test('a pose inside, behind or below the rack is no place to come back to', () =
   assert.ok(inRoom(pose, room));
   for (const useless of [{ yaw: Math.PI }, { pitch: -1 }, { distance: 20 }, { distance: 4000 }])
     assert.ok(!inRoom({ ...pose, ...useless }, room), JSON.stringify(useless));
+});
+
+test('limits are measured from the front of a rack, wherever it stands on the desk', () => {
+  const room: Room = {
+      around: new THREE.Box3(new THREE.Vector3(-300, -100, -200), new THREE.Vector3(300, 300, 100)),
+      deskY: -100,
+      farthest: 2600,
+      frontAt: () => 100,
+    },
+    stands = new THREE.Matrix4().makeRotationY(Math.PI / 6).setPosition(900, 0, -250);
+  const own = roomLimits(room),
+    moved = limitsAt(own, stands);
+  const pose: CameraPose = { target: new THREE.Vector3(), yaw: 0, pitch: 0.2, distance: 900, fov: 38 };
+  // Turned as far as it goes, the camera is as far round the turned rack as around one that faces front.
+  const most = often(200, from => own.turn(from, -0.1, 0), pose),
+    turned = often(200, from => moved.turn(from, -0.1, 0), movedPose(pose, stands));
+  assert.ok(Math.abs(turned.yaw - most.yaw - Math.PI / 6) < 1e-6);
+  assert.ok(turned.target.distanceTo(movedPose(most, stands).target) < 1e-6);
 });

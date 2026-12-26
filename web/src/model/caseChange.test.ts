@@ -11,6 +11,7 @@ import {
   caseWords,
   entryOf,
   lockedOut,
+  makersFacts,
   makersWord,
   otherCase,
   recase,
@@ -19,7 +20,7 @@ import {
 } from './caseChange.ts';
 import { DEFAULT_SHALLOW } from './rowFormat.ts';
 import { uprightRows } from './caseSizes.ts';
-import { DOEPFER_CASE, FOLD_CASE, LAKE_BUILT, LAKE_CASE, SKIFF_CASE } from './libraryCases.ts';
+import { DOEPFER_CASE, FOLD_CASE, LAKE_BUILT, LAKE_CASE, OWN_CASE, SKIFF_CASE } from './libraryCases.ts';
 import { TRAVEL_LIMITS } from '../generated/contracts.ts';
 import { travelSize, travelSizing } from './travelCase.ts';
 import { cable, patched } from './testProject.ts';
@@ -278,4 +279,18 @@ test('a skiff says its rows, depth and tilt, keeps them when it grows, and takes
   );
   assert.deepEqual(sizeOf(shallow), { hp: 84, rows: 1, depth: 45, tilt: 15 });
   assert.equal(caseWords(shallow), 'Skiff, 84 HP, 4U, 45 mm deep, 15°');
+});
+
+test('a 1U row added and taken away again leaves a case its owner’s name and finish, and one’s own says no maker', () => {
+  const walnut = { ...LAKE_BUILT.specification!, finish: 'walnut' },
+    own = { ...LAKE_BUILT, name: 'Studio wall', specification: walnut };
+  const shallow = caseWithRow(own, 0, DEFAULT_SHALLOW);
+  assert.deepEqual([shallow.name, shallow.specification], ['Studio wall', walnut]);
+  assert.deepEqual([makersWord(shallow), makersFacts(shallow)], [undefined, {}]);
+  const back = caseWithoutRow(shallow, uprightRows(shallow)[0]!.id);
+  assert.deepEqual([back.name, back.specification], ['Studio wall', walnut]);
+  // Under the kind's own name it is the user's own while it has the row, and that name again without it.
+  const unnamed = caseWithRow(LAKE_BUILT, 0, DEFAULT_SHALLOW);
+  assert.equal(unnamed.name, OWN_CASE);
+  assert.equal(caseWithoutRow(unnamed, uprightRows(unnamed)[0]!.id).name, LAKE_BUILT.name);
 });

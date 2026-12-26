@@ -3,7 +3,7 @@ import { ObjectLabel } from '../design';
 import type { CableSide } from '../model/cableInHand';
 import { Grip } from './Grip';
 import type { Label, OverlayContent } from './labels';
-import { createArrangement, type Floating, type JacksToKeepClear, type ScreenBox } from './placement';
+import { createArrangement, type Floating, type JacksToKeepClear, type ScreenBox, type ScreenPoint } from './placement';
 import './overlays.css';
 
 /** Where on the screen the things are that something floats beside, as a view tells it with every frame. */
@@ -16,11 +16,15 @@ export type OverlayPlaces = {
   hovered: ScreenBox | null;
   plugs: Record<CableSide, ScreenBox | null>;
   jacks?: JacksToKeepClear;
+  /** The thing of the desk that is in the hand or chosen. */
+  thing?: ScreenBox | null;
+  /** Where on the free desk the + stands. */
+  plus?: ScreenPoint | null;
 };
 export type Overlays = { follow(places: OverlayPlaces, view: ScreenBox, obstacles?: readonly ScreenBox[]): void };
 
 /** In this order they get their place, so a grip stays on what it takes and a name makes way. */
-const SLOTS = ['from', 'to', 'module', 'menu', 'title', 'pointed'] as const;
+const SLOTS = ['plus', 'from', 'to', 'module', 'thing', 'menu', 'deskMenu', 'title', 'thingName', 'pointed'] as const;
 type Slot = (typeof SLOTS)[number];
 
 /** The line that says what just happened lies over the picture too, and the menu's buttons must not end up under it. */
@@ -34,6 +38,8 @@ function noticeBox(menu: HTMLElement): ScreenBox[] {
   ];
 }
 
+const pointBox = ({ left, top }: ScreenPoint): ScreenBox => ({ left, top, right: left, bottom: top });
+
 type Props = {
   ref: Ref<Overlays>;
   content: OverlayContent;
@@ -41,13 +47,18 @@ type Props = {
   large: boolean;
   /** The menu of the selected cable. */
   menu: ReactNode;
+  /** The + of the desk and what belongs beside the chosen thing or desk cable. */
+  plus?: ReactNode;
+  deskMenu?: ReactNode;
   onTake(instanceId: string): void;
+  onTakeThing?(thing: string): void;
   onPull(cableId: string, side: CableSide): void;
   onCarry(pointerId: number, at: { x: number; y: number }, time: number): boolean;
 };
 
 /** Everything that floats at the pointer or at a plug over either view. Placed together, frame by frame, without rendering again. */
-export function RackOverlays({ ref, content, large, menu, onTake, onPull, onCarry }: Props) {
+export function RackOverlays(props: Props) {
+  const { ref, content, large, menu, plus, deskMenu, onTake, onTakeThing, onPull, onCarry } = props;
   const [arrangement] = useState(createArrangement);
   const elements = useRef(new Map<Slot, HTMLElement>()),
     sizes = useRef(new Map<Slot, { width: number; height: number }>());
@@ -64,6 +75,14 @@ export function RackOverlays({ ref, content, large, menu, onTake, onPull, onCarr
       const size = sizes.current.get(key);
       if (!elements.current.has(key) || !size) return [];
       switch (key) {
+        case 'plus':
+          return [{ key, size, as: 'spot', box: places.plus ? pointBox(places.plus) : null }];
+        case 'thing':
+          return [{ key, size, as: 'module-grip', box: places.thing ?? null }];
+        case 'thingName':
+          return [{ key, size, as: 'label', box: places.thing ?? null }];
+        case 'deskMenu':
+          return [{ key, size, as: 'menu', box: places.thing ?? places.cable }];
         case 'from':
         case 'to':
           return [{ key, size, as: 'plug-grip', box: places.plugs[key] }];
@@ -154,9 +173,21 @@ export function RackOverlays({ ref, content, large, menu, onTake, onPull, onCarr
       <Grip label={name} onTake={take} onCarry={onCarry} />
     </div>
   );
-  const { title, takes, pulls, pointed } = content;
+  const { title, takes, pulls, pointed, thing } = content;
   return (
     <>
+      {plus && (
+        <div ref={slots.plus} data-slot="plus" className="floating">
+          {plus}
+        </div>
+      )}
+      {thing.takes && onTakeThing && grip('thing', 'Move', () => onTakeThing(thing.takes!))}
+      {thing.label && label('thingName', thing.label)}
+      {deskMenu && (
+        <div ref={slots.deskMenu} data-slot="deskMenu" className="floating floating--menu">
+          {deskMenu}
+        </div>
+      )}
       {title && label('title', title)}
       {takes && grip('module', 'Pick up', () => onTake(takes))}
       {pulls && (['from', 'to'] as const).map(side => grip(side, 'Pull this plug out', () => onPull(pulls, side)))}

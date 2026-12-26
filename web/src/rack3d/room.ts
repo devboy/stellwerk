@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 import { LAYER_COUNT, setAreaShadowMap, withoutAreaLight } from './areaLighting.ts';
-import type { Cabinet } from './cabinet.ts';
 import { withRawLight } from './displayRange.ts';
 import { createEnvironmentMaps } from './environment.ts';
 import { createGlide } from './glide.ts';
@@ -17,8 +16,8 @@ import type { Point3, WorkspaceLayout } from './workspaceLayout.ts';
 
 /** What surrounds and lights the rack: the studio, or a neutral sweep. It owns every resource either one uses. */
 export type Room = {
-  /** Fits the surroundings to the desk and case, yielding between pieces. Builds only what is not there yet. */
-  arrange(layout: WorkspaceLayout, cabinet: Cabinet, studioVisible: boolean): Generator<void, void>;
+  /** Fits the surroundings to the desk, yielding between pieces. Builds only what is not there yet. */
+  arrange(layout: WorkspaceLayout, focus: Point3, studioVisible: boolean): Generator<void, void>;
   /** Lets the room glide to where a case of another size wants it. Returns whether anything moved. */
   step(seconds: number, animated: boolean): boolean;
   /** How many studio textures the first picture still waits for. */
@@ -44,7 +43,7 @@ export type RoomLoading = { uploads: UploadQueue; images: TexelLoader };
 const SHADOW_MAP = 2048;
 
 /** What the surroundings and their light are laid out by. */
-type Setting = { layout: Omit<WorkspaceLayout, 'gear' | 'gearOrigin'>; focus: Point3 };
+type Setting = { layout: WorkspaceLayout; focus: Point3 };
 
 export function createRoom(
   scene: THREE.Scene,
@@ -60,7 +59,7 @@ export function createRoom(
     nothing = new THREE.Color(0x000000);
   const way = createGlide<Setting>();
   /** The layout as far as the surroundings have got, as they read it. */
-  const shown = () => way.shown().layout as WorkspaceLayout;
+  const shown = () => way.shown().layout;
   let key = '';
   let lighting: RackLighting | undefined;
   let backdrop: SceneryPiece | undefined;
@@ -71,9 +70,8 @@ export function createRoom(
     captureStale = true;
 
   return {
-    *arrange({ gear: _gear, gearOrigin: _origin, ...layout }, cabinet, studioVisible) {
-      const { x, y, z } = cabinet.bounds.getCenter(new THREE.Vector3()),
-        setting: Setting = { layout, focus: { x, y, z } };
+    *arrange(layout, { x, y, z }, studioVisible) {
+      const setting: Setting = { layout, focus: { x, y, z } };
       const next = JSON.stringify(setting);
       if (next !== key) {
         key = next;

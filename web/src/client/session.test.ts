@@ -4,6 +4,7 @@ import type { Project, RackState } from '../generated/contracts.ts';
 import { BackendError } from '../backend/errors.ts';
 import type { KeptHistory } from './historyStore.ts';
 import { createSession, type Racks } from './session.ts';
+import { createPage } from './session/page.ts';
 
 const project = (name: string): Project => ({
   version: 1,
@@ -21,6 +22,7 @@ function rackServer() {
   const faults: { save?: 'refuse' | 'lose-answer' | 'offline'; load?: 'offline' } = {};
   let held: Promise<void> | null = null,
     release = () => {};
+  const passport: string[] = [];
   const answer = (): RackState => ({ project: structuredClone(stored), warnings: [], revision: `"${revision}"` });
   const racks: Racks = {
     async loadRack() {
@@ -38,9 +40,13 @@ function rackServer() {
       return answer();
     },
     importModules: async () => answer(),
+    restatePassport: async ({ states, present }) => {
+      passport.push(`${present ? 'in' : 'out'} ${states.join()}`);
+    },
   };
   return {
     racks,
+    passport,
     faults,
     stored: () => stored.name,
     elsewhere(name: string) {
@@ -62,14 +68,20 @@ function rackServer() {
 async function opened() {
   const server = rackServer(),
     kept = new Map<string | undefined, KeptHistory>();
-  const session = createSession(undefined, server.racks, {
-    read: async rack => kept.get(rack) ?? null,
-    keep: async (rack, history) => {
-      kept.set(rack, history);
+  const page = createPage();
+  const session = createSession(
+    undefined,
+    server.racks,
+    {
+      read: async rack => kept.get(rack) ?? null,
+      keep: async (rack, history) => {
+        kept.set(rack, history);
+      },
     },
-  });
+    page,
+  );
   await session.load();
-  return { server, session, kept };
+  return { server, session, kept, page };
 }
 const rename = (name: string) => () => project(name);
 
@@ -84,6 +96,20 @@ test('a change and its undo and redo are saved', async () => {
     session.state().past.map(({ name }) => name),
     ['start'],
   );
+});
+
+test('what a file brought goes out of the passport with Undo and back with Redo, also after a reload', async () => {
+  const { server, session } = await opened();
+  await session.commit(rename('theirs'), undefined, { title: 'Took it', arrived: ['b1'] });
+  await session.commit(rename('mine'));
+  await session.load();
+  await session.step('undo');
+  assert.deepEqual(server.passport, []);
+  await session.step('undo');
+  await session.load();
+  await session.step('redo');
+  await session.step('redo');
+  assert.deepEqual(server.passport, ['out b1', 'in b1']);
 });
 
 test('nothing else is saved while a save runs, and undo waits for it', async () => {
@@ -102,7 +128,7 @@ test('nothing else is saved while a save runs, and undo waits for it', async () 
 });
 
 test('a conflict keeps the unsaved change and asks for a reload', async () => {
-  const { server, session } = await opened();
+  const { server, session, page } = await opened();
   server.elsewhere('theirs');
   assert.equal(await session.commit(rename('mine')), false);
   const state = session.state();
@@ -110,7 +136,7 @@ test('a conflict keeps the unsaved change and asks for a reload', async () => {
   assert.equal(state.needsReload, true);
   assert.equal(state.recoveryDraft?.name, 'mine');
   assert.equal(state.snapshot?.project.name, 'theirs');
-  session.discardRecovery();
+  page.set({ recoveryDraft: null });
   assert.equal(await session.commit(rename('again')), false, 'not before the reload');
   await session.load();
   assert.equal(await session.commit(rename('again')), true);

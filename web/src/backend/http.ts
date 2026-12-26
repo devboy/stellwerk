@@ -96,6 +96,7 @@ export function httpBackend(fetcher: typeof fetch = (input, init) => fetch(input
   const operations = operationsOver(async (name, request, signal) => {
     // The views ask for pictures at once, so the faces are known before the first rack is handed out.
     if (name === 'loadRack') await pictures.ready(fetcher);
+    if (name === 'loadGear') await pictures.gearReady(fetcher);
     const { url, init } = requestFor(name, request),
       response = await fetcher(url, { ...init, signal });
     if (!response.ok) throw await failure(response);

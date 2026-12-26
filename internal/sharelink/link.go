@@ -241,7 +241,7 @@ func Encode(p project.Project, published library.Library, notes bool) (code stri
 }
 
 func formatOf(c project.Case) int {
-	if slices.ContainsFunc(c.Rows, func(r project.Row) bool { return r.Format != project.Format3U }) {
+	if c.NeedsNewerFormat() {
 		return Format
 	}
 	return plainFormat

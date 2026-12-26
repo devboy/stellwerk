@@ -24,13 +24,15 @@ export function createDeskReveal({ modules, model, director, props }: Watched): 
     // Another rack or version brings other modules, which is no one putting something down.
     const came = [...now].filter(id => known?.has(id) && !lying.has(id));
     if (came.length) {
-      const { topY } = model.layout.desk;
+      const { topY } = model.layout;
       director.reveal(
         came.flatMap(id => {
           const { place, definition } = modules.get(id)!;
           if (place.kind !== 'desk') return [];
           return [0, definition.hp * HP_MM].flatMap(x =>
-            [0, definition.panelHeightMm].map(z => new THREE.Vector3(place.x + x, topY, place.z + z)),
+            [0, definition.panelHeightMm].map(z =>
+              new THREE.Vector3(place.x + x, topY, place.z + z).applyMatrix4(model.object.matrixWorld),
+            ),
           );
         }),
       );
