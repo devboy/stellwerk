@@ -28,7 +28,7 @@ const (
 	Version        = 1
 	MaxBundleBytes = 64 << 20
 	MaxEntries     = 128
-	manifestPath   = "manifest.json"
+	ManifestPath   = "manifest.json"
 )
 
 type Asset struct {
@@ -159,7 +159,7 @@ func write(defs []project.Definition, files map[string][]byte) ([]byte, error) {
 	}
 	var out bytes.Buffer
 	zw := zip.NewWriter(&out)
-	if err = writeEntry(zw, manifestPath, manifestBytes); err != nil {
+	if err = writeEntry(zw, ManifestPath, manifestBytes); err != nil {
 		return nil, err
 	}
 	for _, name := range slices.Sorted(maps.Keys(entries)) {
@@ -262,7 +262,7 @@ func Decode(data []byte) (*Decoded, error) {
 		total += int64(len(b))
 		files[name] = b
 	}
-	mb, ok := files[manifestPath]
+	mb, ok := files[ManifestPath]
 	if !ok {
 		return nil, errors.New("bundle manifest missing")
 	}
@@ -279,7 +279,7 @@ func Decode(data []byte) (*Decoded, error) {
 		return nil, errors.New("unsupported or invalid bundle manifest")
 	}
 	project.UpgradeDefinitions(m.Definitions)
-	validEntries := map[string]bool{manifestPath: true}
+	validEntries := map[string]bool{ManifestPath: true}
 	out := &Decoded{Images: map[string][]byte{}, SourceSHA256: map[string]string{}, Definitions: append([]project.Definition(nil), m.Definitions...)}
 	seenDefs := map[string]bool{}
 	for _, d := range m.Definitions {
