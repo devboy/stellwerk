@@ -1,0 +1,53 @@
+{
+  "variants": {
+    "pulp-logic/atten-a": {
+      "panel": "#19191b",
+      "ink": "#f2f2ee",
+      "lamp": "#c9cbcc",
+      "finish": "satin"
+    }
+  },
+  "screwStyle": "hole",
+  "maker": "",
+  "name": "Atten-A",
+  "title": {
+    "at": [
+      15.2,
+      3.0
+    ],
+    "cap": 2.7,
+    "length": 14
+  },
+  "parts": [
+    {
+      "match": "jack:in",
+      "label": "IN",
+      "gap": 1.6,
+      "labelCap": 2.2,
+      "labelLength": 3.2
+    },
+    {
+      "match": "jack:out",
+      "label": "OUT",
+      "gap": 1.6,
+      "labelCap": 2.2,
+      "labelLength": 5.6
+    },
+    {
+      "match": "knob:*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "dial": [
+        15.2,
+        31.6
+      ],
+      "r": 7.0,
+      "count": 11,
+      "length": 1.7,
+      "every": 1
+    }
+  ]
+}

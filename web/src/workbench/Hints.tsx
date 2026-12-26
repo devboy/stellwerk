@@ -1,6 +1,9 @@
 import { useMemo, type CSSProperties, type ReactNode } from 'react';
 import { HintLine, Swatch } from '../design';
 import { describeDrop } from '../model/dropDescription';
+import { fittingPlaces } from '../model/moduleInHand';
+import { isOffered } from '../model/offeredRows';
+import type { Placement } from '../generated/contracts';
 import { heldCable } from '../model/cableInHand';
 import { createNames } from '../model/names';
 import { PALETTE } from '../model/commands';
@@ -75,6 +78,22 @@ function NoRoomLead({
   );
 }
 
+/** No row takes the 1U module in the hand yet: the places are open in the case, and one click takes the first. */
+function AddRowWay({ workbench: { aim, putDown }, place }: { workbench: WorkbenchInside; place: Placement }) {
+  return (
+    <button
+      type="button"
+      className="in-hand__way"
+      onClick={() => {
+        aim({ on: 'row', rowId: place.rowId, xHp: place.xHp });
+        putDown();
+      }}
+    >
+      Add a 1U row
+    </button>
+  );
+}
+
 /** What only leads somewhere while the case has room. */
 const NEEDS_ROOM: ReadonlySet<string> = new Set(['module.put-down', 'module.next-fit']);
 
@@ -96,6 +115,13 @@ export function Hints({
   const room = useMemo((): Room | null => carried && roomFor(shown, carried), [shown, carried]);
   const stuck = room?.room === false ? room : null;
   const drop = hand.kind === 'modules' && !stuck ? describeDrop(shown, hand.modules, hand.drop) : null;
+  const offeredPlace = useMemo(
+    () =>
+      carried && shown.case.rows.some(row => isOffered(row.id))
+        ? fittingPlaces(shown, carried).find(place => isOffered(place.rowId))
+        : undefined,
+    [shown, carried],
+  );
   const lead = stuck ? (
     <NoRoomLead
       workbench={workbench}
@@ -106,6 +132,7 @@ export function Hints({
     <span className="in-hand" data-tone={drop.tone}>
       <strong>{drop.title}</strong>
       {drop.detail && <span>{drop.detail}</span>}
+      {offeredPlace && <AddRowWay workbench={workbench} place={offeredPlace} />}
     </span>
   ) : hand.kind === 'cable' ? (
     <CableInHandLead workbench={workbench} />

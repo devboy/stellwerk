@@ -14,8 +14,6 @@ import (
 	"github.com/devboy/stellwerk/internal/project"
 )
 
-const fileEnding = ".stellwerk"
-
 // SaveRackFile gives one rack as a file for somebody else, and notes on its passport that this state left.
 func (a App) SaveRackFile(_ context.Context, q contract.RackQuery) (contract.File, error) {
 	if a.ports.Versions == nil || a.ports.Pictures == nil {
@@ -36,7 +34,7 @@ func (a App) SaveRackFile(_ context.Context, q contract.RackQuery) (contract.Fil
 	if err != nil {
 		return contract.File{}, classifyPlanning(err)
 	}
-	what := archive.Archive{Rack: &archive.Rack{Name: version.Name, Project: content, Passport: passport}}
+	what := archive.Archive{Kind: archive.KindRack, Rack: &archive.Rack{Name: version.Name, Project: content, Passport: passport}}
 	return a.packed(what, []project.Project{content}, fileName(version.Name), time.Now())
 }
 
@@ -47,7 +45,7 @@ func fileName(rack string) string {
 		words = []string{"rack"}
 	}
 	name := strings.Join(words, "-")
-	return name[:min(len(name), 80)] + fileEnding
+	return name[:min(len(name), 80)]
 }
 
 // own are the modules of a rack that are the user's and not the library's.
@@ -88,37 +86,40 @@ func (in arrival) passport() planning.Passport {
 	return in.rack.Passport.Note(in.state, latest)
 }
 
-// arrived reads a file with one rack, a project file among them; nil for a file with everything. Its pictures are kept.
-func (a App) arrived(data []byte) (*arrival, error) {
+// arrived reads a file and says what it holds. Of one with a rack, a project file among them, it gives that rack and
+// keeps its pictures.
+func (a App) arrived(data []byte) (*arrival, archive.Kind, error) {
 	var in arrival
 	// Every file Stellwerk saves is a zip but the project file, which is text.
 	if bytes.HasPrefix(data, []byte("PK")) {
 		file, err := archive.Read(data)
 		if err != nil {
-			return nil, contract.Because(contract.Invalid, err)
+			return nil, "", contract.Because(contract.Invalid, err)
 		}
-		if file.Rack == nil {
-			return nil, nil
+		switch file.Kind {
+		case archive.KindRack:
+		case archive.KindEverything:
+			return nil, file.Kind, nil
 		}
 		in.rack, in.savedAt = *file.Rack, file.SavedAt
 		in.rack.Project.Definitions = repictured(in.rack.Project.Definitions, a.restored(file.Pictures))
 	} else {
 		p, err := project.DecodeYAML(data)
 		if err != nil {
-			return nil, contract.Because(contract.Invalid, err)
+			return nil, "", contract.Because(contract.Invalid, err)
 		}
 		in.rack = archive.Rack{Name: p.Name, Project: p}
 	}
 	p, err := a.followed(in.rack.Project)
 	if err != nil {
-		return nil, err
+		return nil, "", err
 	}
 	if _, err := project.Validate(p); err != nil {
-		return nil, contract.Because(contract.Invalid, err)
+		return nil, "", contract.Because(contract.Invalid, err)
 	}
 	in.rack.Project = p
 	in.state, err = a.state(p)
-	return &in, err
+	return &in, archive.KindRack, err
 }
 
 // ReadRackFile says what a file holds and how its rack stands to those here. No rack is changed.
@@ -127,15 +128,15 @@ func (a App) ReadRackFile(_ context.Context, q contract.FileLook) (contract.File
 	if a.ports.Versions == nil || a.ports.Pictures == nil {
 		return none, unsupported(noVersions)
 	}
-	in, err := a.arrived(q.File)
+	in, kind, err := a.arrived(q.File)
 	if err != nil {
 		return none, err
 	}
-	if in == nil {
-		none.Kind = contract.FileEverything
+	if kind != archive.KindRack {
+		none.Kind = kind
 		return none, nil
 	}
-	found := contract.FileContent{Kind: contract.FileRack, Name: in.rack.Name, SavedAt: in.savedAt, Relation: planning.RelationNew, Replaced: []string{}}
+	found := contract.FileContent{Kind: kind, Name: in.rack.Name, SavedAt: in.savedAt, Relation: planning.RelationNew, Replaced: []string{}}
 	all, err := a.ports.Versions.Everything()
 	if err != nil {
 		return none, classifyPlanning(err)
@@ -208,12 +209,12 @@ func (a App) OpenRackFile(_ context.Context, q contract.FileOpening) (contract.P
 	if a.ports.Versions == nil || a.ports.Pictures == nil {
 		return contract.PlanningState{}, unsupported(noVersions)
 	}
-	in, err := a.arrived(q.File)
+	in, kind, err := a.arrived(q.File)
 	if err != nil {
 		return contract.PlanningState{}, err
 	}
-	if in == nil {
-		return contract.PlanningState{}, contract.Refuse(contract.Invalid, "This file holds everything, not one rack.")
+	if kind != archive.KindRack {
+		return contract.PlanningState{}, contract.Refuse(contract.Invalid, "This file does not hold one rack.")
 	}
 	switch q.As {
 	case contract.OpenNew:
@@ -230,11 +231,11 @@ func (a App) NoteRackFile(_ context.Context, q contract.FileNote) (contract.Pass
 	if a.ports.Versions == nil || a.ports.Pictures == nil {
 		return none, unsupported(noVersions)
 	}
-	in, err := a.arrived(q.File)
+	in, kind, err := a.arrived(q.File)
 	if err != nil {
 		return none, err
 	}
-	if in == nil || in.passport().ID == "" {
+	if kind != archive.KindRack || in.passport().ID == "" {
 		return none, nil
 	}
 	added, err := a.ports.Versions.Arrived(q.Target, in.passport())

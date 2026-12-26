@@ -3,6 +3,7 @@ package contract
 import (
 	"io"
 
+	"github.com/devboy/stellwerk/internal/archive"
 	"github.com/devboy/stellwerk/internal/library"
 	"github.com/devboy/stellwerk/internal/modulargridcsv"
 	"github.com/devboy/stellwerk/internal/planning"
@@ -205,19 +206,9 @@ type FileLook struct {
 	Target string `json:"target" wire:"part,target"`
 }
 
-// FileKind is what a file says it is.
-type FileKind string
-
-const (
-	FileRack       FileKind = "rack"
-	FileEverything FileKind = "everything"
-)
-
-func (FileKind) Values() []FileKind { return []FileKind{FileRack, FileEverything} }
-
 // FileContent is what a file holds. A file with everything says only that.
 type FileContent struct {
-	Kind     FileKind          `json:"kind"`
+	Kind     archive.Kind      `json:"kind"`
 	Name     string            `json:"name"`
 	SavedAt  string            `json:"savedAt"`
 	Relation planning.Relation `json:"relation,omitempty"`

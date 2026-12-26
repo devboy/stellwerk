@@ -1,0 +1,58 @@
+{
+  "variants": {
+    "intellijel/xy-io-1u": {
+      "panel": "#dcdde0",
+      "ink": "#17181a",
+      "paper": "#f4f4f2",
+      "finish": "brushed"
+    }
+  },
+  "title": {
+    "at": [
+      3,
+      20.3
+    ],
+    "cap": 1
+  },
+  "sign": {
+    "at": [
+      17,
+      20.3
+    ],
+    "cap": 1
+  },
+  "screwStyle": "oval",
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  },
+  "name": "",
+  "maker": "",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "text": "X",
+      "at": [
+        10.0,
+        7.0
+      ],
+      "cap": 2.3,
+      "length": 1.8
+    },
+    {
+      "text": "Y",
+      "at": [
+        10.0,
+        33.4
+      ],
+      "cap": 2.3,
+      "length": 1.8
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } 
 import { Button, ListRow, SelectField, Sheet as Panel, TextField } from '../../design';
 import type { Case, Choice, Item, Sheet } from '../../generated/contracts';
 import { counted } from '../../model/counted';
-import { CASES, FOLD_CASE } from '../../model/libraryCases';
+import { CASES } from '../../model/libraryCases';
 import { caseFor, kinds, onDesk, proposedSize, type Kind } from '../model/rackSheet';
 import { Rows } from '../ui/parts';
 
@@ -69,6 +69,15 @@ export function ImportRackSheet(props: Props) {
 const widths = (min: number, max: number, usual: readonly number[], also: number) =>
   [...new Set([...usual, also, max])].filter(hp => hp >= min && hp <= max).sort((a, b) => a - b);
 
+/** The case a rack like the file's is most likely in, else the first. */
+function suited({ formats, widestHp }: Sheet): number {
+  const rows = formats.filter(row => !row.format).length;
+  return Math.max(
+    0,
+    CASES.findIndex(entry => entry.suits?.(rows, widestHp)),
+  );
+}
+
 /** Lists longer than this start folded. */
 const UNFOLDED = 8;
 
@@ -81,8 +90,7 @@ function Review({
   onFoot,
 }: Props & { sheet: Sheet; onFoot(foot: ReactNode): void }) {
   const [name, setName] = useState(proposal),
-    // Four rows are what a case in two halves commonly holds.
-    [chosen, setChosen] = useState(() => (sheet.rows === 4 ? CASES.indexOf(FOLD_CASE) : 0)),
+    [chosen, setChosen] = useState(() => suited(sheet)),
     [sizes, setSizes] = useState(() => CASES.map(entry => proposedSize(entry, sheet))),
     [choices, setChoices] = useState<Choices>({}),
     [busy, setBusy] = useState(false),
@@ -94,7 +102,8 @@ function Review({
   }, []);
   const entry = CASES[chosen]!,
     size = sizes[chosen]!,
-    inCase = useMemo(() => caseFor(open, entry, size), [open, entry, size]);
+    inCase = useMemo(() => caseFor(open, entry, size, sheet.formats), [open, entry, size, sheet]),
+    shallow = sheet.formats.some(row => row.format);
   useEffect(() => onLook(inCase, choices), [inCase, choices]);
   const resize = (part: Partial<typeof size>) =>
     setSizes(all => all.map((value, index) => (index === chosen ? { ...value, ...part } : value)));
@@ -137,7 +146,7 @@ function Review({
           <ListRow
             key={value.name}
             title={value.name}
-            detail={`${sizes[index]!.hp} HP, ${counted(sizes[index]!.rows, 'row')}`}
+            detail={`${sizes[index]!.hp} HP, ${counted(sizes[index]!.rows, 'row')}${shallow ? ' and 1U' : ''}`}
             icon="rack"
             on={index === chosen}
             onClick={() => setChosen(index)}
@@ -204,7 +213,10 @@ function Review({
         </Group>
       )}
       {groups.left.length > 0 && (
-        <Group title={`Left out (${total(groups.left)})`} hint="These are 1U modules. The cases here hold 3U only.">
+        <Group
+          title={`Left out (${total(groups.left)})`}
+          hint="1U modules the library doesn’t know, in rows of which it knows none."
+        >
           {groups.left.map(kind => (
             <Entry key={kind.item.kind} kind={kind} />
           ))}

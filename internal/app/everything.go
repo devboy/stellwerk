@@ -25,15 +25,11 @@ func (a App) SaveEverything(context.Context, contract.None) (contract.File, erro
 	if err := a.lighten(&all); err != nil {
 		return contract.File{}, err
 	}
-	// With passports only a Stellwerk that knows them can open it, and it is named like its other files.
-	now, ending := time.Now(), ".zip"
-	if len(all.Passports) > 0 {
-		ending = fileEnding
-	}
-	return a.packed(archive.Archive{Everything: all}, racksOf(&all), "stellwerk-"+now.Format("2006-01-02")+ending, now)
+	now := time.Now()
+	return a.packed(archive.Archive{Kind: archive.KindEverything, Everything: all}, racksOf(&all), "stellwerk-"+now.Format("2006-01-02"), now)
 }
 
-// packed is a file with these racks and the pictures of their own that they show.
+// packed is a file with these racks and the pictures of their own that they show. Its ending says what it needs.
 func (a App) packed(what archive.Archive, racks []project.Project, name string, now time.Time) (contract.File, error) {
 	what.Pictures = map[string][]byte{}
 	for _, p := range racks {
@@ -52,11 +48,11 @@ func (a App) packed(what archive.Archive, racks []project.Project, name string, 
 			what.Pictures[path] = data
 		}
 	}
-	data, err := archive.Write(what, now)
+	data, ending, err := archive.Write(what, now)
 	if err != nil {
 		return contract.File{}, classify(err)
 	}
-	return contract.File{Name: name, MediaType: "application/zip", Content: data}, nil
+	return contract.File{Name: name + ending, MediaType: "application/zip", Content: data}, nil
 }
 
 // restored keeps the pictures of a file and gives the names they are kept by now.
@@ -80,8 +76,8 @@ func (a App) OpenEverything(_ context.Context, q contract.ArchiveUpload) (contra
 	if err != nil {
 		return contract.None{}, contract.Because(contract.Invalid, err)
 	}
-	if in.Rack != nil {
-		return contract.None{}, contract.Refuse(contract.Invalid, "This file holds one rack, not everything.")
+	if in.Kind != archive.KindEverything {
+		return contract.None{}, contract.Refuse(contract.Invalid, "This file does not hold everything.")
 	}
 	moved := a.restored(in.Pictures)
 	for id, p := range in.Racks {

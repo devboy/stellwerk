@@ -7,6 +7,7 @@ import (
 	"slices"
 	"testing"
 
+	"github.com/devboy/stellwerk/internal/archive"
 	"github.com/devboy/stellwerk/internal/browser"
 	"github.com/devboy/stellwerk/internal/contract"
 	"github.com/devboy/stellwerk/internal/planning"
@@ -251,7 +252,7 @@ func TestEverythingKeepsTheOldFormatUntilThereIsAPassport(t *testing.T) {
 	must[contract.None](t, core, other, "undoOpening", contract.None{}, nil)
 	relation(t, core, other, file, planning.RelationSame, "rack")
 
-	if found := read(t, core, k, plain.Content); found.Kind != contract.FileEverything {
+	if found := read(t, core, k, plain.Content); found.Kind != archive.KindEverything {
 		t.Fatalf("%+v", found)
 	}
 }

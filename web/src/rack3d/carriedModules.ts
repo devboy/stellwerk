@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import type { Row } from '../generated/contracts.ts';
 import { FORWARD } from '../design/scene.ts';
 import { NOWHERE, offsetsInHand, sameAim, type Aim, type ModulesInHand, type Point } from '../model/moduleInHand.ts';
-import { HP_MM } from '../generated/contracts.ts';
+import { HP_MM, PITCH_MM, SHALLOW_PITCH_MM } from '../generated/contracts.ts';
+import { formatOf } from '../model/rowFormat.ts';
 import { indexProject } from '../model/projectIndex.ts';
 import { type SceneProps } from '../views/scene.ts';
 import type { Cabinet } from './cabinet.ts';
@@ -15,8 +16,7 @@ import type { Picker } from './picker.ts';
 import { createWeightedMoves, type Body, type MoveKind } from './weightedMoves.ts';
 import type { SurfaceRect } from './workspaceLayout.ts';
 
-const DEPTH_TOLERANCE_MM = 0.75,
-  ROW_MM = 133.35;
+const DEPTH_TOLERANCE_MM = 0.75;
 /** How far a module is held off the place it would go into, and off one it doesn't fit in. */
 const LIFT_MM = { ready: FORWARD.selected, blocked: FORWARD.landing };
 /** The hand holds this far in front of what the pointer is over, within these parts of the way to what the camera looks at. */
@@ -187,7 +187,8 @@ export function createCarriedModules(world: CarrySurroundings): CarriedModules {
 
   /** The modules in hand as they stand in the block, measured from the point where the leader is held. */
   const membersOf = (hand: ModulesInHand, leader: PlacedModule): Member[] => {
-    const grip = gripOf(hand, leader);
+    const grip = gripOf(hand, leader),
+      pitch = formatOf(leader.definition) ? SHALLOW_PITCH_MM : PITCH_MM;
     return [...offsetsInHand(world.props().project, hand)].flatMap(([id, { rows, hp }]) => {
       const module = world.modules.get(id);
       if (!module) return [];
@@ -196,7 +197,7 @@ export function createCarriedModules(world: CarrySurroundings): CarriedModules {
         {
           id,
           x: hp * HP_MM - grip.x,
-          y: grip.y - rows * ROW_MM,
+          y: grip.y - rows * pitch,
           row: rows,
           hp: definition.hp,
           width: definition.hp * HP_MM,

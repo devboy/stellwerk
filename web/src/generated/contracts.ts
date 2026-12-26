@@ -239,6 +239,7 @@ export type Row = {
   capacityHp: number;
   pitchMm: number;
   offsetMm: number;
+  format?: '1u-intellijel' | '1u-pulplogic';
 };
 export type Placement = {
   instanceId: string;
@@ -267,7 +268,7 @@ export type CaseLimits = {
   depthAboveSupplyMm?: number;
 };
 export type Case = {
-  body?: 'lake' | 'travel' | 'fold';
+  body?: 'lake' | 'travel' | 'fold' | 'skiff';
   name: string;
   banks: Bank[];
   rows: Row[];
@@ -358,12 +359,16 @@ export type RackSheetUpload = {
   rack?: string;
   csv: Blob;
 };
+export type RowOfSheet = {
+  format?: '1u-intellijel' | '1u-pulplogic';
+};
 export type Candidate = {
   definitionId: string;
   variant?: string;
   maker: string;
   model: string;
   hp: number;
+  format?: '1u-intellijel' | '1u-pulplogic';
 };
 export type Item = {
   kind: string;
@@ -382,6 +387,7 @@ export type Item = {
 };
 export type Sheet = {
   rows: number;
+  formats: RowOfSheet[];
   widestHp: number;
   items: Item[];
 };
@@ -549,7 +555,7 @@ export type FileLook = {
   target: string;
 };
 export type FileContent = {
-  kind: 'rack' | 'everything';
+  kind: 'everything' | 'rack';
   name: string;
   savedAt: string;
   relation?: 'new' | 'same' | 'further' | 'older' | 'both' | 'unlinked';
@@ -646,10 +652,20 @@ export const MAX_NOTE_BYTES = 4000;
 export const TRAVEL_LIMITS = { hp: { min: 42, max: 208 }, rows: { min: 1, max: 6 } } as const;
 /** The rows of each half of a folding case and how far its upper one leans back. It is as wide as a travel case. */
 export const FOLD_LIMITS = { rows: { min: 1, max: 3 }, tiltDeg: { max: 30 } } as const;
+/** The sizes a skiff is made in. */
+export const SKIFF_LIMITS = { hp: { min: 42, max: 168 }, rows: { min: 1, max: 2 }, depthMm: { min: 40, max: 90 } } as const;
 /** Parts of an address that carry a secret. */
 export const UNSAFE_QUERY_KEYS: readonly string[] = ['access_token', 'api_key', 'apikey', 'authorization', 'key', 'password', 'secret', 'signature', 'token'];
 /** The kind of control each type of hardware is for. */
 export const KIND_OF_CONTROL_TYPE = { 'pushbutton': 'button', 'touchpad': 'button', 'toggle': 'switch', 'rotary-selector': 'switch', 'slide': 'switch' } as const;
+/** The pitch of a row of 3U and of 1U. */
+export const PITCH_MM = 133.35;
+export const SHALLOW_PITCH_MM = 44.45;
+/** The two kinds of 1U: the height of their panels and the words the user reads. */
+export const SHALLOW_FORMATS = {
+  '1u-intellijel': { panelHeightMm: 39.65, name: 'Intellijel 1U' },
+  '1u-pulplogic': { panelHeightMm: 43.18, name: 'Pulp Logic 1U' },
+} as const;
 export const MAX_MODULE_KINDS = 3;
 /** What a module can do, in the order and the words the user reads. */
 export const MODULE_KIND_NAMES = { 'source': 'Sound source', 'drum': 'Drums', 'filter': 'Filter', 'effect': 'Effect', 'modulation': 'Modulation', 'sequencer': 'Sequencer and clock', 'mixer': 'Mixer and VCA', 'utility': 'Utility', 'connection': 'In and out' } as const;

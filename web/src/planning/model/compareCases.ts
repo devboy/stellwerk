@@ -1,6 +1,7 @@
 import type { Bank, Project, Row } from '../../generated/contracts.ts';
 import { entryOf, makersWord } from '../../model/caseChange.ts';
 import { RAILS } from '../../model/power.ts';
+import { formatName } from '../../model/rowFormat.ts';
 
 /** One fact about the case that is not the same in both. */
 export type CaseChange = { name: string; before?: string; after?: string };
@@ -15,7 +16,8 @@ function factsOf({ case: of }: Project): Facts {
   const { name, rows, banks, limits } = of,
     word = makersWord(of),
     specification = word?.build;
-  const ofRow = ({ id, label, capacityHp, offsetMm, pitchMm }: Row, index: number) => [
+  const ofRow = ({ id, label, capacityHp, offsetMm, pitchMm, format }: Row, index: number) => [
+    [`row ${id} takes`, formatName(format)],
     [`row ${id} name`, label],
     [`row ${id} width`, `${capacityHp} HP`],
     [`row ${id} height`, `${offsetMm} mm`],

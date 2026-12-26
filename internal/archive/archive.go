@@ -20,10 +20,11 @@ import (
 )
 
 const (
-	// A file with everything and no passport has the format every Stellwerk reads. All others say what they are.
+	// Format is the newest version of the file. A file says the oldest one that can say all of it, and from formatKinds on
+	// also what it holds.
+	Format      = 2
 	formatPlain = 1
-	// Format is the newest version of the file.
-	Format = 2
+	formatKinds = 2
 	// MaxBytes is the largest file.
 	MaxBytes   = 512 << 20
 	maxContent = 128 << 20
@@ -31,13 +32,21 @@ const (
 	manifest   = "stellwerk.json"
 )
 
+// Kind is what a file holds.
+type Kind string
+
 const (
-	kindRack       = "rack"
-	kindEverything = "everything"
+	KindEverything Kind = "everything"
+	KindRack       Kind = "rack"
 )
+
+// Values are all kinds there are.
+func (Kind) Values() []Kind { return []Kind{KindEverything, KindRack} }
 
 // Archive is what the file holds: everything, or one rack. Pictures are named by the path modules refer to them by.
 type Archive struct {
+	Kind Kind
+	// Everything is what a file of that kind holds, and Rack the one of a file with a rack.
 	planning.Everything
 	Rack     *Rack
 	Pictures map[string][]byte
@@ -67,7 +76,7 @@ type rack struct {
 
 type contents struct {
 	Format  int                         `json:"format"`
-	Kind    string                      `json:"kind,omitempty"`
+	Kind    Kind                        `json:"kind,omitempty"`
 	SavedAt string                      `json:"savedAt"`
 	List    *planning.PlanningWorkspace `json:"list,omitempty"`
 	Modules []json.RawMessage           `json:"modules"`
@@ -80,9 +89,37 @@ type contents struct {
 	Passport  json.RawMessage            `json:"passport,omitempty"`
 }
 
-// Write puts everything, or the one rack, into one file.
-func Write(a Archive, now time.Time) ([]byte, error) {
-	out := contents{Format: formatPlain, SavedAt: now.UTC().Format(time.RFC3339), Modules: []json.RawMessage{}, Racks: map[string]rack{}}
+// formatOf is the oldest format that can say what the file holds, so that an older Stellwerk opens what it can and calls
+// the rest newer.
+func formatOf(a Archive) int {
+	if a.Kind != KindEverything || len(a.Passports) > 0 {
+		return Format
+	}
+	if a.Locked != nil && a.Locked.Case.NeedsNewerFormat() {
+		return Format
+	}
+	for _, p := range a.Racks {
+		if p.Case.NeedsNewerFormat() {
+			return Format
+		}
+	}
+	return formatPlain
+}
+
+// endingOf is how a file of this format is named: the plain one as every version takes it.
+func endingOf(format int) string {
+	if format == formatPlain {
+		return ".zip"
+	}
+	return ".stellwerk"
+}
+
+// Write puts everything, or the one rack, into one file, and gives the ending of its name.
+func Write(a Archive, now time.Time) ([]byte, string, error) {
+	out := contents{Format: formatOf(a), SavedAt: now.UTC().Format(time.RFC3339), Modules: []json.RawMessage{}, Racks: map[string]rack{}}
+	if out.Format >= formatKinds {
+		out.Kind = a.Kind
+	}
 	// Versions share almost all of their modules, which are written once.
 	listed := map[string]int{}
 	packed := func(p project.Project) (rack, error) {
@@ -103,42 +140,42 @@ func Write(a Archive, now time.Time) ([]byte, error) {
 		}
 		return r, nil
 	}
-	if single := a.Rack; single != nil {
-		out.Format, out.Kind, out.Name = Format, kindRack, single.Name
-		r, err := packed(single.Project)
+	switch a.Kind {
+	case KindRack:
+		r, err := packed(a.Rack.Project)
 		if err != nil {
-			return nil, err
+			return nil, "", err
 		}
-		out.Rack = &r
-		if out.Passport, err = json.Marshal(single.Passport); err != nil {
-			return nil, err
+		out.Name, out.Rack = a.Rack.Name, &r
+		if out.Passport, err = json.Marshal(a.Rack.Passport); err != nil {
+			return nil, "", err
 		}
-	} else {
+	case KindEverything:
 		out.List = &a.Workspace
 		for _, id := range slices.Sorted(maps.Keys(a.Racks)) {
 			r, err := packed(a.Racks[id])
 			if err != nil {
-				return nil, err
+				return nil, "", err
 			}
 			out.Racks[id] = r
 		}
 		if a.Locked != nil {
 			r, err := packed(*a.Locked)
 			if err != nil {
-				return nil, err
+				return nil, "", err
 			}
 			out.Locked = &r
 		}
-		if len(a.Passports) > 0 {
-			out.Format, out.Kind, out.Passports = Format, kindEverything, map[string]json.RawMessage{}
-			for id, passport := range a.Passports {
-				data, err := json.Marshal(passport)
-				if err != nil {
-					return nil, err
-				}
-				out.Passports[id] = data
+		out.Passports = map[string]json.RawMessage{}
+		for id, passport := range a.Passports {
+			data, err := json.Marshal(passport)
+			if err != nil {
+				return nil, "", err
 			}
+			out.Passports[id] = data
 		}
+	default:
+		return nil, "", fmt.Errorf("there is no kind of file %q", a.Kind)
 	}
 	var buffer bytes.Buffer
 	zipped := zip.NewWriter(&buffer)
@@ -157,9 +194,9 @@ func Write(a Archive, now time.Time) ([]byte, error) {
 		}
 	}
 	if err = errors.Join(err, zipped.Close()); err != nil {
-		return nil, err
+		return nil, "", err
 	}
-	return buffer.Bytes(), nil
+	return buffer.Bytes(), endingOf(out.Format), nil
 }
 
 func readEntry(file *zip.File, limit int64) ([]byte, error) {
@@ -240,8 +277,13 @@ func Read(data []byte) (Archive, error) {
 		project.Upgrade(&p)
 		return p, nil
 	}
-	a.SavedAt = in.SavedAt
-	if in.Format >= Format && in.Kind == kindRack {
+	a.SavedAt, a.Kind = in.SavedAt, in.Kind
+	// Before files said what they hold, each held everything.
+	if in.Format < formatKinds {
+		a.Kind = KindEverything
+	}
+	switch a.Kind {
+	case KindRack:
 		if in.Rack == nil {
 			return a, errNotOurs
 		}
@@ -251,8 +293,11 @@ func Read(data []byte) (Archive, error) {
 		}
 		a.Rack = &Rack{Name: in.Name, Project: p, Passport: planning.ReadPassport(in.Passport)}
 		return a, nil
+	case KindEverything:
+	default:
+		return a, errNewer
 	}
-	if in.List == nil || in.Format >= Format && in.Kind != kindEverything {
+	if in.List == nil {
 		return a, errNotOurs
 	}
 	a.Workspace, a.Racks = *in.List, map[string]project.Project{}
