@@ -111,7 +111,10 @@ export function buildCactus(layout: WorkspaceLayout): SceneryPiece {
   const spot = new THREE.Group();
   spot.add(plant);
   object.add(baked(spot));
-  const arrange = ({ deskCactus: { x, y, z } }: WorkspaceLayout) => spot.position.set(x, y, z);
+  const arrange = ({ deskCactus: at }: WorkspaceLayout) => {
+    spot.visible = !!at;
+    if (at) spot.position.set(at.x, at.y, at.z);
+  };
   arrange(layout);
   return { object, arrange, dispose: () => disposeMeshes(object) };
 }
