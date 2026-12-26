@@ -110,7 +110,7 @@ func Split(p project.Project, base Library) (rack Rack, own Library) {
 		if used[d.ID] {
 			rack.Modules = append(rack.Modules, reference(d))
 		}
-		if i, known := at[d.ID]; !d.StandIn && (!known || !unchanged(base[i], d)) {
+		if i, known := at[d.ID]; !d.StandIn && (!known || !unchanged(base[i], d) && (used[d.ID] || !shippedEarlier(d))) {
 			own = append(own, d)
 		}
 	}

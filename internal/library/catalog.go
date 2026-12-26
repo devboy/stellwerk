@@ -133,7 +133,7 @@ func Carried(p project.Project, catalog Catalog) (project.Project, error) {
 	at := index(known)
 	kept := make([]project.Definition, 0, len(p.Definitions))
 	for _, d := range p.Definitions {
-		if i, listed := at[d.ID]; used[d.ID] || !listed || !unchanged(known[i], d) {
+		if i, listed := at[d.ID]; used[d.ID] || !listed || !unchanged(known[i], d) && !shippedEarlier(d) {
 			kept = append(kept, d)
 		}
 	}

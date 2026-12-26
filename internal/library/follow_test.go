@@ -125,5 +125,14 @@ func TestAnUnusedCopyOfAnEarlierFormGivesWayToTheLibrary(t *testing.T) {
 		if err != nil || len(got.Definitions) != step.kept {
 			t.Fatalf("%s: %d kept (%v)", step.held.Model, len(got.Definitions), err)
 		}
+		// One that is used stays as it was, edited or not.
+		p.Instances = []project.Instance{{ID: "one", DefinitionID: step.held.ID, Status: "off-rack", Values: map[string]any{}}}
+		known, err := shipped.Modules([]string{step.held.ID})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, own := library.Split(p, known); len(own) != 1 {
+			t.Fatalf("%s in use is not kept as it was", step.held.Model)
+		}
 	}
 }

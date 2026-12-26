@@ -6,7 +6,7 @@ import type { ImportedModules, ModuleChoice, ModuleImport, Project, RackSave, Ra
 import { RACK_ID } from '../planning/model/workspace.ts';
 import type { KeptHistory } from './historyStore';
 import { preserveProjectReferences } from '../model/preserveProjectReferences.ts';
-import { lightened, sameRack } from '../model/sameRack.ts';
+import { rebased, sameContent } from '../model/sameRack.ts';
 import { createSessionHistory } from './session/history.ts';
 import { createSessionStore, messageOf } from './session/store.ts';
 import { createWrite } from './session/write.ts';
@@ -86,9 +86,9 @@ export function createSession(racks: Racks, histories: Histories) {
     run(async () => {
       const rack = wanted?.rack;
       const [current, stored] = await Promise.all([racks.loadRack({ rack }), histories.read(rack)]);
-      // A history also belongs to a rack that says the same, such as one kept before racks left the library out.
+      // A history also belongs to a rack with the same content, whose modules the library may have changed since.
       const kept =
-        stored && (stored.etag === current.revision || sameRack(stored.project, current.project)) ? stored : null;
+        stored && (stored.etag === current.revision || sameContent(stored.project, current.project)) ? stored : null;
       set({
         snapshot: kept ? preserveProjectReferences(kept.project, current) : current,
         document: wanted,
@@ -97,8 +97,8 @@ export function createSession(racks: Racks, histories: Histories) {
       });
       if (kept)
         history.show({
-          past: lightened(kept.past, kept.project, current.project),
-          future: lightened(kept.future, kept.project, current.project),
+          past: rebased(kept.past, kept.project, current.project),
+          future: rebased(kept.future, kept.project, current.project),
         });
       else history.forget();
       return true;

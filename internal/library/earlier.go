@@ -10,9 +10,9 @@ import (
 	"github.com/devboy/stellwerk/internal/project"
 )
 
-// Until racks stopped holding the whole library, a data file kept a copy of every module as it was shipped then. A copy
-// that is exactly such an earlier form is the library's and not a change of its user. The list is closed: files written
-// since hold no unused module of the library.
+// Until racks stopped holding the whole library, a data file kept a copy of every module as it was shipped then. An
+// unused copy that is exactly such an earlier form is the library's and not a change of its user; one that is used stays,
+// so that the rack looks as before. The list is closed: files written since hold no unused module of the library.
 //
 //go:embed earlier.json
 var earlierForms []byte
