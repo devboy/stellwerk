@@ -10,19 +10,20 @@ type Outline = { id: string; name: string; detail: string; width: number; depth:
 const AT_A_GLANCE = 8;
 type Props = {
   gear: readonly Gear[];
-  /** Racks that are not on this desk; none while only gear can be put beside a rack. */
+  /** Racks that are not on this desk. */
   racks: readonly Outline[];
   onGear(id: string): void;
   onRack(id: string): void;
-  /** A rack that isn't in the list yet; absent while only gear can be put beside a rack. */
-  elsewhere?: { onNew(): void; onFile(): void };
+  /** For a rack that isn't in the list yet. */
+  onNewRack(): void;
+  onRackFile(): void;
   onClose(): void;
 };
 
 const ARROWS: Readonly<Record<string, number>> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -2, ArrowDown: 2 };
 
 /** What can be put on the desk, each with what it takes of it, to scale. */
-export function DeskChoice({ gear, racks, onGear, onRack, elsewhere, onClose }: Props) {
+export function DeskChoice({ gear, racks, onGear, onRack, onNewRack, onRackFile, onClose }: Props) {
   const list = useRef<HTMLDivElement>(null),
     [sought, setSought] = useState('');
   const here = gear.length > 0,
@@ -54,38 +55,32 @@ export function DeskChoice({ gear, racks, onGear, onRack, elsewhere, onClose }: 
     <Sheet title="Put on the desk" detail="Everything is to scale" onClose={onClose}>
       <div ref={list} className="desk-choice" data-testid="desk-choice" onKeyDown={move}>
         {searched && <TextField label="Find" type="text" autoFocus value={sought} onChange={setSought} />}
-        {(racks.length > 0 || elsewhere) && (
-          <section aria-label="A rack">
-            <h3 className="k-heading">A rack</h3>
-            <div>
-              {racks
-                .filter(rack => wanted(rack.name))
-                .map(({ id, name, detail, width, depth }) =>
-                  offer(
-                    id,
-                    onRack,
-                    <i className="desk-offer__outline" style={scaled(width, depth)} aria-hidden="true" />,
-                    <>
-                      <strong>{name}</strong>
-                      <small>{detail}</small>
-                    </>,
-                  ),
-                )}
-              {elsewhere && (
-                <>
-                  <button type="button" className="desk-offer" onClick={elsewhere.onNew}>
-                    <strong>New rack…</strong>
-                    <small>An empty case</small>
-                  </button>
-                  <button type="button" className="desk-offer" onClick={elsewhere.onFile}>
-                    <strong>From a file…</strong>
-                    <small>Yours or somebody’s</small>
-                  </button>
-                </>
+        <section aria-label="A rack">
+          <h3 className="k-heading">A rack</h3>
+          <div>
+            {racks
+              .filter(rack => wanted(rack.name))
+              .map(({ id, name, detail, width, depth }) =>
+                offer(
+                  id,
+                  onRack,
+                  <i className="desk-offer__outline" style={scaled(width, depth)} aria-hidden="true" />,
+                  <>
+                    <strong>{name}</strong>
+                    <small>{detail}</small>
+                  </>,
+                ),
               )}
-            </div>
-          </section>
-        )}
+            <button type="button" className="desk-offer" onClick={onNewRack}>
+              <strong>New rack…</strong>
+              <small>An empty case</small>
+            </button>
+            <button type="button" className="desk-offer" onClick={onRackFile}>
+              <strong>From a file…</strong>
+              <small>Yours or somebody’s</small>
+            </button>
+          </div>
+        </section>
         <section aria-label="Gear">
           <h3 className="k-heading">Gear</h3>
           <div>

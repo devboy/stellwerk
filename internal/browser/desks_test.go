@@ -200,6 +200,24 @@ func TestADeskGoesToSomebodyWithItsRacksAndTheirsAreRecognised(t *testing.T) {
 	}
 }
 
+// Their next state is held against the rack on the desk, whose cables it could cost, not against the variation beside it.
+func TestTheRackOnTheDeskMeetsTheFileBeforeAVariationOfIt(t *testing.T) {
+	core, a, b := withGear(t), newKept(), newKept()
+	_, second := laidOut(t, core, a)
+	theirs := saveFile(t, core, a, second)
+	opened := open(t, core, b, theirs, contract.OpenNew, "")
+	away := opened.Workspace.Versions[len(opened.Workspace.Versions)-1].ID
+	moveTo(t, core, a, second, 12)
+	moveTo(t, core, b, away, 30)
+	next := saveFile(t, core, b, away)
+	relation(t, core, a, next, planning.RelationBoth, second)
+	varied := open(t, core, a, next, contract.OpenVariation, second)
+	variation := varied.Workspace.Versions[len(varied.Workspace.Versions)-1].ID
+	relation(t, core, a, next, planning.RelationSame, variation)
+	moveTo(t, core, b, away, 34)
+	relation(t, core, a, saveFile(t, core, b, away), planning.RelationBoth, second)
+}
+
 func TestADeskOfANewerStellwerkIsNamedAsThat(t *testing.T) {
 	core, k := withGear(t), newKept()
 	laidOut(t, core, k)

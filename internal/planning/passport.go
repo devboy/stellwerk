@@ -125,6 +125,8 @@ type Kept struct {
 	State    string
 	// Modules are the ids of its modules.
 	Modules []string
+	// OnDesk means that it stands on a desk with other things.
+	OnDesk bool
 }
 
 // Modules are the ids of the modules of a rack, which copies and later states of it go on using.
@@ -137,12 +139,17 @@ func Modules(p project.Project) []string {
 }
 
 // Match finds the rack a file meets. state is the file's rack as it reads here; arrived.Latest is what its sender called
-// it, which counts too. Of several racks that fit equally well, the first wins. One state only follows another if the
+// it, which counts too. A rack that is as the file has it wins, so that nothing is asked; then one on a desk, whose cables
+// are at stake, before a variation beside it; and of several that fit equally well, the first. One state only follows another if the
 // racks have a module in common: a passport may have been left behind on other content.
 func Match(arrived Passport, state string, modules []string, racks []Kept) (string, Relation) {
 	ours := slices.DeleteFunc(slices.Clone(racks), func(k Kept) bool { return !arrived.Valid() || k.Passport.ID != arrived.ID })
 	if len(ours) == 0 {
 		return "", RelationNew
+	}
+	same := func(k Kept) bool { return k.State == state || k.State == arrived.Latest() }
+	if standing := slices.DeleteFunc(slices.Clone(ours), func(k Kept) bool { return !k.OnDesk }); len(standing) > 0 && !slices.ContainsFunc(ours, same) {
+		ours = standing
 	}
 	related := func(k Kept) bool {
 		return slices.ContainsFunc(k.Modules, func(id string) bool { return slices.Contains(modules, id) })
@@ -151,7 +158,7 @@ func Match(arrived Passport, state string, modules []string, racks []Kept) (stri
 		relation Relation
 		fits     func(Kept) bool
 	}{
-		{RelationSame, func(k Kept) bool { return k.State == state || k.State == arrived.Latest() }},
+		{RelationSame, same},
 		{RelationFurther, func(k Kept) bool { return related(k) && slices.Contains(arrived.HandedOver, k.State) }},
 		{RelationOlder, func(k Kept) bool {
 			return related(k) && (slices.Contains(k.Passport.HandedOver, state) || slices.Contains(k.Passport.HandedOver, arrived.Latest()))
