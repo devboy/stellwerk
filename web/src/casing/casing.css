@@ -12,6 +12,17 @@
 .case-bar__model { color: var(--light-3); }
 .case-bar__cost { color: var(--warn); font-weight: 580; }
 .case-bar__end { display: flex; gap: var(--gap-2); }
+/* One line from 1280 px: first the groups move together, then what is in them; a cost stands above the bar. */
+@media (max-width: 1560px) {
+  .case-bar { column-gap: var(--gap-3); }
+  .case-bar__cost { position: absolute; left: 50%; bottom: calc(100% + 8px); padding: 4px 10px; border-radius: var(--round); background: var(--dusk); box-shadow: var(--shadow-near); white-space: nowrap; transform: translateX(-50%); }
+}
+@media (max-width: 1420px) {
+  .case-bar { column-gap: var(--gap-2); }
+  .case-bar-place { max-width: calc(100% - 12px); }
+  .case-bar .k-choice span { padding: 0 7px; }
+  .case-bar__common { min-width: 32px; padding: 0 5px; }
+}
 
 /* Each handle is a point over the picture, as large on screen whatever the camera does. */
 .case-handles { position: fixed; z-index: var(--over-labels); left: 0; top: 0; }
@@ -20,7 +31,19 @@
 .case-handle--side button { left: -15px; top: -40px; width: 30px; height: 80px; grid-auto-flow: column; justify-content: center; gap: 5px; border-radius: 15px; cursor: ew-resize; touch-action: none; }
 .case-handle--side i { width: 2px; height: 24px; border-radius: 1px; background: currentcolor; opacity: .6; }
 .case-handle__says { position: absolute; left: 0; top: -74px; padding: 4px 10px; border-radius: var(--round); background: var(--dusk); box-shadow: var(--shadow-near); color: var(--light); font-weight: 580; white-space: nowrap; transform: translateX(-50%); }
-.case-handle--add button { left: -28px; top: -17px; width: 56px; height: 34px; border-radius: 17px; }
 .case-handle--remove button { left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 17px; background: var(--dusk); box-shadow: 0 0 0 1px var(--hairline), var(--shadow-near); color: var(--light) !important; opacity: 0; transition: opacity var(--quick); }
 .case-handle--remove i { width: 14px; height: 2px; background: currentcolor; }
 .case-handle--remove[data-near] button, .case-handle--remove button:is(:hover, :focus-visible) { opacity: 1; }
+
+/* The places for rows: a + at each gap, and on a 1U row its height. The one in use lies over its neighbours. */
+.case-place { position: absolute; left: 0; top: 0; }
+.case-place:focus-within, .case-place:hover { z-index: 1; }
+.case-place:has([aria-expanded='true']) { z-index: 2; }
+.case-place__button > .k-menu-button { position: absolute; left: -14px; top: -14px; }
+.case-place__button .k-menu-button button[aria-haspopup] { box-sizing: border-box; width: 28px; height: 28px; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 14px; background: var(--dusk); box-shadow: 0 0 0 1px var(--hairline), var(--shadow-near); opacity: .72; cursor: pointer; }
+.case-place__button .k-menu-button button[aria-haspopup]:is(:hover, :focus-visible, [aria-expanded='true']) { background: var(--light); color: var(--ink); opacity: 1; }
+.case-place__format > .k-menu-button { position: absolute; right: 0; top: -18px; white-space: nowrap; }
+.case-place__format .k-menu-trigger { background: var(--dusk); box-shadow: 0 0 0 1px var(--hairline), var(--shadow-near); color: var(--light); }
+.case-gaps { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; overflow: visible; pointer-events: none; }
+.case-gaps polygon { fill: rgb(255 255 255 / .18); stroke: var(--light); stroke-width: 1.5; stroke-dasharray: 7 5; opacity: 0; }
+.case-gaps polygon[data-shown] { opacity: 1; }

@@ -252,6 +252,8 @@ type Row struct {
 	CapacityHP float64 `json:"capacityHp" yaml:"capacityHp"`
 	PitchMM    float64 `json:"pitchMm" yaml:"pitchMm"`
 	OffsetMM   float64 `json:"offsetMm" yaml:"offsetMm"`
+	// Format is missing for a 3U row.
+	Format RowFormat `json:"format,omitempty" yaml:"format,omitempty"`
 }
 
 type Placement struct {

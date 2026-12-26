@@ -1,5 +1,6 @@
 import { Button, SelectField, TextField } from '../design';
-import type { Case, Row } from '../generated/contracts';
+import { PITCH_MM, SHALLOW_PITCH_MM, type Case, type Row } from '../generated/contracts';
+import { formatName, SHALLOW } from '../model/rowFormat';
 import { FormSection } from '../views/ui/FormSection';
 import { NumberField } from '../views/ui/NumberField';
 import { fromTable } from './angle';
@@ -36,7 +37,7 @@ export function RowFields({ value: { rows, banks, placements }, disabled, onChan
           bankId,
           label: `Row ${current.rows.length + 1}`,
           capacityHp: 126,
-          pitchMm: 133.35,
+          pitchMm: PITCH_MM,
           offsetMm: 0,
         },
       ],
@@ -67,6 +68,21 @@ export function RowFields({ value: { rows, banks, placements }, disabled, onChan
               {banks.map(bank => (
                 <option key={bank.id} value={bank.id}>
                   {bank.label}, {fromTable(bank.tiltDeg)}°
+                </option>
+              ))}
+            </SelectField>
+            <SelectField
+              label="Takes"
+              value={row.format ?? ''}
+              disabled={disabled}
+              onChange={value => {
+                const format = SHALLOW.find(option => option === value);
+                update(row.id, { format, pitchMm: format ? SHALLOW_PITCH_MM : PITCH_MM });
+              }}
+            >
+              {[undefined, ...SHALLOW].map(option => (
+                <option key={option ?? ''} value={option ?? ''}>
+                  {formatName(option)} modules
                 </option>
               ))}
             </SelectField>

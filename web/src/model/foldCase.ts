@@ -1,6 +1,7 @@
-import { FOLD_LIMITS, TRAVEL_LIMITS, type Bank, type Case, type Row } from '../generated/contracts.ts';
+import { FOLD_LIMITS, PITCH_MM, TRAVEL_LIMITS, type Bank, type Case, type Row } from '../generated/contracts.ts';
 import { clamp, newRowId, span, widestHp, type CaseSize, type CaseSizing } from './caseSizes.ts';
 import { COMMON_HP } from './travelCase.ts';
+import { renumbered, stacked, stackHeight } from './rowStack.ts';
 
 /**
  * A case in two equal halves, hinged at the back of the lower one, which lies flat. The upper one is the same box turned
@@ -10,8 +11,6 @@ import { COMMON_HP } from './travelCase.ts';
 export const UPPER_BANK = 'bank-upper',
   LOWER_BANK = 'bank-lower';
 
-/** One 3U row. */
-const PITCH_MM = 133.35;
 /** The room behind the panels of each half. */
 export const FOLD_DEPTH_MM = 70;
 /**
@@ -31,11 +30,12 @@ export const HINGE = { y: FACE_MM + HALF.front + HALF.edge, z: -(HALF.rim + HALF
 export const DEFAULT_ANGLE = 80;
 const ANGLE = { min: 90 - FOLD_LIMITS.tiltDeg.max, max: 90 };
 
-function banksOf(rows: number, angle: number): Bank[] {
+/** The banks of a case whose halves are this high inside. */
+function banksOf(height: number, angle: number): Bank[] {
   const tiltDeg = 90 - angle,
     tilt = (tiltDeg * Math.PI) / 180;
   // Where the bank has to be for the lower edge of the upper rim to lie on the hinge.
-  const reach = rows * PITCH_MM + HALF.rim + HALF.edge,
+  const reach = height + HALF.rim + HALF.edge,
     proud = HALF.front + HALF.edge;
   const bank = (id: string, label: string, tiltDeg: number, yMm: number, zMm: number): Bank => ({
     id,
@@ -84,7 +84,7 @@ export function foldCase(size: CaseSize, previous?: Case): { banks: Bank[]; rows
     angle = clamp(size.angle ?? DEFAULT_ANGLE, ANGLE),
     taken = takenIds(rows, previous);
   return {
-    banks: banksOf(rows, angle),
+    banks: banksOf(rows * PITCH_MM, angle),
     rows: [UPPER_BANK, LOWER_BANK].flatMap((bankId, half) =>
       Array.from({ length: rows }, (_, index) => ({
         id: taken[half * rows + index] ?? newRowId(),
@@ -101,7 +101,7 @@ export function foldCase(size: CaseSize, previous?: Case): { banks: Bank[]; rows
 function sizeOf({ body, banks, rows }: Case): CaseSize | undefined {
   const upper = banks.find(bank => bank.id === UPPER_BANK);
   if (body !== 'fold' || !upper) return undefined;
-  const own = rows.filter(row => row.bankId === UPPER_BANK);
+  const own = rows.filter(row => row.bankId === UPPER_BANK && !row.format);
   return { hp: own[0]!.capacityHp, rows: own.length, angle: 90 - upper.tiltDeg };
 }
 
@@ -118,6 +118,12 @@ export const foldSizing: CaseSizing = {
   totals: span(FOLD_LIMITS.rows).map(rows => rows * 2),
   holding,
   sizeOf,
+  mirrorBank: LOWER_BANK,
+  restacked(value, rows) {
+    const next = stacked(renumbered(renumbered(rows, UPPER_BANK, 'Upper'), LOWER_BANK, 'Lower')),
+      upper = value.banks.find(bank => bank.id === UPPER_BANK)!;
+    return { ...value, rows: next, banks: banksOf(stackHeight(next, UPPER_BANK), 90 - upper.tiltDeg) };
+  },
   like: value => sizeOf(value) ?? holding(widestHp(value), value.rows.length),
   resized: (value, size) => ({ ...value, ...foldCase({ angle: sizeOf(value)?.angle, ...size }, value) }),
 };

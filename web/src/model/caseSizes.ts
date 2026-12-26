@@ -21,7 +21,11 @@ export type CaseSizing = {
   sizeOf(value: Case): CaseSize | undefined;
   /** The size of this kind that holds the same as another case. */
   like(value: Case): CaseSize;
-  /** The case with the banks and rows of this size. Rows that stay keep their ids. */
+  /** The case with these rows in this order, its banks moved to hold them. */
+  restacked(value: Case, rows: readonly Row[]): Case;
+  /** The bank of the half whose rows come and go with the upright ones. */
+  mirrorBank?: string;
+  /** The case with the banks and rows of this size, of 3U rows alone. Rows that stay keep their ids. */
   resized(value: Case, size: CaseSize): Case;
   /** How many rows in all a case of this kind can have, fewest first. */
   totals: readonly number[];
@@ -42,7 +46,7 @@ export const span = ({ min, max }: Range): number[] => Array.from({ length: max 
 
 export const clamp = (value: number, { min, max }: Range) => Math.min(max, Math.max(min, Math.round(value)));
 
-export const widestHp = ({ rows }: Case) => Math.max(...rows.map(row => row.capacityHp));
+export const widestHp = ({ rows }: Pick<Case, 'rows'>) => Math.max(...rows.map(row => row.capacityHp));
 
 /** The rows that stand, upright or leaning back a little, top to bottom. */
 export function uprightRows({ banks, rows }: Case): Row[] {

@@ -94,7 +94,8 @@ function Review({
   }, []);
   const entry = CASES[chosen]!,
     size = sizes[chosen]!,
-    inCase = useMemo(() => caseFor(open, entry, size), [open, entry, size]);
+    inCase = useMemo(() => caseFor(open, entry, size, sheet.formats), [open, entry, size, sheet]),
+    shallow = sheet.formats.some(row => row.format);
   useEffect(() => onLook(inCase, choices), [inCase, choices]);
   const resize = (part: Partial<typeof size>) =>
     setSizes(all => all.map((value, index) => (index === chosen ? { ...value, ...part } : value)));
@@ -137,7 +138,7 @@ function Review({
           <ListRow
             key={value.name}
             title={value.name}
-            detail={`${sizes[index]!.hp} HP, ${counted(sizes[index]!.rows, 'row')}`}
+            detail={`${sizes[index]!.hp} HP, ${counted(sizes[index]!.rows, 'row')}${shallow ? ' and 1U' : ''}`}
             icon="rack"
             on={index === chosen}
             onClick={() => setChosen(index)}
@@ -204,7 +205,10 @@ function Review({
         </Group>
       )}
       {groups.left.length > 0 && (
-        <Group title={`Left out (${total(groups.left)})`} hint="These are 1U modules. The cases here hold 3U only.">
+        <Group
+          title={`Left out (${total(groups.left)})`}
+          hint="1U modules the library doesn’t know, in rows of which it knows none."
+        >
           {groups.left.map(kind => (
             <Entry key={kind.item.kind} kind={kind} />
           ))}

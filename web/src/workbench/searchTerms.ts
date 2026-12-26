@@ -3,6 +3,7 @@ import type { Definition, Instance, Project } from '../generated/contracts.ts';
 import { jackWords, listedModules } from '../model/listing.ts';
 import { panelChoices, panelOptions, withPanel, type PanelOption } from '../model/moduleLook.ts';
 import { createNames } from '../model/names.ts';
+import { formatOf, type RowFormat } from '../model/rowFormat.ts';
 import { getSceneModules, indexProject } from '../model/projectIndex.ts';
 
 /** Which modules someone means: words anywhere, and a width such as `8hp`, `<=12hp` or `fits`. */
@@ -46,10 +47,10 @@ export function matchRank(words: readonly string[], name: string, maker = ''): n
 }
 
 /** The free stretches of every row, widest first. */
-export function freeStretches(project: Project): { rowId: string; label: string; hp: number }[] {
+export function freeStretches(project: Project): { rowId: string; label: string; hp: number; format?: RowFormat }[] {
   const { definitionOf } = indexProject(project);
   return project.case.rows
-    .flatMap(({ id, label, capacityHp }) => {
+    .flatMap(({ id, label, capacityHp, format }) => {
       let end = 0;
       const gaps: number[] = [];
       for (const { instanceId, xHp } of project.case.placements
@@ -58,7 +59,9 @@ export function freeStretches(project: Project): { rowId: string; label: string;
         gaps.push(xHp - end);
         end = Math.max(end, xHp + (definitionOf(instanceId)?.hp ?? 0));
       }
-      return [...gaps, capacityHp - end].filter(hp => hp > 0).map(hp => ({ rowId: id, label, hp }));
+      return [...gaps, capacityHp - end]
+        .filter(hp => hp > 0)
+        .map(hp => ({ rowId: id, label, hp, ...(format && { format }) }));
     })
     .sort((a, b) => b.hp - a.hp);
 }
@@ -121,7 +124,7 @@ export function findModules(
     definition,
     instance,
     name,
-    fitsIn: free.find(stretch => stretch.hp >= definition.hp)?.label ?? null,
+    fitsIn: free.find(stretch => stretch.hp >= definition.hp && stretch.format === formatOf(definition))?.label ?? null,
     names: [name, definition.model, definition.variant],
     panels: [],
     asked: null,
@@ -163,6 +166,7 @@ export function findModules(
     maker: definition.manufacturer,
     kinds: definition.does ?? [],
     description: definition.description,
+    format: formatOf(definition),
   });
   const found = wanted.flatMap(item => {
     const match = matchModule(words, textOf(item));

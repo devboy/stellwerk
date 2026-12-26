@@ -1,0 +1,55 @@
+{
+  "id": "intellijel/xy-io-1u",
+  "manufacturer": "Intellijel",
+  "model": "XY I/O 1U",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 39.65,
+  "depthMm": 24,
+  "description": "Two 3.5 mm jacks in a 1U row for the Link connector behind the panel: a send and return, or a further stereo input or output.",
+  "does": [
+    "connection"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "x",
+      "label": "X",
+      "xMm": 10.0,
+      "yMm": 13.6,
+      "direction": "both",
+      "diameterMm": 8
+    },
+    {
+      "id": "y",
+      "label": "Y",
+      "xMm": 10.0,
+      "yMm": 27.1,
+      "direction": "both",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://schneidersladen.de/en/intellijel-designs-inc.-xy-io-1u",
+      "label": "Dealer page (SchneidersLaden): 4 HP, 1U, 24 mm deep, no power, front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "XY I/O",
+    "XY IO 1U",
+    "XY IO"
+  ]
+}

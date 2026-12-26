@@ -3,7 +3,8 @@ import type { Bank, Case, Project, Row } from '../generated/contracts.ts';
 import { HP_MM } from '../generated/contracts.ts';
 import { bodyOf } from './body/bodies.ts';
 import type { CaseKit } from './body/kit.ts';
-import { PANEL_HEIGHT_MM, type ProfilePoint } from './cabinetProfile.ts';
+import type { ProfilePoint } from './cabinetProfile.ts';
+import { panelHeightOf } from '../model/rowFormat.ts';
 import { standard } from './surfaceMaterial.ts';
 
 const EXTRUSION_HEIGHT_MM = 9.5;
@@ -107,7 +108,7 @@ function mountBank(bank: Bank, rows: Row[], depth: number, kit: CaseKit): BankMo
     for (let index = 0; index < uv.count; index += 1) uv.setX(index, uv.getX(index) * row.capacityHp);
     for (const y of [
       -row.offsetMm - EXTRUSION_HEIGHT_MM / 2 + 1.5,
-      -row.offsetMm - PANEL_HEIGHT_MM + EXTRUSION_HEIGHT_MM / 2 - 1.5,
+      -row.offsetMm - panelHeightOf(row.format) + EXTRUSION_HEIGHT_MM / 2 - 1.5,
     ]) {
       const extrusion = new THREE.Mesh(geometry, metal);
       extrusion.position.set(left + rowWidth / 2, y, -4.8);

@@ -1,8 +1,14 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { CASE_MODE, type Action, type Feature, type Workbench } from '../workbench/api';
 import {
+  asBuilt,
+  caseWithFormat,
   caseWithoutRow,
+  caseWithRow,
   caseWords,
+  heightWords,
+  isOwn,
+  makersFacts,
   entryOf,
   lockedOut,
   otherCase,
@@ -13,8 +19,8 @@ import {
   sizeOf,
   widened,
 } from '../model/caseChange';
-import { CASES, DOEPFER_CASE } from '../model/libraryCases';
-import { uprightRows, type CaseSize } from '../model/caseSizes';
+import { CASES, DOEPFER_CASE, OWN_CASE } from '../model/libraryCases';
+import type { CaseSize } from '../model/caseSizes';
 import { CaseBar } from './CaseBar';
 import { CaseHandles } from './CaseHandles';
 import { draftOf, followSaved, isEdited, previewOf, type CaseDraft } from './draft';
@@ -90,7 +96,6 @@ export function useCaseMode(workbench: Workbench): Feature {
   const to = draft?.to,
     entry = to && entryOf(to),
     size = to && sizeOf(to);
-  const rows = useMemo(() => (to ? uprightRows(to) : []), [to]);
   const reshape = (next: (draft: CaseDraft) => CaseDraft['to']) =>
     setDraft(current => current && { ...current, to: next(current) });
   const resize = (wanted: Partial<CaseSize>) =>
@@ -164,22 +169,30 @@ export function useCaseMode(workbench: Workbench): Feature {
   if (!draft || !preview) return { actions };
 
   const cost = toDeskWords(preview.toDesk),
-    own = entryOf(draft.from) ? [] : [draft.from.name];
+    own = [
+      ...(entryOf(draft.from) ? [] : [draft.from.name]),
+      ...(isOwn(draft.from) || isOwn(draft.to) ? [OWN_CASE] : []),
+    ];
   const choose = (name: string) =>
     reshape(({ from, to }) => {
+      if (name === OWN_CASE) return isOwn(to) ? to : from;
       const entry = CASES.find(candidate => candidate.name === name);
-      return !entry || entry === entryOf(from) ? from : otherCase(to, entry);
+      if (!entry) return from;
+      const chosen = entry === entryOf(from) ? from : otherCase(to, entry);
+      // A maker's case asked for by name is as the maker builds it.
+      return entry.builds1U ? chosen : asBuilt(chosen);
     });
+  const shallow = draft.to.rows.some(row => row.format);
   return {
     actions,
     layer: (
       <>
         <CaseBar
           cases={[...own, ...CASES.map(({ name }) => name)]}
-          chosen={entryOf(draft.to)?.name ?? draft.to.name}
+          chosen={isOwn(draft.to) ? OWN_CASE : (entryOf(draft.to)?.name ?? draft.to.name)}
           size={size}
           range={entry?.sizing.range}
-          model={size && entry?.makes(size).model}
+          model={shallow ? heightWords(draft.to) : size && makersFacts(draft.to).model}
           like={DOEPFER_CASE.sizing.like(draft.to)}
           cost={cost}
           onCase={choose}
@@ -190,9 +203,9 @@ export function useCaseMode(workbench: Workbench): Feature {
         {size && entry && (
           <CaseHandles
             follower={follower}
+            value={draft.to}
             size={size}
             range={entry.sizing.range}
-            rows={rows}
             dragging={draggedFromHp !== null}
             says={[`${size.hp} HP`, draggedFromHp !== null && cost].filter(Boolean).join(' · ')}
             onDrag={hp => {
@@ -200,8 +213,9 @@ export function useCaseMode(workbench: Workbench): Feature {
               if (hp !== size.hp) resize({ hp });
             }}
             onDrop={() => setDraggedFromHp(null)}
-            onAddRow={() => resize({ rows: size.rows + 1 })}
+            onAddRow={(at, format) => reshape(({ from, to }) => caseWithRow(to, at, format, { earlier: from }))}
             onRemoveRow={id => reshape(({ to }) => caseWithoutRow(to, id))}
+            onFormat={(id, format) => reshape(({ to }) => caseWithFormat(to, id, format))}
           />
         )}
       </>
