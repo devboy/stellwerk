@@ -6,6 +6,8 @@ export type ShadowCasters = {
   scene: THREE.Scene;
   /** Follows everything visible that casts a shadow, wherever it is now. World matrices must be current. Returns whether any shadow is another now. */
   collect(root: THREE.Object3D): boolean;
+  /** How many meshes cast a shadow. */
+  count(): number;
   dispose(): void;
 };
 
@@ -152,6 +154,7 @@ export function createShadowCasters({ casts, side }: Casting = ROOM): ShadowCast
         }
       return changed;
     },
+    count: () => casters.size,
     dispose() {
       scene.clear();
       casters.clear();

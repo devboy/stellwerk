@@ -100,7 +100,7 @@ export function createPictureRenderer(screen: Screen, exposure: number): Picture
       const drawn = new Map<string, THREE.Mesh>(),
         reflected = new Map<string, THREE.Mesh>();
       scene.traverseVisible(child => {
-        if (!(child instanceof THREE.Mesh)) return;
+        if (!(child instanceof THREE.Mesh) || child.layers.test(elsewhere)) return;
         hidden.push(child);
         drawn.set(kindOf(child), child);
         let at: THREE.Object3D | null = child;

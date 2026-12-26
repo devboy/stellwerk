@@ -24,6 +24,8 @@ export type Surroundings = {
   lift(above: (thing: string) => number): boolean;
   /** The space the cable holder takes in the world. It is screwed to the first rack and goes where that goes. */
   holderBounds(): THREE.Box3;
+  /** Whether the holder stands on the desk by itself instead. */
+  holderApart(): boolean;
   /** What cables must not go through: the things, the desk and the cable holder. */
   readonly obstacles: readonly Obstacle[];
   /** What cables hang over while nothing moves: all obstacles and the knobs. */
@@ -150,6 +152,7 @@ export function createSurroundings({
       }
       return moved;
     },
+    holderApart: () => stand.apart(),
     holderBounds: () => stand.bounds().applyMatrix4(holder.matrixWorld),
     get obstacles() {
       return obstacles;

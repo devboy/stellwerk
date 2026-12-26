@@ -37,4 +37,9 @@ test('what is in the hand is told with where it would go', () => {
     }),
     'In hand: A to Top, HP 40. Free.',
   );
+  const drop = planDrop(project, modules, { on: 'row', rowId: 'r', xHp: 40 });
+  assert.equal(
+    spokenState(project, { ...rest, hand: { kind: 'modules', modules, drop: { ...drop, error: 'It is locked.' } } }),
+    'In hand: A does not fit here. It is locked.',
+  );
 });
