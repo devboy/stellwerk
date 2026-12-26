@@ -22,10 +22,13 @@ const KIND_WORDS: Readonly<Record<Kind, string>> = {
 export const gearWords = ({ manufacturer, model, description, kind = [] }: Gear) =>
   [manufacturer, model, description, ...kind.map(word => KIND_WORDS[word])].join(' ');
 
+/** Without what nobody types: "tr8" finds the TR-8S. */
+const plain = (text: string) => text.toLocaleLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '');
+
 export function soughtGear(gear: readonly Gear[], sought: string): Gear[] {
-  const words = sought.toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const words = plain(sought).split(/\s+/).filter(Boolean);
   return gear.filter(device => {
-    const text = gearWords(device).toLocaleLowerCase();
+    const text = plain(gearWords(device));
     return words.every(word => text.includes(word));
   });
 }
