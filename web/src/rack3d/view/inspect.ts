@@ -1,13 +1,17 @@
 import * as THREE from 'three';
 import type { CableSide } from '../../model/cableInHand.ts';
 import type { CableLayer } from '../cableLayer.ts';
+import type { CableAnchor } from '../cableRoute.ts';
 import { seatKey, type CableSeats } from '../cableSeats.ts';
+import type { HeldCable } from '../heldCable.ts';
 import type { CableStand } from '../cableStand.ts';
 import { panelBox, pointBox } from '../highlights.ts';
 import type { PickPanel } from '../picker.ts';
 
 /** A point of the canvas in pixels, or null when it is out of view. */
 export type CanvasPoint = [x: number, y: number] | null;
+
+export type WorldPoint = [x: number, y: number, z: number];
 
 /** Where things are in the picture, for browser tests. Only a test build has it. */
 export type RackFacts = {
@@ -16,6 +20,10 @@ export type RackFacts = {
   holder(color: string): CanvasPoint;
   plug(cableId: string, side: CableSide): CanvasPoint;
   cable(cableId: string): CanvasPoint;
+  /** Every jack as it is now, by the key of its end: what cables are placed by. */
+  jacks(): { key: string; at: CanvasPoint; world: WorldPoint }[];
+  /** Both ends of every cable line that is drawn; the one in the hand has no id. */
+  lines(): { id: string | null; ends: [WorldPoint, WorldPoint] }[];
 };
 
 type Inspected = {
@@ -25,15 +33,28 @@ type Inspected = {
   stand: CableStand;
   panels(): ReadonlyMap<string, PickPanel>;
   seats(): CableSeats;
+  anchors: ReadonlyMap<string, CableAnchor>;
+  held: HeldCable;
 };
 
-export function inspectRack({ host, camera, cables, stand, panels, seats }: Inspected): RackFacts {
+export function inspectRack({ host, camera, cables, stand, panels, seats, anchors, held }: Inspected): RackFacts {
   const view = () => ({ width: host.clientWidth, height: host.clientHeight });
   const at = (point: THREE.Vector3 | null | undefined): CanvasPoint => {
     const box = point && pointBox(point, camera, view(), 0);
     return box ? [box.left, box.top] : null;
   };
+  const world = ({ x, y, z }: { x: number; y: number; z: number }): WorldPoint => [x, y, z];
   return {
+    jacks: () => [...anchors].map(([key, { position }]) => ({ key, at: at(position), world: world(position) })),
+    lines() {
+      const drawn = [
+        ...[...cables.pickable()].map(({ id, centers }) => ({ id: id as string | null, line: centers })),
+        { id: null, line: held.seen().line },
+      ];
+      return drawn.flatMap(({ id, line }) =>
+        line.length ? [{ id, ends: [world(line[0]!), world(line.at(-1)!)] as [WorldPoint, WorldPoint] }] : [],
+      );
+    },
     site(instanceId, siteId) {
       const panel = panels().get(instanceId),
         site = panel?.sites.find(({ id }) => id === siteId);

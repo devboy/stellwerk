@@ -1,4 +1,4 @@
-.PHONY: wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page smoke smoke-browser smoke-server
+.PHONY: wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page smoke smoke-browser smoke-server smoke-desk
 
 # The app as plain files, without a server: build/site, to be served below BASE.
 #   PROJECT  the first rack with its modules; without one, the demonstration rack
@@ -86,12 +86,16 @@ gear-page: web/node_modules
 # One run of each mode in the installed Chrome, not part of `check`. CHROME names another one.
 smoke:
 	$(MAKE) site BASE=/stellwerk/
-	$(MAKE) build
-	$(MAKE) smoke-browser smoke-server
+	$(MAKE) build VITE_TEST_HOOKS=1
+	$(MAKE) smoke-browser smoke-server smoke-desk
 
 # The scenarios alone, on what `site` and `build` have left.
 smoke-browser:
 	node --experimental-strip-types --test web/smoke/browserMode.smoke.ts
+
+# Needs a build that answers tests: `make build VITE_TEST_HOOKS=1`.
+smoke-desk:
+	node --experimental-strip-types --test web/smoke/deskCables.smoke.ts
 
 smoke-server:
 	node --experimental-strip-types --test web/smoke/serverMode.smoke.ts

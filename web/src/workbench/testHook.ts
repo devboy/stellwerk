@@ -24,6 +24,9 @@ export type WorkbenchReport = {
     id?: string,
     part?: string,
   ): { x: number; y: number } | null;
+  /** In 3D: every jack in client pixels and in the scene, and the ends of every drawn cable. */
+  jacks(): { key: string; at: { x: number; y: number } | null; world: readonly number[] }[];
+  lines(): { id: string | null; ends: readonly (readonly number[])[] }[];
 };
 
 declare global {
@@ -88,6 +91,13 @@ export function useTestHook(
             ? !document.getAnimations().some(({ playState }) => playState === 'running')
             : !!three?.atRest()),
         actions: all.map(({ id, keys = [], when }) => ({ id, keys, possible: !when || when() })),
+        jacks: () =>
+          (facts?.jacks() ?? []).map(({ key, at, world }) => ({
+            key,
+            at: at && canvas ? { x: canvas.left + at[0], y: canvas.top + at[1] } : null,
+            world,
+          })),
+        lines: () => facts?.lines() ?? [],
         place(kind, id = '', detail = '') {
           if (kind === 'grip') return centre(document.querySelectorAll('.grip button')[detail === 'to' ? 1 : 0]);
           const edge = kind === 'holder' && centre(document.querySelector(`.edge-holder [data-color="${id}"]`));
