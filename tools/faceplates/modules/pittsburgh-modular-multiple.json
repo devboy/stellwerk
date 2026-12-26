@@ -27,24 +27,6 @@
       "radius": 0
     }
   },
-  "sign": {
-    "text": "P",
-    "at": [
-      7.8,
-      125
-    ],
-    "cap": 2.6,
-    "length": 1.7,
-    "color": "$onTag",
-    "weight": 600,
-    "badge": {
-      "fill": "$tag",
-      "shape": "box",
-      "width": 3,
-      "height": 3.8,
-      "radius": 0
-    }
-  },
   "parts": [
     {
       "match": "*",
@@ -209,5 +191,15 @@
       ],
       "weight": 0.35
     }
-  ]
+  ],
+  "maker": "PGH",
+  "sign": {
+    "text": "PGH",
+    "at": [
+      5.1,
+      119.3
+    ],
+    "cap": 2.0,
+    "length": 5.6
+  }
 }

@@ -501,6 +501,10 @@
     {
       "url": "https://cdn.shopify.com/s/files/1/0591/4309/4430/products/Typhoon-White-Gold-Product-Image-scaled.jpg",
       "label": "Maker picture of the white panel"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0591/4309/4430/products/Typhoon-Magpie-Module.png",
+      "label": "Maker picture of the magpie panel"
     }
   ],
   "annotationStatus": "Places and sizes of jacks and controls are approximate.",
@@ -512,6 +516,18 @@
     {
       "id": "white",
       "name": "White"
+    },
+    {
+      "id": "magpie",
+      "name": "Magpie",
+      "controls": {
+        "bank": {
+          "xMm": 76.35
+        },
+        "time": {
+          "xMm": 5.1
+        }
+      }
     }
   ],
   "defaultVariant": "black"
