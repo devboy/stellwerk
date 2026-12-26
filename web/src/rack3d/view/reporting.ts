@@ -64,7 +64,12 @@ export type Seen = {
   elsewhere(): boolean;
   /** The space of the thing in hand or chosen, the + in the world, and the chosen cable between things. */
   desk(): { thing: THREE.Box3 | null; plus: THREE.Vector3 | null; cable: string | null };
+  /** Whether the signal flow has the desk: its things are not where their handles would act on them. */
+  flow(): boolean;
 };
+
+/** The signal flow shows the patch alone, without a handle of the desk or of a rack on it. */
+const NO_HANDLES = { thing: null, plus: null, cable: null };
 
 /** Smaller than this the holder is hard to hit, and the one at the edge takes over. */
 const HOLDER_SEEN_PX = 60;
@@ -136,7 +141,7 @@ export function createReporting(seen: Seen, reports: Reports): { report(): void;
   const reportPlaces = () => {
     const view = viewportOf(host),
       { project, selectedInstanceId, menuCableId, focusedId } = props();
-    const { thing, plus, cable: between } = seen.desk(),
+    const { thing, plus, cable: between } = seen.flow() ? NO_HANDLES : seen.desk(),
       // The menu belongs to a cable of the rack or to one between things.
       menued = menuCableId ?? between;
     const chosen = project.patch.connections.find(({ id }) => id === menuCableId),

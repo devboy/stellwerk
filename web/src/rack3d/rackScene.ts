@@ -347,6 +347,7 @@ export function createRackScene(
       hovered: look.hovered,
       besideFocus: views.besideFocus,
       elsewhere: views.occupied,
+      flow: views.showsDesk,
     },
     events,
   );
