@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 35,
   "description": "Six-input signal mixer arranged as two groups of three with their own outputs, usable for audio or CV. Discontinued.",
+  "does": [
+    "mixer"
+  ],
   "power": {
     "plus12Ma": 10,
     "minus12Ma": 10,

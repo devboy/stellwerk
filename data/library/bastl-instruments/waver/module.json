@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 24,
   "description": "Three-input mixer with two bipolar VCAs feeding a wavefolder, square shaper and pulse width modulator, plus clipping and feedback.",
+  "does": [
+    "effect",
+    "mixer"
+  ],
   "power": {
     "plus12Ma": 130,
     "minus12Ma": 85,

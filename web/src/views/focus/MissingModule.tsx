@@ -15,7 +15,8 @@ export function MissingModule({
   instance: Instance;
   definition: Definition;
 }) {
-  const sameWidth = useListed(project.definitions).filter(({ hp }) => hp === definition.hp);
+  // A plain panel of an import becomes the module by itself, so nothing is offered in its place.
+  const sameWidth = useListed(project.definitions).filter(({ hp }) => !definition.imported && hp === definition.hp);
   useArrivals();
   const wanted = sameWidth.map(({ id }) => id);
   useEffect(() => void loadModules(wanted), [wanted.join('\n')]);
@@ -24,6 +25,16 @@ export function MissingModule({
     definition,
     wanted.flatMap(id => moduleInFull(project.definitions, id) ?? []),
   ).sort((a, b) => `${a.manufacturer} ${a.model}`.localeCompare(`${b.manufacturer} ${b.model}`));
+  if (definition.imported)
+    return (
+      <section className="missing-module" aria-label="Not in the library yet">
+        <p>
+          <strong>Not in the library yet.</strong> A plain panel with the size and power from your ModularGrid file. It
+          gets its real look by itself once the library has it.
+        </p>
+        <Button onClick={() => openSheet('library')}>Look in the library</Button>
+      </section>
+    );
   return (
     <section className="missing-module" aria-label="Not in your library">
       <p>

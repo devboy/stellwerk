@@ -2,11 +2,16 @@
   "id": "mylar-melodies/random8",
   "manufacturer": "mylar melodies",
   "model": "RANDOM8",
+  "aliases": ["Random 8"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,
   "depthMm": 30,
   "description": "Eight random voltage channels triggered by a clock, each with loop, quantizer, slide and attenuator, usable for melodies, modulation or LFO-like movement.",
+  "does": [
+    "modulation",
+    "sequencer"
+  ],
   "power": {
     "plus12Ma": 60,
     "minus12Ma": 12,

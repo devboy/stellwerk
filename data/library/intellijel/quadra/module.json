@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 44,
   "description": "Four function generators for attack-decay or attack-hold-release envelopes and looping LFO shapes, with linear or exponential curves and an optional expander.",
+  "does": [
+    "modulation"
+  ],
   "power": {
     "plus12Ma": 52,
     "minus12Ma": 5,

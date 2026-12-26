@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "A whole subtractive synthesizer voice in analog circuitry: dual oscillators feeding a multimode filter and VCA, plus envelope, noise, sample and hold.",
+  "does": [
+    "source"
+  ],
   "power": {
     "plus12Ma": 140,
     "minus12Ma": 138,

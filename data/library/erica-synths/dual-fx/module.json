@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 45,
   "description": "Two stereo multi-effect units in one module, offering delay, reverb, pitch shifting and filtering programs, each with dry/wet balance, savable parameter settings and CV control.",
+  "does": [
+    "effect"
+  ],
   "power": {
     "plus12Ma": 118,
     "minus12Ma": 61,

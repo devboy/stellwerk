@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 24,
   "description": "Ten-step analog sequencer with sliders, internal voltage-controlled clock, a gate output per step and stage select inputs; also usable as a complex envelope or LFO.",
+  "does": [
+    "sequencer",
+    "modulation"
+  ],
   "power": {
     "plus12Ma": 68,
     "minus12Ma": 28,

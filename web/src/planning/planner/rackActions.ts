@@ -24,6 +24,7 @@ type RackActions = Pick<
   | 'openRack'
   | 'duplicate'
   | 'newRack'
+  | 'importRack'
   | 'addFile'
   | 'keepLinked'
   | 'rename'
@@ -76,6 +77,12 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
       attempt(async () => {
         await settle(openId);
         const id = await store.empty(openId, name, inCase);
+        return show({ id, name, createdAt: '' });
+      }),
+    importRack: (name, inCase, csv, choices) =>
+      attempt(async () => {
+        await settle(openId);
+        const id = await store.imported(openId, name, inCase, csv, choices);
         return show({ id, name, createdAt: '' });
       }),
     addFile: file =>

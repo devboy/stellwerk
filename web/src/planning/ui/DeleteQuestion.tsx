@@ -52,7 +52,7 @@ export function DeleteQuestion({
         onCancel();
       }}
     >
-      <Ask title={`Delete ${doomed.name}?`} text={text}>
+      <Ask title={`Delete ${doomed.name}?`} text={text} turn="first">
         <Button look="remove" onClick={onDelete}>
           Delete
         </Button>

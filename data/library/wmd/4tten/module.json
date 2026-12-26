@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 30,
   "description": "Four passive attenuators on sliders; with nothing patched in, each slider instead sends out a manual offset voltage from zero to five volts.",
+  "does": [
+    "utility"
+  ],
   "power": {
     "plus12Ma": 5,
     "minus12Ma": 5,

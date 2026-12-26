@@ -105,9 +105,20 @@ export function NoticeLine({
 }
 
 /** A matter that waits for an answer without stopping the work: a heading, what it is about, and what can be done. */
-export function Ask({ title, text, children }: { title: string; text: string; children: ReactNode }) {
+export function Ask({
+  title,
+  text,
+  turn,
+  children,
+}: {
+  title: string;
+  text: string;
+  /** One question is shown at a time: what takes something away comes `first`, a reminder `later`. */
+  turn?: 'first' | 'later';
+  children: ReactNode;
+}) {
   return (
-    <section className="k-ask k-solid k-ui" aria-label={title} data-covers="top">
+    <section className="k-ask k-solid k-ui" aria-label={title} data-turn={turn} data-covers="top">
       <div>
         <h2 className="k-heading">{title}</h2>
         <p className="k-small">{text}</p>
@@ -123,6 +134,7 @@ export function Sheet({
   detail,
   size = 'side',
   actions,
+  foot,
   onClose,
   children,
 }: {
@@ -130,6 +142,8 @@ export function Sheet({
   detail?: string;
   size?: 'beside' | 'side' | 'whole';
   actions?: ReactNode;
+  /** Stays at the bottom while the rest scrolls above it. */
+  foot?: ReactNode;
   onClose(): void;
   children: ReactNode;
 }) {
@@ -154,6 +168,7 @@ export function Sheet({
       <div className="k-sheet__body" tabIndex={size === 'whole' ? 0 : undefined}>
         {children}
       </div>
+      {foot && <div className="k-sheet__foot">{foot}</div>}
     </section>
   );
 }

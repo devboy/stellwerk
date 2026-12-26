@@ -5,6 +5,8 @@ import { useCompareSheet } from './ui/useCompareSheet';
 import { useFactsSheet } from './ui/useFactsSheet';
 import { useGuideSheet } from './ui/useGuideSheet';
 import { useLinkedRack } from './ui/useLinkedRack';
+import { useRackImport } from './import/useRackImport';
+import { useStandInUpgrades } from './useStandInUpgrades';
 import { LeftoverList, usePatchesSheet } from './ui/usePatchesSheet';
 import { RACKS, useRacks } from './ui/useRacks';
 import { useRackFile } from './ui/useRackFile';
@@ -14,14 +16,18 @@ import './planning.css';
 /** Racks and their variations, saved patches, comparison, the guide at the real rack, and free space. */
 export function usePlanning(workbench: Workbench): Feature {
   const { planner, problem, retry, restore } = usePlanner(workbench),
-    { sheet, openSheet } = workbench;
+    { sheet, openSheet } = workbench,
+    startImport = useRef(() => {});
   const guide = useGuideSheet(workbench, planner),
     compare = useCompareSheet(workbench, planner, guide.rebuild),
-    racks = useRacks(workbench, planner, compare.compareOutside),
+    racks = useRacks(workbench, planner, compare.compareOutside, () => startImport.current()),
     file = useRackFile(planner),
     patches = usePatchesSheet(workbench, planner),
     facts = useFactsSheet(workbench),
+    imported = useRackImport(workbench, planner),
     linked = useLinkedRack(workbench, planner);
+  startImport.current = imported.start;
+  useStandInUpgrades(workbench, planner);
   const unlock = useRef(() => {}),
     isLocked = planner?.locked ?? false,
     openName = planner?.open.name,
@@ -91,7 +97,7 @@ export function usePlanning(workbench: Workbench): Feature {
   }
   const { leftovers } = planner;
   return {
-    actions: [guide, compare, racks, file, patches, facts].flatMap(part => part.actions),
+    actions: [guide, compare, racks, imported, file, patches, facts].flatMap(part => part.actions),
     locked,
     patchName: planner.openPatch?.name,
     title: linked.title ?? racks.title,
@@ -99,6 +105,7 @@ export function usePlanning(workbench: Workbench): Feature {
     layer: (
       <>
         {guide.sheet ?? compare.sheet ?? racks.sheet ?? patches.sheet ?? facts.sheet}
+        {imported.sheet}
         {racks.question}
         {linked.card}
         {file.input}

@@ -2,11 +2,17 @@
   "id": "sylph-modular/uo-c",
   "manufacturer": "Sylph Modular",
   "model": "uO_c (micro Ornament & Crime)",
+  "aliases": ["uO_c", "micro Ornament & Crime", "uOrnament & Crime"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,
   "depthMm": 30,
   "description": "Compact Ornament and Crime multi-tool with display: quad quantizer, shift register, envelopes, LFOs and sequencer apps, using four trigger and four voltage inputs.",
+  "does": [
+    "utility",
+    "modulation",
+    "sequencer"
+  ],
   "ports": [
     {
       "id": "tr1",

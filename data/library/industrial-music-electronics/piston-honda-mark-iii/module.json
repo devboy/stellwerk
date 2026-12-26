@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 40,
   "description": "Dual digital wavetable oscillator that morphs through 512 waveforms along three axes under voltage control, with unison, frequency modulation, waveshaping input and presets.",
+  "does": [
+    "source"
+  ],
   "power": {
     "plus12Ma": 105,
     "minus12Ma": 35,

@@ -6,6 +6,9 @@
   "hp": 5,
   "panelHeightMm": 128.5,
   "description": "ADSR envelope generator with gate and retrigger inputs, which can also loop as an attack-decay cycle and so act as a simple LFO.",
+  "does": [
+    "modulation"
+  ],
   "power": {
     "plus12Ma": 22,
     "minus12Ma": 5,

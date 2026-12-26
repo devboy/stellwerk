@@ -2,11 +2,15 @@
   "id": "addac-system/addac507-random-bezier-waves",
   "manufacturer": "ADDAC System",
   "model": "ADDAC507 Random Bezier Waves",
+  "aliases": ["ADDAC507", "507 Random Bezier Waves"],
   "variant": "",
   "hp": 10,
   "panelHeightMm": 128.5,
   "depthMm": 45,
   "description": "Two random voltage generators that glide between random points with adjustable curve, like wandering LFOs, with level, offset, inverted, average and gate outputs.",
+  "does": [
+    "modulation"
+  ],
   "power": {
     "plus12Ma": 70,
     "minus12Ma": 40,

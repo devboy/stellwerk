@@ -2,11 +2,16 @@
   "id": "behringer/system-100-173",
   "manufacturer": "Behringer",
   "model": "System 100 173 Quad Gate/Multiples",
+  "aliases": ["System 100 173", "173 Quad Gate/Multiples", "System 100 173 Quad Signal Gate/Patch Bay"],
   "variant": "",
   "hp": 16,
   "panelHeightMm": 128.5,
   "depthMm": 28,
   "description": "Four voltage-controlled gates that switch buffered signals on and off by normal or inverted gate inputs, together with passive multiples for splitting signals.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
   "power": {
     "plus12Ma": 40,
     "minus12Ma": 40,

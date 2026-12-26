@@ -45,8 +45,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
     scene = view.scene!;
   const { sheet, openSheet, notify, hand } = workbench;
   const editor = useDefinitionEditor();
-  const [importDraft, setImportDraft] = useState(false),
-    [caseDirty, setCaseDirty] = useState(false);
+  const [caseDirty, setCaseDirty] = useState(false);
 
   const features = useFeatures(workbench, view),
     alone = features.find(({ exclusive }) => exclusive);
@@ -143,7 +142,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
         </p>
       </main>
       {lookOnly ? (
-        <LookCard />
+        <LookCard rack={features.find(({ title }) => title)?.title} onRead={() => workbench.camera({ to: 'rack' })} />
       ) : (
         !alone && (
           <>
@@ -172,20 +171,17 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
           </>
         )
       )}
-      {features.map(
-        (feature, index) =>
-          (!alone || feature === alone) && feature.layer && <ErrorBoundary key={index}>{feature.layer}</ErrorBoundary>,
-      )}
+      {/* A phone has the one card and nothing else over the picture. */}
+      {!lookOnly &&
+        features.map(
+          (feature, index) =>
+            (!alone || feature === alone) &&
+            feature.layer && <ErrorBoundary key={index}>{feature.layer}</ErrorBoundary>,
+        )}
 
-      <LargeSheets
-        workbench={workbench}
-        store={store}
-        editor={editor}
-        onImportDraft={setImportDraft}
-        onCaseDirty={setCaseDirty}
-      />
+      <LargeSheets workbench={workbench} store={store} editor={editor} onCaseDirty={setCaseDirty} />
       <NoticePlace store={store} view={view} workbench={workbench} />
-      {(importDraft || caseDirty || editor.dirty) && sheet === null && (
+      {(caseDirty || editor.dirty) && sheet === null && (
         <p className="drafts k-ui k-small">Unsaved work in the {caseDirty ? 'case settings' : 'library'}</p>
       )}
     </div>

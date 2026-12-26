@@ -2,11 +2,16 @@
   "id": "intellijel/dixie-ii",
   "manufacturer": "Intellijel",
   "model": "Dixie II+",
+  "aliases": ["Dixie II"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,
   "depthMm": 40,
   "description": "Analog triangle-core oscillator that works as VCO or LFO, with several waveforms, a sub-oscillator, sync, frequency modulation and pulse width control.",
+  "does": [
+    "source",
+    "modulation"
+  ],
   "power": {
     "plus12Ma": 60,
     "minus12Ma": 70,

@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 28,
   "description": "Semi-modular polyphonic synth voice with eight oscillators, wavefolder, two filters, LFO, envelope, sequencer with touch pads and a physical spring reverb.",
+  "does": [
+    "source",
+    "sequencer"
+  ],
   "power": {
     "plus12Ma": 170,
     "minus12Ma": 70,

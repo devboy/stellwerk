@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 38.1,
   "description": "Stereo reverb that ranges from delay-like echoes to dense, strange synthetic tails, with voltage control for sound design and performance.",
+  "does": [
+    "effect"
+  ],
   "power": {
     "plus12Ma": 125,
     "minus12Ma": 10,

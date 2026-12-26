@@ -1,5 +1,6 @@
 import { useEffect, useRef, type RefObject } from 'react';
 import type { Workbench } from '../../workbench/api';
+import { wheelTravel } from '../wheelTravel';
 
 /** So much wheel is one notch; a mouse wheel's click is at least this much. */
 const NOTCH_PX = 80;
@@ -20,8 +21,8 @@ export function useKnobWheel(workbench: Workbench, sheet: RefObject<HTMLElement 
       if (target.instanceId !== focusedId || part.instanceId !== focusedId) return;
       event.preventDefault();
       event.stopPropagation();
-      turned -=
-        (Math.abs(event.deltaY) > Math.abs(event.deltaX) ? event.deltaY : -event.deltaX) * (event.deltaMode ? 40 : 1);
+      const { x, y } = wheelTravel(event, 40);
+      turned -= Math.abs(y) > Math.abs(x) ? y : -x;
       const notches = Math.trunc(turned / NOTCH_PX);
       if (!notches) return;
       turned -= notches * NOTCH_PX;

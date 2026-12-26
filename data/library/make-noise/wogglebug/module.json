@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 32,
   "description": "Random voltage source with its own clock, providing sample and hold, smooth and wobbling control voltages, random gates and noisy audio oscillator outputs.",
+  "does": [
+    "modulation",
+    "source"
+  ],
   "power": {
     "plus12Ma": 50,
     "minus12Ma": 40,

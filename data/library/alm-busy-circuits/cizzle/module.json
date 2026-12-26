@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 32,
   "description": "Two phase distortion VCOs inspired by Casio CZ synths, with morphing algorithms, resonant waveforms, ring modulation, noise, chord voicings and stereo widening.",
+  "does": [
+    "source"
+  ],
   "power": {
     "plus12Ma": 65,
     "minus12Ma": 25,

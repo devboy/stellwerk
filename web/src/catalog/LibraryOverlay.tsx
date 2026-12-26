@@ -4,7 +4,6 @@ import { Button } from '../design';
 import type { Definition, Project } from '../generated/contracts';
 import { BundleImport, type ApplyBundle } from './BundleImport';
 import { CatalogEditor } from './CatalogEditor';
-import { CsvImport } from './CsvImport';
 import { exportBundle } from './exportBundle';
 import { LibraryGrid } from './LibraryGrid';
 import { duplicateDefinition, freeID } from '../model/libraryDraft';
@@ -28,7 +27,6 @@ export function LibraryOverlay({
   onCreate,
   onAddToDesk,
   onApplyBundle,
-  onImportDraft,
   onClose,
 }: {
   project: Project;
@@ -38,7 +36,6 @@ export function LibraryOverlay({
   disabled: boolean;
   editor: DefinitionEditor;
   onApplyBundle: ApplyBundle;
-  onImportDraft(open: boolean): void;
   onSave(definition: Definition): Promise<boolean>;
   onCreate(definition: Definition): Promise<boolean>;
   onAddToDesk(definitionId: string): Promise<boolean>;
@@ -155,13 +152,6 @@ export function LibraryOverlay({
       </div>
       <div className="form-page library-imports" hidden={!!definition || page !== 'import'}>
         <BundleImport project={project} disabled={disabled} onApplyBundle={onApplyBundle} />
-        <CsvImport
-          project={project}
-          disabled={disabled}
-          onSave={onSave}
-          onCreate={onCreate}
-          onDraftChange={onImportDraft}
-        />
       </div>
     </WorkspaceOverlay>
   );

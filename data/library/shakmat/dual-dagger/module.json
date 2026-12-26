@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 29,
   "description": "Two-channel VCF whose lowpass and highpass corners are set independently, with one resonance knob and CV inputs; linking the two turns it into a steep band-pass.",
+  "does": [
+    "filter"
+  ],
   "power": {
     "plus12Ma": 65,
     "minus12Ma": 80,

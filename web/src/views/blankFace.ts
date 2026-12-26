@@ -67,7 +67,10 @@ function roomFor({ ports, hp, panelHeightMm }: Definition): { room: Room; uprigh
   return { room: largest(UPRIGHT) ?? { x: 0, y: END_MM, width, height }, upright: true };
 }
 
-export function blankFace(definition: Definition, note = 'Not in your library'): BlankFace {
+export function blankFace(
+  definition: Definition,
+  note = definition.imported ? 'Not in the library yet' : 'Not in your library',
+): BlankFace {
   const { model, manufacturer, hp } = definition,
     { room, upright } = roomFor(definition);
   const along = (upright ? room.height : room.width) - 2 * EDGE_MM;

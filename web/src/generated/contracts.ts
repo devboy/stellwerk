@@ -152,6 +152,7 @@ export type Definition = {
   panelHeightMm: number;
   depthMm?: number;
   description?: string;
+  does?: ('source' | 'drum' | 'filter' | 'effect' | 'modulation' | 'sequencer' | 'mixer' | 'utility' | 'connection')[];
   passive?: boolean;
   power?: Rails;
   powerSource?: Source;
@@ -165,6 +166,8 @@ export type Definition = {
   screens?: RectMm[];
   screws?: PointMm[];
   standIn?: boolean;
+  imported?: boolean;
+  aliases?: string[];
   variants?: Variant[];
   defaultVariant?: string;
 };
@@ -296,6 +299,8 @@ export type Entry = {
   power?: Rails;
   description?: string;
   jacks?: string;
+  does?: ('source' | 'drum' | 'filter' | 'effect' | 'modulation' | 'sequencer' | 'mixer' | 'utility' | 'connection')[];
+  aliases?: string[];
   faces?: Face[];
   defaultVariant?: string;
 };
@@ -308,25 +313,57 @@ export type ModuleQuery = {
 export type LibraryModules = {
   modules: Definition[];
 };
-export type CSVUpload = {
+export type RackSheetUpload = {
+  rack?: string;
   csv: Blob;
 };
-export type ModuleDraft = {
-  moduleId: string;
-  vendorId: string | null;
-  manufacturer: string | null;
+export type Candidate = {
+  definitionId: string;
+  variant?: string;
+  maker: string;
   model: string;
   hp: number;
-  depthMm: number | null;
-  current5v: number | null;
-  currentPlus: number | null;
-  currentMin: number | null;
-  isPassive: boolean | null;
-  occurrences: number;
-  sourceRows: number[];
 };
-export type ModuleDrafts = {
-  modules: ModuleDraft[];
+export type Item = {
+  kind: string;
+  row: number;
+  xHp: number;
+  name: string;
+  maker: string;
+  hp: number;
+  depthMm?: number;
+  power?: Rails;
+  passive?: boolean;
+  status: 'found' | 'unsure' | 'missing' | 'left-out';
+  module?: Candidate;
+  suggestions: Candidate[];
+  overlaps?: boolean;
+};
+export type Sheet = {
+  rows: number;
+  widestHp: number;
+  items: Item[];
+};
+export type Choice = {
+  definitionId?: string;
+  variant?: string;
+};
+export type RackSheetBuild = {
+  rack?: string;
+  csv: string;
+  case: Case;
+  choices?: Record<string, Choice>;
+};
+export type RackPreview = {
+  project: Project;
+};
+export type Upgrade = {
+  standInId: string;
+  variant?: string;
+  definition: Definition;
+};
+export type Upgrades = {
+  upgrades: Upgrade[];
 };
 export type ModuleExport = {
   rack?: string;
@@ -425,6 +462,8 @@ export type VersionCopy = {
   empty?: boolean;
   case?: Case;
   yaml?: string;
+  csv?: string;
+  choices?: Record<string, Choice>;
   link?: string;
 };
 export type LinkOrder = {
@@ -470,16 +509,10 @@ export type PictureAddress = {
   bare?: PictureAddress;
   tone?: string;
 };
-export type CSVConflict = {
-  moduleId: string;
-  rows: number[];
-  fields: string[];
-};
 export type ContractError = {
   kind: 'conflict' | 'elsewhere' | 'invalid' | 'missing' | 'locked' | 'damaged' | 'storage' | 'unsupported' | 'malformed' | 'too-large';
   error: string;
   reasons?: string[];
-  conflicts?: CSVConflict[];
 };
 
 export type Operations = {
@@ -488,7 +521,9 @@ export type Operations = {
   exportRack(request: RackQuery, signal?: AbortSignal): Promise<SavedFile>;
   loadLibrary(signal?: AbortSignal): Promise<LibraryIndex>;
   loadModules(request: ModuleQuery, signal?: AbortSignal): Promise<LibraryModules>;
-  previewModuleCSV(request: CSVUpload, signal?: AbortSignal): Promise<ModuleDrafts>;
+  previewRackSheet(request: RackSheetUpload, signal?: AbortSignal): Promise<Sheet>;
+  buildRackSheet(request: RackSheetBuild, signal?: AbortSignal): Promise<RackPreview>;
+  standInUpgrades(request: RackQuery, signal?: AbortSignal): Promise<Upgrades>;
   exportModules(request: ModuleExport, signal?: AbortSignal): Promise<SavedFile>;
   previewModules(request: BundleUpload, signal?: AbortSignal): Promise<BundlePreview>;
   importModules(request: ModuleImport, signal?: AbortSignal): Promise<ImportedModules>;
@@ -536,13 +571,18 @@ export const TRAVEL_LIMITS = { hp: { min: 42, max: 208 }, rows: { min: 1, max: 6
 export const UNSAFE_QUERY_KEYS: readonly string[] = ['access_token', 'api_key', 'apikey', 'authorization', 'key', 'password', 'secret', 'signature', 'token'];
 /** The kind of control each type of hardware is for. */
 export const KIND_OF_CONTROL_TYPE = { 'pushbutton': 'button', 'touchpad': 'button', 'toggle': 'switch', 'rotary-selector': 'switch', 'slide': 'switch' } as const;
+export const MAX_MODULE_KINDS = 3;
+/** What a module can do, in the order and the words the user reads. */
+export const MODULE_KIND_NAMES = { 'source': 'Sound source', 'drum': 'Drums', 'filter': 'Filter', 'effect': 'Effect', 'modulation': 'Modulation', 'sequencer': 'Sequencer and clock', 'mixer': 'Mixer and VCA', 'utility': 'Utility', 'connection': 'In and out' } as const;
 export const wires: Record<OperationName, Wire> = {
   loadRack: { method: 'GET', path: 'project', fields: { rack: 'rack' }, blobs: [], reply: 'json', revision: true },
   saveRack: { method: 'PUT', path: 'project', fields: { rack: 'rack', revision: 'revision', madeIn: 'made-in', project: 'body' }, blobs: [], reply: 'json', revision: true, changes: true },
   exportRack: { method: 'GET', path: 'export', fields: { rack: 'rack' }, blobs: [], reply: 'file' },
   loadLibrary: { method: 'GET', path: 'library', fields: {  }, blobs: [], reply: 'json' },
   loadModules: { method: 'POST', path: 'library/modules', fields: {  }, blobs: [], reply: 'json' },
-  previewModuleCSV: { method: 'POST', path: 'modulargrid/csv/preview', fields: { csv: 'part,file' }, blobs: ['csv'], reply: 'json' },
+  previewRackSheet: { method: 'POST', path: 'modulargrid/rack/preview', fields: { rack: 'rack', csv: 'part,file' }, blobs: ['csv'], reply: 'json' },
+  buildRackSheet: { method: 'POST', path: 'modulargrid/rack/build', fields: { rack: 'rack' }, blobs: [], reply: 'json' },
+  standInUpgrades: { method: 'GET', path: 'modulargrid/upgrades', fields: { rack: 'rack' }, blobs: [], reply: 'json' },
   exportModules: { method: 'POST', path: 'module-bundle/export', fields: { rack: 'rack' }, blobs: [], reply: 'file' },
   previewModules: { method: 'POST', path: 'module-bundle/import/preview', fields: { bundle: 'part,bundle' }, blobs: ['bundle'], reply: 'json' },
   importModules: { method: 'POST', path: 'module-bundle/import/apply', fields: { rack: 'rack', revision: 'revision', madeIn: 'made-in', bundle: 'part,bundle', choices: 'part,choices' }, blobs: ['bundle'], reply: 'json', body: 'project', revision: true, changes: true },
@@ -571,7 +611,9 @@ export function operationsOver(invoke: (operation: OperationName, request: objec
     exportRack: (request, signal) => invoke('exportRack', request, signal) as Promise<SavedFile>,
     loadLibrary: (signal) => invoke('loadLibrary', {}, signal) as Promise<LibraryIndex>,
     loadModules: (request, signal) => invoke('loadModules', request, signal) as Promise<LibraryModules>,
-    previewModuleCSV: (request, signal) => invoke('previewModuleCSV', request, signal) as Promise<ModuleDrafts>,
+    previewRackSheet: (request, signal) => invoke('previewRackSheet', request, signal) as Promise<Sheet>,
+    buildRackSheet: (request, signal) => invoke('buildRackSheet', request, signal) as Promise<RackPreview>,
+    standInUpgrades: (request, signal) => invoke('standInUpgrades', request, signal) as Promise<Upgrades>,
     exportModules: (request, signal) => invoke('exportModules', request, signal) as Promise<SavedFile>,
     previewModules: (request, signal) => invoke('previewModules', request, signal) as Promise<BundlePreview>,
     importModules: (request, signal) => invoke('importModules', request, signal) as Promise<ImportedModules>,

@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 14,
   "description": "Passive multiple with four channels that each split one signal to three jacks; two of the channels are fed from their neighbours when unpatched.",
+  "does": [
+    "utility"
+  ],
   "passive": true,
   "powerSource": {
     "url": "https://rides-in-the-storm.de/modules/qpm",

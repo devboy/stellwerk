@@ -51,10 +51,10 @@ site: web/node_modules
 	node tools/faceplates/build.mjs build/site/faces data/library
 	go run ./cmd/site -project "$(PROJECT)"
 
-# The picture the public page shows while it loads. Render it anew after the look has changed.
+# The pictures the public page shows while it loads and in a link to it. Render them anew after the look has changed.
 still: web/node_modules
 	$(MAKE) site BASE=/
-	node web/tools/still.mjs build/site web/tools/opening.webp
+	node web/tools/still.mjs build/site web/tools/opening.webp web/tools/preview.jpg
 
 # One run of each mode in the installed Chrome, not part of `check`. CHROME names another one.
 smoke:

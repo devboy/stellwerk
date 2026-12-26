@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 26,
   "description": "Mixer for four signals with CV over volume and stereo placement, plus center and width controls that scan or crossfade between the inputs.",
+  "does": [
+    "mixer"
+  ],
   "power": {
     "plus12Ma": 50,
     "minus12Ma": 20,

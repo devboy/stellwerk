@@ -1,5 +1,5 @@
 import { backend } from '../../backend';
-import type { Case, PlanningState, PlanningWorkspace, Project } from '../../generated/contracts';
+import type { Case, Choice, PlanningState, PlanningWorkspace, Project } from '../../generated/contracts';
 import { RACK_ID } from '../model/workspace';
 
 export type Revised = { workspace: PlanningWorkspace; etag: string };
@@ -26,6 +26,16 @@ export const emptyVersion = async (fromId: string, name: string, inCase: Case, e
 /** Saves the rack of a project file as a rack of its own, named like the project in it. */
 export const fileVersion = async (yaml: string, etag: string) =>
   revised(await backend().addVersion({ fromId: '', name: '', yaml, revision: etag }));
+
+/** Saves a new rack with the modules of a ModularGrid file, beside the library of a version. */
+export const importedVersion = async (
+  fromId: string,
+  name: string,
+  inCase: Case,
+  csv: string,
+  choices: Record<string, Choice>,
+  etag: string,
+) => revised(await backend().addVersion({ fromId, name, case: inCase, csv, choices, revision: etag }));
 
 /** Saves the rack of a share link as a version of its own. */
 export const linkedVersion = async (link: string, name: string, etag: string) =>

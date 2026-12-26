@@ -30,7 +30,7 @@ Enter with nothing selected selects the first module, the arrows go on from ther
 
 ## Phones
 
-A phone or small tablet (coarse pointer in a narrow or low window) gets the picture to look at and turn: no bars, no selecting, and one card that says to open it on a computer.
+A phone or small tablet (coarse pointer in a narrow or low window) gets the picture to look at, to turn with one finger and to bring closer or slide with two: no bars, no selecting, and one card that says to open it on a computer. For a rack from a link, the same card names it, offers nothing but to look, and the rack stands clear of it.
 
 ## The bar at the top left
 
@@ -56,6 +56,10 @@ There are racks, and under a rack its variations: copies of it, to try something
 - Closing "All racks" or "Compare" gives the picture its framing back.
 
 In a window narrower than 1280 px the logo is its mark alone.
+
+## A rack from ModularGrid
+
+"Import a rack from ModularGrid…" (rack menu, search, "New rack…") or the CSV file of a rack's data sheet dropped anywhere on the page opens one screen: the name, a case that holds the file's rows (changeable), and what was found, what is not in the library yet and what is left out (1U). Where a module is in doubt it can be picked from suggestions; nothing is guessed. Nothing is saved before "Start", which makes a rack of its own. What has no place in the case lies on the desk. A module that is not in the library stands as a plain panel with its size and power, and gets its real look when the rack is opened with a library that has it.
 
 ## Tags
 

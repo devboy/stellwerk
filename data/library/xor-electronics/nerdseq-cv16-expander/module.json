@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 24,
   "description": "NerdSEQ expander giving sixteen further CV outputs plus routable envelope and LFO modulators; useless without that sequencer.",
+  "does": [
+    "sequencer",
+    "modulation"
+  ],
   "power": {
     "plus12Ma": 75,
     "minus12Ma": 35,

@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Analog ADSR envelope generator with selectable logarithmic, linear or exponential stage curves, looping and gate outputs for the individual stages.",
+  "does": [
+    "modulation"
+  ],
   "power": {
     "plus12Ma": 70,
     "minus12Ma": 35,

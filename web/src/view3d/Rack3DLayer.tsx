@@ -147,6 +147,7 @@ export function Rack3DLayer({ visible, performanceMeter, onUnavailable, children
             }}
             onOutdated={() => setProblem('outdated')}
             onFailure={() => setProblem('failed')}
+            onContextRestored={retry}
           />
         </div>
       )}

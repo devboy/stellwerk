@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 24,
   "description": "Feedback processor with a preamp VCA, envelope follower, bass and treble tone control and a voltage-controlled feedback path for distortion.",
+  "does": [
+    "effect"
+  ],
   "power": {
     "plus12Ma": 75,
     "minus12Ma": 75,

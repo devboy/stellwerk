@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 34,
   "description": "Converts MIDI from TRS or USB-C into eight control voltage and eight velocity-capable gate outputs, configurable from a phone, tablet or computer.",
+  "does": [
+    "connection"
+  ],
   "power": {
     "plus12Ma": 110,
     "minus12Ma": 20,

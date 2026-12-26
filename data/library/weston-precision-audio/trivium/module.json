@@ -7,6 +7,11 @@
   "panelHeightMm": 128.5,
   "depthMm": 26,
   "description": "Voice companion for an external oscillator: state variable filter, VCA with overdrive, an ADSR and a second attack-decay envelope.",
+  "does": [
+    "filter",
+    "mixer",
+    "modulation"
+  ],
   "power": {
     "plus12Ma": 60,
     "minus12Ma": 60,

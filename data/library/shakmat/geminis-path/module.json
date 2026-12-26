@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 29,
   "description": "Stereo VCA pair with trigger detection and a built-in modulation source for envelope-style gating, accents, sidechain ducking and auto-panning.",
+  "does": [
+    "mixer",
+    "modulation"
+  ],
   "power": {
     "plus12Ma": 50,
     "minus12Ma": 30,

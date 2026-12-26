@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 15,
   "description": "Stereo drone synth voice and effects processor with many switchable algorithms, macro-style controls, CV inputs and USB connectivity, for evolving textures and ambient sound.",
+  "does": [
+    "source",
+    "effect"
+  ],
   "power": {
     "plus12Ma": 100,
     "minus12Ma": 10,

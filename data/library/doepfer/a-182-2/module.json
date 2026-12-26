@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 20,
   "description": "Four passive three-position switches in a narrow panel for manually routing or selecting audio and control voltages between jacks.",
+  "does": [
+    "utility"
+  ],
   "passive": true,
   "powerSource": {
     "url": "https://www.doepfer.de/a1822.htm",

@@ -7,6 +7,11 @@
   "panelHeightMm": 128.5,
   "depthMm": 27,
   "description": "Four faders that attenuate or offset signals and record their movements as synced loops, with cascaded mixing, gate outputs, sample and hold and presets.",
+  "does": [
+    "utility",
+    "modulation",
+    "mixer"
+  ],
   "power": {
     "plus12Ma": 75,
     "minus12Ma": 45,

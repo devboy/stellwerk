@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 40,
   "description": "Two adder and subtractor sections that output the sum and difference of two signals; useful for CV maths, mixing, inverting and mid/side processing.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
   "power": {
     "plus12Ma": 15,
     "minus12Ma": 15,

@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Analog thru-zero VCO with a triangle core, linear FM with its own VCA, hard sync and five waveform outputs.",
+  "does": [
+    "source"
+  ],
   "power": {
     "plus12Ma": 85,
     "minus12Ma": 70,

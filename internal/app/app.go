@@ -10,7 +10,6 @@ import (
 
 	"github.com/devboy/stellwerk/internal/contract"
 	"github.com/devboy/stellwerk/internal/library"
-	"github.com/devboy/stellwerk/internal/modulargridcsv"
 	"github.com/devboy/stellwerk/internal/modulebundle"
 	"github.com/devboy/stellwerk/internal/planning"
 	"github.com/devboy/stellwerk/internal/project"
@@ -32,6 +31,7 @@ type Versions interface {
 	Restore() (planning.PlanningWorkspace, string, error)
 	AsLocked() (project.Project, error)
 	Import(name, revision string, content project.Project) (planning.PlanningWorkspace, string, error)
+	Build(fromID, name, revision string, build func(base project.Project) (project.Project, error)) (planning.PlanningWorkspace, string, error)
 	Everything() (planning.Everything, error)
 	ReplaceAll(planning.Everything) error
 	PutBack() error
@@ -199,19 +199,6 @@ func (a App) LoadModules(_ context.Context, q contract.ModuleQuery) (contract.Li
 	}
 	modules, err := a.published(q.IDs)
 	return contract.LibraryModules{Modules: modules}, err
-}
-
-func (a App) PreviewModuleCSV(_ context.Context, q contract.CSVUpload) (contract.ModuleDrafts, error) {
-	drafts, err := modulargridcsv.Parse(q.CSV)
-	if err != nil {
-		refused := contract.Because(contract.Invalid, err)
-		var conflict *modulargridcsv.ConflictError
-		if errors.As(err, &conflict) {
-			refused.Conflicts = []contract.CSVConflict{{ModuleID: conflict.ModuleID, Rows: conflict.Rows, Fields: conflict.Fields}}
-		}
-		return contract.ModuleDrafts{}, refused
-	}
-	return contract.ModuleDrafts{Modules: drafts}, nil
 }
 
 func (a App) ExportModules(_ context.Context, q contract.ModuleExport) (contract.File, error) {
@@ -423,6 +410,8 @@ func (a App) AddVersion(_ context.Context, q contract.VersionCopy) (contract.Pla
 			return contract.PlanningState{}, err
 		}
 		return planned(a.ports.Versions.Import(q.Name, q.Revision, opened))
+	case q.CSV != "":
+		return a.importRack(q)
 	case q.Empty:
 		return planned(a.ports.Versions.Empty(q.FromID, q.Name, q.Revision, q.Case))
 	}

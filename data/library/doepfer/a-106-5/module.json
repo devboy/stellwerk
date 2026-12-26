@@ -2,11 +2,15 @@
   "id": "doepfer/a-106-5",
   "manufacturer": "Doepfer",
   "model": "A-106-5",
+  "aliases": ["A-106-5 SEM"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,
   "depthMm": 55,
   "description": "Voltage-controlled 12 dB multimode filter in the SEM style, sweeping from low-pass through notch to high-pass, with a separate band-pass output.",
+  "does": [
+    "filter"
+  ],
   "power": {
     "plus12Ma": 30,
     "minus12Ma": 20,

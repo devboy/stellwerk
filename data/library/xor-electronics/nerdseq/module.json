@@ -2,11 +2,15 @@
   "id": "xor-electronics/nerdseq",
   "manufacturer": "XOR Electronics",
   "model": "NerdSEQ",
+  "aliases": ["Nerdseq Black Aluminium Front"],
   "variant": "",
   "hp": 32,
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Tracker-style sequencer for CV, gates, modulation and sample or synth audio, programmed step by step on its own screen and extendable with expanders.",
+  "does": [
+    "sequencer"
+  ],
   "power": {
     "plus12Ma": 150,
     "minus12Ma": 32,

@@ -140,30 +140,36 @@ type Control struct {
 }
 
 type Definition struct {
-	ID               string    `json:"id" yaml:"id"`
-	Manufacturer     string    `json:"manufacturer" yaml:"manufacturer"`
-	Model            string    `json:"model" yaml:"model"`
-	Variant          string    `json:"variant" yaml:"variant"`
-	HP               float64   `json:"hp" yaml:"hp"`
-	PanelHeightMM    float64   `json:"panelHeightMm" yaml:"panelHeightMm"`
-	DepthMM          float64   `json:"depthMm,omitempty" yaml:"depthMm,omitempty"`
-	Description      string    `json:"description,omitempty" yaml:"description,omitempty"`
-	Passive          bool      `json:"passive,omitempty" yaml:"passive,omitempty"`
-	Power            *Rails    `json:"power,omitempty" yaml:"power,omitempty"`
-	PowerSource      *Source   `json:"powerSource,omitempty" yaml:"powerSource,omitempty"`
-	Finish           string    `json:"finish,omitempty" yaml:"finish,omitempty"`
-	Ports            []Port    `json:"ports" yaml:"ports"`
-	Controls         []Control `json:"controls" yaml:"controls"`
-	Sources          []Source  `json:"sources" yaml:"sources"`
-	PanelAsset       *Asset    `json:"panelAsset,omitempty" yaml:"panelAsset,omitempty"`
-	ModelAsset       *Asset    `json:"modelAsset,omitempty" yaml:"modelAsset,omitempty"`
-	AnnotationStatus string    `json:"annotationStatus,omitempty" yaml:"annotationStatus,omitempty"`
+	ID            string  `json:"id" yaml:"id"`
+	Manufacturer  string  `json:"manufacturer" yaml:"manufacturer"`
+	Model         string  `json:"model" yaml:"model"`
+	Variant       string  `json:"variant" yaml:"variant"`
+	HP            float64 `json:"hp" yaml:"hp"`
+	PanelHeightMM float64 `json:"panelHeightMm" yaml:"panelHeightMm"`
+	DepthMM       float64 `json:"depthMm,omitempty" yaml:"depthMm,omitempty"`
+	Description   string  `json:"description,omitempty" yaml:"description,omitempty"`
+	// Does is what the module does, the main kind first. A user's own module may leave it out.
+	Does             []ModuleKind `json:"does,omitempty" yaml:"does,omitempty"`
+	Passive          bool         `json:"passive,omitempty" yaml:"passive,omitempty"`
+	Power            *Rails       `json:"power,omitempty" yaml:"power,omitempty"`
+	PowerSource      *Source      `json:"powerSource,omitempty" yaml:"powerSource,omitempty"`
+	Finish           string       `json:"finish,omitempty" yaml:"finish,omitempty"`
+	Ports            []Port       `json:"ports" yaml:"ports"`
+	Controls         []Control    `json:"controls" yaml:"controls"`
+	Sources          []Source     `json:"sources" yaml:"sources"`
+	PanelAsset       *Asset       `json:"panelAsset,omitempty" yaml:"panelAsset,omitempty"`
+	ModelAsset       *Asset       `json:"modelAsset,omitempty" yaml:"modelAsset,omitempty"`
+	AnnotationStatus string       `json:"annotationStatus,omitempty" yaml:"annotationStatus,omitempty"`
 	// Screens are the glass areas in panel millimetres.
 	Screens *[]RectMm `json:"screens,omitempty" yaml:"screens,omitempty"`
 	// Screws are the mounting screws in panel millimetres. Absent places them by width; empty means none.
 	Screws *[]PointMm `json:"screws,omitempty" yaml:"screws,omitempty"`
 	// StandIn marks a module that is not in the library. It has only what the rack knows about it.
 	StandIn bool `json:"standIn,omitempty" yaml:"standIn,omitempty"`
+	// Imported marks a stand-in that came with a ModularGrid rack; it turns into the module once the library has it.
+	Imported bool `json:"imported,omitempty" yaml:"imported,omitempty"`
+	// Aliases are other names the module is known by.
+	Aliases []string `json:"aliases,omitempty" yaml:"aliases,omitempty"`
 	// Variants are the faceplates the module comes with, if there is more than one look to tell apart.
 	Variants       []Variant `json:"variants,omitempty" yaml:"variants,omitempty"`
 	DefaultVariant string    `json:"defaultVariant,omitempty" yaml:"defaultVariant,omitempty"`

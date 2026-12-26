@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Compact mixer that sums six inputs into one output, with a linear level knob for each channel, for audio signals in a small rack space.",
+  "does": [
+    "mixer"
+  ],
   "power": {
     "plus12Ma": 22,
     "minus12Ma": 5,

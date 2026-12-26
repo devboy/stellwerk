@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 24,
   "description": "Dual envelope generator that outputs several multistage shapes at once from shared controls, with voltage control, gate and trigger inputs and end pulses for looping or chaining.",
+  "does": [
+    "modulation"
+  ],
   "power": {
     "plus12Ma": 90,
     "minus12Ma": 60,

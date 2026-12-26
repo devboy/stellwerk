@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 24,
   "description": "Six-channel modulation source that outputs LFOs, envelopes or recorded CV automation, clocked and organised in saveable banks.",
+  "does": [
+    "modulation",
+    "sequencer"
+  ],
   "power": {
     "plus12Ma": 100,
     "minus12Ma": 35,

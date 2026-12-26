@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 32,
   "description": "Six-channel master clock that divides and multiplies a tapped or external tempo, shifts each output in time and stores the settings.",
+  "does": [
+    "sequencer"
+  ],
   "power": {
     "plus12Ma": 46,
     "minus12Ma": 0,

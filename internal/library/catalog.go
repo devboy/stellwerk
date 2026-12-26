@@ -28,6 +28,9 @@ type Entry struct {
 	Description   string         `json:"description,omitempty"`
 	// Jacks are the labels of its jacks.
 	Jacks string `json:"jacks,omitempty"`
+	// Does is what the module does, the main kind first; Aliases are other names it is known by.
+	Does    []project.ModuleKind `json:"does,omitempty"`
+	Aliases []string             `json:"aliases,omitempty"`
 	// Faces are its faceplates, where there is more than one to choose from.
 	Faces          []Face `json:"faces,omitempty"`
 	DefaultVariant string `json:"defaultVariant,omitempty"`
@@ -49,11 +52,21 @@ func EntryOf(d project.Definition) Entry {
 	e := Entry{
 		ID: d.ID, Manufacturer: d.Manufacturer, Model: d.Model, Variant: d.Variant, HP: d.HP, PanelHeightMM: d.PanelHeightMM,
 		DepthMM: d.DepthMM, Power: d.Power, Description: d.Description, Jacks: strings.Join(labels, " "), DefaultVariant: d.DefaultVariant,
+		Does: d.Does, Aliases: d.Aliases,
 	}
 	for _, v := range d.Variants {
 		e.Faces = append(e.Faces, Face{ID: v.ID, Name: v.Name, Finish: v.Finish})
 	}
 	return e
+}
+
+// Outline is the module as far as its entry knows it: enough to recognise it.
+func (e Entry) Outline() project.Definition {
+	d := project.Definition{ID: e.ID, Manufacturer: e.Manufacturer, Model: e.Model, HP: e.HP, PanelHeightMM: e.PanelHeightMM, Aliases: e.Aliases, DefaultVariant: e.DefaultVariant}
+	for _, f := range e.Faces {
+		d.Variants = append(d.Variants, project.Variant{ID: f.ID, Name: f.Name, Finish: f.Finish})
+	}
+	return d
 }
 
 // Index lists the modules of the library.

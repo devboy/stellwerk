@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Dual analog VCO with through-zero FM and five outputs per oscillator; the right one can sync to the left, and both can run as LFOs.",
+  "does": [
+    "source",
+    "modulation"
+  ],
   "power": {
     "plus12Ma": 125,
     "minus12Ma": 95,

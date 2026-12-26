@@ -18,6 +18,8 @@ export type Rack3DProps = RackSceneProps & {
   onUnavailable(): void;
   onOutdated(): void;
   onFailure(): void;
+  /** The graphics context was taken away and is back, empty: the view has to be built anew. */
+  onContextRestored(): void;
 };
 
 /** What the pointer is on, in the words both views share. */
@@ -61,11 +63,12 @@ export function Rack3D(props: Rack3DProps) {
   useLayoutEffect(followPlaces);
 
   useEffect(() => {
-    if (!hostRef.current) return;
+    const host = hostRef.current;
+    if (!host) return;
     let created: RackScene;
     try {
       created = createRackScene(
-        hostRef.current,
+        host,
         () => propsRef.current,
         {
           onPlacesMoved(...moved) {
@@ -90,7 +93,11 @@ export function Rack3D(props: Rack3DProps) {
     sceneRef.current = created;
     setScene(created);
     propsRef.current.onScene3D(created);
+    // The canvas announces it to itself; only on the way down does anybody else hear of it.
+    const restored = () => propsRef.current.onContextRestored();
+    host.addEventListener('webglcontextrestored', restored, true);
     return () => {
+      host.removeEventListener('webglcontextrestored', restored, true);
       sceneRef.current = null;
       propsRef.current.onScene3D(null);
       setScene(null);

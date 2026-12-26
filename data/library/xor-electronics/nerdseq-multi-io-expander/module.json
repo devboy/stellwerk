@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 40,
   "description": "NerdSEQ expander adding TRS-A and USB MIDI, two I2C ports, an encoder and three extra buttons for entering notes and values.",
+  "does": [
+    "connection",
+    "sequencer"
+  ],
   "power": {
     "plus12Ma": 20,
     "minus12Ma": 0,
