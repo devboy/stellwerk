@@ -5,8 +5,12 @@
 .files-found { display: grid; justify-items: start; gap: var(--gap-2); }
 .files-where { display: grid; justify-items: start; gap: var(--gap-2); }
 .files-more { display: grid; justify-items: start; gap: var(--gap-2); padding-top: var(--gap-4); border-top: 1px solid var(--hairline-faint); }
+.files-examples { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; margin-inline: -12px; }
+.files-examples > .k-heading { padding-inline: 12px; }
 .files-formats { display: flex; flex-wrap: wrap; gap: var(--gap-2); }
 /* In a narrow window the page takes the width, below both bars. */
 @media (max-width: 600px) {
   .k-sheet--beside:has(.files-page) { --wide: calc(100vw - 2 * var(--edge)); top: 122px; }
 }
+/* What an example is, is read whole. */
+.files-examples .k-row__text > small { white-space: normal; }
