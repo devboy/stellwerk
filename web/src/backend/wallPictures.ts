@@ -3,7 +3,7 @@
  * carries, from the repository's `wall` branch, and the folder the user keeps beside their data, which only the server on
  * their own computer has.
  */
-import { groupByName } from '../rack3d/scenery/wallGroups.ts';
+import { groupByName } from '../model/wallGroups.ts';
 import { versioned } from './versioned.ts';
 
 /** `width` is that of the print in millimetres; without it, it is as large as a picture may be. */

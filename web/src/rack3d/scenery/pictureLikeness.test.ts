@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { likeness, samePicture } from './pictureLikeness.ts';
-import { groupByName } from './wallGroups.ts';
 
 const picture = (width: number, height: number, grey: (x: number, y: number) => number) => {
   const data = new Uint8Array(width * height * 4);
@@ -22,10 +21,4 @@ test('the same picture is known at another size, another one and another cut are
     ),
   );
   assert.ok(!samePicture(one, picture(500, 400, slope)));
-});
-
-test('files of the folder belong together by the name before their last part', () => {
-  assert.equal(groupByName('1-tresor-25-years-front.jpg'), groupByName('2-tresor-25-years-lineup.jpg'));
-  assert.equal(groupByName('3-tresor-25-years-front.jpg'), 'tresor-25-years');
-  assert.equal(groupByName('poster.png'), undefined);
 });
