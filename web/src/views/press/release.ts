@@ -20,7 +20,7 @@ export function endCarry(
   const { target } = surface.aim(at, false);
   holder.end();
   const meant = meaningOfPress({ target, hand: surface.hand() }).click;
-  if (endsCarrying(meant)) clicks.click(meant, target, at.shiftKey);
+  if (endsCarrying(meant, target)) clicks.click(meant, target, at.shiftKey);
 }
 
 /** The button comes up again after a press on the view. */

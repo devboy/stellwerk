@@ -108,7 +108,7 @@ export function RackOverlays(props: Props) {
           ];
       }
     });
-    const menuElement = elements.current.get('menu'),
+    const menuElement = elements.current.get('menu') ?? elements.current.get('deskMenu'),
       covering = menuElement ? [...(obstacles ?? []), ...noticeBox(menuElement)] : obstacles;
     for (const [key, at] of arrangement(floating, view, covering)) {
       const { style } = elements.current.get(key as Slot)!;

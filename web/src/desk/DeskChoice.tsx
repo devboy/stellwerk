@@ -17,7 +17,7 @@ type Props = {
   onClose(): void;
 };
 
-const ARROWS: Readonly<Record<string, number>> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -3, ArrowDown: 3 };
+const ARROWS: Readonly<Record<string, number>> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -2, ArrowDown: 2 };
 
 /** What can be put on the desk, each with what it takes of it, to scale. */
 export function DeskChoice({ gear, racks, onGear, onRack, onClose }: Props) {
