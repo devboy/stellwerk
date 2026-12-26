@@ -24,29 +24,55 @@ type Props = {
   onBack(): void;
 };
 
-/** A width that can be typed; it counts when the field is left or Enter is pressed. */
-function WidthField({ hp, onHp }: { hp: number; onHp(hp: number): void }) {
-  const [typed, setTyped] = useState(String(hp));
-  useEffect(() => setTyped(String(hp)), [hp]);
+/** A size in a unit: typed, where it counts when the field is left or Enter is pressed, or one of the usual ones. */
+function SizeField({
+  name,
+  unit,
+  value,
+  common,
+  onValue,
+}: {
+  name: string;
+  unit: string;
+  value: number;
+  common: readonly number[];
+  onValue(value: number): void;
+}) {
+  const [typed, setTyped] = useState(String(value));
+  useEffect(() => setTyped(String(value)), [value]);
   const take = (event?: FormEvent) => {
     event?.preventDefault();
     const wanted = Math.round(Number(typed));
-    if (typed.trim() && Number.isFinite(wanted)) onHp(wanted);
-    setTyped(String(hp));
+    if (typed.trim() && Number.isFinite(wanted)) onValue(wanted);
+    setTyped(String(value));
   };
   return (
-    <form className="case-bar__width" onSubmit={take}>
-      <input
-        type="text"
-        inputMode="numeric"
-        aria-label="Width in HP"
-        value={typed}
-        maxLength={3}
-        onChange={event => setTyped(event.target.value)}
-        onBlur={() => take()}
-      />
-      <span aria-hidden="true">HP</span>
-    </form>
+    <div className="case-bar__group" role="group" aria-label={name}>
+      <form className="case-bar__width" onSubmit={take}>
+        <input
+          type="text"
+          inputMode="numeric"
+          aria-label={`${name} in ${unit}`}
+          value={typed}
+          maxLength={3}
+          onChange={event => setTyped(event.target.value)}
+          onBlur={() => take()}
+        />
+        <span aria-hidden="true">{unit}</span>
+      </form>
+      {common.map(option => (
+        <button
+          key={option}
+          type="button"
+          className="case-bar__common"
+          aria-pressed={value === option}
+          aria-label={`${option} ${unit}`}
+          onClick={() => onValue(option)}
+        >
+          {option}
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -96,7 +122,11 @@ function Stepper({
 export function CaseBar({ cases, chosen, size, range, model, like, cost, onCase, onSize, onDone, onBack }: Props) {
   return (
     <div className="case-bar-place" data-covers="bottom">
-      <div className="case-bar k-bar k-ui" role="toolbar" aria-label="Case">
+      <div
+        className={`case-bar k-bar k-ui${size?.depth === undefined ? '' : ' case-bar--many'}`}
+        role="toolbar"
+        aria-label="Case"
+      >
         <Choice
           label="Case"
           value={chosen}
@@ -105,21 +135,7 @@ export function CaseBar({ cases, chosen, size, range, model, like, cost, onCase,
         />
         {size && range ? (
           <>
-            <div className="case-bar__group" role="group" aria-label="Width">
-              <WidthField hp={size.hp} onHp={hp => onSize({ hp })} />
-              {range.commonHp.map(hp => (
-                <button
-                  key={hp}
-                  type="button"
-                  className="case-bar__common"
-                  aria-pressed={size.hp === hp}
-                  aria-label={`${hp} HP`}
-                  onClick={() => onSize({ hp })}
-                >
-                  {hp}
-                </button>
-              ))}
-            </div>
+            <SizeField name="Width" unit="HP" value={size.hp} common={range.commonHp} onValue={hp => onSize({ hp })} />
             <Stepper
               name="Rows"
               what="row"
@@ -149,6 +165,23 @@ export function CaseBar({ cases, chosen, size, range, model, like, cost, onCase,
                   { value: 'with', label: 'With base' },
                 ]}
                 onChange={base => onSize({ base: base === 'with' })}
+              />
+            )}
+            {size.depth !== undefined && range.depth && (
+              <SizeField
+                name="Depth"
+                unit="mm"
+                value={size.depth}
+                common={range.depth.common}
+                onValue={depth => onSize({ depth })}
+              />
+            )}
+            {size.tilt !== undefined && range.tilts && (
+              <Choice
+                label="Tilt"
+                value={String(size.tilt)}
+                options={range.tilts.map(tilt => ({ value: String(tilt), label: tilt ? `${tilt}°` : 'Flat' }))}
+                onChange={tilt => onSize({ tilt: Number(tilt) })}
               />
             )}
             {model && <span className="case-bar__model">{model}</span>}

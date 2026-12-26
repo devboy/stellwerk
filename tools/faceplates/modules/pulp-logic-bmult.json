@@ -1,0 +1,101 @@
+{
+  "variants": {
+    "pulp-logic/bmult": {
+      "panel": "#19191b",
+      "ink": "#f2f2ee",
+      "lamp": "#c9cbcc",
+      "finish": "satin"
+    }
+  },
+  "screwStyle": "hole",
+  "maker": "",
+  "name": "BMULT",
+  "title": {
+    "at": [
+      15.2,
+      3.0
+    ],
+    "cap": 2.7,
+    "length": 12
+  },
+  "parts": [
+    {
+      "match": "jack:*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 15.5,
+      "y": 21.7,
+      "d": 3.4,
+      "color": "$lamp"
+    }
+  ],
+  "print": [
+    {
+      "text": "IN",
+      "at": [
+        7.9,
+        20.6
+      ],
+      "cap": 2.2,
+      "length": 3.0
+    },
+    {
+      "line": [
+        [
+          10.6,
+          20.6
+        ],
+        [
+          12.2,
+          20.6
+        ],
+        [
+          13.5,
+          21.3
+        ]
+      ]
+    },
+    {
+      "line": [
+        [
+          17.3,
+          20.2
+        ],
+        [
+          19.8,
+          17.6
+        ]
+      ],
+      "arrow": "end"
+    },
+    {
+      "line": [
+        [
+          13.7,
+          23.2
+        ],
+        [
+          11.2,
+          25.8
+        ]
+      ],
+      "arrow": "end"
+    },
+    {
+      "line": [
+        [
+          17.3,
+          23.2
+        ],
+        [
+          19.9,
+          25.8
+        ]
+      ],
+      "arrow": "end"
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import { RACK_ID } from '../../planning/model/workspace.ts';
 import {
   createSession,
   START,
+  type About,
   type Change,
   type Document,
   type Histories,
@@ -53,7 +54,7 @@ export function createRacks(racks: Racks, histories: Histories) {
     /** Reads the rack at hand again. */
     reload: () => hub.atHand()?.load() ?? take(wanted?.rack ? wanted : null),
     follow: hub.follow,
-    commit: (change: Change, lead?: ReadonlySet<string>, named?: { title: string }) =>
+    commit: (change: Change, lead?: ReadonlySet<string>, named?: Omit<About, 'lead'>) =>
       hub.make(session => session.commit(change, lead, named)),
     applyBundle: (bundle: File, choices: ModuleChoice[], target: Project, matches: (stored: Project) => boolean) =>
       hub.make(session => session.applyBundle(bundle, choices, target, matches)),

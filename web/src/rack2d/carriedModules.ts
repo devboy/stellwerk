@@ -3,7 +3,16 @@ import { NOWHERE, offsetsInHand, type Aim, type DropPlan, type ModulesInHand } f
 import { HP_MM } from '../generated/contracts.ts';
 import { indexProject } from '../model/projectIndex.ts';
 import type { Bounds, Point } from './camera.ts';
-import { contains, deskLayout, moduleSize, placedBounds, rowReach, type RackLayout } from './rackLayout.ts';
+import {
+  contains,
+  deskLayout,
+  moduleSize,
+  placedBounds,
+  rowReach,
+  TITLE_STRIP_MM,
+  type RackLayout,
+} from './rackLayout.ts';
+import { takes } from '../model/rowFormat.ts';
 
 /** `project` has the hand in it, `layout` shows the rack without a module that is only in the hand. */
 export type Carrying = { project: Project; layout: RackLayout; hand: ModulesInHand; drop: DropPlan };
@@ -47,7 +56,10 @@ export function carriedPlaces({ project, layout, hand, drop }: Carrying, pointer
         definition = definitionOf(project, instanceId);
       if (row && definition) places.set(instanceId, placedBounds(row, definition, xHp));
     }
-  const pitch = layout.rows.length > 1 ? layout.rows[1]!.bounds.y - layout.rows[0]!.bounds.y : 0;
+  // From one row that takes the leader to the next, as if they were neighbours.
+  const leader = definitionOf(project, hand.leader),
+    own = layout.rows.find(({ row }) => leader && takes(row, leader)),
+    pitch = own ? own.bounds.height + TITLE_STRIP_MM : 0;
   /** Shows the block, or those of it that are wanted, around the place of its leader. */
   const around = ({ x, y }: Point, wanted: (id: string) => boolean) => {
     for (const [id, { rows, hp }] of offsetsInHand(project, hand)) {

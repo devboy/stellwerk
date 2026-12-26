@@ -1,3 +1,5 @@
+import type { Project } from '../generated/contracts';
+import { formatOf } from '../model/rowFormat';
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { HintLine, Search, type Result } from '../design';
 import { loadModules, moduleInFull, useArrivals, useLibrary } from '../client/library';
@@ -61,6 +63,15 @@ function drawnFrom(held: readonly Definition[], listed: ReadonlyMap<string, Defi
 const AROUND = 12;
 
 /** Finds a module by its name, maker, width or what it does, and puts it into the hand. What is found stands in front of the rack meanwhile. */
+/** Where there is room for a found module. Picking up a 1U module that no row takes opens one. */
+function roomWords(project: Project, { definition, fitsIn }: FoundModule): string {
+  if (fitsIn) return `fits in ${fitsIn}`;
+  const format = formatOf(definition);
+  return format && !project.case.rows.some(row => row.format === format)
+    ? 'gets a 1U row'
+    : 'no free place wide enough';
+}
+
 export function ModuleSearch({ workbench }: { workbench: WorkbenchInside }) {
   const { project, view, openSheet, takeModules, takeNewModule, showFound, notify } = workbench;
   const lastPanels = useLastPanels(),
@@ -80,7 +91,7 @@ export function ModuleSearch({ workbench }: { workbench: WorkbenchInside }) {
           group: found.instance ? 'On the desk' : 'Library',
           title: found.name,
           note: found.excerpt ?? summaryOf(found.definition),
-          detail: `${found.definition.manufacturer} · ${found.fitsIn ? `fits in ${found.fitsIn}` : 'no free place wide enough'}`,
+          detail: `${found.definition.manufacturer} · ${roomWords(project, found)}`,
           forms: found.panels.length
             ? {
                 names: found.panels.map(({ name }) => name),

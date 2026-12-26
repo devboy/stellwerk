@@ -1,0 +1,80 @@
+{
+  "id": "pulp-logic/atten-a",
+  "manufacturer": "Pulp Logic",
+  "model": "Atten-A",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 43.18,
+  "depthMm": 15,
+  "description": "Passive attenuator tile with an audio taper, for turning a signal down without power. It suits levels of sound better than control voltages.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 6.8,
+      "yMm": 12.8,
+      "direction": "in",
+      "diameterMm": 8.8,
+      "nut": "hex"
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 22.4,
+      "yMm": 12.8,
+      "direction": "out",
+      "diameterMm": 8.8,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "Level",
+      "xMm": 15.2,
+      "yMm": 31.6,
+      "kind": "knob",
+      "diameterMm": 11.6,
+      "color": "#161618",
+      "grip": "scalloped",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pulplogic.com/product/atten-a-2/",
+      "label": "Maker product page: 6 HP, 15 mm deep, passive, front picture"
+    },
+    {
+      "url": "https://pulplogic.com/1u_tiles/",
+      "label": "Maker page: 1U tiles are 43.18 mm high, their power plug and rails"
+    }
+  ],
+  "screws": [
+    {
+      "x": 4.0,
+      "y": 2.6
+    },
+    {
+      "x": 26.4,
+      "y": 2.6
+    },
+    {
+      "x": 4.0,
+      "y": 40.6
+    },
+    {
+      "x": 26.4,
+      "y": 40.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Atten A",
+    "Atten-A Tile"
+  ]
+}

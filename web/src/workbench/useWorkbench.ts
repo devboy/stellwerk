@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { isOffered } from '../model/offeredRows';
 import { lockModules } from '../model/commands';
 import type { SceneProps } from '../views/scene';
 import { cableIds, NOTHING, oneCable, oneModule } from '../model/selection';
@@ -58,6 +59,13 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     },
     onPlaced: (ids, leader) => select({ kind: 'modules', ids, primary: leader }),
   });
+  // A case that opens rows for what is in the hand, or closes them again, has to be seen as a whole.
+  const offering = !!hand.shown?.case.rows.some(row => isOffered(row.id));
+  const offered = useRef(offering);
+  useEffect(() => {
+    if (offered.current !== offering) camera({ to: 'rack' });
+    offered.current = offering;
+  }, [offering]);
   const turning = useTurning(shown?.project ?? casing?.project ?? hand.shown, change);
   const project = turning.shown;
   const { sheet, openSheet, focusedId, focus, setFocused } = useSheets({

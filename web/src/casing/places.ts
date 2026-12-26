@@ -44,7 +44,20 @@ export function rowEnds({ corners: [topLeft, topRight, bottomRight, bottomLeft] 
   return { left, right, half: Math.hypot(bottomLeft.x - topLeft.x, bottomLeft.y - topLeft.y) / 2 };
 }
 
-/** Where the handle of the width and the one for another row belong, and where one more HP leads on screen. */
+type Line = readonly [left: ScreenPoint, right: ScreenPoint];
+
+/** The lines a row can go in at: on top, between two rows, below. */
+function gapLines(rows: readonly RowOnScreen[]): Line[] {
+  return Array.from({ length: rows.length + 1 }, (_, at): Line => {
+    const above = rows[at - 1]?.corners,
+      below = rows[at]?.corners;
+    if (!above) return [below![0], below![1]];
+    if (!below) return [above[3], above[2]];
+    return [between(above[3], below[0]), between(above[2], below[1])];
+  });
+}
+
+/** Where the handles of the width and of the rows belong, and where one more HP leads on screen. */
 export function handlePlaces(rows: readonly RowOnScreen[]) {
   const top = rows[0];
   if (!top) return null;
@@ -53,7 +66,7 @@ export function handlePlaces(rows: readonly RowOnScreen[]) {
     last = ends.at(-1)!;
   return {
     side: between(first.right, last.right),
-    above: between(top.corners[0], top.corners[1]),
+    gaps: gapLines(rows),
     perHp: { x: (first.right.x - first.left.x) / top.hp, y: (first.right.y - first.left.y) / top.hp },
     ends,
   };

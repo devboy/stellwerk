@@ -36,6 +36,10 @@ type Versions interface {
 	Everything() (planning.Everything, error)
 	ReplaceAll(planning.Everything) error
 	PutBack() error
+	Receive(wanted, origin, revision string, content project.Project, passport planning.Passport) (planning.PlanningWorkspace, string, error)
+	HandOver(versionID string, leaving func(project.Project) (project.Project, string, error)) (planning.RackVersion, project.Project, planning.Passport, error)
+	Arrived(versionID string, arrived planning.Passport) ([]string, error)
+	Restate(versionID string, states []string, present bool) error
 }
 
 // Pictures keeps panel pictures. Read gives any picture a module may refer to; Restore keeps one that was stored before.
