@@ -14,7 +14,7 @@ There are no modes. What a click does follows from what is in the hand.
 
 - Shift-click adds a module or a cable to the selection or takes it out. Shift-drag draws a box around modules; it does not collect cables. While cables are selected, Shift is for cables: one close by wins over what is behind it, and a Shift-click that only hits a module or nothing changes nothing. Right-drag or Space-drag pans. In 2D the rack stays in the picture and below the bars at the top: while it fits into the window it can't leave it, and once it is larger its edge comes in by 12 % of the window at most, slowing down before it ends there.
 - Double-click on a module goes into focus. Out again: a double-click on it, a click on the dark beside the group, "Back" at the bottom, F or Escape. The module stays selected.
-- In focus the module is always framed the same, straight on beside the words, wherever the camera was. Scrolling goes from there to close enough to read the smallest print and a little back, a drag moves along the module, and it never leaves the picture. 0 shows it whole again. Leaving goes back to where the camera was.
+- In focus the module is always framed the same, straight on beside the words, wherever the camera was. Scrolling goes from there to close enough to read the smallest print and a little back, a drag moves along the module, and it never leaves the picture. 0 shows it whole again. While the module lies under the words beside it, they step back; Tab brings them out on ground of their own. Leaving goes back to where the camera was.
 
 ## The first steps
 
