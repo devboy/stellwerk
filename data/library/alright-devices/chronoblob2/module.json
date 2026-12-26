@@ -2,9 +2,7 @@
   "id": "alright-devices/chronoblob2",
   "manufacturer": "Alright Devices",
   "model": "Chronoblob2",
-  "aliases": [
-    "Chronoblob 2"
-  ],
+  "aliases": ["Chronoblob 2", "Chronoblob²"],
   "variant": "",
   "hp": 12,
   "panelHeightMm": 128.5,

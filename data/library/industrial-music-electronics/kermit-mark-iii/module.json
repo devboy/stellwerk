@@ -2,6 +2,7 @@
   "id": "industrial-music-electronics/kermit-mark-iii",
   "manufacturer": "Industrial Music Electronics",
   "model": "Kermit Mark III",
+  "aliases": ["Kermit MK III", "Kermit Mk3", "IME2063-3"],
   "variant": "",
   "hp": 12,
   "panelHeightMm": 128.5,

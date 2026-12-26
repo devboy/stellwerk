@@ -2,10 +2,7 @@
   "id": "takaab/2lpg-v2",
   "manufacturer": "Takaab",
   "model": "2LPG v2",
-  "aliases": [
-    "2LPG",
-    "Takaab 2LPG"
-  ],
+  "aliases": ["2LPG", "Takaab 2LPG", "2LPG Dual Passive Low Pass Gate"],
   "variant": "",
   "hp": 2,
   "panelHeightMm": 128.5,

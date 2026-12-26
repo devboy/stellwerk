@@ -2,10 +2,7 @@
   "id": "ajh-synth/minimod-vcf",
   "manufacturer": "AJH Synth",
   "model": "MiniMod VCF",
-  "aliases": [
-    "MiniMod Transistor Ladder Filter",
-    "MiniMod Transistor Ladder Filter Dark Edition"
-  ],
+  "aliases": ["MiniMod Transistor Ladder Filter", "MiniMod Transistor Ladder Filter Dark Edition", "MiniMod Ladder Filter"],
   "variant": "",
   "hp": 14,
   "panelHeightMm": 128.5,

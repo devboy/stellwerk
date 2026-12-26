@@ -2,6 +2,7 @@
   "id": "expert-sleepers/fhx-8gt",
   "manufacturer": "Expert Sleepers",
   "model": "FHX-8GT",
+  "aliases": ["FHX-8GT Gate Expander", "FHX-8GT Gate Expander for FH-2"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

@@ -2,10 +2,7 @@
   "id": "behringer/1630",
   "manufacturer": "Behringer",
   "model": "Bode Frequency Shifter 1630",
-  "aliases": [
-    "1630",
-    "Bode Frequency Shifter"
-  ],
+  "aliases": ["1630", "Bode Frequency Shifter", "1630 Bode Frequency Shifter"],
   "variant": "",
   "hp": 14,
   "panelHeightMm": 128.5,

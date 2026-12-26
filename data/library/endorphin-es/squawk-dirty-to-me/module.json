@@ -2,10 +2,7 @@
   "id": "endorphin-es/squawk-dirty-to-me",
   "manufacturer": "Endorphin.es",
   "model": "Squawk Dirty To Me",
-  "aliases": [
-    "Sqwk Dirty",
-    "SQWK DIRTY"
-  ],
+  "aliases": ["Sqwk Dirty", "SQWK DIRTY", "Squawk Dirty"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,

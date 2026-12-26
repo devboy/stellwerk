@@ -2,6 +2,7 @@
   "id": "expert-sleepers/es-6",
   "manufacturer": "Expert Sleepers",
   "model": "ES-6",
+  "aliases": ["ES-6 mk3", "ES-6 mk2"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

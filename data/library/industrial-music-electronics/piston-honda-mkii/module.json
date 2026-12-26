@@ -2,6 +2,7 @@
   "id": "industrial-music-electronics/piston-honda-mkii",
   "manufacturer": "Industrial Music Electronics",
   "model": "Piston Honda MKII",
+  "aliases": ["Piston Honda Mk2", "HM1991-2"],
   "variant": "",
   "hp": 17,
   "panelHeightMm": 128.5,

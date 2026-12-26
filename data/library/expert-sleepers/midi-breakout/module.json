@@ -2,9 +2,7 @@
   "id": "expert-sleepers/midi-breakout",
   "manufacturer": "Expert Sleepers",
   "model": "MIDI breakout",
-  "aliases": [
-    "Disting mk4 MIDI breakout"
-  ],
+  "aliases": ["Disting mk4 MIDI breakout", "DIN MIDI breakout"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

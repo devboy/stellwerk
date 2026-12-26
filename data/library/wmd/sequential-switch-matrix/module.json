@@ -2,6 +2,7 @@
   "id": "wmd/sequential-switch-matrix",
   "manufacturer": "WMD",
   "model": "Sequential Switch Matrix",
+  "aliases": ["SSM", "Sequential Switch Matrix (SSM)"],
   "variant": "",
   "hp": 16,
   "panelHeightMm": 128.5,

@@ -2,6 +2,7 @@
   "id": "pittsburgh-modular/lifeforms-sv-1",
   "manufacturer": "Pittsburgh Modular",
   "model": "Lifeforms SV-1",
+  "aliases": ["SV-1"],
   "variant": "",
   "hp": 48,
   "panelHeightMm": 128.5,

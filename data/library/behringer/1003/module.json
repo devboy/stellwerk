@@ -2,10 +2,7 @@
   "id": "behringer/1003",
   "manufacturer": "Behringer",
   "model": "Dual Envelope Generator Module 1003",
-  "aliases": [
-    "1003",
-    "2500 1003"
-  ],
+  "aliases": ["1003", "2500 1003", "1003 Dual Envelope Generator"],
   "variant": "",
   "hp": 16,
   "panelHeightMm": 128.5,

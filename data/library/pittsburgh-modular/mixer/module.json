@@ -2,6 +2,7 @@
   "id": "pittsburgh-modular/mixer",
   "manufacturer": "Pittsburgh Modular",
   "model": "Mixer",
+  "aliases": ["AudioMixer / Attenuator", "Mixer / Attenuator"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

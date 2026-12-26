@@ -2,6 +2,7 @@
   "id": "industrial-music-electronics/hertz-donut-mark-iii",
   "manufacturer": "Industrial Music Electronics",
   "model": "Hertz Donut Mark III",
+  "aliases": ["Hertz Donut MK III", "Hertz Donut Mk3", "IME9791-3"],
   "variant": "",
   "hp": 17,
   "panelHeightMm": 128.5,

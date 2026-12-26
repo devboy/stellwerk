@@ -2,6 +2,7 @@
   "id": "expert-sleepers/es-5",
   "manufacturer": "Expert Sleepers",
   "model": "ES-5",
+  "aliases": ["ES-5 mk4", "ES-5 mk3", "ES-5 Expander"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

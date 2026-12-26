@@ -2,10 +2,7 @@
   "id": "oxi-instruments/oxi-pipe",
   "manufacturer": "Oxi Instruments",
   "model": "OXI Pipe",
-  "aliases": [
-    "OXI Pipe MKI",
-    "OXI PIPE"
-  ],
+  "aliases": ["OXI Pipe MKI", "OXI PIPE", "Pipe"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,
