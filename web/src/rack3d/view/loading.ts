@@ -31,9 +31,11 @@ export type Loading = {
   cables: CableLayer;
   pipeline: Pipeline;
   props(): SceneProps;
+  /** Resolves once the opening flight is over, or at once if none runs: nothing heavy happens beside it. */
+  landed(): Promise<void>;
   /** Brings the finished rack in line with the props. */
   applyRack(): Generator<void, void>;
-  /** How far it is, from 0 to 0.9; the rest is for the first picture. */
+  /** How far it is, up to 0.99; the rest is for the first picture. */
   progress(fraction: number): void;
 };
 
@@ -140,13 +142,20 @@ export async function followRoom({
   scene,
   camera,
   pipeline,
+  landed,
+  progress,
 }: Loading): Promise<void> {
   room.follow();
+  let total = 1;
   // Frames send it too, but none runs while another view is used.
   while (!stopped() && room.following()) {
+    total = Math.max(total, room.following());
+    progress(0.9 + 0.09 * (1 - room.following() / total));
+    await landed();
     pipeline.uploads.flush(FOLLOWING_UPLOAD_MS);
     await new Promise(resolve => setTimeout(resolve, 16));
   }
+  await landed();
   if (stopped()) return;
   const { finished } = (await runInPieces(picture.compile(scene, camera, scene, true), breather, stopped)) ?? {};
   await finished;

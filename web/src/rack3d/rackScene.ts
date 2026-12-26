@@ -60,6 +60,9 @@ export type RackScene = {
   dispose(): void;
 };
 
+/** How long the opening flight waits for the whole room before it starts with what is there. */
+const FLIGHT_WAIT_MS = 3000;
+
 /**
  * Connects project state, the rack's parts, its surroundings, the pointer and the special views, and runs them in each
  * frame. Throws if WebGL is unavailable.
@@ -430,6 +433,7 @@ export function createRackScene(
     },
     due,
   );
+  let pictured = false;
   const loading: Loading = {
     breather,
     stopped: () => disposed,
@@ -444,11 +448,15 @@ export function createRackScene(
     cables,
     pipeline,
     props,
+    landed: () => look.arrival.landed(),
     applyRack: () => {
       due.rack = false;
       return applyRack();
     },
-    progress: events.onProgress,
+    progress: fraction => {
+      // Once the picture is shown there is nothing left to wait for.
+      if (!pictured) events.onProgress(fraction);
+    },
   };
   /** Shows the first picture only once it is complete. */
   async function load() {
@@ -456,20 +464,37 @@ export function createRackScene(
     if (disposed) return;
     loaded = true;
     director.refit();
-    if (active && props().animations) look.arrival.begin(rig.pose());
-    else skipArrival();
+    const flies = active && props().animations && look.arrival.due();
+    if (!flies) skipArrival();
+    let followed: Promise<void> | undefined;
+    const follow = () =>
+      (followed ??= followRoom(loading).then(() => {
+        if (disposed) return;
+        look.revealRoom();
+        changed();
+      }));
+    // The flight shows all of the room, so it waits for it, though not for ever.
+    if (flies) await Promise.race([follow(), new Promise(resolve => setTimeout(resolve, FLIGHT_WAIT_MS))]);
+    if (disposed) return;
     room.updateReflections(instruments);
     do await gpuCaughtUp(renderer.getContext() as WebGL2RenderingContext);
     while (!disposed && frame.updateShadows());
     if (disposed) return;
     look.attention.follow(rig.camera);
-    if (sized) picture.draw(scene, rig.camera);
+    // What is drawn for the first time costs most: the end of the flight and then its start, before either is seen.
+    if (sized) frame.draw();
+    if (flies) {
+      await gpuCaughtUp(renderer.getContext() as WebGL2RenderingContext);
+      if (disposed) return;
+      look.arrival.begin(rig.pose());
+      if (sized) frame.draw();
+    }
+    pictured = true;
     events.onProgress(1);
     loop.invalidate();
-    await followRoom(loading);
+    await follow();
+    await look.arrival.landed();
     if (disposed) return;
-    look.revealRoom();
-    changed();
     rememberShaders();
     complete = true;
     await compileLater(loading, views.samples());

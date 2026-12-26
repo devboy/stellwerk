@@ -188,7 +188,7 @@ export function createLook({
       wake();
     },
     /** Lets the light come and go, or the opening run. Returns whether the picture changed. */
-    step(seconds: number, animated: boolean): boolean {
+    step(seconds: number, animated: boolean, now: number): boolean {
       // The views that light the picture themselves set the pace of the light too.
       const own = views.ownLight();
       if (own) {
@@ -197,7 +197,7 @@ export function createLook({
         return moved;
       }
       if (arrival.running()) {
-        arrival.step(seconds);
+        arrival.step(now);
         return false;
       }
       return attention.step(seconds, animated);

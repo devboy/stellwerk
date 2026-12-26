@@ -3,11 +3,12 @@
  * carries, from the repository's `wall` branch, and the folder the user keeps beside their data, which only the server on
  * their own computer has.
  */
+import { groupByName } from '../model/wallGroups.ts';
 import { versioned } from './versioned.ts';
 
 /** `width` is that of the print in millimetres; without it, it is as large as a picture may be. */
-export type ListedPicture = { file: string; width?: number; wall?: 'right' | 'left' };
-export type WallPicture = { url: string; width?: number; wall?: 'right' | 'left'; own: boolean };
+export type ListedPicture = { file: string; width?: number; wall?: 'right' | 'left'; group?: string };
+export type WallPicture = Omit<ListedPicture, 'file'> & { name: string; url: string; own: boolean };
 
 /** Set at build time from public/studio/wall/list.json, which a build without that branch does not have. */
 declare const __WALL_PICTURES__: ListedPicture[];
@@ -18,13 +19,14 @@ async function ownFolder(): Promise<WallPicture[]> {
   const response = await fetch(folder);
   if (!response.ok) throw new Error(`${folder}: ${response.status}`);
   const names = (await response.json()) as string[];
-  return names.map(name => ({ url: folder + encodeURIComponent(name), own: true }));
+  return names.map(name => ({ name, url: folder + encodeURIComponent(name), group: groupByName(name), own: true }));
 }
 
 /** In the order they are hung: the listed ones, then the user's own. */
 export async function wallPictures(): Promise<WallPicture[]> {
   const listed = __WALL_PICTURES__.map(({ file, ...hung }) => ({
     ...hung,
+    name: file,
     url: versioned(`${import.meta.env.BASE_URL}studio/wall/${file}`),
     own: false,
   }));
