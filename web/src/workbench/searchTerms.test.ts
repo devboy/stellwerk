@@ -152,3 +152,14 @@ test('a missing module cannot be added again', () => {
   missing.instances = [];
   assert.deepEqual(findModules(missing, ''), []);
 });
+
+test('“1u” finds modules of 1U, and “fits” counts only rows of their format', () => {
+  const tile = { ...project.definitions[0]!, id: 'tile', model: 'Tile', hp: 6, panelHeightMm: 43.18 };
+  const names = (text: string, of = project) => findModules(of, text, {}, [tile]).map(({ name }) => name);
+  assert.deepEqual(names('1u'), ['Tile']);
+  assert.deepEqual(names('1u fits'), []);
+  const row = { ...project.case.rows[0]!, id: 'one', pitchMm: 44.45, format: '1u-pulplogic' as const };
+  assert.deepEqual(names('1u fits', { ...project, case: { ...project.case, rows: [...project.case.rows, row] } }), [
+    'Tile',
+  ]);
+});

@@ -1,0 +1,116 @@
+{
+  "id": "intellijel/dual-vca-1u",
+  "manufacturer": "Intellijel",
+  "model": "Dual VCA 1U",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 39.65,
+  "depthMm": 29,
+  "description": "Two voltage-controlled amplifiers in a 1U row, usable for audio or control voltages. One CV can drive both, and the outputs add up when only one is patched.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 37,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/shop/eurorack/1u/dual-vca-1u/",
+    "label": "Maker manual and product page: 37 mA @ +12V, 40 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "inA",
+      "label": "In A",
+      "xMm": 6.7,
+      "yMm": 13.8,
+      "direction": "in",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 34
+    },
+    {
+      "id": "inB",
+      "label": "In B",
+      "xMm": 6.7,
+      "yMm": 26.2,
+      "direction": "in",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 158
+    },
+    {
+      "id": "cvA",
+      "label": "CV A",
+      "xMm": 20.2,
+      "yMm": 13.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 12
+    },
+    {
+      "id": "cvB",
+      "label": "CV B",
+      "xMm": 20.2,
+      "yMm": 26.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 28
+    },
+    {
+      "id": "vcaA",
+      "label": "VCA A",
+      "xMm": 33.9,
+      "yMm": 13.8,
+      "direction": "out",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 24
+    },
+    {
+      "id": "vcaB",
+      "label": "VCA B",
+      "xMm": 33.9,
+      "yMm": 26.2,
+      "direction": "out",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 160
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/dual-vca-1u/",
+      "label": "Maker product page: 8 HP, 1U, 29 mm deep, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/dual-vca-1u_manual_2021.08.03.pdf",
+      "label": "Maker manual: jacks, normalling, current, depth"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 33,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 36.65
+    },
+    {
+      "x": 33,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

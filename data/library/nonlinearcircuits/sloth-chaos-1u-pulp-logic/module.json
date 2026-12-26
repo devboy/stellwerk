@@ -1,0 +1,96 @@
+{
+  "id": "nonlinearcircuits/sloth-chaos-1u-pulp-logic",
+  "manufacturer": "Nonlinearcircuits",
+  "model": "1U Sloth Chaos (Pulp Logic)",
+  "aliases": [
+    "1U Sloth Chaos",
+    "Sloth Chaos 1U"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 43.18,
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "white",
+  "description": "A very slow chaos circuit in a Pulp Logic 1U row with two related outputs and an input that nudges its path. It is built as Torpor, Apathy or Inertia, from seconds to many minutes per orbit, and suits patches that should drift.",
+  "does": [
+    "modulation"
+  ],
+  "ports": [
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 15.17,
+      "yMm": 14.79,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 6.19,
+      "yMm": 25.86,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 24.18,
+      "yMm": 25.86,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 90
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 5.08,
+      "y": 2.92
+    },
+    {
+      "x": 25.4,
+      "y": 2.92
+    },
+    {
+      "x": 5.08,
+      "y": 40.26
+    },
+    {
+      "x": 25.4,
+      "y": 40.26
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "sources": [
+    {
+      "url": "https://www.nonlinearcircuits.com/modules/p/1u-sloth-chaos",
+      "label": "Maker page: 6 HP, both 1U formats, black and white panels, functions and front pictures"
+    },
+    {
+      "url": "https://www.nonlinearcircuits.com/s/1u_sloth_pulp_logic_panel_template.pdf",
+      "label": "Maker panel template (Pulp Logic): places of holes and print"
+    },
+    {
+      "url": "https://www.nonlinearcircuits.com/s/1u_sloth_build_and_bom.pdf",
+      "label": "Maker build guide: the Torpor, Apathy and Inertia builds"
+    }
+  ]
+}

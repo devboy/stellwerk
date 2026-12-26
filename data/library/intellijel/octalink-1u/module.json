@@ -1,0 +1,130 @@
+{
+  "id": "intellijel/octalink-1u",
+  "manufacturer": "Intellijel",
+  "model": "Octalink 1U",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 14,
+  "description": "Carries eight patch points between two cases over one network cable: a signal put into a numbered jack comes out at the same number on the second unit. The modules are sold in pairs and need no power.",
+  "does": [
+    "utility",
+    "connection"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "p1",
+      "label": "1",
+      "xMm": 24,
+      "yMm": 14,
+      "direction": "both",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 55
+    },
+    {
+      "id": "p2",
+      "label": "2",
+      "xMm": 37.1,
+      "yMm": 14,
+      "direction": "both",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 134
+    },
+    {
+      "id": "p3",
+      "label": "3",
+      "xMm": 50,
+      "yMm": 14,
+      "direction": "both",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 155
+    },
+    {
+      "id": "p4",
+      "label": "4",
+      "xMm": 62.9,
+      "yMm": 14,
+      "direction": "both",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 145
+    },
+    {
+      "id": "p5",
+      "label": "5",
+      "xMm": 24,
+      "yMm": 25.9,
+      "direction": "both",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 172
+    },
+    {
+      "id": "p6",
+      "label": "6",
+      "xMm": 37.1,
+      "yMm": 25.9,
+      "direction": "both",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 163
+    },
+    {
+      "id": "p7",
+      "label": "7",
+      "xMm": 50,
+      "yMm": 25.9,
+      "direction": "both",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 145
+    },
+    {
+      "id": "p8",
+      "label": "8",
+      "xMm": 62.9,
+      "yMm": 25.9,
+      "direction": "both",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 116
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/octalink-1u/",
+      "label": "Maker product page: 14 HP, 1U, 14 mm deep, passive, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/octalink-1u_manual_2021.08.03.pdf",
+      "label": "Maker manual: jacks, RJ45 port, passive"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 63.3,
+      "y": 3
+    },
+    {
+      "x": 7.6,
+      "y": 36.65
+    },
+    {
+      "x": 63.4,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Octalink"
+  ]
+}

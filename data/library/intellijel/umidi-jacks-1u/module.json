@@ -1,0 +1,89 @@
+{
+  "id": "intellijel/umidi-jacks-1u",
+  "manufacturer": "Intellijel",
+  "model": "µMIDI Jacks 1U",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 39.65,
+  "depthMm": 30,
+  "description": "A passive 1U panel with a USB socket and a five pin MIDI input for the MIDI 1U or µMIDI 1U module behind it. It is meant for cases without such sockets of their own.",
+  "does": [
+    "connection"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "midiIn",
+      "label": "MIDI IN",
+      "xMm": 29.5,
+      "yMm": 19.8,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 14.4,
+      "socket": "din-ring",
+      "turnDeg": 180,
+      "color": "#1b1c1e"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/umidi-jacks-1u/",
+      "label": "Maker product page: 8 HP, 30 mm deep, passive, USB and DIN jacks, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/midi-1u_manual_v1.2_2026.01.06.pdf",
+      "label": "Manual of MIDI 1U: MIDI IN Jacks 1U, 8 HP, 30 mm, passive"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.75,
+      "y": 2.75
+    },
+    {
+      "x": 7.75,
+      "y": 36.5
+    },
+    {
+      "x": 33.15,
+      "y": 2.75
+    },
+    {
+      "x": 33.15,
+      "y": 36.5
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "uMIDI Jacks 1U",
+    "µMIDI Jacks",
+    "MIDI IN Jacks 1U"
+  ],
+  "screwHeads": [
+    {
+      "x": 4.4,
+      "y": 11.0,
+      "diameterMm": 5.2,
+      "color": "#c3c4c6"
+    },
+    {
+      "x": 36.65,
+      "y": 10.9,
+      "diameterMm": 5.2,
+      "color": "#c3c4c6"
+    },
+    {
+      "x": 4.4,
+      "y": 28.0,
+      "diameterMm": 5.2,
+      "color": "#c3c4c6"
+    },
+    {
+      "x": 36.7,
+      "y": 27.9,
+      "diameterMm": 5.2,
+      "color": "#c3c4c6"
+    }
+  ]
+}

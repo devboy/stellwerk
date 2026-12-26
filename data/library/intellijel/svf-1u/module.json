@@ -1,0 +1,198 @@
+{
+  "id": "intellijel/svf-1u",
+  "manufacturer": "Intellijel",
+  "model": "SVF 1U",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 39.65,
+  "depthMm": 35,
+  "description": "A state variable filter in a 1U row with low pass, high pass and switchable band pass or notch outputs, two control inputs and a switch for input clipping and boost. It can self-oscillate as a sine source.",
+  "does": [
+    "filter",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 27,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/shop/eurorack/1u/svf-1u/",
+    "label": "Maker product page: 20 HP, 35 mm deep, +12 V 27 mA, -12 V 30 mA, front picture"
+  },
+  "ports": [
+    {
+      "id": "fmIn",
+      "label": "FM",
+      "xMm": 68.45,
+      "yMm": 14.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "pitchIn",
+      "label": "PITCH",
+      "xMm": 81.4,
+      "yMm": 14.15,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 145
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 94.4,
+      "yMm": 14.15,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "bpn",
+      "label": "BP/N",
+      "xMm": 68.45,
+      "yMm": 26.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 175
+    },
+    {
+      "id": "lp",
+      "label": "LP",
+      "xMm": 81.4,
+      "yMm": 26.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "hp",
+      "label": "HP",
+      "xMm": 94.4,
+      "yMm": 26.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 145
+    }
+  ],
+  "controls": [
+    {
+      "id": "cutoff",
+      "label": "CUTOFF",
+      "xMm": 9.85,
+      "yMm": 20.15,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    },
+    {
+      "id": "clip",
+      "label": "CLIP",
+      "xMm": 20.6,
+      "yMm": 26.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SOFT CLIP",
+        "×",
+        "+6dB"
+      ],
+      "default": "×",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#de9082"
+    },
+    {
+      "id": "q",
+      "label": "Q",
+      "xMm": 30.95,
+      "yMm": 20.15,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    },
+    {
+      "id": "bpNotch",
+      "label": "BP/NOTCH",
+      "xMm": 41.45,
+      "yMm": 26.3,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "NOTCH",
+        "BP"
+      ],
+      "default": "BP",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#de9082"
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 51.85,
+      "yMm": 20.15,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68,
+      "default": 5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/svf-1u/",
+      "label": "Maker product page: 20 HP, 35 mm deep, +12 V 27 mA, -12 V 30 mA, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/svf-1u_manual_2023.07.24.pdf",
+      "label": "Manual: jacks, knobs, switch positions, lamp"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 36.65
+    },
+    {
+      "x": 93.5,
+      "y": 3
+    },
+    {
+      "x": 93.5,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "SVF"
+  ]
+}

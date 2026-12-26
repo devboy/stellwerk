@@ -1,4 +1,5 @@
 import type { Bank, Case, Row } from '../generated/contracts';
+import { uprightRows } from '../model/caseSizes.ts';
 import { equalValue } from '../model/equalValue.ts';
 
 type Shape = Pick<Case, 'name' | 'banks' | 'rows' | 'sourceNotes' | 'geometryConfidence' | 'specification' | 'limits'>;
@@ -111,9 +112,11 @@ export function geometryProblem({ name, geometryConfidence, banks, rows }: Case)
       row.pitchMm > 0 &&
       [row.capacityHp, row.pitchMm, row.offsetMm].every(Number.isFinite),
   );
-  return named && distinct(banks) && distinct(rows) && banksValid && rowsValid
-    ? null
-    : 'Fill in the names and how sure you are, and give every section and row sizes above zero.';
+  if (!(named && distinct(banks) && distinct(rows) && banksValid && rowsValid))
+    return 'Fill in the names and how sure you are, and give every section and row sizes above zero.';
+  const upright = uprightRows({ banks, rows } as Case);
+  // The sizes of a case are counted in the 3U rows of its upright part.
+  return upright.length && upright.every(row => row.format) ? 'Keep at least one upright row for 3U modules.' : null;
 }
 
 export function withFreshGeometryPlacements(draft: Case, fresh: Case): Case {

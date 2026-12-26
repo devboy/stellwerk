@@ -1,0 +1,250 @@
+{
+  "id": "after-later-audio/uo-c-1u",
+  "manufacturer": "After Later Audio",
+  "model": "uO_C 1U",
+  "variant": "",
+  "hp": 30,
+  "panelHeightMm": 39.65,
+  "description": "Ornament & Crime laid out for a 1U row, a digital module with four outputs, four CV and four trigger inputs that runs as quantizer, sequencer, envelope or LFO bank and more. Units made since April 2025 carry a Teensy 4.0 with the Phazerville firmware.",
+  "does": [
+    "utility",
+    "sequencer",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 85,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20260307212613/https://afterlateraudio.com/products/uo_c-1u",
+    "label": "Maker product page (archived): 85 mA +12V, 10 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 7.65,
+      "yMm": 13.25,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 106
+    },
+    {
+      "id": "cv1",
+      "label": "CV1",
+      "xMm": 19.05,
+      "yMm": 13.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 96
+    },
+    {
+      "id": "tr1",
+      "label": "TR1",
+      "xMm": 31.8,
+      "yMm": 13.25,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 43.4,
+      "yMm": 13.25,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 107
+    },
+    {
+      "id": "cv3",
+      "label": "CV3",
+      "xMm": 56.4,
+      "yMm": 13.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 93
+    },
+    {
+      "id": "tr3",
+      "label": "TR3",
+      "xMm": 68.25,
+      "yMm": 13.25,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 7.65,
+      "yMm": 26.05,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 77
+    },
+    {
+      "id": "cv2",
+      "label": "CV2",
+      "xMm": 19.05,
+      "yMm": 26.05,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "tr2",
+      "label": "TR2",
+      "xMm": 31.8,
+      "yMm": 26.05,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 43.4,
+      "yMm": 26.05,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 87
+    },
+    {
+      "id": "cv4",
+      "label": "CV4",
+      "xMm": 56.4,
+      "yMm": 26.05,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 106
+    },
+    {
+      "id": "tr4",
+      "label": "TR4",
+      "xMm": 68.25,
+      "yMm": 26.05,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 70
+    }
+  ],
+  "controls": [
+    {
+      "id": "encL",
+      "label": "Left encoder",
+      "xMm": 123.35,
+      "yMm": 15.75,
+      "kind": "encoder",
+      "diameterMm": 11,
+      "color": "#141518",
+      "bodyColor": "#141518",
+      "grip": "scalloped",
+      "mark": "none"
+    },
+    {
+      "id": "encR",
+      "label": "Right encoder",
+      "xMm": 143.55,
+      "yMm": 15.75,
+      "kind": "encoder",
+      "diameterMm": 11,
+      "color": "#141518",
+      "bodyColor": "#141518",
+      "grip": "scalloped",
+      "mark": "none"
+    },
+    {
+      "id": "up",
+      "label": "Up",
+      "xMm": 122.45,
+      "yMm": 27.85,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.4,
+      "color": "#141518"
+    },
+    {
+      "id": "down",
+      "label": "Down",
+      "xMm": 142.25,
+      "yMm": 27.85,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.4,
+      "color": "#141518"
+    }
+  ],
+  "screens": [
+    {
+      "x": 80.55,
+      "y": 8.75,
+      "width": 32.1,
+      "height": 18.6,
+      "color": "#0a0b0d"
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 132.65,
+      "y": 22.85,
+      "diameterMm": 3.4,
+      "color": "#1a1b1d",
+      "drive": "hex"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20260307212613/https://afterlateraudio.com/products/uo_c-1u",
+      "label": "Maker product page (archived): 30 HP, 85 mA +12V / 10 mA -12V, description and front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 2.65
+    },
+    {
+      "x": 145,
+      "y": 2.75
+    },
+    {
+      "x": 7.55,
+      "y": 36.75
+    },
+    {
+      "x": 145,
+      "y": 36.75
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "1U uO_C",
+    "Ornament and Crime 1U"
+  ]
+}

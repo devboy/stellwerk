@@ -5,6 +5,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"slices"
 	"sync"
 	"time"
 
@@ -55,6 +56,9 @@ type Shelf interface {
 	CanSalvage() error
 	// Salvage gives the best list to be had when the present one is unusable, keeping the unusable one.
 	Salvage() (PlanningWorkspace, error)
+	// Passport gives what is kept beside a version to recognise it, none if there is none.
+	Passport(id string) (Passport, error)
+	KeepPassport(id string, passport Passport) error
 	// SetAside keeps a copy of everything, before all of it is replaced. LastAside gives the latest one, or nil.
 	SetAside(Everything) error
 	LastAside() (*Everything, error)
@@ -212,6 +216,8 @@ type Everything struct {
 	// Racks by version id, the rack itself included.
 	Racks  map[string]project.Project
 	Locked *project.Project
+	// Passports by version id, of those that have one.
+	Passports map[string]Passport `json:",omitempty"`
 }
 
 // Everything reads all that is kept, deleted versions too.
@@ -233,6 +239,16 @@ func (s *Store) everything() (Everything, error) {
 			return Everything{}, err
 		}
 		all.Racks[version.ID] = content
+		passport, err := s.shelf.Passport(version.ID)
+		if err != nil {
+			return Everything{}, err
+		}
+		if passport.ID != "" {
+			if all.Passports == nil {
+				all.Passports = map[string]Passport{}
+			}
+			all.Passports[version.ID] = passport
+		}
 	}
 	if real := all.Workspace.RealRack; real != nil {
 		noticed := *real
@@ -313,6 +329,14 @@ func (s *Store) ReplaceAll(next Everything) error {
 		}
 	}
 	s.documents = map[string]*project.Service{}
+	// A passport that was here must not stay with other content.
+	for id := range next.Racks {
+		if passport := next.Passports[id]; passport.ID != "" || before.Passports[id].ID != "" {
+			if err := s.shelf.KeepPassport(id, passport); err != nil {
+				return err
+			}
+		}
+	}
 	if next.Locked != nil {
 		if err := s.shelf.KeepLocked(*next.Locked); err != nil {
 			return err
@@ -368,6 +392,17 @@ func (s *Store) Import(name, revision string, content project.Project) (Planning
 	return s.create(name, "", revision, func() (project.Project, error) { return content, nil })
 }
 
+// Receive adds the rack of a file with its passport: as a rack of its own, or as a variation of the one named by origin.
+// It is called what was wanted, with a number if that is taken.
+func (s *Store) Receive(wanted, origin, revision string, content project.Project, passport Passport) (PlanningWorkspace, string, error) {
+	if _, err := project.Validate(content); err != nil {
+		return PlanningWorkspace{}, "", &InvalidError{err}
+	}
+	return s.add(origin, revision, func(current PlanningWorkspace) (string, project.Project, Passport, error) {
+		return current.freeName(wanted), content, passport, nil
+	})
+}
+
 // Build adds a rack that is put together from what another one holds.
 func (s *Store) Build(fromID, name, revision string, build func(base project.Project) (project.Project, error)) (PlanningWorkspace, string, error) {
 	return s.create(name, "", revision, func() (project.Project, error) {
@@ -388,13 +423,21 @@ func (s *Store) Build(fromID, name, revision string, build func(base project.Pro
 
 // create saves a new version. origin names the one it is a copy of; none if it stands for itself.
 func (s *Store) create(name, origin, revision string, content func() (project.Project, error)) (PlanningWorkspace, string, error) {
-	return s.update(revision, func(current PlanningWorkspace) error {
+	return s.add(origin, revision, func(current PlanningWorkspace) (string, project.Project, Passport, error) {
 		p, err := content()
+		if name == "" && err == nil {
+			return current.freeName(p.Name), p, Passport{}, nil
+		}
+		return name, p, Passport{}, err
+	})
+}
+
+// add saves what make gives as a new version and names it in the list.
+func (s *Store) add(origin, revision string, make func(PlanningWorkspace) (string, project.Project, Passport, error)) (PlanningWorkspace, string, error) {
+	return s.update(revision, func(current PlanningWorkspace) error {
+		name, p, passport, err := make(current)
 		if err != nil {
 			return err
-		}
-		if name == "" {
-			name = current.freeName(p.Name)
 		}
 		if err := validateName(name); err != nil {
 			return &InvalidError{err}
@@ -413,10 +456,104 @@ func (s *Store) create(name, origin, revision string, content func() (project.Pr
 		if err := s.shelf.CreateVersion(id, p); err != nil {
 			return err
 		}
+		if passport.ID != "" {
+			if err := s.shelf.KeepPassport(id, passport); err != nil {
+				return err
+			}
+		}
 		next := current
 		next.Versions = append(append([]RackVersion{}, current.Versions...), RackVersion{ID: id, Name: name, FromID: origin, CreatedAt: time.Now().UTC().Format(time.RFC3339)})
 		return s.write(next)
 	})
+}
+
+// HandOver notes that a version leaves as it stands, giving it a passport the first time. leaving gives what goes out
+// and names that state.
+func (s *Store) HandOver(versionID string, leaving func(project.Project) (project.Project, string, error)) (RackVersion, project.Project, Passport, error) {
+	var (
+		version  RackVersion
+		content  project.Project
+		passport Passport
+	)
+	err := s.exclusively(func() (err error) {
+		var known bool
+		if version, known = s.workspace.Version(versionID); !known {
+			return &InvalidError{fmt.Errorf("there is no rack %q", versionID)}
+		}
+		kept, err := s.content(versionID)
+		if err != nil {
+			return err
+		}
+		var fingerprint string
+		if content, fingerprint, err = leaving(kept); err != nil {
+			return err
+		}
+		return s.note(versionID, Passport{HandedOver: []string{fingerprint}}, &passport)
+	})
+	return version, content, passport, err
+}
+
+// Arrived notes on a version what came in for it from a file with this passport, and gives the states that are new to it.
+func (s *Store) Arrived(versionID string, arrived Passport) ([]string, error) {
+	added := []string{}
+	err := s.exclusively(func() error {
+		if _, known := s.workspace.Version(versionID); !known || !arrived.Valid() {
+			return &InvalidError{errors.New("there is nothing to note this on")}
+		}
+		before, err := s.shelf.Passport(versionID)
+		if err != nil {
+			return err
+		}
+		for _, state := range arrived.HandedOver {
+			if !slices.Contains(before.HandedOver, state) {
+				added = append(added, state)
+			}
+		}
+		var noted Passport
+		return s.note(versionID, arrived, &noted)
+	})
+	return added, err
+}
+
+// Restate takes states out of the passport of a version or puts them in again, as what had brought them is undone or
+// redone. A version without a passport has nothing to change.
+func (s *Store) Restate(versionID string, states []string, present bool) error {
+	return s.exclusively(func() error {
+		if _, known := s.workspace.Version(versionID); !known {
+			return &InvalidError{fmt.Errorf("there is no rack %q", versionID)}
+		}
+		passport, err := s.shelf.Passport(versionID)
+		if err != nil || passport.ID == "" {
+			return err
+		}
+		next := passport.Without(states...)
+		if present {
+			next = passport.Note(states...)
+		}
+		if !next.Valid() {
+			return &InvalidError{errors.New("these are no states of a rack")}
+		}
+		return s.shelf.KeepPassport(versionID, next)
+	})
+}
+
+// note adds states to the passport of a version, which takes the id of what is added if that has one. The caller holds
+// the locks.
+func (s *Store) note(versionID string, added Passport, kept *Passport) error {
+	passport, err := s.shelf.Passport(versionID)
+	if err != nil {
+		return err
+	}
+	if added.ID != "" {
+		passport.ID = added.ID
+	}
+	if passport.ID == "" {
+		if passport.ID, err = newID(); err != nil {
+			return err
+		}
+	}
+	*kept = passport.Note(added.HandedOver...)
+	return s.shelf.KeepPassport(versionID, *kept)
 }
 
 // emptied is the same project with nothing in the case, on the desk or patched.
@@ -427,29 +564,41 @@ func emptied(p project.Project) project.Project {
 	return p
 }
 
-// update makes one change based on the latest list. The change itself writes the new one.
-func (s *Store) update(revision string, change func(PlanningWorkspace) error) (PlanningWorkspace, string, error) {
+// exclusively does work on the latest list while nobody else can change it.
+func (s *Store) exclusively(work func() error) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if s.damage != nil {
-		return PlanningWorkspace{}, "", s.damage
+		return s.damage
 	}
 	release, err := s.shelf.Exclusive()
 	if err != nil {
-		return PlanningWorkspace{}, "", err
+		return err
 	}
 	defer release()
 	s.refresh()
 	if s.damage != nil {
-		return PlanningWorkspace{}, "", s.damage
+		return s.damage
 	}
-	if revision != s.view().revision() {
-		return PlanningWorkspace{}, "", &ConflictError{}
-	}
-	if err := change(s.workspace); err != nil {
+	return work()
+}
+
+// update makes one change based on the latest list. The change itself writes the new one.
+func (s *Store) update(revision string, change func(PlanningWorkspace) error) (PlanningWorkspace, string, error) {
+	var shown PlanningWorkspace
+	err := s.exclusively(func() error {
+		if revision != s.view().revision() {
+			return &ConflictError{}
+		}
+		if err := change(s.workspace); err != nil {
+			return err
+		}
+		shown = s.view()
+		return nil
+	})
+	if err != nil {
 		return PlanningWorkspace{}, "", err
 	}
-	shown := s.view()
 	return shown, shown.revision(), nil
 }
 

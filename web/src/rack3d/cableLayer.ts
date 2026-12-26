@@ -100,7 +100,7 @@ export function createCableLayer(): CableLayer {
   const factory = createCableFactory(),
     trips = createCableTrips();
   const shading = createCableShading(factory.contacts);
-  object.add(shading.object);
+  object.add(shading.object, factory.together);
   let floors: readonly Floor[] = [];
   const cables = new Map<string, Cable>();
   /** Those that can be seen shade each other and what lies under them. */
@@ -298,6 +298,8 @@ export function createCableLayer(): CableLayer {
     plugUnder(ray) {
       const raycaster = new THREE.Raycaster();
       raycaster.ray.copy(ray);
+      // Whatever draws them, their own meshes are what is pointed at.
+      raycaster.layers.enableAll();
       let met: { cableId: string; side: CableSide; distance: number } | null = null,
         jacket = Infinity;
       for (const [cableId, { render, shown }] of cables) {

@@ -1,0 +1,201 @@
+{
+  "id": "intellijel/umidi-1u",
+  "manufacturer": "Intellijel",
+  "model": "µMIDI 1U",
+  "aliases": ["uMIDI 1U", "1U uMidi"],
+  "variant": "",
+  "hp": 22,
+  "panelHeightMm": 39.65,
+  "depthMm": 25,
+  "description": "Turns USB or DIN MIDI into pitch, gate, trigger, velocity, mod and controller voltages plus clock, sixteenth, reset and run signals, in a 1U row. The MIDI sockets sit behind the panel.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 47,
+    "minus12Ma": 3,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20191113152806/https://intellijel.com/shop/eurorack/1u/umidi-1u/",
+    "label": "Maker product page (web archive, 2019): 47 mA @ +12V, 3 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "run",
+      "label": "Run",
+      "xMm": 6.4,
+      "yMm": 25.6,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 160
+    },
+    {
+      "id": "reset",
+      "label": "Reset",
+      "xMm": 17.4,
+      "yMm": 25.6,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 143
+    },
+    {
+      "id": "sixteenth",
+      "label": "1/16th",
+      "xMm": 28.4,
+      "yMm": 25.6,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 57
+    },
+    {
+      "id": "clk",
+      "label": "CLK",
+      "xMm": 39.4,
+      "yMm": 25.6,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 169
+    },
+    {
+      "id": "gate",
+      "label": "Gate",
+      "xMm": 50.4,
+      "yMm": 25.6,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 167
+    },
+    {
+      "id": "trig",
+      "label": "Trig",
+      "xMm": 61.5,
+      "yMm": 25.6,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "cc",
+      "label": "CC",
+      "xMm": 72.5,
+      "yMm": 25.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 85
+    },
+    {
+      "id": "mod",
+      "label": "Mod",
+      "xMm": 83.5,
+      "yMm": 25.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 2
+    },
+    {
+      "id": "vel",
+      "label": "Vel",
+      "xMm": 94.6,
+      "yMm": 25.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 125
+    },
+    {
+      "id": "pitch",
+      "label": "Pitch",
+      "xMm": 105.6,
+      "yMm": 25.6,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 69
+    }
+  ],
+  "controls": [
+    {
+      "id": "clkDiv",
+      "label": "CLK Div",
+      "xMm": 83.5,
+      "yMm": 11.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#3f9fd8"
+    },
+    {
+      "id": "learn",
+      "label": "Learn",
+      "xMm": 105.5,
+      "yMm": 11.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#e0262f"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20191113152806/https://intellijel.com/shop/eurorack/1u/umidi-1u/",
+      "label": "Maker product page (web archive, 2019): 22 HP, 25 mm deep, current"
+    },
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/umidi-1u/",
+      "label": "Maker legacy page: front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/umidi_manual_2018.09.13.pdf",
+      "label": "Maker manual of the 3U µMIDI: what the keys and signals do"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 104,
+      "y": 3
+    },
+    {
+      "x": 7.6,
+      "y": 36.65
+    },
+    {
+      "x": 104,
+      "y": 36.65
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 94.4,
+      "y": 12,
+      "diameterMm": 5.2,
+      "color": "#c9cbce"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "uMIDI 1U"
+  ]
+}

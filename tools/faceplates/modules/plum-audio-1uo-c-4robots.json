@@ -1,0 +1,322 @@
+{
+  "variants": {
+    "plum-audio/1uo-c-4robots": {
+      "panel": "#d5d6d8",
+      "ink": "#4a4b55",
+      "block": "#56575f",
+      "lamp": "#6d6e72",
+      "finish": "brushed",
+      "metal": "#9a9c9f",
+      "hole": "#111114"
+    },
+    "plum-audio/1uo-c-4robots/black": {
+      "panel": "#1f1f21",
+      "ink": "#f1f1ee",
+      "block": "#cfd2d8",
+      "lamp": "#6d6e72",
+      "finish": "powder",
+      "metal": "#8b8d90",
+      "hole": "#050506"
+    }
+  },
+  "screwStyle": "oval",
+  "maker": "",
+  "sign": {
+    "at": [
+      12,
+      39
+    ],
+    "cap": 0.6
+  },
+  "name": "",
+  "title": {
+    "at": [
+      18,
+      39
+    ],
+    "cap": 0.6
+  },
+  "parts": [
+    {
+      "match": "jack:*",
+      "unnamed": true
+    },
+    {
+      "match": "button:*",
+      "unnamed": true
+    },
+    {
+      "match": "knob:*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        128.0,
+        9.0,
+        9.8,
+        9.4
+      ],
+      "fill": "$block",
+      "radius": 1.2,
+      "free": true
+    },
+    {
+      "box": [
+        128.0,
+        21.6,
+        9.8,
+        9.4
+      ],
+      "fill": "$block",
+      "radius": 1.2,
+      "free": true
+    },
+    {
+      "box": [
+        140.4,
+        9.0,
+        9.8,
+        9.4
+      ],
+      "fill": "$block",
+      "radius": 1.2,
+      "free": true
+    },
+    {
+      "box": [
+        140.4,
+        21.6,
+        9.8,
+        9.4
+      ],
+      "fill": "$block",
+      "radius": 1.2,
+      "free": true
+    },
+    {
+      "line": [
+        [
+          7.0,
+          13.1
+        ],
+        [
+          49.3,
+          13.1
+        ]
+      ],
+      "weight": "heavy"
+    },
+    {
+      "dot": [
+        49.3,
+        13.1
+      ],
+      "r": 0.6
+    },
+    {
+      "line": [
+        [
+          7.0,
+          26.1
+        ],
+        [
+          49.3,
+          26.1
+        ]
+      ],
+      "weight": "heavy"
+    },
+    {
+      "dot": [
+        49.3,
+        26.1
+      ],
+      "r": 0.6
+    },
+    {
+      "text": "TR",
+      "at": [
+        52.4,
+        13.2
+      ],
+      "cap": 2.2,
+      "length": 3.6
+    },
+    {
+      "text": "CV",
+      "at": [
+        52.4,
+        26.1
+      ],
+      "cap": 2.2,
+      "length": 3.6
+    },
+    {
+      "text": "1",
+      "at": [
+        7.0,
+        19.7
+      ],
+      "cap": 2.2,
+      "length": 0.9
+    },
+    {
+      "text": "2",
+      "at": [
+        18.8,
+        19.7
+      ],
+      "cap": 2.2,
+      "length": 1.2
+    },
+    {
+      "text": "3",
+      "at": [
+        31.6,
+        19.7
+      ],
+      "cap": 2.2,
+      "length": 1.2
+    },
+    {
+      "text": "4",
+      "at": [
+        44.6,
+        19.7
+      ],
+      "cap": 2.2,
+      "length": 1.2
+    },
+    {
+      "text": "A",
+      "at": [
+        129.9,
+        7.3
+      ],
+      "cap": 2.2,
+      "length": 1.9
+    },
+    {
+      "text": "B",
+      "at": [
+        148.0,
+        7.3
+      ],
+      "cap": 2.2,
+      "length": 1.6
+    },
+    {
+      "text": "VOR",
+      "at": [
+        139.2,
+        20.1
+      ],
+      "cap": 2.2,
+      "length": 6.0
+    },
+    {
+      "text": "C",
+      "at": [
+        129.7,
+        33.0
+      ],
+      "cap": 2.2,
+      "length": 1.8
+    },
+    {
+      "text": "D",
+      "at": [
+        148.0,
+        33.0
+      ],
+      "cap": 2.2,
+      "length": 1.8
+    },
+    {
+      "shape": [
+        [
+          59.8,
+          8.1
+        ],
+        [
+          62.0,
+          5.3
+        ],
+        [
+          64.2,
+          8.1
+        ]
+      ],
+      "radius": 0
+    },
+    {
+      "shape": [
+        [
+          111.1,
+          5.3
+        ],
+        [
+          115.5,
+          5.3
+        ],
+        [
+          113.3,
+          8.1
+        ]
+      ],
+      "radius": 0
+    },
+    {
+      "text": "1uO_c",
+      "at": [
+        87.3,
+        4.2
+      ],
+      "cap": 3.8,
+      "length": 14.4,
+      "style": "title"
+    },
+    {
+      "text": "4ROBOTS",
+      "at": [
+        87.2,
+        30.8
+      ],
+      "cap": 3.2,
+      "length": 20,
+      "style": "title"
+    },
+    {
+      "text": "mxmxmx",
+      "at": [
+        19.0,
+        36.4
+      ],
+      "cap": 2.0,
+      "length": 11.6
+    },
+    {
+      "line": [
+        [
+          26.7,
+          34.0
+        ],
+        [
+          26.7,
+          37.8
+        ]
+      ]
+    },
+    {
+      "text": "PlumAudio",
+      "at": [
+        36.0,
+        36.4
+      ],
+      "cap": 2.0,
+      "length": 13.8
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import type { Definition } from '../generated/contracts.ts';
+import { formatOf } from '../model/rowFormat.ts';
 import { matchModule } from './moduleMatch.ts';
 
 /** Widths people think in: a utility, a small voice or effect, a full voice, a centrepiece. */
@@ -23,11 +24,15 @@ export function filterLibrary(
   const words = query.toLocaleLowerCase().split(/\s+/).filter(Boolean),
     range = WIDTHS.find(({ id }) => id === width);
   return definitions
-    .filter(
-      ({ manufacturer, model, variant, does = [], description, id, hp }) =>
+    .filter(definition => {
+      const { manufacturer, model, variant, does = [], description, id, hp } = definition,
+        format = formatOf(definition);
+      return (
         (!maker || manufacturer === maker) &&
         (!range || (hp >= range.from && hp <= range.to)) &&
-        matchModule(words, { names: [model, variant, id], maker: manufacturer, kinds: does, description }) !== null,
-    )
+        matchModule(words, { names: [model, variant, id], maker: manufacturer, kinds: does, description, format }) !==
+          null
+      );
+    })
     .sort((a, b) => byName(a.model, b.model));
 }

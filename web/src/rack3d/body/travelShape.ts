@@ -3,6 +3,7 @@ import { HP_MM } from '../../generated/contracts.ts';
 import { UPRIGHT_BANK } from '../../model/travelCase.ts';
 import type { CabinetOutline } from '../cabinet.ts';
 import { PANEL_HEIGHT_MM, type ProfilePoint } from '../cabinetProfile.ts';
+import { panelHeightOf } from '../../model/rowFormat.ts';
 
 /**
  * The measures of the travel case, read from its banks: a flight case around the upright rows, and under it, with a
@@ -55,14 +56,14 @@ export function travelShape({ banks, rows }: Case): TravelShape {
   const uprightBank = banks.find(({ id }) => id === UPRIGHT_BANK)!;
   const rowsWidth = Math.max(...rows.map(row => row.capacityHp)) * HP_MM;
   const span = spanOf(UPRIGHT_BANK),
-    pitch = rows[0]!.pitchMm;
+    lowest = rows.filter(row => row.bankId === UPRIGHT_BANK).reduce((a, b) => (b.offsetMm > a.offsetMm ? b : a));
   const upright: Upright = {
     halfWidth: rowsWidth / 2 + SIDE_MM,
     rowsWidth,
     top: uprightBank.yMm + TOP_MM,
     bottom: uprightBank.yMm - span - BOTTOM_MM,
     rowsTop: uprightBank.yMm,
-    panelsBottom: uprightBank.yMm - span + pitch - PANEL_HEIGHT_MM,
+    panelsBottom: uprightBank.yMm - span + lowest.pitchMm - panelHeightOf(lowest.format),
   };
   const flat = banks.find(({ tiltDeg }) => tiltDeg === 90),
     angled = banks.find(({ tiltDeg }) => tiltDeg === 45);

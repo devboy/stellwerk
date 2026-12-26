@@ -1,0 +1,195 @@
+{
+  "id": "intellijel/multi-fx-1u",
+  "manufacturer": "Intellijel",
+  "model": "Multi-FX 1U",
+  "variant": "",
+  "hp": 24,
+  "panelHeightMm": 39.65,
+  "depthMm": 33,
+  "description": "A digital reverb, delay and chorus in a 1U row, chosen by one switch, with stereo inputs and outputs. The delay can follow a tapped tempo or an external clock.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 130,
+    "minus12Ma": 12,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/shop/eurorack/1u/multi-fx-1u/",
+    "label": "Maker product page: 130 mA @ +12V, 12 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "clk",
+      "label": "CLK",
+      "xMm": 6.3,
+      "yMm": 25.5,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 43
+    },
+    {
+      "id": "inL",
+      "label": "In L",
+      "xMm": 103.1,
+      "yMm": 13.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 23
+    },
+    {
+      "id": "inR",
+      "label": "In R",
+      "xMm": 103.1,
+      "yMm": 25.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 170
+    },
+    {
+      "id": "outL",
+      "label": "Out L",
+      "xMm": 115.1,
+      "yMm": 13.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 91
+    },
+    {
+      "id": "outR",
+      "label": "Out R",
+      "xMm": 115.1,
+      "yMm": 25.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 57
+    }
+  ],
+  "controls": [
+    {
+      "id": "tap",
+      "label": "Tap Time",
+      "xMm": 6.4,
+      "yMm": 12.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#8f9bb5",
+      "bezel": "#c3c5cc"
+    },
+    {
+      "id": "time",
+      "label": "Pre-Delay Time/Div Rate",
+      "xMm": 19.8,
+      "yMm": 19.9,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    },
+    {
+      "id": "tone",
+      "label": "Tone",
+      "xMm": 42.1,
+      "yMm": 19.9,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    },
+    {
+      "id": "amount",
+      "label": "Decay Repeats Depth",
+      "xMm": 64.2,
+      "yMm": 19.9,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    },
+    {
+      "id": "mix",
+      "label": "Mix",
+      "xMm": 86.3,
+      "yMm": 19.9,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    },
+    {
+      "id": "fxType",
+      "label": "FX Type",
+      "xMm": 52.9,
+      "yMm": 11.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4,
+      "collar": "#de9082",
+      "nut": "round",
+      "options": [
+        "REV",
+        "DLY",
+        "CHO"
+      ],
+      "default": "DLY",
+      "axis": "horizontal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/multi-fx-1u/",
+      "label": "Maker product page: 24 HP, 1U, 33 mm deep, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/multi-fx-1u_manual_2021.07.26.pdf",
+      "label": "Maker manual: controls, jacks, normalling"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 114.2,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 36.65
+    },
+    {
+      "x": 114.2,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Multi-FX",
+    "Multi FX 1U"
+  ]
+}

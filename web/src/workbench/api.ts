@@ -108,6 +108,8 @@ export type Feature = {
   locked?: Locked | null;
   /** What is open that only the 3D view can show, as in "photo mode". */
   needs3D?: string;
+  /** Takes a file that was chosen or dropped, if it is one of its kind, and says whether it was. */
+  opens?(file: File): boolean | Promise<boolean>;
   /** What more there is to say about a cable that is pointed at. */
   cableFact?: (cableId: string) => string | undefined;
 };
@@ -119,7 +121,11 @@ export type Locked = {
 };
 
 /** What a change was, as in "Opened patch Night Shift". */
-export type ChangeAbout = { title: string };
+export type ChangeAbout = {
+  title: string;
+  /** The states a file brought to the rack's passport with this change; Undo takes them out again, Redo puts them back. */
+  arrived?: readonly string[];
+};
 
 export type Notice = { text: string; tone?: 'plain' | 'problem'; action?: { label: string; run(): void } };
 

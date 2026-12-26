@@ -148,6 +148,8 @@ const round = (value: number) => Math.round(value * 1e4) / 1e4;
 export function looks(scene: THREE.Scene): string {
   const found: unknown[] = [];
   const visit = (object: THREE.Object3D, depth: number) => {
+    // A copy of the cables listed here, which keeps whatever it last drew.
+    if (object.name === 'cable-batch') return;
     const entry: unknown[] = [
       depth,
       object.type,

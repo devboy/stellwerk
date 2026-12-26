@@ -1,0 +1,259 @@
+{
+  "id": "intellijel/quadratt-1u",
+  "manufacturer": "Intellijel",
+  "model": "Quadratt 1U",
+  "variant": "",
+  "hp": 28,
+  "panelHeightMm": 39.65,
+  "depthMm": 25,
+  "description": "Four knobs with polarity switches that attenuate, invert or offer a fixed voltage in a 1U row. Unpatched outputs add up to the right, so groups of channels become a small mixer.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 24,
+    "minus12Ma": 23,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/shop/eurorack/1u/quadratt-1u/",
+    "label": "Maker manual and product page: 24 mA @ +12V, 23 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "aIn",
+      "label": "A In",
+      "xMm": 93.4,
+      "yMm": 13.5,
+      "direction": "in",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 46
+    },
+    {
+      "id": "aOut",
+      "label": "A Out",
+      "xMm": 93.4,
+      "yMm": 25.3,
+      "direction": "out",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "bIn",
+      "label": "B In",
+      "xMm": 107.5,
+      "yMm": 13.5,
+      "direction": "in",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 72
+    },
+    {
+      "id": "bOut",
+      "label": "B Out",
+      "xMm": 107.5,
+      "yMm": 25.3,
+      "direction": "out",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 158
+    },
+    {
+      "id": "cIn",
+      "label": "C In",
+      "xMm": 121.6,
+      "yMm": 13.5,
+      "direction": "in",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 170
+    },
+    {
+      "id": "cOut",
+      "label": "C Out",
+      "xMm": 121.6,
+      "yMm": 25.3,
+      "direction": "out",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 78
+    },
+    {
+      "id": "dIn",
+      "label": "D In",
+      "xMm": 135.6,
+      "yMm": 13.5,
+      "direction": "in",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 22
+    },
+    {
+      "id": "dOut",
+      "label": "D Out",
+      "xMm": 135.6,
+      "yMm": 25.3,
+      "direction": "out",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 153
+    }
+  ],
+  "controls": [
+    {
+      "id": "aRange",
+      "label": "A Range",
+      "xMm": 10,
+      "yMm": 11.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4,
+      "collar": "#de9082",
+      "nut": "round",
+      "options": [
+        "UNI",
+        "-/+"
+      ],
+      "default": "-/+",
+      "axis": "horizontal"
+    },
+    {
+      "id": "a",
+      "label": "A",
+      "xMm": 9.9,
+      "yMm": 22.2,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    },
+    {
+      "id": "bRange",
+      "label": "B Range",
+      "xMm": 31.9,
+      "yMm": 11.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4,
+      "collar": "#de9082",
+      "nut": "round",
+      "options": [
+        "UNI",
+        "-/+"
+      ],
+      "default": "-/+",
+      "axis": "horizontal"
+    },
+    {
+      "id": "b",
+      "label": "B",
+      "xMm": 31.8,
+      "yMm": 22.2,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    },
+    {
+      "id": "cRange",
+      "label": "C Range",
+      "xMm": 53.9,
+      "yMm": 11.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4,
+      "collar": "#de9082",
+      "nut": "round",
+      "options": [
+        "UNI",
+        "-/+"
+      ],
+      "default": "-/+",
+      "axis": "horizontal"
+    },
+    {
+      "id": "c",
+      "label": "C",
+      "xMm": 53.8,
+      "yMm": 22.2,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    },
+    {
+      "id": "dRange",
+      "label": "D Range",
+      "xMm": 76.1,
+      "yMm": 11.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4,
+      "collar": "#de9082",
+      "nut": "round",
+      "options": [
+        "UNI",
+        "-/+"
+      ],
+      "default": "-/+",
+      "axis": "horizontal"
+    },
+    {
+      "id": "d",
+      "label": "D",
+      "xMm": 76,
+      "yMm": 22.2,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/quadratt-1u/",
+      "label": "Maker product page: 28 HP, 1U, 25 mm deep, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/quadratt-1u_manual_2021.07.26.pdf",
+      "label": "Maker manual: jacks, switches, output mixing, current, depth"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 134.4,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 36.65
+    },
+    {
+      "x": 134.4,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Quadratt"
+  ]
+}

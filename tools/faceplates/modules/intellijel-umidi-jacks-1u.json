@@ -1,0 +1,20 @@
+{
+  "variants": {"intellijel/umidi-jacks-1u":{"panel":"#dcdde0","ink":"#1d1e2b","paper":"#f4f4f2","well":"#1d1e2b","red":"#a3122c","grey":"#9598a3","slate":"#747b91","blue":"#0f72bd","finish":"brushed"}},
+  "title": {"at":[2,20.3],"cap":1},
+  "sign": {"at":[38.64,20.3],"cap":1},
+  "screwStyle": "slot",
+  "type": {"all":{"weight":700}},
+  "name": "",
+  "maker": "",
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "print": [
+    {"ring":[29.5,19.8],"r":7.95,"fill":"#b4b6b8"},
+    {"box":[14.3,4.65,12.2,4.4],"fill":"$slate","radius":0.5,"free":true},
+    {"text":"MIDI IN","at":[20.4,6.85],"cap":2.1,"length":9.9,"color":"$paper"},
+    {"box":[5.75,14.25,12.25,10.8],"fill":"#c3c4c2","radius":0.5,"free":true},
+    {"shape":[[7.0,16.9],[8.5,15.4],[15.2,15.4],[16.7,16.9],[16.7,23.8],[7.0,23.8]],"fill":"#8d908c","radius":0.2},
+    {"box":[9.0,17.9,5.7,3.25],"fill":"$paper","radius":0.2,"free":true}
+  ]
+}

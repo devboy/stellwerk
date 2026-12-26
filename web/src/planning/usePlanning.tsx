@@ -21,11 +21,11 @@ export function usePlanning(workbench: Workbench): Feature {
   const guide = useGuideSheet(workbench, planner),
     compare = useCompareSheet(workbench, planner, guide.rebuild),
     racks = useRacks(workbench, planner, compare.compareOutside, () => startImport.current()),
-    file = useRackFile(planner),
     patches = usePatchesSheet(workbench, planner),
     facts = useFactsSheet(workbench),
     imported = useRackImport(workbench, planner),
-    linked = useLinkedRack(workbench, planner);
+    linked = useLinkedRack(workbench, planner),
+    file = useRackFile(workbench, planner, imported.choose);
   startImport.current = imported.start;
   useStandInUpgrades(workbench, planner);
   const unlock = useRef(() => {}),
@@ -102,13 +102,14 @@ export function usePlanning(workbench: Workbench): Feature {
     patchName: planner.openPatch?.name,
     title: linked.title ?? racks.title,
     forPatch: patches.forPatch,
+    opens: file.opens,
     layer: (
       <>
         {guide.sheet ?? compare.sheet ?? racks.sheet ?? patches.sheet ?? facts.sheet}
         {imported.sheet}
         {racks.question}
         {linked.card}
-        {file.input}
+        {file.sheet}
         {leftovers && !sheet && (
           <div className="planning-aside k-shade k-ui">
             <LeftoverList leftovers={leftovers} onClose={planner.forgetLeftovers} />

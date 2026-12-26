@@ -1,0 +1,326 @@
+{
+  "variants": {
+    "intellijel/midi-1u": {
+      "panel": "#dcdde0",
+      "ink": "#1d1e2b",
+      "paper": "#f4f4f2",
+      "grey": "#747b91",
+      "blue": "#0f72bd",
+      "finish": "brushed"
+    }
+  },
+  "title": {
+    "at": [
+      35.56,
+      1.5
+    ],
+    "cap": 1
+  },
+  "sign": {
+    "at": [
+      35.56,
+      38
+    ],
+    "cap": 1
+  },
+  "screwStyle": "slot",
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  },
+  "name": "",
+  "maker": "",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 44.1,
+      "y": 11.8,
+      "d": 2.7,
+      "color": "#8fd9a4"
+    },
+    {
+      "x": 44.1,
+      "y": 16.1,
+      "d": 2.7,
+      "color": "#e8e32a"
+    },
+    {
+      "x": 44.1,
+      "y": 23.2,
+      "d": 2.7,
+      "color": "#8fd9a4"
+    },
+    {
+      "x": 44.1,
+      "y": 27.8,
+      "d": 2.7,
+      "color": "#e8e32a"
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        3.1,
+        6.2,
+        10,
+        11.8
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "PITCH",
+      "at": [
+        8.1,
+        7.6
+      ],
+      "cap": 2,
+      "length": 8.1,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        16.7,
+        6.2,
+        10,
+        11.8
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "MOD",
+      "at": [
+        21.6,
+        7.6
+      ],
+      "cap": 2,
+      "length": 6.4,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        30.2,
+        6.2,
+        10,
+        11.8
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "GATE",
+      "at": [
+        35.2,
+        7.6
+      ],
+      "cap": 2,
+      "length": 7,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        48.3,
+        6.2,
+        10,
+        11.8
+      ],
+      "fill": "$blue",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "CLK",
+      "at": [
+        53.2,
+        7.6
+      ],
+      "cap": 2,
+      "length": 5.4,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        3.1,
+        21.3,
+        10,
+        11.7
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "VEL",
+      "at": [
+        8.1,
+        31.7
+      ],
+      "cap": 2,
+      "length": 5.2,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        16.7,
+        21.3,
+        10,
+        11.7
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "CC",
+      "at": [
+        21.6,
+        31.7
+      ],
+      "cap": 2,
+      "length": 3.8,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        30.2,
+        21.3,
+        10,
+        11.7
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "TRIG",
+      "at": [
+        35.2,
+        31.7
+      ],
+      "cap": 2,
+      "length": 6.3,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        48.3,
+        21.3,
+        10,
+        11.7
+      ],
+      "fill": "$blue",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "RST",
+      "at": [
+        53.2,
+        31.7
+      ],
+      "cap": 2,
+      "length": 5.2,
+      "color": "$paper"
+    },
+    {
+      "line": [
+        [
+          40.2,
+          11.7
+        ],
+        [
+          42.5,
+          11.7
+        ]
+      ]
+    },
+    {
+      "line": [
+        [
+          45.7,
+          16.1
+        ],
+        [
+          48.3,
+          16.1
+        ]
+      ]
+    },
+    {
+      "line": [
+        [
+          40.2,
+          23.1
+        ],
+        [
+          42.5,
+          23.1
+        ]
+      ]
+    },
+    {
+      "line": [
+        [
+          45.7,
+          27.7
+        ],
+        [
+          48.3,
+          27.7
+        ]
+      ]
+    },
+    {
+      "text": "CLK÷",
+      "at": [
+        64.2,
+        8.3
+      ],
+      "cap": 1.4,
+      "length": 5.4
+    },
+    {
+      "text": "LEARN",
+      "at": [
+        64.2,
+        31
+      ],
+      "cap": 1.4,
+      "length": 6.8
+    },
+    {
+      "dot": [
+        59,
+        13.7
+      ],
+      "r": 0.2,
+      "color": "$ink"
+    },
+    {
+      "dot": [
+        59.8,
+        13.7
+      ],
+      "r": 0.2,
+      "color": "$ink"
+    },
+    {
+      "dot": [
+        60.6,
+        13.7
+      ],
+      "r": 0.2,
+      "color": "$ink"
+    }
+  ]
+}

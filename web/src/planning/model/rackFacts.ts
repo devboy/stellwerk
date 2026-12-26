@@ -1,6 +1,7 @@
 import type { Instance, Project } from '../../generated/contracts.ts';
 import { makersWord } from '../../model/caseChange.ts';
 import { rowFills } from '../../model/rows.ts';
+import { takes } from '../../model/rowFormat.ts';
 import { indexProject } from '../../model/projectIndex.ts';
 import { createPlaces } from './places.ts';
 
@@ -43,10 +44,11 @@ export type RackFacts = {
 export function rackFacts(project: Project): RackFacts {
   const rows = rowFills(project),
     places = createPlaces(project),
-    { placements } = indexProject(project),
+    { placements, definitionOf } = indexProject(project),
     specification = makersWord(project.case)?.build;
   const waiting = ({ id, status }: Instance): WaitingModule => {
-    const hp = places.hp(id);
+    const hp = places.hp(id),
+      definition = definitionOf(id);
     return {
       instanceId: id,
       name: places.module(id),
@@ -55,9 +57,11 @@ export function rackFacts(project: Project): RackFacts {
       place: places.of(id),
       fitsInto: placements.has(id)
         ? []
-        : rows.flatMap(({ row, name, gaps }) =>
-            gaps.filter(gap => gap.hp >= hp).map(({ xHp }) => ({ rowId: row.id, xHp, text: `${name}, HP ${xHp}` })),
-          ),
+        : rows
+            .filter(({ row }) => definition && takes(row, definition))
+            .flatMap(({ row, name, gaps }) =>
+              gaps.filter(gap => gap.hp >= hp).map(({ xHp }) => ({ rowId: row.id, xHp, text: `${name}, HP ${xHp}` })),
+            ),
     };
   };
   const withStatus = (...wanted: Instance['status'][]) =>

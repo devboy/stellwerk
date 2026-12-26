@@ -1,0 +1,48 @@
+{
+  "variants": {"intellijel/cvx-1u":{"panel":"#dcdde0","ink":"#1d1e2b","paper":"#f4f4f2","well":"#1d1e2b","red":"#a3122c","grey":"#9598a3","slate":"#747b91","blue":"#0f72bd","finish":"brushed"}},
+  "title": {"at":[2,20.3],"cap":1},
+  "sign": {"at":[69.12,20.3],"cap":1},
+  "screwStyle": "slot",
+  "type": {"all":{"weight":700}},
+  "name": "",
+  "maker": "",
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "leds": [
+    {"x":4.1,"y":13.8,"d":2.8,"color":"#d3d5d6"},
+    {"x":20.05,"y":13.8,"d":2.8,"color":"#d3d5d6"},
+    {"x":36.05,"y":13.8,"d":2.8,"color":"#d3d5d6"},
+    {"x":52.0,"y":13.8,"d":2.8,"color":"#d3d5d6"},
+    {"x":4.1,"y":25.8,"d":2.8,"color":"#d3d5d6"},
+    {"x":20.05,"y":25.8,"d":2.8,"color":"#d3d5d6"},
+    {"x":36.05,"y":25.8,"d":2.8,"color":"#d3d5d6"},
+    {"x":52.0,"y":25.8,"d":2.8,"color":"#d3d5d6"}
+  ],
+  "print": [
+    {"box":[7.1,6.4,9.95,11.8],"fill":"$well","radius":0.4,"free":true},
+    {"box":[23.1,6.4,9.95,11.8],"fill":"$well","radius":0.4,"free":true},
+    {"box":[39.1,6.4,9.95,11.8],"fill":"$well","radius":0.4,"free":true},
+    {"box":[55.1,6.4,9.95,11.8],"fill":"$well","radius":0.4,"free":true},
+    {"box":[7.1,21.5,9.95,11.8],"fill":"$well","radius":0.4,"free":true},
+    {"box":[23.1,21.5,9.95,11.8],"fill":"$well","radius":0.4,"free":true},
+    {"box":[39.1,21.5,9.95,11.8],"fill":"$well","radius":0.4,"free":true},
+    {"box":[55.1,21.5,9.95,11.8],"fill":"$well","radius":0.4,"free":true},
+    {"text":"1","at":[11.95,7.85],"cap":1.9,"length":0.9,"color":"$paper"},
+    {"text":"2","at":[28.0,7.85],"cap":1.9,"length":1.4,"color":"$paper"},
+    {"text":"3","at":[44.05,7.85],"cap":1.9,"length":1.4,"color":"$paper"},
+    {"text":"4","at":[60.0,7.85],"cap":1.9,"length":1.5,"color":"$paper"},
+    {"text":"5","at":[11.95,32.0],"cap":1.9,"length":1.4,"color":"$paper"},
+    {"text":"6","at":[28.0,32.0],"cap":1.9,"length":1.4,"color":"$paper"},
+    {"text":"7","at":[44.05,32.0],"cap":1.9,"length":1.3,"color":"$paper"},
+    {"text":"8","at":[60.0,32.0],"cap":1.9,"length":1.4,"color":"$paper"},
+    {"line":[[5.5,13.8],[7.15,13.8]]},
+    {"line":[[21.4,13.8],[23.049999999999997,13.8]]},
+    {"line":[[37.45,13.8],[39.1,13.8]]},
+    {"line":[[53.4,13.8],[55.05,13.8]]},
+    {"line":[[5.5,25.85],[7.15,25.85]]},
+    {"line":[[21.4,25.85],[23.049999999999997,25.85]]},
+    {"line":[[37.45,25.85],[39.1,25.85]]},
+    {"line":[[53.4,25.85],[55.05,25.85]]}
+  ]
+}

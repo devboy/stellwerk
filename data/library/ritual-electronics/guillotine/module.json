@@ -1,0 +1,153 @@
+{
+  "id": "ritual-electronics/guillotine",
+  "manufacturer": "Ritual Electronics",
+  "model": "Guillotine",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 35,
+  "description": "Stereo hard clipping distortion with up to 25 dB of gain in a 1U row, with three tone colours for each side. This is the Intellijel height; the maker builds it for Pulp Logic rows too.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 26,
+    "minus12Ma": 26,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ritualelectronics.com/web/content/2748",
+    "label": "Maker manual: 14 HP, 1U, 35 mm deep, +12 V 26 mA, -12 V 26 mA"
+  },
+  "ports": [
+    {
+      "id": "in-l",
+      "label": "In L",
+      "xMm": 8.1,
+      "yMm": 14.1,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 155
+    },
+    {
+      "id": "in-r",
+      "label": "In R",
+      "xMm": 8.1,
+      "yMm": 25.6,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 140
+    },
+    {
+      "id": "out-l",
+      "label": "Out L",
+      "xMm": 21.4,
+      "yMm": 14.1,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "out-r",
+      "label": "Out R",
+      "xMm": 21.4,
+      "yMm": 25.6,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 130
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain",
+      "label": "Gain",
+      "xMm": 43.4,
+      "yMm": 18.8,
+      "kind": "knob",
+      "diameterMm": 22.6,
+      "color": "#d9dbde",
+      "capFinish": "metal",
+      "skirt": {
+        "color": "#141416",
+        "knob": 0.55,
+        "dot": "#f2f2f0",
+        "sign": "triangle"
+      },
+      "mark": "none"
+    },
+    {
+      "id": "color-l",
+      "label": "Color L",
+      "xMm": 59.7,
+      "yMm": 18.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Low",
+        "Neutral",
+        "High"
+      ],
+      "default": "Neutral",
+      "diameterMm": 5.2,
+      "nut": "round"
+    },
+    {
+      "id": "color-r",
+      "label": "Color R",
+      "xMm": 65.8,
+      "yMm": 18.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Low",
+        "Neutral",
+        "High"
+      ],
+      "default": "Neutral",
+      "diameterMm": 5.2,
+      "nut": "round"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ritualelectronics.com/web/content/2748",
+      "label": "Maker manual: 14 HP, 1U, 35 mm deep, +12 V 26 mA, -12 V 26 mA"
+    },
+    {
+      "url": "https://www.ritualelectronics.com/shop/re1u004-guillotine-14",
+      "label": "Maker product page: Intellijel and Pulp Logic versions, front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.2,
+      "y": 3
+    },
+    {
+      "x": 66.2,
+      "y": 3
+    },
+    {
+      "x": 5.2,
+      "y": 36.65
+    },
+    {
+      "x": 66.2,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Guillotine 1U",
+    "RE1U004 Guillotine"
+  ],
+  "screwColor": "#c9a64b"
+}

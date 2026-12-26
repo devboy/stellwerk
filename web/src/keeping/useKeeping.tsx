@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import type { Feature, Workbench } from '../workbench/api';
 import { KeepingQuestion, OPENING } from './KeepingQuestion';
 import { useEverythingFile } from './useEverythingFile';
@@ -6,8 +6,7 @@ import { useStorageAdvice } from './useStorageAdvice';
 
 /** Everything out into one file and back in, and where the browser alone keeps it, a word about that in time. */
 export function useKeeping(workbench: Workbench): Feature {
-  const [file, setFile] = useState<File | null>(null),
-    input = useRef<HTMLInputElement>(null);
+  const [file, setFile] = useState<File | null>(null);
   const storage = useStorageAdvice();
   const files = useEverythingFile(workbench, storage);
   const { sheet, openSheet, notify } = workbench;
@@ -20,6 +19,13 @@ export function useKeeping(workbench: Workbench): Feature {
       });
 
   return {
+    opens: chosen => {
+      if (!/\.(zip|stellwerk)$/i.test(chosen.name)) return false;
+      workbench.putBack();
+      setFile(chosen);
+      openSheet(OPENING);
+      return true;
+    },
     actions: [
       {
         id: 'files.saveAll',
@@ -41,32 +47,9 @@ export function useKeeping(workbench: Workbench): Feature {
             },
           ]
         : []),
-      {
-        id: 'files.openAll',
-        title: 'Open a file with everything…',
-        words: 'restore import all backup',
-        group: 'Studio',
-        run: () => {
-          workbench.putBack();
-          input.current?.click();
-        },
-      },
     ],
     layer: (
       <>
-        <input
-          ref={input}
-          type="file"
-          accept=".zip,application/zip"
-          aria-label="Choose a file with everything"
-          hidden
-          onChange={event => {
-            const chosen = event.target.files?.[0] ?? null;
-            event.target.value = '';
-            setFile(chosen);
-            if (chosen) openSheet(OPENING);
-          }}
-        />
         <KeepingQuestion
           sheet={sheet}
           file={file}

@@ -1,0 +1,208 @@
+{
+  "variants": {
+    "ritual-electronics/guillotine": {
+      "panel": "#1a1b1c",
+      "ink": "#f1f1ee",
+      "gold": "#e8c96a",
+      "finish": "satin",
+      "yellow": "#f6e27c"
+    }
+  },
+  "maker": "Ritual Electronics",
+  "name": "Guillotine",
+  "title": {
+    "at": [
+      36,
+      3.25
+    ],
+    "cap": 2.1,
+    "length": 12.4,
+    "color": "$gold"
+  },
+  "sign": {
+    "at": [
+      36,
+      37.3
+    ],
+    "cap": 1.9
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        27.8,
+        1.4,
+        16.4,
+        3.8
+      ],
+      "color": "$gold",
+      "weight": "hair",
+      "radius": 0.2
+    },
+    {
+      "box": [
+        3.3000000000000007,
+        6.35,
+        10,
+        3.3
+      ],
+      "color": "$ink",
+      "weight": "hair",
+      "radius": 0.2
+    },
+    {
+      "text": "In L",
+      "at": [
+        8.3,
+        8
+      ],
+      "cap": 1.7,
+      "length": 3.8
+    },
+    {
+      "text": "Out L",
+      "at": [
+        21.4,
+        8
+      ],
+      "cap": 1.7,
+      "length": 5.9,
+      "color": "$panel",
+      "badge": {
+        "fill": "$yellow",
+        "shape": "box",
+        "width": 10,
+        "height": 3.3,
+        "radius": 0.2
+      }
+    },
+    {
+      "box": [
+        3.3000000000000007,
+        30.35,
+        10,
+        3.3
+      ],
+      "color": "$ink",
+      "weight": "hair",
+      "radius": 0.2
+    },
+    {
+      "text": "In R",
+      "at": [
+        8.3,
+        32
+      ],
+      "cap": 1.7,
+      "length": 3.9
+    },
+    {
+      "text": "Out R",
+      "at": [
+        21.4,
+        32
+      ],
+      "cap": 1.7,
+      "length": 6.1,
+      "color": "$panel",
+      "badge": {
+        "fill": "$yellow",
+        "shape": "box",
+        "width": 10,
+        "height": 3.3,
+        "radius": 0.2
+      }
+    },
+    {
+      "line": [
+        [
+          8.2,
+          18.4
+        ],
+        [
+          8.2,
+          20.2
+        ]
+      ],
+      "dash": "dotted",
+      "weight": "hair"
+    },
+    {
+      "shape": [
+        [
+          7.6,
+          20.2
+        ],
+        [
+          8.8,
+          20.2
+        ],
+        [
+          8.2,
+          21.3
+        ]
+      ],
+      "fill": "$yellow"
+    },
+    {
+      "line": [
+        [
+          54.6,
+          18.8
+        ],
+        [
+          56.6,
+          18.8
+        ]
+      ],
+      "dash": "dotted",
+      "weight": "hair"
+    },
+    {
+      "text": "Gain",
+      "at": [
+        43,
+        33.3
+      ],
+      "cap": 1.8,
+      "length": 5.3
+    },
+    {
+      "text": "Color",
+      "at": [
+        62.3,
+        14.2
+      ],
+      "cap": 1.7,
+      "length": 5.7
+    },
+    {
+      "text": "L",
+      "at": [
+        59.4,
+        24.1
+      ],
+      "cap": 1.6,
+      "length": 1
+    },
+    {
+      "text": "R",
+      "at": [
+        65.3,
+        24.1
+      ],
+      "cap": 1.6,
+      "length": 1.2
+    }
+  ],
+  "type": {
+    "title": {
+      "weight": 600
+    }
+  }
+}
