@@ -7,6 +7,8 @@ export type ShadowLayers = {
   texture: THREE.Texture;
   /** Takes stock of what casts shadows and where it is. World matrices must be current. Returns whether any of that changed. */
   collect(scene: THREE.Scene): boolean;
+  /** How many meshes cast them, which says how long a layer takes to draw. */
+  casting(): number;
   /** Draws one layer and writes its world-to-map transform. */
   render(layer: number, camera: THREE.Camera, bias: number, matrix: THREE.Matrix4): void;
   compile(): Promise<unknown>;
@@ -51,6 +53,7 @@ export function createShadowLayers(renderer: THREE.WebGLRenderer, size: number, 
   return {
     texture,
     collect: scene => casters.collect(scene),
+    casting: casters.count,
     render(layer, camera, bias, matrix) {
       const previous = renderer.getRenderTarget();
       camera.updateMatrixWorld(true);
