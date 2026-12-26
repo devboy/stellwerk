@@ -20,7 +20,8 @@ import type { ModuleKit } from '../moduleObject.ts';
 /** How the flat view is looked at: its camera and its size on the screen. */
 export type FlatView = { camera: Camera; size: Size };
 /** Where the names of modules belong in the picture, in pixels. Null while a module is out of sight. */
-export type Nameplates = (instanceId: string) => { x: number; y: number } | null;
+/** Where a module's name goes on the picture: under it at `y`, or over it, ending at `above`. */
+export type Nameplates = (instanceId: string) => { x: number; y: number; above: number } | null;
 
 /** The signal world, for whoever opens it and writes its words. */
 export type SignalPort = {
