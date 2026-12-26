@@ -1,6 +1,6 @@
 /**
- * The free stretches of wall where pictures can hang, besides the back wall behind the desk: between the corners and the
- * brick piers of the side walls, and the wall behind the listener. Given in the order they are filled.
+ * The free stretches of wall where the user's pictures hang, given in the order they are filled: first on the back wall
+ * left of the rack, across from the poster there, then on the side walls and behind the listener.
  */
 import type { WorkspaceLayout } from '../workspaceLayout.ts';
 
@@ -12,13 +12,28 @@ const EYE = 1500;
 const FROM_BACK = 540,
   FROM_FRONT = 555;
 
-export function wallSpots({ room, floorY }: Pick<WorkspaceLayout, 'room' | 'floorY'>): WallSpot[] {
+/** On the panels of the back wall: left of the rack above the speaker, and above the case. */
+const ON_THE_PANELS = 64;
+const BACK = [
+  { x: -1170, y: 1650 },
+  { x: -300, y: 1920 },
+];
+
+/** In a narrow picture the poster of the first show hangs where these would, so they take the side walls. */
+export function wallSpots({ room, floorY }: Pick<WorkspaceLayout, 'room' | 'floorY'>, narrow: boolean): WallSpot[] {
   const y = floorY + EYE,
     back = room.minZ + FROM_BACK,
     front = room.maxZ - FROM_FRONT;
   const left = (z: number) => ({ x: room.minX, y, z, turn: Math.PI / 2 }),
     right = (z: number) => ({ x: room.maxX, y, z, turn: -Math.PI / 2 });
+  const behind = (narrow ? [] : BACK).map(spot => ({
+    x: spot.x,
+    y: floorY + spot.y,
+    z: room.minZ + ON_THE_PANELS,
+    turn: 0,
+  }));
   return [
+    ...behind,
     left(back),
     right(back),
     left(front),
