@@ -1,6 +1,6 @@
-import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useId, useMemo, useState, type FormEvent } from 'react';
 import { rowsShown, SizeField, Stepper } from '../../casing/SizeControls';
-import { Button, CardChoice, ListRow, Sheet, TextField } from '../../design';
+import { Button, RadioChoice, ListRow, Sheet, TextField } from '../../design';
 import type { Case } from '../../generated/contracts';
 import { entryOf, newCase, sizeOf } from '../../model/caseChange';
 import type { CaseSize } from '../../model/caseSizes';
@@ -42,7 +42,6 @@ export function NewRackSheet({
     ),
     [name, setName] = useState(proposal),
     [busy, setBusy] = useState(false),
-    form = useRef<HTMLFormElement>(null),
     id = useId();
   const offers = useMemo(
     () => [
@@ -63,9 +62,6 @@ export function NewRackSheet({
   const resize = (part: Partial<Pick<CaseSize, 'hp' | 'rows'>>) =>
     setSizes(all => ({ ...all, [chosen]: { ...all[chosen]!, ...part } }));
   useEffect(() => onLook(inCase), [inCase]);
-  useEffect(() => {
-    form.current?.querySelector<HTMLInputElement>('input[type=radio]:checked')?.focus({ preventScroll: true });
-  }, []);
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (busy || !name.trim()) return;
@@ -95,7 +91,7 @@ export function NewRackSheet({
       }
       onClose={onClose}
     >
-      <form ref={form} id={id} className="planning-new" data-testid="planning-new" onSubmit={submit}>
+      <form id={id} className="planning-new" data-testid="planning-new" onSubmit={submit}>
         <div className="planning-other-way">
           <ListRow
             title="From ModularGrid…"
@@ -106,7 +102,8 @@ export function NewRackSheet({
         </div>
         <section>
           <h3 className="k-heading">Which case?</h3>
-          <CardChoice
+          <RadioChoice<string>
+            look="cards"
             label="Which case?"
             value={chosen}
             options={offers.map((offer, index) => ({ ...offer, picture: pictures[index] }))}
