@@ -70,8 +70,8 @@ export function readSignals(project: Project): SignalGraph {
 }
 
 function cableKind(source: Port, destination: Port): SignalKind {
-  // A jack that sends MIDI sends nothing else worth telling, whatever takes it.
-  if (isMidi(source)) return 'midi';
+  // A jack that sends MIDI sends nothing else worth telling; a USB socket that says nothing more takes its word.
+  if (isMidi(source) || (isMidi(destination) && source.signal === 'USB')) return 'midi';
   const sent = namedBy(source),
     taken = namedBy(destination),
     both = sent.find(kind => taken.includes(kind));

@@ -22,7 +22,7 @@ export function deskFileActions(context: PlannerContext): DeskActions {
       attempt(async () => {
         await settle(openId);
         const { file, members } = arrival,
-          name = deskName(arrival);
+          name = deskName(arrival, rack => workspace.versions.find(({ id }) => id === rack)?.name);
         /** The racks that came in, and the versions the desk's racks are by now. */
         const came = new Map<string, string>(),
           added = new Map<string, string>(),
@@ -63,6 +63,7 @@ export function deskFileActions(context: PlannerContext): DeskActions {
         const first = step.members[0]!,
           listed = workspace.versions.find(version => version.id === first);
         await show({ id: first, name: added.get(first) ?? listed!.name, createdAt: '' });
+        latest.current.camera({ to: 'desk' });
         say(`${name} is here`, step.ops.length || racks.length ? () => latest.current.undo() : undefined);
         return true;
       }),

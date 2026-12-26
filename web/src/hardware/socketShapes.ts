@@ -41,6 +41,8 @@ export const FLAT_SOCKETS: Readonly<Record<string, FlatSocket>> = {
   'usb-mini': shell(0.46, 0.76, [0.5, 0.1, 0], DARK),
   'usb-micro': shell(0.36, 0.72, [0.68, 0.07, -0.03], DARK),
   hdmi: shell(0.36, 0.72, [0.68, 0.07, -0.02], '#5e5438'),
+  // The same outline as full size, for the plug of its own.
+  'hdmi-mini': shell(0.36, 0.72, [0.68, 0.07, -0.02], '#5e5438'),
   toslink: {
     outline: 'optical',
     height: 1,

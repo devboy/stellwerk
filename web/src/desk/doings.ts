@@ -10,6 +10,7 @@ export type Situation = {
   atHand: string;
   /** There is a desk to show. */
   shown: boolean;
+  quiet: boolean;
   lookOnly: boolean;
   hand: 'empty' | 'cable' | 'modules';
   /** The thing in the hand. */
@@ -62,6 +63,7 @@ export function deskDoings(now: Situation, acts: Acts): DeskDoings {
   ];
   return {
     empty: empty && !now.lookOnly,
+    quiet: now.quiet,
     roams,
     shown: now.shown,
     choose: acts.choose,

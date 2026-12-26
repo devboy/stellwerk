@@ -24,7 +24,7 @@ A panel that stays beside the rack (the list of cables, "All racks", "Space and 
 
 ## The first steps
 
-A newcomer gets one line at the start of the action bar, one step at a time, and each goes by doing it: looking around (drag, scroll or a click on a module), then taking a cable, then adding a module. After the first plug it offers the sounds once. It is never over the rack and never a second line. Done or closed, it does not come back in this browser. Who takes a cable straight away is not sent back to looking around. Rules in `workbench/lessons.ts`.
+A newcomer gets one line at the start of the action bar, one step at a time, and each goes by doing it: looking around (drag, scroll or a click on a module), then taking a cable, then adding a module, and once that was done it names the way to gear and racks, once. After the first plug it offers the sounds once. It is never over the rack and never a second line. Done or closed, it does not come back in this browser. Who takes a cable straight away is not sent back to looking around. Rules in `workbench/lessons.ts`.
 
 ## Names, grips and the cable menu
 
@@ -60,6 +60,7 @@ There are racks, and under a rack its variations: copies of it, to try something
 - A rack from a link or from a file is added to the list and opened.
 - "Save this rack to a file" gives one `.stellwerk` file to send to somebody. "Open…", or dropping a file on the page, takes it and every older kind: project file, everything-file, ModularGrid list.
 - A `.stellwerk` file of a rack that is here already changes nothing until asked. The sheet says whether it goes on from yours, is older, or both changed it, shows what differs, and offers "Take it", "Keep as a variation" and "Cancel" ("Keep yours" first for an older one). One Undo takes a taken rack back. While the modules are locked, only a variation can take one that is built differently.
+- "Save this desk to a file" gives the desk with its racks. Opening it: a desk that touches nothing here comes in at once, as a desk of its own. Else one sheet shows every rack (new, the same, newer, older, both changed) with its choice, and what differs on the desk, with "Theirs" or "Yours". "Open it" does all of it, one Undo takes it back; racks that are new stay in the list. A cable of the desk that loses its jack is named before, here and for a newer rack that stands on a desk, and hangs loose after.
 - A project file does not say which rack it is. It comes in as a new rack, and the line that says so offers "This is a newer …" if a rack has its name.
 - The page opens with the rack used last in this browser, and a reload keeps the window's own. If that one is deleted, the rack it was a variation of opens, or else the first. A link wins.
 
@@ -131,7 +132,7 @@ Escape puts everything back. Putting something back where it was saves nothing. 
 
 One rack is used as it always was; the only new thing is a quiet + on the free desk. It shows while the hand is empty and nothing is chosen, and not in focus, beside a sheet, in photo mode or on a phone. With the second thing on it the desk is there; there is nothing to set up.
 
-- The +, "Put on the desk…" in the rack menu and Shift+A offer the gear, each with its outline to scale; search finds it by name, as in "octa". A chosen device goes to the next free place; no question is asked.
+- The + on the desk, "Add gear or a rack…" in the rack menu and in the bar, Shift+A and a way over from "Add a module" offer the gear, each with its outline to scale; search finds it by name, as in "octa". A chosen device goes to the next free place; no question is asked.
 - A click on a device chooses it and shows its grip. The grip or G takes it in the hand: the pointer or the arrows move it (25 mm, with Shift 100 mm), R turns it by 15 degrees (Shift+R back), a click or Enter puts it down, Escape puts it back, Delete takes it off the desk. Where it would stand on another thing or beyond the desk, the bar says why and it stays in the hand. The rack stays where it is.
 - Y goes from thing to thing and to the speakers, J through the jacks of the chosen one, C takes a cable from that jack and Enter plugs the one in hand into it.
 - A cable between two jacks of the rack is the rack's, as ever. Every other one belongs to the desk: it is named with its device, as in "Octatrack MKII, In A", says where its two plugs differ, has a colour and a note but no tags, and is listed in the patch under "On the desk". A second click on a plug of the chosen cable pulls that end out. Only USB into something else is refused.

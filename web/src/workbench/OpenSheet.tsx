@@ -11,7 +11,6 @@ import { PlaceSearch } from './PlaceSearch';
 import type { useWorkbench } from './useWorkbench';
 import type { SceneProps } from '../views/scene';
 import { DeskChoice } from '../desk/DeskChoice';
-import { OTHER_RACKS } from '../desk/switches';
 import { DESK_CHOICE } from '../desk/useDesk';
 
 type Props = {
@@ -71,7 +70,9 @@ export function OpenSheet({ workbench, view, shown, features, files }: Props) {
           racks={racks}
           onGear={putGear}
           onRack={putRack}
-          elsewhere={OTHER_RACKS ? { onNew: ask('planning.new'), onFile: ask('files.open') } : undefined}
+          onNewRack={ask('planning.new')}
+          onRackFile={ask('files.open')}
+          onModules={() => openSheet('modules')}
           onClose={close}
         />
       );

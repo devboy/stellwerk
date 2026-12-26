@@ -27,7 +27,7 @@ export type Port = {
   sleeveColor?: string;
   turnDeg?: number;
   nutColor?: string;
-  socket?: string;
+  socket?: 'din' | 'din-ring' | '6.35' | 'rca' | 'xlr' | 'combo' | 'bnc' | 'usb-a' | 'usb-b' | 'usb-c' | 'usb-mini' | 'usb-micro' | 'hdmi' | 'hdmi-mini' | 'toslink';
   midiType?: 'A' | 'B' | 'switchable' | 'both';
   kept?: boolean;
 };
@@ -524,15 +524,10 @@ export type DeskSize = {
   widthMm: number;
   depthMm: number;
 };
-export type Support = {
-  heightMm: number;
-  tiltDeg: number;
-};
 export type Place = {
   x: number;
   z: number;
   turn?: number;
-  support?: Support;
 };
 export type Thing = {
   id: string;

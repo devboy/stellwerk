@@ -217,6 +217,11 @@ func (a App) ReadRackFile(_ context.Context, q contract.FileLook) (contract.File
 	if q.Target != "" {
 		found.Target, found.Relation = q.Target, planning.RelationUnlinked
 	} else if in.rack.Passport.ID != "" {
+		onDesk := func(id string) bool {
+			return slices.ContainsFunc(all.Desks, func(d desk.Desk) bool {
+				return slices.ContainsFunc(d.Things, func(thing desk.Thing) bool { return thing.Rack == id })
+			})
+		}
 		kept := []planning.Kept{}
 		for _, version := range all.Workspace.Versions {
 			passport := all.Passports[version.ID]
@@ -231,7 +236,7 @@ func (a App) ReadRackFile(_ context.Context, q contract.FileLook) (contract.File
 			if err != nil {
 				return none, err
 			}
-			kept = append(kept, planning.Kept{ID: version.ID, Passport: passport, State: state, Modules: planning.Modules(p)})
+			kept = append(kept, planning.Kept{ID: version.ID, Passport: passport, State: state, Modules: planning.Modules(p), OnDesk: onDesk(version.ID)})
 		}
 		found.Target, found.Relation = planning.Match(in.rack.Passport, in.state, planning.Modules(in.rack.Project), kept)
 	}

@@ -71,6 +71,7 @@ export function useDeskFileSheet(workbench: Workbench, planner: Planner | null) 
     setChoices(new Map(arrival.members.map(member => [member.id, proposed(member)])));
     setTakesDesk(true);
     openSheet(DESK_FILE);
+    workbench.camera({ to: 'desk' });
   };
   if (workbench.sheet !== DESK_FILE || !asked || !planner) return { ask, sheet: null };
 
@@ -94,7 +95,7 @@ export function useDeskFileSheet(workbench: Workbench, planner: Planner | null) 
     gear: (id: string) => gear.get(id),
   };
   const words = deskWords(next, differences, nameOf, end => endName(parts, end));
-  const title = deskName(arrival);
+  const title = deskName(arrival, rack => versions.find(({ id }) => id === rack)?.name);
   const open = () => {
     openSheet(null);
     void planner.openDesk(arrival, choices, takesDesk);
@@ -116,7 +117,7 @@ export function useDeskFileSheet(workbench: Workbench, planner: Planner | null) 
         }
         onClose={() => openSheet(null)}
       >
-        <div data-testid="planning-desk-file">
+        <div className="planning-desk-file" data-testid="planning-desk-file">
           {members.map(member => {
             const { id, found, seen } = member,
               comparison = seen ? compareRacks(seen, found.taken!) : null,

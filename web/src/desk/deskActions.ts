@@ -1,10 +1,13 @@
 import type { Action } from '../workbench/api.ts';
 import { PALETTE } from '../model/commands.ts';
+import { ADD_TO_DESK } from './words.ts';
 
 /** What the desk can do right now, as far as it has to do with what is chosen or in the hand. */
 export type DeskDoings = {
   /** The hand holds nothing: no thing, no module, no cable. */
   empty: boolean;
+  /** Nothing is chosen, looked at closely or in the way, so the way to more things is offered. */
+  quiet: boolean;
   /** Things and their jacks can be gone to by keys: with nothing in the hand, or a cable. */
   roams: boolean;
   /** Set once there is more than the rack. */
@@ -48,17 +51,18 @@ export function deskActions(d: DeskDoings): Action[] {
   const actions: Action[] = [
     {
       id: 'desk.put.open',
-      title: 'Put on the desk…',
-      words: 'gear device sampler drum machine mixer add',
+      title: `${ADD_TO_DESK}…`,
+      words: 'gear device mixer sampler drum machine synth octa rack case desk put',
       group: 'Studio',
       keys: ['shift+a'],
       when: () => d.empty,
       run: choose.open,
+      hint: d.quiet ? { label: ADD_TO_DESK, rank: 2.1 } : undefined,
     },
     ...choose.gear.map(({ id, model, description }): Action => ({
       id: `desk.put.${id}`,
-      title: `Put the ${model} on the desk`,
-      words: description,
+      title: `Add the ${model}`,
+      words: `${description} gear desk`,
       group: 'Studio',
       when: () => d.empty,
       run: () => choose.put(id),

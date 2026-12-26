@@ -83,7 +83,7 @@ type Port struct {
 	// for a three-pin socket (an output has pins, an input holes), "combo" for one that takes XLR and quarter-inch,
 	// "bnc" for a bayonet socket, "usb-a", "usb-b", "usb-c", "usb-mini" or "usb-micro", "hdmi" of any size, or "toslink"
 	// for an optical one; DiameterMM is the width of the last three kinds.
-	Socket string `json:"socket,omitempty" yaml:"socket,omitempty"`
+	Socket Socket `json:"socket,omitempty" yaml:"socket,omitempty"`
 	// MidiType is how a MIDI jack of 3.5 or 6.35 mm is wired, "A" or "B" or "switchable"; empty where no source says.
 	MidiType MidiType `json:"midiType,omitempty" yaml:"midiType,omitempty"`
 	// Kept marks a jack the library no longer has, which a rack holds on to for its cable.

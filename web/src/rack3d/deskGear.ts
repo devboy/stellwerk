@@ -11,6 +11,7 @@ import { SPEAKER } from './scenery/speakers.ts';
 import {
   DESK_THICKNESS,
   planRack,
+  type Bounds3,
   type GearFootprint,
   type GearSlot,
   type RackLayout,
@@ -44,7 +45,7 @@ function gearFootprints(project: Project, alsoParked: ReadonlySet<string> = new 
 /** `before` is the layout until now; gear stays where it lay, whatever comes or goes around it. */
 export function planBeside(
   project: Project,
-  cabinet: Cabinet,
+  cabinet: { bounds: Bounds3 },
   before?: RackLayout,
   alsoParked?: ReadonlySet<string>,
 ): RackLayout {

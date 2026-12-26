@@ -32,16 +32,15 @@ func validMidiType(p Port) bool {
 
 func validPortLook(p Port) bool {
 	// A socket with a shell of its own has no nut to colour and no sleeve.
-	own := p.Socket == "din" || p.Socket == "din-ring" || p.Socket == "bnc"
+	own := p.Socket == SocketDIN || p.Socket == SocketDINRing || p.Socket == SocketBNC
 	return optionalColor(p.Color) && optionalColor(p.SleeveColor) && optionalColor(p.NutColor) && (p.SleeveColor == "" && p.NutColor == "" || !own) &&
-		slices.Contains(portNuts, p.Nut) && slices.Contains(sockets, p.Socket) &&
+		slices.Contains(portNuts, p.Nut) && (p.Socket == "" || slices.Contains(p.Socket.Values(), p.Socket)) &&
 		finite(p.TurnDeg) && p.TurnDeg >= -360 && p.TurnDeg <= 360
 }
 
 var (
 	grips    = []string{"", "knurled", "fluted", "scalloped", "notched", "keyed", "lobed", "smooth", "beak", "faceted", "bar", "ball", "lit", "rounded", "crossfader", "stick", "pad"}
 	marks    = []string{"", "line", "dot", "pip", "tab", "stripe", "bar", "ridge", "lug", "triangle", "none"}
-	sockets  = []string{"", "din", "din-ring", "6.35", "rca", "xlr", "combo", "bnc", "usb-a", "usb-b", "usb-c", "usb-mini", "usb-micro", "hdmi", "toslink"}
 	portNuts = []string{"", "hex", "slotted", "round"}
 	drives   = []string{"", "slot", "hex"}
 )

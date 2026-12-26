@@ -86,3 +86,6 @@
 .guide__progress { display: flex; align-items: center; gap: var(--gap-3); font-size: var(--text-l); color: var(--light-2); }
 .guide__progress strong { color: var(--light); font-weight: 640; white-space: nowrap; }
 .guide progress { width: min(360px, 24vw); }
+.planning-desk-file { display: grid; gap: var(--gap-4); }
+.planning-desk-file section { display: grid; justify-items: start; gap: var(--gap-2); }
+.planning-desk-file ul { display: grid; gap: 2px; list-style: none; }

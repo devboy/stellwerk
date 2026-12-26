@@ -4,7 +4,6 @@ import { useGear } from '../client/gear.ts';
 import type { Desk, Project, Thing } from '../generated/contracts.ts';
 import { RACK_ID } from '../planning/model/workspace.ts';
 import { partsOf, standingOf } from './layout.ts';
-import { OTHER_RACKS } from './switches.ts';
 import { useFootprints } from './useFootprints.ts';
 import { useOwnRacks } from './useOwnRacks.ts';
 
@@ -37,7 +36,7 @@ export function useDeskState(
   const things: readonly Thing[] = desk?.things ?? [];
   const catalog = useGear(wantsGear || things.some(thing => thing.gear));
   const gear = useMemo(() => new Map(catalog.map(device => [device.id, device])), [catalog]);
-  const own = useOwnRacks(OTHER_RACKS && (choosing || things.some(thing => thing.rack && thing.rack !== rack))),
+  const own = useOwnRacks(choosing || things.some(thing => thing.rack && thing.rack !== rack)),
     offered = choosing ? own.filter(({ id }) => id !== rack && !things.some(thing => thing.rack === id)) : [];
   const read = useOfferedRacks(offered.map(({ id }) => id));
   const racks = useMemo(
@@ -62,7 +61,7 @@ export function useDeskState(
   const parts = useMemo(() => partsOf(onDesk, racks, gear), [onDesk, racks, gear]);
   /** The racks that could be put on the desk, with what they would take of it. */
   const offers = offered.flatMap(({ id, name }) => {
-    const size = footprints.get(id);
+    const size = footprints.get(id)?.size;
     return size ? [{ id, name, detail: `${racks.get(id)!.instances.length} modules`, ...size }] : [];
   });
   return {

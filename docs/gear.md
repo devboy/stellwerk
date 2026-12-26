@@ -62,7 +62,7 @@ cable goes into is a port. Power sockets, card slots and vents are drawn (see be
 | `combo`                                            | XLR and quarter-inch in one                          | the ring                         |
 | `rca`                                              | phono, `color` its insulator                         | the shell, usually 8.3           |
 | `usb-a`, `usb-b`, `usb-c`, `usb-mini`, `usb-micro` | `color` its tongue, where it is not the usual one      | its width: about 14, 12, 9, 8, 8 |
-| `hdmi`, `toslink`                                  | HDMI of any size; an optical socket                  | its width, about 15 and 10       |
+| `hdmi`, `hdmi-mini`, `toslink`                     | full size HDMI; mini HDMI; an optical socket         | its width, about 15, 11 and 10   |
 
 Controls that gear has and modules rarely do:
 

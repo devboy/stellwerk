@@ -199,10 +199,35 @@ const (
 
 func (MidiType) Values() []MidiType { return []MidiType{MidiTypeA, MidiTypeB, MidiTypeSwitchable, MidiTypeBoth} }
 
-// SignalMIDI is how a signal names MIDI, alone or beside others, as in "clock / MIDI". A USB socket stays "USB".
+// SignalMIDI is how a signal names MIDI, alone or beside others, as in "clock / MIDI" or "USB / MIDI".
 const SignalMIDI = "MIDI"
 
 // MIDI reports whether the jack carries MIDI.
 func (p Port) MIDI() bool {
 	return slices.ContainsFunc(strings.Split(p.Signal, "/"), func(part string) bool { return strings.TrimSpace(part) == SignalMIDI })
+}
+
+// Socket is what a port takes. One without a socket takes a 3.5 mm plug.
+type Socket string
+
+const (
+	SocketDIN      Socket = "din"
+	SocketDINRing  Socket = "din-ring"
+	Socket635      Socket = "6.35"
+	SocketRCA      Socket = "rca"
+	SocketXLR      Socket = "xlr"
+	SocketCombo    Socket = "combo"
+	SocketBNC      Socket = "bnc"
+	SocketUSBA     Socket = "usb-a"
+	SocketUSBB     Socket = "usb-b"
+	SocketUSBC     Socket = "usb-c"
+	SocketUSBMini  Socket = "usb-mini"
+	SocketUSBMicro Socket = "usb-micro"
+	SocketHDMI     Socket = "hdmi"
+	SocketHDMIMini Socket = "hdmi-mini"
+	SocketTOSLINK  Socket = "toslink"
+)
+
+func (Socket) Values() []Socket {
+	return []Socket{SocketDIN, SocketDINRing, Socket635, SocketRCA, SocketXLR, SocketCombo, SocketBNC, SocketUSBA, SocketUSBB, SocketUSBC, SocketUSBMini, SocketUSBMicro, SocketHDMI, SocketHDMIMini, SocketTOSLINK}
 }

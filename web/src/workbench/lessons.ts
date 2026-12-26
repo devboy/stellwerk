@@ -1,5 +1,5 @@
 /** What the first line teaches a newcomer, one step at a time. */
-export type Lesson = 'look' | 'cable' | 'sound' | 'module';
+export type Lesson = 'look' | 'cable' | 'sound' | 'module' | 'desk';
 /** What someone has done that bears on it. `went-on` is taking something else in hand or opening a sheet. */
 export type Deed = 'looked' | 'took-cable' | 'plugged' | 'went-on' | 'added' | 'chose-sound' | 'closed';
 export type Progress = {
@@ -24,7 +24,12 @@ export function after(progress: Progress, deed: Deed): Progress {
   if (deed === 'closed') return { ...progress, closed: true };
   if (deed === 'plugged') return progress.plugged ? progress : { ...progress, plugged: true };
   // The offer of sound is made once: whoever goes on has seen it.
-  const taught = deed === 'went-on' ? (progress.plugged ? ['sound' as const] : []) : TEACHES[deed];
+  // So is the word about the desk, which comes after the first module.
+  const passed: Lesson[] = [
+    ...(progress.plugged ? ['sound' as const] : []),
+    ...(progress.learnt.includes('module') ? ['desk' as const] : []),
+  ];
+  const taught = deed === 'went-on' ? passed : TEACHES[deed];
   const news = taught.filter(lesson => !progress.learnt.includes(lesson));
   return news.length ? { ...progress, learnt: [...progress.learnt, ...news] } : progress;
 }
@@ -36,5 +41,6 @@ export function lessonNow({ learnt, plugged, closed }: Progress, soundOn: boolea
   if (!learnt.includes('look')) return 'look';
   if (!learnt.includes('cable')) return 'cable';
   if (plugged && !soundOn && !learnt.includes('sound')) return 'sound';
-  return learnt.includes('module') ? null : 'module';
+  if (!learnt.includes('module')) return 'module';
+  return learnt.includes('desk') ? null : 'desk';
 }

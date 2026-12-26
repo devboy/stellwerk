@@ -74,7 +74,7 @@ Positions, ids, jack names and settings are the library's too. Never move a part
 
 A socket is a port only if a cable of the patch goes into it, with `socket` and the `signal` it carries (`USB` for data or power from or to other gear). One for a memory stick, firmware or loading files, or for a signal the library has no word for yet (optical, HDMI), is part of the print: a `socket` mark.
 
-A MIDI jack of any size has `"signal": "MIDI"` (beside another use as `"clock / MIDI"`); a USB socket stays `"USB"`. On a 3.5 or 6.35 mm MIDI jack, `midiType` says `"A"`, `"B"`, `"switchable"` (a switch or setting) or `"both"` (takes either by itself) where the maker states it, and is left out where nothing does: it is never guessed.
+A MIDI jack of any size has `"signal": "MIDI"` (beside another use as `"clock / MIDI"`); a USB socket that carries it says `"USB / MIDI"`, one for power or other data only `"USB"`. On a 3.5 or 6.35 mm MIDI jack, `midiType` says `"A"`, `"B"`, `"switchable"` (a switch or setting) or `"both"` (takes either by itself) where the maker states it, and is left out where nothing does: it is never guessed.
 
 ## The description
 
