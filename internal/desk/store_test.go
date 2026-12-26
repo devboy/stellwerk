@@ -24,13 +24,22 @@ func (m memory) Read(id string) (Kept, error) {
 	return kept, nil
 }
 func (m memory) Write(k Kept) error { m[k.Desk.ID] = k; return nil }
+func (m memory) Remove(id string) error {
+	delete(m, id)
+	return nil
+}
+
+// box is gear put on a desk, which is enough for it to be kept.
+func box(id string) DeskOp {
+	return DeskOp{Put: &PutThing{Thing: Thing{ID: id, Gear: "maker/box"}}}
+}
 
 func anything(Desk, Desk) error { return nil }
 
 func TestAChangeIsMadeOnceAndOnlyOnTheStateItWasMadeOn(t *testing.T) {
 	shelf := memory{}
 	store := Open(shelf)
-	first := DeskChange{ID: "one", Desk: "d", Ops: []DeskOp{rack("left", "real")}}
+	first := DeskChange{ID: "one", Desk: "d", Ops: []DeskOp{box("left")}}
 	desk, back, err := store.Change(first, anything)
 	if err != nil || len(desk.Things) != 1 {
 		t.Fatalf("the first change does not make the desk: %v", err)
@@ -40,7 +49,7 @@ func TestAChangeIsMadeOnceAndOnlyOnTheStateItWasMadeOn(t *testing.T) {
 		t.Errorf("the same change sent twice: %v", err)
 	}
 	equal(t, "the way back of a change sent twice", backAgain, back)
-	if _, _, err := store.Change(DeskChange{ID: "two", Desk: "d", Ops: []DeskOp{rack("right", "v2")}}, anything); !errors.Is(err, ErrConflict) {
+	if _, _, err := store.Change(DeskChange{ID: "two", Desk: "d", Ops: []DeskOp{box("right")}}, anything); !errors.Is(err, ErrConflict) {
 		t.Errorf("a change on an older state: %v", err)
 	}
 	undone, _, err := store.Change(DeskChange{ID: "three", Desk: "d", Base: desk.Revision(), Ops: back}, anything)
@@ -85,5 +94,26 @@ func TestADeskThatCannotBeReadIsNamedAndLeftAlone(t *testing.T) {
 	}
 	if shelf["newer"].Desk.Format != newer.Format {
 		t.Error("a damaged desk was written over")
+	}
+}
+
+func TestADeskLeftWithOnlyItsRackIsNotKeptAndCanBeMadeAnew(t *testing.T) {
+	shelf := memory{}
+	store := Open(shelf)
+	cable := DeskOp{Connect: &ConnectCable{Cable: DeskCable{ID: "c", From: DeskEnd{Thing: "left", Instance: "vco", Port: "out"}, To: DeskEnd{Thing: "ot", Port: "in"}}}}
+	made, _, err := store.Change(DeskChange{ID: "one", Desk: "d", Ops: []DeskOp{rack("left", "real"), box("ot"), cable}}, anything)
+	if err != nil {
+		t.Fatal(err)
+	}
+	alone, back, err := store.Change(DeskChange{ID: "two", Desk: "d", Base: made.Revision(), Ops: []DeskOp{{TakeAway: &TakeAway{Thing: "ot"}}}}, anything)
+	if err != nil || len(shelf) != 0 || len(alone.Things) != 0 {
+		t.Fatalf("kept %v, gave %+v, %v", shelf, alone, err)
+	}
+	again, forth, err := store.Change(DeskChange{ID: "three", Desk: "d", Ops: back}, anything)
+	if err != nil || again.Revision() != made.Revision() {
+		t.Fatalf("not as it was: %+v, %v", again, err)
+	}
+	if _, _, err := store.Change(DeskChange{ID: "four", Desk: "d", Base: again.Revision(), Ops: forth}, anything); err != nil || len(shelf) != 0 {
+		t.Errorf("taken away again, it is kept: %v, %v", shelf, err)
 	}
 }

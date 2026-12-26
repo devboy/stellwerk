@@ -191,7 +191,8 @@ export function useDesk(options: Options) {
           onDeskClick: click,
           onDeskPoint: target => setPointed(target && 'thing' in target ? target.thing : null),
           deskTurnOf(target) {
-            if (!empty || target.on !== 'control') return null;
+            // A drag over a device that is not chosen moves the picture, so that nothing is turned in passing.
+            if (!empty || target.on !== 'control' || chosenDevice !== target.thing) return null;
             const turn = turning.drag({ thing: target.thing, control: target.id });
             return {
               ...turn,
@@ -267,9 +268,11 @@ export function useDesk(options: Options) {
 
   const chosenEnd: DeskEnd | null = chosen?.on === 'jack' ? { thing: chosen.thing, port: chosen.id } : null,
     chosenPort = chosenEnd && portAt(parts, chosenEnd);
-  /** Where the cable in hand comes from, if that is not a jack of the rack. */
+  /** Where the cable in hand comes from, if the rack's own hand does not know that jack. */
   const cableFrom =
-    hand.hand.kind === 'cable' && cable.plugged && cable.plugged.thing !== atHand ? name(cable.plugged) : null;
+    hand.hand.kind === 'cable' && cable.plugged && (cable.takesRackJack || cable.plugged.thing !== atHand)
+      ? name(cable.plugged)
+      : null;
 
   return {
     scene,

@@ -52,6 +52,7 @@ type Shelf interface {
 	// Read gives fs.ErrNotExist for a desk that is not kept, and a DamagedError for one that makes no sense.
 	Read(id string) (Kept, error)
 	Write(Kept) error
+	Remove(id string) error
 }
 
 // Store applies the rules of desks to what a shelf holds.
@@ -148,7 +149,8 @@ func (s *Store) read(id string) (Kept, error) {
 }
 
 // Change makes one change on the state it names and gives the desk as it is then, with what takes it back. The first
-// change of a desk makes it. One that was the last to be made is not made again.
+// change of a desk makes it. One that was the last to be made is not made again. A desk left Bare is not kept, and what
+// takes that back makes it anew.
 func (s *Store) Change(c DeskChange, judge Judge) (next Desk, back []DeskOp, err error) {
 	if !ValidID(c.ID) || !ValidID(c.Desk) || len(c.Ops) == 0 {
 		return next, nil, &InvalidError{errors.New("a change names itself and its desk, and does something")}
@@ -182,5 +184,11 @@ func (s *Store) Change(c DeskChange, judge Judge) (next Desk, back []DeskOp, err
 	if err := judge(kept.Desk, next); err != nil {
 		return next, nil, err
 	}
-	return next, back, s.shelf.Write(Kept{Desk: next, Change: c.ID, Back: back})
+	if !next.Bare() {
+		return next, back, s.shelf.Write(Kept{Desk: next, Change: c.ID, Back: back})
+	}
+	if revision == "" {
+		return next, back, nil
+	}
+	return Empty(c.Desk), kept.Desk.build(), s.shelf.Remove(c.Desk)
 }

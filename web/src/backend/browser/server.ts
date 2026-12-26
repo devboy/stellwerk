@@ -8,7 +8,7 @@ import { BackendError } from '../errors.ts';
 
 /** An answer as it is kept and as the core gives it: its body, and the revision beside it. */
 export type Kept = { body: unknown; revision?: string };
-export type Written = { records: Record<string, string>; pictures: Record<string, Uint8Array<ArrayBuffer>> };
+export type Written = { records: Record<string, string | null>; pictures: Record<string, Uint8Array<ArrayBuffer>> };
 /** What the core reads while it runs. */
 export type Host = {
   record(name: string): Promise<string | undefined>;

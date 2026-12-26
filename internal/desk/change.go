@@ -113,6 +113,24 @@ func (o DeskOp) step() (step, error) {
 	return found[0], nil
 }
 
+// build is what makes this desk out of an empty one.
+func (d Desk) build() []DeskOp {
+	ops := []DeskOp{}
+	for _, thing := range d.Things {
+		ops = append(ops, DeskOp{Put: &PutThing{Thing: thing}})
+	}
+	for _, cable := range d.Cables {
+		ops = append(ops, DeskOp{Connect: &ConnectCable{Cable: cable}})
+	}
+	if d.Name != "" {
+		ops = append(ops, DeskOp{Rename: &RenameDesk{d.Name}})
+	}
+	if d.Size != nil {
+		ops = append(ops, DeskOp{Resize: &ResizeDesk{d.Size}})
+	}
+	return ops
+}
+
 // Apply gives the desk after these operations, and those that lead back to d. It is all of them or none.
 func (d Desk) Apply(ops []DeskOp) (next Desk, back []DeskOp, err error) {
 	next = d.clone()
