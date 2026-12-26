@@ -24,36 +24,43 @@ const COST = { relief: 1e5, root: 100, beside: 50, away: 1 };
 const APART = THREE.MathUtils.degToRad(60);
 const TURNS = 16;
 
-const along = new THREE.Vector3(),
-  other = new THREE.Vector3(),
-  between = new THREE.Vector3(),
-  onFirst = new THREE.Vector3(),
-  onSecond = new THREE.Vector3();
-
-/** How far apart two stretches of line are where they come closest. */
+/** How far apart two stretches of line are where they come closest. Written out, as it is asked many thousand times. */
 function distance(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, d: THREE.Vector3): number {
-  along.subVectors(b, a);
-  other.subVectors(d, c);
-  between.subVectors(a, c);
-  const aa = along.lengthSq() || 1e-9,
-    ee = other.lengthSq() || 1e-9,
-    ab = along.dot(other),
-    ar = along.dot(between),
-    er = other.dot(between),
-    denominator = aa * ee - ab * ab;
-  let s = denominator > 1e-9 ? THREE.MathUtils.clamp((ab * er - ar * ee) / denominator, 0, 1) : 0;
-  let t = (ab * s + er) / ee;
+  const ux = b.x - a.x,
+    uy = b.y - a.y,
+    uz = b.z - a.z,
+    vx = d.x - c.x,
+    vy = d.y - c.y,
+    vz = d.z - c.z,
+    wx = a.x - c.x,
+    wy = a.y - c.y,
+    wz = a.z - c.z;
+  const uu = ux * ux + uy * uy + uz * uz || 1e-9,
+    vv = vx * vx + vy * vy + vz * vz || 1e-9,
+    uv = ux * vx + uy * vy + uz * vz,
+    uw = ux * wx + uy * wy + uz * wz,
+    vw = vx * wx + vy * wy + vz * wz,
+    denominator = uu * vv - uv * uv;
+  let s = denominator > 1e-9 ? clamp((uv * vw - uw * vv) / denominator) : 0;
+  let t = (uv * s + vw) / vv;
   if (t < 0 || t > 1) {
-    t = THREE.MathUtils.clamp(t, 0, 1);
-    s = THREE.MathUtils.clamp((ab * t - ar) / aa, 0, 1);
+    t = clamp(t);
+    s = clamp((uv * t - uw) / uu);
   }
-  return onFirst.copy(a).addScaledVector(along, s).distanceTo(onSecond.copy(c).addScaledVector(other, t));
+  const x = wx + ux * s - vx * t,
+    y = wy + uy * s - vy * t,
+    z = wz + uz * s - vz * t;
+  return Math.sqrt(x * x + y * y + z * z);
 }
+const clamp = (value: number) => (value < 0 ? 0 : value > 1 ? 1 : value);
 
 /** How deep a stretch of this thickness reaches into those solids, in millimetres. */
 export function overlap(from: THREE.Vector3, to: THREE.Vector3, radius: number, solids: readonly Solid[]): number {
   let sum = 0;
-  for (const solid of solids) sum += Math.max(0, radius + solid.radius - distance(from, to, solid.from, solid.to));
+  for (const solid of solids) {
+    const depth = radius + solid.radius - distance(from, to, solid.from, solid.to);
+    if (depth > 0) sum += depth;
+  }
   return sum;
 }
 
@@ -88,7 +95,7 @@ export function chooseExits(
 ): Map<string, THREE.Vector3> {
   const exits = new Map<string, THREE.Vector3>();
   const chosen: { jack: string; exit: THREE.Vector3; root: Solid }[] = [];
-  const reach = STACKABLE.reach + ROOT_MM + 12;
+  const reach = STACKABLE.reach + ROOT_MM + CABLE_RADIUS;
   for (const plug of plugs) {
     const near = (solid: Solid) => distance(plug.seat, plug.seat, solid.from, solid.to) < reach + solid.radius;
     const solids = [
@@ -99,22 +106,29 @@ export function chooseExits(
     const own = chosen.filter(({ jack }) => jack === plug.jack);
     const down = downOn(plug.normal),
       wanted = plug.toward && plug.toward.clone().sub(plug.seat).projectOnPlane(plug.normal);
+    const aim = wanted && wanted.lengthSq() > 1 ? wanted : down;
+    // The nearest to where it wants to go comes first, so the first that is free is the one.
+    const turns = Array.from({ length: TURNS }, (_, turn) => {
+      const exit = down.clone().applyAxisAngle(plug.normal, (turn / TURNS) * Math.PI * 2);
+      return { exit, away: aim.angleTo(exit) };
+    }).sort((a, b) => a.away - b.away);
+    const inTheWay = [...solids, ...roots];
     let best: THREE.Vector3 | null = null,
       least = Infinity,
       bestRoot: Solid | null = null;
-    for (let turn = 0; turn < TURNS; turn += 1) {
-      const exit = down.clone().applyAxisAngle(plug.normal, (turn / TURNS) * Math.PI * 2),
-        { relief, root } = exitSolids(plug, exit);
-      const cost =
+    for (const { exit, away } of turns) {
+      const { relief, root } = exitSolids(plug, exit);
+      const trouble =
         COST.relief * overlap(relief.from, relief.to, relief.radius, solids) +
-        COST.root * overlap(root.from, root.to, root.radius, [...solids, ...roots]) +
-        COST.beside * own.filter(item => item.exit.angleTo(exit) < APART).length +
-        COST.away * (wanted && wanted.lengthSq() > 1 ? wanted.angleTo(exit) : exit.angleTo(down));
+        COST.root * overlap(root.from, root.to, root.radius, inTheWay) +
+        COST.beside * own.filter(item => item.exit.angleTo(exit) < APART).length;
+      const cost = trouble + COST.away * away;
       if (cost < least - 1e-6) {
         least = cost;
         best = exit;
         bestRoot = root;
       }
+      if (!trouble) break;
     }
     exits.set(plug.key, best!);
     chosen.push({ jack: plug.jack, exit: best!, root: bestRoot! });
