@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { JACKET_RADIUS } from '../../rack3d/cableBody.ts';
-import { KINDS, lightOf, travelled, wrap, type KindDescription, type SignalKind } from './signalKinds.ts';
+import { KINDS, jacketOf, lightOf, travelled, wrap, type KindDescription, type SignalKind } from './signalKinds.ts';
 
 /**
  * What a cable wears in the signal world: a jacket like clear resin with light travelling inside. How that light moves
@@ -86,7 +86,7 @@ export function createStreamCoat({ color, kind, reversed, certain }: StreamLook)
   const light = lightOf(color),
     core = light.clone().lerp(new THREE.Color(1, 1, 1), 0.4);
   const jacket = new THREE.MeshPhysicalMaterial({
-    color,
+    color: jacketOf(color),
     transparent: true,
     roughness: 0.46,
     clearcoat: 0.25,
