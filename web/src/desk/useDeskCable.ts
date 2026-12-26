@@ -78,6 +78,12 @@ export function useDeskCable({
       notify('A cable needs two jacks');
       return;
     }
+    const joins = ({ from, to: other }: DeskCable) =>
+      (sameEnd(from, plugged) && sameEnd(other, to)) || (sameEnd(from, to) && sameEnd(other, plugged));
+    if (cables.some(cable => cable.id !== moving?.id && joins(cable))) {
+      notify('These two are joined already');
+      return;
+    }
     const ports = [portAt(parts, plugged), portAt(parts, to)];
     const why = ports[0] && ports[1] ? unpluggable(ports[0], ports[1]) : null;
     if (why) {

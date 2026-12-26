@@ -3,7 +3,7 @@
  * +Z toward the listener. A rack has its own frame; the desk and the room are laid out in the world, which is the frame of
  * the first thing on the desk.
  */
-import { lampAndPlant, speakerPlaces, type DecorPlace } from '../model/desk/decor.ts';
+import { lampAndPlant, smallThings, speakerPlaces, subwooferPlace, type DecorPlace } from '../model/desk/decor.ts';
 import { deskFor, deskUnder } from '../model/desk/deskSize.ts';
 import { caseOutline, cornersOf, type Rect } from '../model/desk/outline.ts';
 
@@ -39,6 +39,9 @@ export type WorkspaceLayout = {
   deskPlant: Point3;
   deskLamp: Point3;
   floorLamp: { x: number; z: number };
+  deskCactus: Point3;
+  headphones: Point3;
+  subwoofer: { x: number; z: number };
   room: SurfaceRect & { ceilingY: number };
 };
 
@@ -204,6 +207,7 @@ export function planWorkspace(
     maxZ: z + depth,
   }));
   const { lamp, plant } = lampAndPlant(desk, [...standing, ...lying]);
+  const { cactus, headphones } = smallThings(desk, [...standing, ...lying], { lamp, plant }, centerX);
   const setDown = ({ x, z, onDesk }: DecorPlace) => ({
     x,
     y: onDesk ? topY : standingHeight({ rug, floorY }, x, z),
@@ -234,6 +238,9 @@ export function planWorkspace(
     deskPlant: setDown(plant),
     deskLamp: setDown(lamp),
     floorLamp,
+    deskCactus: setDown(cactus),
+    headphones: setDown(headphones),
+    subwoofer: subwooferPlace(desk, centerX),
     room: {
       ...walls,
       minZ: roomBack,

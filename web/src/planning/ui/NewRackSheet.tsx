@@ -1,10 +1,11 @@
-import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useId, useMemo, useState, type FormEvent } from 'react';
 import { rowsShown, SizeField, Stepper } from '../../casing/SizeControls';
-import { Button, CardChoice, ListRow, Sheet, TextField } from '../../design';
+import { Button, RadioChoice, ListRow, Sheet, TextField } from '../../design';
 import type { Case } from '../../generated/contracts';
 import { entryOf, newCase, sizeOf } from '../../model/caseChange';
 import type { CaseSize } from '../../model/caseSizes';
 import { CASES } from '../../model/libraryCases';
+import { useCasePictures } from './useCasePictures';
 
 /** A case that is none of the library's is offered as it is, under the name of the rack it is in. */
 const LIKE = 'like';
@@ -41,7 +42,6 @@ export function NewRackSheet({
     ),
     [name, setName] = useState(proposal),
     [busy, setBusy] = useState(false),
-    form = useRef<HTMLFormElement>(null),
     id = useId();
   const offers = useMemo(
     () => [
@@ -55,15 +55,13 @@ export function NewRackSheet({
     ],
     [own, sizes],
   );
-  const { inCase } = offers.find(offer => offer.value === chosen)!,
+  const pictures = useCasePictures(offers.map(offer => offer.inCase)),
+    { inCase } = offers.find(offer => offer.value === chosen)!,
     entry = CASES.find(candidate => candidate.name === chosen),
     size = sizeOf(inCase);
   const resize = (part: Partial<Pick<CaseSize, 'hp' | 'rows'>>) =>
     setSizes(all => ({ ...all, [chosen]: { ...all[chosen]!, ...part } }));
   useEffect(() => onLook(inCase), [inCase]);
-  useEffect(() => {
-    form.current?.querySelector<HTMLInputElement>('input[type=radio]:checked')?.focus({ preventScroll: true });
-  }, []);
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (busy || !name.trim()) return;
@@ -74,14 +72,26 @@ export function NewRackSheet({
     <Sheet
       size="beside"
       title="New rack"
+      // The name is filled in, so it stays with the button: one may just press it.
       foot={
-        <Button look="main" submit form={id} disabled={busy || !name.trim()}>
-          {forDesk ? 'Put it on the desk' : 'Create rack'}
-        </Button>
+        <div className="planning-new-foot">
+          <TextField
+            label="Name"
+            type="text"
+            value={name}
+            maxLength={200}
+            autoComplete="off"
+            form={id}
+            onChange={setName}
+          />
+          <Button look="main" submit form={id} disabled={busy || !name.trim()}>
+            {forDesk ? 'Put it on the desk' : 'Create rack'}
+          </Button>
+        </div>
       }
       onClose={onClose}
     >
-      <form ref={form} id={id} className="planning-new" data-testid="planning-new" onSubmit={submit}>
+      <form id={id} className="planning-new" data-testid="planning-new" onSubmit={submit}>
         <div className="planning-other-way">
           <ListRow
             title="From ModularGrid…"
@@ -92,7 +102,13 @@ export function NewRackSheet({
         </div>
         <section>
           <h3 className="k-heading">Which case?</h3>
-          <CardChoice label="Which case?" value={chosen} options={offers} onChange={setChosen} />
+          <RadioChoice<string>
+            look="cards"
+            label="Which case?"
+            value={chosen}
+            options={offers.map((offer, index) => ({ ...offer, picture: pictures[index] }))}
+            onChange={setChosen}
+          />
         </section>
         {entry && size && (
           <section>
@@ -120,7 +136,6 @@ export function NewRackSheet({
             </div>
           </section>
         )}
-        <TextField label="Name" type="text" value={name} maxLength={200} autoComplete="off" onChange={setName} />
       </form>
     </Sheet>
   );

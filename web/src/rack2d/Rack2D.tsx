@@ -3,16 +3,16 @@ import { looksLike } from '../design/scene';
 import { scaled } from '../design/scale';
 import { overlayContent } from '../overlays/labels';
 import { RackOverlays } from '../overlays/RackOverlays';
-import { cursorOver, jackOf, meaningOfPress, moduleOf, performClick, type HandFull } from '../views/rackGesture';
+import { cursorOver, jackOf, meaningOfPress, moduleOf, performClick } from '../views/rackGesture';
 import { type SceneProps } from '../views/scene';
 import type { Activate } from './anchorKeys';
 import { AnnotationLayer } from './AnnotationLayer';
 import type { Case } from '../generated/contracts';
 import { joinedDesk, layBoard } from './board';
-import { handlersOf } from '../views/deskHandlers';
+import { handlersOf, handOf } from '../views/deskHandlers';
 import { speakersWanted } from './speakers';
 import { deskPlaces, namedThings, useStayingPut } from './deskOnBoard';
-import { DeskFromAbove } from './DeskFromAbove';
+import { DeskFromAbove, type Above } from './DeskFromAbove';
 import { DeskThings } from './DeskThings';
 import { DeskWiring } from './DeskWiring';
 import { ThingNames } from './ThingNames';
@@ -62,7 +62,7 @@ export function Rack2D(props: Rack2DProps) {
     spaceHeld = useRef(false);
   const latest = useRef(props);
   latest.current = props;
-  const hand: HandFull = cableInHand || desk?.cableInHand ? 'cable' : modulesInHand ? 'modules' : 'empty',
+  const hand = handOf(props),
     added = modulesInHand?.added;
   // What is only in the hand takes no room on the desk.
   const rack = useMemo(
@@ -104,10 +104,10 @@ export function Rack2D(props: Rack2DProps) {
     hasSelectedCables: props.selectedCableIds.size > 0,
   });
 
+  const above = useRef<Above>(null);
   const activate: Activate = useCallback((target, shift = false) => {
-    const { cableInHand: cable, modulesInHand: carried, desk: on } = latest.current;
-    const full = cable || on?.cableInHand ? 'cable' : carried ? 'modules' : 'empty';
-    performClick(handlersOf(latest.current), meaningOfPress({ target, shift, hand: full }).click, target, shift);
+    const hand = handOf(latest.current);
+    performClick(handlersOf(latest.current), meaningOfPress({ target, shift, hand }).click, target, shift);
   }, []);
   useNavigationInput(root, canvas, camera, spaceHeld);
   const { events, move, moving, followPress } = useRackPress({
@@ -127,11 +127,21 @@ export function Rack2D(props: Rack2DProps) {
     pullsPlugs: props.pullsPlugs,
     modulesIn: box => modulesWithin(layout.modules, box),
   });
-  const { pointed, pointer, show } = usePointed({ canvas, store, pick, busy: moving || hand === 'modules' }),
+  const { pointed, pointer, show } = usePointed({
+      canvas,
+      store,
+      pick,
+      busy: moving || hand === 'modules' || hand === 'thing',
+    }),
     { target } = pointed;
   const { stage, cables } = useShownCables(props, target, hand, focusStage);
   useFollowingCamera(latest, store, pointer, { carryTo, liftInto });
   const report = (event: { clientX: number; clientY: number }) => {
+    // Asked of the desk as it is now: a thing may have been taken since the last render.
+    if (latest.current.desk?.inHand) {
+      above.current?.aim(event);
+      return;
+    }
     if (latest.current.modulesInHand) {
       carryTo(pointer.current);
       return;
@@ -278,7 +288,7 @@ export function Rack2D(props: Rack2DProps) {
           titles={titles}
         />
       )}
-      {desk?.inHand && <DeskFromAbove desk={desk} inHand={desk.inHand} />}
+      {desk?.inHand && <DeskFromAbove ref={above} desk={desk} inHand={desk.inHand} />}
       <RackOverlays
         ref={overlays}
         content={overlayContent(props, target, true)}

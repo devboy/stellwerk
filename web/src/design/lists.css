@@ -13,10 +13,11 @@
 .k-row__fact { font-size: var(--text-s); color: var(--light-3); white-space: nowrap; }
 .k-row__picture { flex: none; display: grid; place-items: center; width: 34px; height: 44px; }
 .k-row__picture > * { max-width: 100%; max-height: 100%; }
-.k-row:is(:hover, [aria-pressed='true'], [aria-checked='true'], [role^='menuitem']:focus-visible):not(:disabled) { background: var(--lit); }
+.k-row:is(:hover, [aria-pressed='true'], [role^='menuitem']:focus-visible):not(:disabled) { background: var(--lit); }
 .k-radio { flex: none; width: 16px; height: 16px; border: 1.5px solid var(--light-3); border-radius: 50%; box-sizing: border-box; }
-.k-row[aria-checked='true'] > .k-radio { border: 5px solid var(--light); }
-.k-row[aria-checked='true'] :is(small, em) { color: var(--light); }
+.k-row > input:checked + .k-radio { border: 5px solid var(--light); }
+.k-row:has(input:checked) { background: var(--lit); }
+.k-row:has(input:checked) small { color: var(--light); }
 /* What is being chosen between is read whole. */
 [role='radiogroup'] > .k-row small { white-space: normal; }
 .k-row[aria-selected='true'] { background: var(--lit-more); }

@@ -25,7 +25,7 @@ export type Turn = {
 };
 
 /** What the user has in hand decides what a click does. There are no modes besides it. */
-export type HandFull = 'empty' | 'cable' | 'modules';
+export type HandFull = 'empty' | 'cable' | 'modules' | 'thing';
 export type DragMeaning = 'camera' | 'pan' | 'box' | 'pull' | 'turn';
 export type ClickMeaning =
   | 'select'
@@ -97,7 +97,7 @@ export function meaningOfPress({
 }: PressInput): PressMeaning {
   if (secondary || panning) return { drag: 'pan', click: null };
   if (hand === 'cable') return { drag: 'camera', click: clickWithCable(target) };
-  if (hand === 'modules') return { drag: 'camera', click: 'put-down' };
+  if (hand === 'modules' || hand === 'thing') return { drag: 'camera', click: 'put-down' };
   return {
     drag: shift
       ? 'box'
@@ -121,12 +121,12 @@ export type RackCursor = 'crosshair' | 'pointer' | 'grab' | 'grabbing' | 'defaul
 
 /** Announces what a click here would do. */
 export function cursorOver(target: RackTarget, hand: HandFull): RackCursor {
-  if (hand === 'modules') return 'grabbing';
+  if (hand === 'modules' || hand === 'thing') return 'grabbing';
   if (hand === 'cable')
     return target.on === 'jack' || target.on === 'plug' ? 'crosshair' : target.on === 'holder' ? 'pointer' : 'default';
   return target.on === 'plug' || target.on === 'holder' || deskPlug(target)
     ? 'grab'
-    : target.on === 'panel' || target.on === 'nothing'
+    : target.on === 'panel' || target.on === 'nothing' || (target.on === 'desk' && target.at.on === 'thing')
       ? 'default'
       : 'pointer';
 }

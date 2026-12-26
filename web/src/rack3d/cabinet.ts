@@ -122,7 +122,7 @@ function mountBank(bank: Bank, rows: Row[], depth: number, kit: CaseKit): BankMo
 }
 
 /** Builds the case around the existing bank mounting planes; bank transforms are kept intact. */
-export function buildCabinet(project: Project, kit: CaseKit): Cabinet {
+export function buildCabinet(project: Pick<Project, 'case'>, kit: CaseKit): Cabinet {
   const object = new THREE.Group();
   object.name = 'cabinet-assembly';
   const body = bodyOf(project.case);

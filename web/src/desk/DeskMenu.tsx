@@ -5,7 +5,7 @@ import { ColorRow } from '../workbench/ColorRow.tsx';
 import './desk.css';
 
 /** What a thing on the desk offers, beside it. */
-export function ThingMenu({ name, onTake, onRemove }: { name: string; onTake(): void; onRemove(): void }) {
+export function ThingMenu({ name, onTake, onRemove }: { name: string; onTake(): void; onRemove?: () => void }) {
   return (
     <div className="cable-menu k-solid k-ui" role="group" aria-label={name} data-testid="thing-menu">
       <p className="cable-menu__name">{name}</p>
@@ -13,9 +13,11 @@ export function ThingMenu({ name, onTake, onRemove }: { name: string; onTake(): 
         <Button keys={['G']} onClick={onTake}>
           Move
         </Button>
-        <Button look="remove" keys={['⌫']} onClick={onRemove}>
-          Take off the desk
-        </Button>
+        {onRemove && (
+          <Button look="remove" keys={['⌫']} onClick={onRemove}>
+            Take off the desk
+          </Button>
+        )}
       </div>
     </div>
   );

@@ -1,0 +1,108 @@
+{
+  "variants": {
+    "xor-electronics/nerdseq-video-io-expander/grey-black": {
+      "panel": "#c6c7c8",
+      "ink": "#17181a",
+      "field": "#17181b",
+      "onField": "#e8ebee",
+      "finish": "brushed"
+    }
+  },
+  "type": {
+    "all": {
+      "weight": 560,
+      "width": 120
+    },
+    "title": {
+      "weight": 620
+    }
+  },
+  "maker": "XOR ELECTRONICS",
+  "sign": {
+    "at": [20.3, 126.65],
+    "cap": 1.45,
+    "length": 16.7,
+    "weight": 700
+  },
+  "title": {
+    "text": "NERDSEQ",
+    "at": [27.5, 3.1],
+    "cap": 1.64,
+    "length": 14.8,
+    "align": "end"
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "text": "MORE VIDEO-IO",
+      "at": [15.3, 8.95],
+      "cap": 1.64,
+      "length": 24.4
+    },
+    {
+      "box": [2.6, 11.4, 25.4, 38.2],
+      "fill": "$field",
+      "radius": 0
+    },
+    {
+      "box": [2.7, 53.2, 25.3, 65],
+      "fill": "$field",
+      "radius": 0
+    },
+    {
+      "box": [2.5, 33, 12.6, 3.9],
+      "fill": "$panel",
+      "free": true,
+      "radius": 0
+    },
+    {
+      "box": [2.6, 64.3, 13.9, 3.8],
+      "fill": "$panel",
+      "free": true,
+      "radius": 0
+    },
+    {
+      "box": [2.4, 99.4, 7.9, 3.9],
+      "fill": "$panel",
+      "free": true,
+      "radius": 0
+    },
+    {
+      "text": "IN",
+      "at": [3.5, 13.5],
+      "cap": 1.4,
+      "color": "$onField",
+      "align": "start"
+    },
+    {
+      "text": "OUT",
+      "at": [3.3, 55.3],
+      "cap": 1.4,
+      "color": "$onField",
+      "align": "start"
+    },
+    {
+      "text": "USB",
+      "at": [8.1, 34.9],
+      "cap": 1.4,
+      "length": 5.1
+    },
+    {
+      "text": "HDMI",
+      "at": [8.9, 66.15],
+      "cap": 1.4,
+      "length": 6.1
+    },
+    {
+      "text": "CVBS",
+      "at": [6.2, 101.35],
+      "cap": 1.4,
+      "length": 6.2
+    }
+  ]
+}

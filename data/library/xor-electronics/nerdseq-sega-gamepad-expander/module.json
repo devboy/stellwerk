@@ -1,0 +1,54 @@
+{
+  "id": "xor-electronics/nerdseq-sega-gamepad-expander",
+  "manufacturer": "XOR Electronics",
+  "model": "NerdSEQ Sega Gamepad Expander",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Small NerdSEQ expander that carries only a port for a Sega Genesis gamepad. It adds pad control to a system without a MIDI expander or beside the Multi-IO.",
+  "does": ["connection"],
+  "ports": [],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://xor.eu/products/sega-gamepad-expander/",
+      "label": "XOR product page: 4 HP, black PCB panel, Sega Genesis gamepad input, panel picture"
+    },
+    {
+      "url": "https://xor.eu/manual/",
+      "label": "Maker web manual, firmware V3.03: Sega Gamepad Expander: width 4 HP, depth 25 mm; no current stated"
+    },
+    {
+      "url": "https://shop.xor.eu/product/sega-gamepad-expander/",
+      "label": "XOR shop: product and panel picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 10.3,
+      "y": 47.8,
+      "diameterMm": 5.3,
+      "color": "#2b2c30",
+      "drive": "hex"
+    },
+    {
+      "x": 10.3,
+      "y": 72.5,
+      "diameterMm": 5.3,
+      "color": "#2b2c30",
+      "drive": "hex"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
