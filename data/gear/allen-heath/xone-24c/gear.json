@@ -3,6 +3,7 @@
   "manufacturer": "Allen & Heath",
   "model": "Xone:24C",
   "description": "2+1 channel analogue DJ mixer with filter, USB-C audio and turntable ground terminal",
+  "kind": ["mixer", "interface"],
   "size": {
     "widthMm": 190,
     "heightMm": 108,

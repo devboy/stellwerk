@@ -3,6 +3,7 @@
   "manufacturer": "Elektron",
   "model": "Analog Rytm MKII",
   "description": "Eight-voice analog and sample drum machine with twelve pads",
+  "kind": ["drum-machine", "sampler"],
   "size": {
     "widthMm": 385,
     "heightMm": 82,
