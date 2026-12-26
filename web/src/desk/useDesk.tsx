@@ -110,7 +110,7 @@ export function useDesk(options: Options) {
     return device ? { gear: device, values: thing!.values ?? {} } : null;
   };
   const turning = useGearTurning(deviceAt, change);
-  /** The device whose back the pointer has folded up. */
+  /** The device the pointer has come to with a cable. */
   const [pointed, setPointed] = useState<string | null>(null),
     [hovered, setHovered] = useState<string | null>(null);
   /** The desk cable whose note is being written. */
@@ -272,13 +272,7 @@ export function useDesk(options: Options) {
           selectedThing: thingHand.now?.thing.id ?? (chosen?.on === 'thing' ? chosen.thing : null),
           selectedCable: chosen?.on === 'cable' ? chosen.cable : null,
           chosen: chosen && (chosen.on === 'jack' || chosen.on === 'control') ? chosen : null,
-          raised:
-            hand.hand.kind === 'cable'
-              ? (pointed ?? (chosen?.on === 'jack' ? chosen.thing : null))
-              : hand.hand.kind === 'empty'
-                ? pointed
-                : null,
-          revealRaised: !pointed,
+          pointedBack: pointed,
           closeUp,
           inHand: thingHand.now ? { thing: thingHand.now.thing.id, fits: !thingHand.why, why: thingHand.why } : null,
           cableInHand:

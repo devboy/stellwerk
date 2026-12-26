@@ -7,9 +7,9 @@ import type { Pointed } from '../views/scene.ts';
 import { pickCables } from './cablePicker.ts';
 import type { HoverTarget, PointerWorld } from './pointerInput.ts';
 
-const PICK_SLOP_PX = 7;
+export const PICK_SLOP_PX = 7;
 /** With a cable in hand only jacks matter, so the plug snaps to them from further off. */
-const SNAP_PX = 20;
+export const SNAP_PX = 20;
 /** Cables lie on panels and on each other; this much in front of one doesn't hide it. */
 const CABLE_DEPTH_TOLERANCE_MM = 4;
 

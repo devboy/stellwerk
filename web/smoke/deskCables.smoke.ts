@@ -119,6 +119,8 @@ scenario('cables between rack and desk', startServer, async (server, newProfile)
     }
     await until(page, async () => !(await report(page)).holding, `${order}: still in the hand`);
     await until(page, () => plugged(rack.world), `${order}: not plugged into the rack`);
+    // The cable just plugged in is the chosen one, which holds its back up.
+    await page.keyboard.press('Escape');
     await fold();
     await until(page, () => plugged(resting.world), `${order}: the end did not fold with its jack`);
     await app.undo();

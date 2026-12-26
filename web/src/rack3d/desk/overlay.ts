@@ -63,10 +63,10 @@ export function createDeskOverlay(libraries: DeskLibraries) {
     flaps.delete(id);
   };
 
-  const backs = (state: DeskState, moves: boolean) => {
+  const backs = (state: DeskState, raised: readonly string[], moves: boolean) => {
     const things = new Map(state.things.map(thing => [thing.id, thing]));
-    if (state.raised && !flaps.has(state.raised)) {
-      const thing = things.get(state.raised);
+    for (const up of raised) {
+      const thing = flaps.has(up) ? undefined : things.get(up);
       if (thing?.kind === 'gear') {
         const flap = createFlap(libraries, thing.id, thing.gear, thing.values);
         flaps.set(thing.id, flap);
@@ -84,7 +84,7 @@ export function createDeskOverlay(libraries: DeskLibraries) {
         cables: state.cables,
         skipped: state.cableInHand?.cable ?? null,
       });
-      flap.raise(id === state.raised, moves);
+      flap.raise(raised.includes(id), moves);
       if (flap.down) drop(id);
     }
   };
@@ -96,8 +96,8 @@ export function createDeskOverlay(libraries: DeskLibraries) {
       plus.show(at, near, moves);
       changed = true;
     },
-    /** `desk` is the top, `moves` whether the user lets things move. */
-    update(state: DeskState | null, desk: Rect, moves: boolean) {
+    /** `raised` are the devices whose backs stand up, `desk` is the top, `moves` whether the user lets things move. */
+    update(state: DeskState | null, raised: readonly string[], desk: Rect, moves: boolean) {
       onDesk.visible = !!state;
       changed = true;
       if (!state) return;
@@ -106,7 +106,7 @@ export function createDeskOverlay(libraries: DeskLibraries) {
       grid.show(held ? desk : null, held?.place ?? null, moves);
       footprint.show(held, !!inHand?.fits);
       lift.carry(held?.id ?? null, moves);
-      backs(state, moves);
+      backs(state, raised, moves);
       patched = state.cableInHand ? gearBounds(state) : null;
       changed = true;
     },
@@ -123,6 +123,8 @@ export function createDeskOverlay(libraries: DeskLibraries) {
       };
       return [devices, ...[...flaps.values()].map(flap => flap.lit(light))];
     },
+    /** The fronts of the folded-up backs. */
+    panels: () => [...flaps.values()].map(flap => flap.panel),
     /** Where the jacks of the folded-up backs are now. They hold for their devices' resting ones. */
     collectAnchors(anchors: Map<string, CableAnchor>) {
       for (const flap of flaps.values()) flap.collectAnchors(anchors);
@@ -153,10 +155,10 @@ export function createDeskOverlay(libraries: DeskLibraries) {
       return draw;
     },
     /** The jack or plug of a folded-up back that the pointer is on. `ray` is in the world. */
-    pick(ray: THREE.Ray): { distance: number; target: DeskTarget } | null {
+    pick(ray: THREE.Ray, reach: number): { distance: number; target: DeskTarget } | null {
       let best: { distance: number; target: DeskTarget } | null = null;
       for (const [thing, flap] of flaps) {
-        const found = flap.pick(ray);
+        const found = flap.pick(ray, reach);
         if (!found || (best && best.distance <= found.distance)) continue;
         const { plug, port } = found.jack;
         best = {

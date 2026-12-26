@@ -59,7 +59,8 @@ export const joinedOutputs = perProject((project: Project): ((endpoint: Endpoint
 
 /** Names a jack together with what is plugged into it, for example "Metropolix X - 2 cables". */
 export function stackName(project: Project, endpoint: Endpoint): string {
-  const { length } = jackStack(project, endpoint),
-    jack = createNames(project).place(endpoint);
-  return length ? `${jack} - ${length} cable${length === 1 ? '' : 's'}` : jack;
+  return withCables(createNames(project).place(endpoint), jackStack(project, endpoint).length);
 }
+
+export const withCables = (jack: string, count: number) =>
+  count ? `${jack} - ${count} cable${count === 1 ? '' : 's'}` : jack;

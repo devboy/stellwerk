@@ -49,7 +49,11 @@ export type Seen = {
   rows: RowSurface;
   props(): SceneProps;
   panel(instanceId: string): PickPanel | undefined;
-  patching: { anchors: ReadonlyMap<string, CableAnchor>; seats(): CableSeats };
+  patching: {
+    anchors: ReadonlyMap<string, CableAnchor>;
+    seats(): CableSeats;
+    panelOfJack(instanceId: string, portId: string): PickPanel | undefined;
+  };
   cabinet(): Cabinet | undefined;
   /** Where that case stands in the world. */
   stands(): THREE.Matrix4;
@@ -97,7 +101,8 @@ export function createReporting(seen: Seen, reports: Reports): { report(): void;
   const hoveredPlace = (): THREE.Vector3 | null => {
     const hovered = seen.hovered();
     if (hovered?.cable) return hovered.cable.at;
-    const panel = seen.panel(hovered?.instanceId ?? ''),
+    const id = hovered?.instanceId ?? '',
+      panel = hovered?.site?.kind === 'port' ? seen.patching.panelOfJack(id, hovered.site.id) : seen.panel(id),
       site = panel?.sites.find(({ kind, id }) => kind === hovered?.site?.kind && id === hovered.site.id);
     return panel && site ? new THREE.Vector3(site.x, site.y, 0).applyMatrix4(panel.object.matrixWorld) : null;
   };
