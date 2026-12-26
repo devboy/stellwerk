@@ -5,7 +5,6 @@ import { buildDesk } from './desk.ts';
 import { buildFixtures } from './fixtures.ts';
 import { buildHeadphones } from './headphones.ts';
 import { buildPlants } from './plants.ts';
-import { buildPoster } from './poster.ts';
 import { buildRoom } from './room.ts';
 import { buildRug } from './rug.ts';
 import { buildSpeakers } from './speakers.ts';
@@ -54,7 +53,6 @@ export function* buildStudio(layout: WorkspaceLayout, assets: StudioAssets): Gen
     add(build(layout, assets));
     yield;
   }
-  const poster = add(buildPoster(layout, assets));
   const pictures = add(buildWallPictures(layout, assets));
   const fixtures = add(buildFixtures(layout));
   const lightWalls = () => {
@@ -70,10 +68,7 @@ export function* buildStudio(layout: WorkspaceLayout, assets: StudioAssets): Gen
       object.userData.layer = undefined;
     },
     prepareCapture: fixtures.prepareCapture,
-    shape(aspect) {
-      const moved = [poster.shape(aspect), pictures.shape(aspect)];
-      return moved.includes(true);
-    },
+    shape: pictures.shape,
     inPicture(seen) {
       const layer = seen ? SEEN : UNSEEN;
       if (object.userData.layer === layer) return;
