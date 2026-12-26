@@ -16,8 +16,13 @@ type Things = {
 };
 
 export const thingViews = ({ standing, gear, racks, aimed, valuesOf }: Things): ThingView[] =>
-  standing.flatMap(({ thing, name, size, place }): ThingView[] => {
-    const base = { id: thing.id, name, place: aimed?.thing.id === thing.id ? aimed.place : place, footprint: size };
+  standing.flatMap(({ thing, name, size, beside, place }): ThingView[] => {
+    const base = {
+      id: thing.id,
+      name,
+      place: aimed?.thing.id === thing.id ? aimed.place : place,
+      footprint: { size, beside },
+    };
     if (thing.gear) {
       const device = gear.get(thing.gear)!;
       return [{ ...base, kind: 'gear', gear: device, values: valuesOf(thing.id, thing.values ?? {}) }];

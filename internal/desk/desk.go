@@ -26,9 +26,6 @@ const (
 
 	MinWidthMM, MaxWidthMM = 2000, 3200
 	MinDepthMM, MaxDepthMM = 900, 1400
-
-	MaxSupportMM      = 400
-	MaxSupportTiltDeg = 60
 )
 
 // Speakers is the thing every desk has without holding it: cables end there, but it is neither put nor taken away.
@@ -37,19 +34,12 @@ const Speakers = "speakers"
 
 var SpeakerPorts = []string{"left", "right"}
 
-// Desk without a name goes by its racks, and without a size it is as large as its things need.
+// Desk goes by its racks, and is as large as its things need.
 type Desk struct {
 	Format int         `json:"format"`
 	ID     string      `json:"id"`
-	Name   string      `json:"name,omitempty"`
-	Size   *DeskSize   `json:"size,omitempty"`
 	Things []Thing     `json:"things"`
 	Cables []DeskCable `json:"cables"`
-}
-
-type DeskSize struct {
-	WidthMM float64 `json:"widthMm"`
-	DepthMM float64 `json:"depthMm"`
 }
 
 // Thing is either a rack, by the id of its version, or gear, by its name in the shipped gear.
@@ -68,14 +58,6 @@ type Place struct {
 	X    int `json:"x"`
 	Z    int `json:"z"`
 	Turn int `json:"turn,omitempty"`
-	// Support is what it stands on; without one it stands on the desk.
-	Support *Support `json:"support,omitempty"`
-}
-
-// Support raises a thing's front edge above the desk and leans its back up.
-type Support struct {
-	HeightMM float64 `json:"heightMm"`
-	TiltDeg  float64 `json:"tiltDeg"`
 }
 
 // DeskCable runs from one thing to another, or between two jacks of the same gear. One within a rack is the rack's.
@@ -104,7 +86,7 @@ func Empty(id string) Desk {
 
 // Bare reports whether there is nothing to a desk beyond a rack by itself, which needs none.
 func (d Desk) Bare() bool {
-	return len(d.Things) == 0 || len(d.Things) == 1 && d.Things[0].Rack != "" && len(d.Cables) == 0 && d.Name == "" && d.Size == nil
+	return len(d.Things) == 0 || len(d.Things) == 1 && d.Things[0].Rack != "" && len(d.Cables) == 0
 }
 
 // Revision names this state of the desk.

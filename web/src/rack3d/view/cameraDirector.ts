@@ -285,7 +285,7 @@ export function createCameraDirector({
       // The side view shows the profile, which is seen from level.
       if (next.view === 'side') return rig.framing(caseCorners(), facing(view), uncovered());
       // The view a plain room opens with takes the holder along where it stands by itself.
-      const points = caseCorners();
+      const points = [...caseCorners(), ...inFront().flatMap(corners)];
       if (next.view === 'isometric' && surroundings.holderApart())
         points.push(...boxCorners(surroundings.holderBounds()));
       return rig.framing(points, facing(viewOf(props().project, view)), uncovered());

@@ -7,7 +7,7 @@ import type { useProject } from '../client/useProject';
 import { SPEAKERS, type DeskEnd, type DeskOp, type Project } from '../generated/contracts.ts';
 import { endName, portAt, SPEAKER_JACKS } from '../model/desk/cables.ts';
 import { gearControls, gearPorts } from '../hardware/gearFace.ts';
-import { deskFor } from '../model/desk/deskSize.ts';
+import { deskUnder } from '../model/desk/deskSize.ts';
 import { rectAround, type Point } from '../model/desk/outline.ts';
 import { plusPlace } from '../model/desk/plusPlace.ts';
 import { positioningOf } from '../model/knobPosition.ts';
@@ -208,7 +208,6 @@ export function useDesk(options: Options) {
             hand.hand.kind === 'cable'
               ? { plugged: cable.plugged, color: cable.color, cable: cable.moving?.id ?? null }
               : null,
-          size: desk!.size ?? null,
           invites: cable.invites,
           onDeskClick: click,
           onDeskPoint: target => setPointed(target && 'thing' in target ? target.thing : null),
@@ -237,10 +236,8 @@ export function useDesk(options: Options) {
 
   const plusAt = useMemo((): Point | null => {
     if (!standing.length || !project) return null;
-    const outlines = standing.flatMap(outlinesOf),
-      first = rectAround(outlines[0]!),
-      top = deskFor(first, outlines.slice(1).map(rectAround), (first.minX + first.maxX) / 2);
-    return plusPlace(outlines, top);
+    const outlines = standing.flatMap(outlinesOf);
+    return plusPlace(outlines, deskUnder(outlines));
   }, [standing]);
   const quiet = empty && !chosen && selected.selection.kind === 'nothing' && !focusedId && !sheet && !lookOnly;
   const openChoice = () => {

@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { useGear } from '../client/gear.ts';
+import { knownDesk } from '../model/desk/knownDesk.ts';
 import type { LinkedTable } from '../generated/contracts.ts';
 import type { DeskScene } from '../views/desk.ts';
 import { partsOf, standingOf } from './layout.ts';
@@ -15,8 +16,8 @@ export function useLookedAtDesk(table: LinkedTable | undefined): DeskScene | nul
   const racks = useMemo(() => new Map(Object.entries(table?.racks ?? {})), [table]);
   const footprints = useFootprints(racks);
   return useMemo(() => {
-    if (!table) return null;
-    const { things, cables, size } = table.desk,
+    if (!table || !catalog.length) return null;
+    const { things, cables } = knownDesk(table.desk, new Set(gear.keys())).desk,
       standing = standingOf(things, gear, footprints, rack => racks.get(rack)!.name),
       atHand = standing.find(({ thing }) => thing.rack);
     // Until every case is measured there is nothing to stand anything beside.
@@ -31,7 +32,6 @@ export function useLookedAtDesk(table: LinkedTable | undefined): DeskScene | nul
       raised: null,
       inHand: null,
       cableInHand: null,
-      size: size ?? null,
       invites: () => false,
       onDeskClick: nothing,
       onDeskPoint: nothing,
@@ -42,5 +42,5 @@ export function useLookedAtDesk(table: LinkedTable | undefined): DeskScene | nul
       onPutThing: nothing,
       onPutBackThing: nothing,
     };
-  }, [table, gear, racks, footprints]);
+  }, [table, catalog, gear, racks, footprints]);
 }

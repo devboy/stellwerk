@@ -64,11 +64,7 @@ export function asHere(theirs: Desk, mine: Desk | null, id: string, rackHere: (t
 
 const sameValues = (a: Thing['values'] = {}, b: Thing['values'] = {}) =>
   Object.keys(a).length === Object.keys(b).length && Object.entries(a).every(([key, value]) => b[key] === value);
-const sameSpot = (a: Thing, b: Thing) =>
-  a.place.x === b.place.x &&
-  a.place.z === b.place.z &&
-  a.place.support?.heightMm === b.place.support?.heightMm &&
-  a.place.support?.tiltDeg === b.place.support?.tiltDeg;
+const sameSpot = (a: Thing, b: Thing) => a.place.x === b.place.x && a.place.z === b.place.z;
 const sameWay = (a: DeskCable, b: DeskCable) => sameEnd(a.from, b.from) && sameEnd(a.to, b.to);
 /** What differs between two states of a desk, thing by thing and cable by cable. */
 export type DeskDifference =
@@ -80,9 +76,7 @@ export type DeskDifference =
   | { kind: 'set'; thing: Thing; before: Thing }
   | { kind: 'plugged'; cable: DeskCable }
   | { kind: 'unplugged'; cable: DeskCable }
-  | { kind: 'restyled'; cable: DeskCable }
-  | { kind: 'renamed' }
-  | { kind: 'resized' };
+  | { kind: 'restyled'; cable: DeskCable };
 
 export function deskDifferences(before: Desk, after: Desk): DeskDifference[] {
   const found: DeskDifference[] = [];
@@ -113,9 +107,6 @@ export function deskDifferences(before: Desk, after: Desk): DeskDifference[] {
     found.push({ kind: 'plugged', cable });
   }
   for (const cable of plugged.values()) found.push({ kind: 'unplugged', cable });
-  if ((before.name ?? '') !== (after.name ?? '')) found.push({ kind: 'renamed' });
-  if (before.size?.widthMm !== after.size?.widthMm || before.size?.depthMm !== after.size?.depthMm)
-    found.push({ kind: 'resized' });
   return found;
 }
 
@@ -146,8 +137,6 @@ export function deskOps(before: Desk, after: Desk): DeskOp[] {
     ...of('restyled').map(({ cable }): DeskOp => ({
       style: { cable: cable.id, color: cable.color, annotation: cable.annotation },
     })),
-    ...(of('renamed').length ? [{ rename: { name: after.name ?? '' } }] : []),
-    ...(of('resized').length ? [{ resize: { size: after.size } }] : []),
   ];
 }
 
@@ -179,10 +168,6 @@ export function deskWords(
         return `Cable gone: ${way(item.cable)}`;
       case 'restyled':
         return `Another colour or note: ${way(item.cable)}`;
-      case 'renamed':
-        return after.name ? `The desk is called ${after.name}` : 'The desk has no name of its own';
-      case 'resized':
-        return 'The desk has another size';
     }
   });
 }

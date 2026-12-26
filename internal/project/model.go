@@ -83,7 +83,7 @@ type Port struct {
 	// for a three-pin socket (an output has pins, an input holes), "combo" for one that takes XLR and quarter-inch,
 	// "bnc" for a bayonet socket, "usb-a", "usb-b", "usb-c", "usb-mini" or "usb-micro", "hdmi" of any size, or "toslink"
 	// for an optical one; DiameterMM is the width of the last three kinds.
-	Socket string `json:"socket,omitempty" yaml:"socket,omitempty"`
+	Socket Socket `json:"socket,omitempty" yaml:"socket,omitempty"`
 	// Kept marks a jack the library no longer has, which a rack holds on to for its cable.
 	Kept bool `json:"kept,omitempty" yaml:"kept,omitempty"`
 }

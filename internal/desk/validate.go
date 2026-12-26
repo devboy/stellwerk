@@ -8,8 +8,6 @@ import (
 	"io"
 	"regexp"
 	"slices"
-	"strings"
-	"unicode"
 	"unicode/utf8"
 
 	"github.com/devboy/stellwerk/internal/project"
@@ -65,12 +63,6 @@ func (d Desk) Validate() error {
 	if !ValidID(d.ID) {
 		return fmt.Errorf("invalid desk id %q", d.ID)
 	}
-	if !utf8.ValidString(d.Name) || strings.TrimSpace(d.Name) != d.Name || utf8.RuneCountInString(d.Name) > maxName || strings.IndexFunc(d.Name, unicode.IsControl) >= 0 {
-		return fmt.Errorf("a name can have up to %d characters on one line", maxName)
-	}
-	if s := d.Size; s != nil && !(within(s.WidthMM, MinWidthMM, MaxWidthMM) && within(s.DepthMM, MinDepthMM, MaxDepthMM)) {
-		return fmt.Errorf("a desk is %d to %d mm wide and %d to %d mm deep", MinWidthMM, MaxWidthMM, MinDepthMM, MaxDepthMM)
-	}
 	if d.Things == nil || d.Cables == nil {
 		return errors.New("a desk has things and cables, if only none")
 	}
@@ -79,8 +71,6 @@ func (d Desk) Validate() error {
 	}
 	return d.validateCables()
 }
-
-func within(value, low, high float64) bool { return value >= low && value <= high }
 
 func (d Desk) validateThings() error {
 	if len(d.Things) > MaxThings {
@@ -122,9 +112,6 @@ func (t Thing) validate() error {
 	p := t.Place
 	if p.X < -maxSteps || p.X > maxSteps || p.Z < -maxSteps || p.Z > maxSteps || p.Turn < 0 || p.Turn >= turnSteps {
 		return fmt.Errorf("invalid place of %s", t.ID)
-	}
-	if s := p.Support; s != nil && !(within(s.HeightMM, 0, MaxSupportMM) && within(s.TiltDeg, 0, MaxSupportTiltDeg)) {
-		return fmt.Errorf("invalid support of %s", t.ID)
 	}
 	return project.ValidateStored("value", t.ID, t.Values)
 }

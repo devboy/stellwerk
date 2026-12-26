@@ -27,7 +27,7 @@ export type Port = {
   sleeveColor?: string;
   turnDeg?: number;
   nutColor?: string;
-  socket?: string;
+  socket?: 'din' | 'din-ring' | '6.35' | 'rca' | 'xlr' | 'combo' | 'bnc' | 'usb-a' | 'usb-b' | 'usb-c' | 'usb-mini' | 'usb-micro' | 'hdmi' | 'toslink';
   kept?: boolean;
 };
 export type PhysicalBinding = {
@@ -519,19 +519,10 @@ export type VersionCopy = {
   link?: string;
   member?: string;
 };
-export type DeskSize = {
-  widthMm: number;
-  depthMm: number;
-};
-export type Support = {
-  heightMm: number;
-  tiltDeg: number;
-};
 export type Place = {
   x: number;
   z: number;
   turn?: number;
-  support?: Support;
 };
 export type Thing = {
   id: string;
@@ -556,8 +547,6 @@ export type DeskCable = {
 export type Desk = {
   format: number;
   id: string;
-  name?: string;
-  size?: DeskSize;
   things: Thing[];
   cables: DeskCable[];
 };
@@ -602,12 +591,6 @@ export type StyleCable = {
   color?: string;
   annotation?: string;
 };
-export type RenameDesk = {
-  name: string;
-};
-export type ResizeDesk = {
-  size?: DeskSize;
-};
 export type DeskOp = {
   put?: PutThing;
   place?: PlaceThing;
@@ -617,8 +600,6 @@ export type DeskOp = {
   connect?: ConnectCable;
   disconnect?: DisconnectCable;
   style?: StyleCable;
-  rename?: RenameDesk;
-  resize?: ResizeDesk;
 };
 export type DeskChange = {
   id: string;

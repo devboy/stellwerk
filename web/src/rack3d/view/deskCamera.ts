@@ -14,11 +14,20 @@ type Watched = {
   overlay: THREE.Object3D;
 };
 
+/** Where everything stands, once nothing is in the hand. */
+const placesOf = (desk: DeskScene | null | undefined): string =>
+  desk?.things.map(({ id, place }) => `${id}:${place.x}:${place.z}:${place.turn}`).join() ?? '';
+
 /** Lets the camera follow what happens on the desk: speakers that come into use, and a back that folds up. */
 export function createDeskCamera({ director, overlay }: Watched) {
-  let shown: string | null = null;
+  let shown: string | null = null,
+    /** How things stood when the camera last took them in. */
+    stood = '';
   return (before: DeskScene | null | undefined, next: DeskScene | null | undefined) => {
-    if (speakersInUse(before) !== speakersInUse(next)) director.refit();
+    // What was put elsewhere, or arrives after the first picture, may now be in front, where the view has to take it in.
+    const stands = next?.inHand ? stood : placesOf(next);
+    if (stands !== stood || speakersInUse(before) !== speakersInUse(next)) director.refit();
+    stood = stands;
     const raised = next?.things.find(thing => thing.id === next.raised);
     if (raised?.kind === 'gear' && raised.id !== shown) {
       director.unreveal();
