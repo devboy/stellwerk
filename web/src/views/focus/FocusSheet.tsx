@@ -126,7 +126,7 @@ export function FocusSheet({
               type="button"
               className="focus-sheet__place"
               title="Move to an exact place"
-              disabled={!!instance.locked || instance.status === 'external'}
+              disabled={!!instance.locked}
               onClick={() => workbench.placeExactly([instance.id], instance.id)}
             >
               {placeName(instance, placeOf(project, instance.id))}

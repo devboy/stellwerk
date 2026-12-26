@@ -146,7 +146,7 @@ function namedModules(project: Project, layout: RackLayout, places: ReadonlyMap<
       {
         id,
         names: moduleNames(definition.model),
-        status: instance.status === 'planned' || instance.status === 'external' ? instance.status : undefined,
+        status: instance.status === 'planned' ? instance.status : undefined,
         bounds,
         onDesk,
       },

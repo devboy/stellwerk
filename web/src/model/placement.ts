@@ -9,10 +9,8 @@ export const HAND_BANK = 'in-hand';
 
 /** A real module, not only the record of a source. */
 export const isReal = ({ status }: Pick<Instance, 'status'>) => status !== 'source-only';
-/** It has a panel that could go into the rack, unlike external gear and source records. */
-export const mounts = ({ status }: Pick<Instance, 'status'>) => status !== 'external' && status !== 'source-only';
 /** It can be taken out of its place. */
-export const canMove = (instance: Pick<Instance, 'status' | 'locked'>) => mounts(instance) && !instance.locked;
+export const canMove = (instance: Pick<Instance, 'status' | 'locked'>) => isReal(instance) && !instance.locked;
 
 /** Whether two stretches of a row share anything. */
 export const overlaps = (a: number, aWidth: number, b: number, bWidth: number) => a < b + bWidth && b < a + aWidth;
@@ -74,7 +72,7 @@ export function groupPlacement(
   }
   if (members.length === 1 && !driverMember.placement) {
     const { instance } = driverMember;
-    if (!mounts(instance!)) {
+    if (!isReal(instance!)) {
       return { placements: [], error: NOT_MOUNTABLE };
     }
     const proposal = { instanceId: driverId, rowId, xHp };
@@ -104,7 +102,7 @@ export function groupPlacement(
       rowId: proposedRow.id,
       xHp: xHp + placement!.xHp - driverMember.placement!.xHp,
     });
-    if (!mounts(instance!)) {
+    if (!isReal(instance!)) {
       error ??= NOT_MOUNTABLE;
     }
   }
