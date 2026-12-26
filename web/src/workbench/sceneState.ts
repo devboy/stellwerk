@@ -115,10 +115,21 @@ export function sceneState({
       if (target.on === 'control' && turnable(target.instanceId, target.id)?.kind === 'steps')
         turning.click(target.instanceId, target.id);
     },
-    turnOf: target =>
-      target.on === 'control' && turnable(target.instanceId, target.id)
-        ? turning.drag(target.instanceId, target.id)
-        : null,
+    turnOf: target => {
+      if (target.on !== 'control' || !turnable(target.instanceId, target.id)) return null;
+      const turn = turning.drag(target.instanceId, target.id);
+      let chosen = false;
+      return {
+        ...turn,
+        by(dx, dy) {
+          // What is turned is chosen, so that the label beside it stays with it for the whole turn.
+          if (!chosen)
+            select(oneModule(target.instanceId), { instanceId: target.instanceId, kind: 'control', id: target.id });
+          chosen = true;
+          turn.by(dx, dy);
+        },
+      };
+    },
     onSelectCable: (id, extend) => select(extend ? toggleCable(selection, id) : oneCable(id)),
     onClear: () => {
       if (focusedId) focus(null);

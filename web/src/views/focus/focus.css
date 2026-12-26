@@ -24,16 +24,18 @@
 .focus-sheet__foot .k-field textarea:is(:hover, :focus) { padding-inline: 11px; background: var(--dusk-2); }
 .focus-sheet__foot > .k-button { min-height: 32px; padding-inline: 0 10px; background: none; }
 
-.knobs ul { display: grid; max-height: 176px; margin: var(--gap-2) 0 0; padding: 0; overflow: auto; list-style: none; scrollbar-width: thin; scrollbar-color: var(--hairline) transparent; }
+.knobs ul { display: grid; grid-auto-rows: max-content; height: 176px; margin: var(--gap-2) 0 0; padding: 0; overflow: auto; list-style: none; scrollbar-width: thin; scrollbar-color: var(--hairline) transparent; }
 .knobs li { display: flex; align-items: center; gap: var(--gap-2); }
 .knobs li > button:first-child { display: flex; flex: 1; justify-content: space-between; gap: var(--gap-3); min-width: 0; min-height: 30px; padding: 4px 0; border: 0; background: none; color: var(--light-2); font: inherit; font-size: var(--text-s); text-align: left; cursor: pointer; }
 .knobs li > button:first-child > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.knobs li > button:first-child > b { flex: none; color: var(--light); font-weight: 500; }
+.knobs li > button:first-child > b { flex: none; width: 10em; color: var(--light); font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
 .knobs li > button:first-child:is(:hover, :focus-visible) { color: var(--light); }
-.knobs p { margin-top: var(--gap-2); color: var(--light-2); }
+.knobs p { height: 176px; margin-top: var(--gap-2); color: var(--light-2); }
 .menu-settings { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .menu-settings li { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-2); color: var(--light-2); font-size: var(--text-s); }
 .focus-part { position: absolute; top: 0; left: 0; visibility: hidden; white-space: nowrap; }
+/* The words change with every notch; the label keeps its width, so it stands still. */
+.focus-part strong { min-width: 9em; font-variant-numeric: tabular-nums; }
 .focus-sheet__place { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline dotted; text-underline-offset: 3px; pointer-events: auto; cursor: pointer; }
 .focus-sheet__place:disabled { text-decoration: none; cursor: default; }
 .focus-sheet__place:is(:hover, :focus-visible):not(:disabled) { text-decoration-style: solid; outline: none; }

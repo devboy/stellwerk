@@ -1,3 +1,4 @@
+import { sameArrangement } from '../../model/sameArrangement.ts';
 import * as THREE from 'three';
 import type { Project } from '../../generated/contracts.ts';
 import { focusLayout } from '../../design/layouts/focusLayout.ts';
@@ -340,6 +341,16 @@ export function createFocusView({
     },
     refresh(project, caseBounds, animated) {
       if (!active()) return;
+      // A knob that turns moves nothing: laying out anew would count as travelling, and the words would jump.
+      if (shown && lastProject && sameArrangement(lastProject, project) && shown.caseBounds.equals(caseBounds)) {
+        lastProject = project;
+        shown = { ...shown, project };
+        // The rack has just set its modules back where they belong. Put them out again at once, as nothing travels.
+        director.refresh();
+        director.step(0);
+        stale = true;
+        return;
+      }
       readRack(project);
       if (shown) {
         shown = { ...shown, project, caseBounds };

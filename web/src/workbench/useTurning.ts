@@ -62,13 +62,21 @@ export function useTurning(project: Project | undefined, change: Workbench['chan
     shown: shown ?? project,
     /** A drag on the control, in pixels from where it began. */
     drag(instanceId: string, controlId: string) {
-      let start: ReturnType<typeof find> = null;
+      let start: ReturnType<typeof find> = null,
+        notches = 0;
       return {
         by(dx: number, dy: number) {
           start ??= find(instanceId, controlId);
           if (!start) return;
-          const notches = notchesFor(start.control, start.instance.rotationDeg === 180, dx, dy);
-          turnTo(instanceId, controlId, notches ? movedBy(start.control, start.value, notches) : start.value);
+          const next = notchesFor(start.control, start.instance.rotationDeg === 180, dx, dy, notches);
+          if (next === notches) return;
+          notches = next;
+          // Once turned it stays noted, also back where it began, so that its row does not come and go.
+          turnTo(
+            instanceId,
+            controlId,
+            next || start.value === undefined ? movedBy(start.control, start.value, next) : start.value,
+          );
         },
         end: save,
         cancel: () => hold(null),

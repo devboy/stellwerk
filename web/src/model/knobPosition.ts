@@ -76,16 +76,19 @@ function clockWords(degrees: number): string {
 /** A drag of so many pixels per notch: fine on a knob or slider, a clear step between the positions of a switch. */
 const DRAG_PX = { range: 8, steps: 28 };
 
+/** So far past the middle between two notches the pointer goes before the next one counts, so that no value flickers. */
+const HELD = 0.25;
+
 /**
- * How many notches a drag is, by whichever way it went further: up or to the right is more. A slider or switch on a module
+ * How many notches a drag is, up and to the right being more, when it stood at `before`. A slider or switch on a module
  * that is turned upside down runs the other way.
  */
-export function notchesFor(control: Control, turned: boolean, dx: number, dy: number): number {
+export function notchesFor(control: Control, turned: boolean, dx: number, dy: number, before = 0): number {
   const positioning = positioningOf(control);
   if (!positioning) return 0;
-  const further = Math.abs(dx) > Math.abs(dy) ? dx : -dy,
-    against = turned && (takesSlot(control) || !isRound(control));
-  return Math.round((against ? -further : further) / DRAG_PX[positioning.kind]);
+  const against = turned && (takesSlot(control) || !isRound(control)),
+    exact = ((against ? -1 : 1) * (dx - dy)) / DRAG_PX[positioning.kind];
+  return Math.abs(exact - before) > 0.5 + HELD ? Math.round(exact) : before;
 }
 
 /** What a musician calls this position, or null for what is none. */

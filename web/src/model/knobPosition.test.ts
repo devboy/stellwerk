@@ -61,9 +61,15 @@ test('turning stops at the ends, clicking a switch goes round', () => {
 
 test('a drag goes up and to the right, and the other way on a slider that hangs upside down', () => {
   assert.equal(notchesFor(knob, false, 0, -80), 10);
-  assert.equal(notchesFor(knob, false, -80, 10), -10);
+  assert.equal(notchesFor(knob, false, -80, 0), -10);
   assert.equal(notchesFor(slider, true, 0, -80), -10);
   assert.equal(notchesFor(knob, true, 0, -80), 10);
+});
+
+test('a drag that trembles between two notches stays at one', () => {
+  let notches = 0;
+  const seen = [-5, -3, -5, -3, -7, -5, -3, -1].map(dy => (notches = notchesFor(knob, false, 0, dy, notches)));
+  assert.deepEqual(seen, [0, 0, 0, 0, 1, 1, 1, 0]);
 });
 
 test('what was saved as a setting is read as the position it names', () => {
