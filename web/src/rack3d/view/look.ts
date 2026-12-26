@@ -22,6 +22,8 @@ import type { Surroundings } from './surroundings.ts';
 import type { createJackLights } from '../jackLights.ts';
 import type { HoverTarget } from '../pointerInput.ts';
 import { handOf } from '../../views/deskHandlers.ts';
+import type { Endpoint } from '../../generated/contracts.ts';
+import { risenBacks } from '../../model/desk/risenBacks.ts';
 import type { Patching } from './patching.ts';
 import type { RackModel } from './rackModel.ts';
 import type { SpecialViews } from './specialViews.ts';
@@ -31,8 +33,8 @@ export type LookParts = {
   model: RackModel;
   things: DeskThings;
   overlay: DeskOverlay;
-  /** The back the camera was sent to see, which stands up although nobody points at it. */
-  backShown(): string | null;
+  /** The jacks the camera was sent to, whose backs stand up although nobody points at them. */
+  shownJacks(): readonly Endpoint[];
   surroundings: Surroundings;
   patching: Patching;
   views: SpecialViews;
@@ -77,7 +79,7 @@ export function createLook({
   lights,
   props,
   landingOnDesk,
-  backShown,
+  shownJacks,
   land,
   onHover,
   onRest,
@@ -104,14 +106,13 @@ export function createLook({
     ...situation,
     dusk: roomReady ? dusk : { ...dusk, room: Math.min(dusk.room, UNREADY_ROOM) },
   });
-  /** A jack or control chosen on a device, framed like one of a module. */
+  /** A control chosen on a device, framed like one of a module. */
   const chosenOnDesk = (): FrameTarget[] => {
     const chosen = props().desk?.chosen;
-    if (!chosen) return [];
+    if (chosen?.on !== 'control') return [];
     for (const { object, outlines, sites } of things.of(chosen.thing)?.unit.panels.values() ?? []) {
-      const jack = chosen.on === 'jack',
-        outline = outlines[jack ? 'ports' : 'controls'].get(chosen.id),
-        site = sites.find(({ id, kind }) => id === chosen.id && (kind === 'port') === jack);
+      const outline = outlines.controls.get(chosen.id),
+        site = sites.find(({ id, kind }) => id === chosen.id && kind === 'control');
       if (outline && site)
         return [
           {
@@ -130,12 +131,13 @@ export function createLook({
     const { plusAt, plusNear } = props();
     overlay.plus(plusAt ?? null, !!plusNear, animations);
     // While a view has the things elsewhere, no back folds up where a device no longer is.
-    const raised = desk && !views.takesOver() ? (desk.raised ?? backShown()) : null;
-    overlay.update(desk ? { ...desk, raised } : null, surroundings.top(), animations);
+    const raised = desk && !views.takesOver() ? risenBacks(desk, shownJacks()) : [];
+    overlay.update(desk ?? null, raised, surroundings.top(), animations);
     const { frames: targets, rims } = highlightsFor(
       props(),
       hovered,
       id => model.panels.get(id),
+      patching.panelOfJack,
       model.rowSurface,
       landingOnDesk,
     );
