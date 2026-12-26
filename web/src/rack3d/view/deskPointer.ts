@@ -182,11 +182,15 @@ export function createDeskPointer({
     const near = bodies.hit(ray, distance => reach() * distance),
       body: Hit | null = near && { target: { on: 'thing', thing: near.thing }, distance: near.distance },
       nearest = body && (!found || body.distance < found.distance) ? body : found,
-      front = Math.min(own, picker.blockerDistance(ray));
+      // The holder is the rack's to answer for, and what lies behind it is not meant through it.
+      front = Math.min(own, picker.blockerDistance(ray), holderDistance(ray));
     return nearest && nearest.distance <= front + DEPTH_TOLERANCE_MM ? nearest : null;
   };
-  /** Whether the ray meets nothing of the rack at hand either. */
-  const free = (ray: THREE.Ray) => !picker.surfaces(ray).length && picker.blockerDistance(ray) === Infinity;
+  const holderDistance = (ray: THREE.Ray) =>
+    ray.intersectBox(surroundings.holderBounds(), met) ? ray.origin.distanceTo(met) : Infinity;
+  /** Whether the ray meets nothing of the rack at hand or of the holder either. */
+  const free = (ray: THREE.Ray) =>
+    !picker.surfaces(ray).length && picker.blockerDistance(ray) === Infinity && holderDistance(ray) === Infinity;
 
   /** The thing whose body the pointer is on, as the desk was last told. */
   let named: string | null = null;
