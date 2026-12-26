@@ -52,114 +52,82 @@
  ],
  "print": [
   {
-   "curve": [
+   "color": "$gold",
+   "weight": "frame",
+   "line": [
     [
      12.8,
      15.2
     ],
     [
-     16,
-     18.2
-    ],
-    [
-     22,
-     18.2
-    ],
-    [
      25.6,
      15.8
     ]
-   ],
-   "color": "$gold",
-   "weight": "frame"
+   ]
   },
   {
-   "curve": [
+   "color": "$gold",
+   "weight": "frame",
+   "line": [
     [
      12.8,
      26.8
     ],
     [
-     16,
-     23.2
+     15,
+     23.6
     ],
     [
-     21.5,
-     23.2
+     23,
+     23.6
     ],
     [
      25.4,
      25.8
     ]
-   ],
-   "color": "$gold",
-   "weight": "frame"
+   ]
   },
   {
-   "curve": [
+   "color": "$gold",
+   "weight": "frame",
+   "line": [
     [
      12.8,
      41.8
     ],
     [
-     16,
-     39
-    ],
-    [
-     21.5,
-     39
-    ],
-    [
      25.4,
      41
     ]
-   ],
-   "color": "$gold",
-   "weight": "frame"
+   ]
   },
   {
-   "curve": [
+   "color": "$gold",
+   "weight": "frame",
+   "line": [
     [
      12.8,
      61.5
     ],
     [
-     16,
-     64
-    ],
-    [
-     22,
-     64
-    ],
-    [
      25.6,
      61.8
     ]
-   ],
-   "color": "$gold",
-   "weight": "frame"
+   ]
   },
   {
-   "curve": [
+   "color": "$gold",
+   "weight": "frame",
+   "line": [
     [
      12.8,
      76.4
     ],
     [
-     16,
-     78.5
-    ],
-    [
-     22,
-     78.5
-    ],
-    [
      25.6,
      76.6
     ]
-   ],
-   "color": "$gold",
-   "weight": "frame"
+   ]
   },
   {
    "line": [
