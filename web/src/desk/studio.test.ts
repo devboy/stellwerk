@@ -15,7 +15,7 @@ test('a desk nothing was said about has all of the studio where it steps aside, 
   const studio = studioStanding([rack], []);
   assert.deepEqual(
     studio.map(item => item.thing.id),
-    ['studio:plant', 'studio:lamp', 'studio:cactus', 'studio:headphones'],
+    ['studio:plant', 'studio:lamp', 'studio:cactus', 'studio:headphones', 'studio:holder'],
   );
   assert.deepEqual(inTheWay([rack], studio), [rack]);
 });

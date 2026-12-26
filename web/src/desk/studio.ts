@@ -14,8 +14,11 @@ export const STUDIO_NAMES: Readonly<Record<StudioDecor, string>> = {
 };
 export const STUDIO_KINDS = Object.keys(STUDIO_NAMES) as StudioDecor[];
 
+/** The holder of the cables can be moved like the others; it is not taken off. */
+const HOLDER = { kind: 'holder', name: 'Cable holder', width: 100, depth: 40, clear: 40 } as const;
+
 export type StudioStanding = Standing & {
-  studio: StudioDecor;
+  studio: StudioDecor | typeof HOLDER.kind;
   /** The user put it there, so it takes its place; otherwise it steps aside for whatever comes. */
   placed: boolean;
 };
@@ -36,7 +39,10 @@ export function studioStanding(standing: readonly Standing[], kept: readonly Stu
   }
   const corners = lampAndPlant(desk, rects, set),
     where = { ...corners, ...smallThings(desk, rects, corners, centre, set) };
-  return STUDIO_KINDS.flatMap(kind => {
+  const held = kept.find(item => item.kind === HOLDER.kind)?.place,
+    // Until it is put somewhere it hangs at the left side of the first rack, which the view knows better than this.
+    holder = held ? inMillimetres(held) : { x: first.minX - HOLDER.clear, z: (first.minZ + first.maxZ) / 2 };
+  const decor = STUDIO_KINDS.flatMap(kind => {
     const at = where[kind],
       mine = kept.find(item => item.kind === kind);
     // One that found no room on the desk stands on the floor, and is not on the desk to be taken.
@@ -55,6 +61,18 @@ export function studioStanding(standing: readonly Standing[], kept: readonly Stu
       },
     ];
   });
+  return [
+    ...decor,
+    {
+      thing: { id: studioId(HOLDER.kind), place: held ?? { x: 0, z: 0 } },
+      name: HOLDER.name,
+      size: { width: HOLDER.width, depth: HOLDER.depth },
+      beside: null,
+      place: { ...holder, turn: held?.turn },
+      studio: HOLDER.kind,
+      placed: !!held,
+    },
+  ];
 }
 
 /** What takes room on the desk for a newcomer: racks, gear, and of the studio what the user put somewhere. */

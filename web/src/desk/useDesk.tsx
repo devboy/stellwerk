@@ -160,7 +160,7 @@ export function useDesk(options: Options) {
   const otherRack = (than: string) => standing.find(({ thing }) => thing.rack && thing.id !== than)?.thing.id;
   const canTakeAway = (id: string) => {
     const item = handled.find(other => other.thing.id === id);
-    return !!item && (!item.thing.rack || !!otherRack(id));
+    return !!item && id !== studioId('holder') && (!item.thing.rack || !!otherRack(id));
   };
   const takeAway = (id: string) => {
     if (!canTakeAway(id)) return;
