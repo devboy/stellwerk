@@ -1,6 +1,7 @@
 /** How words are found in what the library knows about a module. The same for every search over modules. */
 
 import { MODULE_KIND_NAMES, type Definition } from '../generated/contracts.ts';
+import type { RowFormat } from '../model/rowFormat.ts';
 
 export type ModuleKind = NonNullable<Definition['does']>[number];
 
@@ -11,6 +12,8 @@ export type ModuleText = {
   /** What the module does, from `does`; a module of the user's own may have none. */
   kinds: readonly ModuleKind[];
   description?: string;
+  /** Of a module of 1U, which "1u" asks for. */
+  format?: RowFormat;
 };
 
 /** Where a module was found, best first. With several words it is where the weakest of them was found. */
@@ -89,7 +92,7 @@ function lower(text: string): string {
 /** Null unless every word is found somewhere. Words are in lower case. */
 export function matchModule(
   words: readonly string[],
-  { names, maker, kinds, description = '' }: ModuleText,
+  { names, maker, kinds, description = '', format }: ModuleText,
 ): Match | null {
   const own = names.map(lower),
     by = lower(maker);
@@ -104,7 +107,7 @@ export function matchModule(
       continue;
     }
     const wanted = stem(word);
-    if (kinds.some(kind => KIND_WORDS[kind].some(known => known.startsWith(wanted)))) {
+    if ((format && word === '1u') || kinds.some(kind => KIND_WORDS[kind].some(known => known.startsWith(wanted)))) {
       field = Math.max(field, FIELDS.indexOf('kind'));
       continue;
     }

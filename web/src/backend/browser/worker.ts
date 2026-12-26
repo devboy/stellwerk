@@ -1,5 +1,5 @@
 /** Runs the browser mode away from the page. */
-import type { ContractError, OperationName } from '../../generated/contracts.ts';
+import type { ContractError, Gear, OperationName } from '../../generated/contracts.ts';
 import { BackendError } from '../errors.ts';
 import { loadCore } from './core.ts';
 import { createShelf } from './shelf.ts';
@@ -34,8 +34,16 @@ const shelf = createShelf(async <Content>(name: string, fresh: boolean) => {
   return (await response.json()) as Content;
 });
 
+let devices: Promise<Gear[]> | null = null;
+/** The gear the site ships, asked for once a desk has some or someone wants some. */
+const gear = () =>
+  (devices ??= json<Gear[]>('data/gear.json').catch(cause => {
+    devices = null;
+    throw cause;
+  }));
+
 function started(): Promise<Core> {
-  core ??= loadCore(base, get, shelf).catch(cause => {
+  core ??= loadCore(base, get, shelf, gear).catch(cause => {
     // Asked again, it tries again.
     core = null;
     throw new BackendError({
@@ -63,7 +71,7 @@ const serve = browserServer({
   exclusive: <Result>(work: () => Promise<Result>) => navigator.locks.request('stellwerk', work) as Promise<Result>,
 });
 
-/** Reading the library needs neither the core nor a turn: it changes nothing. */
+/** Reading what the site ships needs neither the core nor a turn: it changes nothing. */
 function answer(operation: OperationName, request: object): Promise<unknown> {
   if (operation === 'loadLibrary') return shelf.index().then(modules => ({ modules }));
   if (operation === 'loadModules')
@@ -71,6 +79,7 @@ function answer(operation: OperationName, request: object): Promise<unknown> {
       if (problem) throw new BackendError({ kind: 'storage', error: problem });
       return { modules };
     });
+  if (operation === 'loadGear') return gear().then(gear => ({ gear }));
   return serve(operation, request);
 }
 

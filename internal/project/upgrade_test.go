@@ -49,3 +49,20 @@ func TestAScreenSavedWithoutAColourStillOpens(t *testing.T) {
 		t.Fatalf("screens: %+v", *d.Screens)
 	}
 }
+
+func TestARowWrittenBackWithoutItsFormatIsAOneURowAgain(t *testing.T) {
+	row := func(id string, pitch float64) Row { return Row{ID: id, PitchMM: pitch} }
+	p := Project{
+		Definitions: []Definition{{ID: "tile", PanelHeightMM: PulpLogicPanelMM}, {ID: "voice", PanelHeightMM: 128.5}},
+		Instances:   []Instance{{ID: "a", DefinitionID: "tile"}, {ID: "b", DefinitionID: "voice"}},
+		Case: Case{
+			Rows:       []Row{row("empty", ShallowPitchMM), row("used", ShallowPitchMM), row("tall", PitchMM)},
+			Placements: []Placement{{InstanceID: "a", RowID: "used"}, {InstanceID: "b", RowID: "tall"}},
+		},
+	}
+	Upgrade(&p)
+	got := []RowFormat{p.Case.Rows[0].Format, p.Case.Rows[1].Format, p.Case.Rows[2].Format}
+	if !slices.Equal(got, []RowFormat{FormatPulpLogic, FormatPulpLogic, Format3U}) {
+		t.Fatalf("formats: %v", got)
+	}
+}

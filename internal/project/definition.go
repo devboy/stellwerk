@@ -7,7 +7,7 @@ import (
 
 // ValidateDefinition enforces constraints local to a module definition.
 func ValidateDefinition(d Definition) error {
-	if !moduleID(d.ID) {
+	if !ValidModuleID(d.ID) {
 		return fmt.Errorf("invalid definition id %q", d.ID)
 	}
 	if d.Manufacturer == "" || d.Model == "" || d.Ports == nil || d.Controls == nil || d.Sources == nil {

@@ -1,0 +1,1303 @@
+{
+  "desk": "d",
+  "steps": [
+    {
+      "says": "the first rack and an Octatrack beside it",
+      "ops": [
+        {
+          "put": {
+            "thing": {
+              "id": "left",
+              "rack": "real",
+              "place": {
+                "x": 0,
+                "z": 0
+              }
+            }
+          }
+        },
+        {
+          "put": {
+            "thing": {
+              "id": "ot",
+              "gear": "elektron/octatrack-mkii",
+              "place": {
+                "x": 20,
+                "z": 4
+              }
+            }
+          }
+        }
+      ],
+      "desk": {
+        "format": 1,
+        "id": "d",
+        "things": [
+          {
+            "id": "left",
+            "rack": "real",
+            "place": {
+              "x": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "ot",
+            "gear": "elektron/octatrack-mkii",
+            "place": {
+              "x": 20,
+              "z": 4
+            }
+          }
+        ],
+        "cables": []
+      },
+      "back": [
+        {
+          "takeAway": {
+            "thing": "ot"
+          }
+        },
+        {
+          "takeAway": {
+            "thing": "left"
+          }
+        }
+      ]
+    },
+    {
+      "says": "a second rack, turned a little",
+      "ops": [
+        {
+          "put": {
+            "thing": {
+              "id": "right",
+              "rack": "v2",
+              "place": {
+                "x": 44,
+                "z": 0,
+                "turn": 23
+              }
+            }
+          }
+        }
+      ],
+      "desk": {
+        "format": 1,
+        "id": "d",
+        "things": [
+          {
+            "id": "left",
+            "rack": "real",
+            "place": {
+              "x": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "ot",
+            "gear": "elektron/octatrack-mkii",
+            "place": {
+              "x": 20,
+              "z": 4
+            }
+          },
+          {
+            "id": "right",
+            "rack": "v2",
+            "place": {
+              "x": 44,
+              "z": 0,
+              "turn": 23
+            }
+          }
+        ],
+        "cables": []
+      },
+      "back": [
+        {
+          "takeAway": {
+            "thing": "right"
+          }
+        }
+      ]
+    },
+    {
+      "says": "cables from both racks and into the speakers",
+      "ops": [
+        {
+          "connect": {
+            "cable": {
+              "id": "c1",
+              "from": {
+                "thing": "left",
+                "instance": "fx",
+                "port": "out1",
+                "was": "FX Box, Out 1"
+              },
+              "to": {
+                "thing": "ot",
+                "port": "inputA"
+              },
+              "color": "#c03030"
+            }
+          }
+        },
+        {
+          "connect": {
+            "cable": {
+              "id": "c2",
+              "from": {
+                "thing": "right",
+                "instance": "mix",
+                "port": "out"
+              },
+              "to": {
+                "thing": "ot",
+                "port": "inputB"
+              }
+            }
+          }
+        },
+        {
+          "connect": {
+            "cable": {
+              "id": "c3",
+              "from": {
+                "thing": "ot",
+                "port": "mainLeft"
+              },
+              "to": {
+                "thing": "speakers",
+                "port": "left"
+              }
+            }
+          }
+        }
+      ],
+      "desk": {
+        "format": 1,
+        "id": "d",
+        "things": [
+          {
+            "id": "left",
+            "rack": "real",
+            "place": {
+              "x": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "ot",
+            "gear": "elektron/octatrack-mkii",
+            "place": {
+              "x": 20,
+              "z": 4
+            }
+          },
+          {
+            "id": "right",
+            "rack": "v2",
+            "place": {
+              "x": 44,
+              "z": 0,
+              "turn": 23
+            }
+          }
+        ],
+        "cables": [
+          {
+            "id": "c1",
+            "from": {
+              "thing": "left",
+              "instance": "fx",
+              "port": "out1",
+              "was": "FX Box, Out 1"
+            },
+            "to": {
+              "thing": "ot",
+              "port": "inputA"
+            },
+            "color": "#c03030"
+          },
+          {
+            "id": "c2",
+            "from": {
+              "thing": "right",
+              "instance": "mix",
+              "port": "out"
+            },
+            "to": {
+              "thing": "ot",
+              "port": "inputB"
+            }
+          },
+          {
+            "id": "c3",
+            "from": {
+              "thing": "ot",
+              "port": "mainLeft"
+            },
+            "to": {
+              "thing": "speakers",
+              "port": "left"
+            }
+          }
+        ]
+      },
+      "back": [
+        {
+          "disconnect": {
+            "cable": "c3"
+          }
+        },
+        {
+          "disconnect": {
+            "cable": "c2"
+          }
+        },
+        {
+          "disconnect": {
+            "cable": "c1"
+          }
+        }
+      ]
+    },
+    {
+      "says": "a cable under the others",
+      "ops": [
+        {
+          "connect": {
+            "cable": {
+              "id": "c0",
+              "from": {
+                "thing": "ot",
+                "port": "cueLeft"
+              },
+              "to": {
+                "thing": "left",
+                "instance": "in",
+                "port": "a"
+              }
+            },
+            "at": 0
+          }
+        }
+      ],
+      "desk": {
+        "format": 1,
+        "id": "d",
+        "things": [
+          {
+            "id": "left",
+            "rack": "real",
+            "place": {
+              "x": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "ot",
+            "gear": "elektron/octatrack-mkii",
+            "place": {
+              "x": 20,
+              "z": 4
+            }
+          },
+          {
+            "id": "right",
+            "rack": "v2",
+            "place": {
+              "x": 44,
+              "z": 0,
+              "turn": 23
+            }
+          }
+        ],
+        "cables": [
+          {
+            "id": "c0",
+            "from": {
+              "thing": "ot",
+              "port": "cueLeft"
+            },
+            "to": {
+              "thing": "left",
+              "instance": "in",
+              "port": "a"
+            }
+          },
+          {
+            "id": "c1",
+            "from": {
+              "thing": "left",
+              "instance": "fx",
+              "port": "out1",
+              "was": "FX Box, Out 1"
+            },
+            "to": {
+              "thing": "ot",
+              "port": "inputA"
+            },
+            "color": "#c03030"
+          },
+          {
+            "id": "c2",
+            "from": {
+              "thing": "right",
+              "instance": "mix",
+              "port": "out"
+            },
+            "to": {
+              "thing": "ot",
+              "port": "inputB"
+            }
+          },
+          {
+            "id": "c3",
+            "from": {
+              "thing": "ot",
+              "port": "mainLeft"
+            },
+            "to": {
+              "thing": "speakers",
+              "port": "left"
+            }
+          }
+        ]
+      },
+      "back": [
+        {
+          "disconnect": {
+            "cable": "c0"
+          }
+        }
+      ]
+    },
+    {
+      "says": "its look",
+      "ops": [
+        {
+          "style": {
+            "cable": "c1",
+            "color": "#3050c0",
+            "annotation": "kick"
+          }
+        }
+      ],
+      "desk": {
+        "format": 1,
+        "id": "d",
+        "things": [
+          {
+            "id": "left",
+            "rack": "real",
+            "place": {
+              "x": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "ot",
+            "gear": "elektron/octatrack-mkii",
+            "place": {
+              "x": 20,
+              "z": 4
+            }
+          },
+          {
+            "id": "right",
+            "rack": "v2",
+            "place": {
+              "x": 44,
+              "z": 0,
+              "turn": 23
+            }
+          }
+        ],
+        "cables": [
+          {
+            "id": "c0",
+            "from": {
+              "thing": "ot",
+              "port": "cueLeft"
+            },
+            "to": {
+              "thing": "left",
+              "instance": "in",
+              "port": "a"
+            }
+          },
+          {
+            "id": "c1",
+            "from": {
+              "thing": "left",
+              "instance": "fx",
+              "port": "out1",
+              "was": "FX Box, Out 1"
+            },
+            "to": {
+              "thing": "ot",
+              "port": "inputA"
+            },
+            "color": "#3050c0",
+            "annotation": "kick"
+          },
+          {
+            "id": "c2",
+            "from": {
+              "thing": "right",
+              "instance": "mix",
+              "port": "out"
+            },
+            "to": {
+              "thing": "ot",
+              "port": "inputB"
+            }
+          },
+          {
+            "id": "c3",
+            "from": {
+              "thing": "ot",
+              "port": "mainLeft"
+            },
+            "to": {
+              "thing": "speakers",
+              "port": "left"
+            }
+          }
+        ]
+      },
+      "back": [
+        {
+          "style": {
+            "cable": "c1",
+            "color": "#c03030"
+          }
+        }
+      ]
+    },
+    {
+      "says": "two controls of the Octatrack",
+      "ops": [
+        {
+          "set": {
+            "thing": "ot",
+            "values": {
+              "crossfader": 64,
+              "headphonesVolume": 3
+            }
+          }
+        }
+      ],
+      "desk": {
+        "format": 1,
+        "id": "d",
+        "things": [
+          {
+            "id": "left",
+            "rack": "real",
+            "place": {
+              "x": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "ot",
+            "gear": "elektron/octatrack-mkii",
+            "place": {
+              "x": 20,
+              "z": 4
+            },
+            "values": {
+              "crossfader": 64,
+              "headphonesVolume": 3
+            }
+          },
+          {
+            "id": "right",
+            "rack": "v2",
+            "place": {
+              "x": 44,
+              "z": 0,
+              "turn": 23
+            }
+          }
+        ],
+        "cables": [
+          {
+            "id": "c0",
+            "from": {
+              "thing": "ot",
+              "port": "cueLeft"
+            },
+            "to": {
+              "thing": "left",
+              "instance": "in",
+              "port": "a"
+            }
+          },
+          {
+            "id": "c1",
+            "from": {
+              "thing": "left",
+              "instance": "fx",
+              "port": "out1",
+              "was": "FX Box, Out 1"
+            },
+            "to": {
+              "thing": "ot",
+              "port": "inputA"
+            },
+            "color": "#3050c0",
+            "annotation": "kick"
+          },
+          {
+            "id": "c2",
+            "from": {
+              "thing": "right",
+              "instance": "mix",
+              "port": "out"
+            },
+            "to": {
+              "thing": "ot",
+              "port": "inputB"
+            }
+          },
+          {
+            "id": "c3",
+            "from": {
+              "thing": "ot",
+              "port": "mainLeft"
+            },
+            "to": {
+              "thing": "speakers",
+              "port": "left"
+            }
+          }
+        ]
+      },
+      "back": [
+        {
+          "set": {
+            "thing": "ot",
+            "forget": [
+              "crossfader",
+              "headphonesVolume"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "says": "one of them turned on, the other as it comes",
+      "ops": [
+        {
+          "set": {
+            "thing": "ot",
+            "values": {
+              "crossfader": 127
+            },
+            "forget": [
+              "headphonesVolume",
+              "never"
+            ]
+          }
+        }
+      ],
+      "desk": {
+        "format": 1,
+        "id": "d",
+        "things": [
+          {
+            "id": "left",
+            "rack": "real",
+            "place": {
+              "x": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "ot",
+            "gear": "elektron/octatrack-mkii",
+            "place": {
+              "x": 20,
+              "z": 4
+            },
+            "values": {
+              "crossfader": 127
+            }
+          },
+          {
+            "id": "right",
+            "rack": "v2",
+            "place": {
+              "x": 44,
+              "z": 0,
+              "turn": 23
+            }
+          }
+        ],
+        "cables": [
+          {
+            "id": "c0",
+            "from": {
+              "thing": "ot",
+              "port": "cueLeft"
+            },
+            "to": {
+              "thing": "left",
+              "instance": "in",
+              "port": "a"
+            }
+          },
+          {
+            "id": "c1",
+            "from": {
+              "thing": "left",
+              "instance": "fx",
+              "port": "out1",
+              "was": "FX Box, Out 1"
+            },
+            "to": {
+              "thing": "ot",
+              "port": "inputA"
+            },
+            "color": "#3050c0",
+            "annotation": "kick"
+          },
+          {
+            "id": "c2",
+            "from": {
+              "thing": "right",
+              "instance": "mix",
+              "port": "out"
+            },
+            "to": {
+              "thing": "ot",
+              "port": "inputB"
+            }
+          },
+          {
+            "id": "c3",
+            "from": {
+              "thing": "ot",
+              "port": "mainLeft"
+            },
+            "to": {
+              "thing": "speakers",
+              "port": "left"
+            }
+          }
+        ]
+      },
+      "back": [
+        {
+          "set": {
+            "thing": "ot",
+            "values": {
+              "crossfader": 64,
+              "headphonesVolume": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "says": "a variation of the first rack",
+      "ops": [
+        {
+          "swap": {
+            "thing": "left",
+            "rack": "v3"
+          }
+        }
+      ],
+      "desk": {
+        "format": 1,
+        "id": "d",
+        "things": [
+          {
+            "id": "left",
+            "rack": "v3",
+            "place": {
+              "x": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "ot",
+            "gear": "elektron/octatrack-mkii",
+            "place": {
+              "x": 20,
+              "z": 4
+            },
+            "values": {
+              "crossfader": 127
+            }
+          },
+          {
+            "id": "right",
+            "rack": "v2",
+            "place": {
+              "x": 44,
+              "z": 0,
+              "turn": 23
+            }
+          }
+        ],
+        "cables": [
+          {
+            "id": "c0",
+            "from": {
+              "thing": "ot",
+              "port": "cueLeft"
+            },
+            "to": {
+              "thing": "left",
+              "instance": "in",
+              "port": "a"
+            }
+          },
+          {
+            "id": "c1",
+            "from": {
+              "thing": "left",
+              "instance": "fx",
+              "port": "out1",
+              "was": "FX Box, Out 1"
+            },
+            "to": {
+              "thing": "ot",
+              "port": "inputA"
+            },
+            "color": "#3050c0",
+            "annotation": "kick"
+          },
+          {
+            "id": "c2",
+            "from": {
+              "thing": "right",
+              "instance": "mix",
+              "port": "out"
+            },
+            "to": {
+              "thing": "ot",
+              "port": "inputB"
+            }
+          },
+          {
+            "id": "c3",
+            "from": {
+              "thing": "ot",
+              "port": "mainLeft"
+            },
+            "to": {
+              "thing": "speakers",
+              "port": "left"
+            }
+          }
+        ]
+      },
+      "back": [
+        {
+          "swap": {
+            "thing": "left",
+            "rack": "real"
+          }
+        }
+      ]
+    },
+    {
+      "says": "the Octatrack elsewhere, raised",
+      "ops": [
+        {
+          "place": {
+            "thing": "ot",
+            "place": {
+              "x": 22,
+              "z": 10,
+              "support": {
+                "heightMm": 80,
+                "tiltDeg": 20
+              }
+            }
+          }
+        }
+      ],
+      "desk": {
+        "format": 1,
+        "id": "d",
+        "things": [
+          {
+            "id": "left",
+            "rack": "v3",
+            "place": {
+              "x": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "ot",
+            "gear": "elektron/octatrack-mkii",
+            "place": {
+              "x": 22,
+              "z": 10,
+              "support": {
+                "heightMm": 80,
+                "tiltDeg": 20
+              }
+            },
+            "values": {
+              "crossfader": 127
+            }
+          },
+          {
+            "id": "right",
+            "rack": "v2",
+            "place": {
+              "x": 44,
+              "z": 0,
+              "turn": 23
+            }
+          }
+        ],
+        "cables": [
+          {
+            "id": "c0",
+            "from": {
+              "thing": "ot",
+              "port": "cueLeft"
+            },
+            "to": {
+              "thing": "left",
+              "instance": "in",
+              "port": "a"
+            }
+          },
+          {
+            "id": "c1",
+            "from": {
+              "thing": "left",
+              "instance": "fx",
+              "port": "out1",
+              "was": "FX Box, Out 1"
+            },
+            "to": {
+              "thing": "ot",
+              "port": "inputA"
+            },
+            "color": "#3050c0",
+            "annotation": "kick"
+          },
+          {
+            "id": "c2",
+            "from": {
+              "thing": "right",
+              "instance": "mix",
+              "port": "out"
+            },
+            "to": {
+              "thing": "ot",
+              "port": "inputB"
+            }
+          },
+          {
+            "id": "c3",
+            "from": {
+              "thing": "ot",
+              "port": "mainLeft"
+            },
+            "to": {
+              "thing": "speakers",
+              "port": "left"
+            }
+          }
+        ]
+      },
+      "back": [
+        {
+          "place": {
+            "thing": "ot",
+            "place": {
+              "x": 20,
+              "z": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "says": "a cable pulled",
+      "ops": [
+        {
+          "disconnect": {
+            "cable": "c2"
+          }
+        }
+      ],
+      "desk": {
+        "format": 1,
+        "id": "d",
+        "things": [
+          {
+            "id": "left",
+            "rack": "v3",
+            "place": {
+              "x": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "ot",
+            "gear": "elektron/octatrack-mkii",
+            "place": {
+              "x": 22,
+              "z": 10,
+              "support": {
+                "heightMm": 80,
+                "tiltDeg": 20
+              }
+            },
+            "values": {
+              "crossfader": 127
+            }
+          },
+          {
+            "id": "right",
+            "rack": "v2",
+            "place": {
+              "x": 44,
+              "z": 0,
+              "turn": 23
+            }
+          }
+        ],
+        "cables": [
+          {
+            "id": "c0",
+            "from": {
+              "thing": "ot",
+              "port": "cueLeft"
+            },
+            "to": {
+              "thing": "left",
+              "instance": "in",
+              "port": "a"
+            }
+          },
+          {
+            "id": "c1",
+            "from": {
+              "thing": "left",
+              "instance": "fx",
+              "port": "out1",
+              "was": "FX Box, Out 1"
+            },
+            "to": {
+              "thing": "ot",
+              "port": "inputA"
+            },
+            "color": "#3050c0",
+            "annotation": "kick"
+          },
+          {
+            "id": "c3",
+            "from": {
+              "thing": "ot",
+              "port": "mainLeft"
+            },
+            "to": {
+              "thing": "speakers",
+              "port": "left"
+            }
+          }
+        ]
+      },
+      "back": [
+        {
+          "connect": {
+            "cable": {
+              "id": "c2",
+              "from": {
+                "thing": "right",
+                "instance": "mix",
+                "port": "out"
+              },
+              "to": {
+                "thing": "ot",
+                "port": "inputB"
+              }
+            },
+            "at": 2
+          }
+        }
+      ]
+    },
+    {
+      "says": "the Octatrack taken away with its cables",
+      "ops": [
+        {
+          "takeAway": {
+            "thing": "ot"
+          }
+        }
+      ],
+      "desk": {
+        "format": 1,
+        "id": "d",
+        "things": [
+          {
+            "id": "left",
+            "rack": "v3",
+            "place": {
+              "x": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "right",
+            "rack": "v2",
+            "place": {
+              "x": 44,
+              "z": 0,
+              "turn": 23
+            }
+          }
+        ],
+        "cables": []
+      },
+      "back": [
+        {
+          "put": {
+            "thing": {
+              "id": "ot",
+              "gear": "elektron/octatrack-mkii",
+              "place": {
+                "x": 22,
+                "z": 10,
+                "support": {
+                  "heightMm": 80,
+                  "tiltDeg": 20
+                }
+              },
+              "values": {
+                "crossfader": 127
+              }
+            },
+            "at": 1,
+            "cables": [
+              {
+                "cable": {
+                  "id": "c0",
+                  "from": {
+                    "thing": "ot",
+                    "port": "cueLeft"
+                  },
+                  "to": {
+                    "thing": "left",
+                    "instance": "in",
+                    "port": "a"
+                  }
+                },
+                "at": 0
+              },
+              {
+                "cable": {
+                  "id": "c1",
+                  "from": {
+                    "thing": "left",
+                    "instance": "fx",
+                    "port": "out1",
+                    "was": "FX Box, Out 1"
+                  },
+                  "to": {
+                    "thing": "ot",
+                    "port": "inputA"
+                  },
+                  "color": "#3050c0",
+                  "annotation": "kick"
+                },
+                "at": 1
+              },
+              {
+                "cable": {
+                  "id": "c3",
+                  "from": {
+                    "thing": "ot",
+                    "port": "mainLeft"
+                  },
+                  "to": {
+                    "thing": "speakers",
+                    "port": "left"
+                  }
+                },
+                "at": 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "says": "a name and a size",
+      "ops": [
+        {
+          "rename": {
+            "name": "Night Shift"
+          }
+        },
+        {
+          "resize": {
+            "size": {
+              "widthMm": 2400,
+              "depthMm": 1000
+            }
+          }
+        }
+      ],
+      "desk": {
+        "format": 1,
+        "id": "d",
+        "name": "Night Shift",
+        "size": {
+          "widthMm": 2400,
+          "depthMm": 1000
+        },
+        "things": [
+          {
+            "id": "left",
+            "rack": "v3",
+            "place": {
+              "x": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "right",
+            "rack": "v2",
+            "place": {
+              "x": 44,
+              "z": 0,
+              "turn": 23
+            }
+          }
+        ],
+        "cables": []
+      },
+      "back": [
+        {
+          "resize": {}
+        },
+        {
+          "rename": {
+            "name": ""
+          }
+        }
+      ]
+    },
+    {
+      "says": "no size again",
+      "ops": [
+        {
+          "resize": {}
+        }
+      ],
+      "desk": {
+        "format": 1,
+        "id": "d",
+        "name": "Night Shift",
+        "things": [
+          {
+            "id": "left",
+            "rack": "v3",
+            "place": {
+              "x": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "right",
+            "rack": "v2",
+            "place": {
+              "x": 44,
+              "z": 0,
+              "turn": 23
+            }
+          }
+        ],
+        "cables": []
+      },
+      "back": [
+        {
+          "resize": {
+            "size": {
+              "widthMm": 2400,
+              "depthMm": 1000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "says": "the second rack away, the first elsewhere",
+      "ops": [
+        {
+          "takeAway": {
+            "thing": "right"
+          }
+        },
+        {
+          "place": {
+            "thing": "left",
+            "place": {
+              "x": -4,
+              "z": 0
+            }
+          }
+        }
+      ],
+      "desk": {
+        "format": 1,
+        "id": "d",
+        "name": "Night Shift",
+        "things": [
+          {
+            "id": "left",
+            "rack": "v3",
+            "place": {
+              "x": -4,
+              "z": 0
+            }
+          }
+        ],
+        "cables": []
+      },
+      "back": [
+        {
+          "place": {
+            "thing": "left",
+            "place": {
+              "x": 0,
+              "z": 0
+            }
+          }
+        },
+        {
+          "put": {
+            "thing": {
+              "id": "right",
+              "rack": "v2",
+              "place": {
+                "x": 44,
+                "z": 0,
+                "turn": 23
+              }
+            },
+            "at": 1
+          }
+        }
+      ]
+    }
+  ]
+}

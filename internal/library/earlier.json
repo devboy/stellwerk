@@ -1725,6 +1725,10 @@
 	"intellijel/dual-adsr": [
 		"cde01e89d11b5416"
 	],
+	"intellijel/duatt-1u": [
+		"07a01323c4311fa2",
+		"f54b8fc84769fd1c"
+	],
 	"intellijel/flurry": [
 		"1d4cdbdc12fab04e"
 	],
@@ -1874,6 +1878,10 @@
 	],
 	"intellijel/uvcf": [
 		"53be8642b85d8bf0"
+	],
+	"intellijel/xy-io-1u": [
+		"7d0b4b14a4316a02",
+		"c0aa23e79e55354a"
 	],
 	"jasmine-olive-trees/traffic": [
 		"0e9f06781bdb05d5"
@@ -2498,6 +2506,15 @@
 	"polyend/poly-2": [
 		"119915b3aed7651d"
 	],
+	"pulp-logic/atten-a": [
+		"4af80049ee25177b"
+	],
+	"pulp-logic/bmult": [
+		"c49d6e0e82effe5c"
+	],
+	"pulp-logic/mix-a": [
+		"2fb3003ea5b643fe"
+	],
 	"qu-bit-electronix/aurora": [
 		"758902812916656d"
 	],
@@ -2569,6 +2586,9 @@
 	"rides-in-the-storm/qpm": [
 		"1e8e89445e885564",
 		"46ed610ccdd835a3"
+	],
+	"ritual-electronics/guillotine": [
+		"ad1fef2ed58ada27"
 	],
 	"ritual-electronics/miasma": [
 		"7b200185f1cb4c13"

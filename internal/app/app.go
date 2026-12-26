@@ -9,6 +9,8 @@ import (
 	"slices"
 
 	"github.com/devboy/stellwerk/internal/contract"
+	"github.com/devboy/stellwerk/internal/desk"
+	"github.com/devboy/stellwerk/internal/gear"
 	"github.com/devboy/stellwerk/internal/library"
 	"github.com/devboy/stellwerk/internal/modulebundle"
 	"github.com/devboy/stellwerk/internal/planning"
@@ -51,6 +53,12 @@ type Pages interface {
 	Reveal(folder string) error
 }
 
+// Desks keeps desks. *desk.Store is one.
+type Desks interface {
+	All() (desks []desk.Desk, damaged []string, err error)
+	Change(desk.DeskChange, desk.Judge) (next desk.Desk, back []desk.DeskOp, err error)
+}
+
 // Ports are the places the app works on. Rack is required; the others may be left out.
 type Ports struct {
 	// Rack finds a stored rack; "" is the current one.
@@ -61,6 +69,8 @@ type Ports struct {
 	// Library is the public library. A rack holds only those of its modules it uses or has changed, and a link carries
 	// those the library does not have.
 	Library library.Catalog
+	Desks   Desks
+	Gear    gear.Catalog
 }
 
 // App implements contract.API.
@@ -74,6 +84,8 @@ const (
 	noLibrary  = "The module library is not available here."
 	noVersions = "Racks and saved patches are not available here."
 	noPictures = "Module pictures and module files are not available here."
+	noDesks    = "Desks are not available here."
+	noGear     = "Gear is not available here."
 	noPages    = "Share pages can't be written to a folder here."
 )
 

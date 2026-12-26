@@ -1,5 +1,6 @@
-import { TRAVEL_LIMITS, type Bank, type Case, type Row } from '../generated/contracts.ts';
+import { PITCH_MM, TRAVEL_LIMITS, type Bank, type Case, type Row } from '../generated/contracts.ts';
 import { clamp, newRowId, span, widestHp, type CaseSizing } from './caseSizes.ts';
+import { renumbered, stacked, stackHeight } from './rowStack.ts';
 
 export type TravelSize = { hp: number; rows: number; base: boolean };
 
@@ -10,8 +11,6 @@ export const UPRIGHT_BANK = 'bank-upright';
 const ANGLED_BANK = 'bank-angled',
   FLAT_BANK = 'bank-flat';
 
-/** One 3U row. */
-const PITCH_MM = 133.35;
 /** Above the desk, which is at 0: the face of the flat row, and the lower edge of the upright part when it stands alone. */
 const FLAT_FACE_MM = 120,
   FOOT_MM = 50;
@@ -28,7 +27,8 @@ const clampTravelSize = ({ hp, rows, base }: TravelSize): TravelSize => ({
   base,
 });
 
-function banksOf({ rows, base }: TravelSize): Bank[] {
+/** The banks of a case whose upright rows are this high together. */
+function banksOf(upright: number, base: boolean): Bank[] {
   const bank = (id: string, label: string, tiltDeg: number, yMm: number, zMm: number, wallDepthMm: number): Bank => ({
     id,
     label,
@@ -39,14 +39,14 @@ function banksOf({ rows, base }: TravelSize): Bank[] {
     wallDepthMm,
   });
   const bottom = base ? FLAT_FACE_MM + SLOPE_MM + SEAM_MM : FOOT_MM;
-  const upright = bank(UPRIGHT_BANK, 'Upright', 0, bottom + rows * PITCH_MM, 0, 140);
+  const stood = bank(UPRIGHT_BANK, 'Upright', 0, bottom + upright, 0, 140);
   return base
     ? [
-        upright,
+        stood,
         bank(ANGLED_BANK, 'Angled', 45, FLAT_FACE_MM + SLOPE_MM, 0, 90),
         bank(FLAT_BANK, 'Flat', 90, FLAT_FACE_MM, SLOPE_MM, 90),
       ]
-    : [upright];
+    : [stood];
 }
 
 /** The ids the rows of a new travel case take over, top to bottom: the upright ones, then angled and flat. */
@@ -86,7 +86,7 @@ export function travelCase(size: TravelSize, previous?: Case): { banks: Bank[]; 
       : []),
   ];
   return {
-    banks: banksOf({ hp, rows, base }),
+    banks: banksOf(rows * PITCH_MM, base),
     rows: places.map(({ bankId, label, offsetMm }, index) => ({
       id: taken[index] ?? newRowId(),
       bankId,
@@ -101,7 +101,7 @@ export function travelCase(size: TravelSize, previous?: Case): { banks: Bank[]; 
 /** The size of a travel case, read from its banks and rows. Undefined for a case that has its real one. */
 export function travelSize({ body, banks, rows }: Case): TravelSize | undefined {
   if (body !== 'travel') return undefined;
-  const upright = rows.filter(row => row.bankId === UPRIGHT_BANK);
+  const upright = rows.filter(row => row.bankId === UPRIGHT_BANK && !row.format);
   return { hp: upright[0]!.capacityHp, rows: upright.length, base: banks.some(bank => bank.id === ANGLED_BANK) };
 }
 
@@ -109,6 +109,11 @@ export function travelSize({ body, banks, rows }: Case): TravelSize | undefined 
 export const travelSizing: CaseSizing = {
   range: { ...TRAVEL_LIMITS, commonHp: COMMON_HP },
   sizeOf: travelSize,
+  restacked(value, rows) {
+    const next = stacked(renumbered(rows, UPRIGHT_BANK, 'Row')),
+      base = value.banks.some(bank => bank.id === ANGLED_BANK);
+    return { ...value, rows: next, banks: banksOf(stackHeight(next, UPRIGHT_BANK), base) };
+  },
   like: value => travelSize(value) ?? { hp: widestHp(value), rows: value.rows.length - 2, base: true },
   // The base adds an angled and a flat row to the upright ones, and is there only where those alone are too few.
   totals: span({ min: TRAVEL_LIMITS.rows.min, max: TRAVEL_LIMITS.rows.max + 2 }),

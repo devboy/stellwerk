@@ -3,6 +3,8 @@ package contract
 import (
 	"io"
 
+	"github.com/devboy/stellwerk/internal/desk"
+	"github.com/devboy/stellwerk/internal/gear"
 	"github.com/devboy/stellwerk/internal/library"
 	"github.com/devboy/stellwerk/internal/modulargridcsv"
 	"github.com/devboy/stellwerk/internal/planning"
@@ -142,6 +144,29 @@ type Picture struct {
 type PlanningState struct {
 	Workspace planning.PlanningWorkspace `json:"workspace" wire:"body"`
 	Revision  string                     `json:"-" wire:"revision"`
+}
+
+// DeskState is a desk with the revision the next change has to be based on.
+type DeskState struct {
+	Desk     desk.Desk `json:"desk"`
+	Revision string    `json:"revision"`
+}
+
+type DeskList struct {
+	Desks []DeskState `json:"desks"`
+	// Damaged are the ids of desks that are kept but cannot be read.
+	Damaged []string `json:"damaged"`
+}
+
+// ChangedDesk is a desk after a change. Back are the operations that lead back to the state before.
+type ChangedDesk struct {
+	Desk     desk.Desk     `json:"desk"`
+	Revision string        `json:"revision"`
+	Back     []desk.DeskOp `json:"back"`
+}
+
+type GearList struct {
+	Gear []gear.Gear `json:"gear"`
 }
 
 type PlanningSave struct {

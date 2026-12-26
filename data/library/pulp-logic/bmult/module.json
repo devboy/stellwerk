@@ -1,0 +1,90 @@
+{
+  "id": "pulp-logic/bmult",
+  "manufacturer": "Pulp Logic",
+  "model": "BMULT",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 43.18,
+  "depthMm": 14,
+  "description": "Buffered multiple tile: one input copied to three outputs, each with its own buffer, and a light that shows the voltage.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pulplogic.com/product/bmult/",
+    "label": "Maker product page: 6 HP, 14 mm deep, +12 V 10 mA, -12 V 10 mA, front picture"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 7.9,
+      "yMm": 12.8,
+      "direction": "in",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 23.0,
+      "yMm": 13.0,
+      "direction": "out",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 8.2,
+      "yMm": 30.4,
+      "direction": "out",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "out3",
+      "label": "Out 3",
+      "xMm": 23.2,
+      "yMm": 30.4,
+      "direction": "out",
+      "diameterMm": 8.8
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://pulplogic.com/product/bmult/",
+      "label": "Maker product page: 6 HP, 14 mm deep, +12 V 10 mA, -12 V 10 mA, front picture"
+    },
+    {
+      "url": "https://pulplogic.com/1u_tiles/",
+      "label": "Maker page: 1U tiles are 43.18 mm high, their power plug and rails"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.08,
+      "y": 2.6
+    },
+    {
+      "x": 25.4,
+      "y": 2.6
+    },
+    {
+      "x": 5.08,
+      "y": 40.6
+    },
+    {
+      "x": 25.4,
+      "y": 40.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Buffered Mult",
+    "BMULT Tile"
+  ]
+}

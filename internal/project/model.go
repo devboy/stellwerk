@@ -79,7 +79,9 @@ type Port struct {
 	// NutColor is the finish of a nut that is not bare metal.
 	NutColor string `json:"nutColor,omitempty" yaml:"nutColor,omitempty"`
 	// Socket is "din" for a five-pin DIN socket on a metal flange with screws or "din-ring" for one in a plain round ring,
-	// DiameterMM then being the flange or ring, or "6.35" for a quarter-inch jack.
+	// DiameterMM then being the flange or ring, or "6.35" for a quarter-inch jack, "rca" for a phono jack in Color, "xlr"
+	// for a three-pin socket (an output has pins, an input holes), "combo" for one that takes XLR and quarter-inch, or
+	// "usb-b" or "usb-c".
 	Socket string `json:"socket,omitempty" yaml:"socket,omitempty"`
 	// Kept marks a jack the library no longer has, which a rack holds on to for its cable.
 	Kept bool `json:"kept,omitempty" yaml:"kept,omitempty"`
@@ -159,8 +161,9 @@ type Control struct {
 	CapFinish  Finish `json:"capFinish,omitempty" yaml:"capFinish,omitempty"`
 	BodyColor  string `json:"bodyColor,omitempty" yaml:"bodyColor,omitempty"`
 	BodyFinish Finish `json:"bodyFinish,omitempty" yaml:"bodyFinish,omitempty"`
-	// Grip is the outline of a knob, for a fader cap "ball" (oval), "lit" (a lamp in it) or "rounded", and for a joystick
-	// "stick" (a long one in a round well); Flutes how many cuts it has.
+	// Grip is the outline of a knob, for a fader cap "ball" (oval), "lit" (a lamp in it), "rounded" or "crossfader" (tall,
+	// hollowed for a finger on each side), for a joystick "stick" (a long one in a round well), and for a button with a
+	// keycap "pad" (soft, to be played); Flutes how many cuts it has.
 	Grip   string `json:"grip,omitempty" yaml:"grip,omitempty"`
 	Flutes int    `json:"flutes,omitempty" yaml:"flutes,omitempty"`
 	// Mark is how a knob shows where it points.
@@ -252,6 +255,8 @@ type Row struct {
 	CapacityHP float64 `json:"capacityHp" yaml:"capacityHp"`
 	PitchMM    float64 `json:"pitchMm" yaml:"pitchMm"`
 	OffsetMM   float64 `json:"offsetMm" yaml:"offsetMm"`
+	// Format is missing for a 3U row.
+	Format RowFormat `json:"format,omitempty" yaml:"format,omitempty"`
 }
 
 type Placement struct {
@@ -288,7 +293,7 @@ type CaseLimits struct {
 }
 
 type Case struct {
-	// Body is the kind of case: missing or BodyLake for the own one, BodyTravel for a travel case, BodyFold for one in two halves.
+	// Body is the kind of case: missing or BodyLake for the own one, BodyTravel for a travel case, BodyFold for one in two halves, BodySkiff for a low one.
 	Body               CaseBody           `json:"body,omitempty" yaml:"body,omitempty"`
 	Name               string             `json:"name" yaml:"name"`
 	Banks              []Bank             `json:"banks" yaml:"banks"`

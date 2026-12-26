@@ -1,5 +1,6 @@
 import type { Case, Row } from '../generated/contracts.ts';
 import { clamp, newRowId, uprightRows, widestHp, span, type CaseSize, type CaseSizing } from './caseSizes.ts';
+import { renumbered, stacked, stackHeight } from './rowStack.ts';
 
 /** The widest the maker builds, and as few and as many upright rows as its portable cases have: 12U to 18U. */
 const HP = { min: 42, max: 168 },
@@ -38,14 +39,25 @@ export function lakeSizing(built: Case): CaseSizing {
     rows: { min: below + UPRIGHT.min, max: below + UPRIGHT.max },
     commonHp: COMMON_HP,
   };
+  const threeU = (value: Case) => value.rows.filter(row => !row.format).length;
   const sizeOf = (value: Case): CaseSize | undefined =>
-    uprightRows(value).length ? { hp: widestHp(value), rows: value.rows.length } : undefined;
+    uprightRows(value).length ? { hp: widestHp(value), rows: threeU(value) } : undefined;
   return {
     range,
     totals: span(range.rows),
     holding: (hp, rows) => ({ hp, rows }),
     sizeOf,
-    like: value => ({ hp: clamp(widestHp(value), range.hp), rows: clamp(value.rows.length, range.rows) }),
+    restacked(value, rows) {
+      const { bankId } = uprightRows(value)[0]!,
+        next = stacked(renumbered(rows, bankId, 'Upright', 'bottom')),
+        grown = stackHeight(next, bankId) - stackHeight(value.rows, bankId);
+      return {
+        ...value,
+        rows: next,
+        banks: value.banks.map(bank => (bank.id === bankId ? { ...bank, yMm: round(bank.yMm + grown) } : bank)),
+      };
+    },
+    like: value => ({ hp: clamp(widestHp(value), range.hp), rows: clamp(threeU(value), range.rows) }),
     resized(value, { hp, rows }) {
       const now = sizeOf(value);
       if (!now) return value;

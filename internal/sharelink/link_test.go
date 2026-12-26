@@ -162,7 +162,7 @@ func TestAHostileOrBrokenLinkIsRefused(t *testing.T) {
 			t.Errorf("%s: %v", name, err)
 		}
 	}
-	for _, code := range []string{"2." + good[2:], "17.x"} {
+	for _, code := range []string{"3." + good[2:], "17.x"} {
 		if _, _, err := sharelink.Decode(code, nil); !errors.Is(err, sharelink.ErrNewer) {
 			t.Errorf("%s: %v", code[:3], err)
 		}
@@ -197,4 +197,17 @@ func TestTheDemonstrationRackFitsIntoALink(t *testing.T) {
 		t.Fatalf("%d characters, %d stand-ins", len(code), len(standIns))
 	}
 	t.Logf("%d modules, %d cables: %d characters", len(demo.Instances), len(demo.Patch.Connections), len(code))
+}
+
+func TestOnlyALinkWith1URowsNeedsANewerReader(t *testing.T) {
+	sent := rack()
+	if code, _ := encode(t, sent, nil, false); !strings.HasPrefix(code, "1.") {
+		t.Fatal(code[:2])
+	}
+	sent.Case.Rows = append(sent.Case.Rows, project.Row{ID: "one", BankID: "bank", Label: "1U", CapacityHP: 84, PitchMM: project.ShallowPitchMM, Format: project.FormatIntellijel})
+	code, _ := encode(t, sent, nil, false)
+	got, _ := decode(t, code, nil)
+	if !strings.HasPrefix(code, "2.") || got.Case.Rows[1].Format != project.FormatIntellijel {
+		t.Fatalf("%s %+v", code[:2], got.Case.Rows)
+	}
 }

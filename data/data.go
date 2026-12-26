@@ -1,4 +1,4 @@
-// Package data is what Stellwerk ships: the public library of modules and the demonstration rack.
+// Package data is what Stellwerk ships: the public library of modules, the gear and the demonstration rack.
 package data
 
 import (
@@ -8,11 +8,12 @@ import (
 	"io/fs"
 	"path"
 
+	"github.com/devboy/stellwerk/internal/gear"
 	"github.com/devboy/stellwerk/internal/library"
 	"github.com/devboy/stellwerk/internal/project"
 )
 
-//go:embed demo.json library
+//go:embed demo.json library gear
 var files embed.FS
 
 func read(name string, into any) error {
@@ -43,6 +44,24 @@ func Library() (library.Library, error) {
 		}
 	}
 	return modules, nil
+}
+
+// Gear is every device that can stand beside a rack.
+func Gear() (gear.List, error) {
+	names, err := fs.Glob(files, "gear/*/*/gear.json")
+	if err != nil {
+		return nil, err
+	}
+	devices := make(gear.List, len(names))
+	for i, name := range names {
+		if err := read(name, &devices[i]); err != nil {
+			return nil, err
+		}
+		if folder := path.Dir(name); folder != "gear/"+devices[i].ID {
+			return nil, fmt.Errorf("data/%s holds the gear %s", folder, devices[i].ID)
+		}
+	}
+	return devices, nil
 }
 
 // Demo is the rack a new user starts with.

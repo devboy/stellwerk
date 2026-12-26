@@ -19,8 +19,12 @@ import (
 	"github.com/devboy/stellwerk/internal/project"
 )
 
-// Format is the version of what a link says. A link begins with it.
-const Format = 1
+// Format is the newest version of what a link says. A link begins with the oldest one that can say all of it, so that
+// only a rack with 1U rows needs a reader that knows them.
+const (
+	Format      = 2
+	plainFormat = 1
+)
 
 // Limits of a link that is read. They are far above any rack and far below what would hurt.
 const (
@@ -233,7 +237,14 @@ func Encode(p project.Project, published library.Library, notes bool) (code stri
 		return "", nil, err
 	}
 	slices.Sort(standIns)
-	return fmt.Sprintf("%d.%s", Format, base64.RawURLEncoding.EncodeToString(packed.Bytes())), standIns, nil
+	return fmt.Sprintf("%d.%s", formatOf(p.Case), base64.RawURLEncoding.EncodeToString(packed.Bytes())), standIns, nil
+}
+
+func formatOf(c project.Case) int {
+	if slices.ContainsFunc(c.Rows, func(r project.Row) bool { return r.Format != project.Format3U }) {
+		return Format
+	}
+	return plainFormat
 }
 
 // bare is a case without what is private about it or said elsewhere in a link.
@@ -265,7 +276,7 @@ func unpack(code string) (content, error) {
 	if !ok || version == "" || len(version) > 6 || strings.TrimLeft(version, "0123456789") != "" {
 		return out, ErrBroken
 	}
-	if version != fmt.Sprint(Format) {
+	if version != fmt.Sprint(plainFormat) && version != fmt.Sprint(Format) {
 		if version > fmt.Sprint(Format) || len(version) > 1 {
 			return out, ErrNewer
 		}

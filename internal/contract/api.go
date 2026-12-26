@@ -4,8 +4,9 @@ package contract
 
 import (
 	"context"
-	"github.com/devboy/stellwerk/internal/modulargridcsv"
 
+	"github.com/devboy/stellwerk/internal/desk"
+	"github.com/devboy/stellwerk/internal/modulargridcsv"
 	"github.com/devboy/stellwerk/internal/modulebundle"
 )
 
@@ -45,6 +46,18 @@ type Planning interface {
 	LoadLockedRack(context.Context, None) (RackState, error)
 }
 
+// Desks keeps what stands on each desk and how it is wired. The racks themselves are under Racks.
+type Desks interface {
+	LoadDesks(context.Context, None) (DeskList, error)
+	// ChangeDesk makes one step of the user; the first one on a desk makes the desk.
+	ChangeDesk(context.Context, desk.DeskChange) (ChangedDesk, error)
+}
+
+// Gear reads the devices that can stand beside a rack.
+type Gear interface {
+	LoadGear(context.Context, None) (GearList, error)
+}
+
 // Sharing shows a rack to others: by a link that carries it, or by a page.
 type Sharing interface {
 	MakeLink(context.Context, LinkOrder) (Link, error)
@@ -70,6 +83,8 @@ type API interface {
 	Library
 	Modules
 	Planning
+	Desks
+	Gear
 	Sharing
 	Archives
 }

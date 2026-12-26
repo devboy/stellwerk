@@ -42,6 +42,10 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	devices, err := shipped.Gear()
+	if err != nil {
+		log.Fatal(err)
+	}
 	rack, err := filestore.OpenProject(*data, *seed, published)
 	if err != nil {
 		log.Fatal(err)
@@ -64,7 +68,7 @@ func main() {
 	}
 	displays := newDisplays(*cacheDir, store)
 	pages := share.NewPages(filepath.Join(filepath.Dir(dataPath), "shared"))
-	api := newAPI(filepath.Dir(dataPath), rack, app.Ports{Pictures: store, Pages: pages, Library: published})
+	api := newAPI(filepath.Dir(dataPath), rack, app.Ports{Pictures: store, Pages: pages, Library: published, Gear: devices})
 	handler := guard(withSharing(newRouter(api, store, displays, webRoot), pages.Viewer()))
 	log.Printf("Stellwerk listening on http://%s", *addr)
 	// Only a slow header is cut off: a film or a page of many megabytes may take its time.
@@ -115,6 +119,7 @@ func newDisplays(cacheDir string, store *panelasset.Store) *panelasset.Displays 
 func newAPI(dataDir string, rack *project.Service, ports app.Ports) http.Handler {
 	versions := filestore.OpenPlanning(filepath.Join(dataDir, "planning"), rack, ports.Library)
 	ports.Versions = versions
+	ports.Desks = filestore.OpenDesks(filepath.Join(dataDir, "planning", "desks"))
 	ports.Rack = func(id string) (app.Rack, error) {
 		if id == "" {
 			return versions.Rack(), nil
