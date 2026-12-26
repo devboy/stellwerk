@@ -6,7 +6,7 @@ import { baked, disposeMeshes, mesh, shapedPiece, type SceneryPiece } from './sc
 import { standard } from '../surfaceMaterial.ts';
 import { lampHalo } from './halo.ts';
 
-const STRIP = { width: 26, height: 34 };
+const STRIP = { width: 26 };
 const STRIP_RADIANCE = 26;
 /** Reflections are captured too coarsely for a 26 mm line, so they see its glow as a broad, dimmer band instead. */
 const CAPTURE = { widening: 4, radiance: 20 };
@@ -140,18 +140,19 @@ function roomLights(
   for (const line of stripLines(layout)) {
     const length = line.maxZ - line.minZ,
       z = (line.minZ + line.maxZ) / 2;
+    // One-sided like the ceiling it hangs from, so that it never lies across the rack seen from above.
     object.add(
-      mesh(new THREE.BoxGeometry(STRIP.width + 8, STRIP.height, length), housing, {
+      mesh(new THREE.PlaneGeometry(STRIP.width + 8, length).rotateX(Math.PI / 2), housing, {
         name: 'led-housing',
-        position: [line.x, line.y + STRIP.height / 2 + 1, z],
+        position: [line.x, line.y + 1, z],
         castShadow: false,
       }),
     );
     glowing(new THREE.PlaneGeometry(STRIP.width, length).rotateX(Math.PI / 2), 'led-line', [line.x, line.y, z]);
     for (const end of [line.minZ + 200, line.maxZ - 200]) {
       object.add(
-        mesh(new THREE.CylinderGeometry(1.2, 1.2, room.ceilingY - line.y - STRIP.height, 6), housing, {
-          position: [line.x, (room.ceilingY + line.y + STRIP.height) / 2, end],
+        mesh(new THREE.CylinderGeometry(1.2, 1.2, room.ceilingY - line.y, 6), housing, {
+          position: [line.x, (room.ceilingY + line.y) / 2, end],
           castShadow: false,
         }),
       );
