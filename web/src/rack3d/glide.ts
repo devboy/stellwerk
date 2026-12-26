@@ -21,7 +21,7 @@ function between<State>(from: State, to: State, part: number): State {
     ) as State;
   if (Array.isArray(to))
     return to.map((value, index) => between((from as unknown[])[index] ?? value, value, part)) as State;
-  if (typeof to !== 'object' || to === null) return to;
+  if (typeof to !== 'object' || to === null || typeof from !== 'object' || from === null) return to;
   return Object.fromEntries(
     Object.entries(to).map(([key, value]) => [key, between((from as Record<string, unknown>)[key], value, part)]),
   ) as State;
