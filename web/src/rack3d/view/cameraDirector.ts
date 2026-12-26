@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { scaled } from '../../design/scale.ts';
 import { coveredEdges } from '../../views/covered.ts';
 import { createRoomMaker, sameMeasures } from '../../views/makingRoom.ts';
 import { HP_MM } from '../../generated/contracts.ts';
@@ -13,7 +12,7 @@ import { boxCorners, type CameraPose, type CameraRig, type FreeArea } from '../c
 import type { CableStand } from '../cableStand.ts';
 import { pointBox } from '../highlights.ts';
 import type { PickPanel } from '../picker.ts';
-import { FOCUS_ROOM, HOME_VIEW, rackBounds, RACK_VIEWS, studioPose, viewOf, type Framing } from '../views.ts';
+import { HOME_VIEW, rackBounds, RACK_VIEWS, studioPose, viewOf, type Framing } from '../views.ts';
 import { meanNormal, panelCorners, viewportOf } from './screenSpace.ts';
 import type { ViewCamera } from './specialViews.ts';
 import type { RackModel } from './rackModel.ts';
@@ -44,7 +43,7 @@ export type CameraDirector = {
   refit(): void;
   /** Something came to stand beside the rack or left: what is looked at moves into the free part. */
   coverChanged(): void;
-  /** Goes to look at something and, with null, back to exactly where the camera was. */
+  /** Goes to look at something and, with null, back to exactly where the camera was, a view's camera too. */
   visit(what: Framing | null): void;
   request(wanted: CameraRequest): void;
   /** The user takes the camera by hand. */
@@ -96,9 +95,18 @@ export function createCameraDirector({
   const flight = createCameraFlight(rig);
   let framing: Framing | null = !props().studioEnvironment ? { kind: 'rack', view: 'isometric' } : { kind: 'home' };
   /** What the camera was framing before a special view took it, with the case and the free part as they were then. */
-  let setAside: { framing: Framing | null; caseKey: string; free: FreeArea } | null = null;
-  /** Where the camera was before it went to look at something for a while. */
-  let before: { pose: CameraPose; framing: Framing | null; free: FreeArea } | null = null;
+  type SetAside = { framing: Framing | null; caseKey: string; free: FreeArea };
+  let setAside: SetAside | null = null;
+  /** How things were before the camera went to look at something for a while. */
+  let before: {
+    at: CameraPose;
+    /** Where a view that had the camera would have taken it back to. */
+    home: CameraPose | null;
+    framing: Framing | null;
+    setAside: SetAside | null;
+    free: FreeArea;
+    caseKey: string;
+  } | null = null;
   /** What somebody asked to see while the rack was folding. */
   let postponed: CameraRequest | null = null;
   /** Where the camera was before it drew back to show something on the desk. */
@@ -167,38 +175,33 @@ export function createCameraDirector({
       { yaw: 0.06, pitch: THREE.MathUtils.clamp(Math.asin(meanNormal(panels).y), 0.12, 0.95), margin: 1.08 },
       uncovered(),
     );
-  /** One module from the front; in focus, with room for what is written around it. */
-  const one = (panel: PickPanel, inFocus: boolean): CameraPose => {
-    const normal = new THREE.Vector3(0, 0, 1).transformDirection(panel.object.matrixWorld),
-      { clientWidth: width, clientHeight: height } = host;
-    const around = inFocus
-      ? {
-          width: Math.max(0.3, 1 - (scaled(FOCUS_ROOM.beside) * 2) / width),
-          height: Math.max(0.4, 1 - scaled(FOCUS_ROOM.above + FOCUS_ROOM.below) / height),
-          raise: scaled(FOCUS_ROOM.below - FOCUS_ROOM.above) / 2 / height,
-        }
-      : uncovered();
+  /** One module from the front, where it stands. */
+  const one = (panel: PickPanel): CameraPose => {
+    const normal = new THREE.Vector3(0, 0, 1).transformDirection(panel.object.matrixWorld);
     return rig.framing(
       new THREE.Box3().setFromPoints(panelCorners(panel)),
       {
         yaw: Math.hypot(normal.x, normal.z) < 1e-6 ? 0 : Math.atan2(normal.x, normal.z),
         pitch: Math.asin(THREE.MathUtils.clamp(normal.y, -1, 1)),
-        margin: inFocus ? 1 : MODULE_MARGIN,
+        margin: MODULE_MARGIN,
       },
-      around,
+      uncovered(),
     );
   };
   const module = (id: string, animated: boolean): CameraPose | null => {
-    const panel = model.panels.get(id),
-      inFocus = props().focusedId === id;
+    const panel = model.panels.get(id);
     if (!panel) return null;
-    if (!inFocus) return one(panel, false);
-    // While a view has the rack, the module is looked at where it stands.
-    close = views.closeUp(id, animated) ?? {
-      pose: one(panel, true),
-      face: new THREE.Box3().setFromPoints(panelCorners(panel)),
-    };
-    return close.pose;
+    if (props().focusedId !== id) return one(panel);
+    // The special views alone know where a module in focus stands, whatever else has it at the moment.
+    close = views.closeUp(id, animated);
+    return close?.pose ?? null;
+  };
+  /** A change of the rack or the case can move what stands in focus; the camera goes with it. */
+  const follow = () => {
+    const shot = atModule() ? views.closeUpShot() : null;
+    if (!shot || !close || samePose(shot.pose, close.pose)) return;
+    close = shot;
+    flight.to(shot.pose, props().animations);
   };
   const poseFor = (next: Framing, animated: boolean): CameraPose | null => {
     if (next.kind === 'studio') return studioPose(model.layout, rig.camera.aspect);
@@ -240,7 +243,8 @@ export function createCameraDirector({
       return;
     }
     arrival.end();
-    flight.to(pose, animated);
+    // A flight that is already on its way there goes on rather than starting anew.
+    if (!(animated && flight.flying() && samePose(flight.destination(), pose))) flight.to(pose, animated);
     wake();
   };
 
@@ -335,9 +339,12 @@ export function createCameraDirector({
     visit(next) {
       if (next)
         before ??= {
-          pose: views.home() ?? flight.destination(),
-          framing: framing ?? setAside?.framing ?? null,
-          free: uncovered(),
+          at: views.heading() ?? flight.destination(),
+          home: views.home(),
+          framing,
+          setAside,
+          free,
+          caseKey: model.caseKey,
         };
       else if (!before) return;
       views.release();
@@ -345,14 +352,23 @@ export function createCameraDirector({
         frame(next);
         return;
       }
-      const { pose: left, framing: was, free: then } = before!,
+      const { free: then, caseKey } = before!,
         now = uncovered();
+      // A view that is still open goes on with its own camera; otherwise it is back to how things were before any view.
+      const waits = views.waits(),
+        was = waits ? before!.framing : (before!.framing ?? before!.setAside?.framing ?? null),
+        left = waits ? before!.at : (before!.home ?? before!.at);
+      if (waits) setAside = before!.setAside;
       before = null;
+      free = now;
       // Before the first picture there is no place to go back to, only what it will frame.
       if (!loaded()) return frame(was ?? { kind: 'home' });
-      if (was && !sameMeasures(then, now)) return frame(was);
+      // What was framed is framed anew where the case or what lies over it has changed since. A view of some modules is
+      // not: they may still be on their way back.
+      const anew = was && was.kind !== 'modules' && (!sameMeasures(then, now) || model.caseKey !== caseKey);
+      if (anew) return frame(was);
       const pose = makeRoom(left, then, now);
-      if (!inRoom(pose, room())) return frame({ kind: 'home' });
+      if (!waits && !was && !inRoom(pose, room())) return frame({ kind: 'home' });
       flight.to(pose, props().animations);
       framing = was;
       wake();
@@ -427,6 +443,7 @@ export function createCameraDirector({
     destination: flight.destination,
     flying: flight.flying,
     step(now) {
+      follow();
       const moved = flight.step(now);
       showStretch();
       return moved;
