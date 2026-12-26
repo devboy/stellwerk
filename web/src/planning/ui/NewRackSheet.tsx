@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { Case } from '../../generated/contracts';
-import { Button, ListRow, Sheet, TextField } from '../../design';
+import { Button, RadioRows, Sheet, TextField } from '../../design';
 import { entryOf, heightWords, sizeOf, startingCase } from '../../model/caseChange';
 import { rowsWords } from '../../model/caseSizes';
 import { counted } from '../../model/counted';
 import { CASES } from '../../model/libraryCases';
 import { WHERE_FROM } from '../import/ImportRackSheet';
-import { Rows } from './parts';
 
 const inWords = (value: Case) => {
   const size = sizeOf(value);
@@ -62,18 +61,12 @@ export function NewRackSheet({
     <Sheet size="beside" title="New rack" onClose={onClose}>
       <form ref={form} className="planning-new" data-testid="planning-new" onSubmit={submit}>
         <TextField label="Name" type="text" value={name} maxLength={200} autoComplete="off" onChange={setName} />
-        <Rows label="Case">
-          {cases.map((value, index) => (
-            <ListRow
-              key={index}
-              title={value.name}
-              detail={inWords(value)}
-              icon="rack"
-              on={index === chosen}
-              onClick={() => setChosen(index)}
-            />
-          ))}
-        </Rows>
+        <RadioRows<number>
+          label="Case"
+          value={chosen}
+          options={cases.map((value, index) => ({ value: index, title: value.name, detail: inWords(value) }))}
+          onChange={setChosen}
+        />
         <Button look="main" submit disabled={busy || !name.trim()}>
           Start
         </Button>

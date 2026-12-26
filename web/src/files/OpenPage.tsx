@@ -66,7 +66,7 @@ export function OpenPage({ files, where, onWhere, onFiles, onOpen, onRacks, onCl
           <Button look={files.length ? undefined : 'main'} onClick={() => input.current!.click()}>
             Choose a file
           </Button>
-          <p className="k-small">A rack, a desk, everything, a ModularGrid sheet, modules</p>
+          <p className="k-small">A rack or desk from Stellwerk, a sheet from ModularGrid, modules</p>
           <input
             ref={input}
             type="file"
@@ -80,6 +80,9 @@ export function OpenPage({ files, where, onWhere, onFiles, onOpen, onRacks, onCl
             }}
           />
         </div>
+        {files.map((looked, index) => (
+          <Found key={`${looked.file.name} ${index}`} looked={looked} main={!index} onOpen={() => onOpen(looked)} />
+        ))}
         {bringsRack && where && (
           <div className="files-where">
             <p>A rack stands on your desk. Where does a new one go?</p>
@@ -94,9 +97,6 @@ export function OpenPage({ files, where, onWhere, onFiles, onOpen, onRacks, onCl
             />
           </div>
         )}
-        {files.map((looked, index) => (
-          <Found key={`${looked.file.name} ${index}`} looked={looked} main={!index} onOpen={() => onOpen(looked)} />
-        ))}
         <footer className="files-more">
           <p className="k-small">
             From ModularGrid: open the rack’s data sheet, export it as CSV, and open that file here.
