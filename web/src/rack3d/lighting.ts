@@ -13,13 +13,13 @@ export type KeyPlace = {
   size?: number;
 };
 
+/** What the sources are aimed at: the middle of all that stands, and by how much it is larger than one rack. */
+export type Lit = { middle: Point3; beyond: number };
+
 /**
  * The three broad sources that light the rack, and the shadows they cast. Nothing here knows the camera: shadows are
  * drawn when something in the room moves, and stay as they are otherwise.
  */
-/** What the sources are aimed at: the middle of all that stands, and by how much it is larger than one rack. */
-export type Lit = { middle: Point3; beyond: number };
-
 export type RackLighting = {
   /** Moves the sources to suit this room and what stands in it. Every shadow is out of date then. */
   arrange(layout: WorkspaceLayout, lit: Lit): void;
@@ -45,6 +45,8 @@ const AMBIENT = {
 const LAYERS_PER_FRAME = 4;
 /** At this much more than one rack, the key light falls on all of it alike. */
 const EVEN_BEYOND = 700;
+/** One full rack casts fewer shadows than this. With more, half as many layers a frame keep movements smooth, and shadows trail a little longer. */
+const MORE_THAN_A_RACK = 900;
 
 /** Low-discrepancy pair in [0, 1). Any run of consecutive ones covers the square evenly. */
 function sequence(index: number): [number, number] {
@@ -175,7 +177,8 @@ export function createRackLighting(layout: WorkspaceLayout, lit: Lit, shadows: S
       stale = LAYER_COUNT;
     },
     update() {
-      for (let left = LAYERS_PER_FRAME; stale > 0 && left > 0; left -= 1, stale -= 1) drawNext();
+      const most = shadows.casting() > MORE_THAN_A_RACK ? LAYERS_PER_FRAME / 2 : LAYERS_PER_FRAME;
+      for (let left = most; stale > 0 && left > 0; left -= 1, stale -= 1) drawNext();
       return stale > 0;
     },
   };

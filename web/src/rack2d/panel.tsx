@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { memo, useEffect, useId, useMemo, useState, type ReactNode } from 'react';
 import type { Control, Definition, Instance, Port } from '../generated/contracts';
 import { slotTravel } from '../hardware/controlFootprint';
 import { isMappedPanelAsset, isPanelDrawing, panelAssetURL, panelPicture } from '../client/assets';
@@ -102,7 +102,8 @@ function RackPanelImpl({
   const outlines = outlinesOf(definition);
   const { rings, controls } = useMemo(() => inDrawOrder(definition), [definition]);
   const { width, height } = moduleSize(definition),
-    clipId = `rack-panel-${instance.id.replace(/[^\w-]/g, '-')}`;
+    // Two things of a desk can hold a module of one name.
+    clipId = `rack-panel-${useId().replace(/[^\w-]/g, '-')}`;
   const blended = arrived && isMappedPanelAsset(definition) && faceplateOpacity < 1;
   const drawing = arrived && !blended && isPanelDrawing(definition),
     plain = !panelAssetURL(definition);

@@ -2,7 +2,7 @@
  * How large the desk is. It comes from what stands on it; the first thing never moves, so the desk grows away from it,
  * each side by itself.
  */
-import { DESK_LIMITS } from '../../generated/contracts.ts';
+import { DESK_LIMITS, type DeskSize } from '../../generated/contracts.ts';
 import { rectAround, cornersOf, type Rect } from './outline.ts';
 
 /** What stays free beside and behind what stands on the desk, and in front of it for a hand. */
@@ -63,4 +63,15 @@ export function deskFor(first: Rect, others: readonly Rect[], centre = 0): Rect 
     minZ: desk.minZ + (depth - front),
     maxZ: desk.maxZ - front,
   };
+}
+
+/**
+ * The desk under what stands on it: of the size that was set, with the first thing in the middle and its room behind, or
+ * else as large as its things need.
+ */
+export function deskUnder(first: Rect, others: readonly Rect[], size: DeskSize | null): Rect {
+  const centre = (first.minX + first.maxX) / 2;
+  if (!size) return deskFor(first, others, centre);
+  const minZ = first.minZ - MARGIN.back;
+  return { minX: centre - size.widthMm / 2, maxX: centre + size.widthMm / 2, minZ, maxZ: minZ + size.depthMm };
 }

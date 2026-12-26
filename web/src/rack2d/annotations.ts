@@ -167,7 +167,14 @@ function rowTag(row: RowLayout, layout: RackLayout, camera: Camera, view: Size, 
   };
 }
 
-function deskTag({ deskBounds }: RackLayout, camera: Camera, view: Size, top: number): GapTag | null {
+function deskTag(
+  { deskBounds, deskItems, things }: RackLayout,
+  camera: Camera,
+  view: Size,
+  top: number,
+): GapTag | null {
+  // Among other things the empty strip is not drawn.
+  if (things && !deskItems.length) return null;
   const shown = boundsOnScreen(camera, deskBounds),
     y = shown.y - RULER_PX / 2;
   return visible(shown.x, shown.width, view.width) && y > top - RULER_PX && y < view.height

@@ -82,7 +82,7 @@ export function RackOverlays(props: Props) {
         case 'thingName':
           return [{ key, size, as: 'label', box: places.thing ?? null }];
         case 'deskMenu':
-          // Beside a thing it covers none of it; for a cable it finds its place as the menu of a rack's cable does.
+          // A thing is what its menu is about, so that stands beside it; a cable only wants its jacks free.
           return [
             places.thing ? { key, size, as: 'label', box: places.thing } : { key, size, as: 'menu', box: places.cable },
           ];

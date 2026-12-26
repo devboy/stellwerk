@@ -41,7 +41,7 @@ function pointedLabel(
   named: boolean,
   cableFact?: (cableId: string) => string | undefined,
 ): Label | null {
-  if (target.on === 'nothing') return null;
+  if (target.on === 'nothing' || target.on === 'desk') return null;
   if (target.on === 'holder') return { title: 'Take a cable', detail: 'C' };
   if (target.on === 'cable' || target.on === 'plug') {
     const cable = project.patch.connections.find(({ id }) => id === target.cableId);

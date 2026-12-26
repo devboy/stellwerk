@@ -8,7 +8,7 @@ import type { Texels } from '../texelWorker.ts';
 import type { UploadQueue } from '../uploadQueue.ts';
 import { streamModelTextures } from './modelTextures.ts';
 
-export type TextureSet = 'oak-desk' | 'wood-floor' | 'brick' | 'wall-plaster' | 'acoustic-fabric' | 'rug';
+export type TextureSet = 'oak-desk' | 'wood-floor' | 'brick' | 'wall-plaster' | 'acoustic-fabric' | 'rug' | 'poster';
 export type PlantModel = 'plant-floor' | 'plant-desk';
 type Channel = 'color' | 'normal' | 'roughness';
 export type TexturePlacement = {
@@ -21,7 +21,7 @@ export type TexturePlacement = {
 
 /**
  * Loads the local studio textures and models, and owns them until disposed. Late arrivals after that are dropped. What
- * the first picture can do without, the rug, the brick, the floor and the plants, is only asked for once it is there.
+ * the first picture can do without, the rug, the brick, the floor, the poster and the plants, is only asked for once it is there.
  */
 export type StudioAssets = {
   texture(set: TextureSet, channel: Channel, placement: TexturePlacement): THREE.Texture;
@@ -39,10 +39,11 @@ type Flat = readonly [number, number, number];
 const UNBUMPED: Flat = [128, 128, 255],
   grey = (value: number): Flat => [value, value, value];
 /** The sets that follow, each with its average, so that reflections captured before they arrive already look right. */
-const FOLLOWS: Partial<Record<TextureSet, Record<Channel, Flat>>> = {
+const FOLLOWS: Partial<Record<TextureSet, Partial<Record<Channel, Flat>>>> = {
   rug: { color: [97, 68, 53], normal: UNBUMPED, roughness: grey(209) },
   brick: { color: [150, 125, 102], normal: UNBUMPED, roughness: grey(178) },
   'wood-floor': { color: [156, 129, 99], normal: UNBUMPED, roughness: grey(96) },
+  poster: { color: grey(187) },
 };
 
 export type StudioAssetOptions = {

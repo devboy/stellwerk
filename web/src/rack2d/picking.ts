@@ -1,6 +1,7 @@
 import { choosePatchTarget, type CableTarget, type PlugTarget } from '../model/patchTarget';
 import type { RackTarget } from '../views/rackGesture';
 import type { CableSide } from '../model/cableInHand';
+import type { DeskTarget } from '../views/desk';
 
 /** What the pointer is on, and the element that shows it. */
 export type Picked = { target: RackTarget; element: Element | null };
@@ -61,10 +62,42 @@ export function pickAt(x: number, y: number, canvas: Element, collecting: boolea
   }
   const chosen = choosePatchTarget({ jack, plug, cable, control, panel: panel?.target ?? null }, collecting);
   const found = [jack, plug, cable, control, panel].find(item => item && item.target === chosen);
-  return found ?? PICKED_NOTHING;
+  return found ? onDesk(found.target, found.element) : bodyAt(x, y, canvas);
+}
+
+/** The body of a thing, where nothing on it is in the way. */
+function bodyAt(x: number, y: number, canvas: Element): Picked {
+  for (const element of document.elementsFromPoint(x, y)) {
+    const body = canvas.contains(element) && element.closest('[data-thing-body]');
+    if (body)
+      return {
+        target: { on: 'desk', at: { on: 'thing', thing: body.getAttribute('data-thing-body')! } },
+        element: body,
+      };
+  }
+  return PICKED_NOTHING;
+}
+
+/** What is found on another thing of the desk, or on a cable between things, is told to the desk. */
+function onDesk(target: RackTarget, element: Element): Picked {
+  if (element.closest('[data-desk-cables]')) {
+    if (target.on === 'cable') return { target: { on: 'desk', at: { on: 'cable', cable: target.cableId } }, element };
+    if (target.on === 'plug')
+      return { target: { on: 'desk', at: { on: 'plug', cable: target.cableId, side: target.side } }, element };
+  }
+  const thing = element.closest('[data-thing-id]');
+  if (!thing) return { target, element };
+  const id = thing.getAttribute('data-thing-id')!,
+    rack = thing.getAttribute('data-thing-kind') === 'rack';
+  const at: DeskTarget =
+    target.on === 'jack' || target.on === 'control'
+      ? { on: target.on, thing: id, instance: rack ? target.instanceId : undefined, id: target.id }
+      : { on: 'thing', thing: id };
+  return { target: { on: 'desk', at }, element };
 }
 
 /** What a single element stands for, for activation without a pointer. */
 export function targetOfElement(element: Element): RackTarget {
-  return moduleTarget(element)?.target ?? { on: 'nothing' };
+  const found = moduleTarget(element);
+  return found ? onDesk(found.target, found.element).target : { on: 'nothing' };
 }

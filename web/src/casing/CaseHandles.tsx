@@ -58,15 +58,21 @@ function AddRow({
   name: string;
   value: Case;
   onGap(shown: boolean): void;
-  onAdd(format: RowFormat): void;
+  onAdd(format: RowFormat, byPointer?: boolean): void;
 }) {
   const left = ownLine(value);
   const entries = [
     ...(takesRow(value, undefined)
-      ? [{ label: '3U row', detail: 'Eurorack modules', run: () => onAdd(undefined) }]
+      ? [{ label: '3U row', detail: 'Eurorack modules', run: (byPointer?: boolean) => onAdd(undefined, byPointer) }]
       : []),
     ...(takesRow(value, DEFAULT_SHALLOW)
-      ? [{ label: '1U row', detail: left ?? 'For 1U modules', run: () => onAdd(DEFAULT_SHALLOW) }]
+      ? [
+          {
+            label: '1U row',
+            detail: left ?? 'For 1U modules',
+            run: (byPointer?: boolean) => onAdd(DEFAULT_SHALLOW, byPointer),
+          },
+        ]
       : []),
   ];
   const leave = (event: FocusEvent) => {
@@ -178,9 +184,17 @@ export function CaseHandles({
             ].join(' '),
           );
         });
+        // Low rows stand closer than their formats are high, which then hang one below the other.
+        let below = -Infinity;
         next.ends.forEach(({ left, right }, index) => {
           place(minus.current.get(reported[index]!.id), beside(left, scaled(MINUS_PX)));
-          place(formats.current.get(reported[index]!.id), beside(right, scaled(INSIDE_PX)));
+          const format = formats.current.get(reported[index]!.id),
+            choice = format?.querySelector<HTMLElement>('.k-menu-button');
+          if (!choice) return;
+          const at = beside(right, scaled(INSIDE_PX));
+          at.y = Math.max(at.y, below);
+          below = at.y + choice.offsetHeight + scaled(INSIDE_PX) / 2;
+          place(format, at);
         });
         point();
       }),
@@ -279,11 +293,11 @@ export function CaseHandles({
                     name={`Add a row ${!before ? 'on top' : !row ? `below ${before.label}` : `between ${before.label} and ${row.label}`}`}
                     value={value}
                     onGap={shown => bands.current.get(at)?.toggleAttribute('data-shown', shown)}
-                    onAdd={format => {
+                    onAdd={(format, byPointer) => {
                       bands.current.get(at)?.removeAttribute('data-shown');
                       onAddRow(at, format);
-                      // On top of the new row, so that its format and minus come next.
-                      goTo(at);
+                      // By keyboard one goes on at the + on top of the new row, so that its format and minus come next.
+                      if (!byPointer) goTo(at);
                     }}
                   />
                 </div>
