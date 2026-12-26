@@ -13,6 +13,7 @@ import (
 
 	"github.com/devboy/stellwerk/internal/browser"
 	"github.com/devboy/stellwerk/internal/contract"
+	"github.com/devboy/stellwerk/internal/gear"
 	"github.com/devboy/stellwerk/internal/library"
 )
 
@@ -92,7 +93,7 @@ func failure(err error) map[string]any {
 	return map[string]any{"error": string(data)}
 }
 
-// shipped is the site's library, which the worker reads file by file and keeps as it first came.
+// shipped is the site's library and gear, which the worker reads file by file and keeps as it first came.
 type shipped struct{ host js.Value }
 
 func (s shipped) asked(into any, method string, args ...any) error {
@@ -125,12 +126,15 @@ func (s shipped) Modules(ids []string) (library.Library, error) {
 	return answer.Modules, nil
 }
 
-// open takes the first rack as JSON, and the library the site ships: its index() and modules(ids) give promises of JSON.
+// Gear is fetched whole when a desk with gear is first saved.
+func (s shipped) Gear() (devices []gear.Gear, err error) { return devices, s.asked(&devices, "gear") }
+
+// open takes the first rack as JSON, and what the site ships: its index(), modules(ids) and gear() give promises of JSON.
 func open(_ js.Value, args []js.Value) any {
 	if err := json.Unmarshal(bytesOf(args[0]), &core.First); err != nil {
 		return failure(err)
 	}
-	core.Library = shipped{args[1]}
+	core.Library, core.Gear = shipped{args[1]}, shipped{args[1]}
 	return nil
 }
 

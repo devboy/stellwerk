@@ -71,6 +71,11 @@ func write(dir string, first project.Project, modules library.Library) error {
 	}
 	rack, _ := library.Split(first, nil)
 	files := map[string]any{"rack.json": rack}
+	devices, err := data.Gear()
+	if err != nil {
+		return err
+	}
+	files["gear.json"] = devices
 	version, err := writeLibrary(filepath.Join(dir, "library"), modules)
 	if err != nil {
 		return err

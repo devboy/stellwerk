@@ -1,0 +1,38 @@
+package filestore_test
+
+import (
+	"os"
+	"path/filepath"
+	"testing"
+
+	"github.com/devboy/stellwerk/internal/desk"
+	"github.com/devboy/stellwerk/internal/filestore"
+)
+
+func TestDesksLieInFilesOfTheirOwnAndTheListDoesNotMissThem(t *testing.T) {
+	dir := t.TempDir()
+	planned := filepath.Join(dir, "planning")
+	anything := func(desk.Desk, desk.Desk) error { return nil }
+	change := desk.DeskChange{ID: "one", Desk: "d", Ops: []desk.DeskOp{{Put: &desk.PutThing{Thing: desk.Thing{ID: "left", Rack: "real"}}}}}
+	made, _, err := filestore.OpenDesks(filepath.Join(planned, "desks")).Change(change, anything)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(planned, "desks", "half.json"), []byte(`{"desk":`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	// As after a start.
+	desks, damaged, err := filestore.OpenDesks(filepath.Join(planned, "desks")).All()
+	if err != nil || len(desks) != 1 || desks[0].Revision() != made.Revision() || len(damaged) != 1 || damaged[0] != "half" {
+		t.Errorf("%v, %v, %v", desks, damaged, err)
+	}
+	// A list was never written, and a folder with desks in it alone must not look like one that was lost.
+	rack, err := filestore.OpenProject(filepath.Join(dir, "project.json"), "", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	list, _, err := filestore.OpenPlanning(planned, rack, nil).Snapshot()
+	if err != nil || len(list.Versions) != 1 {
+		t.Errorf("the list with a desk beside it: %+v, %v", list, err)
+	}
+}
