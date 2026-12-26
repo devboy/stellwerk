@@ -13,6 +13,7 @@ const choice = (film: FilmId, format: '9:16' | '16:9' = '9:16') => ({
   size: formatOf(format).size,
   seconds: FILMS.find(({ id }) => id === film)!.seconds,
   among: null,
+  of: 'desk',
   soft: true,
 });
 type Set = Awaited<ReturnType<typeof testSet>>;

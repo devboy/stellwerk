@@ -1,60 +1,110 @@
-import { useEffect, useRef, type CSSProperties, type KeyboardEvent } from 'react';
-import { IconButton, Sheet } from '../design';
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
+import { IconButton, Sheet, TextField } from '../design';
 import type { Gear } from '../generated/contracts.ts';
+import { gearFace } from '../hardware/gearFace.ts';
+import { Thumbnail } from '../views/ui/Thumbnail.tsx';
 import './desk.css';
 
 type Outline = { id: string; name: string; detail: string; width: number; depth: number };
+/** So many are taken in at a glance; with more there is a field to search them. */
+const AT_A_GLANCE = 8;
 type Props = {
   gear: readonly Gear[];
   /** Racks that are not on this desk; none while only gear can be put beside a rack. */
   racks: readonly Outline[];
   onGear(id: string): void;
   onRack(id: string): void;
+  /** A rack that isn't in the list yet; absent while only gear can be put beside a rack. */
+  elsewhere?: { onNew(): void; onFile(): void };
   onClose(): void;
 };
 
-const ARROWS: Readonly<Record<string, number>> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -3, ArrowDown: 3 };
+const ARROWS: Readonly<Record<string, number>> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -2, ArrowDown: 2 };
 
 /** What can be put on the desk, each with what it takes of it, to scale. */
-export function DeskChoice({ gear, racks, onGear, onRack, onClose }: Props) {
-  const list = useRef<HTMLDivElement>(null);
-  const here = gear.length > 0;
+export function DeskChoice({ gear, racks, onGear, onRack, elsewhere, onClose }: Props) {
+  const list = useRef<HTMLDivElement>(null),
+    [sought, setSought] = useState('');
+  const here = gear.length > 0,
+    searched = gear.length + racks.length > AT_A_GLANCE;
   useEffect(() => {
-    if (here) list.current?.querySelector('button')?.focus();
-  }, [here]);
+    if (here && !searched) list.current?.querySelector('button')?.focus();
+  }, [here, searched]);
+  const words = sought.toLocaleLowerCase().split(/\s+/).filter(Boolean),
+    wanted = (text: string) => words.every(word => text.toLocaleLowerCase().includes(word));
   const move = (event: KeyboardEvent) => {
     const by = ARROWS[event.key];
     if (event.key === 'Escape') onClose();
     else if (by !== undefined) {
-      const all = [...list.current!.querySelectorAll('button')],
-        at = all.indexOf(document.activeElement as HTMLButtonElement);
+      const all = [...list.current!.querySelectorAll<HTMLElement>('.desk-offer')],
+        at = all.indexOf(document.activeElement as HTMLElement);
       all[Math.max(0, Math.min(all.length - 1, at + by))]?.focus();
     } else return;
     event.preventDefault();
     event.stopPropagation();
   };
-  const offer = ({ id, name, detail, width, depth }: Outline, put: (id: string) => void) => (
+  const offer = (id: string, put: (id: string) => void, picture: ReactNode, words: ReactNode) => (
     <button key={id} type="button" className="desk-offer" onClick={() => put(id)}>
-      <i style={{ '--width': width, '--depth': depth } as CSSProperties} aria-hidden="true" />
-      <strong>{name}</strong>
-      <small>{detail}</small>
+      {picture}
+      {words}
     </button>
   );
+  const scaled = (width: number, depth: number) => ({ '--width': width, '--depth': depth }) as CSSProperties;
   return (
-    <Sheet title="Put on the desk" detail="Outlines are to scale" onClose={onClose}>
+    <Sheet title="Put on the desk" detail="Everything is to scale" onClose={onClose}>
       <div ref={list} className="desk-choice" data-testid="desk-choice" onKeyDown={move}>
-        {racks.length > 0 && (
+        {searched && <TextField label="Find" type="text" autoFocus value={sought} onChange={setSought} />}
+        {(racks.length > 0 || elsewhere) && (
           <section aria-label="A rack">
             <h3 className="k-heading">A rack</h3>
-            <div>{racks.map(rack => offer(rack, onRack))}</div>
+            <div>
+              {racks
+                .filter(rack => wanted(rack.name))
+                .map(({ id, name, detail, width, depth }) =>
+                  offer(
+                    id,
+                    onRack,
+                    <i className="desk-offer__outline" style={scaled(width, depth)} aria-hidden="true" />,
+                    <>
+                      <strong>{name}</strong>
+                      <small>{detail}</small>
+                    </>,
+                  ),
+                )}
+              {elsewhere && (
+                <>
+                  <button type="button" className="desk-offer" onClick={elsewhere.onNew}>
+                    <strong>New rack…</strong>
+                    <small>An empty case</small>
+                  </button>
+                  <button type="button" className="desk-offer" onClick={elsewhere.onFile}>
+                    <strong>From a file…</strong>
+                    <small>Yours or somebody’s</small>
+                  </button>
+                </>
+              )}
+            </div>
           </section>
         )}
         <section aria-label="Gear">
           <h3 className="k-heading">Gear</h3>
           <div>
-            {gear.map(({ id, model, description, size }) =>
-              offer({ id, name: model, detail: description, width: size.widthMm, depth: size.depthMm }, onGear),
-            )}
+            {gear
+              .filter(({ manufacturer, model, description }) => wanted(`${manufacturer} ${model} ${description}`))
+              .map(device =>
+                offer(
+                  device.id,
+                  onGear,
+                  <span className="desk-offer__top" style={scaled(device.size.widthMm, device.size.depthMm)}>
+                    <Thumbnail definition={gearFace(device, 'top')} />
+                  </span>,
+                  <>
+                    <small>{device.manufacturer}</small>
+                    <strong>{device.model}</strong>
+                    <small>{device.description}</small>
+                  </>,
+                ),
+              )}
           </div>
         </section>
       </div>

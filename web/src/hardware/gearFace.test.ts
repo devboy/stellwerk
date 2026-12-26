@@ -12,13 +12,15 @@ test('a side is as large as the body makes it, along the slope of the top', () =
   const sloped: Gear = {
     ...octatrack,
     front: { finish: '', ports: [], controls: [] },
+    left: { finish: '', ports: [], controls: [] },
     body: { ...octatrack.body, depthMm: 40, heightMm: 50, frontHeightMm: 20 },
   };
-  assert.deepEqual(gearSides(sloped), ['top', 'front', 'back', 'raised']);
-  const height = (side: 'top' | 'front' | 'back') => gearFace(sloped, side).panelHeightMm;
-  assert.deepEqual([height('top'), height('front'), height('back')], [50, 20, 50]);
+  assert.deepEqual(gearSides(sloped), ['back', 'top', 'front', 'left', 'raised']);
+  const height = (side: 'top' | 'front' | 'back' | 'left') => gearFace(sloped, side).panelHeightMm;
+  assert.deepEqual([height('top'), height('front'), height('back'), height('left')], [50, 20, 50, 50]);
   assert.equal(Math.round(gearFace(sloped, 'top').hp * HP_MM), 340);
-  assert.deepEqual(gearSides(octatrack), ['top', 'back', 'raised']);
+  assert.equal(Math.round(gearFace(sloped, 'left').hp * HP_MM), 40);
+  assert.deepEqual(gearSides(octatrack), ['back', 'top', 'raised']);
 });
 
 test('the raised back runs from the headphones to the power switch, which then travels the other way', () => {

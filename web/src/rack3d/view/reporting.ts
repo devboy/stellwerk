@@ -58,8 +58,8 @@ export type Seen = {
   besideFocus(): readonly string[] | 'travelling' | null;
   /** Whether a special view has the rack, which is then not lost however little of it is in the picture. */
   elsewhere(): boolean;
-  /** The space of the thing on the desk that is in hand or chosen, and where the + stands, both in the world. */
-  desk(): { thing: THREE.Box3 | null; plus: THREE.Vector3 | null };
+  /** The space of the thing in hand or chosen, the + in the world, and the chosen cable between things. */
+  desk(): { thing: THREE.Box3 | null; plus: THREE.Vector3 | null; cable: string | null };
 };
 
 /** Smaller than this the holder is hard to hit, and the one at the edge takes over. */
@@ -131,6 +131,9 @@ export function createReporting(seen: Seen, reports: Reports): { report(): void;
   const reportPlaces = () => {
     const view = viewportOf(host),
       { project, selectedInstanceId, menuCableId, focusedId } = props();
+    const { thing, plus, cable: between } = seen.desk(),
+      // The menu belongs to a cable of the rack or to one between things.
+      menued = menuCableId ?? between;
     const chosen = project.patch.connections.find(({ id }) => id === menuCableId),
       focused = seen.panel(focusedId ?? '');
     const plugAt = (side: CableSide) => {
@@ -139,8 +142,7 @@ export function createReporting(seen: Seen, reports: Reports): { report(): void;
     };
     const panel = seen.panel(selectedInstanceId ?? ''),
       hoveredAt = hoveredPlace(),
-      cableAt = menuCableId ? placeOnCable(menuCableId) : null,
-      { thing, plus } = seen.desk(),
+      cableAt = menued ? placeOnCable(menued) : null,
       at = plus && pointBox(plus, camera, view, 0);
     reports.onPlacesMoved(
       {
@@ -148,7 +150,7 @@ export function createReporting(seen: Seen, reports: Reports): { report(): void;
         plus: at && { left: at.left, top: at.top },
         module: panel ? panelBox(panel, camera, view) : null,
         cable: cableAt && pointBox(cableAt, camera, view, 10),
-        jacks: cableAt ? cableJacks(menuCableId!, view) : undefined,
+        jacks: cableAt ? cableJacks(menued!, view) : undefined,
         hovered: hoveredAt && pointBox(hoveredAt, camera, view, 14),
         plugs: { from: plugAt('from'), to: plugAt('to') },
         focused: focused ? focusInPicture(focused, view) : null,

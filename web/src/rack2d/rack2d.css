@@ -99,11 +99,12 @@
 .rack2d-cable-wrap[data-pointed] .rack2d-cable-edge { stroke: var(--light); }
 .rack2d-cable-wrap.selected .rack2d-cable-edge { stroke: var(--light); stroke-width: 4; }
 .rack2d-cables :is(.rack2d-cable, .rack2d-plug-body) { transition: stroke var(--quick), fill var(--quick); }
-/* What matters less right now falls into dusk and stays solid. */
+.rack2d-stepped-back { transition: opacity var(--quick); }
 .rack2d-cable { stroke: var(--cable); }
 .rack2d-plug-body { fill: var(--cable); }
-.rack2d-cables .faded { --cable: color-mix(in srgb, var(--own) 24%, #0b0c0e) !important; }
-.rack2d-cables .faded :is(.rack2d-plug-socket, .rack2d-plug-core) { fill-opacity: .4; }
+/* What matters less right now steps back: a little darker, and without a shadow on what is to be read. */
+.rack2d-stepped-back[data-away] > * { --cable: color-mix(in srgb, var(--own) var(--kept), #0b0c0e) !important; }
+.rack2d-stepped-back[data-away] :is(.rack2d-cable-shadow, .rack2d-plug-shadow) { display: none; }
 .rack2d-joined { fill: none; stroke: var(--warn); stroke-width: 1; pointer-events: none; }
 
 .rack2d-plug, :is(.rack2d-held-cable, .rack2d-falling-cable) { pointer-events: none; }
@@ -141,3 +142,8 @@
 .rack2d-above-thing[data-held] polygon { fill: #5cc3a055; stroke: #5cc3a0; stroke-width: 3; }
 .rack2d-above-thing[data-fits="false"] polygon { fill: #e0604a55; stroke: #e0604a; }
 .rack2d-above-thing text { fill: #eef2f0; font-weight: 600; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+.rack2d-speaker { fill: #222426; stroke: #0008; stroke-width: .8; }
+.rack2d-speaker-surround { fill: #15161a; stroke: #3b3e43; stroke-width: 1.5; }
+.rack2d-speaker-cone { fill: #2b2e33; }
+.rack2d-speaker-cap { fill: #44484e; }
+.rack2d-speaker-name { fill: #dfe4e2; font-size: 14px; font-weight: 600; text-anchor: end; pointer-events: none; }

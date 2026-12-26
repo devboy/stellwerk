@@ -12,4 +12,6 @@ export const DRAW_ORDER = {
   rim: 60,
   outlined: 70,
   highlight: 200,
+  /** What is seen through lies over everything, rings and frames too, so that it veils them and never hides them. */
+  seeThrough: 210,
 } as const;

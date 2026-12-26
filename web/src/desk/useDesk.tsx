@@ -5,7 +5,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { useProject } from '../client/useProject';
 import { SPEAKERS, type DeskEnd, type DeskOp, type Project } from '../generated/contracts.ts';
-import { endName, gearPorts, portAt, SPEAKER_JACKS } from '../model/desk/cables.ts';
+import { endName, portAt, SPEAKER_JACKS } from '../model/desk/cables.ts';
+import { gearControls, gearPorts } from '../hardware/gearFace.ts';
 import { deskFor } from '../model/desk/deskSize.ts';
 import { rectAround, type Point } from '../model/desk/outline.ts';
 import { plusPlace } from '../model/desk/plusPlace.ts';
@@ -21,6 +22,7 @@ import { deskChanges } from './changes.ts';
 import { meaningOfClick } from './clicks.ts';
 import { deskActions } from './deskActions.ts';
 import { DeskPlus } from './DeskChoice.tsx';
+import { landing, type Asked } from './landing.ts';
 import { DeskMenus } from './DeskMenus.tsx';
 import { deskDoings } from './doings.ts';
 import { outlineOf } from './layout.ts';
@@ -49,7 +51,11 @@ type Options = {
   camera: Workbench['camera'];
   notify: Workbench['notify'];
   change: Workbench['change'];
-  changeDesk(work: (operations: Pick<Store, 'changeDesk' | 'changeBoth'>) => Promise<boolean>): Promise<boolean>;
+  /** False also while another rack is being opened. */
+  canChange: boolean;
+  changeDesk(
+    work: (operations: Pick<Store, 'changeDesk' | 'changeBoth' | 'changeTogether'>) => Promise<boolean>,
+  ): Promise<boolean>;
 };
 
 export function useDesk(options: Options) {
@@ -63,7 +69,7 @@ export function useDesk(options: Options) {
 
   const { chosen, choose } = useChosen(selected, rack);
   const choosing = sheet === DESK_CHOICE || sheet === 'search';
-  const state = useDeskState(desk, rack, project, rackName, choosing, sheet === DESK_CHOICE);
+  const state = useDeskState(desk, store.otherRacks, rack, project, rackName, choosing, sheet === DESK_CHOICE);
   const { things, standing, parts, gear, atHand } = state;
   const cables = useMemo(() => desk?.cables ?? [], [desk?.cables]);
   const changes = deskChanges({ change, standing, cables, gear, say });
@@ -116,6 +122,24 @@ export function useDesk(options: Options) {
     choose(null);
     void changes.removeCable(id);
   };
+  /** Set from asking for a rack that isn't there yet until it stands on the desk it was asked for from. */
+  const asked = useRef<Asked | null>(null);
+  const landed = standing.find(item => item.thing.rack === rack);
+  useEffect(() => {
+    const from = asked.current;
+    if (!from || rack === from.rack || !landed || !options.canChange) return;
+    asked.current = null;
+    if (from.known.has(rack)) return;
+    const step = landing(from, rack, landed.name, landed.size, () => crypto.randomUUID());
+    if (!step) return say('There is no room left on the desk');
+    void changeDesk(operations => operations.changeTogether(step)).then(done => done && camera({ to: 'desk' }));
+  }, [rack, !!landed, options.canChange]);
+  /** Takes the rack that stands there to hand; the first one goes by no document of its own. */
+  const openRack = (thing: string) => {
+    const there = standing.find(item => item.thing.id === thing),
+      id = there?.thing.rack;
+    if (id) void store.open(id === RACK_ID ? null : { rack: id, name: there.name });
+  };
   const arrived = (made: Promise<string | null>) =>
     void made.then(id => {
       if (!id) return;
@@ -146,16 +170,14 @@ export function useDesk(options: Options) {
         return void cable.connect(meaning.end);
       case 'miss':
         return hand.missJack();
-      case 'open': {
-        const there = standing.find(item => item.thing.rack === meaning.rack);
-        return void store.open({ rack: meaning.rack, name: there?.name ?? '' });
-      }
+      case 'open':
+        return openRack(meaning.thing);
       case 'choose':
         return choose(meaning.chosen);
       case 'click-control': {
         choose({ on: 'control', thing: meaning.thing, id: meaning.control });
         const device = deviceAt(meaning.thing)?.gear,
-          control = device && [...device.top.controls, ...device.back.controls].find(c => c.id === meaning.control);
+          control = device && gearControls(device).find(c => c.id === meaning.control);
         if (control && positioningOf(control)?.kind === 'steps')
           turning.click({ thing: meaning.thing, control: meaning.control });
         return;
@@ -190,7 +212,8 @@ export function useDesk(options: Options) {
           onDeskClick: click,
           onDeskPoint: target => setPointed(target && 'thing' in target ? target.thing : null),
           deskTurnOf(target) {
-            if (!empty || target.on !== 'control') return null;
+            // A drag over a device that is not chosen moves the picture, so that nothing is turned in passing.
+            if (!empty || target.on !== 'control' || chosenDevice !== target.thing) return null;
             const turn = turning.drag({ thing: target.thing, control: target.id });
             return {
               ...turn,
@@ -199,6 +222,10 @@ export function useDesk(options: Options) {
                 turn.by(dx, dy);
               },
             };
+          },
+          onPullDeskPlug(id, side) {
+            const item = cables.find(known => known.id === id);
+            if (item) cable.pull(item, side);
           },
           onTakeThing: take,
           onAimThing: thingHand.aim,
@@ -215,7 +242,10 @@ export function useDesk(options: Options) {
     return plusPlace(outlines, top);
   }, [standing]);
   const quiet = empty && !chosen && selected.selection.kind === 'nothing' && !focusedId && !sheet && !lookOnly;
-  const openChoice = () => openSheet(DESK_CHOICE);
+  const openChoice = () => {
+    asked.current = null;
+    openSheet(DESK_CHOICE);
+  };
 
   const doings = deskDoings(
     {
@@ -243,6 +273,7 @@ export function useDesk(options: Options) {
       },
       take: thing => take(thing, null),
       takeAway,
+      openRack,
       nudge: thingHand.nudge,
       turnThing: thingHand.turn,
       put: () => void thingHand.put(),
@@ -266,9 +297,11 @@ export function useDesk(options: Options) {
 
   const chosenEnd: DeskEnd | null = chosen?.on === 'jack' ? { thing: chosen.thing, port: chosen.id } : null,
     chosenPort = chosenEnd && portAt(parts, chosenEnd);
-  /** Where the cable in hand comes from, if that is not a jack of the rack. */
+  /** Where the cable in hand comes from, if the rack's own hand does not know that jack. */
   const cableFrom =
-    hand.hand.kind === 'cable' && cable.plugged && cable.plugged.thing !== atHand ? name(cable.plugged) : null;
+    hand.hand.kind === 'cable' && cable.plugged && (cable.takesRackJack || cable.plugged.thing !== atHand)
+      ? name(cable.plugged)
+      : null;
 
   return {
     scene,
@@ -306,7 +339,7 @@ export function useDesk(options: Options) {
     /** What the rack in view does while something of the desk is in the hand. */
     rackHandlers: (): Partial<SceneProps> => {
       if (cable.takesRackJack && !thingHand.now)
-        return { onPlugIn: cable.plugRack, onDropPlug: jack => (jack ? cable.plugRack(jack) : undefined) };
+        return { onPlugIn: cable.plugRack, onDropPlug: jack => (jack ? cable.plugRack(jack) : hand.putBack()) };
       if (!thingHand.now) return {};
       const put = () => void thingHand.put();
       return {
@@ -336,6 +369,10 @@ export function useDesk(options: Options) {
     choice: {
       gear: [...gear.values()],
       racks: state.offers,
+      /** A rack that is asked for now is to stand on this desk. */
+      askForRack() {
+        asked.current = { desk, rack, standing, known: new Set([rack, ...state.ownRacks]) };
+      },
       putGear,
       putRack(id: string) {
         const offer = state.offers.find(item => item.id === id);

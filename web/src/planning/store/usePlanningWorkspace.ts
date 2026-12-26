@@ -31,11 +31,12 @@ export type PlanningStore = {
   /** Saves the rack of a ModularGrid file and gives back its id. */
   imported(fromId: string, name: string, inCase: Case, csv: string, choices: Record<string, Choice>): Promise<string>;
   /** Saves the rack of a share link and gives back its id. */
-  adopt(link: string, name: string): Promise<string>;
+  /** `member` names the rack of the link of a desk. */
+  adopt(link: string, name: string, member?: string): Promise<string>;
   /** Saves the rack of a project file and gives it back as listed. */
   addFile(yaml: string): Promise<RackVersion>;
   /** Adds the rack of a file, on its own or as a variation of the target, and gives it back as listed. */
-  receive(file: File, as: FileOpening['as'], target: string): Promise<RackVersion>;
+  receive(file: File, as: FileOpening['as'], target: string, member?: string): Promise<RackVersion>;
   refresh(): Promise<void>;
   /** Brings back the last good list. */
   restore(): Promise<void>;
@@ -138,8 +139,8 @@ export function usePlanningWorkspace(): PlanningStore {
     [save],
   );
   const adopt = useCallback(
-    async (link: string, name: string) =>
-      (await save(({ etag }) => linkedVersion(link, name, etag))).workspace.versions.at(-1)!.id,
+    async (link: string, name: string, member?: string) =>
+      (await save(({ etag }) => linkedVersion(link, name, etag, member))).workspace.versions.at(-1)!.id,
     [save],
   );
   const addFile = useCallback(
@@ -147,8 +148,8 @@ export function usePlanningWorkspace(): PlanningStore {
     [save],
   );
   const receive = useCallback(
-    async (file: File, as: FileOpening['as'], target: string) =>
-      (await save(({ etag }) => openedFile(file, as, target, etag))).workspace.versions.at(-1)!,
+    async (file: File, as: FileOpening['as'], target: string, member = '') =>
+      (await save(({ etag }) => openedFile(file, as, target, member, etag))).workspace.versions.at(-1)!,
     [save],
   );
   const workspace = revised?.workspace ?? null;

@@ -21,6 +21,8 @@ import {
 import { boxCorners, type CameraPose, type CameraRig, type FreeArea } from '../cameraRig.ts';
 import { pointBox } from '../highlights.ts';
 import type { PickPanel } from '../picker.ts';
+import { SPEAKER, TWEETER_Y } from '../scenery/speakers.ts';
+import { speakersInUse } from './deskCamera.ts';
 import {
   DESK_VIEW,
   HOME_VIEW,
@@ -170,6 +172,18 @@ export function createCameraDirector({
     (pose, from, to) => rig.makeRoom(pose, from, to, caseBox()),
     samePose,
   );
+  /** The corners of the box something on the desk takes of the world. */
+  const corners = ({ unit }: Standing) => boxCorners(unit.footprint().case);
+  /** What stands on the desk in front of the rack at hand and overlaps it from left to right. */
+  const inFront = (): Standing[] => {
+    const { bounds } = model.cabinet,
+      back = toRack();
+    return things.standing().filter(thing => {
+      if (thing.kind === 'rack') return false;
+      const taken = new THREE.Box3().setFromPoints(corners(thing).map(corner => corner.applyMatrix4(back)));
+      return taken.max.x > bounds.min.x && taken.min.x < bounds.max.x && taken.max.z > bounds.max.z;
+    });
+  };
   /** The corners of all that belongs to the rack: the case, the cable holder and what lies on the desk. */
   const setUp = (): THREE.Vector3[] => {
     const { project, modulesInHand } = props(),
@@ -178,10 +192,25 @@ export function createCameraDirector({
     const onDesk = [...model.panels.values()].filter(
       ({ instanceId }) => !placements.has(instanceId) && !inHand.has(instanceId),
     );
-    return [...caseCorners(), ...boxCorners(surroundings.holderBounds()), ...onDesk.flatMap(panelCorners)];
+    return [
+      ...caseCorners(),
+      ...boxCorners(surroundings.holderBounds()),
+      ...onDesk.flatMap(panelCorners),
+      ...inFront().flatMap(corners),
+    ];
   };
-  /** The corners of the box something on the desk takes of the world. */
-  const corners = ({ unit }: Standing) => boxCorners(unit.footprint().case);
+  /** The corners of the speakers, while they have a part in what is done. */
+  const speakers = (): THREE.Vector3[] =>
+    speakersInUse(props().desk)
+      ? surroundings.layout.speakers.flatMap(({ x, z, tweeterY }) =>
+          boxCorners(
+            new THREE.Box3().setFromCenterAndSize(
+              new THREE.Vector3(x, tweeterY - TWEETER_Y + SPEAKER.height / 2, z),
+              new THREE.Vector3(SPEAKER.width, SPEAKER.height, SPEAKER.depth),
+            ),
+          ),
+        )
+      : [];
   const wholeDesk = () => [...setUp(), ...things.standing().flatMap(corners)];
   /** The user can take the camera anywhere around the rack and what belongs to it, but not away from it. */
   const room = (): Room => {
@@ -233,7 +262,7 @@ export function createCameraDirector({
     const panel = model.panels.get(id);
     if (!panel) return null;
     if (props().focusedId !== id) return one(panel);
-    // The special views alone know where a module in focus stands, whatever else has it at the moment.
+    // The special views alone know where a module in focus stands, in the frame of its rack, whatever else has it.
     close = views.closeUp(id, animated);
     return close && movedPose(close.pose, stands());
   };
@@ -265,7 +294,7 @@ export function createCameraDirector({
     if (next.kind === 'holder')
       return rig.framing(surroundings.holderBounds(), facing({ yaw: 0.2, pitch: 0.2, margin: 1.5 }), uncovered());
     instruments.updateMatrixWorld(true);
-    if (next.kind === 'desk') return rig.framing(wholeDesk(), DESK_VIEW, uncovered());
+    if (next.kind === 'desk') return rig.framing([...wholeDesk(), ...speakers()], DESK_VIEW, uncovered());
     if (next.kind === 'thing') {
       const thing = things.of(next.id);
       if (!thing) return null;

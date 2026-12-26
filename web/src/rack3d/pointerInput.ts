@@ -8,6 +8,7 @@ import { wheelTravel } from '../views/wheelTravel.ts';
 import { capturing, listenBeyondView, sampleOf } from '../views/pressDom.ts';
 import { createPressMachine } from '../views/pressMachine.ts';
 import type { SceneProps } from '../views/scene.ts';
+import { handlersOf } from '../views/deskHandlers.ts';
 import type { Point } from '../model/moduleInHand.ts';
 import type { ScreenBox } from '../overlays/placement.ts';
 import { aimAlong, type Aimed } from './aim.ts';
@@ -101,25 +102,34 @@ export function createPointerInput(world: PointerWorld): PointerInput {
   };
   const hand = () => handOf(world.props());
 
-  const aim = (at: PointerAt, shift = false): Aimed => {
+  const aim = (at: PointerAt, shift = false): Aimed & { snap?: Endpoint | null } => {
     const { cableInHand, selectedCableIds } = world.props(),
       dragged = press.phase() === 'pull' || press.phase() === 'carry';
     // Something dragged never goes through what lies over the picture.
     const covering = cableInHand && dragged ? coveredBy(canvas, at) : null;
-    return covering
-      ? { target: covering, gripOn: () => null, onPlug: false, hover: null }
-      : aimAlong(world, rayAt(at), shift && selectedCableIds.size > 0, dragged);
+    if (covering) return { target: covering, gripOn: () => null, onPlug: false, hover: null };
+    const ray = rayAt(at),
+      desk = dragged || hand() === 'empty' ? world.desk.under(ray, dragged) : null;
+    if (desk)
+      return {
+        target: { on: 'desk', at: desk.target },
+        snap: desk.snap,
+        gripOn: () => null,
+        onPlug: desk.target.on === 'plug',
+        hover: null,
+      };
+    return aimAlong(world, ray, shift && selectedCableIds.size > 0, dragged);
   };
 
   /** Shows what the pointer is on, with a cable in the hand or none. */
   const point = (at: PointerAt) => {
     const ray = rayAt(at),
       full = hand(),
-      { hover, onPlug, ...pointed } = aim(at),
+      { hover, onPlug, snap, ...pointed } = aim(at),
       { target } = pointed;
     // As long as letting go would only put the plug back, no jack is named.
     const counts = press.meansSomething(at);
-    if (full === 'cable') world.onHand(ray, counts ? jackOf(target) : null, zoomed);
+    if (full === 'cable') world.onHand(ray, counts ? (snap ?? jackOf(target)) : null, zoomed);
     zoomed = false;
     canvas.style.cursor =
       press.phase() === 'pull'
@@ -145,7 +155,7 @@ export function createPointerInput(world: PointerWorld): PointerInput {
       const { target, onPlug } = aim(at, shift);
       return { target, grabbable: onPlug || target.on === 'holder' };
     },
-    handlers: () => world.props(),
+    handlers: () => handlersOf(world.props()),
     grabView(by) {
       world.onCameraGesture();
       const from = rig.pose(),

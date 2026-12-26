@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { Definition, Gear, Thing } from '../../generated/contracts.ts';
 import type { AnchorOutlines } from '../../hardware/controlOutline.ts';
-import { gearFace, type GearSide } from '../../hardware/gearFace.ts';
+import { caseSides, gearFace, type GearSide } from '../../hardware/gearFace.ts';
 import { DRAW_ORDER } from '../drawOrder.ts';
 import { panelSize } from '../faceplates.ts';
 import {
@@ -13,7 +13,7 @@ import {
 } from '../hardwareParts.ts';
 import type { ModuleKit } from '../moduleObject.ts';
 import { standard } from '../surfaceMaterial.ts';
-import { bodyGeometry, feetGeometry, geometryOf, putSide, shadeGeometry, standOf } from './body.ts';
+import { bodyGeometry, feetGeometry, geometryOf, putSide, shadeGeometry, standOf, wallOutline } from './body.ts';
 import { fieldOutline, filled, inField, patch } from './field.ts';
 
 export type GearValues = Thing['values'];
@@ -55,15 +55,23 @@ const rectangle = (left: number, bottom: number, right: number, top: number) => 
   new THREE.Vector2(left, top),
 ];
 
+/** A side in its own panel space, moved in by `inset`. Under a sloping top a side wall is lower at the front. */
+function sideOutline(gear: Gear, side: GearSide, width: number, height: number, inset = 0) {
+  if (side !== 'left' && side !== 'right') return rectangle(inset, inset - height, width - inset, -inset);
+  const stand = standOf(gear.body, gear.size.depthMm),
+    from = new THREE.Vector2(side === 'left' ? stand.backZ : -(stand.backZ + width), stand.topY);
+  return wallOutline(side, gear.body, stand, inset).map(point => point.sub(from));
+}
+
 /** Builds a side by itself, which is also how the back is folded up. */
 export function buildGearSide(kit: ModuleKit, gear: Gear, side: GearSide, values: GearValues = {}): GearSideObject {
   const definition = gearFace(gear, side),
     { width, height } = panelSize(definition),
     { edgeMm: edge = 0, recess } = gear.body,
     built = describePanelHardware(definition, { values });
-  const whole = rectangle(0, -height, width, 0),
-    plain = rectangle(edge, edge - height, width - edge, -edge),
-    sunk = side === 'front' && recess?.sides.includes('front') ? recess : null,
+  const whole = sideOutline(gear, side, width, height),
+    plain = sideOutline(gear, side, width, height, edge),
+    sunk = recess?.sides.some(name => name === side) ? recess : null,
     surface = patch(),
     at = PANEL_SURFACE_Z + 0.06;
   if (sunk) {
@@ -102,7 +110,7 @@ export function buildGearSide(kit: ModuleKit, gear: Gear, side: GearSide, values
   };
 }
 
-/** Builds a device from its few figures and its two sides. */
+/** Builds a device from its few figures and its sides. */
 export function buildGearObject(kit: ModuleKit, gear: Gear, values: GearValues = {}): GearObject {
   const { body } = gear,
     stand = standOf(body, gear.size.depthMm),
@@ -125,7 +133,7 @@ export function buildGearObject(kit: ModuleKit, gear: Gear, values: GearValues =
     shades.renderOrder = DRAW_ORDER.blank;
     object.add(shades);
   }
-  const sides = (['top', 'back', ...(gear.front ? (['front'] as const) : [])] as const).map(side => {
+  const sides = caseSides(gear).map(side => {
     const built = buildGearSide(kit, gear, side, values);
     putSide(built.group, side, body, stand);
     object.add(built.group);

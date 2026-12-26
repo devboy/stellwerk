@@ -6,6 +6,7 @@ import (
 	"maps"
 	"slices"
 
+	"github.com/devboy/stellwerk/internal/archive"
 	"github.com/devboy/stellwerk/internal/contract"
 	"github.com/devboy/stellwerk/internal/desk"
 	"github.com/devboy/stellwerk/internal/gear"
@@ -39,7 +40,12 @@ func (a App) ChangeDesk(ctx context.Context, change desk.DeskChange) (contract.C
 	if err != nil {
 		return contract.ChangedDesk{}, classifyPlanning(err)
 	}
-	return contract.ChangedDesk{Desk: next, Revision: next.Revision(), Back: back}, nil
+	// A desk left bare is not kept, so it has no revision to build on.
+	revision := ""
+	if !next.Bare() {
+		revision = next.Revision()
+	}
+	return contract.ChangedDesk{Desk: next, Revision: revision, Back: back}, nil
 }
 
 // judgeDesk looks at what a change puts on the desk or sets, and leaves alone what was there before: that may be of a
@@ -59,6 +65,16 @@ func (a App) judgeDesk(before, next desk.Desk, list planning.PlanningWorkspace) 
 		}
 		if err != nil {
 			return err
+		}
+	}
+	return nil
+}
+
+// knows refuses a desk from a file with gear, or a control of it, that only a newer Stellwerk has.
+func (a App) knows(theirs desk.Desk) error {
+	for _, thing := range theirs.Things {
+		if thing.Gear != "" && a.judgeGear(thing) != nil {
+			return contract.Because(contract.Invalid, archive.ErrNewer)
 		}
 	}
 	return nil

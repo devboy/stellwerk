@@ -19,17 +19,28 @@ import {
 import { createPage, type PageState } from '../session/page.ts';
 import { createDeskDocument, type DeskDocument, type DeskHistories, type DeskStore } from './deskDocument.ts';
 import { createHub } from './hub.ts';
-import type { KeptStacks } from './journal.ts';
+import type { KeptStacks, Way } from './journal.ts';
 
 /** Where desks are, and what is kept beside them in this browser. */
 export type DeskKeeping = { store: DeskStore; histories: DeskHistories; journal(desk: string): KeptStacks };
+
+/** One step over a desk and several of its racks, which need not be at hand: the desk may not be kept yet. */
+export type TogetherStep = {
+  desk: string;
+  title: string;
+  ops: DeskOp[];
+  /** The racks that stand on the desk after the step; from now on they share one order of undo. */
+  members: readonly string[];
+  /** The racks the step changes, each with what a file brought along. */
+  racks: readonly { id: string; name: string; change: Change; arrived: readonly string[] }[];
+};
 
 /** How many racks stay open beside the one at hand, with their histories in memory. */
 const WARM = 4;
 
 const DESK = 'desk/';
 /** A desk that comes into being is named after its first rack, so that two windows make the same one. */
-const newDeskOf = (rack: string) => `on-${rack}`.slice(0, 64);
+export const newDeskOf = (rack: string) => `on-${rack}`.slice(0, 64);
 
 export function createRacks(racks: Racks, histories: Histories, desks: DeskKeeping) {
   const page = createPage();
@@ -72,32 +83,49 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
       wasKept = !!deskDocuments.get(before ?? '')?.revision();
     try {
       const found = (await desks.store.loadDesks()).desks.find(({ desk }) => desk.things.some(t => t.rack === rack)),
-        key = found && DESK + found.desk.id;
+        // One that was left bare is not kept any more, but the steps that led there can still be taken back.
+        left = found ? null : await desks.histories.read(newDeskOf(rack)),
+        key = found ? DESK + found.desk.id : left?.etag === '' ? DESK + newDeskOf(rack) : undefined;
       if (before !== undefined && before !== key && wasKept) leave(before);
       if (!key) return;
-      join(
-        key,
-        rack,
-        found.desk.things.map(thing => thing.rack),
-      );
+      join(key, rack, found?.desk.things.map(thing => thing.rack) ?? []);
       await (await hub.open(key))?.follow();
-      tell();
+      await gather();
     } catch (cause) {
       page.set({ error: cause instanceof Error ? cause.message : String(cause) });
     }
   }
-  /** The desk of the rack at hand, which comes into being here if it has none. */
-  async function ensureDesk(): Promise<string | null> {
+  /** Opens every rack that stands on the desk of the rack at hand, so that it is shown as it is and changes with it. */
+  async function gather() {
+    const key = onDesk.get(rackAtHand()),
+      racks =
+        deskDocument()
+          ?.state()
+          .desk.things.flatMap(thing => thing.rack ?? []) ?? [];
+    if (key) {
+      join(key, rackAtHand(), racks);
+      // One that is gone is left out; its thing stays on the desk, in case it comes back.
+      await Promise.all(racks.map(rack => hub.open(rack)));
+    }
+    tell();
+  }
+  const gathered = async (made: Promise<boolean>) => {
+    const done = await made;
+    if (done) await gather();
+    return done;
+  };
+  /**
+   * The desk of the rack at hand, which comes into being here if it has none, with what has to be done first so that the
+   * rack stands on it.
+   */
+  async function ensureDesk(): Promise<{ key: string; first: DeskOp[] } | null> {
     const rack = rackAtHand(),
       key = onDesk.get(rack) ?? DESK + newDeskOf(rack);
     join(key, rack, []);
     const document = (await hub.open(key)) as DeskDocument | null;
     if (!document) return null;
-    if (!document.state().desk.things.some(thing => thing.rack === rack)) {
-      const thing = { id: crypto.randomUUID(), rack, place: { x: 0, z: 0 } };
-      if (!(await document.begin([{ put: { thing } }]))) return null;
-    }
-    return key;
+    const thing = { id: crypto.randomUUID(), rack, place: { x: 0, z: 0 } };
+    return { key, first: document.state().desk.things.some(other => other.rack === rack) ? [] : [{ put: { thing } }] };
   }
 
   /** The rack that was asked for last, for another try if none could be opened yet. */
@@ -124,6 +152,20 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
             : { ...change, in: (document as Session).name() };
     }
     return latest;
+  }
+
+  let others: ReadonlyMap<string, Project> = new Map();
+  /** The other racks of the desk as they are now; the same map as long as none of them changed. */
+  function beside(): ReadonlyMap<string, Project> {
+    const next = new Map(
+      (deskDocument()?.state().desk.things ?? []).flatMap(({ rack }): [string, Project][] => {
+        const held = rack && rack !== rackAtHand() ? (hub.document(rack) as Session | null) : null,
+          project = held?.state().snapshot?.project;
+        return project ? [[rack!, project]] : [];
+      }),
+    );
+    if (next.size !== others.size || [...next].some(([rack, project]) => others.get(rack) !== project)) others = next;
+    return others;
   }
 
   let shown: {
@@ -180,27 +222,58 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
       hub.make(held => (held as Session).applyBundle(bundle, choices, target, matches)),
     /** The desk of the rack at hand, or null while it has none. */
     desk: () => deskDocument()?.state() ?? null,
+    others: beside,
     /** One change of the desk, which is one undo. */
     async changeDesk(ops: DeskOp[], title: string): Promise<boolean> {
-      const key = await ensureDesk();
+      const desk = await ensureDesk();
       return (
-        key !== null && hub.together([{ id: key, make: document => (document as DeskDocument).apply(ops, title) }])
+        desk !== null &&
+        gathered(
+          hub.together([
+            { id: desk.key, make: document => (document as DeskDocument).apply([...desk.first, ...ops], title) },
+          ]),
+        )
       );
     },
     /** One step in the rack at hand and on its desk, as when a cable moves from the one to the other. */
     async changeBoth(change: Change, ops: DeskOp[], title: string): Promise<boolean> {
       const rack = rackAtHand(),
-        key = await ensureDesk();
+        desk = await ensureDesk();
       return (
-        key !== null &&
+        desk !== null &&
         hub.together([
           { id: rack, make: held => (held as Session).commit(change, undefined, { title }) },
-          { id: key, make: document => (document as DeskDocument).apply(ops, title) },
+          { id: desk.key, make: document => (document as DeskDocument).apply([...desk.first, ...ops], title) },
         ])
       );
     },
-    undo: () => hub.step('undo'),
-    redo: () => hub.step('redo'),
+    async changeTogether({ desk, title, ops, members, racks: changed }: TogetherStep): Promise<boolean> {
+      const key = DESK + desk;
+      for (const rack of members) join(key, rack, members);
+      const parts = changed.map(({ id, name, change, arrived }) => ({
+        id,
+        make(held: Session | DeskDocument) {
+          const rack = held as Session;
+          // One that was not at hand yet has to be told what it is called.
+          if (rack !== session()) rack.take(id === RACK_ID ? null : { rack: id, name });
+          return rack.commit(change, undefined, { title, arrived });
+        },
+      }));
+      if (ops.length) parts.push({ id: key, make: held => (held as DeskDocument).apply(ops, title) });
+      return !parts.length || gathered(hub.together(parts));
+    },
+    /** The racks the next step that way would change, each as it is and as it would be. A step of a desk has none. */
+    async upcoming(way: Way): Promise<{ rack: string; now: Project; then: Project }[]> {
+      return (await hub.upcoming(way)).flatMap(id => {
+        if (id.startsWith(DESK)) return [];
+        const held = hub.document(id) as Session | null,
+          state = held?.state(),
+          then = state?.[way === 'undo' ? 'past' : 'future'].at(-1);
+        return state?.snapshot && then ? [{ rack: id, now: state.snapshot.project, then }] : [];
+      });
+    },
+    undo: () => gathered(hub.step('undo')),
+    redo: () => gathered(hub.step('redo')),
     discardRecovery: () => page.set({ recoveryDraft: null, recoveryImportFile: null, recoveryFrom: null, error: '' }),
     dismissError: () => page.set({ error: '' }),
     dismissLastChange: () => hub.beside().forEach(document => document.dismissLastChange()),

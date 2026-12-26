@@ -65,12 +65,14 @@ export function createDeskOverlay(libraries: DeskLibraries) {
     update(state: DeskState, desk: Rect, moves: boolean) {
       const { inHand } = state,
         held = inHand ? (state.things.find(({ id }) => id === inHand.thing) ?? null) : null;
-      grid.show(held ? desk : null, moves);
+      grid.show(held ? desk : null, held?.place ?? null, moves);
       footprint.show(held, !!inHand?.fits);
       lift.carry(held?.id ?? null, moves);
       backs(state, moves);
       changed = true;
     },
+    /** What of it stands in the light while the rest is in dusk. */
+    lit: () => [...flaps.values()].map(flap => flap.lit()),
     /** How far above the desk a thing is just now; what draws the things lifts them by it. */
     liftOf: (thing: string) => lift.of(thing),
     /** Moves what is under way on to `now`. True as long as the picture has to be drawn again. */

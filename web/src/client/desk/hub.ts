@@ -158,11 +158,17 @@ export function createHub<D extends HeldDocument>({ create, warm, refuse, troubl
     },
     together,
     open,
+    /** The one with this id, if it is held. */
+    document: (id: string): D | null => held.get(id)?.document ?? null,
     /** The documents that are open on the desk at hand, the one at hand among them. */
     beside: (): D[] => (atHand === null ? [] : beside(atHand).flatMap(id => held.get(id)?.document ?? [])),
     /** Makes one step in the document at hand. */
     async make(make: (document: D) => Promise<boolean>): Promise<boolean> {
       return atHand === null ? false : together([{ id: atHand, make }]);
+    },
+    /** The documents the next step that way would change, by their ids. */
+    async upcoming(way: Way): Promise<readonly string[]> {
+      return atHand === null ? [] : journalOf(atHand).upcoming(way, atHand, beside(atHand).length === 1);
     },
     /** Takes back, or makes again, what was done last on the desk at hand. */
     async step(way: Way): Promise<boolean> {

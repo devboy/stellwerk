@@ -61,6 +61,20 @@ func TestADeviceThatCannotBeIsRefused(t *testing.T) {
 	}
 }
 
+func TestASideWallIsAsWideAsTheDeviceIsDeep(t *testing.T) {
+	g := octatrack(t)
+	jack := g.Back.Ports[0]
+	jack.ID, jack.XMM = "extra", g.Body.DepthMM-10
+	g.Left = &gear.GearFace{Finish: "silver", Ports: []project.Port{jack}, Controls: []project.Control{}}
+	if err := g.Validate(); err != nil || !slices.Contains(g.Sides(), gear.Left) || slices.Contains(g.Sides(), gear.Right) {
+		t.Fatalf("%v, %v", err, g.Sides())
+	}
+	g.Left.Ports[0].XMM = g.Body.DepthMM + 10
+	if g.Validate() == nil {
+		t.Error("a jack beside the wall was taken")
+	}
+}
+
 func TestOnlyWhatAControlCanTakeIsAValue(t *testing.T) {
 	g := octatrack(t)
 	if err := g.ValidateValues(map[string]any{"crossfader": 64.0, "power": "on"}); err != nil {

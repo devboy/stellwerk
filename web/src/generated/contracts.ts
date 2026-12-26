@@ -517,6 +517,7 @@ export type VersionCopy = {
   csv?: string;
   choices?: Record<string, Choice>;
   link?: string;
+  member?: string;
 };
 export type DeskSize = {
   widthMm: number;
@@ -664,6 +665,8 @@ export type Gear = {
   top: GearFace;
   back: GearFace;
   front?: GearFace;
+  left?: GearFace;
+  right?: GearFace;
   sources: Source[];
 };
 export type GearList = {
@@ -671,6 +674,7 @@ export type GearList = {
 };
 export type LinkOrder = {
   rack?: string;
+  desk?: string;
   notes: boolean;
 };
 export type Link = {
@@ -680,9 +684,14 @@ export type Link = {
 export type LinkCode = {
   code: string;
 };
+export type LinkedTable = {
+  desk: Desk;
+  racks: Record<string, Project>;
+};
 export type LinkedRack = {
   project: Project;
   standIns: string[];
+  table?: LinkedTable;
 };
 export type PageOrder = {
   title: string;
@@ -870,7 +879,7 @@ export const wires: Record<OperationName, Wire> = {
   loadDesks: { method: 'GET', path: 'desks', fields: {  }, blobs: [], reply: 'json' },
   changeDesk: { method: 'POST', path: 'desks/change', fields: {  }, blobs: [], reply: 'json', changes: true },
   loadGear: { method: 'GET', path: 'gear', fields: {  }, blobs: [], reply: 'json' },
-  makeLink: { method: 'POST', path: 'link', fields: { rack: 'rack' }, blobs: [], reply: 'json' },
+  makeLink: { method: 'POST', path: 'link', fields: { rack: 'rack', desk: 'desk' }, blobs: [], reply: 'json' },
   readLink: { method: 'POST', path: 'link/read', fields: {  }, blobs: [], reply: 'json' },
   writePage: { method: 'POST', path: 'share/page', fields: { order: 'part,order', files: 'parts' }, blobs: [], reply: 'json' },
   revealPage: { method: 'POST', path: 'share/reveal', fields: {  }, blobs: [], reply: 'none' },

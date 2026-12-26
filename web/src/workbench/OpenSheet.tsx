@@ -11,6 +11,7 @@ import { PlaceSearch } from './PlaceSearch';
 import type { useWorkbench } from './useWorkbench';
 import type { SceneProps } from '../views/scene';
 import { DeskChoice } from '../desk/DeskChoice';
+import { OTHER_RACKS } from '../desk/switches';
 import { DESK_CHOICE } from '../desk/useDesk';
 
 type Props = {
@@ -57,8 +58,23 @@ export function OpenSheet({ workbench, view, shown, features, files }: Props) {
         />
       );
     case DESK_CHOICE: {
-      const { gear, racks, putGear, putRack } = view.desk.choice;
-      return <DeskChoice gear={gear} racks={racks} onGear={putGear} onRack={putRack} onClose={close} />;
+      const { gear, racks, putGear, putRack, askForRack } = view.desk.choice;
+      /** Both ways lead through the action that makes a rack anyway. */
+      const ask = (id: string) => () => {
+        askForRack();
+        close();
+        [...files, ...features.flatMap(feature => feature.actions)].find(action => action.id === id)!.run();
+      };
+      return (
+        <DeskChoice
+          gear={gear}
+          racks={racks}
+          onGear={putGear}
+          onRack={putRack}
+          elsewhere={OTHER_RACKS ? { onNew: ask('planning.new'), onFile: ask('files.open') } : undefined}
+          onClose={close}
+        />
+      );
     }
     case 'display':
       return <DisplaySheet display={view.display} onClose={close} />;

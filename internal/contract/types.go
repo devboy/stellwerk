@@ -191,11 +191,15 @@ type VersionCopy struct {
 	Choices map[string]modulargridcsv.Choice `json:"choices,omitempty"`
 	// Link is the code of a share link; the new version then holds its rack, and FromID is not used.
 	Link string `json:"link,omitempty"`
+	// Member is which rack of the link of a desk is meant.
+	Member string `json:"member,omitempty"`
 }
 
 // LinkOrder asks for a link to a rack.
 type LinkOrder struct {
 	Rack string `json:"rack,omitempty" wire:"rack"`
+	// Desk is the id of a desk; its link then carries it with all its racks, and Rack is not used.
+	Desk string `json:"desk,omitempty" wire:"desk"`
 	// Notes on modules, cables and tags travel only if asked for.
 	Notes bool `json:"notes"`
 }
@@ -217,6 +221,14 @@ type LinkedRack struct {
 	Project project.Project `json:"project"`
 	// StandIns are the modules of the link that are not at hand here.
 	StandIns []string `json:"standIns"`
+	// Table is set if the link is that of a desk; Project is then its first rack.
+	Table *LinkedTable `json:"table,omitempty"`
+}
+
+// LinkedTable is the desk of a link with its racks, under the names the desk has for them.
+type LinkedTable struct {
+	Desk  desk.Desk                  `json:"desk"`
+	Racks map[string]project.Project `json:"racks"`
 }
 
 // ArchiveUpload is a file with everything, as SaveEverything gives it.
@@ -248,7 +260,7 @@ type FileContent struct {
 	Relation planning.Relation `json:"relation,omitempty"`
 	// Target is the rack here that the file's one meets.
 	Target string `json:"target,omitempty"`
-	// Taken is that rack as it would be after taking the file's.
+	// Taken is that rack as it would be after taking the file's; for one that is not here, the file's own.
 	Taken *project.Project `json:"taken,omitempty"`
 	// Replaced names the user's own modules that would change with it.
 	Replaced []string `json:"replaced"`

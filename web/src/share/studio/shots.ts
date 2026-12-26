@@ -13,12 +13,22 @@ import {
   moduleSubject,
   rackFaces,
   rackSubject,
+  thingSubject,
+  wholeOf,
+  type Of,
   type Subject,
+  type Whole,
 } from './subjects.ts';
 
 /** Where the camera stands and which lens is on it. The light and the finish belong to the mood. */
 export type View = { stand: Stand; lens: Lens };
-type Setup = (scene: LentScene, project: Project, aspect: number, selectedId: string | null) => View | null;
+type Setup = (
+  scene: LentScene,
+  project: Project,
+  aspect: number,
+  selectedId: string | null,
+  whole: Whole,
+) => View | null;
 
 /** From which side something is looked at: angles in radians, seen from the subject. */
 export type Side = { yaw: number; pitch: number };
@@ -86,8 +96,10 @@ function keepSharp(view: View, points: readonly THREE.Vector3[], aspect: number)
 }
 const middleOf = ({ points }: Subject) => new THREE.Box3().setFromPoints([...points]).getCenter(new THREE.Vector3());
 
-/** The whole case with its cables. */
-const wholeRack = (scene: LentScene, project: Project) => [...rackFaces(scene, project), ...cableLines(scene)];
+/** All of what is shown, with its cables. */
+const allOf = (whole: Whole) => [...whole.faces(), ...whole.cables()];
+/** A desk lies flat; this much further from above its things are seen. */
+const above = ({ wide }: Whole, pitch: number) => (wide ? pitch + 0.22 : pitch);
 
 /** The cables of a bundle and the modules they are plugged into. */
 function bundled(scene: LentScene, project: Project, { points }: Subject): THREE.Vector3[] {
@@ -108,19 +120,32 @@ function bundled(scene: LentScene, project: Project, { points }: Subject): THREE
 }
 
 const SETUPS: Record<ShotId, Setup> = {
-  hero: (scene, project, aspect) => {
-    const rack = rackSubject(scene, project, !tall(aspect)),
-      frame = (side: Side, focalMm: number, fill: number, offset: [number, number]) =>
-        keepSharp(compose(rack, side, aspect, { focalMm, stop: 2, fill, offset }), wholeRack(scene, project), aspect);
+  hero: (_, __, aspect, ___, whole) => {
+    const body = whole.body(!tall(aspect)),
+      // A desk has room around it; one rack fills its picture.
+      room = whole.wide ? 0.92 : 1,
+      frame = ({ yaw, pitch }: Side, focalMm: number, fill: number, offset: [number, number]) =>
+        keepSharp(
+          compose(body, { yaw, pitch: above(whole, pitch) }, aspect, {
+            focalMm,
+            stop: 2,
+            fill: fill * room,
+            offset: whole.wide ? [0, offset[1] / 2] : offset,
+          }),
+          allOf(whole),
+          aspect,
+        );
+    // A tall picture takes a desk from its end, so that it runs into the depth instead of across.
+    if (whole.wide && tall(aspect)) return frame({ yaw: -1.02, pitch: 0.34 }, 50, 1, [0, -0.08]);
     // A story is so narrow that the rack only fills it when seen from further above.
     if (aspect < 0.7) return frame({ yaw: -0.34, pitch: 0.56 }, 50, 1.06, [0.02, -0.04]);
     if (tall(aspect)) return frame({ yaw: -0.42, pitch: 0.3 }, 50, 0.9, [-0.06, -0.12]);
     return frame({ yaw: 0.3, pitch: 0.3 }, 40, 0.9, [0, -0.03]);
   },
-  front: (scene, project, aspect) =>
+  front: (_, __, aspect, ___, whole) =>
     keepSharp(
-      compose(rackSubject(scene, project, false), { yaw: 0, pitch: 0.42 }, aspect, { focalMm: 85, stop: 4, fill: 0.9 }),
-      wholeRack(scene, project),
+      compose(whole.body(false), { yaw: 0, pitch: above(whole, 0.42) }, aspect, { focalMm: 85, stop: 4, fill: 0.9 }),
+      allOf(whole),
       aspect,
     ),
   cables: (scene, project, aspect) => {
@@ -134,20 +159,21 @@ const SETUPS: Record<ShotId, Setup> = {
       aspect,
     );
   },
-  low: (scene, project, aspect) =>
+  low: (_, __, aspect, ___, whole) =>
     keepSharp(
-      compose(rackSubject(scene, project, true), { yaw: -0.62, pitch: 0.1 }, aspect, {
+      compose(whole.body(true), { yaw: -0.62, pitch: above(whole, 0.1) }, aspect, {
         focalMm: 35,
         stop: 2,
-        fill: tall(aspect) ? 1.12 : 0.9,
+        // Nothing of a desk is cut off.
+        fill: tall(aspect) && !whole.wide ? 1.12 : 0.9,
         offset: [0, -0.1],
       }),
-      wholeRack(scene, project),
+      allOf(whole),
       aspect,
     ),
-  along: (scene, project, aspect) => {
+  along: (scene, project, aspect, _, whole) => {
     const bundle = bundleSubject(scene),
-      focus = bundle ? middleOf(bundle) : middleOf(rackSubject(scene, project, false));
+      focus = bundle ? middleOf(bundle) : middleOf(whole.body(false));
     const near = [-1, 1].flatMap(z => [-1, 1].map(y => focus.clone().add(new THREE.Vector3(0, y * 70 + 25, z * 110))));
     return keepSharp(
       compose({ points: near }, { yaw: 1.18, pitch: 0.24 }, aspect, {
@@ -156,11 +182,21 @@ const SETUPS: Record<ShotId, Setup> = {
         fill: 0.9,
         offset: [0, -0.1],
       }),
-      bundle ? bundled(scene, project, bundle) : wholeRack(scene, project),
+      bundle ? bundled(scene, project, bundle) : allOf(whole),
       aspect,
     );
   },
-  module: (scene, project, aspect, selectedId) => {
+  module: (scene, project, aspect, selectedId, whole) => {
+    // A chosen device is photographed as a chosen module is.
+    const device = selectedId ? thingSubject(scene, selectedId) : null;
+    if (device) {
+      const { yaw, pitch } = sideOf(device.facing);
+      return keepSharp(
+        compose(device, { yaw: yaw + 0.3, pitch }, aspect, { focalMm: 85, stop: 4, fill: 0.86 }),
+        [...device.points, ...whole.cables()],
+        aspect,
+      );
+    }
     const id = selectedId ?? busiestModule(project) ?? project.case.placements[0]?.instanceId ?? '',
       subject = moduleSubject(scene, id);
     if (!subject) return null;
@@ -175,8 +211,8 @@ const SETUPS: Record<ShotId, Setup> = {
       aspect,
     );
   },
-  above: (scene, project, aspect) =>
-    compose(rackSubject(scene, project, !tall(aspect)), { yaw: 0, pitch: 1.02 }, aspect, {
+  above: (_, __, aspect, ___, whole) =>
+    compose(whole.body(!tall(aspect)), { yaw: 0, pitch: 1.02 }, aspect, {
       focalMm: 50,
       stop: null,
       fill: 0.92,
@@ -199,7 +235,8 @@ export const setUp = (
   project: Project,
   aspect: number,
   selectedId: string | null = null,
-): View | null => SETUPS[id](scene, project, aspect, selectedId);
+  of: Of = 'desk',
+): View | null => SETUPS[id](scene, project, aspect, selectedId, wholeOf(scene, project, of));
 /** The one that always works. */
-export const heroShot = (scene: LentScene, project: Project, aspect: number): View =>
-  setUp('hero', scene, project, aspect)!;
+export const heroShot = (scene: LentScene, project: Project, aspect: number, of: Of = 'desk'): View =>
+  setUp('hero', scene, project, aspect, null, of)!;

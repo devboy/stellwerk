@@ -43,6 +43,12 @@ function deskShelf(): DeskKeeping {
             back.unshift({ put: { thing } });
           }
         }
+        // As the core does: a desk left with a rack by itself is not kept, and is made anew by what takes that back.
+        if (next.things.every(thing => thing.rack) && next.things.length < 2) {
+          desks.delete(id);
+          const anew = before.things.map(thing => ({ put: { thing } }));
+          return { desk: { ...next, things: [] }, revision: '', back: anew };
+        }
         desks.set(id, next);
         return { desk: structuredClone(next), revision: revision(next), back };
       },
@@ -235,4 +241,137 @@ test('a rack taken off its desk in another window undoes on its own again', asyn
   assert.equal(here.racks.desk(), null);
   assert.equal(await here.racks.undo(), true);
   assert.equal(here.name('rack'), 'rack 0', 'the step of the rack, not the one of the desk that is gone');
+});
+
+test('what a lock has to judge is the rack’s next step, and nothing where the desk’s is next', async () => {
+  const { racks, take, rename } = open();
+  await take('rack');
+  await racks.commit(rename('a1'));
+  const gear = { id: 'octa', gear: 'elektron/octatrack-mkii', place: { x: 20, z: 0 } };
+  await racks.changeDesk([{ put: { thing: gear } }], 'Put the Octatrack MKII on the desk');
+  assert.deepEqual(await racks.upcoming('undo'), []);
+  await racks.undo();
+  const [next] = await racks.upcoming('undo');
+  assert.deepEqual([next?.rack, next?.now.name, next?.then.name], ['rack', 'a1', 'rack 0']);
+  assert.deepEqual(await racks.upcoming('redo'), []);
+});
+
+test('taking the last device off leaves no desk kept, and Undo brings it back, also after a reload', async () => {
+  const desks = deskShelf(),
+    stored = new Map<string, { project: Project; revision: number }>(),
+    kept = new Map<string | undefined, KeptHistory>();
+  const first = open(desks, stored, kept);
+  await first.take('rack');
+  const gear = { id: 'octa', gear: 'elektron/octatrack-mkii', place: { x: 20, z: 0 } };
+  await first.racks.changeDesk([{ put: { thing: gear } }], 'Put the Octatrack MKII on the desk');
+  await first.racks.changeDesk([{ takeAway: { thing: 'octa' } }], 'Took the Octatrack MKII off the desk');
+  assert.deepEqual((await desks.store.loadDesks()).desks, []);
+
+  const again = open(desks, stored, kept);
+  await again.take('rack');
+  await settled();
+  await again.racks.undo();
+  assert.deepEqual(
+    (await desks.store.loadDesks()).desks[0]?.desk.things.map(thing => thing.gear ?? thing.rack),
+    ['rack', 'elektron/octatrack-mkii'],
+  );
+});
+
+test('a desk from a file is one step: two racks, one of them not at hand, and the desk are taken back at once', async () => {
+  const { racks, take, name, rename } = open();
+  await take('rack');
+  await take('b');
+  await take('rack');
+  await settled();
+  const thing = (id: string) => ({ put: { thing: { id, rack: id, place: { x: 0, z: 0 } } } });
+  const step = {
+    desk: 'theirs',
+    title: 'Took Night Shift from the file',
+    ops: [thing('rack'), thing('b')],
+    members: ['rack', 'b'],
+    racks: [
+      { id: 'rack', name: 'Low End', change: rename('new low end'), arrived: [] },
+      { id: 'b', name: 'Drums', change: rename('new drums'), arrived: [] },
+    ],
+  };
+  assert.equal(await racks.changeTogether(step), true);
+  assert.deepEqual([name('rack'), name('b')], ['new low end', 'new drums']);
+  await take('rack');
+  await settled();
+  assert.equal(await racks.undo(), true);
+  await settled();
+  assert.deepEqual([name('rack'), name('b'), racks.desk()?.desk.things.length ?? 0], ['rack 0', 'b 0', 0]);
+});
+
+const beside = (id: string): DeskOp => ({ put: { thing: { id: `thing-${id}`, rack: id, place: { x: 700, z: 0 } } } });
+
+test('with a second rack on the desk, undo goes back in the order things were done, wherever one is', async () => {
+  const desks = deskShelf(),
+    stored = new Map<string, { project: Project; revision: number }>(),
+    kept = new Map<string | undefined, KeptHistory>();
+  const first = open(desks, stored, kept);
+  await first.take('rack');
+  await first.racks.commit(first.rename('a1'));
+  await first.racks.changeDesk([beside('b')], 'Put b on the desk');
+  await first.take('b');
+  await settled();
+  await first.racks.commit(first.rename('b1'));
+  await first.take('rack');
+  await settled();
+  await first.racks.commit(first.rename('a2'));
+
+  const names = (racks: ReturnType<typeof open>) => [racks.name('rack'), racks.name('b')];
+  await first.racks.undo();
+  assert.deepEqual(names(first), ['a1', 'b1']);
+  assert.equal(first.racks.others().get('b')?.name, 'b1', 'shown as it is, from the other rack');
+  await first.racks.undo();
+  assert.deepEqual(names(first), ['a1', 'b 0'], 'the step of the other rack, without going there');
+  assert.equal(first.racks.others().get('b')?.name, 'b 0');
+  assert.equal(first.racks.state().lastChange?.in, 'b');
+
+  const again = open(desks, stored, kept);
+  await again.take('rack');
+  await settled();
+  await again.racks.undo();
+  assert.deepEqual(again.racks.desk()?.desk.things, [], 'the desk with the second rack is gone again');
+  await again.racks.undo();
+  assert.deepEqual(names(again), ['rack 0', 'b 0']);
+  for (let step = 0; step < 4; step++) await again.racks.redo();
+  assert.deepEqual(names(again), ['a2', 'b1']);
+});
+
+test('a lock judges the step of the rack it holds, also while another one is at hand', async () => {
+  const { racks, take, rename } = open();
+  await take('rack');
+  await racks.changeDesk([beside('b')], 'Put b on the desk');
+  await take('b');
+  await settled();
+  await racks.commit(rename('b1'));
+  await take('rack');
+  await settled();
+  assert.deepEqual(
+    (await racks.upcoming('undo')).map(({ rack, then }) => [rack, then.name]),
+    [['b', 'b 0']],
+  );
+});
+
+test('a step of a rack that was changed elsewhere is past, and what came before it can still be taken back', async () => {
+  const desks = deskShelf(),
+    stored = new Map<string, { project: Project; revision: number }>(),
+    kept = new Map<string | undefined, KeptHistory>();
+  const here = open(desks, stored, kept);
+  await here.take('rack');
+  await here.racks.commit(here.rename('a1'));
+  await here.racks.changeDesk([beside('b')], 'Put b on the desk');
+  await here.take('b');
+  await settled();
+  await here.racks.commit(here.rename('b1'));
+  await here.take('rack');
+  await settled();
+  stored.set('b', { project: project('theirs'), revision: 9 });
+
+  await here.racks.follow();
+  assert.equal(await here.racks.undo(), true);
+  assert.equal(here.name('b'), 'theirs', 'left as it is');
+  assert.deepEqual(here.racks.desk()?.desk.things, []);
 });

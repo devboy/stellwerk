@@ -136,7 +136,7 @@ One rack is used as it always was; the only new thing is a quiet + on the free d
 - Y goes from thing to thing and to the speakers, J through the jacks of the chosen one, C takes a cable from that jack and Enter plugs the one in hand into it.
 - A cable between two jacks of the rack is the rack's, as ever. Every other one belongs to the desk: it is named with its device, as in "Octatrack MKII, In A", says where its two plugs differ, has a colour and a note but no tags, and is listed in the patch under "On the desk". A second click on a plug of the chosen cable pulls that end out. Only USB into something else is refused.
 - A cable whose jack is gone stays, loose, under the name the jack had; a click on a jack plugs it in again, Delete removes it.
-- Knobs, faders and switches of a device are turned as on a module, and saved.
+- Knobs, faders and switches of the chosen device are turned as those of a module in focus, and saved; a drag over any other device moves the picture.
 - Undo goes back in the order things were done, on the desk and in the rack alike. A device taken off comes back with its cables.
 - Modules stay in their rack. Locking a rack holds its modules and case; it can still be patched.
 
@@ -183,11 +183,14 @@ U, "Share a link or a page".
 
 - The link carries the rack itself behind the `#`: modules and variants, places, cables, colours, tags, knob positions, the case, and notes only if asked. Nothing is uploaded. Modules the public library does not have travel as blank stand-ins of their width with the jacks that have a cable; the sheet names them before. A link over 8000 characters is too long for many apps, and the sheet offers the rack as a file instead.
 - Opening a link shows the rack to look at, like a comparison, with "Link" before its name in the bar. "Make it mine" adds it to your racks; "Close" or Escape goes back to your rack. A broken link, or one of a newer Stellwerk, says so.
+- With more than one rack on the desk the link carries the desk: every rack, the gear, where each stands and the cables between them; "This rack" sends the one at hand alone. It opens to look at, in 3D and 2D, and "Make it mine" adds its racks and puts up a desk of your own.
 - A page of its own is a folder of plain files; with the server it is written to your computer, without it you download it as one zip file.
 
 ## Photo mode
 
 H opens it. The rack stands in a frame, with the photo or film and the format below; M shows everything else, H leaves only the picture. In a photo, dragging turns the camera, the wheel goes closer and a click focuses there.
+
+With gear or another rack beside it, photos and films show the whole desk, or "Rack" for the one at hand. A tall picture looks along the desk, and "Following a signal" goes from thing to thing along the cables between them.
 
 A film runs at once, live and in a loop, as it will be saved. It has its own camera: a click in the picture or Space plays and pauses, dragging does nothing. On the bar below, the handle shows any moment while it is dragged, and the two markers cut the film: the loop runs between them and only that part is saved, at least one second of it; a double click sets a marker back. Length makes the film slower or faster. With animations off it does not start by itself.
 
@@ -210,6 +213,7 @@ Faceplates, cables and names that a film or a prepared shot is about are always 
 
 One rule for 2D and 3D: `views/stageLight.ts`. At rest, and with something selected, the picture stays as bright as it is.
 
+- A cable that steps back, for whatever reason and in 2D and 3D, becomes see-through so that the jacks under it can be read, and lays no shadow; its plugs keep more of themselves. Pointing at it brings it forward.
 - Cable in the hand: the rack sinks into dusk, other cables step back, free jacks that make sense get rings, the module it starts from and the one under the pointer are lit.
 - Focus: the module comes to the front, what feeds it stands on its left, what it feeds on its right, joined by their cables. In 2D the same, laid flat. Only what stands there can be patched; F steps back with the cable still in hand.
 - Adding a module: what is found stands on the desk in front of the rack, in one row in the order of the list, the chosen one in the middle. Pointing at the list, the arrow keys, the wheel and dragging move the row; it never changes its order. A click on a module brings it to the middle, a double click or Enter takes it in hand, a click beside the row or Escape leaves.

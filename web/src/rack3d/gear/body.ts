@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { GearBody, GearRecess } from '../../generated/contracts.ts';
-import type { GearSide } from '../../hardware/gearFace.ts';
+import type { CaseSide } from '../../hardware/gearFace.ts';
 import { PANEL_SURFACE_Z } from '../hardwareParts.ts';
 import { fieldOutline, filled, patch, shade, steps, triangle, type Patch } from './field.ts';
 
@@ -208,7 +208,7 @@ export function feetGeometry({ widthMm, depthMm, feetMm = 0 }: GearBody, { backZ
 }
 
 /** Puts a side, built like the panel of a module, onto the case: its surface lies in the case's. */
-export function putSide(object: THREE.Object3D, side: Exclude<GearSide, 'raised'>, body: GearBody, stand: GearStand) {
+export function putSide(object: THREE.Object3D, side: CaseSide, body: GearBody, stand: GearStand) {
   const { topY, backZ, slope } = stand,
     half = body.widthMm / 2;
   if (side === 'top') {
@@ -217,6 +217,12 @@ export function putSide(object: THREE.Object3D, side: Exclude<GearSide, 'raised'
   } else if (side === 'front') {
     object.position.set(-half, topY - body.heightMm + (body.frontHeightMm ?? body.heightMm), backZ + body.depthMm);
     object.rotation.set(0, 0, 0);
+  } else if (side === 'left') {
+    object.position.set(-half, topY, backZ);
+    object.rotation.set(0, -Math.PI / 2, 0);
+  } else if (side === 'right') {
+    object.position.set(half, topY, backZ + body.depthMm);
+    object.rotation.set(0, Math.PI / 2, 0);
   } else {
     object.position.set(half, topY, backZ);
     object.rotation.set(0, Math.PI, 0);

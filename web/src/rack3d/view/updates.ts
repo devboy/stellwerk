@@ -67,6 +67,8 @@ const PROPS = Object.keys(ASKS) as (keyof typeof ASKS)[];
 
 export type Updates = Record<Ask, () => void> & {
   setActive(active: boolean): void;
+  /** Something on the desk changed that the camera may have to follow. */
+  deskView(before: DeskScene | null | undefined, next: DeskScene | null | undefined): void;
   resize(): void;
   /** The cable in hand was clicked where there is no jack. */
   nudge(): void;
@@ -96,6 +98,7 @@ export function createUpdates(todo: Updates): (next: RackSceneProps) => void {
     for (const key of PROPS) if (ASKS[key] && differs(key)) asked.add(ASKS[key]);
     if (differs('desk') && (next.desk || before?.desk)) asked.add(askedByDesk(before?.desk, next.desk));
     for (const ask of ['rack', 'search', 'hand', 'look'] as const) if (asked.has(ask)) todo[ask]();
+    if (differs('desk')) todo.deskView(before?.desk, next.desk);
     if (differs('active')) todo.setActive(next.active);
     if (differs('sharpness')) todo.resize();
     if (next.missedJack && differs('missedJack')) todo.nudge();

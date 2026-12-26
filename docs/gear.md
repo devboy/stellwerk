@@ -1,7 +1,7 @@
 # Entering a device
 
 Gear is what stands beside the racks: samplers, drum machines, mixers. A device is a body of a few figures with a top, a
-back and, if something is there, a front. Each side is made of the same jacks, controls and screens as a module, so
+back and, if something is there, a front, a left and a right side. Each side is made of the same jacks, controls and screens as a module, so
 everything that draws, builds and patches modules takes it as it is. The Octatrack MKII is the example to follow:
 
 | file                                              | what                                       |
@@ -9,7 +9,7 @@ everything that draws, builds and patches modules takes it as it is. The Octatra
 | `data/gear/<maker>/<model>/gear.json`             | body, jacks, controls, screens: facts only |
 | `tools/faceplates/gear/<model>.top.json`          | what is printed on the top                 |
 | `tools/faceplates/gear/<model>.back.json`         | what is printed on the back                |
-| `tools/faceplates/gear/<model>.front.json`        | the same for a front                       |
+| `tools/faceplates/gear/<model>.front.json`        | the same for a front, `.left` and `.right` |
 
 ```sh
 node tools/faceplates/draw.mjs /tmp/faces <maker>/<model>.top <maker>/<model>.back <maker>/<model>.raised   # draw and check
@@ -24,7 +24,8 @@ Take the maker's manual: its drawings of the top and the back usually have the r
 the data sheet gives the scale. Look at drawings and photographs, never trace them, and keep none of them.
 
 - **Everything is in millimetres from the top left corner of its side, as someone looking at that side sees it.** For the
-  top and the front that is from the front; for the back it is from behind. So the first jack from the left in the maker's
+  top and the front that is from the front; for the back it is from behind; for a side wall from beside it, so the front of
+  the device is on the right of its left wall. Under a sloping top a side wall is measured from the height of the back. The first jack from the left in the maker's
   drawing of the back is the first from the left here.
 - The order of the jacks matters most: a cable goes where the label says. Check it against the labels along the rear edge
   of the top, if there are any; they run the other way round.
@@ -43,7 +44,7 @@ the data sheet gives the scale. Look at drawings and photographs, never trace th
 | `body.edgeMm`, `feetMm`        | how far edges are rounded, how high the feet are                                                                       |
 | `body.recess`                  | a flat field sunk into sides of the case: `{ sides, marginMm, depthMm, cornerMm }`; `sides` any of `front`, `left`, `right`, `marginMm` from every edge. What stands in it stands on its floor |
 | `body.color`, `finish`         | paint; `finish` is `metal` for bare metal                                                                              |
-| `top`, `back`, `front`         | `{ finish, ports, controls, screens, screwHeads }`; `front` only if something is there                                 |
+| `top`, `back`, `front`, `left`, `right` | `{ finish, ports, controls, screens, screwHeads }`; the last three only if something is there. Left and right are those of someone in front of it |
 | `sources`                      | where the figures are from                                                                                             |
 
 The top is as deep as its slope is long, so measure along it. The sides take their size from the body; it is not repeated.
@@ -76,7 +77,7 @@ Controls that gear has and modules rarely do:
 ## 3. The descriptions
 
 They are written like those of modules and under the same rules, above all: no logo, no lettering that imitates the
-maker's, nothing traced. The key under `variants` is `<maker>/<model>.top`, `.back` or `.front`. What differs:
+maker's, nothing traced. The key under `variants` is `<maker>/<model>.top`, `.back`, `.front`, `.left` or `.right`. What differs:
 
 - `"title": false` or `"sign": false` leaves out the model or the maker where that side does not print it.
 - Lettering on keys is written with `"over": true`. The 3D view lays it on top of the key.
