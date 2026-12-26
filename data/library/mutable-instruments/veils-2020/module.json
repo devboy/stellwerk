@@ -1,0 +1,337 @@
+{
+  "id": "mutable-instruments/veils-2020",
+  "manufacturer": "Mutable Instruments",
+  "model": "Veils (2020)",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Four voltage-controlled amplifiers with faders, adjustable response curve and offset, with outputs that chain into mixes. Covers envelope shaping, modulation depth control and small mixing jobs.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 70,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/veils_2020/manual/",
+    "label": "Maker manual, power: The module draws 50mA from the -12V rail and 50mA from the +12V rail. Current consumption can reach 70mA on either rail depending on the color and brightness of the LEDs."
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 7.31,
+      "yMm": 82.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 19.21,
+      "yMm": 82.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "xMm": 31.35,
+      "yMm": 82.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv4",
+      "label": "CV 4",
+      "xMm": 43.37,
+      "yMm": 82.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 7.2,
+      "yMm": 96.97,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 19.09,
+      "yMm": 96.97,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 31.23,
+      "yMm": 96.97,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 43.25,
+      "yMm": 96.97,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 7.31,
+      "yMm": 111.01,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 19.21,
+      "yMm": 111.01,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 31.35,
+      "yMm": 111.01,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 43.37,
+      "yMm": 111.01,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "response1",
+      "label": "Response 1",
+      "xMm": 6.84,
+      "yMm": 17.49,
+      "kind": "knob",
+      "diameterMm": 6.4,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "response2",
+      "label": "Response 2",
+      "xMm": 19.09,
+      "yMm": 17.49,
+      "kind": "knob",
+      "diameterMm": 6.4,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "response3",
+      "label": "Response 3",
+      "xMm": 31.35,
+      "yMm": 17.49,
+      "kind": "knob",
+      "diameterMm": 6.4,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "response4",
+      "label": "Response 4",
+      "xMm": 43.84,
+      "yMm": 17.49,
+      "kind": "knob",
+      "diameterMm": 6.4,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "offset1",
+      "label": "OFFSET 1",
+      "xMm": 6.84,
+      "yMm": 31.41,
+      "kind": "knob",
+      "min": 0,
+      "max": 8,
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "offset2",
+      "label": "OFFSET 2",
+      "xMm": 19.09,
+      "yMm": 31.41,
+      "kind": "knob",
+      "min": 0,
+      "max": 8,
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "offset3",
+      "label": "OFFSET 3",
+      "xMm": 31.35,
+      "yMm": 31.41,
+      "kind": "knob",
+      "min": 0,
+      "max": 8,
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "offset4",
+      "label": "OFFSET 4",
+      "xMm": 43.84,
+      "yMm": 31.41,
+      "kind": "knob",
+      "min": 0,
+      "max": 8,
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "gain1",
+      "label": "Gain 1",
+      "xMm": 6.84,
+      "yMm": 56.64,
+      "kind": "fader",
+      "diameterMm": 3.2,
+      "travelMm": 27.0,
+      "capWidthMm": 2.6,
+      "capLengthMm": 6.6,
+      "color": "#2b2b2e",
+      "grip": "lit",
+      "markColor": "#dbd9d0"
+    },
+    {
+      "id": "gain2",
+      "label": "Gain 2",
+      "xMm": 19.09,
+      "yMm": 56.64,
+      "kind": "fader",
+      "diameterMm": 3.2,
+      "travelMm": 27.0,
+      "capWidthMm": 2.6,
+      "capLengthMm": 6.6,
+      "color": "#2b2b2e",
+      "grip": "lit",
+      "markColor": "#dbd9d0"
+    },
+    {
+      "id": "gain3",
+      "label": "Gain 3",
+      "xMm": 31.35,
+      "yMm": 56.64,
+      "kind": "fader",
+      "diameterMm": 3.2,
+      "travelMm": 27.0,
+      "capWidthMm": 2.6,
+      "capLengthMm": 6.6,
+      "color": "#2b2b2e",
+      "grip": "lit",
+      "markColor": "#dbd9d0"
+    },
+    {
+      "id": "gain4",
+      "label": "Gain 4",
+      "xMm": 43.84,
+      "yMm": 56.64,
+      "kind": "fader",
+      "diameterMm": 3.2,
+      "travelMm": 27.0,
+      "capWidthMm": 2.6,
+      "capLengthMm": 6.6,
+      "color": "#2b2b2e",
+      "grip": "lit",
+      "markColor": "#dbd9d0"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/veils_2020/",
+      "label": "Maker documentation page: width and depth; front view picture used to place parts"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/veils_2020/manual/",
+      "label": "Maker manual: controls, jacks, signal directions, power"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/veils_2020/downloads/veils_quickstart.pdf",
+      "label": "Maker printed quick start: front panel names and power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

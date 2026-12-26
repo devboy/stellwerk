@@ -27,7 +27,10 @@
       "yMm": 23.1,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 10.4
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 18,
+      "sleeveColor": "#27272a"
     },
     {
       "id": "cv2-in",
@@ -36,7 +39,10 @@
       "yMm": 43.62,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 10.4
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 12,
+      "sleeveColor": "#27272a"
     },
     {
       "id": "audio-in",
@@ -45,7 +51,10 @@
       "yMm": 64.38,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 10.4
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 8,
+      "sleeveColor": "#27272a"
     },
     {
       "id": "bp-out",
@@ -54,7 +63,10 @@
       "yMm": 84.95,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 10.4
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 14,
+      "sleeveColor": "#27272a"
     },
     {
       "id": "lp-hp-out",
@@ -63,7 +75,10 @@
       "yMm": 105.1,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 10.4
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 22,
+      "sleeveColor": "#27272a"
     }
   ],
   "controls": [
@@ -75,11 +90,18 @@
       "kind": "knob",
       "min": 0,
       "max": 10,
-      "diameterMm": 14.6,
-      "color": "#cbced1",
-      "bodyColor": "#bcc0c3",
-      "grip": "scalloped",
-      "markColor": "#232426"
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "markColor": "#1c1d1f",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
     },
     {
       "id": "cv2",
@@ -89,11 +111,19 @@
       "kind": "knob",
       "min": -5,
       "max": 5,
-      "diameterMm": 14.6,
-      "color": "#cbced1",
-      "bodyColor": "#bcc0c3",
-      "grip": "scalloped",
-      "markColor": "#232426"
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "markColor": "#1c1d1f",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "default": 0
     },
     {
       "id": "lev",
@@ -103,11 +133,18 @@
       "kind": "knob",
       "min": 0,
       "max": 10,
-      "diameterMm": 14.6,
-      "color": "#cbced1",
-      "bodyColor": "#bcc0c3",
-      "grip": "scalloped",
-      "markColor": "#232426"
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "markColor": "#1c1d1f",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
     },
     {
       "id": "res",
@@ -117,11 +154,18 @@
       "kind": "knob",
       "min": 0,
       "max": 10,
-      "diameterMm": 14.6,
-      "color": "#cbced1",
-      "bodyColor": "#bcc0c3",
-      "grip": "scalloped",
-      "markColor": "#232426"
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "markColor": "#1c1d1f",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
     },
     {
       "id": "mix",
@@ -129,21 +173,29 @@
       "xMm": 27.33,
       "yMm": 105,
       "kind": "knob",
-      "diameterMm": 14.6,
-      "color": "#cbced1",
-      "bodyColor": "#bcc0c3",
-      "grip": "scalloped",
-      "markColor": "#232426"
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "markColor": "#1c1d1f",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "default": 5
     }
   ],
   "sources": [
     {
       "url": "https://doepfer.de/a1065.htm",
-      "label": "Doepfer A-106-5 product page (inputs, outputs, controls, 8 HP, depth 55 mm)"
+      "label": "Doepfer A-106-5 product page (inputs, outputs, controls, 8 HP, depth 55 mm, current, Special Edition)"
     },
     {
-      "url": "https://www.thomann.de/de/doepfer_a1065_sem_filter.htm",
-      "label": "Thomann listing (front panel photo)"
+      "url": "https://doepfer.de/A100_pictures/doepfer_a106_5.jpg",
+      "label": "Doepfer front picture: panel print and layout, standard and Special Edition"
     }
   ],
   "screws": [
@@ -155,5 +207,59 @@
       "x": 7.5,
       "y": 125.5
     }
-  ]
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "se",
+      "name": "Special Edition",
+      "controls": {
+        "frq": {
+          "color": "#1d1e20",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416"
+          }
+        },
+        "cv2": {
+          "color": "#1d1e20",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416"
+          }
+        },
+        "lev": {
+          "color": "#1d1e20",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416"
+          }
+        },
+        "res": {
+          "color": "#1d1e20",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416"
+          }
+        },
+        "mix": {
+          "color": "#1d1e20",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416"
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver"
 }

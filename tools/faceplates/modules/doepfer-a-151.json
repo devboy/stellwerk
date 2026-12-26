@@ -1,0 +1,35 @@
+{
+  "variants":{"doepfer/a-151/silver":{"panel":"#e2e3e5","ink":"#1a1b1d","finish":"brushed"},"doepfer/a-151/vintage":{"panel":"#17181a","ink":"#f2f2ef","finish":"brushed"}},
+  "maker":"Doepfer",
+  "screwStyle":"hole",
+  "name":"A151",
+  "title":{"at":[15.2,3],"cap":2.6,"length":8,"weight":550},
+  "sign":{"at":[10.2,121.4],"cap":2.4,"length":15},
+  "parts":[
+    {"match":["jack:*"],"unnamed":true}
+  ],
+  "leds":[
+    {"x":3.4,"y":57.35,"d":2.8,"color":"#e0261f","lit":true},
+    {"x":3.4,"y":71.05,"d":2.8,"color":"#a81c18","lit":false},
+    {"x":3.4,"y":84.75,"d":2.8,"color":"#a81c18","lit":false},
+    {"x":3.4,"y":98.45,"d":2.8,"color":"#a81c18","lit":false}
+  ],
+  "print":[
+    {"text":"SEQ.SWITCH","at":[10.15,7.8],"cap":2.7,"length":18.8,"weight":550},
+    {"text":"V2","at":[2.4,10.4],"cap":1.9,"length":2.8,"weight":450},
+    {"text":"Trig.","at":[3.6,14.7],"cap":2.2,"length":5,"weight":450},
+    {"text":"In","at":[3,17.8],"cap":2.2,"weight":450},
+    {"text":"Res.","at":[3.1,28.5],"cap":2.2,"length":4.8,"weight":450},
+    {"text":"In","at":[3,31.5],"cap":2.2,"weight":450},
+    {"text":"O/I","at":[3.2,43.7],"cap":2.2,"length":3.6,"weight":450},
+    {"text":"I/O1","at":[4,61.5],"cap":2.2,"length":5.6,"weight":450},
+    {"text":"I/O2","at":[4,75.2],"cap":2.2,"length":5.6,"weight":450},
+    {"text":"I/O3","at":[4,88.9],"cap":2.2,"length":5.6,"weight":450},
+    {"text":"I/O4","at":[4,102.6],"cap":2.2,"length":5.6,"weight":450},
+    {"text":"Steps","at":[13.8,106.6],"cap":2.6,"length":8.4,"weight":500},
+    {"text":"3","at":[8.7,111.6],"cap":2.2,"weight":450},
+    {"text":"2","at":[17.8,111.6],"cap":2.2,"weight":450},
+    {"text":"4","at":[13.1,117.8],"cap":2.2,"weight":450}
+  ],
+  "type":{"all":{"weight":500}}
+}

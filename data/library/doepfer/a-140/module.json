@@ -1,0 +1,256 @@
+{
+  "id": "doepfer/a-140",
+  "manufacturer": "Doepfer",
+  "model": "A-140",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 50,
+  "description": "Attack-decay-sustain-release envelope generator with two identical outputs, an inverted output, a retrigger input and three time ranges. A good general-purpose envelope for amplifiers and filters.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a140.htm",
+    "label": "Maker page, power: Strombedarf/Current: +20mA (+12V) / -20mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "gate",
+      "label": "Gate",
+      "direction": "in",
+      "signal": "gate",
+      "xMm": 6.3,
+      "yMm": 23.6,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 18,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "retrig",
+      "label": "Retrig.",
+      "direction": "in",
+      "signal": "trigger",
+      "xMm": 6.3,
+      "yMm": 43.9,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "output1",
+      "label": "Output 1",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 6.3,
+      "yMm": 64.3,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 8,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "output2",
+      "label": "Output 2",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 6.3,
+      "yMm": 84.7,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 14,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "inverseOutput",
+      "label": "Inverse Output",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 6.3,
+      "yMm": 105,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 12,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "attack",
+      "label": "A",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "xMm": 27.5,
+      "yMm": 23.6,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
+    },
+    {
+      "id": "decay",
+      "label": "D",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "xMm": 27.5,
+      "yMm": 43.9,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
+    },
+    {
+      "id": "sustain",
+      "label": "S",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "xMm": 27.5,
+      "yMm": 64.3,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
+    },
+    {
+      "id": "release",
+      "label": "R",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "xMm": 27.5,
+      "yMm": 84.7,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
+    },
+    {
+      "id": "timeRange",
+      "label": "Time Range",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "H",
+        "L",
+        "M"
+      ],
+      "default": "L",
+      "xMm": 20.9,
+      "yMm": 105,
+      "diameterMm": 7,
+      "axis": "horizontal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a140.htm",
+      "label": "Doepfer product page: 8 HP, depth 50 mm, inputs, outputs, time ranges, vintage edition"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A140_man.pdf",
+      "label": "Doepfer user manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition",
+      "controls": {
+        "attack": {
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416"
+          }
+        },
+        "decay": {
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416"
+          }
+        },
+        "sustain": {
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416"
+          }
+        },
+        "release": {
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416"
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

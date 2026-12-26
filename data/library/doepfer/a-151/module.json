@@ -1,0 +1,154 @@
+{
+  "id": "doepfer/a-151",
+  "manufacturer": "Doepfer",
+  "model": "A-151",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Four-step sequential switch that connects one common jack to each of four others in turn on every trigger, in either direction. It can rotate between signals or build short sequences, over two, three or four steps.",
+  "does": [
+    "utility",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a151.htm",
+    "label": "Maker page, power: Strombedarf/Current: +20mA (+12V) / -10mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "trigIn",
+      "label": "Trig. In",
+      "direction": "in",
+      "signal": "trigger",
+      "xMm": 13.05,
+      "yMm": 16.3,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "resIn",
+      "label": "Res. In",
+      "direction": "in",
+      "signal": "trigger",
+      "xMm": 13.05,
+      "yMm": 29.95,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 8,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "oi",
+      "label": "O/I",
+      "direction": "both",
+      "xMm": 13.05,
+      "yMm": 43.65,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 14,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "io1",
+      "label": "I/O1",
+      "direction": "both",
+      "xMm": 13.05,
+      "yMm": 57.35,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 22,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "io2",
+      "label": "I/O2",
+      "direction": "both",
+      "xMm": 13.05,
+      "yMm": 71.05,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "io3",
+      "label": "I/O3",
+      "direction": "both",
+      "xMm": 13.05,
+      "yMm": 84.75,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 16,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "io4",
+      "label": "I/O4",
+      "direction": "both",
+      "xMm": 13.05,
+      "yMm": 98.45,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 26,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "steps",
+      "label": "Steps",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "3",
+        "4",
+        "2"
+      ],
+      "default": "4",
+      "xMm": 13.1,
+      "yMm": 112.8,
+      "diameterMm": 5.8,
+      "axis": "horizontal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a151.htm",
+      "label": "Doepfer product page: 4 HP, depth 35 mm, inputs, outputs, Steps switch, vintage edition"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A151_man.pdf",
+      "label": "Doepfer user manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition"
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

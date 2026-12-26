@@ -1,0 +1,151 @@
+{
+  "id": "expert-sleepers/disting-mk4",
+  "manufacturer": "Expert Sleepers",
+  "model": "disting mk4",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 42,
+  "description": "A small digital multi-tool that runs one of many algorithms at a time, from oscillators, filters and delays to quantisers, sample playback and CV utilities. It gives a tight rack whatever function a patch happens to be missing.",
+  "does": [
+    "utility",
+    "effect",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 51,
+    "minus12Ma": 19,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://expert-sleepers.co.uk/downloads/manuals/disting_user_manual_4.28.pdf",
+    "label": "Maker manual, power: draws 51mA on the +12V rail and 19mA on the -12V rail, does not use the 5V rail."
+  },
+  "ports": [
+    {
+      "id": "z",
+      "label": "Z",
+      "xMm": 10.1,
+      "yMm": 57.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0"
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "xMm": 10.1,
+      "yMm": 70.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0"
+    },
+    {
+      "id": "y",
+      "label": "Y",
+      "xMm": 10.1,
+      "yMm": 83.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0"
+    },
+    {
+      "id": "a",
+      "label": "A",
+      "xMm": 10.1,
+      "yMm": 96.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0"
+    },
+    {
+      "id": "b",
+      "label": "B",
+      "xMm": 10.1,
+      "yMm": 110,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0"
+    }
+  ],
+  "controls": [
+    {
+      "id": "encoderS",
+      "label": "S",
+      "xMm": 10.8,
+      "yMm": 16.6,
+      "kind": "encoder",
+      "diameterMm": 12.6,
+      "color": "#26272b",
+      "bodyColor": "#1b1c1f",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "knobZ",
+      "label": "Z",
+      "xMm": 10.8,
+      "yMm": 43.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#26272b",
+      "bodyColor": "#1b1c1f",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://expert-sleepers.co.uk/disting.html",
+      "label": "Maker product page: width, depth, current"
+    },
+    {
+      "url": "https://expert-sleepers.co.uk/downloads/manuals/disting_user_manual_4.28.pdf",
+      "label": "Maker manual: inputs, outputs, controls, power"
+    },
+    {
+      "url": "https://www.flickr.com/photos/expertsleepers/33359873281",
+      "label": "Maker front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 7.1,
+      "y": 26.5,
+      "width": 11,
+      "height": 8.2
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.3,
+      "y": 3
+    },
+    {
+      "x": 14,
+      "y": 3
+    },
+    {
+      "x": 6.3,
+      "y": 125.5
+    },
+    {
+      "x": 14,
+      "y": 125.5
+    }
+  ]
+}

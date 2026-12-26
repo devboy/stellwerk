@@ -1,0 +1,1127 @@
+{
+ "variants": {
+  "mutable-instruments/elements": {
+   "panel": "#e7e6e7",
+   "ink": "#1d1d1f",
+   "grey": "#77787b",
+   "well": "#646c79",
+   "onWell": "#f4f3ee",
+   "pale": "#b9babc",
+   "rose": "#aa1f57",
+   "teal": "#00a0a8",
+   "lamp": "#dbd9d0",
+   "green": "#7f8252",
+   "finish": "satin",
+   "amber": "#c07d2c"
+  }
+ },
+ "maker": "Mutable Instruments",
+ "name": "Elements",
+ "type": {
+  "all": {
+   "weight": 750
+  }
+ },
+ "screwStyle": "hole",
+ "title": {
+  "at": [
+   35.6,
+   4.2
+  ],
+  "cap": 3.9,
+  "length": 23.5,
+  "weight": 450
+ },
+ "sign": {
+  "at": [
+   86.4,
+   125.2
+  ],
+  "cap": 3.0,
+  "length": 36.4
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 64.3,
+   "y": 57.6,
+   "d": 4.8,
+   "color": "$green"
+  },
+  {
+   "x": 135.6,
+   "y": 57.6,
+   "d": 4.8,
+   "color": "$amber"
+  }
+ ],
+ "print": [
+  {
+   "text": "modal synthesizer",
+   "at": [
+    144.4,
+    4.8
+   ],
+   "cap": 2.3,
+   "length": 25.4,
+   "weight": 400
+  },
+  {
+   "text": "CONTOUR",
+   "at": [
+    17.02,
+    31.87
+   ],
+   "cap": 2.0,
+   "length": 12.6
+  },
+  {
+   "text": "BOW",
+   "at": [
+    40.76,
+    31.87
+   ],
+   "cap": 2.0,
+   "length": 6.2
+  },
+  {
+   "text": "BLOW",
+   "at": [
+    64.5,
+    31.87
+   ],
+   "cap": 2.0,
+   "length": 7.8,
+   "color": "$onWell",
+   "badge": {
+    "fill": "$rose",
+    "shape": "box",
+    "width": 10.0,
+    "height": 3.5,
+    "r": 0.7
+   }
+  },
+  {
+   "text": "STRIKE",
+   "at": [
+    88.23,
+    31.87
+   ],
+   "cap": 2.0,
+   "length": 9.8,
+   "color": "$onWell",
+   "badge": {
+    "fill": "$teal",
+    "shape": "box",
+    "width": 12.0,
+    "height": 3.5,
+    "r": 0.7
+   }
+  },
+  {
+   "text": "COARSE",
+   "at": [
+    111.97,
+    31.87
+   ],
+   "cap": 2.0,
+   "length": 10.4
+  },
+  {
+   "text": "FINE",
+   "at": [
+    135.7,
+    31.87
+   ],
+   "cap": 2.0,
+   "length": 6.0
+  },
+  {
+   "text": "FM",
+   "at": [
+    159.55,
+    31.87
+   ],
+   "cap": 2.0,
+   "length": 3.6
+  },
+  {
+   "text": "PLAY",
+   "at": [
+    28.34,
+    43.96
+   ],
+   "cap": 2.0,
+   "length": 6.6
+  },
+  {
+   "text": "V/OCT",
+   "at": [
+    10.98,
+    57.58
+   ],
+   "cap": 2.0,
+   "length": 8.0
+  },
+  {
+   "text": "FM",
+   "at": [
+    23.07,
+    57.58
+   ],
+   "cap": 2.0,
+   "length": 3.6
+  },
+  {
+   "text": "GATE",
+   "at": [
+    10.98,
+    73.19
+   ],
+   "cap": 2.0,
+   "length": 6.8
+  },
+  {
+   "text": "STRENGTH",
+   "at": [
+    23.07,
+    73.19
+   ],
+   "cap": 2.0,
+   "length": 13.6
+  },
+  {
+   "text": "EXT IN",
+   "at": [
+    10.98,
+    88.79
+   ],
+   "cap": 2.0,
+   "length": 8.399999999999999,
+   "color": "$onWell",
+   "badge": {
+    "fill": "$rose",
+    "shape": "box",
+    "width": 10.6,
+    "height": 3.5,
+    "r": 0.7
+   }
+  },
+  {
+   "text": "EXT IN",
+   "at": [
+    23.07,
+    88.79
+   ],
+   "cap": 2.0,
+   "length": 8.399999999999999,
+   "color": "$onWell",
+   "badge": {
+    "fill": "$teal",
+    "shape": "box",
+    "width": 10.6,
+    "height": 3.5,
+    "r": 0.7
+   }
+  },
+  {
+   "box": [
+    5.2,
+    102.3,
+    11.0,
+    14.6
+   ],
+   "fill": "$well",
+   "radius": 1
+  },
+  {
+   "box": [
+    17.4,
+    102.3,
+    11.0,
+    14.6
+   ],
+   "fill": "$well",
+   "radius": 1
+  },
+  {
+   "text": "OUT L",
+   "at": [
+    10.7,
+    104.6
+   ],
+   "cap": 2.0,
+   "length": 7.6,
+   "color": "$onWell"
+  },
+  {
+   "text": "OUT R",
+   "at": [
+    22.9,
+    104.6
+   ],
+   "cap": 2.0,
+   "length": 7.8,
+   "color": "$onWell"
+  },
+  {
+   "text": "FLOW",
+   "at": [
+    48.12,
+    60.99
+   ],
+   "cap": 2.0,
+   "length": 8.600000000000001,
+   "color": "$onWell",
+   "badge": {
+    "fill": "$rose",
+    "shape": "box",
+    "width": 10.8,
+    "height": 3.5,
+    "r": 0.7
+   }
+  },
+  {
+   "text": "MALLET",
+   "at": [
+    80.98,
+    60.99
+   ],
+   "cap": 2.0,
+   "length": 10.8,
+   "color": "$onWell",
+   "badge": {
+    "fill": "$teal",
+    "shape": "box",
+    "width": 13.0,
+    "height": 3.5,
+    "r": 0.7
+   }
+  },
+  {
+   "text": "GEOMETRY",
+   "at": [
+    119.22,
+    60.99
+   ],
+   "cap": 2.0,
+   "length": 14.4
+  },
+  {
+   "text": "BRIGHTNESS",
+   "at": [
+    152.19,
+    60.99
+   ],
+   "cap": 2.0,
+   "length": 17.0
+  },
+  {
+   "text": "TIMBRE",
+   "at": [
+    40.76,
+    85.93
+   ],
+   "cap": 2.0,
+   "length": 10.0
+  },
+  {
+   "text": "TIMBRE",
+   "at": [
+    64.5,
+    85.93
+   ],
+   "cap": 2.0,
+   "length": 9.8,
+   "color": "$onWell",
+   "badge": {
+    "fill": "$rose",
+    "shape": "box",
+    "width": 12.0,
+    "height": 3.5,
+    "r": 0.7
+   }
+  },
+  {
+   "text": "TIMBRE",
+   "at": [
+    88.23,
+    85.93
+   ],
+   "cap": 2.0,
+   "length": 9.8,
+   "color": "$onWell",
+   "badge": {
+    "fill": "$teal",
+    "shape": "box",
+    "width": 12.0,
+    "height": 3.5,
+    "r": 0.7
+   }
+  },
+  {
+   "text": "DAMPING",
+   "at": [
+    111.97,
+    85.93
+   ],
+   "cap": 2.0,
+   "length": 12.4
+  },
+  {
+   "text": "POSITION",
+   "at": [
+    135.7,
+    85.93
+   ],
+   "cap": 2.0,
+   "length": 12.4
+  },
+  {
+   "text": "SPACE",
+   "at": [
+    159.55,
+    85.93
+   ],
+   "cap": 2.0,
+   "length": 8.6
+  },
+  {
+   "line": [
+    [
+     3.0,
+     119.2
+    ],
+    [
+     162.6,
+     119.2
+    ]
+   ],
+   "color": "$pale",
+   "weight": 0.6
+  },
+  {
+   "text": "−",
+   "at": [
+    35.55,
+    90.7
+   ],
+   "cap": 1.6,
+   "length": 1.5,
+   "color": "$grey"
+  },
+  {
+   "text": "+",
+   "at": [
+    41.55,
+    90.7
+   ],
+   "cap": 1.6,
+   "length": 1.6,
+   "color": "$grey"
+  },
+  {
+   "line": [
+    [
+     38.55,
+     89.6
+    ],
+    [
+     38.55,
+     91.2
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     38.55,
+     98.9
+    ],
+    [
+     38.55,
+     106.6
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3,
+   "dash": "dotted"
+  },
+  {
+   "text": "−",
+   "at": [
+    48.55,
+    90.7
+   ],
+   "cap": 1.6,
+   "length": 1.5,
+   "color": "$grey"
+  },
+  {
+   "text": "+",
+   "at": [
+    54.55,
+    90.7
+   ],
+   "cap": 1.6,
+   "length": 1.6,
+   "color": "$grey"
+  },
+  {
+   "line": [
+    [
+     51.55,
+     89.6
+    ],
+    [
+     51.55,
+     91.2
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     51.55,
+     98.9
+    ],
+    [
+     51.55,
+     106.6
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3,
+   "dash": "dotted"
+  },
+  {
+   "text": "−",
+   "at": [
+    61.5,
+    90.7
+   ],
+   "cap": 1.6,
+   "length": 1.5,
+   "color": "$grey"
+  },
+  {
+   "text": "+",
+   "at": [
+    67.5,
+    90.7
+   ],
+   "cap": 1.6,
+   "length": 1.6,
+   "color": "$grey"
+  },
+  {
+   "line": [
+    [
+     64.5,
+     89.6
+    ],
+    [
+     64.5,
+     91.2
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     64.5,
+     98.9
+    ],
+    [
+     64.5,
+     106.6
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3,
+   "dash": "dotted"
+  },
+  {
+   "text": "−",
+   "at": [
+    74.4,
+    90.7
+   ],
+   "cap": 1.6,
+   "length": 1.5,
+   "color": "$grey"
+  },
+  {
+   "text": "+",
+   "at": [
+    80.4,
+    90.7
+   ],
+   "cap": 1.6,
+   "length": 1.6,
+   "color": "$grey"
+  },
+  {
+   "line": [
+    [
+     77.4,
+     89.6
+    ],
+    [
+     77.4,
+     91.2
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     77.4,
+     98.9
+    ],
+    [
+     77.4,
+     106.6
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3,
+   "dash": "dotted"
+  },
+  {
+   "text": "−",
+   "at": [
+    87.35,
+    90.7
+   ],
+   "cap": 1.6,
+   "length": 1.5,
+   "color": "$grey"
+  },
+  {
+   "text": "+",
+   "at": [
+    93.35,
+    90.7
+   ],
+   "cap": 1.6,
+   "length": 1.6,
+   "color": "$grey"
+  },
+  {
+   "line": [
+    [
+     90.35,
+     89.6
+    ],
+    [
+     90.35,
+     91.2
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     90.35,
+     98.9
+    ],
+    [
+     90.35,
+     106.6
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3,
+   "dash": "dotted"
+  },
+  {
+   "text": "−",
+   "at": [
+    106.8,
+    90.7
+   ],
+   "cap": 1.6,
+   "length": 1.5,
+   "color": "$grey"
+  },
+  {
+   "text": "+",
+   "at": [
+    112.8,
+    90.7
+   ],
+   "cap": 1.6,
+   "length": 1.6,
+   "color": "$grey"
+  },
+  {
+   "line": [
+    [
+     109.8,
+     89.6
+    ],
+    [
+     109.8,
+     91.2
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     109.8,
+     98.9
+    ],
+    [
+     109.8,
+     106.6
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3,
+   "dash": "dotted"
+  },
+  {
+   "text": "−",
+   "at": [
+    119.7,
+    90.7
+   ],
+   "cap": 1.6,
+   "length": 1.5,
+   "color": "$grey"
+  },
+  {
+   "text": "+",
+   "at": [
+    125.7,
+    90.7
+   ],
+   "cap": 1.6,
+   "length": 1.6,
+   "color": "$grey"
+  },
+  {
+   "line": [
+    [
+     122.7,
+     89.6
+    ],
+    [
+     122.7,
+     91.2
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     122.7,
+     98.9
+    ],
+    [
+     122.7,
+     106.6
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3,
+   "dash": "dotted"
+  },
+  {
+   "text": "−",
+   "at": [
+    132.65,
+    90.7
+   ],
+   "cap": 1.6,
+   "length": 1.5,
+   "color": "$grey"
+  },
+  {
+   "text": "+",
+   "at": [
+    138.65,
+    90.7
+   ],
+   "cap": 1.6,
+   "length": 1.6,
+   "color": "$grey"
+  },
+  {
+   "line": [
+    [
+     135.65,
+     89.6
+    ],
+    [
+     135.65,
+     91.2
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     135.65,
+     98.9
+    ],
+    [
+     135.65,
+     106.6
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3,
+   "dash": "dotted"
+  },
+  {
+   "text": "−",
+   "at": [
+    145.7,
+    90.7
+   ],
+   "cap": 1.6,
+   "length": 1.5,
+   "color": "$grey"
+  },
+  {
+   "text": "+",
+   "at": [
+    151.7,
+    90.7
+   ],
+   "cap": 1.6,
+   "length": 1.6,
+   "color": "$grey"
+  },
+  {
+   "line": [
+    [
+     148.7,
+     89.6
+    ],
+    [
+     148.7,
+     91.2
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     148.7,
+     98.9
+    ],
+    [
+     148.7,
+     106.6
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3,
+   "dash": "dotted"
+  },
+  {
+   "text": "−",
+   "at": [
+    158.7,
+    90.7
+   ],
+   "cap": 1.6,
+   "length": 1.5,
+   "color": "$grey"
+  },
+  {
+   "text": "+",
+   "at": [
+    164.7,
+    90.7
+   ],
+   "cap": 1.6,
+   "length": 1.6,
+   "color": "$grey"
+  },
+  {
+   "line": [
+    [
+     161.7,
+     89.6
+    ],
+    [
+     161.7,
+     91.2
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     161.7,
+     98.9
+    ],
+    [
+     161.7,
+     106.6
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3,
+   "dash": "dotted"
+  },
+  {
+   "line": [
+    [
+     24.2,
+     21.3
+    ],
+    [
+     32.3,
+     21.3
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3,
+   "dash": "dotted"
+  },
+  {
+   "line": [
+    [
+     47.9,
+     21.3
+    ],
+    [
+     56.0,
+     21.3
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3,
+   "dash": "dotted"
+  },
+  {
+   "curve": [
+    [
+     49.6,
+     64.3
+    ],
+    [
+     51.0,
+     69
+    ],
+    [
+     51.55,
+     74
+    ],
+    [
+     51.55,
+     88.6
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3,
+   "dash": "dotted"
+  },
+  {
+   "curve": [
+    [
+     79.6,
+     64.3
+    ],
+    [
+     77.9,
+     69
+    ],
+    [
+     77.4,
+     74
+    ],
+    [
+     77.4,
+     88.6
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3,
+   "dash": "dotted"
+  },
+  {
+   "curve": [
+    [
+     120.9,
+     64.3
+    ],
+    [
+     122.3,
+     69
+    ],
+    [
+     122.7,
+     74
+    ],
+    [
+     122.7,
+     88.6
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3,
+   "dash": "dotted"
+  },
+  {
+   "curve": [
+    [
+     150.0,
+     64.3
+    ],
+    [
+     149.0,
+     69
+    ],
+    [
+     148.7,
+     74
+    ],
+    [
+     148.7,
+     88.6
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3,
+   "dash": "dotted"
+  },
+  {
+   "dot": [
+    9.55,
+    28.13
+   ],
+   "r": 1.45,
+   "color": "$ink"
+  },
+  {
+   "dot": [
+    24.5,
+    28.13
+   ],
+   "r": 1.45,
+   "color": "$ink"
+  },
+  {
+   "dot": [
+    152.19,
+    28.24
+   ],
+   "r": 1.45,
+   "color": "$ink"
+  },
+  {
+   "dot": [
+    167.13,
+    28.24
+   ],
+   "r": 1.45,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     8.65,
+     28.63
+    ],
+    [
+     9.55,
+     27.53
+    ],
+    [
+     10.45,
+     28.63
+    ]
+   ],
+   "color": "$onWell",
+   "weight": 0.25
+  },
+  {
+   "line": [
+    [
+     23.6,
+     28.73
+    ],
+    [
+     24.1,
+     27.63
+    ],
+    [
+     24.9,
+     27.63
+    ],
+    [
+     25.4,
+     28.73
+    ]
+   ],
+   "color": "$onWell",
+   "weight": 0.25
+  },
+  {
+   "text": "−",
+   "at": [
+    152.19,
+    28.24
+   ],
+   "cap": 1.6,
+   "length": 1.5,
+   "color": "$onWell"
+  },
+  {
+   "text": "+",
+   "at": [
+    167.13,
+    28.24
+   ],
+   "cap": 1.6,
+   "length": 1.6,
+   "color": "$onWell"
+  },
+  {
+   "line": [
+    [
+     158.95,
+     12.6
+    ],
+    [
+     158.95,
+     14.2
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  }
+ ]
+}

@@ -1,0 +1,696 @@
+{
+  "id": "mutable-instruments/elements",
+  "manufacturer": "Mutable Instruments",
+  "model": "Elements",
+  "variant": "",
+  "hp": 34,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Full synthesizer voice based on modal synthesis: bowed, blown or struck excitation feeds a resonator that models strings, plates, tubes and bells, with stereo reverb. It makes acoustic-like, percussive and droning textures from a gate and a pitch voltage.",
+  "does": [
+    "source",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 130,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/elements/manual/",
+    "label": "Maker manual, power: drawing 10mA from the -12V rail and 130mA from the +12V rail."
+  },
+  "ports": [
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 10.5,
+      "yMm": 64.9,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 22.75,
+      "yMm": 64.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 10.5,
+      "yMm": 80.2,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "strength",
+      "label": "STRENGTH",
+      "xMm": 22.75,
+      "yMm": 80.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "extIn1",
+      "label": "EXT IN 1",
+      "xMm": 10.5,
+      "yMm": 95.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "extIn2",
+      "label": "EXT IN 2",
+      "xMm": 22.75,
+      "yMm": 95.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 10.5,
+      "yMm": 111.35,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 22.75,
+      "yMm": 111.35,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "timbreBowCv",
+      "label": "Bow TIMBRE CV",
+      "xMm": 38.55,
+      "yMm": 111.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "flowCv",
+      "label": "FLOW CV",
+      "xMm": 51.55,
+      "yMm": 111.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "timbreBlowCv",
+      "label": "Blow TIMBRE CV",
+      "xMm": 64.5,
+      "yMm": 111.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "malletCv",
+      "label": "MALLET CV",
+      "xMm": 77.4,
+      "yMm": 111.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "timbreStrikeCv",
+      "label": "Strike TIMBRE CV",
+      "xMm": 90.35,
+      "yMm": 111.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "dampingCv",
+      "label": "DAMPING CV",
+      "xMm": 109.8,
+      "yMm": 111.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "geometryCv",
+      "label": "GEOMETRY CV",
+      "xMm": 122.7,
+      "yMm": 111.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "positionCv",
+      "label": "POSITION CV",
+      "xMm": 135.65,
+      "yMm": 111.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "brightnessCv",
+      "label": "BRIGHTNESS CV",
+      "xMm": 148.7,
+      "yMm": 111.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "spaceCv",
+      "label": "SPACE CV",
+      "xMm": 161.7,
+      "yMm": 111.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "play",
+      "label": "PLAY",
+      "xMm": 16.5,
+      "yMm": 43.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9,
+      "color": "#f4f3ee",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "contour",
+      "label": "CONTOUR",
+      "xMm": 16.35,
+      "yMm": 21.2,
+      "kind": "knob",
+      "diameterMm": 14.5,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "bow",
+      "label": "BOW",
+      "xMm": 40.1,
+      "yMm": 21.2,
+      "kind": "knob",
+      "diameterMm": 14.5,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "blow",
+      "label": "BLOW",
+      "xMm": 63.85,
+      "yMm": 21.2,
+      "kind": "knob",
+      "diameterMm": 14.5,
+      "color": "#a3124c",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#a3124c",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "strike",
+      "label": "STRIKE",
+      "xMm": 87.5,
+      "yMm": 21.2,
+      "kind": "knob",
+      "diameterMm": 14.5,
+      "color": "#00939b",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#00939b",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "flow",
+      "label": "FLOW",
+      "xMm": 47.2,
+      "yMm": 48.35,
+      "kind": "knob",
+      "diameterMm": 19,
+      "color": "#a3124c",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#a3124c",
+      "faceShare": 0.76,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "mallet",
+      "label": "MALLET",
+      "xMm": 80.15,
+      "yMm": 48.35,
+      "kind": "knob",
+      "diameterMm": 19,
+      "color": "#00939b",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#00939b",
+      "faceShare": 0.76,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "timbreBow",
+      "label": "Bow TIMBRE",
+      "xMm": 40.45,
+      "yMm": 75.55,
+      "kind": "knob",
+      "diameterMm": 14.5,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "timbreBlow",
+      "label": "Blow TIMBRE",
+      "xMm": 64.15,
+      "yMm": 75.55,
+      "kind": "knob",
+      "diameterMm": 14.5,
+      "color": "#a3124c",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#a3124c",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "timbreStrike",
+      "label": "Strike TIMBRE",
+      "xMm": 87.95,
+      "yMm": 75.55,
+      "kind": "knob",
+      "diameterMm": 14.5,
+      "color": "#00939b",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#00939b",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "coarse",
+      "label": "COARSE",
+      "xMm": 111.35,
+      "yMm": 21.2,
+      "kind": "knob",
+      "diameterMm": 14.5,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "fine",
+      "label": "FINE",
+      "xMm": 135.1,
+      "yMm": 21.2,
+      "kind": "knob",
+      "min": -2,
+      "max": 2,
+      "default": 0,
+      "diameterMm": 14.5,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "fmAmount",
+      "label": "FM",
+      "xMm": 158.95,
+      "yMm": 21.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.5,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "geometry",
+      "label": "GEOMETRY",
+      "xMm": 118.5,
+      "yMm": 48.35,
+      "kind": "knob",
+      "diameterMm": 19,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.76,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "brightness",
+      "label": "BRIGHTNESS",
+      "xMm": 151.5,
+      "yMm": 48.35,
+      "kind": "knob",
+      "diameterMm": 19,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.76,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "damping",
+      "label": "DAMPING",
+      "xMm": 111.6,
+      "yMm": 75.55,
+      "kind": "knob",
+      "diameterMm": 14.5,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "position",
+      "label": "POSITION",
+      "xMm": 135.4,
+      "yMm": 75.55,
+      "kind": "knob",
+      "diameterMm": 14.5,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "space",
+      "label": "SPACE",
+      "xMm": 159.35,
+      "yMm": 75.55,
+      "kind": "knob",
+      "diameterMm": 14.5,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "timbreBowAtten",
+      "label": "Bow TIMBRE CV amount",
+      "xMm": 38.55,
+      "yMm": 94.85,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee"
+    },
+    {
+      "id": "flowAtten",
+      "label": "FLOW CV amount",
+      "xMm": 51.55,
+      "yMm": 94.85,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee"
+    },
+    {
+      "id": "timbreBlowAtten",
+      "label": "Blow TIMBRE CV amount",
+      "xMm": 64.5,
+      "yMm": 94.85,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee"
+    },
+    {
+      "id": "malletAtten",
+      "label": "MALLET CV amount",
+      "xMm": 77.4,
+      "yMm": 94.85,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee"
+    },
+    {
+      "id": "timbreStrikeAtten",
+      "label": "Strike TIMBRE CV amount",
+      "xMm": 90.35,
+      "yMm": 94.85,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee"
+    },
+    {
+      "id": "dampingAtten",
+      "label": "DAMPING CV amount",
+      "xMm": 109.8,
+      "yMm": 94.85,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee"
+    },
+    {
+      "id": "geometryAtten",
+      "label": "GEOMETRY CV amount",
+      "xMm": 122.7,
+      "yMm": 94.85,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee"
+    },
+    {
+      "id": "positionAtten",
+      "label": "POSITION CV amount",
+      "xMm": 135.65,
+      "yMm": 94.85,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee"
+    },
+    {
+      "id": "brightnessAtten",
+      "label": "BRIGHTNESS CV amount",
+      "xMm": 148.7,
+      "yMm": 94.85,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee"
+    },
+    {
+      "id": "spaceAtten",
+      "label": "SPACE CV amount",
+      "xMm": 161.7,
+      "yMm": 94.85,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 165,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    },
+    {
+      "x": 165,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/elements/",
+      "label": "Maker documentation page, width and depth: 34HP, 25mm; front view picture used to place parts"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/elements/manual/",
+      "label": "Maker manual: controls, jacks, signal directions, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

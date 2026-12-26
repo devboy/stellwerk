@@ -1,0 +1,247 @@
+{
+ "variants": {
+  "expert-sleepers/es-8": {
+   "panel": "#17191c",
+   "ink": "#d9dbdc",
+   "screw": "#3a3c40",
+   "metal": "#a9adb3",
+   "socket": "#222428",
+   "hole": "#07080a",
+   "white": "#efefea",
+   "finish": "powder"
+  }
+ },
+ "maker": "",
+ "name": "",
+ "title": {
+  "text": "expert sleepers",
+  "at": [
+   20.32,
+   118.2
+  ],
+  "cap": 3.3,
+  "length": 35,
+  "weight": 500
+ },
+ "sign": {
+  "text": "ES-8",
+  "at": [
+   20.32,
+   122.8
+  ],
+  "cap": 3.3,
+  "length": 10
+ },
+ "screwStyle": "oval",
+ "parts": [
+  {
+   "match": "out1",
+   "label": "1",
+   "at": "left",
+   "gap": 1.7,
+   "labelCap": 3.3
+  },
+  {
+   "match": "out2",
+   "label": "2",
+   "at": "left",
+   "gap": 1.7,
+   "labelCap": 3.3
+  },
+  {
+   "match": "out3",
+   "label": "3",
+   "at": "left",
+   "gap": 1.7,
+   "labelCap": 3.3
+  },
+  {
+   "match": "out4",
+   "label": "4",
+   "at": "left",
+   "gap": 1.7,
+   "labelCap": 3.3
+  },
+  {
+   "match": "out5",
+   "label": "5",
+   "at": "left",
+   "gap": 1.7,
+   "labelCap": 3.3
+  },
+  {
+   "match": "out6",
+   "label": "6",
+   "at": "left",
+   "gap": 1.7,
+   "labelCap": 3.3
+  },
+  {
+   "match": "out7",
+   "label": "7",
+   "at": "left",
+   "gap": 1.7,
+   "labelCap": 3.3
+  },
+  {
+   "match": "out8",
+   "label": "8",
+   "at": "left",
+   "gap": 1.7,
+   "labelCap": 3.3
+  },
+  {
+   "match": "in1",
+   "label": "1",
+   "at": "left",
+   "gap": 1.7,
+   "labelCap": 3.3
+  },
+  {
+   "match": "in2",
+   "label": "2",
+   "at": "left",
+   "gap": 1.7,
+   "labelCap": 3.3
+  },
+  {
+   "match": "in3",
+   "label": "3",
+   "at": "left",
+   "gap": 1.7,
+   "labelCap": 3.3
+  },
+  {
+   "match": "in4",
+   "label": "4",
+   "at": "left",
+   "gap": 1.7,
+   "labelCap": 3.3
+  }
+ ],
+ "leds": [
+  {
+   "x": 17.7,
+   "y": 14.9,
+   "d": 2.3,
+   "color": "#c0262e"
+  },
+  {
+   "x": 17.7,
+   "y": 19.9,
+   "d": 2.3,
+   "color": "#c0262e"
+  }
+ ],
+ "print": [
+  {
+   "dot": [
+    10.2,
+    17.1
+   ],
+   "r": 2.8,
+   "color": "$screw"
+  },
+  {
+   "line": [
+    [
+     8.8,
+     17.1
+    ],
+    [
+     11.6,
+     17.1
+    ]
+   ],
+   "color": "$hole"
+  },
+  {
+   "line": [
+    [
+     10.2,
+     15.7
+    ],
+    [
+     10.2,
+     18.5
+    ]
+   ],
+   "color": "$hole"
+  },
+  {
+   "box": [
+    6,
+    23.8,
+    10.8,
+    12
+   ],
+   "fill": "$metal",
+   "radius": 0.5
+  },
+  {
+   "box": [
+    7.2,
+    24.9,
+    8.4,
+    9.8
+   ],
+   "fill": "$hole",
+   "radius": 0.4
+  },
+  {
+   "box": [
+    9.3,
+    28,
+    4.2,
+    5
+   ],
+   "fill": "$screw",
+   "radius": 0.3
+  },
+  {
+   "box": [
+    5.8,
+    37.9,
+    10.4,
+    10
+   ],
+   "fill": "$socket",
+   "radius": 0.5
+  },
+  {
+   "box": [
+    7.6,
+    39.8,
+    6,
+    6.2
+   ],
+   "fill": "$hole",
+   "radius": 0.8
+  },
+  {
+   "box": [
+    5.8,
+    52.6,
+    10.4,
+    10
+   ],
+   "fill": "$socket",
+   "radius": 0.5
+  },
+  {
+   "box": [
+    7,
+    54,
+    8,
+    7.2
+   ],
+   "fill": "$white",
+   "radius": 0.8
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ }
+}
