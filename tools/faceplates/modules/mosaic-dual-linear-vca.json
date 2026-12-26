@@ -1,0 +1,330 @@
+{
+ "variants": {
+  "mosaic/dual-linear-vca": {
+   "panel": "#1b1a1c",
+   "ink": "#f2f2f2",
+   "paper": "#ffffff",
+   "grey": "#97979a",
+   "teal": "#2ea394",
+   "blue": "#74b8e8",
+   "purple": "#9c95c6",
+   "green": "#3fdc45",
+   "finish": "satin"
+  },
+  "mosaic/dual-linear-vca/white": {
+   "panel": "#fdfdfd",
+   "ink": "#3a3a3c",
+   "paper": "#ffffff",
+   "grey": "#97979a",
+   "teal": "#2ea394",
+   "blue": "#74b8e8",
+   "purple": "#9c95c6",
+   "green": "#3fdc45",
+   "finish": "satin"
+  }
+ },
+ "name": "",
+ "maker": "",
+ "title": {
+  "at": [
+   0.6,
+   20
+  ],
+  "cap": 0.6
+ },
+ "sign": {
+  "at": [
+   0.6,
+   22
+  ],
+  "cap": 0.6
+ },
+ "screwStyle": "slot",
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 49.5,
+   "y": 13.3,
+   "d": 2.8,
+   "color": "#45e04a",
+   "lit": true
+  },
+  {
+   "x": 35.7,
+   "y": 23.5,
+   "d": 2.8,
+   "color": "#45e04a",
+   "lit": true
+  }
+ ],
+ "print": [
+  {
+   "line": [
+    [
+     25.65,
+     13.38
+    ],
+    [
+     59.42,
+     13.38
+    ]
+   ],
+   "weight": 1.75,
+   "color": "$teal"
+  },
+  {
+   "line": [
+    [
+     25.65,
+     13.38
+    ],
+    [
+     59.42,
+     13.38
+    ]
+   ],
+   "weight": 1,
+   "color": "$blue"
+  },
+  {
+   "line": [
+    [
+     25.65,
+     23.5
+    ],
+    [
+     59.42,
+     23.5
+    ]
+   ],
+   "weight": 1.75,
+   "color": "$teal"
+  },
+  {
+   "line": [
+    [
+     25.65,
+     23.5
+    ],
+    [
+     59.42,
+     23.5
+    ]
+   ],
+   "weight": 1,
+   "color": "$blue"
+  },
+  {
+   "ring": [
+    49.48,
+    13.31
+   ],
+   "r": 1.9,
+   "weight": 0.875,
+   "color": "$blue",
+   "fill": "$blue"
+  },
+  {
+   "ring": [
+    35.65,
+    23.5
+   ],
+   "r": 1.9,
+   "weight": 0.875,
+   "color": "$blue",
+   "fill": "$blue"
+  },
+  {
+   "ring": [
+    63.43,
+    13.44
+   ],
+   "r": 5.1,
+   "weight": 0.375,
+   "color": "$teal"
+  },
+  {
+   "ring": [
+    63.43,
+    23.56
+   ],
+   "r": 5.1,
+   "weight": 0.375,
+   "color": "$teal"
+  },
+  {
+   "box": [
+    3.25,
+    5.06,
+    9.5,
+    3.4
+   ],
+   "fill": "$teal",
+   "color": "$teal",
+   "radius": 1.1,
+   "free": true
+  },
+  {
+   "text": "IN 1",
+   "at": [
+    7.98,
+    6.75
+   ],
+   "cap": 1.8,
+   "length": 3.9,
+   "color": "$paper"
+  },
+  {
+   "box": [
+    17.08,
+    5.06,
+    9.5,
+    3.4
+   ],
+   "fill": "$blue",
+   "color": "$blue",
+   "radius": 1.1,
+   "free": true
+  },
+  {
+   "text": "CV 1",
+   "at": [
+    21.83,
+    6.75
+   ],
+   "cap": 1.8,
+   "length": 4.3,
+   "color": "$paper"
+  },
+  {
+   "box": [
+    58.61,
+    5.06,
+    9.5,
+    3.4
+   ],
+   "fill": "$teal",
+   "color": "$teal",
+   "radius": 1.1,
+   "free": true
+  },
+  {
+   "text": "OUT 1",
+   "at": [
+    63.37,
+    6.75
+   ],
+   "cap": 1.8,
+   "length": 5.8,
+   "color": "$paper"
+  },
+  {
+   "box": [
+    3.25,
+    28.81,
+    9.5,
+    3.4
+   ],
+   "fill": "$teal",
+   "color": "$teal",
+   "radius": 1.1,
+   "free": true
+  },
+  {
+   "text": "IN 2",
+   "at": [
+    7.98,
+    30.5
+   ],
+   "cap": 1.8,
+   "length": 4.1,
+   "color": "$paper"
+  },
+  {
+   "box": [
+    17.08,
+    28.81,
+    9.5,
+    3.4
+   ],
+   "fill": "$blue",
+   "color": "$blue",
+   "radius": 1.1,
+   "free": true
+  },
+  {
+   "text": "CV 2",
+   "at": [
+    21.83,
+    30.5
+   ],
+   "cap": 1.8,
+   "length": 4.4,
+   "color": "$paper"
+  },
+  {
+   "box": [
+    58.61,
+    28.81,
+    9.5,
+    3.4
+   ],
+   "fill": "$teal",
+   "color": "$teal",
+   "radius": 1.1,
+   "free": true
+  },
+  {
+   "text": "OUT 2",
+   "at": [
+    63.37,
+    30.5
+   ],
+   "cap": 1.8,
+   "length": 5.9,
+   "color": "$paper"
+  },
+  {
+   "box": [
+    21.2,
+    0.95,
+    28.9,
+    3.35
+   ],
+   "fill": "$teal",
+   "color": "$teal",
+   "radius": 1.1,
+   "free": true
+  },
+  {
+   "text": "DUAL LINEAR VCA",
+   "at": [
+    35.7,
+    2.65
+   ],
+   "cap": 2.3,
+   "length": 26.3,
+   "color": "$paper"
+  },
+  {
+   "text": "MOSAIC",
+   "at": [
+    35.6,
+    37.3
+   ],
+   "cap": 2.9,
+   "length": 15.8,
+   "color": "$grey"
+  }
+ ]
+}

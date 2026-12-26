@@ -1,0 +1,424 @@
+{
+  "id": "tubbutec/6equencer-1u",
+  "manufacturer": "Tubbutec",
+  "model": "6equencer 1U (Intellijel)",
+  "aliases": ["6equencer 1U", "6equencer-1U (Intellijel 1U)"],
+  "variant": "",
+  "hp": 24,
+  "panelHeightMm": 39.65,
+  "depthMm": 20,
+  "description": "A drum sequencer in the manner of the TR-606 for a 1U row, with eight trigger outputs, a key and lamp for each of sixteen steps and MIDI in and out. This is the Intellijel 1U version; there are also Pulp Logic and 3U ones.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://tubbutec.de/files/6equencer/6equencer%20-%20User%20Manual-Full%20-%201.2.pdf",
+    "label": "Tubbutec manual: supply current 20-40 mA (+12V)"
+  },
+  "ports": [
+    {
+      "id": "acOut",
+      "label": "AC Out",
+      "xMm": 9.56,
+      "yMm": 13.29,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.24,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "bdOut",
+      "label": "BD Out",
+      "xMm": 19.13,
+      "yMm": 13.29,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.24,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "sdOut",
+      "label": "SD Out",
+      "xMm": 28.69,
+      "yMm": 13.29,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.24,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "ltOut",
+      "label": "LT Out",
+      "xMm": 38.26,
+      "yMm": 13.29,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.24,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "htOut",
+      "label": "HT Out",
+      "xMm": 47.82,
+      "yMm": 13.29,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.24,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "cyOut",
+      "label": "CY Out",
+      "xMm": 57.38,
+      "yMm": 13.29,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.24,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "ohOut",
+      "label": "OH Out",
+      "xMm": 66.95,
+      "yMm": 13.29,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.24,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "chOut",
+      "label": "CH Out",
+      "xMm": 76.51,
+      "yMm": 13.29,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.24,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "clkIn",
+      "label": "CLK / MIDI In",
+      "xMm": 90.51,
+      "yMm": 13.29,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.24,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "resRsMidiOut",
+      "label": "RES / RS / MIDI Out",
+      "xMm": 100.07,
+      "yMm": 13.29,
+      "direction": "in",
+      "diameterMm": 8.24,
+      "nut": "slotted",
+      "turnDeg": 40
+    }
+  ],
+  "controls": [
+    {
+      "id": "func",
+      "label": "FUNC",
+      "xMm": 112.51,
+      "yMm": 13.06,
+      "kind": "button",
+      "diameterMm": 5.44,
+      "physicalType": "pushbutton",
+      "color": "#1c1c1f",
+      "bezel": "#0c0c0e",
+      "keycap": {
+        "widthMm": 5.13,
+        "heightMm": 5.13
+      }
+    },
+    {
+      "id": "ac",
+      "label": "AC",
+      "xMm": 9.18,
+      "yMm": 26.82,
+      "kind": "button",
+      "diameterMm": 4.98,
+      "physicalType": "pushbutton",
+      "color": "#e9e8ee",
+      "bezel": "#111113",
+      "keycap": {
+        "widthMm": 4.98,
+        "heightMm": 5.29
+      }
+    },
+    {
+      "id": "bd",
+      "label": "BD",
+      "xMm": 16.1,
+      "yMm": 26.82,
+      "kind": "button",
+      "diameterMm": 4.98,
+      "physicalType": "pushbutton",
+      "color": "#e9e8ee",
+      "bezel": "#111113",
+      "keycap": {
+        "widthMm": 4.98,
+        "heightMm": 5.29
+      }
+    },
+    {
+      "id": "sd",
+      "label": "SD",
+      "xMm": 22.94,
+      "yMm": 26.82,
+      "kind": "button",
+      "diameterMm": 4.98,
+      "physicalType": "pushbutton",
+      "color": "#e9e8ee",
+      "bezel": "#111113",
+      "keycap": {
+        "widthMm": 4.98,
+        "heightMm": 5.29
+      }
+    },
+    {
+      "id": "lt",
+      "label": "LT",
+      "xMm": 29.78,
+      "yMm": 26.82,
+      "kind": "button",
+      "diameterMm": 4.98,
+      "physicalType": "pushbutton",
+      "color": "#e9e8ee",
+      "bezel": "#111113",
+      "keycap": {
+        "widthMm": 4.98,
+        "heightMm": 5.29
+      }
+    },
+    {
+      "id": "ht",
+      "label": "HT",
+      "xMm": 36.7,
+      "yMm": 26.82,
+      "kind": "button",
+      "diameterMm": 4.98,
+      "physicalType": "pushbutton",
+      "color": "#222226",
+      "bezel": "#111113",
+      "keycap": {
+        "widthMm": 4.98,
+        "heightMm": 5.29
+      }
+    },
+    {
+      "id": "cy",
+      "label": "CY",
+      "xMm": 43.54,
+      "yMm": 26.82,
+      "kind": "button",
+      "diameterMm": 4.98,
+      "physicalType": "pushbutton",
+      "color": "#222226",
+      "bezel": "#111113",
+      "keycap": {
+        "widthMm": 4.98,
+        "heightMm": 5.29
+      }
+    },
+    {
+      "id": "oh",
+      "label": "OH",
+      "xMm": 50.46,
+      "yMm": 26.82,
+      "kind": "button",
+      "diameterMm": 4.98,
+      "physicalType": "pushbutton",
+      "color": "#222226",
+      "bezel": "#111113",
+      "keycap": {
+        "widthMm": 4.98,
+        "heightMm": 5.29
+      }
+    },
+    {
+      "id": "ch",
+      "label": "CH",
+      "xMm": 57.31,
+      "yMm": 26.82,
+      "kind": "button",
+      "diameterMm": 4.98,
+      "physicalType": "pushbutton",
+      "color": "#222226",
+      "bezel": "#111113",
+      "keycap": {
+        "widthMm": 4.98,
+        "heightMm": 5.29
+      }
+    },
+    {
+      "id": "back",
+      "label": "BACK",
+      "xMm": 64.23,
+      "yMm": 26.82,
+      "kind": "button",
+      "diameterMm": 4.98,
+      "physicalType": "pushbutton",
+      "color": "#e9e8ee",
+      "bezel": "#111113",
+      "keycap": {
+        "widthMm": 4.98,
+        "heightMm": 5.29
+      }
+    },
+    {
+      "id": "fwd",
+      "label": "FWD",
+      "xMm": 71.07,
+      "yMm": 26.82,
+      "kind": "button",
+      "diameterMm": 4.98,
+      "physicalType": "pushbutton",
+      "color": "#e9e8ee",
+      "bezel": "#111113",
+      "keycap": {
+        "widthMm": 4.98,
+        "heightMm": 5.29
+      }
+    },
+    {
+      "id": "song",
+      "label": "SONG",
+      "xMm": 77.99,
+      "yMm": 26.82,
+      "kind": "button",
+      "diameterMm": 4.98,
+      "physicalType": "pushbutton",
+      "color": "#e9e8ee",
+      "bezel": "#111113",
+      "keycap": {
+        "widthMm": 4.98,
+        "heightMm": 5.29
+      }
+    },
+    {
+      "id": "pat",
+      "label": "PAT",
+      "xMm": 84.83,
+      "yMm": 26.82,
+      "kind": "button",
+      "diameterMm": 4.98,
+      "physicalType": "pushbutton",
+      "color": "#e9e8ee",
+      "bezel": "#111113",
+      "keycap": {
+        "widthMm": 4.98,
+        "heightMm": 5.29
+      }
+    },
+    {
+      "id": "tap",
+      "label": "TAP",
+      "xMm": 91.75,
+      "yMm": 26.82,
+      "kind": "button",
+      "diameterMm": 4.98,
+      "physicalType": "pushbutton",
+      "color": "#222226",
+      "bezel": "#111113",
+      "keycap": {
+        "widthMm": 4.98,
+        "heightMm": 5.29
+      }
+    },
+    {
+      "id": "mute",
+      "label": "MUTE",
+      "xMm": 98.59,
+      "yMm": 26.82,
+      "kind": "button",
+      "diameterMm": 4.98,
+      "physicalType": "pushbutton",
+      "color": "#222226",
+      "bezel": "#111113",
+      "keycap": {
+        "widthMm": 4.98,
+        "heightMm": 5.29
+      }
+    },
+    {
+      "id": "clear",
+      "label": "CLEAR",
+      "xMm": 105.44,
+      "yMm": 26.82,
+      "kind": "button",
+      "diameterMm": 4.98,
+      "physicalType": "pushbutton",
+      "color": "#222226",
+      "bezel": "#111113",
+      "keycap": {
+        "widthMm": 4.98,
+        "heightMm": 5.29
+      }
+    },
+    {
+      "id": "lastStep",
+      "label": "L.STEP",
+      "xMm": 112.28,
+      "yMm": 26.82,
+      "kind": "button",
+      "diameterMm": 4.98,
+      "physicalType": "pushbutton",
+      "color": "#222226",
+      "bezel": "#111113",
+      "keycap": {
+        "widthMm": 4.98,
+        "heightMm": 5.29
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tubbutec.de/6equencer/",
+      "label": "Tubbutec product page: 1U and 3U versions, functions"
+    },
+    {
+      "url": "https://tubbutec.de/files/6equencer/6equencer%20-%20User%20Manual-Full%20-%201.2.pdf",
+      "label": "Tubbutec manual: 24 HP, 20 mm deep without power connector, current, jacks, keys"
+    },
+    {
+      "url": "https://tubbutec.de/wp-content/uploads/2021/04/6equencer-1U_front.jpg",
+      "label": "Tubbutec picture: front view of this format"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.39,
+      "y": 3.11
+    },
+    {
+      "x": 114.3,
+      "y": 3.11
+    },
+    {
+      "x": 7.39,
+      "y": 36.7
+    },
+    {
+      "x": 114.3,
+      "y": 36.54
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

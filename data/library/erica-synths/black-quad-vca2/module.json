@@ -235,6 +235,7 @@
       "label": "LIN/LOG 1",
       "xMm": 7.35,
       "yMm": 68.8,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -249,6 +250,7 @@
       "label": "LIN/LOG 2",
       "xMm": 19.4,
       "yMm": 68.8,
+      "turnDeg": 31,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -263,6 +265,7 @@
       "label": "LIN/LOG 3",
       "xMm": 31.45,
       "yMm": 68.8,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -277,6 +280,7 @@
       "label": "LIN/LOG 4",
       "xMm": 43.5,
       "yMm": 68.8,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

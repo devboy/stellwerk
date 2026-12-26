@@ -1,0 +1,146 @@
+{
+  "id": "after-later-audio/3-1-mixer-1u",
+  "manufacturer": "After Later Audio",
+  "model": "3:1 Mixer 1U",
+  "aliases": [
+    "3:1 Mixer",
+    "3to1 Mixer"
+  ],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 39.65,
+  "depthMm": 25,
+  "description": "Two small mixers in a 1U row, each summing three inputs to one output with a lamp that shows the signal. The first section feeds the second when patched as is, and jumpers on the back set unity or one third gain.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20250809213749/https://afterlateraudio.com/products/3-1-mixer-1u",
+    "label": "Maker product page (archived): 30 mA +12V, 30 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "in11",
+      "label": "IN 1.1",
+      "xMm": 8,
+      "yMm": 13.35,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "in12",
+      "label": "IN 1.2",
+      "xMm": 19.55,
+      "yMm": 13.35,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "in13",
+      "label": "IN 1.3",
+      "xMm": 31.8,
+      "yMm": 13.35,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 95
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 43.5,
+      "yMm": 13.35,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "in21",
+      "label": "IN 2.1",
+      "xMm": 8,
+      "yMm": 26.35,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "in22",
+      "label": "IN 2.2",
+      "xMm": 19.55,
+      "yMm": 26.35,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 110
+    },
+    {
+      "id": "in23",
+      "label": "IN 2.3",
+      "xMm": 31.8,
+      "yMm": 26.35,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 43.5,
+      "yMm": 26.35,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 70
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250809213749/https://afterlateraudio.com/products/3-1-mixer-1u",
+      "label": "Maker product page (archived): 10 HP, 30 mA +12V / 30 mA -12V, functions and front picture"
+    },
+    {
+      "url": "https://eu.elevatorsound.com/product/after-later-audio-31-1u-eurorack-mixer-module/",
+      "label": "Dealer's figure: 25 mm deep"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.35,
+      "y": 2.85
+    },
+    {
+      "x": 43.35,
+      "y": 2.85
+    },
+    {
+      "x": 7.65,
+      "y": 36.6
+    },
+    {
+      "x": 43.3,
+      "y": 36.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

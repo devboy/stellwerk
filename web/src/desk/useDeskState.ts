@@ -11,8 +11,8 @@ import { useOwnRacks } from './useOwnRacks.ts';
 
 const NO_RACKS: ReadonlyMap<string, Project> = new Map();
 
-/** The racks on the desk beside the one at hand, read once each. */
-function useOtherRacks(ids: readonly string[]): ReadonlyMap<string, Project> {
+/** Racks that are not on the desk, read once each, for what they would take of it. */
+function useOfferedRacks(ids: readonly string[]): ReadonlyMap<string, Project> {
   const [read, setRead] = useState(NO_RACKS);
   const missing = ids.filter(id => !read.has(id)).join();
   useEffect(() => {
@@ -27,6 +27,8 @@ function useOtherRacks(ids: readonly string[]): ReadonlyMap<string, Project> {
 /** What stands on the desk of the rack at hand, with all that is needed to draw and measure it. */
 export function useDeskState(
   desk: Desk | null,
+  /** The other racks on the desk, as they are now. */
+  standingRacks: ReadonlyMap<string, Project>,
   rack: string,
   project: Project | undefined,
   rackName: string,
@@ -36,13 +38,13 @@ export function useDeskState(
   const things: readonly Thing[] = desk?.things ?? [];
   const catalog = useGear(wantsGear || things.some(thing => thing.gear));
   const gear = useMemo(() => new Map(catalog.map(device => [device.id, device])), [catalog]);
-  const own = useOwnRacks(OTHER_RACKS && choosing),
-    offered = own.filter(({ id }) => id !== rack && !things.some(thing => thing.rack === id));
-  const others = useOtherRacks([
-    ...things.flatMap(thing => (thing.rack && thing.rack !== rack ? [thing.rack] : [])),
-    ...offered.map(({ id }) => id),
-  ]);
-  const racks = useMemo(() => (project ? new Map([...others, [rack, project]]) : others), [others, rack, project]);
+  const own = useOwnRacks(OTHER_RACKS && (choosing || things.some(thing => thing.rack && thing.rack !== rack))),
+    offered = choosing ? own.filter(({ id }) => id !== rack && !things.some(thing => thing.rack === id)) : [];
+  const read = useOfferedRacks(offered.map(({ id }) => id));
+  const racks = useMemo(
+    () => new Map([...read, ...standingRacks, ...(project ? [[rack, project] as const] : [])]),
+    [read, standingRacks, rack, project],
+  );
   const footprints = useFootprints(racks);
   const atHand = things.find(thing => thing.rack === rack);
   /** The rack at hand stands on every desk, also before there is one. */
@@ -56,10 +58,15 @@ export function useDeskState(
         const device = thing.gear ? gear.get(thing.gear) : undefined,
           size = device ? { width: device.size.widthMm, depth: device.size.depthMm } : footprints.get(thing.rack ?? '');
         if (!size) return [];
-        const name = device?.model ?? (thing.rack === rack ? rackName : (racks.get(thing.rack!)?.name ?? ''));
+        // A rack is called what the list calls it, which also tells two variations apart.
+        const name =
+          device?.model ??
+          (thing.rack === rack
+            ? rackName
+            : (own.find(({ id }) => id === thing.rack)?.name ?? racks.get(thing.rack!)!.name));
         return [{ thing, name, size, place: inMillimetres(thing.place) }];
       }),
-    [onDesk, gear, footprints, racks, rack, rackName],
+    [onDesk, gear, footprints, racks, own, rack, rackName],
   );
   const parts = useMemo(
     (): DeskParts => ({ things: onDesk, project: id => racks.get(id), gear: (id): Gear | undefined => gear.get(id) }),

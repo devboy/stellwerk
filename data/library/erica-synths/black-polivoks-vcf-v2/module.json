@@ -87,6 +87,7 @@
       "label": "BP/LP",
       "xMm": 7.4,
       "yMm": 40.8,
+      "turnDeg": 3,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

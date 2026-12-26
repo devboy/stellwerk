@@ -1,0 +1,110 @@
+{
+  "id": "ritual-electronics/flexibilite",
+  "manufacturer": "Ritual Electronics",
+  "model": "Flexibilité",
+  "aliases": [
+    "RE1U002 Flexibilité",
+    "Flexibilite"
+  ],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 39.65,
+  "depthMm": 35,
+  "description": "Turns an expression pedal into a control voltage, from 0 to 5 V or swinging both ways, or lets the foot set the level of a patched signal. This is the Intellijel height; the maker builds it for Pulp Logic rows too.",
+  "does": [
+    "connection",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 7,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ritualelectronics.com/web/content/2746",
+    "label": "Maker manual: 10 mA on +12V, 7 mA on -12V"
+  },
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 2.75
+    },
+    {
+      "x": 43.3,
+      "y": 2.75
+    },
+    {
+      "x": 7.3,
+      "y": 36.7
+    },
+    {
+      "x": 43.3,
+      "y": 36.7
+    }
+  ],
+  "screwColor": "#c9a64b",
+  "ports": [
+    {
+      "id": "pedal",
+      "label": "Pedal",
+      "xMm": 9.8,
+      "yMm": 19.94,
+      "direction": "in",
+      "diameterMm": 14.6,
+      "nut": "hex",
+      "turnDeg": 0,
+      "socket": "6.35",
+      "color": "#a9a9a6",
+      "nutColor": "#b9babb"
+    },
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 26.8,
+      "yMm": 25.38,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 43.17,
+      "yMm": 25.62,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "CV",
+      "nut": "slotted",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "range",
+      "label": "Uni / Bipolar",
+      "xMm": 26.74,
+      "yMm": 13.88,
+      "kind": "switch",
+      "options": [
+        "Uni",
+        "Bipolar"
+      ],
+      "default": "Bipolar",
+      "axis": "horizontal",
+      "diameterMm": 5.2,
+      "nut": "round"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ritualelectronics.com/web/content/2746",
+      "label": "Maker manual: 10 HP, 35 mm deep, current, controls and jacks, panel drawing"
+    },
+    {
+      "url": "https://www.ritualelectronics.com/shop/1u-4/re1u002-flexibilite-12",
+      "label": "Maker product page: both 1U formats, front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,287 @@
+{
+  "id": "st-modular/lange-anna",
+  "manufacturer": "ST Modular",
+  "model": "LANGE ANNA",
+  "variant": "",
+  "hp": 84,
+  "panelHeightMm": 39.65,
+  "depthMm": 28,
+  "description": "Three buffered multiples stretched across 84 HP of a 1U row, each sending one input to four outputs spread along the case, with a bipolar level knob and signal lamps. Unpatched inputs carry a constant 5 or 10 V, so the knobs also serve as voltage sources. ST Modular builds this module in Pulp Logic format as well.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 65,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.st-modular.de/langeanna",
+    "label": "ST Modular product page: 65 mA +12V, 50 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "inCircle",
+      "label": "Circle In",
+      "xMm": 106.0,
+      "yMm": 19.82,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "slotted",
+      "turnDeg": 40,
+      "nutColor": "#d0a45c"
+    },
+    {
+      "id": "inSquare",
+      "label": "Square In",
+      "xMm": 128.04,
+      "yMm": 19.82,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "slotted",
+      "turnDeg": 40,
+      "nutColor": "#d0a45c"
+    },
+    {
+      "id": "inTriangle",
+      "label": "Triangle In",
+      "xMm": 150.09,
+      "yMm": 19.82,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "slotted",
+      "turnDeg": 40,
+      "nutColor": "#d0a45c"
+    },
+    {
+      "id": "outCircle1",
+      "label": "Circle Out 1",
+      "xMm": 172.13,
+      "yMm": 19.82,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "outSquare1",
+      "label": "Square Out 1",
+      "xMm": 194.17,
+      "yMm": 19.82,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "outTriangle1",
+      "label": "Triangle Out 1",
+      "xMm": 216.22,
+      "yMm": 19.82,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "outCircle2",
+      "label": "Circle Out 2",
+      "xMm": 238.26,
+      "yMm": 19.82,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "outSquare2",
+      "label": "Square Out 2",
+      "xMm": 260.3,
+      "yMm": 19.82,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "outTriangle2",
+      "label": "Triangle Out 2",
+      "xMm": 282.35,
+      "yMm": 19.82,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "outCircle3",
+      "label": "Circle Out 3",
+      "xMm": 304.39,
+      "yMm": 19.82,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "outSquare3",
+      "label": "Square Out 3",
+      "xMm": 326.44,
+      "yMm": 19.82,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "outTriangle3",
+      "label": "Triangle Out 3",
+      "xMm": 348.48,
+      "yMm": 19.82,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "outCircle4",
+      "label": "Circle Out 4",
+      "xMm": 370.52,
+      "yMm": 19.82,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "outSquare4",
+      "label": "Square Out 4",
+      "xMm": 392.57,
+      "yMm": 19.82,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "outTriangle4",
+      "label": "Triangle Out 4",
+      "xMm": 414.61,
+      "yMm": 19.82,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "slotted",
+      "turnDeg": 60
+    }
+  ],
+  "controls": [
+    {
+      "id": "range",
+      "label": "Constant voltage 5V/10V",
+      "xMm": 11.97,
+      "yMm": 19.82,
+      "kind": "switch",
+      "diameterMm": 5.97,
+      "physicalType": "toggle",
+      "options": [
+        "5V",
+        "10V"
+      ],
+      "default": "10V"
+    },
+    {
+      "id": "levelCircle",
+      "label": "Circle Level",
+      "xMm": 31.98,
+      "yMm": 19.82,
+      "kind": "knob",
+      "diameterMm": 10.32,
+      "color": "#c59a68",
+      "bodyColor": "#8a6a48",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#2a1d10"
+    },
+    {
+      "id": "levelSquare",
+      "label": "Square Level",
+      "xMm": 57.01,
+      "yMm": 19.82,
+      "kind": "knob",
+      "diameterMm": 10.32,
+      "color": "#c59a68",
+      "bodyColor": "#8a6a48",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#2a1d10"
+    },
+    {
+      "id": "levelTriangle",
+      "label": "Triangle Level",
+      "xMm": 82.05,
+      "yMm": 19.82,
+      "kind": "knob",
+      "diameterMm": 10.32,
+      "color": "#c59a68",
+      "bodyColor": "#8a6a48",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#2a1d10"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.st-modular.de/langeanna",
+      "label": "ST Modular product page: 84 HP, 28 mm deep, current, multiples, attenuverters, voltage switch"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/e91a50_9b6b9d5355404332ac6939985fe51066~mv2.png",
+      "label": "ST Modular panel picture: places and print"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.48,
+      "y": 2.99
+    },
+    {
+      "x": 7.48,
+      "y": 36.66
+    },
+    {
+      "x": 216.08,
+      "y": 2.99
+    },
+    {
+      "x": 216.08,
+      "y": 36.66
+    },
+    {
+      "x": 419.24,
+      "y": 2.99
+    },
+    {
+      "x": 419.24,
+      "y": 36.66
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

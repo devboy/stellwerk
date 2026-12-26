@@ -763,6 +763,7 @@
       "label": "VCO WAVE",
       "xMm": 50.5,
       "yMm": 23.27,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -777,6 +778,7 @@
       "label": "HOLD",
       "xMm": 11.66,
       "yMm": 80.68,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -791,6 +793,7 @@
       "label": "PROG TRIG to EG",
       "xMm": 31.51,
       "yMm": 80.68,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -805,6 +808,7 @@
       "label": "VCA MODE",
       "xMm": 256.65,
       "yMm": 56.78,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -819,6 +823,7 @@
       "label": "BANDS 9 & 10",
       "xMm": 256.65,
       "yMm": 80.68,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -833,6 +838,7 @@
       "label": "MODE",
       "xMm": 256.65,
       "yMm": 104.15,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

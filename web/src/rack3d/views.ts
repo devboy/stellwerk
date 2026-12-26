@@ -25,9 +25,6 @@ export const DESK_VIEW = { yaw: 0.12, pitch: 0.55, margin: 1.06 };
 /** A device is flat, so it is looked at from above its front. */
 export const THING_VIEW = { yaw: 0.14, pitch: 0.7, margin: 1.5 };
 
-/** Around the module in focus stays room for what is written there, in pixels. */
-export const FOCUS_ROOM = { beside: 330, above: 84, below: 124 };
-
 export const RACK_VIEWS: Record<RackView, { yaw: number; pitch: number; margin: number }> = {
   isometric: { yaw: 0.34, pitch: 0.28, margin: 1.12 },
   front: { yaw: 0, pitch: 0, margin: 1.12 },

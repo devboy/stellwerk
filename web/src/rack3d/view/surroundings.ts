@@ -49,13 +49,11 @@ export type SurroundingParts = {
   studioVisible(): boolean;
 };
 
-/** `first` alone is what the light was made for; `all` is what it has to reach. */
-function litBy(first: THREE.Box3, all: readonly THREE.Box3[]): Lit {
-  const whole = all.reduce((box, taken) => box.union(taken), first.clone()),
-    one = first.getSize(new THREE.Vector3()),
-    size = whole.getSize(new THREE.Vector3()),
-    { x, y, z } = whole.getCenter(new THREE.Vector3());
-  return { middle: { x, y, z }, beyond: Math.max(size.x - one.x, size.z - one.z) };
+/** The light is made for the first thing; everything else is added to it. */
+function litBy(first: THREE.Box3, others: readonly THREE.Box3[]): Lit {
+  const added = others.length ? others.reduce((box, taken) => box.union(taken), new THREE.Box3()) : null,
+    { x, y, z } = (added ?? first).clone().union(first).getCenter(new THREE.Vector3());
+  return { own: first, added, middle: { x, y, z } };
 }
 
 export function createSurroundings({
@@ -118,7 +116,7 @@ export function createSurroundings({
         // The light stays where it is while a thing is carried about under it.
         lit = litBy(
           first!.case,
-          [first!, ...others].map(({ case: taken }) => taken),
+          others.map(({ case: taken }) => taken),
         );
         const rack = all.find(item => item.kind === 'rack')!.unit;
         stand.arrange(rack.cabinet, next.desk.topY);

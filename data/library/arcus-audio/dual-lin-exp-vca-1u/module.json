@@ -1,0 +1,182 @@
+{
+  "id": "arcus-audio/dual-lin-exp-vca-1u",
+  "manufacturer": "Arcus Audio",
+  "model": "1U Dual LIN/EXP VCA",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 39.65,
+  "description": "Two VCAs in a 1U row, each switchable between linear and exponential response, with a level knob for its control voltage and a two-colour lamp for the output. The inputs are DC coupled, so it handles audio as well as control voltages.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 15,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20241226223651/https://arcusaudio.com/product/1u-dual-lin-exp-vca/",
+    "label": "Arcus Audio product page (archived): 15 mA +12V, 15 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 6.32,
+      "yMm": 13.56,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.93,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 17.87,
+      "yMm": 13.56,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.93,
+      "nut": "hex",
+      "turnDeg": 25
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 55.04,
+      "yMm": 13.45,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.93,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 6.32,
+      "yMm": 26.32,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.93,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 17.87,
+      "yMm": 26.32,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.93,
+      "nut": "hex",
+      "turnDeg": 25
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 55.04,
+      "yMm": 26.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.93,
+      "nut": "hex",
+      "turnDeg": 15
+    }
+  ],
+  "controls": [
+    {
+      "id": "cvLevel1",
+      "label": "CV 1 Level",
+      "xMm": 29.99,
+      "yMm": 13.56,
+      "kind": "knob",
+      "diameterMm": 6.41,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82
+    },
+    {
+      "id": "response1",
+      "label": "Response 1",
+      "xMm": 43.61,
+      "yMm": 11.79,
+      "kind": "switch",
+      "diameterMm": 4.58,
+      "physicalType": "toggle",
+      "nut": "round",
+      "collar": "#e8a548",
+      "axis": "horizontal",
+      "options": [
+        "LIN",
+        "EXP"
+      ],
+      "default": "LIN"
+    },
+    {
+      "id": "cvLevel2",
+      "label": "CV 2 Level",
+      "xMm": 29.99,
+      "yMm": 26.49,
+      "kind": "knob",
+      "diameterMm": 6.41,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.82
+    },
+    {
+      "id": "response2",
+      "label": "Response 2",
+      "xMm": 43.61,
+      "yMm": 27.69,
+      "kind": "switch",
+      "diameterMm": 4.58,
+      "physicalType": "toggle",
+      "nut": "round",
+      "collar": "#e8a548",
+      "axis": "horizontal",
+      "options": [
+        "LIN",
+        "EXP"
+      ],
+      "default": "LIN"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20241226223651/https://arcusaudio.com/product/1u-dual-lin-exp-vca/",
+      "label": "Arcus Audio product page (archived): 12 HP, 1U Intellijel, response switches, CV knobs, current"
+    },
+    {
+      "url": "https://arcusaudio.com/wp-content/uploads/2022/04/1U_Dual_VCA_rA_1_Square.jpg",
+      "label": "Arcus Audio picture: front view"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.53,
+      "y": 2.86
+    },
+    {
+      "x": 53.66,
+      "y": 2.86
+    },
+    {
+      "x": 7.64,
+      "y": 36.39
+    },
+    {
+      "x": 53.55,
+      "y": 36.27
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

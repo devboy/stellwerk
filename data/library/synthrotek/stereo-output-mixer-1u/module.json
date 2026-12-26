@@ -1,0 +1,207 @@
+{
+  "id": "synthrotek/stereo-output-mixer-1u",
+  "manufacturer": "Synthrotek",
+  "model": "1U Stereo Output Mixer",
+  "aliases": [
+    "Stereo Output Mixer 1U",
+    "1U Stereo Mixer"
+  ],
+  "variant": "",
+  "hp": 24,
+  "panelHeightMm": 43.18,
+  "depthMm": 32,
+  "description": "The last stage of a small rig in a Pulp Logic row: two channels of two inputs each, with level and pan, to a 3.5 mm and a 6.35 mm output. It also mixes gates and control voltages.",
+  "does": [
+    "mixer",
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 13,
+    "minus12Ma": 9.2,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://store.synthrotek.com/1u_stereo_output_mixer_kit",
+    "label": "Maker store page: +12V 13 mA, -12V 9.2 mA"
+  },
+  "screws": [
+    {
+      "x": 6.95,
+      "y": 2.65
+    },
+    {
+      "x": 114.95,
+      "y": 2.65
+    },
+    {
+      "x": 6.95,
+      "y": 40.2
+    },
+    {
+      "x": 114.95,
+      "y": 40.2
+    }
+  ],
+  "ports": [
+    {
+      "id": "a1",
+      "label": "In A1",
+      "xMm": 6.6,
+      "yMm": 13.33,
+      "direction": "in",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "a2",
+      "label": "In A2",
+      "xMm": 37.43,
+      "yMm": 13.0,
+      "direction": "in",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "b1",
+      "label": "In B1",
+      "xMm": 6.68,
+      "yMm": 28.67,
+      "direction": "in",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "b2",
+      "label": "In B2",
+      "xMm": 37.52,
+      "yMm": 28.75,
+      "direction": "in",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "out35",
+      "label": "Out 3.5mm",
+      "xMm": 111.68,
+      "yMm": 13.0,
+      "direction": "out",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out635",
+      "label": "Out 6.35mm",
+      "xMm": 111.93,
+      "yMm": 27.08,
+      "direction": "out",
+      "diameterMm": 14,
+      "nut": "hex",
+      "turnDeg": 15,
+      "socket": "6.35"
+    }
+  ],
+  "controls": [
+    {
+      "id": "gainA1",
+      "label": "Level A1",
+      "xMm": 21.93,
+      "yMm": 13.25,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#f3f3f1",
+      "bodyColor": "#e6e6e4",
+      "grip": "scalloped",
+      "markColor": "#141416",
+      "min": 0,
+      "max": 10
+    },
+    {
+      "id": "gainA2",
+      "label": "Level A2",
+      "xMm": 53.77,
+      "yMm": 13.25,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#f3f3f1",
+      "bodyColor": "#e6e6e4",
+      "grip": "scalloped",
+      "markColor": "#141416",
+      "min": 0,
+      "max": 10
+    },
+    {
+      "id": "gainB1",
+      "label": "Level B1",
+      "xMm": 21.85,
+      "yMm": 28.83,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#f3f3f1",
+      "bodyColor": "#e6e6e4",
+      "grip": "scalloped",
+      "markColor": "#141416",
+      "min": 0,
+      "max": 10
+    },
+    {
+      "id": "gainB2",
+      "label": "Level B2",
+      "xMm": 53.6,
+      "yMm": 28.83,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#f3f3f1",
+      "bodyColor": "#e6e6e4",
+      "grip": "scalloped",
+      "markColor": "#141416",
+      "min": 0,
+      "max": 10
+    },
+    {
+      "id": "panA",
+      "label": "Pan A",
+      "xMm": 94.93,
+      "yMm": 13.17,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#f3f3f1",
+      "bodyColor": "#e6e6e4",
+      "grip": "scalloped",
+      "markColor": "#141416",
+      "min": 0,
+      "max": 10
+    },
+    {
+      "id": "panB",
+      "label": "Pan B",
+      "xMm": 94.93,
+      "yMm": 28.67,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#f3f3f1",
+      "bodyColor": "#e6e6e4",
+      "grip": "scalloped",
+      "markColor": "#141416",
+      "min": 0,
+      "max": 10
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://store.synthrotek.com/1u_stereo_output_mixer_kit",
+      "label": "Maker store page: 24 HP, Pulp Logic format only, 32 mm deep, current, jacks and jumpers, front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

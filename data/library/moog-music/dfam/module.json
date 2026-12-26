@@ -886,6 +886,7 @@
       "label": "SEQ PITCH MOD",
       "xMm": 39.7,
       "yMm": 23.7,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -901,6 +902,7 @@
       "label": "HARD SYNC",
       "xMm": 39.7,
       "yMm": 56,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -915,6 +917,7 @@
       "label": "VCO 1 WAVE",
       "xMm": 111.8,
       "yMm": 23.7,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -929,6 +932,7 @@
       "label": "VCO 2 WAVE",
       "xMm": 111.8,
       "yMm": 56,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -943,6 +947,7 @@
       "label": "VCF",
       "xMm": 151.4,
       "yMm": 23.7,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -957,6 +962,7 @@
       "label": "VCA EG",
       "xMm": 225.2,
       "yMm": 23.7,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

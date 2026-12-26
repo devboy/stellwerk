@@ -285,9 +285,5 @@
       "label": "Manual (3U and 1U): three switch modes, 10 V normalling, outputs and the sum on Out 4"
     }
   ],
-  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
-  "aliases": [
-    "1U Motion MTR",
-    "Molten Motion Meter 1U"
-  ]
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
 }

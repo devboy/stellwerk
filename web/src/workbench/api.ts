@@ -211,6 +211,8 @@ export interface Workbench {
 
   /** The one sheet that is open, by the id its feature gave it. Opening one closes the others. */
   sheet: string | null;
+  /** The sheet that shows and takes keys: none while a module in focus lies over the open one. */
+  frontSheet: string | null;
   openSheet(id: string | null): void;
   /** Says something for a few seconds. */
   notify(notice: Notice): void;

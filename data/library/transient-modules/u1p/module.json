@@ -1,0 +1,114 @@
+{
+  "id": "transient-modules/u1p",
+  "manufacturer": "Transient Modules",
+  "model": "u1P",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 39.65,
+  "depthMm": 30,
+  "description": "Bernoulli gate that sends each incoming gate or trigger to one of two outputs by the odds set on the knob. A button picks direct, toggle or single behaviour.",
+  "does": [
+    "utility",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 15,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://transientmodules.com/1u-modules",
+    "label": "Maker 1U page: +12 V 15 mA, -12 V 0 mA"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 25.3,
+      "yMm": 12.85,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 139
+    },
+    {
+      "id": "outA",
+      "label": "OUT A",
+      "xMm": 41.8,
+      "yMm": 13.1,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "outB",
+      "label": "OUT B",
+      "xMm": 41.7,
+      "yMm": 26.25,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    }
+  ],
+  "controls": [
+    {
+      "id": "prob",
+      "label": "PROB",
+      "xMm": 7.8,
+      "yMm": 14,
+      "kind": "knob",
+      "diameterMm": 6.4,
+      "color": "#26262a",
+      "bodyColor": "#26262a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 25.1,
+      "yMm": 26.25,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#1b1b1d",
+      "bezel": "#141416"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://transientmodules.com/1u-modules",
+      "label": "Maker 1U page: 10 HP, Intellijel 1U size, 30 mm deep, current, front picture"
+    },
+    {
+      "url": "https://transientmodules.com/wp-content/uploads/2022/07/manual_u1P.pdf",
+      "label": "Maker manual: probability knob and the modes of the button"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 2.7
+    },
+    {
+      "x": 43.45,
+      "y": 2.7
+    },
+    {
+      "x": 7.45,
+      "y": 36.8
+    },
+    {
+      "x": 43.45,
+      "y": 36.8
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

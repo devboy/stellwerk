@@ -326,6 +326,7 @@
       "default": "off",
       "xMm": 9.9,
       "yMm": 27.3,
+      "turnDeg": 41,
       "diameterMm": 6.4
     },
     {
@@ -341,6 +342,7 @@
       "default": "off",
       "xMm": 9.9,
       "yMm": 45.5,
+      "turnDeg": 41,
       "diameterMm": 6.4
     },
     {
@@ -398,6 +400,7 @@
       "default": "off",
       "xMm": 30.4,
       "yMm": 27.3,
+      "turnDeg": 41,
       "diameterMm": 6.4
     },
     {
@@ -413,6 +416,7 @@
       "default": "off",
       "xMm": 30.4,
       "yMm": 45.5,
+      "turnDeg": 41,
       "diameterMm": 6.4
     },
     {
@@ -470,6 +474,7 @@
       "default": "off",
       "xMm": 50.7,
       "yMm": 27.3,
+      "turnDeg": 41,
       "diameterMm": 6.4
     },
     {
@@ -485,6 +490,7 @@
       "default": "off",
       "xMm": 50.7,
       "yMm": 45.5,
+      "turnDeg": 41,
       "diameterMm": 6.4
     },
     {
@@ -542,6 +548,7 @@
       "default": "off",
       "xMm": 71.1,
       "yMm": 27.3,
+      "turnDeg": 41,
       "diameterMm": 6.4
     },
     {
@@ -557,6 +564,7 @@
       "default": "off",
       "xMm": 71.1,
       "yMm": 45.5,
+      "turnDeg": 41,
       "diameterMm": 6.4
     },
     {
@@ -614,6 +622,7 @@
       "default": "off",
       "xMm": 91.6,
       "yMm": 27.3,
+      "turnDeg": 41,
       "diameterMm": 6.4
     },
     {
@@ -629,6 +638,7 @@
       "default": "off",
       "xMm": 91.6,
       "yMm": 45.5,
+      "turnDeg": 41,
       "diameterMm": 6.4
     },
     {
@@ -686,6 +696,7 @@
       "default": "off",
       "xMm": 111.9,
       "yMm": 27.3,
+      "turnDeg": 41,
       "diameterMm": 6.4
     },
     {
@@ -701,6 +712,7 @@
       "default": "off",
       "xMm": 111.9,
       "yMm": 45.5,
+      "turnDeg": 41,
       "diameterMm": 6.4
     },
     {
@@ -758,6 +770,7 @@
       "default": "off",
       "xMm": 132.2,
       "yMm": 27.3,
+      "turnDeg": 41,
       "diameterMm": 6.4
     },
     {
@@ -773,6 +786,7 @@
       "default": "off",
       "xMm": 132.2,
       "yMm": 45.5,
+      "turnDeg": 41,
       "diameterMm": 6.4
     },
     {
@@ -830,6 +844,7 @@
       "default": "off",
       "xMm": 152.6,
       "yMm": 27.3,
+      "turnDeg": 41,
       "diameterMm": 6.4
     },
     {
@@ -845,6 +860,7 @@
       "default": "off",
       "xMm": 152.6,
       "yMm": 45.5,
+      "turnDeg": 41,
       "diameterMm": 6.4
     },
     {
@@ -902,6 +918,7 @@
       "default": "2V",
       "xMm": 173.4,
       "yMm": 66.4,
+      "turnDeg": 41,
       "diameterMm": 6.4
     },
     {

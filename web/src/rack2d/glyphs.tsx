@@ -72,7 +72,11 @@ export function controlGlyph(
   if (control.kind === 'switch')
     return (
       <g>
-        <circle r={radius * 0.72} className="rack2d-knob" />
+        <circle
+          r={radius * 0.72}
+          className="rack2d-knob"
+          style={control.nutColor ? { fill: control.nutColor } : undefined}
+        />
         <line
           x1="0"
           y1="0"

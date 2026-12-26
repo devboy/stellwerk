@@ -1,0 +1,143 @@
+{
+  "id": "after-later-audio/filthy-1u",
+  "manufacturer": "After Later Audio",
+  "model": "FiLThy 1U",
+  "aliases": ["FiLThy", "FiLThy Water Filter", "FiLThy Water Filter 1U"],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "description": "A four pole multimode filter in a 1U row with low pass, band pass and high pass outputs at once. Resonance can be set by voltage and reaches self oscillation.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 39,
+    "minus12Ma": 39,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20251010143750/https://afterlateraudio.com/products/filthy-1u",
+    "label": "Maker product page (archived): 39 mA +12V, 39 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "audio",
+      "label": "AUDIO",
+      "xMm": 40.9,
+      "yMm": 13.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 170
+    },
+    {
+      "id": "resCv",
+      "label": "RES CV",
+      "xMm": 52.65,
+      "yMm": 13.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 110
+    },
+    {
+      "id": "freqCv",
+      "label": "FREQ CV",
+      "xMm": 65.1,
+      "yMm": 13.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 155
+    },
+    {
+      "id": "hpf",
+      "label": "HPF",
+      "xMm": 41.1,
+      "yMm": 25.85,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 170
+    },
+    {
+      "id": "bpf",
+      "label": "BPF",
+      "xMm": 53.1,
+      "yMm": 26.05,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 110
+    },
+    {
+      "id": "lpf",
+      "label": "LPF",
+      "xMm": 64.75,
+      "yMm": 26.05,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 70
+    }
+  ],
+  "controls": [
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 9.8,
+      "yMm": 22.45,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#141518",
+      "bodyColor": "#141518",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f1ec"
+    },
+    {
+      "id": "res",
+      "label": "RES",
+      "xMm": 26.7,
+      "yMm": 22.4,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#141518",
+      "bodyColor": "#141518",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f1ec"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20251010143750/https://afterlateraudio.com/products/filthy-1u",
+      "label": "Maker product page (archived): 14 HP, 39 mA +12V / 39 mA -12V, functions and front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3.35
+    },
+    {
+      "x": 63.7,
+      "y": 3.25
+    },
+    {
+      "x": 7.9,
+      "y": 36.6
+    },
+    {
+      "x": 63.8,
+      "y": 36.1
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

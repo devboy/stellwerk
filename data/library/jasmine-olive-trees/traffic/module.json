@@ -226,6 +226,7 @@
       "label": "Mode",
       "xMm": 13.2,
       "yMm": 49.4,
+      "turnDeg": 13,
       "kind": "switch",
       "options": [
         "Groove",
@@ -240,6 +241,7 @@
       "label": "Range",
       "xMm": 12.8,
       "yMm": 81.4,
+      "turnDeg": 31,
       "kind": "switch",
       "options": [
         "Uni",

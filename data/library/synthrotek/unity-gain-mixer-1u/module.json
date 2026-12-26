@@ -1,0 +1,154 @@
+{
+  "id": "synthrotek/unity-gain-mixer-1u",
+  "manufacturer": "Synthrotek",
+  "model": "1U Unity Gain Mixer",
+  "aliases": [
+    "Unity Gain Mixer 1U"
+  ],
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 39.65,
+  "depthMm": 32,
+  "description": "Two four-input adders, A and B, that sum control voltages or audio at unity gain. Handy for stacking pitch offsets or merging several gates into one.",
+  "does": [
+    "mixer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 18,
+    "minus12Ma": 18,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://store.synthrotek.com/1u_unity_gain_mixer_kit",
+    "label": "Maker store page: +12V 18 mA, -12V 18 mA"
+  },
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 2.6
+    },
+    {
+      "x": 95.0,
+      "y": 2.6
+    },
+    {
+      "x": 7.3,
+      "y": 37.0
+    },
+    {
+      "x": 95.0,
+      "y": 37.0
+    }
+  ],
+  "ports": [
+    {
+      "id": "a1",
+      "label": "In A1",
+      "xMm": 9.17,
+      "yMm": 13.93,
+      "direction": "in",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "a2",
+      "label": "In A2",
+      "xMm": 24.7,
+      "yMm": 13.93,
+      "direction": "in",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "a3",
+      "label": "In A3",
+      "xMm": 40.3,
+      "yMm": 13.93,
+      "direction": "in",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 5
+    },
+    {
+      "id": "a4",
+      "label": "In A4",
+      "xMm": 55.63,
+      "yMm": 13.93,
+      "direction": "in",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "outA",
+      "label": "Out A",
+      "xMm": 94.57,
+      "yMm": 14.0,
+      "direction": "out",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "b1",
+      "label": "In B1",
+      "xMm": 9.17,
+      "yMm": 26.13,
+      "direction": "in",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "b2",
+      "label": "In B2",
+      "xMm": 24.7,
+      "yMm": 26.13,
+      "direction": "in",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 5
+    },
+    {
+      "id": "b3",
+      "label": "In B3",
+      "xMm": 40.1,
+      "yMm": 26.13,
+      "direction": "in",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 5
+    },
+    {
+      "id": "b4",
+      "label": "In B4",
+      "xMm": 55.63,
+      "yMm": 26.13,
+      "direction": "in",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "outB",
+      "label": "Out B",
+      "xMm": 94.57,
+      "yMm": 26.13,
+      "direction": "out",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 20
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://store.synthrotek.com/1u_unity_gain_mixer_kit",
+      "label": "Maker store page: 20 HP, 32 mm deep, current, one panel for Intellijel and Pulp Logic rows, front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

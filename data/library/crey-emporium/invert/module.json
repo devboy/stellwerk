@@ -1,0 +1,68 @@
+{
+  "id": "crey-emporium/invert",
+  "manufacturer": "Crey Emporium",
+  "model": "Invert",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 39.65,
+  "depthMm": 42,
+  "description": "A 2 HP signal inverter for a 1U row that flips whatever is patched into the top jack. It works with audio and control voltages, for instance to turn a rising envelope into a falling one.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 2,
+    "minus12Ma": 3,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://crey.space/products/invert",
+    "label": "Crey Emporium product page: 2 mA +12V, 3 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 5.03,
+      "yMm": 14.56,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.92,
+      "nut": "slotted",
+      "turnDeg": 0,
+      "nutColor": "#d2a50c",
+      "sleeveColor": "#f4f4f2"
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 5.03,
+      "yMm": 24.97,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.92,
+      "nut": "slotted",
+      "turnDeg": 0,
+      "nutColor": "#d2a50c",
+      "sleeveColor": "#f4f4f2"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://crey.space/products/invert",
+      "label": "Crey Emporium product page: 2 HP, 1U Intellijel, depth, current, front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 2.89
+    },
+    {
+      "x": 7.6,
+      "y": 36.7
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

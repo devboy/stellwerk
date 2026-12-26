@@ -44,7 +44,8 @@ export function useProject() {
     ),
   );
   const state = useSyncExternalStore(racks.subscribe, racks.state);
-  const desk = useSyncExternalStore(racks.subscribe, racks.desk);
+  const desk = useSyncExternalStore(racks.subscribe, racks.desk),
+    otherRacks = useSyncExternalStore(racks.subscribe, racks.others);
   useEffect(() => {
     // The one used last may be gone, as after other data was opened.
     void racks.take(lastRack()).then(opened => opened || racks.take(null));
@@ -82,6 +83,7 @@ export function useProject() {
     open: racks.take,
     commit: racks.commit,
     desk,
+    otherRacks,
     changeDesk: racks.changeDesk,
     changeBoth: racks.changeBoth,
     changeTogether: racks.changeTogether,

@@ -116,6 +116,7 @@
       "label": "Slope",
       "xMm": 15.33,
       "yMm": 67.51,
+      "turnDeg": 43,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -145,7 +146,12 @@
     },
     {
       "id": "silver",
-      "name": "Silver"
+      "name": "Silver",
+      "controls": {
+        "slope": {
+          "turnDeg": 30
+        }
+      }
     }
   ],
   "defaultVariant": "black"

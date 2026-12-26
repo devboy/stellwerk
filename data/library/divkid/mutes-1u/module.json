@@ -1,0 +1,228 @@
+{
+  "id": "divkid/mutes-1u",
+  "manufacturer": "DivKid",
+  "model": "Mutes mk2 1U",
+  "aliases": [
+    "Mutes mk2 (1U)",
+    "Mutes 1U"
+  ],
+  "variant": "",
+  "hp": 24,
+  "panelHeightMm": 39.65,
+  "depthMm": 20,
+  "description": "Four muting channels laid out for the 1U row, each with a sprung three-way switch and a lamp, with inputs that cascade so one signal can feed several outputs. It suits dropping parts in and out by hand.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://divkidvideo.com/mutes-mk2/",
+    "label": "Maker page: 40mA of +12V and 15mA of -12V"
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 71.5,
+      "yMm": 15,
+      "direction": "out",
+      "diameterMm": 9.2,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 35,
+      "nutColor": "#b81f28",
+      "sleeveColor": "#c4c6ca"
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 84.5,
+      "yMm": 15,
+      "direction": "out",
+      "diameterMm": 9.2,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 135,
+      "nutColor": "#b81f28",
+      "sleeveColor": "#c4c6ca"
+    },
+    {
+      "id": "out3",
+      "label": "Out 3",
+      "xMm": 97.5,
+      "yMm": 15,
+      "direction": "out",
+      "diameterMm": 9.2,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 35,
+      "nutColor": "#b81f28",
+      "sleeveColor": "#c4c6ca"
+    },
+    {
+      "id": "out4",
+      "label": "Out 4",
+      "xMm": 110.6,
+      "yMm": 15,
+      "direction": "out",
+      "diameterMm": 9.2,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 130,
+      "nutColor": "#b81f28",
+      "sleeveColor": "#c4c6ca"
+    },
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 71.5,
+      "yMm": 24.9,
+      "direction": "in",
+      "diameterMm": 8.6,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 60,
+      "nutColor": "#0b0b0c",
+      "sleeveColor": "#c4c6ca"
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 84.5,
+      "yMm": 24.9,
+      "direction": "in",
+      "diameterMm": 8.6,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 50,
+      "nutColor": "#0b0b0c",
+      "sleeveColor": "#c4c6ca"
+    },
+    {
+      "id": "in3",
+      "label": "In 3",
+      "xMm": 97.5,
+      "yMm": 24.9,
+      "direction": "in",
+      "diameterMm": 8.6,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 65,
+      "nutColor": "#0b0b0c",
+      "sleeveColor": "#c4c6ca"
+    },
+    {
+      "id": "in4",
+      "label": "In 4",
+      "xMm": 110.6,
+      "yMm": 24.9,
+      "direction": "in",
+      "diameterMm": 8.6,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 40,
+      "nutColor": "#0b0b0c",
+      "sleeveColor": "#c4c6ca"
+    }
+  ],
+  "controls": [
+    {
+      "id": "mute1",
+      "label": "1",
+      "xMm": 10.1,
+      "yMm": 19.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "MOMENTARY",
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "axis": "horizontal",
+      "diameterMm": 6.6,
+      "collar": "#0d0d0e"
+    },
+    {
+      "id": "mute2",
+      "label": "2",
+      "xMm": 25.5,
+      "yMm": 19.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "MOMENTARY",
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "axis": "horizontal",
+      "diameterMm": 6.6,
+      "collar": "#0d0d0e"
+    },
+    {
+      "id": "mute3",
+      "label": "3",
+      "xMm": 40.8,
+      "yMm": 19.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "MOMENTARY",
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "axis": "horizontal",
+      "diameterMm": 6.6,
+      "collar": "#0d0d0e"
+    },
+    {
+      "id": "mute4",
+      "label": "4",
+      "xMm": 56.1,
+      "yMm": 19.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "MOMENTARY",
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "axis": "horizontal",
+      "diameterMm": 6.6,
+      "collar": "#0d0d0e"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://divkidvideo.com/mutes-mk2/",
+      "label": "Maker page: 24 HP 1U panel, 20 mm deep, current, switching, LEDs, picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 3
+    },
+    {
+      "x": 114.13,
+      "y": 3
+    },
+    {
+      "x": 7.45,
+      "y": 36.65
+    },
+    {
+      "x": 114.13,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

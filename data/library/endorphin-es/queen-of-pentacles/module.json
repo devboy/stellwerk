@@ -608,6 +608,7 @@
       "physicalType": "toggle",
       "xMm": 17.53,
       "yMm": 43.34,
+      "turnDeg": 60,
       "diameterMm": 6.4,
       "options": [
         "FX OFF",
@@ -624,6 +625,7 @@
       "physicalType": "toggle",
       "xMm": 35.77,
       "yMm": 43.1,
+      "turnDeg": 60,
       "diameterMm": 6.4,
       "options": [
         "FX OFF",
@@ -640,6 +642,7 @@
       "physicalType": "toggle",
       "xMm": 54.24,
       "yMm": 42.99,
+      "turnDeg": 60,
       "diameterMm": 6.4,
       "options": [
         "FX OFF",
@@ -656,6 +659,7 @@
       "physicalType": "toggle",
       "xMm": 72.95,
       "yMm": 43.34,
+      "turnDeg": 18,
       "diameterMm": 6.4,
       "options": [
         "FX OFF",
@@ -672,6 +676,7 @@
       "physicalType": "toggle",
       "xMm": 91.19,
       "yMm": 43.45,
+      "turnDeg": 34,
       "diameterMm": 6.4,
       "options": [
         "FX OFF",
@@ -921,6 +926,20 @@
         },
         "feverCv": {
           "nutColor": "#cdb46a"
+        }
+      },
+      "controls": {
+        "sdFx": {
+          "turnDeg": 30
+        },
+        "cpFx": {
+          "turnDeg": 48
+        },
+        "s12Fx": {
+          "turnDeg": 42
+        },
+        "s34Fx": {
+          "turnDeg": 12
         }
       }
     }

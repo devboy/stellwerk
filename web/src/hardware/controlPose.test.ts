@@ -41,10 +41,11 @@ test("a selector points at its positions, which run from 7 to 5 o'clock unless t
   assert.deepEqual(detentAngles(exact).map(degrees), [-60, -10, 40, 90]);
 });
 
-test('without a setting a selector rests at its first position and a knob points up', () => {
+test('without a setting a selector rests at its first position and a knob mid-turn', () => {
   assert.equal(degrees(pointerAt(selector({ startDeg: -60, endDeg: 90 }), undefined)), -60);
   assert.equal(degrees(pointerAt(selector(), 'noon')), -150);
   assert.equal(pointerAt(control({}), undefined), 0);
+  assert.equal(degrees(pointerAt(control({ startDeg: 30, endDeg: 330 }), undefined)), 180);
 });
 
 test('a drawn faceplate shows an unnoted knob where 3D does, whatever its range or default', () => {

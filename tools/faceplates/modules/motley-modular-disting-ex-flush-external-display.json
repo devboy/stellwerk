@@ -1,0 +1,45 @@
+{
+ "variants": {
+  "motley-modular/disting-ex-flush-external-display": {
+   "panel": "#141416",
+   "ink": "#d8d8d6",
+   "edge": "#5b5d61",
+   "finish": "satin"
+  }
+ },
+ "name": "",
+ "maker": "",
+ "title": {
+  "at": [
+   20,
+   3
+  ],
+  "cap": 1
+ },
+ "sign": {
+  "at": [
+   40,
+   3
+  ],
+  "cap": 1
+ },
+ "screwStyle": "hole",
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ },
+ "print": [
+  {
+   "box": [
+    3.4,
+    7,
+    64,
+    28
+   ],
+   "radius": 1.2,
+   "color": "$edge",
+   "free": true
+  }
+ ]
+}

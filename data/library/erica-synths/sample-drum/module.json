@@ -136,6 +136,7 @@
       "label": "A/B",
       "xMm": 65.6,
       "yMm": 37.7,
+      "turnDeg": 29,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

@@ -1,0 +1,94 @@
+{
+  "id": "pulp-logic/express",
+  "manufacturer": "Pulp Logic",
+  "model": "Express",
+  "aliases": ["Express black", "Expression Pedal Tile"],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 43.18,
+  "depthMm": 30,
+  "description": "Input tile for an expression pedal that turns its movement into a control voltage. It puts a parameter of the patch under your foot.",
+  "does": [
+    "connection",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 5,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pulplogic.com/product/express/",
+    "label": "Maker product page: 6 HP, 30 mm deep, +12 V 5 mA, -12 V 5 mA, expression pedal to control voltage, tested with the Moog EP-3, front pictures"
+  },
+  "ports": [
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 15.2,
+      "yMm": 13.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 42
+    },
+    {
+      "id": "pedal",
+      "label": "Pedal",
+      "xMm": 14.9,
+      "yMm": 27.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 14.8,
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 55
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://pulplogic.com/product/express/",
+      "label": "Maker product page: 6 HP, 30 mm deep, +12 V 5 mA, -12 V 5 mA, expression pedal to control voltage, tested with the Moog EP-3, front pictures"
+    },
+    {
+      "url": "https://pulplogic.com/1u_tiles/",
+      "label": "Maker page: 1U tiles are 43.18 mm high, their power plug, rails and mounting holes"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.08,
+      "y": 2.6
+    },
+    {
+      "x": 25.4,
+      "y": 2.6
+    },
+    {
+      "x": 5.08,
+      "y": 40.6
+    },
+    {
+      "x": 25.4,
+      "y": 40.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "black-on-silver",
+      "name": "Black on Silver"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black"
+}

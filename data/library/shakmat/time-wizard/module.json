@@ -108,6 +108,7 @@
       "label": "MULTI A",
       "xMm": 4.9,
       "yMm": 14.6,
+      "turnDeg": 33,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -123,6 +124,7 @@
       "label": "CLOCK B",
       "xMm": 15.3,
       "yMm": 14.6,
+      "turnDeg": 33,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -138,6 +140,7 @@
       "label": "LOGIC A2",
       "xMm": 25.5,
       "yMm": 14.6,
+      "turnDeg": 33,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -153,6 +156,7 @@
       "label": "RESET B6",
       "xMm": 36.4,
       "yMm": 14.6,
+      "turnDeg": 33,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

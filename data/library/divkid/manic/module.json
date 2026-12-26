@@ -194,6 +194,7 @@
       "label": "Uni / Bi 1",
       "xMm": 4.8,
       "yMm": 80.1,
+      "turnDeg": 38,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -208,6 +209,7 @@
       "label": "Clip / Inverted / Fold 1",
       "xMm": 14.9,
       "yMm": 80.1,
+      "turnDeg": 50,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -223,6 +225,7 @@
       "label": "Uni / Bi 2",
       "xMm": 25.2,
       "yMm": 80.1,
+      "turnDeg": 32,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

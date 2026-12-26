@@ -1,5 +1,5 @@
 {
-  "variants": {"doepfer/a-178/silver":{"metal":"#b9bbbf","white":"#f4f4f1","core":"#5d5f63","panel":"#e2e3e5","ink":"#1a1b1d","finish":"brushed"},"doepfer/a-178/vintage":{"metal":"#b9bbbf","white":"#f4f4f1","core":"#5d5f63","panel":"#17181a","ink":"#f2f2ef","finish":"brushed"}},
+  "variants": {"doepfer/a-178/silver":{"panel":"#e2e3e5","ink":"#1a1b1d","finish":"brushed"},"doepfer/a-178/vintage":{"panel":"#17181a","ink":"#f2f2ef","finish":"brushed"}},
   "maker": "Doepfer",
   "name": "A-178 THER",
   "screwStyle": "hole",
@@ -17,11 +17,6 @@
   "print": [
     {"text":"Theremin Volt. Source","at":[18.3,8.3],"cap":2.4,"length":34.4,"weight":450},
     {"text":"Antenna","at":[21,11.9],"cap":2,"length":10.9,"weight":450},
-    {"shape":[[28.25,24.47],[23.35,30.02],[16.1,28.55],[13.75,21.53],[18.65,15.98],[25.9,17.45]],"fill":"$metal","color":"$metal"},
-    {"dot":[21,23],"r":6.2,"color":"$white"},
-    {"dot":[21,23],"r":4.6,"color":"$metal"},
-    {"dot":[21,23],"r":2.8,"color":"$core"},
-    {"dot":[21,23],"r":0.7,"color":"$ink"},
     {"text":"CV","at":[6.8,53.6],"cap":2,"length":3.7,"weight":450},
     {"text":"Out","at":[6.8,56.2],"cap":2,"length":4.4,"weight":450},
     {"text":"Gate","at":[6.8,113],"cap":2,"length":6.3,"weight":450},
