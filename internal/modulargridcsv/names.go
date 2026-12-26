@@ -82,7 +82,7 @@ func unbracketed(name string) (string, []string) {
 // lookWords say that a bracket is about the faceplate and nothing else.
 var lookWords = map[string]bool{
 	"aluminium": true, "aluminum": true, "black": true, "edition": true, "face": true, "faceplate": true, "gold": true,
-	"grey": true, "gray": true, "natural": true, "panel": true, "silver": true, "version": false, "white": true,
+	"grey": true, "gray": true, "knob": true, "knobs": true, "natural": true, "panel": true, "silver": true, "white": true,
 }
 
 // lookKey names a faceplate by what is particular about it.

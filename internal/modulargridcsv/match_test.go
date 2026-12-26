@@ -38,6 +38,7 @@ func TestFind(t *testing.T) {
 		{"Flame", "μQMCV", 5, "flame/uqmcv", ""},
 		{"make noise music", "Maths", 20, "make-noise/maths", ""},
 		{"Make Noise", "MATHS (black panel)", 20, "make-noise/maths", "black"},
+		{"Make Noise", "MATHS (white knobs)", 20, "make-noise/maths", ""},
 		{"Make Noise", "Maths (Silver)", 20, "make-noise/maths", "silver"},
 		{"Mutable Instruments", "Ripples (2020)", 8, "mutable/ripples", ""},
 		{"Intellijel Designs Inc.", "Dixie 2+", 8, "intellijel/dixie", ""},
