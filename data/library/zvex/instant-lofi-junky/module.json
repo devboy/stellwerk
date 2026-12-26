@@ -1,0 +1,223 @@
+{
+  "id": "zvex/instant-lofi-junky",
+  "manufacturer": "ZVEX",
+  "model": "Instant Lo-Fi Junky",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "A compressor and vibrato effect modelled on the maker's lo-fi looper pedal, with voltage control over the mix of compressed and warbling signal, speed, depth and dry level. It gives clean audio the sound of a warped record, from gentle chorus to seasick wobble.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 85,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://zvexmodular.com/lo-fi-junky",
+    "label": "Maker page: Power: +12: 85mA / -12: 50mA"
+  },
+  "ports": [
+    {
+      "id": "compLofiCv",
+      "label": "Comp / Lo-Fi CV",
+      "xMm": 18.5,
+      "yMm": 94.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "speedCv",
+      "label": "Speed CV",
+      "xMm": 31.3,
+      "yMm": 94.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "depthCv",
+      "label": "Depth CV",
+      "xMm": 44.8,
+      "yMm": 94.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "waveExt",
+      "label": "Wave Ext",
+      "xMm": 5.5,
+      "yMm": 110,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": -45
+    },
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 18.5,
+      "yMm": 109.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "dryWetCv",
+      "label": "Dry / Wet CV",
+      "xMm": 31.2,
+      "yMm": 110,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 44.3,
+      "yMm": 109.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": -30
+    }
+  ],
+  "controls": [
+    {
+      "id": "compLofi",
+      "label": "Comp / Lo-Fi",
+      "xMm": 11.1,
+      "yMm": 19.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.8,
+      "skirt": {
+        "color": "#1b1b1d",
+        "knob": 0.86
+      },
+      "color": "#151517",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "grip": "lobed",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "speed",
+      "label": "Speed",
+      "xMm": 38.3,
+      "yMm": 19.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.8,
+      "skirt": {
+        "color": "#1b1b1d",
+        "knob": 0.86
+      },
+      "color": "#151517",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "grip": "lobed",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "depth",
+      "label": "Depth",
+      "xMm": 10.9,
+      "yMm": 48.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.8,
+      "skirt": {
+        "color": "#1b1b1d",
+        "knob": 0.86
+      },
+      "color": "#151517",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "grip": "lobed",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "dryWet",
+      "label": "Dry / Wet",
+      "xMm": 38.2,
+      "yMm": 48.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.8,
+      "skirt": {
+        "color": "#1b1b1d",
+        "knob": 0.86
+      },
+      "color": "#151517",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "grip": "lobed",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "wave",
+      "label": "Wave shape",
+      "xMm": 5.5,
+      "yMm": 94.9,
+      "kind": "switch",
+      "options": [
+        "sine",
+        "triangle",
+        "square"
+      ],
+      "default": "triangle",
+      "diameterMm": 6.4,
+      "axis": "horizontal"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.3,
+      "y": 3
+    },
+    {
+      "x": 44.1,
+      "y": 3
+    },
+    {
+      "x": 6.3,
+      "y": 125.3
+    },
+    {
+      "x": 44.1,
+      "y": 125.3
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://zvexmodular.com/lo-fi-junky",
+      "label": "Maker page: controls, CV inputs, width, depth, current, front photo"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

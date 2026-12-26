@@ -1,0 +1,514 @@
+{
+  "id": "qu-bit-electronix/stardust",
+  "manufacturer": "Qu-Bit Electronix",
+  "model": "Stardust",
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 22,
+  "description": "A stereo looper modelled on tape: overdub layers, change speed and direction, slice and skip through the loop and add flutter, hiss and other effects. Suits turning a patch or an outside source into shifting textures.",
+  "does": [
+    "effect",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 175,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.qubitelectronix.com/s/QB_Stardust_v1-1-0.pdf",
+    "label": "Manual: +12V 175mA, -12V 8mA; product page: +12V 170mA, -12V 15mA; the larger figure per rail is used"
+  },
+  "ports": [
+    {
+      "id": "flutterCv",
+      "label": "Flutter CV",
+      "xMm": 7.4,
+      "yMm": 15.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "freeze",
+      "label": "freeze",
+      "xMm": 32.8,
+      "yMm": 15.0,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "clock",
+      "label": "clock",
+      "xMm": 58.1,
+      "yMm": 15.0,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "hissCv",
+      "label": "Hiss CV",
+      "xMm": 83.7,
+      "yMm": 15.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "inLevelCv",
+      "label": "in level",
+      "xMm": 7.4,
+      "yMm": 82.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "mixCv",
+      "label": "mix",
+      "xMm": 83.7,
+      "yMm": 82.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "leftIn",
+      "label": "left in",
+      "xMm": 7.4,
+      "yMm": 98.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "record",
+      "label": "record",
+      "xMm": 20.1,
+      "yMm": 98.5,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "play",
+      "label": "play",
+      "xMm": 32.8,
+      "yMm": 98.5,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "reset",
+      "label": "reset",
+      "xMm": 45.4,
+      "yMm": 98.5,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "reverse",
+      "label": "reverse",
+      "xMm": 58.1,
+      "yMm": 98.5,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "vOct",
+      "label": "v/oct",
+      "xMm": 71.0,
+      "yMm": 98.5,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "leftOut",
+      "label": "left out",
+      "xMm": 83.7,
+      "yMm": 98.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "rightIn",
+      "label": "right in",
+      "xMm": 7.4,
+      "yMm": 111.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "skipCv",
+      "label": "skip",
+      "xMm": 20.1,
+      "yMm": 111.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "startCv",
+      "label": "start",
+      "xMm": 32.8,
+      "yMm": 111.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "sizeCv",
+      "label": "size",
+      "xMm": 45.4,
+      "yMm": 111.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "sliceCv",
+      "label": "slice",
+      "xMm": 58.1,
+      "yMm": 111.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "nova",
+      "label": "nova",
+      "xMm": 71.0,
+      "yMm": 111.7,
+      "direction": "out",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "rightOut",
+      "label": "right out",
+      "xMm": 83.7,
+      "yMm": 111.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "flutter",
+      "label": "flutter",
+      "xMm": 11.9,
+      "yMm": 28.7,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#1d1d20",
+      "bodyColor": "#1d1d20",
+      "mark": "line",
+      "markColor": "#f2f2ef"
+    },
+    {
+      "id": "hiss",
+      "label": "hiss",
+      "xMm": 79.2,
+      "yMm": 28.7,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#1d1d20",
+      "bodyColor": "#1d1d20",
+      "mark": "line",
+      "markColor": "#f2f2ef"
+    },
+    {
+      "id": "inertia",
+      "label": "inertia",
+      "xMm": 45.4,
+      "yMm": 58.1,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#1d1d20",
+      "bodyColor": "#1d1d20",
+      "mark": "line",
+      "markColor": "#f2f2ef"
+    },
+    {
+      "id": "inLevel",
+      "label": "in level",
+      "xMm": 7.4,
+      "yMm": 65.5,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#1d1d20",
+      "bodyColor": "#1d1d20",
+      "mark": "line",
+      "markColor": "#f2f2ef"
+    },
+    {
+      "id": "mix",
+      "label": "mix",
+      "xMm": 83.9,
+      "yMm": 65.5,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#1d1d20",
+      "bodyColor": "#1d1d20",
+      "mark": "line",
+      "markColor": "#f2f2ef"
+    },
+    {
+      "id": "skip",
+      "label": "skip",
+      "xMm": 11.1,
+      "yMm": 45.6,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f2f2ef",
+      "bodyColor": "#202023",
+      "capFinish": "plastic",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.62
+    },
+    {
+      "id": "slice",
+      "label": "slice",
+      "xMm": 80.0,
+      "yMm": 45.6,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f2f2ef",
+      "bodyColor": "#202023",
+      "capFinish": "plastic",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.62
+    },
+    {
+      "id": "start",
+      "label": "start",
+      "xMm": 26.1,
+      "yMm": 62.2,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f2f2ef",
+      "bodyColor": "#202023",
+      "capFinish": "plastic",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.62
+    },
+    {
+      "id": "size",
+      "label": "size",
+      "xMm": 65.1,
+      "yMm": 62.2,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f2f2ef",
+      "bodyColor": "#202023",
+      "capFinish": "plastic",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.62
+    },
+    {
+      "id": "varispeed",
+      "label": "varispeed",
+      "xMm": 45.6,
+      "yMm": 35.3,
+      "kind": "encoder",
+      "diameterMm": 17,
+      "color": "#f2f2ef",
+      "bodyColor": "#202023",
+      "capFinish": "plastic",
+      "mark": "none",
+      "faceShare": 0.66
+    },
+    {
+      "id": "freezeButton",
+      "label": "freeze",
+      "xMm": 20.1,
+      "yMm": 15.0,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "modeButton",
+      "label": "loop mode (cassette sign)",
+      "xMm": 45.4,
+      "yMm": 15.0,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "fxModeButton",
+      "label": "FX mode (planet sign)",
+      "xMm": 71.0,
+      "yMm": 15.0,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "erase",
+      "label": "erase",
+      "xMm": 26.5,
+      "yMm": 28.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "undo",
+      "label": "undo",
+      "xMm": 64.7,
+      "yMm": 28.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "recordButton",
+      "label": "record",
+      "xMm": 20.1,
+      "yMm": 82.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "playButton",
+      "label": "play / pause",
+      "xMm": 32.8,
+      "yMm": 82.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "resetButton",
+      "label": "reset",
+      "xMm": 45.4,
+      "yMm": 82.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "reverseButton",
+      "label": "reverse",
+      "xMm": 58.1,
+      "yMm": 82.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "shift",
+      "label": "shift",
+      "xMm": 71.0,
+      "yMm": 82.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.qubitelectronix.com/shop/p/stardust",
+      "label": "Qu-Bit product page: 18HP, depth 22mm, current, front picture"
+    },
+    {
+      "url": "https://www.qubitelectronix.com/s/QB_Stardust_v1-1-0.pdf",
+      "label": "Qu-Bit manual v1.1.0: jack and control functions, current"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 83.7,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 125.5
+    },
+    {
+      "x": 83.7,
+      "y": 125.5
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

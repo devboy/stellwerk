@@ -1,0 +1,112 @@
+{
+  "id": "synthrotek/passive-mult",
+  "manufacturer": "Synthrotek",
+  "model": "Passive Mult",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 14,
+  "description": "An unpowered multiple that copies one signal to six jacks, or two signals to three jacks each when a second cable is plugged in. It suits control voltages and audio that do not need to stay exact.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 5.08,
+      "yMm": 13.4,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "out1a",
+      "label": "Output 1",
+      "xMm": 5.08,
+      "yMm": 27.4,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 25
+    },
+    {
+      "id": "out1b",
+      "label": "Output 2",
+      "xMm": 5.08,
+      "yMm": 40.7,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 55
+    },
+    {
+      "id": "out1c",
+      "label": "Output 3",
+      "xMm": 5.08,
+      "yMm": 54.5,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 5.08,
+      "yMm": 69,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "out2a",
+      "label": "Output 4",
+      "xMm": 5.08,
+      "yMm": 83,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "out2b",
+      "label": "Output 5",
+      "xMm": 5.08,
+      "yMm": 96.8,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 5
+    },
+    {
+      "id": "out2c",
+      "label": "Output 6",
+      "xMm": 5.08,
+      "yMm": 111.2,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 35
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 5.08,
+      "y": 3
+    },
+    {
+      "x": 5.08,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.synthrotek.com/2hp-passive-mult/",
+      "label": "Maker product page: 2 HP, 14 mm deep, no power draw, how the two inputs cascade, front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,387 @@
+{
+  "id": "1010music/bitbox",
+  "manufacturer": "1010music",
+  "model": "Bitbox",
+  "aliases": [
+    "Bitbox 2.0"
+  ],
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 128.5,
+  "description": "The first Bitbox sampler, with a touch screen that records, loops, slices and plays sixteen cells, fired by gates, clock or MIDI. The maker has discontinued it in favour of the mk2.",
+  "does": [
+    "source",
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 350,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://1010music.com/product/bitbox-eurorack-module-with-touchscreen",
+    "label": "Maker product page: +12V: 350mA, -12V: 0mA, 5V: 0mA"
+  },
+  "ports": [
+    {
+      "id": "midi",
+      "label": "MIDI",
+      "xMm": 12.44,
+      "yMm": 79.37,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "clock",
+      "label": "CLOCK",
+      "xMm": 12.21,
+      "yMm": 90.82,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in1",
+      "label": "IN1",
+      "xMm": 12.21,
+      "yMm": 102.27,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in2",
+      "label": "IN2",
+      "xMm": 12.1,
+      "yMm": 113.72,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fx1",
+      "label": "FX1",
+      "xMm": 119.36,
+      "yMm": 78.91,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fx2",
+      "label": "FX2",
+      "xMm": 119.25,
+      "yMm": 90.36,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out1",
+      "label": "OUT1",
+      "xMm": 119.25,
+      "yMm": 101.81,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out2",
+      "label": "OUT2",
+      "xMm": 119.14,
+      "yMm": 113.26,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv1",
+      "label": "CV trigger 1",
+      "xMm": 36.9,
+      "yMm": 79.14,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv2",
+      "label": "CV trigger 2",
+      "xMm": 51.37,
+      "yMm": 79.14,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv3",
+      "label": "CV trigger 3",
+      "xMm": 65.62,
+      "yMm": 79.14,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv4",
+      "label": "CV 4",
+      "xMm": 80.21,
+      "yMm": 79.14,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv5",
+      "label": "CV 5",
+      "xMm": 94.57,
+      "yMm": 79.14,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv6",
+      "label": "CV trigger 6",
+      "xMm": 36.9,
+      "yMm": 90.59,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv7",
+      "label": "CV trigger 7",
+      "xMm": 51.37,
+      "yMm": 90.59,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv8",
+      "label": "CV trigger 8",
+      "xMm": 65.62,
+      "yMm": 90.59,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv9",
+      "label": "CV 9",
+      "xMm": 80.21,
+      "yMm": 90.59,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv10",
+      "label": "CV 10",
+      "xMm": 94.57,
+      "yMm": 90.59,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv11",
+      "label": "CV trigger 11",
+      "xMm": 36.9,
+      "yMm": 102.04,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv12",
+      "label": "CV trigger 12",
+      "xMm": 51.37,
+      "yMm": 102.04,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv13",
+      "label": "CV trigger 13",
+      "xMm": 65.62,
+      "yMm": 102.04,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv14",
+      "label": "CV 14",
+      "xMm": 80.21,
+      "yMm": 102.04,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv15",
+      "label": "CV 15",
+      "xMm": 94.57,
+      "yMm": 102.04,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv16",
+      "label": "CV trigger 16",
+      "xMm": 36.9,
+      "yMm": 113.49,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv17",
+      "label": "CV trigger 17",
+      "xMm": 51.37,
+      "yMm": 113.49,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv18",
+      "label": "CV trigger 18",
+      "xMm": 65.62,
+      "yMm": 113.49,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv19",
+      "label": "CV 19",
+      "xMm": 80.21,
+      "yMm": 113.49,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv20",
+      "label": "CV 20",
+      "xMm": 94.57,
+      "yMm": 113.49,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "home",
+      "label": "HOME",
+      "xMm": 12.21,
+      "yMm": 17.08,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#3b393c"
+    },
+    {
+      "id": "info",
+      "label": "INFO",
+      "xMm": 119.81,
+      "yMm": 16.63,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#3b393c"
+    },
+    {
+      "id": "knobTopLeft",
+      "label": "knob top left",
+      "xMm": 12.1,
+      "yMm": 35.29,
+      "kind": "encoder",
+      "mark": "none",
+      "diameterMm": 16,
+      "color": "#161617",
+      "bodyColor": "#161617",
+      "grip": "smooth"
+    },
+    {
+      "id": "knobBottomLeft",
+      "label": "knob bottom left",
+      "xMm": 12.1,
+      "yMm": 58.42,
+      "kind": "encoder",
+      "mark": "none",
+      "diameterMm": 16,
+      "color": "#161617",
+      "bodyColor": "#161617",
+      "grip": "smooth"
+    },
+    {
+      "id": "knobTopRight",
+      "label": "knob top right",
+      "xMm": 119.36,
+      "yMm": 34.6,
+      "kind": "encoder",
+      "mark": "none",
+      "diameterMm": 16,
+      "color": "#161617",
+      "bodyColor": "#161617",
+      "grip": "smooth"
+    },
+    {
+      "id": "knobBottomRight",
+      "label": "knob bottom right",
+      "xMm": 119.36,
+      "yMm": 57.73,
+      "kind": "encoder",
+      "mark": "none",
+      "diameterMm": 16,
+      "color": "#161617",
+      "bodyColor": "#161617",
+      "grip": "smooth"
+    }
+  ],
+  "screens": [
+    {
+      "x": 29.27,
+      "y": 12.05,
+      "width": 73.38,
+      "height": 56.45,
+      "color": "#8d8d93"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 124.64,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.52
+    },
+    {
+      "x": 124.64,
+      "y": 125.52
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://1010music.com/product/bitbox-eurorack-module-with-touchscreen",
+      "label": "Maker product page: 26HP, power, front photo"
+    },
+    {
+      "url": "https://1010music.com/wp-content/uploads/2018/02/Bitbox-Users-Manual-v2-0-1.pdf",
+      "label": "Maker's 2.0 user manual: jacks, knobs, buttons, specs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

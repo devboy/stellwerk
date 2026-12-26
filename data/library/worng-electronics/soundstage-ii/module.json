@@ -1,0 +1,423 @@
+{
+  "id": "worng-electronics/soundstage-ii",
+  "manufacturer": "WORNG Electronics",
+  "model": "SoundStage II",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "A stereo mixer whose twenty-one inputs are placed in the stereo field and in a frequency band by where they are patched. It has no level knobs per input, but depth and output level under voltage control and a stereo effect send and return.",
+  "does": [
+    "mixer",
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 130,
+    "minus12Ma": 130,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.worngelectronics.com/",
+    "label": "Maker page: current draw +12V 130 mA, -12V 130 mA"
+  },
+  "ports": [
+    {
+      "id": "highIn1",
+      "label": "High 1",
+      "xMm": 7.53,
+      "yMm": 16.31,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "highIn2",
+      "label": "High 2",
+      "xMm": 21.38,
+      "yMm": 16.31,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "highIn3",
+      "label": "High 3",
+      "xMm": 35.39,
+      "yMm": 16.31,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "highIn4",
+      "label": "High 4",
+      "xMm": 49.57,
+      "yMm": 16.31,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "highIn5",
+      "label": "High 5",
+      "xMm": 63.5,
+      "yMm": 16.31,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "highMidIn1",
+      "label": "High-mid 1",
+      "xMm": 7.44,
+      "yMm": 30.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "highMidIn2",
+      "label": "High-mid 2",
+      "xMm": 21.38,
+      "yMm": 30.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "highMidIn3",
+      "label": "High-mid 3",
+      "xMm": 35.64,
+      "yMm": 30.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "highMidIn4",
+      "label": "High-mid 4",
+      "xMm": 49.57,
+      "yMm": 30.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "highMidIn5",
+      "label": "High-mid 5",
+      "xMm": 63.5,
+      "yMm": 30.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "midIn1",
+      "label": "Mid 1",
+      "xMm": 7.44,
+      "yMm": 44.42,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "midIn2",
+      "label": "Mid 2",
+      "xMm": 21.38,
+      "yMm": 44.42,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "midIn3",
+      "label": "Mid 3",
+      "xMm": 35.47,
+      "yMm": 44.42,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "midIn4",
+      "label": "Mid 4",
+      "xMm": 49.57,
+      "yMm": 44.42,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "midIn5",
+      "label": "Mid 5",
+      "xMm": 63.5,
+      "yMm": 44.42,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "lowMidIn1",
+      "label": "Low-mid 1",
+      "xMm": 14.57,
+      "yMm": 58.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "lowMidIn2",
+      "label": "Low-mid 2",
+      "xMm": 35.55,
+      "yMm": 58.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "lowMidIn3",
+      "label": "Low-mid 3",
+      "xMm": 56.61,
+      "yMm": 58.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "lowIn1",
+      "label": "Low 1",
+      "xMm": 21.7,
+      "yMm": 72.53,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "lowIn2",
+      "label": "Low 2",
+      "xMm": 35.72,
+      "yMm": 72.53,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "lowIn3",
+      "label": "Low 3",
+      "xMm": 49.73,
+      "yMm": 72.53,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "depthCv",
+      "label": "DEPTH CV",
+      "xMm": 8.92,
+      "yMm": 72.53,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "levelCv",
+      "label": "LEVEL CV",
+      "xMm": 62.52,
+      "yMm": 72.53,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "fxSendL",
+      "label": "FX send L",
+      "xMm": 28.67,
+      "yMm": 85.48,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "fxSendR",
+      "label": "FX send R",
+      "xMm": 42.52,
+      "yMm": 85.48,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "fxReturnL",
+      "label": "FX return L",
+      "xMm": 28.67,
+      "yMm": 97.19,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "fxReturnR",
+      "label": "FX return R",
+      "xMm": 42.52,
+      "yMm": 97.19,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "outL",
+      "label": "Out L",
+      "xMm": 28.67,
+      "yMm": 109,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "outR",
+      "label": "Out R",
+      "xMm": 42.52,
+      "yMm": 109,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    }
+  ],
+  "controls": [
+    {
+      "id": "depthCvAmount",
+      "label": "DEPTH CV amount",
+      "xMm": 7.77,
+      "yMm": 87.85,
+      "kind": "knob",
+      "diameterMm": 11.6,
+      "color": "#1d1e22",
+      "bodyColor": "#17181b",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#d9e2ee",
+      "min": -5,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "levelCvAmount",
+      "label": "LEVEL CV amount",
+      "xMm": 62.19,
+      "yMm": 87.85,
+      "kind": "knob",
+      "diameterMm": 11.6,
+      "color": "#1d1e22",
+      "bodyColor": "#17181b",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#d9e2ee",
+      "min": -5,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "depth",
+      "label": "DEPTH",
+      "xMm": 12.44,
+      "yMm": 109,
+      "kind": "knob",
+      "diameterMm": 13.4,
+      "color": "#1d1e22",
+      "bodyColor": "#17181b",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#d9e2ee"
+    },
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "xMm": 58.34,
+      "yMm": 109,
+      "kind": "knob",
+      "diameterMm": 13.4,
+      "color": "#1d1e22",
+      "bodyColor": "#17181b",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#d9e2ee"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.worngelectronics.com/",
+      "label": "Maker page: width, depth, current, front picture"
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/5a1bddaccc80bd0001f015dd/64de0e57df7d0876a9a58e26_SoundStage%20II%20manual%20v1.00.pdf",
+      "label": "Maker manual: jacks, controls and normalling"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

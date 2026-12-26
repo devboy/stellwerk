@@ -1,0 +1,213 @@
+{
+  "id": "verbos-electronics/amplitude-tone-controller",
+  "manufacturer": "Verbos Electronics",
+  "model": "Amplitude & Tone Controller",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "description": "The first, 16 HP form of the Verbos filter and VCA: an input gain stage into a vactrol low-pass filter and a discrete transistor VCA with exponential and linear control at once. Useful for shaping a voice, from clean level control to driven resonance.",
+  "does": [
+    "filter",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20200210082439/http://www.verboselectronics.com:80/modules/amplitudeandtonecontroller",
+    "label": "Maker's archived product page: 30mA +12, 20mA -12"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "Input",
+      "xMm": 5.97,
+      "yMm": 113.68,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "freqCv",
+      "label": "freq. c.v.",
+      "xMm": 18.47,
+      "yMm": 113.68,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "expCv",
+      "label": "exp. c.v.",
+      "xMm": 41.17,
+      "yMm": 113.68,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "linCv",
+      "label": "lin. c.v.",
+      "xMm": 62.22,
+      "yMm": 113.68,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "out",
+      "label": "Output",
+      "xMm": 74.71,
+      "yMm": 113.68,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain",
+      "label": "input gain",
+      "xMm": 14.89,
+      "yMm": 19.12,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "cutoff",
+      "label": "cutoff",
+      "xMm": 14.24,
+      "yMm": 44.11,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "resonance",
+      "label": "resonance",
+      "xMm": 14.24,
+      "yMm": 68.74,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "amplitude",
+      "label": "AMPLITUDE",
+      "xMm": 54.77,
+      "yMm": 44.11,
+      "kind": "knob",
+      "diameterMm": 29,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.8,
+      "mark": "none",
+      "skirt": {
+        "color": "#df3f2b",
+        "knob": 0.57,
+        "dot": "#f4f4f1",
+        "sign": "triangle"
+      }
+    },
+    {
+      "id": "freqCvAmount",
+      "label": "Freq. c.v. amount",
+      "xMm": 18.1,
+      "yMm": 98.61,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76,
+      "default": 5
+    },
+    {
+      "id": "expCvAmount",
+      "label": "Exp. c.v. amount",
+      "xMm": 41.17,
+      "yMm": 98.61,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76,
+      "default": 5
+    },
+    {
+      "id": "linCvAmount",
+      "label": "Lin. c.v. amount",
+      "xMm": 62.68,
+      "yMm": 98.61,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76,
+      "default": 5
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 73.7,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.8
+    },
+    {
+      "x": 73.7,
+      "y": 125.8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20200210082439/http://www.verboselectronics.com:80/modules/amplitudeandtonecontroller",
+      "label": "Maker's product page, archived: HP, current, front photo"
+    },
+    {
+      "url": "https://web.archive.org/web/20200210082439/http://www.verboselectronics.com/s/Amplitude-Tone-Controller-Tech-Sheet.pdf",
+      "label": "Maker's tech sheet, archived: functions of the controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

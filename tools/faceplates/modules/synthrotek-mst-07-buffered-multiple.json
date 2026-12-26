@@ -1,0 +1,190 @@
+{
+ "variants": {
+  "synthrotek/mst-07-buffered-multiple": {
+   "panel": "#e3e5ea",
+   "ink": "#151314",
+   "chip": "#221a18",
+   "onChip": "#f2f2f0",
+   "finish": "powder"
+  }
+ },
+ "screwStyle": "oval",
+ "title": {
+  "text": "‘07 MULT",
+  "at": [
+   10.16,
+   8.2
+  ],
+  "cap": 2.8,
+  "length": 17.5,
+  "weight": 800
+ },
+ "sign": {
+  "at": [
+   14.5,
+   121.2
+  ],
+  "cap": 1.3,
+  "length": 9
+ },
+ "parts": [
+  {
+   "match": "in*",
+   "label": "IN *",
+   "gap": 1.1,
+   "labelCap": 1.7,
+   "labelLength": 5,
+   "labelColor": "$onChip"
+  },
+  {
+   "match": "ch*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "box": [
+    1.0,
+    10.5,
+    8.2,
+    12.3
+   ],
+   "fill": "$chip",
+   "radius": 1.6
+  },
+  {
+   "box": [
+    1.0,
+    71.60000000000001,
+    8.2,
+    12.3
+   ],
+   "fill": "$chip",
+   "radius": 1.6
+  },
+  {
+   "line": [
+    [
+     5.1,
+     31
+    ],
+    [
+     5.1,
+     60.5
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "line": [
+    [
+     5.1,
+     92
+    ],
+    [
+     5.1,
+     109
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "box": [
+    11.120000000000001,
+    10.5,
+    8.2,
+    12.3
+   ],
+   "fill": "$chip",
+   "radius": 1.6
+  },
+  {
+   "box": [
+    11.120000000000001,
+    71.60000000000001,
+    8.2,
+    12.3
+   ],
+   "fill": "$chip",
+   "radius": 1.6
+  },
+  {
+   "line": [
+    [
+     15.22,
+     31
+    ],
+    [
+     15.22,
+     60.5
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "line": [
+    [
+     15.22,
+     92
+    ],
+    [
+     15.22,
+     109
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "line": [
+    [
+     9.3,
+     15.1
+    ],
+    [
+     11.1,
+     15.1
+    ]
+   ],
+   "weight": "rule",
+   "arrow": "end",
+   "headStyle": "open"
+  },
+  {
+   "line": [
+    [
+     9.3,
+     76.2
+    ],
+    [
+     11.1,
+     76.2
+    ]
+   ],
+   "weight": "rule",
+   "arrow": "end",
+   "headStyle": "open"
+  },
+  {
+   "line": [
+    [
+     15.22,
+     68
+    ],
+    [
+     15.22,
+     69.9
+    ],
+    [
+     5.1,
+     69.9
+    ],
+    [
+     5.1,
+     71.5
+    ]
+   ],
+   "weight": "rule",
+   "arrow": "end"
+  }
+ ]
+}

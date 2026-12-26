@@ -1,0 +1,700 @@
+{
+  "id": "five12/vector-sequencer",
+  "manufacturer": "Five12",
+  "model": "Vector Sequencer",
+  "variant": "",
+  "hp": 42,
+  "panelHeightMm": 128.5,
+  "depthMm": 28,
+  "description": "A performance sequencer with eight independent parts, two screens and nine encoders, covering melody, chord and drum lines with probability, modulation sequences and presets. It drives analogue voices over CV and gates and other gear over MIDI and USB.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 190,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "http://www.five12.com/hq/ProdVector",
+    "label": "Maker page: 190mA +12V, 20mA -12V (manual says 140mA +12V; the larger is used)"
+  },
+  "ports": [
+    {
+      "id": "run",
+      "label": "Run",
+      "xMm": 52.9,
+      "yMm": 16.0,
+      "direction": "both",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "clock",
+      "label": "Clock",
+      "xMm": 63.9,
+      "yMm": 16.0,
+      "direction": "both",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "reset",
+      "label": "Reset",
+      "xMm": 75.1,
+      "yMm": 16.0,
+      "direction": "both",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "ext1",
+      "label": "Ext1",
+      "xMm": 86.4,
+      "yMm": 16.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "ext2",
+      "label": "Ext2",
+      "xMm": 97.6,
+      "yMm": 16.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "pitch1",
+      "label": "Pitch1",
+      "xMm": 108.4,
+      "yMm": 16.0,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "gate1",
+      "label": "Gate1",
+      "xMm": 119.7,
+      "yMm": 16.0,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "vel1",
+      "label": "Vel1",
+      "xMm": 130.8,
+      "yMm": 16.0,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "pitch2",
+      "label": "Pitch2",
+      "xMm": 142.0,
+      "yMm": 16.0,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "gate2",
+      "label": "Gate2",
+      "xMm": 153.0,
+      "yMm": 16.0,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "vel2",
+      "label": "Vel2",
+      "xMm": 164.1,
+      "yMm": 16.0,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cvX",
+      "label": "CV-X",
+      "xMm": 175.1,
+      "yMm": 16.0,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cvY",
+      "label": "CV-Y",
+      "xMm": 186.1,
+      "yMm": 16.0,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "midi1",
+      "label": "MIDI-1",
+      "xMm": 197.3,
+      "yMm": 16.0,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "midi2",
+      "label": "MIDI-2",
+      "xMm": 208.2,
+      "yMm": 16.0,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 10
+    }
+  ],
+  "controls": [
+    {
+      "id": "runButton",
+      "label": "Run",
+      "xMm": 17.4,
+      "yMm": 30.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f2c63c"
+    },
+    {
+      "id": "rec",
+      "label": "Rec",
+      "xMm": 43.2,
+      "yMm": 30.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#d63636"
+    },
+    {
+      "id": "pitchPage",
+      "label": "Pitch",
+      "xMm": 61.4,
+      "yMm": 30.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#eeeef0"
+    },
+    {
+      "id": "gatePage",
+      "label": "Gate/Groove",
+      "xMm": 78.9,
+      "yMm": 30.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#68808f"
+    },
+    {
+      "id": "velocityPage",
+      "label": "Velocity",
+      "xMm": 96.9,
+      "yMm": 30.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#eeeef0"
+    },
+    {
+      "id": "lengthPage",
+      "label": "Len/Rpt/Rtch",
+      "xMm": 114.4,
+      "yMm": 30.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#68808f"
+    },
+    {
+      "id": "chance1",
+      "label": "Chance-1",
+      "xMm": 132.2,
+      "yMm": 30.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#141518"
+    },
+    {
+      "id": "chance2",
+      "label": "Chance-2",
+      "xMm": 149.7,
+      "yMm": 30.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#141518"
+    },
+    {
+      "id": "modulationPage",
+      "label": "Modulation",
+      "xMm": 167.5,
+      "yMm": 30.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#eeeef0"
+    },
+    {
+      "id": "seqCtl",
+      "label": "Seq Ctl",
+      "xMm": 184.6,
+      "yMm": 30.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f2c63c"
+    },
+    {
+      "id": "preset",
+      "label": "Preset/Scene",
+      "xMm": 202.3,
+      "yMm": 30.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#68808f"
+    },
+    {
+      "id": "global",
+      "label": "Global",
+      "xMm": 9.9,
+      "yMm": 72.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#eeeef0"
+    },
+    {
+      "id": "part",
+      "label": "Part",
+      "xMm": 25.3,
+      "yMm": 72.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#eeeef0"
+    },
+    {
+      "id": "shift",
+      "label": "Shift",
+      "xMm": 17.7,
+      "yMm": 89.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#141518"
+    },
+    {
+      "id": "prev",
+      "label": "Prev",
+      "xMm": 10.3,
+      "yMm": 106.0,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#68808f"
+    },
+    {
+      "id": "next",
+      "label": "Next",
+      "xMm": 25.5,
+      "yMm": 106.0,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#68808f"
+    },
+    {
+      "id": "cue",
+      "label": "Cue",
+      "xMm": 56.7,
+      "yMm": 101.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#68808f"
+    },
+    {
+      "id": "edit",
+      "label": "Edit",
+      "xMm": 79.1,
+      "yMm": 101.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#68808f"
+    },
+    {
+      "id": "skip",
+      "label": "Skip",
+      "xMm": 123.1,
+      "yMm": 101.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#68808f"
+    },
+    {
+      "id": "mute",
+      "label": "Mute",
+      "xMm": 145.2,
+      "yMm": 101.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#68808f"
+    },
+    {
+      "id": "select",
+      "label": "Select",
+      "xMm": 167.3,
+      "yMm": 101.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#68808f"
+    },
+    {
+      "id": "key1",
+      "label": "Key 1 (Dbl)",
+      "xMm": 45.2,
+      "yMm": 112.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#eeeef0"
+    },
+    {
+      "id": "key2",
+      "label": "Key 2 (Inv)",
+      "xMm": 67.7,
+      "yMm": 112.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#eeeef0"
+    },
+    {
+      "id": "key3",
+      "label": "Key 3 (Gen)",
+      "xMm": 89.9,
+      "yMm": 112.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#eeeef0"
+    },
+    {
+      "id": "key4",
+      "label": "Key 4 (Evo)",
+      "xMm": 112.1,
+      "yMm": 112.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#eeeef0"
+    },
+    {
+      "id": "key5",
+      "label": "Key 5 (Sh-L)",
+      "xMm": 134.4,
+      "yMm": 112.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#eeeef0"
+    },
+    {
+      "id": "key6",
+      "label": "Key 6 (Sh-R)",
+      "xMm": 156.2,
+      "yMm": 112.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#eeeef0"
+    },
+    {
+      "id": "key7",
+      "label": "Key 7 (Mute)",
+      "xMm": 178.3,
+      "yMm": 112.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#eeeef0"
+    },
+    {
+      "id": "key8",
+      "label": "Key 8 (Clear)",
+      "xMm": 200.0,
+      "yMm": 112.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#eeeef0"
+    },
+    {
+      "id": "encoder9",
+      "label": "9th encoder",
+      "xMm": 17.4,
+      "yMm": 51.8,
+      "kind": "encoder",
+      "diameterMm": 13,
+      "color": "#17181b",
+      "bodyColor": "#17181b",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "none"
+    },
+    {
+      "id": "encoder1",
+      "label": "Encoder 1",
+      "xMm": 45.2,
+      "yMm": 86.0,
+      "kind": "encoder",
+      "diameterMm": 12,
+      "color": "#17181b",
+      "bodyColor": "#17181b",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "none"
+    },
+    {
+      "id": "encoder2",
+      "label": "Encoder 2",
+      "xMm": 67.7,
+      "yMm": 86.0,
+      "kind": "encoder",
+      "diameterMm": 12,
+      "color": "#17181b",
+      "bodyColor": "#17181b",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "none"
+    },
+    {
+      "id": "encoder3",
+      "label": "Encoder 3",
+      "xMm": 89.7,
+      "yMm": 86.0,
+      "kind": "encoder",
+      "diameterMm": 12,
+      "color": "#17181b",
+      "bodyColor": "#17181b",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "none"
+    },
+    {
+      "id": "encoder4",
+      "label": "Encoder 4",
+      "xMm": 112.1,
+      "yMm": 86.0,
+      "kind": "encoder",
+      "diameterMm": 12,
+      "color": "#17181b",
+      "bodyColor": "#17181b",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "none"
+    },
+    {
+      "id": "encoder5",
+      "label": "Encoder 5",
+      "xMm": 134.1,
+      "yMm": 86.0,
+      "kind": "encoder",
+      "diameterMm": 12,
+      "color": "#17181b",
+      "bodyColor": "#17181b",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "none"
+    },
+    {
+      "id": "encoder6",
+      "label": "Encoder 6",
+      "xMm": 156.2,
+      "yMm": 86.0,
+      "kind": "encoder",
+      "diameterMm": 12,
+      "color": "#17181b",
+      "bodyColor": "#17181b",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "none"
+    },
+    {
+      "id": "encoder7",
+      "label": "Encoder 7",
+      "xMm": 178.3,
+      "yMm": 86.0,
+      "kind": "encoder",
+      "diameterMm": 12,
+      "color": "#17181b",
+      "bodyColor": "#17181b",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "none"
+    },
+    {
+      "id": "encoder8",
+      "label": "Encoder 8",
+      "xMm": 200.4,
+      "yMm": 86.0,
+      "kind": "encoder",
+      "diameterMm": 12,
+      "color": "#17181b",
+      "bodyColor": "#17181b",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "none"
+    }
+  ],
+  "sources": [
+    {
+      "url": "http://www.five12.com/hq/ProdVector",
+      "label": "Maker product page: 42HP, depth 28mm, current, silver panel photo"
+    },
+    {
+      "url": "https://files.five12.com/VectorUserGuideV3.0.pdf",
+      "label": "Maker user guide v3.0: functions, black panel photo"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7,
+      "y": 3
+    },
+    {
+      "x": 74.5,
+      "y": 3
+    },
+    {
+      "x": 142,
+      "y": 3
+    },
+    {
+      "x": 208,
+      "y": 3
+    },
+    {
+      "x": 7,
+      "y": 125.5
+    },
+    {
+      "x": 74.5,
+      "y": 125.5
+    },
+    {
+      "x": 142,
+      "y": 125.5
+    },
+    {
+      "x": 208,
+      "y": 125.5
+    }
+  ],
+  "screens": [
+    {
+      "x": 38.0,
+      "y": 40.5,
+      "width": 80.2,
+      "height": 21.3,
+      "color": "#14182a"
+    },
+    {
+      "x": 128.1,
+      "y": 40.5,
+      "width": 78.8,
+      "height": 21.3,
+      "color": "#14182a"
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 7.1,
+      "y": 24.7,
+      "diameterMm": 4,
+      "color": "#2a2b2e",
+      "drive": "hex"
+    },
+    {
+      "x": 18.6,
+      "y": 113.5,
+      "diameterMm": 4,
+      "color": "#2a2b2e",
+      "drive": "hex"
+    },
+    {
+      "x": 123.4,
+      "y": 112.8,
+      "diameterMm": 4,
+      "color": "#2a2b2e",
+      "drive": "hex"
+    },
+    {
+      "x": 189.1,
+      "y": 112.5,
+      "diameterMm": 4,
+      "color": "#2a2b2e",
+      "drive": "hex"
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver",
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

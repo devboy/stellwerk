@@ -1,0 +1,375 @@
+{
+  "id": "acidlab/m303",
+  "manufacturer": "Acidlab",
+  "model": "M303",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "A single analogue synth voice built around the oscillator, filter, amplifier and envelope circuits of the TB-303, with patch points between the stages. Use it for acid bass lines, or feed outside audio into its filter and amplifier.",
+  "does": [
+    "source",
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://acidlab.de/ProductAssets/M303/M303_manual_english.pdf",
+    "label": "Maker manual, voltage supply: maximum supply current +12V/50mA and -12V/20mA"
+  },
+  "ports": [
+    {
+      "id": "cvIn",
+      "label": "CV In",
+      "xMm": 8.4,
+      "yMm": 20.5,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 13,
+      "nut": "hex",
+      "turnDeg": 8,
+      "sleeveColor": "#111114"
+    },
+    {
+      "id": "slideIn",
+      "label": "Slide In",
+      "xMm": 28.6,
+      "yMm": 20.5,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 13,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#111114"
+    },
+    {
+      "id": "vcoOut",
+      "label": "VCO Out",
+      "xMm": 72.8,
+      "yMm": 20.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 13,
+      "nut": "hex",
+      "turnDeg": 15,
+      "sleeveColor": "#111114"
+    },
+    {
+      "id": "vcoCv",
+      "label": "VCO CV",
+      "xMm": 8.4,
+      "yMm": 42.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 13,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#111114"
+    },
+    {
+      "id": "vcfCv",
+      "label": "VCF CV",
+      "xMm": 72.6,
+      "yMm": 42.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 13,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#111114"
+    },
+    {
+      "id": "vcfIn",
+      "label": "VCF In",
+      "xMm": 8.4,
+      "yMm": 64.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 13,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#111114"
+    },
+    {
+      "id": "vcaIn",
+      "label": "VCA In",
+      "xMm": 72.5,
+      "yMm": 64.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 13,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#111114"
+    },
+    {
+      "id": "gateIn",
+      "label": "Gate In",
+      "xMm": 8.4,
+      "yMm": 85.9,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 13,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#111114"
+    },
+    {
+      "id": "envOut",
+      "label": "Env Out",
+      "xMm": 72.5,
+      "yMm": 85.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 13,
+      "nut": "hex",
+      "turnDeg": 35,
+      "sleeveColor": "#111114"
+    },
+    {
+      "id": "accentIn",
+      "label": "Accent In",
+      "xMm": 8.4,
+      "yMm": 107.8,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 13,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#111114"
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 72.6,
+      "yMm": 107.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 13,
+      "nut": "hex",
+      "turnDeg": 40,
+      "sleeveColor": "#111114"
+    }
+  ],
+  "controls": [
+    {
+      "id": "tune",
+      "label": "Tune",
+      "xMm": 52.3,
+      "yMm": 20.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#dfe1e4",
+      "bodyColor": "#aab0b8",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#15161a",
+      "faceShare": 0.8
+    },
+    {
+      "id": "vcoMod",
+      "label": "VCO Mod",
+      "xMm": 28.5,
+      "yMm": 42.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#dfe1e4",
+      "bodyColor": "#aab0b8",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#15161a",
+      "faceShare": 0.8
+    },
+    {
+      "id": "vcfMod",
+      "label": "VCF Mod",
+      "xMm": 52.3,
+      "yMm": 42.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#dfe1e4",
+      "bodyColor": "#aab0b8",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#15161a",
+      "faceShare": 0.8
+    },
+    {
+      "id": "cutoff",
+      "label": "Cutoff",
+      "xMm": 28.5,
+      "yMm": 64.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#dfe1e4",
+      "bodyColor": "#aab0b8",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#15161a",
+      "faceShare": 0.8
+    },
+    {
+      "id": "resonance",
+      "label": "Resonance",
+      "xMm": 52.3,
+      "yMm": 64.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#dfe1e4",
+      "bodyColor": "#aab0b8",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#15161a",
+      "faceShare": 0.8
+    },
+    {
+      "id": "envMod",
+      "label": "Env Mod",
+      "xMm": 28.5,
+      "yMm": 86.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#dfe1e4",
+      "bodyColor": "#aab0b8",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#15161a",
+      "faceShare": 0.8
+    },
+    {
+      "id": "decay",
+      "label": "Decay",
+      "xMm": 52.3,
+      "yMm": 86.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#dfe1e4",
+      "bodyColor": "#aab0b8",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#15161a",
+      "faceShare": 0.8
+    },
+    {
+      "id": "accent",
+      "label": "Accent",
+      "xMm": 28.5,
+      "yMm": 107.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#dfe1e4",
+      "bodyColor": "#aab0b8",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#15161a",
+      "faceShare": 0.8
+    },
+    {
+      "id": "volume",
+      "label": "Volume",
+      "xMm": 52.3,
+      "yMm": 107.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#dfe1e4",
+      "bodyColor": "#aab0b8",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#15161a",
+      "faceShare": 0.8
+    },
+    {
+      "id": "waveform",
+      "label": "Waveform",
+      "xMm": 40.5,
+      "yMm": 31.8,
+      "kind": "switch",
+      "options": [
+        "square",
+        "saw"
+      ],
+      "default": "square",
+      "diameterMm": 5.4,
+      "nut": "round",
+      "color": "#cfd2d6"
+    },
+    {
+      "id": "gateVca",
+      "label": "Gate / VCA",
+      "xMm": 40.5,
+      "yMm": 97.6,
+      "kind": "switch",
+      "options": [
+        "VCA",
+        "Gate"
+      ],
+      "default": "VCA",
+      "diameterMm": 5.4,
+      "nut": "round",
+      "color": "#cfd2d6"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.0,
+      "y": 2.3
+    },
+    {
+      "x": 73.8,
+      "y": 2.3
+    },
+    {
+      "x": 7.0,
+      "y": 126.3
+    },
+    {
+      "x": 73.8,
+      "y": 126.3
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://acidlab.de/",
+      "label": "Maker page: front picture, links to manual and module overview"
+    },
+    {
+      "url": "https://acidlab.de/ProductAssets/M303/M303_manual_english.pdf",
+      "label": "Maker manual: controls, jacks, current draw, front photo"
+    },
+    {
+      "url": "https://acidlab.de/ProductAssets/Modular/Module_Overview.pdf",
+      "label": "Maker module overview: width 16 HP, depth 38 mm, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

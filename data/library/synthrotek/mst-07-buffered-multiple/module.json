@@ -1,0 +1,222 @@
+{
+  "id": "synthrotek/mst-07-buffered-multiple",
+  "manufacturer": "Synthrotek",
+  "model": "MST '07 Buffered Multiple",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 33,
+  "description": "A buffered multiple with four chained channels and fourteen outputs that keeps pitch voltages exact. One input feeds every output until a cable in a later input takes over from that point.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 42,
+    "minus12Ma": 42,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.synthrotek.com/products/mst-eurorack-modules/mst-07-buffered-multiple/",
+    "label": "Maker page: Current draw V+ max 42mA, V- max 42mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 5.1,
+      "yMm": 15.1,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 15.22,
+      "yMm": 15.1,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1Out1",
+      "label": "Channel 1 output 1",
+      "xMm": 5.1,
+      "yMm": 27.4,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "ch1Out2",
+      "label": "Channel 1 output 2",
+      "xMm": 5.1,
+      "yMm": 39.9,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "ch1Out3",
+      "label": "Channel 1 output 3",
+      "xMm": 5.1,
+      "yMm": 52.1,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "ch1Out4",
+      "label": "Channel 1 output 4",
+      "xMm": 5.1,
+      "yMm": 64.2,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "ch2Out1",
+      "label": "Channel 2 output 1",
+      "xMm": 15.22,
+      "yMm": 27.4,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "ch2Out2",
+      "label": "Channel 2 output 2",
+      "xMm": 15.22,
+      "yMm": 39.9,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 50
+    },
+    {
+      "id": "ch2Out3",
+      "label": "Channel 2 output 3",
+      "xMm": 15.22,
+      "yMm": 52.1,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "ch2Out4",
+      "label": "Channel 2 output 4",
+      "xMm": 15.22,
+      "yMm": 64.2,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 5.1,
+      "yMm": 76.2,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 15.22,
+      "yMm": 76.2,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "nut": "hex"
+    },
+    {
+      "id": "ch3Out1",
+      "label": "Channel 3 output 1",
+      "xMm": 5.1,
+      "yMm": 88.7,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "ch3Out2",
+      "label": "Channel 3 output 2",
+      "xMm": 5.1,
+      "yMm": 100.6,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 50
+    },
+    {
+      "id": "ch3Out3",
+      "label": "Channel 3 output 3",
+      "xMm": 5.1,
+      "yMm": 112.6,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "ch4Out1",
+      "label": "Channel 4 output 1",
+      "xMm": 15.22,
+      "yMm": 88.7,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "ch4Out2",
+      "label": "Channel 4 output 2",
+      "xMm": 15.22,
+      "yMm": 100.6,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "ch4Out3",
+      "label": "Channel 4 output 3",
+      "xMm": 15.22,
+      "yMm": 112.6,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 50
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 7.6,
+      "y": 125.3
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.synthrotek.com/products/mst-eurorack-modules/mst-07-buffered-multiple/",
+      "label": "Maker product page: 4 HP, 33 mm deep, current, channel split and input chaining, front picture"
+    },
+    {
+      "url": "https://www.synthrotek.com/kit-assembly-instructions/mst-eurorack-modular-assembly-instructions/mst-07-buffered-multiple-assembly-instructions/",
+      "label": "Maker assembly instructions: input normalling"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,1279 @@
+{
+  "id": "acl/sinfonion",
+  "manufacturer": "ACL",
+  "model": "Sinfonion",
+  "variant": "",
+  "hp": 42,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A harmonic voltage processor with three quantisers, a four note chord generator, an arpeggiator and a chord progression sequencer, all set from dedicated buttons. It keeps every pitched part of a patch in one key and moves them through chord changes together.",
+  "does": [
+    "utility",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 160,
+    "minus12Ma": 4,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://acl-synth.com/products/sinfonion",
+    "label": "Maker product page: +12V 160 mA, -12V 4 mA, 5V 0 mA"
+  },
+  "ports": [
+    {
+      "id": "ch1In",
+      "label": "Ch 1 In",
+      "xMm": 8.9,
+      "yMm": 16.1,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "ch1Out",
+      "label": "Ch 1 Out",
+      "xMm": 21.2,
+      "yMm": 16.1,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "ch1Trig",
+      "label": "Ch 1 Trig",
+      "xMm": 33.4,
+      "yMm": 16.1,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "abIn",
+      "label": "A/B",
+      "xMm": 47.2,
+      "yMm": 16.1,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "ch2In",
+      "label": "Ch 2 In",
+      "xMm": 8.9,
+      "yMm": 29.8,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "ch2Out",
+      "label": "Ch 2 Out",
+      "xMm": 21.2,
+      "yMm": 29.8,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "ch2Trig",
+      "label": "Ch 2 Trig",
+      "xMm": 33.4,
+      "yMm": 29.8,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "rootCv",
+      "label": "Root CV",
+      "xMm": 47.2,
+      "yMm": 29.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "ch3In",
+      "label": "Ch 3 In",
+      "xMm": 8.9,
+      "yMm": 43.3,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "ch3Out",
+      "label": "Ch 3 Out",
+      "xMm": 21.2,
+      "yMm": 43.3,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "ch3Trig",
+      "label": "Ch 3 Trig",
+      "xMm": 33.4,
+      "yMm": 43.3,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "transCv",
+      "label": "Transpose CV",
+      "xMm": 47.2,
+      "yMm": 43.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 8.9,
+      "yMm": 56.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "xMm": 21.2,
+      "yMm": 56.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "in1",
+      "label": "Gate In 1",
+      "xMm": 33.4,
+      "yMm": 56.9,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "out1",
+      "label": "Gate Out 1",
+      "xMm": 47.2,
+      "yMm": 56.9,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 8.9,
+      "yMm": 70.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "cv4",
+      "label": "CV 4",
+      "xMm": 21.2,
+      "yMm": 70.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "in2",
+      "label": "Gate In 2",
+      "xMm": 33.4,
+      "yMm": 70.4,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "out2",
+      "label": "Gate Out 2",
+      "xMm": 47.2,
+      "yMm": 70.4,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "chordsIn",
+      "label": "Chords In",
+      "xMm": 8.9,
+      "yMm": 84.1,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "chordsOut1",
+      "label": "Chords Out 1",
+      "xMm": 21.2,
+      "yMm": 84.1,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "chordsTrig",
+      "label": "Chords Trig",
+      "xMm": 33.4,
+      "yMm": 84.1,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "gate1",
+      "label": "Gate 1",
+      "xMm": 47.2,
+      "yMm": 84.1,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "chordsOut2",
+      "label": "Chords Out 2",
+      "xMm": 8.9,
+      "yMm": 97.6,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "chordsOut3",
+      "label": "Chords Out 3",
+      "xMm": 21.2,
+      "yMm": 97.6,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "chordsOut4",
+      "label": "Chords Out 4",
+      "xMm": 33.4,
+      "yMm": 97.6,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "gate2",
+      "label": "Gate 2",
+      "xMm": 47.2,
+      "yMm": 97.6,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "arpIn",
+      "label": "Arpeggio In",
+      "xMm": 8.9,
+      "yMm": 111.4,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "arpOut",
+      "label": "Arpeggio Out",
+      "xMm": 21.2,
+      "yMm": 111.4,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "arpClk",
+      "label": "Arpeggio Clock",
+      "xMm": 33.4,
+      "yMm": 111.4,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "clk",
+      "label": "Clock",
+      "xMm": 47.2,
+      "yMm": 111.4,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.9
+    }
+  ],
+  "controls": [
+    {
+      "id": "root",
+      "label": "Root",
+      "xMm": 67.3,
+      "yMm": 14.5,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 16,
+      "color": "#e4e4e1",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.68
+    },
+    {
+      "id": "degree",
+      "label": "Degree",
+      "xMm": 89.2,
+      "yMm": 14.5,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 16,
+      "color": "#e4e4e1",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.68
+    },
+    {
+      "id": "trans",
+      "label": "Transpose",
+      "xMm": 67.3,
+      "yMm": 64.8,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.6,
+      "color": "#e4e4e1",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.68
+    },
+    {
+      "id": "mode",
+      "label": "Mode",
+      "xMm": 89.2,
+      "yMm": 64.8,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.6,
+      "color": "#e4e4e1",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.68
+    },
+    {
+      "id": "slewKnob",
+      "label": "Slew",
+      "xMm": 67.3,
+      "yMm": 82.9,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.6,
+      "color": "#e4e4e1",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.68
+    },
+    {
+      "id": "preset",
+      "label": "Preset",
+      "xMm": 89.2,
+      "yMm": 82.9,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.6,
+      "color": "#e4e4e1",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.68
+    },
+    {
+      "id": "pot1",
+      "label": "Assign Pot 1",
+      "xMm": 115.8,
+      "yMm": 75.0,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.6,
+      "color": "#e4e4e1",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.68
+    },
+    {
+      "id": "pot2",
+      "label": "Assign Pot 2",
+      "xMm": 115.8,
+      "yMm": 93.1,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.6,
+      "color": "#e4e4e1",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.68
+    },
+    {
+      "id": "chordsPitch",
+      "label": "Chords Pitch",
+      "xMm": 163.9,
+      "yMm": 75.0,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.6,
+      "color": "#e4e4e1",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.68
+    },
+    {
+      "id": "chordsSpread",
+      "label": "Chords Spread",
+      "xMm": 163.9,
+      "yMm": 93.1,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.6,
+      "color": "#e4e4e1",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.68
+    },
+    {
+      "id": "arpPitch",
+      "label": "Arpeggio Pitch",
+      "xMm": 205.0,
+      "yMm": 75.0,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.6,
+      "color": "#e4e4e1",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.68
+    },
+    {
+      "id": "arpRange",
+      "label": "Arpeggio Range",
+      "xMm": 205.0,
+      "yMm": 93.1,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.6,
+      "color": "#e4e4e1",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.68
+    },
+    {
+      "id": "ch1B1",
+      "label": "Ch 1 A ROOT",
+      "xMm": 109.1,
+      "yMm": 16.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch1B2",
+      "label": "Ch 1 A 3RD",
+      "xMm": 122.4,
+      "yMm": 16.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch1B3",
+      "label": "Ch 1 B ROOT",
+      "xMm": 135.6,
+      "yMm": 16.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch1B4",
+      "label": "Ch 1 A 5TH",
+      "xMm": 109.1,
+      "yMm": 29.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch1B5",
+      "label": "Ch 1 A 7TH",
+      "xMm": 122.4,
+      "yMm": 29.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch1B6",
+      "label": "Ch 1 B 5TH",
+      "xMm": 135.6,
+      "yMm": 29.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch1B7",
+      "label": "Ch 1 A 9TH",
+      "xMm": 109.1,
+      "yMm": 42.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch1B8",
+      "label": "Ch 1 A 11TH",
+      "xMm": 122.4,
+      "yMm": 42.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch1B9",
+      "label": "Ch 1 B SCALE",
+      "xMm": 135.6,
+      "yMm": 42.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch1B10",
+      "label": "Ch 1 A 13TH",
+      "xMm": 109.1,
+      "yMm": 55.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch1B11",
+      "label": "Ch 1 FILL",
+      "xMm": 122.4,
+      "yMm": 55.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch1B12",
+      "label": "Ch 1 B SLEW",
+      "xMm": 135.6,
+      "yMm": 55.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch2B1",
+      "label": "Ch 2 ROOT",
+      "xMm": 150.4,
+      "yMm": 16.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch2B2",
+      "label": "Ch 2 3RD",
+      "xMm": 163.7,
+      "yMm": 16.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch2B3",
+      "label": "Ch 2 FILL 2",
+      "xMm": 176.2,
+      "yMm": 16.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch2B4",
+      "label": "Ch 2 5TH",
+      "xMm": 150.4,
+      "yMm": 29.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch2B5",
+      "label": "Ch 2 7TH",
+      "xMm": 163.7,
+      "yMm": 29.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch2B6",
+      "label": "Ch 2 FILL 3",
+      "xMm": 176.2,
+      "yMm": 29.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch2B7",
+      "label": "Ch 2 9TH",
+      "xMm": 150.4,
+      "yMm": 42.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch2B8",
+      "label": "Ch 2 11TH",
+      "xMm": 163.7,
+      "yMm": 42.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch2B9",
+      "label": "Ch 2 FILL 4",
+      "xMm": 176.2,
+      "yMm": 42.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch2B10",
+      "label": "Ch 2 13TH",
+      "xMm": 150.4,
+      "yMm": 55.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch2B11",
+      "label": "Ch 2 FILL 1",
+      "xMm": 163.7,
+      "yMm": 55.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch2B12",
+      "label": "Ch 2 FILL 5",
+      "xMm": 176.2,
+      "yMm": 55.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch3B1",
+      "label": "Ch 3 ROOT",
+      "xMm": 191.7,
+      "yMm": 16.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch3B2",
+      "label": "Ch 3 3RD",
+      "xMm": 205.0,
+      "yMm": 16.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch3B4",
+      "label": "Ch 3 5TH",
+      "xMm": 191.7,
+      "yMm": 29.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch3B5",
+      "label": "Ch 3 7TH",
+      "xMm": 205.0,
+      "yMm": 29.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch3B7",
+      "label": "Ch 3 9TH",
+      "xMm": 191.7,
+      "yMm": 42.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch3B8",
+      "label": "Ch 3 11TH",
+      "xMm": 205.0,
+      "yMm": 42.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch3B10",
+      "label": "Ch 3 13TH",
+      "xMm": 191.7,
+      "yMm": 55.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "ch3B11",
+      "label": "Ch 3 EQ-DIST",
+      "xMm": 205.0,
+      "yMm": 55.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "chordsB1",
+      "label": "Chords ROOT",
+      "xMm": 137.2,
+      "yMm": 73.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "chordsB2",
+      "label": "Chords 3RD",
+      "xMm": 150.4,
+      "yMm": 73.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "chordsB4",
+      "label": "Chords 5TH",
+      "xMm": 137.2,
+      "yMm": 86.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "chordsB5",
+      "label": "Chords 7TH",
+      "xMm": 150.4,
+      "yMm": 86.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "chordsB7",
+      "label": "Chords 9TH",
+      "xMm": 137.2,
+      "yMm": 99.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "chordsB8",
+      "label": "Chords 11TH",
+      "xMm": 150.4,
+      "yMm": 99.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "chordsB10",
+      "label": "Chords 13TH",
+      "xMm": 137.2,
+      "yMm": 112.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "chordsB11",
+      "label": "Chords INV",
+      "xMm": 150.4,
+      "yMm": 112.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "chordsB12",
+      "label": "Chords SLEW",
+      "xMm": 163.9,
+      "yMm": 112.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "arpB1",
+      "label": "Arpeggio ROOT",
+      "xMm": 178.2,
+      "yMm": 73.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "arpB2",
+      "label": "Arpeggio 3RD",
+      "xMm": 191.7,
+      "yMm": 73.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "arpB4",
+      "label": "Arpeggio 5TH",
+      "xMm": 178.2,
+      "yMm": 86.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "arpB5",
+      "label": "Arpeggio 7TH",
+      "xMm": 191.7,
+      "yMm": 86.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "arpB7",
+      "label": "Arpeggio 9TH",
+      "xMm": 178.2,
+      "yMm": 99.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "arpB8",
+      "label": "Arpeggio 11TH",
+      "xMm": 191.7,
+      "yMm": 99.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "arpB10",
+      "label": "Arpeggio 13TH",
+      "xMm": 178.2,
+      "yMm": 112.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "arpB11",
+      "label": "Arpeggio PATTERN",
+      "xMm": 191.7,
+      "yMm": 112.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "arpB12",
+      "label": "Arpeggio BEGIN",
+      "xMm": 205.0,
+      "yMm": 112.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "gateButton1",
+      "label": "Gate 1",
+      "xMm": 109.1,
+      "yMm": 112.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "gateButton2",
+      "label": "Gate 2",
+      "xMm": 122.4,
+      "yMm": 112.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#aeaea8",
+      "bezel": "#4a5358"
+    },
+    {
+      "id": "menu",
+      "label": "Menu",
+      "xMm": 61.7,
+      "yMm": 95.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#34383c"
+    },
+    {
+      "id": "tune",
+      "label": "Tune",
+      "xMm": 72.7,
+      "yMm": 95.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#34383c"
+    },
+    {
+      "id": "song",
+      "label": "Song",
+      "xMm": 83.6,
+      "yMm": 95.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#34383c"
+    },
+    {
+      "id": "oct",
+      "label": "Octave",
+      "xMm": 94.6,
+      "yMm": 95.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#34383c"
+    },
+    {
+      "id": "seq",
+      "label": "Sequencer",
+      "xMm": 61.7,
+      "yMm": 105.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#34383c"
+    },
+    {
+      "id": "stepBack",
+      "label": "Step back",
+      "xMm": 72.7,
+      "yMm": 105.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#34383c"
+    },
+    {
+      "id": "stepNext",
+      "label": "Step forward",
+      "xMm": 83.6,
+      "yMm": 105.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#34383c"
+    },
+    {
+      "id": "play",
+      "label": "Play / Pause",
+      "xMm": 94.6,
+      "yMm": 105.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#34383c"
+    },
+    {
+      "id": "del",
+      "label": "Delete",
+      "xMm": 61.7,
+      "yMm": 115.0,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#34383c"
+    },
+    {
+      "id": "beatsDown",
+      "label": "Beats -",
+      "xMm": 72.7,
+      "yMm": 115.0,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#34383c"
+    },
+    {
+      "id": "beatsUp",
+      "label": "Beats +",
+      "xMm": 83.6,
+      "yMm": 115.0,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#34383c"
+    },
+    {
+      "id": "add",
+      "label": "Add",
+      "xMm": 94.6,
+      "yMm": 115.0,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#34383c"
+    }
+  ],
+  "screens": [
+    {
+      "x": 61.7,
+      "y": 31.1,
+      "width": 32.89,
+      "height": 17.85,
+      "color": "#bf9a55"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.9,
+      "y": 2.3
+    },
+    {
+      "x": 206.3,
+      "y": 2.3
+    },
+    {
+      "x": 6.9,
+      "y": 125.7
+    },
+    {
+      "x": 206.3,
+      "y": 125.7
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 143.0,
+      "y": 22.7,
+      "diameterMm": 4.4,
+      "color": "#1d1f22",
+      "drive": "hex"
+    },
+    {
+      "x": 143.0,
+      "y": 49.0,
+      "diameterMm": 4.4,
+      "color": "#1d1f22",
+      "drive": "hex"
+    },
+    {
+      "x": 184.3,
+      "y": 22.7,
+      "diameterMm": 4.4,
+      "color": "#1d1f22",
+      "drive": "hex"
+    },
+    {
+      "x": 184.3,
+      "y": 49.0,
+      "diameterMm": 4.4,
+      "color": "#1d1f22",
+      "drive": "hex"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://acl-synth.com/products/sinfonion",
+      "label": "Maker product page: width 42 HP, depth 25 mm, current, front picture"
+    },
+    {
+      "url": "https://acl-synth.com/downloads/sinfonion-manual-1.0c.pdf",
+      "label": "Maker manual (firmware 1.0): jacks, buttons, knobs and their functions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

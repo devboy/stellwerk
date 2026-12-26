@@ -1,0 +1,169 @@
+{
+  "id": "vpme-de/t43",
+  "manufacturer": "vpme.de",
+  "model": "T43",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "description": "A precision adder and transposer that sums pitch voltages and shifts them by up to 43 semitones with switches. The third input can be added or subtracted.",
+  "does": [
+    "utility"
+  ],
+  "ports": [
+    {
+      "id": "cIn",
+      "label": "C",
+      "xMm": 5.1,
+      "yMm": 84.9,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "bIn",
+      "label": "B",
+      "xMm": 5.1,
+      "yMm": 98.1,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "aIn",
+      "label": "A",
+      "xMm": 5.1,
+      "yMm": 111.8,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "sumOut",
+      "label": "SUM",
+      "xMm": 14.9,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.6,
+      "nut": "round"
+    }
+  ],
+  "controls": [
+    {
+      "id": "oct2",
+      "label": "2 octaves",
+      "xMm": 10.1,
+      "yMm": 13.7,
+      "kind": "switch",
+      "options": [
+        "-",
+        "off",
+        "+"
+      ],
+      "default": "off",
+      "axis": "horizontal",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "oct1",
+      "label": "1 octave",
+      "xMm": 10.1,
+      "yMm": 25.8,
+      "kind": "switch",
+      "options": [
+        "-",
+        "off",
+        "+"
+      ],
+      "default": "off",
+      "axis": "horizontal",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "semi4",
+      "label": "4 semitones",
+      "xMm": 10.1,
+      "yMm": 37.8,
+      "kind": "switch",
+      "options": [
+        "-",
+        "off",
+        "+"
+      ],
+      "default": "off",
+      "axis": "horizontal",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "semi2",
+      "label": "2 semitones",
+      "xMm": 10.1,
+      "yMm": 49.8,
+      "kind": "switch",
+      "options": [
+        "-",
+        "off",
+        "+"
+      ],
+      "default": "off",
+      "axis": "horizontal",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "semi1",
+      "label": "1 semitone",
+      "xMm": 10.1,
+      "yMm": 61.8,
+      "kind": "switch",
+      "options": [
+        "-",
+        "off",
+        "+"
+      ],
+      "default": "off",
+      "axis": "horizontal",
+      "diameterMm": 7.6,
+      "nut": "round"
+    },
+    {
+      "id": "cSign",
+      "label": "C add / subtract",
+      "xMm": 10.1,
+      "yMm": 73.7,
+      "kind": "switch",
+      "options": [
+        "-",
+        "off",
+        "+"
+      ],
+      "default": "off",
+      "axis": "horizontal",
+      "diameterMm": 7.6,
+      "nut": "round"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://vpme.de/t43/",
+      "label": "Maker product page: 4 HP, inputs A, B and C, SUM output, switch values, panel picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

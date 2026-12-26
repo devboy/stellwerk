@@ -1,0 +1,299 @@
+{
+  "id": "random-source/serge-new-timbral-oscillator",
+  "manufacturer": "Random*Source",
+  "model": "Serge New Timbral Oscillator",
+  "aliases": [
+    "NTO",
+    "Serge New Timbral Oscillator (NTO)"
+  ],
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "An analog oscillator with sine, triangle, saw, pulse and a voltage-shaped variable output, exponential and linear FM and voltage-controlled portamento. It covers slow modulation up to far above hearing.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 115,
+    "minus12Ma": 80,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://schneidersladen.de/en/serge-modular-new-timbral-oscillator-nto",
+    "label": "Dealer page (the maker states no rating): +12V 115, -12V 80"
+  },
+  "screws": [
+    {
+      "x": 7.34,
+      "y": 2.94
+    },
+    {
+      "x": 83.61,
+      "y": 2.94
+    },
+    {
+      "x": 7.34,
+      "y": 125.57
+    },
+    {
+      "x": 83.61,
+      "y": 125.57
+    }
+  ],
+  "ports": [
+    {
+      "id": "pulse",
+      "label": "PULSE",
+      "xMm": 14.9,
+      "yMm": 18.36,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "saw",
+      "label": "SAW",
+      "xMm": 35.14,
+      "yMm": 18.36,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "triangle",
+      "label": "TRIANGLE",
+      "xMm": 55.49,
+      "yMm": 18.36,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "sine",
+      "label": "SINE",
+      "xMm": 75.95,
+      "yMm": 18.36,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "variable",
+      "label": "VARIABLE",
+      "xMm": 14.69,
+      "yMm": 41.23,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vOct",
+      "label": "1V/OCT",
+      "xMm": 35.04,
+      "yMm": 41.23,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 55.49,
+      "yMm": 41.23,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fmIn",
+      "label": "VC F",
+      "xMm": 75.74,
+      "yMm": 41.23,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "shapeIn",
+      "label": "variable shape IN",
+      "xMm": 14.69,
+      "yMm": 64.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "portIn",
+      "label": "portamento IN",
+      "xMm": 35.04,
+      "yMm": 64.2,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "linFmIn",
+      "label": "linear FM IN",
+      "xMm": 55.49,
+      "yMm": 64.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "portCv",
+      "label": "portamento VC",
+      "xMm": 35.04,
+      "yMm": 87.38,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "linFmCv",
+      "label": "linear FM VC",
+      "xMm": 55.49,
+      "yMm": 87.38,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "expFm",
+      "label": "VC F",
+      "xMm": 77.31,
+      "yMm": 65.04,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "shapeCvAmount",
+      "label": "variable shape VC amount",
+      "xMm": 14.16,
+      "yMm": 87.59,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "fine",
+      "label": "FINE",
+      "xMm": 76.58,
+      "yMm": 87.91,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "varShape",
+      "label": "VAR SHAPE",
+      "xMm": 13.53,
+      "yMm": 110.67,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "portamento",
+      "label": "PORT",
+      "xMm": 35.04,
+      "yMm": 110.67,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "linFm",
+      "label": "LIN FM",
+      "xMm": 55.6,
+      "yMm": 110.67,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "xMm": 76.58,
+      "yMm": 110.67,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://serge-modular.com/serge_eurorack?mod=RS_NTO_E",
+      "label": "Maker page: 18 HP, front photo"
+    },
+    {
+      "url": "https://serge-modular.com/docs/RandomSource_Serge_NTO_Euro.pdf",
+      "label": "Maker's build document: functions of jacks and controls"
+    },
+    {
+      "url": "https://schneidersladen.de/en/serge-modular-new-timbral-oscillator-nto",
+      "label": "Dealer page: depth 40, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

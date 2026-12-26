@@ -1,0 +1,280 @@
+{
+  "id": "michigan-synth-works/beehive",
+  "manufacturer": "Michigan Synth Works",
+  "model": "Beehive",
+  "variant": "",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "natural",
+      "name": "Natural"
+    }
+  ],
+  "defaultVariant": "black",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "description": "A compact version of the Mutable Instruments Plaits macro oscillator with many synthesis models, from classic waveforms to strings, drums and speech. CV inputs cover pitch, the tone controls and model selection.",
+  "does": [
+    "source"
+  ],
+  "ports": [
+    {
+      "id": "timbreCv",
+      "label": "TIMBRE",
+      "xMm": 5.5,
+      "yMm": 89.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "morphCv",
+      "label": "MORPH",
+      "xMm": 35.3,
+      "yMm": 89.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "levelCv",
+      "label": "LVL",
+      "xMm": 5.5,
+      "yMm": 101,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 55
+    },
+    {
+      "id": "model",
+      "label": "MODEL",
+      "xMm": 15.4,
+      "yMm": 101,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "fmCv",
+      "label": "FM",
+      "xMm": 25.3,
+      "yMm": 101,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "harmCv",
+      "label": "HARM",
+      "xMm": 35.3,
+      "yMm": 101,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 55
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 5.5,
+      "yMm": 113.2,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 15.4,
+      "yMm": 113.2,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 25.3,
+      "yMm": 113.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "aux",
+      "label": "AUX",
+      "xMm": 35.3,
+      "yMm": 113.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 55
+    }
+  ],
+  "controls": [
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 9.4,
+      "yMm": 14,
+      "kind": "knob",
+      "diameterMm": 12,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.9
+    },
+    {
+      "id": "harm",
+      "label": "HARM",
+      "xMm": 31.2,
+      "yMm": 14,
+      "kind": "knob",
+      "diameterMm": 12,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.9
+    },
+    {
+      "id": "timbre",
+      "label": "TIMBRE",
+      "xMm": 9.4,
+      "yMm": 38,
+      "kind": "knob",
+      "diameterMm": 12,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.9
+    },
+    {
+      "id": "morph",
+      "label": "MORPH",
+      "xMm": 31.2,
+      "yMm": 38,
+      "kind": "knob",
+      "diameterMm": 12,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.9
+    },
+    {
+      "id": "modelLeft",
+      "label": "Model / settings button (wrench)",
+      "xMm": 13.0,
+      "yMm": 52.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#161618"
+    },
+    {
+      "id": "modelRight",
+      "label": "Model / settings button (dots)",
+      "xMm": 27.4,
+      "yMm": 52.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#161618"
+    },
+    {
+      "id": "timbreAtt",
+      "label": "TIMBRE CV amount",
+      "xMm": 10.1,
+      "yMm": 62.9,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.9
+    },
+    {
+      "id": "morphAtt",
+      "label": "MORPH CV amount",
+      "xMm": 30.7,
+      "yMm": 62.9,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.9
+    },
+    {
+      "id": "fmAtt",
+      "label": "FM amount",
+      "xMm": 20.4,
+      "yMm": 80.8,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.9,
+      "default": 5
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 3.1
+    },
+    {
+      "x": 7.7,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20240412151254/https://michigansynthworks.com/products/beehive-8hp-plaits",
+      "label": "Archived maker product page: 8 HP, based on Plaits, black and natural faceplates, front pictures"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

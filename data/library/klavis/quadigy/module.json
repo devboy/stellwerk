@@ -1,0 +1,343 @@
+{
+  "id": "klavis/quadigy",
+  "manufacturer": "Klavis",
+  "model": "Quadigy",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "Four programmable envelope generators with shared sliders, a display, preset memory and a CV matrix. Envelopes can gain delay and hold stages, cycle to a clock and take modulation.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 24,
+    "minus12Ma": 10,
+    "plus5Ma": 40
+  },
+  "powerSource": {
+    "url": "https://www.klavis.com/all-products/quadigy",
+    "label": "Maker product page: +12V 24mA, -12V 10mA, +5V 40mA"
+  },
+  "ports": [
+    {
+      "id": "cvA",
+      "label": "CV A",
+      "xMm": 8.17,
+      "yMm": 98.49,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate1",
+      "label": "G/T 1",
+      "xMm": 21.66,
+      "yMm": 98.49,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate2",
+      "label": "G/T 2",
+      "xMm": 35.25,
+      "yMm": 98.49,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate3",
+      "label": "G/T 3",
+      "xMm": 49.02,
+      "yMm": 98.49,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "gate4",
+      "label": "G/T 4",
+      "xMm": 62.51,
+      "yMm": 98.49,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cvB",
+      "label": "CV B / Clock",
+      "xMm": 8.35,
+      "yMm": 112.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "env1",
+      "label": "Env 1",
+      "xMm": 22.12,
+      "yMm": 112.26,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "env2",
+      "label": "Env 2",
+      "xMm": 35.61,
+      "yMm": 112.26,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "env3",
+      "label": "Env 3",
+      "xMm": 49.11,
+      "yMm": 112.26,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "env4",
+      "label": "Env 4",
+      "xMm": 62.51,
+      "yMm": 112.26,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "user",
+      "label": "User",
+      "xMm": 14.69,
+      "yMm": 18.63,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 12.9,
+      "color": "#0f0f11",
+      "bodyColor": "#0f0f11",
+      "mark": "dot",
+      "markColor": "#f4f4f1",
+      "grip": "knurled"
+    },
+    {
+      "id": "env1Button",
+      "label": "Envelope 1 select",
+      "xMm": 30.57,
+      "yMm": 17.16,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#161618"
+    },
+    {
+      "id": "env2Button",
+      "label": "Envelope 2 select",
+      "xMm": 41.58,
+      "yMm": 17.16,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#161618"
+    },
+    {
+      "id": "env3Button",
+      "label": "Envelope 3 select",
+      "xMm": 52.87,
+      "yMm": 17.16,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#161618"
+    },
+    {
+      "id": "env4Button",
+      "label": "Envelope 4 select",
+      "xMm": 63.52,
+      "yMm": 17.35,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#161618"
+    },
+    {
+      "id": "attack",
+      "label": "A",
+      "xMm": 6.43,
+      "yMm": 64.16,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 37,
+      "capWidthMm": 2.6,
+      "capLengthMm": 5,
+      "color": "#b3261e",
+      "grip": "rounded",
+      "markColor": "#f08a80"
+    },
+    {
+      "id": "decay",
+      "label": "D",
+      "xMm": 16.34,
+      "yMm": 64.16,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 37,
+      "capWidthMm": 2.6,
+      "capLengthMm": 5,
+      "color": "#b3261e",
+      "grip": "rounded",
+      "markColor": "#f08a80"
+    },
+    {
+      "id": "sustain",
+      "label": "S",
+      "xMm": 26.44,
+      "yMm": 64.16,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 37,
+      "capWidthMm": 2.6,
+      "capLengthMm": 5,
+      "color": "#b3261e",
+      "grip": "rounded",
+      "markColor": "#f08a80"
+    },
+    {
+      "id": "release",
+      "label": "R",
+      "xMm": 36.53,
+      "yMm": 64.16,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 37,
+      "capWidthMm": 2.6,
+      "capLengthMm": 5,
+      "color": "#b3261e",
+      "grip": "rounded",
+      "markColor": "#f08a80"
+    },
+    {
+      "id": "presetEdit",
+      "label": "Preset/Edit",
+      "xMm": 54.7,
+      "yMm": 47.64,
+      "kind": "encoder",
+      "mark": "none",
+      "diameterMm": 13,
+      "color": "#0f0f11",
+      "bodyColor": "#0f0f11",
+      "grip": "knurled"
+    },
+    {
+      "id": "presetButton",
+      "label": "Preset",
+      "xMm": 62.69,
+      "yMm": 61.04,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#161618"
+    },
+    {
+      "id": "egButton",
+      "label": "EG",
+      "xMm": 56.73,
+      "yMm": 67.28,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#161618"
+    },
+    {
+      "id": "cycleButton",
+      "label": "Cycle",
+      "xMm": 62.69,
+      "yMm": 73.43,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#161618"
+    },
+    {
+      "id": "globalButton",
+      "label": "Global",
+      "xMm": 56.73,
+      "yMm": 79.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#161618"
+    },
+    {
+      "id": "cvMatrixButton",
+      "label": "CV Matrix",
+      "xMm": 62.69,
+      "yMm": 85.36,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#161618"
+    }
+  ],
+  "screens": [
+    {
+      "x": 41.86,
+      "y": 26.71,
+      "width": 25.33,
+      "height": 8.08,
+      "color": "#14121f"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.34,
+      "y": 2.94
+    },
+    {
+      "x": 63.52,
+      "y": 2.94
+    },
+    {
+      "x": 7.34,
+      "y": 125.29
+    },
+    {
+      "x": 63.52,
+      "y": 125.29
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver",
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "sources": [
+    {
+      "url": "https://www.klavis.com/all-products/quadigy",
+      "label": "Maker product page: HP, depth, current, photos"
+    },
+    {
+      "url": "https://www.klavis.com/images/Klavis_-_Quadigy_User_Manual_V15.pdf",
+      "label": "Maker's manual: jacks, controls, menus"
+    }
+  ]
+}

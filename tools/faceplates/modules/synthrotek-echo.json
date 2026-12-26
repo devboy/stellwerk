@@ -1,0 +1,76 @@
+{
+ "variants": {
+  "synthrotek/echo": {
+   "panel": "#18181a",
+   "ink": "#f0f0ee",
+   "finish": "powder"
+  }
+ },
+ "screwStyle": "oval",
+ "title": {
+  "text": "ECHO",
+  "at": [
+   10.16,
+   9.6
+  ],
+  "cap": 2.8,
+  "length": 17.5,
+  "weight": 700
+ },
+ "sign": {
+  "at": [
+   10.16,
+   118.6
+  ],
+  "cap": 1.7,
+  "length": 14
+ },
+ "parts": [
+  {
+   "match": [
+    "rate",
+    "feedback",
+    "mix"
+   ],
+   "at": "above",
+   "gap": 1.8,
+   "labelCap": 1.9
+  },
+  {
+   "match": "rate",
+   "label": "RATE",
+   "labelLength": 6.4
+  },
+  {
+   "match": "feedback",
+   "label": "FEEDBACK",
+   "labelLength": 13.2
+  },
+  {
+   "match": "mix",
+   "label": "MIX",
+   "labelLength": 4.6
+  },
+  {
+   "match": "jack:*",
+   "at": "above",
+   "gap": 1,
+   "labelCap": 1.8
+  },
+  {
+   "match": "audioIn",
+   "label": "IN",
+   "labelLength": 2.7
+  },
+  {
+   "match": "rateCv",
+   "label": "RATE CV",
+   "labelLength": 10.6
+  },
+  {
+   "match": "audioOut",
+   "label": "OUT",
+   "labelLength": 5
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "mannequins/w",
+  "manufacturer": "Mannequins",
+  "model": "W/",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 39,
+  "description": "A narrow sound recorder that behaves like a tape: record, overdub, loop and play at any speed forwards or backwards, with cue points to jump between. Two control inputs change their job with what the module is doing.",
+  "does": [
+    "source",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 59,
+    "minus12Ma": 13,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/0714/9931/files/WSLASH-Manual-Web.pdf",
+    "label": "Maker's user manual: 59mA @ +12V, 13mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "this",
+      "label": "THIS",
+      "xMm": 4.59,
+      "yMm": 72.86,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 5.8,
+      "nut": "round",
+      "nutColor": "#1b1b1d",
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "that",
+      "label": "THAT",
+      "xMm": 4.59,
+      "yMm": 85.09,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 5.8,
+      "nut": "round",
+      "nutColor": "#1b1b1d",
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 4.59,
+      "yMm": 97.32,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 5.8,
+      "nut": "round",
+      "nutColor": "#1b1b1d",
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 4.59,
+      "yMm": 113.21,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 5.8,
+      "nut": "round",
+      "nutColor": "#1b1b1d",
+      "color": "#1b1b1d"
+    }
+  ],
+  "controls": [
+    {
+      "id": "transport",
+      "label": "transport",
+      "xMm": 5.21,
+      "yMm": 16.61,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "down",
+        "centre",
+        "up"
+      ],
+      "default": "centre",
+      "diameterMm": 4.8,
+      "nut": "round",
+      "collar": "#b5a268"
+    },
+    {
+      "id": "loop",
+      "label": "loop",
+      "xMm": 4.68,
+      "yMm": 33.21,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#3a404a",
+      "bezel": "#19191b"
+    },
+    {
+      "id": "play",
+      "label": "play",
+      "xMm": 4.68,
+      "yMm": 45.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#cfcfd0",
+      "bezel": "#19191b"
+    },
+    {
+      "id": "record",
+      "label": "record",
+      "xMm": 4.68,
+      "yMm": 58.48,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#efefea",
+      "bezel": "#19191b"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 2.9
+    },
+    {
+      "x": 7.45,
+      "y": 125.6
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 5.12,
+      "y": 24.29,
+      "diameterMm": 4,
+      "color": "#c9cacc",
+      "drive": "hex"
+    },
+    {
+      "x": 5.12,
+      "y": 105.27,
+      "diameterMm": 4,
+      "color": "#c9cacc",
+      "drive": "hex"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0714/9931/files/WSLASH-Manual-Web.pdf",
+      "label": "Maker's user manual: jacks, controls, current"
+    },
+    {
+      "url": "https://github.com/whimsicalraps/MannequinsPanels/blob/master/Wslash.pdf",
+      "label": "Maker's panel drawing: places and printed names"
+    },
+    {
+      "url": "https://schneidersladen.de/en/mannequins-w",
+      "label": "Dealer page: front photo (knob and button colours), 2HP, depth 39 mm, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

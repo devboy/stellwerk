@@ -1,0 +1,210 @@
+{
+  "id": "dnipro-modular/krait",
+  "manufacturer": "Dnipro Modular",
+  "model": "Krait",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 42,
+  "description": "Three channels of modulation, each usable as a recorder for knob movements, a tempo-synced LFO or a looping random generator. It keeps looping control voltages in step with a patch.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 12,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.dnipro-modular.net/krait",
+    "label": "Maker page: 70 mA +12V, 12 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "1",
+      "xMm": 5.1,
+      "yMm": 97.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "out2",
+      "label": "2",
+      "xMm": 15.2,
+      "yMm": 105.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 55
+    },
+    {
+      "id": "out3",
+      "label": "3",
+      "xMm": 25.3,
+      "yMm": 97.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "clockIn",
+      "label": "CLO",
+      "xMm": 5.1,
+      "yMm": 111.9,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "resetIn",
+      "label": "RES",
+      "xMm": 25.2,
+      "yMm": 111.9,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 45
+    }
+  ],
+  "controls": [
+    {
+      "id": "mod",
+      "label": "MOD",
+      "xMm": 5.1,
+      "yMm": 19.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#19191b"
+    },
+    {
+      "id": "set",
+      "label": "SET",
+      "xMm": 25.2,
+      "yMm": 19.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#19191b"
+    },
+    {
+      "id": "previous",
+      "label": "<",
+      "xMm": 5.1,
+      "yMm": 38.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#19191b"
+    },
+    {
+      "id": "next",
+      "label": ">",
+      "xMm": 25.2,
+      "yMm": 38.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#19191b"
+    },
+    {
+      "id": "value",
+      "label": "Knob",
+      "xMm": 15.2,
+      "yMm": 53.3,
+      "kind": "knob",
+      "diameterMm": 12,
+      "color": "#1c1c1e",
+      "bodyColor": "#1c1c1e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#e8e8e6",
+      "faceShare": 0.82
+    },
+    {
+      "id": "circle",
+      "label": "o function button",
+      "xMm": 5.1,
+      "yMm": 65.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#19191b"
+    },
+    {
+      "id": "cross",
+      "label": "x function button",
+      "xMm": 25.2,
+      "yMm": 65.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#19191b"
+    },
+    {
+      "id": "big",
+      "label": "BIG button (tap / record)",
+      "xMm": 15.1,
+      "yMm": 75.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#1c1c1e"
+    }
+  ],
+  "screws": [
+    {
+      "x": 4.9,
+      "y": 3.3
+    },
+    {
+      "x": 4.9,
+      "y": 124.9
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 5.3,
+      "y": 29.9,
+      "diameterMm": 2.8,
+      "color": "#1a1a1c"
+    },
+    {
+      "x": 25.3,
+      "y": 29.9,
+      "diameterMm": 2.8,
+      "color": "#1a1a1c"
+    }
+  ],
+  "screens": [
+    {
+      "x": 12,
+      "y": 17.2,
+      "width": 6.5,
+      "height": 22.8,
+      "color": "#040405"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.dnipro-modular.net/krait",
+      "label": "Maker product page: 6 HP, 42 mm, current, functions, panel picture"
+    },
+    {
+      "url": "https://www.dnipro-modular.net/s/Krait_manual_17_web.pdf",
+      "label": "Maker manual: buttons, knob, outputs, clock and reset inputs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

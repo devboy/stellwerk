@@ -1,0 +1,213 @@
+{
+  "id": "dnipro-modular/dot",
+  "manufacturer": "Dnipro Modular",
+  "model": "DOT",
+  "variant": "",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 42,
+  "description": "A three-track trigger sequencer with Euclidean and step programming, live recording and saved patterns, shown on a coloured dot display. It drives drum voices, and the three CV inputs let patterns change while they run.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 7,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.dnipro-modular.net/dot",
+    "label": "Maker page: 70 mA +12V, 7 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV in 1",
+      "xMm": 5.4,
+      "yMm": 83.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "cv2",
+      "label": "CV in 2",
+      "xMm": 25.6,
+      "yMm": 83.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "cv3",
+      "label": "CV in 3",
+      "xMm": 15.5,
+      "yMm": 88.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 55
+    },
+    {
+      "id": "clockIn",
+      "label": "CLOCK",
+      "xMm": 5.3,
+      "yMm": 97.8,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "resetIn",
+      "label": "RESET",
+      "xMm": 25.5,
+      "yMm": 97.8,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 5.2,
+      "yMm": 112.5,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "out3",
+      "label": "Out 3",
+      "xMm": 15.5,
+      "yMm": 112.5,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 55
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 25.3,
+      "yMm": 112.5,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 45
+    }
+  ],
+  "controls": [
+    {
+      "id": "encoder",
+      "label": "Encoder",
+      "xMm": 15.5,
+      "yMm": 38.3,
+      "kind": "encoder",
+      "diameterMm": 12,
+      "color": "#0c0d0c",
+      "bodyColor": "#0c0d0c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "track1",
+      "label": "Track 1",
+      "xMm": 7.7,
+      "yMm": 52.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 12,
+      "color": "#e4e2da",
+      "capFinish": "clear"
+    },
+    {
+      "id": "track2",
+      "label": "Track 2",
+      "xMm": 23,
+      "yMm": 52.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 12,
+      "color": "#e4e2da",
+      "capFinish": "clear"
+    },
+    {
+      "id": "track3",
+      "label": "Track 3",
+      "xMm": 15.5,
+      "yMm": 65.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 12,
+      "color": "#f5a02c",
+      "capFinish": "clear"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.5,
+      "y": 3
+    },
+    {
+      "x": 6.5,
+      "y": 125.6
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 15.5,
+      "y": 56.8,
+      "diameterMm": 3,
+      "color": "#1a1a1c"
+    }
+  ],
+  "screens": [
+    {
+      "x": 4.8,
+      "y": 9.6,
+      "width": 21,
+      "height": 20.6,
+      "color": "#070707"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.dnipro-modular.net/dot",
+      "label": "Maker product page: 6 HP, 42 mm, current, features, panel pictures"
+    },
+    {
+      "url": "https://www.dnipro-modular.net/s/DOT_manual_web-lrdp.pdf",
+      "label": "Maker user guide: track order, buttons, encoder, inputs, outputs"
+    },
+    {
+      "url": "https://www.dnipro-modular.net/modules/p/dot-4p46x",
+      "label": "Maker shop page: silver faceplate, picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

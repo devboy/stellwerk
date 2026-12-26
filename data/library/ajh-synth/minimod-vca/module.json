@@ -1,0 +1,294 @@
+{
+  "id": "ajh-synth/minimod-vca",
+  "manufacturer": "AJH Synth",
+  "model": "MiniMod VCA",
+  "aliases": [
+    "MiniMod Discrete Cascaded VCA",
+    "MiniMod Discrete Cascaded VCA Dark Edition"
+  ],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "Two discrete transistor VCAs in series, modelled on the output stage of a classic American monosynth, with a two-channel input mix, offset and CV control of both stages. It shapes voices with warmth and can be driven into soft distortion with a jumper.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 22,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://ajhsynth.com/pdf/MiniMod%20VCA%20User%20Manual.pdf",
+    "label": "Maker manual: 40mA from the +12V supply rail and 22mA from the -12V supply rail"
+  },
+  "ports": [
+    {
+      "id": "audio1",
+      "label": "AUDIO 1",
+      "xMm": 10.8,
+      "yMm": 98.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "audio2",
+      "label": "AUDIO 2",
+      "xMm": 25.3,
+      "yMm": 98.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 39.9,
+      "yMm": 98.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 10.8,
+      "yMm": 111,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 25.3,
+      "yMm": 111,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "master",
+      "label": "MASTER",
+      "xMm": 39.9,
+      "yMm": 111,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "cv1Level",
+      "label": "CV 1",
+      "xMm": 13.6,
+      "yMm": 32.9,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#c4c7ca",
+      "capFinish": "metal",
+      "bodyColor": "#121315",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.68
+    },
+    {
+      "id": "audio1Level",
+      "label": "AUDIO 1",
+      "xMm": 36.7,
+      "yMm": 32.9,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#c4c7ca",
+      "capFinish": "metal",
+      "bodyColor": "#121315",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.68
+    },
+    {
+      "id": "cv2Level",
+      "label": "CV 2",
+      "xMm": 13.6,
+      "yMm": 55.6,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#c4c7ca",
+      "capFinish": "metal",
+      "bodyColor": "#121315",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.68
+    },
+    {
+      "id": "audio2Level",
+      "label": "AUDIO 2",
+      "xMm": 36.7,
+      "yMm": 55.6,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#c4c7ca",
+      "capFinish": "metal",
+      "bodyColor": "#121315",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.68
+    },
+    {
+      "id": "masterLevel",
+      "label": "MASTER",
+      "xMm": 13.6,
+      "yMm": 79,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#c4c7ca",
+      "capFinish": "metal",
+      "bodyColor": "#121315",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.68
+    },
+    {
+      "id": "offset",
+      "label": "OFFSET",
+      "xMm": 36.7,
+      "yMm": 79,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#c4c7ca",
+      "capFinish": "metal",
+      "bodyColor": "#121315",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.68
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://ajhsynth.com/pdf/MiniMod%20VCA%20User%20Manual.pdf",
+      "label": "Maker user guide: 10HP, depth 26mm, current, controls and jacks"
+    },
+    {
+      "url": "https://ajhsynth.com/VCA.html",
+      "label": "Maker product page: front photos of both finishes"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 3
+    },
+    {
+      "x": 43.1,
+      "y": 3
+    },
+    {
+      "x": 7.3,
+      "y": 125.4
+    },
+    {
+      "x": 43.1,
+      "y": 125.4
+    }
+  ],
+  "variants": [
+    {
+      "id": "black",
+      "name": "Dark Edition"
+    },
+    {
+      "id": "silver",
+      "name": "Classic Silver",
+      "controls": {
+        "cv1Level": {
+          "color": "#1d1f22",
+          "capFinish": "plastic",
+          "markColor": "#cfe0f4",
+          "mark": "line"
+        },
+        "audio1Level": {
+          "color": "#1d1f22",
+          "capFinish": "plastic",
+          "markColor": "#cfe0f4",
+          "mark": "line"
+        },
+        "cv2Level": {
+          "color": "#1d1f22",
+          "capFinish": "plastic",
+          "markColor": "#cfe0f4",
+          "mark": "line"
+        },
+        "audio2Level": {
+          "color": "#1d1f22",
+          "capFinish": "plastic",
+          "markColor": "#cfe0f4",
+          "mark": "line"
+        },
+        "masterLevel": {
+          "color": "#1d1f22",
+          "capFinish": "plastic",
+          "markColor": "#cfe0f4",
+          "mark": "line"
+        },
+        "offset": {
+          "color": "#1d1f22",
+          "capFinish": "plastic",
+          "markColor": "#cfe0f4",
+          "mark": "line"
+        }
+      }
+    }
+  ],
+  "defaultVariant": "black",
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

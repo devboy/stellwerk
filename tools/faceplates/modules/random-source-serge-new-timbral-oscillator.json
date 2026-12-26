@@ -1,0 +1,509 @@
+{
+ "variants": {
+  "random-source/serge-new-timbral-oscillator": {
+   "panel": "#d8d9da",
+   "ink": "#161517",
+   "black": "#161416",
+   "red": "#b3232e",
+   "white": "#fbfbf8",
+   "finish": "brushed"
+  }
+ },
+ "name": "NEW TIMBRAL OSCILLATOR",
+ "title": {
+  "text": "NEW TIMBRAL OSCILLATOR",
+  "at": [
+   45.32,
+   3.36
+  ],
+  "cap": 3.1,
+  "length": 57.28,
+  "weight": 600
+ },
+ "sign": {
+  "text": "SERGE MODULAR BY RANDOM*SOURCE",
+  "at": [
+   45.32,
+   125.57
+  ],
+  "cap": 2.3,
+  "length": 55.6,
+  "weight": 800
+ },
+ "screwStyle": "oval",
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "ring": [
+    14.9,
+    18.36
+   ],
+   "r": 5.6,
+   "fill": "$red",
+   "color": "$red"
+  },
+  {
+   "ring": [
+    35.14,
+    18.36
+   ],
+   "r": 5.6,
+   "fill": "$white",
+   "color": "$white"
+  },
+  {
+   "ring": [
+    55.49,
+    18.36
+   ],
+   "r": 5.6,
+   "fill": "$white",
+   "color": "$white"
+  },
+  {
+   "ring": [
+    75.95,
+    18.36
+   ],
+   "r": 5.6,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    14.69,
+    41.23
+   ],
+   "r": 5.6,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    35.04,
+    41.23
+   ],
+   "r": 5.6,
+   "fill": "$white",
+   "color": "$white"
+  },
+  {
+   "ring": [
+    55.49,
+    41.23
+   ],
+   "r": 5.6,
+   "fill": "$red",
+   "color": "$red"
+  },
+  {
+   "ring": [
+    75.74,
+    41.23
+   ],
+   "r": 5.6,
+   "fill": "$white",
+   "color": "$white"
+  },
+  {
+   "ring": [
+    14.69,
+    64.2
+   ],
+   "r": 5.6,
+   "fill": "$white",
+   "color": "$white"
+  },
+  {
+   "ring": [
+    35.04,
+    64.2
+   ],
+   "r": 5.6,
+   "fill": "$white",
+   "color": "$white"
+  },
+  {
+   "ring": [
+    55.49,
+    64.2
+   ],
+   "r": 5.6,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    35.04,
+    87.38
+   ],
+   "r": 5.6,
+   "fill": "$white",
+   "color": "$white"
+  },
+  {
+   "ring": [
+    55.49,
+    87.38
+   ],
+   "r": 5.6,
+   "fill": "$white",
+   "color": "$white"
+  },
+  {
+   "box": [
+    4.62,
+    6.82,
+    81.5,
+    114.86
+   ],
+   "radius": 2.6,
+   "free": true
+  },
+  {
+   "line": [
+    [
+     86.12,
+     32.31
+    ],
+    [
+     24.97,
+     32.31
+    ],
+    [
+     24.97,
+     55.07
+    ],
+    [
+     17.31,
+     55.07
+    ]
+   ],
+   "radius": 3.4
+  },
+  {
+   "line": [
+    [
+     12.17,
+     55.07
+    ],
+    [
+     4.62,
+     55.07
+    ]
+   ]
+  },
+  {
+   "line": [
+    [
+     75.74,
+     50.04
+    ],
+    [
+     75.74,
+     56.75
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     14.69,
+     54.02
+    ],
+    [
+     14.69,
+     56.54
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     14.69,
+     73.12
+    ],
+    [
+     14.69,
+     78.15
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     35.04,
+     73.12
+    ],
+    [
+     35.04,
+     78.15
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     55.49,
+     73.12
+    ],
+    [
+     55.49,
+     78.15
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     14.69,
+     95.98
+    ],
+    [
+     14.69,
+     101.02
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     35.04,
+     95.98
+    ],
+    [
+     35.04,
+     101.02
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     55.49,
+     95.98
+    ],
+    [
+     55.49,
+     101.02
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     75.95,
+     98.82
+    ],
+    [
+     75.95,
+     101.23
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "arc": [
+    75.74,
+    65.14
+   ],
+   "r": 9.1,
+   "from": 215,
+   "to": 320,
+   "weight": "hair"
+  },
+  {
+   "arc": [
+    75.74,
+    65.14
+   ],
+   "r": 9.1,
+   "from": 40,
+   "to": 145,
+   "weight": "hair"
+  },
+  {
+   "arc": [
+    14.69,
+    87.59
+   ],
+   "r": 9.1,
+   "from": 215,
+   "to": 320,
+   "weight": "hair"
+  },
+  {
+   "arc": [
+    14.69,
+    87.59
+   ],
+   "r": 9.1,
+   "from": 40,
+   "to": 145,
+   "weight": "hair"
+  },
+  {
+   "text": "PULSE",
+   "at": [
+    14.79,
+    27.27
+   ],
+   "cap": 2.3,
+   "length": 8.92,
+   "weight": 500
+  },
+  {
+   "text": "SAW",
+   "at": [
+    35.04,
+    27.27
+   ],
+   "cap": 2.3,
+   "length": 6.92,
+   "weight": 500
+  },
+  {
+   "text": "TRIANGLE",
+   "at": [
+    55.49,
+    27.27
+   ],
+   "cap": 2.3,
+   "length": 15.11,
+   "weight": 500
+  },
+  {
+   "text": "SINE",
+   "at": [
+    75.84,
+    27.27
+   ],
+   "cap": 2.3,
+   "length": 6.92,
+   "weight": 500
+  },
+  {
+   "text": "VARIABLE",
+   "at": [
+    14.69,
+    50.14
+   ],
+   "cap": 2.3,
+   "length": 14.37,
+   "weight": 500
+  },
+  {
+   "text": "1V/OCT",
+   "at": [
+    35.25,
+    50.14
+   ],
+   "cap": 2.3,
+   "length": 11.64,
+   "weight": 500
+  },
+  {
+   "text": "SYNC",
+   "at": [
+    55.39,
+    50.14
+   ],
+   "cap": 2.3,
+   "length": 8.18,
+   "weight": 500
+  },
+  {
+   "text": "VC F",
+   "at": [
+    75.84,
+    73.22
+   ],
+   "cap": 2.3,
+   "length": 6.92,
+   "weight": 500
+  },
+  {
+   "text": "FINE",
+   "at": [
+    75.84,
+    96.19
+   ],
+   "cap": 2.3,
+   "length": 6.71,
+   "weight": 500
+  },
+  {
+   "text": "VAR SHAPE",
+   "at": [
+    14.58,
+    119.8
+   ],
+   "cap": 2.3,
+   "length": 16.78,
+   "weight": 500
+  },
+  {
+   "text": "PORT",
+   "at": [
+    35.04,
+    119.8
+   ],
+   "cap": 2.3,
+   "length": 7.55,
+   "weight": 500
+  },
+  {
+   "text": "LIN FM",
+   "at": [
+    55.39,
+    119.8
+   ],
+   "cap": 2.3,
+   "length": 10.59,
+   "weight": 500
+  },
+  {
+   "text": "FREQUENCY",
+   "at": [
+    75.84,
+    119.8
+   ],
+   "cap": 2.3,
+   "length": 18.46,
+   "weight": 500
+  },
+  {
+   "text": "IN",
+   "at": [
+    45.11,
+    63.99
+   ],
+   "cap": 2.3,
+   "length": 3.15,
+   "weight": 500
+  },
+  {
+   "text": "VC",
+   "at": [
+    45.11,
+    87.07
+   ],
+   "cap": 2.3,
+   "length": 3.78,
+   "weight": 500
+  }
+ ]
+}

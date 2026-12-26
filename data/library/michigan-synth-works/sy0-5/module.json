@@ -1,0 +1,341 @@
+{
+  "id": "michigan-synth-works/sy0-5",
+  "manufacturer": "Michigan Synth Works",
+  "model": "SY0.5",
+  "variant": "",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "natural",
+      "name": "Natural",
+      "controls": {
+        "modeUp": {
+          "color": "#1d1d20",
+          "bezel": "#1d1d20"
+        },
+        "modeDown": {
+          "color": "#1d1d20",
+          "bezel": "#1d1d20"
+        }
+      },
+      "screens": [
+        {
+          "x": 21.8,
+          "y": 12.6,
+          "width": 7.2,
+          "height": 11.6,
+          "color": "#5d5b5c"
+        }
+      ]
+    }
+  ],
+  "defaultVariant": "black",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "An analog drum voice recreating one channel of the Pearl Syncussion SY-1, with sliders for pitch, decay, filter width, sweep and LFO. Six oscillator modes and CV inputs cover anything from tuned toms to metallic hits and noise.",
+  "does": [
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 130,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20240203152611/https://michigansynthworks.com/products/sy0-5-analog-drum-module",
+    "label": "Maker page: Current Draw: +12V 130 mA, -12V 20 mA"
+  },
+  "ports": [
+    {
+      "id": "decayCv",
+      "label": "DECAY CV",
+      "xMm": 6.2,
+      "yMm": 104.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "filterCv",
+      "label": "FILTER CV",
+      "xMm": 44.7,
+      "yMm": 104.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "triggerIn",
+      "label": "TRIGGER",
+      "xMm": 6.2,
+      "yMm": 115.6,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "pitchCv",
+      "label": "PITCH",
+      "xMm": 18.5,
+      "yMm": 115.6,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "modeCv",
+      "label": "MODE",
+      "xMm": 32.3,
+      "yMm": 115.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "audioOut",
+      "label": "OUT",
+      "xMm": 44.7,
+      "yMm": 115.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "modeUp",
+      "label": "MODE increment",
+      "xMm": 15.3,
+      "yMm": 12.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#f2f2f0",
+      "bezel": "#f2f2f0"
+    },
+    {
+      "id": "modeDown",
+      "label": "MODE decrement",
+      "xMm": 35.3,
+      "yMm": 12.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#f2f2f0",
+      "bezel": "#f2f2f0"
+    },
+    {
+      "id": "sweep",
+      "label": "SWEEP",
+      "xMm": 5.4,
+      "yMm": 50.9,
+      "kind": "fader",
+      "default": 0,
+      "travelMm": 29.6,
+      "diameterMm": 2.4,
+      "capWidthMm": 6,
+      "capLengthMm": 6.8,
+      "color": "#1d1d20",
+      "markColor": "#f0f0ee"
+    },
+    {
+      "id": "tune",
+      "label": "TUNE",
+      "xMm": 15.4,
+      "yMm": 50.9,
+      "kind": "fader",
+      "default": 5,
+      "travelMm": 29.6,
+      "diameterMm": 2.4,
+      "capWidthMm": 6,
+      "capLengthMm": 6.8,
+      "color": "#1d1d20",
+      "markColor": "#f0f0ee"
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 25.3,
+      "yMm": 50.9,
+      "kind": "fader",
+      "default": 5,
+      "travelMm": 29.6,
+      "diameterMm": 2.4,
+      "capWidthMm": 6,
+      "capLengthMm": 6.8,
+      "color": "#1d1d20",
+      "markColor": "#f0f0ee"
+    },
+    {
+      "id": "width",
+      "label": "WIDTH",
+      "xMm": 35.4,
+      "yMm": 50.9,
+      "kind": "fader",
+      "default": 5,
+      "travelMm": 29.6,
+      "diameterMm": 2.4,
+      "capWidthMm": 6,
+      "capLengthMm": 6.8,
+      "color": "#1d1d20",
+      "markColor": "#f0f0ee"
+    },
+    {
+      "id": "lfo",
+      "label": "LFO",
+      "xMm": 45.5,
+      "yMm": 50.9,
+      "kind": "fader",
+      "default": 0,
+      "travelMm": 29.6,
+      "diameterMm": 2.4,
+      "capWidthMm": 6,
+      "capLengthMm": 6.8,
+      "color": "#1d1d20",
+      "markColor": "#f0f0ee"
+    },
+    {
+      "id": "decayCvAmount",
+      "label": "Decay CV amount",
+      "xMm": 8.7,
+      "yMm": 84,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.9
+    },
+    {
+      "id": "filterCvAmount",
+      "label": "Filter CV amount",
+      "xMm": 42.3,
+      "yMm": 84,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.9
+    },
+    {
+      "id": "sweepDirection",
+      "label": "Sweep direction",
+      "xMm": 17.8,
+      "yMm": 83.2,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "down",
+        "off",
+        "up"
+      ],
+      "default": "off",
+      "diameterMm": 4.8,
+      "travelMm": 2.4,
+      "capWidthMm": 4.4,
+      "capLengthMm": 4,
+      "color": "#2a2a2d"
+    },
+    {
+      "id": "sampleAndHold",
+      "label": "Sample and hold",
+      "xMm": 25.3,
+      "yMm": 83.2,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "diameterMm": 4.8,
+      "travelMm": 2.4,
+      "capWidthMm": 4.4,
+      "capLengthMm": 4,
+      "color": "#2a2a2d"
+    },
+    {
+      "id": "lfoShape",
+      "label": "LFO shape",
+      "xMm": 32.9,
+      "yMm": 83.2,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "square",
+        "triangle"
+      ],
+      "default": "triangle",
+      "diameterMm": 4.8,
+      "travelMm": 2.4,
+      "capWidthMm": 4.4,
+      "capLengthMm": 4,
+      "color": "#2a2a2d"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 3
+    },
+    {
+      "x": 43.4,
+      "y": 3
+    },
+    {
+      "x": 7.7,
+      "y": 125.6
+    },
+    {
+      "x": 43.4,
+      "y": 125.6
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 3.8,
+      "y": 13.1,
+      "diameterMm": 4,
+      "color": "#5c5c60",
+      "drive": "hex"
+    },
+    {
+      "x": 47.1,
+      "y": 13.1,
+      "diameterMm": 4,
+      "color": "#5c5c60",
+      "drive": "hex"
+    }
+  ],
+  "screens": [
+    {
+      "x": 21.8,
+      "y": 12.6,
+      "width": 7.2,
+      "height": 11.6,
+      "color": "#2b1416"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20240203152611/https://michigansynthworks.com/products/sy0-5-analog-drum-module",
+      "label": "Archived maker product page: 10 HP, 20 mm deep, current draw, black and natural faceplates, front pictures"
+    },
+    {
+      "url": "https://web.archive.org/web/20250614063743/https://misw.us/SY0.5_UserGuide_Dec2018.pdf",
+      "label": "Archived maker user guide: controls, jacks, CV ranges, modes"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

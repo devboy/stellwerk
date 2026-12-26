@@ -1,0 +1,305 @@
+{
+  "id": "vult/freak",
+  "manufacturer": "Vult",
+  "model": "Freak",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "A stereo digital filter that models many analogue filter circuits and distortions, chosen and shown on its small screen, with voltage control of every parameter. One module can stand in for a drawer of different filters, run as two channels or in stereo.",
+  "does": [
+    "filter",
+    "effect"
+  ],
+  "ports": [
+    {
+      "id": "resCv",
+      "label": "Res CV",
+      "xMm": 8.6,
+      "yMm": 98.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "aCv",
+      "label": "A CV",
+      "xMm": 20.5,
+      "yMm": 98.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cutoffCv",
+      "label": "Cutoff CV",
+      "xMm": 30.6,
+      "yMm": 98.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "bCv",
+      "label": "B CV",
+      "xMm": 40.8,
+      "yMm": 98.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "driveCv",
+      "label": "Drive CV",
+      "xMm": 53.1,
+      "yMm": 98.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "inL",
+      "label": "Input L",
+      "xMm": 8.4,
+      "yMm": 112.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "inR",
+      "label": "Input R",
+      "xMm": 18.5,
+      "yMm": 112.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outL",
+      "label": "Output L",
+      "xMm": 42.6,
+      "yMm": 112.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outR",
+      "label": "Output R",
+      "xMm": 52.7,
+      "yMm": 112.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "res",
+      "label": "Res",
+      "xMm": 13.1,
+      "yMm": 22,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 16.6,
+      "color": "#d6d7d9",
+      "bodyColor": "#141416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.62
+    },
+    {
+      "id": "drive",
+      "label": "Drive",
+      "xMm": 48.4,
+      "yMm": 21.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 16.6,
+      "color": "#d6d7d9",
+      "bodyColor": "#141416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.62
+    },
+    {
+      "id": "cutoff",
+      "label": "Cutoff",
+      "xMm": 30.3,
+      "yMm": 45,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 19.8,
+      "color": "#d6d7d9",
+      "bodyColor": "#141416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "faceShare": 0.62
+    },
+    {
+      "id": "resAtt",
+      "label": "Res CV amount",
+      "xMm": 10.3,
+      "yMm": 47,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#17181b",
+      "bodyColor": "#17181b",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "grip": "smooth"
+    },
+    {
+      "id": "driveAtt",
+      "label": "Drive CV amount",
+      "xMm": 51,
+      "yMm": 47,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#17181b",
+      "bodyColor": "#17181b",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "grip": "smooth"
+    },
+    {
+      "id": "aAtt",
+      "label": "A CV amount",
+      "xMm": 12.7,
+      "yMm": 65,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#17181b",
+      "bodyColor": "#17181b",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "grip": "smooth"
+    },
+    {
+      "id": "cutoffAtt",
+      "label": "Cutoff CV amount",
+      "xMm": 30.4,
+      "yMm": 68.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#17181b",
+      "bodyColor": "#17181b",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "grip": "smooth"
+    },
+    {
+      "id": "bAtt",
+      "label": "B CV amount",
+      "xMm": 48.8,
+      "yMm": 65,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#17181b",
+      "bodyColor": "#17181b",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "grip": "smooth"
+    },
+    {
+      "id": "filter",
+      "label": "Filter",
+      "xMm": 7.5,
+      "yMm": 83,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#101012"
+    },
+    {
+      "id": "mode",
+      "label": "Mode",
+      "xMm": 53.4,
+      "yMm": 83,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#101012"
+    }
+  ],
+  "screens": [
+    {
+      "x": 17.5,
+      "y": 78.5,
+      "width": 26.1,
+      "height": 8.6,
+      "color": "#0c0a14"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 2.6
+    },
+    {
+      "x": 53.4,
+      "y": 2.6
+    },
+    {
+      "x": 7.6,
+      "y": 125.8
+    },
+    {
+      "x": 53.4,
+      "y": 125.8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.vult-dsp.com/freak",
+      "label": "Maker product page: 12 HP, 40 mm deep, filter models, operation modes, modulation inputs, front picture with every jack, knob and button named"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

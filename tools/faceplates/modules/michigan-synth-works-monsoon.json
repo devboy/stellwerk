@@ -1,0 +1,449 @@
+{
+ "variants": {
+  "michigan-synth-works/monsoon/black": {
+   "panel": "#1c1b1d",
+   "ink": "#eeeeec",
+   "dim": "#e8e8e6",
+   "lamp": "#b9ac92",
+   "hex": "#0c0c0d",
+   "finish": "anodised",
+   "lampc": "#c8bfa8",
+   "slot": "#0c0c0d"
+  },
+  "michigan-synth-works/monsoon/natural": {
+   "panel": "#d3d2cf",
+   "ink": "#232325",
+   "dim": "#232325",
+   "lamp": "#8d877a",
+   "hex": "#d8d8d6",
+   "finish": "brushed",
+   "lampc": "#aaa597",
+   "slot": "#2a2a2c"
+  }
+ },
+ "screwStyle": "hole",
+ "title": {
+  "text": "MONSOON",
+  "at": [
+   31.2,
+   4
+  ],
+  "cap": 4.4,
+  "length": 30,
+  "weight": 300
+ },
+ "sign": {
+  "at": [
+   30.6,
+   123.6
+  ],
+  "cap": 1.7,
+  "length": 22
+ },
+ "parts": [
+  {
+   "match": [
+    "wetCv",
+    "balanceCv",
+    "feedbackCv",
+    "reverbCv",
+    "display",
+    "edit",
+    "position",
+    "density",
+    "size",
+    "texture",
+    "wet",
+    "balance",
+    "feedback",
+    "reverb"
+   ],
+   "unnamed": true
+  },
+  {
+   "match": [
+    "tune",
+    "gain"
+   ],
+   "gap": 2.6,
+   "labelCap": 2.3
+  },
+  {
+   "match": "tune",
+   "label": "TUNE",
+   "labelLength": 8.6
+  },
+  {
+   "match": "gain",
+   "label": "GAIN",
+   "labelLength": 8.2
+  },
+  {
+   "match": [
+    "vOct",
+    "trig",
+    "positionCv",
+    "densityCv",
+    "sizeCv",
+    "textureCv",
+    "inL",
+    "inR",
+    "outL",
+    "outR"
+   ],
+   "gap": 0.9,
+   "labelCap": 2
+  },
+  {
+   "match": "vOct",
+   "label": "V/OCT",
+   "labelLength": 9
+  },
+  {
+   "match": "trig",
+   "label": "TRIG",
+   "labelLength": 6.2
+  },
+  {
+   "match": "positionCv",
+   "label": "POSI",
+   "labelLength": 6
+  },
+  {
+   "match": "densityCv",
+   "label": "DENS",
+   "labelLength": 7.2
+  },
+  {
+   "match": "sizeCv",
+   "label": "SIZE",
+   "labelLength": 5.8
+  },
+  {
+   "match": "textureCv",
+   "label": "TEXT",
+   "labelLength": 6.8
+  },
+  {
+   "match": [
+    "inL",
+    "outL"
+   ],
+   "label": "L"
+  },
+  {
+   "match": [
+    "inR",
+    "outR"
+   ],
+   "label": "R"
+  },
+  {
+   "match": [
+    "freeze",
+    "freezeIn"
+   ],
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 19.1,
+   "y": 12.3,
+   "d": 2.8,
+   "color": "$lampc"
+  },
+  {
+   "x": 26.7,
+   "y": 12.3,
+   "d": 2.8,
+   "color": "$lampc"
+  },
+  {
+   "x": 34.4,
+   "y": 12.3,
+   "d": 2.8,
+   "color": "$lampc"
+  },
+  {
+   "x": 42,
+   "y": 12.3,
+   "d": 2.8,
+   "color": "$lampc"
+  }
+ ],
+ "print": [
+  {
+   "text": "DISP",
+   "at": [
+    4.8,
+    8.9
+   ],
+   "cap": 2,
+   "length": 6.2
+  },
+  {
+   "dot": [
+    55.6,
+    8.5
+   ],
+   "r": 0.8
+  },
+  {
+   "line": [
+    [
+     22,
+     39
+    ],
+    [
+     58.6,
+     39
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "text": "POSI",
+   "at": [
+    25.5,
+    61.2
+   ],
+   "cap": 2.2,
+   "length": 6.2
+  },
+  {
+   "text": "DENS",
+   "at": [
+    35.5,
+    61.2
+   ],
+   "cap": 2.2,
+   "length": 7.6
+  },
+  {
+   "text": "SIZE",
+   "at": [
+    45.4,
+    61.2
+   ],
+   "cap": 2.2,
+   "length": 6
+  },
+  {
+   "text": "TEXT",
+   "at": [
+    55.3,
+    61.2
+   ],
+   "cap": 2.2,
+   "length": 7.4
+  },
+  {
+   "line": [
+    [
+     8.8,
+     75.6
+    ],
+    [
+     8.8,
+     79
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "text": "WET",
+   "at": [
+    8.8,
+    81.1
+   ],
+   "cap": 2.2,
+   "length": 6.6
+  },
+  {
+   "line": [
+    [
+     8.8,
+     83
+    ],
+    [
+     9.3,
+     85
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "line": [
+    [
+     23.2,
+     75.6
+    ],
+    [
+     23.2,
+     79
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "text": "BAL",
+   "at": [
+    23.2,
+    81.1
+   ],
+   "cap": 2.2,
+   "length": 5.6
+  },
+  {
+   "line": [
+    [
+     23.2,
+     83
+    ],
+    [
+     23.4,
+     85
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "line": [
+    [
+     37.5,
+     75.6
+    ],
+    [
+     37.5,
+     79
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "text": "FBK",
+   "at": [
+    37.5,
+    81.1
+   ],
+   "cap": 2.2,
+   "length": 5.6
+  },
+  {
+   "line": [
+    [
+     37.5,
+     83
+    ],
+    [
+     37.4,
+     85
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "line": [
+    [
+     51.8,
+     75.6
+    ],
+    [
+     51.8,
+     79
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "text": "RVB",
+   "at": [
+    51.8,
+    81.1
+   ],
+   "cap": 2.2,
+   "length": 5.6
+  },
+  {
+   "line": [
+    [
+     51.8,
+     83
+    ],
+    [
+     51.5,
+     85
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "text": "IN",
+   "at": [
+    9.9,
+    117.8
+   ],
+   "cap": 2.1,
+   "length": 2.8
+  },
+  {
+   "text": "OUT",
+   "at": [
+    51,
+    117.8
+   ],
+   "cap": 2.1,
+   "length": 5.4
+  },
+  {
+   "text": "FREEZE",
+   "at": [
+    30.6,
+    117.8
+   ],
+   "cap": 2,
+   "length": 10.4
+  },
+  {
+   "box": [
+    24.2,
+    19.7,
+    2.6,
+    38.4
+   ],
+   "fill": "$slot",
+   "radius": 1.3
+  },
+  {
+   "box": [
+    34.2,
+    19.7,
+    2.6,
+    38.4
+   ],
+   "fill": "$slot",
+   "radius": 1.3
+  },
+  {
+   "box": [
+    44.1,
+    19.7,
+    2.6,
+    38.4
+   ],
+   "fill": "$slot",
+   "radius": 1.3
+  },
+  {
+   "box": [
+    54.0,
+    19.7,
+    2.6,
+    38.4
+   ],
+   "fill": "$slot",
+   "radius": 1.3
+  }
+ ]
+}

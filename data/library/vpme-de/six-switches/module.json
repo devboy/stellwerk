@@ -1,0 +1,111 @@
+{
+  "id": "vpme-de/six-switches",
+  "manufacturer": "vpme.de",
+  "model": "Six Switches",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "description": "An unpowered expander for the Euclidean Circles rhythm generator with one switch per trigger channel. Each of the six outputs can be muted or brought back by hand.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "ports": [],
+  "controls": [
+    {
+      "id": "out4Enable",
+      "label": "Output 4 on/off",
+      "xMm": 5.08,
+      "yMm": 15.3,
+      "kind": "switch",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "on",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out5Enable",
+      "label": "Output 5 on/off",
+      "xMm": 5.08,
+      "yMm": 26.8,
+      "kind": "switch",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "on",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out6Enable",
+      "label": "Output 6 on/off",
+      "xMm": 5.08,
+      "yMm": 38.3,
+      "kind": "switch",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "on",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out1Enable",
+      "label": "Output 1 on/off",
+      "xMm": 5.08,
+      "yMm": 89.4,
+      "kind": "switch",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "on",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out2Enable",
+      "label": "Output 2 on/off",
+      "xMm": 5.08,
+      "yMm": 100.9,
+      "kind": "switch",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "on",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out3Enable",
+      "label": "Output 3 on/off",
+      "xMm": 5.08,
+      "yMm": 112.5,
+      "kind": "switch",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "on",
+      "diameterMm": 7.8
+    }
+  ],
+  "screws": [
+    {
+      "x": 7,
+      "y": 3
+    },
+    {
+      "x": 7,
+      "y": 125.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://vpme.de/six-switches/",
+      "label": "Maker product page: 2 HP, switches the six trigger outputs, no power connection, panel picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,234 @@
+{
+  "id": "klavis/twin-waves",
+  "manufacturer": "Klavis",
+  "model": "Twin Waves",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 37.4,
+  "description": "The first Twin Waves, a dual digital oscillator and LFO whose two sides share one set of knobs, buttons and an LED matrix. It offers quantizing, sync, cross modulation and several synthesis algorithms.",
+  "does": [
+    "source",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 46,
+    "minus12Ma": 18,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20200807173951/https://www.klavis.com/all-products/twin-waves",
+    "label": "Maker archived product page: +12V 46mA, -12V 18mA, +5V 0mA"
+  },
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20200807173951/https://www.klavis.com/all-products/twin-waves",
+      "label": "Maker's product page, archived: HP, depth, current"
+    },
+    {
+      "url": "https://web.archive.org/web/20191029094145/http://www.klavis.com:80/images/Klavis---Twin-waves-manual-V1.7.pdf",
+      "label": "Maker's manual V1.7, archived: panel drawing, jacks and controls"
+    },
+    {
+      "url": "https://schneidersladen.de/en/klavis-twin-waves",
+      "label": "Dealer page: front photo (colours), 8HP"
+    }
+  ],
+  "ports": [
+    {
+      "id": "vOct1",
+      "label": "V.Oct 1",
+      "xMm": 7.29,
+      "yMm": 80.49,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "syncClk",
+      "label": "Sync/Clk",
+      "xMm": 20.02,
+      "yMm": 80.49,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "vOct2",
+      "label": "V.Oct 2",
+      "xMm": 32.62,
+      "yMm": 80.49,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "param1",
+      "label": "Param 1",
+      "xMm": 7.29,
+      "yMm": 96.14,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "fm",
+      "label": "FM/AM",
+      "xMm": 20.02,
+      "yMm": 96.14,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "param2",
+      "label": "Param 2",
+      "xMm": 32.62,
+      "yMm": 96.14,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 7.29,
+      "yMm": 113.24,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "square1",
+      "label": "Square 1",
+      "xMm": 20.02,
+      "yMm": 113.24,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 32.62,
+      "yMm": 113.24,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "osc2Button",
+      "label": "Osc 2",
+      "xMm": 10.87,
+      "yMm": 16.31,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#161618"
+    },
+    {
+      "id": "lfoButton",
+      "label": "LFO/AM",
+      "xMm": 5.57,
+      "yMm": 27.45,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#161618"
+    },
+    {
+      "id": "qtzButton",
+      "label": "Qtz/Clk",
+      "xMm": 5.57,
+      "yMm": 37.53,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#161618"
+    },
+    {
+      "id": "syncButton",
+      "label": "Sync",
+      "xMm": 5.57,
+      "yMm": 47.74,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#161618"
+    },
+    {
+      "id": "coarse",
+      "label": "Coarse",
+      "xMm": 29.57,
+      "yMm": 19.76,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#0f0f11",
+      "bodyColor": "#0f0f11",
+      "mark": "dot",
+      "markColor": "#f4f4f1",
+      "grip": "knurled"
+    },
+    {
+      "id": "fine",
+      "label": "Fine/Level",
+      "xMm": 29.3,
+      "yMm": 40.18,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 8,
+      "color": "#0f0f11",
+      "bodyColor": "#0f0f11",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "knurled"
+    },
+    {
+      "id": "paramAlgo",
+      "label": "Parameter / Algo",
+      "xMm": 29.57,
+      "yMm": 62.72,
+      "kind": "encoder",
+      "mark": "none",
+      "diameterMm": 12.6,
+      "color": "#0f0f11",
+      "bodyColor": "#0f0f11",
+      "grip": "knurled"
+    }
+  ],
+  "screens": [
+    {
+      "x": 5.57,
+      "y": 58.87,
+      "width": 10.61,
+      "height": 7.43,
+      "color": "#0f2a1c"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.03,
+      "y": 2.25
+    },
+    {
+      "x": 32.88,
+      "y": 2.25
+    },
+    {
+      "x": 7.03,
+      "y": 126.63
+    },
+    {
+      "x": 32.88,
+      "y": 126.63
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

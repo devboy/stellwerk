@@ -1,0 +1,407 @@
+{
+ "variants": {
+  "malekko-heavy-industry/richter-dual-borg": {
+   "panel": "#e8e9eb",
+   "ink": "#151518",
+   "lamp": "#2f93b0",
+   "finish": "satin"
+  }
+ },
+ "maker": "Malekko",
+ "sign": {
+  "at": [
+   39.8,
+   125.6
+  ],
+  "cap": 2.8,
+  "weight": 800
+ },
+ "title": {
+  "text": "BORG",
+  "at": [
+   39.7,
+   9.3
+  ],
+  "cap": 5.2,
+  "weight": 900,
+  "length": 20
+ },
+ "screwStyle": "oval",
+ "type": {
+  "all": {
+   "weight": 800
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 30,
+   "y": 80.6,
+   "d": 3,
+   "color": "$lamp"
+  },
+  {
+   "x": 50,
+   "y": 80.6,
+   "d": 3,
+   "color": "$lamp"
+  }
+ ],
+ "print": [
+  {
+   "dial": [
+    19.9,
+    29.9
+   ],
+   "r": 11.9,
+   "count": 11,
+   "length": 1.2,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": [
+    60,
+    29.9
+   ],
+   "r": 11.9,
+   "count": 11,
+   "length": 1.2,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "peaking1",
+   "r": 7,
+   "count": 11,
+   "length": 1.5,
+   "from": -135,
+   "to": 135
+  },
+  {
+   "dial": "mode1",
+   "r": 7,
+   "count": 11,
+   "length": 1.5,
+   "from": -135,
+   "to": 135
+  },
+  {
+   "dial": "peaking2",
+   "r": 7,
+   "count": 11,
+   "length": 1.5,
+   "from": -135,
+   "to": 135
+  },
+  {
+   "dial": "control1",
+   "r": 7,
+   "count": 11,
+   "length": 1.5,
+   "from": -135,
+   "to": 135
+  },
+  {
+   "dial": "mode2",
+   "r": 7,
+   "count": 11,
+   "length": 1.5,
+   "from": -135,
+   "to": 135
+  },
+  {
+   "dial": "control2",
+   "r": 7,
+   "count": 11,
+   "length": 1.5,
+   "from": -135,
+   "to": 135
+  },
+  {
+   "text": "I",
+   "at": [
+    19.9,
+    9.3
+   ],
+   "cap": 5,
+   "length": 1.6,
+   "weight": 800
+  },
+  {
+   "text": "II",
+   "at": [
+    60,
+    9.3
+   ],
+   "cap": 5,
+   "length": 4,
+   "weight": 800
+  },
+  {
+   "text": "RICHTER",
+   "at": [
+    39.7,
+    3.4
+   ],
+   "cap": 2.6,
+   "length": 30,
+   "weight": 800
+  },
+  {
+   "text": "FREQ",
+   "at": [
+    19.9,
+    45.8
+   ],
+   "cap": 2.1,
+   "length": 7.6,
+   "weight": 800
+  },
+  {
+   "text": "FREQ",
+   "at": [
+    59.8,
+    45.8
+   ],
+   "cap": 2.1,
+   "length": 7.6,
+   "weight": 800
+  },
+  {
+   "text": "VCA",
+   "at": [
+    31.8,
+    53.2
+   ],
+   "cap": 2.1,
+   "length": 5.8,
+   "weight": 800
+  },
+  {
+   "text": "BP",
+   "at": [
+    39.8,
+    53.2
+   ],
+   "cap": 2.1,
+   "length": 3.6,
+   "weight": 800
+  },
+  {
+   "text": "VCA",
+   "at": [
+    48,
+    53.2
+   ],
+   "cap": 2.1,
+   "length": 5.8,
+   "weight": 800
+  },
+  {
+   "text": "IN 1",
+   "at": [
+    8.8,
+    53.2
+   ],
+   "cap": 2.1,
+   "length": 5,
+   "weight": 800
+  },
+  {
+   "text": "IN 2",
+   "at": [
+    70.9,
+    53.2
+   ],
+   "cap": 2.1,
+   "length": 5.4,
+   "weight": 800
+  },
+  {
+   "text": "PEAKING",
+   "at": [
+    14.9,
+    74.6
+   ],
+   "cap": 2.1,
+   "length": 12.6,
+   "weight": 800
+  },
+  {
+   "text": "PEAKING",
+   "at": [
+    64.8,
+    74.6
+   ],
+   "cap": 2.1,
+   "length": 12.6,
+   "weight": 800
+  },
+  {
+   "text": "LP",
+   "at": [
+    33.6,
+    74.6
+   ],
+   "cap": 2.1,
+   "length": 3.6,
+   "weight": 800
+  },
+  {
+   "text": "1",
+   "at": [
+    39.8,
+    74.6
+   ],
+   "cap": 2.1,
+   "length": 1,
+   "weight": 800
+  },
+  {
+   "text": "HP",
+   "at": [
+    46.4,
+    74.6
+   ],
+   "cap": 2.1,
+   "length": 3.8,
+   "weight": 800
+  },
+  {
+   "text": "BP",
+   "at": [
+    39.8,
+    77.3
+   ],
+   "cap": 2.1,
+   "length": 3.6,
+   "weight": 800
+  },
+  {
+   "text": "CONTROL",
+   "at": [
+    14.9,
+    98.8
+   ],
+   "cap": 2.1,
+   "length": 13.2,
+   "weight": 800
+  },
+  {
+   "text": "CONTROL",
+   "at": [
+    64.8,
+    98.8
+   ],
+   "cap": 2.1,
+   "length": 13.2,
+   "weight": 800
+  },
+  {
+   "text": "LP",
+   "at": [
+    33.7,
+    98.8
+   ],
+   "cap": 2.1,
+   "length": 3.6,
+   "weight": 800
+  },
+  {
+   "text": "2",
+   "at": [
+    39.8,
+    98.8
+   ],
+   "cap": 2.1,
+   "length": 1.6,
+   "weight": 800
+  },
+  {
+   "text": "HP",
+   "at": [
+    46.3,
+    98.8
+   ],
+   "cap": 2.1,
+   "length": 3.8,
+   "weight": 800
+  },
+  {
+   "text": "OUT 1",
+   "at": [
+    9,
+    116
+   ],
+   "cap": 2.1,
+   "length": 8,
+   "weight": 800
+  },
+  {
+   "text": "KEY",
+   "at": [
+    19.6,
+    116
+   ],
+   "cap": 2.1,
+   "length": 5.8,
+   "weight": 800
+  },
+  {
+   "text": "EXT",
+   "at": [
+    29.7,
+    116
+   ],
+   "cap": 2.1,
+   "length": 5.4,
+   "weight": 800
+  },
+  {
+   "text": "S/P",
+   "at": [
+    39.8,
+    116
+   ],
+   "cap": 2.1,
+   "length": 5,
+   "weight": 800
+  },
+  {
+   "text": "EXT",
+   "at": [
+    49.7,
+    116
+   ],
+   "cap": 2.1,
+   "length": 5.4,
+   "weight": 800
+  },
+  {
+   "text": "KEY",
+   "at": [
+    60,
+    116
+   ],
+   "cap": 2.1,
+   "length": 5.8,
+   "weight": 800
+  },
+  {
+   "text": "OUT 2",
+   "at": [
+    70.9,
+    116
+   ],
+   "cap": 2.1,
+   "length": 8.6,
+   "weight": 800
+  }
+ ]
+}

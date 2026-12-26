@@ -1,0 +1,242 @@
+{
+  "id": "erica-synths/mutant-bassdrum",
+  "manufacturer": "Erica Synths",
+  "model": "Mutant Bassdrum",
+  "variant": "",
+  "hp": 13,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "Analog bass drum voice based on the classic damped sine circuit, with voltage control of pitch, decay and distortion. The built-in distortion can also process an external signal while the drum plays.",
+  "does": [
+    "drum",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 21,
+    "minus12Ma": 16,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/hexinverter-mutant-bass-drum-3280/",
+    "label": "Erica Synths product page: power consumption +21mA, -16mA"
+  },
+  "ports": [
+    {
+      "id": "decayCv",
+      "label": "DECAY CV",
+      "xMm": 12.11,
+      "yMm": 69.41,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "distCv",
+      "label": "DIST CV",
+      "xMm": 53.99,
+      "yMm": 69.41,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 12.11,
+      "yMm": 89.74,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "pitchCv",
+      "label": "PITCH CV",
+      "xMm": 33.01,
+      "yMm": 89.74,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "distIn",
+      "label": "DIST IN",
+      "xMm": 53.99,
+      "yMm": 89.74,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "cleanOut",
+      "label": "CLEAN",
+      "xMm": 12.11,
+      "yMm": 107.52,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "acc",
+      "label": "ACC",
+      "xMm": 33.01,
+      "yMm": 107.52,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "distOut",
+      "label": "DIST",
+      "xMm": 53.99,
+      "yMm": 107.52,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 90
+    }
+  ],
+  "controls": [
+    {
+      "id": "tone",
+      "label": "TONE",
+      "xMm": 12.11,
+      "yMm": 23.44,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#e8e9ea",
+      "markColor": "#232326",
+      "bodyColor": "#242427",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "flutes": 6,
+      "faceShare": 0.8,
+      "mark": "line"
+    },
+    {
+      "id": "bdLevel",
+      "label": "BD LVL",
+      "xMm": 33.01,
+      "yMm": 23.44,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#e8e9ea",
+      "markColor": "#232326",
+      "bodyColor": "#242427",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "flutes": 6,
+      "faceShare": 0.8,
+      "mark": "line"
+    },
+    {
+      "id": "distInLevel",
+      "label": "DIST IN LVL",
+      "xMm": 53.99,
+      "yMm": 23.44,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#9d9ea0",
+      "markColor": "#232326",
+      "bodyColor": "#242427",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "flutes": 6,
+      "faceShare": 0.8,
+      "mark": "line"
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 12.11,
+      "yMm": 46.38,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#e8e9ea",
+      "markColor": "#232326",
+      "bodyColor": "#242427",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "flutes": 6,
+      "faceShare": 0.8,
+      "mark": "line"
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 33.01,
+      "yMm": 46.38,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#e8e9ea",
+      "markColor": "#232326",
+      "bodyColor": "#242427",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "flutes": 6,
+      "faceShare": 0.8,
+      "mark": "line"
+    },
+    {
+      "id": "dist",
+      "label": "DIST",
+      "xMm": 53.99,
+      "yMm": 46.38,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#9d9ea0",
+      "markColor": "#232326",
+      "bodyColor": "#242427",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "flutes": 6,
+      "faceShare": 0.8,
+      "mark": "line"
+    },
+    {
+      "id": "pitchCvAmount",
+      "label": "PITCH CV amount",
+      "xMm": 32.93,
+      "yMm": 69.25,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#121214",
+      "markColor": "#bcbdbf",
+      "bodyColor": "#242427",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "flutes": 6,
+      "faceShare": 0.8,
+      "mark": "line"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/hexinverter-mutant-bass-drum-3280/",
+      "label": "Erica Synths product page: width, depth, current"
+    },
+    {
+      "url": "https://hexinverter.net/mutant-bassdrum",
+      "label": "Hexinverter product page: front picture, width, depth, current"
+    },
+    {
+      "url": "https://data.hexinverter.net/hexinverter_MutantBassdrum_USER%20MANUAL.pdf",
+      "label": "Hexinverter user manual v1.05: jacks, controls and signals"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

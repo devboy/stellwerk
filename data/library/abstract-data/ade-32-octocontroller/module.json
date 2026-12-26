@@ -1,0 +1,263 @@
+{
+  "id": "abstract-data/ade-32-octocontroller",
+  "manufacturer": "Abstract Data",
+  "model": "ADE-32 Octocontroller",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "An eight-output clocked modulation source: each output can be set to gates, LFOs, random or stepped voltages, noise, arpeggios or rhythm loops with its own division and offset. It suits a case that needs many synchronised control signals from one place.",
+  "does": [
+    "modulation",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 135,
+    "minus12Ma": 110,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://abstractdata.biz/assets/manuals/ADE32_Manual_v2_0_0.pdf",
+    "label": "Maker manual, specs: approx. 135mA average on +12V, 110mA average on -12V"
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "OUT: 1",
+      "xMm": 58.7,
+      "yMm": 16.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "nutColor": "#857d74"
+    },
+    {
+      "id": "out2",
+      "label": "OUT: 2",
+      "xMm": 58.7,
+      "yMm": 30.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "nutColor": "#857d74"
+    },
+    {
+      "id": "out3",
+      "label": "OUT: 3",
+      "xMm": 58.7,
+      "yMm": 44.05,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "nutColor": "#857d74"
+    },
+    {
+      "id": "out4",
+      "label": "OUT: 4",
+      "xMm": 58.7,
+      "yMm": 58.0,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "nutColor": "#857d74"
+    },
+    {
+      "id": "out5",
+      "label": "OUT: 5",
+      "xMm": 58.7,
+      "yMm": 71.95,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "nutColor": "#857d74"
+    },
+    {
+      "id": "out6",
+      "label": "OUT: 6",
+      "xMm": 58.7,
+      "yMm": 85.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "nutColor": "#857d74"
+    },
+    {
+      "id": "out7",
+      "label": "OUT: 7",
+      "xMm": 58.7,
+      "yMm": 99.85,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "nutColor": "#857d74"
+    },
+    {
+      "id": "out8",
+      "label": "OUT: 8",
+      "xMm": 58.7,
+      "yMm": 113.75,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "nutColor": "#857d74"
+    },
+    {
+      "id": "extClock",
+      "label": "EXT. CLOCK IN",
+      "xMm": 43.1,
+      "yMm": 99.85,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 9,
+      "nut": "hex",
+      "nutColor": "#857d74"
+    },
+    {
+      "id": "extReset",
+      "label": "EXT. RESET IN",
+      "xMm": 43.1,
+      "yMm": 113.75,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9,
+      "nut": "hex",
+      "nutColor": "#857d74"
+    }
+  ],
+  "controls": [
+    {
+      "id": "tempo",
+      "label": "TEMPO",
+      "xMm": 12.05,
+      "yMm": 15.75,
+      "kind": "knob",
+      "diameterMm": 14,
+      "color": "#3a9ae0",
+      "bodyColor": "#17181a",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "tab",
+      "markColor": "#3a9ae0",
+      "faceShare": 0.62
+    },
+    {
+      "id": "outputSelect",
+      "label": "OUTPUT: SELECT",
+      "xMm": 12.05,
+      "yMm": 38.75,
+      "kind": "knob",
+      "diameterMm": 14,
+      "color": "#3a9ae0",
+      "bodyColor": "#17181a",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "tab",
+      "markColor": "#3a9ae0",
+      "faceShare": 0.62
+    },
+    {
+      "id": "outputType",
+      "label": "OUTPUT: TYPE",
+      "xMm": 12.05,
+      "yMm": 61.7,
+      "kind": "knob",
+      "diameterMm": 14,
+      "color": "#5d6068",
+      "bodyColor": "#17181a",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "tab",
+      "markColor": "#5d6068",
+      "faceShare": 0.62
+    },
+    {
+      "id": "clockDivMult",
+      "label": "CLOCK DIV/MULT",
+      "xMm": 12.05,
+      "yMm": 84.7,
+      "kind": "knob",
+      "diameterMm": 14,
+      "color": "#5d6068",
+      "bodyColor": "#17181a",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "tab",
+      "markColor": "#5d6068",
+      "faceShare": 0.62
+    },
+    {
+      "id": "phaseOffset",
+      "label": "PHASE OFFSET",
+      "xMm": 12.05,
+      "yMm": 107.6,
+      "kind": "knob",
+      "diameterMm": 14,
+      "color": "#5d6068",
+      "bodyColor": "#17181a",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "tab",
+      "markColor": "#5d6068",
+      "faceShare": 0.62
+    },
+    {
+      "id": "edit",
+      "label": "EDIT",
+      "xMm": 27.55,
+      "yMm": 38.75,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7,
+      "color": "#bfc0b4"
+    },
+    {
+      "id": "option",
+      "label": "OPTION",
+      "xMm": 27.55,
+      "yMm": 61.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7,
+      "color": "#bfc0b4"
+    },
+    {
+      "id": "divMultQuantize",
+      "label": "DIV/MULT QUANTIZE",
+      "xMm": 27.55,
+      "yMm": 84.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7,
+      "color": "#bfc0b4"
+    },
+    {
+      "id": "offsetQuantize",
+      "label": "OFFSET QUANTIZE",
+      "xMm": 27.55,
+      "yMm": 107.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7,
+      "color": "#bfc0b4"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://abstractdata.biz/products/eurorack/3x/ade32",
+      "label": "Maker product page: front photo, features"
+    },
+    {
+      "url": "https://abstractdata.biz/assets/manuals/ADE32_Manual_v2_0_0.pdf",
+      "label": "Maker manual v2.0.0: 14HP, depth 35mm, current, jacks and controls, panel drawing"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

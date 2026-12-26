@@ -1,0 +1,1040 @@
+{
+  "id": "empress-effects/zoia-euroburo",
+  "manufacturer": "Empress Effects",
+  "model": "ZOIA Euroburo",
+  "variant": "",
+  "hp": 34,
+  "panelHeightMm": 128.5,
+  "depthMm": 28,
+  "description": "A modular synthesizer and effects unit in one module, patched on a grid of lit buttons with a small screen, with stereo audio, four CV inputs, four CV outputs and MIDI. It can be an effects rack, a voice or a utility, and switch between those by loading a patch.",
+  "does": [
+    "effect",
+    "source",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 300
+  },
+  "powerSource": {
+    "url": "https://empresseffects.com/products/zoia-euroburo",
+    "label": "Maker product page, required current: Eurorack case +12v 300mA"
+  },
+  "ports": [
+    {
+      "id": "audioInL",
+      "label": "Audio In L",
+      "xMm": 158.3,
+      "yMm": 24.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "audioInR",
+      "label": "Audio In R",
+      "xMm": 158.3,
+      "yMm": 35.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "audioOutL",
+      "label": "Audio Out L",
+      "xMm": 158.3,
+      "yMm": 47.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "audioOutR",
+      "label": "Audio Out R",
+      "xMm": 158.3,
+      "yMm": 59.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "headphones",
+      "label": "Headphones",
+      "xMm": 158.3,
+      "yMm": 70.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "midiIn",
+      "label": "MIDI In",
+      "xMm": 158.3,
+      "yMm": 92.1,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "midiOut",
+      "label": "MIDI Out",
+      "xMm": 158.3,
+      "yMm": 104.4,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cvIn1",
+      "label": "CV In 1",
+      "xMm": 47.2,
+      "yMm": 104.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cvIn2",
+      "label": "CV In 2",
+      "xMm": 59.0,
+      "yMm": 104.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cvIn3",
+      "label": "CV In 3",
+      "xMm": 70.8,
+      "yMm": 104.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cvIn4",
+      "label": "CV In 4",
+      "xMm": 82.4,
+      "yMm": 104.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cvOut1",
+      "label": "CV Out 1",
+      "xMm": 94.0,
+      "yMm": 104.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cvOut2",
+      "label": "CV Out 2",
+      "xMm": 105.8,
+      "yMm": 104.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cvOut3",
+      "label": "CV Out 3",
+      "xMm": 117.4,
+      "yMm": 104.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cvOut4",
+      "label": "CV Out 4",
+      "xMm": 129.2,
+      "yMm": 104.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "grid1",
+      "label": "Grid 1.1 (Move)",
+      "xMm": 47.2,
+      "yMm": 24.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#e8e8ea",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid2",
+      "label": "Grid 1.2 (Copy)",
+      "xMm": 59.0,
+      "yMm": 24.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#e2c9a0",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid3",
+      "label": "Grid 1.3 (Edit)",
+      "xMm": 70.8,
+      "yMm": 24.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#c96233",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid4",
+      "label": "Grid 1.4 (Delete)",
+      "xMm": 82.4,
+      "yMm": 24.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#c96233",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid5",
+      "label": "Grid 1.5 (Star)",
+      "xMm": 94.0,
+      "yMm": 24.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#e2c9a0",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid6",
+      "label": "Grid 1.6 (View)",
+      "xMm": 105.8,
+      "yMm": 24.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#e8e8ea",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid7",
+      "label": "Grid 1.7 (Save)",
+      "xMm": 117.4,
+      "yMm": 24.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#e8e8ea",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid8",
+      "label": "Grid 1.8 (Random)",
+      "xMm": 129.2,
+      "yMm": 24.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#e8e8ea",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid9",
+      "label": "Grid 2.1",
+      "xMm": 47.2,
+      "yMm": 35.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#e8e8ea",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid10",
+      "label": "Grid 2.2",
+      "xMm": 59.0,
+      "yMm": 35.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#e8e8ea",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid11",
+      "label": "Grid 2.3",
+      "xMm": 70.8,
+      "yMm": 35.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#e6dd92",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid12",
+      "label": "Grid 2.4",
+      "xMm": 82.4,
+      "yMm": 35.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#dcc43f",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid13",
+      "label": "Grid 2.5",
+      "xMm": 94.0,
+      "yMm": 35.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#dcc43f",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid14",
+      "label": "Grid 2.6",
+      "xMm": 105.8,
+      "yMm": 35.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#e6dd92",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid15",
+      "label": "Grid 2.7",
+      "xMm": 117.4,
+      "yMm": 35.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#e8e8ea",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid16",
+      "label": "Grid 2.8",
+      "xMm": 129.2,
+      "yMm": 35.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#e8e8ea",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid17",
+      "label": "Grid 3.1",
+      "xMm": 47.2,
+      "yMm": 47.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#8fd629",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid18",
+      "label": "Grid 3.2",
+      "xMm": 59.0,
+      "yMm": 47.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#8fd629",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid19",
+      "label": "Grid 3.3",
+      "xMm": 70.8,
+      "yMm": 47.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#8fd629",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid20",
+      "label": "Grid 3.4",
+      "xMm": 82.4,
+      "yMm": 47.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#8fd629",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid21",
+      "label": "Grid 3.5",
+      "xMm": 94.0,
+      "yMm": 47.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#8fd629",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid22",
+      "label": "Grid 3.6",
+      "xMm": 105.8,
+      "yMm": 47.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#8fd629",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid23",
+      "label": "Grid 3.7",
+      "xMm": 117.4,
+      "yMm": 47.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#8fd629",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid24",
+      "label": "Grid 3.8",
+      "xMm": 129.2,
+      "yMm": 47.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#e8e8ea",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid25",
+      "label": "Grid 4.1",
+      "xMm": 47.2,
+      "yMm": 59.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#e8e8ea",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid26",
+      "label": "Grid 4.2",
+      "xMm": 59.0,
+      "yMm": 59.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#a5cbe0",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid27",
+      "label": "Grid 4.3",
+      "xMm": 70.8,
+      "yMm": 59.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#1f86bd",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid28",
+      "label": "Grid 4.4",
+      "xMm": 82.4,
+      "yMm": 59.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#1f86bd",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid29",
+      "label": "Grid 4.5",
+      "xMm": 94.0,
+      "yMm": 59.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#1f86bd",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid30",
+      "label": "Grid 4.6",
+      "xMm": 105.8,
+      "yMm": 59.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#a5cbe0",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid31",
+      "label": "Grid 4.7",
+      "xMm": 117.4,
+      "yMm": 59.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#e8e8ea",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid32",
+      "label": "Grid 4.8",
+      "xMm": 129.2,
+      "yMm": 59.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#e8e8ea",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid33",
+      "label": "Grid 5.1 (Undo)",
+      "xMm": 47.2,
+      "yMm": 70.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#e8e8ea",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid34",
+      "label": "Grid 5.2 (Help)",
+      "xMm": 59.0,
+      "yMm": 70.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#e8e8ea",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid35",
+      "label": "Grid 5.3",
+      "xMm": 70.8,
+      "yMm": 70.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#e8e8ea",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid36",
+      "label": "Grid 5.4",
+      "xMm": 82.4,
+      "yMm": 70.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#e8e8ea",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid37",
+      "label": "Grid 5.5",
+      "xMm": 94.0,
+      "yMm": 70.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#e8e8ea",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid38",
+      "label": "Grid 5.6",
+      "xMm": 105.8,
+      "yMm": 70.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#e8e8ea",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid39",
+      "label": "Grid 5.7",
+      "xMm": 117.4,
+      "yMm": 70.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#e8e8ea",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "grid40",
+      "label": "Grid 5.8 (Backspace / Config)",
+      "xMm": 129.2,
+      "yMm": 70.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#e8e8ea",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "pageLeft",
+      "label": "Page left",
+      "xMm": 15.4,
+      "yMm": 59.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#22b42a",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "pageRight",
+      "label": "Page right",
+      "xMm": 27.1,
+      "yMm": 59.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#22b42a",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "xMm": 15.4,
+      "yMm": 70.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#22b42a",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "shift",
+      "label": "Shift",
+      "xMm": 27.1,
+      "yMm": 70.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#22b42a",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "push1",
+      "label": "Button 1",
+      "xMm": 15.4,
+      "yMm": 92.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#84cf88",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "push2",
+      "label": "Button 2",
+      "xMm": 27.1,
+      "yMm": 92.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#84cf88",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "cvButton1",
+      "label": "CV In 1 connect",
+      "xMm": 47.2,
+      "yMm": 92.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#84cf88",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "cvButton2",
+      "label": "CV In 2 connect",
+      "xMm": 59.0,
+      "yMm": 92.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#84cf88",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "cvButton3",
+      "label": "CV In 3 connect",
+      "xMm": 70.8,
+      "yMm": 92.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#84cf88",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "cvButton4",
+      "label": "CV In 4 connect",
+      "xMm": 82.4,
+      "yMm": 92.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#84cf88",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "cvButton5",
+      "label": "CV Out 1 connect",
+      "xMm": 94.0,
+      "yMm": 92.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#84cf88",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "cvButton6",
+      "label": "CV Out 2 connect",
+      "xMm": 105.8,
+      "yMm": 92.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#84cf88",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "cvButton7",
+      "label": "CV Out 3 connect",
+      "xMm": 117.4,
+      "yMm": 92.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#84cf88",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "cvButton8",
+      "label": "CV Out 4 connect",
+      "xMm": 129.2,
+      "yMm": 92.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#84cf88",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "audioInLButton",
+      "label": "Audio In L connect",
+      "xMm": 146.4,
+      "yMm": 24.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#84cf88",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "audioInRButton",
+      "label": "Audio In R connect",
+      "xMm": 146.4,
+      "yMm": 35.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#84cf88",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "audioOutLButton",
+      "label": "Audio Out L connect",
+      "xMm": 146.4,
+      "yMm": 47.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#84cf88",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "audioOutRButton",
+      "label": "Audio Out R connect",
+      "xMm": 146.4,
+      "yMm": 59.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#84cf88",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "headphonesButton",
+      "label": "Headphone volume",
+      "xMm": 146.4,
+      "yMm": 70.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.5,
+      "color": "#84cf88",
+      "keycap": {
+        "widthMm": 8.5,
+        "heightMm": 8.5
+      }
+    },
+    {
+      "id": "knob",
+      "label": "Knob (turn and push)",
+      "xMm": 21.7,
+      "yMm": 20.1,
+      "kind": "encoder",
+      "diameterMm": 22,
+      "color": "#d9dadc",
+      "bodyColor": "#c8cacd",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "grip": "knurled",
+      "mark": "none",
+      "faceShare": 0.9
+    }
+  ],
+  "screens": [
+    {
+      "x": 9.0,
+      "y": 35.0,
+      "width": 26.2,
+      "height": 14.7,
+      "color": "#08090b"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.6,
+      "y": 2.8
+    },
+    {
+      "x": 165.8,
+      "y": 2.8
+    },
+    {
+      "x": 6.6,
+      "y": 125
+    },
+    {
+      "x": 165.8,
+      "y": 125
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://empresseffects.com/products/zoia-euroburo",
+      "label": "Maker product page (archived copy https://web.archive.org/web/20260123073122/https://empresseffects.com/products/zoia-euroburo): 34 HP, 28 mm depth, current, front picture"
+    },
+    {
+      "url": "https://empresseffects.com/cdn/shop/files/ZEBU_Manual_2_dot_30.pdf",
+      "label": "Maker manual: buttons, knob, jacks, SD slot"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
