@@ -131,8 +131,6 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
         const { project: wanted } = await loadVersionState(sourceId);
         latest.current.openSheet(null);
         if (!(await openRack(targetId)) || !(await changeable(targetId))) return false;
-        // A rack that was still open is brought up to date first.
-        await settle(targetId);
         const target = version(targetId).name,
           source = version(sourceId).name,
           kept = freeName(`${target} before ${source}`);
