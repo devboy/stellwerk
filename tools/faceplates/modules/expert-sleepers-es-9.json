@@ -7,7 +7,6 @@
    "dark": "#23242a",
    "screw": "#46474d",
    "hole": "#0d0e10",
-   "white": "#f4f4f4",
    "finish": "powder"
   }
  },
@@ -219,7 +218,8 @@
   {
    "match": [
     "headphones",
-    "headphoneVolume"
+    "headphoneVolume",
+    "usb"
    ],
    "unnamed": true
   }
@@ -402,9 +402,7 @@
    ],
    "fill": "$ink",
    "radius": 0.4
-  },
-  { "socket": "toslink", "at": [69, 53.8], "width": 10, "turn": 90 },
-  { "socket": "toslink", "at": [68.9, 69.2], "width": 10, "color": "$white", "turn": 90 }
+  }
  ],
  "type": {
   "all": {

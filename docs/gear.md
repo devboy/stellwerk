@@ -4,12 +4,12 @@ Gear is what stands beside the racks: samplers, drum machines, mixers. A device 
 back and, if something is there, a front, a left and a right side. Each side is made of the same jacks, controls and screens as a module, so
 everything that draws, builds and patches modules takes it as it is. The Octatrack MKII is the example to follow:
 
-| file                                              | what                                       |
-| ------------------------------------------------- | ------------------------------------------ |
-| `data/gear/<maker>/<model>/gear.json`             | body, jacks, controls, screens: facts only |
-| `tools/faceplates/gear/<model>.top.json`          | what is printed on the top                 |
-| `tools/faceplates/gear/<model>.back.json`         | what is printed on the back                |
-| `tools/faceplates/gear/<model>.front.json`        | the same for a front, `.left` and `.right` |
+| file                                       | what                                       |
+| ------------------------------------------ | ------------------------------------------ |
+| `data/gear/<maker>/<model>/gear.json`      | body, jacks, controls, screens: facts only |
+| `tools/faceplates/gear/<model>.top.json`   | what is printed on the top                 |
+| `tools/faceplates/gear/<model>.back.json`  | what is printed on the back                |
+| `tools/faceplates/gear/<model>.front.json` | the same for a front, `.left` and `.right` |
 
 ```sh
 node tools/faceplates/draw.mjs /tmp/faces <maker>/<model>.top <maker>/<model>.back <maker>/<model>.raised   # draw and check
@@ -33,19 +33,19 @@ the data sheet gives the scale. Look at drawings and photographs, never trace th
 
 ## 2. `gear.json`
 
-| field                          | meaning                                                                                                                |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| `id`                           | `<maker>/<model>`, the same as the folder                                                                              |
-| `description`                  | what it is, in a few words                                                                                             |
-| `size`                         | what it takes up with knobs, jacks and feet: the maker's figures. What it is deeper than the body sticks out at the back |
-| `body.widthMm`, `depthMm`      | the case alone                                                                                                         |
-| `body.heightMm`                | the height of the back, without feet                                                                                   |
-| `body.frontHeightMm`           | only where the top slopes down to the front                                                                            |
-| `body.edgeMm`, `feetMm`        | how far edges are rounded, how high the feet are                                                                       |
-| `body.recess`                  | a flat field sunk into sides of the case: `{ sides, marginMm, depthMm, cornerMm }`; `sides` any of `front`, `left`, `right`, `marginMm` from every edge. What stands in it stands on its floor |
-| `body.color`, `finish`         | paint; `finish` is `metal` for bare metal                                                                              |
-| `top`, `back`, `front`, `left`, `right` | `{ finish, ports, controls, screens, screwHeads }`; the last three only if something is there. Left and right are those of someone in front of it |
-| `sources`                      | where the figures are from                                                                                             |
+| field                                   | meaning                                                                                                                                                                                        |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`                                    | `<maker>/<model>`, the same as the folder                                                                                                                                                      |
+| `description`                           | what it is, in a few words                                                                                                                                                                     |
+| `size`                                  | what it takes up with knobs, jacks and feet: the maker's figures. What it is deeper than the body sticks out at the back                                                                       |
+| `body.widthMm`, `depthMm`               | the case alone                                                                                                                                                                                 |
+| `body.heightMm`                         | the height of the back, without feet                                                                                                                                                           |
+| `body.frontHeightMm`                    | only where the top slopes down to the front                                                                                                                                                    |
+| `body.edgeMm`, `feetMm`                 | how far edges are rounded, how high the feet are                                                                                                                                               |
+| `body.recess`                           | a flat field sunk into sides of the case: `{ sides, marginMm, depthMm, cornerMm }`; `sides` any of `front`, `left`, `right`, `marginMm` from every edge. What stands in it stands on its floor |
+| `body.color`, `finish`                  | paint; `finish` is `metal` for bare metal                                                                                                                                                      |
+| `top`, `back`, `front`, `left`, `right` | `{ finish, ports, controls, screens, screwHeads, sockets }`; the last four only if something is there. Left and right are those of someone in front of it                                      |
+| `sources`                               | where the figures are from                                                                                                                                                                     |
 
 The top is as deep as its slope is long, so measure along it. The sides take their size from the body; it is not repeated.
 
@@ -61,7 +61,7 @@ cable or an HDMI link between devices goes into is a port. Power sockets, card s
 | `xlr`                                              | three pins in an output, three holes in an input     | the ring                         |
 | `combo`                                            | XLR and quarter-inch in one                          | the ring                         |
 | `rca`                                              | phono, `color` its insulator                         | the shell, usually 8.3           |
-| `usb-a`, `usb-b`, `usb-c`, `usb-mini`, `usb-micro` | `color` its tongue, where it is not the usual one      | its width: about 14, 12, 9, 8, 8 |
+| `usb-a`, `usb-b`, `usb-c`, `usb-mini`, `usb-micro` | `color` its tongue, where it is not the usual one    | its width: about 14, 12, 9, 8, 8 |
 | `hdmi`, `hdmi-mini`, `toslink`                     | full size HDMI; mini HDMI; an optical socket         | its width, about 15, 11 and 10   |
 
 Controls that gear has and modules rarely do:

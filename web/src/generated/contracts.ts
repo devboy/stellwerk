@@ -140,6 +140,14 @@ export type ScrewHead = {
   color?: string;
   drive?: string;
 };
+export type PanelSocket = {
+  socket: 'din' | 'din-ring' | '6.35' | 'rca' | 'xlr' | 'combo' | 'bnc' | 'usb-a' | 'usb-b' | 'usb-c' | 'usb-mini' | 'usb-micro' | 'hdmi' | 'hdmi-mini' | 'toslink';
+  x: number;
+  y: number;
+  widthMm: number;
+  turnDeg?: number;
+  color?: string;
+};
 export type PointMm = {
   x: number;
   y: number;
@@ -210,6 +218,7 @@ export type Definition = {
   annotationStatus?: string;
   screens?: Display[];
   screwHeads?: ScrewHead[];
+  sockets?: PanelSocket[];
   screwColor?: string;
   screws?: PointMm[];
   standIn?: boolean;
@@ -650,6 +659,7 @@ export type GearFace = {
   controls: Control[];
   screens?: Display[];
   screwHeads?: ScrewHead[];
+  sockets?: PanelSocket[];
 };
 export type Gear = {
   id: string;

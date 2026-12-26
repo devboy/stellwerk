@@ -7,9 +7,7 @@
   "panelHeightMm": 128.5,
   "depthMm": 50,
   "description": "A USB audio interface in module form with fourteen DC-coupled inputs, eight DC-coupled outputs, balanced main outputs, a headphone output and optical S/PDIF. It connects a computer or tablet to the rack for recording, mixing and sending control voltages.",
-  "does": [
-    "connection"
-  ],
+  "does": ["connection"],
   "power": {
     "plus12Ma": 451,
     "minus12Ma": 133,
@@ -19,6 +17,23 @@
     "url": "https://expert-sleepers.co.uk/downloads/manuals/es9_user_manual_1.3.pdf",
     "label": "Maker manual, power requirements: draws up to 451mA on the +12V rail and 133mA on the -12V rail (at 96kHz), does not use the 5V rail."
   },
+  "sockets": [
+    {
+      "socket": "toslink",
+      "x": 69,
+      "y": 53.8,
+      "widthMm": 10,
+      "turnDeg": 90
+    },
+    {
+      "socket": "toslink",
+      "x": 68.9,
+      "y": 69.2,
+      "widthMm": 10,
+      "turnDeg": 90,
+      "color": "#f4f4f4"
+    }
+  ],
   "ports": [
     {
       "id": "out1",

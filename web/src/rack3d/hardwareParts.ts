@@ -88,9 +88,13 @@ const CAP_BLACK = colorValue(BLACK_CAP);
 
 const knobHeight = (diameter: number) => Math.min(16, Math.max(5.5, diameter * 0.55 + 3));
 
+/** What of a port, or of a socket that is none, says how it is built. */
+type SocketLook = Pick<Port, 'socket' | 'turnDeg' | 'color' | 'nut' | 'sleeveColor' | 'nutColor'> &
+  Partial<Pick<Port, 'direction'>>;
+
 /** A coloured jack is a collar with a smaller nut in it; together they are as wide as a metal one. */
-function jackParts(x: number, y: number, diameter: number, port: Port): HardwarePart[] {
-  const { color, nut: kind, sleeveColor, nutColor, socket, turnDeg = 8 } = port;
+function jackParts(x: number, y: number, diameter: number, look: SocketLook): HardwarePart[] {
+  const { color, nut: kind, sleeveColor, nutColor, socket, turnDeg = 8 } = look;
   const large = socket === '6.35';
   const nut = color ? diameter * (large ? 0.82 : JACK_NUT_SHARE) : diameter;
   // A quarter-inch jack has its wide hole whatever the size of its nut; the collar or a bare ring lines it.
@@ -164,7 +168,7 @@ function jackParts(x: number, y: number, diameter: number, port: Port): Hardware
 }
 
 /** A bayonet socket: a metal barrel with its two studs, a white insulator and the hole for the pin. */
-function bncParts(x: number, y: number, diameter: number, { turnDeg = 0 }: Port): HardwarePart[] {
+function bncParts(x: number, y: number, diameter: number, { turnDeg = 0 }: SocketLook): HardwarePart[] {
   const top = PANEL_FRONT_Z + BNC_HEIGHT;
   const studs = [turnDeg - 90, turnDeg + 90].map((degrees): HardwarePart => {
     const angle = (degrees * Math.PI) / 180;
@@ -199,7 +203,7 @@ function bncParts(x: number, y: number, diameter: number, { turnDeg = 0 }: Port)
  * A five-pin DIN socket: five pins on a half circle in the black insert, on a metal flange with its two screws, or as
  * "din-ring" in a wide round ring, whose top they lie below.
  */
-function dinParts(x: number, y: number, diameter: number, { color, socket, turnDeg = 0 }: Port): HardwarePart[] {
+function dinParts(x: number, y: number, diameter: number, { color, socket, turnDeg = 0 }: SocketLook): HardwarePart[] {
   const ring = socket === 'din-ring',
     radius = diameter / 2,
     top = PANEL_FRONT_Z + NUT_HEIGHT * (ring ? 0.8 : 1),
@@ -268,7 +272,7 @@ function xlrParts(
   x: number,
   y: number,
   diameter: number,
-  { color = '#17181a', direction, socket, turnDeg = 0 }: Port,
+  { color = '#17181a', direction, socket, turnDeg = 0 }: SocketLook,
 ): HardwarePart[] {
   const input = direction !== 'out',
     top = PANEL_FRONT_Z + NUT_HEIGHT * 0.8;
@@ -326,7 +330,7 @@ function xlrParts(
 const RCA_HEIGHT = 7.5;
 
 /** A phono jack: a bright shell filled with an insulator in the colour of its channel. */
-function rcaParts(x: number, y: number, diameter: number, { color = '#e9e9e6' }: Port): HardwarePart[] {
+function rcaParts(x: number, y: number, diameter: number, { color = '#e9e9e6' }: SocketLook): HardwarePart[] {
   const centre = diameter * 0.36;
   return [
     { shape: 'nut', finish: 'nickel', position: [x, y, PANEL_FRONT_Z], scale: [diameter * 1.25, diameter * 1.25, 1.2] },
@@ -348,7 +352,7 @@ function rcaParts(x: number, y: number, diameter: number, { color = '#e9e9e6' }:
 }
 
 /** A USB or HDMI socket, lying unless turned: its shell, the hole and the tongue; the diameter is its width. */
-function flatParts(x: number, y: number, width: number, { socket, color, turnDeg = 0 }: Port): HardwarePart[] {
+function flatParts(x: number, y: number, width: number, { socket, color, turnDeg = 0 }: SocketLook): HardwarePart[] {
   const form = FLAT_SOCKETS[socket!]!,
     angle = (turnDeg * Math.PI) / 180,
     round = form.outline === 'oval';
@@ -374,7 +378,7 @@ function flatParts(x: number, y: number, width: number, { socket, color, turnDeg
 }
 
 /** An optical socket: a square black body and the door that closes its hole, in `color` where a cap sits in it. */
-function toslinkParts(x: number, y: number, width: number, { color, turnDeg = 0 }: Port): HardwarePart[] {
+function toslinkParts(x: number, y: number, width: number, { color, turnDeg = 0 }: SocketLook): HardwarePart[] {
   const form = FLAT_SOCKETS.toslink!;
   const piece = (side: number, base: number, rise: number, made: Pick<HardwarePart, 'finish' | 'color'>) => ({
     shape: 'box' as const,
@@ -1196,6 +1200,9 @@ export function describePanelHardware(definition: Definition, instance: Pick<Ins
     });
   }
 
+  // A socket no cable goes into is no site: it is only seen.
+  for (const socket of definition.sockets ?? [])
+    parts.push(...(SOCKET_PARTS[socket.socket] ?? jackParts)(socket.x, -socket.y, socket.widthMm, socket));
   const firstControlPart = parts.length;
   const builtDiameters = new Map<string, number>();
   const controls = definition.controls.filter(isIndependentPhysicalControl);

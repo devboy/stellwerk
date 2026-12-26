@@ -40,7 +40,15 @@ function namedBy({ signal }: Port): SignalKind[] {
   return named.length > 2 ? [] : named;
 }
 /** Jacks often take more than they are sent, so the narrower of two answers is the better one. */
-const TELLING: Record<SignalKind, number> = { midi: 6, clock: 5, trigger: 4, gate: 3, control: 2, audio: 1, unknown: 0 };
+const TELLING: Record<SignalKind, number> = {
+  midi: 6,
+  clock: 5,
+  trigger: 4,
+  gate: 3,
+  control: 2,
+  audio: 1,
+  unknown: 0,
+};
 const moreTelling = (a: SignalKind, b: SignalKind) => (TELLING[b] > TELLING[a] ? b : a);
 
 export function readSignals(project: Project): SignalGraph {

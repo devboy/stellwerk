@@ -88,7 +88,15 @@ const hill = (d: number) => 0.5 - 0.5 * turn(d + 45, 180);
 const swelling = (d: number) => 0.8 + 0.2 * turn(d, 200);
 
 /** MIDI is words of bits: three short dashes that zigzag, sent twice as fast as the clock ticks and off its grid. */
-const bits = blocks(2, [[0, 0.1], [0.2, 0.1], [0.4, 0.2]], { dark: 0.03, lit: 1 });
+const bits = blocks(
+  2,
+  [
+    [0, 0.1],
+    [0.2, 0.1],
+    [0.4, 0.2],
+  ],
+  { dark: 0.03, lit: 1 },
+);
 const MIDI: KindDescription = {
   ...bits,
   name: 'MIDI',

@@ -43,7 +43,13 @@ export const plugKind = (socket: Socket | undefined): PlugKind | null => (socket
 type Round = { length: number; radius: number; sleeve: number; pin: number };
 /** A data plug: a moulding with a flat metal shell, `width` across and `depth` through, its corners rounded. */
 type Flat = { length: number; width: number; depth: number; corner: number; pin: number };
-const flat = (width: number, depth: number, corner: number, length = 22): Flat => ({ length, width, depth, corner, pin: 7 });
+const flat = (width: number, depth: number, corner: number, length = 22): Flat => ({
+  length,
+  width,
+  depth,
+  corner,
+  pin: 7,
+});
 const OTHERS: Readonly<Record<PlugKind, Round | Flat>> = {
   jack: { length: 34, radius: 6.2, sleeve: 3.15, pin: 14 },
   rca: { length: 22, radius: 5, sleeve: 4.2, pin: 6 },

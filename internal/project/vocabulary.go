@@ -197,7 +197,9 @@ const (
 	MidiTypeBoth MidiType = "both"
 )
 
-func (MidiType) Values() []MidiType { return []MidiType{MidiTypeA, MidiTypeB, MidiTypeSwitchable, MidiTypeBoth} }
+func (MidiType) Values() []MidiType {
+	return []MidiType{MidiTypeA, MidiTypeB, MidiTypeSwitchable, MidiTypeBoth}
+}
 
 // SignalMIDI is how a signal names MIDI, alone or beside others, as in "clock / MIDI" or "USB / MIDI".
 const SignalMIDI = "MIDI"

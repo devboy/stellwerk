@@ -18,7 +18,10 @@ test('a MIDI cable names both plugs and the wiring that is known', () => {
   assert.equal(cableWords(din, jack('in', { midiType: 'A' })), 'MIDI, DIN to 3.5 mm TRS type A');
   assert.equal(cableWords(din, jack('in', { socket: 'din' })), 'MIDI, DIN');
   assert.equal(cableWords(jack('out'), jack('in')), 'MIDI, 3.5 mm TRS');
-  assert.equal(cableWords(jack('out', { signal: 'CV' }), jack('in', { signal: 'CV', socket: '6.35' })), '3.5 to 6.35 mm');
+  assert.equal(
+    cableWords(jack('out', { signal: 'CV' }), jack('in', { signal: 'CV', socket: '6.35' })),
+    '3.5 to 6.35 mm',
+  );
 });
 
 test('MIDI into something else and type A into type B get a hint, a fitting pair none', () => {

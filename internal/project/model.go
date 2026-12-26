@@ -110,6 +110,17 @@ type ScrewHead struct {
 	Drive string `json:"drive,omitempty" yaml:"drive,omitempty"`
 }
 
+// PanelSocket is a socket seen on the panel that no patch cable goes into, such as one for a memory stick.
+type PanelSocket struct {
+	// Socket is a kind a Port can have.
+	Socket  Socket  `json:"socket" yaml:"socket"`
+	X       float64 `json:"x" yaml:"x"`
+	Y       float64 `json:"y" yaml:"y"`
+	WidthMM float64 `json:"widthMm" yaml:"widthMm"`
+	TurnDeg float64 `json:"turnDeg,omitempty" yaml:"turnDeg,omitempty"`
+	Color   string  `json:"color,omitempty" yaml:"color,omitempty"`
+}
+
 // Keycap is the cap of a rectangular button or touch key, or the rocker of a switch.
 type Keycap struct {
 	WidthMM  float64 `json:"widthMm" yaml:"widthMm"`
@@ -213,8 +224,9 @@ type Definition struct {
 	ModelAsset       *Asset       `json:"modelAsset,omitempty" yaml:"modelAsset,omitempty"`
 	AnnotationStatus string       `json:"annotationStatus,omitempty" yaml:"annotationStatus,omitempty"`
 	// Screens are the glass areas in panel millimetres.
-	Screens    *[]Display  `json:"screens,omitempty" yaml:"screens,omitempty"`
-	ScrewHeads []ScrewHead `json:"screwHeads,omitempty" yaml:"screwHeads,omitempty"`
+	Screens    *[]Display    `json:"screens,omitempty" yaml:"screens,omitempty"`
+	ScrewHeads []ScrewHead   `json:"screwHeads,omitempty" yaml:"screwHeads,omitempty"`
+	Sockets    []PanelSocket `json:"sockets,omitempty" yaml:"sockets,omitempty"`
 	// ScrewColor is the finish of the mounting screws where they are not bare metal.
 	ScrewColor string `json:"screwColor,omitempty" yaml:"screwColor,omitempty"`
 	// Screws are the mounting screws in panel millimetres. Absent places them by width; empty means none.

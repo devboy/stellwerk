@@ -85,11 +85,12 @@ func (r GearRecess) fits(b GearBody) bool {
 // top and the front from the front, the back from behind, a side wall from beside. Where the top slopes down, a side wall
 // is measured from the height of the back.
 type GearFace struct {
-	Finish     string              `json:"finish"`
-	Ports      []project.Port      `json:"ports"`
-	Controls   []project.Control   `json:"controls"`
-	Screens    []project.Display   `json:"screens,omitempty"`
-	ScrewHeads []project.ScrewHead `json:"screwHeads,omitempty"`
+	Finish     string                `json:"finish"`
+	Ports      []project.Port        `json:"ports"`
+	Controls   []project.Control     `json:"controls"`
+	Screens    []project.Display     `json:"screens,omitempty"`
+	ScrewHeads []project.ScrewHead   `json:"screwHeads,omitempty"`
+	Sockets    []project.PanelSocket `json:"sockets,omitempty"`
 }
 
 // Side is a face of a device.
@@ -128,7 +129,7 @@ func (g Gear) Face(side Side) project.Definition {
 	return project.Definition{
 		ID: g.ID + "." + string(side), Manufacturer: g.Manufacturer, Model: g.Model,
 		HP: width / project.HPMillimetres, PanelHeightMM: height,
-		Finish: face.Finish, Ports: face.Ports, Controls: face.Controls, Screens: &screens, ScrewHeads: face.ScrewHeads,
+		Finish: face.Finish, Ports: face.Ports, Controls: face.Controls, Screens: &screens, ScrewHeads: face.ScrewHeads, Sockets: face.Sockets,
 		Screws: &screws, Sources: g.Sources,
 	}
 }

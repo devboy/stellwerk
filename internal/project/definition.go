@@ -141,6 +141,9 @@ func validFaces(d Definition) error {
 	if !validScrewHeads(d) {
 		return fmt.Errorf("invalid screw head on %s", d.ID)
 	}
+	if !validSockets(d) {
+		return fmt.Errorf("invalid socket on %s", d.ID)
+	}
 	if !validScrews(d) {
 		return fmt.Errorf("invalid screw position on %s", d.ID)
 	}
