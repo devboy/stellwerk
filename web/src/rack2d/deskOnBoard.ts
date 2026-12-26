@@ -94,8 +94,9 @@ function clearOf(things: readonly Bounds[], { x, y }: Point): Point {
     thing =>
       x > thing.x - PLUS_CLEAR_MM &&
       x < thing.x + thing.width + PLUS_CLEAR_MM - 1e-6 &&
-      y > thing.y &&
-      y < thing.y + thing.height,
+      // The button and the name above a thing take room of their own.
+      y > thing.y - PLUS_CLEAR_MM &&
+      y < thing.y + thing.height + PLUS_CLEAR_MM,
   );
   return covering ? clearOf(things, { x: covering.x + covering.width + PLUS_CLEAR_MM, y }) : { x, y };
 }

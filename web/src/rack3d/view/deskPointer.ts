@@ -3,7 +3,7 @@ import { SPEAKERS, type Endpoint } from '../../generated/contracts.ts';
 import { BACK_HOLD, holdBack, NO_BACK, outsideOf, type BackHold, type BackPointer } from '../../model/desk/backHold.ts';
 import { scaled } from '../../design/scale.ts';
 import type { DeskScene, DeskTarget } from '../../views/desk.ts';
-import type { Turn } from '../../views/rackGesture.ts';
+import { createClickCounter, type Turn } from '../../views/rackGesture.ts';
 import { pickCables, type PickCable } from '../cablePicker.ts';
 import type { CableLayer } from '../cableLayer.ts';
 import type { CameraRig } from '../cameraRig.ts';
@@ -93,7 +93,8 @@ export function createDeskPointer({
   cameraTaken,
 }: DeskPointerParts): DeskPointer {
   const others = createPicker(),
-    bodies = createThingBodies(things);
+    bodies = createThingBodies(things),
+    count = createClickCounter();
   let press: Press | null = null,
     /** A press on nothing at all, which the desk hears of too. */
     beside: { x: number; y: number } | null = null,
@@ -359,7 +360,11 @@ export function createDeskPointer({
           }
           if (event.pointerId !== press.pointerId) return true;
           const raising = event.pointerType === 'touch' && onlyRaised && press.target.on === 'thing';
-          if (!press.dragged && !raising) shown.onDeskClick(press.target, event.shiftKey);
+          if (!press.dragged && !raising) {
+            const second = count(at, event.timeStamp, 'empty') === 'second' && !event.shiftKey;
+            if (second && press.target.on === 'thing') shown.onLookAt(press.target.thing);
+            else shown.onDeskClick(press.target, event.shiftKey);
+          }
           press.turn?.[press.dragged ? 'end' : 'cancel']();
           release();
           return true;
