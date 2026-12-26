@@ -52,11 +52,7 @@ function seen(box: THREE.Box3, eye: THREE.Vector3) {
   const outline = { left: Infinity, right: -Infinity, bottom: Infinity, top: -Infinity, depth: 0 };
   for (let index = 0; index < 8; index += 1) {
     corner
-      .set(
-        index & 1 ? box.max.x : box.min.x,
-        index & 2 ? box.max.y : box.min.y,
-        index & 4 ? box.max.z : box.min.z,
-      )
+      .set(index & 1 ? box.max.x : box.min.x, index & 2 ? box.max.y : box.min.y, index & 4 ? box.max.z : box.min.z)
       .sub(eye);
     // What is beside or behind the camera is put far out to its side.
     const depth = Math.max(corner.dot(forward), 100),

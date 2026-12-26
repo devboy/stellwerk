@@ -14,8 +14,7 @@ const surroundings: Surroundings = {
 const target = at(0, 150, 0);
 const lamp = box(1500, 0, 600, 300, 1400, 300),
   behind = box(-900, 100, -400, 260, 370, 250);
-const seen = (how: Fading, thing: THREE.Box3, eye: THREE.Vector3) =>
-  opacityOf(how, thing, eye, target, surroundings);
+const seen = (how: Fading, thing: THREE.Box3, eye: THREE.Vector3) => opacityOf(how, thing, eye, target, surroundings);
 
 test('from the front everything beside and behind the desk is whole', () => {
   const eye = at(0, 700, 2000);
@@ -28,7 +27,10 @@ test('what comes to stand in the line of sight fades, and is back when it has le
   assert.equal(beside(600), 0);
   assert.equal(seen({ sight: true }, lamp, at(1500, 500, 5000)), 1);
   const ways = Array.from({ length: 40 }, (_, index) => beside(600 + index * 100));
-  assert.ok(ways.some(opacity => opacity > 0.1 && opacity < 0.9), 'softly');
+  assert.ok(
+    ways.some(opacity => opacity > 0.1 && opacity < 0.9),
+    'softly',
+  );
 });
 
 test('a wall the camera looks through goes, softly, and only that one', () => {
