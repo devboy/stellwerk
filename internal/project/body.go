@@ -26,7 +26,7 @@ func validateBody(c Case) error {
 	}
 	for _, bank := range c.Banks {
 		if tilt, known := travelBanks[bank.ID]; !known || bank.TiltDeg != tilt {
-			return fmt.Errorf("a travel case has no bank %s at %g degrees", bank.ID, bank.TiltDeg)
+			return fmt.Errorf("a Doepfer case has no bank %s at %g degrees", bank.ID, bank.TiltDeg)
 		}
 	}
 	banks := map[string]bool{}
@@ -34,20 +34,20 @@ func validateBody(c Case) error {
 		banks[bank.ID] = true
 	}
 	if !banks["bank-upright"] || banks["bank-angled"] != banks["bank-flat"] {
-		return errors.New("a travel case has an upright part, with or without both banks of its base")
+		return errors.New("a Doepfer case has an upright part, with or without both banks of its base")
 	}
 	rows := map[string]int{}
 	for _, row := range c.Rows {
 		rows[row.BankID]++
 		if row.CapacityHP != c.Rows[0].CapacityHP || row.CapacityHP != math.Trunc(row.CapacityHP) || row.CapacityHP < TravelMinHP || row.CapacityHP > TravelMaxHP {
-			return fmt.Errorf("all rows of a travel case have the same width from %d to %d HP", TravelMinHP, TravelMaxHP)
+			return fmt.Errorf("all rows of a Doepfer case have the same width from %d to %d HP", TravelMinHP, TravelMaxHP)
 		}
 	}
 	if rows["bank-upright"] < TravelMinRows || rows["bank-upright"] > TravelMaxRows {
-		return fmt.Errorf("a travel case has %d to %d upright rows", TravelMinRows, TravelMaxRows)
+		return fmt.Errorf("a Doepfer case has %d to %d upright rows", TravelMinRows, TravelMaxRows)
 	}
 	if banks["bank-angled"] && (rows["bank-angled"] != 1 || rows["bank-flat"] != 1) {
-		return errors.New("the base of a travel case has one angled and one flat row")
+		return errors.New("the base of a Doepfer case has one angled and one flat row")
 	}
 	return nil
 }
