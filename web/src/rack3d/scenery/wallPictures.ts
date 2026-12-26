@@ -3,18 +3,15 @@ import type { WorkspaceLayout } from '../workspaceLayout.ts';
 import type { StudioAssets } from './studioAssets.ts';
 import { baked, disposeMeshes, type SceneryPiece } from './sceneryParts.ts';
 import { createFrameFinishes, framed, printPaper, type PrintSize } from './wallFrame.ts';
-import { wallSpots } from './wallSpots.ts';
+import { PICTURE, wallSpots } from './wallSpots.ts';
 import { NARROW } from './poster.ts';
 import { litAtTheWalls } from './wallLamps.ts';
 
 /** The group that holds the user's own pictures, so that what they publish can leave them out. */
 export const OWN_PICTURES = 'studio-own-pictures';
 
-/** A portrait poster of 61 x 91 cm fills it; every picture is fitted inside. */
-const LARGEST = { width: 610, height: 915 };
-
 const fitted = ({ width, height }: PrintSize): PrintSize => {
-  const scale = Math.min(LARGEST.width / width, LARGEST.height / height);
+  const scale = Math.min(PICTURE.width / width, PICTURE.height / height);
   return { width: width * scale, height: height * scale };
 };
 
