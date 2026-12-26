@@ -21,6 +21,8 @@ export type Room = {
   arrange(layout: WorkspaceLayout, cabinet: Cabinet, studioVisible: boolean): Generator<void, void>;
   /** Lets the room glide to where a case of another size wants it. Returns whether anything moved. */
   step(seconds: number, animated: boolean): boolean;
+  /** Fits the surroundings to the shape of the picture. Returns whether anything moved. */
+  shape(aspect: number): boolean;
   /** How many studio textures the first picture still waits for. */
   pending(): number;
   /** How many textures and models that come after it are still on their way. */
@@ -68,7 +70,8 @@ export function createRoom(
   let assets: ReturnType<typeof createStudioAssets> | undefined;
   let reflections: THREE.Texture | undefined;
   let showStudio = false,
-    captureStale = true;
+    captureStale = true,
+    aspect = 1.6;
 
   return {
     *arrange({ gear: _gear, gearOrigin: _origin, ...layout }, cabinet, studioVisible) {
@@ -105,6 +108,7 @@ export function createRoom(
           },
         });
         studio = yield* buildStudio(shown(), assets);
+        studio.shape(aspect);
         scene.add(studio.object);
         captureStale = true;
       }
@@ -124,6 +128,10 @@ export function createRoom(
       // The reflections are captured anew once everything has arrived.
       captureStale = true;
       return true;
+    },
+    shape(next) {
+      aspect = next;
+      return studio?.shape(next) ?? false;
     },
     pending: () => assets?.pending() ?? 0,
     following: () => assets?.following() ?? 0,
