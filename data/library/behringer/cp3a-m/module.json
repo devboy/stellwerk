@@ -191,7 +191,7 @@
       "grip": "scalloped",
       "flutes": 8,
       "faceShare": 0.66,
-      "mark": "dot",
+      "mark": "pip",
       "markColor": "#f4f4f4"
     },
     {
@@ -210,7 +210,7 @@
       "grip": "scalloped",
       "flutes": 8,
       "faceShare": 0.66,
-      "mark": "dot",
+      "mark": "pip",
       "markColor": "#f4f4f4"
     },
     {
@@ -229,7 +229,7 @@
       "grip": "scalloped",
       "flutes": 8,
       "faceShare": 0.66,
-      "mark": "dot",
+      "mark": "pip",
       "markColor": "#f4f4f4"
     },
     {
@@ -248,7 +248,7 @@
       "grip": "scalloped",
       "flutes": 8,
       "faceShare": 0.66,
-      "mark": "dot",
+      "mark": "pip",
       "markColor": "#f4f4f4"
     },
     {
@@ -267,7 +267,7 @@
       "grip": "scalloped",
       "flutes": 8,
       "faceShare": 0.66,
-      "mark": "dot",
+      "mark": "pip",
       "markColor": "#f4f4f4"
     }
   ],
