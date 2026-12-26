@@ -1,0 +1,122 @@
+// Package desk is what stands on one desk and how it is wired: racks by their id, gear by its name in the shipped
+// gear, their places, and the cables between them. What a rack holds stays with the rack.
+package desk
+
+import (
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"maps"
+	"slices"
+)
+
+// Format counts the changes that an older reader would get wrong. A newer one is not read.
+const Format = 1
+
+const (
+	MaxRacks  = 8
+	MaxThings = 24
+	MaxCables = 512
+
+	// GridMM is a step of a place, TurnStepDeg one of a turn.
+	GridMM      = 25
+	TurnStepDeg = 15
+	turnSteps   = 360 / TurnStepDeg
+	maxSteps    = 400
+
+	MinWidthMM, MaxWidthMM = 2000, 3200
+	MinDepthMM, MaxDepthMM = 900, 1400
+)
+
+// Speakers is the thing every desk has without holding it: cables end there, but it is neither put nor taken away.
+// Its jacks are SpeakerPorts.
+const Speakers = "speakers"
+
+var SpeakerPorts = []string{"left", "right"}
+
+// Desk goes by its racks, and is as large as its things need.
+type Desk struct {
+	Format int         `json:"format"`
+	ID     string      `json:"id"`
+	Things []Thing     `json:"things"`
+	Cables []DeskCable `json:"cables"`
+}
+
+// Thing is either a rack, by the id of its version, or gear, by its name in the shipped gear.
+type Thing struct {
+	ID    string `json:"id"`
+	Rack  string `json:"rack,omitempty"`
+	Gear  string `json:"gear,omitempty"`
+	Place Place  `json:"place"`
+	// Values are the settings of gear by control. A rack keeps those of its modules itself.
+	Values map[string]any `json:"values,omitempty"`
+}
+
+// Place is where the middle of a thing's outline is, in steps of GridMM right of (X) and in front of (Z) the middle of
+// the first thing, and how far it is turned clockwise seen from above, in steps of TurnStepDeg.
+type Place struct {
+	X    int `json:"x"`
+	Z    int `json:"z"`
+	Turn int `json:"turn,omitempty"`
+}
+
+// DeskCable runs from one thing to another, or between two jacks of the same gear. One within a rack is the rack's.
+type DeskCable struct {
+	ID         string  `json:"id"`
+	From       DeskEnd `json:"from"`
+	To         DeskEnd `json:"to"`
+	Color      string  `json:"color,omitempty"`
+	Annotation string  `json:"annotation,omitempty"`
+}
+
+// DeskEnd names a jack. Whether it is still there only shows with the rack at hand, so a cable without one stays.
+type DeskEnd struct {
+	Thing string `json:"thing"`
+	// Instance is the module, for a jack in a rack.
+	Instance string `json:"instance,omitempty"`
+	Port     string `json:"port"`
+	// Was is what the jack was called, to say so once it is gone.
+	Was string `json:"was,omitempty"`
+}
+
+// Empty is a desk before anything is put on it.
+func Empty(id string) Desk {
+	return Desk{Format: Format, ID: id, Things: []Thing{}, Cables: []DeskCable{}}
+}
+
+// Bare reports whether there is nothing to a desk beyond a rack by itself, which needs none.
+func (d Desk) Bare() bool {
+	return len(d.Things) == 0 || len(d.Things) == 1 && d.Things[0].Rack != "" && len(d.Cables) == 0
+}
+
+// Revision names this state of the desk.
+func (d Desk) Revision() string {
+	data, _ := json.Marshal(d)
+	sum := sha256.Sum256(data)
+	return hex.EncodeToString(sum[:])
+}
+
+// Thing gives a thing by its id.
+func (d Desk) Thing(id string) (Thing, bool) {
+	if at := d.thing(id); at >= 0 {
+		return d.Things[at], true
+	}
+	return Thing{}, false
+}
+
+func (d Desk) thing(id string) int {
+	return slices.IndexFunc(d.Things, func(t Thing) bool { return t.ID == id })
+}
+
+func (d Desk) cable(id string) int {
+	return slices.IndexFunc(d.Cables, func(c DeskCable) bool { return c.ID == id })
+}
+
+// clone can be changed without changing d. Sizes and supports are replaced, never written into.
+func (d Desk) clone() Desk {
+	d.Things, d.Cables = slices.Clone(d.Things), slices.Clone(d.Cables)
+	for i := range d.Things {
+		d.Things[i].Values = maps.Clone(d.Things[i].Values)
+	}
+	return d
+}

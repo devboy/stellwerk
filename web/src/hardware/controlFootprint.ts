@@ -148,5 +148,5 @@ export function capSize(
 }
 
 /** Where the cap of a fader or slide is on its way, from the low (0) to the high (1) end of the slot. It rests at the low end. */
-export const slotTravel = (control: Control, instance: Instance): number =>
+export const slotTravel = (control: Control, instance: Pick<Instance, 'values'>): number =>
   wayTo(control, instance.values[control.id]) ?? wayTo(control, control.default) ?? 0;

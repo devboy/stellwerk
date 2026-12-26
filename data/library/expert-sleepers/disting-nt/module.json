@@ -237,6 +237,17 @@
       "nut": "hex",
       "sleeveColor": "#dcdde0",
       "turnDeg": 0
+    },
+    {
+      "id": "usb",
+      "label": "USB",
+      "xMm": 5.3,
+      "yMm": 24.8,
+      "direction": "both",
+      "signal": "USB / MIDI",
+      "diameterMm": 9.6,
+      "socket": "usb-c",
+      "turnDeg": 90
     }
   ],
   "controls": [

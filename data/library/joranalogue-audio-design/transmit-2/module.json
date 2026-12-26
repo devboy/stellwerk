@@ -59,7 +59,8 @@
       "direction": "out",
       "signal": "audio",
       "diameterMm": 22,
-      "nut": "round"
+      "socket": "xlr",
+      "color": "#c9cbce"
     },
     {
       "id": "outR",
@@ -69,7 +70,8 @@
       "direction": "out",
       "signal": "audio",
       "diameterMm": 22,
-      "nut": "round"
+      "socket": "xlr",
+      "color": "#c9cbce"
     }
   ],
   "controls": [

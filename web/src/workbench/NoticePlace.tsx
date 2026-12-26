@@ -17,11 +17,11 @@ function Recovery({ store }: { store: Props['store'] }) {
   const { error, recoveryDraft, recoveryImportFile, recoveryFrom } = store;
   const save = () => {
     if (recoveryDraft)
-      download(
-        'stellwerk-unsaved-project.json',
-        new Blob([JSON.stringify(recoveryDraft, null, 2)], { type: 'application/json' }),
-      );
-    else if (recoveryImportFile) download(recoveryImportFile.name, recoveryImportFile);
+      download({
+        name: 'stellwerk-unsaved-project.json',
+        content: new Blob([JSON.stringify(recoveryDraft, null, 2)], { type: 'application/json' }),
+      });
+    else if (recoveryImportFile) download({ name: recoveryImportFile.name, content: recoveryImportFile });
   };
   return (
     <div className="k-notice k-solid k-ui" role="alert">
@@ -43,9 +43,10 @@ export function NoticePlace({ store, view, workbench }: Props) {
     { notice } = view;
   const changeText = useMemo(() => {
     if (!lastChange) return null;
-    const { how, title, before, after, lead } = lastChange,
-      what = title ?? describeChange(before, after, lead);
-    return how === 'done' ? what : `${how === 'undone' ? 'Undone' : 'Redone'}: ${what ?? 'a detail'}`;
+    const { how, title, before, after, lead, in: where } = lastChange,
+      what = title ?? (before && describeChange(before, after, lead));
+    if (how === 'done') return what;
+    return `${how === 'undone' ? 'Undone' : 'Redone'}${where ? ` in ${where}` : ''}: ${what ?? 'a detail'}`;
   }, [lastChange]);
   const line = () => {
     if (needsReload)

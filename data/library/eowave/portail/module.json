@@ -205,6 +205,17 @@
       "voltage": "0 to 10 V",
       "diameterMm": 9.3,
       "color": "#e9eaec"
+    },
+    {
+      "id": "usb",
+      "label": "USB device",
+      "xMm": 5.9,
+      "yMm": 25.6,
+      "direction": "both",
+      "signal": "USB / MIDI",
+      "diameterMm": 8.7,
+      "socket": "usb-c",
+      "turnDeg": 90
     }
   ],
   "controls": [

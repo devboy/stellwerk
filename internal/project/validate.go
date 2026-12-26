@@ -127,10 +127,10 @@ func validateInstances(p Project, definitions map[string]Definition, named ids) 
 		if !slices.Contains(x.RotationDeg.Values(), x.RotationDeg) {
 			return nil, fmt.Errorf("invalid rotation on instance %s: expected 0 or 180 degrees", x.ID)
 		}
-		if err := validateStored(x, "value", x.Values); err != nil {
+		if err := ValidateStored("value", x.ID, x.Values); err != nil {
 			return nil, err
 		}
-		if err := validateStored(x, "setting", x.Settings); err != nil {
+		if err := ValidateStored("setting", x.ID, x.Settings); err != nil {
 			return nil, err
 		}
 		if err := validateControlled(x, definition); err != nil {
@@ -141,10 +141,10 @@ func validateInstances(p Project, definitions map[string]Definition, named ids) 
 	return instances, nil
 }
 
-// validateStored checks that what is kept on a module can be written and read again.
-func validateStored(x Instance, sort string, values map[string]any) error {
+// ValidateStored checks that what is kept on a module or a device can be written and read again.
+func ValidateStored(sort, on string, values map[string]any) error {
 	if len(values) > 512 {
-		return fmt.Errorf("too many %ss on %s", sort, x.ID)
+		return fmt.Errorf("too many %ss on %s", sort, on)
 	}
 	for k, v := range values {
 		valid := false
@@ -159,7 +159,7 @@ func validateStored(x Instance, sort string, values map[string]any) error {
 			valid = true
 		}
 		if !id(k) || !valid {
-			return fmt.Errorf("invalid %s %s on %s", sort, k, x.ID)
+			return fmt.Errorf("invalid %s %s on %s", sort, k, on)
 		}
 	}
 	return nil
@@ -224,8 +224,8 @@ func validateCase(c Case, instances map[string]Instance) error {
 		if !finite(placement.XHP) {
 			return fmt.Errorf("placement %s has invalid xHp", placement.InstanceID)
 		}
-		if instance.Status == StatusExternal || instance.Status == StatusSourceOnly {
-			return fmt.Errorf("%s instance %s cannot have a rack placement", instance.Status, placement.InstanceID)
+		if instance.Status == StatusSourceOnly {
+			return fmt.Errorf("source-only instance %s cannot have a rack placement", placement.InstanceID)
 		}
 		if placed[placement.InstanceID] {
 			return fmt.Errorf("instance %s has duplicate placements", placement.InstanceID)

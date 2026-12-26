@@ -91,7 +91,7 @@
 /* The shadow is a second line instead of a filter: filters cost more than the rest of the scene together. */
 .rack2d-cables path, :is(.rack2d-held-cable, .rack2d-falling-cable) path { fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 .rack2d-cable { stroke-width: 2.1; }
-.rack2d-cable-edge { stroke: #0b1214; stroke-width: 3.1; }
+.rack2d-cable-edge { stroke: var(--rim, #0b1214); stroke-width: 3.1; }
 .rack2d-cable-shadow { stroke: #000; stroke-opacity: .28; stroke-width: 4.2; }
 /* Cables are thin, so they are also taken from close by. */
 .rack2d-cable-reach { stroke: transparent; stroke-width: max(3.1px, calc(12 * var(--px) * 1px)); }
@@ -109,7 +109,7 @@
 
 .rack2d-plug, :is(.rack2d-held-cable, .rack2d-falling-cable) { pointer-events: none; }
 .rack2d-cables .rack2d-plug { pointer-events: auto; }
-.rack2d-plug-body { stroke: #0b1214; stroke-width: .7; }
+.rack2d-plug-body { stroke: var(--rim, #0b1214); stroke-width: .7; }
 .rack2d-plug[data-pointed] .rack2d-plug-body { stroke: var(--light); stroke-width: max(.7px, calc(2 * var(--px) * 1px)); }
 .rack2d-plug-shadow { fill: #000; fill-opacity: .45; }
 .rack2d-plug-socket { fill: #c9d2cf; stroke: #0b1214; stroke-width: .3; }
@@ -125,3 +125,25 @@
 .rack2d-held-cable .rack2d-cable { stroke-width: 3; }
 .rack2d-module[data-behind], .rack2d-module[data-behind] * { pointer-events: none; }
 .rack2d-module[data-behind]:focus-visible > .rack2d-panel-instance > .rack2d-panel { stroke: none; }
+
+/* The desk: things beside the rack at hand, what floats by them, and the view from above while one is moved. */
+.rack2d-thing:focus-visible { outline: none; }
+.rack2d-thing:focus-visible :is(.rack2d-case-body, .rack2d-gear-body) { stroke: #dfe9e6; stroke-width: calc(2 * var(--px)); }
+.rack2d-gear-body { stroke: #0008; stroke-width: .6; }
+.rack2d-thing-names { fill: #dfe4e2; font-weight: 600; font-size: calc(13px * var(--px)); pointer-events: none; }
+/* The HP ruler stands over the rack at hand. */
+.rack2d-thing-names [data-ruled] { transform: translateY(calc(-22px * var(--px))); }
+.rack2d-loose .rack2d-cable { stroke-dasharray: 6 4; }
+.rack2d-loose-plug { fill: var(--cable); stroke: #000a; stroke-width: 1; }
+.rack2d-above { position: absolute; inset: 0; width: 100%; height: 100%; padding: 56px 12px; background: #0d0e10; touch-action: none; }
+.rack2d-above-desk { fill: #181a1d; stroke: #fff2; }
+.rack2d-above-grid { stroke: #fff1; stroke-width: 1; fill: none; }
+.rack2d-above-thing polygon { fill: #5b5f64aa; stroke: #c9d1ce; stroke-width: 1.5; }
+.rack2d-above-thing[data-held] polygon { fill: #5cc3a055; stroke: #5cc3a0; stroke-width: 3; }
+.rack2d-above-thing[data-fits="false"] polygon { fill: #e0604a55; stroke: #e0604a; }
+.rack2d-above-thing text { fill: #eef2f0; font-weight: 600; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+.rack2d-speaker { fill: #222426; stroke: #0008; stroke-width: .8; }
+.rack2d-speaker-surround { fill: #15161a; stroke: #3b3e43; stroke-width: 1.5; }
+.rack2d-speaker-cone { fill: #2b2e33; }
+.rack2d-speaker-cap { fill: #44484e; }
+.rack2d-speaker-name { fill: #dfe4e2; font-size: 14px; font-weight: 600; text-anchor: end; pointer-events: none; }

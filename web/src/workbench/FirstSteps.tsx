@@ -22,9 +22,13 @@ export function FirstSteps({ lesson, did, calmer, turnSoundOn }: Props) {
           </>
         ) : lesson === 'sound' ? (
           'Plugs can be heard'
-        ) : (
+        ) : lesson === 'module' ? (
           <>
             Press <Keys names={['A']} /> to add a module
+          </>
+        ) : (
+          <>
+            Press <Keys names={['⇧', 'A']} /> to add gear or a rack
           </>
         )}
       </span>

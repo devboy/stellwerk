@@ -7,7 +7,6 @@
    "dark": "#23242a",
    "screw": "#46474d",
    "hole": "#0d0e10",
-   "white": "#f4f4f4",
    "finish": "powder"
   }
  },
@@ -219,7 +218,8 @@
   {
    "match": [
     "headphones",
-    "headphoneVolume"
+    "headphoneVolume",
+    "usb"
    ],
    "unnamed": true
   }
@@ -402,66 +402,6 @@
    ],
    "fill": "$ink",
    "radius": 0.4
-  },
-  {
-   "box": [
-    70.7,
-    34.3,
-    3.4,
-    9
-   ],
-   "fill": "$screw",
-   "radius": 1.6
-  },
-  {
-   "box": [
-    71.6,
-    35.3,
-    1.6,
-    7
-   ],
-   "fill": "$hole",
-   "radius": 0.8
-  },
-  {
-   "box": [
-    64,
-    48.7,
-    10,
-    10.2
-   ],
-   "fill": "$hole",
-   "radius": 0.5
-  },
-  {
-   "box": [
-    66,
-    50.8,
-    5.6,
-    6
-   ],
-   "fill": "$screw",
-   "radius": 0.8
-  },
-  {
-   "box": [
-    64,
-    64.2,
-    10,
-    10
-   ],
-   "fill": "$hole",
-   "radius": 0.5
-  },
-  {
-   "box": [
-    65,
-    65.4,
-    7.4,
-    7
-   ],
-   "fill": "$white",
-   "radius": 0.8
   }
  ],
  "type": {

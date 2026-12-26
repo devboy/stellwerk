@@ -242,6 +242,28 @@
       "diameterMm": 16.46,
       "socket": "din-ring",
       "color": "#1c1c1f"
+    },
+    {
+      "id": "usbHost",
+      "label": "USB host",
+      "xMm": 59.3,
+      "yMm": 113.4,
+      "direction": "both",
+      "signal": "USB / MIDI",
+      "diameterMm": 14.5,
+      "socket": "usb-a",
+      "color": "#3a3d40"
+    },
+    {
+      "id": "usb",
+      "label": "USB device",
+      "xMm": 79.4,
+      "yMm": 112.2,
+      "direction": "both",
+      "signal": "USB / MIDI",
+      "diameterMm": 12.2,
+      "socket": "usb-b",
+      "color": "#3a3d40"
     }
   ],
   "controls": [

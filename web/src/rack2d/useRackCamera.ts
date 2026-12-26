@@ -1,5 +1,15 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react';
-import { frame, heldBack, keepInView, movedInto, type Bounds, type Camera, type Insets, type Size } from './camera';
+import {
+  frame,
+  heldBack,
+  keepInView,
+  movedInto,
+  sameCamera,
+  type Bounds,
+  type Camera,
+  type Insets,
+  type Size,
+} from './camera';
 import { watchCovering } from '../views/covered';
 import { cameraFraming, coveredStage, openBelow, type Framed } from './cameraFraming';
 import { createRoomMaker, sameMeasures } from '../views/makingRoom';
@@ -146,7 +156,22 @@ export function useRackCamera(
     };
   }, [store, projectName]);
 
-  useEffect(() => store.setStage({ content: layout.content, view: store.stage.view }), [store, layout]);
+  const whole = useRef(layout.content);
+  useEffect(() => {
+    const before = whole.current;
+    whole.current = layout.content;
+    // A desk that was in the picture as a whole stays so when it grows or shrinks, unless the user has looked elsewhere.
+    const showsAll =
+      !!layout.things &&
+      !!framed.current &&
+      !focusedNow.current &&
+      sameCamera(framed.current.camera, store.destination) &&
+      sameCamera(framed.current.camera, framing.over(before));
+    store.setStage({ content: layout.content, view: store.stage.view });
+    if (!showsAll) return;
+    framed.current = framing.shot([]);
+    store.flyTo(framed.current.camera, animated);
+  }, [store, layout]);
 
   // Before the requests: one that comes together with leaving the focus has the last word.
   useFocusFlight(store, holdFocus, focusedId, animated, beforeFocus, focusedNow);
@@ -182,10 +207,6 @@ function useRoomMaker(store: CameraStore) {
     }, sameCamera),
   );
   return makeRoom;
-}
-
-function sameCamera(a: Camera, b: Camera) {
-  return Math.abs(a.scale / b.scale - 1) < 1e-3 && Math.abs(a.x - b.x) < 1.5 && Math.abs(a.y - b.y) < 1.5;
 }
 
 /** Flies to the stage of a focused module and back to where the camera was before. */

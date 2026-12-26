@@ -1,4 +1,6 @@
 import { backend } from '../../backend';
+import { asHere, deskOps } from '../../model/desk/arrival';
+import { emptyDesk, ownDeskId } from '../../model/desk/ownDesk';
 import type { Project, RackVersion } from '../../generated/contracts';
 import { sameContent } from '../../model/preserveProjectReferences';
 import { download } from '../../workbench/fileActions';
@@ -34,6 +36,7 @@ type RackActions = Pick<
   | 'showKnown'
   | 'takeFile'
   | 'keepLinked'
+  | 'keepLinkedDesk'
   | 'rename'
   | 'remove'
   | 'restore'
@@ -104,11 +107,10 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
       });
       return made;
     },
-    saveRackFile: () =>
+    saveRackFile: called =>
       attempt(async () => {
         await settle(openId);
-        const { name, content } = await backend().saveRackFile({ rack: rackOfVersion(openId) });
-        download(name, content);
+        const name = download(await backend().saveRackFile({ rack: rackOfVersion(openId) }), called);
         say(`${version(openId).name} is in ${name}`);
       }),
     receiveFile: (file, as, target) =>
@@ -158,6 +160,32 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
           id = await store.adopt(link, wanted);
         if (!(await show({ id, name: wanted, createdAt: '' }))) return false;
         say(`${wanted} is in your racks now`);
+        return true;
+      }),
+    keepLinkedDesk: (link, { desk, racks }) =>
+      attempt(async () => {
+        const here = new Map<string, string>(),
+          others = [...versions(workspace)];
+        for (const { rack: member } of desk.things) {
+          if (!member) continue;
+          const name = freeAmong(racks[member]!.name, others);
+          here.set(member, await store.adopt(link, name, member));
+          others.push({ id: here.get(member)!, name, createdAt: '' });
+        }
+        const [first] = here.values();
+        // A desk that arrives keeps no id of its own: the first desk of everybody is called alike.
+        const own = ownDeskId(first!, []);
+        await backend().changeDesk({
+          id: crypto.randomUUID(),
+          desk: own,
+          base: '',
+          ops: deskOps(
+            emptyDesk(own),
+            asHere(desk, null, own, member => here.get(member)!),
+          ),
+        });
+        if (!(await show(others.find(({ id }) => id === first)!))) return false;
+        say('The desk is yours now');
         return true;
       }),
     rename: (id, name) =>

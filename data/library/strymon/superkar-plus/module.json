@@ -170,6 +170,7 @@
       "yMm": 112.15,
       "direction": "in",
       "signal": "MIDI",
+      "midiType": "A",
       "diameterMm": 8.3,
       "nut": "slotted",
       "turnDeg": 160

@@ -30,7 +30,7 @@
       "direction": "in",
       "signal": "audio",
       "diameterMm": 18.4,
-      "nutColor": "#111113"
+      "socket": "combo"
     },
     {
       "id": "out",

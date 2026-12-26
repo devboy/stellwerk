@@ -9,6 +9,7 @@ import { shadersFinished } from '../shaderMemory.ts';
 import type { Room } from '../room.ts';
 import type { Pipeline } from './pipeline.ts';
 import type { RackModel } from './rackModel.ts';
+import type { Surroundings } from './surroundings.ts';
 
 const LOADING_UPLOAD_MS = 10,
   FOLLOWING_UPLOAD_MS = 2;
@@ -23,9 +24,10 @@ export type Loading = {
   scene: THREE.Scene;
   camera: THREE.PerspectiveCamera;
   /** What is left out when the room captures its reflections. */
-  rack: THREE.Object3D;
+  instruments: THREE.Object3D;
   room: Room;
   model: RackModel;
+  surroundings: Surroundings;
   cables: CableLayer;
   pipeline: Pipeline;
   props(): SceneProps;
@@ -43,9 +45,10 @@ export async function loadRack({
   picture,
   scene,
   camera,
-  rack,
+  instruments,
   room,
   model,
+  surroundings,
   cables,
   pipeline,
   props,
@@ -80,7 +83,7 @@ export async function loadRack({
     else await new Promise(resolve => setTimeout(resolve, 3));
   };
 
-  await run(model.arrangeSurroundings());
+  await run(surroundings.arrange());
   const total = Math.max(1, outstanding()),
     reportPrints = () => {
       prints = 1 - outstanding() / total;
@@ -92,7 +95,7 @@ export async function loadRack({
   for (let unread = Infinity; unread > 0 && !stopped();) {
     reportPrints();
     const next = faceplates.pending().unread;
-    if (next < unread) await run(model.syncModules(true));
+    if (next < unread) await run(model.sync(true));
     else await catchUp();
     unread = next;
   }
@@ -110,7 +113,7 @@ export async function loadRack({
     await catchUp();
     reportPrints();
   }
-  await run(model.syncModules(false));
+  await run(model.sync(false));
   if (stopped()) return;
   scene.updateMatrixWorld();
   room.collectShadowCasters();
@@ -120,7 +123,7 @@ export async function loadRack({
   if (stopped()) return;
   // The driver builds shaders in the background too; asking for more before it is done would stall the page.
   if (!shadersFinished())
-    for (const finished of picture.warmUp(scene, camera, rack)) {
+    for (const finished of picture.warmUp(scene, camera, instruments)) {
       await finished;
       warmed += 1;
       report();

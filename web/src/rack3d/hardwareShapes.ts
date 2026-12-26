@@ -1,14 +1,19 @@
 import * as THREE from 'three';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { FLAT_SOCKETS, flatOutline } from '../hardware/socketShapes.ts';
 
 /** The shapes that are cut or faceted around; `name/8` is one of them with that many. */
 export type CutShape =
   'knobKeyed' | 'knobFluted' | 'knobScalloped' | 'knobNotched' | 'knobLobed' | 'knobFaceted' | 'capFaceted';
 
+/** The body or the hole of a flat socket, cut to the outline its kind has in the table. */
+export type SocketShape = `socket${'Shell' | 'Hole'}/${string}`;
+
 /** Unit hardware shapes: diameter (or side) 1 in X/Y, standing on z = 0 and reaching z = 1. */
 export type Shape =
   | CutShape
   | `${CutShape}/${number}`
+  | SocketShape
   | 'nut'
   | 'smoothNut'
   | 'jackCollar'
@@ -33,6 +38,8 @@ export type Shape =
   | 'ball'
   | 'hexNut'
   | 'keycap'
+  | 'pad'
+  | 'crossfaderCap'
   | 'ballCap';
 
 type ProfilePoint = readonly [radius: number, height: number, fluted?: boolean];
@@ -138,10 +145,21 @@ const LOBE_PROFILE: readonly ProfilePoint[] = [
   [0, 1],
 ];
 
-/** A square cap with rounded corners and a softened top edge. */
-function keycap() {
-  const half = 0.47,
-    round = 0.1,
+/** A tall cap: level on top, its flanks hollow. */
+function crossfaderCap() {
+  const outline = new THREE.Shape();
+  outline.moveTo(-0.5, 0);
+  outline.quadraticCurveTo(-0.24, 0.42, -0.3, 0.9);
+  outline.quadraticCurveTo(-0.3, 1, -0.22, 1);
+  outline.lineTo(0.22, 1);
+  outline.quadraticCurveTo(0.3, 1, 0.3, 0.9);
+  outline.quadraticCurveTo(0.24, 0.42, 0.5, 0);
+  return acrossWidth(outline);
+}
+
+/** A square cap with rounded corners and a softened top edge, `bevel` of it wide and `drop` of its height. */
+function keycap(round = 0.1, bevel = 0.03, drop = 0.1) {
+  const half = 0.5 - bevel,
     outline = new THREE.Shape();
   outline.moveTo(-half + round, -half);
   for (const [x, y, from] of [
@@ -160,16 +178,19 @@ function keycap() {
     );
   }
   return new THREE.ExtrudeGeometry(outline, {
-    depth: 0.9,
+    depth: 1 - drop,
     bevelEnabled: true,
-    bevelThickness: 0.1,
-    bevelSize: 0.03,
+    bevelThickness: drop,
+    bevelSize: bevel,
     bevelSegments: 2,
     curveSegments: 4,
   });
 }
 
-const BUILDERS: Record<Exclude<Shape, `${CutShape}/${number}`>, (count?: number) => THREE.BufferGeometry> = {
+const BUILDERS: Record<
+  Exclude<Shape, `${CutShape}/${number}` | SocketShape>,
+  (count?: number) => THREE.BufferGeometry
+> = {
   smoothNut: () =>
     turned(
       [
@@ -253,7 +274,9 @@ const BUILDERS: Record<Exclude<Shape, `${CutShape}/${number}`>, (count?: number)
       ],
       count,
     ),
-  keycap,
+  keycap: () => keycap(),
+  pad: () => keycap(0.12, 0.06, 0.3),
+  crossfaderCap,
   // Half a ball's height stands below the plate, as on the oval caps of long faders.
   ballCap: () => new THREE.SphereGeometry(0.5, 24, 16).rotateX(Math.PI / 2).translate(0, 0, 0.5),
   hexNut: () =>
@@ -366,6 +389,12 @@ const BUILDERS: Record<Exclude<Shape, `${CutShape}/${number}`>, (count?: number)
     ),
 };
 
+/** As wide as 1, and as high as the socket is for that width. */
+function socketPiece(piece: 'shell' | 'hole', socket: string) {
+  const points = flatOutline(FLAT_SOCKETS[socket]!, piece).map(([x, y]) => new THREE.Vector2(x, -y));
+  return new THREE.ExtrudeGeometry(new THREE.Shape(points), { depth: 1, bevelEnabled: false });
+}
+
 export type ShapeLibrary = { get(shape: Shape): THREE.BufferGeometry; dispose(): void };
 
 /** More cuts than usual are shallower ones, as in the drawing. */
@@ -383,8 +412,11 @@ export function createShapeLibrary(): ShapeLibrary {
     get(shape) {
       let geometry = geometries.get(shape);
       if (!geometry) {
-        const [name, count] = shape.split('/') as [keyof typeof BUILDERS, string?];
-        geometry = BUILDERS[name](count ? Number(count) : undefined);
+        const [name, variant] = shape.split('/') as [keyof typeof BUILDERS | 'socketShell' | 'socketHole', string?];
+        geometry =
+          name === 'socketShell' || name === 'socketHole'
+            ? socketPiece(name === 'socketShell' ? 'shell' : 'hole', variant!)
+            : BUILDERS[name](variant ? Number(variant) : undefined);
         geometries.set(shape, geometry);
       }
       return geometry;

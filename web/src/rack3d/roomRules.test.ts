@@ -3,7 +3,7 @@ import test from 'node:test';
 import * as THREE from 'three';
 import { LAKE_BUILT } from '../model/libraryCases.ts';
 import type { Case, Project } from '../generated/contracts.ts';
-import { PALETTE } from '../model/commands.ts';
+import { PALETTE } from '../model/cableColor.ts';
 import { skiffCase } from '../model/skiffCase.ts';
 import { travelCase } from '../model/travelCase.ts';
 import { createCaseKit } from './body/kit.ts';
@@ -11,7 +11,7 @@ import { buildCabinet, type Cabinet } from './cabinet.ts';
 import { createCableStand } from './cableStand.ts';
 import { DESK_LAMP } from './scenery/fixtures.ts';
 import { SPEAKER } from './scenery/speakers.ts';
-import { planWorkspace, type WorkspaceLayout } from './workspaceLayout.ts';
+import { planRack, planWorkspace, type WorkspaceLayout } from './workspaceLayout.ts';
 
 const own = { case: { banks: LAKE_BUILT.banks, rows: LAKE_BUILT.rows } } as Project;
 const travel = [42, 84, 104, 126, 168, 208].flatMap(hp =>
@@ -44,7 +44,7 @@ const round = (x: number, y: number, z: number, radius: number, height: number) 
   box(x - radius, x + radius, y, y + height, z - radius, z + radius);
 
 /** What stands around the case, roomy enough for everything that belongs to it. */
-function surroundings({ speakers, deskLamp, deskPlant, floorPlant, floorLamp, desk, floorY }: WorkspaceLayout) {
+function surroundings({ speakers, deskLamp, deskPlant, floorPlant, floorLamp, floorY }: WorkspaceLayout) {
   return [
     ...speakers.map(({ x, z, yaw, tweeterY }, index) => {
       const speaker = box(
@@ -57,8 +57,8 @@ function surroundings({ speakers, deskLamp, deskPlant, floorPlant, floorLamp, de
       ).applyMatrix4(new THREE.Matrix4().makeRotationY(yaw).setPosition(x, 0, z));
       return { name: `speaker ${index}`, space: speaker };
     }),
-    { name: 'desk lamp', space: round(deskLamp.x, desk.topY, deskLamp.z, DESK_LAMP.base, DESK_LAMP.height) },
-    { name: 'desk plant', space: round(deskPlant.x, desk.topY, deskPlant.z, 150, 380) },
+    { name: 'desk lamp', space: round(deskLamp.x, deskLamp.y, deskLamp.z, DESK_LAMP.base, DESK_LAMP.height) },
+    { name: 'desk plant', space: round(deskPlant.x, deskPlant.y, deskPlant.z, 150, 380) },
     { name: 'floor plant', space: round(floorPlant.x, floorY, floorPlant.z, 300, floorPlant.height) },
     { name: 'floor lamp', space: round(floorLamp.x, floorY, floorLamp.z, 150, 1420) },
   ];
@@ -110,7 +110,8 @@ test('at every size nothing around the case touches it or anything else, and eve
     stand = createCableStand(PALETTE);
   for (const { name, project } of sizes) {
     const cabinet = buildCabinet(project, kit),
-      layout = planWorkspace(cabinet.bounds, gear),
+      beside = planRack(cabinet.bounds, gear),
+      layout = planWorkspace(cabinet.bounds, beside),
       { desk } = layout;
     stand.arrange(cabinet, desk.topY);
     while (stand.step(0.1, false));
@@ -135,7 +136,7 @@ test('at every size nothing around the case touches it or anything else, and eve
         holder.every(held => !overlap(held, part, 2)),
         `${name}: the cable holder is in the case at y ${part.min.y.toFixed(0)}`,
       );
-    for (const slot of layout.gear.values()) {
+    for (const slot of beside.gear.values()) {
       assert.ok(
         slot.x >= cabinet.bounds.max.x &&
           slot.x + slot.width <= desk.maxX &&
@@ -164,7 +165,7 @@ test('at every size nothing around the case touches it or anything else, and eve
 
 test('a fixed case keeps its arrangement', () => {
   const cabinet = buildCabinet(own, createCaseKit()),
-    layout = planWorkspace(cabinet.bounds, gear);
+    layout = planWorkspace(cabinet.bounds, planRack(cabinet.bounds, gear));
   assert.deepEqual([layout.desk.minX, layout.desk.minZ, layout.desk.maxZ].map(Math.round), [-1000, -223, 677]);
   assert.deepEqual(
     layout.speakers.map(({ x }) => Math.round(x * 10) / 10),
@@ -182,7 +183,7 @@ test('the room only moves out for a case that needs it', () => {
       { case: { body: 'travel', ...travelCase({ hp, rows: 2, base: false }) } as Case } as Project,
       kit,
     );
-    return planWorkspace(cabinet.bounds, []);
+    return planWorkspace(cabinet.bounds);
   };
   assert.deepEqual(layoutOf(42).speakers, layoutOf(104).speakers);
   assert.ok(layoutOf(208).speakers[1]!.x > layoutOf(104).speakers[1]!.x);

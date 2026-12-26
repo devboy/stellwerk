@@ -7,8 +7,9 @@ import type { RackState } from '../../generated/contracts';
 import type { SessionStore } from './store.ts';
 
 const HISTORY_LIMIT = 60;
-/** Counted across all racks, so that two changes never have the same number. */
+/** Counted across all documents, so that two changes never have the same number, and the later one has the higher. */
 let serial = 0;
+export const nextSerial = () => ++serial;
 
 /** Undo and redo of one rack: kept beside it, and told about as the last change. */
 export function createSessionHistory(rack: string | undefined, store: SessionStore, histories: Histories) {
@@ -36,7 +37,7 @@ export function createSessionHistory(rack: string | undefined, store: SessionSto
   };
   const tell = (how: LastChange['how'], before: Project, after: Project, known: About = {}) => {
     about.set(how === 'undone' ? after : before, known);
-    store.set({ lastChange: { ...known, serial: ++serial, before, after, how } });
+    store.set({ lastChange: { ...known, serial: nextSerial(), before, after, how } });
   };
   return {
     show,

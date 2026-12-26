@@ -121,6 +121,17 @@
       "direction": "out",
       "signal": "trigger",
       "diameterMm": 7.8
+    },
+    {
+      "id": "usb",
+      "label": "USB",
+      "xMm": 10.3,
+      "yMm": 33.2,
+      "direction": "both",
+      "signal": "USB / MIDI",
+      "diameterMm": 12.4,
+      "socket": "usb-b",
+      "turnDeg": 180
     }
   ],
   "controls": [

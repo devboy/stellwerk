@@ -1,10 +1,11 @@
 // Puts a faceplate together: panel, ornament, print, screws, parts and lights.
 import { collisions, isFree, unnamed } from './check.mjs';
-import { drawFlat, drawLed, drawPart, drawScreen, drawScrewHead, hardwareDefs } from './hardware.mjs';
+import { drawCapTop, drawFlat, drawLed, drawPart, drawScreen, drawScrewHead, hardwareDefs } from './hardware.mjs';
 import { drawScrewHole, plateLight } from './material.mjs';
 import { faceplate, lampIssues, reach, ruleIssues } from './model.mjs';
 import { drawMotifs } from './motifs.mjs';
 import { emptyPrint, nameOf, printMarks } from './print.mjs';
+import { drawSocket } from './sockets.mjs';
 import { document, el, group, rect } from './svg.mjs';
 
 /**
@@ -31,27 +32,27 @@ export function dressed(description, definitionId) {
   };
 }
 
-/** The module's name at the top and its maker at the foot, unless the description places them itself. */
+/** The module's name at the top and its maker at the foot, unless the description places them itself or says `false`. */
 function identity(plate, description) {
   const between = plate.width - 4,
     title = description.title ?? {},
     sign = description.sign ?? {};
   return [
-    {
+    title && {
       text: plate.name,
       at: [plate.width / 2, 6.6],
       style: 'title',
       maxWidth: between - (plate.screws.length > 2 ? 16 : 0),
       ...title,
     },
-    {
+    sign && {
       text: plate.maker,
       at: [plate.width / 2, plate.height - 3.2],
       style: 'maker',
       maxWidth: between - (plate.screws.length > 2 ? 18 : 0),
       ...sign,
     },
-  ];
+  ].filter(Boolean);
 }
 
 /**
@@ -92,6 +93,9 @@ function ornament(plate, motifs, keepouts) {
   return mask + group([drawMotifs(plate, motifs, keepouts)], { mask: 'url(#ornament)' });
 }
 
+/** A key with a level top, on which lettering can lie. */
+const hasCap = ({ shape, key, point, oval }) => shape === 'button' && key && !point && !oval;
+
 /** Mounting screws of a colour are part of the look; bare ones are left to their holes. */
 const coloured = ({ screws, screwColor }) =>
   screwColor ? screws.map(screw => ({ ...screw, diameterMm: 5.4, color: screwColor })) : [];
@@ -111,7 +115,12 @@ export function compose(definition, description, look = definition.id) {
   const keepouts = {
     texts: [
       ...print.texts,
-      ...leds.map(({ x, y, d = 2.6 }) => ({ x0: x - d / 2, x1: x + d / 2, y0: y - d / 2, y1: y + d / 2 })),
+      ...leds.map(({ x, y, d = 2.6, w = d, h = d }) => ({
+        x0: x - w / 2,
+        x1: x + w / 2,
+        y0: y - h / 2,
+        y1: y + h / 2,
+      })),
     ],
   };
   const inOrder = [...plate.parts].sort((a, b) => (a.x === b.x && a.y === b.y ? reach(b)[0] - reach(a)[0] : 0));
@@ -124,8 +133,11 @@ export function compose(definition, description, look = definition.id) {
       ...print.svg,
       ...plate.screws.map(screw => drawScrewHole(screw, own.screwStyle, plate.height)),
       // A view that builds the parts itself builds these too.
-      ...(hardware === drawPart ? [...coloured(plate), ...plate.screwHeads].map(drawScrewHead) : []),
+      ...(hardware === drawPart
+        ? [...[...coloured(plate), ...plate.screwHeads].map(drawScrewHead), ...plate.sockets.map(drawSocket)]
+        : []),
       ...inOrder.map(hardware),
+      ...(hardware === drawFlat ? plate.parts.filter(hasCap).map(drawCapTop) : []),
       ...print.top,
       ...leds.map(drawLed),
     ]);

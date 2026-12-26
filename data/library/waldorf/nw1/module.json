@@ -7,8 +7,14 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "A wavetable oscillator with control of the spectral envelope and noisiness, which can also record its own wavetables or make them from typed text. It suits metallic, bell-like and speech-like tones.",
-  "does": [
-    "source"
+  "does": ["source"],
+  "sockets": [
+    {
+      "socket": "usb-b",
+      "x": 145.4,
+      "y": 76.1,
+      "widthMm": 13.5
+    }
   ],
   "ports": [
     {
@@ -242,11 +248,7 @@
       "xMm": 37.77,
       "yMm": 22.2,
       "diameterMm": 5.6,
-      "options": [
-        "Free",
-        "Step",
-        "Gated"
-      ],
+      "options": ["Free", "Step", "Gated"],
       "default": "Step",
       "nut": "round",
       "collar": "#17171a"
@@ -259,11 +261,7 @@
       "xMm": 55.92,
       "yMm": 48.13,
       "diameterMm": 5.6,
-      "options": [
-        "Travel",
-        "Brilliance",
-        "Tune"
-      ],
+      "options": ["Travel", "Brilliance", "Tune"],
       "default": "Brilliance",
       "nut": "round",
       "collar": "#17171a"
@@ -276,11 +274,7 @@
       "xMm": 55.92,
       "yMm": 76.48,
       "diameterMm": 5.6,
-      "options": [
-        "Travel",
-        "Position",
-        "Tune"
-      ],
+      "options": ["Travel", "Position", "Tune"],
       "default": "Position",
       "nut": "round",
       "collar": "#17171a"
@@ -293,11 +287,7 @@
       "xMm": 55.92,
       "yMm": 104.52,
       "diameterMm": 5.6,
-      "options": [
-        "Noisy",
-        "Position",
-        "Spectrum"
-      ],
+      "options": ["Noisy", "Position", "Spectrum"],
       "default": "Position",
       "nut": "round",
       "collar": "#17171a"
@@ -310,11 +300,7 @@
       "xMm": 118.14,
       "yMm": 23.17,
       "diameterMm": 5.6,
-      "options": [
-        "-12",
-        "0",
-        "+12"
-      ],
+      "options": ["-12", "0", "+12"],
       "default": "0",
       "nut": "round",
       "collar": "#17171a",
@@ -328,11 +314,7 @@
       "xMm": 94.81,
       "yMm": 56.88,
       "diameterMm": 5.6,
-      "options": [
-        "Record",
-        "User",
-        "ROM/TTS"
-      ],
+      "options": ["Record", "User", "ROM/TTS"],
       "default": "User",
       "nut": "round",
       "collar": "#17171a",

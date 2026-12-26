@@ -7,11 +7,7 @@
       "dark": "#1a1a1c",
       "led": "#7a1218",
       "finish": "powder",
-      "socket": "#141416",
-      "brass": "#a9823c",
-      "hole": "#050506",
-      "metal": "#b7bac0",
-      "grey": "#9a9ca1"
+      "metal": "#b7bac0"
     }
   },
   "maker": "Befaco",
@@ -255,108 +251,6 @@
       "cap": 1.5,
       "length": 3.21,
       "align": "start"
-    },
-    {
-      "dot": [
-        12.71,
-        23.2
-      ],
-      "r": 8.8,
-      "color": "$socket",
-      "over": true
-    },
-    {
-      "dot": [
-        12.71,
-        23.2
-      ],
-      "r": 2.74,
-      "color": "$hole",
-      "over": true
-    },
-    {
-      "dot": [
-        9.14,
-        22.25
-      ],
-      "r": 1.43,
-      "color": "$brass",
-      "over": true
-    },
-    {
-      "dot": [
-        9.14,
-        22.25
-      ],
-      "r": 0.83,
-      "color": "$dark",
-      "over": true
-    },
-    {
-      "dot": [
-        16.39,
-        22.25
-      ],
-      "r": 1.43,
-      "color": "$brass",
-      "over": true
-    },
-    {
-      "dot": [
-        16.39,
-        22.25
-      ],
-      "r": 0.83,
-      "color": "$dark",
-      "over": true
-    },
-    {
-      "dot": [
-        12.82,
-        26.41
-      ],
-      "r": 1.43,
-      "color": "$brass",
-      "over": true
-    },
-    {
-      "dot": [
-        12.82,
-        26.41
-      ],
-      "r": 0.83,
-      "color": "$dark",
-      "over": true
-    },
-    {
-      "text": "2",
-      "at": [
-        6.52,
-        22.01
-      ],
-      "cap": 1.5,
-      "color": "$grey",
-      "over": true
-    },
-    {
-      "text": "1",
-      "at": [
-        18.89,
-        22.01
-      ],
-      "cap": 1.5,
-      "color": "$grey",
-      "over": true
-    },
-    {
-      "text": "3",
-      "at": [
-        15.2,
-        27.96
-      ],
-      "cap": 1.5,
-      "color": "$grey",
-      "over": true
     },
     {
       "shape": [

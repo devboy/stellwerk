@@ -35,7 +35,9 @@ export type CarrySurroundings = {
   rig: CameraRig;
   props(): SceneProps;
   cabinet(): Cabinet;
-  /** The desktop beside the case. */
+  /** Where the rack stands in the world. */
+  stands(): THREE.Matrix4;
+  /** The desktop beside the case, in the frame of the rack. */
   dropArea(): SurfaceRect & { topY: number };
   /** Desk positions of all gear, as it is now or if these modules were parked as well. */
   deskSlots(alsoParked?: ReadonlySet<string>): DeskSlots;
@@ -47,8 +49,8 @@ export type CarriedModules = {
   gripOn(ray: THREE.Ray, instanceId: string): Point | null;
   /** Points the hand along a ray. Returns whether anything has to be shown again. */
   aim(ray: THREE.Ray): boolean;
-  /** Puts everything where the hand and the plan want it. Returns the desk places that go with it. */
-  show(): DeskSlots;
+  /** Puts everything where the hand and the plan want it. */
+  show(): void;
   /** Lets modules get to their new places. Returns whether any is still on its way. */
   step(seconds: number, animated: boolean): boolean;
   /** Everything in the hand or still on its way. */
@@ -117,10 +119,11 @@ export function createCarriedModules(world: CarrySurroundings): CarriedModules {
   /** Where the ray meets the desktop beside the case, if nothing solid is in front of it. */
   const onDesk = (at: THREE.Ray, solid: number): number | null => {
     const area = world.dropArea(),
-      distance = (area.topY - at.origin.y) / at.direction.y;
-    if (!(at.direction.y < 0 && distance > 0 && solid >= distance - DEPTH_TOLERANCE_MM)) return null;
-    const x = at.origin.x + at.direction.x * distance,
-      z = at.origin.z + at.direction.z * distance;
+      ray = at.clone().applyMatrix4(world.stands().clone().invert()),
+      distance = (area.topY - ray.origin.y) / ray.direction.y;
+    if (!(ray.direction.y < 0 && distance > 0 && solid >= distance - DEPTH_TOLERANCE_MM)) return null;
+    const x = ray.origin.x + ray.direction.x * distance,
+      z = ray.origin.z + ray.direction.z * distance;
     return x >= area.minX && x <= area.maxX && z >= area.minZ && z <= area.maxZ ? distance : null;
   };
 
@@ -252,6 +255,7 @@ export function createCarriedModules(world: CarrySurroundings): CarriedModules {
         const object = new THREE.Object3D();
         object.rotation.x = -Math.PI / 2;
         object.position.set(slot.x, world.dropArea().topY + 0.5, slot.z);
+        object.applyMatrix4(world.stands());
         object.updateMatrixWorld();
         return [[id, { object, width: definition.hp * HP_MM, height: definition.panelHeightMm }] as const];
       }),
@@ -260,7 +264,7 @@ export function createCarriedModules(world: CarrySurroundings): CarriedModules {
   const airOf = (frames: [string, THREE.Matrix4][]): [string, ModulePlace][] =>
     frames.map(([id, frame]) => [id, { kind: 'air', frame }]);
 
-  const placesInHand = (): { places: [string, ModulePlace][]; slots?: DeskSlots } => {
+  const placesInHand = (): { places: [string, ModulePlace][] } => {
     const { project, modulesInHand: hand, drop } = world.props(),
       leader = hand && world.modules.get(hand.leader);
     footprints = new Map();
@@ -291,10 +295,10 @@ export function createCarriedModules(world: CarrySurroundings): CarriedModules {
             return slot ? [[id, { kind: 'desk', ...slot, lift: LIFT_MM.ready }]] : [];
           })
         : [];
-      return { places: [...others, ...onDeskPlaces, ...inRows], slots };
+      return { places: [...others, ...onDeskPlaces, ...inRows] };
     }
     if (!block.empty) block.hold(members, hand.leader, gripOf(hand, leader), pointer.target!, world.rig.camera, seen);
-    return { places: [...others, ...inRows.filter(([id]) => !inBlock.has(id))], slots };
+    return { places: [...others, ...inRows.filter(([id]) => !inBlock.has(id))] };
   };
 
   return {
@@ -329,7 +333,7 @@ export function createCarriedModules(world: CarrySurroundings): CarriedModules {
       const { modulesInHand: hand } = world.props(),
         inHand = new Set(hand?.ids);
       // Where they are seen now, before anything is put anywhere else.
-      const { places, slots } = placesInHand(),
+      const { places } = placesInHand(),
         at = new Map(places),
         inBlock = new Set(!hand ? [] : pointer.following ? members.map(({ id }) => id) : []);
       const next = new Set([...at.keys(), ...inBlock]),
@@ -366,7 +370,6 @@ export function createCarriedModules(world: CarrySurroundings): CarriedModules {
         const body = inBlock.has(id) ? null : bodyOf(id);
         if (body) moves.placed(id, body, kindOf(id), at.has(id));
       }
-      return slots ?? world.deskSlots();
     },
     step(seconds, animated) {
       const moving = moves.step(seconds, animated),

@@ -65,7 +65,13 @@ func do[Answer any](t *testing.T, core browser.Core, k *kept, operation string, 
 	if err != nil {
 		return none, err
 	}
-	maps.Copy(k.records, changed.Records)
+	for name, record := range changed.Records {
+		if record == nil {
+			delete(k.records, name)
+		} else {
+			k.records[name] = record
+		}
+	}
 	maps.Copy(k.pictures, changed.Pictures)
 	answer, _ := response.(Answer)
 	return answer, nil

@@ -7,23 +7,48 @@ import { type CameraRequest } from '../../views/scene.ts';
 import type { Arrival } from '../arrival.ts';
 import { caseFrontAt } from '../cabinet.ts';
 import { createCameraFlight } from '../cameraFlight.ts';
-import { closeLimits, inRoom, roomLimits, STILL, type CloseShot, type Room } from '../cameraLimits.ts';
+import {
+  closeLimits,
+  inRoom,
+  limitsAt,
+  movedPose,
+  roomLimits,
+  STILL,
+  yawOfMatrix,
+  type CloseShot,
+  type Room,
+} from '../cameraLimits.ts';
 import { boxCorners, type CameraPose, type CameraRig, type FreeArea } from '../cameraRig.ts';
-import type { CableStand } from '../cableStand.ts';
 import { pointBox } from '../highlights.ts';
 import type { PickPanel } from '../picker.ts';
-import { HOME_VIEW, rackBounds, RACK_VIEWS, studioPose, viewOf, type Framing } from '../views.ts';
+import { SPEAKER, TWEETER_Y } from '../scenery/speakers.ts';
+import { speakersInUse } from './deskCamera.ts';
+import {
+  DESK_VIEW,
+  HOME_VIEW,
+  rackBounds,
+  RACK_VIEWS,
+  studioPose,
+  THING_VIEW,
+  viewOf,
+  type Framing,
+} from '../views.ts';
 import { meanNormal, panelCorners, viewportOf } from './screenSpace.ts';
 import type { ViewCamera } from './specialViews.ts';
+import type { DeskThings, Standing } from './deskThings.ts';
 import type { RackModel } from './rackModel.ts';
+import type { Surroundings } from './surroundings.ts';
 import type { Scene3DProps } from './updates.ts';
 
 export type CameraSurroundings = {
   host: HTMLElement;
   rig: CameraRig;
-  stand: CableStand;
+  /** The rack at hand. */
   model: RackModel;
-  rack: THREE.Object3D;
+  things: DeskThings;
+  surroundings: Surroundings;
+  /** Everything that stands on the desk. */
+  instruments: THREE.Object3D;
   views: ViewCamera;
   arrival: Arrival;
   props(): Scene3DProps;
@@ -67,11 +92,11 @@ export type CameraDirector = {
 
 const MODULE_MARGIN = 1.65;
 /** What asks to see more than one module, which in focus means the module as a whole. */
-const OVERVIEWS: readonly CameraRequest['to'][] = ['rack', 'front', 'side', 'studio', 'holder'];
+const OVERVIEWS: readonly CameraRequest['to'][] = ['rack', 'front', 'side', 'studio', 'holder', 'desk', 'thing'];
 const ZOOM_STEP = 1.3,
   TURN_STEP = { yaw: 0.35, pitch: 0.28 };
 /** From further away the rack is too small to do anything with. */
-const FARTHEST_MM = { rack: 2600, views: 5200 };
+const FARTHEST_MM = { rack: 2600, desk: 4800, views: 5200 };
 
 const samePose = (a: CameraPose, b: CameraPose) =>
   a.target.distanceTo(b.target) < 0.5 &&
@@ -81,9 +106,10 @@ const samePose = (a: CameraPose, b: CameraPose) =>
 export function createCameraDirector({
   host,
   rig,
-  stand,
   model,
-  rack,
+  things,
+  surroundings,
+  instruments,
   views,
   arrival,
   props,
@@ -111,7 +137,7 @@ export function createCameraDirector({
   let postponed: CameraRequest | null = null;
   /** Where the camera was before it drew back to show something on the desk. */
   let unrevealed: { pose: CameraPose; framing: Framing | null } | null = null;
-  /** The module in focus as it was framed. */
+  /** The module in focus as it was framed, in the frame of its rack. */
   let close: CloseShot | null = null;
   /** A stretch of a row somebody wants to have in the picture, once the camera rests. */
   let toSee: { rowId: string; xHp: number; hp: number } | null = null;
@@ -132,10 +158,32 @@ export function createCameraDirector({
   };
   /** The free part the camera was last placed for. */
   let free = uncovered();
+  /** Where the rack stands: everything about it is measured from its own front. */
+  const stands = () => model.object.matrixWorld;
+  const toRack = () => stands().clone().invert();
+  const caseBox = () => rackBounds(props().project).applyMatrix4(stands());
+  const caseCorners = () => boxCorners(rackBounds(props().project)).map(corner => corner.applyMatrix4(stands()));
+  /** A direction to look from, given as if the rack faced the front. */
+  const facing = <View extends { yaw: number }>(view: View): View => ({
+    ...view,
+    yaw: view.yaw + yawOfMatrix(stands()),
+  });
   const makeRoom = createRoomMaker<CameraPose, FreeArea>(
-    (pose, from, to) => rig.makeRoom(pose, from, to, rackBounds(props().project)),
+    (pose, from, to) => rig.makeRoom(pose, from, to, caseBox()),
     samePose,
   );
+  /** The corners of the box something on the desk takes of the world. */
+  const corners = ({ unit }: Standing) => boxCorners(unit.footprint().case);
+  /** What stands on the desk in front of the rack at hand and overlaps it from left to right. */
+  const inFront = (): Standing[] => {
+    const { bounds } = model.cabinet,
+      back = toRack();
+    return things.standing().filter(thing => {
+      if (thing.kind === 'rack') return false;
+      const taken = new THREE.Box3().setFromPoints(corners(thing).map(corner => corner.applyMatrix4(back)));
+      return taken.max.x > bounds.min.x && taken.min.x < bounds.max.x && taken.max.z > bounds.max.z;
+    });
+  };
   /** The corners of all that belongs to the rack: the case, the cable holder and what lies on the desk. */
   const setUp = (): THREE.Vector3[] => {
     const { project, modulesInHand } = props(),
@@ -144,12 +192,34 @@ export function createCameraDirector({
     const onDesk = [...model.panels.values()].filter(
       ({ instanceId }) => !placements.has(instanceId) && !inHand.has(instanceId),
     );
-    return [...boxCorners(rackBounds(project)), ...boxCorners(stand.bounds()), ...onDesk.flatMap(panelCorners)];
+    return [
+      ...caseCorners(),
+      ...boxCorners(surroundings.holderBounds()),
+      ...onDesk.flatMap(panelCorners),
+      ...inFront().flatMap(corners),
+    ];
   };
+  /** The corners of the speakers, while they have a part in what is done. */
+  const speakers = (): THREE.Vector3[] =>
+    speakersInUse(props().desk)
+      ? surroundings.layout.speakers.flatMap(({ x, z, tweeterY }) =>
+          boxCorners(
+            new THREE.Box3().setFromCenterAndSize(
+              new THREE.Vector3(x, tweeterY - TWEETER_Y + SPEAKER.height / 2, z),
+              new THREE.Vector3(SPEAKER.width, SPEAKER.height, SPEAKER.depth),
+            ),
+          ),
+        )
+      : [];
+  const wholeDesk = () => [...setUp(), ...things.standing().flatMap(corners)];
   /** The user can take the camera anywhere around the rack and what belongs to it, but not away from it. */
   const room = (): Room => {
     const cabinet = model.cabinet,
-      around = new THREE.Box3().setFromPoints(setUp()).union(cabinet.bounds),
+      back = toRack(),
+      // On a desk there is more to go to than the rack at hand, from further away.
+      crowded = things.standing().length > 1,
+      reached = crowded ? wholeDesk() : setUp(),
+      around = new THREE.Box3().setFromPoints(reached.map(point => point.applyMatrix4(back))).union(cabinet.bounds),
       beyond = views.bounds();
     if (beyond)
       return { around: around.union(beyond), deskY: -Infinity, farthest: FARTHEST_MM.views, frontAt: () => -Infinity };
@@ -157,22 +227,22 @@ export function createCameraDirector({
     const { min, max } = cabinet.bounds;
     return {
       around,
-      deskY: model.layout.desk.topY,
-      farthest: FARTHEST_MM.rack,
+      deskY: model.layout.topY,
+      farthest: crowded ? FARTHEST_MM.desk : FARTHEST_MM.rack,
       frontAt: (x, y) => (x > min.x && x < max.x ? caseFrontAt(cabinet, y) : max.z),
     };
   };
   /** In focus the module keeps the camera in front of it. Before the first picture there is no room to move in yet. */
   const limits = () => {
     if (!loaded()) return STILL;
-    return atModule() && close ? closeLimits(close) : roomLimits(room());
+    return limitsAt(atModule() && close ? closeLimits(close) : roomLimits(room()), stands());
   };
 
   /** Seen from between the ways they face, panels fill the picture, not the empty corners of a box around them. */
   const several = (panels: readonly PickPanel[]): CameraPose =>
     rig.framing(
       panels.flatMap(panelCorners),
-      { yaw: 0.06, pitch: THREE.MathUtils.clamp(Math.asin(meanNormal(panels).y), 0.12, 0.95), margin: 1.08 },
+      facing({ yaw: 0.06, pitch: THREE.MathUtils.clamp(Math.asin(meanNormal(panels).y), 0.12, 0.95), margin: 1.08 }),
       uncovered(),
     );
   /** One module from the front, where it stands. */
@@ -181,7 +251,7 @@ export function createCameraDirector({
     return rig.framing(
       new THREE.Box3().setFromPoints(panelCorners(panel)),
       {
-        yaw: Math.hypot(normal.x, normal.z) < 1e-6 ? 0 : Math.atan2(normal.x, normal.z),
+        yaw: Math.hypot(normal.x, normal.z) < 1e-6 ? yawOfMatrix(stands()) : Math.atan2(normal.x, normal.z),
         pitch: Math.asin(THREE.MathUtils.clamp(normal.y, -1, 1)),
         margin: MODULE_MARGIN,
       },
@@ -192,38 +262,48 @@ export function createCameraDirector({
     const panel = model.panels.get(id);
     if (!panel) return null;
     if (props().focusedId !== id) return one(panel);
-    // The special views alone know where a module in focus stands, whatever else has it at the moment.
+    // The special views alone know where a module in focus stands, in the frame of its rack, whatever else has it.
     close = views.closeUp(id, animated);
-    return close?.pose ?? null;
+    return close && movedPose(close.pose, stands());
   };
   /** A change of the rack or the case can move what stands in focus; the camera goes with it. */
   const follow = () => {
     const shot = atModule() ? views.closeUpShot() : null;
     if (!shot || !close || samePose(shot.pose, close.pose)) return;
     close = shot;
-    flight.to(shot.pose, props().animations);
+    flight.to(movedPose(shot.pose, stands()), props().animations);
   };
   const poseFor = (next: Framing, animated: boolean): CameraPose | null => {
-    if (next.kind === 'studio') return studioPose(model.layout, rig.camera.aspect);
+    if (next.kind === 'studio') return studioPose(surroundings.layout, rig.camera.aspect);
     if (next.kind === 'home') {
       // Next to words the rack counts, not what stands around it, which would keep it away from them.
       const free = uncovered();
-      const { project } = props();
-      return rig.framing(free.width < 1 ? rackBounds(project) : setUp(), viewOf(project, HOME_VIEW), free);
+      return rig.framing(free.width < 1 ? caseCorners() : setUp(), facing(viewOf(props().project, HOME_VIEW)), free);
     }
     if (next.kind === 'rack') {
-      const { project } = props(),
-        view = RACK_VIEWS[next.view];
+      const view = RACK_VIEWS[next.view];
       // The side view shows the profile, which is seen from level.
-      if (next.view === 'side') return rig.framing(rackBounds(project), view, uncovered());
+      if (next.view === 'side') return rig.framing(caseCorners(), facing(view), uncovered());
       // The view a plain room opens with takes the holder along where it stands by itself.
-      const points = boxCorners(rackBounds(project));
-      if (next.view === 'isometric' && stand.apart()) points.push(...boxCorners(stand.bounds()));
-      return rig.framing(points, viewOf(project, view), uncovered());
+      const points = [...caseCorners(), ...inFront().flatMap(corners)];
+      if (next.view === 'isometric' && surroundings.holderApart())
+        points.push(...boxCorners(surroundings.holderBounds()));
+      return rig.framing(points, facing(viewOf(props().project, view)), uncovered());
     }
     if (next.kind === 'found') return views.found();
-    if (next.kind === 'holder') return rig.framing(stand.bounds(), { yaw: 0.2, pitch: 0.2, margin: 1.5 }, uncovered());
-    rack.updateMatrixWorld(true);
+    if (next.kind === 'holder')
+      return rig.framing(surroundings.holderBounds(), facing({ yaw: 0.2, pitch: 0.2, margin: 1.5 }), uncovered());
+    instruments.updateMatrixWorld(true);
+    if (next.kind === 'desk') return rig.framing([...wholeDesk(), ...speakers()], DESK_VIEW, uncovered());
+    if (next.kind === 'thing') {
+      const thing = things.of(next.id);
+      if (!thing) return null;
+      return rig.framing(
+        corners(thing),
+        { ...THING_VIEW, yaw: THING_VIEW.yaw + yawOfMatrix(thing.unit.object.matrixWorld) },
+        uncovered(),
+      );
+    }
     if (next.kind === 'module') return module(next.id, animated);
     const panels = next.ids.flatMap(id => model.panels.get(id) ?? []);
     if (panels.length > 1) return several(panels);
@@ -274,7 +354,8 @@ export function createCameraDirector({
   };
   const request = (wanted: CameraRequest) => {
     if (atModule() && OVERVIEWS.includes(wanted.to)) return frame(framing!);
-    if ('rack front side studio'.includes(wanted.to) && views.overview(props().animations)) return;
+    if (['rack', 'front', 'side', 'studio', 'desk', 'thing'].includes(wanted.to) && views.overview(props().animations))
+      return;
     if (views.folded()) {
       if (views.travelling()) postponed = wanted;
       return;
@@ -288,7 +369,10 @@ export function createCameraDirector({
         return frame({ kind: 'rack', view: wanted.to });
       case 'studio':
       case 'holder':
+      case 'desk':
         return frame({ kind: wanted.to });
+      case 'thing':
+        return frame({ kind: 'thing', id: wanted.thing });
       case 'modules':
         return frame({ kind: 'modules', ids: wanted.instanceIds });
       case 'stretch':
@@ -368,7 +452,7 @@ export function createCameraDirector({
       const anew = was && was.kind !== 'modules' && (!sameMeasures(then, now) || model.caseKey !== caseKey);
       if (anew) return frame(was);
       const pose = makeRoom(left, then, now);
-      if (!waits && !was && !inRoom(pose, room())) return frame({ kind: 'home' });
+      if (!waits && !was && !inRoom(movedPose(pose, toRack()), room())) return frame({ kind: 'home' });
       flight.to(pose, props().animations);
       framing = was;
       wake();

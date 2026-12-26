@@ -7,10 +7,7 @@
   "panelHeightMm": 128.5,
   "depthMm": 42,
   "description": "A digital oscillator with many selectable synthesis models, from classic waveforms to physical modelling and drums, and a small display that shows the output wave. Useful as a voice that can change character from one patch to the next.",
-  "does": [
-    "source",
-    "drum"
-  ],
+  "does": ["source", "drum"],
   "power": {
     "plus12Ma": 130,
     "minus12Ma": 10,
@@ -21,6 +18,15 @@
     "label": "Behringer product page: \"draws 130 mA at +12 V and 10 mA at -12 V\""
   },
   "screwColor": "#2b2c2f",
+  "sockets": [
+    {
+      "socket": "usb-b",
+      "x": 10.23,
+      "y": 16.73,
+      "widthMm": 11.9,
+      "color": "#3a3d40"
+    }
+  ],
   "ports": [
     {
       "id": "timbreCv",
@@ -29,7 +35,8 @@
       "yMm": 85.8,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.4, "nut": "round",
+      "diameterMm": 8.4,
+      "nut": "round",
       "color": "#141416"
     },
     {
@@ -39,7 +46,8 @@
       "yMm": 99.13,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.4, "nut": "round",
+      "diameterMm": 8.4,
+      "nut": "round",
       "color": "#141416"
     },
     {
@@ -49,7 +57,8 @@
       "yMm": 99.13,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.4, "nut": "round",
+      "diameterMm": 8.4,
+      "nut": "round",
       "color": "#141416"
     },
     {
@@ -59,7 +68,8 @@
       "yMm": 85.8,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.4, "nut": "round",
+      "diameterMm": 8.4,
+      "nut": "round",
       "color": "#141416"
     },
     {
@@ -69,7 +79,8 @@
       "yMm": 99.13,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.4, "nut": "round",
+      "diameterMm": 8.4,
+      "nut": "round",
       "color": "#141416"
     },
     {
@@ -79,7 +90,8 @@
       "yMm": 99.13,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.4, "nut": "round",
+      "diameterMm": 8.4,
+      "nut": "round",
       "color": "#141416"
     },
     {
@@ -89,7 +101,8 @@
       "yMm": 112.28,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.4, "nut": "round",
+      "diameterMm": 8.4,
+      "nut": "round",
       "color": "#141416"
     },
     {
@@ -99,7 +112,8 @@
       "yMm": 112.28,
       "direction": "in",
       "signal": "pitch CV",
-      "diameterMm": 8.4, "nut": "round",
+      "diameterMm": 8.4,
+      "nut": "round",
       "color": "#141416"
     },
     {
@@ -109,7 +123,8 @@
       "yMm": 112.28,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.4, "nut": "round",
+      "diameterMm": 8.4,
+      "nut": "round",
       "color": "#141416"
     },
     {
@@ -119,7 +134,8 @@
       "yMm": 112.28,
       "direction": "in",
       "signal": "trigger",
-      "diameterMm": 8.4, "nut": "round",
+      "diameterMm": 8.4,
+      "nut": "round",
       "color": "#141416"
     }
   ],

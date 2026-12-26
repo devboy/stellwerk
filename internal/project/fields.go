@@ -24,9 +24,12 @@ func id(v string) bool {
 	return true
 }
 
-// moduleID is a module's name in a library: "maker/model", with a variant where there are several. One part alone is
+// ValidPartID reports whether a module in a rack, or a jack or control, may be called this.
+func ValidPartID(v string) bool { return id(v) }
+
+// ValidModuleID is a module's name in a library: "maker/model", with a variant where there are several. One part alone is
 // accepted too.
-func moduleID(v string) bool {
+func ValidModuleID(v string) bool {
 	maker, model, two := strings.Cut(v, "/")
 	if !two {
 		return id(v)

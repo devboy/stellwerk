@@ -106,6 +106,17 @@
       "turnDeg": 0,
       "socket": "din-ring",
       "color": "#26272a"
+    },
+    {
+      "id": "usb",
+      "label": "USB",
+      "xMm": 37.8,
+      "yMm": 73.3,
+      "direction": "both",
+      "signal": "USB / MIDI",
+      "diameterMm": 13,
+      "socket": "usb-b",
+      "turnDeg": 180
     }
   ],
   "controls": [

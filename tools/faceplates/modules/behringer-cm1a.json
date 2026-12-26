@@ -1,5 +1,5 @@
 {
-  "variants": {"behringer/cm1a": {"panel": "#161618", "ink": "#f4f4f4", "rail": "#c6c8ca", "metal": "#b9bbbd", "hole": "#0b0b0c", "tongue": "#3a3b3e", "finish": "satin"}},
+  "variants": {"behringer/cm1a": {"panel": "#161618", "ink": "#f4f4f4", "rail": "#c6c8ca", "finish": "satin"}},
   "maker": "behringer",
   "sign": {"at": [19.63, 124.98], "cap": 2.7, "length": 14.9, "weight": 500},
   "title": {"text": "CM1A", "at": [15.14, 120.4], "cap": 2.59, "length": 6.22, "weight": 600},
@@ -7,9 +7,6 @@
   "print": [
     {"shape": [[0, 0], [0.75, 0], [0.75, 128.5], [0, 128.5]], "fill": "$rail", "color": "$rail"},
     {"shape": [[29.73, 0], [30.48, 0], [30.48, 128.5], [29.73, 128.5]], "fill": "$rail", "color": "$rail"},
-    {"shape": [[9.44, 19.69], [21.19, 19.69], [21.19, 30.23], [9.44, 30.23]], "fill": "$metal", "color": "$metal"},
-    {"shape": [[13.16, 20.82], [17.47, 20.82], [19.55, 22.63], [19.55, 28.67], [11.08, 28.67], [11.08, 22.63]], "fill": "$hole", "color": "$hole"},
-    {"shape": [[12.64, 23.84], [18.16, 23.84], [18.16, 26.43], [12.64, 26.43]], "fill": "$tongue", "color": "$tongue"},
     {"text": "MIDI - CV", "at": [15.14, 8.38], "cap": 2.68, "length": 10.88, "weight": 600},
     {"text": "USB", "at": [15.31, 17.36], "cap": 1.73, "length": 4.32, "weight": 600},
     {"text": "MIDI IN", "at": [15.31, 35.67], "cap": 1.73, "length": 7.34, "weight": 600},

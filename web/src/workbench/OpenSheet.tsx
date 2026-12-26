@@ -10,6 +10,8 @@ import { PatchSheet } from './PatchSheet';
 import { PlaceSearch } from './PlaceSearch';
 import type { useWorkbench } from './useWorkbench';
 import type { SceneProps } from '../views/scene';
+import { DeskChoice } from '../desk/DeskChoice';
+import { DESK_CHOICE } from '../desk/useDesk';
 
 type Props = {
   workbench: WorkbenchInside;
@@ -26,7 +28,10 @@ export function OpenSheet({ workbench, view, shown, features, files }: Props) {
   switch (sheet) {
     case 'search':
       return (
-        <CommandSearch workbench={workbench} actions={gather([...coreActions(workbench), ...files], features, null)} />
+        <CommandSearch
+          workbench={workbench}
+          actions={gather([...view.desk.actions, ...coreActions(workbench), ...files], features, null)}
+        />
       );
     case 'modules':
       return <ModuleSearch workbench={workbench} />;
@@ -36,6 +41,7 @@ export function OpenSheet({ workbench, view, shown, features, files }: Props) {
       return (
         <KeySheet
           actions={[
+            ...view.desk.actions,
             ...coreActions(workbench),
             ...features.flatMap(feature => feature.actions).filter(({ during }) => !during),
           ]}
@@ -43,7 +49,37 @@ export function OpenSheet({ workbench, view, shown, features, files }: Props) {
         />
       );
     case 'patch':
-      return <PatchSheet workbench={workbench} keep={features.find(({ forPatch }) => forPatch)?.forPatch} />;
+      return (
+        <PatchSheet
+          workbench={workbench}
+          keep={features.find(({ forPatch }) => forPatch)?.forPatch}
+          between={view.desk.patch}
+        />
+      );
+    case DESK_CHOICE: {
+      const { gear, racks, putGear, putRack, askForRack } = view.desk.choice;
+      /** Both ways lead through the action that makes a rack anyway. */
+      const ask = (id: string) => () => {
+        askForRack();
+        close();
+        [...files, ...features.flatMap(feature => feature.actions)].find(action => action.id === id)!.run();
+      };
+      return (
+        <DeskChoice
+          gear={gear}
+          racks={racks}
+          onGear={putGear}
+          onRack={putRack}
+          onNewRack={ask('planning.new')}
+          onRackFile={() => {
+            askForRack();
+            openSheet('files.load:beside');
+          }}
+          onModules={() => openSheet('modules')}
+          onClose={close}
+        />
+      );
+    }
     case 'display':
       return <DisplaySheet display={view.display} onClose={close} />;
     case 'about':

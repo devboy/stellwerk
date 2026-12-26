@@ -22,6 +22,8 @@ import { useTurning } from './useTurning';
 import { stepBack } from './back';
 import { handMoves } from './handSteps';
 import { useLit } from './useLit';
+import { useDesk } from '../desk/useDesk';
+import { useLookedAtDesk } from '../desk/useLookedAtDesk';
 
 /** Holds together what the studio is about: the open project, the hand, the selection, the camera and what is open above the rack. */
 export function useWorkbench(store: ReturnType<typeof useProject>) {
@@ -75,6 +77,28 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     select,
     onChange: showing.clear,
   });
+  const lookedAt = useLookedAtDesk(shown?.table);
+  const [moduleFile, setModuleFile] = useState<File | null>(null);
+  // It is looked into once: the library opens without it the next time.
+  useEffect(() => {
+    if (sheet !== 'library:import') setModuleFile(null);
+  }, [sheet]);
+  const ownDesk = useDesk({
+    store,
+    hand,
+    selected,
+    sheet: frontSheet,
+    openSheet,
+    focusedId,
+    lookOnly: display.lookOnly || !!shown || !!casing,
+    camera,
+    notify,
+    change: editing.change,
+    changeDesk: editing.changeDesk,
+    canChange,
+  });
+  // What is only looked at takes the place of one's own desk.
+  const desk = lookedAt ? { ...ownDesk, scene: lookedAt } : ownDesk;
   /** A sheet waits under the focus, and what it shows with it. */
   const aside = sheet !== frontSheet;
   const lost = view === '3D' && !reports.rackInView;
@@ -82,6 +106,8 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     tagFilter = useTagFilter(project);
   // The menu stands at the cable chosen last.
   const menuCableId = hand.hand.kind !== 'empty' || shown ? null : (cableIds(selection).at(-1) ?? null);
+  /** What the hand holds, on the desk or in the rack. */
+  const carried: Workbench['hand'] = desk.held ? { kind: 'thing', thing: desk.held.thing } : hand.hand;
 
   const takeCable: Workbench['takeCable'] = from => {
     // A module stays selected, so that the keyboard goes on from there.
@@ -89,10 +115,12 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     hand.takeCable({ color: hand.color }, from);
   };
   const fromHand = (work: () => void) => {
-    if (hand.hand.kind === 'empty') work();
+    if (desk.held) desk.putBack();
+    else if (hand.hand.kind === 'empty') work();
     else hand.putBack();
   };
-  const back = () =>
+  const back = () => {
+    if (desk.back()) return;
     stepBack({
       sheet: frontSheet,
       hand,
@@ -106,6 +134,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
       select,
       camera,
     });
+  };
   const { aimAt, nudge, nextFit } = handMoves(hand, project, camera, notify);
 
   const workbench: WorkbenchInside | null = saved
@@ -113,7 +142,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
         project: saved,
         change,
         canChange,
-        modulesLocked: !!locked,
+        modulesLocked: !!refuseLocked,
         history: { past: store.past, future: store.future },
         shown,
         reshape: showing.reshape,
@@ -122,6 +151,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
           showing.wantCaseHp(hp);
         },
         wantedCaseHp: showing.wantedCaseHp,
+        rackForDesk: ownDesk.rackForDesk,
         refusesRebuild() {
           if (!canChange) refuse();
           else if (refuseLocked) refuseLocked();
@@ -135,8 +165,17 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
         undo: () => fromHand(editing.undo),
         redo: () => fromHand(editing.redo),
         document,
+        deskId: ownDesk.scene && !shown ? (store.desk?.desk.id ?? null) : null,
         reload: load,
         patchName: shown?.name ?? pluggedIn ?? document?.name ?? patchName(saved.name),
+        desk: store.desk?.revision ? store.desk.desk : null,
+        putNextRackOnDesk: wanted => desk.choice.askForRack(wanted),
+        moduleFile,
+        openModuleFile(file) {
+          setModuleFile(file);
+          openSheet('library:import');
+        },
+        changeTogether: step => editing.changeDesk(operations => operations.changeTogether(step)),
         openDocument(next) {
           hand.putBack();
           select(NOTHING);
@@ -144,7 +183,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
           showing.show(null);
           return editing.open(next);
         },
-        hand: hand.hand,
+        hand: carried,
         turning,
         takeCable,
         pullPlug: hand.pullPlug,
@@ -154,9 +193,12 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
           hand.takeNew(definition, variant);
         },
         aim: hand.aim,
-        plugIn: (jack, again = false) => void hand.plugIn(jack, again),
+        plugIn: (jack, again = false) => void (desk.plugRack(jack) || hand.plugIn(jack, again)),
         putDown: () => void hand.putDown(),
-        putBack: hand.putBack,
+        putBack() {
+          desk.putBack();
+          hand.putBack();
+        },
         takeCopy: like => hand.takeCable(like),
         copyModules: hand.takeCopies,
         turnHand: hand.turn,
@@ -252,12 +294,14 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
           studioEnvironment,
           showRulers,
           animations,
+          desk,
         })
       : null;
 
   return {
     workbench,
     scene,
+    desk,
     box,
     notice,
     dismissNotice: dismiss,

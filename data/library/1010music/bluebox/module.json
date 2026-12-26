@@ -246,6 +246,7 @@
       "yMm": 113.6,
       "direction": "in",
       "signal": "MIDI",
+      "midiType": "both",
       "diameterMm": 7.6
     },
     {
@@ -256,6 +257,28 @@
       "direction": "out",
       "signal": "MIDI",
       "diameterMm": 7.6
+    },
+    {
+      "id": "usbExt",
+      "label": "USB EXT",
+      "xMm": 133.2,
+      "yMm": 97.1,
+      "direction": "both",
+      "signal": "USB",
+      "diameterMm": 9.6,
+      "socket": "usb-c",
+      "turnDeg": 90
+    },
+    {
+      "id": "usbDev",
+      "label": "USB DEV",
+      "xMm": 142.9,
+      "yMm": 97.1,
+      "direction": "both",
+      "signal": "USB / MIDI",
+      "diameterMm": 9.6,
+      "socket": "usb-c",
+      "turnDeg": 90
     }
   ],
   "controls": [

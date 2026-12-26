@@ -5,10 +5,12 @@ import (
 	"compress/flate"
 	"encoding/base64"
 	"errors"
+	"slices"
 	"strings"
 	"testing"
 
 	"github.com/devboy/stellwerk/data"
+	"github.com/devboy/stellwerk/internal/desk"
 	"github.com/devboy/stellwerk/internal/library"
 	"github.com/devboy/stellwerk/internal/project"
 	"github.com/devboy/stellwerk/internal/sharelink"
@@ -162,7 +164,7 @@ func TestAHostileOrBrokenLinkIsRefused(t *testing.T) {
 			t.Errorf("%s: %v", name, err)
 		}
 	}
-	for _, code := range []string{"3." + good[2:], "17.x"} {
+	for _, code := range []string{"4." + good[2:], "17.x"} {
 		if _, _, err := sharelink.Decode(code, nil); !errors.Is(err, sharelink.ErrNewer) {
 			t.Errorf("%s: %v", code[:3], err)
 		}
@@ -221,5 +223,44 @@ func TestOnlyALinkWith1URowsNeedsANewerReader(t *testing.T) {
 	got, _ := decode(t, code, nil)
 	if !strings.HasPrefix(code, "2.") || got.Case.Rows[1].Format != project.FormatIntellijel {
 		t.Fatalf("%s %+v", code[:2], got.Case.Rows)
+	}
+}
+
+func TestADeskGoesIntoALinkAndComesBackWired(t *testing.T) {
+	first, second := rack(), rack()
+	second.Name = "second"
+	source, target := first.Patch.Connections[0].From, first.Patch.Connections[0].To
+	d := desk.Desk{Format: desk.Format, ID: "on-rack", Things: []desk.Thing{
+		{ID: "thing-a", Rack: "version-a"},
+		{ID: "thing-b", Rack: "version-b", Place: desk.Place{X: 30, Turn: 2}},
+		{ID: "thing-c", Gear: "maker/box", Place: desk.Place{X: -20}},
+	}, Cables: []desk.DeskCable{
+		{ID: "across", From: desk.DeskEnd{Thing: "thing-a", Instance: source.InstanceID, Port: source.PortID}, To: desk.DeskEnd{Thing: "thing-b", Instance: target.InstanceID, Port: target.PortID}, Annotation: "private"},
+		{ID: "out", From: desk.DeskEnd{Thing: "thing-c", Port: "mainLeft"}, To: desk.DeskEnd{Thing: desk.Speakers, Port: desk.SpeakerPorts[0]}},
+	}}
+	code, _, err := sharelink.EncodeDesk(d, map[string]project.Project{"version-a": first, "version-b": second}, nil, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, _, err := sharelink.DecodeDesk(code, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.HasPrefix(code, "3.") || !sharelink.IsDesk(code) || len(got.Racks) != 2 || got.Racks[got.Desk.Things[1].Rack].Name != "second" || got.Desk.Things[2].Gear != "maker/box" || got.Desk.Things[1].Place.Turn != 2 {
+		t.Fatalf("%.40s %+v", code, got.Desk)
+	}
+	across := got.Desk.Cables[0]
+	there := got.Racks[got.Desk.Things[1].Rack]
+	if across.Annotation != "" || !slices.ContainsFunc(there.Instances, func(i project.Instance) bool { return i.ID == across.To.Instance }) || len(got.Desk.Cables) != 2 {
+		t.Fatalf("%+v", got.Desk.Cables)
+	}
+	// Both racks have the same modules, which the link lists once.
+	listed := sharelink.Modules(code)
+	if len(listed) != len(slices.Compact(slices.Sorted(slices.Values(listed)))) {
+		t.Fatalf("modules listed twice: %v", listed)
+	}
+	// A rack's own link is read as before, and no desk's link as a rack's.
+	if _, _, err := sharelink.Decode(code, nil); err == nil {
+		t.Fatal("a desk was read as one rack")
 	}
 }

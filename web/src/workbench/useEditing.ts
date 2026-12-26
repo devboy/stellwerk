@@ -20,12 +20,32 @@ type Options = {
  * when they were made, and are refused, saying why, while that is not possible.
  */
 export function useEditing(store: ReturnType<typeof useProject>, { shown, stopShowing, locked, notify }: Options) {
-  const { busy, needsReload, hasRecovery, load, document, project: saved } = store;
+  const { busy, needsReload, hasRecovery, load, document } = store;
   // The queue takes its next job when these change, so they change only with what they do.
   const queue = useQueue(
     useMemo(
-      () => ({ document, commit: store.commit, undo: store.undo, redo: store.redo, open: store.open }),
-      [document, store.commit, store.undo, store.redo, store.open],
+      () => ({
+        document,
+        commit: store.commit,
+        changeDesk: store.changeDesk,
+        changeBoth: store.changeBoth,
+        changeTogether: store.changeTogether,
+        upcoming: store.upcoming,
+        undo: store.undo,
+        redo: store.redo,
+        open: store.open,
+      }),
+      [
+        document,
+        store.commit,
+        store.changeDesk,
+        store.changeBoth,
+        store.changeTogether,
+        store.upcoming,
+        store.undo,
+        store.redo,
+        store.open,
+      ],
     ),
     busy,
   );
@@ -46,11 +66,16 @@ export function useEditing(store: ReturnType<typeof useProject>, { shown, stopSh
       });
   };
   const refuseLocked = () => notify({ text: locked!.text, action: locked!.action });
-  const allows = (before: Project | undefined, after: Project | undefined) =>
-    !locked || !before || !after || before === after || locked.allows(before, after);
+  const allows = (rack: string, before: Project | undefined, after: Project | undefined) =>
+    locked?.rack !== rack || !before || !after || before === after || locked.allows(before, after);
+  const here = document?.rack ?? RACK_ID;
 
+  type Operations = Pick<
+    typeof store,
+    'commit' | 'changeDesk' | 'changeBoth' | 'changeTogether' | 'upcoming' | 'undo' | 'redo'
+  >;
   /** An edit waits for its turn, and is not made once another project is open. */
-  const inThisProject = (edit: (operations: Pick<typeof store, 'commit' | 'undo' | 'redo'>) => Promise<boolean>) => {
+  const inThisProject = (edit: (operations: Operations) => Promise<boolean>) => {
     const madeIn = document?.rack ?? RACK_ID;
     return queue(operations => {
       if ((operations.document?.rack ?? RACK_ID) === madeIn) return edit(operations);
@@ -70,7 +95,7 @@ export function useEditing(store: ReturnType<typeof useProject>, { shown, stopSh
       commit(
         current => {
           const next = work(current);
-          if (allows(current, next)) return next;
+          if (allows(here, current, next)) return next;
           refuseLocked();
           return current;
         },
@@ -79,18 +104,32 @@ export function useEditing(store: ReturnType<typeof useProject>, { shown, stopSh
       ),
     );
   };
+  /** The lock holds the modules of one rack; what the next step would change of it says whether it may be taken. */
   const step = (how: 'undo' | 'redo') => {
-    if (!allows(saved, (how === 'undo' ? store.past : store.future).at(-1))) refuseLocked();
-    else if (canChange && opens.current === null) void inThisProject(operations => operations[how]());
-    else refuse();
+    if (!canChange || opens.current !== null) return refuse();
+    void inThisProject(async operations => {
+      if ((await operations.upcoming(how)).some(next => !allows(next.rack, next.now, next.then))) {
+        refuseLocked();
+        return false;
+      }
+      return operations[how]();
+    });
+  };
+
+  /** A change of the desk, or of the desk and the rack at once; it waits for its turn like any other. */
+  const changeDesk = (work: (operations: Operations) => Promise<boolean>) => {
+    if (canChange && opens.current === null) return inThisProject(work);
+    refuse();
+    return Promise.resolve(false);
   };
 
   return {
     canChange,
     change,
+    changeDesk,
     refuse,
-    /** Set while modules have to stay where they are; it says why. */
-    refuseLocked: locked ? refuseLocked : null,
+    /** Set while the modules of the rack at hand have to stay where they are; it says why. */
+    refuseLocked: locked?.rack === here ? refuseLocked : null,
     undo: () => step('undo'),
     redo: () => step('redo'),
     open(next: Workbench['document']): Promise<boolean> {

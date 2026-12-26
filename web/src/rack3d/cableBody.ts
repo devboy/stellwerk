@@ -2,12 +2,13 @@ import * as THREE from 'three';
 import { createSmoothLine } from './smoothLine.ts';
 import type { Point3, RopeEnd } from '../hardware/rope.ts';
 import { STEPPED_BACK } from '../design/scene.ts';
+import { toneOf } from '../model/cableColor.ts';
 import { createCableFinish, createSilhouette, type CablePaint } from './cableFinish.ts';
 import type { CableAnchor } from './cableRoute.ts';
 import type { CableRims, RimLook } from './cableRim.ts';
 import type { ContactShadows } from './contactShadows.ts';
 import { DRAW_ORDER } from './drawOrder.ts';
-import { PLUG_TAIL, type PlugShapes } from './plugShapes.ts';
+import { plugKind, PLUG_TAIL, type PlugKind, type PlugShapes } from './plugShapes.ts';
 
 /** A cable as it is drawn: a jacket along any line, with a plug at either end. It knows nothing about how it hangs. */
 export type CableBody = {
@@ -48,6 +49,8 @@ export type PlugLook = {
   place: THREE.Matrix4;
   shadowPlace: THREE.Matrix4;
   stackable: boolean;
+  /** Set where it is not a 3.5 mm plug. */
+  kind: PlugKind | null;
   /** Whether the contact below it can be seen. */
   contact: boolean;
   /** How dark it makes the panel around it, from 0 to 1. */
@@ -83,6 +86,8 @@ const AROUND = Float64Array.from({ length: (SIDES + 1) * 2 }, (_, index) =>
   (index % 2 ? Math.sin : Math.cos)(((index >> 1) / SIDES) * Math.PI * 2),
 );
 export const JACKET_RADIUS = 1.75;
+/** A cable that carries many wires, as HDMI does, is thicker. */
+const THICK = 1.45;
 const PLUG_INSERTION = 1.2;
 const axisY = new THREE.Vector3(0, 1, 0);
 
@@ -94,15 +99,16 @@ const AT_PLUG = { reach: 12, shade: 0.7 };
 
 /** Where the jacket leaves a plug that sits on this anchor, and in which direction. */
 export function plugTail(
-  { position, normal, exit }: CableAnchor,
+  { position, normal, exit, socket }: CableAnchor,
   lift = 0,
   into: CableAnchor = { position: new THREE.Vector3(), normal: new THREE.Vector3() },
 ): CableAnchor {
-  const { up: height, out } = PLUG_TAIL[exit ? 'stackable' : 'straight'];
+  const kind = plugKind(socket),
+    { up: height, out } = PLUG_TAIL[kind ?? (exit ? 'stackable' : 'straight')];
   if (normal.lengthSq() > 1e-12) into.normal.copy(normal).normalize();
   else into.normal.copy(axisY);
   into.position.copy(position).addScaledVector(into.normal, height - PLUG_INSERTION + lift);
-  if (exit) {
+  if (exit && !kind) {
     into.position.addScaledVector(exit, out);
     into.normal.copy(exit);
   }
@@ -195,11 +201,25 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
       place: plug.matrix,
       shadowPlace: new THREE.Matrix4(),
       stackable: false,
+      kind: null,
       contact: false,
       shadow: 1,
     };
-    return { plug, kinds, contact, shadow, look, seated: 1 };
+    /** The other plugs are built once a jack asks for one. */
+    const others = new Map<PlugKind, THREE.Group>();
+    return { plug, kinds, others, contact, shadow, look, seated: 1 };
   });
+  const otherOf = ({ plug, others }: (typeof plugs)[number], kind: PlugKind) => {
+    let group = others.get(kind);
+    if (!group) {
+      group = new THREE.Group();
+      add(group, shapes.others[kind].body, moulding);
+      add(group, shapes.others[kind].metal, metal);
+      plug.add(group);
+      others.set(kind, group);
+    }
+    return group;
+  };
 
   const centers = Array.from({ length: RINGS + 1 }, () => new THREE.Vector3());
   const line = createSmoothLine(RINGS + 1),
@@ -237,6 +257,7 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
     shades.needsUpdate = true;
   };
 
+  let radius = JACKET_RADIUS;
   const drawJacket = (points: readonly Point3[]) => {
     const laid = line.through(points);
     let sideX = 0,
@@ -296,9 +317,9 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
         facing[vertex] = outX;
         facing[vertex + 1] = outY;
         facing[vertex + 2] = outZ;
-        at[vertex] = x + outX * JACKET_RADIUS;
-        at[vertex + 1] = y + outY * JACKET_RADIUS;
-        at[vertex + 2] = z + outZ * JACKET_RADIUS;
+        at[vertex] = x + outX * radius;
+        at[vertex + 1] = y + outY * radius;
+        at[vertex + 2] = z + outZ * radius;
       }
     }
     positions.needsUpdate = true;
@@ -320,7 +341,26 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
     const at = rimMeshes.length ? DRAW_ORDER.outlined : seeThrough() ? DRAW_ORDER.seeThrough : DRAW_ORDER.cable;
     for (const mesh of solids) mesh.renderOrder = at;
   };
-  let glowing = 0;
+  let glowing = 0,
+    outline: RimLook | null = null;
+  /** Puts the shells of its edge around it, anew where its colour asks for another. */
+  const edge = () => {
+    for (const mesh of rimMeshes) mesh.removeFromParent();
+    rimMeshes = outline
+      ? solids.flatMap(source =>
+          rims.materials(outline!, dark).map((material, layer) => {
+            const mesh = new THREE.Mesh(source.geometry, material);
+            mesh.frustumCulled = source.frustumCulled;
+            mesh.renderOrder = DRAW_ORDER.rim + layer;
+            source.parent!.add(mesh);
+            return mesh;
+          }),
+        )
+      : [];
+    order();
+    version += 1;
+  };
+  let dark = false;
   /** What stands in the light alone has shadows of its neighbours on it and nothing around that would brighten them. */
   const shine = () => {
     worn.emission = Math.max(glowing, worn.ownLight * FILL);
@@ -387,34 +427,43 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
     },
     press: shade,
     plugMeshes: end =>
-      Object.values(plugs[end === 'start' ? 0 : 1]!.kinds)
+      [...Object.values(plugs[end === 'start' ? 0 : 1]!.kinds), ...plugs[end === 'start' ? 0 : 1]!.others.values()]
         .filter(({ visible }) => visible)
         .flatMap(({ children }) => children.filter((mesh): mesh is THREE.Mesh => solids.includes(mesh as THREE.Mesh))),
     pose(points, ends, lifts = [0, 0]) {
-      ends.forEach(({ position, normal, exit, onPlug }, index) => {
+      ends.forEach(({ position, normal, exit: aside, onPlug, socket }, index) => {
         const slot = plugs[index]!,
           { plug, kinds, contact } = slot,
+          kind = plugKind(socket),
+          exit = kind ? undefined : aside,
           outward = unit(normal);
         plug.position.copy(position).addScaledVector(outward, lifts[index]! - PLUG_INSERTION);
         if (exit)
           plug.quaternion.setFromRotationMatrix(basis.makeBasis(exit, outward, spoke.crossVectors(exit, outward)));
         else plug.quaternion.setFromUnitVectors(axisY, outward);
-        contact.visible = lifts[index]! > 0.01;
+        contact.visible = !kind && lifts[index]! > 0.01;
         slot.seated = onPlug ? 0 : THREE.MathUtils.clamp(1 - lifts[index]! / 4, 0, 1);
-        kinds.straight.visible = !exit;
+        kinds.straight.visible = !exit && !kind;
         kinds.stackable.visible = !!exit;
+        for (const group of slot.others.values()) group.visible = false;
+        if (kind) otherOf(slot, kind).visible = true;
         plug.updateMatrix();
         slot.look.shadowPlace.multiplyMatrices(plug.matrix, slot.shadow.matrix);
         slot.look.stackable = !!exit;
+        slot.look.kind = kind;
         slot.look.contact = contact.visible;
       });
       seat();
       version += 1;
+      radius = JACKET_RADIUS * (ends.some(end => plugKind(end.socket)?.startsWith('hdmi')) ? THICK : 1);
       drawJacket(points);
     },
     style(color) {
       own.set(color);
       paint();
+      const was = dark;
+      dark = toneOf(color) === 'dark';
+      if (dark !== was && outline) edge();
     },
     emphasis(next) {
       level = next;
@@ -432,21 +481,9 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
       opacity = next;
       paint();
     },
-    rim(edge) {
-      for (const mesh of rimMeshes) mesh.removeFromParent();
-      rimMeshes = edge
-        ? solids.flatMap(source =>
-            rims.materials(edge).map((material, layer) => {
-              const mesh = new THREE.Mesh(source.geometry, material);
-              mesh.frustumCulled = source.frustumCulled;
-              mesh.renderOrder = DRAW_ORDER.rim + layer;
-              source.parent!.add(mesh);
-              return mesh;
-            }),
-          )
-        : [];
-      order();
-      version += 1;
+    rim(look) {
+      outline = look;
+      edge();
     },
     dress(coat) {
       span.material = coat?.jacket ?? jacket;

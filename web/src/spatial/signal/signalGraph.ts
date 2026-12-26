@@ -1,5 +1,6 @@
 import type { Endpoint, Port, Project } from '../../generated/contracts.ts';
 import { indexProject } from '../../model/projectIndex.ts';
+import { isMidi } from '../../model/cableWords.ts';
 import { KINDS, type SignalKind } from './signalKinds.ts';
 
 /** One cable, read in the direction its signal takes. */
@@ -24,6 +25,7 @@ const leaning = (port: Port | undefined) =>
   port?.direction === 'out' ? SOURCE : port?.direction === 'in' ? SINK : EITHER;
 
 const WORDS: readonly (readonly [word: RegExp, kind: SignalKind])[] = [
+  [/midi/, 'midi'],
   [/clock/, 'clock'],
   [/trig/, 'trigger'],
   [/gate/, 'gate'],
@@ -38,7 +40,15 @@ function namedBy({ signal }: Port): SignalKind[] {
   return named.length > 2 ? [] : named;
 }
 /** Jacks often take more than they are sent, so the narrower of two answers is the better one. */
-const TELLING: Record<SignalKind, number> = { clock: 5, trigger: 4, gate: 3, control: 2, audio: 1, unknown: 0 };
+const TELLING: Record<SignalKind, number> = {
+  midi: 6,
+  clock: 5,
+  trigger: 4,
+  gate: 3,
+  control: 2,
+  audio: 1,
+  unknown: 0,
+};
 const moreTelling = (a: SignalKind, b: SignalKind) => (TELLING[b] > TELLING[a] ? b : a);
 
 export function readSignals(project: Project): SignalGraph {
@@ -68,6 +78,8 @@ export function readSignals(project: Project): SignalGraph {
 }
 
 function cableKind(source: Port, destination: Port): SignalKind {
+  // A jack that sends MIDI sends nothing else worth telling; a USB socket that says nothing more takes its word.
+  if (isMidi(source) || (isMidi(destination) && source.signal === 'USB')) return 'midi';
   const sent = namedBy(source),
     taken = namedBy(destination),
     both = sent.find(kind => taken.includes(kind));

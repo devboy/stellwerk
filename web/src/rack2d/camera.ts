@@ -202,3 +202,7 @@ export function between(from: Camera, to: Camera, progress: number): Camera {
   const still = { x: (to.x - from.x * ratio) / (1 - ratio), y: (to.y - from.y * ratio) / (1 - ratio) };
   return scaledAbout(from, still, from.scale * ratio ** progress);
 }
+
+export function sameCamera(a: Camera, b: Camera) {
+  return Math.abs(a.scale / b.scale - 1) < 1e-3 && Math.abs(a.x - b.x) < 1.5 && Math.abs(a.y - b.y) < 1.5;
+}

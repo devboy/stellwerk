@@ -5,9 +5,13 @@ import type { CableStand } from '../cableStand.ts';
 import { lendScene, type Costume, type LentScene, type LentSignals } from '../lentScene.ts';
 import type { Room } from '../room.ts';
 import type { Look } from './look.ts';
+import { endpointOf } from './deskEnds.ts';
+import type { DeskThings } from './deskThings.ts';
+import { lentTable } from './lentTable.ts';
 import type { Pipeline } from './pipeline.ts';
 import type { RackModel } from './rackModel.ts';
 import type { SpecialViews } from './specialViews.ts';
+import type { Surroundings } from './surroundings.ts';
 import type { Scene3DProps } from './updates.ts';
 
 const LOADING_UPLOAD_MS = 10;
@@ -29,11 +33,31 @@ const NOTHING_GOING_ON = {
   lit: null,
 } satisfies Partial<Scene3DProps>;
 
+/**
+ * A cable whose other end is on another thing of the desk comes to the scene as a loose one; it is drawn from there. The
+ * same props give the same answer, as much that is worked out from them is kept until they are others.
+ */
+function deskCableDrawn<Props extends Scene3DProps>() {
+  const known = new WeakMap<Props, Props>();
+  return (props: Props): Props => {
+    const { desk, cableInHand } = props,
+      plugged = desk?.cableInHand?.plugged;
+    if (!plugged || cableInHand?.kind !== 'loose') return props;
+    let drawn = known.get(props);
+    if (!drawn) {
+      const from = endpointOf(plugged, desk.atHand);
+      known.set(props, (drawn = { ...props, cableInHand: { ...cableInHand, kind: 'new', from } }));
+    }
+    return drawn;
+  };
+}
+
 /** How the rack is shown: as the user has it, or as whoever borrowed it wants it, with nothing selected or in hand. */
 export function createCostume<Props extends Scene3DProps>(own: () => Props) {
   let costume: Costume | null = null;
+  const drawn = deskCableDrawn<Props>();
   return {
-    props: (): Props => (costume ? { ...own(), ...NOTHING_GOING_ON, ...costume } : own()),
+    props: (): Props => (costume ? { ...own(), ...NOTHING_GOING_ON, ...costume } : drawn(own())),
     worn: () => costume !== null,
     wear(next: Costume | null) {
       costume = next;
@@ -45,12 +69,14 @@ export type LendingParts = {
   costume: ReturnType<typeof createCostume>;
   renderer: THREE.WebGLRenderer;
   scene: THREE.Scene;
-  rack: THREE.Object3D;
+  instruments: THREE.Object3D;
   rig: CameraRig;
   room: Room;
   cables: CableLayer;
   stand: CableStand;
   model: RackModel;
+  things: DeskThings;
+  surroundings: Surroundings;
   look: Look;
   views: SpecialViews;
   pipeline: Pipeline;
@@ -67,7 +93,22 @@ export type LendingParts = {
 
 /** Hands the scene to someone who takes pictures of it. */
 export function createLending(parts: LendingParts) {
-  const { costume, renderer, scene, rack, rig, room, cables, stand, model, look, views, pipeline } = parts,
+  const {
+      costume,
+      renderer,
+      scene,
+      instruments,
+      rig,
+      room,
+      cables,
+      stand,
+      model,
+      things,
+      surroundings,
+      look,
+      views,
+      pipeline,
+    } = parts,
     { attention } = look;
 
   /** Goes on loading while the scene is lent, when no frame does. Returns whether there is more to come. */
@@ -83,7 +124,7 @@ export function createLending(parts: LendingParts) {
     if (!waiting) {
       cables.animate(performance.now(), { sways: false, arrives: false });
       attention.step(0, false);
-      room.updateReflections(rack);
+      room.updateReflections(instruments);
     }
     return waiting;
   };
@@ -129,8 +170,9 @@ export function createLending(parts: LendingParts) {
       load: loadMore,
       sharpen: parts.sharpen,
       pose: rig.pose,
-      layout: () => model.layout,
+      layout: () => surroundings.layout,
       panels: () => model.panels,
+      table: () => lentTable(own().desk, things.standing()),
       lighting: room.lighting,
       collectShadowCasters: room.collectShadowCasters,
       follow: attention.follow,

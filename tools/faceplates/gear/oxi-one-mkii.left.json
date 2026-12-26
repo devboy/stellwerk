@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "oxi-instruments/oxi-one-mkii.left": {
+      "panel": "#1d1e21",
+      "ink": "#e9ebed",
+      "slot": "#050506",
+      "rim": "#525d6c",
+      "finish": "anodised"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "parts": [{ "match": "*", "unnamed": true }],
+  "print": [
+    { "box": [104.2, 7.8, 11.5, 1.4], "fill": "$slot", "color": "$rim", "weight": 0.3, "radius": 0.6 },
+    {
+      "line": [
+        [97.9, 6.6],
+        [101.9, 6.6],
+        [101.9, 10.4],
+        [99.1, 10.4],
+        [97.9, 9.2],
+        [97.9, 6.6]
+      ],
+      "weight": 0.35
+    },
+    {
+      "line": [
+        [99.0, 7.2],
+        [99.0, 8.3]
+      ],
+      "weight": 0.35
+    },
+    {
+      "line": [
+        [99.9, 7.2],
+        [99.9, 8.3]
+      ],
+      "weight": 0.35
+    },
+    {
+      "line": [
+        [100.8, 7.2],
+        [100.8, 8.3]
+      ],
+      "weight": 0.35
+    }
+  ]
+}

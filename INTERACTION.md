@@ -11,19 +11,20 @@ There are no modes. What a click does follows from what is in the hand.
 | empty | selects (module, jack, control, cable); on nothing it deselects; on the cable holder it takes a cable | moves the camera |
 | cable | on a jack it plugs in the free end; on the holder it puts back; elsewhere nothing happens and the plug shakes | moves the camera, cable stays in hand |
 | modules | puts them down where the frame shows; if they don't fit, nothing happens | moves the camera, modules stay in hand |
+| a device | puts it down where it is shown; if it doesn't fit there, it says why | moves the camera, the device stays in hand |
 
 - Shift-click adds a module or a cable to the selection or takes it out. Shift-drag draws a box around modules; it does not collect cables. While cables are selected, Shift is for cables: one close by wins over what is behind it, and a Shift-click that only hits a module or nothing changes nothing. Right-drag or Space-drag pans. In 2D the rack stays in the picture and below the bars at the top: while it fits into the window it can't leave it, and once it is larger its edge comes in by 12 % of the window at most, slowing down before it ends there.
 - Double-click on a module goes into focus. Out again: a double-click on it, a click on the dark beside the group, "Back" at the bottom, F or Escape. The module stays selected.
-- Focus lies over whatever is open: the signal world, the guide, the history, a comparison or a panel beside the rack steps aside, and leaving focus brings it back as it was, with its camera. The lists and sheets that lie over the whole rack close. Asking to see other modules, or for the signal world, leaves focus.
+- Focus lies over whatever is open: the signal world, the patch guide, the history, a comparison or a panel beside the rack steps aside, and leaving focus brings it back as it was, with its camera. The lists and sheets that lie over the whole rack close. Asking to see other modules, or for the signal world, leaves focus.
 - In focus the module is always framed the same, straight on beside the words, wherever the camera was. Scrolling goes from there to close enough to read the smallest print and a little back, a drag moves along the module, and it never leaves the picture. 0 shows it whole again. While the module lies under the words beside it, they step back; Tab brings them out on ground of their own. Leaving goes back to where the camera was.
 
 ## Room for panels
 
-A panel that stays beside the rack (the list of cables, "All racks", "Space and power", the guide, the bar of the case and every other sheet) moves the rack into the part of the picture it leaves free, and closing it brings the rack back. A view you have turned or come close to keeps its direction and closeness; only a rack that was wholly in sight and would no longer fit is drawn further back. The lists to pick a module from, the bars at the top and the module in focus move nothing.
+A panel that stays beside the rack (the list of cables, "All racks", "Space and power", the patch guide, the bar of the case and every other sheet) moves the rack into the part of the picture it leaves free, and closing it brings the rack back. A view you have turned or come close to keeps its direction and closeness; only a rack that was wholly in sight and would no longer fit is drawn further back. The lists to pick a module from, the bars at the top and the module in focus move nothing.
 
 ## The first steps
 
-A newcomer gets one line at the start of the action bar, one step at a time, and each goes by doing it: looking around (drag, scroll or a click on a module), then taking a cable, then adding a module. After the first plug it offers the sounds once. It is never over the rack and never a second line. Done or closed, it does not come back in this browser. Who takes a cable straight away is not sent back to looking around. Rules in `workbench/lessons.ts`.
+A newcomer gets one line at the start of the action bar, one step at a time, and each goes by doing it: looking around (drag, scroll or a click on a module), then taking a cable, then adding a module, and once that was done it names the way to gear and racks, once. After the first plug it offers the sounds once. It is never over the rack and never a second line. Done or closed, it does not come back in this browser. Who takes a cable straight away is not sent back to looking around. Rules in `workbench/lessons.ts`.
 
 ## Names, grips and the cable menu
 
@@ -51,7 +52,7 @@ There are racks, and under a rack its variations: copies of it, to try something
 
 - The rack menu lists every rack with how many modules it holds, variations set in under their rack, a tick at the open one. A click or Enter switches. With more than eight, typing narrows the list down.
 - "Duplicate as variation" (I) opens the copy with its name ready to be typed over, where the name stands. "Rename" does the same for the open rack.
-- "New rack…" asks for a name and a case, and starts it empty with the module library of the open one.
+- "New rack…" asks which case (the kinds by their own names, and the open rack's case as "Like …" if it is none of them), how big (width and rows, starting at a common size of the kind) and a name that is filled in, and starts it empty with the module library of the open one. The chosen case stands behind the sheet. "Create rack" makes it; asked for from a desk it reads "Put it on the desk". "From ModularGrid…" beside it brings a whole rack instead.
 - B, "All racks" (also in the menu sign), is the same list beside the rack: pointing at one shows it; each can be renamed, duplicated and deleted, a variation made a rack of its own, and what was deleted brought back.
 - "Delete…" asks once and names what goes: a rack takes its variations with it. The last rack stays, and a locked one has to be unlocked first. "Undo" in the line at the bottom brings it back.
 - "Compare with…" (M) lays two racks over each other. From there: rebuild one like the other step by step, make it like the other (how it was stays as a variation), or go through what changed in the open one (Z).
@@ -59,6 +60,7 @@ There are racks, and under a rack its variations: copies of it, to try something
 - A rack from a link or from a file is added to the list and opened.
 - "Save this rack to a file" gives one `.stellwerk` file to send to somebody. "Open…", or dropping a file on the page, takes it and every older kind: project file, everything-file, ModularGrid list.
 - A `.stellwerk` file of a rack that is here already changes nothing until asked. The sheet says whether it goes on from yours, is older, or both changed it, shows what differs, and offers "Take it", "Keep as a variation" and "Cancel" ("Keep yours" first for an older one). One Undo takes a taken rack back. While the modules are locked, only a variation can take one that is built differently.
+- "Save this desk to a file" gives the desk with its racks. Opening it: a desk that touches nothing here comes in at once, as a desk of its own. Else one sheet shows every rack (new, the same, newer, older, both changed) with its choice, and what differs on the desk, with "Theirs" or "Yours". "Open it" does all of it, one Undo takes it back; racks that are new stay in the list. A cable of the desk that loses its jack is named before, here and for a newer rack that stands on a desk, and hangs loose after.
 - A project file does not say which rack it is. It comes in as a new rack, and the line that says so offers "This is a newer …" if a rack has its name.
 - The page opens with the rack used last in this browser, and a reload keeps the window's own. If that one is deleted, the rack it was a variation of opens, or else the first. A link wins.
 
@@ -100,7 +102,7 @@ The module editor lists the panels, adds and names them, and takes a picture for
 
 ## A module that is not in the library
 
-It stands as a grey blank panel of its width with its screws, says which module it is, and keeps its jacks, cables and settings, in both views, in the guide and on a share page. It is not offered for adding, and the library does not list it. Its details say what can be done: import it, look in the library, or replace it with a module of the same width that has all its jacks and every control that was written down. Once it is imported, it stands there as before.
+It stands as a grey blank panel of its width with its screws, says which module it is, and keeps its jacks, cables and settings, in both views, in the patch guide and on a share page. It is not offered for adding, and the library does not list it. Its details say what can be done: import it, look in the library, or replace it with a module of the same width that has all its jacks and every control that was written down. Once it is imported, it stands there as before.
 
 ## The case
 
@@ -126,6 +128,19 @@ Notes and names save when their field is left, with a message and Undo.
 
 Escape puts everything back. Putting something back where it was saves nothing. Every placement is one save and one undo.
 
+## The desk
+
+One rack is used as it always was; the only new thing is a quiet + on the free desk. It shows while the hand is empty and nothing is chosen, and not in focus, beside a sheet, in photo mode or on a phone. With the second thing on it the desk is there; there is nothing to set up.
+
+- The + on the desk, "Add gear or a rack…" in the rack menu and in the bar, Shift+A and a way over from "Add a module" offer the gear, each with its outline to scale; search finds it by name, as in "octa". A chosen device goes to the next free place; no question is asked.
+- A click on a device chooses it and shows its grip. The grip or G takes it in the hand: the pointer or the arrows move it (25 mm, with Shift 100 mm), R turns it by 15 degrees (Shift+R back), a click or Enter puts it down, Escape puts it back, Delete takes it off the desk. Where it would stand on another thing or beyond the desk, the bar says why and it stays in the hand. The rack stays where it is.
+- Y goes from thing to thing and to the speakers, J through the jacks of the chosen one, C takes a cable from that jack and Enter plugs the one in hand into it.
+- A cable between two jacks of the rack is the rack's, as ever. Every other one belongs to the desk: it is named with its device, as in "Octatrack MKII, In A", says where its two plugs differ, has a colour and a note but no tags, and is listed in the patch under "On the desk". A second click on a plug of the chosen cable pulls that end out. Only USB into something else is refused.
+- A cable whose jack is gone stays, loose, under the name the jack had; a click on a jack plugs it in again, Delete removes it.
+- Knobs, faders and switches of the chosen device are turned as those of a module in focus, and saved; a drag over any other device moves the picture.
+- Undo goes back in the order things were done, on the desk and in the rack alike. A device taken off comes back with its cables.
+- Modules stay in their rack. Locking a rack holds its modules and case; it can still be patched.
+
 ## Modules in the hand
 
 They snap to HP. Free stretches they fit into are framed all the time. A 1U module for which the case has no row of its format makes the case open an empty one at every place; the one it is put into stays, in the same save as the module, and the bar offers "Add a 1U row". The arrows and the next free place go only to rows that take what is in the hand. When no row of the case has room for them, even with everything slid together, the bar says so once and offers the desk and a wider case. A module that has no place yet is offered the first free one; the pointer takes over as soon as it moves. At the pointer there are three cases, shown and written before the click: free; fits if neighbours slide into free space (they show it, and slide back when the pointer leaves); doesn't fit, with the reason, and a click does nothing. Several modules from the desk, or some from the desk and some from the rack, stand side by side in the hand. Locked modules never slide. Neighbours never change their order and are never swapped.
@@ -145,6 +160,7 @@ Nothing in the hand is ever saved by an interruption.
 | Escape while search or keys are open | closes them first, the hand stays full |
 | library, case settings, racks, photo mode and every other sheet | empty |
 | another rack is opened | empty, selection cleared |
+| undo or redo with a device in the hand | it goes back first, and nothing else happens |
 | reload of the page | empty, the project is as last saved |
 | another window of this browser saved | the rack follows it; keeps it, or is empty if the cable, jack or module is gone |
 | something else saved, such as another program: the click is refused with a message | keeps it until the project is loaded again; then empty if the cable, jack or module is gone |
@@ -168,11 +184,14 @@ U, "Share a link or a page".
 
 - The link carries the rack itself behind the `#`: modules and variants, places, cables, colours, tags, knob positions, the case, and notes only if asked. Nothing is uploaded. Modules the public library does not have travel as blank stand-ins of their width with the jacks that have a cable; the sheet names them before. A link over 8000 characters is too long for many apps, and the sheet offers the rack as a file instead.
 - Opening a link shows the rack to look at, like a comparison, with "Link" before its name in the bar. "Make it mine" adds it to your racks; "Close" or Escape goes back to your rack. A broken link, or one of a newer Stellwerk, says so.
+- With more than one rack on the desk the link carries the desk: every rack, the gear, where each stands and the cables between them; "This rack" sends the one at hand alone. It opens to look at, in 3D and 2D, and "Make it mine" adds its racks and puts up a desk of your own.
 - A page of its own is a folder of plain files; with the server it is written to your computer, without it you download it as one zip file.
 
 ## Photo mode
 
 H opens it. The rack stands in a frame, with the photo or film and the format below; M shows everything else, H leaves only the picture. In a photo, dragging turns the camera, the wheel goes closer and a click focuses there.
+
+With gear or another rack beside it, photos and films show the whole desk, or "Rack" for the one at hand. A tall picture looks along the desk, and "Following a signal" goes from thing to thing along the cables between them.
 
 A film runs at once, live and in a loop, as it will be saved. It has its own camera: a click in the picture or Space plays and pauses, dragging does nothing. On the bar below, the handle shows any moment while it is dragged, and the two markers cut the film: the loop runs between them and only that part is saved, at least one second of it; a double click sets a marker back. Length makes the film slower or faster. With animations off it does not start by itself.
 
@@ -213,7 +232,7 @@ Every view that has the picture to itself begins its bar with "Esc Back"; sheets
 
 The camera turns by share of the window height, so it feels the same on every screen, and stays in front of the rack and above the desk. When the rack is as good as out of the picture, the hint line begins with "0 Whole rack", and Escape with nothing left to close goes there too.
 
-A knob position is how the knob stands, never a typed number. On the module in focus, drag a knob or slider (up or right is more) or click a switch; the wheel turns the chosen one, and N, the arrows and Backspace do all of it from the keyboard. The part is labelled in a musician's words: "2 o'clock", "6.5 of 10", "up". Double-click forgets a knob or slider. One turn is one undo. The sheet lists what is noted. Endless encoders, knobs without a pointer, touch pads and buttons without states have no position. What an earlier version saved that names no position is kept in the module's note. What is noted of a module's menu stands there as "In its menu: …" and can be removed. The guide and the printed steps are about cables and modules only. The rule is in `model/knobPosition.ts`.
+A knob position is how the knob stands, never a typed number. On the module in focus, drag a knob or slider (up or right is more) or click a switch; the wheel turns the chosen one, and N, the arrows and Backspace do all of it from the keyboard. The part is labelled in a musician's words: "2 o'clock", "6.5 of 10", "up". Double-click forgets a knob or slider. One turn is one undo. The sheet lists what is noted. Endless encoders, knobs without a pointer, touch pads and buttons without states have no position. What an earlier version saved that names no position is kept in the module's note. What is noted of a module's menu stands there as "In its menu: …" and can be removed. The patch guide and the printed steps are about cables and modules only. The rule is in `model/knobPosition.ts`.
 
 ## Keys
 
@@ -222,7 +241,7 @@ One registry: `Action` in `workbench/api.ts`. Key presses, hint line, search and
 | Key | Does |
 |---|---|
 | C | take a cable; over a jack it starts there |
-| 1-7 | colour of the cable in hand, or of the selected ones |
+| 1-9, 0 | colour of the cable in hand, or of the selected ones; without either 9 and 0 move the view |
 | G | pick up what is selected (over a cable: the nearer plug); with nothing selected the plug under the pointer |
 | Shift+G | move to an exact place, typed |
 | Q, Cmd+D (Ctrl+D) | copy the selected modules, else what is under the pointer, into the hand; empty a full hand |
@@ -244,7 +263,8 @@ One registry: `Action` in `workbench/api.ts`. Key presses, hint line, search and
 | B, I, M, O, T, W | all racks, duplicate as variation, compare, saved patches, guide, space and power |
 | X, Z | signal world, go through what changed |
 | H, U | photo mode, share a link or a page |
-| 0, + and - | whole rack, closer, further |
+| 0, + and - | whole rack (again: the whole desk), closer, further |
+| Shift+A, Y | put something on the desk; next thing on it |
 | 9 | 100% (2D) |
 | Shift+1 to 4 | front, angled, side, studio |
 | Cmd+K, Cmd+F or / | search modules, jacks, cables and commands |

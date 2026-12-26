@@ -1,0 +1,3011 @@
+{
+  "id": "oxi-instruments/oxi-one-mkii",
+  "manufacturer": "Oxi Instruments",
+  "model": "OXI One MKII",
+  "description": "MIDI and CV sequencer with a grid of 128 pads and a battery, Black Edition",
+  "size": {
+    "widthMm": 375,
+    "heightMm": 30,
+    "depthMm": 130
+  },
+  "body": {
+    "widthMm": 375,
+    "depthMm": 130,
+    "heightMm": 17,
+    "edgeMm": 2.5,
+    "feetMm": 2,
+    "color": "#1b1c1f"
+  },
+  "top": {
+    "finish": "black",
+    "ports": [],
+    "controls": [
+      {
+        "id": "knob1",
+        "label": "Encoder 1",
+        "xMm": 14.6,
+        "yMm": 39.4,
+        "kind": "encoder",
+        "diameterMm": 12.0,
+        "bodyColor": "#121316",
+        "color": "#1a1b1f",
+        "capFinish": "metal",
+        "grip": "keyed",
+        "mark": "none"
+      },
+      {
+        "id": "knob2",
+        "label": "Encoder 2",
+        "xMm": 43.4,
+        "yMm": 39.4,
+        "kind": "encoder",
+        "diameterMm": 12.0,
+        "bodyColor": "#121316",
+        "color": "#1a1b1f",
+        "capFinish": "metal",
+        "grip": "keyed",
+        "mark": "none"
+      },
+      {
+        "id": "knob3",
+        "label": "Encoder 3",
+        "xMm": 72.1,
+        "yMm": 39.4,
+        "kind": "encoder",
+        "diameterMm": 12.0,
+        "bodyColor": "#121316",
+        "color": "#1a1b1f",
+        "capFinish": "metal",
+        "grip": "keyed",
+        "mark": "none"
+      },
+      {
+        "id": "knob4",
+        "label": "Encoder 4",
+        "xMm": 100.8,
+        "yMm": 39.4,
+        "kind": "encoder",
+        "diameterMm": 12.0,
+        "bodyColor": "#121316",
+        "color": "#1a1b1f",
+        "capFinish": "metal",
+        "grip": "keyed",
+        "mark": "none"
+      },
+      {
+        "id": "back",
+        "label": "Back",
+        "xMm": 14.1,
+        "yMm": 54.6,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 17.0,
+        "keycap": {
+          "widthMm": 17.0,
+          "heightMm": 10.2
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "arranger",
+        "label": "Arranger",
+        "xMm": 14.1,
+        "yMm": 70.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 17.0,
+        "keycap": {
+          "widthMm": 17.0,
+          "heightMm": 10.2
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "keyboard",
+        "label": "Keyboard",
+        "xMm": 14.1,
+        "yMm": 85.7,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 17.0,
+        "keycap": {
+          "widthMm": 17.0,
+          "heightMm": 10.2
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "arp",
+        "label": "Arp",
+        "xMm": 14.1,
+        "yMm": 101.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 17.0,
+        "keycap": {
+          "widthMm": 17.0,
+          "heightMm": 10.2
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "shift",
+        "label": "Shift",
+        "xMm": 14.1,
+        "yMm": 117.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 17.0,
+        "keycap": {
+          "widthMm": 17.0,
+          "heightMm": 10.2
+        },
+        "color": "#31aac6",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "load",
+        "label": "Load",
+        "xMm": 37.0,
+        "yMm": 53.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 15.8,
+        "keycap": {
+          "widthMm": 15.8,
+          "heightMm": 8.4
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "copy",
+        "label": "Copy",
+        "xMm": 57.3,
+        "yMm": 53.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 15.8,
+        "keycap": {
+          "widthMm": 15.8,
+          "heightMm": 8.4
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "undo",
+        "label": "Undo",
+        "xMm": 77.3,
+        "yMm": 53.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 15.8,
+        "keycap": {
+          "widthMm": 15.8,
+          "heightMm": 8.4
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "save",
+        "label": "Save",
+        "xMm": 37.0,
+        "yMm": 65.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 15.8,
+        "keycap": {
+          "widthMm": 15.8,
+          "heightMm": 8.4
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "paste",
+        "label": "Paste",
+        "xMm": 57.3,
+        "yMm": 65.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 15.8,
+        "keycap": {
+          "widthMm": 15.8,
+          "heightMm": 8.4
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "randomizer",
+        "label": "Randomizer",
+        "xMm": 77.3,
+        "yMm": 65.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 15.8,
+        "keycap": {
+          "widthMm": 15.8,
+          "heightMm": 8.4
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "init",
+        "label": "Init",
+        "xMm": 37.0,
+        "yMm": 78.6,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 15.8,
+        "keycap": {
+          "widthMm": 15.8,
+          "heightMm": 8.4
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "page",
+        "label": "Page",
+        "xMm": 57.3,
+        "yMm": 78.6,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 15.8,
+        "keycap": {
+          "widthMm": 15.8,
+          "heightMm": 8.4
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "lfo",
+        "label": "LFO",
+        "xMm": 77.3,
+        "yMm": 78.6,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 15.8,
+        "keycap": {
+          "widthMm": 15.8,
+          "heightMm": 8.4
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "end",
+        "label": "End",
+        "xMm": 37.0,
+        "yMm": 90.7,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 15.8,
+        "keycap": {
+          "widthMm": 15.8,
+          "heightMm": 8.4
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "track",
+        "label": "Track",
+        "xMm": 57.3,
+        "yMm": 90.7,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 15.8,
+        "keycap": {
+          "widthMm": 15.8,
+          "heightMm": 8.4
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "step",
+        "label": "Step",
+        "xMm": 77.3,
+        "yMm": 90.7,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 15.8,
+        "keycap": {
+          "widthMm": 15.8,
+          "heightMm": 8.4
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "page16",
+        "label": "Steps 16",
+        "xMm": 35.7,
+        "yMm": 102.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.8,
+        "keycap": {
+          "widthMm": 10.8,
+          "heightMm": 7.0
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "page32",
+        "label": "Steps 32",
+        "xMm": 51.2,
+        "yMm": 102.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.8,
+        "keycap": {
+          "widthMm": 10.8,
+          "heightMm": 7.0
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "page48",
+        "label": "Steps 48",
+        "xMm": 66.0,
+        "yMm": 102.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.8,
+        "keycap": {
+          "widthMm": 10.8,
+          "heightMm": 7.0
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "page64",
+        "label": "Steps 64",
+        "xMm": 81.2,
+        "yMm": 102.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.8,
+        "keycap": {
+          "widthMm": 10.8,
+          "heightMm": 7.0
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "stop",
+        "label": "Stop",
+        "xMm": 37.0,
+        "yMm": 117.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 15.8,
+        "keycap": {
+          "widthMm": 15.8,
+          "heightMm": 10.8
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "rec",
+        "label": "Record",
+        "xMm": 57.3,
+        "yMm": 117.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 15.8,
+        "keycap": {
+          "widthMm": 15.8,
+          "heightMm": 10.8
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "play",
+        "label": "Play",
+        "xMm": 77.3,
+        "yMm": 117.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 15.8,
+        "keycap": {
+          "widthMm": 15.8,
+          "heightMm": 10.8
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "perf",
+        "label": "Perf",
+        "xMm": 99.9,
+        "yMm": 54.6,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 17.0,
+        "keycap": {
+          "widthMm": 17.0,
+          "heightMm": 10.2
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "mod",
+        "label": "Mod",
+        "xMm": 99.9,
+        "yMm": 70.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 17.0,
+        "keycap": {
+          "widthMm": 17.0,
+          "heightMm": 10.2
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "gen",
+        "label": "Gen",
+        "xMm": 99.9,
+        "yMm": 85.7,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 17.0,
+        "keycap": {
+          "widthMm": 17.0,
+          "heightMm": 10.2
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "flow",
+        "label": "Flow",
+        "xMm": 99.9,
+        "yMm": 101.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 17.0,
+        "keycap": {
+          "widthMm": 17.0,
+          "heightMm": 10.2
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "mute",
+        "label": "Mute",
+        "xMm": 99.9,
+        "yMm": 117.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 17.0,
+        "keycap": {
+          "widthMm": 17.0,
+          "heightMm": 10.2
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "seq1",
+        "label": "Sequencer 1",
+        "xMm": 122.0,
+        "yMm": 11.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.6,
+        "keycap": {
+          "widthMm": 10.6,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "seq2",
+        "label": "Sequencer 2",
+        "xMm": 122.0,
+        "yMm": 26.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.6,
+        "keycap": {
+          "widthMm": 10.6,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "seq3",
+        "label": "Sequencer 3",
+        "xMm": 122.0,
+        "yMm": 42.1,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.6,
+        "keycap": {
+          "widthMm": 10.6,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "seq4",
+        "label": "Sequencer 4",
+        "xMm": 122.0,
+        "yMm": 57.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.6,
+        "keycap": {
+          "widthMm": 10.6,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "seq5",
+        "label": "Sequencer 5",
+        "xMm": 122.0,
+        "yMm": 72.6,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.6,
+        "keycap": {
+          "widthMm": 10.6,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "seq6",
+        "label": "Sequencer 6",
+        "xMm": 122.0,
+        "yMm": 87.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.6,
+        "keycap": {
+          "widthMm": 10.6,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "seq7",
+        "label": "Sequencer 7",
+        "xMm": 122.0,
+        "yMm": 103.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.6,
+        "keycap": {
+          "widthMm": 10.6,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "seq8",
+        "label": "Sequencer 8",
+        "xMm": 122.0,
+        "yMm": 118.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.6,
+        "keycap": {
+          "widthMm": 10.6,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21"
+      },
+      {
+        "id": "pad1",
+        "label": "Pad row 1, column 1",
+        "xMm": 137.5,
+        "yMm": 11.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad2",
+        "label": "Pad row 1, column 2",
+        "xMm": 152.6,
+        "yMm": 11.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad3",
+        "label": "Pad row 1, column 3",
+        "xMm": 167.7,
+        "yMm": 11.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad4",
+        "label": "Pad row 1, column 4",
+        "xMm": 182.7,
+        "yMm": 11.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad5",
+        "label": "Pad row 1, column 5",
+        "xMm": 197.8,
+        "yMm": 11.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad6",
+        "label": "Pad row 1, column 6",
+        "xMm": 212.9,
+        "yMm": 11.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad7",
+        "label": "Pad row 1, column 7",
+        "xMm": 228.0,
+        "yMm": 11.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad8",
+        "label": "Pad row 1, column 8",
+        "xMm": 243.1,
+        "yMm": 11.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad9",
+        "label": "Pad row 1, column 9",
+        "xMm": 258.1,
+        "yMm": 11.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad10",
+        "label": "Pad row 1, column 10",
+        "xMm": 273.2,
+        "yMm": 11.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad11",
+        "label": "Pad row 1, column 11",
+        "xMm": 288.3,
+        "yMm": 11.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad12",
+        "label": "Pad row 1, column 12",
+        "xMm": 303.4,
+        "yMm": 11.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad13",
+        "label": "Pad row 1, column 13",
+        "xMm": 318.5,
+        "yMm": 11.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad14",
+        "label": "Pad row 1, column 14",
+        "xMm": 333.5,
+        "yMm": 11.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad15",
+        "label": "Pad row 1, column 15",
+        "xMm": 348.6,
+        "yMm": 11.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad16",
+        "label": "Pad row 1, column 16",
+        "xMm": 363.7,
+        "yMm": 11.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad17",
+        "label": "Pad row 2, column 1",
+        "xMm": 137.5,
+        "yMm": 26.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad18",
+        "label": "Pad row 2, column 2",
+        "xMm": 152.6,
+        "yMm": 26.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad19",
+        "label": "Pad row 2, column 3",
+        "xMm": 167.7,
+        "yMm": 26.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad20",
+        "label": "Pad row 2, column 4",
+        "xMm": 182.7,
+        "yMm": 26.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad21",
+        "label": "Pad row 2, column 5",
+        "xMm": 197.8,
+        "yMm": 26.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad22",
+        "label": "Pad row 2, column 6",
+        "xMm": 212.9,
+        "yMm": 26.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad23",
+        "label": "Pad row 2, column 7",
+        "xMm": 228.0,
+        "yMm": 26.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad24",
+        "label": "Pad row 2, column 8",
+        "xMm": 243.1,
+        "yMm": 26.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad25",
+        "label": "Pad row 2, column 9",
+        "xMm": 258.1,
+        "yMm": 26.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad26",
+        "label": "Pad row 2, column 10",
+        "xMm": 273.2,
+        "yMm": 26.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad27",
+        "label": "Pad row 2, column 11",
+        "xMm": 288.3,
+        "yMm": 26.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad28",
+        "label": "Pad row 2, column 12",
+        "xMm": 303.4,
+        "yMm": 26.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad29",
+        "label": "Pad row 2, column 13",
+        "xMm": 318.5,
+        "yMm": 26.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad30",
+        "label": "Pad row 2, column 14",
+        "xMm": 333.5,
+        "yMm": 26.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad31",
+        "label": "Pad row 2, column 15",
+        "xMm": 348.6,
+        "yMm": 26.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad32",
+        "label": "Pad row 2, column 16",
+        "xMm": 363.7,
+        "yMm": 26.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad33",
+        "label": "Pad row 3, column 1",
+        "xMm": 137.5,
+        "yMm": 42.1,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad34",
+        "label": "Pad row 3, column 2",
+        "xMm": 152.6,
+        "yMm": 42.1,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad35",
+        "label": "Pad row 3, column 3",
+        "xMm": 167.7,
+        "yMm": 42.1,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad36",
+        "label": "Pad row 3, column 4",
+        "xMm": 182.7,
+        "yMm": 42.1,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad37",
+        "label": "Pad row 3, column 5",
+        "xMm": 197.8,
+        "yMm": 42.1,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad38",
+        "label": "Pad row 3, column 6",
+        "xMm": 212.9,
+        "yMm": 42.1,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad39",
+        "label": "Pad row 3, column 7",
+        "xMm": 228.0,
+        "yMm": 42.1,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad40",
+        "label": "Pad row 3, column 8",
+        "xMm": 243.1,
+        "yMm": 42.1,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad41",
+        "label": "Pad row 3, column 9",
+        "xMm": 258.1,
+        "yMm": 42.1,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad42",
+        "label": "Pad row 3, column 10",
+        "xMm": 273.2,
+        "yMm": 42.1,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad43",
+        "label": "Pad row 3, column 11",
+        "xMm": 288.3,
+        "yMm": 42.1,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad44",
+        "label": "Pad row 3, column 12",
+        "xMm": 303.4,
+        "yMm": 42.1,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad45",
+        "label": "Pad row 3, column 13",
+        "xMm": 318.5,
+        "yMm": 42.1,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad46",
+        "label": "Pad row 3, column 14",
+        "xMm": 333.5,
+        "yMm": 42.1,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad47",
+        "label": "Pad row 3, column 15",
+        "xMm": 348.6,
+        "yMm": 42.1,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad48",
+        "label": "Pad row 3, column 16",
+        "xMm": 363.7,
+        "yMm": 42.1,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad49",
+        "label": "Pad row 4, column 1",
+        "xMm": 137.5,
+        "yMm": 57.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad50",
+        "label": "Pad row 4, column 2",
+        "xMm": 152.6,
+        "yMm": 57.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad51",
+        "label": "Pad row 4, column 3",
+        "xMm": 167.7,
+        "yMm": 57.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad52",
+        "label": "Pad row 4, column 4",
+        "xMm": 182.7,
+        "yMm": 57.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad53",
+        "label": "Pad row 4, column 5",
+        "xMm": 197.8,
+        "yMm": 57.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad54",
+        "label": "Pad row 4, column 6",
+        "xMm": 212.9,
+        "yMm": 57.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad55",
+        "label": "Pad row 4, column 7",
+        "xMm": 228.0,
+        "yMm": 57.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad56",
+        "label": "Pad row 4, column 8",
+        "xMm": 243.1,
+        "yMm": 57.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad57",
+        "label": "Pad row 4, column 9",
+        "xMm": 258.1,
+        "yMm": 57.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad58",
+        "label": "Pad row 4, column 10",
+        "xMm": 273.2,
+        "yMm": 57.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad59",
+        "label": "Pad row 4, column 11",
+        "xMm": 288.3,
+        "yMm": 57.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad60",
+        "label": "Pad row 4, column 12",
+        "xMm": 303.4,
+        "yMm": 57.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad61",
+        "label": "Pad row 4, column 13",
+        "xMm": 318.5,
+        "yMm": 57.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad62",
+        "label": "Pad row 4, column 14",
+        "xMm": 333.5,
+        "yMm": 57.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad63",
+        "label": "Pad row 4, column 15",
+        "xMm": 348.6,
+        "yMm": 57.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad64",
+        "label": "Pad row 4, column 16",
+        "xMm": 363.7,
+        "yMm": 57.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad65",
+        "label": "Pad row 5, column 1",
+        "xMm": 137.5,
+        "yMm": 72.6,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad66",
+        "label": "Pad row 5, column 2",
+        "xMm": 152.6,
+        "yMm": 72.6,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad67",
+        "label": "Pad row 5, column 3",
+        "xMm": 167.7,
+        "yMm": 72.6,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad68",
+        "label": "Pad row 5, column 4",
+        "xMm": 182.7,
+        "yMm": 72.6,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad69",
+        "label": "Pad row 5, column 5",
+        "xMm": 197.8,
+        "yMm": 72.6,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad70",
+        "label": "Pad row 5, column 6",
+        "xMm": 212.9,
+        "yMm": 72.6,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad71",
+        "label": "Pad row 5, column 7",
+        "xMm": 228.0,
+        "yMm": 72.6,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad72",
+        "label": "Pad row 5, column 8",
+        "xMm": 243.1,
+        "yMm": 72.6,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad73",
+        "label": "Pad row 5, column 9",
+        "xMm": 258.1,
+        "yMm": 72.6,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad74",
+        "label": "Pad row 5, column 10",
+        "xMm": 273.2,
+        "yMm": 72.6,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad75",
+        "label": "Pad row 5, column 11",
+        "xMm": 288.3,
+        "yMm": 72.6,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad76",
+        "label": "Pad row 5, column 12",
+        "xMm": 303.4,
+        "yMm": 72.6,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad77",
+        "label": "Pad row 5, column 13",
+        "xMm": 318.5,
+        "yMm": 72.6,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad78",
+        "label": "Pad row 5, column 14",
+        "xMm": 333.5,
+        "yMm": 72.6,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad79",
+        "label": "Pad row 5, column 15",
+        "xMm": 348.6,
+        "yMm": 72.6,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad80",
+        "label": "Pad row 5, column 16",
+        "xMm": 363.7,
+        "yMm": 72.6,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad81",
+        "label": "Pad row 6, column 1",
+        "xMm": 137.5,
+        "yMm": 87.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad82",
+        "label": "Pad row 6, column 2",
+        "xMm": 152.6,
+        "yMm": 87.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad83",
+        "label": "Pad row 6, column 3",
+        "xMm": 167.7,
+        "yMm": 87.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad84",
+        "label": "Pad row 6, column 4",
+        "xMm": 182.7,
+        "yMm": 87.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad85",
+        "label": "Pad row 6, column 5",
+        "xMm": 197.8,
+        "yMm": 87.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad86",
+        "label": "Pad row 6, column 6",
+        "xMm": 212.9,
+        "yMm": 87.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad87",
+        "label": "Pad row 6, column 7",
+        "xMm": 228.0,
+        "yMm": 87.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad88",
+        "label": "Pad row 6, column 8",
+        "xMm": 243.1,
+        "yMm": 87.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad89",
+        "label": "Pad row 6, column 9",
+        "xMm": 258.1,
+        "yMm": 87.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad90",
+        "label": "Pad row 6, column 10",
+        "xMm": 273.2,
+        "yMm": 87.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad91",
+        "label": "Pad row 6, column 11",
+        "xMm": 288.3,
+        "yMm": 87.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad92",
+        "label": "Pad row 6, column 12",
+        "xMm": 303.4,
+        "yMm": 87.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad93",
+        "label": "Pad row 6, column 13",
+        "xMm": 318.5,
+        "yMm": 87.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad94",
+        "label": "Pad row 6, column 14",
+        "xMm": 333.5,
+        "yMm": 87.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad95",
+        "label": "Pad row 6, column 15",
+        "xMm": 348.6,
+        "yMm": 87.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad96",
+        "label": "Pad row 6, column 16",
+        "xMm": 363.7,
+        "yMm": 87.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad97",
+        "label": "Pad row 7, column 1",
+        "xMm": 137.5,
+        "yMm": 103.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad98",
+        "label": "Pad row 7, column 2",
+        "xMm": 152.6,
+        "yMm": 103.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad99",
+        "label": "Pad row 7, column 3",
+        "xMm": 167.7,
+        "yMm": 103.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad100",
+        "label": "Pad row 7, column 4",
+        "xMm": 182.7,
+        "yMm": 103.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad101",
+        "label": "Pad row 7, column 5",
+        "xMm": 197.8,
+        "yMm": 103.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad102",
+        "label": "Pad row 7, column 6",
+        "xMm": 212.9,
+        "yMm": 103.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad103",
+        "label": "Pad row 7, column 7",
+        "xMm": 228.0,
+        "yMm": 103.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad104",
+        "label": "Pad row 7, column 8",
+        "xMm": 243.1,
+        "yMm": 103.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad105",
+        "label": "Pad row 7, column 9",
+        "xMm": 258.1,
+        "yMm": 103.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad106",
+        "label": "Pad row 7, column 10",
+        "xMm": 273.2,
+        "yMm": 103.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad107",
+        "label": "Pad row 7, column 11",
+        "xMm": 288.3,
+        "yMm": 103.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad108",
+        "label": "Pad row 7, column 12",
+        "xMm": 303.4,
+        "yMm": 103.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad109",
+        "label": "Pad row 7, column 13",
+        "xMm": 318.5,
+        "yMm": 103.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad110",
+        "label": "Pad row 7, column 14",
+        "xMm": 333.5,
+        "yMm": 103.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad111",
+        "label": "Pad row 7, column 15",
+        "xMm": 348.6,
+        "yMm": 103.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad112",
+        "label": "Pad row 7, column 16",
+        "xMm": 363.7,
+        "yMm": 103.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad113",
+        "label": "Pad row 8, column 1",
+        "xMm": 137.5,
+        "yMm": 118.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad114",
+        "label": "Pad row 8, column 2",
+        "xMm": 152.6,
+        "yMm": 118.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad115",
+        "label": "Pad row 8, column 3",
+        "xMm": 167.7,
+        "yMm": 118.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad116",
+        "label": "Pad row 8, column 4",
+        "xMm": 182.7,
+        "yMm": 118.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad117",
+        "label": "Pad row 8, column 5",
+        "xMm": 197.8,
+        "yMm": 118.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad118",
+        "label": "Pad row 8, column 6",
+        "xMm": 212.9,
+        "yMm": 118.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad119",
+        "label": "Pad row 8, column 7",
+        "xMm": 228.0,
+        "yMm": 118.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad120",
+        "label": "Pad row 8, column 8",
+        "xMm": 243.1,
+        "yMm": 118.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad121",
+        "label": "Pad row 8, column 9",
+        "xMm": 258.1,
+        "yMm": 118.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad122",
+        "label": "Pad row 8, column 10",
+        "xMm": 273.2,
+        "yMm": 118.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad123",
+        "label": "Pad row 8, column 11",
+        "xMm": 288.3,
+        "yMm": 118.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad124",
+        "label": "Pad row 8, column 12",
+        "xMm": 303.4,
+        "yMm": 118.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad125",
+        "label": "Pad row 8, column 13",
+        "xMm": 318.5,
+        "yMm": 118.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad126",
+        "label": "Pad row 8, column 14",
+        "xMm": 333.5,
+        "yMm": 118.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad127",
+        "label": "Pad row 8, column 15",
+        "xMm": 348.6,
+        "yMm": 118.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      },
+      {
+        "id": "pad128",
+        "label": "Pad row 8, column 16",
+        "xMm": 363.7,
+        "yMm": 118.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 10.9
+        },
+        "color": "#111215",
+        "bezel": "#1d1e21",
+        "grip": "pad"
+      }
+    ],
+    "screens": [
+      {
+        "x": 31.6,
+        "y": 1.4,
+        "width": 51.6,
+        "height": 24.8,
+        "color": "#08090b"
+      }
+    ]
+  },
+  "back": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "gate8",
+        "label": "Gate 8",
+        "xMm": 26.0,
+        "yMm": 11.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#08080a"
+      },
+      {
+        "id": "gate7",
+        "label": "Gate 7",
+        "xMm": 40.8,
+        "yMm": 11.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#08080a"
+      },
+      {
+        "id": "gate6",
+        "label": "Gate 6",
+        "xMm": 55.6,
+        "yMm": 11.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#08080a"
+      },
+      {
+        "id": "gate5",
+        "label": "Gate 5",
+        "xMm": 70.4,
+        "yMm": 11.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#08080a"
+      },
+      {
+        "id": "gate4",
+        "label": "Gate 4",
+        "xMm": 85.2,
+        "yMm": 11.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#08080a"
+      },
+      {
+        "id": "gate3",
+        "label": "Gate 3",
+        "xMm": 100.0,
+        "yMm": 11.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#08080a"
+      },
+      {
+        "id": "gate2",
+        "label": "Gate 2",
+        "xMm": 114.8,
+        "yMm": 11.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#08080a"
+      },
+      {
+        "id": "gate1",
+        "label": "Gate 1",
+        "xMm": 129.6,
+        "yMm": 11.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#08080a"
+      },
+      {
+        "id": "cv8",
+        "label": "CV 8",
+        "xMm": 158.7,
+        "yMm": 11.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "pitch CV",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#08080a"
+      },
+      {
+        "id": "cv7",
+        "label": "CV 7",
+        "xMm": 173.5,
+        "yMm": 11.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "pitch CV",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#08080a"
+      },
+      {
+        "id": "cv6",
+        "label": "CV 6",
+        "xMm": 188.3,
+        "yMm": 11.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "pitch CV",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#08080a"
+      },
+      {
+        "id": "cv5",
+        "label": "CV 5",
+        "xMm": 203.1,
+        "yMm": 11.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "pitch CV",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#08080a"
+      },
+      {
+        "id": "cv4",
+        "label": "CV 4",
+        "xMm": 217.9,
+        "yMm": 11.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "pitch CV",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#08080a"
+      },
+      {
+        "id": "cv3",
+        "label": "CV 3",
+        "xMm": 232.7,
+        "yMm": 11.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "pitch CV",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#08080a"
+      },
+      {
+        "id": "cv2",
+        "label": "CV 2",
+        "xMm": 247.5,
+        "yMm": 11.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "pitch CV",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#08080a"
+      },
+      {
+        "id": "cv1",
+        "label": "CV 1",
+        "xMm": 262.3,
+        "yMm": 11.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "pitch CV",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#08080a"
+      },
+      {
+        "id": "cvIn",
+        "label": "CV In 1",
+        "xMm": 291.7,
+        "yMm": 11.2,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#08080a"
+      },
+      {
+        "id": "clkIn",
+        "label": "Clock In / CV In 2",
+        "xMm": 306.5,
+        "yMm": 11.2,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "clock",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#08080a"
+      },
+      {
+        "id": "clkOut",
+        "label": "Clock Out",
+        "xMm": 321.0,
+        "yMm": 11.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "clock",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#08080a"
+      },
+      {
+        "id": "midiIn",
+        "label": "MIDI In",
+        "xMm": 341.0,
+        "yMm": 11.2,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "midiType": "A",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#08080a"
+      },
+      {
+        "id": "midiOut",
+        "label": "MIDI Out",
+        "xMm": 355.9,
+        "yMm": 11.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "midiType": "A",
+        "diameterMm": 5.6,
+        "nut": "round",
+        "nutColor": "#08080a"
+      },
+      {
+        "id": "pipe",
+        "label": "Pipe",
+        "xMm": 277,
+        "yMm": 11.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "CV / gate / clock",
+        "diameterMm": 11.6,
+        "socket": "hdmi-mini"
+      }
+    ],
+    "controls": []
+  },
+  "front": {
+    "finish": "black",
+    "ports": [],
+    "controls": []
+  },
+  "left": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "usb",
+        "label": "USB",
+        "xMm": 17.3,
+        "yMm": 8.5,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB / MIDI",
+        "diameterMm": 9,
+        "socket": "usb-c"
+      }
+    ],
+    "controls": [
+      {
+        "id": "onOff",
+        "label": "On / Off",
+        "xMm": 35,
+        "yMm": 8.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 4.5,
+        "color": "#b9babd"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://oxiinstruments.com/oxi-one-mkii",
+      "label": "Maker's MKII page: size, straight photographs of the top and the back"
+    },
+    {
+      "url": "https://docs.oxiinstruments.com/oxi-one-mkii-manual/overview/",
+      "label": "MKII manual: drawings of the top and the sides, connectors, power"
+    },
+    {
+      "url": "https://docs.oxiinstruments.com/oxi-one-mkii-manual/connectivity/",
+      "label": "MKII manual: signals and voltages"
+    },
+    {
+      "url": "https://oxiinstruments.com/blog/mki-vs-mkii",
+      "label": "Maker's comparison with the first OXI One: size, photographs of the MKII's sides"
+    }
+  ]
+}

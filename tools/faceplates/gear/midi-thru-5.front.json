@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "kenton/midi-thru-5.front": {
+      "panel": "#e3e3e4",
+      "ink": "#141414",
+      "dark": "#1c1d1f",
+      "soft": "#b8babc",
+      "lamp": "#8fd9a0",
+      "finish": "brushed"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": []
+}

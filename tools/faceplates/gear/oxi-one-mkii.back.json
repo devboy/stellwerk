@@ -1,0 +1,160 @@
+{
+  "variants": {
+    "oxi-instruments/oxi-one-mkii.back": {
+      "panel": "#1d1e21",
+      "ink": "#e9ebed",
+      "key": "#111215",
+      "blue": "#aec2d8",
+      "turq": "#31aac6",
+      "rim": "#525d6c",
+      "finish": "anodised"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "text": "Midi Out",
+      "at": [355.9, 4.9],
+      "cap": 1.8,
+      "rotate": 180
+    },
+    {
+      "text": "Midi In",
+      "at": [341.0, 4.9],
+      "cap": 1.8,
+      "rotate": 180
+    },
+    {
+      "text": "Clk Out",
+      "at": [321.0, 4.9],
+      "cap": 1.8,
+      "rotate": 180
+    },
+    {
+      "text": "Clk In",
+      "at": [306.5, 4.9],
+      "cap": 1.8,
+      "rotate": 180
+    },
+    {
+      "text": "Cv In",
+      "at": [291.7, 4.9],
+      "cap": 1.8,
+      "rotate": 180
+    },
+    {
+      "text": "Cv 1",
+      "at": [262.3, 4.9],
+      "cap": 1.8,
+      "rotate": 180
+    },
+    {
+      "text": "Cv 2",
+      "at": [247.5, 4.9],
+      "cap": 1.8,
+      "rotate": 180
+    },
+    {
+      "text": "Cv 3",
+      "at": [232.7, 4.9],
+      "cap": 1.8,
+      "rotate": 180
+    },
+    {
+      "text": "Cv 4",
+      "at": [217.9, 4.9],
+      "cap": 1.8,
+      "rotate": 180
+    },
+    {
+      "text": "Cv 5",
+      "at": [203.1, 4.9],
+      "cap": 1.8,
+      "rotate": 180
+    },
+    {
+      "text": "Cv 6",
+      "at": [188.3, 4.9],
+      "cap": 1.8,
+      "rotate": 180
+    },
+    {
+      "text": "Cv 7",
+      "at": [173.5, 4.9],
+      "cap": 1.8,
+      "rotate": 180
+    },
+    {
+      "text": "Cv 8",
+      "at": [158.7, 4.9],
+      "cap": 1.8,
+      "rotate": 180
+    },
+    {
+      "text": "Gate 1",
+      "at": [129.6, 4.9],
+      "cap": 1.8,
+      "rotate": 180
+    },
+    {
+      "text": "Gate 2",
+      "at": [114.8, 4.9],
+      "cap": 1.8,
+      "rotate": 180
+    },
+    {
+      "text": "Gate 3",
+      "at": [100.0, 4.9],
+      "cap": 1.8,
+      "rotate": 180
+    },
+    {
+      "text": "Gate 4",
+      "at": [85.2, 4.9],
+      "cap": 1.8,
+      "rotate": 180
+    },
+    {
+      "text": "Gate 5",
+      "at": [70.4, 4.9],
+      "cap": 1.8,
+      "rotate": 180
+    },
+    {
+      "text": "Gate 6",
+      "at": [55.6, 4.9],
+      "cap": 1.8,
+      "rotate": 180
+    },
+    {
+      "text": "Gate 7",
+      "at": [40.8, 4.9],
+      "cap": 1.8,
+      "rotate": 180
+    },
+    {
+      "text": "Gate 8",
+      "at": [26.0, 4.9],
+      "cap": 1.8,
+      "rotate": 180
+    },
+    {
+      "text": "Pipe",
+      "at": [277.0, 4.9],
+      "cap": 1.8,
+      "rotate": 180
+    }
+  ]
+}

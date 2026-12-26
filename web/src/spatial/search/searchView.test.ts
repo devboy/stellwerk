@@ -42,7 +42,6 @@ function createView() {
       awaits: () => false,
       material: () => null,
       colors: () => null,
-      outline: () => null,
       release() {},
     } as unknown as ModuleKit['faceplates'],
     markings: { material: () => null } as unknown as ModuleKit['markings'],

@@ -67,8 +67,9 @@ export function useGuideSheet(workbench: Workbench, planner: Planner | null) {
   const actions: Action[] = [
     {
       id: 'planning.guide',
-      title: 'Patch it step by step at the rack',
-      words: 'guide tutorial walk through checklist',
+      title: 'Patch guide',
+      detail: 'One cable after the other, to follow at the real rack',
+      words: 'step by step walkthrough walk through plug in tutorial checklist',
       group: 'Plan',
       keys: ['t'],
       when: () => workbench.project.patch.connections.length > 0,
@@ -77,6 +78,7 @@ export function useGuideSheet(workbench: Workbench, planner: Planner | null) {
     {
       id: 'planning.print',
       title: 'Print a patch sheet',
+      detail: 'All cables as a list on paper',
       words: 'paper pdf a4',
       group: 'Plan',
       when: () => workbench.project.patch.connections.length > 0,

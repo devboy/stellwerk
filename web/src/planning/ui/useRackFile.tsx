@@ -1,10 +1,13 @@
 import { useRef } from 'react';
 import { BackendError } from '../../backend/errors';
-import type { FileContent, RackVersion } from '../../generated/contracts';
-import type { Action, Feature, Workbench } from '../../workbench/api';
+import type { RackVersion } from '../../generated/contracts';
+import type { Feature, Saving, Workbench } from '../../workbench/api';
+import { isKnown, needsAsking } from '../model/deskArrival';
 import { versions } from '../model/workspace';
+import { readDeskFile } from '../store/deskFile';
 import { readFile } from '../store/planningClient';
 import type { Planner } from '../usePlanner';
+import { useDeskFileSheet } from './useDeskFileSheet';
 import { useNewerSheet } from './useNewerSheet';
 
 /** The rack a new one was made from, as far as their names tell: "Low End" for "Low End 2". */
@@ -20,6 +23,7 @@ const namesake = (all: readonly RackVersion[], added: RackVersion) =>
  */
 export function useRackFile(workbench: Workbench, planner: Planner | null, importSheet: (file: File) => unknown) {
   const newer = useNewerSheet(workbench, planner),
+    desks = useDeskFileSheet(workbench, planner),
     latest = useRef({ workbench, planner });
   latest.current = { workbench, planner };
 
@@ -46,45 +50,49 @@ export function useRackFile(workbench: Workbench, planner: Planner | null, impor
     });
   };
 
-  /** What is done with a zip, by what it says it is. False leaves it to another feature. */
-  const byKind: Record<FileContent['kind'], (file: File, found: FileContent) => Promise<boolean>> = {
-    rack: async (file, found) => {
-      const { planner } = latest.current;
-      if (found.relation === 'new') await planner!.receiveFile(file, 'new', '');
-      else if (found.relation === 'same') await planner!.showKnown(file, found.target!);
-      else await newer.ask(file, found);
-      return true;
-    },
-    everything: async () => false,
+  const openRack = async (file: File) => {
+    const found = await readFile(file),
+      { planner } = latest.current;
+    if (found.relation === 'new') await planner!.receiveFile(file, 'new', '');
+    else if (found.relation === 'same') await planner!.showKnown(file, found.target!);
+    else await newer.ask(file, found);
+  };
+  const openDesk = async (file: File) => {
+    const found = await readFile(file),
+      arrival = await readDeskFile(file, found),
+      { planner } = latest.current;
+    if (needsAsking(arrival)) await desks.ask(arrival, found.savedAt);
+    else if (isKnown(arrival))
+      latest.current.workbench.notify({ text: `You have this desk already, as it is in ${file.name}` });
+    else await planner!.openDesk(arrival, new Map(), true);
   };
 
-  const opens: Feature['opens'] = async file => {
-    const { planner, workbench } = latest.current;
-    if (!planner) return false;
-    workbench.putBack();
-    if (/\.(csv|txt)$/i.test(file.name)) importSheet(file);
-    else if (/\.(ya?ml|json)$/i.test(file.name)) {
-      workbench.openSheet(null);
-      await addProject(file);
-    } else if (/\.(stellwerk|zip)$/i.test(file.name)) {
-      try {
-        const found = await readFile(file);
-        return await byKind[found.kind](file, found);
-      } catch (cause) {
-        problem(cause);
-      }
-    } else return false;
-    return true;
-  };
-
-  const actions: Action[] = [
-    {
-      id: 'files.saveRack',
-      title: 'Save this rack to a file',
-      words: 'send share hand over export stellwerk download',
-      group: 'Plan',
-      run: () => void planner!.saveRackFile(),
-    },
-  ];
-  return { actions: planner ? [...actions, ...newer.actions] : [], opens, sheet: newer.sheet };
+  const opens: Feature['opens'] = planner
+    ? { rack: openRack, desk: openDesk, project: addProject, modulargrid: importSheet }
+    : {};
+  const open = workbench.desk,
+    rackName = planner?.open.name ?? '';
+  const saves: readonly Saving[] = planner
+    ? [
+        {
+          id: 'rack',
+          title: 'This rack',
+          detail: `${rackName}, with its case, cables, knobs and notes.`,
+          name: rackName,
+          save: name => planner.saveRackFile(name),
+        },
+        ...(open
+          ? [
+              {
+                id: 'desk' as const,
+                title: 'This desk',
+                detail: 'Its racks and gear, where they stand and how they are cabled.',
+                name: rackName,
+                save: (name: string) => planner.saveDeskFile(open.id, name),
+              },
+            ]
+          : []),
+      ]
+    : [];
+  return { actions: planner ? newer.actions : [], opens, saves, sheet: newer.sheet ?? desks.sheet };
 }

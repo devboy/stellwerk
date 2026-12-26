@@ -11,7 +11,7 @@ import {
 } from './cableFinish.ts';
 import type { ContactShadows } from './contactShadows.ts';
 import { DRAW_ORDER } from './drawOrder.ts';
-import type { PlugShapes } from './plugShapes.ts';
+import { PLUG_KINDS, type PlugKind, type PlugShapes } from './plugShapes.ts';
 
 /**
  * Draws all cables that look like any other with one call for their sheaths and one for each part of their plugs, those
@@ -248,14 +248,22 @@ function createTier(shapes: PlugShapes, veil: Veil | null) {
   });
   const straight = plugParts(shapes.straight),
     stackable = plugParts(shapes.stackable),
+    others = Object.fromEntries(PLUG_KINDS.map(kind => [kind, plugParts(shapes.others[kind])])) as Record<
+      PlugKind,
+      typeof straight
+    >,
     contact = painted(shapes.contact, finish.metal);
-  const pools = [straight.body, straight.metal, stackable.body, stackable.metal, contact];
+  const pools = [
+    ...[straight, stackable, ...Object.values(others)].flatMap(({ body, metal }) => [body, metal]),
+    contact,
+  ];
   const sheaths = createSheaths(finish.jacket, paints, veil);
   return {
     objects: [sheaths.object, ...pools.map(pool => pool.object)],
     sheaths,
     straight,
     stackable,
+    others,
     contact,
     pools,
     samples: () => [...sheaths.samples(), ...[straight.body, straight.metal].flatMap(pool => pool.samples())],
@@ -294,7 +302,7 @@ export function createCableBatch(shapes: PlugShapes, contacts: ContactShadows): 
     for (const { cable, plugs } of members) {
       if (!plugs) continue;
       for (const plug of cable.plugs) {
-        const kind = plug.stackable ? plugs.stackable : plugs.straight;
+        const kind = plug.kind ? plugs.others[plug.kind] : plug.stackable ? plugs.stackable : plugs.straight;
         paintOne(kind.body, plug.place, cable.paint);
         paintOne(kind.metal, plug.place, cable.paint);
         if (plug.contact) paintOne(plugs.contact, plug.place, cable.paint);

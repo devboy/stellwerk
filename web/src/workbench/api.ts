@@ -1,3 +1,4 @@
+import type { TogetherStep } from '../client/desk/racks';
 /**
  * The public side of the workbench. Everything that is added to the studio - planning, sharing, or a new command - needs
  * only this file. A feature is a hook that gets the workbench and returns its actions and what it shows above the rack:
@@ -10,7 +11,7 @@ import type { Turning } from './useTurning.ts';
 import type { ReactNode } from 'react';
 import type { IconName, MenuEntry } from '../design';
 import type { StageLight } from '../design/scene.ts';
-import type { Definition, Endpoint, Project } from '../generated/contracts.ts';
+import type { Definition, Desk, Endpoint, FileIdentity, Project } from '../generated/contracts.ts';
 import type { CableInHand, CableSide } from '../model/cableInHand.ts';
 import type { Aim, DropPlan, ModulesInHand, Point } from '../model/moduleInHand.ts';
 import type { CameraRequest, CablesShown, ModulePart, Pointed } from '../views/scene.ts';
@@ -42,11 +43,13 @@ export type CasePreview = {
   /** The case is being pulled wider or narrower, so only the case itself has to keep up. */ resizing: boolean;
 };
 
-/** What the user carries. Nothing of it is in the project until it is put down. */
-export type Hand =
+/** What the user carries of a rack. Nothing of it is in the project until it is put down. */
+export type RackHand =
   | { kind: 'empty' }
   | { kind: 'cable'; cable: CableInHand }
   | { kind: 'modules'; modules: ModulesInHand; drop: DropPlan };
+/** What the user carries, which may also be a thing of the desk that is being moved. */
+export type Hand = RackHand | { kind: 'thing'; thing: string };
 
 export type ActionGroup = 'Cables' | 'Modules' | 'Look around' | 'Find' | 'Plan' | 'Share' | 'Studio';
 
@@ -95,8 +98,6 @@ export type Feature = {
     locked?: boolean;
     /** A sentence on what kind of rack this is, for the card of a phone, which has no bar to say it. */
     about?: string;
-    /** The racks to switch to, at the top of the rack menu. */ racks?: readonly MenuEntry[];
-    /** The rack menu has been opened. */ onMenu?(): void;
     /** Set while the rack is given a new name, right where its name stands. */
     naming?: { onName(name: string): void; onClose(): void };
   };
@@ -108,12 +109,28 @@ export type Feature = {
   locked?: Locked | null;
   /** What is open that only the 3D view can show, as in "photo mode". */
   needs3D?: string;
-  /** Takes a file that was chosen or dropped, if it is one of its kind, and says whether it was. */
-  opens?(file: File): boolean | Promise<boolean>;
+  /** What it does with a file that turned out to be of one of these kinds. */
+  opens?: Partial<Record<FileIdentity['kind'], (file: File) => unknown>>;
+  /** What it can put into a file. */
+  saves?: readonly Saving[];
   /** What more there is to say about a cable that is pointed at. */
   cableFact?: (cableId: string) => string | undefined;
 };
+/** Something that can be saved to a file. */
+export type Saving = {
+  id: 'rack' | 'desk' | 'everything';
+  title: string;
+  /** One line about what is in it. */
+  detail: string;
+  /** What the file is proposed to be called. */
+  name: string;
+  /** Saves it under this name, to which the ending is added. */
+  save(name: string): unknown;
+};
+
 export type Locked = {
+  /** The rack it holds, by the id of its document, which need not be the one at hand. */
+  rack: string;
   text: string;
   action?: { label: string; run(): void };
   /** Whether this change is possible all the same, for example because it only touches cables. Modules can never be picked up. */
@@ -148,6 +165,8 @@ export interface Workbench {
   widenCase(hp: number): void;
   /** The width asked for with `widenCase`, as long as case mode is open. */
   wantedCaseHp: number | null;
+  /** Whether a rack asked for now comes to stand on the desk it was asked for from. */
+  rackForDesk: boolean;
   /** Whether modules and case can't be changed right now; if so, it has just said why. */
   refusesRebuild(): boolean;
   /** Draws another project instead of the open one, only to look at. Escape ends it. */
@@ -156,7 +175,18 @@ export interface Workbench {
 
   /** Null for the live rack. Opening another one empties the hand and the selection. */
   document: Document | null;
+  /** The desk in view if more than the open rack stands on it, else null. */
+  deskId: string | null;
   openDocument(document: Document | null): Promise<boolean>;
+  /** The desk of the open rack, once something stands or is plugged beside it. */
+  desk: Desk | null;
+  /** Says whether the next rack that is new here is to stand on this desk once it is there. */
+  putNextRackOnDesk(wanted: boolean): void;
+  /** A module file that waits to be looked into in the library. */
+  moduleFile: File | null;
+  openModuleFile(file: File): void;
+  /** Changes a desk and racks on it as one step of Undo. */
+  changeTogether(step: TogetherStep): Promise<boolean>;
   /** Loads the open document again after the server has changed it. */
   reload(): Promise<unknown>;
 

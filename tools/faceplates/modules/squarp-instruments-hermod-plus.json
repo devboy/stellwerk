@@ -7,8 +7,6 @@
    "green": "#78c29a",
    "yellow": "#e2c96a",
    "dim": "#8a8c90",
-   "metal": "#b9bcc0",
-   "usb": "#c9731f",
    "finish": "satin",
    "red": "#e8776c",
    "blue": "#35a7d6",
@@ -463,42 +461,6 @@
    "cap": 2.8,
    "length": 27,
    "weight": 600
-  },
-  {
-   "box": [
-    4.62,
-    64.71,
-    12.21,
-    11.19
-   ],
-   "free": true,
-   "fill": "$metal",
-   "color": "$metal",
-   "radius": 0.5
-  },
-  {
-   "box": [
-    6.52,
-    66.77,
-    8.5,
-    7.64
-   ],
-   "free": true,
-   "fill": "$panel",
-   "color": "$panel",
-   "radius": 1.6
-  },
-  {
-   "box": [
-    4.82,
-    81.31,
-    13.24,
-    5.78
-   ],
-   "free": true,
-   "fill": "$usb",
-   "color": "$metal",
-   "radius": 0.5
   },
   {
    "text": "step",

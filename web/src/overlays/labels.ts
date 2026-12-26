@@ -7,6 +7,7 @@ import { joinedOutputs, jackStack, stackName } from '../model/stacks.ts';
 import { indexProject } from '../model/projectIndex.ts';
 import { type SceneProps } from '../views/scene.ts';
 import { namesOnCable } from '../model/tags.ts';
+import { connectionWords } from '../model/commands.ts';
 
 export type Label = { title: string; detail?: string; warning?: boolean };
 
@@ -17,8 +18,7 @@ const moduleAt = (project: Project, instanceId: string): Module | null => {
     definition = definitionOf(instanceId);
   return instance && definition ? { instance, definition } : null;
 };
-const fullName = ({ instance, definition }: Module) =>
-  `${instance.status === 'external' ? 'External · ' : ''}${definition.manufacturer} ${definition.model}`;
+const fullName = ({ definition }: Module) => `${definition.manufacturer} ${definition.model}`;
 
 /** What is selected, written on it. */
 function selectionLabel(project: Project, instanceId: string, count: number): Label | null {
@@ -27,7 +27,7 @@ function selectionLabel(project: Project, instanceId: string, count: number): La
   return (
     found && {
       title: fullName(found),
-      detail: found.instance.status === 'external' ? undefined : `${found.definition.hp} HP`,
+      detail: `${found.definition.hp} HP`,
     }
   );
 }
@@ -41,7 +41,7 @@ function pointedLabel(
   named: boolean,
   cableFact?: (cableId: string) => string | undefined,
 ): Label | null {
-  if (target.on === 'nothing') return null;
+  if (target.on === 'nothing' || target.on === 'desk') return null;
   if (target.on === 'holder') return { title: 'Take a cable', detail: 'C' };
   if (target.on === 'cable' || target.on === 'plug') {
     const cable = project.patch.connections.find(({ id }) => id === target.cableId);
@@ -52,7 +52,9 @@ function pointedLabel(
     const tags = namesOnCable(project, cable.id)
       .filter(name => name !== kind)
       .join(', ');
-    const detail = (...facts: (string | false)[]) => [kind, ...facts, tags].filter(Boolean).join(' · ') || undefined;
+    const plugs = connectionWords(project, cable);
+    const detail = (...facts: (string | false)[]) =>
+      [kind, ...facts, plugs, tags].filter(Boolean).join(' · ') || undefined;
     // A plug is named by the jack it is in, so that it is clear which end comes out.
     if (target.on === 'plug')
       return {
@@ -92,14 +94,7 @@ function pointedLabel(
   if (named) return null;
   const { instance, definition } = found,
     placed = project.case.placements.some(item => item.instanceId === instance.id);
-  const state =
-    instance.status === 'planned'
-      ? ' · Planned'
-      : instance.status === 'external'
-        ? ' · External gear'
-        : placed
-          ? ''
-          : ' · On the desk';
+  const state = instance.status === 'planned' ? ' · Planned' : placed ? '' : ' · On the desk';
   return {
     title: fullName(found),
     detail: `${[definition.variant, `${definition.hp} HP`].filter(Boolean).join(' · ')}${definition.standIn ? ` · Not in ${definition.imported ? 'the library yet' : 'your library'}` : state}`,
@@ -121,6 +116,7 @@ type Showing = Pick<
   | 'marks'
   | 'reportCase'
   | 'cableFact'
+  | 'desk'
 >;
 
 export type OverlayContent = {
@@ -132,7 +128,22 @@ export type OverlayContent = {
   pulls: string | null;
   /** Written beside what the pointer is on. */
   pointed: Label | null;
+  /** The chosen thing of the desk that shows a grip to move it with, and what is written on the one in hand. */
+  thing: { takes: string | null; label: Label | null };
 };
+
+/** What floats over a thing of the desk: its grip while it is chosen, and in the hand whether it fits. */
+function thingContent({ desk, cableInHand, modulesInHand }: Showing): OverlayContent['thing'] {
+  const { inHand = null, selectedThing = null, things = [] } = desk ?? {};
+  if (!inHand) return { takes: cableInHand || modulesInHand ? null : selectedThing, label: null };
+  const name = things.find(({ id }) => id === inHand.thing)?.name;
+  return {
+    takes: null,
+    label: name
+      ? { title: name, detail: inHand.fits ? 'fits here' : (inHand.why ?? 'no room here'), warning: !inHand.fits }
+      : null,
+  };
+}
 
 /**
  * What floats over a view. There is one title per module, so `writesNames` says whether the view writes module names on
@@ -156,6 +167,7 @@ export function overlayContent(showing: Showing, pointed: RackTarget, writesName
     writesNames || !!focusedId || (!!title && showing.selectedIds.size === 1 && moduleOf(pointed) === selected);
   return {
     title,
+    thing: thingContent(showing),
     takes: selected,
     pulls:
       empty && !marks.length && selectedCableId && project.patch.connections.some(({ id }) => id === selectedCableId)

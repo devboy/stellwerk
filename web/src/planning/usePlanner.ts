@@ -3,6 +3,7 @@ import type {
   Case,
   Choice,
   FileContent,
+  LinkedTable,
   PlanningWorkspace,
   Project,
   RackVersion,
@@ -14,6 +15,8 @@ import { isLocked, RACK_ID, savedPatches } from './model/workspace';
 import { sameBuild } from './model/build';
 import { rackFamilies, type RackFamily } from './model/racks';
 import { plannerContext } from './planner/context';
+import { deskFileActions } from './planner/deskActions';
+import type { DeskArrival, RackChoice } from './model/deskArrival';
 import { patchActions } from './planner/patchActions';
 import { useDeletedElsewhere } from './planner/useDeletedElsewhere';
 import { useLeftovers } from './planner/useLeftovers';
@@ -36,6 +39,8 @@ export type Planner = {
   patches: readonly SavedPatch[];
   open: RackVersion;
   locked: boolean;
+  /** The rack whose modules are locked in place, wherever one is, by the id of its document. */
+  heldRack: { rack: string; name: string } | null;
   /** Whether a locked rack may go from one state to the other. */
   allowsWhileLocked(before: Project, after: Project): boolean;
   /** What another program did to the real rack while it was locked, or null. */
@@ -49,8 +54,15 @@ export type Planner = {
   importRack(name: string, inCase: Case, csv: string, choices: Record<string, Choice>): Promise<boolean>;
   /** Adds the rack of a project file and opens it, and gives it back as listed. */
   addFile(file: File): Promise<RackVersion | null>;
+  /** Saves a desk with its racks as a file for somebody else. */
+  saveDeskFile(desk: string, called?: string): Promise<boolean>;
+  /**
+   * Opens a desk from a file: its racks come in or are taken as chosen, and the desk is made or changed, all as one
+   * step of Undo.
+   */
+  openDesk(arrival: DeskArrival, choices: ReadonlyMap<string, RackChoice>, takesDesk: boolean): Promise<boolean>;
   /** Saves this rack as a file for somebody else. */
-  saveRackFile(): Promise<boolean>;
+  saveRackFile(called?: string): Promise<boolean>;
   /** Adds the rack of a .stellwerk file, on its own or as a variation of the target, and opens it. */
   receiveFile(file: File, as: 'new' | 'variation', target: string): Promise<boolean>;
   /** Opens the rack that has what is in this file already. */
@@ -62,6 +74,8 @@ export type Planner = {
   takeFile(file: File, found: FileContent, seen: Project, spare?: string): Promise<boolean>;
   /** Keeps the rack of a share link as a rack of its own and opens it. */
   keepLinked(link: string, name: string): Promise<boolean>;
+  /** Takes the desk of a link over, with all its racks, as one's own. */
+  keepLinkedDesk(link: string, table: LinkedTable): Promise<boolean>;
   rename(id: string, name: string): Promise<boolean>;
   /** Deletes a variation, or a rack with its variations. It can be brought back. */
   remove(id: string): Promise<boolean>;
@@ -93,6 +107,12 @@ export type Planner = {
   forgetLeftovers(): void;
 };
 export type PlannerState = { planner: Planner | null; problem: string | null; retry(): void; restore(): void };
+
+/** A version and its document go by the same id. */
+function heldRack(workspace: PlanningWorkspace) {
+  const held = workspace.versions.find(({ id }) => isLocked(workspace, id));
+  return held ? { rack: held.id, name: held.name } : null;
+}
 
 export function usePlanner(workbench: Workbench): PlannerState {
   const store = usePlanningWorkspace(),
@@ -134,6 +154,7 @@ export function usePlanner(workbench: Workbench): PlannerState {
       patches: savedPatches(workspace),
       open: workspace.versions.find(item => item.id === openId) ?? workspace.versions[0]!,
       locked: isLocked(workspace, openId),
+      heldRack: heldRack(workspace),
       allowsWhileLocked,
       changedOutside,
       openPatch: openPatch ?? null,
@@ -141,6 +162,7 @@ export function usePlanner(workbench: Workbench): PlannerState {
       leftovers: leftovers.found,
       forgetLeftovers: leftovers.forget,
       ...rackActions(context, setTakenOver),
+      ...deskFileActions(context),
       ...patchActions(context, project, leftovers),
     };
   };

@@ -4,19 +4,18 @@ import { REST_MS } from '../../views/cableEmphasis.ts';
 import type { ModuleInPicture } from '../../views/focus/followModule.ts';
 import { HP_MM } from '../../generated/contracts.ts';
 import type { SceneProps } from '../../views/scene.ts';
-import type { JacksToKeepClear, ScreenBox } from '../../overlays/placement.ts';
+import type { JacksToKeepClear, ScreenBox, ScreenPoint } from '../../overlays/placement.ts';
 import { uprightRows } from '../../model/caseSizes.ts';
 import type { RowOnScreen } from '../../casing/places.ts';
 import type { Cabinet } from '../cabinet.ts';
 import type { CableLayer } from '../cableLayer.ts';
 import type { CableAnchor } from '../cableRoute.ts';
 import { endpointKey, seatKey, type CableSeats } from '../cableSeats.ts';
-import type { CableStand } from '../cableStand.ts';
 import { cornersInPicture, moduleInPicture, panelBox, pointBox, type RowSurface } from '../highlights.ts';
 import type { PickPanel, Picker } from '../picker.ts';
 import type { HoverTarget } from '../pointerInput.ts';
 import { createRackSight } from '../rackSight.ts';
-import { jacksInView, rowInPicture, viewportOf, widthInPicture, type Viewport } from './screenSpace.ts';
+import { boxInPicture, jacksInView, rowInPicture, viewportOf, widthInPicture, type Viewport } from './screenSpace.ts';
 
 /** The selected module, the selected cable, and what the pointer is over. */
 export type ScreenPlaces = {
@@ -26,6 +25,9 @@ export type ScreenPlaces = {
   jacks?: JacksToKeepClear;
   plugs: Record<CableSide, ScreenBox | null>;
   focused: ModuleInPicture | null;
+  /** The thing of the desk that is in hand or chosen, and where the + stands. */
+  thing: ScreenBox | null;
+  plus: ScreenPoint | null;
 };
 
 /** What the picture tells the page about itself. */
@@ -43,24 +45,28 @@ export type Seen = {
   camera: THREE.PerspectiveCamera;
   picker: Picker;
   cables: CableLayer;
-  stand: CableStand;
+  holderBounds(): THREE.Box3;
   rows: RowSurface;
   props(): SceneProps;
   panel(instanceId: string): PickPanel | undefined;
   patching: { anchors: ReadonlyMap<string, CableAnchor>; seats(): CableSeats };
   cabinet(): Cabinet | undefined;
+  /** Where that case stands in the world. */
+  stands(): THREE.Matrix4;
   hovered(): HoverTarget | null;
   /** What stands beside the module in focus, while it has a place in the picture at all. */
   besideFocus(): readonly string[] | 'travelling' | null;
   /** Whether a special view has the rack, which is then not lost however little of it is in the picture. */
   elsewhere(): boolean;
+  /** The space of the thing in hand or chosen, the + in the world, and the chosen cable between things. */
+  desk(): { thing: THREE.Box3 | null; plus: THREE.Vector3 | null; cable: string | null };
 };
 
 /** Smaller than this the holder is hard to hit, and the one at the edge takes over. */
 const HOLDER_SEEN_PX = 60;
 
 export function createReporting(seen: Seen, reports: Reports): { report(): void; dispose(): void } {
-  const { host, camera, cables, stand, rows, props } = seen;
+  const { host, camera, cables, holderBounds, rows, props } = seen;
   const sight = createRackSight(seen.picker);
   let holderSeen = false,
     rackInView = true,
@@ -125,6 +131,9 @@ export function createReporting(seen: Seen, reports: Reports): { report(): void;
   const reportPlaces = () => {
     const view = viewportOf(host),
       { project, selectedInstanceId, menuCableId, focusedId } = props();
+    const { thing, plus, cable: between } = seen.desk(),
+      // The menu belongs to a cable of the rack or to one between things.
+      menued = menuCableId ?? between;
     const chosen = project.patch.connections.find(({ id }) => id === menuCableId),
       focused = seen.panel(focusedId ?? '');
     const plugAt = (side: CableSide) => {
@@ -133,12 +142,15 @@ export function createReporting(seen: Seen, reports: Reports): { report(): void;
     };
     const panel = seen.panel(selectedInstanceId ?? ''),
       hoveredAt = hoveredPlace(),
-      cableAt = menuCableId ? placeOnCable(menuCableId) : null;
+      cableAt = menued ? placeOnCable(menued) : null,
+      at = plus && pointBox(plus, camera, view, 0);
     reports.onPlacesMoved(
       {
+        thing: thing && boxInPicture(thing, camera, view),
+        plus: at && { left: at.left, top: at.top },
         module: panel ? panelBox(panel, camera, view) : null,
         cable: cableAt && pointBox(cableAt, camera, view, 10),
-        jacks: cableAt ? cableJacks(menuCableId!, view) : undefined,
+        jacks: cableAt ? cableJacks(menued!, view) : undefined,
         hovered: hoveredAt && pointBox(hoveredAt, camera, view, 14),
         plugs: { from: plugAt('from'), to: plugAt('to') },
         focused: focused ? focusInPicture(focused, view) : null,
@@ -147,7 +159,7 @@ export function createReporting(seen: Seen, reports: Reports): { report(): void;
     );
   };
   const reportHolder = () => {
-    const width = widthInPicture(stand.bounds(), camera, viewportOf(host)),
+    const width = widthInPicture(holderBounds(), camera, viewportOf(host)),
       visible = width !== null && width > HOLDER_SEEN_PX;
     if (visible !== holderSeen) reports.onHolderSeen((holderSeen = visible));
   };
@@ -160,7 +172,7 @@ export function createReporting(seen: Seen, reports: Reports): { report(): void;
       return;
     }
     const cabinet = seen.cabinet(),
-      inView = seen.elsewhere() || !cabinet || sight.inView(camera, cabinet);
+      inView = seen.elsewhere() || !cabinet || sight.inView(camera, cabinet, seen.stands());
     if (inView !== rackInView) reports.onRackInView((rackInView = inView));
   };
   /** Tells the handles of case mode where the upright rows are. */

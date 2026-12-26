@@ -1,8 +1,10 @@
 // The hardware as it sits on a panel, lit from the upper left. The app lays 3D bodies over knobs and buttons and reads
 // their colours back from the middle and near the rim, so those keep their true colour there.
 import { CLEAR_CAP } from '../../web/src/hardware/hardwareColor.ts';
+import { disc, finished, hexNut, knurl, shadow } from './nuts.mjs';
+import { jack } from './sockets.mjs';
 import { BORE, BRASS, HARDWARE, METAL } from './style.mjs';
-import { around, circle, el, group, path, rect } from './svg.mjs';
+import { around, circle, el, group, path, rect, spots } from './svg.mjs';
 import { setText } from './type.mjs';
 
 /** Gradients the parts share. */
@@ -75,10 +77,6 @@ export function hardwareDefs() {
   ]);
 }
 
-/** The soft shadow of something this wide and tall, falling down and to the right. */
-const shadow = (x, y, r, height = 1) =>
-  circle(x + r * 0.08 * height, y + r * 0.16 * height, r * (1.08 + 0.08 * height), { fill: 'url(#shadow)' });
-
 const luminance = color => {
   const value = Number.parseInt(color.slice(1), 16);
   return 0.299 * (value >> 16) + 0.587 * ((value >> 8) & 255) + 0.114 * (value & 255);
@@ -95,25 +93,6 @@ const lamp = (x, y, r) =>
     .map(([share, opacity]) => circle(x, y, r * share, { fill: '#fff', 'fill-opacity': opacity }))
     .join('');
 
-const spots = points => points.map(spot => spot.join(' ')).join('L');
-
-/** Short radial ridges around a circle, each with a lit and a shaded flank. */
-function knurl(x, y, inner, outer, count) {
-  let light = '',
-    dark = '';
-  for (let index = 0; index < count; index += 1) {
-    const angle = (index / count) * 360,
-      half = 90 / count;
-    light += `M${spots([around([x, y], inner, angle), around([x, y], outer, angle)])}`;
-    dark += `M${spots([around([x, y], inner, angle + half * 2), around([x, y], outer, angle + half * 2)])}`;
-  }
-  const width = (outer * 1.9) / count;
-  return (
-    path(light, { stroke: '#fff', 'stroke-opacity': 0.28, 'stroke-width': width }) +
-    path(dark, { stroke: '#000', 'stroke-opacity': 0.45, 'stroke-width': width })
-  );
-}
-
 /** The fan of light and shade that a turned metal face throws back. */
 function conic(x, y, r) {
   let wedges = '';
@@ -126,207 +105,6 @@ function conic(x, y, r) {
     });
   }
   return wedges;
-}
-
-/** A six-sided nut, flats lit from above, with the sleeve and bore of its jack. */
-function hexNut(x, y, r, turned) {
-  const corners = Array.from({ length: 6 }, (_, index) => around([x, y], r, index * 60 + turned));
-  return (
-    path(`M${spots(corners)}Z`, {
-      fill: 'url(#nickel)',
-      stroke: '#35383b',
-      'stroke-width': 0.2,
-      'stroke-linejoin': 'round',
-    }) +
-    circle(x, y, r * 0.8, { fill: 'url(#nickel-inner)', stroke: METAL.edge, 'stroke-width': 0.14 }) +
-    circle(x, y, r * 0.68, { fill: 'url(#nickel)', stroke: METAL.edge, 'stroke-width': 0.14 })
-  );
-}
-
-/**
- * The black insert of a DIN socket: the notch that keys the plug, at the top, and five pins below on a half circle.
- * Its sizes are shares of the socket's radius `r`, `k` times as large in a ring as on a flange.
- */
-function dinInsert(x, y, r, turned, k = 1) {
-  return [
-    circle(x, y, r * 0.56 * k, { fill: '#111214' }),
-    rect(x - r * 0.09 * k, y - r * 0.56 * k, r * 0.18 * k, r * 0.16 * k, {
-      fill: '#77797c',
-      transform: turned ? `rotate(${turned} ${x} ${y})` : undefined,
-    }),
-    ...[-90, -135, 180, 135, 90].map(angle =>
-      circle(...around([x, y], r * 0.34 * k, angle + turned), r * 0.075 * k, {
-        fill: BORE,
-        stroke: '#8d8f92',
-        'stroke-width': r * 0.028 * k,
-      }),
-    ),
-  ].join('');
-}
-
-/** A five-pin DIN socket: its metal flange with two screws around the insert. */
-function dinSocket({ x, y, d, color, turn: turned = 0 }) {
-  const r = d / 2;
-  const screws = [turned - 90, turned + 90].map(angle => {
-    const [sx, sy] = around([x, y], r * 0.83, angle);
-    return (
-      circle(sx, sy, r * 0.11, { fill: 'url(#nickel-inner)', stroke: '#2e3134', 'stroke-width': 0.14 }) +
-      path(`M${sx - r * 0.07} ${sy}h${r * 0.14}M${sx} ${sy - r * 0.07}v${r * 0.14}`, {
-        stroke: '#2e3134',
-        'stroke-width': r * 0.035,
-      })
-    );
-  });
-  return [
-    shadow(x, y, r, 0.8),
-    circle(x, y, r, { fill: color ?? 'url(#nickel)', stroke: '#3c3f42', 'stroke-width': 0.2 }),
-    ...screws,
-    circle(x, y, r * 0.66, { fill: 'url(#nickel-inner)', stroke: METAL.edge, 'stroke-width': 0.14 }),
-    dinInsert(x, y, r, turned),
-  ].join('');
-}
-
-/** A DIN socket without flange or screws: a wide round ring, black or bare metal, around the insert. */
-function dinRing({ x, y, d, color, turn: turned = 0 }) {
-  const r = d / 2;
-  return [
-    shadow(x, y, r, 0.8),
-    circle(x, y, r, { fill: color ?? 'url(#nickel)', stroke: '#3c3f42', 'stroke-width': 0.2 }),
-    circle(x, y, r * 0.9, { fill: 'none', stroke: 'url(#relief)', 'stroke-width': r * 0.16 }),
-    dinInsert(x, y, r, turned, 1.34),
-  ].join('');
-}
-
-/** The colour a nut is finished in, over its metal so that the light on it still shows. */
-const finished = (outline, color) => (color ? path(outline, { fill: color, 'fill-opacity': 0.88 }) : '');
-const disc = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
-
-/** The two notches a spanner takes, in the rim of a smooth round nut. */
-const notches = (x, y, r, turned) =>
-  path(
-    `M${[turned, turned + 180].map(angle => spots([around([x, y], r * 0.76, angle), around([x, y], r, angle)])).join('M')}`,
-    {
-      stroke: '#2e3134',
-      'stroke-width': r * 0.16,
-    },
-  );
-
-/** How wide the hole of a quarter-inch jack is, in millimetres. */
-const QUARTER_INCH = 6.35;
-
-/** A quarter-inch jack: its nut, a ring of collar or bare metal, and the wide hole. */
-function quarterInch({ x, y, d, color, nut: kind, turn: turned = 8, sleeve: collar, nutColor }) {
-  const r = d / 2,
-    nut = color ? r * 0.82 : r,
-    hole = Math.min(QUARTER_INCH / 2, nut * 0.75);
-  const outline =
-    kind === 'hex'
-      ? `M${spots(Array.from({ length: 6 }, (_, index) => around([x, y], nut, index * 60 + turned)))}Z`
-      : disc(x, y, nut);
-  return [
-    shadow(x, y, r, 0.8),
-    color ? circle(x, y, r, { fill: color }) : '',
-    kind === 'hex'
-      ? hexNut(x, y, nut, turned)
-      : circle(x, y, nut, { fill: 'url(#nickel)', stroke: '#3c3f42', 'stroke-width': 0.18 }),
-    finished(outline, nutColor),
-    kind === 'slotted' ? notches(x, y, nut, turned) : '',
-    collar
-      ? circle(x, y, Math.min(nut * 0.9, hole * 1.35), { fill: collar })
-      : circle(x, y, Math.min(nut * 0.9, hole * 1.18), {
-          fill: 'url(#nickel-inner)',
-          stroke: '#45484b',
-          'stroke-width': 0.16,
-        }),
-    circle(x, y, hole, { fill: BORE }),
-  ].join('');
-}
-
-/** A threaded collar of plastic standing in the nut, with the hole in it. */
-const sleeve = (x, y, r, color) =>
-  circle(x, y, r * 0.7, { fill: color }) +
-  circle(x, y, r * 0.66, { fill: 'none', stroke: 'url(#relief)', 'stroke-width': r * 0.08 }) +
-  circle(x, y, r * 0.36, { fill: BORE, stroke: '#fff', 'stroke-opacity': 0.22, 'stroke-width': r * 0.05 });
-
-/** A bayonet socket: a metal barrel with its two studs, a white insulator and the hole for the pin. */
-function bnc({ x, y, d, turn: turned = 0 }) {
-  const r = d / 2;
-  const studs = [turned - 90, turned + 90].map(angle =>
-    circle(...around([x, y], r * 0.72, angle), r * 0.16, {
-      fill: 'url(#nickel)',
-      stroke: '#2e3134',
-      'stroke-width': 0.14,
-    }),
-  );
-  return [
-    shadow(x, y, r, 1.2),
-    hexNut(x, y, r, 8),
-    ...studs,
-    circle(x, y, r * 0.66, { fill: 'url(#nickel)', stroke: '#3c3f42', 'stroke-width': 0.18 }),
-    circle(x, y, r * 0.54, { fill: 'url(#nickel-inner)' }),
-    circle(x, y, r * 0.44, { fill: '#e9e9e6' }),
-    circle(x, y, r * 0.44, { fill: 'url(#face)' }),
-    circle(x, y, r * 0.16, { fill: BORE, stroke: METAL.mid, 'stroke-width': r * 0.05 }),
-  ].join('');
-}
-
-function jack(part) {
-  if (part.socket === 'bnc') return bnc(part);
-  if (part.socket === 'din') return dinSocket(part);
-  if (part.socket === 'din-ring') return dinRing(part);
-  if (part.socket === '6.35') return quarterInch(part);
-  const { x, y, d, color, nut: kind, turn: turned = 8, sleeve: collar, nutColor } = part,
-    r = d / 2,
-    nut = color ? r * 0.7 : r,
-    glint = nut * (collar ? 0.25 : 0.34);
-  if (kind === 'hex') {
-    return [
-      shadow(x, y, r, 0.8),
-      color ? circle(x, y, r, { fill: color }) : '',
-      hexNut(x, y, nut, turned),
-      finished(
-        `M${spots(Array.from({ length: 6 }, (_, index) => around([x, y], nut, index * 60 + turned)))}Z`,
-        nutColor,
-      ),
-      collar
-        ? sleeve(x, y, nut, collar)
-        : circle(x, y, nut * 0.52, { fill: 'url(#nickel-inner)', stroke: '#45484b', 'stroke-width': 0.16 }) +
-          circle(x, y, nut * 0.42, { fill: BORE }),
-    ].join('');
-  }
-  return [
-    shadow(x, y, r, 0.8),
-    // A coloured collar of plastic under the nut.
-    color
-      ? circle(x, y, r, { fill: color }) +
-        circle(x, y, r * 0.96, { fill: 'none', stroke: 'url(#relief)', 'stroke-width': r * 0.09 })
-      : '',
-    circle(x, y, nut, { fill: 'url(#nickel)', stroke: '#3c3f42', 'stroke-width': 0.18 }),
-    kind === 'slotted'
-      ? notches(x, y, nut, turned)
-      : kind === 'round'
-        ? ''
-        : knurl(x, y, nut * 0.84, nut * 0.97, Math.round(nut * 9)),
-    circle(x, y, nut * 0.78, { fill: 'url(#nickel)', stroke: METAL.edge, 'stroke-width': 0.14 }),
-    collar
-      ? finished(disc(x, y, nut), nutColor) + sleeve(x, y, nut, collar)
-      : // A finished nut keeps a thin bright ring of bare metal around the hole.
-        finished(disc(x, y, nut), nutColor) +
-        circle(x, y, nut * (nutColor ? 0.56 : 0.62), {
-          fill: nutColor ? 'url(#nickel)' : 'url(#nickel-inner)',
-          stroke: '#45484b',
-          'stroke-width': 0.16,
-        }) +
-        circle(x, y, nut * 0.48, { fill: BORE }),
-    // The contact spring glints at the back of the bore.
-    path(`M${spots([around([x, y], glint, 130)])}A${glint} ${glint} 0 0 1 ${spots([around([x, y], glint, 230)])}`, {
-      fill: 'none',
-      stroke: '#8d8f90',
-      'stroke-opacity': 0.55,
-      'stroke-width': nut * 0.07,
-      'stroke-linecap': 'round',
-    }),
-  ].join('');
 }
 
 /**
@@ -761,7 +539,6 @@ function button({ x, y, d, cap, color, clear, bezel = '#141517' }) {
   ].join('');
 }
 
-/** A rectangular keycap, as wide and tall as `key` says. */
 /** A triangular key: the same rim and face as a rectangular one, its tip to the side `point` names. */
 function arrowKey({ x, y, key: [width, height], face, point, clear, bezel }) {
   const side = point === 'left' ? -1 : 1;
@@ -785,6 +562,25 @@ function arrowKey({ x, y, key: [width, height], face, point, clear, bezel }) {
   ].join('');
 }
 
+/** A soft pad to be played: matt, thick at its edge and without the gloss of a key. */
+function pad({ x, y, key: [width, height], face, bezel }) {
+  const round = Math.min(width, height) * 0.12;
+  const block = (inset, attributes) =>
+    rect(x - width / 2 + inset, y - height / 2 + inset, width - inset * 2, height - inset * 2, {
+      rx: Math.max(0.4, round - inset / 2),
+      ...attributes,
+    });
+  return [
+    rect(x - width / 2 + 0.3, y - height / 2 + 0.8, width, height, { rx: round, fill: '#000', 'fill-opacity': 0.32 }),
+    block(0, { fill: bezel }),
+    block(0.6, { fill: face }),
+    block(0.6, { fill: 'url(#relief)', 'fill-opacity': 0.55 }),
+    block(2.2, { fill: face }),
+    block(2.2, { fill: '#fff', 'fill-opacity': 0.04 }),
+  ].join('');
+}
+
+/** A rectangular keycap, as wide and tall as `key` says. */
 function keycap(part) {
   const { x, y, key, cap, color, clear, oval, dish, point, bezel = '#141517' } = part,
     [width, height] = key;
@@ -798,6 +594,7 @@ function keycap(part) {
       'stroke-width': part.bezel && 0.3,
     });
   if (point) return arrowKey({ ...part, face, bezel });
+  if (part.grip === 'pad') return pad({ ...part, face, bezel });
   const block = (inset, attributes) =>
     rect(x - width / 2 + inset, y - height / 2 + inset, width - inset * 2, height - inset * 2, {
       rx: oval ? Math.min(width, height) / 2 - inset : Math.min(width, height) * 0.1,
@@ -885,6 +682,24 @@ function slotted({ x, y, shape, slot, color, markColor, grip: kind, rest = 0 }) 
         block({ fill: 'url(#relief)' }),
         block({ fill: 'url(#gloss)', 'fill-opacity': 0.6 }),
         rect(left + 0.15, along - capLength * 0.09, capWidth - 0.3, capLength * 0.18, { fill: ink }),
+      ],
+      { transform: turned },
+    );
+  }
+  // A tall cap, its flanks hollowed for a finger on each side of the travel.
+  if (kind === 'crossfader') {
+    const block = attributes => rect(left, top, capWidth, capLength, { rx: capLength * 0.24, ...attributes });
+    const flank = (from, attributes) =>
+      rect(left + capWidth * 0.04, from, capWidth * 0.92, capLength * 0.3, { rx: capLength * 0.14, ...attributes });
+    return group(
+      [
+        ...track,
+        rect(left + 0.4, top + 1, capWidth, capLength, { rx: capLength * 0.24, fill: '#000', 'fill-opacity': 0.34 }),
+        block({ fill: cap }),
+        block({ fill: 'none', stroke: 'url(#relief)', 'stroke-width': 0.6 }),
+        flank(top + capLength * 0.05, { fill: '#fff', 'fill-opacity': 0.1 }),
+        flank(top + capLength * 0.65, { fill: '#000', 'fill-opacity': 0.35 }),
+        rect(left + capWidth * 0.04, along - capLength * 0.05, capWidth * 0.92, capLength * 0.1, { fill: ink }),
       ],
       { transform: turned },
     );
@@ -1051,6 +866,10 @@ export function drawFlat(part) {
   return part.shape === 'touchpad' ? touchpad(part) : '';
 }
 
+/** The top of a key in its own colour, for lettering that lies on it: a view that builds the key lays this on its cap. */
+export const drawCapTop = ({ x, y, key: [width, height], color, cap }) =>
+  rect(x - width / 2, y - height / 2, width, height, { rx: 0.6, fill: color ?? cap });
+
 /** What a lamp is, seen from the front, by its `shape`; a round dome without one. */
 const LAMP_OUTLINES = {
   diamond: (x, y, r, attributes) =>
@@ -1076,7 +895,15 @@ const lensRings = (x, y, r) =>
     )
     .join('');
 
-export function drawLed({ x, y, d = 2.6, color, lit, shape }) {
+/** A lamp of diameter `d`, or a bar `w` wide and `h` high. */
+export function drawLed({ x, y, d = 2.6, w, h, color, lit, shape }) {
+  if (w)
+    return [
+      lit ? rect(x - w / 2 - 0.5, y - h / 2 - 0.5, w + 1, h + 1, { rx: 0.7, fill: color, 'fill-opacity': 0.28 }) : '',
+      rect(x - w / 2 - 0.15, y - h / 2 - 0.15, w + 0.3, h + 0.3, { rx: 0.35, fill: '#000', 'fill-opacity': 0.42 }),
+      rect(x - w / 2, y - h / 2, w, h, { rx: 0.25, fill: color }),
+      rect(x - w / 2, y - h / 2, w, h, { rx: 0.25, fill: 'url(#gloss)' }),
+    ].join('');
   const r = d / 2,
     outline = LAMP_OUTLINES[shape] ?? circle;
   return [

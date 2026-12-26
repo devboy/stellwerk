@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import type { Control, Definition, Instance, Port } from '../generated/contracts.ts';
 import { libraryModules } from '../model/testLibrary.ts';
 import { createHardwareBatches } from './hardwareBatches.ts';
-import { describePanelHardware, detentParts } from './hardwareParts.ts';
+import { describePanelHardware, keyTops, detentParts } from './hardwareParts.ts';
 import { createShapeLibrary } from './hardwareShapes.ts';
 import { createSurfaceLibrary } from './surfaces.ts';
 
@@ -273,6 +273,12 @@ test('a clear cap has a lamp, a pointed key is a triangle, and screw heads and n
     arrow.filter(part => part.shape === 'triangle').map(part => part.turn),
     [Math.PI / 2, Math.PI / 2],
   );
+  const drawnOnly = describePanelHardware(
+    { ...definitionWith([]), ports: [], screws: [], sockets: [{ socket: 'usb-a', x: 10, y: 40, widthMm: 14 }] },
+    instance,
+  );
+  assert.ok(drawnOnly.parts.some(part => part.position[0] === 10 && part.position[1] === -40));
+  assert.deepEqual(drawnOnly.sites, []);
   const port = { id: 'p', label: '', xMm: 10, yMm: 100, direction: 'in', nutColor: '#141416' } as Port;
   const { parts } = describePanelHardware(
     { ...definitionWith([]), ports: [port], screws: [], screwHeads: [{ x: 5, y: 40, diameterMm: 7 }] },
@@ -318,4 +324,49 @@ test('a knob looks as the library says, and else is black plastic', () => {
     ['plastic', 0x141517],
     ['metal', 0xb2b5b8],
   ]);
+});
+
+test('the sockets of gear: pins stand in an output and holes lie in an input, and phono jacks stand out', () => {
+  const at = (port: Partial<Port>) =>
+    describePanelHardware(
+      { ...definitionWith([]), screws: [], ports: [{ id: 'p', label: '', xMm: 20, yMm: 60, ...port } as Port] },
+      instance,
+    );
+  const pins = (direction: Port['direction']) =>
+    at({ diameterMm: 24, socket: 'xlr', direction }).parts.filter(
+      ({ shape, scale }) => (shape === 'button' || shape === 'disc') && scale[0] < 3,
+    );
+  assert.deepEqual(
+    pins('out').map(({ finish }) => finish),
+    ['nickel', 'nickel', 'nickel'],
+  );
+  assert.deepEqual(
+    pins('in').map(({ finish }) => finish),
+    ['bore', 'bore', 'bore'],
+  );
+  assert.ok(at({ diameterMm: 24, socket: 'combo' }).parts.some(({ scale }) => scale[0] === 6.35));
+  const phono = at({ diameterMm: 8.3, socket: 'rca', color: '#c03030' });
+  assert.ok(phono.parts.some(({ color }) => color === 0xc03030));
+  assert.ok(phono.sites[0]!.volume!.depth > at({ diameterMm: 8.3 }).sites[0]!.volume!.depth);
+  assert.equal(at({ diameterMm: 9, socket: 'usb-c' }).parts[0]!.scale[1] < 4, true);
+});
+
+test('lettering lies on the tops of level keys, just above their caps', () => {
+  const keycap = { widthMm: 11, heightMm: 11 };
+  const keys = definitionWith([
+    { kind: 'button', keycap },
+    { kind: 'button', keycap, grip: 'pad' },
+    { kind: 'button', keycap: { ...keycap, point: 'left' } },
+    { kind: 'button', diameterMm: 8 },
+  ]);
+  const caps = describePanelHardware(keys, instance).parts.filter(
+    ({ shape, scale }) => (shape === 'keycap' || shape === 'pad') && scale[2] > 2,
+  );
+  const tops = keyTops(keys);
+  assert.equal(tops.length, 2);
+  tops.forEach(({ z, width }, index) => {
+    const { position, scale } = caps[index]!;
+    assert.ok(z > position[2] + scale[2] && z < position[2] + scale[2] + 0.1);
+    assert.ok(width < scale[0]);
+  });
 });

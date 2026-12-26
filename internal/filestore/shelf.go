@@ -26,8 +26,8 @@ type shelf struct {
 }
 
 // OpenPlanning keeps versions and patches in dir beside the rack.
-func OpenPlanning(dir string, rack *project.Service, follows library.Catalog) *planning.Store {
-	return planning.Open(&shelf{dir: dir, follows: follows}, rack)
+func OpenPlanning(dir string, rack *project.Service, follows library.Catalog, desks planning.Desks) *planning.Store {
+	return planning.Open(&shelf{dir: dir, follows: follows}, rack, desks)
 }
 
 func (s *shelf) listPath() string             { return filepath.Join(s.dir, "workspace.json") }

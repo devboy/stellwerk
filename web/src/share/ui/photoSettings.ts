@@ -2,6 +2,7 @@ import { STOPS } from '../darkroom/lens.ts';
 import { FILM_FORMATS, FORMATS, type Enlargement, type FormatId } from '../studio/formats.ts';
 import { MOODS, moodOf, type MoodId } from '../studio/moods.ts';
 import type { FilmId } from '../film/films.ts';
+import type { Of } from '../studio/subjects.ts';
 
 export type Kind = 'photo' | 'film';
 /** All cables, or those of one tag by its position. */
@@ -11,6 +12,8 @@ export const OPENINGS: readonly (number | null)[] = [null, ...[...STOPS].reverse
 
 export type Settings = {
   kind: Kind;
+  /** Offered only where more than the rack at hand stands on the desk. */
+  of: Of;
   format: FormatId;
   mood: MoodId;
   highlight: Highlight;
@@ -26,6 +29,7 @@ export type Settings = {
 
 export const START: Omit<Settings, 'title' | 'detail'> = {
   kind: 'photo',
+  of: 'desk',
   format: '4:5',
   mood: 'studio',
   highlight: 'all',

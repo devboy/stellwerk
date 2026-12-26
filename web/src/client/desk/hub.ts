@@ -2,7 +2,15 @@
  * The open documents: which one is at hand, which share a desk and with it a journal, and how long one that was open
  * stays warm. A rack is a document; a desk will be one more.
  */
-import { createJournal, type Journal, type Part, type Undoable, type Way } from './journal.ts';
+import {
+  createJournal,
+  type Gone,
+  type Journal,
+  type KeptStacks,
+  type Part,
+  type Undoable,
+  type Way,
+} from './journal.ts';
 
 export type HeldDocument = Undoable & {
   /** Reads what is stored, with its history; again, it brings itself up to date. False if it cannot. */
@@ -26,9 +34,13 @@ type Options<D> = {
   refuse(why: string): void;
   /** What was last said to have gone wrong. */
   trouble(): string;
+  /** Where the journal of a desk is kept. */
+  journal?(desk: string): KeptStacks;
+  /** The documents that are gone for now; a journal passes them over. */
+  gone?: Gone;
 };
 
-export function createHub<D extends HeldDocument>({ create, warm, refuse, trouble }: Options<D>) {
+export function createHub<D extends HeldDocument>({ create, warm, refuse, trouble, journal: kept, gone }: Options<D>) {
   /** The one used longest ago comes first. */
   const held = new Map<string, { document: D; unheard: () => void }>();
   const desks = new Map<string, readonly string[]>(),
@@ -75,9 +87,12 @@ export function createHub<D extends HeldDocument>({ create, warm, refuse, troubl
     return null;
   }
   function journalOf(id: string): Journal {
-    const key = deskOf(id) ?? id;
+    const desk = deskOf(id),
+      key = desk ?? id;
     let journal = journals.get(key);
-    if (!journal) journals.set(key, (journal = createJournal(open)));
+    // A rack alone has its history, which says the same as a journal would.
+    if (!journal)
+      journals.set(key, (journal = createJournal(open, desk === undefined ? undefined : kept?.(desk), gone)));
     return journal;
   }
 
@@ -94,13 +109,13 @@ export function createHub<D extends HeldDocument>({ create, warm, refuse, troubl
         // Taking the parts back would wipe what was said about the one that failed.
         const why = trouble();
         for (const part of made.reverse()) await (await open(part.id))?.step('undo', true);
-        journal.did([]);
+        await journal.did([]);
         if (why) refuse(why);
         return false;
       }
       made.push({ id, from, to: document.revision() });
     }
-    journal.did(made);
+    await journal.did(made);
     return true;
   }
 
@@ -111,6 +126,7 @@ export function createHub<D extends HeldDocument>({ create, warm, refuse, troubl
         listeners.delete(listener);
       };
     },
+    atHandId: () => atHand,
     atHand: (): D | null => (atHand === null ? null : held.get(atHand)!.document),
     opening: () => opening > 0,
     /**
@@ -152,9 +168,18 @@ export function createHub<D extends HeldDocument>({ create, warm, refuse, troubl
       else desks.delete(desk);
     },
     together,
+    open,
+    /** The one with this id, if it is held. */
+    document: (id: string): D | null => held.get(id)?.document ?? null,
+    /** The documents that are open on the desk at hand, the one at hand among them. */
+    beside: (): D[] => (atHand === null ? [] : beside(atHand).flatMap(id => held.get(id)?.document ?? [])),
     /** Makes one step in the document at hand. */
     async make(make: (document: D) => Promise<boolean>): Promise<boolean> {
       return atHand === null ? false : together([{ id: atHand, make }]);
+    },
+    /** The documents the next step that way would change, by their ids. */
+    async upcoming(way: Way): Promise<readonly string[]> {
+      return atHand === null ? [] : journalOf(atHand).upcoming(way, atHand, beside(atHand).length === 1);
     },
     /** Takes back, or makes again, what was done last on the desk at hand. */
     async step(way: Way): Promise<boolean> {

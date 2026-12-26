@@ -11,10 +11,11 @@ export type JacksToKeepClear = { own: readonly ScreenPoint[]; others: readonly S
  *
  * - `module-grip` lies over the top edge of its module, `plug-grip` beside its plug.
  * - `menu` stands near its cable and covers no jack it can leave free.
+ * - `spot` stands with its middle where its box is, but stays in view and above the line at the bottom.
  * - `label` names what it stands beside, outside of it so that it hides no jacks.
  */
 export type Floating = { key: string; box: ScreenBox | null; size: Size } & (
-  { as: 'module-grip' | 'plug-grip' | 'label' } | { as: 'menu'; jacks?: JacksToKeepClear }
+  { as: 'module-grip' | 'plug-grip' | 'label' | 'spot' } | { as: 'menu'; jacks?: JacksToKeepClear }
 );
 
 /** Distances of the design. At the bottom edge lies the line that says what can be done. */
@@ -240,7 +241,10 @@ export function createArrangement() {
         continue;
       }
       let at: ScreenPoint;
-      if (item.as === 'module-grip') at = inside(moduleGripAt(box, size), size, view);
+      if (item.as === 'spot') {
+        const middle = { left: (box.left + box.right - size.width) / 2, top: (box.top + box.bottom - size.height) / 2 };
+        at = inside(middle, size, view, distances().hints);
+      } else if (item.as === 'module-grip') at = inside(moduleGripAt(box, size), size, view);
       else if (item.as === 'plug-grip') {
         const options = plugGripPlaces(box, size).map(option => inside(option, size, view));
         at = options.find(option => !crowded(boxAt(option, size), taken)) ?? options[0]!;

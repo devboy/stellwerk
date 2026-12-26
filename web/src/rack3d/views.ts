@@ -12,10 +12,18 @@ export type Framing =
   | { kind: 'modules'; ids: readonly string[] }
   | { kind: 'holder' }
   | { kind: 'home' }
+  /** All that stands on the desk, seen from in front of it. */
+  | { kind: 'desk' }
+  /** One thing on the desk, from its own front. */
+  | { kind: 'thing'; id: string }
   | { kind: 'found' };
 
 /** The rack with the cable holder beside it and the modules on the desk: where everything begins, and where the camera comes home to. */
 export const HOME_VIEW = { yaw: 0.2, pitch: 0.26, margin: 1.04 };
+/** The whole desk is looked down on, so that what stands further back is seen too. */
+export const DESK_VIEW = { yaw: 0.12, pitch: 0.55, margin: 1.06 };
+/** A device is flat, so it is looked at from above its front. */
+export const THING_VIEW = { yaw: 0.14, pitch: 0.7, margin: 1.5 };
 
 export const RACK_VIEWS: Record<RackView, { yaw: number; pitch: number; margin: number }> = {
   isometric: { yaw: 0.34, pitch: 0.28, margin: 1.12 },

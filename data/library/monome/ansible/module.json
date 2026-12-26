@@ -129,6 +129,18 @@
       "diameterMm": 8,
       "nut": "hex",
       "turnDeg": 0
+    },
+    {
+      "id": "usbHost",
+      "label": "USB host",
+      "xMm": 10.2,
+      "yMm": 117.15,
+      "direction": "both",
+      "signal": "USB / MIDI",
+      "diameterMm": 12.8,
+      "socket": "usb-a",
+      "turnDeg": 180,
+      "color": "#3a3d40"
     }
   ],
   "controls": [

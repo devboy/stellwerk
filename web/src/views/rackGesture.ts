@@ -1,6 +1,7 @@
 import type { Endpoint } from '../generated/contracts.ts';
 import type { CableSide } from '../model/cableInHand.ts';
 import type { CableTarget, PlugTarget } from '../model/patchTarget.ts';
+import type { DeskTarget } from './desk.ts';
 
 type OnModule = { instanceId: string };
 /** What lies under the pointer. A part of a module is on that module. */
@@ -10,6 +11,8 @@ export type RackTarget =
   | PlugTarget
   | CableTarget
   | { on: 'holder'; color: string }
+  /** Something of the desk beside the rack at hand. */
+  | { on: 'desk'; at: DeskTarget }
   | { on: 'nothing' };
 
 /** A knob, slider or switch being turned by a drag that began on it. */
@@ -35,7 +38,8 @@ export type ClickMeaning =
   | 'plug-in'
   | 'miss-jack'
   | 'put-back'
-  | 'put-down';
+  | 'put-down'
+  | 'desk';
 export type PressMeaning = { drag: DragMeaning; click: ClickMeaning | null };
 
 export type PressInput = {
@@ -53,6 +57,7 @@ export type PressInput = {
 
 function clickWithEmptyHand(target: RackTarget, shift: boolean): ClickMeaning | null {
   if (target.on === 'holder') return 'take-loose';
+  if (target.on === 'desk') return 'desk';
   if (shift) return target.on === 'plug' || target.on === 'cable' ? 'extend-cable' : moduleOf(target) ? 'extend' : null;
   switch (target.on) {
     case 'nothing':
@@ -70,6 +75,7 @@ function clickWithEmptyHand(target: RackTarget, shift: boolean): ClickMeaning | 
 
 function clickWithCable(target: RackTarget): ClickMeaning {
   if (target.on === 'holder') return 'put-back';
+  if (target.on === 'desk') return 'desk';
   // A click that just misses a jack must not cost the user the cable in hand.
   return target.on === 'jack' || target.on === 'plug' ? 'plug-in' : 'miss-jack';
 }
@@ -97,12 +103,15 @@ export function meaningOfPress({
       ? 'box'
       : turns
         ? 'turn'
-        : pulls && (target.on === 'plug' || target.on === 'holder')
+        : pulls && (target.on === 'plug' || target.on === 'holder' || deskPlug(target))
           ? 'pull'
           : 'camera',
     click: clickWithEmptyHand(target, shift),
   };
 }
+
+/** A plug of a cable between things. */
+const deskPlug = (target: RackTarget) => target.on === 'desk' && target.at.on === 'plug';
 
 /** Whether someone who drags like this expects the thing itself to come along, where only the camera moves. */
 export const wantsToMove = (target: RackTarget, hand: HandFull, { drag }: PressMeaning) =>
@@ -115,7 +124,7 @@ export function cursorOver(target: RackTarget, hand: HandFull): RackCursor {
   if (hand === 'modules') return 'grabbing';
   if (hand === 'cable')
     return target.on === 'jack' || target.on === 'plug' ? 'crosshair' : target.on === 'holder' ? 'pointer' : 'default';
-  return target.on === 'plug' || target.on === 'holder'
+  return target.on === 'plug' || target.on === 'holder' || deskPlug(target)
     ? 'grab'
     : target.on === 'panel' || target.on === 'nothing'
       ? 'default'
@@ -149,6 +158,8 @@ export type RackHandlers = {
   turnOf(target: RackTarget): Turn | null;
   onPutBack(): void;
   onPutDown(): void;
+  /** A click on the desk beside the rack at hand; only a view that shows a desk finds one. */
+  onDeskClick?(at: DeskTarget, shift: boolean): void;
 };
 
 export function performClick(handlers: RackHandlers, click: ClickMeaning | null, target: RackTarget, shift = false) {
@@ -165,6 +176,9 @@ export function performClick(handlers: RackHandlers, click: ClickMeaning | null,
       return handlers.onPutBack();
     case 'put-down':
       return handlers.onPutDown();
+    case 'desk':
+      if (target.on === 'desk') handlers.onDeskClick?.(target.at, shift);
+      return;
     case 'select':
     case 'extend':
       if (module) handlers.onSelect(module, click === 'extend');
@@ -186,7 +200,7 @@ export function performClick(handlers: RackHandlers, click: ClickMeaning | null,
   }
 }
 
-type Pulling = Pick<RackHandlers, 'onDropPlug' | 'onTakeLoose'> & {
+type Pulling = Pick<RackHandlers, 'onDropPlug' | 'onTakeLoose' | 'onDeskClick'> & {
   onPullPlug(cableId: string, side: CableSide): void;
 };
 
@@ -194,15 +208,22 @@ type Pulling = Pick<RackHandlers, 'onDropPlug' | 'onTakeLoose'> & {
 export function pullFrom(handlers: Pulling, from: RackTarget) {
   if (from.on === 'plug') handlers.onPullPlug(from.cableId, from.side);
   else if (from.on === 'holder') handlers.onTakeLoose(from.color);
+  else if (from.on === 'desk' && from.at.on === 'plug') handlers.onPullPlug(from.at.cable, from.at.side);
 }
 
 /** What ends a press that began on a grip: only what puts the thing somewhere, or back on the holder. */
-export const endsCarrying = (click: ClickMeaning | null) =>
-  click === 'plug-in' || click === 'put-down' || click === 'put-back';
+export const endsCarrying = (click: ClickMeaning | null, target: RackTarget) =>
+  click === 'plug-in' ||
+  click === 'put-down' ||
+  click === 'put-back' ||
+  (click === 'desk' && target.on === 'desk' && target.at.on === 'jack');
 
 /** Lets go of it. A cable that hardly left the holder was meant to be clicked and stays in the hand. */
 export function letGo(handlers: Pulling, from: RackTarget, target: RackTarget, away: boolean) {
-  if (away || from.on !== 'holder') handlers.onDropPlug(jackToDropOn(target, away));
+  if (!away && from.on === 'holder') return;
+  // On a jack of another thing the desk plugs it in, as a click would.
+  if (away && target.on === 'desk' && target.at.on === 'jack') handlers.onDeskClick?.(target.at, false);
+  else handlers.onDropPlug(jackToDropOn(target, away));
 }
 
 /** The jack a dragged plug goes into when it is let go here, or null if it goes back. */

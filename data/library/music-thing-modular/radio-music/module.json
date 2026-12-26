@@ -66,6 +66,17 @@
       "direction": "out",
       "signal": "audio",
       "diameterMm": 8
+    },
+    {
+      "id": "usb",
+      "label": "8mu",
+      "xMm": 3.5,
+      "yMm": 36.3,
+      "direction": "both",
+      "signal": "USB / MIDI",
+      "diameterMm": 9,
+      "socket": "usb-c",
+      "turnDeg": 90
     }
   ],
   "controls": [

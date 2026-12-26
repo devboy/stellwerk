@@ -5,9 +5,7 @@
    "ink": "#19191b",
    "band": "#1c1c1f",
    "rev": "#f4f4f2",
-   "finish": "brushed",
-   "hole": "#111113",
-   "pin": "#d4b24c"
+   "finish": "brushed"
   }
  },
  "maker": "",
@@ -432,78 +430,6 @@
    ],
    "fill": "$ink",
    "color": "$ink"
-  },
-  {
-   "dot": [
-    15.24,
-    77.8
-   ],
-   "r": 8.3,
-   "color": "$hole",
-   "over": true
-  },
-  {
-   "dot": [
-    11.14,
-    77.8
-   ],
-   "r": 0.85,
-   "color": "$pin",
-   "over": true
-  },
-  {
-   "dot": [
-    19.34,
-    77.8
-   ],
-   "r": 0.85,
-   "color": "$pin",
-   "over": true
-  },
-  {
-   "dot": [
-    15.24,
-    81.7
-   ],
-   "r": 0.85,
-   "color": "$pin",
-   "over": true
-  },
-  {
-   "dot": [
-    15.24,
-    105.3
-   ],
-   "r": 8.3,
-   "color": "$hole",
-   "over": true
-  },
-  {
-   "dot": [
-    11.14,
-    105.3
-   ],
-   "r": 0.85,
-   "color": "$pin",
-   "over": true
-  },
-  {
-   "dot": [
-    19.34,
-    105.3
-   ],
-   "r": 0.85,
-   "color": "$pin",
-   "over": true
-  },
-  {
-   "dot": [
-    15.24,
-    109.2
-   ],
-   "r": 0.85,
-   "color": "$pin",
-   "over": true
   },
   {
    "box": [

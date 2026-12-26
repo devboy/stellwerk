@@ -6,10 +6,9 @@
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,
-  "description": "A passive breakout for the OXI ONE MKII sequencer that brings its eight CV and eight gate outputs, clock and reset into the rack over one HDMI cable. It only works with that sequencer.",
+  "description": "A passive breakout for the OXI ONE MKII sequencer that brings its eight CV and eight gate outputs, clock and reset into the rack over one HDMI cable. It works with that sequencer, or in pairs as a link between two racks.",
   "does": [
-    "connection",
-    "sequencer"
+    "connection"
   ],
   "passive": true,
   "ports": [
@@ -174,6 +173,16 @@
       "direction": "out",
       "signal": "trigger",
       "diameterMm": 8
+    },
+    {
+      "id": "hdmi",
+      "label": "HDMI",
+      "xMm": 15.2,
+      "yMm": 114.7,
+      "direction": "in",
+      "signal": "CV / gate / clock",
+      "diameterMm": 15.4,
+      "socket": "hdmi"
     }
   ],
   "controls": [],

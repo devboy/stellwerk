@@ -54,7 +54,7 @@ export const LIT = {
   /** Between modules that stand in front of the rack. */ cables: 0.9,
 } as const;
 
-export const LINES = { edge: 0xfbfaf6, warn: 0xffb52e, refuse: 0xff6a57 } as const;
+export const LINES = { edge: 0xfbfaf6, muted: 0x8d9298, warn: 0xffb52e, refuse: 0xff6a57 } as const;
 
 /** How far a module comes out of the rack towards the user. */
 export const FORWARD = { selected: 16, companion: 9, landing: 26 } as const;

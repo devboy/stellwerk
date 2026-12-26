@@ -8,7 +8,7 @@ import { aspectOf, formatOf, type Size } from '../studio/formats.ts';
 import { moodOf } from '../studio/moods.ts';
 import type { PhotoStudio } from '../studio/photoStudio.ts';
 import { compose, heroShot, type View } from '../studio/shots.ts';
-import { rackSubject } from '../studio/subjects.ts';
+import { wholeOf } from '../studio/subjects.ts';
 
 export type PageFile = { name: string; content: Blob };
 export type PageProgress = (label: string, part: number | null) => void;
@@ -28,11 +28,12 @@ const MOOD = moodOf('golden');
 /** The rack stands in the upper part, because the title is written over the lower one. */
 const cover = ({ set: { scene, project } }: PhotoStudio, size: Size) => {
   const aspect = aspectOf(size),
-    tall = aspect < 1;
-  return compose(rackSubject(scene, project, !tall), { yaw: tall ? -0.42 : 0.3, pitch: 0.3 }, aspect, {
+    tall = aspect < 1,
+    whole = wholeOf(scene, project, 'desk');
+  return compose(whole.body(!tall), { yaw: tall ? -0.42 : 0.3, pitch: whole.wide ? 0.5 : 0.3 }, aspect, {
     focalMm: 50,
     stop: 2,
-    fill: tall ? 0.94 : 0.8,
+    fill: tall && !whole.wide ? 0.94 : 0.8,
     offset: [tall ? -0.06 : 0, tall ? 0.02 : 0.13],
   });
 };
@@ -69,7 +70,8 @@ export function createPageCamera(studio: PhotoStudio, addedPictures: boolean, si
     async *turn(onPart: (part: number) => void): AsyncGenerator<PageFile> {
       await arrange();
       const { scene, project } = set,
-        middle = compose(rackSubject(scene, project, false), { yaw: 0, pitch: 0.34 }, aspectOf(TURN), {
+        whole = wholeOf(scene, project, 'desk'),
+        middle = compose(whole.body(false), { yaw: 0, pitch: whole.wide ? 0.55 : 0.34 }, aspectOf(TURN), {
           focalMm: 50,
           stop: 5.6,
           fill: 0.8,
@@ -108,6 +110,7 @@ export function createPageCamera(studio: PhotoStudio, addedPictures: boolean, si
             seconds: FILM_SECONDS,
             look: MOOD.look,
             among: null,
+            of: 'desk',
             soft: true,
             caption: null,
             bitsPerPixel: FOR_THE_WEB,

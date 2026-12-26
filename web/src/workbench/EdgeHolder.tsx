@@ -2,7 +2,7 @@ import { useEffect, useRef, type MouseEvent as ReactMouseEvent, type PointerEven
 import { following, Keys } from '../design';
 import { HOLDER } from '../views/covering';
 import { beginPress } from '../views/rackGesture';
-import { PALETTE } from '../model/commands';
+import { colorKey, colorName, PALETTE, rimStyle } from '../model/cableColor';
 import './workbench.css';
 
 const COLUMN = 17,
@@ -82,13 +82,18 @@ export function EdgeHolder({
         if (full && !slipped(event)) onPutBack();
       }}
     >
-      <div className="edge-holder__rail" aria-hidden="true" />
+      <div
+        className="edge-holder__rail"
+        aria-hidden="true"
+        style={{ width: following(PALETTE.length * COLUMN + 12) }}
+      />
       {PALETTE.map((item, index) => (
         <button
           key={item}
           type="button"
-          title={full ? 'Put the cable back' : `Take a cable (${index + 1})`}
-          aria-label={full ? 'Put the cable back' : `Take a cable, colour ${index + 1}`}
+          title={full ? 'Put the cable back' : `Take a ${colorName(item)} cable (${colorKey(index)})`}
+          aria-label={full ? 'Put the cable back' : `Take a cable, colour ${index + 1}, ${colorName(item)}`}
+          style={rimStyle(item)}
           data-last={item === color || undefined}
           data-taken={item === taken || undefined}
           data-color={item}

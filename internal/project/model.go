@@ -79,8 +79,13 @@ type Port struct {
 	// NutColor is the finish of a nut that is not bare metal.
 	NutColor string `json:"nutColor,omitempty" yaml:"nutColor,omitempty"`
 	// Socket is "din" for a five-pin DIN socket on a metal flange with screws or "din-ring" for one in a plain round ring,
-	// DiameterMM then being the flange or ring, "6.35" for a quarter-inch jack or "bnc" for a bayonet socket.
-	Socket string `json:"socket,omitempty" yaml:"socket,omitempty"`
+	// DiameterMM then being the flange or ring, or "6.35" for a quarter-inch jack, "rca" for a phono jack in Color, "xlr"
+	// for a three-pin socket (an output has pins, an input holes), "combo" for one that takes XLR and quarter-inch,
+	// "bnc" for a bayonet socket, "usb-a", "usb-b", "usb-c", "usb-mini" or "usb-micro", "hdmi" of any size, or "toslink"
+	// for an optical one; DiameterMM is the width of the last three kinds.
+	Socket Socket `json:"socket,omitempty" yaml:"socket,omitempty"`
+	// MidiType is how a MIDI jack of 3.5 or 6.35 mm is wired, "A" or "B" or "switchable"; empty where no source says.
+	MidiType MidiType `json:"midiType,omitempty" yaml:"midiType,omitempty"`
 	// Kept marks a jack the library no longer has, which a rack holds on to for its cable.
 	Kept bool `json:"kept,omitempty" yaml:"kept,omitempty"`
 }
@@ -103,6 +108,17 @@ type ScrewHead struct {
 	Color      string  `json:"color,omitempty" yaml:"color,omitempty"`
 	// Drive is what turns it: "slot" or "hex"; a cross without one.
 	Drive string `json:"drive,omitempty" yaml:"drive,omitempty"`
+}
+
+// PanelSocket is a socket seen on the panel that no patch cable goes into, such as one for a memory stick.
+type PanelSocket struct {
+	// Socket is a kind a Port can have.
+	Socket  Socket  `json:"socket" yaml:"socket"`
+	X       float64 `json:"x" yaml:"x"`
+	Y       float64 `json:"y" yaml:"y"`
+	WidthMM float64 `json:"widthMm" yaml:"widthMm"`
+	TurnDeg float64 `json:"turnDeg,omitempty" yaml:"turnDeg,omitempty"`
+	Color   string  `json:"color,omitempty" yaml:"color,omitempty"`
 }
 
 // Keycap is the cap of a rectangular button or touch key, or the rocker of a switch.
@@ -159,8 +175,9 @@ type Control struct {
 	CapFinish  Finish `json:"capFinish,omitempty" yaml:"capFinish,omitempty"`
 	BodyColor  string `json:"bodyColor,omitempty" yaml:"bodyColor,omitempty"`
 	BodyFinish Finish `json:"bodyFinish,omitempty" yaml:"bodyFinish,omitempty"`
-	// Grip is the outline of a knob, for a fader cap "ball" (oval), "lit" (a lamp in it) or "rounded", and for a joystick
-	// "stick" (a long one in a round well); Flutes how many cuts it has.
+	// Grip is the outline of a knob, for a fader cap "ball" (oval), "lit" (a lamp in it), "rounded" or "crossfader" (tall,
+	// hollowed for a finger on each side), for a joystick "stick" (a long one in a round well), and for a button with a
+	// keycap "pad" (soft, to be played); Flutes how many cuts it has.
 	Grip   string `json:"grip,omitempty" yaml:"grip,omitempty"`
 	Flutes int    `json:"flutes,omitempty" yaml:"flutes,omitempty"`
 	// Mark is how a knob shows where it points.
@@ -207,8 +224,9 @@ type Definition struct {
 	ModelAsset       *Asset       `json:"modelAsset,omitempty" yaml:"modelAsset,omitempty"`
 	AnnotationStatus string       `json:"annotationStatus,omitempty" yaml:"annotationStatus,omitempty"`
 	// Screens are the glass areas in panel millimetres.
-	Screens    *[]Display  `json:"screens,omitempty" yaml:"screens,omitempty"`
-	ScrewHeads []ScrewHead `json:"screwHeads,omitempty" yaml:"screwHeads,omitempty"`
+	Screens    *[]Display    `json:"screens,omitempty" yaml:"screens,omitempty"`
+	ScrewHeads []ScrewHead   `json:"screwHeads,omitempty" yaml:"screwHeads,omitempty"`
+	Sockets    []PanelSocket `json:"sockets,omitempty" yaml:"sockets,omitempty"`
 	// ScrewColor is the finish of the mounting screws where they are not bare metal.
 	ScrewColor string `json:"screwColor,omitempty" yaml:"screwColor,omitempty"`
 	// Screws are the mounting screws in panel millimetres. Absent places them by width; empty means none.

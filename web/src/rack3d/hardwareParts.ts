@@ -1,5 +1,6 @@
 import type { Control, Definition, Instance, Keycap, Port, Skirt } from '../generated/contracts.ts';
 import { concentricControlRings } from '../hardware/concentricControls.ts';
+import { FLAT_SOCKETS, XLR_CONTACTS } from '../hardware/socketShapes.ts';
 import {
   anchorOutlines,
   keycapCornerMm,
@@ -83,16 +84,17 @@ const QUARTER_INCH_MM = 6.35;
 const JACK_SEAT = PANEL_FRONT_Z + NUT_HEIGHT;
 const BNC_HEIGHT = 7;
 const WHITE_INSULATOR = colorValue('#e9e9e6');
-/** What a jack is built as, by its socket; without one it is a small jack. */
-const socketParts = (socket: string | undefined) =>
-  socket === 'bnc' ? bncParts : socket?.startsWith('din') ? dinParts : jackParts;
 const CAP_BLACK = colorValue(BLACK_CAP);
 
 const knobHeight = (diameter: number) => Math.min(16, Math.max(5.5, diameter * 0.55 + 3));
 
+/** What of a port, or of a socket that is none, says how it is built. */
+type SocketLook = Pick<Port, 'socket' | 'turnDeg' | 'color' | 'nut' | 'sleeveColor' | 'nutColor'> &
+  Partial<Pick<Port, 'direction'>>;
+
 /** A coloured jack is a collar with a smaller nut in it; together they are as wide as a metal one. */
-function jackParts(x: number, y: number, diameter: number, port: Port): HardwarePart[] {
-  const { color, nut: kind, sleeveColor, nutColor, socket, turnDeg = 8 } = port;
+function jackParts(x: number, y: number, diameter: number, look: SocketLook): HardwarePart[] {
+  const { color, nut: kind, sleeveColor, nutColor, socket, turnDeg = 8 } = look;
   const large = socket === '6.35';
   const nut = color ? diameter * (large ? 0.82 : JACK_NUT_SHARE) : diameter;
   // A quarter-inch jack has its wide hole whatever the size of its nut; the collar or a bare ring lines it.
@@ -166,7 +168,7 @@ function jackParts(x: number, y: number, diameter: number, port: Port): Hardware
 }
 
 /** A bayonet socket: a metal barrel with its two studs, a white insulator and the hole for the pin. */
-function bncParts(x: number, y: number, diameter: number, { turnDeg = 0 }: Port): HardwarePart[] {
+function bncParts(x: number, y: number, diameter: number, { turnDeg = 0 }: SocketLook): HardwarePart[] {
   const top = PANEL_FRONT_Z + BNC_HEIGHT;
   const studs = [turnDeg - 90, turnDeg + 90].map((degrees): HardwarePart => {
     const angle = (degrees * Math.PI) / 180;
@@ -201,7 +203,7 @@ function bncParts(x: number, y: number, diameter: number, { turnDeg = 0 }: Port)
  * A five-pin DIN socket: five pins on a half circle in the black insert, on a metal flange with its two screws, or as
  * "din-ring" in a wide round ring, whose top they lie below.
  */
-function dinParts(x: number, y: number, diameter: number, { color, socket, turnDeg = 0 }: Port): HardwarePart[] {
+function dinParts(x: number, y: number, diameter: number, { color, socket, turnDeg = 0 }: SocketLook): HardwarePart[] {
   const ring = socket === 'din-ring',
     radius = diameter / 2,
     top = PANEL_FRONT_Z + NUT_HEIGHT * (ring ? 0.8 : 1),
@@ -264,6 +266,157 @@ function dinParts(x: number, y: number, diameter: number, { color, socket, turnD
     })),
   ];
 }
+
+/** An XLR socket: a wide ring around an insert with pins in an output and holes in an input; "combo" takes a quarter-inch plug too. */
+function xlrParts(
+  x: number,
+  y: number,
+  diameter: number,
+  { color = '#17181a', direction, socket, turnDeg = 0 }: SocketLook,
+): HardwarePart[] {
+  const input = direction !== 'out',
+    top = PANEL_FRONT_Z + NUT_HEIGHT * 0.8;
+  /** A spot `share` of the diameter from the middle, at a clock angle from the key. */
+  const at = (degrees: number, share: number) => {
+    const angle = ((degrees + turnDeg) * Math.PI) / 180;
+    return [x + Math.sin(angle) * diameter * share, y + Math.cos(angle) * diameter * share] as const;
+  };
+  return [
+    {
+      shape: 'hoop',
+      finish: 'plastic',
+      color: colorValue(color),
+      position: [x, y, PANEL_FRONT_Z],
+      scale: [diameter, diameter, NUT_HEIGHT],
+    },
+    {
+      shape: 'capInsert',
+      ...(input ? ({ finish: 'plastic', color: 0x232528 } as const) : ({ finish: 'bore' } as const)),
+      position: [x, y, PANEL_FRONT_Z],
+      scale: [diameter * 0.78, diameter * 0.78, input ? NUT_HEIGHT * 0.8 : 0.2],
+    },
+    {
+      shape: 'box',
+      finish: input ? 'bore' : 'steel',
+      position: [...at(0, 0.35), input ? top : PANEL_FRONT_Z + 0.2],
+      scale: [diameter * 0.12, diameter * 0.08, 0.1],
+      turn: (-turnDeg * Math.PI) / 180,
+    },
+    ...XLR_CONTACTS[socket === 'combo' ? 'combo' : 'xlr'].map((degrees): HardwarePart => {
+      const spot = at(degrees, 0.23);
+      return input
+        ? { shape: 'disc', finish: 'bore', position: [...spot, top + 0.03], scale: [diameter * 0.1, diameter * 0.1, 1] }
+        : {
+            shape: 'button',
+            finish: 'nickel',
+            position: [...spot, PANEL_FRONT_Z],
+            scale: [diameter * 0.1, diameter * 0.1, NUT_HEIGHT * 0.9],
+          };
+    }),
+    ...(socket === 'combo'
+      ? ([
+          {
+            shape: 'disc',
+            finish: 'bore',
+            position: [x, y, top + 0.05],
+            scale: [QUARTER_INCH_MM, QUARTER_INCH_MM, 1],
+          },
+        ] satisfies HardwarePart[])
+      : []),
+  ];
+}
+
+/** How far the shell of a phono jack stands out. */
+const RCA_HEIGHT = 7.5;
+
+/** A phono jack: a bright shell filled with an insulator in the colour of its channel. */
+function rcaParts(x: number, y: number, diameter: number, { color = '#e9e9e6' }: SocketLook): HardwarePart[] {
+  const centre = diameter * 0.36;
+  return [
+    { shape: 'nut', finish: 'nickel', position: [x, y, PANEL_FRONT_Z], scale: [diameter * 1.25, diameter * 1.25, 1.2] },
+    { shape: 'sleeve', finish: 'nickel', position: [x, y, PANEL_FRONT_Z], scale: [diameter, diameter, RCA_HEIGHT] },
+    {
+      shape: 'capInsert',
+      finish: 'plastic',
+      color: colorValue(color),
+      position: [x, y, PANEL_FRONT_Z],
+      scale: [diameter * 0.76, diameter * 0.76, RCA_HEIGHT - 0.5],
+    },
+    {
+      shape: 'disc',
+      finish: 'bore',
+      position: [x, y, PANEL_FRONT_Z + RCA_HEIGHT - 0.45],
+      scale: [centre, centre, 1],
+    },
+  ];
+}
+
+/** A USB or HDMI socket, lying unless turned: its shell, the hole and the tongue; the diameter is its width. */
+function flatParts(x: number, y: number, width: number, { socket, color, turnDeg = 0 }: SocketLook): HardwarePart[] {
+  const form = FLAT_SOCKETS[socket!]!,
+    angle = (turnDeg * Math.PI) / 180,
+    round = form.outline === 'oval';
+  const piece = (
+    shape: Shape,
+    across: number,
+    along: number,
+    down: number,
+    base: number,
+    rise: number,
+    made: Pick<HardwarePart, 'finish' | 'color'>,
+  ): HardwarePart => ({
+    shape,
+    ...made,
+    position: [x - Math.sin(angle) * width * down, y - Math.cos(angle) * width * down, PANEL_FRONT_Z + base],
+    scale: [width * across, width * along, rise],
+    turn: -angle,
+  });
+  // An oval is a domed bar stretched to each size; a cut outline is as wide as 1 and scaled alike both ways.
+  const cut = (part: 'Shell' | 'Hole', [across, along]: readonly [number, number], base: number, rise: number) => {
+    const made = { finish: part === 'Shell' ? 'nickel' : 'bore' } as const;
+    return round
+      ? piece('button', across, along, 0, base, rise, made)
+      : piece(`socket${part}/${socket!}`, 1, 1, 0, base, rise, made);
+  };
+  const tongue = { finish: 'plastic', color: colorValue(color ?? form.color) } as const;
+  return [
+    cut('Shell', [1, form.height], 0, 0.8),
+    cut('Hole', form.hole, 0.8, 0.02),
+    piece(round ? 'button' : 'box', ...form.tongue, 0.8, 0.05, tongue),
+  ];
+}
+
+/** An optical socket: a square black body and the door that closes its hole, in `color` where a cap sits in it. */
+function toslinkParts(x: number, y: number, width: number, { color, turnDeg = 0 }: SocketLook): HardwarePart[] {
+  const form = FLAT_SOCKETS.toslink!;
+  const piece = (side: number, base: number, rise: number, made: Pick<HardwarePart, 'finish' | 'color'>) => ({
+    shape: 'box' as const,
+    ...made,
+    position: [x, y, PANEL_FRONT_Z + base] as const,
+    scale: [width * side, width * side, rise] as const,
+    turn: (-turnDeg * Math.PI) / 180,
+  });
+  return [
+    piece(1, 0, 1.6, { finish: 'plastic', color: colorValue(form.body!) }),
+    piece(form.hole[0], 1.6, 0.02, { finish: 'bore' }),
+    piece(form.tongue[0], 1.6, 0.1, { finish: 'plastic', color: colorValue(color ?? form.color) }),
+  ];
+}
+
+/** What a jack is built as, by its socket; without one it is a small jack. */
+const SOCKET_PARTS: Record<string, typeof jackParts> = {
+  din: dinParts,
+  'din-ring': dinParts,
+  xlr: xlrParts,
+  combo: xlrParts,
+  rca: rcaParts,
+  bnc: bncParts,
+  ...Object.fromEntries(Object.keys(FLAT_SOCKETS).map(socket => [socket, flatParts])),
+  toslink: toslinkParts,
+};
+
+/** How far a socket stands out where that is more than a nut. */
+const SOCKET_HEIGHTS: Record<string, number> = { rca: RCA_HEIGHT, bnc: BNC_HEIGHT };
 
 const GRIP_SHAPES: Partial<Record<string, CutShape | 'knob' | 'knobSmooth'>> = {
   knurled: 'knob',
@@ -628,7 +781,7 @@ function keyParts(
       finish: keyFinish(look),
       color: look.cap,
       position: [x, y, PANEL_FRONT_Z],
-      scale: [width - 0.9, height - 0.9, 2.7],
+      scale: [width - KEY_RIM, height - KEY_RIM, KEY_HEIGHT],
     },
     ...(dish
       ? [
@@ -642,6 +795,25 @@ function keyParts(
       : []),
   ];
 }
+
+const KEY_HEIGHT = 2.7,
+  KEY_RIM = 0.9;
+
+/** The level top of every key that can carry lettering, just above its cap and clear of its rounded corners. */
+export const keyTops = (definition: Definition) =>
+  definition.controls.flatMap(({ kind, grip, keycap, xMm, yMm }) =>
+    kind !== 'button' || !keycap || keycap.oval || keycap.point || keycap.flat || keycap.dish
+      ? []
+      : [
+          {
+            x: xMm,
+            y: -yMm,
+            z: PANEL_FRONT_Z + (grip === 'pad' ? PAD_HEIGHT : KEY_HEIGHT) + 0.03,
+            width: (keycap.widthMm - KEY_RIM) * 0.88,
+            height: (keycap.heightMm - KEY_RIM) * 0.88,
+          },
+        ],
+  );
 
 /** A rocker on its frame, the end it leans to pressed in. Laid out to travel bottom to top, like a lever. */
 function rockerParts(
@@ -821,6 +993,67 @@ function roundedParts(
   ];
 }
 
+/** How far the cap of a crossfader stands out. */
+const CROSSFADER_HEIGHT = 9;
+
+/** A tall cap on a stem, hollowed for a finger on each side, with a line across its top. */
+function crossfaderParts(
+  x: number,
+  y: number,
+  { width, length, capWidth, capLength }: Slot,
+  travel: number,
+  color = BLACK_CAP,
+  markColor = markOn(color),
+): HardwarePart[] {
+  const capY = y + (travel - 0.5) * (length - capLength);
+  return [
+    { shape: 'box', finish: 'bore', position: [x, y, PANEL_FRONT_Z], scale: [width, length, 0.12] },
+    { shape: 'box', finish: 'steel', position: [x, capY, PANEL_FRONT_Z], scale: [Math.min(1.1, width), 2.2, 3] },
+    {
+      shape: 'crossfaderCap',
+      finish: 'plastic',
+      color: colorValue(color),
+      position: [x, capY, PANEL_FRONT_Z + 1],
+      scale: [capWidth, capLength, CROSSFADER_HEIGHT - 1],
+    },
+    {
+      shape: 'box',
+      finish: 'paint',
+      color: colorValue(markColor),
+      position: [x, capY, PANEL_FRONT_Z + CROSSFADER_HEIGHT - 0.05],
+      scale: [capWidth * 0.9, capLength * 0.09, 0.1],
+    },
+  ];
+}
+
+/** The caps that take the colour of a mark as well. */
+const MARKED_CAPS: Record<string, typeof litParts> = {
+  lit: litParts,
+  rounded: roundedParts,
+  crossfader: crossfaderParts,
+};
+
+/** A soft pad to be played: matt, on a rim of its own. */
+const PAD_HEIGHT = 3.6;
+function padParts(
+  x: number,
+  y: number,
+  { widthMm, heightMm }: Keycap,
+  look: ControlAppearance,
+  bezel?: string,
+): HardwarePart[] {
+  return [
+    { shape: 'keycap', ...rim(bezel), position: [x, y, PANEL_FRONT_Z], scale: [widthMm, heightMm, 1] },
+    {
+      shape: 'pad',
+      finish: 'paint',
+      color: look.cap,
+      position: [x, y, PANEL_FRONT_Z],
+      scale: [widthMm - 1.2, heightMm - 1.2, PAD_HEIGHT],
+    },
+  ];
+}
+
 /** How high the stick of a joystick stands. */
 const stickHeight = (diameter: number, long: boolean) =>
   long ? Math.min(30, diameter * 0.9) : Math.min(14, Math.max(6, diameter * 0.6));
@@ -950,7 +1183,7 @@ function keyVolume(keycap: Keycap, depth: number): SiteVolume {
 }
 
 /** Describes every jack and actuator on a module: where it is, what it is made of and how much room it takes. */
-export function describePanelHardware(definition: Definition, instance: Instance): PanelHardware {
+export function describePanelHardware(definition: Definition, instance: Pick<Instance, 'values'>): PanelHardware {
   const concentric = concentricControlRings(definition.controls);
   const sites: PanelSite[] = [];
   const parts: HardwarePart[] = [];
@@ -964,11 +1197,21 @@ export function describePanelHardware(definition: Definition, instance: Instance
       sites.push({ ...site, volume: null });
       continue;
     }
-    parts.push(...socketParts(port.socket)(x, y, diameter, port));
-    const depth = port.socket === 'bnc' ? BNC_HEIGHT : NUT_HEIGHT;
-    sites.push({ ...site, volume: { shape: 'round', width: diameter, height: diameter, depth } });
+    parts.push(...(SOCKET_PARTS[port.socket ?? ''] ?? jackParts)(x, y, diameter, port));
+    sites.push({
+      ...site,
+      volume: {
+        shape: 'round',
+        width: diameter,
+        height: diameter,
+        depth: SOCKET_HEIGHTS[port.socket ?? ''] ?? NUT_HEIGHT,
+      },
+    });
   }
 
+  // A socket no cable goes into is no site: it is only seen.
+  for (const socket of definition.sockets ?? [])
+    parts.push(...(SOCKET_PARTS[socket.socket] ?? jackParts)(socket.x, -socket.y, socket.widthMm, socket));
   const firstControlPart = parts.length;
   const builtDiameters = new Map<string, number>();
   const controls = definition.controls.filter(isIndependentPhysicalControl);
@@ -1002,17 +1245,17 @@ export function describePanelHardware(definition: Definition, instance: Instance
       if (slot.width > 0 && slot.length > 0) {
         const slide = physicalType === 'slide';
         const travel = slotTravel(control, instance);
-        const built =
-          control.grip === 'lit' || control.grip === 'rounded'
-            ? (control.grip === 'lit' ? litParts : roundedParts)(x, y, slot, travel, control.color, control.markColor)
-            : (control.grip === 'ball' ? ballParts : slide ? slideParts : faderParts)(
-                x,
-                y,
-                slot,
-                travel,
-                control.color,
-              );
-        volume = slotted(built, slot.angleDeg, Math.max(slot.width, slot.capWidth), slot.length, slide ? 2.8 : 4);
+        const marked = MARKED_CAPS[control.grip ?? ''];
+        const built = marked
+          ? marked(x, y, slot, travel, control.color, control.markColor)
+          : (control.grip === 'ball' ? ballParts : slide ? slideParts : faderParts)(x, y, slot, travel, control.color);
+        volume = slotted(
+          built,
+          slot.angleDeg,
+          Math.max(slot.width, slot.capWidth),
+          slot.length,
+          slide ? 2.8 : control.grip === 'crossfader' ? CROSSFADER_HEIGHT : 4,
+        );
       }
     } else if (control.kind === 'button') {
       if (control.keycap && physicalType === 'touchpad') {
@@ -1029,9 +1272,12 @@ export function describePanelHardware(definition: Definition, instance: Instance
       } else if (diameter > 0 && physicalType === 'touchpad') {
         parts.push(...touchpadParts(x, y, diameter));
         volume = round(diameter, 0.1);
+      } else if (control.keycap && control.grip === 'pad') {
+        parts.push(...padParts(x, y, control.keycap, lookOf(control), control.bezel));
+        volume = keyVolume(control.keycap, PAD_HEIGHT);
       } else if (control.keycap) {
         parts.push(...keyParts(x, y, control.keycap, lookOf(control), control.bezel));
-        volume = keyVolume(control.keycap, 2.7);
+        volume = keyVolume(control.keycap, KEY_HEIGHT);
       } else if (diameter > 0) {
         parts.push(...buttonParts(x, y, diameter, lookOf(control), control.bezel));
         volume = round(diameter, 2.7);

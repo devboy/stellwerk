@@ -1,5 +1,5 @@
 // Package archive is the file that holds racks with pictures of the user's own: everything there is, with versions and
-// patches, or one rack to hand to somebody. It is the way out of a browser or a data folder and into another one.
+// patches, or one rack to hand to somebody, or a desk with its racks. It is the way out of a browser or a data folder and into another one.
 package archive
 
 import (
@@ -14,6 +14,7 @@ import (
 	"slices"
 	"time"
 
+	"github.com/devboy/stellwerk/internal/desk"
 	"github.com/devboy/stellwerk/internal/panelimage"
 	"github.com/devboy/stellwerk/internal/planning"
 	"github.com/devboy/stellwerk/internal/project"
@@ -22,14 +23,15 @@ import (
 const (
 	// Format is the newest version of the file. A file says the oldest one that can say all of it, and from formatKinds on
 	// also what it holds.
-	Format      = 2
+	Format      = 3
 	formatPlain = 1
 	formatKinds = 2
+	formatDesks = 3
 	// MaxBytes is the largest file.
 	MaxBytes   = 512 << 20
 	maxContent = 128 << 20
 	maxEntries = 20000
-	manifest   = "stellwerk.json"
+	Manifest   = "stellwerk.json"
 )
 
 // Kind is what a file holds.
@@ -38,17 +40,19 @@ type Kind string
 const (
 	KindEverything Kind = "everything"
 	KindRack       Kind = "rack"
+	KindDesk       Kind = "desk"
 )
 
 // Values are all kinds there are.
-func (Kind) Values() []Kind { return []Kind{KindEverything, KindRack} }
+func (Kind) Values() []Kind { return []Kind{KindEverything, KindRack, KindDesk} }
 
-// Archive is what the file holds: everything, or one rack. Pictures are named by the path modules refer to them by.
+// Archive is what the file holds: everything, one rack, or a desk with its racks. Pictures are named by the path modules refer to them by.
 type Archive struct {
 	Kind Kind
-	// Everything is what a file of that kind holds, and Rack the one of a file with a rack.
+	// Everything is what a file of that kind holds, Rack the one of a file with a rack, and Table what one with a desk does.
 	planning.Everything
 	Rack     *Rack
+	Table    *Table
 	Pictures map[string][]byte
 	// SavedAt is when the file was written.
 	SavedAt string
@@ -62,8 +66,14 @@ type Rack struct {
 	Passport planning.Passport
 }
 
+// Table is a desk as it is handed to somebody, with the racks on it by the names the desk has for them.
+type Table struct {
+	Desk  desk.Desk
+	Racks map[string]Rack
+}
+
 var (
-	errNewer    = errors.New("This file was saved by a newer Stellwerk. Reload the page and open it again.")
+	ErrNewer    = errors.New("This file was saved by a newer Stellwerk. Reload the page and open it again.")
 	errNotOurs  = errors.New("This is not a file as Stellwerk saves it.")
 	picturePath = regexp.MustCompile(`^panels/[a-z0-9][a-z0-9._-]{0,127}\.(png|jpe?g|webp)$`)
 )
@@ -87,20 +97,26 @@ type contents struct {
 	Name      string                     `json:"name,omitempty"`
 	Rack      *rack                      `json:"rack,omitempty"`
 	Passport  json.RawMessage            `json:"passport,omitempty"`
+	// Names are those of the racks beside a desk; in everything the list has them.
+	Names map[string]string `json:"names,omitempty"`
+	Desks []json.RawMessage `json:"desks,omitempty"`
 }
 
 // formatOf is the oldest format that can say what the file holds, so that an older Stellwerk opens what it can and calls
 // the rest newer.
 func formatOf(a Archive) int {
+	if a.Kind == KindDesk || len(a.Desks) > 0 {
+		return formatDesks
+	}
 	if a.Kind != KindEverything || len(a.Passports) > 0 {
-		return Format
+		return formatKinds
 	}
 	if a.Locked != nil && a.Locked.Case.NeedsNewerFormat() {
-		return Format
+		return formatKinds
 	}
 	for _, p := range a.Racks {
 		if p.Case.NeedsNewerFormat() {
-			return Format
+			return formatKinds
 		}
 	}
 	return formatPlain
@@ -114,7 +130,7 @@ func endingOf(format int) string {
 	return ".stellwerk"
 }
 
-// Write puts everything, or the one rack, into one file, and gives the ending of its name.
+// Write puts everything, or the one rack or desk, into one file, and gives the ending of its name.
 func Write(a Archive, now time.Time) ([]byte, string, error) {
 	out := contents{Format: formatOf(a), SavedAt: now.UTC().Format(time.RFC3339), Modules: []json.RawMessage{}, Racks: map[string]rack{}}
 	if out.Format >= formatKinds {
@@ -140,7 +156,40 @@ func Write(a Archive, now time.Time) ([]byte, string, error) {
 		}
 		return r, nil
 	}
+	noted := func(passports map[string]planning.Passport) (err error) {
+		out.Passports = make(map[string]json.RawMessage, len(passports))
+		for id, passport := range passports {
+			if out.Passports[id], err = json.Marshal(passport); err != nil {
+				return err
+			}
+		}
+		return nil
+	}
+	laid := func(desks ...desk.Desk) error {
+		for _, d := range desks {
+			data, err := json.Marshal(d)
+			if err != nil {
+				return err
+			}
+			out.Desks = append(out.Desks, data)
+		}
+		return nil
+	}
 	switch a.Kind {
+	case KindDesk:
+		out.Names = map[string]string{}
+		passports := map[string]planning.Passport{}
+		for _, id := range slices.Sorted(maps.Keys(a.Table.Racks)) {
+			from := a.Table.Racks[id]
+			r, err := packed(from.Project)
+			if err != nil {
+				return nil, "", err
+			}
+			out.Racks[id], out.Names[id], passports[id] = r, from.Name, from.Passport
+		}
+		if err := errors.Join(noted(passports), laid(a.Table.Desk)); err != nil {
+			return nil, "", err
+		}
 	case KindRack:
 		r, err := packed(a.Rack.Project)
 		if err != nil {
@@ -166,20 +215,15 @@ func Write(a Archive, now time.Time) ([]byte, string, error) {
 			}
 			out.Locked = &r
 		}
-		out.Passports = map[string]json.RawMessage{}
-		for id, passport := range a.Passports {
-			data, err := json.Marshal(passport)
-			if err != nil {
-				return nil, "", err
-			}
-			out.Passports[id] = data
+		if err := errors.Join(noted(a.Passports), laid(a.Desks...)); err != nil {
+			return nil, "", err
 		}
 	default:
 		return nil, "", fmt.Errorf("there is no kind of file %q", a.Kind)
 	}
 	var buffer bytes.Buffer
 	zipped := zip.NewWriter(&buffer)
-	entry, err := zipped.Create(manifest)
+	entry, err := zipped.Create(Manifest)
 	if err == nil {
 		err = json.NewEncoder(entry).Encode(out)
 	}
@@ -226,7 +270,7 @@ func Read(data []byte) (Archive, error) {
 	total := int64(0)
 	for _, file := range zipped.File {
 		limit := int64(panelimage.MaxCanonicalBytes)
-		if file.Name == manifest {
+		if file.Name == Manifest {
 			limit = maxContent
 		} else if !picturePath.MatchString(file.Name) {
 			return a, errNotOurs
@@ -238,7 +282,7 @@ func Read(data []byte) (Archive, error) {
 		if total += int64(len(content)); total > 2*MaxBytes {
 			return a, errNotOurs
 		}
-		if file.Name == manifest {
+		if file.Name == Manifest {
 			listing = content
 		} else {
 			a.Pictures[file.Name] = content
@@ -251,7 +295,7 @@ func Read(data []byte) (Archive, error) {
 		return a, errNotOurs
 	}
 	if version.Format > Format {
-		return a, errNewer
+		return a, ErrNewer
 	}
 	var in contents
 	decoder := json.NewDecoder(bytes.NewReader(listing))
@@ -282,7 +326,35 @@ func Read(data []byte) (Archive, error) {
 	if in.Format < formatKinds {
 		a.Kind = KindEverything
 	}
+	desks := make([]desk.Desk, len(in.Desks))
+	for i, raw := range in.Desks {
+		if desks[i], err = desk.Decode(raw); errors.Is(err, desk.ErrNewer) {
+			return a, ErrNewer
+		} else if err != nil {
+			return a, errNotOurs
+		}
+	}
 	switch a.Kind {
+	case KindDesk:
+		if len(desks) != 1 {
+			return a, errNotOurs
+		}
+		a.Table = &Table{Desk: desks[0], Racks: map[string]Rack{}}
+		for _, thing := range desks[0].Things {
+			if thing.Rack == "" {
+				continue
+			}
+			r, there := in.Racks[thing.Rack]
+			if !there {
+				return a, errNotOurs
+			}
+			p, err := unpacked(r)
+			if err != nil {
+				return a, err
+			}
+			a.Table.Racks[thing.Rack] = Rack{Name: in.Names[thing.Rack], Project: p, Passport: planning.ReadPassport(in.Passports[thing.Rack])}
+		}
+		return a, nil
 	case KindRack:
 		if in.Rack == nil {
 			return a, errNotOurs
@@ -295,12 +367,12 @@ func Read(data []byte) (Archive, error) {
 		return a, nil
 	case KindEverything:
 	default:
-		return a, errNewer
+		return a, ErrNewer
 	}
 	if in.List == nil {
 		return a, errNotOurs
 	}
-	a.Workspace, a.Racks = *in.List, map[string]project.Project{}
+	a.Workspace, a.Racks, a.Desks = *in.List, map[string]project.Project{}, desks
 	for id, r := range in.Racks {
 		if a.Racks[id], err = unpacked(r); err != nil {
 			return a, err

@@ -4,6 +4,8 @@ import (
 	"io"
 
 	"github.com/devboy/stellwerk/internal/archive"
+	"github.com/devboy/stellwerk/internal/desk"
+	"github.com/devboy/stellwerk/internal/gear"
 	"github.com/devboy/stellwerk/internal/library"
 	"github.com/devboy/stellwerk/internal/modulargridcsv"
 	"github.com/devboy/stellwerk/internal/planning"
@@ -145,6 +147,29 @@ type PlanningState struct {
 	Revision  string                     `json:"-" wire:"revision"`
 }
 
+// DeskState is a desk with the revision the next change has to be based on.
+type DeskState struct {
+	Desk     desk.Desk `json:"desk"`
+	Revision string    `json:"revision"`
+}
+
+type DeskList struct {
+	Desks []DeskState `json:"desks"`
+	// Damaged are the ids of desks that are kept but cannot be read.
+	Damaged []string `json:"damaged"`
+}
+
+// ChangedDesk is a desk after a change. Back are the operations that lead back to the state before.
+type ChangedDesk struct {
+	Desk     desk.Desk     `json:"desk"`
+	Revision string        `json:"revision"`
+	Back     []desk.DeskOp `json:"back"`
+}
+
+type GearList struct {
+	Gear []gear.Gear `json:"gear"`
+}
+
 type PlanningSave struct {
 	Revision  string                     `json:"revision" wire:"revision"`
 	Workspace planning.PlanningWorkspace `json:"workspace" wire:"body"`
@@ -166,11 +191,15 @@ type VersionCopy struct {
 	Choices map[string]modulargridcsv.Choice `json:"choices,omitempty"`
 	// Link is the code of a share link; the new version then holds its rack, and FromID is not used.
 	Link string `json:"link,omitempty"`
+	// Member is which rack of the link of a desk is meant.
+	Member string `json:"member,omitempty"`
 }
 
 // LinkOrder asks for a link to a rack.
 type LinkOrder struct {
 	Rack string `json:"rack,omitempty" wire:"rack"`
+	// Desk is the id of a desk; its link then carries it with all its racks, and Rack is not used.
+	Desk string `json:"desk,omitempty" wire:"desk"`
 	// Notes on modules, cables and tags travel only if asked for.
 	Notes bool `json:"notes"`
 }
@@ -192,6 +221,14 @@ type LinkedRack struct {
 	Project project.Project `json:"project"`
 	// StandIns are the modules of the link that are not at hand here.
 	StandIns []string `json:"standIns"`
+	// Table is set if the link is that of a desk; Project is then its first rack.
+	Table *LinkedTable `json:"table,omitempty"`
+}
+
+// LinkedTable is the desk of a link with its racks, under the names the desk has for them.
+type LinkedTable struct {
+	Desk  desk.Desk                  `json:"desk"`
+	Racks map[string]project.Project `json:"racks"`
 }
 
 // ArchiveUpload is a file with everything, as SaveEverything gives it.
@@ -199,11 +236,20 @@ type ArchiveUpload struct {
 	Archive []byte `json:"archive" wire:"part,archive"`
 }
 
-// FileLook asks what a file with one rack holds: a .stellwerk file or a project file.
+// FileLook asks what a file with a rack or a desk holds: a .stellwerk file or a project file.
 type FileLook struct {
 	File []byte `json:"file" wire:"part,file"`
 	// Target names the rack to hold the file's against, for one that does not say which it is; "" finds it.
 	Target string `json:"target" wire:"part,target"`
+	// Member picks a rack of a file with a desk, which is then looked at like that of a file with one. "" for any other.
+	Member string `json:"member" wire:"part,member"`
+}
+
+// FileMember is a rack in a file with a desk.
+type FileMember struct {
+	// ID is what the desk of the file calls it, which means nothing here.
+	ID   string `json:"id"`
+	Name string `json:"name"`
 }
 
 // FileContent is what a file holds. A file with everything says only that.
@@ -214,10 +260,18 @@ type FileContent struct {
 	Relation planning.Relation `json:"relation,omitempty"`
 	// Target is the rack here that the file's one meets.
 	Target string `json:"target,omitempty"`
-	// Taken is that rack as it would be after taking the file's.
+	// Taken is that rack as it would be after taking the file's; for one that is not here, the file's own.
 	Taken *project.Project `json:"taken,omitempty"`
 	// Replaced names the user's own modules that would change with it.
 	Replaced []string `json:"replaced"`
+	// Desk and Members are those of a file with a desk. Each rack is then looked at and opened by itself.
+	Desk    *desk.Desk   `json:"desk,omitempty"`
+	Members []FileMember `json:"members,omitempty"`
+}
+
+// DeskQuery names a desk that is kept.
+type DeskQuery struct {
+	Desk string `json:"desk"`
 }
 
 // FileOpen is how the rack of a file comes in.
@@ -237,12 +291,14 @@ type FileOpening struct {
 	File     []byte   `json:"file" wire:"part,file"`
 	As       FileOpen `json:"as" wire:"part,as"`
 	Target   string   `json:"target" wire:"part,target"`
+	Member   string   `json:"member" wire:"part,member"`
 }
 
 // FileNote names the rack here that has what is in a file.
 type FileNote struct {
 	File   []byte `json:"file" wire:"part,file"`
 	Target string `json:"target" wire:"part,target"`
+	Member string `json:"member" wire:"part,member"`
 }
 
 // PassportStates are states of a rack as its passport notes them.
@@ -255,6 +311,42 @@ type PassportChange struct {
 	Rack    string   `json:"rack,omitempty" wire:"rack"`
 	States  []string `json:"states"`
 	Present bool     `json:"present"`
+}
+
+// FileUpload is a file as the user has it, whatever it is.
+type FileUpload struct {
+	File []byte `json:"file" wire:"part,file"`
+}
+
+// Found is what a file turned out to be: a file of Stellwerk's own by what it holds, or else what else it is.
+type Found string
+
+const (
+	FoundRack              = Found(archive.KindRack)
+	FoundDesk              = Found(archive.KindDesk)
+	FoundEverything        = Found(archive.KindEverything)
+	FoundProject     Found = "project"
+	FoundModularGrid Found = "modulargrid"
+	FoundModules     Found = "modules"
+	FoundPicture     Found = "picture"
+	// FoundNewer is a file of a newer Stellwerk, and FoundBroken one that cannot be read.
+	FoundNewer   Found = "newer"
+	FoundBroken  Found = "broken"
+	FoundUnknown Found = "unknown"
+)
+
+func (Found) Values() []Found {
+	return []Found{FoundRack, FoundDesk, FoundEverything, FoundProject, FoundModularGrid, FoundModules, FoundPicture, FoundNewer, FoundBroken, FoundUnknown}
+}
+
+// FileIdentity says what a file is and, as far as it is known, what is in it.
+type FileIdentity struct {
+	Kind    Found  `json:"kind"`
+	Name    string `json:"name,omitempty"`
+	SavedAt string `json:"savedAt,omitempty"`
+	Racks   int    `json:"racks,omitempty"`
+	Devices int    `json:"devices,omitempty"`
+	Modules int    `json:"modules,omitempty"`
 }
 
 // PageOrder is what the user decided about a share page.

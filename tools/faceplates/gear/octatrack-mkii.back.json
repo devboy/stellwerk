@@ -1,0 +1,163 @@
+{
+  "variants": {
+    "elektron/octatrack-mkii.back": {
+      "panel": "#77797c",
+      "ink": "#f2f2ee",
+      "soft": "#c6c8c9",
+      "dark": "#1b1d1f",
+      "finish": "powder"
+    }
+  },
+  "title": {
+    "at": [180.2, 8.9],
+    "cap": 4.4,
+    "align": "start",
+    "weight": 640
+  },
+  "sign": {
+    "at": [15, 8.9],
+    "cap": 3.4,
+    "align": "start"
+  },
+  "type": {
+    "all": {
+      "weight": 620
+    }
+  },
+  "parts": [],
+  "print": [
+    {
+      "box": [54.3, 23.8, 9, 11.6],
+      "fill": "$dark",
+      "radius": 0.6
+    },
+    {
+      "ring": [58.8, 28.6],
+      "r": 2.9,
+      "weight": 0.5,
+      "color": "$soft"
+    },
+    {
+      "ring": [58.8, 28.6],
+      "r": 0.8,
+      "fill": "$soft"
+    },
+    {
+      "box": [118.1, 30.8, 44.9, 3.9],
+      "fill": "$dark",
+      "radius": 0.4
+    },
+    {
+      "box": [163.6, 30.8, 3.7, 3.9],
+      "fill": "$dark",
+      "radius": 0.4
+    },
+    {
+      "text": "Power",
+      "at": [30, 39.6],
+      "cap": 1.8
+    },
+    {
+      "text": "12 V DC, 2 A",
+      "at": [58.8, 39.6],
+      "cap": 1.8
+    },
+    {
+      "text": "USB",
+      "at": [99.2, 39.6],
+      "cap": 1.8
+    },
+    {
+      "text": "Compact Flash",
+      "at": [142.5, 39.6],
+      "cap": 1.8
+    },
+    {
+      "text": "Inputs",
+      "at": [258, 39.6],
+      "cap": 1.8
+    },
+    {
+      "text": "Cue Out",
+      "at": [286.5, 39.6],
+      "cap": 1.8
+    },
+    {
+      "text": "Main Out",
+      "at": [304, 39.6],
+      "cap": 1.8
+    },
+    {
+      "text": "Headphones",
+      "at": [322.5, 39.6],
+      "cap": 1.8
+    },
+    {
+      "text": "MIDI Thru",
+      "at": [187.9, 35],
+      "cap": 1.8
+    },
+    {
+      "text": "MIDI Out",
+      "at": [207.9, 35],
+      "cap": 1.8
+    },
+    {
+      "text": "MIDI In",
+      "at": [227.9, 35],
+      "cap": 1.8
+    },
+    {
+      "text": "C",
+      "at": [258.05, 3.4],
+      "cap": 1.8
+    },
+    {
+      "text": "D",
+      "at": [258.05, 20.3],
+      "cap": 1.8
+    },
+    {
+      "text": "A",
+      "at": [275.4, 3.4],
+      "cap": 1.8
+    },
+    {
+      "text": "B",
+      "at": [275.4, 20.3],
+      "cap": 1.8
+    },
+    {
+      "text": "L",
+      "at": [295.2, 3.4],
+      "cap": 1.8
+    },
+    {
+      "text": "R",
+      "at": [295.2, 20.3],
+      "cap": 1.8
+    },
+    {
+      "text": "L",
+      "at": [312.7, 3.4],
+      "cap": 1.8
+    },
+    {
+      "text": "R",
+      "at": [312.7, 20.3],
+      "cap": 1.8
+    },
+    {
+      "ring": ["power", -4.6, 0],
+      "r": 1.2,
+      "over": true
+    },
+    {
+      "line": [
+        ["power", 4.6, -1.4],
+        ["power", 4.6, 1.4]
+      ],
+      "over": true
+    }
+  ]
+}

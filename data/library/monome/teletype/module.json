@@ -207,6 +207,18 @@
       "diameterMm": 8,
       "nut": "hex",
       "turnDeg": 30
+    },
+    {
+      "id": "usbHost",
+      "label": "USB host",
+      "xMm": 9.75,
+      "yMm": 116.85,
+      "direction": "both",
+      "signal": "USB / MIDI",
+      "diameterMm": 12.5,
+      "socket": "usb-a",
+      "turnDeg": 180,
+      "color": "#3a3d40"
     }
   ],
   "controls": [
@@ -287,6 +299,10 @@
     {
       "url": "https://web.archive.org/web/20190426192758/https://cdn.shopify.com/s/files/1/0265/4183/products/teletype_1024x1024.jpg?v=1473366988",
       "label": "Monome shop photo (web archive copy): front panel"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/monome/teletype/main/docs/ops/midi_in.md",
+      "label": "Monome firmware documentation: MIDI is received through the USB port"
     }
   ],
   "annotationStatus": "Places and sizes of jacks and controls are approximate."

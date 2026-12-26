@@ -27,6 +27,7 @@
       "yMm": 80.2,
       "direction": "in",
       "signal": "MIDI",
+      "midiType": "B",
       "diameterMm": 7.4
     },
     {

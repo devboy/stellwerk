@@ -27,7 +27,8 @@ export type Port = {
   sleeveColor?: string;
   turnDeg?: number;
   nutColor?: string;
-  socket?: string;
+  socket?: 'din' | 'din-ring' | '6.35' | 'rca' | 'xlr' | 'combo' | 'bnc' | 'usb-a' | 'usb-b' | 'usb-c' | 'usb-mini' | 'usb-micro' | 'hdmi' | 'hdmi-mini' | 'toslink';
+  midiType?: 'A' | 'B' | 'switchable' | 'both';
   kept?: boolean;
 };
 export type PhysicalBinding = {
@@ -139,6 +140,14 @@ export type ScrewHead = {
   color?: string;
   drive?: string;
 };
+export type PanelSocket = {
+  socket: 'din' | 'din-ring' | '6.35' | 'rca' | 'xlr' | 'combo' | 'bnc' | 'usb-a' | 'usb-b' | 'usb-c' | 'usb-mini' | 'usb-micro' | 'hdmi' | 'hdmi-mini' | 'toslink';
+  x: number;
+  y: number;
+  widthMm: number;
+  turnDeg?: number;
+  color?: string;
+};
 export type PointMm = {
   x: number;
   y: number;
@@ -209,6 +218,7 @@ export type Definition = {
   annotationStatus?: string;
   screens?: Display[];
   screwHeads?: ScrewHead[];
+  sockets?: PanelSocket[];
   screwColor?: string;
   screws?: PointMm[];
   standIn?: boolean;
@@ -221,7 +231,7 @@ export type Instance = {
   id: string;
   definitionId: string;
   variant?: string;
-  status: 'owned' | 'off-rack' | 'planned' | 'external' | 'source-only';
+  status: 'owned' | 'off-rack' | 'planned' | 'source-only';
   values: Record<string, number | string | boolean>;
   settings?: Record<string, number | string | boolean>;
   rotationDeg?: 0 | 180;
@@ -517,9 +527,146 @@ export type VersionCopy = {
   csv?: string;
   choices?: Record<string, Choice>;
   link?: string;
+  member?: string;
+};
+export type Place = {
+  x: number;
+  z: number;
+  turn?: number;
+};
+export type Thing = {
+  id: string;
+  rack?: string;
+  gear?: string;
+  place: Place;
+  values?: Record<string, number | string | boolean>;
+};
+export type DeskEnd = {
+  thing: string;
+  instance?: string;
+  port: string;
+  was?: string;
+};
+export type DeskCable = {
+  id: string;
+  from: DeskEnd;
+  to: DeskEnd;
+  color?: string;
+  annotation?: string;
+};
+export type Desk = {
+  format: number;
+  id: string;
+  things: Thing[];
+  cables: DeskCable[];
+};
+export type DeskState = {
+  desk: Desk;
+  revision: string;
+};
+export type DeskList = {
+  desks: DeskState[];
+  damaged: string[];
+};
+export type ConnectCable = {
+  cable: DeskCable;
+  at?: number;
+};
+export type PutThing = {
+  thing: Thing;
+  at?: number;
+  cables?: ConnectCable[];
+};
+export type PlaceThing = {
+  thing: string;
+  place: Place;
+};
+export type SwapRack = {
+  thing: string;
+  rack: string;
+};
+export type SetValues = {
+  thing: string;
+  values?: Record<string, number | string | boolean>;
+  forget?: string[];
+};
+export type TakeAway = {
+  thing: string;
+};
+export type DisconnectCable = {
+  cable: string;
+};
+export type StyleCable = {
+  cable: string;
+  color?: string;
+  annotation?: string;
+};
+export type DeskOp = {
+  put?: PutThing;
+  place?: PlaceThing;
+  swap?: SwapRack;
+  set?: SetValues;
+  takeAway?: TakeAway;
+  connect?: ConnectCable;
+  disconnect?: DisconnectCable;
+  style?: StyleCable;
+};
+export type DeskChange = {
+  id: string;
+  desk: string;
+  base: string;
+  ops: DeskOp[];
+};
+export type ChangedDesk = {
+  desk: Desk;
+  revision: string;
+  back: DeskOp[];
+};
+export type GearRecess = {
+  sides: ('front' | 'left' | 'right')[];
+  marginMm: number;
+  depthMm: number;
+  cornerMm?: number;
+};
+export type GearBody = {
+  widthMm: number;
+  depthMm: number;
+  heightMm: number;
+  frontHeightMm?: number;
+  edgeMm?: number;
+  feetMm?: number;
+  color: string;
+  finish?: 'plastic' | 'metal' | 'clear';
+  recess?: GearRecess;
+};
+export type GearFace = {
+  finish: string;
+  ports: Port[];
+  controls: Control[];
+  screens?: Display[];
+  screwHeads?: ScrewHead[];
+  sockets?: PanelSocket[];
+};
+export type Gear = {
+  id: string;
+  manufacturer: string;
+  model: string;
+  description: string;
+  size: Dimensions3;
+  body: GearBody;
+  top: GearFace;
+  back: GearFace;
+  front?: GearFace;
+  left?: GearFace;
+  right?: GearFace;
+  sources: Source[];
+};
+export type GearList = {
+  gear: Gear[];
 };
 export type LinkOrder = {
   rack?: string;
+  desk?: string;
   notes: boolean;
 };
 export type Link = {
@@ -529,9 +676,14 @@ export type Link = {
 export type LinkCode = {
   code: string;
 };
+export type LinkedTable = {
+  desk: Desk;
+  racks: Record<string, Project>;
+};
 export type LinkedRack = {
   project: Project;
   standIns: string[];
+  table?: LinkedTable;
 };
 export type PageOrder = {
   title: string;
@@ -555,28 +707,48 @@ export type PageFolder = {
 export type ArchiveUpload = {
   archive: Blob;
 };
+export type FileUpload = {
+  file: Blob;
+};
+export type FileIdentity = {
+  kind: 'rack' | 'desk' | 'everything' | 'project' | 'modulargrid' | 'modules' | 'picture' | 'newer' | 'broken' | 'unknown';
+  name?: string;
+  savedAt?: string;
+  racks?: number;
+  devices?: number;
+  modules?: number;
+};
 export type FileLook = {
   file: Blob;
   target: string;
+  member: string;
+};
+export type FileMember = {
+  id: string;
+  name: string;
 };
 export type FileContent = {
-  kind: 'everything' | 'rack';
+  kind: 'everything' | 'rack' | 'desk';
   name: string;
   savedAt: string;
   relation?: 'new' | 'same' | 'further' | 'older' | 'both' | 'unlinked';
   target?: string;
   taken?: Project;
   replaced: string[];
+  desk?: Desk;
+  members?: FileMember[];
 };
 export type FileOpening = {
   revision: string;
   file: Blob;
   as: 'new' | 'variation';
   target: string;
+  member: string;
 };
 export type FileNote = {
   file: Blob;
   target: string;
+  member: string;
 };
 export type PassportStates = {
   states: string[];
@@ -585,6 +757,9 @@ export type PassportChange = {
   rack?: string;
   states: string[];
   present: boolean;
+};
+export type DeskQuery = {
+  desk: string;
 };
 export type PictureAddress = {
   full: string;
@@ -617,6 +792,9 @@ export type Operations = {
   addVersion(request: VersionCopy, signal?: AbortSignal): Promise<PlanningState>;
   restorePlanning(signal?: AbortSignal): Promise<PlanningState>;
   loadLockedRack(signal?: AbortSignal): Promise<RackState>;
+  loadDesks(signal?: AbortSignal): Promise<DeskList>;
+  changeDesk(request: DeskChange, signal?: AbortSignal): Promise<ChangedDesk>;
+  loadGear(signal?: AbortSignal): Promise<GearList>;
   makeLink(request: LinkOrder, signal?: AbortSignal): Promise<Link>;
   readLink(request: LinkCode, signal?: AbortSignal): Promise<LinkedRack>;
   writePage(request: PageRequest, signal?: AbortSignal): Promise<Page>;
@@ -625,11 +803,13 @@ export type Operations = {
   saveEverything(signal?: AbortSignal): Promise<SavedFile>;
   openEverything(request: ArchiveUpload, signal?: AbortSignal): Promise<void>;
   undoOpening(signal?: AbortSignal): Promise<void>;
+  identifyFile(request: FileUpload, signal?: AbortSignal): Promise<FileIdentity>;
   saveRackFile(request: RackQuery, signal?: AbortSignal): Promise<SavedFile>;
   readRackFile(request: FileLook, signal?: AbortSignal): Promise<FileContent>;
   openRackFile(request: FileOpening, signal?: AbortSignal): Promise<PlanningState>;
   noteRackFile(request: FileNote, signal?: AbortSignal): Promise<PassportStates>;
   restatePassport(request: PassportChange, signal?: AbortSignal): Promise<void>;
+  saveDeskFile(request: DeskQuery, signal?: AbortSignal): Promise<SavedFile>;
 };
 export type OperationName = keyof Operations;
 
@@ -657,6 +837,13 @@ export const MAX_NOTE_BYTES = 4000;
 export const TRAVEL_LIMITS = { hp: { min: 42, max: 208 }, rows: { min: 1, max: 6 } } as const;
 /** The rows of each half of a folding case and how far its upper one leans back. It is as wide as a travel case. */
 export const FOLD_LIMITS = { rows: { min: 1, max: 3 }, tiltDeg: { max: 30 } } as const;
+/** What a desk holds, how large it is, and the steps its things stand and turn in. */
+export const DESK_LIMITS = { racks: 8, things: 24, cables: 512, widthMm: { min: 2000, max: 3200 }, depthMm: { min: 900, max: 1400 } } as const;
+export const DESK_FORMAT = 1;
+export const DESK_GRID = { stepMm: 25, turnDeg: 15 } as const;
+/** The thing every desk has without holding it, and its jacks. */
+export const SPEAKERS = 'speakers';
+export const SPEAKER_PORTS = ['left', 'right'] as const;
 /** The sizes a skiff is made in. */
 export const SKIFF_LIMITS = { hp: { min: 42, max: 168 }, rows: { min: 1, max: 2 }, depthMm: { min: 40, max: 90 } } as const;
 /** Parts of an address that carry a secret. */
@@ -693,7 +880,10 @@ export const wires: Record<OperationName, Wire> = {
   addVersion: { method: 'POST', path: 'planning/versions', fields: { revision: 'revision' }, blobs: [], reply: 'json', body: 'workspace', revision: true, changes: true },
   restorePlanning: { method: 'POST', path: 'planning/restore', fields: {  }, blobs: [], reply: 'json', body: 'workspace', revision: true, changes: true },
   loadLockedRack: { method: 'GET', path: 'planning/locked/project', fields: {  }, blobs: [], reply: 'json', revision: true },
-  makeLink: { method: 'POST', path: 'link', fields: { rack: 'rack' }, blobs: [], reply: 'json' },
+  loadDesks: { method: 'GET', path: 'desks', fields: {  }, blobs: [], reply: 'json' },
+  changeDesk: { method: 'POST', path: 'desks/change', fields: {  }, blobs: [], reply: 'json', changes: true },
+  loadGear: { method: 'GET', path: 'gear', fields: {  }, blobs: [], reply: 'json' },
+  makeLink: { method: 'POST', path: 'link', fields: { rack: 'rack', desk: 'desk' }, blobs: [], reply: 'json' },
   readLink: { method: 'POST', path: 'link/read', fields: {  }, blobs: [], reply: 'json' },
   writePage: { method: 'POST', path: 'share/page', fields: { order: 'part,order', files: 'parts' }, blobs: [], reply: 'json' },
   revealPage: { method: 'POST', path: 'share/reveal', fields: {  }, blobs: [], reply: 'none' },
@@ -701,11 +891,13 @@ export const wires: Record<OperationName, Wire> = {
   saveEverything: { method: 'GET', path: 'everything', fields: {  }, blobs: [], reply: 'file' },
   openEverything: { method: 'POST', path: 'everything', fields: { archive: 'part,archive' }, blobs: ['archive'], reply: 'none', changes: true },
   undoOpening: { method: 'POST', path: 'everything/undo', fields: {  }, blobs: [], reply: 'none', changes: true },
+  identifyFile: { method: 'POST', path: 'file', fields: { file: 'part,file' }, blobs: ['file'], reply: 'json' },
   saveRackFile: { method: 'POST', path: 'rack-file', fields: { rack: 'rack' }, blobs: [], reply: 'file' },
-  readRackFile: { method: 'POST', path: 'rack-file/read', fields: { file: 'part,file', target: 'part,target' }, blobs: ['file'], reply: 'json' },
-  openRackFile: { method: 'POST', path: 'rack-file/open', fields: { revision: 'revision', file: 'part,file', as: 'part,as', target: 'part,target' }, blobs: ['file'], reply: 'json', body: 'workspace', revision: true, changes: true },
-  noteRackFile: { method: 'POST', path: 'rack-file/note', fields: { file: 'part,file', target: 'part,target' }, blobs: ['file'], reply: 'json' },
+  readRackFile: { method: 'POST', path: 'rack-file/read', fields: { file: 'part,file', target: 'part,target', member: 'part,member' }, blobs: ['file'], reply: 'json' },
+  openRackFile: { method: 'POST', path: 'rack-file/open', fields: { revision: 'revision', file: 'part,file', as: 'part,as', target: 'part,target', member: 'part,member' }, blobs: ['file'], reply: 'json', body: 'workspace', revision: true, changes: true },
+  noteRackFile: { method: 'POST', path: 'rack-file/note', fields: { file: 'part,file', target: 'part,target', member: 'part,member' }, blobs: ['file'], reply: 'json' },
   restatePassport: { method: 'POST', path: 'passport', fields: { rack: 'rack' }, blobs: [], reply: 'none' },
+  saveDeskFile: { method: 'POST', path: 'desk-file', fields: {  }, blobs: [], reply: 'file' },
 };
 
 /** The typed client over one way of getting an operation done. */
@@ -729,6 +921,9 @@ export function operationsOver(invoke: (operation: OperationName, request: objec
     addVersion: (request, signal) => invoke('addVersion', request, signal) as Promise<PlanningState>,
     restorePlanning: (signal) => invoke('restorePlanning', {}, signal) as Promise<PlanningState>,
     loadLockedRack: (signal) => invoke('loadLockedRack', {}, signal) as Promise<RackState>,
+    loadDesks: (signal) => invoke('loadDesks', {}, signal) as Promise<DeskList>,
+    changeDesk: (request, signal) => invoke('changeDesk', request, signal) as Promise<ChangedDesk>,
+    loadGear: (signal) => invoke('loadGear', {}, signal) as Promise<GearList>,
     makeLink: (request, signal) => invoke('makeLink', request, signal) as Promise<Link>,
     readLink: (request, signal) => invoke('readLink', request, signal) as Promise<LinkedRack>,
     writePage: (request, signal) => invoke('writePage', request, signal) as Promise<Page>,
@@ -737,10 +932,12 @@ export function operationsOver(invoke: (operation: OperationName, request: objec
     saveEverything: (signal) => invoke('saveEverything', {}, signal) as Promise<SavedFile>,
     openEverything: (request, signal) => invoke('openEverything', request, signal) as Promise<void>,
     undoOpening: (signal) => invoke('undoOpening', {}, signal) as Promise<void>,
+    identifyFile: (request, signal) => invoke('identifyFile', request, signal) as Promise<FileIdentity>,
     saveRackFile: (request, signal) => invoke('saveRackFile', request, signal) as Promise<SavedFile>,
     readRackFile: (request, signal) => invoke('readRackFile', request, signal) as Promise<FileContent>,
     openRackFile: (request, signal) => invoke('openRackFile', request, signal) as Promise<PlanningState>,
     noteRackFile: (request, signal) => invoke('noteRackFile', request, signal) as Promise<PassportStates>,
     restatePassport: (request, signal) => invoke('restatePassport', request, signal) as Promise<void>,
+    saveDeskFile: (request, signal) => invoke('saveDeskFile', request, signal) as Promise<SavedFile>,
   };
 }

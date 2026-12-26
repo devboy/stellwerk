@@ -2,7 +2,10 @@
   "id": "tubbutec/6equencer-1u",
   "manufacturer": "Tubbutec",
   "model": "6equencer 1U (Intellijel)",
-  "aliases": ["6equencer 1U", "6equencer-1U (Intellijel 1U)"],
+  "aliases": [
+    "6equencer 1U",
+    "6equencer-1U (Intellijel 1U)"
+  ],
   "variant": "",
   "hp": 24,
   "panelHeightMm": 39.65,
@@ -115,7 +118,8 @@
       "xMm": 90.51,
       "yMm": 13.29,
       "direction": "in",
-      "signal": "clock",
+      "signal": "clock / MIDI",
+      "midiType": "A",
       "diameterMm": 8.24,
       "nut": "slotted",
       "turnDeg": 40
@@ -126,6 +130,8 @@
       "xMm": 100.07,
       "yMm": 13.29,
       "direction": "in",
+      "signal": "reset / MIDI",
+      "midiType": "A",
       "diameterMm": 8.24,
       "nut": "slotted",
       "turnDeg": 40

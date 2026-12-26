@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { backend } from '../../backend';
-import { Button, Toggle } from '../../design';
+import { Button, Choice, Toggle } from '../../design';
 import type { Link } from '../../generated/contracts';
 import type { Workbench } from '../../workbench/api.ts';
 import { linkTo, LONGEST_SENSIBLE } from '../link/address.ts';
@@ -16,18 +16,20 @@ const pageOfLinks = () =>
 /** The rack as a link that carries it. */
 export function LinkShare({ workbench }: { workbench: Workbench }) {
   const [notes, setNotes] = useState(false),
+    [whole, setWhole] = useState(true),
     [link, setLink] = useState<Link | null>(null),
     [problem, setProblem] = useState(''),
     [copied, setCopied] = useState(false);
   const rack = workbench.document?.rack,
-    project = workbench.project;
+    project = workbench.project,
+    desk = whole ? (workbench.deskId ?? undefined) : undefined;
   useEffect(() => {
     let current = true;
     setLink(null);
     setCopied(false);
     setProblem('');
     backend()
-      .makeLink({ rack, notes })
+      .makeLink({ rack, desk, notes })
       .then(
         made => {
           if (current) setLink(made);
@@ -39,7 +41,7 @@ export function LinkShare({ workbench }: { workbench: Workbench }) {
     return () => {
       current = false;
     };
-  }, [rack, notes, project]);
+  }, [rack, desk, notes, project]);
 
   const address = link && linkTo(pageOfLinks(), link.code),
     long = !!address && address.length > LONGEST_SENSIBLE;
@@ -53,8 +55,8 @@ export function LinkShare({ workbench }: { workbench: Workbench }) {
   };
   const saveFile = async () => {
     try {
-      const { name, content } = await backend().exportRack({ rack });
-      download(name, content);
+      const { name, content } = desk ? await backend().saveDeskFile({ desk }) : await backend().exportRack({ rack });
+      download({ name, content });
     } catch (cause) {
       setProblem(cause instanceof Error ? cause.message : String(cause));
     }
@@ -63,10 +65,22 @@ export function LinkShare({ workbench }: { workbench: Workbench }) {
   return (
     <section className="link-share" aria-labelledby="link-share-title">
       <h3 id="link-share-title" className="k-heading">
-        A link to this rack
+        A link to this {desk ? 'desk' : 'rack'}
       </h3>
+      {workbench.deskId && (
+        <Choice
+          label="What the link holds"
+          value={whole ? 'desk' : 'rack'}
+          options={[
+            { value: 'desk', label: 'The desk' },
+            { value: 'rack', label: 'This rack' },
+          ]}
+          onChange={value => setWhole(value === 'desk')}
+        />
+      )}
       <p className="k-small">
-        Whoever opens it sees the rack and can keep it. The rack travels in the address itself; nothing is uploaded.
+        Whoever opens it sees the {desk ? 'desk' : 'rack'} and can keep it. It travels in the address itself; nothing is
+        uploaded.
         {backend().computer && ` It opens at ${new URL(__PUBLIC_PAGE__).host}.`}
       </p>
       <div className="link-share__row">
@@ -90,7 +104,7 @@ export function LinkShare({ workbench }: { workbench: Workbench }) {
       {long && (
         <p className="link-share__warning" role="status">
           At {address.length.toLocaleString('en')} characters this link is too long for many apps. Send the file
-          instead: <Button onClick={() => void saveFile()}>Save the rack as a file</Button>
+          instead: <Button onClick={() => void saveFile()}>{desk ? 'Save the desk' : 'Save the rack'} as a file</Button>
         </p>
       )}
       {link && link.standIns.length > 0 && (

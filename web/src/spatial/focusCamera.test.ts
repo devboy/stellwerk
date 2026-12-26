@@ -5,10 +5,11 @@ import test from 'node:test';
 import * as THREE from 'three';
 import demo from '../../../data/demo.json' with { type: 'json' };
 import type { Definition, Project } from '../generated/contracts.ts';
-import { PALETTE } from '../model/commands.ts';
+import { PALETTE } from '../model/cableColor.ts';
 import { createCaseKit } from '../rack3d/body/kit.ts';
 import { buildCabinet } from '../rack3d/cabinet.ts';
 import { createCableStand } from '../rack3d/cableStand.ts';
+import { movedPose } from '../rack3d/cameraLimits.ts';
 import { createCameraRig, type CameraPose } from '../rack3d/cameraRig.ts';
 import { createShapeLibrary } from '../rack3d/hardwareShapes.ts';
 import type { PickPanel } from '../rack3d/picker.ts';
@@ -60,7 +61,7 @@ const PROJECT = {
   instances: [
     { id: 'rack', definitionId: 'a', status: 'owned', values: {} },
     { id: 'turned', definitionId: 'b', status: 'owned', rotationDeg: 180, values: {} },
-    { id: 'desk', definitionId: 'c', status: 'external', values: {} },
+    { id: 'desk', definitionId: 'c', status: 'off-rack', values: {} },
   ],
   case: { ...demo.case, placements: [] },
   patch: { connections: [cable('1', 'rack', 'turned'), cable('2', 'rack', 'desk')] },
@@ -81,7 +82,13 @@ type Scene = {
   resize(): void;
 };
 
-function createScene(animations: boolean): Scene {
+/** Where a rack stands on a desk: the first is the desk's own frame, any other is moved and turned in it. */
+const PLACES: { where: string; stands: THREE.Matrix4 }[] = [
+  { where: '', stands: new THREE.Matrix4() },
+  { where: ' of a turned rack', stands: new THREE.Matrix4().makeRotationY(Math.PI / 3).setPosition(700, 0, 150) },
+];
+
+function createScene(animations: boolean, stands: THREE.Matrix4): Scene {
   covering = [];
   const bounds = CABINET.bounds,
     rack = new THREE.Group(),
@@ -95,6 +102,8 @@ function createScene(animations: boolean): Scene {
     if (turned) matrix.multiply(new THREE.Matrix4().makeRotationZ(Math.PI).setPosition(width, -128.5, 0));
     homes.set(id, matrix);
   };
+  stands.decompose(rack.position, rack.quaternion, rack.scale);
+  rack.updateMatrixWorld(true);
   const set = (id: string, matrix: THREE.Matrix4) => {
     const object = objects.get(id)!;
     matrix.decompose(object.position, object.quaternion, object.scale);
@@ -110,21 +119,18 @@ function createScene(animations: boolean): Scene {
       width = PROJECT.definitions.find(d => d.id === definitionId)!.hp * 5.08;
     panels.set(id, { instanceId: id, object, width, height: 128.5, sites: [] } as unknown as PickPanel);
   });
-  const inRack = PROJECT.instances.filter(({ status }) => status !== 'external');
   const modules = {
     all: () =>
-      inRack.map(instance => ({
+      PROJECT.instances.map(instance => ({
         instance,
         definition: PROJECT.definitions.find(d => d.id === instance.definitionId)!,
         object: { group: objects.get(instance.id)! },
       })),
     get: () => undefined,
-    preview: (id: string, at: { frame: THREE.Matrix4 }) => set(id, at.frame),
+    preview: (id: string, at: { frame: THREE.Matrix4 }) =>
+      set(id, rack.matrixWorld.clone().invert().multiply(at.frame)),
     restore: (ids: string[]) => ids.forEach(id => set(id, homes.get(id)!)),
     withhold() {},
-  };
-  const external = {
-    panels: () => [{ instanceId: 'desk', object: objects.get('desk')!, width: 14 * 5.08, height: 128.5 }],
   };
   const anchor = () => ({ position: new THREE.Vector3(), normal: new THREE.Vector3(0, 0, 1) });
   const puppets = new Map(
@@ -172,7 +178,6 @@ function createScene(animations: boolean): Scene {
   let director: CameraDirector;
   const views = createSpecialViews({
     modules: modules as never,
-    external: external as never,
     cables: cables as never,
     rig,
     canvas: { addEventListener() {}, removeEventListener() {} } as never,
@@ -181,6 +186,7 @@ function createScene(animations: boolean): Scene {
     unfold() {},
     props: () => props,
     caseBounds: () => bounds,
+    stands: () => rack.matrixWorld,
     desk: () => ({ topY: bounds.min.y, caseFrontZ: bounds.max.z, centerX: 0 }),
     viewport: () => ({ width: WIDTH, height: HEIGHT }),
     updateMatrices: () => rack.updateMatrixWorld(true),
@@ -196,15 +202,22 @@ function createScene(animations: boolean): Scene {
   director = createCameraDirector({
     host: host as never,
     rig,
-    stand,
     model: {
+      object: rack,
       panels,
       cabinet: CABINET,
-      layout: { desk: { topY: bounds.min.y } },
+      layout: { topY: bounds.min.y },
       caseKey: 'case',
       rowSurface: () => null,
     } as never,
-    rack,
+    // A rack alone on its desk.
+    things: { standing: () => [{ kind: 'rack' }], of: () => null } as never,
+    surroundings: {
+      layout: { desk: { topY: bounds.min.y } },
+      holderBounds: () => stand.bounds().applyMatrix4(rack.matrixWorld),
+      holderApart: () => stand.apart(),
+    } as never,
+    instruments: rack,
     views: views.camera,
     arrival: { running: () => false, end() {}, aim() {} } as never,
     props: () => props as never,
@@ -225,6 +238,8 @@ function createScene(animations: boolean): Scene {
       held: nothing,
       stand,
       frames: { animate: () => false },
+      overlay: { animate: () => false },
+      surroundings: { lift: () => false },
       carried: nothing,
       positions: { update: () => rack.updateMatrixWorld(true), show() {} },
       look: { ...nothing, arrival: { running: () => false }, light() {}, show() {} },
@@ -248,6 +263,7 @@ function createScene(animations: boolean): Scene {
     hand() {},
     look() {},
     setActive() {},
+    deskView() {},
     resize() {},
     nudge() {},
     visit: director.visit,
@@ -415,28 +431,29 @@ test('every view that takes the rack over is one of the states', () => {
 for (const animations of [true, false]) {
   const plain = new Map(
     IDS.map(id => {
-      const scene = createScene(animations);
+      const scene = createScene(animations, PLACES[0]!.stands);
       scene.run(SETTLE);
       scene.update({ focusedId: id });
       scene.run(SETTLE);
       return [id, scene.pose()];
     }),
   );
-  for (const { name, enter, moving, meanwhile } of STATES)
-    test(`focus from ${name}${animations ? '' : ', without animations'}`, () => {
-      for (const id of IDS) {
-        const scene = createScene(animations);
-        scene.run(SETTLE);
-        enter(scene);
-        if (!moving) scene.run(SETTLE);
-        const before = scene.pose();
-        scene.update({ focusedId: id });
-        meanwhile?.(scene);
-        scene.run(SETTLE);
-        assertAt(scene.pose(), plain.get(id)!, `focus on ${id}`);
-        scene.update({ focusedId: null });
-        scene.run(SETTLE);
-        if (!moving) assertAt(scene.pose(), before, `back from ${id}`);
-      }
-    });
+  for (const { where, stands } of PLACES)
+    for (const { name, enter, moving, meanwhile } of STATES)
+      test(`focus from ${name}${where}${animations ? '' : ', without animations'}`, () => {
+        for (const id of IDS) {
+          const scene = createScene(animations, stands);
+          scene.run(SETTLE);
+          enter(scene);
+          if (!moving) scene.run(SETTLE);
+          const before = scene.pose();
+          scene.update({ focusedId: id });
+          meanwhile?.(scene);
+          scene.run(SETTLE);
+          assertAt(scene.pose(), movedPose(plain.get(id)!, stands), `focus on ${id}`);
+          scene.update({ focusedId: null });
+          scene.run(SETTLE);
+          if (!moving) assertAt(scene.pose(), before, `back from ${id}`);
+        }
+      });
 }

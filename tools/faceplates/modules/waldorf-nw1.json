@@ -6,7 +6,6 @@
    "red": "#b42a3e",
    "onRed": "#ffffff",
    "slot": "#141416",
-   "metal": "#b9bbbd",
    "finish": "satin",
    "seg": "#d8362c"
   }
@@ -1627,30 +1626,6 @@
    "slant": 0,
    "weight": 600,
    "length": 5.19
-  },
-  {
-   "box": [
-    138.4,
-    69.52,
-    13.94,
-    12.96
-   ],
-   "radius": 0.4,
-   "fill": "$slot",
-   "color": "$slot",
-   "free": true
-  },
-  {
-   "box": [
-    142.29,
-    72.92,
-    6.16,
-    6.48
-   ],
-   "radius": 0.4,
-   "fill": "$metal",
-   "color": "$metal",
-   "free": true
   },
   {
    "text": "WAVETABLE MODULE",

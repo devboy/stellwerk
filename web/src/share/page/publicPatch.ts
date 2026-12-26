@@ -1,4 +1,5 @@
 import type { Definition, Endpoint, Project } from '../../generated/contracts.ts';
+import type { PublicDesk } from './publicDesk.ts';
 import { layoutRack } from '../../rack2d/rackLayout.ts';
 import { outlinesOf } from '../../rack2d/outlines.ts';
 import { pluggedCables, hangingPath } from '../../rack2d/plugs.ts';
@@ -24,6 +25,8 @@ export type PublicPatch = {
   modules: { maker: string; model: string }[];
   cables: PublicCable[];
   groups: PublicGroup[];
+  /** Null for a rack alone. */
+  desk: PublicDesk | null;
 };
 export type PublicCable = {
   from: PublicJack;
@@ -59,12 +62,18 @@ export type Shape =
 export type Box = { x: number; y: number; width: number; height: number };
 export type Dot = { x: number; y: number; radius: number };
 
-export type PublicChoice = { title: string; text: string; addedPictures: boolean; notes: boolean };
+export type PublicChoice = {
+  title: string;
+  text: string;
+  addedPictures: boolean;
+  notes: boolean;
+  desk?: PublicDesk | null;
+};
 
 /** What the person is told before exporting, field by field. Kept beside the type it describes. */
 export const EXPORTED_FIELDS: readonly {
   what: string;
-  when: 'always' | 'addedPictures' | 'notes';
+  when: 'always' | 'addedPictures' | 'notes' | 'desk';
   /** The very words, where they come from the project. */ words?(patch: PublicPatch): string[];
 }[] = [
   { what: 'Title and description, as you type them', when: 'always' },
@@ -75,6 +84,11 @@ export const EXPORTED_FIELDS: readonly {
   },
   { what: 'Each cable: its colour and the two jacks it connects', when: 'always' },
   { what: 'Each tag: its name and colour', when: 'always', words: ({ groups }) => groups.map(({ name }) => name) },
+  {
+    what: 'Maker and model of the gear on the desk, and its cables',
+    when: 'desk',
+    words: ({ desk }) => desk?.gear.map(({ maker, model }) => `${maker} ${model}`) ?? [],
+  },
   {
     what: 'A drawing of the rack: size and place of panels, jacks and knobs, without names for unused modules',
     when: 'always',
@@ -89,7 +103,7 @@ export const EXPORTED_FIELDS: readonly {
   },
 ];
 export const NEVER_EXPORTED =
-  'Notes on modules, your other racks, sources, file paths and internal ids are never part of it.';
+  'Notes on modules, sources, file paths and internal ids are never part of it, and of your other racks only what the pictures and the desk cables show.';
 
 const DEFAULT_COLOR = '#e3a85c';
 const EDGE_MM = 12;
@@ -211,6 +225,7 @@ export function publicPatch(project: Project, choice: PublicChoice): PublicExpor
   return {
     faceplates,
     patch: {
+      desk: choice.desk ?? null,
       title: choice.title.trim(),
       text: choice.text.trim(),
       rack: {

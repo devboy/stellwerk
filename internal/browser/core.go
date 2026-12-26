@@ -8,6 +8,8 @@ import (
 
 	"github.com/devboy/stellwerk/internal/app"
 	"github.com/devboy/stellwerk/internal/contract"
+	"github.com/devboy/stellwerk/internal/desk"
+	"github.com/devboy/stellwerk/internal/gear"
 	"github.com/devboy/stellwerk/internal/library"
 	"github.com/devboy/stellwerk/internal/planning"
 )
@@ -40,6 +42,7 @@ type State struct {
 type Core struct {
 	Library library.Catalog
 	First   library.Rack
+	Gear    gear.Catalog
 }
 
 func (c Core) compose(s *session) (app.App, error) {
@@ -47,7 +50,8 @@ func (c Core) compose(s *session) (app.App, error) {
 	if err != nil {
 		return app.App{}, err
 	}
-	planner := planning.Open(&shelf{s}, rack)
+	desks := desk.Open(deskShelf{s})
+	planner := planning.Open(&shelf{s}, rack, desks)
 	return app.New(app.Ports{
 		Rack: func(id string) (app.Rack, error) {
 			if id == "" {
@@ -59,7 +63,7 @@ func (c Core) compose(s *session) (app.App, error) {
 			}
 			return document, nil
 		},
-		Versions: planner, Pictures: pictures{s}, Library: c.Library,
+		Versions: planner, Pictures: pictures{s}, Library: c.Library, Desks: desks, Gear: c.Gear,
 	}), nil
 }
 

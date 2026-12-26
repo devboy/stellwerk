@@ -3,7 +3,7 @@ import type { Workbench } from '../workbench/api';
 import type { EverythingFile } from './useEverythingFile';
 import type { StorageAdvice } from './useStorageAdvice';
 
-export const OPENING = 'files.open';
+export const OPENING = 'files.replace';
 
 type Props = {
   sheet: Workbench['sheet'];
@@ -12,11 +12,21 @@ type Props = {
   storage: StorageAdvice;
   /** Asks the browser to keep the work, where that takes a press of the user. */
   onKeep?(): void;
+  /** Leads to the page that saves a file. */
+  onSaveFile(): void;
   onCancel(): void;
 };
 
 /** The one question there is about the files at a time: before opening one, after it, or about the browser's storage. */
-export function KeepingQuestion({ sheet, file, files, storage: { said, kept, dismiss }, onKeep, onCancel }: Props) {
+export function KeepingQuestion({
+  sheet,
+  file,
+  files,
+  storage: { said, kept, dismiss },
+  onKeep,
+  onSaveFile,
+  onCancel,
+}: Props) {
   const { busy, opened } = files;
   if (sheet === OPENING && file)
     return (
@@ -56,7 +66,7 @@ export function KeepingQuestion({ sheet, file, files, storage: { said, kept, dis
       title={said === 'full' ? 'This browser is nearly full' : 'Your work is only in this browser'}
       text={text}
     >
-      <Button look="main" disabled={busy} onClick={() => void files.save()}>
+      <Button look="main" disabled={busy} onClick={onSaveFile}>
         Save a file
       </Button>
       {said === 'remind' && onKeep && <Button onClick={onKeep}>Ask to keep it</Button>}

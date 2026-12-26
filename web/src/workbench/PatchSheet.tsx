@@ -6,14 +6,18 @@ import { oneCable } from '../model/selection';
 import { addTag, findTag, namesOnCable, newTagColor } from '../model/tags';
 import type { Feature, Workbench } from './api';
 import { TagList } from './TagList';
+import { connectionWords } from '../model/commands';
 
 /** The whole patch: its tags, and the cables they leave. Pointing at a line lights up its cables in the rack; choosing a cable goes there. */
 export function PatchSheet({
   workbench,
   keep,
+  between,
 }: {
   workbench: Workbench;
   /** Where the patch is kept. */ keep?: Feature['forPatch'];
+  /** The cables between things on the desk. */
+  between: readonly { id: string; color: string; title: string; detail: string; choose(): void }[];
 }) {
   const { project, change, showCables, select, camera, openSheet, tagFilter } = workbench,
     { connections, paths: tags } = project.patch,
@@ -28,6 +32,11 @@ export function PatchSheet({
     return words.every(word => text.includes(word));
   };
   const listed = connections.filter(cable => (!tagFilter.cables || tagFilter.cables.has(cable.id)) && wanted(cable));
+  const across = tagFilter.cables
+    ? []
+    : between.filter(({ title, detail }) =>
+        words.every(word => `${title} ${detail}`.toLocaleLowerCase().includes(word)),
+      );
   const row = (cable: Connection) => (
     <ListRow
       key={cable.id}
@@ -35,6 +44,7 @@ export function PatchSheet({
       detail={[
         namesOnCable(project, cable.id).join(', '),
         `${names.jack(cable.from)} → ${names.jack(cable.to)}`,
+        connectionWords(project, cable),
         cable.annotation,
       ]
         .filter(Boolean)
@@ -70,7 +80,7 @@ export function PatchSheet({
   return (
     <Sheet
       title="Patch"
-      detail={`${connections.length} cables, ${tags.length} tags`}
+      detail={`${connections.length + between.length} cables, ${tags.length} tags`}
       onClose={() => openSheet(null)}
       actions={
         <>
@@ -107,7 +117,9 @@ export function PatchSheet({
           value={filter}
           onChange={setFilter}
         />
-        {!connections.length && <Empty title="Nothing patched yet" text="Take a cable from the holder, or press C." />}
+        {!connections.length && !between.length && (
+          <Empty title="Nothing patched yet" text="Take a cable from the holder, or press C." />
+        )}
         {tags.length > 0 && (
           <section aria-label="Tags">
             <header>
@@ -123,6 +135,23 @@ export function PatchSheet({
               <small>{listed.length}</small>
             </header>
             {listed.map(row)}
+          </section>
+        )}
+        {across.length > 0 && (
+          <section aria-label="On the desk">
+            <header>
+              <h3 className="k-heading">On the desk</h3>
+              <small>{across.length}</small>
+            </header>
+            {across.map(cable => (
+              <ListRow
+                key={cable.id}
+                title={cable.title}
+                detail={cable.detail}
+                picture={<Swatch color={cable.color} name="" />}
+                onClick={cable.choose}
+              />
+            ))}
           </section>
         )}
       </div>

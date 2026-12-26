@@ -5,7 +5,7 @@ import type { Rope } from '../hardware/rope';
 import { equalEndpoints } from '../model/projectIndex';
 import { jackStack } from '../model/stacks';
 import { landCable } from './cableLanding';
-import { Plug } from './cables';
+import { own, Plug } from './cables';
 import { toWorld, type Bounds, type Point } from './camera';
 import type { CameraStore } from './cameraStore';
 import { dropRope, holdRope, ropePoints, type HeldRope } from './heldRope';
@@ -98,7 +98,7 @@ function HeldCable({
   if (!plug && hand.kind !== 'loose') return null;
   const radius = plug?.radius ?? LOOSE_PLUG_MM;
   return (
-    <g ref={whole} className="rack2d-held-cable" aria-hidden="true">
+    <g ref={whole} className="rack2d-held-cable" style={own(colour)} aria-hidden="true">
       <g ref={group} className="rack2d-rope">
         <path className="rack2d-cable-shadow" transform={`translate(${HELD_SHADOW.x} ${HELD_SHADOW.y})`} />
         <path className="rack2d-cable-edge" />

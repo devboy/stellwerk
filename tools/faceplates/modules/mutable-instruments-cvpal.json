@@ -2,8 +2,6 @@
   "variants": {
     "mutable-instruments/cvpal": {
       "panel": "#e7e6e7",
-      "ink": "#1d1d1f",
-      "grey": "#77787b",
       "pale": "#b9babc",
       "well": "#6d6e71",
       "onWell": "#f4f3ee",
@@ -35,26 +33,6 @@
     }
   ],
   "print": [
-    {
-      "box": [
-        4.5,
-        21.33,
-        11.27,
-        12.23
-      ],
-      "fill": "$ink",
-      "radius": 0.3
-    },
-    {
-      "box": [
-        5.85,
-        23.02,
-        8.57,
-        8.85
-      ],
-      "fill": "$grey",
-      "radius": 0.3
-    },
     {
       "text": "USB",
       "at": [

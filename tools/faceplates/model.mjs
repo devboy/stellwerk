@@ -6,6 +6,7 @@ import { resolveControlPhysicalType } from '../../web/src/hardware/controlPhysic
 import { asDrawn } from '../../web/src/hardware/controlPose.ts';
 import { panelScrews } from '../../web/src/hardware/panelScrews.ts';
 import { isIndependentPhysicalControl } from '../../web/src/hardware/physicalControlBinding.ts';
+import { socketReach } from '../../web/src/hardware/socketShapes.ts';
 import { HP_MM } from '../../web/src/generated/contracts.ts';
 import { LAMP_SHAPES } from './hardware.mjs';
 import { HARDWARE, PLAIN_PANEL, TYPE } from './style.mjs';
@@ -175,8 +176,9 @@ function actuator(definition, control, rings) {
 }
 
 /** Half the width and height the part covers on the panel. */
-export function reach({ d, slot, key }) {
+export function reach({ d, slot, key, socket, turn }) {
   if (key) return [key[0] / 2, key[1] / 2];
+  if (socket) return socketReach({ d, socket, turn });
   if (!slot) return [d / 2, d / 2];
   const across = Math.max(slot.width, slot.capWidth) / 2,
     along = slot.length / 2,
@@ -228,6 +230,14 @@ export function faceplate(definition, description = {}) {
     ),
     screws: panelScrews(definition),
     screwHeads: definition.screwHeads ?? [],
+    sockets: (definition.sockets ?? []).map(({ socket, x, y, widthMm, turnDeg, color }) => ({
+      socket,
+      x,
+      y,
+      d: widthMm,
+      turn: turnDeg,
+      color,
+    })),
     screwColor: definition.screwColor,
     screens: definition.screens ?? [],
     parts,

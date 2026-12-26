@@ -16,6 +16,8 @@ import type { Look } from './look.ts';
 import type { createModulePositions } from './modulePositions.ts';
 import type { Pipeline } from './pipeline.ts';
 import type { SpecialViews } from './specialViews.ts';
+import type { DeskOverlay } from '../desk/overlay.ts';
+import type { Surroundings } from './surroundings.ts';
 import type { Scene3DProps } from './updates.ts';
 
 /** What is out of date, for the next frame to make good. */
@@ -33,10 +35,13 @@ export type FrameParts = {
   renderer: THREE.WebGLRenderer;
   picture: PictureRenderer;
   scene: THREE.Scene;
-  rack: THREE.Object3D;
+  /** Everything on the desk, which is left out of the reflections of the room. */
+  instruments: THREE.Object3D;
   rig: CameraRig;
   room: Room;
   host: HTMLElement;
+  overlay: DeskOverlay;
+  surroundings: Surroundings;
   cables: CableLayer;
   held: HeldCable;
   stand: CableStand;
@@ -65,10 +70,12 @@ export function createFrame(parts: FrameParts, due: Due) {
     renderer,
     picture,
     scene,
-    rack,
+    instruments,
     rig,
     room,
     host,
+    overlay,
+    surroundings,
     cables,
     held,
     stand,
@@ -148,6 +155,11 @@ export function createFrame(parts: FrameParts, due: Due) {
       }
       if (hung || cables.animate(now, { sways: animated, arrives: animated })) changed();
       if (look.step(seconds, animated)) invalidate();
+      if (overlay.animate(now)) {
+        // A thing that is taken up or set down takes its cables along.
+        if (surroundings.lift(overlay.liftOf)) due.hand = true;
+        changed();
+      }
       if (frames.animate(now, animated)) invalidate();
       const handMoves = held.step(seconds, animated),
         standMoves = stand.step(seconds, animated),
@@ -159,7 +171,7 @@ export function createFrame(parts: FrameParts, due: Due) {
       renderer.info.reset();
       sharpen();
       frames.follow();
-      if (!props().resizingCase) room.updateReflections(rack);
+      if (!props().resizingCase) room.updateReflections(instruments);
       // Everything is where it belongs now, for all that is drawn from here on.
       scene.updateMatrixWorld();
       scene.matrixWorldAutoUpdate = false;

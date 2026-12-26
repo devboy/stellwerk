@@ -91,6 +91,16 @@ export function studio(page: Page) {
     await modulesOfModel(model).nth(before).waitFor();
   }
 
+  const gearOnDesk = () => flat.locator('[data-thing-kind="gear"]');
+
+  /** Puts a device on the next free place of the desk. */
+  async function putOnDesk(model: string) {
+    await page.keyboard.press('Shift+A');
+    await page.getByTestId('desk-choice').getByRole('button', { name: model }).click();
+    await saved(new RegExp(`^Added the ${model}`));
+    await gearOnDesk().waitFor();
+  }
+
   async function copyLink() {
     await page.keyboard.press('u');
     await page.getByRole('button', { name: 'Copy link' }).click();
@@ -126,6 +136,8 @@ export function studio(page: Page) {
     undo,
     redo,
     addModule,
+    gearOnDesk,
+    putOnDesk,
     copyLink,
     rack,
   };

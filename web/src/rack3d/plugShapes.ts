@@ -1,5 +1,70 @@
 import * as THREE from 'three';
 import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import type { Port } from '../generated/contracts.ts';
+
+/** A plug other than the 3.5 mm one of the rack. */
+export type PlugKind =
+  | 'jack'
+  | 'rca'
+  | 'xlr'
+  | 'din'
+  | 'usb-a'
+  | 'usb-b'
+  | 'usb-c'
+  | 'usb-mini'
+  | 'usb-micro'
+  | 'hdmi'
+  | 'hdmi-mini'
+  | 'optical';
+
+type Socket = NonNullable<Port['socket']>;
+const KINDS: Readonly<Record<Socket, PlugKind>> = {
+  '6.35': 'jack',
+  combo: 'jack',
+  rca: 'rca',
+  // Its plug is a slim metal shell as well.
+  bnc: 'rca',
+  xlr: 'xlr',
+  din: 'din',
+  'din-ring': 'din',
+  'usb-a': 'usb-a',
+  'usb-b': 'usb-b',
+  'usb-c': 'usb-c',
+  'usb-mini': 'usb-mini',
+  'usb-micro': 'usb-micro',
+  hdmi: 'hdmi',
+  'hdmi-mini': 'hdmi-mini',
+  toslink: 'optical',
+};
+/** The plug that goes into a socket as a port names it; null for the 3.5 mm one. */
+export const plugKind = (socket: Socket | undefined): PlugKind | null => (socket ? KINDS[socket] : null);
+
+/** A round plug: how far the moulding reaches from its seat, how thick it is, and the metal below the seat. */
+type Round = { length: number; radius: number; sleeve: number; pin: number };
+/** A data plug: a moulding with a flat metal shell, `width` across and `depth` through, its corners rounded. */
+type Flat = { length: number; width: number; depth: number; corner: number; pin: number };
+const flat = (width: number, depth: number, corner: number, length = 22): Flat => ({
+  length,
+  width,
+  depth,
+  corner,
+  pin: 7,
+});
+const OTHERS: Readonly<Record<PlugKind, Round | Flat>> = {
+  jack: { length: 34, radius: 6.2, sleeve: 3.15, pin: 14 },
+  rca: { length: 22, radius: 5, sleeve: 4.2, pin: 6 },
+  xlr: { length: 42, radius: 9.6, sleeve: 8.4, pin: 8 },
+  din: { length: 30, radius: 7.6, sleeve: 6.6, pin: 7 },
+  'usb-a': flat(12, 4.5, 0.3, 26),
+  'usb-b': flat(8, 7.3, 1.4),
+  'usb-c': flat(8.3, 2.5, 1.2),
+  'usb-mini': flat(6.8, 3, 0.7),
+  'usb-micro': flat(6.8, 1.8, 0.5),
+  hdmi: flat(14, 4.5, 0.8, 28),
+  'hdmi-mini': flat(10.4, 2.4, 0.6, 24),
+  optical: flat(4.4, 4.4, 1, 20),
+};
+export const PLUG_KINDS = Object.keys(OTHERS) as PlugKind[];
 
 /** Plugs stand along +Y with the contact below; a stackable one lets its cable out along +X. */
 export type PlugShapes = {
@@ -7,6 +72,8 @@ export type PlugShapes = {
   stackable: { body: THREE.BufferGeometry; metal: THREE.BufferGeometry };
   /** The contact below a plug, seen while it is not in a jack. */
   contact: THREE.BufferGeometry;
+  /** The others, each with its contact as part of its metal. */
+  others: Record<PlugKind, { body: THREE.BufferGeometry; metal: THREE.BufferGeometry }>;
   dispose(): void;
 };
 
@@ -20,6 +87,10 @@ const SIDE_REACH = 14;
 export const PLUG_TAIL = {
   straight: { up: BODY_LENGTH + RELIEF_LENGTH - 1.5, out: 0 },
   stackable: { up: SIDE_HEIGHT, out: SIDE_REACH - 1 },
+  ...(Object.fromEntries(PLUG_KINDS.map(kind => [kind, { up: OTHERS[kind].length, out: 0 }])) as Record<
+    PlugKind,
+    { up: number; out: number }
+  >),
 } as const;
 
 type Profile = [radius: number, height: number][];
@@ -117,7 +188,76 @@ const socket = () =>
     24,
   );
 
+/** A rounded rectangle standing along the plug's axis, from `from` to `to` above the seat. */
+function block(width: number, depth: number, corner: number, from: number, to: number) {
+  const x = width / 2,
+    z = depth / 2,
+    r = Math.min(corner, x, z),
+    shape = new THREE.Shape()
+      .moveTo(-x + r, -z)
+      .lineTo(x - r, -z)
+      .quadraticCurveTo(x, -z, x, -z + r)
+      .lineTo(x, z - r)
+      .quadraticCurveTo(x, z, x - r, z)
+      .lineTo(-x + r, z)
+      .quadraticCurveTo(-x, z, -x, z - r)
+      .lineTo(-x, -z + r)
+      .quadraticCurveTo(-x, -z, -x + r, -z);
+  const extruded = new THREE.ExtrudeGeometry(shape, { depth: to - from, bevelEnabled: false, curveSegments: 4 });
+  return extruded.rotateX(-Math.PI / 2).translate(0, from, 0);
+}
+
+/** A moulding around the flat shell, narrowing to the cable. */
+function flatPlug({ length, width, depth, corner, pin }: Flat) {
+  const moulded = length * 0.62,
+    neck = lathe(
+      [
+        [3.2, moulded],
+        [2.6, length - 4],
+        [1.95, length],
+      ],
+      16,
+    );
+  return {
+    body: merged([block(width + 3, depth + 3, corner + 1.4, 0.9, moulded), neck]),
+    metal: block(width, depth, corner, -pin, 0.9),
+  };
+}
+
+/** A round moulding that narrows to its strain relief, and the metal that goes into the socket. */
+function otherPlug(kind: PlugKind) {
+  const shape = OTHERS[kind];
+  if ('width' in shape) return flatPlug(shape);
+  const { length, radius, sleeve, pin } = shape,
+    neck = Math.min(radius, 3.4);
+  const body = lathe(
+    [
+      [0.01, 0.9],
+      [radius * 0.9, 0.9],
+      [radius, 1.8],
+      [radius, length * 0.62],
+      [neck, length * 0.75],
+      [neck * 0.85, length - 4],
+      [1.95, length],
+    ],
+    24,
+  );
+  const metal = lathe(
+    [
+      [0.01, -pin],
+      [sleeve * 0.55, -pin + 1],
+      [sleeve * 0.55, -3],
+      [sleeve, -2.6],
+      [sleeve, 0.9],
+      [radius * 0.9, 0.9],
+    ],
+    24,
+  );
+  return { body, metal };
+}
+
 export function createPlugShapes(): PlugShapes {
+  const others = Object.fromEntries(PLUG_KINDS.map(kind => [kind, otherPlug(kind)])) as PlugShapes['others'];
   const shapes = {
     straight: { body: straightBody(), metal: collar() },
     stackable: { body: stackableBody(), metal: merged([collar(), socket()]) },
@@ -126,9 +266,10 @@ export function createPlugShapes(): PlugShapes {
   return {
     ...shapes,
     contact: tip,
+    others,
     dispose() {
       tip.dispose();
-      for (const { body, metal } of Object.values(shapes)) {
+      for (const { body, metal } of [...Object.values(shapes), ...Object.values(others)]) {
         body.dispose();
         metal.dispose();
       }

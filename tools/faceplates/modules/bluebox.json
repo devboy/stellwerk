@@ -1,6 +1,6 @@
 {
   "variants": {
-    "1010music/bluebox": {"panel":"#4c83c0","ink":"#f2f5fa","finish":"powder","dot":"#f2f5fa","keyInk":"#1c1c22","recInk":"#e0487c","stopInk":"#e8e8f0","playInk":"#3fbf72","usbRim":"#c9ccd2","slot":"#17181b","slotIn":"#4a4d52","scrInk":"#e6eaec","tile":"#343c42","cyan":"#43b9d1","green":"#66c473"}
+    "1010music/bluebox": {"panel":"#4c83c0","ink":"#f2f5fa","finish":"powder","dot":"#f2f5fa","keyInk":"#1c1c22","recInk":"#e0487c","stopInk":"#e8e8f0","playInk":"#3fbf72","slot":"#17181b","slotIn":"#4a4d52","scrInk":"#e6eaec","tile":"#343c42","cyan":"#43b9d1","green":"#66c473"}
   },
   "screwStyle": "hole",
   "title": {"text":"bluebox","at":[90,5.6],"cap":4.6,"length":33},
@@ -70,10 +70,6 @@
     {"line":[[135.8,113.6],[140.4,113.6]],"color":"$dot","weight":0.36,"dash":"dotted"},
     {"box":[131,81,14,3],"fill":"$slot","radius":0.5,"free":true},
     {"box":[131.6,81.9,12.8,1.2],"fill":"$slotIn","radius":0.3,"free":true},
-    {"box":[131.2,92.3,4,9.6],"fill":"$usbRim","radius":2,"free":true},
-    {"box":[131.9,93,2.6,8.2],"fill":"$slot","radius":1.3,"free":true},
-    {"box":[140.9,92.3,4,9.6],"fill":"$usbRim","radius":2,"free":true},
-    {"box":[141.6,93,2.6,8.2],"fill":"$slot","radius":1.3,"free":true},
     {"text":"MIXER","at":[66.76,84.31],"cap":2.1,"length":8.6,"over":true,"color":"$keyInk","weight":850},
     {"text":"TRACK","at":[82.21,84.31],"cap":2.1,"length":8.8,"over":true,"color":"$keyInk","weight":850},
     {"text":"MAIN","at":[97.66,84.31],"cap":2.1,"length":7,"over":true,"color":"$keyInk","weight":850},
