@@ -9,7 +9,16 @@ const FOLD_MM = 10;
 export type GearPart = { side: string; definition: ReturnType<typeof gearFace>; panel: Bounds; plate: Bounds };
 export type GearLayout = { parts: readonly GearPart[]; extent: Bounds; color: string; corner: number };
 
+const laid = new WeakMap<Gear, GearLayout>();
+
+/** One layout for each device, so that its faces stay the same objects. */
 export function gearLayout(gear: Gear): GearLayout {
+  let layout = laid.get(gear);
+  if (!layout) laid.set(gear, (layout = lay(gear)));
+  return layout;
+}
+
+function lay(gear: Gear): GearLayout {
   let y = 0;
   const across = gear.body.widthMm + 2 * RIM_MM;
   // The raised back has every jack straight above where it really is, so left stays left.

@@ -4,9 +4,10 @@ import type { DeskScene } from '../views/desk';
 import type { Bounds } from './camera';
 import type { GearLayout } from './gearLayout.ts';
 
-const WIDTH_MM = 70,
-  HEIGHT_MM = 50,
-  CLEAR_MM = 70;
+/** The front of a speaker, at half its size, with its input at the foot where 3D has it. */
+export const SPEAKER_MM = { width: 110, height: 175, jack: { x: 24, y: 148 } };
+const { width: WIDTH_MM, height: HEIGHT_MM, jack } = SPEAKER_MM,
+  CLEAR_MM = 50;
 
 /** A desk without a cable for its speakers looks as if it had none. */
 export const speakersWanted = ({ cables, cableInHand }: DeskScene) =>
@@ -14,13 +15,13 @@ export const speakersWanted = ({ cables, cableInHand }: DeskScene) =>
 
 const plate = (port: (typeof SPEAKER_JACKS)[number]): Definition => ({
   id: `${SPEAKERS}.${port.id}`,
-  manufacturer: 'Speaker',
-  model: port.label,
+  manufacturer: '',
+  model: 'Speaker',
   variant: '',
   hp: WIDTH_MM / HP_MM,
   panelHeightMm: HEIGHT_MM,
   finish: 'black',
-  ports: [{ ...port, xMm: WIDTH_MM / 2, yMm: HEIGHT_MM * 0.6 }],
+  ports: [{ ...port, xMm: jack.x, yMm: jack.y, diameterMm: 15 }],
   controls: [],
   screens: [],
   screws: [],
@@ -34,5 +35,5 @@ export function speakerLayout({ x, y, width }: Bounds): GearLayout {
     const panel = { x: index ? x + width - WIDTH_MM : x, y: top, width: WIDTH_MM, height: HEIGHT_MM };
     return { side: port.id, definition: plate(port), panel, plate: panel };
   });
-  return { parts, extent: { x, y: top, width, height: HEIGHT_MM }, color: '#222426', corner: 4 };
+  return { parts, extent: { x, y: top, width, height: HEIGHT_MM }, color: '#222426', corner: 8 };
 }
