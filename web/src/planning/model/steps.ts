@@ -35,12 +35,18 @@ export type Step = {
 
 const VERBS = { plug: 'Plug in', unplug: 'Unplug' } as const;
 
-function cableStep(kind: keyof typeof VERBS, cable: Connection, places: Places, project: Project): Step {
+function cableStep(
+  kind: keyof typeof VERBS,
+  cable: Connection,
+  places: Places,
+  project: Project,
+  rackOf: (instanceId: string) => string | undefined = () => undefined,
+): Step {
   const end = (jack: Endpoint): StepEnd => ({
     jack,
     module: places.module(jack.instanceId),
     name: places.jack(jack),
-    place: places.of(jack.instanceId),
+    place: rackOf(jack.instanceId) ?? places.of(jack.instanceId),
     role: places.role(jack),
   });
   const [first, second] = inReadingOrder(places, cable),
@@ -67,10 +73,13 @@ function byTag({ patch: { connections, paths } }: Project): Connection[] {
   return [...order].flatMap(id => cables.get(id) ?? []);
 }
 
-/** Every cable of the patch. How knobs stand is noted on the modules and is no step of its own. */
-export function patchSteps(project: Project): Step[] {
+/**
+ * Every cable of the patch, which on a desk is every cable on it; `rackOf` names the rack of a module that stands in
+ * another one. How knobs stand is noted on the modules and is no step of its own.
+ */
+export function patchSteps(project: Project, rackOf?: (instanceId: string) => string | undefined): Step[] {
   const places = createPlaces(project);
-  return byTag(project).map(cable => cableStep('plug', cable, places, project));
+  return byTag(project).map(cable => cableStep('plug', cable, places, project, rackOf));
 }
 
 /**

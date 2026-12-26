@@ -103,13 +103,13 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   const table = desk.scene;
   const wiring = useMemo(
     (): Wiring | null =>
-      project
+      saved
         ? {
-            project: table ? deskPatch(project, table) : project,
+            project: table ? deskPatch(saved, table) : saved,
             rackOf: id => (table ? otherRackOf(table, id) : undefined),
           }
         : null,
-    [project, table?.things, table?.cables, table?.atHand],
+    [saved, table?.things, table?.cables, table?.atHand],
   );
   /** A sheet waits under the focus, and what it shows with it. */
   const aside = sheet !== frontSheet;
