@@ -4,7 +4,7 @@
  */
 import * as THREE from 'three';
 import { DESK_GRID, type StudioThing } from '../../generated/contracts.ts';
-import { STUDIO_SIZE, type StudioDecor, type StudioSet } from '../../model/desk/decor.ts';
+import { STUDIO_SIZE, type StudioDecor } from '../../model/desk/decor.ts';
 import type { Point } from '../../model/desk/outline.ts';
 import { yawOf } from '../../model/desk/place.ts';
 import { studioId } from '../../views/desk.ts';
@@ -21,13 +21,6 @@ const inWorld = ({ x, z }: { x: number; z: number }, origin: Point): Point => ({
   x: origin.x + x * DESK_GRID.stepMm,
   z: origin.z + z * DESK_GRID.stepMm,
 });
-
-export function studioSet(studio: readonly StudioThing[] | undefined, origin: Point): StudioSet {
-  const set: StudioSet = {};
-  for (const { kind, place, off } of studio ?? [])
-    if (kind in AT && (off || place)) set[kind as StudioDecor] = off ? 'off' : inWorld(place!, origin);
-  return set;
-}
 
 /** The layout as before, with the small things where they are wanted now. */
 export const withStudio = (before: WorkspaceLayout, now: WorkspaceLayout): WorkspaceLayout => ({

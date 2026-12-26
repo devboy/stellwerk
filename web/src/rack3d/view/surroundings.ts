@@ -9,7 +9,8 @@ import type { Lit } from '../lighting.ts';
 import type { Picker } from '../picker.ts';
 import type { Room } from '../room.ts';
 import { planWorkspace, type WorkspaceLayout } from '../workspaceLayout.ts';
-import { placeHolder, studioBodies, studioSet, withStudio, type StudioBody } from './deskStudio.ts';
+import { studioSet } from '../../model/desk/decor.ts';
+import { placeHolder, studioBodies, withStudio, type StudioBody } from './deskStudio.ts';
 import type { DeskThings, Standing } from './deskThings.ts';
 import type { SpeakerJacks } from './speakerJacks.ts';
 
