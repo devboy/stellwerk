@@ -1,0 +1,155 @@
+{
+  "id": "pittsburgh-modular/outs",
+  "manufacturer": "Pittsburgh Modular",
+  "model": "Outs",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 39,
+  "description": "Output module with a stereo headphone amplifier and a pair of mono line outputs, each with its own level control. A signal patched to the left input alone reaches both sides.",
+  "does": [
+    "connection",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pittsburghmodular.com/outs",
+    "label": "Maker page: +12v 20mA, -12v 20mA. Does not require +5v."
+  },
+  "ports": [
+    {
+      "id": "left",
+      "label": "LEFT[MONO]",
+      "xMm": 6.31,
+      "yMm": 13.67,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "right",
+      "label": "RIGHT",
+      "xMm": 23.36,
+      "yMm": 13.67,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "phones",
+      "label": "LEFT/RIGHT headphones",
+      "xMm": 18.46,
+      "yMm": 48.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 17,
+      "socket": "6.35",
+      "color": "#141416",
+      "nutColor": "#1b1b1d",
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "lineLeft",
+      "label": "LEFT line out",
+      "xMm": 18.46,
+      "yMm": 88.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 17,
+      "socket": "6.35",
+      "color": "#141416",
+      "nutColor": "#1b1b1d",
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "lineRight",
+      "label": "RIGHT line out",
+      "xMm": 18.46,
+      "yMm": 108.99,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 17,
+      "socket": "6.35",
+      "color": "#141416",
+      "nutColor": "#1b1b1d",
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#202023"
+    }
+  ],
+  "controls": [
+    {
+      "id": "phonesLevel",
+      "label": "LEVEL headphones",
+      "xMm": 18.22,
+      "yMm": 28.39,
+      "kind": "knob",
+      "diameterMm": 19.1,
+      "faceShare": 0.62,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "lineLevel",
+      "label": "LEVEL line",
+      "xMm": 18.22,
+      "yMm": 68.34,
+      "kind": "knob",
+      "diameterMm": 19.1,
+      "faceShare": 0.62,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3.3
+    },
+    {
+      "x": 7.6,
+      "y": 125.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pittsburghmodular.com/outs",
+      "label": "Maker page: inputs, outputs, 6 HP, 39 mm depth, current"
+    },
+    {
+      "url": "https://pittsburghmodular.com/outs",
+      "label": "Maker page picture: panel layout and print"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

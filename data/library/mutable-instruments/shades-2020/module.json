@@ -1,0 +1,217 @@
+{
+  "id": "mutable-instruments/shades-2020",
+  "manufacturer": "Mutable Instruments",
+  "model": "Shades (2020)",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Three channels that each attenuate or invert a signal or generate an offset, with the outputs chaining into a mix. Useful for scaling modulation, inverting envelopes and summing CVs or audio.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 15,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/shades_2020/manual/",
+    "label": "Maker manual, installation: 15mA from both the +12V and -12V supply rails."
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 6.94,
+      "yMm": 82.07,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 6.94,
+      "yMm": 96.63,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 6.94,
+      "yMm": 111.45,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 23.13,
+      "yMm": 81.64,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 23.13,
+      "yMm": 96.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 23.13,
+      "yMm": 111.02,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "mode1",
+      "label": "Mode 1",
+      "xMm": 5.14,
+      "yMm": 20.82,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "Attenuator",
+        "Attenuverter"
+      ],
+      "default": "Attenuator",
+      "diameterMm": 4.8,
+      "capWidthMm": 4.2,
+      "capLengthMm": 4.8,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "level1",
+      "label": "Level 1",
+      "xMm": 19.7,
+      "yMm": 20.56,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      },
+      "default": 5
+    },
+    {
+      "id": "mode2",
+      "label": "Mode 2",
+      "xMm": 5.14,
+      "yMm": 41.55,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "Attenuator",
+        "Attenuverter"
+      ],
+      "default": "Attenuator",
+      "diameterMm": 4.8,
+      "capWidthMm": 4.2,
+      "capLengthMm": 4.8,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2",
+      "xMm": 19.7,
+      "yMm": 41.29,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      },
+      "default": 5
+    },
+    {
+      "id": "mode3",
+      "label": "Mode 3",
+      "xMm": 5.14,
+      "yMm": 62.45,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "Attenuator",
+        "Attenuverter"
+      ],
+      "default": "Attenuator",
+      "diameterMm": 4.8,
+      "capWidthMm": 4.2,
+      "capLengthMm": 4.8,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "level3",
+      "label": "Level 3",
+      "xMm": 19.7,
+      "yMm": 62.19,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      },
+      "default": 5
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/shades_2020/",
+      "label": "Maker documentation page: width and depth; front view picture used to place parts"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/shades_2020/manual/",
+      "label": "Maker manual: controls, jacks, signal directions, power"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/shades_2020/downloads/shades_quickstart.pdf",
+      "label": "Maker printed quick start: front panel names"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

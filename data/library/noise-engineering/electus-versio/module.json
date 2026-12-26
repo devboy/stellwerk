@@ -1,0 +1,302 @@
+{
+  "id": "noise-engineering/electus-versio",
+  "manufacturer": "Noise Engineering",
+  "model": "Electus Versio",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 38.1,
+  "description": "Clocked stereo delay and reverb firmware on the Versio platform, with harder distortion than its reverb sibling Desmodus and echoes that follow a tap or clock. Good for synced delay tails and aggressive atmospheres.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 125,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://noiseengineering.us/manuals/electus-versio/",
+    "label": "Maker manual, power: newer hardware requires 125mA +12v and 10mA -12v, older 70mA +12v and 70mA -12v; no +5v."
+  },
+  "ports": [
+    {
+      "id": "blendCv",
+      "label": "Blend CV",
+      "xMm": 4.47,
+      "yMm": 83.66,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "toneCv",
+      "label": "Tone CV",
+      "xMm": 18.22,
+      "yMm": 83.16,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "regenCv",
+      "label": "Regen CV",
+      "xMm": 31.72,
+      "yMm": 83.34,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "denseCv",
+      "label": "Dense CV",
+      "xMm": 44.72,
+      "yMm": 83.41,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "speedCv",
+      "label": "Speed CV",
+      "xMm": 4.41,
+      "yMm": 97.09,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "indexCv",
+      "label": "Index CV",
+      "xMm": 18.03,
+      "yMm": 96.97,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "sizeCv",
+      "label": "Size CV",
+      "xMm": 31.47,
+      "yMm": 97.41,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to +5 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "tap",
+      "label": "Tap",
+      "xMm": 44.69,
+      "yMm": 96.88,
+      "direction": "in",
+      "signal": "clock",
+      "voltage": "above +2 V",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "inL",
+      "label": "In L",
+      "xMm": 4.66,
+      "yMm": 111.16,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "inR",
+      "label": "In R",
+      "xMm": 18.03,
+      "yMm": 111.41,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "outL",
+      "label": "Out L",
+      "xMm": 31.66,
+      "yMm": 111.16,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "outR",
+      "label": "Out R",
+      "xMm": 44.72,
+      "yMm": 111.53,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "blend",
+      "label": "Blend",
+      "xMm": 6.84,
+      "yMm": 17.59,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "regen",
+      "label": "Regen",
+      "xMm": 43.47,
+      "yMm": 17.53,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "tone",
+      "label": "Tone",
+      "xMm": 24.78,
+      "yMm": 27.34,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "speed",
+      "label": "Speed",
+      "xMm": 6.41,
+      "yMm": 38.53,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "size",
+      "label": "Size",
+      "xMm": 43.97,
+      "yMm": 38.47,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "index",
+      "label": "Index",
+      "xMm": 24.84,
+      "yMm": 49.28,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "dense",
+      "label": "Dense",
+      "xMm": 43.78,
+      "yMm": 60.53,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "style",
+      "label": "LIM/DST/SHM",
+      "xMm": 7.69,
+      "yMm": 58.12,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LIM",
+        "DST",
+        "SHM"
+      ],
+      "default": "DST",
+      "diameterMm": 7.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "structure",
+      "label": "L/C/R",
+      "xMm": 7.94,
+      "yMm": 67.81,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "L",
+        "C",
+        "R"
+      ],
+      "default": "C",
+      "diameterMm": 7.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "tapButton",
+      "label": "Tap",
+      "xMm": 25.91,
+      "yMm": 69.41,
+      "kind": "button",
+      "diameterMm": 5,
+      "color": "#141416"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://noiseengineering.us/products/electus-versio/",
+      "label": "Noise Engineering product page: identity, product status"
+    },
+    {
+      "url": "https://noiseengineering.us/manuals/electus-versio/",
+      "label": "Noise Engineering manual: HP, depth, jacks, controls, power; its panel picture was used to place parts"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

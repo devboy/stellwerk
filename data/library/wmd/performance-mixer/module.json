@@ -1,0 +1,1532 @@
+{
+  "id": "wmd/performance-mixer",
+  "manufacturer": "WMD",
+  "model": "Performance Mixer",
+  "variant": "",
+  "hp": 40,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "power": {
+    "plus12Ma": 450,
+    "minus12Ma": 430,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/0977/3366/files/mixer_KC.pdf",
+    "label": "Maker manual, specifications: power consumption +450mA, -430mA."
+  },
+  "description": "An eight-channel performance mixer with six mono channels that each choose between two inputs, two stereo channels, faders, two aux sends and a cue bus for headphones. Level and pan of every channel take control voltage.",
+  "does": [
+    "mixer"
+  ],
+  "ports": [
+    {
+      "id": "auxRet1",
+      "label": "AUX RET 1",
+      "xMm": 8.8,
+      "yMm": 12.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "auxRet2",
+      "label": "AUX RET 2",
+      "xMm": 21.5,
+      "yMm": 12.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "auxOut1",
+      "label": "AUX OUT 1",
+      "xMm": 8.8,
+      "yMm": 22.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "auxOut2",
+      "label": "AUX OUT 2",
+      "xMm": 21.5,
+      "yMm": 22.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "auxCv1",
+      "label": "AUX CV 1",
+      "xMm": 8.8,
+      "yMm": 33,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "auxCv2",
+      "label": "AUX CV 2",
+      "xMm": 21.5,
+      "yMm": 33,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "lvlCv1",
+      "label": "LVL CV 1",
+      "xMm": 8.8,
+      "yMm": 43.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "panCv1",
+      "label": "PAN CV 1",
+      "xMm": 21.5,
+      "yMm": 43.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "lvlCv2",
+      "label": "LVL CV 2",
+      "xMm": 8.8,
+      "yMm": 53.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "panCv2",
+      "label": "PAN CV 2",
+      "xMm": 21.5,
+      "yMm": 53.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "lvlCv3",
+      "label": "LVL CV 3",
+      "xMm": 8.8,
+      "yMm": 63.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "panCv3",
+      "label": "PAN CV 3",
+      "xMm": 21.5,
+      "yMm": 63.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "lvlCv4",
+      "label": "LVL CV 4",
+      "xMm": 8.8,
+      "yMm": 73.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "panCv4",
+      "label": "PAN CV 4",
+      "xMm": 21.5,
+      "yMm": 73.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "lvlCv5",
+      "label": "LVL CV 5",
+      "xMm": 8.8,
+      "yMm": 84.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "panCv5",
+      "label": "PAN CV 5",
+      "xMm": 21.5,
+      "yMm": 84.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "lvlCv6",
+      "label": "LVL CV 6",
+      "xMm": 8.8,
+      "yMm": 94.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "panCv6",
+      "label": "PAN CV 6",
+      "xMm": 21.5,
+      "yMm": 94.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "lvlCv7",
+      "label": "LVL CV 7",
+      "xMm": 8.8,
+      "yMm": 104.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "panCv7",
+      "label": "PAN CV 7",
+      "xMm": 21.5,
+      "yMm": 104.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "lvlCv8",
+      "label": "LVL CV 8",
+      "xMm": 8.8,
+      "yMm": 114.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "panCv8",
+      "label": "PAN CV 8",
+      "xMm": 21.5,
+      "yMm": 114.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in1A",
+      "label": "IN 1 A",
+      "xMm": 35.6,
+      "yMm": 12.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in1B",
+      "label": "IN 1 B",
+      "xMm": 35.6,
+      "yMm": 24.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in2A",
+      "label": "IN 2 A",
+      "xMm": 47.8,
+      "yMm": 12.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in2B",
+      "label": "IN 2 B",
+      "xMm": 47.8,
+      "yMm": 24.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in3A",
+      "label": "IN 3 A",
+      "xMm": 60,
+      "yMm": 12.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in3B",
+      "label": "IN 3 B",
+      "xMm": 60,
+      "yMm": 24.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in4A",
+      "label": "IN 4 A",
+      "xMm": 72.1,
+      "yMm": 12.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in4B",
+      "label": "IN 4 B",
+      "xMm": 72.1,
+      "yMm": 24.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in5A",
+      "label": "IN 5 A",
+      "xMm": 84,
+      "yMm": 12.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in5B",
+      "label": "IN 5 B",
+      "xMm": 84,
+      "yMm": 24.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in6A",
+      "label": "IN 6 A",
+      "xMm": 96.3,
+      "yMm": 12.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in6B",
+      "label": "IN 6 B",
+      "xMm": 96.3,
+      "yMm": 24.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in7A",
+      "label": "IN 7 L",
+      "xMm": 108.5,
+      "yMm": 12.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in7B",
+      "label": "IN 7 R",
+      "xMm": 108.5,
+      "yMm": 24.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in8A",
+      "label": "IN 8 L",
+      "xMm": 120.6,
+      "yMm": 12.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in8B",
+      "label": "IN 8 R",
+      "xMm": 120.6,
+      "yMm": 24.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "mixInL",
+      "label": "MIX IN L",
+      "xMm": 139.1,
+      "yMm": 12.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "mixInR",
+      "label": "MIX IN R",
+      "xMm": 139.1,
+      "yMm": 24.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "sendL",
+      "label": "SEND L",
+      "xMm": 150.1,
+      "yMm": 12.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "sendR",
+      "label": "SEND R",
+      "xMm": 150.1,
+      "yMm": 24.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "returnL",
+      "label": "RETURN L",
+      "xMm": 161.8,
+      "yMm": 12.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "returnR",
+      "label": "RETURN R",
+      "xMm": 161.8,
+      "yMm": 24.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 173,
+      "yMm": 12.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 173,
+      "yMm": 24.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "mono",
+      "label": "MONO",
+      "xMm": 150.1,
+      "yMm": 35.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cue",
+      "label": "CUE",
+      "xMm": 161.8,
+      "yMm": 35.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "phonesMini",
+      "label": "PHONES 3.5 mm",
+      "xMm": 173,
+      "yMm": 35.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "phones",
+      "label": "PHONES 6.35 mm",
+      "xMm": 191.6,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 15,
+      "socket": "6.35",
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "master",
+      "label": "MASTER",
+      "xMm": 193,
+      "yMm": 14,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#4a4c50",
+      "bodyColor": "#3c3e42",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "cueMix",
+      "label": "CUE / MIX",
+      "xMm": 193,
+      "yMm": 35.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#4a4c50",
+      "bodyColor": "#3c3e42",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "phonesLevel",
+      "label": "PHONES",
+      "xMm": 193,
+      "yMm": 57,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#4a4c50",
+      "bodyColor": "#3c3e42",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "input1",
+      "label": "INPUT 1 A/AB/B",
+      "xMm": 32.55,
+      "yMm": 36.7,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "B",
+        "AB",
+        "A"
+      ],
+      "default": "A",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "gain1",
+      "label": "GAIN 1",
+      "xMm": 42.15,
+      "yMm": 36.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "auxSel1",
+      "label": "AUX SELECT 1",
+      "xMm": 32.55,
+      "yMm": 50.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "2",
+        "off",
+        "1"
+      ],
+      "default": "off",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "aux1",
+      "label": "AUX 1",
+      "xMm": 41.65,
+      "yMm": 50.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "pan1",
+      "label": "PAN 1",
+      "xMm": 37.35,
+      "yMm": 66.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level1",
+      "label": "LEVEL 1",
+      "xMm": 34.65,
+      "yMm": 97.6,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 33,
+      "capWidthMm": 5,
+      "capLengthMm": 6.6,
+      "color": "#8c9095",
+      "grip": "lit",
+      "markColor": "#d8382c"
+    },
+    {
+      "id": "prePost1",
+      "label": "PRE/POST 1",
+      "xMm": 43.15,
+      "yMm": 86.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "POST",
+        "off",
+        "PRE"
+      ],
+      "default": "POST",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "mute1",
+      "label": "MUTE / CUE 1",
+      "xMm": 43.15,
+      "yMm": 115,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#f4f4f2"
+    },
+    {
+      "id": "input2",
+      "label": "INPUT 2 A/AB/B",
+      "xMm": 51.67,
+      "yMm": 36.7,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "B",
+        "AB",
+        "A"
+      ],
+      "default": "A",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "gain2",
+      "label": "GAIN 2",
+      "xMm": 61.27,
+      "yMm": 36.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "auxSel2",
+      "label": "AUX SELECT 2",
+      "xMm": 51.67,
+      "yMm": 50.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "2",
+        "off",
+        "1"
+      ],
+      "default": "off",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "aux2",
+      "label": "AUX 2",
+      "xMm": 60.77,
+      "yMm": 50.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "pan2",
+      "label": "PAN 2",
+      "xMm": 56.47,
+      "yMm": 66.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level2",
+      "label": "LEVEL 2",
+      "xMm": 53.77,
+      "yMm": 97.6,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 33,
+      "capWidthMm": 5,
+      "capLengthMm": 6.6,
+      "color": "#8c9095",
+      "grip": "lit",
+      "markColor": "#d8382c"
+    },
+    {
+      "id": "prePost2",
+      "label": "PRE/POST 2",
+      "xMm": 62.27,
+      "yMm": 86.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "POST",
+        "off",
+        "PRE"
+      ],
+      "default": "POST",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "mute2",
+      "label": "MUTE / CUE 2",
+      "xMm": 62.27,
+      "yMm": 115,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#f4f4f2"
+    },
+    {
+      "id": "input3",
+      "label": "INPUT 3 A/AB/B",
+      "xMm": 70.79,
+      "yMm": 36.7,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "B",
+        "AB",
+        "A"
+      ],
+      "default": "A",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "gain3",
+      "label": "GAIN 3",
+      "xMm": 80.39,
+      "yMm": 36.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "auxSel3",
+      "label": "AUX SELECT 3",
+      "xMm": 70.79,
+      "yMm": 50.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "2",
+        "off",
+        "1"
+      ],
+      "default": "off",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "aux3",
+      "label": "AUX 3",
+      "xMm": 79.89,
+      "yMm": 50.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "pan3",
+      "label": "PAN 3",
+      "xMm": 75.59,
+      "yMm": 66.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level3",
+      "label": "LEVEL 3",
+      "xMm": 72.89,
+      "yMm": 97.6,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 33,
+      "capWidthMm": 5,
+      "capLengthMm": 6.6,
+      "color": "#8c9095",
+      "grip": "lit",
+      "markColor": "#d8382c"
+    },
+    {
+      "id": "prePost3",
+      "label": "PRE/POST 3",
+      "xMm": 81.39,
+      "yMm": 86.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "POST",
+        "off",
+        "PRE"
+      ],
+      "default": "POST",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "mute3",
+      "label": "MUTE / CUE 3",
+      "xMm": 81.39,
+      "yMm": 115,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#f4f4f2"
+    },
+    {
+      "id": "input4",
+      "label": "INPUT 4 A/AB/B",
+      "xMm": 89.91,
+      "yMm": 36.7,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "B",
+        "AB",
+        "A"
+      ],
+      "default": "A",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "gain4",
+      "label": "GAIN 4",
+      "xMm": 99.51,
+      "yMm": 36.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "auxSel4",
+      "label": "AUX SELECT 4",
+      "xMm": 89.91,
+      "yMm": 50.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "2",
+        "off",
+        "1"
+      ],
+      "default": "off",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "aux4",
+      "label": "AUX 4",
+      "xMm": 99.01,
+      "yMm": 50.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "pan4",
+      "label": "PAN 4",
+      "xMm": 94.71,
+      "yMm": 66.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level4",
+      "label": "LEVEL 4",
+      "xMm": 92.01,
+      "yMm": 97.6,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 33,
+      "capWidthMm": 5,
+      "capLengthMm": 6.6,
+      "color": "#8c9095",
+      "grip": "lit",
+      "markColor": "#d8382c"
+    },
+    {
+      "id": "prePost4",
+      "label": "PRE/POST 4",
+      "xMm": 100.51,
+      "yMm": 86.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "POST",
+        "off",
+        "PRE"
+      ],
+      "default": "POST",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "mute4",
+      "label": "MUTE / CUE 4",
+      "xMm": 100.51,
+      "yMm": 115,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#f4f4f2"
+    },
+    {
+      "id": "input5",
+      "label": "INPUT 5 A/AB/B",
+      "xMm": 109.03,
+      "yMm": 36.7,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "B",
+        "AB",
+        "A"
+      ],
+      "default": "A",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "gain5",
+      "label": "GAIN 5",
+      "xMm": 118.63,
+      "yMm": 36.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "auxSel5",
+      "label": "AUX SELECT 5",
+      "xMm": 109.03,
+      "yMm": 50.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "2",
+        "off",
+        "1"
+      ],
+      "default": "off",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "aux5",
+      "label": "AUX 5",
+      "xMm": 118.13,
+      "yMm": 50.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "pan5",
+      "label": "PAN 5",
+      "xMm": 113.83,
+      "yMm": 66.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level5",
+      "label": "LEVEL 5",
+      "xMm": 111.13,
+      "yMm": 97.6,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 33,
+      "capWidthMm": 5,
+      "capLengthMm": 6.6,
+      "color": "#8c9095",
+      "grip": "lit",
+      "markColor": "#d8382c"
+    },
+    {
+      "id": "prePost5",
+      "label": "PRE/POST 5",
+      "xMm": 119.63,
+      "yMm": 86.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "POST",
+        "off",
+        "PRE"
+      ],
+      "default": "POST",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "mute5",
+      "label": "MUTE / CUE 5",
+      "xMm": 119.63,
+      "yMm": 115,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#f4f4f2"
+    },
+    {
+      "id": "input6",
+      "label": "INPUT 6 A/AB/B",
+      "xMm": 128.15,
+      "yMm": 36.7,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "B",
+        "AB",
+        "A"
+      ],
+      "default": "A",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "gain6",
+      "label": "GAIN 6",
+      "xMm": 137.75,
+      "yMm": 36.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "auxSel6",
+      "label": "AUX SELECT 6",
+      "xMm": 128.15,
+      "yMm": 50.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "2",
+        "off",
+        "1"
+      ],
+      "default": "off",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "aux6",
+      "label": "AUX 6",
+      "xMm": 137.25,
+      "yMm": 50.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "pan6",
+      "label": "PAN 6",
+      "xMm": 132.95,
+      "yMm": 66.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level6",
+      "label": "LEVEL 6",
+      "xMm": 130.25,
+      "yMm": 97.6,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 33,
+      "capWidthMm": 5,
+      "capLengthMm": 6.6,
+      "color": "#8c9095",
+      "grip": "lit",
+      "markColor": "#d8382c"
+    },
+    {
+      "id": "prePost6",
+      "label": "PRE/POST 6",
+      "xMm": 138.75,
+      "yMm": 86.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "POST",
+        "off",
+        "PRE"
+      ],
+      "default": "POST",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "mute6",
+      "label": "MUTE / CUE 6",
+      "xMm": 138.75,
+      "yMm": 115,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#f4f4f2"
+    },
+    {
+      "id": "auxSel7",
+      "label": "AUX SELECT 7",
+      "xMm": 147.27,
+      "yMm": 50.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "2",
+        "off",
+        "1"
+      ],
+      "default": "off",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "aux7",
+      "label": "AUX 7",
+      "xMm": 156.37,
+      "yMm": 50.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "pan7",
+      "label": "PAN 7",
+      "xMm": 152.07,
+      "yMm": 66.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level7",
+      "label": "LEVEL 7",
+      "xMm": 149.37,
+      "yMm": 97.6,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 33,
+      "capWidthMm": 5,
+      "capLengthMm": 6.6,
+      "color": "#8c9095",
+      "grip": "lit",
+      "markColor": "#d8382c"
+    },
+    {
+      "id": "prePost7",
+      "label": "PRE/POST 7",
+      "xMm": 157.87,
+      "yMm": 86.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "POST",
+        "off",
+        "PRE"
+      ],
+      "default": "POST",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "mute7",
+      "label": "MUTE / CUE 7",
+      "xMm": 157.87,
+      "yMm": 115,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#f4f4f2"
+    },
+    {
+      "id": "auxSel8",
+      "label": "AUX SELECT 8",
+      "xMm": 166.39,
+      "yMm": 50.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "2",
+        "off",
+        "1"
+      ],
+      "default": "off",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "aux8",
+      "label": "AUX 8",
+      "xMm": 175.49,
+      "yMm": 50.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "pan8",
+      "label": "PAN 8",
+      "xMm": 171.19,
+      "yMm": 66.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#151517",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level8",
+      "label": "LEVEL 8",
+      "xMm": 168.49,
+      "yMm": 97.6,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 33,
+      "capWidthMm": 5,
+      "capLengthMm": 6.6,
+      "color": "#8c9095",
+      "grip": "lit",
+      "markColor": "#d8382c"
+    },
+    {
+      "id": "prePost8",
+      "label": "PRE/POST 8",
+      "xMm": 176.99,
+      "yMm": 86.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "POST",
+        "off",
+        "PRE"
+      ],
+      "default": "POST",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "mute8",
+      "label": "MUTE / CUE 8",
+      "xMm": 176.99,
+      "yMm": 115,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.9,
+      "color": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://wmdevices.com/pages/performance-mixer",
+      "label": "Maker product page (discontinued): front photo"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0977/3366/files/mixer_KC.pdf",
+      "label": "Maker manual: jacks, controls, width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 17.6,
+      "y": 3
+    },
+    {
+      "x": 17.6,
+      "y": 125.5
+    },
+    {
+      "x": 184.8,
+      "y": 3
+    },
+    {
+      "x": 184.8,
+      "y": 125.5
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 34.65,
+      "y": 77.1,
+      "diameterMm": 2.8,
+      "color": "#b9bcbf"
+    },
+    {
+      "x": 34.65,
+      "y": 118.6,
+      "diameterMm": 2.8,
+      "color": "#b9bcbf"
+    },
+    {
+      "x": 53.77,
+      "y": 77.1,
+      "diameterMm": 2.8,
+      "color": "#b9bcbf"
+    },
+    {
+      "x": 53.77,
+      "y": 118.6,
+      "diameterMm": 2.8,
+      "color": "#b9bcbf"
+    },
+    {
+      "x": 72.89,
+      "y": 77.1,
+      "diameterMm": 2.8,
+      "color": "#b9bcbf"
+    },
+    {
+      "x": 72.89,
+      "y": 118.6,
+      "diameterMm": 2.8,
+      "color": "#b9bcbf"
+    },
+    {
+      "x": 92.01,
+      "y": 77.1,
+      "diameterMm": 2.8,
+      "color": "#b9bcbf"
+    },
+    {
+      "x": 92.01,
+      "y": 118.6,
+      "diameterMm": 2.8,
+      "color": "#b9bcbf"
+    },
+    {
+      "x": 111.13,
+      "y": 77.1,
+      "diameterMm": 2.8,
+      "color": "#b9bcbf"
+    },
+    {
+      "x": 111.13,
+      "y": 118.6,
+      "diameterMm": 2.8,
+      "color": "#b9bcbf"
+    },
+    {
+      "x": 130.25,
+      "y": 77.1,
+      "diameterMm": 2.8,
+      "color": "#b9bcbf"
+    },
+    {
+      "x": 130.25,
+      "y": 118.6,
+      "diameterMm": 2.8,
+      "color": "#b9bcbf"
+    },
+    {
+      "x": 149.37,
+      "y": 77.1,
+      "diameterMm": 2.8,
+      "color": "#b9bcbf"
+    },
+    {
+      "x": 149.37,
+      "y": 118.6,
+      "diameterMm": 2.8,
+      "color": "#b9bcbf"
+    },
+    {
+      "x": 168.49,
+      "y": 77.1,
+      "diameterMm": 2.8,
+      "color": "#b9bcbf"
+    },
+    {
+      "x": 168.49,
+      "y": 118.6,
+      "diameterMm": 2.8,
+      "color": "#b9bcbf"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "takaab/2lpg-v2",
+  "manufacturer": "Takaab",
+  "model": "2LPG v2",
+  "aliases": ["2LPG", "Takaab 2LPG", "2LPG Dual Passive Low Pass Gate"],
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Two passive vactrol low-pass gates in two HP, each with a three-way tone switch, the upper inputs feeding the lower ones when unpatched. They turn a gate or envelope into soft, plucked notes without using any power.",
+  "does": [
+    "filter",
+    "mixer"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 5.2,
+      "yMm": 31.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 5.2,
+      "yMm": 44.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "out1",
+      "label": "O 1",
+      "xMm": 5.2,
+      "yMm": 56.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 5.2,
+      "yMm": 85.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 5.2,
+      "yMm": 98.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "out2",
+      "label": "O 2",
+      "xMm": 5.2,
+      "yMm": 111.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "tone1",
+      "label": "TONE 1",
+      "xMm": 5.2,
+      "yMm": 17.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "dark",
+        "open",
+        "soft"
+      ],
+      "default": "open",
+      "diameterMm": 8.6,
+      "color": "#f4f4f2"
+    },
+    {
+      "id": "tone2",
+      "label": "TONE 2",
+      "xMm": 5.2,
+      "yMm": 72.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "dark",
+        "open",
+        "soft"
+      ],
+      "default": "open",
+      "diameterMm": 8.6,
+      "color": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "http://web.archive.org/web/20261016221235/https://siammodular.com/products/takaab-2lpg-dual-passive-low-pass-gate-synthesizer-module",
+      "label": "Maker page (Siam Modular, archived): width, depth, no current, tone switch, normalled inputs, front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 125.4
+    }
+  ]
+}

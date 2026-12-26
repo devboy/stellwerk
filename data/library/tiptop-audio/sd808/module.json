@@ -1,0 +1,161 @@
+{
+  "id": "tiptop-audio/sd808",
+  "manufacturer": "Tiptop Audio",
+  "model": "SD808",
+  "variant": "white",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 14,
+  "description": "Analog snare drum after the TR-808, with controls for level, tone, the amount of snap and accent. Good for classic drum machine snares that respond to accent patterns.",
+  "does": [
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 18,
+    "minus12Ma": 16,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://tiptopaudio.com/808-2/",
+    "label": "Maker page: Size 4HP, Depth 14mm, +12V 18mA / -12V 16mA"
+  },
+  "ports": [
+    {
+      "id": "accentIn",
+      "label": "ACCENT IN",
+      "xMm": 10.21,
+      "yMm": 84.71,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": -40
+    },
+    {
+      "id": "gateIn",
+      "label": "GATE IN",
+      "xMm": 10.21,
+      "yMm": 98.85,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "sdOut",
+      "label": "SD OUT",
+      "xMm": 10.21,
+      "yMm": 113.18,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": -60
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "xMm": 10.31,
+      "yMm": 14.83,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#56585b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "tone",
+      "label": "TONE",
+      "xMm": 10.21,
+      "yMm": 33.11,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#56585b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "snappy",
+      "label": "SNAPPY",
+      "xMm": 10.11,
+      "yMm": 50.91,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#56585b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "accent",
+      "label": "ACCENT",
+      "xMm": 10.11,
+      "yMm": 68.9,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#56585b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tiptopaudio.com/808-2/",
+      "label": "Tiptop Audio 808 drum modules page: HP, depth, current, white and black pictures"
+    },
+    {
+      "url": "https://tiptopaudio.com/manuals/Tiptop_Audio_SD808_ns.pdf",
+      "label": "Tiptop Audio SD808 manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.74,
+      "y": 3
+    },
+    {
+      "x": 7.74,
+      "y": 125.5
+    }
+  ],
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "controls": {
+        "level": {
+          "bodyColor": "#232426"
+        },
+        "tone": {
+          "bodyColor": "#232426"
+        },
+        "snappy": {
+          "bodyColor": "#232426"
+        },
+        "accent": {
+          "bodyColor": "#232426"
+        }
+      }
+    }
+  ],
+  "defaultVariant": "white"
+}

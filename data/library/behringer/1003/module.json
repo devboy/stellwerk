@@ -1,0 +1,293 @@
+{
+  "id": "behringer/1003",
+  "manufacturer": "Behringer",
+  "model": "Dual Envelope Generator Module 1003",
+  "aliases": ["1003", "2500 1003", "1003 Dual Envelope Generator"],
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 42,
+  "description": "Two attack, decay, sustain and release envelopes with separate initial and final decay times, fired together by one gate and trigger pair. Each side gives a positive and a negative output, handy for moving two destinations in opposite directions.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn-media.empowertribe.com/49ee6cc77fe2430fa1c334933bbd611e/QSG_BE_0720-ABR_DUAL-ENVELOPE-GENERATOR-MODULE-1003_WW.pdf",
+    "label": "Behringer quick start guide: current draw 40 mA (+12 V), 20 mA (-12 V)"
+  },
+  "ports": [
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 8.82,
+      "yMm": 113.75,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 21.57,
+      "yMm": 113.75,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "outLNeg",
+      "label": "OUT L -",
+      "xMm": 34.2,
+      "yMm": 113.75,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "outLPos",
+      "label": "OUT L +",
+      "xMm": 46.95,
+      "yMm": 113.75,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "outRNeg",
+      "label": "OUT R -",
+      "xMm": 59.7,
+      "yMm": 113.75,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "outRPos",
+      "label": "OUT R +",
+      "xMm": 72.33,
+      "yMm": 113.75,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "attackL",
+      "label": "ATTACK TIME L",
+      "xMm": 20.2,
+      "yMm": 15.12,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e"
+    },
+    {
+      "id": "attackR",
+      "label": "ATTACK TIME R",
+      "xMm": 60.7,
+      "yMm": 15.12,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e"
+    },
+    {
+      "id": "initialDecayL",
+      "label": "INITIAL DECAY TIME L",
+      "xMm": 20.2,
+      "yMm": 33.0,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e"
+    },
+    {
+      "id": "initialDecayR",
+      "label": "INITIAL DECAY TIME R",
+      "xMm": 60.7,
+      "yMm": 33.0,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e"
+    },
+    {
+      "id": "sustainL",
+      "label": "SUSTAIN LEVEL L",
+      "xMm": 20.2,
+      "yMm": 50.88,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e"
+    },
+    {
+      "id": "sustainR",
+      "label": "SUSTAIN LEVEL R",
+      "xMm": 60.7,
+      "yMm": 50.88,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e"
+    },
+    {
+      "id": "finalDecayL",
+      "label": "FINAL DECAY TIME L",
+      "xMm": 20.2,
+      "yMm": 68.62,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e"
+    },
+    {
+      "id": "finalDecayR",
+      "label": "FINAL DECAY TIME R",
+      "xMm": 60.7,
+      "yMm": 68.62,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e"
+    },
+    {
+      "id": "triggerL",
+      "label": "TRIGGER MODES L",
+      "xMm": 20.2,
+      "yMm": 86.5,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "MULTIPLE",
+        "SINGLE"
+      ],
+      "default": "SINGLE",
+      "diameterMm": 6.4,
+      "nut": "round"
+    },
+    {
+      "id": "manualL",
+      "label": "MANUAL GATES L",
+      "xMm": 20.2,
+      "yMm": 99.12,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d8333c"
+    },
+    {
+      "id": "triggerR",
+      "label": "TRIGGER MODES R",
+      "xMm": 60.83,
+      "yMm": 86.5,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "MULTIPLE",
+        "SINGLE"
+      ],
+      "default": "SINGLE",
+      "diameterMm": 6.4,
+      "nut": "round"
+    },
+    {
+      "id": "manualR",
+      "label": "MANUAL GATES R",
+      "xMm": 60.83,
+      "yMm": 99.12,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d8333c"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ABR",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/49ee6cc77fe2430fa1c334933bbd611e/QSG_BE_0720-ABR_DUAL-ENVELOPE-GENERATOR-MODULE-1003_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 2.87
+    },
+    {
+      "x": 73.7,
+      "y": 2.87
+    },
+    {
+      "x": 7.45,
+      "y": 125.28
+    },
+    {
+      "x": 73.7,
+      "y": 125.28
+    }
+  ],
+  "screwColor": "#2b2c2f"
+}

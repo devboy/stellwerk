@@ -1,0 +1,239 @@
+{
+  "variants": {
+    "tiptop-audio/cp909/white": {
+      "panel": "#e3e4e2",
+      "ink": "#3b7a1c",
+      "finish": "satin"
+    },
+    "tiptop-audio/cp909/black": {
+      "panel": "#1e1e20",
+      "ink": "#f2f2ee",
+      "finish": "satin"
+    }
+  },
+  "maker": "TIPTOP",
+  "title": {
+    "text": "CP909",
+    "at": [
+      20.04,
+      2.77
+    ],
+    "cap": 2.2,
+    "length": 7.91,
+    "weight": 350,
+    "align": "end"
+  },
+  "sign": {
+    "at": [
+      10.16,
+      119.9
+    ],
+    "cap": 2.3,
+    "length": 13.84,
+    "weight": 400,
+    "track": 0.08
+  },
+  "parts": [
+    {
+      "match": "jack:*",
+      "unnamed": true
+    },
+    {
+      "match": "knob:*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "dial": "level",
+      "r": 4.05,
+      "count": 7,
+      "length": 1.45,
+      "from": -135,
+      "to": 135,
+      "weight": 0.42
+    },
+    {
+      "text": "LEVEL",
+      "at": [
+        10.06,
+        8.01
+      ],
+      "cap": 1.6,
+      "length": 7.07,
+      "weight": 750
+    },
+    {
+      "dial": "trash",
+      "r": 4.05,
+      "count": 7,
+      "length": 1.45,
+      "from": -135,
+      "to": 135,
+      "weight": 0.42
+    },
+    {
+      "text": "TRASH",
+      "at": [
+        10.06,
+        26.29
+      ],
+      "cap": 1.6,
+      "length": 7.07,
+      "weight": 750
+    },
+    {
+      "dial": "accent",
+      "r": 4.05,
+      "count": 7,
+      "length": 1.45,
+      "from": -135,
+      "to": 135,
+      "weight": 0.42
+    },
+    {
+      "text": "ACCENT",
+      "at": [
+        10.06,
+        61.48
+      ],
+      "cap": 1.6,
+      "length": 8.4,
+      "weight": 750
+    },
+    {
+      "box": [
+        9.7,
+        72.29,
+        0.72,
+        3.55
+      ],
+      "radius": 0.36,
+      "free": true,
+      "weight": 0.22
+    },
+    {
+      "text": "ACCENT IN",
+      "at": [
+        10.06,
+        77.59
+      ],
+      "cap": 1.6,
+      "length": 11.6,
+      "weight": 750
+    },
+    {
+      "text": "GATE IN",
+      "at": [
+        10.06,
+        91.93
+      ],
+      "cap": 1.6,
+      "length": 9.11,
+      "weight": 750
+    },
+    {
+      "text": "CLAP OUT",
+      "at": [
+        10.06,
+        106.06
+      ],
+      "cap": 1.6,
+      "length": 10.36,
+      "weight": 750
+    },
+    {
+      "box": [
+        3.71,
+        84.81,
+        12.7,
+        13.94
+      ],
+      "radius": 2.4,
+      "free": true,
+      "weight": 0.34
+    },
+    {
+      "dot": [
+        15.5,
+        35.88
+      ],
+      "r": 0.59
+    },
+    {
+      "text": "909",
+      "at": [
+        15.6,
+        39.44
+      ],
+      "cap": 1.6,
+      "length": 4.35,
+      "weight": 750
+    },
+    {
+      "dot": [
+        10.06,
+        50.91
+      ],
+      "r": 3.95
+    },
+    {
+      "line": [
+        [
+          0,
+          84.61
+        ],
+        [
+          0.68,
+          84.61
+        ],
+        [
+          1.18,
+          85.11
+        ],
+        [
+          1.18,
+          112.29
+        ],
+        [
+          0.68,
+          112.78
+        ],
+        [
+          0,
+          112.78
+        ]
+      ],
+      "weight": 0.3
+    },
+    {
+      "line": [
+        [
+          20.32,
+          84.61
+        ],
+        [
+          19.64,
+          84.61
+        ],
+        [
+          19.14,
+          85.11
+        ],
+        [
+          19.14,
+          112.29
+        ],
+        [
+          19.64,
+          112.78
+        ],
+        [
+          20.32,
+          112.78
+        ]
+      ],
+      "weight": 0.3
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "behringer/903a",
+  "manufacturer": "Behringer",
+  "model": "903A Random Signal Generator",
+  "aliases": [
+    "903A"
+  ],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 23,
+  "description": "A white and pink noise source with two outputs for each colour. Use it for percussion, wind and breath sounds or as raw material for random modulation.",
+  "does": [
+    "source",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 35,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn-media.empowertribe.com/da1b13b8df064841b3abb69bf84859d8/QSG_BE_0720-ABG_903A-RANDOM-SIGNAL-GENERATOR_WW.pdf",
+    "label": "Behringer quick start guide: current draw 25 mA (+12 V), 35 mA (-12 V)"
+  },
+  "ports": [
+    {
+      "id": "whiteA",
+      "label": "WHITE NOISE OUTPUT (top)",
+      "xMm": 10.1,
+      "yMm": 50.75,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "whiteB",
+      "label": "WHITE NOISE OUTPUT (bottom)",
+      "xMm": 10.1,
+      "yMm": 62.12,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "pinkA",
+      "label": "PINK NOISE OUTPUT (top)",
+      "xMm": 10.1,
+      "yMm": 90.88,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "pinkB",
+      "label": "PINK NOISE OUTPUT (bottom)",
+      "xMm": 10.1,
+      "yMm": 102.38,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ABG",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/da1b13b8df064841b3abb69bf84859d8/QSG_BE_0720-ABG_903A-RANDOM-SIGNAL-GENERATOR_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.47,
+      "y": 2.87
+    },
+    {
+      "x": 7.47,
+      "y": 125.28
+    }
+  ],
+  "screwColor": "#2b2c2f"
+}

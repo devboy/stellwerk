@@ -1,0 +1,152 @@
+{
+  "id": "noise-engineering/sinc-bucina",
+  "manufacturer": "Noise Engineering",
+  "model": "Sinc Bucina",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 20.3,
+  "description": "Low-pass gate with a resonant filter and VCA, its own attack-release envelope and a velocity-sensitive ping input, with the slope switchable or the filter bypassed. Useful for plucked sounds, simple envelopes and smoothing control voltages.",
+  "does": [
+    "filter",
+    "mixer",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 45,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://noiseengineering.us/manuals/sinc-bucina/",
+    "label": "Maker manual, power: +12 V : 45 mA, -12 V : 40 mA."
+  },
+  "ports": [
+    {
+      "id": "ping",
+      "label": "Ping",
+      "xMm": 5.56,
+      "yMm": 73.84,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "gate",
+      "label": "Gate",
+      "xMm": 5.56,
+      "yMm": 87.98,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "envOut",
+      "label": "Envelope Out",
+      "xMm": 15.5,
+      "yMm": 94.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 5.56,
+      "yMm": 104.68,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 15.5,
+      "yMm": 109.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "hit",
+      "label": "Hit",
+      "xMm": 5.9,
+      "yMm": 15.59,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#141416"
+    },
+    {
+      "id": "attack",
+      "label": "Attack",
+      "xMm": 11.39,
+      "yMm": 26.3,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "release",
+      "label": "Release",
+      "xMm": 11.39,
+      "yMm": 47.12,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "slope",
+      "label": "Slope",
+      "xMm": 15.33,
+      "yMm": 67.51,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "12",
+        "0",
+        "6"
+      ],
+      "default": "0",
+      "diameterMm": 7.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://noiseengineering.us/products/sinc-bucina/",
+      "label": "Noise Engineering product page: identity, HP, black and silver panels; front pictures used to place parts"
+    },
+    {
+      "url": "https://noiseengineering.us/manuals/sinc-bucina/",
+      "label": "Noise Engineering manual: depth, jacks, controls, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black"
+}

@@ -1,0 +1,162 @@
+{
+  "id": "behringer/911a",
+  "manufacturer": "Behringer",
+  "model": "911A Dual Trigger Delay",
+  "aliases": [
+    "911A"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "Two trigger delays that hold back an S-trigger by a set time, used separately, side by side or one after the other. Good for staggering envelopes so a sound unfolds in stages.",
+  "does": [
+    "modulation",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 6,
+    "minus12Ma": 16,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn-media.empowertribe.com/f8d88a6253454e09bc677ad443b9b534/QSG_BE_0720-AAZ_911A-DUAL-TRIGGER-DELAY_WW.pdf",
+    "label": "Behringer quick start guide: current draw 6 mA (+12 V), 16 mA (-12 V); the product page says 6 mA / 6 mA"
+  },
+  "ports": [
+    {
+      "id": "trig1In",
+      "label": "S-TRIG IN (upper)",
+      "xMm": 11.45,
+      "yMm": 45.75,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "trig1Out",
+      "label": "S-TRIG OUT (upper)",
+      "xMm": 29.2,
+      "yMm": 45.75,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "trig2In",
+      "label": "S-TRIG IN (lower)",
+      "xMm": 11.45,
+      "yMm": 113.62,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "trig2Out",
+      "label": "S-TRIG OUT (lower)",
+      "xMm": 29.2,
+      "yMm": 113.62,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "delay1",
+      "label": "DELAY TIME (upper)",
+      "xMm": 20.32,
+      "yMm": 28.0,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74,
+      "skirt": {
+        "color": "#1b1c1e",
+        "knob": 0.84,
+        "dot": "#f4f4f4"
+      },
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "coupling",
+      "label": "COUPLING MODE",
+      "xMm": 20.32,
+      "yMm": 69.5,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2,
+      "diameterMm": 16.8,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#26272a",
+      "grip": "bar",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.4,
+      "startDeg": -40,
+      "endDeg": 40
+    },
+    {
+      "id": "delay2",
+      "label": "DELAY TIME (lower)",
+      "xMm": 20.32,
+      "yMm": 95.88,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74,
+      "skirt": {
+        "color": "#1b1c1e",
+        "knob": 0.84,
+        "dot": "#f4f4f4"
+      },
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-AAZ",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/f8d88a6253454e09bc677ad443b9b534/QSG_BE_0720-AAZ_911A-DUAL-TRIGGER-DELAY_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 2.87
+    },
+    {
+      "x": 7.45,
+      "y": 125.28
+    }
+  ],
+  "screwColor": "#2b2c2f"
+}

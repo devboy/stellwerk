@@ -1,0 +1,295 @@
+{
+  "id": "wmd/kraken",
+  "manufacturer": "WMD",
+  "model": "Kraken",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "power": {
+    "plus12Ma": 61,
+    "minus12Ma": 17,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://docs.wmdevices.com/kraken",
+    "label": "Maker manual, specifications: +12V 61mA, -12V 17mA."
+  },
+  "description": "A snare drum voice built on a physical model, with separate trigger inputs for the middle and the rim of the drum. Shell type, tuning, damping and two kinds of distortion and noise take it from believable snares to broken percussion.",
+  "does": [
+    "drum"
+  ],
+  "ports": [
+    {
+      "id": "loTuneCv",
+      "label": "LO TUNE",
+      "xMm": 5,
+      "yMm": 89.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "pitchCv",
+      "label": "PITCH",
+      "xMm": 15.1,
+      "yMm": 89.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "overCv",
+      "label": "OVER",
+      "xMm": 25.3,
+      "yMm": 89.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "snaresCv",
+      "label": "SNARES",
+      "xMm": 35.4,
+      "yMm": 89.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "shellCv",
+      "label": "SHELL",
+      "xMm": 5,
+      "yMm": 102.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "decayCv",
+      "label": "DECAY",
+      "xMm": 15.1,
+      "yMm": 102.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "wreckCv",
+      "label": "WRECK",
+      "xMm": 25.3,
+      "yMm": 102.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "velocity",
+      "label": "VELOCITY",
+      "xMm": 35.4,
+      "yMm": 102.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "head",
+      "label": "HEAD",
+      "xMm": 5,
+      "yMm": 114.8,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "rim",
+      "label": "RIM",
+      "xMm": 15.1,
+      "yMm": 114.8,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "accent",
+      "label": "ACCENT",
+      "xMm": 25.3,
+      "yMm": 114.8,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 35.4,
+      "yMm": 114.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "shell",
+      "label": "SHELL",
+      "xMm": 10.2,
+      "yMm": 16.5,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "lowTune",
+      "label": "LOW TUNE",
+      "xMm": 30.6,
+      "yMm": 16.5,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 9.9,
+      "yMm": 42,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 30.6,
+      "yMm": 42,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "overtone",
+      "label": "OVERTONE",
+      "xMm": 9.9,
+      "yMm": 71,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "snares",
+      "label": "SNARES",
+      "xMm": 30.6,
+      "yMm": 71,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "trigger",
+      "label": "TRIGGER BUTTON",
+      "xMm": 20.3,
+      "yMm": 11.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.5,
+      "color": "#1a1a1c"
+    },
+    {
+      "id": "wreck",
+      "label": "WRECK",
+      "xMm": 10.4,
+      "yMm": 56.3,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "clipping",
+        "wavefolder",
+        "quantization"
+      ],
+      "default": "clipping",
+      "diameterMm": 3,
+      "axis": "horizontal",
+      "travelMm": 6.6,
+      "capWidthMm": 3.2,
+      "capLengthMm": 3.3,
+      "color": "#141415"
+    },
+    {
+      "id": "model",
+      "label": "MODEL",
+      "xMm": 30.4,
+      "yMm": 56.3,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "digital",
+        "analog",
+        "pitch shifting"
+      ],
+      "default": "digital",
+      "diameterMm": 3,
+      "axis": "horizontal",
+      "travelMm": 6.6,
+      "capWidthMm": 3.2,
+      "capLengthMm": 3.3,
+      "color": "#141415"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wmdevices.com/kraken",
+      "label": "Maker manual: front picture, jacks, controls, width, current"
+    },
+    {
+      "url": "https://web.archive.org/web/20250910110600/https://wmdevices.com/products/kraken",
+      "label": "Archived copy of the maker's product page: depth 38mm with cables"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 3
+    },
+    {
+      "x": 7.3,
+      "y": 125.5
+    }
+  ]
+}

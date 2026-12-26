@@ -1,0 +1,597 @@
+{
+ "variants": {
+  "cre8audio/chipz": {
+   "panel": "#e3e1ea",
+   "ink": "#151317",
+   "led": "#a9b860",
+   "finish": "satin"
+  }
+ },
+ "maker": "cre8audio",
+ "name": "chipz",
+ "screwStyle": "hole",
+ "title": {
+  "at": [
+   30.5,
+   5.9
+  ],
+  "cap": 4.2,
+  "length": 13
+ },
+ "sign": {
+  "at": [
+   30.5,
+   123
+  ],
+  "cap": 2,
+  "length": 12,
+  "weight": 600
+ },
+ "parts": [
+  {
+   "match": [
+    "jack:tune1In",
+    "jack:tune2In"
+   ],
+   "label": "tune",
+   "gap": 2,
+   "labelCap": 2.6,
+   "labelColor": "$panel"
+  },
+  {
+   "match": "jack:filterIn",
+   "label": "filter",
+   "gap": 2,
+   "labelCap": 2.6,
+   "labelColor": "$panel"
+  },
+  {
+   "match": "jack:widthIn",
+   "label": "width",
+   "gap": 2,
+   "labelCap": 2.6,
+   "labelColor": "$panel"
+  },
+  {
+   "match": [
+    "jack:out1",
+    "jack:out2"
+   ],
+   "label": "out",
+   "gap": 2,
+   "labelCap": 2.6,
+   "labelColor": "$panel"
+  },
+  {
+   "match": "jack:lfoReset",
+   "label": "reset",
+   "gap": 2,
+   "labelCap": 2.6,
+   "labelColor": "$panel"
+  },
+  {
+   "match": "jack:lfoOut1",
+   "label": "out1",
+   "gap": 2,
+   "labelCap": 2.6,
+   "labelColor": "$panel"
+  },
+  {
+   "match": "jack:lfoOut2",
+   "label": "out2",
+   "gap": 2,
+   "labelCap": 2.6,
+   "labelColor": "$panel"
+  },
+  {
+   "match": [
+    "knob:tune1",
+    "knob:tune2"
+   ],
+   "label": "tune",
+   "gap": 2,
+   "labelCap": 2.6,
+   "labelColor": "$panel"
+  },
+  {
+   "match": "knob:filter",
+   "label": "filter",
+   "gap": 2,
+   "labelCap": 2.6,
+   "labelColor": "$panel"
+  },
+  {
+   "match": "knob:width",
+   "label": "width",
+   "gap": 2,
+   "labelCap": 2.6,
+   "labelColor": "$panel"
+  },
+  {
+   "match": [
+    "knob:wave1",
+    "knob:wave2",
+    "knob:lfoWave"
+   ],
+   "label": "waveform",
+   "gap": 2,
+   "labelCap": 2.6,
+   "labelColor": "$panel"
+  },
+  {
+   "match": "knob:lfoRate",
+   "label": "rate",
+   "gap": 2,
+   "labelCap": 2.6,
+   "labelColor": "$panel"
+  },
+  {
+   "match": "knob:lfoDepth",
+   "label": "depth",
+   "gap": 2,
+   "labelCap": 2.6,
+   "labelColor": "$panel"
+  }
+ ],
+ "leds": [
+  {
+   "x": 27.3,
+   "y": 44.9,
+   "d": 2.3,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 41.9,
+   "y": 44.9,
+   "d": 2.3,
+   "color": "$led",
+   "lit": false
+  }
+ ],
+ "print": [
+  {
+   "box": [
+    0.65,
+    12.1,
+    59.4,
+    42.1
+   ],
+   "fill": "$ink",
+   "radius": 4,
+   "free": true
+  },
+  {
+   "box": [
+    0.65,
+    60,
+    59.4,
+    57.5
+   ],
+   "fill": "$ink",
+   "radius": 4,
+   "free": true
+  },
+  {
+   "box": [
+    11.3,
+    12.1,
+    49.6,
+    9
+   ],
+   "fill": "$panel",
+   "radius": 4.5,
+   "free": true
+  },
+  {
+   "box": [
+    11.3,
+    25.6,
+    49.6,
+    9.8
+   ],
+   "fill": "$panel",
+   "radius": 4.9,
+   "free": true
+  },
+  {
+   "box": [
+    11.3,
+    39.9,
+    49.6,
+    9.8
+   ],
+   "fill": "$panel",
+   "radius": 4.9,
+   "free": true
+  },
+  {
+   "box": [
+    30,
+    59.6,
+    31,
+    3
+   ],
+   "fill": "$panel",
+   "radius": 0,
+   "free": true
+  },
+  {
+   "box": [
+    6.4,
+    60,
+    54.5,
+    12.7
+   ],
+   "fill": "$panel",
+   "radius": 6.2,
+   "free": true
+  },
+  {
+   "box": [
+    6.4,
+    77.2,
+    54.5,
+    15.8
+   ],
+   "fill": "$panel",
+   "radius": 6.2,
+   "free": true
+  },
+  {
+   "box": [
+    6.4,
+    97.3,
+    54.5,
+    15.8
+   ],
+   "fill": "$panel",
+   "radius": 6.2,
+   "free": true
+  },
+  {
+   "text": "chip1",
+   "at": [
+    6.4,
+    16.4
+   ],
+   "cap": 2.6,
+   "length": 7.6,
+   "color": "$panel"
+  },
+  {
+   "text": "chip2",
+   "at": [
+    6.4,
+    30.5
+   ],
+   "cap": 2.6,
+   "length": 7.8,
+   "color": "$panel"
+  },
+  {
+   "text": "lfo",
+   "at": [
+    6.4,
+    44.9
+   ],
+   "cap": 2.6,
+   "length": 3.6,
+   "color": "$panel"
+  },
+  {
+   "text": "1",
+   "at": [
+    3.6,
+    65.5
+   ],
+   "cap": 2.8,
+   "length": 1,
+   "color": "$panel"
+  },
+  {
+   "text": "2",
+   "at": [
+    3.6,
+    85.6
+   ],
+   "cap": 2.8,
+   "length": 1.8,
+   "color": "$panel"
+  },
+  {
+   "text": "lfo",
+   "at": [
+    3.5,
+    105.6
+   ],
+   "cap": 2.4,
+   "length": 3.4,
+   "color": "$panel"
+  },
+  {
+   "line": [
+    [
+     40.8,
+     68.8
+    ],
+    [
+     41.45,
+     68.05
+    ],
+    [
+     42.55,
+     69.55
+    ],
+    [
+     43.2,
+     68.8
+    ]
+   ],
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     40.8,
+     62.3
+    ],
+    [
+     41.45,
+     61.55
+    ],
+    [
+     42.55,
+     63.05
+    ],
+    [
+     43.2,
+     62.3
+    ]
+   ],
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     48.0,
+     59.0
+    ],
+    [
+     48.0,
+     57.5
+    ],
+    [
+     50.4,
+     59.0
+    ]
+   ],
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     54.7,
+     63.1
+    ],
+    [
+     54.7,
+     61.5
+    ],
+    [
+     55.9,
+     61.5
+    ],
+    [
+     55.9,
+     63.1
+    ],
+    [
+     56.8,
+     63.1
+    ]
+   ],
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     40.8,
+     89.1
+    ],
+    [
+     41.45,
+     88.35
+    ],
+    [
+     42.55,
+     89.85
+    ],
+    [
+     43.2,
+     89.1
+    ]
+   ],
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     40.5,
+     81.6
+    ],
+    [
+     41.0,
+     81.1
+    ],
+    [
+     41.6,
+     82.4
+    ],
+    [
+     42.2,
+     81.8
+    ],
+    [
+     42.8,
+     83.1
+    ],
+    [
+     43.3,
+     82.6
+    ]
+   ],
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     48.0,
+     79.3
+    ],
+    [
+     48.0,
+     77.8
+    ],
+    [
+     50.4,
+     79.3
+    ]
+   ],
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     54.7,
+     83.4
+    ],
+    [
+     54.7,
+     81.8
+    ],
+    [
+     55.9,
+     81.8
+    ],
+    [
+     55.9,
+     83.4
+    ],
+    [
+     56.8,
+     83.4
+    ]
+   ],
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     40.8,
+     109.4
+    ],
+    [
+     41.45,
+     108.65
+    ],
+    [
+     42.55,
+     110.15
+    ],
+    [
+     43.2,
+     109.4
+    ]
+   ],
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     40.8,
+     102.9
+    ],
+    [
+     41.45,
+     102.15
+    ],
+    [
+     42.55,
+     103.65
+    ],
+    [
+     43.2,
+     102.9
+    ]
+   ],
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     48.0,
+     99.6
+    ],
+    [
+     48.0,
+     98.1
+    ],
+    [
+     50.4,
+     99.6
+    ]
+   ],
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     54.7,
+     103.7
+    ],
+    [
+     54.7,
+     102.1
+    ],
+    [
+     55.9,
+     102.1
+    ],
+    [
+     55.9,
+     103.7
+    ],
+    [
+     56.8,
+     103.7
+    ]
+   ],
+   "weight": "frame"
+  },
+  {
+   "icon": "random",
+   "at": [
+    55.4,
+    69.1
+   ],
+   "size": 2.6
+  },
+  {
+   "icon": "random",
+   "at": [
+    55.4,
+    89.4
+   ],
+   "size": 2.6
+  },
+  {
+   "icon": "random",
+   "at": [
+    55.4,
+    109.7
+   ],
+   "size": 2.6
+  }
+ ]
+}

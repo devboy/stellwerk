@@ -1,0 +1,165 @@
+{
+  "id": "wmd/buffered-mult",
+  "manufacturer": "WMD",
+  "model": "Buffered Mult",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20250121214748/https://wmdevices.com/products/buffered-mult",
+    "label": "Archived copy of the maker's product page: +12V = 30mA; -12V = 30mA."
+  },
+  "description": "Three buffered one-to-three multiples that copy a signal without any voltage drop, so pitch stays in tune. Each input is passed on to the next section when nothing is patched there, giving up to nine copies of one source.",
+  "does": [
+    "utility"
+  ],
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 5.3,
+      "yMm": 25.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out1a",
+      "label": "OUT 1 A",
+      "xMm": 15.1,
+      "yMm": 25.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out1b",
+      "label": "OUT 1 B",
+      "xMm": 5.3,
+      "yMm": 38.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out1c",
+      "label": "OUT 1 C",
+      "xMm": 15.1,
+      "yMm": 38.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 5.3,
+      "yMm": 61.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out2a",
+      "label": "OUT 2 A",
+      "xMm": 15.1,
+      "yMm": 61.1,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out2b",
+      "label": "OUT 2 B",
+      "xMm": 5.3,
+      "yMm": 74.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out2c",
+      "label": "OUT 2 C",
+      "xMm": 15.1,
+      "yMm": 74.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 5.3,
+      "yMm": 97.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out3a",
+      "label": "OUT 3 A",
+      "xMm": 15.1,
+      "yMm": 97.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out3b",
+      "label": "OUT 3 B",
+      "xMm": 5.3,
+      "yMm": 110.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out3c",
+      "label": "OUT 3 C",
+      "xMm": 15.1,
+      "yMm": 110.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250121214748/https://wmdevices.com/products/buffered-mult",
+      "label": "Archived copy of the maker's product page: jacks, lamps, width, depth, current"
+    },
+    {
+      "url": "https://wmdevices.com/products/buffered-mult",
+      "label": "Maker product page: photos of the black and silver panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 7.6,
+      "y": 125.5
+    }
+  ],
+  "defaultVariant": "black",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ]
+}

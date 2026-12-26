@@ -1,0 +1,536 @@
+{
+  "id": "industrial-music-electronics/hertz-donut-mark-iii",
+  "manufacturer": "Industrial Music Electronics",
+  "model": "Hertz Donut Mark III",
+  "aliases": ["Hertz Donut MK III", "Hertz Donut Mk3", "IME9791-3"],
+  "variant": "",
+  "hp": 17,
+  "panelHeightMm": 128.5,
+  "description": "Complex digital oscillator using phase distortion and thru-zero FM, with two sine modulation operators, an outside audio input, unison detune and morphing presets. Good for glassy, metallic tones and industrial bass lines.",
+  "does": [
+    "source"
+  ],
+  "ports": [
+    {
+      "id": "sync",
+      "label": "Sync",
+      "xMm": 7.28,
+      "yMm": 38.29,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "vOct",
+      "label": "1V/Oct",
+      "xMm": 7.28,
+      "yMm": 52.69,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv",
+      "label": "CV",
+      "xMm": 18.25,
+      "yMm": 52.69,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "foldCv",
+      "label": "Fold CV",
+      "xMm": 29.81,
+      "yMm": 57.23,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "modCv",
+      "label": "Mod CV",
+      "xMm": 41.12,
+      "yMm": 57.23,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "presetCv",
+      "label": "Preset CV",
+      "xMm": 52.77,
+      "yMm": 30.67,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "opAVoct",
+      "label": "OP A 1V/Oct",
+      "xMm": 5.83,
+      "yMm": 108.97,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "opAFreq",
+      "label": "OP A Freq",
+      "xMm": 16.28,
+      "yMm": 108.97,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "opBFreq",
+      "label": "OP B Freq",
+      "xMm": 27.41,
+      "yMm": 108.97,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "extFm",
+      "label": "Ext FM",
+      "xMm": 38.04,
+      "yMm": 108.97,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "aux",
+      "label": "AUX",
+      "xMm": 49.86,
+      "yMm": 112.65,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "xMm": 63.39,
+      "yMm": 112.65,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "main",
+      "label": "MAIN",
+      "xMm": 76.93,
+      "yMm": 112.65,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "frequency",
+      "label": "Frequency",
+      "xMm": 10.62,
+      "yMm": 18.68,
+      "kind": "knob",
+      "diameterMm": 20,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "fine",
+      "label": "Fine frequency",
+      "xMm": 28.53,
+      "yMm": 16.79,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#1d1d21",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "foldSelect",
+      "label": "Fold select",
+      "xMm": 25.79,
+      "yMm": 28.36,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#8d8f95"
+    },
+    {
+      "id": "foldCvAmount",
+      "label": "Fold CV attenuverter",
+      "xMm": 40.61,
+      "yMm": 23.64,
+      "kind": "knob",
+      "diameterMm": 11,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      },
+      "default": 5
+    },
+    {
+      "id": "cvAmount",
+      "label": "CV attenuverter",
+      "xMm": 23.13,
+      "yMm": 40.09,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#1d1d21",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "modCvAmount",
+      "label": "Mod CV attenuverter",
+      "xMm": 39.75,
+      "yMm": 41.03,
+      "kind": "knob",
+      "diameterMm": 11,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      },
+      "default": 5
+    },
+    {
+      "id": "presetCvAmount",
+      "label": "Preset CV amount",
+      "xMm": 63.56,
+      "yMm": 31.01,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#1d1d21",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "encoder",
+      "label": "Encoder",
+      "xMm": 77.96,
+      "yMm": 33.41,
+      "kind": "encoder",
+      "diameterMm": 14,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "none"
+    },
+    {
+      "id": "preset",
+      "label": "Preset",
+      "xMm": 67.51,
+      "yMm": 42.58,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#8d8f95"
+    },
+    {
+      "id": "fold",
+      "label": "FOLD",
+      "xMm": 57.74,
+      "yMm": 53.54,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "mod",
+      "label": "MOD",
+      "xMm": 77.53,
+      "yMm": 53.54,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "opA",
+      "label": "OP A ratio",
+      "xMm": 11.74,
+      "yMm": 71.62,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "opB",
+      "label": "OP B ratio",
+      "xMm": 37.01,
+      "yMm": 71.62,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "opAButton",
+      "label": "OP A",
+      "xMm": 7.37,
+      "yMm": 85.67,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#ff4a55"
+    },
+    {
+      "id": "opBButton",
+      "label": "OP B",
+      "xMm": 28.18,
+      "yMm": 84.21,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#8d8f95"
+    },
+    {
+      "id": "ext",
+      "label": "EXT",
+      "xMm": 43.26,
+      "yMm": 83.53,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#8d8f95"
+    },
+    {
+      "id": "opAFine",
+      "label": "OP A fine",
+      "xMm": 7.2,
+      "yMm": 94.66,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#1d1d21",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "opAFreqAmount",
+      "label": "OP A Freq attenuverter",
+      "xMm": 21.33,
+      "yMm": 93.81,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#1d1d21",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "opBFreqAmount",
+      "label": "OP B Freq attenuverter",
+      "xMm": 36.75,
+      "yMm": 93.81,
+      "kind": "knob",
+      "diameterMm": 7.6,
+      "color": "#1d1d21",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    },
+    {
+      "id": "mainFrequency",
+      "label": "Main osc frequency",
+      "xMm": 50.97,
+      "yMm": 84.38,
+      "kind": "fader",
+      "default": 0.3,
+      "diameterMm": 3,
+      "travelMm": 33,
+      "capWidthMm": 2.8,
+      "capLengthMm": 5.4,
+      "color": "#1d1d21",
+      "grip": "lit",
+      "markColor": "#ff3a2a"
+    },
+    {
+      "id": "operatorFrequency",
+      "label": "Operator frequency",
+      "xMm": 60.48,
+      "yMm": 84.38,
+      "kind": "fader",
+      "default": 3.7,
+      "diameterMm": 3,
+      "travelMm": 33,
+      "capWidthMm": 2.8,
+      "capLengthMm": 5.4,
+      "color": "#1d1d21",
+      "grip": "lit",
+      "markColor": "#ff3a2a"
+    },
+    {
+      "id": "phaseDistortion",
+      "label": "Phase distortion",
+      "xMm": 69.99,
+      "yMm": 84.38,
+      "kind": "fader",
+      "default": 6.6,
+      "diameterMm": 3,
+      "travelMm": 33,
+      "capWidthMm": 2.8,
+      "capLengthMm": 5.4,
+      "color": "#1d1d21",
+      "grip": "lit",
+      "markColor": "#ff3a2a"
+    },
+    {
+      "id": "umbrage",
+      "label": "Umbrage",
+      "xMm": 79.58,
+      "yMm": 84.38,
+      "kind": "fader",
+      "default": 9.9,
+      "diameterMm": 3,
+      "travelMm": 33,
+      "capWidthMm": 2.8,
+      "capLengthMm": 5.4,
+      "color": "#1d1d21",
+      "grip": "lit",
+      "markColor": "#ff3a2a"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.85,
+      "y": 2.57
+    },
+    {
+      "x": 78.39,
+      "y": 2.57
+    },
+    {
+      "x": 7.02,
+      "y": 125.5
+    },
+    {
+      "x": 78.39,
+      "y": 125.24
+    }
+  ],
+  "screens": [
+    {
+      "x": 50.54,
+      "y": 12.85,
+      "width": 27.41,
+      "height": 10.37,
+      "color": "#1a0c04"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.industrialmusicelectronics.com/products/hertz-donut-mark-iii/",
+      "label": "Maker product page: identity, HP, functions; front picture used to place parts"
+    },
+    {
+      "url": "https://www.industrialmusicelectronics.com/products/hertz-donut-mark-iii/hd3manual10.pdf",
+      "label": "Maker manual: controls, jacks, voltages"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

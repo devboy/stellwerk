@@ -1,0 +1,220 @@
+{
+  "id": "wmd/axys",
+  "manufacturer": "WMD",
+  "model": "AXYS",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://docs.wmdevices.com/axys",
+    "label": "Maker manual, specifications: +12V 50mA, -12V 50mA."
+  },
+  "description": "Two stereo crossfaders with level meters on every input, each with manual and voltage control. A switch lets one CV drive both, the same way or inverted, for wet/dry blends, panning and parallel processing.",
+  "does": [
+    "mixer"
+  ],
+  "ports": [
+    {
+      "id": "xcv",
+      "label": "XCV",
+      "xMm": 5.3,
+      "yMm": 64,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "ycv",
+      "label": "YCV",
+      "xMm": 25.4,
+      "yMm": 64,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "xInAR",
+      "label": "IN A X RIGHT",
+      "xMm": 5,
+      "yMm": 76.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "xInBR",
+      "label": "IN B X RIGHT",
+      "xMm": 15.1,
+      "yMm": 76.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "xOutR",
+      "label": "R OUT X",
+      "xMm": 25.3,
+      "yMm": 76.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "xInAL",
+      "label": "IN A X",
+      "xMm": 5,
+      "yMm": 89.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "xInBL",
+      "label": "IN B X",
+      "xMm": 15.1,
+      "yMm": 89.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "xOutL",
+      "label": "L OUT X",
+      "xMm": 25.3,
+      "yMm": 89.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "yInAR",
+      "label": "IN A Y RIGHT",
+      "xMm": 5,
+      "yMm": 101.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "yInBR",
+      "label": "IN B Y RIGHT",
+      "xMm": 15.1,
+      "yMm": 101.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "yOutR",
+      "label": "R OUT Y",
+      "xMm": 25.3,
+      "yMm": 101.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "yInAL",
+      "label": "IN A Y",
+      "xMm": 5,
+      "yMm": 114.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "yInBL",
+      "label": "IN B Y",
+      "xMm": 15.1,
+      "yMm": 114.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "yOutL",
+      "label": "L OUT Y",
+      "xMm": 25.3,
+      "yMm": 114.7,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "crossfadeX",
+      "label": "CROSSFADE X",
+      "xMm": 15.4,
+      "yMm": 20,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "crossfadeY",
+      "label": "CROSSFADE Y",
+      "xMm": 15.2,
+      "yMm": 48.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "cvLink",
+      "label": "XCV TO YCV",
+      "xMm": 15.3,
+      "yMm": 63.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "invert",
+        "off",
+        "normal"
+      ],
+      "default": "off",
+      "diameterMm": 4.8,
+      "axis": "horizontal",
+      "nut": "round"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wmdevices.com/axys",
+      "label": "Maker manual: front picture, jacks, controls, width, depth, current"
+    },
+    {
+      "url": "https://web.archive.org/web/20250815090620/https://wmdevices.com/products/axys",
+      "label": "Archived copy of the maker's product page: width, depth and current, matching the manual"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

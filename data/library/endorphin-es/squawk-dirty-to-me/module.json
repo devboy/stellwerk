@@ -1,0 +1,211 @@
+{
+  "id": "endorphin-es/squawk-dirty-to-me",
+  "manufacturer": "Endorphin.es",
+  "model": "Squawk Dirty To Me",
+  "aliases": ["Sqwk Dirty", "SQWK DIRTY", "Squawk Dirty"],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "A digital stereo filter with eight modes, from ladder and MS-20 style low-pass to band-pass and comb, with a series high-pass and a built-in VCA. A compact way to filter a stereo voice or finish a small patch.",
+  "does": [
+    "filter",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 130,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://endorphines.info/manuals/Squawk_Dirty_manual.pdf",
+    "label": "Maker manual: +12V: 130 mA, -12V: 25 mA (the product page states 120 and 15 mA)"
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "out 1",
+      "xMm": 8.3,
+      "yMm": 16.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "out2",
+      "label": "out 2",
+      "xMm": 21.6,
+      "yMm": 16.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "slotted",
+      "turnDeg": 25
+    },
+    {
+      "id": "in1",
+      "label": "in 1",
+      "xMm": 8.4,
+      "yMm": 41,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "slotted",
+      "turnDeg": 125
+    },
+    {
+      "id": "in2",
+      "label": "in 2",
+      "xMm": 21.2,
+      "yMm": 41,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "cutoffCv",
+      "label": "cutoff CV",
+      "xMm": 7.2,
+      "yMm": 52.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "resoCv",
+      "label": "reso CV / meta",
+      "xMm": 22,
+      "yMm": 75.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "hpfCv",
+      "label": "HPF CV",
+      "xMm": 7.3,
+      "yMm": 95.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "slotted",
+      "turnDeg": 110
+    },
+    {
+      "id": "vcaCv",
+      "label": "VCA CV",
+      "xMm": 22.3,
+      "yMm": 114.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "slotted",
+      "turnDeg": 60
+    }
+  ],
+  "controls": [
+    {
+      "id": "cutoff",
+      "label": "CUTOFF FREQUENCY",
+      "xMm": 20,
+      "yMm": 58.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.2,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "resonance",
+      "label": "RESONANCE",
+      "xMm": 9,
+      "yMm": 79.1,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.2,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "hpf",
+      "label": "HPF / spread",
+      "xMm": 20.2,
+      "yMm": 98,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.2,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 7.7,
+      "yMm": 113.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#1c1d20",
+      "bezel": "#141416"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.endorphin.es/modules/p/squawk-dirty-to-me",
+      "label": "Maker page: width, depth, functions, silver and black front pictures"
+    },
+    {
+      "url": "https://endorphines.info/manuals/Squawk_Dirty_manual.pdf",
+      "label": "Maker manual: jacks, controls, ranges, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 22.7,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.6
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "screws": [
+        {
+          "x": 7.6,
+          "y": 3
+        },
+        {
+          "x": 22.6,
+          "y": 125.6
+        }
+      ]
+    }
+  ],
+  "defaultVariant": "silver"
+}

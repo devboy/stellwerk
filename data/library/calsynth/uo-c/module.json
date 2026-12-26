@@ -1,0 +1,240 @@
+{
+  "id": "calsynth/uo-c",
+  "manufacturer": "CalSynth",
+  "model": "uO_C",
+  "aliases": [
+    "Ornament & Crime",
+    "Micro Ornament and Crime",
+    "uO_C Teensy 4"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "description": "A Teensy 4 build of the open Ornament and Crime design in eight HP, with a small screen, two encoders and a choice of firmware. Its apps turn four CV outputs into quantisers, sequencers, envelopes or LFOs.",
+  "does": [
+    "modulation",
+    "sequencer",
+    "utility"
+  ],
+  "ports": [
+    {
+      "id": "tr1",
+      "label": "TRIG1",
+      "xMm": 6.3,
+      "yMm": 88.7,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "tr2",
+      "label": "TRIG2",
+      "xMm": 15.8,
+      "yMm": 88.7,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "tr3",
+      "label": "TRIG3",
+      "xMm": 25.2,
+      "yMm": 88.7,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "tr4",
+      "label": "TRIG4",
+      "xMm": 34.6,
+      "yMm": 88.7,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv1",
+      "label": "CV1",
+      "xMm": 6.3,
+      "yMm": 101.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv2",
+      "label": "CV2",
+      "xMm": 15.8,
+      "yMm": 101.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv3",
+      "label": "CV3",
+      "xMm": 25.2,
+      "yMm": 101.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "cv4",
+      "label": "CV4",
+      "xMm": 34.6,
+      "yMm": 101.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "outA",
+      "label": "OUT A",
+      "xMm": 6.3,
+      "yMm": 113.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "outB",
+      "label": "OUT B",
+      "xMm": 15.8,
+      "yMm": 113.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "outC",
+      "label": "OUT C",
+      "xMm": 25.2,
+      "yMm": 113.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "outD",
+      "label": "OUT D",
+      "xMm": 34.6,
+      "yMm": 113.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "up",
+      "label": "Up button",
+      "xMm": 10.1,
+      "yMm": 48.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#1f2024",
+      "bezel": "#141417"
+    },
+    {
+      "id": "down",
+      "label": "Down button",
+      "xMm": 30.4,
+      "yMm": 48.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#1f2024",
+      "bezel": "#141417"
+    },
+    {
+      "id": "encoderLeft",
+      "label": "Left encoder (push)",
+      "xMm": 10.1,
+      "yMm": 66.2,
+      "kind": "encoder",
+      "diameterMm": 11.2,
+      "color": "#2c2d31",
+      "bodyColor": "#26272b",
+      "grip": "smooth",
+      "mark": "none",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "encoderRight",
+      "label": "Right encoder (push)",
+      "xMm": 30.4,
+      "yMm": 66.2,
+      "kind": "encoder",
+      "diameterMm": 11.2,
+      "color": "#2c2d31",
+      "bodyColor": "#26272b",
+      "grip": "smooth",
+      "mark": "none",
+      "capFinish": "plastic"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://calsynth.com/products/uoc_b",
+      "label": "Maker page: 8 HP, Teensy 4 version, matte black aluminium panel, front picture"
+    },
+    {
+      "url": "https://calsynth.com/products/uoc_s",
+      "label": "Maker page: the same module with a silver aluminium panel, front picture"
+    },
+    {
+      "url": "https://ornament-and-cri.me/user-manual-v1_3/",
+      "label": "Ornament and Crime user manual: inputs, outputs, encoders and buttons of this open design"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 3
+    },
+    {
+      "x": 7.3,
+      "y": 125.4
+    }
+  ],
+  "screens": [
+    {
+      "x": 3.7,
+      "y": 18.2,
+      "width": 33.6,
+      "height": 17.2,
+      "color": "#2a2033"
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 4.5,
+      "y": 12.8,
+      "diameterMm": 6,
+      "color": "#2a2b30",
+      "drive": "hex"
+    },
+    {
+      "x": 35.8,
+      "y": 12.8,
+      "diameterMm": 6,
+      "color": "#2a2b30",
+      "drive": "hex"
+    }
+  ],
+  "defaultVariant": "black",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "expert-sleepers/fhx-8gt",
+  "manufacturer": "Expert Sleepers",
+  "model": "FHX-8GT",
+  "aliases": ["FHX-8GT Gate Expander", "FHX-8GT Gate Expander for FH-2"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 41,
+  "description": "An expander for the FH-2 that adds eight clock, gate and trigger outputs. It does nothing on its own; up to four can be attached to one FH-2.",
+  "does": [
+    "connection",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 16,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://expert-sleepers.co.uk/fhx8gt.html",
+    "label": "Maker product page: Current draw: 16mA on the +12V rail, 0mA on the -12V rail"
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "Output 1",
+      "xMm": 10.3,
+      "yMm": 18.4,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 33
+    },
+    {
+      "id": "out2",
+      "label": "Output 2",
+      "xMm": 10.3,
+      "yMm": 31.4,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 53
+    },
+    {
+      "id": "out3",
+      "label": "Output 3",
+      "xMm": 10.3,
+      "yMm": 44.4,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 30
+    },
+    {
+      "id": "out4",
+      "label": "Output 4",
+      "xMm": 10.3,
+      "yMm": 57.4,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 43
+    },
+    {
+      "id": "out5",
+      "label": "Output 5",
+      "xMm": 10.3,
+      "yMm": 70.4,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 55
+    },
+    {
+      "id": "out6",
+      "label": "Output 6",
+      "xMm": 10.3,
+      "yMm": 83.4,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 37
+    },
+    {
+      "id": "out7",
+      "label": "Output 7",
+      "xMm": 10.3,
+      "yMm": 96.5,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 30
+    },
+    {
+      "id": "out8",
+      "label": "Output 8",
+      "xMm": 10.3,
+      "yMm": 109.6,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 48
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://expert-sleepers.co.uk/fhx8gt.html",
+      "label": "Maker product page: front picture, width, depth, current, outputs"
+    },
+    {
+      "url": "https://expert-sleepers.co.uk/fhx8gtusermanual.html",
+      "label": "Maker manual: connection to the FH-2"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 6,
+      "y": 3
+    },
+    {
+      "x": 14.4,
+      "y": 3
+    },
+    {
+      "x": 6,
+      "y": 125.5
+    },
+    {
+      "x": 14.4,
+      "y": 125.5
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "id": "wmd/time-warp",
+  "manufacturer": "WMD",
+  "model": "Time Warp",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://docs.wmdevices.com/time-warp",
+    "label": "Maker manual, specifications: 40mA +12V, 40mA -12V."
+  },
+  "description": "Two slew limiters whose smoothing a gate can switch on and off, with voltage control over the rate. They glide pitch, shape separate rise and fall times, and with no gate patched work as envelope followers.",
+  "does": [
+    "utility",
+    "modulation"
+  ],
+  "ports": [
+    {
+      "id": "gateA",
+      "label": "GATE A",
+      "xMm": 5,
+      "yMm": 80.9,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "gateB",
+      "label": "GATE B",
+      "xMm": 15,
+      "yMm": 80.9,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cvA",
+      "label": "CV A",
+      "xMm": 5,
+      "yMm": 91.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cvB",
+      "label": "CV B",
+      "xMm": 15,
+      "yMm": 91.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "inA",
+      "label": "IN A",
+      "xMm": 5,
+      "yMm": 102.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "inB",
+      "label": "IN B",
+      "xMm": 15,
+      "yMm": 102.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "outA",
+      "label": "OUT A",
+      "xMm": 5,
+      "yMm": 114,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "outB",
+      "label": "OUT B",
+      "xMm": 15,
+      "yMm": 114,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "invertA",
+      "label": "INVERT LOGIC A",
+      "xMm": 4.9,
+      "yMm": 18.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "on while high",
+        "off while high"
+      ],
+      "default": "on while high",
+      "diameterMm": 4.6,
+      "nut": "round"
+    },
+    {
+      "id": "invertB",
+      "label": "INVERT LOGIC B",
+      "xMm": 15,
+      "yMm": 18.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "on while high",
+        "off while high"
+      ],
+      "default": "on while high",
+      "diameterMm": 4.6,
+      "nut": "round"
+    },
+    {
+      "id": "rateA",
+      "label": "RATE A/+",
+      "xMm": 10,
+      "yMm": 32.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "rateB",
+      "label": "RATE B/-",
+      "xMm": 10,
+      "yMm": 55.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "symmetry",
+      "label": "SYMMETRY",
+      "xMm": 10,
+      "yMm": 72,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "independent",
+        "shared"
+      ],
+      "default": "independent",
+      "diameterMm": 4.6,
+      "axis": "horizontal",
+      "nut": "round"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wmdevices.com/time-warp",
+      "label": "Maker manual: front picture, jacks, controls, width, depth, current"
+    },
+    {
+      "url": "https://web.archive.org/web/20250809174721/https://wmdevices.com/products/time-warp",
+      "label": "Archived copy of the maker's product page: width, depth and current, matching the manual"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 7.6,
+      "y": 125.5
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 10,
+      "y": 10.8,
+      "diameterMm": 3.8,
+      "color": "#b9bcbf"
+    }
+  ]
+}

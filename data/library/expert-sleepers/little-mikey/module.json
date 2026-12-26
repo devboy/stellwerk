@@ -1,0 +1,174 @@
+{
+  "id": "expert-sleepers/little-mikey",
+  "manufacturer": "Expert Sleepers",
+  "model": "Little Mikey",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 43,
+  "description": "A microphone and instrument preamp with up to 60 dB of gain, phantom power and a high-impedance input for guitars. Its combined XLR and quarter-inch socket brings outside sources up to modular level.",
+  "does": [
+    "connection",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 51,
+    "minus12Ma": 19,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://expert-sleepers.co.uk/littlemikey.html",
+    "label": "Maker product page: Current draw: 51mA on the +12V rail, 19mA on the -12V rail"
+  },
+  "ports": [
+    {
+      "id": "micIn",
+      "label": "XLR / jack input",
+      "xMm": 17.6,
+      "yMm": 104.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 12,
+      "socket": "6.35",
+      "nutColor": "#151517"
+    },
+    {
+      "id": "out",
+      "label": "Output",
+      "xMm": 10.5,
+      "yMm": 18.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.2,
+      "nut": "hex",
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain",
+      "label": "Gain",
+      "xMm": 18.6,
+      "yMm": 34.4,
+      "kind": "knob",
+      "min": 17,
+      "max": 60,
+      "default": 17,
+      "diameterMm": 14.5,
+      "color": "#232426",
+      "bodyColor": "#1a1b1d",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f08a2c"
+    },
+    {
+      "id": "pad",
+      "label": "-20dB",
+      "xMm": 10.5,
+      "yMm": 50.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "On",
+        "Off"
+      ],
+      "default": "Off",
+      "axis": "horizontal",
+      "diameterMm": 5.6,
+      "nut": "round"
+    },
+    {
+      "id": "hiZ",
+      "label": "Hi-Z",
+      "xMm": 10.5,
+      "yMm": 61.7,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "On",
+        "Off"
+      ],
+      "default": "Off",
+      "axis": "horizontal",
+      "diameterMm": 5.6,
+      "nut": "round"
+    },
+    {
+      "id": "jackXlr",
+      "label": "Jack/XLR",
+      "xMm": 10.5,
+      "yMm": 72.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Jack",
+        "XLR"
+      ],
+      "default": "XLR",
+      "axis": "horizontal",
+      "diameterMm": 5.6,
+      "nut": "round"
+    },
+    {
+      "id": "phantom",
+      "label": "48V",
+      "xMm": 10.5,
+      "yMm": 83.5,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "On",
+        "Off"
+      ],
+      "default": "Off",
+      "axis": "horizontal",
+      "diameterMm": 5.6,
+      "nut": "round"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://expert-sleepers.co.uk/littlemikey.html",
+      "label": "Maker product page: front picture, width, depth, current, controls"
+    },
+    {
+      "url": "https://expert-sleepers.co.uk/littlemikeyusermanual.html",
+      "label": "Maker manual: switches and their directions, input, output"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 3
+    },
+    {
+      "x": 35.4,
+      "y": 3
+    },
+    {
+      "x": 7.3,
+      "y": 125.5
+    },
+    {
+      "x": 35.4,
+      "y": 125.5
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 28.2,
+      "y": 94.2,
+      "diameterMm": 4.2,
+      "color": "#141416"
+    },
+    {
+      "x": 7.6,
+      "y": 113.4,
+      "diameterMm": 4.2,
+      "color": "#141416"
+    }
+  ]
+}

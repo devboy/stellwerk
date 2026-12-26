@@ -2,7 +2,7 @@
   "id": "doepfer/a-185-2",
   "manufacturer": "Doepfer",
   "model": "A-185-2",
-  "aliases": ["A-185-2 Precision CV Adder", "A-185-2 Precision Adder"],
+  "aliases": ["A-185-2 Precision CV Adder", "A-185-2 Precision Adder", "A-185-2v"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,

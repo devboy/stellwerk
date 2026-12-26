@@ -1,0 +1,217 @@
+{
+  "id": "wmd/sl3kt",
+  "manufacturer": "WMD",
+  "model": "SL3KT",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://docs.wmdevices.com/sl3kt",
+    "label": "Maker manual, specifications: +12V 10mA, -12V 10mA."
+  },
+  "description": "Three two-way switches that work in both directions, each flipped by hand or by a gate. They pick between two sources or send one signal to one of two places, for audio, CV and gate logic.",
+  "does": [
+    "utility"
+  ],
+  "ports": [
+    {
+      "id": "a1",
+      "label": "A 1",
+      "xMm": 5,
+      "yMm": 44.1,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "b1",
+      "label": "B 1",
+      "xMm": 14.8,
+      "yMm": 44.1,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 5,
+      "yMm": 57,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "io1",
+      "label": "IN/OUT 1",
+      "xMm": 14.8,
+      "yMm": 57,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "a2",
+      "label": "A 2",
+      "xMm": 5,
+      "yMm": 72,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "b2",
+      "label": "B 2",
+      "xMm": 14.8,
+      "yMm": 72,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 5,
+      "yMm": 85,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "io2",
+      "label": "IN/OUT 2",
+      "xMm": 14.8,
+      "yMm": 85,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "a3",
+      "label": "A 3",
+      "xMm": 5,
+      "yMm": 100.2,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "b3",
+      "label": "B 3",
+      "xMm": 14.8,
+      "yMm": 100.2,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "xMm": 5,
+      "yMm": 113.3,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "io3",
+      "label": "IN/OUT 3",
+      "xMm": 14.8,
+      "yMm": 113.3,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "switch1",
+      "label": "SWITCH 1",
+      "xMm": 7,
+      "yMm": 13,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "A",
+        "B"
+      ],
+      "default": "B",
+      "diameterMm": 4.8,
+      "nut": "round",
+      "axis": "horizontal"
+    },
+    {
+      "id": "switch2",
+      "label": "SWITCH 2",
+      "xMm": 7,
+      "yMm": 23,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "A",
+        "B"
+      ],
+      "default": "B",
+      "diameterMm": 4.8,
+      "nut": "round",
+      "axis": "horizontal"
+    },
+    {
+      "id": "switch3",
+      "label": "SWITCH 3",
+      "xMm": 7,
+      "yMm": 33.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "A",
+        "B"
+      ],
+      "default": "B",
+      "diameterMm": 4.8,
+      "nut": "round",
+      "axis": "horizontal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wmdevices.com/sl3kt",
+      "label": "Maker manual: front picture, jacks, controls, width, depth, current"
+    },
+    {
+      "url": "https://wmdevices.com/products/sl3kt",
+      "label": "Maker product page: width, depth and current, matching the manual"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 125.5
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 1.9,
+      "y": 18,
+      "diameterMm": 3.2,
+      "color": "#b9bcbf"
+    },
+    {
+      "x": 18,
+      "y": 18,
+      "diameterMm": 3.2,
+      "color": "#b9bcbf"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+ "variants": {
+  "pittsburgh-modular/outs": {
+   "panel": "#c3c3bd",
+   "ink": "#141517",
+   "tag": "#16171a",
+   "onTag": "#f2f2ee",
+   "lamp": "#8f1f1c",
+   "finish": "brushed"
+  }
+ },
+ "title": {
+  "text": "OUTS",
+  "at": [
+   19.86,
+   3.04
+  ],
+  "cap": 2.4,
+  "length": 9.11,
+  "color": "$onTag",
+  "weight": 600,
+  "badge": {
+   "fill": "$tag",
+   "shape": "box",
+   "width": 10.51,
+   "height": 3.2,
+   "radius": 0
+  }
+ },
+ "sign": {
+  "text": "PGH",
+  "at": [
+   19.86,
+   125.23
+  ],
+  "cap": 2.2,
+  "length": 6.540000000000001,
+  "color": "$onTag",
+  "weight": 600,
+  "badge": {
+   "fill": "$tag",
+   "shape": "box",
+   "width": 7.94,
+   "height": 3.1,
+   "radius": 0
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "text": "LEFT[MONO]",
+   "at": [
+    6.66,
+    19.51
+   ],
+   "cap": 1.6,
+   "length": 11.45
+  },
+  {
+   "text": "RIGHT",
+   "at": [
+    26.75,
+    19.51
+   ],
+   "cap": 1.6,
+   "length": 5.14
+  },
+  {
+   "text": "LEVEL",
+   "at": [
+    4.91,
+    30.02
+   ],
+   "cap": 1.6,
+   "length": 5.37
+  },
+  {
+   "text": "LEFT/",
+   "at": [
+    5.02,
+    46.73
+   ],
+   "cap": 1.6,
+   "length": 4.91
+  },
+  {
+   "text": "RIGHT",
+   "at": [
+    4.91,
+    49.3
+   ],
+   "cap": 1.6,
+   "length": 5.49
+  },
+  {
+   "text": "LEVEL",
+   "at": [
+    4.91,
+    69.51
+   ],
+   "cap": 1.6,
+   "length": 5.37
+  },
+  {
+   "text": "LEFT",
+   "at": [
+    5.02,
+    87.38
+   ],
+   "cap": 1.6,
+   "length": 4.21
+  },
+  {
+   "text": "RIGHT",
+   "at": [
+    5.02,
+    108.29
+   ],
+   "cap": 1.6,
+   "length": 5.49
+  },
+  {
+   "line": [
+    [
+     9.11,
+     28.74
+    ],
+    [
+     1.17,
+     28.74
+    ],
+    [
+     1.17,
+     58.29
+    ],
+    [
+     29.09,
+     58.29
+    ],
+    [
+     29.09,
+     28.74
+    ],
+    [
+     27.57,
+     28.74
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.35
+  },
+  {
+   "line": [
+    [
+     9.11,
+     68.11
+    ],
+    [
+     1.17,
+     68.11
+    ],
+    [
+     1.17,
+     119.39
+    ],
+    [
+     29.09,
+     119.39
+    ],
+    [
+     29.09,
+     68.11
+    ],
+    [
+     27.57,
+     68.11
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.35
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ }
+}

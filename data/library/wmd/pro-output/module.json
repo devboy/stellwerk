@@ -1,0 +1,128 @@
+{
+  "id": "wmd/pro-output",
+  "manufacturer": "WMD",
+  "model": "Pro Output",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 39,
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 60,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://wmdevices.com/pages/pro-output",
+    "label": "Maker product page: +12V = 60mA; -12V = 60mA."
+  },
+  "description": "The end of a patch: it takes a stereo pair at modular level and feeds balanced quarter-inch outputs, a consumer-level mini jack and headphones. One knob sets the level; jumpers on the back lift the headphone limit.",
+  "does": [
+    "connection"
+  ],
+  "ports": [
+    {
+      "id": "inL",
+      "label": "IN LEFT (MONO)",
+      "xMm": 7.7,
+      "yMm": 15.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "inR",
+      "label": "IN RIGHT",
+      "xMm": 23.4,
+      "yMm": 15.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "stereo",
+      "label": "STEREO -10dBV",
+      "xMm": 6.7,
+      "yMm": 33,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "phonesMini",
+      "label": "PHONES / LINE 3.5 mm",
+      "xMm": 6.8,
+      "yMm": 47.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "phones",
+      "label": "PHONES / LINE",
+      "xMm": 14.3,
+      "yMm": 65.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.5,
+      "socket": "6.35"
+    },
+    {
+      "id": "balR",
+      "label": "+4dBu BAL RIGHT",
+      "xMm": 14.3,
+      "yMm": 86.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.5,
+      "socket": "6.35"
+    },
+    {
+      "id": "balL",
+      "label": "+4dBu BAL LEFT",
+      "xMm": 14.3,
+      "yMm": 107.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.5,
+      "socket": "6.35"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "LVL",
+      "xMm": 22.7,
+      "yMm": 48,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://wmdevices.com/pages/pro-output",
+      "label": "Maker product page (discontinued): photo, jacks, controls, width, depth, current"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0977/3366/files/ProOutput_Manual.pdf",
+      "label": "Maker manual: jacks, width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 125.5
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "id": "behringer/cp35",
+  "manufacturer": "Behringer",
+  "model": "CP35 Attenuators",
+  "aliases": [
+    "CP35"
+  ],
+  "variant": "",
+  "hp": 21,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Four passive attenuators whose inputs cascade from one to the next, with a pair of positive and negative reference voltages and two four-way multiples. A tidy place to scale and fan out control signals.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 1,
+    "minus12Ma": 1,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn-media.empowertribe.com/9ea96b81fea94ca0bf700ec3cab1bb9b/QSG_BE_0720-ABF_CP35%20ATTENUATORS_WW.pdf",
+    "label": "Behringer quick start guide: current draw 1 mA (+12 V), 1 mA (-12 V)"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "INPUT 1",
+      "xMm": 15.14,
+      "yMm": 28.0,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "in2",
+      "label": "INPUT 2",
+      "xMm": 40.52,
+      "yMm": 28.0,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "in3",
+      "label": "INPUT 3",
+      "xMm": 66.02,
+      "yMm": 28.0,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "in4",
+      "label": "INPUT 4",
+      "xMm": 91.39,
+      "yMm": 28.0,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "out1",
+      "label": "OUTPUT 1",
+      "xMm": 15.14,
+      "yMm": 69.12,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "out2",
+      "label": "OUTPUT 2",
+      "xMm": 40.52,
+      "yMm": 69.12,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "out3",
+      "label": "OUTPUT 3",
+      "xMm": 66.02,
+      "yMm": 69.12,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "out4",
+      "label": "OUTPUT 4",
+      "xMm": 91.39,
+      "yMm": 69.12,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "neg6a",
+      "label": "-6 V (left)",
+      "xMm": 22.52,
+      "yMm": 91.5,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "neg6b",
+      "label": "-6 V (right)",
+      "xMm": 35.14,
+      "yMm": 91.5,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "pos6a",
+      "label": "+6 V (left)",
+      "xMm": 73.27,
+      "yMm": 91.5,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "pos6b",
+      "label": "+6 V (right)",
+      "xMm": 85.89,
+      "yMm": 91.5,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "multA1",
+      "label": "MULTIPLE left 1",
+      "xMm": 8.77,
+      "yMm": 113.62,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "multA2",
+      "label": "MULTIPLE left 2",
+      "xMm": 21.52,
+      "yMm": 113.62,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "multA3",
+      "label": "MULTIPLE left 3",
+      "xMm": 34.14,
+      "yMm": 113.62,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "multA4",
+      "label": "MULTIPLE left 4",
+      "xMm": 46.89,
+      "yMm": 113.62,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "multB1",
+      "label": "MULTIPLE right 1",
+      "xMm": 59.64,
+      "yMm": 113.62,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "multB2",
+      "label": "MULTIPLE right 2",
+      "xMm": 72.27,
+      "yMm": 113.62,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "multB3",
+      "label": "MULTIPLE right 3",
+      "xMm": 85.02,
+      "yMm": 113.62,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "multB4",
+      "label": "MULTIPLE right 4",
+      "xMm": 97.64,
+      "yMm": 113.62,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "att1",
+      "label": "Attenuator 1",
+      "xMm": 15.14,
+      "yMm": 48.62,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74,
+      "skirt": {
+        "color": "#1b1c1e",
+        "knob": 0.84,
+        "dot": "#f4f4f4"
+      },
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "att2",
+      "label": "Attenuator 2",
+      "xMm": 40.52,
+      "yMm": 48.62,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74,
+      "skirt": {
+        "color": "#1b1c1e",
+        "knob": 0.84,
+        "dot": "#f4f4f4"
+      },
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "att3",
+      "label": "Attenuator 3",
+      "xMm": 66.02,
+      "yMm": 48.62,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74,
+      "skirt": {
+        "color": "#1b1c1e",
+        "knob": 0.84,
+        "dot": "#f4f4f4"
+      },
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "att4",
+      "label": "Attenuator 4",
+      "xMm": 91.39,
+      "yMm": 48.62,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74,
+      "skirt": {
+        "color": "#1b1c1e",
+        "knob": 0.84,
+        "dot": "#f4f4f4"
+      },
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ABF",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/9ea96b81fea94ca0bf700ec3cab1bb9b/QSG_BE_0720-ABF_CP35%20ATTENUATORS_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.51,
+      "y": 2.87
+    },
+    {
+      "x": 99.02,
+      "y": 2.87
+    },
+    {
+      "x": 7.51,
+      "y": 125.28
+    },
+    {
+      "x": 99.02,
+      "y": 125.28
+    }
+  ],
+  "screwColor": "#2b2c2f"
+}

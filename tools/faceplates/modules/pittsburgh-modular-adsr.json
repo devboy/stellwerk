@@ -1,0 +1,198 @@
+{
+ "variants": {
+  "pittsburgh-modular/adsr": {
+   "panel": "#c3c3bd",
+   "ink": "#141517",
+   "tag": "#16171a",
+   "onTag": "#f2f2ee",
+   "lamp": "#8f1f1c",
+   "finish": "brushed"
+  }
+ },
+ "title": {
+  "text": "ADSR",
+  "at": [
+   19.39,
+   3.04
+  ],
+  "cap": 2.4,
+  "length": 9.11,
+  "color": "$onTag",
+  "weight": 600,
+  "badge": {
+   "fill": "$tag",
+   "shape": "box",
+   "width": 10.51,
+   "height": 3.2,
+   "radius": 0
+  }
+ },
+ "sign": {
+  "text": "PGH",
+  "at": [
+   19.51,
+   125.23
+  ],
+  "cap": 2.2,
+  "length": 6.540000000000001,
+  "color": "$onTag",
+  "weight": 600,
+  "badge": {
+   "fill": "$tag",
+   "shape": "box",
+   "width": 7.94,
+   "height": 3.1,
+   "radius": 0
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 14.95,
+   "y": 105.72,
+   "d": 2.8,
+   "color": "$lamp"
+  }
+ ],
+ "print": [
+  {
+   "text": "ATTACK",
+   "at": [
+    14.95,
+    32.36
+   ],
+   "cap": 1.6,
+   "length": 6.66
+  },
+  {
+   "text": "DECAY",
+   "at": [
+    14.95,
+    55.26
+   ],
+   "cap": 1.6,
+   "length": 5.84
+  },
+  {
+   "text": "SUSTAIN",
+   "at": [
+    14.95,
+    78.15
+   ],
+   "cap": 1.6,
+   "length": 7.48
+  },
+  {
+   "text": "RELEASE",
+   "at": [
+    14.95,
+    101.05
+   ],
+   "cap": 1.6,
+   "length": 7.24
+  },
+  {
+   "dot": [
+    14.95,
+    105.72
+   ],
+   "r": 2.8,
+   "color": "$tag"
+  },
+  {
+   "text": "INPUT",
+   "at": [
+    5.26,
+    119.04
+   ],
+   "cap": 1.6,
+   "length": 5.37
+  },
+  {
+   "text": "RANGE",
+   "at": [
+    14.84,
+    119.04
+   ],
+   "cap": 1.6,
+   "length": 5.84
+  },
+  {
+   "text": "OUTPUT",
+   "at": [
+    24.65,
+    119.04
+   ],
+   "cap": 1.6,
+   "length": 7.48
+  },
+  {
+   "line": [
+    [
+     8.64,
+     113.08
+    ],
+    [
+     11.68,
+     113.08
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.35
+  },
+  {
+   "line": [
+    [
+     17.99,
+     113.08
+    ],
+    [
+     21.26,
+     113.08
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.35
+  },
+  {
+   "line": [
+    [
+     2.34,
+     113.08
+    ],
+    [
+     0.7,
+     113.08
+    ],
+    [
+     0.7,
+     120.09
+    ],
+    [
+     28.97,
+     120.09
+    ],
+    [
+     28.97,
+     113.08
+    ],
+    [
+     27.57,
+     113.08
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.35
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ }
+}

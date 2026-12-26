@@ -1,0 +1,67 @@
+{
+  "id": "expert-sleepers/midi-breakout",
+  "manufacturer": "Expert Sleepers",
+  "model": "MIDI breakout",
+  "aliases": ["Disting mk4 MIDI breakout", "DIN MIDI breakout"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "description": "Two five-pin DIN sockets that bring out the MIDI header of compatible modules such as the disting mk4, ES-9 and FH-2. The panel is wired by ribbon cable to its host module.",
+  "does": [
+    "connection"
+  ],
+  "ports": [
+    {
+      "id": "midiIn",
+      "label": "MIDI IN",
+      "xMm": 10.2,
+      "yMm": 39.9,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 19.4,
+      "socket": "din",
+      "turnDeg": 90
+    },
+    {
+      "id": "midiOut",
+      "label": "MIDI OUT",
+      "xMm": 10.2,
+      "yMm": 88.6,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 19.4,
+      "socket": "din",
+      "turnDeg": 90
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://expert-sleepers.co.uk/dm4midibreakout.html",
+      "label": "Maker product page: purpose, compatible modules, five-pin DIN; it states no current draw and no depth and does not call the panel passive, so no power figure is given"
+    },
+    {
+      "url": "https://expert-sleepers.co.uk/downloads/assembly/dm4_midi_brk_assembly.pdf",
+      "label": "Maker assembly instructions: front picture, two DIN sockets, ribbon cable to the host; width measured from the picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 6,
+      "y": 3
+    },
+    {
+      "x": 14.4,
+      "y": 3
+    },
+    {
+      "x": 6,
+      "y": 125.5
+    },
+    {
+      "x": 14.4,
+      "y": 125.5
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "id": "cosmotronic/messor",
+  "manufacturer": "Cosmotronic",
+  "model": "Messor",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 27,
+  "description": "A stereo VCA compressor and transient shaper with its own side-chain filter and voltage control of attack, release, cutoff and gain. It glues or squashes a mix, ducks from a kick or reshapes drum hits.",
+  "does": [
+    "effect",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 45,
+    "minus12Ma": 26,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cosmotronic.nl/modules/messor/",
+    "label": "Maker page: Power +12v 45 mA, -12v 26 mA, 5v 0 mA"
+  },
+  "ports": [
+    {
+      "id": "scIn",
+      "label": "SC IN",
+      "xMm": 5.2,
+      "yMm": 85.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    },
+    {
+      "id": "gainCv",
+      "label": "GAIN CV",
+      "xMm": 15.1,
+      "yMm": 85.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    },
+    {
+      "id": "inL",
+      "label": "L in",
+      "xMm": 5.2,
+      "yMm": 99.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    },
+    {
+      "id": "atkCv",
+      "label": "ATK",
+      "xMm": 15.1,
+      "yMm": 99.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    },
+    {
+      "id": "relCv",
+      "label": "REL",
+      "xMm": 25,
+      "yMm": 99.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    },
+    {
+      "id": "cutoffCv",
+      "label": "CUTOFF",
+      "xMm": 34.9,
+      "yMm": 99.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    },
+    {
+      "id": "inR",
+      "label": "R in",
+      "xMm": 5.2,
+      "yMm": 113.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    },
+    {
+      "id": "envOut",
+      "label": "ENV",
+      "xMm": 15.1,
+      "yMm": 113.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    },
+    {
+      "id": "outL",
+      "label": "L out",
+      "xMm": 25,
+      "yMm": 113.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    },
+    {
+      "id": "outR",
+      "label": "R out",
+      "xMm": 34.9,
+      "yMm": 113.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "slotted",
+      "nutColor": "#d6d6d3"
+    }
+  ],
+  "controls": [
+    {
+      "id": "ratio",
+      "label": "RATIO",
+      "xMm": 9.5,
+      "yMm": 14.6,
+      "kind": "knob",
+      "color": "#5b5b5d",
+      "bodyColor": "#343436",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.86,
+      "diameterMm": 11.4
+    },
+    {
+      "id": "threshold",
+      "label": "THRESHOLD",
+      "xMm": 29.6,
+      "yMm": 30.3,
+      "kind": "knob",
+      "color": "#5b5b5d",
+      "bodyColor": "#343436",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.86,
+      "diameterMm": 15.9
+    },
+    {
+      "id": "attack",
+      "label": "ATTACK",
+      "xMm": 9.2,
+      "yMm": 40.3,
+      "kind": "knob",
+      "color": "#5b5b5d",
+      "bodyColor": "#343436",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.86,
+      "diameterMm": 11.4
+    },
+    {
+      "id": "gain",
+      "label": "GAIN",
+      "xMm": 29.7,
+      "yMm": 54.9,
+      "kind": "knob",
+      "color": "#5b5b5d",
+      "bodyColor": "#343436",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.86,
+      "diameterMm": 15.9
+    },
+    {
+      "id": "release",
+      "label": "RELEASE",
+      "xMm": 9.3,
+      "yMm": 69.5,
+      "kind": "knob",
+      "color": "#5b5b5d",
+      "bodyColor": "#343436",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.86,
+      "diameterMm": 11.4
+    },
+    {
+      "id": "scFilter",
+      "label": "SC FILTER",
+      "xMm": 30,
+      "yMm": 78.4,
+      "kind": "knob",
+      "color": "#5b5b5d",
+      "bodyColor": "#343436",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.86,
+      "diameterMm": 11.4
+    },
+    {
+      "id": "warmPure",
+      "label": "WARM / PURE",
+      "xMm": 24.6,
+      "yMm": 13.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "PURE",
+        "WARM"
+      ],
+      "default": "PURE",
+      "diameterMm": 5,
+      "color": "#d6d6d3",
+      "nut": "round"
+    },
+    {
+      "id": "bypass",
+      "label": "BYPASS",
+      "xMm": 34.8,
+      "yMm": 13.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "BYPASS",
+        "on"
+      ],
+      "default": "on",
+      "diameterMm": 5,
+      "color": "#d6d6d3",
+      "nut": "round"
+    },
+    {
+      "id": "lpHp",
+      "label": "SC filter LP / HP",
+      "xMm": 29.9,
+      "yMm": 89.6,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "LP",
+        "HP"
+      ],
+      "default": "HP",
+      "axis": "horizontal",
+      "diameterMm": 2.6,
+      "travelMm": 3.4,
+      "color": "#08080a",
+      "capWidthMm": 2.4,
+      "capLengthMm": 1.6
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cosmotronic.nl/modules/messor/",
+      "label": "Maker page: width, depth, current, functions, front picture with all labels and ranges"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 32.9,
+      "y": 125.5
+    }
+  ]
+}

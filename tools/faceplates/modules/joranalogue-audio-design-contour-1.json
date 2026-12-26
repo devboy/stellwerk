@@ -547,8 +547,7 @@
      79.4
     ]
    ],
-   "fill": true,
-   "color": "$ink"
+   "fill": "$ink"
   },
   {
    "shape": [
@@ -565,8 +564,7 @@
      86
     ]
    ],
-   "fill": true,
-   "color": "$ink"
+   "fill": "$ink"
   },
   {
    "text": "RATE",

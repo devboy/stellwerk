@@ -1,0 +1,268 @@
+{
+  "id": "tiptop-audio/bd909",
+  "manufacturer": "Tiptop Audio",
+  "model": "BD909",
+  "variant": "white",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 36,
+  "description": "Analog bass drum based on the TR-909 circuit, with attack, decay and pitch envelope controls, oscillator tuning and overload, and voltage control of tuning and overload. Good for punchy, driving kicks that leave room for bass lines.",
+  "does": [
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 34,
+    "minus12Ma": 21,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://tiptopaudio.com/909-2/",
+    "label": "Maker page: Size 8HP, Depth 36mm, +12V 34mA / -12V 21mA"
+  },
+  "ports": [
+    {
+      "id": "vcTuneIn",
+      "label": "VC-TUNE IN",
+      "xMm": 9.45,
+      "yMm": 99.04,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": -40
+    },
+    {
+      "id": "vcOverload",
+      "label": "VC-OVERLD",
+      "xMm": 9.45,
+      "yMm": 113.18,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "accentIn",
+      "label": "ACCENT IN",
+      "xMm": 30.5,
+      "yMm": 84.71,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": -60
+    },
+    {
+      "id": "gateIn",
+      "label": "GATE IN",
+      "xMm": 30.5,
+      "yMm": 98.85,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "bdOut",
+      "label": "BD OUT",
+      "xMm": 30.5,
+      "yMm": 113.18,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 10.2,
+      "nut": "slotted",
+      "turnDeg": 55
+    }
+  ],
+  "controls": [
+    {
+      "id": "overload",
+      "label": "OVERLOAD",
+      "xMm": 9.64,
+      "yMm": 14.73,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#56585b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "xMm": 30.6,
+      "yMm": 14.73,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#56585b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "attack",
+      "label": "909 ATTACK",
+      "xMm": 9.64,
+      "yMm": 33.11,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#56585b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "decay",
+      "label": "909 DECAY",
+      "xMm": 30.6,
+      "yMm": 33.11,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#56585b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "tuneAttack",
+      "label": "TUNE ATTACK",
+      "xMm": 9.64,
+      "yMm": 51.1,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#56585b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "tuneDecay",
+      "label": "TUNE DECAY",
+      "xMm": 30.6,
+      "yMm": 51.1,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#56585b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "oscTune",
+      "label": "OSC TUNE",
+      "xMm": 9.64,
+      "yMm": 68.99,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#56585b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "accent",
+      "label": "ACCENT",
+      "xMm": 30.6,
+      "yMm": 68.99,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#56585b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "vcTune",
+      "label": "VC-TUNE",
+      "xMm": 9.64,
+      "yMm": 84.81,
+      "kind": "knob",
+      "diameterMm": 7.2,
+      "color": "#1a1b1d",
+      "bodyColor": "#56585b",
+      "grip": "knurled",
+      "faceShare": 0.84,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tiptopaudio.com/909-2/",
+      "label": "Tiptop Audio 909 drum modules page: HP, depth, current, white and black pictures"
+    },
+    {
+      "url": "https://tiptopaudio.com/manuals/Tiptop_Audio_BD909_ns.pdf",
+      "label": "Tiptop Audio BD909 manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.17,
+      "y": 3
+    },
+    {
+      "x": 7.17,
+      "y": 125.5
+    }
+  ],
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "controls": {
+        "overload": {
+          "bodyColor": "#232426"
+        },
+        "level": {
+          "bodyColor": "#232426"
+        },
+        "attack": {
+          "bodyColor": "#232426"
+        },
+        "decay": {
+          "bodyColor": "#232426"
+        },
+        "tuneAttack": {
+          "bodyColor": "#232426"
+        },
+        "tuneDecay": {
+          "bodyColor": "#232426"
+        },
+        "oscTune": {
+          "bodyColor": "#232426"
+        },
+        "accent": {
+          "bodyColor": "#232426"
+        },
+        "vcTune": {
+          "bodyColor": "#232426"
+        }
+      }
+    }
+  ],
+  "defaultVariant": "white"
+}

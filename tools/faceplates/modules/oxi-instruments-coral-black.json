@@ -1,0 +1,596 @@
+{
+ "variants": {
+  "oxi-instruments/coral/black": {
+   "panel": "#232427",
+   "ink": "#f2f2ef",
+   "sign": "#f2f2ef",
+   "black": "#0a0a0c",
+   "steel": "#8a8c90",
+   "finish": "anodised",
+   "screw": "#c9ccd1"
+  }
+ },
+ "maker": "OXI",
+ "name": "coral",
+ "screwStyle": "hole",
+ "title": {
+  "at": [
+   35.39,
+   125.51
+  ],
+  "cap": 2.9,
+  "length": 8.4,
+  "weight": 800
+ },
+ "sign": {
+  "at": [
+   35.87,
+   5.68
+  ],
+  "cap": 4.2,
+  "length": 12,
+  "weight": 600
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 31.64,
+   "y": 17.53,
+   "d": 3,
+   "color": "#cfcabf",
+   "lit": false
+  },
+  {
+   "x": 39.01,
+   "y": 17.53,
+   "d": 3,
+   "color": "#cfcabf",
+   "lit": false
+  },
+  {
+   "x": 45.06,
+   "y": 22.01,
+   "d": 3,
+   "color": "#cfcabf",
+   "lit": false
+  },
+  {
+   "x": 47.36,
+   "y": 29.02,
+   "d": 3,
+   "color": "#cfcabf",
+   "lit": false
+  },
+  {
+   "x": 45.06,
+   "y": 36.03,
+   "d": 3,
+   "color": "#cfcabf",
+   "lit": false
+  },
+  {
+   "x": 39.01,
+   "y": 40.39,
+   "d": 3,
+   "color": "#cfcabf",
+   "lit": false
+  },
+  {
+   "x": 31.64,
+   "y": 40.39,
+   "d": 3,
+   "color": "#cfcabf",
+   "lit": false
+  },
+  {
+   "x": 25.71,
+   "y": 36.03,
+   "d": 3,
+   "color": "#cfcabf",
+   "lit": false
+  },
+  {
+   "x": 23.42,
+   "y": 29.02,
+   "d": 3,
+   "color": "#cfcabf",
+   "lit": false
+  },
+  {
+   "x": 25.71,
+   "y": 22.01,
+   "d": 3,
+   "color": "#cfcabf",
+   "lit": false
+  }
+ ],
+ "print": [
+  {
+   "ring": [
+    35.39,
+    29.02
+   ],
+   "r": 15.2
+  },
+  {
+   "arc": [
+    11.69,
+    15.84
+   ],
+   "r": 6.9,
+   "from": -140,
+   "to": 140,
+   "weight": "frame"
+  },
+  {
+   "arc": [
+    59.09,
+    15.84
+   ],
+   "r": 6.9,
+   "from": -140,
+   "to": 140,
+   "weight": "frame"
+  },
+  {
+   "arc": [
+    9.99,
+    40.87
+   ],
+   "r": 6.9,
+   "from": -140,
+   "to": 140,
+   "weight": "frame"
+  },
+  {
+   "arc": [
+    60.9,
+    40.87
+   ],
+   "r": 6.9,
+   "from": -140,
+   "to": 140,
+   "weight": "frame"
+  },
+  {
+   "arc": [
+    35.39,
+    60.22
+   ],
+   "r": 6.9,
+   "from": -140,
+   "to": 140,
+   "weight": "frame"
+  },
+  {
+   "box": [
+    3.22,
+    77.27,
+    35.67,
+    8.34
+   ],
+   "free": true,
+   "radius": 4,
+   "color": "$ink"
+  },
+  {
+   "box": [
+    38.29,
+    77.27,
+    29.99,
+    8.34
+   ],
+   "free": true,
+   "radius": 4,
+   "fill": "$ink"
+  },
+  {
+   "box": [
+    48.2,
+    107.74,
+    20.92,
+    14.27
+   ],
+   "free": true,
+   "fill": "$ink",
+   "radius": 2.4
+  },
+  {
+   "box": [
+    29.1,
+    46.43,
+    12.58,
+    2.3
+   ],
+   "free": true,
+   "fill": "$black",
+   "radius": 0.6
+  },
+  {
+   "line": [
+    [
+     30.43,
+     47.52
+    ],
+    [
+     40.35,
+     47.52
+    ]
+   ],
+   "color": "$steel",
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     16.77,
+     49.09
+    ],
+    [
+     16.77,
+     50.3
+    ]
+   ],
+   "color": "$sign"
+  },
+  {
+   "line": [
+    [
+     17.31,
+     48.61
+    ],
+    [
+     17.31,
+     50.79
+    ]
+   ],
+   "color": "$sign"
+  },
+  {
+   "line": [
+    [
+     17.85,
+     48.37
+    ],
+    [
+     17.85,
+     51.03
+    ]
+   ],
+   "color": "$sign"
+  },
+  {
+   "line": [
+    [
+     18.4,
+     48.85
+    ],
+    [
+     18.4,
+     50.54
+    ]
+   ],
+   "color": "$sign"
+  },
+  {
+   "line": [
+    [
+     18.94,
+     49.21
+    ],
+    [
+     18.94,
+     50.18
+    ]
+   ],
+   "color": "$sign"
+  },
+  {
+   "box": [
+    51.59,
+    48.73,
+    2.78,
+    2.06
+   ],
+   "free": true,
+   "radius": 0.3,
+   "color": "$sign"
+  },
+  {
+   "text": "HARM",
+   "at": [
+    11.69,
+    24.55
+   ],
+   "cap": 2.5,
+   "length": 7.5
+  },
+  {
+   "text": "midi ch",
+   "at": [
+    11.69,
+    28.66
+   ],
+   "cap": 2.2,
+   "length": 7.98
+  },
+  {
+   "text": "OCT",
+   "at": [
+    59.09,
+    24.55
+   ],
+   "cap": 2.5,
+   "length": 4.84
+  },
+  {
+   "text": "freq",
+   "at": [
+    59.09,
+    28.3
+   ],
+   "cap": 2.2,
+   "length": 4.59
+  },
+  {
+   "text": "TIMBRE",
+   "at": [
+    9.99,
+    49.7
+   ],
+   "cap": 2.5,
+   "length": 9.67
+  },
+  {
+   "text": "delay",
+   "at": [
+    9.99,
+    53.57
+   ],
+   "cap": 2.2,
+   "length": 6.05
+  },
+  {
+   "text": "MORPH",
+   "at": [
+    60.9,
+    49.7
+   ],
+   "cap": 2.5,
+   "length": 9.43
+  },
+  {
+   "text": "hp filter",
+   "at": [
+    60.9,
+    53.57
+   ],
+   "cap": 2.2,
+   "length": 9.19
+  },
+  {
+   "text": "F.ENV",
+   "at": [
+    11.32,
+    66.99
+   ],
+   "cap": 2.3,
+   "length": 6.05
+  },
+  {
+   "text": "level",
+   "at": [
+    11.57,
+    70.37
+   ],
+   "cap": 2.2,
+   "length": 5.32
+  },
+  {
+   "text": "FILTER",
+   "at": [
+    35.39,
+    69.29
+   ],
+   "cap": 2.6,
+   "length": 8.46
+  },
+  {
+   "text": "space",
+   "at": [
+    35.39,
+    72.55
+   ],
+   "cap": 2.2,
+   "length": 6.53
+  },
+  {
+   "text": "F.RESO",
+   "at": [
+    59.33,
+    66.99
+   ],
+   "cap": 2.3,
+   "length": 7.5
+  },
+  {
+   "text": "pan",
+   "at": [
+    59.33,
+    70.13
+   ],
+   "cap": 2.2,
+   "length": 4.11
+  },
+  {
+   "text": "AMP ATK",
+   "at": [
+    8.06,
+    88.63
+   ],
+   "cap": 2.2,
+   "length": 9.92
+  },
+  {
+   "text": "AMP DR",
+   "at": [
+    21.97,
+    88.63
+   ],
+   "cap": 2.2,
+   "length": 8.95
+  },
+  {
+   "text": "SUST",
+   "at": [
+    35.39,
+    88.63
+   ],
+   "cap": 2.2,
+   "length": 5.56
+  },
+  {
+   "text": "MOD ATK",
+   "at": [
+    48.81,
+    88.63
+   ],
+   "cap": 2.2,
+   "length": 10.16
+  },
+  {
+   "text": "MOD DR",
+   "at": [
+    62.84,
+    88.63
+   ],
+   "cap": 2.2,
+   "length": 9.19
+  },
+  {
+   "text": "ATKDEC",
+   "at": [
+    6.25,
+    104.35
+   ],
+   "cap": 2.1,
+   "length": 8.46
+  },
+  {
+   "text": "FILTER",
+   "at": [
+    18.34,
+    104.35
+   ],
+   "cap": 2.1,
+   "length": 7.26
+  },
+  {
+   "text": "PART",
+   "at": [
+    29.46,
+    104.35
+   ],
+   "cap": 2.1,
+   "length": 5.8
+  },
+  {
+   "text": "HARM",
+   "at": [
+    41.31,
+    104.35
+   ],
+   "cap": 2.1,
+   "length": 6.77
+  },
+  {
+   "text": "TIMBRE",
+   "at": [
+    52.56,
+    104.35
+   ],
+   "cap": 2.1,
+   "length": 8.46
+  },
+  {
+   "text": "MORPH",
+   "at": [
+    64.53,
+    104.35
+   ],
+   "cap": 2.1,
+   "length": 8.22
+  },
+  {
+   "text": "TRIG",
+   "at": [
+    6.25,
+    119.11
+   ],
+   "cap": 2.1,
+   "length": 5.32
+  },
+  {
+   "text": "AMP",
+   "at": [
+    18.34,
+    119.11
+   ],
+   "cap": 2.1,
+   "length": 5.08
+  },
+  {
+   "text": "OCT",
+   "at": [
+    29.46,
+    119.11
+   ],
+   "cap": 2.1,
+   "length": 4.35
+  },
+  {
+   "text": "MIDI",
+   "at": [
+    41.31,
+    119.11
+   ],
+   "cap": 2.1,
+   "length": 5.08
+  },
+  {
+   "text": "L",
+   "at": [
+    52.56,
+    119.11
+   ],
+   "cap": 2.3,
+   "length": 1.21,
+   "color": "$panel"
+  },
+  {
+   "text": "OUT",
+   "at": [
+    58.12,
+    119.11
+   ],
+   "cap": 2.3,
+   "length": 4.84,
+   "color": "$panel"
+  },
+  {
+   "text": "R",
+   "at": [
+    64.05,
+    119.11
+   ],
+   "cap": 2.3,
+   "length": 1.69,
+   "color": "$panel"
+  }
+ ]
+}

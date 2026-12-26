@@ -124,8 +124,7 @@
      66.6
     ]
    ],
-   "fill": true,
-   "color": "$ink"
+   "fill": "$ink"
   },
   {
    "ring": [
@@ -133,8 +132,7 @@
     30.35
    ],
    "r": 4.9,
-   "fill": true,
-   "color": "$ink"
+   "fill": "$ink"
   },
   {
    "ring": [
@@ -142,8 +140,7 @@
     43.95
    ],
    "r": 4.9,
-   "fill": true,
-   "color": "$ink"
+   "fill": "$ink"
   },
   {
    "ring": [
@@ -151,8 +148,7 @@
     57.55
    ],
    "r": 4.9,
-   "fill": true,
-   "color": "$ink"
+   "fill": "$ink"
   },
   {
    "ring": [
@@ -160,8 +156,7 @@
     84.75
    ],
    "r": 4.9,
-   "fill": true,
-   "color": "$ink"
+   "fill": "$ink"
   },
   {
    "ring": [
@@ -169,8 +164,7 @@
     98.35
    ],
    "r": 4.9,
-   "fill": true,
-   "color": "$ink"
+   "fill": "$ink"
   },
   {
    "ring": [
@@ -178,8 +172,7 @@
     111.95
    ],
    "r": 4.9,
-   "fill": true,
-   "color": "$ink"
+   "fill": "$ink"
   }
  ],
  "motifs": []

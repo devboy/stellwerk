@@ -1,0 +1,1634 @@
+{
+ "variants": {
+  "pittsburgh-modular/lifeforms-sv-1": {
+   "panel": "#cbc8bd",
+   "ink": "#141517",
+   "tag": "#16171a",
+   "onTag": "#f2f2ee",
+   "lamp": "#5fc4a4",
+   "finish": "brushed"
+  }
+ },
+ "screwStyle": "hole",
+ "title": {
+  "text": "LIFEFORMS",
+  "at": [
+   22.62,
+   10.79
+  ],
+  "cap": 7.2,
+  "length": 39.12,
+  "weight": 900
+ },
+ "sign": {
+  "text": " ",
+  "at": [
+   121.44,
+   127.32
+  ],
+  "cap": 0.8,
+  "length": 1
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 6.09,
+   "y": 29.68,
+   "d": 3,
+   "color": "$lamp"
+  },
+  {
+   "x": 14.52,
+   "y": 29.68,
+   "d": 3,
+   "color": "$lamp"
+  },
+  {
+   "x": 23.12,
+   "y": 29.68,
+   "d": 3,
+   "color": "$lamp"
+  },
+  {
+   "x": 14.52,
+   "y": 38.28,
+   "d": 3,
+   "color": "$lamp"
+  },
+  {
+   "x": 88.22,
+   "y": 106.58,
+   "d": 3,
+   "color": "$lamp"
+  },
+  {
+   "x": 190.58,
+   "y": 105.4,
+   "d": 3,
+   "color": "$lamp"
+  }
+ ],
+ "print": [
+  {
+   "text": "lfo",
+   "at": [
+    9.13,
+    80.44
+   ],
+   "cap": 1.45,
+   "length": 3.2,
+   "weight": 500
+  },
+  {
+   "text": "lfo",
+   "at": [
+    20.09,
+    80.44
+   ],
+   "cap": 1.45,
+   "length": 3.2,
+   "weight": 500
+  },
+  {
+   "text": "cc",
+   "at": [
+    8.96,
+    93.59
+   ],
+   "cap": 1.45,
+   "length": 2.19,
+   "weight": 500
+  },
+  {
+   "text": "velocity",
+   "at": [
+    19.92,
+    93.59
+   ],
+   "cap": 1.45,
+   "length": 7.59,
+   "weight": 500
+  },
+  {
+   "text": "v/o",
+   "at": [
+    8.96,
+    106.41
+   ],
+   "cap": 1.45,
+   "length": 3.2,
+   "weight": 500
+  },
+  {
+   "text": "gate",
+   "at": [
+    20.09,
+    106.41
+   ],
+   "cap": 1.45,
+   "length": 4.22,
+   "weight": 500
+  },
+  {
+   "text": "midi in",
+   "at": [
+    8.79,
+    119.39
+   ],
+   "cap": 1.45,
+   "length": 6.58,
+   "color": "$onTag",
+   "weight": 600,
+   "badge": {
+    "fill": "$tag",
+    "shape": "box",
+    "width": 7.42,
+    "height": 2.3,
+    "radius": 0.5
+   }
+  },
+  {
+   "text": "clock",
+   "at": [
+    18,
+    119.39
+   ],
+   "cap": 1.45,
+   "length": 5.4,
+   "weight": 500
+  },
+  {
+   "box": [
+    21.25,
+    118.25,
+    1.2,
+    2.3
+   ],
+   "fill": "$tag",
+   "radius": 0.5
+  },
+  {
+   "text": "i",
+   "at": [
+    21.85,
+    119.39
+   ],
+   "cap": 1.45,
+   "length": 0.35,
+   "color": "$onTag",
+   "weight": 600
+  },
+  {
+   "text": "/o",
+   "at": [
+    24,
+    119.39
+   ],
+   "cap": 1.45,
+   "length": 2,
+   "weight": 500
+  },
+  {
+   "text": "v/o",
+   "at": [
+    58.2,
+    51.27
+   ],
+   "cap": 1.45,
+   "length": 3.2,
+   "color": "$onTag",
+   "weight": 600,
+   "badge": {
+    "fill": "$tag",
+    "shape": "box",
+    "width": 4.05,
+    "height": 2.3,
+    "radius": 0.5
+   }
+  },
+  {
+   "text": "(midi)",
+   "at": [
+    58.2,
+    53.46
+   ],
+   "cap": 1.45,
+   "length": 6.41,
+   "weight": 500
+  },
+  {
+   "text": "fm cv",
+   "at": [
+    35.94,
+    69.98
+   ],
+   "cap": 1.45,
+   "length": 4.89,
+   "color": "$onTag",
+   "weight": 600,
+   "badge": {
+    "fill": "$tag",
+    "shape": "box",
+    "width": 5.73,
+    "height": 2.3,
+    "radius": 0.5
+   }
+  },
+  {
+   "text": "(osc 2)",
+   "at": [
+    35.94,
+    72.34
+   ],
+   "cap": 1.45,
+   "length": 5.73,
+   "weight": 500
+  },
+  {
+   "text": "width cv",
+   "at": [
+    58.03,
+    88.36
+   ],
+   "cap": 1.45,
+   "length": 7.59,
+   "color": "$onTag",
+   "weight": 600,
+   "badge": {
+    "fill": "$tag",
+    "shape": "box",
+    "width": 8.43,
+    "height": 2.3,
+    "radius": 0.5
+   }
+  },
+  {
+   "text": "(mod)",
+   "at": [
+    58.03,
+    90.56
+   ],
+   "cap": 1.45,
+   "length": 5.4,
+   "weight": 500
+  },
+  {
+   "text": "sync",
+   "at": [
+    35.94,
+    106.41
+   ],
+   "cap": 1.45,
+   "length": 4.22,
+   "color": "$onTag",
+   "weight": 600,
+   "badge": {
+    "fill": "$tag",
+    "shape": "box",
+    "width": 5.06,
+    "height": 2.3,
+    "radius": 0.5
+   }
+  },
+  {
+   "text": "blade",
+   "at": [
+    47.07,
+    106.41
+   ],
+   "cap": 1.45,
+   "length": 5.4,
+   "weight": 500
+  },
+  {
+   "text": "pulse",
+   "at": [
+    58.03,
+    106.41
+   ],
+   "cap": 1.45,
+   "length": 5.4,
+   "weight": 500
+  },
+  {
+   "text": "sine",
+   "at": [
+    35.94,
+    119.23
+   ],
+   "cap": 1.45,
+   "length": 4.22,
+   "weight": 500
+  },
+  {
+   "text": "triangle",
+   "at": [
+    47.07,
+    119.23
+   ],
+   "cap": 1.45,
+   "length": 7.59,
+   "weight": 500
+  },
+  {
+   "text": "saw",
+   "at": [
+    58.03,
+    119.23
+   ],
+   "cap": 1.45,
+   "length": 3.2,
+   "weight": 500
+  },
+  {
+   "text": "v/o",
+   "at": [
+    73.88,
+    76.56
+   ],
+   "cap": 1.45,
+   "length": 3.2,
+   "color": "$onTag",
+   "weight": 600,
+   "badge": {
+    "fill": "$tag",
+    "shape": "box",
+    "width": 4.05,
+    "height": 2.3,
+    "radius": 0.5
+   }
+  },
+  {
+   "text": "fm cv",
+   "at": [
+    82.14,
+    76.56
+   ],
+   "cap": 1.45,
+   "length": 5.23,
+   "color": "$onTag",
+   "weight": 600,
+   "badge": {
+    "fill": "$tag",
+    "shape": "box",
+    "width": 6.07,
+    "height": 2.3,
+    "radius": 0.5
+   }
+  },
+  {
+   "text": "(mod)",
+   "at": [
+    88.55,
+    76.56
+   ],
+   "cap": 1.45,
+   "length": 4.05,
+   "weight": 500
+  },
+  {
+   "text": "square",
+   "at": [
+    95.8,
+    76.56
+   ],
+   "cap": 1.45,
+   "length": 6.41,
+   "weight": 500
+  },
+  {
+   "text": "sine",
+   "at": [
+    73.88,
+    89.55
+   ],
+   "cap": 1.45,
+   "length": 4.22,
+   "weight": 500
+  },
+  {
+   "text": "triangle",
+   "at": [
+    85.01,
+    89.55
+   ],
+   "cap": 1.45,
+   "length": 7.59,
+   "weight": 500
+  },
+  {
+   "text": "saw",
+   "at": [
+    95.8,
+    89.55
+   ],
+   "cap": 1.45,
+   "length": 3.2,
+   "weight": 500
+  },
+  {
+   "text": "triangle",
+   "at": [
+    95.8,
+    106.41
+   ],
+   "cap": 1.45,
+   "length": 7.59,
+   "weight": 500
+  },
+  {
+   "text": "square",
+   "at": [
+    95.8,
+    119.23
+   ],
+   "cap": 1.45,
+   "length": 6.41,
+   "weight": 500
+  },
+  {
+   "text": "ch 1",
+   "at": [
+    111.66,
+    27.66
+   ],
+   "cap": 1.45,
+   "length": 4.22,
+   "color": "$onTag",
+   "weight": 600,
+   "badge": {
+    "fill": "$tag",
+    "shape": "box",
+    "width": 5.06,
+    "height": 2.3,
+    "radius": 0.5
+   }
+  },
+  {
+   "text": "(sine 1)",
+   "at": [
+    111.66,
+    29.85
+   ],
+   "cap": 1.45,
+   "length": 6.41,
+   "weight": 500
+  },
+  {
+   "text": "ch 2",
+   "at": [
+    111.66,
+    41.32
+   ],
+   "cap": 1.45,
+   "length": 4.22,
+   "color": "$onTag",
+   "weight": 600,
+   "badge": {
+    "fill": "$tag",
+    "shape": "box",
+    "width": 5.06,
+    "height": 2.3,
+    "radius": 0.5
+   }
+  },
+  {
+   "text": "(saw 1)",
+   "at": [
+    111.66,
+    43.51
+   ],
+   "cap": 1.45,
+   "length": 6.07,
+   "weight": 500
+  },
+  {
+   "text": "mix 1+2",
+   "at": [
+    111.82,
+    54.98
+   ],
+   "cap": 1.45,
+   "length": 8.26,
+   "weight": 500
+  },
+  {
+   "text": "ch 3",
+   "at": [
+    111.66,
+    75.04
+   ],
+   "cap": 1.45,
+   "length": 4.22,
+   "color": "$onTag",
+   "weight": 600,
+   "badge": {
+    "fill": "$tag",
+    "shape": "box",
+    "width": 5.06,
+    "height": 2.3,
+    "radius": 0.5
+   }
+  },
+  {
+   "text": "(pulse 1)",
+   "at": [
+    111.66,
+    77.23
+   ],
+   "cap": 1.45,
+   "length": 7.25,
+   "weight": 500
+  },
+  {
+   "text": "ch 4",
+   "at": [
+    111.66,
+    88.7
+   ],
+   "cap": 1.45,
+   "length": 4.22,
+   "color": "$onTag",
+   "weight": 600,
+   "badge": {
+    "fill": "$tag",
+    "shape": "box",
+    "width": 5.06,
+    "height": 2.3,
+    "radius": 0.5
+   }
+  },
+  {
+   "text": "(sub -1)",
+   "at": [
+    111.66,
+    90.89
+   ],
+   "cap": 1.45,
+   "length": 6.24,
+   "weight": 500
+  },
+  {
+   "text": "mix (3+4)",
+   "at": [
+    111.82,
+    102.36
+   ],
+   "cap": 1.45,
+   "length": 8.77,
+   "weight": 500
+  },
+  {
+   "text": "freq cv",
+   "at": [
+    147.24,
+    58.01
+   ],
+   "cap": 1.45,
+   "length": 6.41,
+   "color": "$onTag",
+   "weight": 600,
+   "badge": {
+    "fill": "$tag",
+    "shape": "box",
+    "width": 7.25,
+    "height": 2.3,
+    "radius": 0.5
+   }
+  },
+  {
+   "text": "(adsr)",
+   "at": [
+    147.24,
+    60.2
+   ],
+   "cap": 1.45,
+   "length": 4.89,
+   "weight": 500
+  },
+  {
+   "text": "highpass",
+   "at": [
+    169.16,
+    89.55
+   ],
+   "cap": 1.45,
+   "length": 8.77,
+   "weight": 500
+  },
+  {
+   "text": "in",
+   "at": [
+    144.2,
+    102.36
+   ],
+   "cap": 1.45,
+   "length": 1.35,
+   "color": "$onTag",
+   "weight": 600,
+   "badge": {
+    "fill": "$tag",
+    "shape": "box",
+    "width": 2.19,
+    "height": 2.3,
+    "radius": 0.5
+   }
+  },
+  {
+   "text": "(mixer)",
+   "at": [
+    148.76,
+    102.36
+   ],
+   "cap": 1.45,
+   "length": 5.06,
+   "weight": 500
+  },
+  {
+   "text": "bandpass",
+   "at": [
+    158.2,
+    102.36
+   ],
+   "cap": 1.45,
+   "length": 9.44,
+   "weight": 500
+  },
+  {
+   "text": "lowpass",
+   "at": [
+    169.16,
+    102.36
+   ],
+   "cap": 1.45,
+   "length": 7.93,
+   "weight": 500
+  },
+  {
+   "text": "sub -1",
+   "at": [
+    111.32,
+    119.23
+   ],
+   "cap": 1.45,
+   "length": 6.41,
+   "weight": 500
+  },
+  {
+   "text": "sub -2",
+   "at": [
+    122.45,
+    119.23
+   ],
+   "cap": 1.45,
+   "length": 6.41,
+   "weight": 500
+  },
+  {
+   "text": "noise",
+   "at": [
+    134.93,
+    119.23
+   ],
+   "cap": 1.45,
+   "length": 5.4,
+   "weight": 500
+  },
+  {
+   "text": "sample",
+   "at": [
+    142.68,
+    119.23
+   ],
+   "cap": 1.45,
+   "length": 6.07,
+   "color": "$onTag",
+   "weight": 600,
+   "badge": {
+    "fill": "$tag",
+    "shape": "box",
+    "width": 6.91,
+    "height": 2.3,
+    "radius": 0.5
+   }
+  },
+  {
+   "text": "(noise)",
+   "at": [
+    149.26,
+    119.23
+   ],
+   "cap": 1.45,
+   "length": 4.38,
+   "weight": 500
+  },
+  {
+   "text": "hold",
+   "at": [
+    155,
+    119.23
+   ],
+   "cap": 1.45,
+   "length": 3.88,
+   "color": "$onTag",
+   "weight": 600,
+   "badge": {
+    "fill": "$tag",
+    "shape": "box",
+    "width": 4.72,
+    "height": 2.3,
+    "radius": 0.5
+   }
+  },
+  {
+   "text": "(midi)",
+   "at": [
+    160.39,
+    119.23
+   ],
+   "cap": 1.45,
+   "length": 4.05,
+   "weight": 500
+  },
+  {
+   "text": "s&h out",
+   "at": [
+    169.16,
+    119.23
+   ],
+   "cap": 1.45,
+   "length": 7.93,
+   "weight": 500
+  },
+  {
+   "text": "in",
+   "at": [
+    182.15,
+    119.23
+   ],
+   "cap": 1.45,
+   "length": 1.35,
+   "color": "$onTag",
+   "weight": 600,
+   "badge": {
+    "fill": "$tag",
+    "shape": "box",
+    "width": 2.19,
+    "height": 2.3,
+    "radius": 0.5
+   }
+  },
+  {
+   "text": "(midi)",
+   "at": [
+    186.7,
+    119.23
+   ],
+   "cap": 1.45,
+   "length": 4.38,
+   "weight": 500
+  },
+  {
+   "text": "out",
+   "at": [
+    196.14,
+    119.23
+   ],
+   "cap": 1.45,
+   "length": 3.2,
+   "weight": 500
+  },
+  {
+   "text": "in",
+   "at": [
+    211.99,
+    47.22
+   ],
+   "cap": 1.45,
+   "length": 1.69,
+   "color": "$onTag",
+   "weight": 600,
+   "badge": {
+    "fill": "$tag",
+    "shape": "box",
+    "width": 2.53,
+    "height": 2.3,
+    "radius": 0.5
+   }
+  },
+  {
+   "text": "level cv",
+   "at": [
+    219.92,
+    47.22
+   ],
+   "cap": 1.45,
+   "length": 6.58,
+   "color": "$onTag",
+   "weight": 600,
+   "badge": {
+    "fill": "$tag",
+    "shape": "box",
+    "width": 7.42,
+    "height": 2.3,
+    "radius": 0.5
+   }
+  },
+  {
+   "text": "(adsr)",
+   "at": [
+    227,
+    47.22
+   ],
+   "cap": 1.45,
+   "length": 4.38,
+   "weight": 500
+  },
+  {
+   "text": "out",
+   "at": [
+    234.09,
+    47.22
+   ],
+   "cap": 1.45,
+   "length": 3.2,
+   "weight": 500
+  },
+  {
+   "text": "in",
+   "at": [
+    211.99,
+    63.07
+   ],
+   "cap": 1.45,
+   "length": 1.69,
+   "color": "$onTag",
+   "weight": 600,
+   "badge": {
+    "fill": "$tag",
+    "shape": "box",
+    "width": 2.53,
+    "height": 2.3,
+    "radius": 0.5
+   }
+  },
+  {
+   "text": "out",
+   "at": [
+    222.96,
+    63.07
+   ],
+   "cap": 1.45,
+   "length": 3.2,
+   "weight": 500
+  },
+  {
+   "text": "out",
+   "at": [
+    234.09,
+    63.07
+   ],
+   "cap": 1.45,
+   "length": 3.2,
+   "weight": 500
+  },
+  {
+   "text": "in",
+   "at": [
+    211.99,
+    78.92
+   ],
+   "cap": 1.45,
+   "length": 1.69,
+   "color": "$onTag",
+   "weight": 600,
+   "badge": {
+    "fill": "$tag",
+    "shape": "box",
+    "width": 2.53,
+    "height": 2.3,
+    "radius": 0.5
+   }
+  },
+  {
+   "text": "out",
+   "at": [
+    222.96,
+    78.92
+   ],
+   "cap": 1.45,
+   "length": 3.2,
+   "weight": 500
+  },
+  {
+   "text": "out",
+   "at": [
+    234.09,
+    78.92
+   ],
+   "cap": 1.45,
+   "length": 3.2,
+   "weight": 500
+  },
+  {
+   "text": "in",
+   "at": [
+    209.46,
+    119.23
+   ],
+   "cap": 1.45,
+   "length": 1.35,
+   "color": "$onTag",
+   "weight": 600,
+   "badge": {
+    "fill": "$tag",
+    "shape": "box",
+    "width": 2.19,
+    "height": 2.3,
+    "radius": 0.5
+   }
+  },
+  {
+   "text": "(vca)",
+   "at": [
+    213.85,
+    119.23
+   ],
+   "cap": 1.45,
+   "length": 3.71,
+   "weight": 500
+  },
+  {
+   "text": "phones",
+   "at": [
+    222.96,
+    119.23
+   ],
+   "cap": 1.45,
+   "length": 7.42,
+   "weight": 500
+  },
+  {
+   "text": "main",
+   "at": [
+    234.09,
+    119.23
+   ],
+   "cap": 1.45,
+   "length": 4.22,
+   "weight": 500
+  },
+  {
+   "text": "mode",
+   "at": [
+    6.26,
+    25.13
+   ],
+   "cap": 1.45,
+   "length": 5,
+   "weight": 500
+  },
+  {
+   "text": "edit",
+   "at": [
+    14.69,
+    25.13
+   ],
+   "cap": 1.45,
+   "length": 4.22,
+   "weight": 500
+  },
+  {
+   "text": "hold",
+   "at": [
+    23.12,
+    25.13
+   ],
+   "cap": 1.45,
+   "length": 4.22,
+   "weight": 500
+  },
+  {
+   "text": "mono",
+   "at": [
+    6.26,
+    33.22
+   ],
+   "cap": 1.45,
+   "length": 5,
+   "weight": 500
+  },
+  {
+   "text": "(ch)",
+   "at": [
+    6.26,
+    35.24
+   ],
+   "cap": 1.45,
+   "length": 4.22,
+   "weight": 500
+  },
+  {
+   "text": "arp",
+   "at": [
+    14.69,
+    33.22
+   ],
+   "cap": 1.45,
+   "length": 3.2,
+   "weight": 500
+  },
+  {
+   "text": "(pb)",
+   "at": [
+    14.69,
+    35.24
+   ],
+   "cap": 1.45,
+   "length": 4.22,
+   "weight": 500
+  },
+  {
+   "text": "gate",
+   "at": [
+    23.12,
+    33.56
+   ],
+   "cap": 1.45,
+   "length": 4.22,
+   "weight": 500
+  },
+  {
+   "text": "clock",
+   "at": [
+    6.26,
+    42.16
+   ],
+   "cap": 1.45,
+   "length": 5.4,
+   "weight": 500
+  },
+  {
+   "text": "clock",
+   "at": [
+    14.69,
+    42.16
+   ],
+   "cap": 1.45,
+   "length": 5.4,
+   "weight": 500
+  },
+  {
+   "text": "lfo",
+   "at": [
+    23.12,
+    42.16
+   ],
+   "cap": 1.45,
+   "length": 3.2,
+   "weight": 500
+  },
+  {
+   "text": "glide",
+   "at": [
+    14.52,
+    64.42
+   ],
+   "cap": 1.45,
+   "length": 5.4,
+   "weight": 500
+  },
+  {
+   "text": "frequency",
+   "at": [
+    52.63,
+    33.73
+   ],
+   "cap": 1.45,
+   "length": 9.78,
+   "weight": 500
+  },
+  {
+   "text": "fine tune",
+   "at": [
+    38.64,
+    54.98
+   ],
+   "cap": 1.45,
+   "length": 9.78,
+   "weight": 500
+  },
+  {
+   "text": "fm cv",
+   "at": [
+    55.33,
+    73.52
+   ],
+   "cap": 1.45,
+   "length": 5.4,
+   "weight": 500
+  },
+  {
+   "text": "width cv",
+   "at": [
+    38.64,
+    91.91
+   ],
+   "cap": 1.45,
+   "length": 8.6,
+   "weight": 500
+  },
+  {
+   "text": "frequency",
+   "at": [
+    90.41,
+    33.73
+   ],
+   "cap": 1.45,
+   "length": 9.78,
+   "weight": 500
+  },
+  {
+   "text": "fine tune",
+   "at": [
+    76.41,
+    50.25
+   ],
+   "cap": 1.45,
+   "length": 9.78,
+   "weight": 500
+  },
+  {
+   "text": "fm cv",
+   "at": [
+    93.27,
+    62.06
+   ],
+   "cap": 1.45,
+   "length": 5.4,
+   "weight": 500
+  },
+  {
+   "text": "frequency",
+   "at": [
+    76.41,
+    116.36
+   ],
+   "cap": 1.45,
+   "length": 9.78,
+   "weight": 500
+  },
+  {
+   "text": "channel 1",
+   "at": [
+    129.03,
+    31.2
+   ],
+   "cap": 1.45,
+   "length": 9.78,
+   "weight": 500
+  },
+  {
+   "text": "channel 2",
+   "at": [
+    129.03,
+    54.98
+   ],
+   "cap": 1.45,
+   "length": 9.78,
+   "weight": 500
+  },
+  {
+   "text": "channel 3",
+   "at": [
+    129.03,
+    78.58
+   ],
+   "cap": 1.45,
+   "length": 9.78,
+   "weight": 500
+  },
+  {
+   "text": "channel 4",
+   "at": [
+    129.03,
+    102.36
+   ],
+   "cap": 1.45,
+   "length": 9.78,
+   "weight": 500
+  },
+  {
+   "text": "frequency",
+   "at": [
+    158.2,
+    40.3
+   ],
+   "cap": 1.45,
+   "length": 9.78,
+   "weight": 500
+  },
+  {
+   "text": "freq cv",
+   "at": [
+    166.63,
+    62.23
+   ],
+   "cap": 1.45,
+   "length": 7.59,
+   "weight": 500
+  },
+  {
+   "text": "resonance",
+   "at": [
+    151.62,
+    86.51
+   ],
+   "cap": 1.45,
+   "length": 9.78,
+   "weight": 500
+  },
+  {
+   "text": "attack",
+   "at": [
+    190.58,
+    31.2
+   ],
+   "cap": 1.45,
+   "length": 6.41,
+   "weight": 500
+  },
+  {
+   "text": "decay",
+   "at": [
+    190.58,
+    54.98
+   ],
+   "cap": 1.45,
+   "length": 5.4,
+   "weight": 500
+  },
+  {
+   "text": "sustain",
+   "at": [
+    190.58,
+    78.58
+   ],
+   "cap": 1.45,
+   "length": 7.59,
+   "weight": 500
+  },
+  {
+   "text": "release",
+   "at": [
+    190.41,
+    102.36
+   ],
+   "cap": 1.45,
+   "length": 7.59,
+   "weight": 500
+  },
+  {
+   "text": "level",
+   "at": [
+    223.12,
+    33.56
+   ],
+   "cap": 1.45,
+   "length": 5.4,
+   "weight": 500
+  },
+  {
+   "text": "level",
+   "at": [
+    223.12,
+    106.91
+   ],
+   "cap": 1.45,
+   "length": 5.4,
+   "weight": 500
+  },
+  {
+   "text": "-",
+   "at": [
+    160.39,
+    59.02
+   ],
+   "cap": 1.45,
+   "length": 0.67,
+   "weight": 500
+  },
+  {
+   "text": "+",
+   "at": [
+    173.04,
+    59.02
+   ],
+   "cap": 1.45,
+   "length": 1.35,
+   "weight": 500
+  },
+  {
+   "dot": [
+    166.63,
+    43.68
+   ],
+   "r": 0.5,
+   "color": "$ink"
+  },
+  {
+   "text": "midi",
+   "at": [
+    18.06,
+    123.1
+   ],
+   "cap": 2,
+   "length": 6.07,
+   "weight": 400
+  },
+  {
+   "text": "oscillator 1",
+   "at": [
+    46.73,
+    122.94
+   ],
+   "cap": 2,
+   "length": 15.51,
+   "weight": 400
+  },
+  {
+   "text": "oscillator 2",
+   "at": [
+    84.84,
+    93.09
+   ],
+   "cap": 2,
+   "length": 15.68,
+   "weight": 400
+  },
+  {
+   "text": "modulation",
+   "at": [
+    84.84,
+    122.94
+   ],
+   "cap": 2,
+   "length": 15.35,
+   "weight": 400
+  },
+  {
+   "text": "mixer",
+   "at": [
+    121.44,
+    105.9
+   ],
+   "cap": 2,
+   "length": 7.76,
+   "weight": 400
+  },
+  {
+   "text": "filter",
+   "at": [
+    158.2,
+    105.9
+   ],
+   "cap": 2,
+   "length": 6.41,
+   "weight": 400
+  },
+  {
+   "text": "tools",
+   "at": [
+    140.32,
+    122.77
+   ],
+   "cap": 2,
+   "length": 6.75,
+   "weight": 400
+  },
+  {
+   "text": "adsr",
+   "at": [
+    190.58,
+    122.94
+   ],
+   "cap": 2,
+   "length": 6.07,
+   "weight": 400
+  },
+  {
+   "text": "amplifier",
+   "at": [
+    222.96,
+    50.76
+   ],
+   "cap": 2,
+   "length": 12.65,
+   "weight": 400
+  },
+  {
+   "text": "splitter",
+   "at": [
+    222.96,
+    66.61
+   ],
+   "cap": 2,
+   "length": 10.12,
+   "weight": 400
+  },
+  {
+   "text": "splitter",
+   "at": [
+    222.96,
+    82.46
+   ],
+   "cap": 2,
+   "length": 10.12,
+   "weight": 400
+  },
+  {
+   "text": "outputs",
+   "at": [
+    223.12,
+    122.77
+   ],
+   "cap": 2,
+   "length": 10.62,
+   "weight": 400
+  },
+  {
+   "text": "pittsburgh",
+   "at": [
+    121.44,
+    125.13
+   ],
+   "cap": 2,
+   "length": 16.86,
+   "weight": 400
+  },
+  {
+   "box": [
+    2.55,
+    21.75,
+    24.28,
+    99.33
+   ],
+   "radius": 1.6,
+   "color": "$ink",
+   "fill": "none",
+   "free": true
+  },
+  {
+   "box": [
+    29.7,
+    21.92,
+    34.91,
+    98.82
+   ],
+   "radius": 1.6,
+   "color": "$ink",
+   "fill": "none",
+   "free": true
+  },
+  {
+   "box": [
+    67.64,
+    21.92,
+    34.4,
+    69.14
+   ],
+   "radius": 1.6,
+   "color": "$ink",
+   "fill": "none",
+   "free": true
+  },
+  {
+   "box": [
+    67.64,
+    94.94,
+    34.4,
+    25.8
+   ],
+   "radius": 1.6,
+   "color": "$ink",
+   "fill": "none",
+   "free": true
+  },
+  {
+   "box": [
+    105.25,
+    21.92,
+    32.88,
+    81.79
+   ],
+   "radius": 1.6,
+   "color": "$ink",
+   "fill": "none",
+   "free": true
+  },
+  {
+   "box": [
+    141.17,
+    22.6,
+    34.06,
+    81.11
+   ],
+   "radius": 1.6,
+   "color": "$ink",
+   "fill": "none",
+   "free": true
+  },
+  {
+   "box": [
+    105.08,
+    113.15,
+    70.49,
+    7.25
+   ],
+   "radius": 1.6,
+   "color": "$ink",
+   "fill": "none",
+   "free": true
+  },
+  {
+   "box": [
+    178.94,
+    21.75,
+    23.78,
+    98.99
+   ],
+   "radius": 1.6,
+   "color": "$ink",
+   "fill": "none",
+   "free": true
+  },
+  {
+   "box": [
+    205.59,
+    21.75,
+    35.24,
+    26.98
+   ],
+   "radius": 1.6,
+   "color": "$ink",
+   "fill": "none",
+   "free": true
+  },
+  {
+   "box": [
+    205.59,
+    57,
+    35.24,
+    7.59
+   ],
+   "radius": 1.6,
+   "color": "$ink",
+   "fill": "none",
+   "free": true
+  },
+  {
+   "box": [
+    205.59,
+    72.85,
+    35.24,
+    7.59
+   ],
+   "radius": 1.6,
+   "color": "$ink",
+   "fill": "none",
+   "free": true
+  },
+  {
+   "box": [
+    205.59,
+    94.94,
+    35.24,
+    25.46
+   ],
+   "radius": 1.6,
+   "color": "$ink",
+   "fill": "none",
+   "free": true
+  },
+  {
+   "text": "modular organism  sv-1",
+   "at": [
+    22.45,
+    16.53
+   ],
+   "cap": 2.2,
+   "length": 39.46,
+   "weight": 400
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ }
+}

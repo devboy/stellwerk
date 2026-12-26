@@ -1,0 +1,234 @@
+{
+  "variants": {
+    "tiptop-audio/bd808/white": {
+      "panel": "#e3e4e2",
+      "ink": "#3b7a1c",
+      "finish": "satin"
+    },
+    "tiptop-audio/bd808/black": {
+      "panel": "#1e1e20",
+      "ink": "#f2f2ee",
+      "finish": "satin"
+    }
+  },
+  "maker": "TIPTOP",
+  "title": {
+    "text": "BD808",
+    "at": [
+      19.8,
+      2.77
+    ],
+    "cap": 2.2,
+    "length": 8.8,
+    "weight": 350,
+    "align": "end"
+  },
+  "sign": {
+    "at": [
+      10.16,
+      119.9
+    ],
+    "cap": 2.3,
+    "length": 13.84,
+    "weight": 400,
+    "track": 0.08
+  },
+  "parts": [
+    {
+      "match": "jack:*",
+      "unnamed": true
+    },
+    {
+      "match": "knob:*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "dial": "level",
+      "r": 4.05,
+      "count": 7,
+      "length": 1.45,
+      "from": -135,
+      "to": 135,
+      "weight": 0.42
+    },
+    {
+      "text": "LEVEL",
+      "at": [
+        10.01,
+        7.81
+      ],
+      "cap": 1.6,
+      "length": 7.07,
+      "weight": 750
+    },
+    {
+      "dial": "tone",
+      "r": 4.05,
+      "count": 7,
+      "length": 1.45,
+      "from": -135,
+      "to": 135,
+      "weight": 0.42
+    },
+    {
+      "text": "TONE",
+      "at": [
+        10.01,
+        26.19
+      ],
+      "cap": 1.6,
+      "length": 5.73,
+      "weight": 750
+    },
+    {
+      "dial": "decay",
+      "r": 4.05,
+      "count": 7,
+      "length": 1.45,
+      "from": -135,
+      "to": 135,
+      "weight": 0.42
+    },
+    {
+      "text": "DECAY",
+      "at": [
+        10.01,
+        43.99
+      ],
+      "cap": 1.6,
+      "length": 7.07,
+      "weight": 750
+    },
+    {
+      "dial": "accent",
+      "r": 4.05,
+      "count": 7,
+      "length": 1.45,
+      "from": -135,
+      "to": 135,
+      "weight": 0.42
+    },
+    {
+      "text": "ACCENT",
+      "at": [
+        10.01,
+        61.19
+      ],
+      "cap": 1.6,
+      "length": 8.4,
+      "weight": 750
+    },
+    {
+      "box": [
+        9.65,
+        72.2,
+        0.72,
+        3.55
+      ],
+      "radius": 0.36,
+      "free": true,
+      "weight": 0.22
+    },
+    {
+      "text": "ACCENT IN",
+      "at": [
+        10.01,
+        77.59
+      ],
+      "cap": 1.6,
+      "length": 11.6,
+      "weight": 750
+    },
+    {
+      "text": "GATE IN",
+      "at": [
+        10.01,
+        91.93
+      ],
+      "cap": 1.6,
+      "length": 9.11,
+      "weight": 750
+    },
+    {
+      "text": "BD OUT",
+      "at": [
+        10.01,
+        106.06
+      ],
+      "cap": 1.6,
+      "length": 7.87,
+      "weight": 750
+    },
+    {
+      "box": [
+        3.66,
+        84.81,
+        12.7,
+        13.94
+      ],
+      "radius": 2.4,
+      "free": true,
+      "weight": 0.34
+    },
+    {
+      "line": [
+        [
+          0,
+          84.61
+        ],
+        [
+          0.63,
+          84.61
+        ],
+        [
+          1.13,
+          85.11
+        ],
+        [
+          1.13,
+          112.29
+        ],
+        [
+          0.63,
+          112.78
+        ],
+        [
+          0,
+          112.78
+        ]
+      ],
+      "weight": 0.3
+    },
+    {
+      "line": [
+        [
+          20.32,
+          84.61
+        ],
+        [
+          19.69,
+          84.61
+        ],
+        [
+          19.19,
+          85.11
+        ],
+        [
+          19.19,
+          112.29
+        ],
+        [
+          19.69,
+          112.78
+        ],
+        [
+          20.32,
+          112.78
+        ]
+      ],
+      "weight": 0.3
+    }
+  ]
+}

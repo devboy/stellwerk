@@ -1,0 +1,165 @@
+{
+  "id": "pittsburgh-modular/adsr",
+  "manufacturer": "Pittsburgh Modular",
+  "model": "ADSR",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 36.5,
+  "description": "Four-stage envelope generator with separate attack, decay, sustain and release controls and a range switch for the times. It turns a gate or trigger into a voltage that can open a filter or an amplifier.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pittsburghmodular.com/adsr",
+    "label": "Maker page: +12v 20mA, -12v 10mA. Does not require +5v."
+  },
+  "ports": [
+    {
+      "id": "input",
+      "label": "INPUT",
+      "xMm": 5.49,
+      "yMm": 113.08,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8,
+      "nut": "round"
+    },
+    {
+      "id": "output",
+      "label": "OUTPUT",
+      "xMm": 24.42,
+      "yMm": 113.08,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "round"
+    }
+  ],
+  "controls": [
+    {
+      "id": "attack",
+      "label": "ATTACK",
+      "xMm": 15.07,
+      "yMm": 20.79,
+      "kind": "knob",
+      "diameterMm": 19.1,
+      "faceShare": 0.62,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 15.07,
+      "yMm": 43.92,
+      "kind": "knob",
+      "diameterMm": 19.1,
+      "faceShare": 0.62,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "sustain",
+      "label": "SUSTAIN",
+      "xMm": 15.07,
+      "yMm": 67.05,
+      "kind": "knob",
+      "diameterMm": 19.1,
+      "faceShare": 0.62,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "release",
+      "label": "RELEASE",
+      "xMm": 15.07,
+      "yMm": 89.95,
+      "kind": "knob",
+      "diameterMm": 19.1,
+      "faceShare": 0.62,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "range",
+      "label": "RANGE",
+      "xMm": 14.84,
+      "yMm": 113.31,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Low",
+        "High"
+      ],
+      "default": "Low",
+      "diameterMm": 7
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3.2
+    },
+    {
+      "x": 7.4,
+      "y": 125.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pittsburghmodular.com/adsr",
+      "label": "Maker page: controls, jacks, 6 HP, 36.5 mm depth, current"
+    },
+    {
+      "url": "https://pittsburghmodular.com/adsr",
+      "label": "Maker page picture: panel layout and print"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

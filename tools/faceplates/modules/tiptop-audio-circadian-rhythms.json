@@ -1,0 +1,1230 @@
+{
+  "leds": [
+    {
+      "x": 153.53,
+      "y": 47.62,
+      "d": 3.6,
+      "color": "#d9c21c",
+      "lit": false
+    }
+  ],
+  "variants": {
+    "tiptop-audio/circadian-rhythms/white": {
+      "panel": "#e0e1e2",
+      "ink": "#3f7c2a",
+      "line": "#3f7c2a",
+      "finish": "satin",
+      "paper": "#f3f3f0"
+    }
+  },
+  "maker": "TIPTOP",
+  "title": {
+    "text": "CIRCADIAN RHYTHM",
+    "at": [
+      36.35,
+      3.27
+    ],
+    "cap": 3,
+    "length": 41.55,
+    "weight": 800
+  },
+  "sign": {
+    "at": [
+      153.53,
+      35.36
+    ],
+    "cap": 3,
+    "length": 17.04,
+    "weight": 350
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "text": "GROUP",
+      "at": [
+        11.49,
+        8.99
+      ],
+      "cap": 1.9,
+      "length": 8.64,
+      "weight": 750
+    },
+    {
+      "text": "PRESET",
+      "at": [
+        26.31,
+        8.99
+      ],
+      "cap": 1.9,
+      "length": 8.87,
+      "weight": 750
+    },
+    {
+      "text": "STEPS",
+      "at": [
+        41.02,
+        8.99
+      ],
+      "cap": 1.9,
+      "length": 7.24,
+      "weight": 750
+    },
+    {
+      "text": "CHANNEL",
+      "at": [
+        55.84,
+        8.99
+      ],
+      "cap": 1.9,
+      "length": 11.44,
+      "weight": 750
+    },
+    {
+      "text": "MUTE",
+      "at": [
+        70.67,
+        8.99
+      ],
+      "cap": 1.9,
+      "length": 7,
+      "weight": 750
+    },
+    {
+      "text": "GROUP",
+      "at": [
+        85.6,
+        5.95
+      ],
+      "cap": 1.9,
+      "length": 8.4,
+      "weight": 750
+    },
+    {
+      "text": "LOOP ON/OFF",
+      "at": [
+        85.6,
+        9.1
+      ],
+      "cap": 1.9,
+      "length": 16.11,
+      "weight": 750
+    },
+    {
+      "text": "SET",
+      "at": [
+        100.43,
+        5.95
+      ],
+      "cap": 1.9,
+      "length": 4.2,
+      "weight": 750
+    },
+    {
+      "text": "LOOP",
+      "at": [
+        100.43,
+        9.1
+      ],
+      "cap": 1.9,
+      "length": 6.54,
+      "weight": 750
+    },
+    {
+      "text": "PRESET",
+      "at": [
+        115.13,
+        5.95
+      ],
+      "cap": 1.9,
+      "length": 8.87,
+      "weight": 750
+    },
+    {
+      "text": "LOOP ON/OFF",
+      "at": [
+        115.13,
+        9.1
+      ],
+      "cap": 1.9,
+      "length": 16.11,
+      "weight": 750
+    },
+    {
+      "text": "ZOOM",
+      "at": [
+        130.07,
+        8.99
+      ],
+      "cap": 1.9,
+      "length": 7.47,
+      "weight": 750
+    },
+    {
+      "text": "16TH",
+      "at": [
+        11.49,
+        22.88
+      ],
+      "cap": 1.9,
+      "length": 5.84,
+      "weight": 750
+    },
+    {
+      "text": "DIN",
+      "at": [
+        26.31,
+        22.88
+      ],
+      "cap": 1.9,
+      "length": 4.2,
+      "weight": 750
+    },
+    {
+      "text": "DAW",
+      "at": [
+        41.02,
+        22.88
+      ],
+      "cap": 1.9,
+      "length": 5.37,
+      "weight": 750
+    },
+    {
+      "text": "COPY",
+      "at": [
+        85.6,
+        22.88
+      ],
+      "cap": 1.9,
+      "length": 6.3,
+      "weight": 750
+    },
+    {
+      "text": "PASTE",
+      "at": [
+        100.43,
+        22.88
+      ],
+      "cap": 1.9,
+      "length": 7.24,
+      "weight": 750
+    },
+    {
+      "text": "CLEAR",
+      "at": [
+        115.13,
+        22.88
+      ],
+      "cap": 1.9,
+      "length": 7.47,
+      "weight": 750
+    },
+    {
+      "text": "RND/CHAOS",
+      "at": [
+        85.6,
+        36.88
+      ],
+      "cap": 1.9,
+      "length": 14.24,
+      "weight": 750
+    },
+    {
+      "text": "CLK IN/EXT",
+      "at": [
+        100.43,
+        36.88
+      ],
+      "cap": 1.9,
+      "length": 12.84,
+      "weight": 750
+    },
+    {
+      "text": "SWING",
+      "at": [
+        115.13,
+        36.88
+      ],
+      "cap": 1.9,
+      "length": 8.17,
+      "weight": 750
+    },
+    {
+      "text": "BEAT",
+      "at": [
+        85.6,
+        50.77
+      ],
+      "cap": 1.9,
+      "length": 5.84,
+      "weight": 750
+    },
+    {
+      "text": "TAP TEMPO",
+      "at": [
+        100.43,
+        50.77
+      ],
+      "cap": 1.9,
+      "length": 12.84,
+      "weight": 750
+    },
+    {
+      "text": "RESET",
+      "at": [
+        115.13,
+        50.77
+      ],
+      "cap": 1.9,
+      "length": 7,
+      "weight": 750
+    },
+    {
+      "text": "1x64",
+      "at": [
+        130.31,
+        50.77
+      ],
+      "cap": 1.9,
+      "length": 5.37,
+      "weight": 750
+    },
+    {
+      "text": "FILL",
+      "at": [
+        85.6,
+        64.66
+      ],
+      "cap": 1.9,
+      "length": 4.67,
+      "weight": 750
+    },
+    {
+      "text": "SYNC/BOSS",
+      "at": [
+        100.43,
+        64.66
+      ],
+      "cap": 1.9,
+      "length": 13.07,
+      "weight": 750
+    },
+    {
+      "text": "GLOBAL",
+      "at": [
+        115.13,
+        64.66
+      ],
+      "cap": 1.9,
+      "length": 9.1,
+      "weight": 750
+    },
+    {
+      "text": "2x32",
+      "at": [
+        130.31,
+        64.66
+      ],
+      "cap": 1.9,
+      "length": 5.37,
+      "weight": 750
+    },
+    {
+      "text": "TRIG1",
+      "at": [
+        85.6,
+        78.66
+      ],
+      "cap": 1.9,
+      "length": 6.54,
+      "weight": 750
+    },
+    {
+      "text": "TRIG2",
+      "at": [
+        100.43,
+        78.66
+      ],
+      "cap": 1.9,
+      "length": 6.77,
+      "weight": 750
+    },
+    {
+      "text": "TRIG3",
+      "at": [
+        115.13,
+        78.66
+      ],
+      "cap": 1.9,
+      "length": 6.77,
+      "weight": 750
+    },
+    {
+      "text": "4x16",
+      "at": [
+        130.31,
+        78.66
+      ],
+      "cap": 1.9,
+      "length": 5.37,
+      "weight": 750
+    },
+    {
+      "text": "A",
+      "at": [
+        11.49,
+        92.55
+      ],
+      "cap": 1.9,
+      "length": 1.63,
+      "weight": 750
+    },
+    {
+      "text": "B",
+      "at": [
+        26.31,
+        92.55
+      ],
+      "cap": 1.9,
+      "length": 1.52,
+      "weight": 750
+    },
+    {
+      "text": "C",
+      "at": [
+        41.02,
+        92.55
+      ],
+      "cap": 1.9,
+      "length": 1.63,
+      "weight": 750
+    },
+    {
+      "text": "D",
+      "at": [
+        55.84,
+        92.55
+      ],
+      "cap": 1.9,
+      "length": 1.75,
+      "weight": 750
+    },
+    {
+      "text": "TRIG4",
+      "at": [
+        85.6,
+        92.55
+      ],
+      "cap": 1.9,
+      "length": 6.77,
+      "weight": 750
+    },
+    {
+      "text": "TRIG5",
+      "at": [
+        100.43,
+        92.55
+      ],
+      "cap": 1.9,
+      "length": 6.77,
+      "weight": 750
+    },
+    {
+      "text": "TRIG6",
+      "at": [
+        115.13,
+        92.55
+      ],
+      "cap": 1.9,
+      "length": 6.77,
+      "weight": 750
+    },
+    {
+      "text": "8x8",
+      "at": [
+        130.31,
+        92.55
+      ],
+      "cap": 1.9,
+      "length": 4.2,
+      "weight": 750
+    },
+    {
+      "text": "E",
+      "at": [
+        11.49,
+        106.44
+      ],
+      "cap": 1.9,
+      "length": 1.4,
+      "weight": 750
+    },
+    {
+      "text": "F",
+      "at": [
+        26.31,
+        106.44
+      ],
+      "cap": 1.9,
+      "length": 1.28,
+      "weight": 750
+    },
+    {
+      "text": "G",
+      "at": [
+        41.02,
+        106.44
+      ],
+      "cap": 1.9,
+      "length": 1.75,
+      "weight": 750
+    },
+    {
+      "text": "H",
+      "at": [
+        55.84,
+        106.44
+      ],
+      "cap": 1.9,
+      "length": 1.75,
+      "weight": 750
+    },
+    {
+      "text": "TRIG7",
+      "at": [
+        85.6,
+        106.44
+      ],
+      "cap": 1.9,
+      "length": 6.77,
+      "weight": 750
+    },
+    {
+      "text": "TRIG8",
+      "at": [
+        100.43,
+        106.44
+      ],
+      "cap": 1.9,
+      "length": 6.77,
+      "weight": 750
+    },
+    {
+      "text": "ST/STOP",
+      "at": [
+        115.13,
+        106.44
+      ],
+      "cap": 1.9,
+      "length": 9.57,
+      "weight": 750
+    },
+    {
+      "text": "VERTICAL",
+      "at": [
+        130.07,
+        106.44
+      ],
+      "cap": 1.9,
+      "length": 10.97,
+      "weight": 750
+    },
+    {
+      "text": "HOLD ON POWER-UP",
+      "at": [
+        130.31,
+        120.1
+      ],
+      "cap": 1.8,
+      "length": 21.94,
+      "weight": 750
+    },
+    {
+      "text": "TO LOAD USB",
+      "at": [
+        130.31,
+        123.02
+      ],
+      "cap": 1.8,
+      "length": 14.24,
+      "weight": 750
+    },
+    {
+      "line": [
+        [
+          6.36,
+          15.87
+        ],
+        [
+          115.13,
+          15.87
+        ]
+      ],
+      "weight": 0.3,
+      "color": "$line"
+    },
+    {
+      "box": [
+        1.69,
+        13.77,
+        5.37,
+        4.2
+      ],
+      "radius": 2.1,
+      "fill": "$line",
+      "free": true
+    },
+    {
+      "text": "1",
+      "at": [
+        4.37,
+        15.87
+      ],
+      "cap": 2.2,
+      "length": 1.17,
+      "weight": 750,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        175.47,
+        13.77,
+        6.07,
+        4.2
+      ],
+      "radius": 2.1,
+      "fill": "$line",
+      "free": true
+    },
+    {
+      "text": "1",
+      "at": [
+        178.74,
+        15.87
+      ],
+      "cap": 2.2,
+      "length": 1.17,
+      "weight": 750,
+      "color": "$paper"
+    },
+    {
+      "line": [
+        [
+          6.36,
+          29.76
+        ],
+        [
+          115.13,
+          29.76
+        ]
+      ],
+      "weight": 0.3,
+      "color": "$line"
+    },
+    {
+      "box": [
+        1.69,
+        27.66,
+        5.37,
+        4.2
+      ],
+      "radius": 2.1,
+      "fill": "$line",
+      "free": true
+    },
+    {
+      "text": "2",
+      "at": [
+        4.37,
+        29.76
+      ],
+      "cap": 2.2,
+      "length": 1.17,
+      "weight": 750,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        175.47,
+        27.66,
+        6.07,
+        4.2
+      ],
+      "radius": 2.1,
+      "fill": "$line",
+      "free": true
+    },
+    {
+      "text": "2",
+      "at": [
+        178.74,
+        29.76
+      ],
+      "cap": 2.2,
+      "length": 1.17,
+      "weight": 750,
+      "color": "$paper"
+    },
+    {
+      "line": [
+        [
+          6.36,
+          43.77
+        ],
+        [
+          115.13,
+          43.77
+        ]
+      ],
+      "weight": 0.3,
+      "color": "$line"
+    },
+    {
+      "box": [
+        1.69,
+        41.67,
+        5.37,
+        4.2
+      ],
+      "radius": 2.1,
+      "fill": "$line",
+      "free": true
+    },
+    {
+      "text": "3",
+      "at": [
+        4.37,
+        43.77
+      ],
+      "cap": 2.2,
+      "length": 1.17,
+      "weight": 750,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        175.47,
+        41.67,
+        6.07,
+        4.2
+      ],
+      "radius": 2.1,
+      "fill": "$line",
+      "free": true
+    },
+    {
+      "text": "3",
+      "at": [
+        178.74,
+        43.77
+      ],
+      "cap": 2.2,
+      "length": 1.17,
+      "weight": 750,
+      "color": "$paper"
+    },
+    {
+      "line": [
+        [
+          6.36,
+          57.66
+        ],
+        [
+          115.13,
+          57.66
+        ]
+      ],
+      "weight": 0.3,
+      "color": "$line"
+    },
+    {
+      "box": [
+        1.69,
+        55.56,
+        5.37,
+        4.2
+      ],
+      "radius": 2.1,
+      "fill": "$line",
+      "free": true
+    },
+    {
+      "text": "4",
+      "at": [
+        4.37,
+        57.66
+      ],
+      "cap": 2.2,
+      "length": 1.17,
+      "weight": 750,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        175.47,
+        55.56,
+        6.07,
+        4.2
+      ],
+      "radius": 2.1,
+      "fill": "$line",
+      "free": true
+    },
+    {
+      "text": "4",
+      "at": [
+        178.74,
+        57.66
+      ],
+      "cap": 2.2,
+      "length": 1.17,
+      "weight": 750,
+      "color": "$paper"
+    },
+    {
+      "line": [
+        [
+          6.36,
+          71.54
+        ],
+        [
+          115.13,
+          71.54
+        ]
+      ],
+      "weight": 0.3,
+      "color": "$line"
+    },
+    {
+      "box": [
+        1.69,
+        69.44,
+        5.37,
+        4.2
+      ],
+      "radius": 2.1,
+      "fill": "$line",
+      "free": true
+    },
+    {
+      "text": "5",
+      "at": [
+        4.37,
+        71.54
+      ],
+      "cap": 2.2,
+      "length": 1.17,
+      "weight": 750,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        175.47,
+        69.44,
+        6.07,
+        4.2
+      ],
+      "radius": 2.1,
+      "fill": "$line",
+      "free": true
+    },
+    {
+      "text": "5",
+      "at": [
+        178.74,
+        71.54
+      ],
+      "cap": 2.2,
+      "length": 1.17,
+      "weight": 750,
+      "color": "$paper"
+    },
+    {
+      "line": [
+        [
+          6.36,
+          85.55
+        ],
+        [
+          115.13,
+          85.55
+        ]
+      ],
+      "weight": 0.3,
+      "color": "$line"
+    },
+    {
+      "box": [
+        1.69,
+        83.45,
+        5.37,
+        4.2
+      ],
+      "radius": 2.1,
+      "fill": "$line",
+      "free": true
+    },
+    {
+      "text": "6",
+      "at": [
+        4.37,
+        85.55
+      ],
+      "cap": 2.2,
+      "length": 1.17,
+      "weight": 750,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        175.47,
+        83.45,
+        6.07,
+        4.2
+      ],
+      "radius": 2.1,
+      "fill": "$line",
+      "free": true
+    },
+    {
+      "text": "6",
+      "at": [
+        178.74,
+        85.55
+      ],
+      "cap": 2.2,
+      "length": 1.17,
+      "weight": 750,
+      "color": "$paper"
+    },
+    {
+      "line": [
+        [
+          6.36,
+          99.44
+        ],
+        [
+          115.13,
+          99.44
+        ]
+      ],
+      "weight": 0.3,
+      "color": "$line"
+    },
+    {
+      "box": [
+        1.69,
+        97.34,
+        5.37,
+        4.2
+      ],
+      "radius": 2.1,
+      "fill": "$line",
+      "free": true
+    },
+    {
+      "text": "7",
+      "at": [
+        4.37,
+        99.44
+      ],
+      "cap": 2.2,
+      "length": 1.17,
+      "weight": 750,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        175.47,
+        97.34,
+        6.07,
+        4.2
+      ],
+      "radius": 2.1,
+      "fill": "$line",
+      "free": true
+    },
+    {
+      "text": "7",
+      "at": [
+        178.74,
+        99.44
+      ],
+      "cap": 2.2,
+      "length": 1.17,
+      "weight": 750,
+      "color": "$paper"
+    },
+    {
+      "line": [
+        [
+          6.36,
+          113.33
+        ],
+        [
+          115.13,
+          113.33
+        ]
+      ],
+      "weight": 0.3,
+      "color": "$line"
+    },
+    {
+      "box": [
+        1.69,
+        111.23,
+        5.37,
+        4.2
+      ],
+      "radius": 2.1,
+      "fill": "$line",
+      "free": true
+    },
+    {
+      "text": "8",
+      "at": [
+        4.37,
+        113.33
+      ],
+      "cap": 2.2,
+      "length": 1.17,
+      "weight": 750,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        175.47,
+        111.23,
+        6.07,
+        4.2
+      ],
+      "radius": 2.1,
+      "fill": "$line",
+      "free": true
+    },
+    {
+      "text": "8",
+      "at": [
+        178.74,
+        113.33
+      ],
+      "cap": 2.2,
+      "length": 1.17,
+      "weight": 750,
+      "color": "$paper"
+    },
+    {
+      "line": [
+        [
+          126.57,
+          50.89
+        ],
+        [
+          122.49,
+          50.89
+        ],
+        [
+          122.49,
+          106.44
+        ],
+        [
+          124.35,
+          106.44
+        ]
+      ],
+      "weight": 0.34,
+      "color": "$line"
+    },
+    {
+      "line": [
+        [
+          122.49,
+          64.89
+        ],
+        [
+          126.34,
+          64.89
+        ]
+      ],
+      "weight": 0.34,
+      "color": "$line"
+    },
+    {
+      "line": [
+        [
+          122.49,
+          78.55
+        ],
+        [
+          126.34,
+          78.55
+        ]
+      ],
+      "weight": 0.34,
+      "color": "$line"
+    },
+    {
+      "line": [
+        [
+          122.49,
+          92.55
+        ],
+        [
+          126.34,
+          92.55
+        ]
+      ],
+      "weight": 0.34,
+      "color": "$line"
+    },
+    {
+      "box": [
+        136.14,
+        32.56,
+        4.2,
+        7.94
+      ],
+      "radius": 3.97,
+      "fill": "$line",
+      "free": true
+    },
+    {
+      "shape": [
+        [
+          138.24,
+          33.26
+        ],
+        [
+          139.53,
+          35.48
+        ],
+        [
+          136.96,
+          35.48
+        ]
+      ],
+      "fill": "$paper"
+    },
+    {
+      "shape": [
+        [
+          138.24,
+          39.8
+        ],
+        [
+          136.96,
+          37.58
+        ],
+        [
+          139.53,
+          37.58
+        ]
+      ],
+      "fill": "$paper"
+    },
+    {
+      "box": [
+        147.93,
+        2.22,
+        11.2,
+        4.2
+      ],
+      "radius": 2.1,
+      "fill": "$line",
+      "free": true
+    },
+    {
+      "text": "CLOCK",
+      "at": [
+        153.53,
+        4.32
+      ],
+      "cap": 2.1,
+      "length": 7.94,
+      "weight": 750,
+      "color": "$paper"
+    },
+    {
+      "text": "OUT",
+      "at": [
+        171.86,
+        9.22
+      ],
+      "cap": 1.9,
+      "length": 4.9,
+      "weight": 750
+    },
+    {
+      "text": "SWING",
+      "at": [
+        153.53,
+        51.59
+      ],
+      "cap": 1.9,
+      "length": 8.17,
+      "weight": 750
+    },
+    {
+      "text": "CLOCK OUT",
+      "at": [
+        153.53,
+        64.66
+      ],
+      "cap": 1.9,
+      "length": 13.07,
+      "weight": 750
+    },
+    {
+      "text": "RESET OUT",
+      "at": [
+        153.53,
+        78.66
+      ],
+      "cap": 1.9,
+      "length": 12.37,
+      "weight": 750
+    },
+    {
+      "text": "CLOCK IN",
+      "at": [
+        153.53,
+        92.55
+      ],
+      "cap": 1.9,
+      "length": 10.5,
+      "weight": 750
+    },
+    {
+      "text": "RESET IN",
+      "at": [
+        153.53,
+        106.56
+      ],
+      "cap": 1.9,
+      "length": 9.8,
+      "weight": 750
+    },
+    {
+      "arc": "swing",
+      "r": 4.55,
+      "from": -140,
+      "to": 140,
+      "weight": 0.25
+    },
+    {
+      "text": "audio",
+      "at": [
+        153.53,
+        40.27
+      ],
+      "cap": 2.6,
+      "length": 11.9,
+      "weight": 300
+    }
+  ]
+}

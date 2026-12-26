@@ -1,0 +1,452 @@
+{
+  "id": "industrial-music-electronics/piston-honda-mkii",
+  "manufacturer": "Industrial Music Electronics",
+  "model": "Piston Honda MKII",
+  "aliases": ["Piston Honda Mk2", "HM1991-2"],
+  "variant": "",
+  "hp": 17,
+  "panelHeightMm": 128.5,
+  "description": "Digital wavetable oscillator that morphs through a cube of 4096 waveforms along three voltage-controlled axes, with sync, thru-zero FM and a waveshaper with its own output for outside audio. For harsh, evolving digital timbres.",
+  "does": [
+    "source",
+    "effect"
+  ],
+  "ports": [
+    {
+      "id": "sync",
+      "label": "Sync",
+      "xMm": 44.63,
+      "yMm": 26.56,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "vOct",
+      "label": "1V/Oct",
+      "xMm": 6.25,
+      "yMm": 40.95,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv",
+      "label": "Frequency CV",
+      "xMm": 16.96,
+      "yMm": 40.95,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 28.01,
+      "yMm": 40.95,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "morphCv",
+      "label": "Morph discontinuity CV",
+      "xMm": 6.85,
+      "yMm": 71.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "gainCv",
+      "label": "Gain CV",
+      "xMm": 6.85,
+      "yMm": 81.98,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "extIn",
+      "label": "Ext In",
+      "xMm": 10.71,
+      "yMm": 109.14,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "internal",
+      "label": "Internal output",
+      "xMm": 25.36,
+      "yMm": 109.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "external",
+      "label": "External output",
+      "xMm": 36.67,
+      "yMm": 109.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cvX",
+      "label": "X CV",
+      "xMm": 53.97,
+      "yMm": 109.14,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cvY",
+      "label": "Y CV",
+      "xMm": 64.25,
+      "yMm": 109.14,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cvZ",
+      "label": "Z CV",
+      "xMm": 74.1,
+      "yMm": 109.14,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "frequency",
+      "label": "Frequency",
+      "xMm": 14.39,
+      "yMm": 16.88,
+      "kind": "knob",
+      "diameterMm": 20.5,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "fine",
+      "label": "Fine frequency",
+      "xMm": 33.58,
+      "yMm": 17.3,
+      "kind": "knob",
+      "diameterMm": 7.4,
+      "color": "#1d1d21",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "range",
+      "label": "Range",
+      "xMm": 44.8,
+      "yMm": 14.73,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#b8ee9a"
+    },
+    {
+      "id": "fmAmount",
+      "label": "CV/FM attenuverter",
+      "xMm": 42.41,
+      "yMm": 41.21,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      },
+      "default": 5
+    },
+    {
+      "id": "morphCvAmount",
+      "label": "Morph CV amount",
+      "xMm": 10.19,
+      "yMm": 59.11,
+      "kind": "knob",
+      "diameterMm": 9.8,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "discontinuity",
+      "label": "Morph discontinuity",
+      "xMm": 29.64,
+      "yMm": 61.25,
+      "kind": "knob",
+      "diameterMm": 15.6,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "mode",
+      "label": "Mode",
+      "xMm": 44.12,
+      "yMm": 54.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#ff7ba0"
+    },
+    {
+      "id": "axisSelect",
+      "label": "Axis select",
+      "xMm": 44.29,
+      "yMm": 64.42,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d8d2d4"
+    },
+    {
+      "id": "gainCvAmount",
+      "label": "Gain CV attenuverter",
+      "xMm": 12.51,
+      "yMm": 97.23,
+      "kind": "knob",
+      "diameterMm": 11,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      },
+      "default": 5
+    },
+    {
+      "id": "gain",
+      "label": "Gain",
+      "xMm": 32.13,
+      "yMm": 89.78,
+      "kind": "knob",
+      "diameterMm": 15,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "cvXAmount",
+      "label": "X CV attenuverter",
+      "xMm": 50.54,
+      "yMm": 94.06,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      },
+      "default": 5
+    },
+    {
+      "id": "cvYAmount",
+      "label": "Y CV attenuverter",
+      "xMm": 64.85,
+      "yMm": 94.06,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      },
+      "default": 5
+    },
+    {
+      "id": "cvZAmount",
+      "label": "Z CV attenuverter",
+      "xMm": 79.07,
+      "yMm": 94.06,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      },
+      "default": 5
+    },
+    {
+      "id": "x",
+      "label": "X: Wave",
+      "xMm": 57.57,
+      "yMm": 57.14,
+      "kind": "fader",
+      "default": 6.4,
+      "diameterMm": 3,
+      "travelMm": 47,
+      "capWidthMm": 2.8,
+      "capLengthMm": 5.4,
+      "color": "#1d1d21",
+      "grip": "lit",
+      "markColor": "#ff3a2a"
+    },
+    {
+      "id": "y",
+      "label": "Y: Bank",
+      "xMm": 68.28,
+      "yMm": 57.14,
+      "kind": "fader",
+      "default": 4.1,
+      "diameterMm": 3,
+      "travelMm": 47,
+      "capWidthMm": 2.8,
+      "capLengthMm": 5.4,
+      "color": "#1d1d21",
+      "grip": "lit",
+      "markColor": "#ff3a2a"
+    },
+    {
+      "id": "z",
+      "label": "Z: ROM",
+      "xMm": 78.64,
+      "yMm": 57.14,
+      "kind": "fader",
+      "default": 0.2,
+      "diameterMm": 3,
+      "travelMm": 47,
+      "capWidthMm": 2.8,
+      "capLengthMm": 5.4,
+      "color": "#1d1d21",
+      "grip": "lit",
+      "markColor": "#ff3a2a"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.71,
+      "y": 2.74
+    },
+    {
+      "x": 78.39,
+      "y": 2.74
+    },
+    {
+      "x": 7.54,
+      "y": 124.99
+    },
+    {
+      "x": 78.21,
+      "y": 124.99
+    }
+  ],
+  "screens": [
+    {
+      "x": 52.34,
+      "y": 12.42,
+      "width": 31.7,
+      "height": 13.36,
+      "color": "#3a0a12"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.industrialmusicelectronics.com/products/piston-honda-mkii/",
+      "label": "Maker product page: identity, HP, functions; front picture used to place parts"
+    },
+    {
+      "url": "https://www.industrialmusicelectronics.com/products/piston-honda-mkii/pistonmk2.pdf",
+      "label": "Maker manual: controls, jacks, voltages"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

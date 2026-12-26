@@ -1,0 +1,300 @@
+{
+  "id": "tiptop-audio/buchla-257t",
+  "manufacturer": "Tiptop Audio",
+  "model": "Buchla 257t",
+  "aliases": [
+    "257t",
+    "Dual Voltage Processor Model 257t"
+  ],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Two identical voltage processors, each combining a scaled and invertible input, a voltage-controlled crossfade between two inputs and an offset into one output. Good for adding, scaling, inverting and multiplying control voltages.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 45,
+    "minus12Ma": 22,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://tiptopaudio.com/manuals/Buchla_&_Tiptop_Audio_257t.pdf",
+    "label": "Manual: Size 14HP, Depth 25mm, +12V 45mA / -12V 22mA"
+  },
+  "ports": [
+    {
+      "id": "va1",
+      "label": "1 Va",
+      "xMm": 9.09,
+      "yMm": 56.11,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "vb1",
+      "label": "1 Vb",
+      "xMm": 22.54,
+      "yMm": 56.11,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "mCv1",
+      "label": "1 M CV",
+      "xMm": 35.56,
+      "yMm": 56.11,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "vc1",
+      "label": "1 Vc",
+      "xMm": 48.75,
+      "yMm": 56.11,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "out1",
+      "label": "1 V out",
+      "xMm": 61.52,
+      "yMm": 56.11,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "color": "#24558f",
+      "nutColor": "#24558f"
+    },
+    {
+      "id": "va2",
+      "label": "2 Va",
+      "xMm": 9.09,
+      "yMm": 112.99,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "vb2",
+      "label": "2 Vb",
+      "xMm": 22.54,
+      "yMm": 112.99,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "mCv2",
+      "label": "2 M CV",
+      "xMm": 35.56,
+      "yMm": 112.99,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "vc2",
+      "label": "2 Vc",
+      "xMm": 48.75,
+      "yMm": 112.99,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "out2",
+      "label": "2 V out",
+      "xMm": 61.52,
+      "yMm": 112.99,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "color": "#24558f",
+      "nutColor": "#24558f"
+    }
+  ],
+  "controls": [
+    {
+      "id": "k1",
+      "label": "1 K",
+      "xMm": 11.23,
+      "yMm": 21.42,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "mark": "line",
+      "markColor": "#111111",
+      "faceShare": 0.78,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "m1",
+      "label": "1 M",
+      "xMm": 35.47,
+      "yMm": 21.42,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "mark": "line",
+      "markColor": "#111111",
+      "faceShare": 0.78,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "offset1",
+      "label": "1 V offset",
+      "xMm": 59.8,
+      "yMm": 21.42,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "mark": "line",
+      "markColor": "#111111",
+      "faceShare": 0.78,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "add1",
+      "label": "1 +.5",
+      "xMm": 15.86,
+      "yMm": 43.95,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.8,
+      "color": "#e8e8e8",
+      "bezel": "#c4c5c8"
+    },
+    {
+      "id": "k2",
+      "label": "2 K",
+      "xMm": 11.23,
+      "yMm": 78.3,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "mark": "line",
+      "markColor": "#111111",
+      "faceShare": 0.78,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "m2",
+      "label": "2 M",
+      "xMm": 35.47,
+      "yMm": 78.3,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "mark": "line",
+      "markColor": "#111111",
+      "faceShare": 0.78,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "offset2",
+      "label": "2 V offset",
+      "xMm": 59.8,
+      "yMm": 78.3,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "mark": "line",
+      "markColor": "#111111",
+      "faceShare": 0.78,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "add2",
+      "label": "2 +.5",
+      "xMm": 15.86,
+      "yMm": 100.83,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.8,
+      "color": "#e8e8e8",
+      "bezel": "#c4c5c8"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tiptopaudio.com/buchla/",
+      "label": "Tiptop Audio Buchla 200 series page: front picture, HP"
+    },
+    {
+      "url": "https://tiptopaudio.com/manuals/Buchla_&_Tiptop_Audio_257t.pdf",
+      "label": "Buchla & Tiptop Audio 257t manual: jacks, controls, ranges, HP, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 4.29,
+      "y": 2.74
+    },
+    {
+      "x": 65.54,
+      "y": 2.74
+    },
+    {
+      "x": 4.29,
+      "y": 124.9
+    },
+    {
+      "x": 65.54,
+      "y": 124.9
+    }
+  ]
+}

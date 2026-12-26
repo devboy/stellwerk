@@ -1,0 +1,155 @@
+{
+ "variants": {
+  "calsynth/uo-c/black": {
+   "panel": "#141416",
+   "ink": "#f0f0ee",
+   "finish": "anodised",
+   "arrow": "#f0f0ee"
+  },
+  "calsynth/uo-c/silver": {
+   "panel": "#d6d5d2",
+   "ink": "#232130",
+   "arrow": "#55505e",
+   "finish": "brushed"
+  }
+ },
+ "maker": "CalSynth",
+ "name": "uO_C",
+ "screwStyle": "hole",
+ "title": {
+  "at": [
+   20.3,
+   7
+  ],
+  "cap": 4.4,
+  "length": 17
+ },
+ "sign": {
+  "at": [
+   29.6,
+   125.5
+  ],
+  "cap": 1.9,
+  "length": 12
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "shape": [
+    [
+     10.4,
+     40.0
+    ],
+    [
+     8.55,
+     43.2
+    ],
+    [
+     12.25,
+     43.2
+    ]
+   ],
+   "color": "$arrow",
+   "fill": "$arrow"
+  },
+  {
+   "shape": [
+    [
+     30.8,
+     43.1
+    ],
+    [
+     28.95,
+     39.9
+    ],
+    [
+     32.65,
+     39.9
+    ]
+   ],
+   "color": "$arrow",
+   "fill": "$arrow"
+  },
+  {
+   "text": "1",
+   "at": [
+    6.3,
+    81.1
+   ],
+   "cap": 2.8,
+   "length": 0.8,
+   "weight": 500
+  },
+  {
+   "text": "2",
+   "at": [
+    15.8,
+    81.1
+   ],
+   "cap": 2.8,
+   "length": 1.8,
+   "weight": 500
+  },
+  {
+   "text": "3",
+   "at": [
+    25.2,
+    81.1
+   ],
+   "cap": 2.8,
+   "length": 1.8,
+   "weight": 500
+  },
+  {
+   "text": "4",
+   "at": [
+    34.6,
+    81.1
+   ],
+   "cap": 2.8,
+   "length": 1.8,
+   "weight": 500
+  },
+  {
+   "text": "TRIGGERS",
+   "at": [
+    20.5,
+    94.8
+   ],
+   "cap": 2.4,
+   "length": 13.3
+  },
+  {
+   "text": "CV INPUTS",
+   "at": [
+    20.5,
+    107.3
+   ],
+   "cap": 2.4,
+   "length": 14.4
+  },
+  {
+   "text": "OUTPUTS",
+   "at": [
+    20.5,
+    119.7
+   ],
+   "cap": 2.4,
+   "length": 13
+  },
+  {
+   "text": "mx-jm",
+   "at": [
+    17.6,
+    125.5
+   ],
+   "cap": 2.3,
+   "length": 8
+  }
+ ]
+}
