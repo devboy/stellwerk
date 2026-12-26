@@ -50,15 +50,7 @@ export function* buildStudio(layout: WorkspaceLayout, assets: StudioAssets): Gen
     pieces.push(item);
     return item;
   };
-  for (const build of [
-    buildRoom,
-    buildDesk,
-    buildRug,
-    buildSpeakers,
-    buildPlants,
-    buildCactus,
-    buildHeadphones,
-  ]) {
+  for (const build of [buildRoom, buildDesk, buildRug, buildSpeakers, buildPlants, buildCactus, buildHeadphones]) {
     add(build(layout, assets));
     yield;
   }
