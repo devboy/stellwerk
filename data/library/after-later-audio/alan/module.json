@@ -1,0 +1,164 @@
+{
+  "id": "after-later-audio/alan",
+  "manufacturer": "After Later Audio",
+  "model": "Alan",
+  "aliases": ["Micro Turing Machine", "Alan 3U"],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "description": "A compact random looping sequencer built on the Music Thing Turing Machine: a shift register whose pattern can drift or be locked, with a choice of loop length. It gives stepped voltages, pulses and noise from a clock.",
+  "does": [
+    "sequencer",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 45,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20250809204202/https://afterlateraudio.com/products/alan",
+    "label": "Maker shop page (archived): 12V: 45mA, -12V: 20mA"
+  },
+  "ports": [
+    {
+      "id": "clock",
+      "label": "CLOCK",
+      "xMm": 15.24,
+      "yMm": 97.35,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "pulse",
+      "label": "PULSE",
+      "xMm": 24.85,
+      "yMm": 97.35,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cv",
+      "label": "CV",
+      "xMm": 5.76,
+      "yMm": 111.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "noise",
+      "label": "NOISE",
+      "xMm": 15.5,
+      "yMm": 111.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 24.85,
+      "yMm": 111.5,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "length",
+      "label": "LENGTH",
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "xMm": 14.85,
+      "yMm": 24.79,
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 6,
+      "startDeg": -96,
+      "endDeg": 126,
+      "diameterMm": 11.94,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "fluted",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "change",
+      "label": "CHANGE",
+      "kind": "knob",
+      "xMm": 14.85,
+      "yMm": 44.26,
+      "default": 5,
+      "diameterMm": 11.94,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "fluted",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "write",
+      "label": "WRITE",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 15.24,
+      "yMm": 61.13,
+      "options": [
+        "0",
+        "off",
+        "1"
+      ],
+      "default": "off",
+      "diameterMm": 7.79,
+      "nut": "round"
+    },
+    {
+      "id": "scale",
+      "label": "SCALE",
+      "kind": "knob",
+      "xMm": 15.11,
+      "yMm": 77.75,
+      "default": 5,
+      "diameterMm": 7.27,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "smooth",
+      "flutes": 8,
+      "mark": "dot",
+      "markColor": "#f2f2f0"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.71,
+      "y": 2.99
+    },
+    {
+      "x": 22.64,
+      "y": 2.99
+    },
+    {
+      "x": 7.71,
+      "y": 125.26
+    },
+    {
+      "x": 23.03,
+      "y": 125.26
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250809204202/https://afterlateraudio.com/products/alan",
+      "label": "Maker shop page (archived; the live shop answered 429): 6 HP, current, photo. No depth stated"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

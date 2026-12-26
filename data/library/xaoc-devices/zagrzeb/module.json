@@ -1,0 +1,212 @@
+{
+  "id": "xaoc-devices/zagrzeb",
+  "manufacturer": "Xaoc Devices",
+  "model": "Zagrzeb",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "description": "Stereo four-pole voltage controlled filter with simultaneous high pass, band pass and low pass output pairs and three band pass shapes. A spread input moves the two sides against each other, and a mono signal is widened to stereo.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 60,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20211023003238/http://xaocdevices.com/manuals/xaoc_zagrzeb_manual.pdf",
+    "label": "Maker manual, technical details: 8hp, +70mA / -60mA"
+  },
+  "ports": [
+    {
+      "id": "inL",
+      "label": "LEFT/MONO IN",
+      "xMm": 20.14,
+      "yMm": 18.08,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "inR",
+      "label": "RIGHT IN",
+      "xMm": 33.02,
+      "yMm": 18.08,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "hpL",
+      "label": "HIGH PASS 24 LEFT",
+      "xMm": 20.14,
+      "yMm": 32.04,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "hpR",
+      "label": "HIGH PASS 24 RIGHT",
+      "xMm": 33.02,
+      "yMm": 32.04,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "bpL",
+      "label": "BAND PASS LEFT",
+      "xMm": 20.14,
+      "yMm": 46.01,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "bpR",
+      "label": "BAND PASS RIGHT",
+      "xMm": 33.02,
+      "yMm": 46.01,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "lpL",
+      "label": "LOW PASS 24 LEFT",
+      "xMm": 20.14,
+      "yMm": 59.97,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "lpR",
+      "label": "LOW PASS 24 RIGHT",
+      "xMm": 33.02,
+      "yMm": 59.97,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "spread",
+      "label": "SPREAD",
+      "xMm": 7.36,
+      "yMm": 59.97,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "fm1",
+      "label": "FM 1",
+      "xMm": 20.14,
+      "yMm": 111.61,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "fm2",
+      "label": "FM 2",
+      "xMm": 33.02,
+      "yMm": 111.61,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "reso",
+      "label": "RESONANCE",
+      "xMm": 7.36,
+      "yMm": 26.52,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 3,
+      "travelMm": 27,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#1a1920",
+      "grip": "lit",
+      "markColor": "#e8251f"
+    },
+    {
+      "id": "bpConfig",
+      "label": "BP CONFIG",
+      "xMm": 3.9,
+      "yMm": 49.36,
+      "kind": "switch",
+      "physicalType": "slide",
+      "travelMm": 5.8,
+      "options": [
+        "H6·L18",
+        "H12·L12",
+        "H18·L6"
+      ],
+      "default": "H18·L6",
+      "diameterMm": 2.9,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.6,
+      "color": "#1a1920"
+    },
+    {
+      "id": "cutoff",
+      "label": "CUTOFF FREQ",
+      "xMm": 20.14,
+      "yMm": 87.58,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 28.6,
+      "skirt": {
+        "color": "#17171a",
+        "knob": 0.67
+      },
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    },
+    {
+      "id": "fm1Att",
+      "label": "FM 1 AMOUNT",
+      "xMm": 7.25,
+      "yMm": 111.61,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20211023003238/http://xaocdevices.com/manuals/xaoc_zagrzeb_manual.pdf",
+      "label": "Xaoc Devices Zagrzeb operator's manual rev. 1979/1.0, archived copy: names, directions, ranges, controls, panel drawing, HP, current"
+    },
+    {
+      "url": "https://web.archive.org/web/20211023003848/http://xaocdevices.com/main/zagrzeb/",
+      "label": "Xaoc Devices Zagrzeb product page, archived copy: photos"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

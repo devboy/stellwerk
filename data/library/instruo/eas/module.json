@@ -1,0 +1,189 @@
+{
+  "id": "instruo/eas",
+  "manufacturer": "Instruō",
+  "model": "eãs",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 27,
+  "description": "Logic module with AND, OR, XOR and NOT sections and the inverted form of the first three. It combines gate streams into new rhythms and also works on audio for ring modulation style sounds.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 5,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.instruomodular.com/wp-content/uploads/2021/10/Eas-Manual.pdf",
+    "label": "Instruō manual and product page: +12V 5mA, -12V 0mA"
+  },
+  "ports": [
+    {
+      "id": "andIn1",
+      "label": "AND IN 1",
+      "xMm": 5.49,
+      "yMm": 15.57,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "andIn2",
+      "label": "AND IN 2",
+      "xMm": 14.59,
+      "yMm": 15.57,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "andOut",
+      "label": "AND",
+      "xMm": 5.49,
+      "yMm": 31.39,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "nandOut",
+      "label": "NAND",
+      "xMm": 14.59,
+      "yMm": 31.39,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "orIn1",
+      "label": "OR IN 1",
+      "xMm": 5.49,
+      "yMm": 47.53,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "orIn2",
+      "label": "OR IN 2",
+      "xMm": 14.59,
+      "yMm": 47.53,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "orOut",
+      "label": "OR",
+      "xMm": 5.49,
+      "yMm": 63.1,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "norOut",
+      "label": "NOR",
+      "xMm": 14.59,
+      "yMm": 63.1,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "xorIn1",
+      "label": "XOR IN 1",
+      "xMm": 5.49,
+      "yMm": 79.49,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "xorIn2",
+      "label": "XOR IN 2",
+      "xMm": 14.59,
+      "yMm": 79.49,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "xorOut",
+      "label": "XOR",
+      "xMm": 5.49,
+      "yMm": 94.82,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "xnorOut",
+      "label": "XNOR",
+      "xMm": 14.59,
+      "yMm": 94.82,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "notIn",
+      "label": "NOT IN",
+      "xMm": 5.49,
+      "yMm": 111.04,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "notOut",
+      "label": "NOT",
+      "xMm": 14.59,
+      "yMm": 111.04,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.instruomodular.com/product/eas/",
+      "label": "Instruō product page: HP, depth, current, panel photo"
+    },
+    {
+      "url": "https://www.instruomodular.com/wp-content/uploads/2021/10/Eas-Manual.pdf",
+      "label": "Instruō manual: jacks, gate logic, normalling"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "eas"
+  ],
+  "screws": [
+    {
+      "x": 7.13,
+      "y": 2.62
+    },
+    {
+      "x": 7.38,
+      "y": 125.39
+    }
+  ]
+}

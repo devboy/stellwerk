@@ -1,0 +1,321 @@
+{
+  "id": "after-later-audio/beehive",
+  "manufacturer": "After Later Audio",
+  "model": "Beehive",
+  "aliases": [
+    "Beehive (uPlaits)",
+    "BeeHive"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A narrower version of the Plaits macro oscillator by Mutable Instruments with all of its synthesis models. The four main parameters keep full-size knobs, and lamps show which model is chosen.",
+  "does": [
+    "source",
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20260719205849/https://afterlateraudio.com/products/beehive-uplaits",
+    "label": "Maker product page (web archive copy): 12V: 50mA, -12V: 5mA"
+  },
+  "ports": [
+    {
+      "id": "timbreCv",
+      "label": "TIMBRE",
+      "xMm": 5.75,
+      "yMm": 88.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 15
+    },
+    {
+      "id": "morphCv",
+      "label": "MORPH",
+      "xMm": 35.15,
+      "yMm": 88.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 160
+    },
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "xMm": 5.75,
+      "yMm": 100,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "model",
+      "label": "MODEL",
+      "xMm": 15.55,
+      "yMm": 100,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "fmCv",
+      "label": "FM",
+      "xMm": 25.4,
+      "yMm": 100,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "harmCv",
+      "label": "HARM",
+      "xMm": 35.15,
+      "yMm": 100,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 5.75,
+      "yMm": 112.3,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 95
+    },
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 15.55,
+      "yMm": 112.3,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 25
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 25.4,
+      "yMm": 112.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "aux",
+      "label": "AUX",
+      "xMm": 35.15,
+      "yMm": 112.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 60
+    }
+  ],
+  "controls": [
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 10.45,
+      "yMm": 17,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "harm",
+      "label": "HARM",
+      "xMm": 31,
+      "yMm": 17,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "timbre",
+      "label": "TIMBRE",
+      "xMm": 10.45,
+      "yMm": 40,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "morph",
+      "label": "MORPH",
+      "xMm": 31,
+      "yMm": 40,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "model1",
+      "label": "Model button 1",
+      "xMm": 13.4,
+      "yMm": 52.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#1b1c1e",
+      "bezel": "#0c0c0d"
+    },
+    {
+      "id": "model2",
+      "label": "Model button 2",
+      "xMm": 27.6,
+      "yMm": 52.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#1b1c1e",
+      "bezel": "#0c0c0d"
+    },
+    {
+      "id": "timbreAtt",
+      "label": "TIMBRE CV amount",
+      "xMm": 10.35,
+      "yMm": 62.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "morphAtt",
+      "label": "MORPH CV amount",
+      "xMm": 30.85,
+      "yMm": 62.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "fmAtt",
+      "label": "FM amount",
+      "xMm": 20.45,
+      "yMm": 80,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.65,
+      "y": 2.75
+    },
+    {
+      "x": 33.5,
+      "y": 2.75
+    },
+    {
+      "x": 7.65,
+      "y": 125.3
+    },
+    {
+      "x": 33.2,
+      "y": 125.3
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 2.7,
+      "y": 11.1,
+      "diameterMm": 4.4,
+      "color": "#1c1c1e",
+      "drive": "hex"
+    },
+    {
+      "x": 38.3,
+      "y": 11.3,
+      "diameterMm": 4.4,
+      "color": "#1c1c1e",
+      "drive": "hex"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20260719205849/https://afterlateraudio.com/products/beehive-uplaits",
+      "label": "Maker product page (web archive copy; the shop refused requests): width, depth, current, black and magpie panels"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0591/4309/4430/products/Beehive-Black-Gold-Module.png",
+      "label": "Maker product picture: positions, labels, colours"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0591/4309/4430/products/BeehiveMagpieProductImage2.png",
+      "label": "Maker picture of the magpie panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "magpie",
+      "name": "Magpie"
+    }
+  ],
+  "defaultVariant": "black"
+}

@@ -1,0 +1,610 @@
+{
+  "id": "happy-nerding/panmix",
+  "manufacturer": "Happy Nerding",
+  "model": "PanMix",
+  "aliases": [
+    "Pan Mix"
+  ],
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Six-channel stereo mixer with volume and pan on a concentric knob per channel and CV that can be switched to either one. It has a master level, a headphone output and a ten-step meter for each side.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 200,
+    "minus12Ma": 200,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://happynerding.com/category/panmix/",
+    "label": "Maker page: 200 mA +12V, 200 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "cv1In",
+      "label": "CV 1",
+      "xMm": 7.05,
+      "yMm": 86.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 80
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 19.65,
+      "yMm": 86.0,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 59.85,
+      "yMm": 86.0,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "cv4In",
+      "label": "CV 4",
+      "xMm": 72.6,
+      "yMm": 86.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "cv2In",
+      "label": "CV 2",
+      "xMm": 7.05,
+      "yMm": 97.95,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 105
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 19.65,
+      "yMm": 97.95,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "in5",
+      "label": "IN 5",
+      "xMm": 59.85,
+      "yMm": 97.95,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 140
+    },
+    {
+      "id": "cv5In",
+      "label": "CV 5",
+      "xMm": 72.6,
+      "yMm": 97.95,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 25
+    },
+    {
+      "id": "cv3In",
+      "label": "CV 3",
+      "xMm": 7.05,
+      "yMm": 109.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 19.65,
+      "yMm": 109.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 165
+    },
+    {
+      "id": "in6",
+      "label": "IN 6",
+      "xMm": 59.85,
+      "yMm": 109.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "cv6In",
+      "label": "CV 6",
+      "xMm": 72.6,
+      "yMm": 109.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "phones",
+      "label": "Headphones",
+      "xMm": 39.85,
+      "yMm": 98.05,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "outL",
+      "label": "L",
+      "xMm": 34.7,
+      "yMm": 109.85,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 95
+    },
+    {
+      "id": "outR",
+      "label": "R",
+      "xMm": 45.45,
+      "yMm": 109.85,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 20
+    }
+  ],
+  "controls": [
+    {
+      "id": "pan1",
+      "label": "Channel 1 pan (outer concentric)",
+      "xMm": 25.25,
+      "yMm": 18.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 16.2,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level1",
+      "label": "Channel 1 volume (inner concentric)",
+      "xMm": 25.25,
+      "yMm": 18.1,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.4,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cv1Amount",
+      "label": "CV 1",
+      "xMm": 7.15,
+      "yMm": 22.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cv1Dest",
+      "label": "Channel 1 CV to pan / volume",
+      "xMm": 7.15,
+      "yMm": 12.2,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "pan",
+        "volume"
+      ],
+      "default": "pan",
+      "diameterMm": 3,
+      "capWidthMm": 4.4,
+      "capLengthMm": 3.8,
+      "travelMm": 6,
+      "color": "#1c1d1f",
+      "axis": "horizontal"
+    },
+    {
+      "id": "pan4",
+      "label": "Channel 4 pan (outer concentric)",
+      "xMm": 54.35,
+      "yMm": 18.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 16.2,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level4",
+      "label": "Channel 4 volume (inner concentric)",
+      "xMm": 54.35,
+      "yMm": 18.1,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.4,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cv4Amount",
+      "label": "CV 4",
+      "xMm": 72.6,
+      "yMm": 22.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cv4Dest",
+      "label": "Channel 4 CV to pan / volume",
+      "xMm": 72.6,
+      "yMm": 12.2,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "volume",
+        "pan"
+      ],
+      "default": "pan",
+      "diameterMm": 3,
+      "capWidthMm": 4.4,
+      "capLengthMm": 3.8,
+      "travelMm": 6,
+      "color": "#1c1d1f",
+      "axis": "horizontal"
+    },
+    {
+      "id": "pan2",
+      "label": "Channel 2 pan (outer concentric)",
+      "xMm": 25.25,
+      "yMm": 41.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 16.2,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level2",
+      "label": "Channel 2 volume (inner concentric)",
+      "xMm": 25.25,
+      "yMm": 41.1,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.4,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cv2Amount",
+      "label": "CV 2",
+      "xMm": 7.15,
+      "yMm": 45.35,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cv2Dest",
+      "label": "Channel 2 CV to pan / volume",
+      "xMm": 7.15,
+      "yMm": 35.25,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "pan",
+        "volume"
+      ],
+      "default": "pan",
+      "diameterMm": 3,
+      "capWidthMm": 4.4,
+      "capLengthMm": 3.8,
+      "travelMm": 6,
+      "color": "#1c1d1f",
+      "axis": "horizontal"
+    },
+    {
+      "id": "pan5",
+      "label": "Channel 5 pan (outer concentric)",
+      "xMm": 54.35,
+      "yMm": 41.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 16.2,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level5",
+      "label": "Channel 5 volume (inner concentric)",
+      "xMm": 54.35,
+      "yMm": 41.1,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.4,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cv5Amount",
+      "label": "CV 5",
+      "xMm": 72.6,
+      "yMm": 45.35,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cv5Dest",
+      "label": "Channel 5 CV to pan / volume",
+      "xMm": 72.6,
+      "yMm": 35.25,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "volume",
+        "pan"
+      ],
+      "default": "pan",
+      "diameterMm": 3,
+      "capWidthMm": 4.4,
+      "capLengthMm": 3.8,
+      "travelMm": 6,
+      "color": "#1c1d1f",
+      "axis": "horizontal"
+    },
+    {
+      "id": "pan3",
+      "label": "Channel 3 pan (outer concentric)",
+      "xMm": 25.25,
+      "yMm": 64.05,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 16.2,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level3",
+      "label": "Channel 3 volume (inner concentric)",
+      "xMm": 25.25,
+      "yMm": 64.05,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.4,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cv3Amount",
+      "label": "CV 3",
+      "xMm": 7.15,
+      "yMm": 68.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cv3Dest",
+      "label": "Channel 3 CV to pan / volume",
+      "xMm": 7.15,
+      "yMm": 58.4,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "pan",
+        "volume"
+      ],
+      "default": "pan",
+      "diameterMm": 3,
+      "capWidthMm": 4.4,
+      "capLengthMm": 3.8,
+      "travelMm": 6,
+      "color": "#1c1d1f",
+      "axis": "horizontal"
+    },
+    {
+      "id": "pan6",
+      "label": "Channel 6 pan (outer concentric)",
+      "xMm": 54.35,
+      "yMm": 64.05,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 16.2,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level6",
+      "label": "Channel 6 volume (inner concentric)",
+      "xMm": 54.35,
+      "yMm": 64.05,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.4,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cv6Amount",
+      "label": "CV 6",
+      "xMm": 72.6,
+      "yMm": 68.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "cv6Dest",
+      "label": "Channel 6 CV to pan / volume",
+      "xMm": 72.6,
+      "yMm": 58.4,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "volume",
+        "pan"
+      ],
+      "default": "pan",
+      "diameterMm": 3,
+      "capWidthMm": 4.4,
+      "capLengthMm": 3.8,
+      "travelMm": 6,
+      "color": "#1c1d1f",
+      "axis": "horizontal"
+    },
+    {
+      "id": "total",
+      "label": "L+R volume",
+      "xMm": 39.75,
+      "yMm": 85.8,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.35,
+      "y": 3.05
+    },
+    {
+      "x": 72.5,
+      "y": 3.05
+    },
+    {
+      "x": 7.15,
+      "y": 125.45
+    },
+    {
+      "x": 72.5,
+      "y": 125.45
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://happynerding.com/category/panmix/",
+      "label": "Happy Nerding product page: function, width, depth, current, silver and black fronts"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver"
+}

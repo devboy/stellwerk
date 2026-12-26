@@ -1,0 +1,307 @@
+{
+  "id": "frap-tools/stereo-channel",
+  "manufacturer": "Frap Tools",
+  "model": "SC Stereo Channel",
+  "aliases": ["SC", "Stereo Channel", "CGM SC", "CGM Stereo Channel"],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "A stereo channel strip for the CGM modular mixer, with voltage control over level, two effect sends and pan, direct outputs, mute, solo and pre-fader listen. It feeds a group module through the CGM link cable.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 45,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://frap.tools/docs/MANUALONE.pdf",
+    "label": "Maker manual (Manualone), CGM specifications: SC draws 70 mA on +12 V and 45 mA on -12 V."
+  },
+  "ports": [
+    {
+      "id": "directL",
+      "label": "Direct out left",
+      "xMm": 8.1,
+      "yMm": 13.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "directR",
+      "label": "Direct out right",
+      "xMm": 22.64,
+      "yMm": 13.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "inL",
+      "label": "Input left",
+      "xMm": 8.1,
+      "yMm": 25.78,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "inR",
+      "label": "Input right",
+      "xMm": 22.64,
+      "yMm": 25.78,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "levelCv",
+      "label": "Level CV",
+      "xMm": 7.67,
+      "yMm": 40.75,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "send1Cv",
+      "label": "Send 1 CV",
+      "xMm": 7.67,
+      "yMm": 56.22,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "send2Cv",
+      "label": "Send 2 CV",
+      "xMm": 7.67,
+      "yMm": 71.69,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "panCv",
+      "label": "Pan CV",
+      "xMm": 7.67,
+      "yMm": 86.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "Level",
+      "xMm": 22.89,
+      "yMm": 40.58,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "send1",
+      "label": "Send 1",
+      "xMm": 23.74,
+      "yMm": 55.8,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "send2",
+      "label": "Send 2",
+      "xMm": 22.89,
+      "yMm": 70.84,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "pan",
+      "label": "Pan",
+      "xMm": 22.64,
+      "yMm": 86.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelPrePost",
+      "label": "VCA pre/post",
+      "xMm": 15.28,
+      "yMm": 48.86,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.8,
+      "travelMm": 3,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.4,
+      "color": "#141415",
+      "options": [
+        "pre",
+        "post"
+      ],
+      "default": "post"
+    },
+    {
+      "id": "send1PrePost",
+      "label": "Send 1 pre/post",
+      "xMm": 15.28,
+      "yMm": 63.83,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.8,
+      "travelMm": 3,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.4,
+      "color": "#141415",
+      "options": [
+        "pre",
+        "post"
+      ],
+      "default": "post"
+    },
+    {
+      "id": "send2PrePost",
+      "label": "Send 2 pre/post",
+      "xMm": 15.28,
+      "yMm": 79.04,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.8,
+      "travelMm": 3,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.4,
+      "color": "#141415",
+      "options": [
+        "pre",
+        "post"
+      ],
+      "default": "post"
+    },
+    {
+      "id": "panMode",
+      "label": "Pan / crossfade",
+      "xMm": 15.28,
+      "yMm": 94.01,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.8,
+      "travelMm": 3,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.4,
+      "color": "#141415",
+      "options": [
+        "crossfade",
+        "pan"
+      ],
+      "default": "pan"
+    },
+    {
+      "id": "fader",
+      "label": "Channel level",
+      "xMm": 15.28,
+      "yMm": 108.3,
+      "kind": "knob",
+      "default": 7,
+      "diameterMm": 12.5,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "pfl",
+      "label": "PFL",
+      "xMm": 24.75,
+      "yMm": 100.26,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 5.4,
+      "color": "#1a1b1e"
+    },
+    {
+      "id": "mute",
+      "label": "Mute",
+      "xMm": 24.75,
+      "yMm": 115.65,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 5.4,
+      "color": "#c01828"
+    },
+    {
+      "id": "solo",
+      "label": "Solo in place",
+      "xMm": 3.78,
+      "yMm": 113.71,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.8,
+      "travelMm": 3,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.4,
+      "color": "#141415",
+      "options": [
+        "off",
+        "solo"
+      ],
+      "default": "off"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://frap.tools/products/sc/",
+      "label": "Maker product page: front picture"
+    },
+    {
+      "url": "https://frap.tools/docs/MANUALONE.pdf",
+      "label": "Maker manual (rev. 12, May 2024), CGM chapter: interface figure, functions, width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.84,
+      "y": 2.96
+    },
+    {
+      "x": 22.64,
+      "y": 125.79
+    }
+  ]
+}

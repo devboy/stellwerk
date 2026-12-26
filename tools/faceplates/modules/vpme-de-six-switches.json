@@ -1,0 +1,100 @@
+{
+ "variants": {
+  "vpme-de/six-switches": {
+   "panel": "#1d5c85",
+   "ink": "#e4e8ea",
+   "finish": "satin"
+  }
+ },
+ "screwStyle": "hole",
+ "maker": "vpme",
+ "title": {
+  "text": "Six Switches",
+  "at": [
+   5.1,
+   63.6
+  ],
+  "cap": 2.7,
+  "length": 30,
+  "rotate": 90
+ },
+ "sign": {
+  "at": [
+   5.08,
+   118.6
+  ],
+  "cap": 2,
+  "length": 7
+ },
+ "parts": [
+  {
+   "match": "out*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "4",
+   "at": [
+    8.3,
+    20.200000000000003
+   ],
+   "cap": 2,
+   "length": 1.3
+  },
+  {
+   "text": "5",
+   "at": [
+    8.3,
+    31.700000000000003
+   ],
+   "cap": 2,
+   "length": 1.3
+  },
+  {
+   "text": "6",
+   "at": [
+    8.3,
+    43.199999999999996
+   ],
+   "cap": 2,
+   "length": 1.3
+  },
+  {
+   "text": "1",
+   "at": [
+    8.3,
+    84.5
+   ],
+   "cap": 2,
+   "length": 1.3
+  },
+  {
+   "text": "2",
+   "at": [
+    8.3,
+    96.0
+   ],
+   "cap": 2,
+   "length": 1.3
+  },
+  {
+   "text": "3",
+   "at": [
+    8.3,
+    107.6
+   ],
+   "cap": 2,
+   "length": 1.3
+  },
+  {
+   "text": ".de",
+   "at": [
+    4.2,
+    121.4
+   ],
+   "cap": 2,
+   "length": 4
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "variants": {
+  "knob-farm/hyrlo/black": {
+   "panel": "#1d1e23",
+   "ink": "#f3f4f6",
+   "mark": "#44454c",
+   "ring": "#c9a54e",
+   "finish": "powder"
+  }
+ },
+ "screwStyle": "hole",
+ "maker": "knob.farm",
+ "name": "hyrlo",
+ "title": {
+  "at": [14.34, 6.62],
+  "cap": 3.4,
+  "slant": 12,
+  "weight": 700,
+  "length": 8.2
+ },
+ "sign": {
+  "at": [15.22, 123.34],
+  "cap": 1.6,
+  "length": 8,
+  "weight": 700,
+  "color": "$mark"
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 16.48,
+   "y": 13.34,
+   "d": 1.4,
+   "color": "#a9c23c",
+   "lit": false
+  },
+  {
+   "x": 16.48,
+   "y": 30.37,
+   "d": 1.4,
+   "color": "#a9c23c",
+   "lit": false
+  },
+  {
+   "x": 16.48,
+   "y": 47.51,
+   "d": 1.4,
+   "color": "#a9c23c",
+   "lit": false
+  }
+ ],
+ "print": [
+  {
+   "text": "L",
+   "at": [5.09, 105.14],
+   "cap": 1.7
+  },
+  {
+   "text": "R",
+   "at": [15.02, 105.14],
+   "cap": 1.7
+  },
+  {
+   "text": "in",
+   "at": [10.16, 104.16],
+   "cap": 1.6
+  },
+  {
+   "text": "out",
+   "at": [10.16, 106.3],
+   "cap": 1.6
+  },
+  {
+   "dot": [3.63, 13.14],
+   "r": 0.65,
+   "color": "#000000"
+  },
+  {
+   "dot": [3.63, 30.37],
+   "r": 0.65,
+   "color": "#000000"
+  },
+  {
+   "dot": [3.63, 47.51],
+   "r": 0.65,
+   "color": "#000000"
+  },
+  {
+   "ring": [7.63, 3.21],
+   "r": 2.2,
+   "fill": "$ring"
+  },
+  {
+   "ring": [7.63, 125.48],
+   "r": 2.2,
+   "fill": "$ring"
+  }
+ ]
+}

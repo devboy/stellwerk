@@ -1,0 +1,751 @@
+{
+  "id": "endorphin-es/blck-noir",
+  "manufacturer": "Endorphin.es",
+  "model": "Blck_Noir",
+  "variant": "",
+  "hp": 30,
+  "panelHeightMm": 128.5,
+  "depthMm": 18,
+  "description": "A seven-voice drum machine module in the spirit of early preset rhythm boxes: analog bass drum, snare, tambourine, hi-hats, metal beat and cymbal, with effects and a filter on the mix. It gives a whole drum kit with its own triggers, velocities and outputs.",
+  "does": [
+    "drum",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 240,
+    "minus12Ma": 75,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.endorphin.es/modules/p/blck-noir",
+    "label": "Endorphin.es product page, power consumption: 240 mA +12V, 75 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "bdOut",
+      "label": "BD",
+      "xMm": 10.33,
+      "yMm": 15.83,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "sdOut",
+      "label": "SD",
+      "xMm": 28.71,
+      "yMm": 15.83,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "tbOut",
+      "label": "TB",
+      "xMm": 47.31,
+      "yMm": 15.83,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "hhOut",
+      "label": "HH",
+      "xMm": 65.8,
+      "yMm": 15.83,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "mbCyOut",
+      "label": "MB/CY",
+      "xMm": 84.52,
+      "yMm": 15.83,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "monoOut",
+      "label": "MONO OUT",
+      "xMm": 103.01,
+      "yMm": 15.83,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "stereoOut",
+      "label": "STEREO OUT",
+      "xMm": 121.61,
+      "yMm": 15.83,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "dryWetCv",
+      "label": "DRY/WET CV /META",
+      "xMm": 139.99,
+      "yMm": 30.62,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "bdTailCv",
+      "label": "BD TAIL CV",
+      "xMm": 8.14,
+      "yMm": 62.17,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "sdTailCv",
+      "label": "SD TAIL CV",
+      "xMm": 27.2,
+      "yMm": 80.31,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "noiseCv",
+      "label": "NOISE CV",
+      "xMm": 43.96,
+      "yMm": 62.17,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "sampleRateCv",
+      "label": "SAMPLERATE CV",
+      "xMm": 60.83,
+      "yMm": 80.54,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "resoCv",
+      "label": "RESO CV",
+      "xMm": 86.37,
+      "yMm": 62.05,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "vcfCv",
+      "label": "VCF CV",
+      "xMm": 93.42,
+      "yMm": 80.31,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "auxIn",
+      "label": "AUX IN",
+      "xMm": 140.1,
+      "yMm": 65.52,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "bdVelocity",
+      "label": "BD VEL",
+      "xMm": 12.76,
+      "yMm": 92.56,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "sdVelocity",
+      "label": "SD VEL",
+      "xMm": 31.48,
+      "yMm": 92.56,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "tbVelocity",
+      "label": "TB VEL",
+      "xMm": 49.51,
+      "yMm": 92.56,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "hhVelocity",
+      "label": "HH VEL",
+      "xMm": 68.46,
+      "yMm": 92.56,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "mbCyVelocity",
+      "label": "MB/CY VEL",
+      "xMm": 124.04,
+      "yMm": 92.56,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "clockIn",
+      "label": "CLOCK IN",
+      "xMm": 86.72,
+      "yMm": 92.56,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "randomOut",
+      "label": "RANDOM OUT",
+      "xMm": 105.9,
+      "yMm": 92.56,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "bdTrig",
+      "label": "BD TRIG",
+      "xMm": 8.37,
+      "yMm": 103.54,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "sdTrig",
+      "label": "SD TRIG",
+      "xMm": 27.09,
+      "yMm": 103.54,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "tbTrig",
+      "label": "TB TRIG",
+      "xMm": 45.23,
+      "yMm": 103.54,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "ohTrig",
+      "label": "OH TRIG",
+      "xMm": 64.18,
+      "yMm": 103.54,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "chTrig",
+      "label": "CH TRIG",
+      "xMm": 82.67,
+      "yMm": 103.54,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "mbTrig",
+      "label": "MB TRIG",
+      "xMm": 101.16,
+      "yMm": 103.54,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "cyTrig",
+      "label": "CY TRIG",
+      "xMm": 119.53,
+      "yMm": 103.54,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "feverCv",
+      "label": "CABIN FEVER CV",
+      "xMm": 139.76,
+      "yMm": 115.33,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.0
+    }
+  ],
+  "controls": [
+    {
+      "id": "bdLevel",
+      "label": "BD",
+      "kind": "knob",
+      "xMm": 8.6,
+      "yMm": 28.08,
+      "diameterMm": 11.0,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "sdLevel",
+      "label": "SD",
+      "kind": "knob",
+      "xMm": 34.6,
+      "yMm": 28.08,
+      "diameterMm": 11.0,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "tbLevel",
+      "label": "TB",
+      "kind": "knob",
+      "xMm": 60.6,
+      "yMm": 28.08,
+      "diameterMm": 11.0,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "hhLevel",
+      "label": "HH",
+      "kind": "knob",
+      "xMm": 86.02,
+      "yMm": 28.08,
+      "diameterMm": 11.0,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "mbCyLevel",
+      "label": "MB/CY",
+      "kind": "knob",
+      "xMm": 112.83,
+      "yMm": 28.08,
+      "diameterMm": 11.0,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "cabinPressure",
+      "label": "CABIN PRESSURE",
+      "kind": "knob",
+      "xMm": 140.57,
+      "yMm": 15.48,
+      "diameterMm": 11.0,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "sdTail",
+      "label": "SD TAIL",
+      "kind": "knob",
+      "xMm": 25.24,
+      "yMm": 66.1,
+      "diameterMm": 11.0,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "sampleRate",
+      "label": "SAMPLERATE",
+      "kind": "knob",
+      "xMm": 60.14,
+      "yMm": 65.98,
+      "diameterMm": 11.0,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "bdTail",
+      "label": "BD TAIL",
+      "kind": "knob",
+      "xMm": 8.83,
+      "yMm": 79.39,
+      "diameterMm": 11.0,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "color",
+      "label": "COLOR",
+      "kind": "knob",
+      "xMm": 43.27,
+      "yMm": 79.39,
+      "diameterMm": 11.0,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "reso",
+      "label": "RESONANCE",
+      "kind": "knob",
+      "xMm": 77.82,
+      "yMm": 79.5,
+      "diameterMm": 11.0,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "cutoff",
+      "label": "FREQUENCY CUTOFF",
+      "kind": "knob",
+      "xMm": 112.6,
+      "yMm": 69.45,
+      "diameterMm": 25.0,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "cabinFever",
+      "label": "CABIN FEVER",
+      "kind": "knob",
+      "xMm": 140.33,
+      "yMm": 99.96,
+      "diameterMm": 11.0,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "auxLevel",
+      "label": "AUX IN LEVEL",
+      "kind": "knob",
+      "xMm": 128.09,
+      "yMm": 30.85,
+      "diameterMm": 5.8,
+      "color": "#26272a",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#55565a",
+      "default": 5
+    },
+    {
+      "id": "bdTune",
+      "label": "BD TUNE",
+      "kind": "knob",
+      "xMm": 7.44,
+      "yMm": 49.69,
+      "diameterMm": 5.8,
+      "color": "#26272a",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#55565a",
+      "default": 5
+    },
+    {
+      "id": "sdTune",
+      "label": "SD TUNE",
+      "kind": "knob",
+      "xMm": 33.56,
+      "yMm": 49.69,
+      "diameterMm": 5.8,
+      "color": "#26272a",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#55565a",
+      "default": 5
+    },
+    {
+      "id": "bdFx",
+      "label": "BD FX",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 20.85,
+      "yMm": 45.3,
+      "diameterMm": 6.4,
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "axis": "horizontal"
+    },
+    {
+      "id": "sdFx",
+      "label": "SD FX",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 47.08,
+      "yMm": 45.3,
+      "diameterMm": 6.4,
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "axis": "horizontal"
+    },
+    {
+      "id": "tbFx",
+      "label": "TB FX",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 72.85,
+      "yMm": 45.3,
+      "diameterMm": 6.4,
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "axis": "horizontal"
+    },
+    {
+      "id": "hhFx",
+      "label": "HH FX",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 98.85,
+      "yMm": 45.3,
+      "diameterMm": 6.4,
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "axis": "horizontal"
+    },
+    {
+      "id": "mbCyFx",
+      "label": "MB/CY FX",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 124.73,
+      "yMm": 45.3,
+      "diameterMm": 6.4,
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "axis": "horizontal"
+    },
+    {
+      "id": "type",
+      "label": "TYPE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 139.76,
+      "yMm": 45.41,
+      "diameterMm": 9.6,
+      "color": "#1c1d20",
+      "bezel": "#111214"
+    },
+    {
+      "id": "tap",
+      "label": "TAP",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 139.76,
+      "yMm": 80.54,
+      "diameterMm": 9.6,
+      "color": "#1c1d20",
+      "bezel": "#111214"
+    },
+    {
+      "id": "bdButton",
+      "label": "BASS DRUM",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 12.53,
+      "yMm": 113.82,
+      "diameterMm": 9.6,
+      "color": "#d5d6d4",
+      "bezel": "#8d8f92"
+    },
+    {
+      "id": "sdButton",
+      "label": "SNARE DRUM",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 31.25,
+      "yMm": 113.82,
+      "diameterMm": 9.6,
+      "color": "#d5d6d4",
+      "bezel": "#8d8f92"
+    },
+    {
+      "id": "tbButton",
+      "label": "TAMBOURINE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 49.74,
+      "yMm": 113.82,
+      "diameterMm": 9.6,
+      "color": "#d5d6d4",
+      "bezel": "#8d8f92"
+    },
+    {
+      "id": "ohButton",
+      "label": "OPEN HH",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 68.11,
+      "yMm": 113.82,
+      "diameterMm": 9.6,
+      "color": "#d5d6d4",
+      "bezel": "#8d8f92"
+    },
+    {
+      "id": "chButton",
+      "label": "CLOSED HH",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 86.72,
+      "yMm": 113.82,
+      "diameterMm": 9.6,
+      "color": "#d5d6d4",
+      "bezel": "#8d8f92"
+    },
+    {
+      "id": "mbButton",
+      "label": "METAL BEAT",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 105.09,
+      "yMm": 113.82,
+      "diameterMm": 9.6,
+      "color": "#d5d6d4",
+      "bezel": "#8d8f92"
+    },
+    {
+      "id": "cyButton",
+      "label": "CYMBAL",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 123.58,
+      "yMm": 113.82,
+      "diameterMm": 9.6,
+      "color": "#d5d6d4",
+      "bezel": "#8d8f92"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.79,
+      "y": 2.66
+    },
+    {
+      "x": 144.73,
+      "y": 2.66
+    },
+    {
+      "x": 7.79,
+      "y": 125.61
+    },
+    {
+      "x": 144.73,
+      "y": 125.61
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.endorphin.es/modules/p/blck-noir",
+      "label": "Endorphin.es product page: HP, depth, current, faceplate colours and pictures"
+    },
+    {
+      "url": "https://endorphines.info/manuals/BLCK_Noir_manual.pdf",
+      "label": "Endorphin.es manual: jacks, controls, LEDs, CV ranges"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "ports": {
+        "ohTrig": {
+          "xMm": 82.67
+        },
+        "chTrig": {
+          "xMm": 64.18
+        }
+      },
+      "controls": {
+        "ohButton": {
+          "xMm": 86.72
+        },
+        "chButton": {
+          "xMm": 68.11
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver"
+}

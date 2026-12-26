@@ -1,0 +1,289 @@
+{
+  "id": "verbos-electronics/dual-four-pole",
+  "manufacturer": "Verbos Electronics",
+  "model": "Dual Four Pole",
+  "variant": "",
+  "hp": 21,
+  "panelHeightMm": 128.5,
+  "description": "A four-pole high-pass and a four-pole low-pass filter side by side, each with two reversible cutoff inputs and voltage-controlled resonance. With the high-pass feeding the low-pass it becomes a band-pass filter.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "depthMm": 26,
+  "powerSource": {
+    "url": "https://verboselectronics.com/dual-four-pole/",
+    "label": "Maker product page: +12v 40mA -12v 10mA"
+  },
+  "ports": [
+    {
+      "id": "hpOut",
+      "label": "Hipass output",
+      "xMm": 6.08,
+      "yMm": 15.04,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "lpOut",
+      "label": "Lowpass output",
+      "xMm": 99.22,
+      "yMm": 15.04,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "hpResCv",
+      "label": "Hipass resonance c.v.",
+      "xMm": 5.94,
+      "yMm": 74.76,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "lpResCv",
+      "label": "Lowpass resonance c.v.",
+      "xMm": 99.66,
+      "yMm": 74.32,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "hpIn",
+      "label": "Hipass input",
+      "xMm": 5.94,
+      "yMm": 112.93,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "hpCv1",
+      "label": "Hipass c.v. 1",
+      "xMm": 19.99,
+      "yMm": 112.93,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "hpCv2",
+      "label": "Hipass c.v. 2",
+      "xMm": 41.28,
+      "yMm": 112.93,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "lpCv1",
+      "label": "Lowpass c.v. 1",
+      "xMm": 64.89,
+      "yMm": 112.93,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "lpCv2",
+      "label": "Lowpass c.v. 2",
+      "xMm": 86.19,
+      "yMm": 112.64,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "lpIn",
+      "label": "Lowpass input",
+      "xMm": 99.95,
+      "yMm": 112.64,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "hpFreq",
+      "label": "Hipass frequency",
+      "xMm": 26.51,
+      "yMm": 36.29,
+      "kind": "knob",
+      "diameterMm": 29,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.8,
+      "mark": "none",
+      "skirt": {
+        "color": "#df3f2b",
+        "knob": 0.57,
+        "dot": "#f4f4f1",
+        "sign": "triangle"
+      }
+    },
+    {
+      "id": "lpFreq",
+      "label": "Lowpass frequency",
+      "xMm": 79.23,
+      "yMm": 36.15,
+      "kind": "knob",
+      "diameterMm": 29,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.8,
+      "mark": "none",
+      "skirt": {
+        "color": "#df3f2b",
+        "knob": 0.57,
+        "dot": "#f4f4f1",
+        "sign": "triangle"
+      }
+    },
+    {
+      "id": "hpRes",
+      "label": "Hipass resonance",
+      "xMm": 26.07,
+      "yMm": 74.61,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "lpRes",
+      "label": "Lowpass resonance",
+      "xMm": 79.67,
+      "yMm": 74.32,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76
+    },
+    {
+      "id": "hpCv1Amount",
+      "label": "Hipass c.v. 1 amount",
+      "xMm": 19.7,
+      "yMm": 97.17,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76,
+      "default": 5
+    },
+    {
+      "id": "hpCv2Amount",
+      "label": "Hipass c.v. 2 amount",
+      "xMm": 40.85,
+      "yMm": 97.17,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76,
+      "default": 5
+    },
+    {
+      "id": "lpCv1Amount",
+      "label": "Lowpass c.v. 1 amount",
+      "xMm": 65.33,
+      "yMm": 97.17,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76,
+      "default": 5
+    },
+    {
+      "id": "lpCv2Amount",
+      "label": "Lowpass c.v. 2 amount",
+      "xMm": 86.33,
+      "yMm": 97.17,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#d3d5d9",
+      "bodyColor": "#df3f2b",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#1c1d21",
+      "faceShare": 0.76,
+      "default": 5
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3.2
+    },
+    {
+      "x": 98.5,
+      "y": 3.2
+    },
+    {
+      "x": 7.5,
+      "y": 125.4
+    },
+    {
+      "x": 98.5,
+      "y": 125.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://verboselectronics.com/dual-four-pole/",
+      "label": "Maker product page: HP, current, front photo"
+    },
+    {
+      "url": "https://verboselectronics.com/tech-cards/Dual+Four+Pole+Tech+Card.pdf",
+      "label": "Maker's tech card: controls, jacks, normalling"
+    },
+    {
+      "url": "https://schneidersladen.de/en/verbos-electronics-dual-four-pole",
+      "label": "Dealer page, depth: HP 21 Depth 26 +12V 40 -12V 10"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

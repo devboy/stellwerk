@@ -1,0 +1,329 @@
+{
+  "id": "clank/chaos",
+  "manufacturer": "Clank",
+  "model": "Chaos",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "description": "A six channel random sequencer and clock, each channel with its own gate and voltage output, adjustable chance, timing and range, looping and quantising. It works as a source of drum patterns, melodies and modulation that can be narrowed from pure chance to a repeating loop.",
+  "does": [
+    "sequencer",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 115,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.clank.eu/s/Chaos-Manual-v117b.pdf",
+    "label": "Maker manual, power consumption: +12V: 115mA, -12V: 0mA, +5V: 0mA"
+  },
+  "ports": [
+    {
+      "id": "clockIn",
+      "label": "Clock In",
+      "xMm": 5.4,
+      "yMm": 16.2,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.7,
+      "nut": "round"
+    },
+    {
+      "id": "loopIn",
+      "label": "Loop In",
+      "xMm": 17.9,
+      "yMm": 16.2,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.7,
+      "nut": "round"
+    },
+    {
+      "id": "cvIn",
+      "label": "CV In",
+      "xMm": 30.4,
+      "yMm": 16.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "round"
+    },
+    {
+      "id": "chaosIn",
+      "label": "Chaos In",
+      "xMm": 43.3,
+      "yMm": 16.3,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.7,
+      "nut": "round"
+    },
+    {
+      "id": "clockOut",
+      "label": "Clock Out",
+      "xMm": 55.4,
+      "yMm": 16.1,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.7,
+      "nut": "round"
+    },
+    {
+      "id": "gate1",
+      "label": "Gate 1",
+      "xMm": 5.4,
+      "yMm": 30.2,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.7,
+      "nut": "round"
+    },
+    {
+      "id": "gate2",
+      "label": "Gate 2",
+      "xMm": 15.5,
+      "yMm": 30.2,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.7,
+      "nut": "round"
+    },
+    {
+      "id": "gate3",
+      "label": "Gate 3",
+      "xMm": 25.4,
+      "yMm": 30.2,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.7,
+      "nut": "round"
+    },
+    {
+      "id": "gate4",
+      "label": "Gate 4",
+      "xMm": 35.4,
+      "yMm": 30.2,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.7,
+      "nut": "round"
+    },
+    {
+      "id": "gate5",
+      "label": "Gate 5",
+      "xMm": 45.5,
+      "yMm": 30.2,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.7,
+      "nut": "round"
+    },
+    {
+      "id": "gate6",
+      "label": "Gate 6",
+      "xMm": 55.5,
+      "yMm": 30.2,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.7,
+      "nut": "round"
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 5.4,
+      "yMm": 44.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "round"
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 15.5,
+      "yMm": 44.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "round"
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "xMm": 25.4,
+      "yMm": 44.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "round"
+    },
+    {
+      "id": "cv4",
+      "label": "CV 4",
+      "xMm": 35.4,
+      "yMm": 44.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "round"
+    },
+    {
+      "id": "cv5",
+      "label": "CV 5",
+      "xMm": 45.5,
+      "yMm": 44.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "round"
+    },
+    {
+      "id": "cv6",
+      "label": "CV 6",
+      "xMm": 55.5,
+      "yMm": 44.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.7,
+      "nut": "round"
+    }
+  ],
+  "controls": [
+    {
+      "id": "probability",
+      "label": "Probability",
+      "xMm": 7.6,
+      "yMm": 78.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#17161a"
+    },
+    {
+      "id": "width",
+      "label": "Width / Ratchet",
+      "xMm": 22.7,
+      "yMm": 78.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#17161a"
+    },
+    {
+      "id": "time",
+      "label": "Time / Swing",
+      "xMm": 7.6,
+      "yMm": 94.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#17161a"
+    },
+    {
+      "id": "voltageWindow",
+      "label": "Voltage window",
+      "xMm": 22.7,
+      "yMm": 94.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#17161a"
+    },
+    {
+      "id": "loop",
+      "label": "Loop",
+      "xMm": 7.6,
+      "yMm": 110.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#eeeeee"
+    },
+    {
+      "id": "groundTranspose",
+      "label": "Ground transpose",
+      "xMm": 22.7,
+      "yMm": 110.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#17161a"
+    },
+    {
+      "id": "inputAssign",
+      "label": "Input assign / Channel settings",
+      "xMm": 35.4,
+      "yMm": 110.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.4,
+      "color": "#17161a"
+    },
+    {
+      "id": "quantSlew",
+      "label": "Quant / Slew",
+      "xMm": 45.5,
+      "yMm": 110.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.4,
+      "color": "#17161a"
+    },
+    {
+      "id": "memory",
+      "label": "Memory access / Copy",
+      "xMm": 55.5,
+      "yMm": 110.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.4,
+      "color": "#17161a"
+    },
+    {
+      "id": "encoder",
+      "label": "Channel / value encoder (push)",
+      "xMm": 45.4,
+      "yMm": 86.5,
+      "kind": "encoder",
+      "diameterMm": 17,
+      "color": "#1b1a1c",
+      "bodyColor": "#1b1a1c",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "mark": "none",
+      "grip": "smooth"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.1,
+      "y": 2.8
+    },
+    {
+      "x": 54.7,
+      "y": 2.8
+    },
+    {
+      "x": 6.1,
+      "y": 125.5
+    },
+    {
+      "x": 54.7,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.clank.eu/chaos",
+      "label": "Maker page: front picture, width, current"
+    },
+    {
+      "url": "https://www.clank.eu/s/Chaos-Manual-v117b.pdf",
+      "label": "Maker manual v1.17b: jacks, buttons, encoder, signal levels, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

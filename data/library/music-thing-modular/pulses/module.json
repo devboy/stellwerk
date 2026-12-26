@@ -1,0 +1,141 @@
+{
+  "id": "music-thing-modular/pulses",
+  "manufacturer": "Music Thing Modular",
+  "model": "Pulses Mk II",
+  "aliases": ["Pulses", "Turing Machine Pulses Expander"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "An expander for the Turing Machine that turns its sequence into eleven related rhythmic outputs, seven single steps and four combinations. The patterns change and lock together with the main module.",
+  "does": [
+    "sequencer"
+  ],
+  "ports": [
+    {
+      "id": "p1",
+      "label": "1",
+      "xMm": 4.99,
+      "yMm": 19.83,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "p12",
+      "label": "1+2",
+      "xMm": 14.49,
+      "yMm": 26.67,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "p2",
+      "label": "2",
+      "xMm": 4.99,
+      "yMm": 35,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "p24",
+      "label": "2+4",
+      "xMm": 14.49,
+      "yMm": 41.83,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "p3",
+      "label": "3",
+      "xMm": 4.99,
+      "yMm": 50.17,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "p4",
+      "label": "4",
+      "xMm": 4.99,
+      "yMm": 65.5,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "p5",
+      "label": "5",
+      "xMm": 4.99,
+      "yMm": 80.5,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "p47",
+      "label": "4+7",
+      "xMm": 14.49,
+      "yMm": 87.08,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "p6",
+      "label": "6",
+      "xMm": 4.99,
+      "yMm": 95.75,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "p1247",
+      "label": "1+2 4+7",
+      "xMm": 14.49,
+      "yMm": 102.67,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "p7",
+      "label": "7",
+      "xMm": 4.99,
+      "yMm": 111,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.musicthing.co.uk/Turing-Pulse-Expander/",
+      "label": "Maker product page: width, depth, current, functions, front drawing"
+    },
+    {
+      "url": "https://github.com/TomWhitwell/Turing-Pulse-Expander",
+      "label": "Maker repository: design files and description"
+    },
+    {
+      "url": "https://www.thonk.co.uk/wp-content/uploads/2016/04/Pulses_Mkii_Product-1.jpg",
+      "label": "Thonk, the maker's kit dealer: larger front drawing"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.33,
+      "y": 2.83
+    },
+    {
+      "x": 7.33,
+      "y": 125.08
+    }
+  ]
+}

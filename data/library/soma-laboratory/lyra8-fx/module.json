@@ -1,0 +1,341 @@
+{
+  "id": "soma-laboratory/lyra8-fx",
+  "manufacturer": "SOMA Laboratory",
+  "model": "Lyra8-FX",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "The effects section of the Lyra-8 synthesizer as a module: a lo-fi stereo-style double delay that can modulate its own time, followed by a distortion, both with CV inputs. Good for murky echoes, comb tones, chorus-like movement and broken-speaker grit.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 90,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://somasynths.com/lyra8fx_specs",
+    "label": "Maker specs page: +12V 90mA, -12V 20mA"
+  },
+  "ports": [
+    {
+      "id": "delayTimeCv",
+      "label": "Delay time CV",
+      "xMm": 49.9,
+      "yMm": 85.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "feedbackCv",
+      "label": "Delay feedback CV",
+      "xMm": 37.9,
+      "yMm": 98.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "driveCv",
+      "label": "Distortion drive CV",
+      "xMm": 62.2,
+      "yMm": 98.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "audioIn",
+      "label": "IN",
+      "xMm": 32.3,
+      "yMm": 111.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "delayOut",
+      "label": "DLY OUT",
+      "xMm": 49.9,
+      "yMm": 111.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "mainOut",
+      "label": "OUT",
+      "xMm": 67.6,
+      "yMm": 111.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "inLevel",
+      "label": "IN",
+      "xMm": 14.3,
+      "yMm": 15.6,
+      "kind": "knob",
+      "diameterMm": 18,
+      "color": "#d9dadb",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.58,
+      "default": 0
+    },
+    {
+      "id": "time1",
+      "label": "TIME1",
+      "xMm": 38.1,
+      "yMm": 15.6,
+      "kind": "knob",
+      "diameterMm": 18,
+      "color": "#d9dadb",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.58,
+      "default": 0
+    },
+    {
+      "id": "time2",
+      "label": "TIME2",
+      "xMm": 62,
+      "yMm": 15.6,
+      "kind": "knob",
+      "diameterMm": 18,
+      "color": "#d9dadb",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.58,
+      "default": 0
+    },
+    {
+      "id": "mixDelay",
+      "label": "MIX DLY",
+      "xMm": 14.3,
+      "yMm": 43.5,
+      "kind": "knob",
+      "diameterMm": 18,
+      "color": "#d9dadb",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.58,
+      "default": 0
+    },
+    {
+      "id": "mod1",
+      "label": "Delay 1 modulation depth",
+      "xMm": 38.1,
+      "yMm": 43.5,
+      "kind": "knob",
+      "diameterMm": 18,
+      "color": "#d9dadb",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.58,
+      "default": 0
+    },
+    {
+      "id": "mod2",
+      "label": "Delay 2 modulation depth",
+      "xMm": 62,
+      "yMm": 43.5,
+      "kind": "knob",
+      "diameterMm": 18,
+      "color": "#d9dadb",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.58,
+      "default": 0
+    },
+    {
+      "id": "mixDist",
+      "label": "MIX DIST",
+      "xMm": 86,
+      "yMm": 43.5,
+      "kind": "knob",
+      "diameterMm": 18,
+      "color": "#d9dadb",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.58,
+      "default": 0
+    },
+    {
+      "id": "feedback",
+      "label": "FB",
+      "xMm": 14.3,
+      "yMm": 71,
+      "kind": "knob",
+      "diameterMm": 18,
+      "color": "#d9dadb",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.58,
+      "default": 0
+    },
+    {
+      "id": "drive",
+      "label": "DRIVE",
+      "xMm": 86,
+      "yMm": 71,
+      "kind": "knob",
+      "diameterMm": 18,
+      "color": "#d9dadb",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.58,
+      "default": 0
+    },
+    {
+      "id": "feedbackCvAmount",
+      "label": "Delay feedback CV amount",
+      "xMm": 14.3,
+      "yMm": 98.8,
+      "kind": "knob",
+      "diameterMm": 18,
+      "color": "#d9dadb",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.58,
+      "default": 0
+    },
+    {
+      "id": "driveCvAmount",
+      "label": "Distortion drive CV amount",
+      "xMm": 86,
+      "yMm": 98.8,
+      "kind": "knob",
+      "diameterMm": 18,
+      "color": "#d9dadb",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.58,
+      "default": 0
+    },
+    {
+      "id": "modSource1",
+      "label": "Delay 1 modulation source",
+      "xMm": 38.1,
+      "yMm": 74,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 6,
+      "nut": "round",
+      "options": [
+        "CV",
+        "SELF"
+      ],
+      "default": "CV"
+    },
+    {
+      "id": "modSource2",
+      "label": "Delay 2 modulation source",
+      "xMm": 61.9,
+      "yMm": 74,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 6,
+      "nut": "round",
+      "options": [
+        "CV",
+        "SELF"
+      ],
+      "default": "CV"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://somasynths.com/lyra8fx_specs",
+      "label": "Maker specs page: 20HP, 40mm, current, list of knobs, switches and jacks"
+    },
+    {
+      "url": "https://somasynths.com/lyra8-fx",
+      "label": "Maker product page: front photos of both faceplate colours"
+    },
+    {
+      "url": "https://somasynths.com/wp-content/uploads/2019/08/LYRA8-FX-Description-768x851.jpg",
+      "label": "Maker's annotated panel picture: function of each part, switch positions"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.2,
+      "y": 3
+    },
+    {
+      "x": 93,
+      "y": 3
+    },
+    {
+      "x": 7.2,
+      "y": 125.5
+    },
+    {
+      "x": 93,
+      "y": 125.5
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver",
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

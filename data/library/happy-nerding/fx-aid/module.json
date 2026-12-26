@@ -2,7 +2,10 @@
   "id": "happy-nerding/fx-aid",
   "manufacturer": "Happy Nerding",
   "model": "FX AID",
-  "aliases": ["FX AID_black"],
+  "aliases": [
+    "FX AID (black & gold)",
+    "FX AID_black"
+  ],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,
@@ -28,7 +31,9 @@
       "yMm": 86.5,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 125
     },
     {
       "id": "dwCv",
@@ -37,7 +42,9 @@
       "yMm": 86.5,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 135
     },
     {
       "id": "inL",
@@ -46,7 +53,9 @@
       "yMm": 98.5,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 7.9
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 110
     },
     {
       "id": "inR",
@@ -55,7 +64,9 @@
       "yMm": 110.4,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 7.9
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 140
     },
     {
       "id": "outL",
@@ -64,7 +75,9 @@
       "yMm": 98.5,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 7.9
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 0
     },
     {
       "id": "outR",
@@ -73,7 +86,9 @@
       "yMm": 110.4,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 7.9
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 0
     }
   ],
   "controls": [
@@ -170,6 +185,10 @@
     {
       "id": "black",
       "name": "Black"
+    },
+    {
+      "id": "gold",
+      "name": "Black and gold"
     }
   ],
   "screws": [
@@ -194,6 +213,10 @@
     {
       "url": "https://happynerding.com/wp-content/uploads/2022/05/FxAidPro-04-08.pdf",
       "label": "Happy Nerding FX AID Pro manual: the outlined L/R pair is the input, the filled pair the output, as on the maker's other FX AID panel"
+    },
+    {
+      "url": "https://schneidersladen.de/en/happy-nerding-fx-aid-gold",
+      "label": "SchneidersLaden photo: black and gold faceplate, same layout"
     }
   ],
   "annotationStatus": "Places and sizes of jacks and controls are approximate.",

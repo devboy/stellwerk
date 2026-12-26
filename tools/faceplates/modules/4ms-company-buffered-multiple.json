@@ -1,0 +1,189 @@
+{
+ "variants": {
+  "4ms-company/buffered-multiple/silver": {
+   "panel": "#e6e6e4",
+   "ink": "#14141a",
+   "finish": "brushed",
+   "lamp": "#d9dcc4",
+   "frame": "#141418",
+   "edge": "#141418"
+  },
+  "4ms-company/buffered-multiple/black": {
+   "panel": "#101012",
+   "ink": "#f2f2ee",
+   "finish": "satin",
+   "lamp": "#d6d6d2",
+   "frame": "#101012",
+   "edge": "#f2f2ee"
+  }
+ },
+ "maker": "4ms",
+ "title": {
+  "text": " ",
+  "at": [
+   3,
+   127
+  ],
+  "cap": 0.1,
+  "length": 0.1
+ },
+ "sign": {
+  "at": [
+   7.6,
+   119.2
+  ],
+  "cap": 3.2,
+  "length": 7.5
+ },
+ "screwStyle": "slot",
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 12.4,
+   "y": 22,
+   "d": 3.6,
+   "color": "$lamp"
+  },
+  {
+   "x": 12.4,
+   "y": 70.6,
+   "d": 3.6,
+   "color": "$lamp"
+  }
+ ],
+ "print": [
+  {
+   "box": [
+    1.6,
+    10,
+    11.4,
+    47.6
+   ],
+   "fill": "$frame",
+   "radius": 2.5,
+   "free": true
+  },
+  {
+   "box": [
+    1.6,
+    10,
+    11.4,
+    47.6
+   ],
+   "radius": 2.5,
+   "color": "$edge",
+   "free": true
+  },
+  {
+   "box": [
+    1.6,
+    58.8,
+    11.4,
+    48.2
+   ],
+   "fill": "$frame",
+   "radius": 2.5,
+   "free": true
+  },
+  {
+   "box": [
+    1.6,
+    58.8,
+    11.4,
+    48.2
+   ],
+   "radius": 2.5,
+   "color": "$edge",
+   "free": true
+  },
+  {
+   "box": [
+    1.6,
+    10,
+    11.4,
+    11.6
+   ],
+   "fill": "#f2f2ee",
+   "radius": 2.2,
+   "free": true
+  },
+  {
+   "box": [
+    1.6,
+    58.8,
+    11.4,
+    11.6
+   ],
+   "fill": "#f2f2ee",
+   "radius": 2.2,
+   "free": true
+  },
+  {
+   "curve": [
+    [
+     13.4,
+     57.4
+    ],
+    [
+     13.4,
+     58.8
+    ],
+    [
+     12.7,
+     59.8
+    ],
+    [
+     11.3,
+     60.4
+    ]
+   ]
+  },
+  {
+   "shape": [
+    [
+     10.8,
+     60.7
+    ],
+    [
+     11.8,
+     59.5
+    ],
+    [
+     12.3,
+     60.8
+    ]
+   ],
+   "fill": "$ink"
+  },
+  {
+   "text": "BUFF",
+   "at": [
+    7.5,
+    110.3
+   ],
+   "cap": 2.3,
+   "length": 6.2,
+   "weight": 900
+  },
+  {
+   "text": "MULT",
+   "at": [
+    7.5,
+    113.5
+   ],
+   "cap": 2.3,
+   "length": 6.6,
+   "weight": 900
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ }
+}

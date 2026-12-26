@@ -1,0 +1,768 @@
+{
+  "id": "4ms-company/vca-matrix",
+  "manufacturer": "4ms Company",
+  "model": "VCA Matrix",
+  "aliases": [
+    "VCAM"
+  ],
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Matrix of sixteen voltage-controlled amplifiers that sends any mix of four audio or control inputs to four outputs, with a level knob, control input and latching mute button at every crossing. Useful as a performance mixer, signal router or modulation mixer.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 110,
+    "minus12Ma": 110,
+    "plus5Ma": 40
+  },
+  "powerSource": {
+    "url": "https://4mscompany.com/p.php?c=5&p=543",
+    "label": "Maker page: +12V 110mA with the 5V jumper internal (+5V 0), 80mA with it external (+5V 40mA); -12V 110mA. Larger figure per rail"
+  },
+  "ports": [
+    {
+      "id": "inA",
+      "label": "Input A",
+      "xMm": 20.2,
+      "yMm": 13.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "inB",
+      "label": "Input B",
+      "xMm": 20.2,
+      "yMm": 26.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "inC",
+      "label": "Input C",
+      "xMm": 20.2,
+      "yMm": 38.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "inD",
+      "label": "Input D",
+      "xMm": 20.2,
+      "yMm": 51.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out1",
+      "label": "Output 1",
+      "xMm": 35.2,
+      "yMm": 13.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out2",
+      "label": "Output 2",
+      "xMm": 60,
+      "yMm": 13.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out3",
+      "label": "Output 3",
+      "xMm": 85,
+      "yMm": 13.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out4",
+      "label": "Output 4",
+      "xMm": 109.4,
+      "yMm": 13.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvA1",
+      "label": "Control A1",
+      "xMm": 48.1,
+      "yMm": 23.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvA2",
+      "label": "Control A2",
+      "xMm": 73,
+      "yMm": 23.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvA3",
+      "label": "Control A3",
+      "xMm": 97.4,
+      "yMm": 23.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvA4",
+      "label": "Control A4",
+      "xMm": 122.4,
+      "yMm": 23.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvB1",
+      "label": "Control B1",
+      "xMm": 35.2,
+      "yMm": 34.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvB2",
+      "label": "Control B2",
+      "xMm": 60,
+      "yMm": 34.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvB3",
+      "label": "Control B3",
+      "xMm": 85,
+      "yMm": 34.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvB4",
+      "label": "Control B4",
+      "xMm": 109.6,
+      "yMm": 34.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvC1",
+      "label": "Control C1",
+      "xMm": 48.1,
+      "yMm": 45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvC2",
+      "label": "Control C2",
+      "xMm": 73,
+      "yMm": 45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvC3",
+      "label": "Control C3",
+      "xMm": 97.4,
+      "yMm": 45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvC4",
+      "label": "Control C4",
+      "xMm": 122.4,
+      "yMm": 45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvD1",
+      "label": "Control D1",
+      "xMm": 35.2,
+      "yMm": 55.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvD2",
+      "label": "Control D2",
+      "xMm": 60,
+      "yMm": 55.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvD3",
+      "label": "Control D3",
+      "xMm": 85,
+      "yMm": 55.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvD4",
+      "label": "Control D4",
+      "xMm": 109.6,
+      "yMm": 55.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "levelA1",
+      "label": "Level A1",
+      "xMm": 11.3,
+      "yMm": 69,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelA2",
+      "label": "Level A2",
+      "xMm": 30.4,
+      "yMm": 69,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelA3",
+      "label": "Level A3",
+      "xMm": 49.1,
+      "yMm": 69,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelA4",
+      "label": "Level A4",
+      "xMm": 67.7,
+      "yMm": 69,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelB1",
+      "label": "Level B1",
+      "xMm": 11.3,
+      "yMm": 82.7,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelB2",
+      "label": "Level B2",
+      "xMm": 30.4,
+      "yMm": 82.7,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelB3",
+      "label": "Level B3",
+      "xMm": 49.1,
+      "yMm": 82.7,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelB4",
+      "label": "Level B4",
+      "xMm": 67.7,
+      "yMm": 82.7,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelC1",
+      "label": "Level C1",
+      "xMm": 11.3,
+      "yMm": 96.3,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelC2",
+      "label": "Level C2",
+      "xMm": 30.4,
+      "yMm": 96.3,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelC3",
+      "label": "Level C3",
+      "xMm": 49.1,
+      "yMm": 96.3,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelC4",
+      "label": "Level C4",
+      "xMm": 67.7,
+      "yMm": 96.3,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelD1",
+      "label": "Level D1",
+      "xMm": 11.3,
+      "yMm": 110.2,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelD2",
+      "label": "Level D2",
+      "xMm": 30.4,
+      "yMm": 110.2,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelD3",
+      "label": "Level D3",
+      "xMm": 49.1,
+      "yMm": 110.2,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelD4",
+      "label": "Level D4",
+      "xMm": 67.7,
+      "yMm": 110.2,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "muteA1",
+      "label": "Mute A1",
+      "xMm": 83,
+      "yMm": 69,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "muteA2",
+      "label": "Mute A2",
+      "xMm": 96.7,
+      "yMm": 69,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "muteA3",
+      "label": "Mute A3",
+      "xMm": 110.3,
+      "yMm": 69,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "muteA4",
+      "label": "Mute A4",
+      "xMm": 124.2,
+      "yMm": 69,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "muteB1",
+      "label": "Mute B1",
+      "xMm": 83,
+      "yMm": 82.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "muteB2",
+      "label": "Mute B2",
+      "xMm": 96.7,
+      "yMm": 82.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "muteB3",
+      "label": "Mute B3",
+      "xMm": 110.3,
+      "yMm": 82.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "muteB4",
+      "label": "Mute B4",
+      "xMm": 124.2,
+      "yMm": 82.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "muteC1",
+      "label": "Mute C1",
+      "xMm": 83,
+      "yMm": 96.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "muteC2",
+      "label": "Mute C2",
+      "xMm": 96.7,
+      "yMm": 96.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "muteC3",
+      "label": "Mute C3",
+      "xMm": 110.3,
+      "yMm": 96.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "muteC4",
+      "label": "Mute C4",
+      "xMm": 124.2,
+      "yMm": 96.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "muteD1",
+      "label": "Mute D1",
+      "xMm": 83,
+      "yMm": 110.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "muteD2",
+      "label": "Mute D2",
+      "xMm": 96.7,
+      "yMm": 110.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "muteD3",
+      "label": "Mute D3",
+      "xMm": 110.3,
+      "yMm": 110.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "muteD4",
+      "label": "Mute D4",
+      "xMm": 124.2,
+      "yMm": 110.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 3.2
+    },
+    {
+      "x": 123.6,
+      "y": 3.2
+    },
+    {
+      "x": 7.7,
+      "y": 125.3
+    },
+    {
+      "x": 123.6,
+      "y": 125.3
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 6.7,
+      "y": 118.3,
+      "diameterMm": 4,
+      "color": "#3a3b3f",
+      "drive": "hex"
+    },
+    {
+      "x": 74.8,
+      "y": 118.3,
+      "diameterMm": 4,
+      "color": "#3a3b3f",
+      "drive": "hex"
+    },
+    {
+      "x": 126.5,
+      "y": 118.3,
+      "diameterMm": 4,
+      "color": "#3a3b3f",
+      "drive": "hex"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://4mscompany.com/p.php?c=5&p=543",
+      "label": "4ms product page: size, depth, current, front photo"
+    },
+    {
+      "url": "https://4mscompany.com/vcam/manual_2.0.pdf",
+      "label": "4ms VCA Matrix manual v2.0: jacks, knobs, mute buttons"
+    },
+    {
+      "url": "https://4mscompany.com/p.php?c=7&p=838",
+      "label": "4ms: black faceplate, photo of the bare panel used for positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "silver"
+}

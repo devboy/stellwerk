@@ -1,0 +1,186 @@
+{
+  "id": "instruo/vinca",
+  "manufacturer": "Instruō",
+  "model": "vincâ",
+  "aliases": ["vinca"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 42,
+  "description": "Two voltage controlled amplifiers that run side by side or cascaded: one is a four quadrant multiplier with bias and attenuverter, the other has a slider and a variable response curve. Several units can be chained through jacks on the back into a mixer.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.instruomodular.com/product/vinca/",
+    "label": "Instruō product page: +12V 30mA, -12V 30mA (manual: 30 and 25 mA)"
+  },
+  "ports": [
+    {
+      "id": "in1a",
+      "label": "IN 1A",
+      "xMm": 4.92,
+      "yMm": 14.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 15.33,
+      "yMm": 14.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "in1b",
+      "label": "IN 1B",
+      "xMm": 4.92,
+      "yMm": 35.08,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "cv",
+      "label": "CV",
+      "xMm": 4.92,
+      "yMm": 49.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 5.0,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 15.33,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "att",
+      "label": "INPUT ATTENUVERTER",
+      "xMm": 15.33,
+      "yMm": 27.92,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "bias",
+      "label": "INPUT BIAS",
+      "xMm": 15.33,
+      "yMm": 41.92,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "shape",
+      "label": "SHAPE",
+      "xMm": 15.33,
+      "yMm": 56.0,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 4.83,
+      "yMm": 59.25,
+      "kind": "switch",
+      "physicalType": "slide",
+      "travelMm": 5.2,
+      "options": [
+        "SERIES",
+        "PARALLEL"
+      ],
+      "default": "SERIES",
+      "diameterMm": 2.7,
+      "capWidthMm": 2.3,
+      "capLengthMm": 2.6,
+      "color": "#141416"
+    },
+    {
+      "id": "level",
+      "label": "LEVEL / CV AMOUNT",
+      "xMm": 10.17,
+      "yMm": 86.33,
+      "kind": "fader",
+      "default": 6.5,
+      "diameterMm": 2.8,
+      "travelMm": 37.5,
+      "capWidthMm": 2.4,
+      "capLengthMm": 4.5,
+      "color": "#1b1b1d",
+      "grip": "lit",
+      "markColor": "#f4f8ff"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.instruomodular.com/product/vinca/",
+      "label": "Instruō product page: depth 42 mm, current 30/30 mA, panel photo"
+    },
+    {
+      "url": "https://www.instruomodular.com/wp-content/uploads/2019/09/vinca-Manual-A5.pdf",
+      "label": "Instruō manual: HP, depth 35 mm, current 30/25 mA, inputs, outputs, controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.58,
+      "y": 2.6
+    },
+    {
+      "x": 7.58,
+      "y": 125.5
+    }
+  ]
+}

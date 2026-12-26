@@ -1,0 +1,126 @@
+{
+ "variants": {
+  "synthrotek/passive-mult": {
+   "panel": "#1a1a1c",
+   "ink": "#e8e8e6",
+   "line": "#b9bbbd",
+   "chip": "#c9cbcc",
+   "onChip": "#141416",
+   "finish": "powder"
+  }
+ },
+ "screwStyle": "oval",
+ "title": {
+  "text": "MULT",
+  "at": [
+   5.08,
+   7.6
+  ],
+  "cap": 2.2,
+  "length": 8.4,
+  "weight": 800
+ },
+ "sign": {
+  "at": [
+   5.08,
+   118.5
+  ],
+  "cap": 1.1,
+  "length": 8.6
+ },
+ "parts": [
+  {
+   "match": "in*",
+   "label": "IN *",
+   "gap": 0.5,
+   "labelCap": 1.4,
+   "labelLength": 5.4,
+   "labelColor": "$onChip"
+  },
+  {
+   "match": "out*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "box": [
+    0.9,
+    9.3,
+    8.36,
+    10.9
+   ],
+   "fill": "$chip",
+   "radius": 1.6
+  },
+  {
+   "box": [
+    0.9,
+    64.8,
+    8.36,
+    11.2
+   ],
+   "fill": "$chip",
+   "radius": 1.6
+  },
+  {
+   "line": [
+    [
+     5.08,
+     20.2
+    ],
+    [
+     5.08,
+     59
+    ]
+   ],
+   "color": "$line",
+   "weight": "rule"
+  },
+  {
+   "line": [
+    [
+     5.08,
+     76
+    ],
+    [
+     5.08,
+     108
+    ]
+   ],
+   "color": "$line",
+   "weight": "rule"
+  },
+  {
+   "line": [
+    [
+     5.08,
+     58
+    ],
+    [
+     5.08,
+     60
+    ]
+   ],
+   "color": "$line",
+   "weight": "rule"
+  },
+  {
+   "shape": [
+    [
+     2.3,
+     60.2
+    ],
+    [
+     7.86,
+     60.2
+    ],
+    [
+     5.08,
+     64.2
+    ]
+   ],
+   "fill": "$chip"
+  }
+ ]
+}

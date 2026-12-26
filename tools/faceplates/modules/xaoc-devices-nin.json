@@ -1,0 +1,180 @@
+{
+ "variants": {
+  "xaoc-devices/nin": {
+   "panel": "#dfe0e3",
+   "ink": "#1d1b20",
+   "finish": "brushed",
+   "black": "#1a1920",
+   "onBlack": "#f1f0f2",
+   "lamp": "#7d7f86"
+  }
+ },
+ "title": {
+  "text": "• NIN •",
+  "at": [
+   7.7,
+   7.1
+  ],
+  "cap": 2.9,
+  "length": 10
+ },
+ "sign": {
+  "at": [
+   7.8,
+   58.2
+  ],
+  "cap": 2
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "1973 EXPANDER",
+   "at": [
+    7.7,
+    10.6
+   ],
+   "cap": 1.9,
+   "length": 11.5
+  },
+  {
+   "text": "MANUAL TRIGS",
+   "at": [
+    3.7,
+    31.4
+   ],
+   "cap": 1.9,
+   "length": 10.8,
+   "rotate": -90
+  },
+  {
+   "line": [
+    [
+     7.3,
+     15.9
+    ],
+    [
+     5.9,
+     15.9
+    ],
+    [
+     5.9,
+     47.25
+    ],
+    [
+     7.3,
+     47.25
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "text": "A",
+   "at": [
+    10.85,
+    20.8
+   ],
+   "cap": 2
+  },
+  {
+   "text": "B",
+   "at": [
+    10.85,
+    31.25
+   ],
+   "cap": 2
+  },
+  {
+   "text": "C",
+   "at": [
+    10.85,
+    41.7
+   ],
+   "cap": 2
+  },
+  {
+   "text": "D",
+   "at": [
+    10.85,
+    52.15
+   ],
+   "cap": 2
+  },
+  {
+   "ring": [
+    7.65,
+    69.5
+   ],
+   "r": 5,
+   "free": true,
+   "weight": "hair"
+  },
+  {
+   "text": "ASGN2 A",
+   "at": [
+    7.65,
+    76.4
+   ],
+   "cap": 1.9,
+   "length": 6.4
+  },
+  {
+   "ring": [
+    7.65,
+    83.5
+   ],
+   "r": 5,
+   "free": true,
+   "weight": "hair"
+  },
+  {
+   "text": "ASGN2 B",
+   "at": [
+    7.65,
+    90.4
+   ],
+   "cap": 1.9,
+   "length": 6.4
+  },
+  {
+   "ring": [
+    7.65,
+    97.5
+   ],
+   "r": 5,
+   "free": true,
+   "weight": "hair"
+  },
+  {
+   "text": "ASGN2 C",
+   "at": [
+    7.65,
+    104.4
+   ],
+   "cap": 1.9,
+   "length": 6.4
+  },
+  {
+   "ring": [
+    7.65,
+    111.5
+   ],
+   "r": 5,
+   "free": true,
+   "weight": "hair"
+  },
+  {
+   "text": "ASGN2 D",
+   "at": [
+    7.65,
+    118.4
+   ],
+   "cap": 1.9,
+   "length": 6.4
+  }
+ ]
+}

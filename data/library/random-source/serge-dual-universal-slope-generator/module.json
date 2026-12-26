@@ -1,0 +1,464 @@
+{
+  "id": "random-source/serge-dual-universal-slope-generator",
+  "manufacturer": "Random*Source",
+  "model": "Serge Dual Universal Slope Generator",
+  "aliases": ["DSG", "DUSG", "Serge DSG mk2", "Dual Universal Slope Generator", "Serge Dual Universal Slope Generator (DUSG)"],
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Two voltage-controlled slope generators that serve as envelopes, LFOs, slew limiters, envelope followers or oscillators, depending on what is patched. Rise and fall have their own control voltage inputs.",
+  "does": [
+    "modulation",
+    "utility",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 90,
+    "minus12Ma": 80,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://serge-modular.com/serge_eurorack?mod=RS_DSG_E",
+    "label": "Maker page, assembled module: 90mA @ +12V, 80mA @ -12V"
+  },
+  "screws": [
+    {
+      "x": 8.25,
+      "y": 3.26
+    },
+    {
+      "x": 124.18,
+      "y": 3.26
+    },
+    {
+      "x": 7.82,
+      "y": 125.27
+    },
+    {
+      "x": 123.96,
+      "y": 125.27
+    }
+  ],
+  "ports": [
+    {
+      "id": "aOut",
+      "label": "A OUT",
+      "xMm": 15.2,
+      "yMm": 18.24,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "aPulse",
+      "label": "A PULSE",
+      "xMm": 35.6,
+      "yMm": 18.24,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "aEnd",
+      "label": "A END",
+      "xMm": 55.79,
+      "yMm": 18.24,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "aVOct",
+      "label": "A 1V/OCT",
+      "xMm": 15.2,
+      "yMm": 41.03,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "aIn",
+      "label": "A IN",
+      "xMm": 35.6,
+      "yMm": 41.03,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "aTrig",
+      "label": "A TRIG IN",
+      "xMm": 55.79,
+      "yMm": 41.03,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "aRiseCv",
+      "label": "A rise VC",
+      "xMm": 15.2,
+      "yMm": 64.04,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "aBothCv",
+      "label": "A both VC",
+      "xMm": 35.6,
+      "yMm": 64.04,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "aFallCv",
+      "label": "A fall VC",
+      "xMm": 55.79,
+      "yMm": 64.04,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "bOut",
+      "label": "B OUT",
+      "xMm": 76.2,
+      "yMm": 18.24,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "bBpOut",
+      "label": "B BP OUT",
+      "xMm": 96.39,
+      "yMm": 18.24,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "bEnd",
+      "label": "B END",
+      "xMm": 116.58,
+      "yMm": 18.24,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "bVOct",
+      "label": "B 1V/OCT",
+      "xMm": 76.2,
+      "yMm": 41.03,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "bIn",
+      "label": "B IN",
+      "xMm": 96.39,
+      "yMm": 41.03,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "bTrig",
+      "label": "B TRIG IN",
+      "xMm": 116.58,
+      "yMm": 41.03,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "bRiseCv",
+      "label": "B rise VC",
+      "xMm": 76.2,
+      "yMm": 64.04,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "bBothCv",
+      "label": "B both VC",
+      "xMm": 96.39,
+      "yMm": 64.04,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "bFallCv",
+      "label": "B fall VC",
+      "xMm": 116.58,
+      "yMm": 64.04,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "aRiseCvAmount",
+      "label": "A rise VC amount",
+      "xMm": 14.76,
+      "yMm": 87.06,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "aFallCvAmount",
+      "label": "A fall VC amount",
+      "xMm": 55.79,
+      "yMm": 87.06,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "aRise",
+      "label": "A RISE",
+      "xMm": 14.98,
+      "yMm": 109.85,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "aFall",
+      "label": "A FALL",
+      "xMm": 56.01,
+      "yMm": 109.85,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "aBoth",
+      "label": "A BOTH",
+      "xMm": 25.18,
+      "yMm": 75.33,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "both"
+      ],
+      "default": "off",
+      "diameterMm": 6.8
+    },
+    {
+      "id": "aCycle",
+      "label": "A CYCLE",
+      "xMm": 35.39,
+      "yMm": 86.62,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "cycle"
+      ],
+      "default": "off",
+      "diameterMm": 6.8
+    },
+    {
+      "id": "aRiseExpo",
+      "label": "A rise EXPO",
+      "xMm": 28.87,
+      "yMm": 109.42,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "lin",
+        "expo"
+      ],
+      "default": "lin",
+      "diameterMm": 6.8
+    },
+    {
+      "id": "aFallExpo",
+      "label": "A fall EXPO",
+      "xMm": 42.12,
+      "yMm": 109.42,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "lin",
+        "expo"
+      ],
+      "default": "lin",
+      "diameterMm": 6.8
+    },
+    {
+      "id": "bRiseCvAmount",
+      "label": "B rise VC amount",
+      "xMm": 76.2,
+      "yMm": 87.06,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "bFallCvAmount",
+      "label": "B fall VC amount",
+      "xMm": 117.45,
+      "yMm": 87.06,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "bRise",
+      "label": "B RISE",
+      "xMm": 76.2,
+      "yMm": 109.85,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "bFall",
+      "label": "B FALL",
+      "xMm": 118.1,
+      "yMm": 109.85,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "bBoth",
+      "label": "B BOTH",
+      "xMm": 85.97,
+      "yMm": 75.33,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "both"
+      ],
+      "default": "off",
+      "diameterMm": 6.8
+    },
+    {
+      "id": "bCycle",
+      "label": "B CYCLE",
+      "xMm": 96.18,
+      "yMm": 86.62,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "cycle"
+      ],
+      "default": "off",
+      "diameterMm": 6.8
+    },
+    {
+      "id": "bRiseExpo",
+      "label": "B rise EXPO",
+      "xMm": 89.66,
+      "yMm": 109.42,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "lin",
+        "expo"
+      ],
+      "default": "lin",
+      "diameterMm": 6.8
+    },
+    {
+      "id": "bFallExpo",
+      "label": "B fall EXPO",
+      "xMm": 102.69,
+      "yMm": 109.42,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "lin",
+        "expo"
+      ],
+      "default": "lin",
+      "diameterMm": 6.8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://serge-modular.com/serge_eurorack?mod=RS_DSG_E",
+      "label": "Maker page (DSG mk2): HP, depth, current, functions, front photo"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

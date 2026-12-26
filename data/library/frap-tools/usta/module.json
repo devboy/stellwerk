@@ -1,0 +1,641 @@
+{
+  "id": "frap-tools/usta",
+  "manufacturer": "Frap Tools",
+  "model": "USTA",
+  "variant": "",
+  "hp": 36,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "A four-track sequencer with sixteen stage encoders, two CV and two gate lanes per track, per-step chance and variable stage lengths. A small display and two CV inputs help shape patterns while they play.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 260,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://frap.tools/docs/MANUALONE.pdf",
+    "label": "Maker manual (Manualone), USTA specifications: current draw 260 mA on +12 V and 50 mA on -12 V."
+  },
+  "ports": [
+    {
+      "id": "clockIn",
+      "label": "Clock",
+      "xMm": 6.76,
+      "yMm": 13.97,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8
+    },
+    {
+      "id": "resetIn",
+      "label": "Reset / play",
+      "xMm": 19.22,
+      "yMm": 13.97,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "cvAIn",
+      "label": "CV A input",
+      "xMm": 137.99,
+      "yMm": 13.82,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "cvBIn",
+      "label": "CV B input",
+      "xMm": 150.45,
+      "yMm": 13.82,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "t1CvA",
+      "label": "Track 1 CV A",
+      "xMm": 163.36,
+      "yMm": 13.97,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "t1GateA",
+      "label": "Track 1 gate A",
+      "xMm": 175.51,
+      "yMm": 13.97,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "t1CvB",
+      "label": "Track 1 CV B",
+      "xMm": 163.36,
+      "yMm": 25.82,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "t1GateB",
+      "label": "Track 1 gate B",
+      "xMm": 175.51,
+      "yMm": 25.82,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "t2CvA",
+      "label": "Track 2 CV A",
+      "xMm": 163.36,
+      "yMm": 43.59,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "t2GateA",
+      "label": "Track 2 gate A",
+      "xMm": 175.51,
+      "yMm": 43.59,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "t2CvB",
+      "label": "Track 2 CV B",
+      "xMm": 163.36,
+      "yMm": 55.59,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "t2GateB",
+      "label": "Track 2 gate B",
+      "xMm": 175.51,
+      "yMm": 55.59,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "t3CvA",
+      "label": "Track 3 CV A",
+      "xMm": 163.36,
+      "yMm": 73.21,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "t3GateA",
+      "label": "Track 3 gate A",
+      "xMm": 175.51,
+      "yMm": 73.21,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "t3CvB",
+      "label": "Track 3 CV B",
+      "xMm": 163.36,
+      "yMm": 85.21,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "t3GateB",
+      "label": "Track 3 gate B",
+      "xMm": 175.51,
+      "yMm": 85.21,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "t4CvA",
+      "label": "Track 4 CV A",
+      "xMm": 163.36,
+      "yMm": 102.83,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "t4GateA",
+      "label": "Track 4 gate A",
+      "xMm": 175.51,
+      "yMm": 102.83,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "t4CvB",
+      "label": "Track 4 CV B",
+      "xMm": 163.36,
+      "yMm": 114.68,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "t4GateB",
+      "label": "Track 4 gate B",
+      "xMm": 175.51,
+      "yMm": 114.68,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "stage1",
+      "label": "Stage 1",
+      "xMm": 90,
+      "yMm": 18.68,
+      "kind": "encoder",
+      "mark": "none",
+      "color": "#16171a",
+      "bodyColor": "#0e0f11",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "diameterMm": 10
+    },
+    {
+      "id": "stage2",
+      "label": "Stage 2",
+      "xMm": 111.87,
+      "yMm": 23.85,
+      "kind": "encoder",
+      "mark": "none",
+      "color": "#16171a",
+      "bodyColor": "#0e0f11",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "diameterMm": 10
+    },
+    {
+      "id": "stage3",
+      "label": "Stage 3",
+      "xMm": 131.62,
+      "yMm": 34.78,
+      "kind": "encoder",
+      "mark": "none",
+      "color": "#16171a",
+      "bodyColor": "#0e0f11",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "diameterMm": 10
+    },
+    {
+      "id": "stage4",
+      "label": "Stage 4",
+      "xMm": 145.29,
+      "yMm": 52.86,
+      "kind": "encoder",
+      "mark": "none",
+      "color": "#16171a",
+      "bodyColor": "#0e0f11",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "diameterMm": 10
+    },
+    {
+      "id": "stage5",
+      "label": "Stage 5",
+      "xMm": 145.29,
+      "yMm": 75.64,
+      "kind": "encoder",
+      "mark": "none",
+      "color": "#16171a",
+      "bodyColor": "#0e0f11",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "diameterMm": 10
+    },
+    {
+      "id": "stage6",
+      "label": "Stage 6",
+      "xMm": 131.62,
+      "yMm": 93.72,
+      "kind": "encoder",
+      "mark": "none",
+      "color": "#16171a",
+      "bodyColor": "#0e0f11",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "diameterMm": 10
+    },
+    {
+      "id": "stage7",
+      "label": "Stage 7",
+      "xMm": 111.87,
+      "yMm": 104.35,
+      "kind": "encoder",
+      "mark": "none",
+      "color": "#16171a",
+      "bodyColor": "#0e0f11",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "diameterMm": 10
+    },
+    {
+      "id": "stage8",
+      "label": "Stage 8",
+      "xMm": 90,
+      "yMm": 110.12,
+      "kind": "encoder",
+      "mark": "none",
+      "color": "#16171a",
+      "bodyColor": "#0e0f11",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "diameterMm": 10
+    },
+    {
+      "id": "stage9",
+      "label": "Stage 9",
+      "xMm": 67.52,
+      "yMm": 110.12,
+      "kind": "encoder",
+      "mark": "none",
+      "color": "#16171a",
+      "bodyColor": "#0e0f11",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "diameterMm": 10
+    },
+    {
+      "id": "stage10",
+      "label": "Stage 10",
+      "xMm": 45.49,
+      "yMm": 104.35,
+      "kind": "encoder",
+      "mark": "none",
+      "color": "#16171a",
+      "bodyColor": "#0e0f11",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "diameterMm": 10
+    },
+    {
+      "id": "stage11",
+      "label": "Stage 11",
+      "xMm": 25.75,
+      "yMm": 93.72,
+      "kind": "encoder",
+      "mark": "none",
+      "color": "#16171a",
+      "bodyColor": "#0e0f11",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "diameterMm": 10
+    },
+    {
+      "id": "stage12",
+      "label": "Stage 12",
+      "xMm": 12.08,
+      "yMm": 75.64,
+      "kind": "encoder",
+      "mark": "none",
+      "color": "#16171a",
+      "bodyColor": "#0e0f11",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "diameterMm": 10
+    },
+    {
+      "id": "stage13",
+      "label": "Stage 13",
+      "xMm": 12.08,
+      "yMm": 52.86,
+      "kind": "encoder",
+      "mark": "none",
+      "color": "#16171a",
+      "bodyColor": "#0e0f11",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "diameterMm": 10
+    },
+    {
+      "id": "stage14",
+      "label": "Stage 14",
+      "xMm": 25.75,
+      "yMm": 34.78,
+      "kind": "encoder",
+      "mark": "none",
+      "color": "#16171a",
+      "bodyColor": "#0e0f11",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "diameterMm": 10
+    },
+    {
+      "id": "stage15",
+      "label": "Stage 15",
+      "xMm": 45.49,
+      "yMm": 23.85,
+      "kind": "encoder",
+      "mark": "none",
+      "color": "#16171a",
+      "bodyColor": "#0e0f11",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "diameterMm": 10
+    },
+    {
+      "id": "stage16",
+      "label": "Stage 16",
+      "xMm": 66.76,
+      "yMm": 18.68,
+      "kind": "encoder",
+      "mark": "none",
+      "color": "#16171a",
+      "bodyColor": "#0e0f11",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "diameterMm": 10
+    },
+    {
+      "id": "reset",
+      "label": "Reset",
+      "xMm": 7.37,
+      "yMm": 113.61,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 9,
+      "color": "#17181b"
+    },
+    {
+      "id": "play",
+      "label": "Play",
+      "xMm": 150.15,
+      "yMm": 113.61,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 9,
+      "color": "#17181b"
+    },
+    {
+      "id": "set",
+      "label": "Set all",
+      "xMm": 54.61,
+      "yMm": 47.54,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 5,
+      "color": "#e8e4da"
+    },
+    {
+      "id": "shift",
+      "label": "Shift all",
+      "xMm": 54.61,
+      "yMm": 55.59,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 5,
+      "color": "#e8e4da"
+    },
+    {
+      "id": "coarse",
+      "label": "Coarse",
+      "xMm": 54.61,
+      "yMm": 63.64,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 5,
+      "color": "#e8e4da"
+    },
+    {
+      "id": "pencil",
+      "label": "Pencil",
+      "xMm": 102.6,
+      "yMm": 50.28,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 5,
+      "color": "#e8e4da"
+    },
+    {
+      "id": "esc",
+      "label": "Esc",
+      "xMm": 112.63,
+      "yMm": 50.43,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 5,
+      "color": "#c8202c"
+    },
+    {
+      "id": "navigate",
+      "label": "Navigation encoder",
+      "xMm": 107.77,
+      "yMm": 64.55,
+      "kind": "encoder",
+      "mark": "none",
+      "color": "#f2f2ee",
+      "bodyColor": "#c8c9c6",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "diameterMm": 13
+    },
+    {
+      "id": "cvA",
+      "label": "CV A",
+      "xMm": 54.45,
+      "yMm": 78.68,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 4.8,
+      "color": "#2a2c31"
+    },
+    {
+      "id": "cvB",
+      "label": "CV B",
+      "xMm": 66.61,
+      "yMm": 78.68,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 4.8,
+      "color": "#2a2c31"
+    },
+    {
+      "id": "length",
+      "label": "Length",
+      "xMm": 78.61,
+      "yMm": 78.68,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 4.8,
+      "color": "#2a2c31"
+    },
+    {
+      "id": "gateA",
+      "label": "Gate A",
+      "xMm": 90.6,
+      "yMm": 78.68,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 4.8,
+      "color": "#2a2c31"
+    },
+    {
+      "id": "gateB",
+      "label": "Gate B",
+      "xMm": 102.76,
+      "yMm": 78.68,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 4.8,
+      "color": "#2a2c31"
+    },
+    {
+      "id": "track1",
+      "label": "Track 1",
+      "xMm": 60.38,
+      "yMm": 89.77,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 4.8,
+      "color": "#2a2c31"
+    },
+    {
+      "id": "track2",
+      "label": "Track 2",
+      "xMm": 72.38,
+      "yMm": 89.77,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 4.8,
+      "color": "#2a2c31"
+    },
+    {
+      "id": "track3",
+      "label": "Track 3",
+      "xMm": 84.38,
+      "yMm": 89.77,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 4.8,
+      "color": "#2a2c31"
+    },
+    {
+      "id": "track4",
+      "label": "Track 4",
+      "xMm": 96.83,
+      "yMm": 89.77,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "capFinish": "plastic",
+      "diameterMm": 4.8,
+      "color": "#2a2c31"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://frap.tools/products/usta/",
+      "label": "Maker product page: front picture"
+    },
+    {
+      "url": "https://frap.tools/docs/MANUALONE.pdf",
+      "label": "Maker manual (rev. 12, May 2024), USTA chapter: interface figure, width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.37,
+      "y": 3.19
+    },
+    {
+      "x": 175.21,
+      "y": 2.89
+    },
+    {
+      "x": 7.52,
+      "y": 125.77
+    },
+    {
+      "x": 175.21,
+      "y": 125.61
+    }
+  ],
+  "screens": [
+    {
+      "x": 63.11,
+      "y": 47.39,
+      "width": 31.44,
+      "height": 16.56,
+      "color": "#1b1d26"
+    }
+  ]
+}

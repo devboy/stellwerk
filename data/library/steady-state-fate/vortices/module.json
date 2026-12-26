@@ -1,0 +1,474 @@
+{
+  "id": "steady-state-fate/vortices",
+  "manufacturer": "Steady State Fate",
+  "model": "Vortices",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "A mixer with four mono channels with pan and crossfade and three stereo channels, built to saturate and compress like an old desk and tape machine. Good for gluing a whole patch together or adding warmth and grit to groups.",
+  "does": [
+    "mixer",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 110,
+    "minus12Ma": 105,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20220810052333/https://steadystatefate.com/products/vortices",
+    "label": "Steady State Fate product page (web archive): 110 mA +12V, 105 mA -12V, 0 mA 5V (manual agrees; depth from the manual, the page says 24 mm)"
+  },
+  "ports": [
+    {
+      "id": "masterL",
+      "label": "MASTER MIX L",
+      "xMm": 13.51,
+      "yMm": 15.82,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 54
+    },
+    {
+      "id": "monoL",
+      "label": "MONO MIXER L",
+      "xMm": 28.27,
+      "yMm": 15.82,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 160
+    },
+    {
+      "id": "xfadeOut",
+      "label": "X-FADE out",
+      "xMm": 40.64,
+      "yMm": 15.82,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "monoR",
+      "label": "MONO MIXER R",
+      "xMm": 53.1,
+      "yMm": 15.82,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 142
+    },
+    {
+      "id": "masterR",
+      "label": "MASTER MIX R",
+      "xMm": 67.85,
+      "yMm": 15.82,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 5
+    },
+    {
+      "id": "mAux1",
+      "label": "M-AUX 1",
+      "xMm": 6.96,
+      "yMm": 26.31,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 19
+    },
+    {
+      "id": "stAuxL",
+      "label": "ST-AUX L",
+      "xMm": 20.89,
+      "yMm": 26.31,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "stAuxR",
+      "label": "ST-AUX R",
+      "xMm": 60.55,
+      "yMm": 26.31,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "mAux2",
+      "label": "M-AUX 2",
+      "xMm": 74.32,
+      "yMm": 26.31,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 110
+    },
+    {
+      "id": "stereoL",
+      "label": "STEREO MIXER L",
+      "xMm": 34.25,
+      "yMm": 26.31,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 57
+    },
+    {
+      "id": "stereoR",
+      "label": "STEREO MIXER R",
+      "xMm": 47.03,
+      "yMm": 26.31,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 172
+    },
+    {
+      "id": "st1L",
+      "label": "1 L-IN",
+      "xMm": 6.96,
+      "yMm": 40.07,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 106
+    },
+    {
+      "id": "st1R",
+      "label": "1 R-IN",
+      "xMm": 20.15,
+      "yMm": 40.07,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 8
+    },
+    {
+      "id": "st2L",
+      "label": "2 L-IN",
+      "xMm": 34.17,
+      "yMm": 40.07,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 178
+    },
+    {
+      "id": "st2R",
+      "label": "2 R-IN",
+      "xMm": 47.2,
+      "yMm": 40.07,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "st3L",
+      "label": "3 L-IN",
+      "xMm": 61.29,
+      "yMm": 40.07,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "st3R",
+      "label": "3 R-IN",
+      "xMm": 74.32,
+      "yMm": 40.07,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 163
+    },
+    {
+      "id": "pan1Cv",
+      "label": "PAN 1 CV",
+      "xMm": 19.41,
+      "yMm": 107.85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 125
+    },
+    {
+      "id": "xfadeCv",
+      "label": "X-FADE CV",
+      "xMm": 40.48,
+      "yMm": 107.85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "pan4Cv",
+      "label": "PAN 4 CV",
+      "xMm": 61.62,
+      "yMm": 107.85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "mono1",
+      "label": "mono input 1",
+      "xMm": 8.76,
+      "yMm": 112.93,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "mono2",
+      "label": "mono input 2",
+      "xMm": 29.9,
+      "yMm": 112.93,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "mono3",
+      "label": "mono input 3",
+      "xMm": 51.05,
+      "yMm": 112.93,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 170
+    },
+    {
+      "id": "mono4",
+      "label": "mono input 4",
+      "xMm": 72.36,
+      "yMm": 112.93,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 5
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "stereo 1 level",
+      "kind": "knob",
+      "xMm": 12.78,
+      "yMm": 55.24,
+      "diameterMm": 10.98,
+      "color": "#e8e8e5",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.7,
+      "default": 5
+    },
+    {
+      "id": "level2",
+      "label": "stereo 2 level",
+      "kind": "knob",
+      "xMm": 41.38,
+      "yMm": 55.24,
+      "diameterMm": 10.98,
+      "color": "#e8e8e5",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.7,
+      "default": 5
+    },
+    {
+      "id": "level3",
+      "label": "stereo 3 level",
+      "kind": "knob",
+      "xMm": 69.49,
+      "yMm": 55.24,
+      "diameterMm": 10.98,
+      "color": "#e8e8e5",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.7,
+      "default": 5
+    },
+    {
+      "id": "pan1",
+      "label": "PAN 1",
+      "kind": "knob",
+      "xMm": 18.84,
+      "yMm": 76.21,
+      "diameterMm": 10.98,
+      "color": "#e8e8e5",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.7,
+      "default": 5
+    },
+    {
+      "id": "xfade",
+      "label": "X-FADE 2/3",
+      "kind": "knob",
+      "xMm": 41.05,
+      "yMm": 76.21,
+      "diameterMm": 10.98,
+      "color": "#e8e8e5",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.7,
+      "default": 5
+    },
+    {
+      "id": "pan4",
+      "label": "PAN 4",
+      "kind": "knob",
+      "xMm": 62.77,
+      "yMm": 76.21,
+      "diameterMm": 10.98,
+      "color": "#e8e8e5",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.7,
+      "default": 5
+    },
+    {
+      "id": "mono1Level",
+      "label": "mono 1 level",
+      "kind": "knob",
+      "xMm": 9.01,
+      "yMm": 92.69,
+      "diameterMm": 7.7,
+      "color": "#151517",
+      "bodyColor": "#151517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.85,
+      "default": 5
+    },
+    {
+      "id": "mono2Level",
+      "label": "mono 2 level",
+      "kind": "knob",
+      "xMm": 30.07,
+      "yMm": 92.69,
+      "diameterMm": 7.7,
+      "color": "#151517",
+      "bodyColor": "#151517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.85,
+      "default": 5
+    },
+    {
+      "id": "mono3Level",
+      "label": "mono 3 level",
+      "kind": "knob",
+      "xMm": 51.21,
+      "yMm": 92.69,
+      "diameterMm": 7.7,
+      "color": "#151517",
+      "bodyColor": "#151517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.85,
+      "default": 5
+    },
+    {
+      "id": "mono4Level",
+      "label": "mono 4 level",
+      "kind": "knob",
+      "xMm": 72.36,
+      "yMm": 92.69,
+      "diameterMm": 7.7,
+      "color": "#151517",
+      "bodyColor": "#151517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.85,
+      "default": 5
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.37,
+      "y": 2.95
+    },
+    {
+      "x": 7.37,
+      "y": 125.55
+    },
+    {
+      "x": 73.91,
+      "y": 2.95
+    },
+    {
+      "x": 73.91,
+      "y": 125.55
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20220810052333/https://steadystatefate.com/products/vortices",
+      "label": "Steady State Fate product page (web archive copy): 16 HP, 26 mm deep"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/files/ssf-vortices-manual.pdf",
+      "label": "Steady State Fate manual: jacks, controls, LEDs"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/products/ssf-vortices-v-cv_b36a6788-1573-46f7-a115-f38ad539257a.png",
+      "label": "Maker's product picture: front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

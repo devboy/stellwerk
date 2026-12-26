@@ -1,0 +1,453 @@
+{
+ "variants": {
+  "random-source/serge-wave-multipliers": {
+   "panel": "#d8d9da",
+   "ink": "#161517",
+   "black": "#161416",
+   "red": "#b3232e",
+   "white": "#fbfbf8",
+   "finish": "brushed"
+  }
+ },
+ "name": "WAVE MULTIPLIERS",
+ "title": {
+  "text": "WAVE MULTIPLIERS",
+  "at": [
+   45.45,
+   3.62
+  ],
+  "cap": 3.1,
+  "length": 39.71,
+  "weight": 600
+ },
+ "sign": {
+  "text": "SERGE MODULAR BY RANDOM*SOURCE",
+  "at": [
+   45.45,
+   125.33
+  ],
+  "cap": 2.3,
+  "length": 55.87,
+  "weight": 800
+ },
+ "screwStyle": "oval",
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "ring": [
+    15.1,
+    18.42
+   ],
+   "r": 5.6,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    35.64,
+    18.42
+   ],
+   "r": 5.6,
+   "fill": "$white",
+   "color": "$white"
+  },
+  {
+   "ring": [
+    15.1,
+    41.68
+   ],
+   "r": 5.6,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    76.41,
+    41.68
+   ],
+   "r": 5.6,
+   "fill": "$white",
+   "color": "$white"
+  },
+  {
+   "ring": [
+    15.1,
+    64.33
+   ],
+   "r": 5.6,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    35.64,
+    64.33
+   ],
+   "r": 5.6,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    56.02,
+    64.33
+   ],
+   "r": 5.6,
+   "fill": "$white",
+   "color": "$white"
+  },
+  {
+   "ring": [
+    15.1,
+    87.28
+   ],
+   "r": 5.6,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    35.64,
+    87.28
+   ],
+   "r": 5.6,
+   "fill": "$white",
+   "color": "$white"
+  },
+  {
+   "ring": [
+    56.02,
+    87.28
+   ],
+   "r": 5.6,
+   "fill": "$white",
+   "color": "$white"
+  },
+  {
+   "ring": [
+    15.1,
+    109.93
+   ],
+   "r": 5.6,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "ring": [
+    35.64,
+    109.93
+   ],
+   "r": 5.6,
+   "fill": "$black",
+   "color": "$black"
+  },
+  {
+   "box": [
+    5.13,
+    7.1,
+    80.94,
+    113.4
+   ],
+   "radius": 2.6,
+   "free": true
+  },
+  {
+   "line": [
+    [
+     5.29,
+     54.51
+    ],
+    [
+     66.14,
+     54.51
+    ],
+    [
+     66.14,
+     32.92
+    ],
+    [
+     86.07,
+     32.92
+    ]
+   ],
+   "radius": 3.4
+  },
+  {
+   "line": [
+    [
+     5.29,
+     78.67
+    ],
+    [
+     66.14,
+     78.67
+    ],
+    [
+     66.14,
+     99.36
+    ],
+    [
+     86.07,
+     99.36
+    ]
+   ],
+   "radius": 3.4
+  },
+  {
+   "line": [
+    [
+     43.04,
+     18.42
+    ],
+    [
+     48.02,
+     18.42
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     63.42,
+     18.42
+    ],
+    [
+     69.46,
+     18.42
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     22.8,
+     41.68
+    ],
+    [
+     28.09,
+     41.68
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     76.26,
+     50.74
+    ],
+    [
+     76.26,
+     55.87
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     76.26,
+     73.24
+    ],
+    [
+     76.26,
+     78.52
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     55.87,
+     96.34
+    ],
+    [
+     55.87,
+     101.17
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     63.42,
+     110.23
+    ],
+    [
+     69.46,
+     110.23
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "text": "OUT",
+   "at": [
+    15.1,
+    27.48
+   ],
+   "cap": 2.3,
+   "length": 6.34,
+   "weight": 500
+  },
+  {
+   "text": "VC",
+   "at": [
+    35.64,
+    27.48
+   ],
+   "cap": 2.3,
+   "length": 3.93,
+   "weight": 500
+  },
+  {
+   "text": "GAIN",
+   "at": [
+    76.26,
+    27.48
+   ],
+   "cap": 2.3,
+   "length": 7.85,
+   "weight": 500
+  },
+  {
+   "text": "IN",
+   "at": [
+    15.1,
+    50.43
+   ],
+   "cap": 2.3,
+   "length": 3.02,
+   "weight": 500
+  },
+  {
+   "text": "OUT",
+   "at": [
+    15.1,
+    73.39
+   ],
+   "cap": 2.3,
+   "length": 6.34,
+   "weight": 500
+  },
+  {
+   "text": "IN 1",
+   "at": [
+    35.33,
+    73.39
+   ],
+   "cap": 2.3,
+   "length": 6.04,
+   "weight": 500
+  },
+  {
+   "text": "IN 2",
+   "at": [
+    55.72,
+    73.39
+   ],
+   "cap": 2.3,
+   "length": 6.34,
+   "weight": 500
+  },
+  {
+   "text": "OUT 1",
+   "at": [
+    14.95,
+    96.34
+   ],
+   "cap": 2.3,
+   "length": 9.06,
+   "weight": 500
+  },
+  {
+   "text": "OUT 2",
+   "at": [
+    35.33,
+    96.34
+   ],
+   "cap": 2.3,
+   "length": 9.21,
+   "weight": 500
+  },
+  {
+   "text": "FOLD",
+   "at": [
+    75.95,
+    96.34
+   ],
+   "cap": 2.3,
+   "length": 7.85,
+   "weight": 500
+  },
+  {
+   "text": "IN 1",
+   "at": [
+    15.1,
+    118.99
+   ],
+   "cap": 2.3,
+   "length": 6.04,
+   "weight": 500
+  },
+  {
+   "text": "IN 2",
+   "at": [
+    35.33,
+    118.99
+   ],
+   "cap": 2.3,
+   "length": 6.34,
+   "weight": 500
+  },
+  {
+   "text": "VC",
+   "at": [
+    55.72,
+    118.99
+   ],
+   "cap": 2.3,
+   "length": 3.93,
+   "weight": 500
+  },
+  {
+   "text": "FOLD",
+   "at": [
+    75.95,
+    118.99
+   ],
+   "cap": 2.3,
+   "length": 7.85,
+   "weight": 500
+  },
+  {
+   "text": "HI",
+   "at": [
+    48.92,
+    38.2
+   ],
+   "cap": 2,
+   "length": 2.72,
+   "weight": 500
+  },
+  {
+   "text": "LO",
+   "at": [
+    48.92,
+    44.55
+   ],
+   "cap": 2,
+   "length": 3.17,
+   "weight": 500
+  }
+ ]
+}

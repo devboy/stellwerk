@@ -1,0 +1,95 @@
+{
+  "id": "zlob/diode-chaos",
+  "manufacturer": "Złob",
+  "model": "Diode Chaos",
+  "variant": "",
+  "hp": 3,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "A chaotic voltage source built on a simple circuit with a light-emitting diode, giving three related wandering signals and irregular triggers, from very slow drift up to audio rate on some outputs. A source of movement that never quite repeats.",
+  "does": [
+    "modulation",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://zlobmodular.com/product/diode-chaos",
+    "label": "Maker page: +12v: 10mA, -12v: 10mA"
+  },
+  "ports": [
+    {
+      "id": "x",
+      "label": "X",
+      "xMm": 7.5,
+      "yMm": 43.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "y",
+      "label": "Y",
+      "xMm": 7.5,
+      "yMm": 67.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "z",
+      "label": "Z",
+      "xMm": 7.5,
+      "yMm": 91.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 7.5,
+      "yMm": 114.7,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "rate",
+      "label": "RATE",
+      "xMm": 7.5,
+      "yMm": 15.1,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#17181a",
+      "bodyColor": "#17181a",
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "grip": "faceted",
+      "flutes": 6
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://zlobmodular.com/product/diode-chaos",
+      "label": "Maker product page: 3HP, depth 45mm, current, outputs, front photo"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ],
+  "screwColor": "#222224",
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

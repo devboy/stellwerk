@@ -1,0 +1,219 @@
+{
+  "id": "xaoc-devices/poti-ii",
+  "manufacturer": "Xaoc Devices",
+  "model": "Poti II",
+  "aliases": ["Poti 2", "Poti II 1974"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "Expander for the Batumi II that adds per-channel level controls for its sine, assignable and control voltage signals and four inputs that reshape the waveforms. It draws its power from Batumi II and does nothing on its own.",
+  "does": [
+    "utility",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20251214133803/http://xaocdevices.com/manuals/xaoc_batumi2_poti2_manual_A4.pdf",
+    "label": "Manual: Poti II total current draw +10mA / -0mA, drawn from Batumi II"
+  },
+  "ports": [
+    {
+      "id": "shapeA",
+      "label": "SHAPE A",
+      "xMm": 5.82,
+      "yMm": 69.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "shapeB",
+      "label": "SHAPE B",
+      "xMm": 5.82,
+      "yMm": 83.59,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "shapeC",
+      "label": "SHAPE C",
+      "xMm": 5.82,
+      "yMm": 97.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "shapeD",
+      "label": "SHAPE D",
+      "xMm": 5.82,
+      "yMm": 111.62,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "channelSelect",
+      "label": "CHANNEL SELECT",
+      "xMm": 15.41,
+      "yMm": 16.06,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3,
+      "color": "#1a1920"
+    },
+    {
+      "id": "cvAttenuation",
+      "label": "FRQ·PH·RTO CV",
+      "xMm": 14.01,
+      "yMm": 27.54,
+      "kind": "knob",
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2",
+      "default": 10,
+      "diameterMm": 6
+    },
+    {
+      "id": "sineOut",
+      "label": "SINE OUT",
+      "xMm": 14.01,
+      "yMm": 41.55,
+      "kind": "knob",
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2",
+      "default": 10,
+      "diameterMm": 6
+    },
+    {
+      "id": "asgnOut",
+      "label": "ASGN OUT",
+      "xMm": 14.01,
+      "yMm": 55.56,
+      "kind": "knob",
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2",
+      "default": 10,
+      "diameterMm": 6
+    },
+    {
+      "id": "destA",
+      "label": "SHAPE A DESTINATION",
+      "xMm": 15.32,
+      "yMm": 69.58,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "RECT",
+        "ASGN",
+        "SINE"
+      ],
+      "default": "RECT",
+      "travelMm": 5.8,
+      "diameterMm": 2.6,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.2,
+      "color": "#1a1920"
+    },
+    {
+      "id": "destB",
+      "label": "SHAPE B DESTINATION",
+      "xMm": 15.32,
+      "yMm": 83.59,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "RECT",
+        "ASGN",
+        "SINE"
+      ],
+      "default": "RECT",
+      "travelMm": 5.8,
+      "diameterMm": 2.6,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.2,
+      "color": "#1a1920"
+    },
+    {
+      "id": "destC",
+      "label": "SHAPE C DESTINATION",
+      "xMm": 15.32,
+      "yMm": 97.6,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "RECT",
+        "ASGN",
+        "SINE"
+      ],
+      "default": "RECT",
+      "travelMm": 5.8,
+      "diameterMm": 2.6,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.2,
+      "color": "#1a1920"
+    },
+    {
+      "id": "destD",
+      "label": "SHAPE D DESTINATION",
+      "xMm": 15.32,
+      "yMm": 111.62,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "RECT",
+        "ASGN",
+        "SINE"
+      ],
+      "default": "RECT",
+      "travelMm": 5.8,
+      "diameterMm": 2.6,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.2,
+      "color": "#1a1920"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20231211094824/http://xaocdevices.com/main/poti2/",
+      "label": "Xaoc Devices product page, archived copy: panel photo"
+    },
+    {
+      "url": "https://web.archive.org/web/20251214133803/http://xaocdevices.com/manuals/xaoc_batumi2_poti2_manual_A4.pdf",
+      "label": "Xaoc Devices Batumi II and Poti II manual rev. 1974/2.1, archived copy: 4 HP, 32 mm, +10/-0 mA, jacks, controls, panel drawing"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.46,
+      "y": 2.95
+    },
+    {
+      "x": 7.46,
+      "y": 125.47
+    }
+  ]
+}

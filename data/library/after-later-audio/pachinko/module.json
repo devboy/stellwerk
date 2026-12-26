@@ -1,0 +1,417 @@
+{
+  "id": "after-later-audio/pachinko",
+  "manufacturer": "After Later Audio",
+  "model": "Pachinko",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "description": "A narrower take on Mutable Instruments Marbles that draws random gates and voltages from a clock, with controls for how often patterns repeat, how far values spread and how much the timing wobbles.",
+  "does": [
+    "modulation",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 80,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20250809205946/https://afterlateraudio.com/products/pachinko",
+    "label": "Maker shop page (archived): 12V: 80mA, -12V: 20mA"
+  },
+  "ports": [
+    {
+      "id": "tBiasCv",
+      "label": "T BIAS",
+      "xMm": 10.41,
+      "yMm": 87.32,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "jitterCv",
+      "label": "JITTER",
+      "xMm": 22.53,
+      "yMm": 87.32,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "stepsCv",
+      "label": "STEPS",
+      "xMm": 38.95,
+      "yMm": 87.32,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 120
+    },
+    {
+      "id": "xBiasCv",
+      "label": "X BIAS",
+      "xMm": 50.94,
+      "yMm": 87.32,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 15
+    },
+    {
+      "id": "dejaVuCv",
+      "label": "DEJA VU",
+      "xMm": 5.46,
+      "yMm": 98.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "tClock",
+      "label": "T CLK",
+      "xMm": 15.49,
+      "yMm": 98.26,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 140
+    },
+    {
+      "id": "rateCv",
+      "label": "RATE",
+      "xMm": 25.66,
+      "yMm": 98.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "spreadCv",
+      "label": "SPRD",
+      "xMm": 35.69,
+      "yMm": 98.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "xClock",
+      "label": "X CLK",
+      "xMm": 45.86,
+      "yMm": 98.26,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "x3",
+      "label": "X3",
+      "xMm": 56.15,
+      "yMm": 98.26,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "t1",
+      "label": "T1",
+      "xMm": 5.46,
+      "yMm": 112.08,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "t2",
+      "label": "T2",
+      "xMm": 15.49,
+      "yMm": 112.08,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "t3",
+      "label": "T3",
+      "xMm": 25.66,
+      "yMm": 112.08,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "y",
+      "label": "Y",
+      "xMm": 35.69,
+      "yMm": 112.08,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 110
+    },
+    {
+      "id": "x1",
+      "label": "X1",
+      "xMm": 45.86,
+      "yMm": 112.08,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "x2",
+      "label": "X2",
+      "xMm": 56.15,
+      "yMm": 112.08,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 160
+    }
+  ],
+  "controls": [
+    {
+      "id": "rate",
+      "label": "RATE",
+      "kind": "knob",
+      "xMm": 12.76,
+      "yMm": 16.68,
+      "default": 5,
+      "diameterMm": 9.64,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "smooth",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "spread",
+      "label": "SPREAD",
+      "kind": "knob",
+      "xMm": 48.73,
+      "yMm": 16.68,
+      "default": 5,
+      "diameterMm": 9.64,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "smooth",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "dejaVu",
+      "label": "DEJA VU",
+      "kind": "knob",
+      "xMm": 30.87,
+      "yMm": 26.98,
+      "default": 5,
+      "diameterMm": 10.43,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "smooth",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "tBias",
+      "label": "BIAS (T)",
+      "kind": "knob",
+      "xMm": 12.76,
+      "yMm": 42.36,
+      "default": 5,
+      "diameterMm": 9.64,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "smooth",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "xBias",
+      "label": "BIAS (X)",
+      "kind": "knob",
+      "xMm": 48.73,
+      "yMm": 42.36,
+      "default": 5,
+      "diameterMm": 9.64,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "smooth",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "length",
+      "label": "LENGTH",
+      "kind": "knob",
+      "xMm": 30.61,
+      "yMm": 57.86,
+      "default": 5,
+      "diameterMm": 9.12,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "smooth",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "jitter",
+      "label": "JITTER",
+      "kind": "knob",
+      "xMm": 12.89,
+      "yMm": 68.16,
+      "default": 5,
+      "diameterMm": 9.12,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "smooth",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "steps",
+      "label": "STEPS",
+      "kind": "knob",
+      "xMm": 48.73,
+      "yMm": 68.16,
+      "default": 5,
+      "diameterMm": 9.12,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "smooth",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "tLamp",
+      "label": "T",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 23.96,
+      "yMm": 13.55,
+      "diameterMm": 6.26,
+      "color": "#77777a"
+    },
+    {
+      "id": "xLamp",
+      "label": "X",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 36.74,
+      "yMm": 13.55,
+      "diameterMm": 6.26,
+      "color": "#77777a"
+    },
+    {
+      "id": "tModel",
+      "label": "T model",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 5.2,
+      "yMm": 29.19,
+      "diameterMm": 4.69,
+      "color": "#18181b"
+    },
+    {
+      "id": "xMode",
+      "label": "X mode",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 56.02,
+      "yMm": 29.19,
+      "diameterMm": 4.69,
+      "color": "#18181b"
+    },
+    {
+      "id": "tRange",
+      "label": "T range",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 5.2,
+      "yMm": 55,
+      "diameterMm": 4.69,
+      "color": "#18181b"
+    },
+    {
+      "id": "xRange",
+      "label": "X range",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 56.02,
+      "yMm": 55,
+      "diameterMm": 4.69,
+      "color": "#18181b"
+    },
+    {
+      "id": "xExternal",
+      "label": "X external",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 30.61,
+      "yMm": 74.81,
+      "diameterMm": 4.69,
+      "color": "#18181b"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.8,
+      "y": 3.13
+    },
+    {
+      "x": 53.42,
+      "y": 3.13
+    },
+    {
+      "x": 8.06,
+      "y": 125.5
+    },
+    {
+      "x": 53.68,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250809205946/https://afterlateraudio.com/products/pachinko",
+      "label": "Maker shop page (archived; the live shop answered 429): 12 HP, current, photo. No depth stated"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

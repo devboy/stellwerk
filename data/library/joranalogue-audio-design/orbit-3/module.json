@@ -1,0 +1,303 @@
+{
+  "id": "joranalogue-audio-design/orbit-3",
+  "manufacturer": "Joranalogue Audio Design",
+  "model": "Orbit 3",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "A voltage-controlled chaos oscillator built on a double-scroll circuit, usable from very slow modulation to audio. It offers six phase-shifted outputs around two movable equilibrium points, plus a gate that follows which point is being orbited.",
+  "does": [
+    "source",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 65,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/orbit-3-user-manual.pdf",
+    "label": "Maker manual, maximum current draw: +12 V: 70 mA, -12 V: 65 mA"
+  },
+  "ports": [
+    {
+      "id": "freqCv",
+      "label": "FREQ.",
+      "xMm": 5.15,
+      "yMm": 84.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "epNegCv",
+      "label": "EP−",
+      "xMm": 5.15,
+      "yMm": 98.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 5.15,
+      "yMm": 112,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "distCv",
+      "label": "DIST.",
+      "xMm": 45.2,
+      "yMm": 84.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "epPosCv",
+      "label": "EP+",
+      "xMm": 45.2,
+      "yMm": 98.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "epOut",
+      "label": "EP",
+      "xMm": 45.2,
+      "yMm": 112,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "xPos",
+      "label": "+X",
+      "xMm": 15.35,
+      "yMm": 91.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "xNeg",
+      "label": "−X",
+      "xMm": 15.35,
+      "yMm": 112,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "yPos",
+      "label": "+Y",
+      "xMm": 25.45,
+      "yMm": 91.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "yNeg",
+      "label": "−Y",
+      "xMm": 25.45,
+      "yMm": 112,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "zPos",
+      "label": "+Z",
+      "xMm": 35.6,
+      "yMm": 91.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "zNeg",
+      "label": "−Z",
+      "xMm": 35.6,
+      "yMm": 112,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "xMm": 10.15,
+      "yMm": 23.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "distribution",
+      "label": "DISTRIBUTION",
+      "xMm": 40.6,
+      "yMm": 23.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "freqMod",
+      "label": "FREQ. MOD.",
+      "xMm": 10.15,
+      "yMm": 43.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "distMod",
+      "label": "DIST. MOD.",
+      "xMm": 40.6,
+      "yMm": 43.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "epNegPos",
+      "label": "Equilibrium point −",
+      "xMm": 10.15,
+      "yMm": 64.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "epPosPos",
+      "label": "Equilibrium point +",
+      "xMm": 40.6,
+      "yMm": 64.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "range",
+      "label": "Range",
+      "xMm": 25.55,
+      "yMm": 23.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LOW",
+        "AUDIO"
+      ],
+      "default": "AUDIO",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "tameWild",
+      "label": "TAME/WILD",
+      "xMm": 25.55,
+      "yMm": 43.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "WILD",
+        "TAME"
+      ],
+      "default": "TAME",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "vOctTrim",
+      "label": "V/OCT. trimmer",
+      "xMm": 25.55,
+      "yMm": 54,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 2.8,
+      "color": "#b8914a",
+      "bodyColor": "#a07c38",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "mark": "line",
+      "markColor": "#4a3810"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.55,
+      "y": 2.65
+    },
+    {
+      "x": 43.25,
+      "y": 2.65
+    },
+    {
+      "x": 7.55,
+      "y": 125.9
+    },
+    {
+      "x": 43.25,
+      "y": 125.9
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/orbit-3-user-manual.pdf",
+      "label": "Maker manual: width, depth, current, jacks, controls, ranges"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/products/orbit-3-front-wide.png",
+      "label": "Maker front picture: positions, labels, colours"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

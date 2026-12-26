@@ -1,0 +1,369 @@
+{
+  "id": "modbap-modular/osiris",
+  "manufacturer": "Modbap Modular",
+  "model": "Osiris",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 28,
+  "description": "A digital wavetable oscillator that scans a two-dimensional table, with a sub oscillator, several waveshaping and phase-modulation modes, adjustable lo-fi character and a built-in VCA with decay. It can play as a plucked voice on its own or drone.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 64,
+    "minus12Ma": 64,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/0597/8665/7952/files/UserManual_Osiris_v1_0.pdf",
+    "label": "Maker manual: +12V 50mA and -12V 50mA (64mA peak on power up), 5V 0mA"
+  },
+  "ports": [
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 24.4,
+      "yMm": 89.2,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 35.6,
+      "yMm": 89.2,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "waveXCv",
+      "label": "WAVE X",
+      "xMm": 7.8,
+      "yMm": 101.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "subVOct",
+      "label": "SUB V/OCT",
+      "xMm": 18.8,
+      "yMm": 101.5,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "timbreModeCv",
+      "label": "T. MODE",
+      "xMm": 30.4,
+      "yMm": 101.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "fidelityCv",
+      "label": "FIDELITY",
+      "xMm": 41.5,
+      "yMm": 101.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "subOut",
+      "label": "SUB",
+      "xMm": 52.8,
+      "yMm": 101.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "waveYCv",
+      "label": "WAVE Y",
+      "xMm": 7.8,
+      "yMm": 114.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "subWaveCv",
+      "label": "SUB WAVE",
+      "xMm": 18.8,
+      "yMm": 114.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "timbreAmtCv",
+      "label": "T. AMT",
+      "xMm": 30.4,
+      "yMm": 114.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "decayCv",
+      "label": "DECAY",
+      "xMm": 41.5,
+      "yMm": 114.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "mixOut",
+      "label": "MIX",
+      "xMm": 52.8,
+      "yMm": 114.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "waveX",
+      "label": "WAVE X",
+      "xMm": 10.3,
+      "yMm": 19.3,
+      "kind": "knob",
+      "diameterMm": 17.5,
+      "color": "#f3f3f0",
+      "bodyColor": "#1b1c20",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f3f3f0",
+      "faceShare": 0.63
+    },
+    {
+      "id": "waveY",
+      "label": "WAVE Y",
+      "xMm": 49.9,
+      "yMm": 19.3,
+      "kind": "knob",
+      "diameterMm": 17.5,
+      "color": "#f3f3f0",
+      "bodyColor": "#1b1c20",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f3f3f0",
+      "faceShare": 0.63
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 10.3,
+      "yMm": 40.5,
+      "kind": "knob",
+      "diameterMm": 12,
+      "color": "#f3f3f0",
+      "bodyColor": "#1b1c20",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f3f3f0",
+      "faceShare": 0.63
+    },
+    {
+      "id": "timbreMode",
+      "label": "TIMBRE MODE",
+      "xMm": 10.3,
+      "yMm": 60.5,
+      "kind": "knob",
+      "diameterMm": 12,
+      "color": "#f3f3f0",
+      "bodyColor": "#1b1c20",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f3f3f0",
+      "faceShare": 0.63
+    },
+    {
+      "id": "timbreAmt",
+      "label": "TIMBRE AMT",
+      "xMm": 50.6,
+      "yMm": 60.5,
+      "kind": "knob",
+      "diameterMm": 12,
+      "color": "#f3f3f0",
+      "bodyColor": "#1b1c20",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f3f3f0",
+      "faceShare": 0.63
+    },
+    {
+      "id": "fidelity",
+      "label": "FIDELITY",
+      "xMm": 10.6,
+      "yMm": 78.6,
+      "kind": "knob",
+      "diameterMm": 11,
+      "color": "#f3f3f0",
+      "bodyColor": "#1b1c20",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f3f3f0",
+      "faceShare": 0.63
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 50.8,
+      "yMm": 78.6,
+      "kind": "knob",
+      "diameterMm": 11.2,
+      "color": "#f3f3f0",
+      "bodyColor": "#1b1c20",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f3f3f0",
+      "faceShare": 0.63
+    },
+    {
+      "id": "subWave",
+      "label": "SUB WAVE",
+      "xMm": 50.6,
+      "yMm": 41.0,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 1,
+      "startDeg": -131,
+      "endDeg": 131,
+      "diameterMm": 12,
+      "color": "#f3f3f0",
+      "bodyColor": "#1b1c20",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f3f3f0",
+      "faceShare": 0.63
+    },
+    {
+      "id": "fineTune",
+      "label": "FINE TUNE",
+      "xMm": 30.1,
+      "yMm": 37.1,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#131417",
+      "bodyColor": "#131417",
+      "mark": "line",
+      "markColor": "#f3f3f0",
+      "default": 5
+    },
+    {
+      "id": "subMix",
+      "label": "SUB MIX",
+      "xMm": 30.1,
+      "yMm": 51.5,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#131417",
+      "bodyColor": "#131417",
+      "mark": "line",
+      "markColor": "#f3f3f0",
+      "default": 0
+    },
+    {
+      "id": "vca",
+      "label": "VCA",
+      "xMm": 30.1,
+      "yMm": 66.0,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#131417",
+      "bodyColor": "#131417",
+      "mark": "line",
+      "markColor": "#f3f3f0",
+      "default": 0
+    },
+    {
+      "id": "bankShift",
+      "label": "BANK / SHIFT",
+      "xMm": 30.1,
+      "yMm": 25.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f1f1ee"
+    },
+    {
+      "id": "trigger",
+      "label": "TRIGGER",
+      "xMm": 30.1,
+      "yMm": 76.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f1f1ee"
+    },
+    {
+      "id": "quant",
+      "label": "QUANT",
+      "xMm": 12.1,
+      "yMm": 91.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f1f1ee"
+    },
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 46.8,
+      "yMm": 91.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f1f1ee"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0597/8665/7952/files/UserManual_Osiris_v1_0.pdf",
+      "label": "Maker manual v1.0: 12HP, depth 28mm, current, controls and jacks"
+    },
+    {
+      "url": "https://web.archive.org/web/20240203151126/https://www.modbap.com/products/osiris",
+      "label": "Maker product page, web archive copy of 2024: front photo"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3.1
+    },
+    {
+      "x": 53.1,
+      "y": 3.1
+    },
+    {
+      "x": 7.5,
+      "y": 125.6
+    },
+    {
+      "x": 53.1,
+      "y": 125.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

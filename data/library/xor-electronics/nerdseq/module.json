@@ -2,8 +2,75 @@
   "id": "xor-electronics/nerdseq",
   "manufacturer": "XOR Electronics",
   "model": "NerdSEQ",
-  "aliases": ["Nerdseq Black Aluminium Front"],
+  "aliases": [
+    "Nerdseq Black Aluminium Front"
+  ],
   "variant": "",
+  "variants": [
+    {
+      "id": "grey-black",
+      "name": "Grey/Black"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "controls": {
+        "topMark": {
+          "color": "#6a6d71"
+        },
+        "topCopy": {
+          "color": "#6a6d71"
+        },
+        "topDelete": {
+          "color": "#6a6d71"
+        },
+        "topRecord": {
+          "color": "#6a6d71"
+        },
+        "topNerd": {
+          "color": "#6a6d71"
+        },
+        "topSetup": {
+          "color": "#6a6d71"
+        },
+        "navStart": {
+          "color": "#6a6d71"
+        },
+        "navStop": {
+          "color": "#6a6d71"
+        },
+        "navUp": {
+          "color": "#6a6d71"
+        },
+        "navShift": {
+          "color": "#6a6d71"
+        },
+        "navOk": {
+          "color": "#6a6d71"
+        },
+        "navDown": {
+          "color": "#6a6d71"
+        },
+        "rightKey1": {
+          "color": "#6a6d71"
+        },
+        "rightKey2": {
+          "color": "#6a6d71"
+        },
+        "rightKey3": {
+          "color": "#6a6d71"
+        },
+        "rightKey4": {
+          "color": "#6a6d71"
+        }
+      }
+    },
+    {
+      "id": "grey",
+      "name": "Grey"
+    }
+  ],
+  "defaultVariant": "grey-black",
   "hp": 32,
   "panelHeightMm": 128.5,
   "depthMm": 25,
@@ -17,8 +84,8 @@
     "plus5Ma": 0
   },
   "powerSource": {
-    "url": "https://xor.eu/dl/nerdseq/manual/nerdseq-manual.pdf",
-    "label": "Maker manual, power: +12 V ~150 mA ... −12 V ~32 mA"
+    "url": "https://xor.eu/manual/",
+    "label": "Maker web manual, firmware V3.03, power: +12 V ~150 mA ... −12 V ~32 mA"
   },
   "ports": [
     {
@@ -544,8 +611,12 @@
       "label": "XOR Electronics NerdSEQ product page and front-panel image"
     },
     {
-      "url": "https://xor.eu/dl/nerdseq/manual/nerdseq-manual.pdf",
-      "label": "Maker manual, power: +12 V ~150 mA ... −12 V ~32 mA"
+      "url": "https://shop.xor.eu/product/nerdseq/",
+      "label": "XOR shop: Black, Grey and Grey/Black front panels, with pictures"
+    },
+    {
+      "url": "https://xor.eu/manual/",
+      "label": "Maker web manual, firmware V3.03, power: +12 V ~150 mA ... −12 V ~32 mA"
     }
   ],
   "annotationStatus": "Places and sizes of jacks and controls are approximate.",

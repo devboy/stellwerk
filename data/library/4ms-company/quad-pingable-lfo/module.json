@@ -1,0 +1,393 @@
+{
+  "id": "4ms-company/quad-pingable-lfo",
+  "manufacturer": "4ms Company",
+  "model": "Quad Pingable LFO",
+  "aliases": [
+    "QPLFO"
+  ],
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Four low-frequency oscillators whose speed is set by tapping a button or feeding a clock, each with a skew control that moves the wave from a plucked fall through triangle to a rising ramp. Each channel can be muted and reset, which suits it to playing evolving modulation by hand.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 154,
+    "minus12Ma": 73,
+    "plus5Ma": 65
+  },
+  "powerSource": {
+    "url": "https://4mscompany.com/p.php?c=5&p=600",
+    "label": "Maker page: +12V 154mA with the 5V jumper internal (+5V 0), 89mA with it external (+5V 65mA); -12V 73mA. Larger figure per rail"
+  },
+  "ports": [
+    {
+      "id": "ch1Ping",
+      "label": "PING 1",
+      "xMm": 7.25,
+      "yMm": 15.7,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1Out",
+      "label": "OUT 1",
+      "xMm": 7.25,
+      "yMm": 27.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1Skew",
+      "label": "Skew CV 1",
+      "xMm": 23.35,
+      "yMm": 21.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1Reset",
+      "label": "Reset 1",
+      "xMm": 23.45,
+      "yMm": 33.5,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2Ping",
+      "label": "PING 2",
+      "xMm": 7.25,
+      "yMm": 41.8,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2Out",
+      "label": "OUT 2",
+      "xMm": 7.25,
+      "yMm": 54.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2Skew",
+      "label": "Skew CV 2",
+      "xMm": 23.35,
+      "yMm": 48,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2Reset",
+      "label": "Reset 2",
+      "xMm": 23.45,
+      "yMm": 60,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch3Ping",
+      "label": "PING 3",
+      "xMm": 7.25,
+      "yMm": 68.7,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch3Out",
+      "label": "OUT 3",
+      "xMm": 7.25,
+      "yMm": 81,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch3Skew",
+      "label": "Skew CV 3",
+      "xMm": 23.35,
+      "yMm": 75.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch3Reset",
+      "label": "Reset 3",
+      "xMm": 23.45,
+      "yMm": 87.1,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch4Ping",
+      "label": "PING 4",
+      "xMm": 7.25,
+      "yMm": 95.2,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch4Out",
+      "label": "OUT 4",
+      "xMm": 7.25,
+      "yMm": 107.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch4Skew",
+      "label": "Skew CV 4",
+      "xMm": 23.35,
+      "yMm": 101.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch4Reset",
+      "label": "Reset 4",
+      "xMm": 23.45,
+      "yMm": 113.3,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "ch1Skew",
+      "label": "Skew 1",
+      "xMm": 39.65,
+      "yMm": 20.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch1PingKey",
+      "label": "Ping 1",
+      "xMm": 54.25,
+      "yMm": 15.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "ch1On",
+      "label": "On 1",
+      "xMm": 54.25,
+      "yMm": 29,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "ch2Skew",
+      "label": "Skew 2",
+      "xMm": 39.65,
+      "yMm": 48.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch2PingKey",
+      "label": "Ping 2",
+      "xMm": 54.25,
+      "yMm": 41.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "ch2On",
+      "label": "On 2",
+      "xMm": 54.25,
+      "yMm": 55.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "ch3Skew",
+      "label": "Skew 3",
+      "xMm": 39.65,
+      "yMm": 74.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch3PingKey",
+      "label": "Ping 3",
+      "xMm": 54.25,
+      "yMm": 68.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "ch3On",
+      "label": "On 3",
+      "xMm": 54.25,
+      "yMm": 82.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "ch4Skew",
+      "label": "Skew 4",
+      "xMm": 39.65,
+      "yMm": 100.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch4PingKey",
+      "label": "Ping 4",
+      "xMm": 54.25,
+      "yMm": 95.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "ch4On",
+      "label": "On 4",
+      "xMm": 54.25,
+      "yMm": 108.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.25,
+      "y": 3.2
+    },
+    {
+      "x": 53.15,
+      "y": 3.2
+    },
+    {
+      "x": 7.25,
+      "y": 125.4
+    },
+    {
+      "x": 53.15,
+      "y": 125.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://4mscompany.com/p.php?c=5&p=600",
+      "label": "4ms product page: size, depth, current, front photo"
+    },
+    {
+      "url": "http://4mspedals.com/QPLFO/QPLFO_manual_2016-03-04.pdf",
+      "label": "4ms QPLFO manual: jacks, buttons, knobs, LEDs"
+    },
+    {
+      "url": "https://4mscompany.com/p.php?c=7&p=840",
+      "label": "4ms: black faceplate, photo of the bare panel used for positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "silver"
+}

@@ -2,7 +2,25 @@
   "id": "make-noise/maths",
   "manufacturer": "Make Noise",
   "model": "MATHS",
+  "aliases": ["Maths v2"],
   "variant": "",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "grayscale",
+      "name": "Grayscale",
+      "panelMaker": "Grayscale"
+    },
+    {
+      "id": "grayscale-black",
+      "name": "Grayscale black",
+      "panelMaker": "Grayscale"
+    }
+  ],
+  "defaultVariant": "black",
   "hp": 20,
   "panelHeightMm": 128.5,
   "depthMm": 32,
@@ -465,6 +483,10 @@
     {
       "url": "https://www.makenoise-manuals.com/maths/maths-manual.pdf",
       "label": "Make Noise manual: jack and control names and directions"
+    },
+    {
+      "url": "https://grayscale.info/panels/make-noise-maths-v2/",
+      "label": "Grayscale: replacement panel for Maths v2, silver and black, with pictures"
     }
   ],
   "annotationStatus": "Places and sizes of jacks and controls are approximate."

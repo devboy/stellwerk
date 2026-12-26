@@ -1,0 +1,191 @@
+{
+  "id": "steady-state-fate/quad-atten",
+  "manufacturer": "Steady State Fate",
+  "model": "Quad-Atten",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Four passive attenuators, each with its own input and output, that need no power. Good for taming modulation depth or level in front of modules that have no attenuator of their own.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 5.16,
+      "yMm": 77.28,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 5
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 15.49,
+      "yMm": 77.28,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 8
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 5.16,
+      "yMm": 89.33,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 73
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 15.49,
+      "yMm": 89.33,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 168
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 5.16,
+      "yMm": 101.21,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 148
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 15.49,
+      "yMm": 101.21,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 5.16,
+      "yMm": 113.18,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 15.49,
+      "yMm": 113.18,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 32
+    }
+  ],
+  "controls": [
+    {
+      "id": "att1",
+      "label": "attenuator 1",
+      "kind": "knob",
+      "xMm": 9.91,
+      "yMm": 15,
+      "diameterMm": 10.33,
+      "color": "#26272b",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f8",
+      "faceShare": 0.85,
+      "default": 10
+    },
+    {
+      "id": "att2",
+      "label": "attenuator 2",
+      "kind": "knob",
+      "xMm": 9.91,
+      "yMm": 31.06,
+      "diameterMm": 10.33,
+      "color": "#26272b",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f8",
+      "faceShare": 0.85,
+      "default": 10
+    },
+    {
+      "id": "att3",
+      "label": "attenuator 3",
+      "kind": "knob",
+      "xMm": 9.91,
+      "yMm": 47.12,
+      "diameterMm": 10.33,
+      "color": "#26272b",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f8",
+      "faceShare": 0.85,
+      "default": 10
+    },
+    {
+      "id": "att4",
+      "label": "attenuator 4",
+      "kind": "knob",
+      "xMm": 9.91,
+      "yMm": 63.18,
+      "diameterMm": 10.33,
+      "color": "#26272b",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f8",
+      "faceShare": 0.85,
+      "default": 10
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.54,
+      "y": 3.03
+    },
+    {
+      "x": 7.54,
+      "y": 125.55
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20220810051027/https://steadystatefate.com/products/quad-atten",
+      "label": "Steady State Fate product page (web archive copy): 4 HP, 25 mm deep"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/files/ssf-QUADATTEN-manual.pdf",
+      "label": "Steady State Fate manual: jacks, controls, LEDs"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/products/ssf-Quad-Atten.png",
+      "label": "Maker's product picture: front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,392 @@
+{
+  "id": "waldorf/nw1",
+  "manufacturer": "Waldorf",
+  "model": "nw1",
+  "variant": "",
+  "hp": 32,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A wavetable oscillator with control of the spectral envelope and noisiness, which can also record its own wavetables or make them from typed text. It suits metallic, bell-like and speech-like tones.",
+  "does": [
+    "source"
+  ],
+  "ports": [
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 14.6,
+      "yMm": 17.18,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.4,
+      "nutColor": "#1c1c1f"
+    },
+    {
+      "id": "cv",
+      "label": "CV",
+      "xMm": 14.6,
+      "yMm": 29.17,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.4,
+      "nutColor": "#1c1c1f"
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 14.6,
+      "yMm": 48.29,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.4,
+      "nutColor": "#1c1c1f"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 14.6,
+      "yMm": 76.48,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nutColor": "#1c1c1f"
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 14.6,
+      "yMm": 104.36,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nutColor": "#1c1c1f"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 145.21,
+      "yMm": 104.68,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nutColor": "#1c1c1f"
+    }
+  ],
+  "controls": [
+    {
+      "id": "travel",
+      "label": "TRAVEL",
+      "kind": "knob",
+      "xMm": 55.76,
+      "yMm": 23.01,
+      "diameterMm": 11.8,
+      "color": "#c6c8ca",
+      "bodyColor": "#c6c8ca",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#26272a",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "position",
+      "label": "POSITION",
+      "kind": "knob",
+      "xMm": 82.98,
+      "yMm": 22.85,
+      "diameterMm": 11.8,
+      "color": "#c6c8ca",
+      "bodyColor": "#c6c8ca",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#26272a",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "kind": "knob",
+      "xMm": 145.21,
+      "yMm": 23.01,
+      "diameterMm": 11.8,
+      "color": "#c6c8ca",
+      "bodyColor": "#c6c8ca",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#26272a",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "gain1",
+      "label": "GAIN 1",
+      "kind": "knob",
+      "xMm": 37.45,
+      "yMm": 48.13,
+      "diameterMm": 11.8,
+      "color": "#c6c8ca",
+      "bodyColor": "#c6c8ca",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#26272a",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "gain2",
+      "label": "GAIN 2",
+      "kind": "knob",
+      "xMm": 37.45,
+      "yMm": 76.65,
+      "diameterMm": 11.8,
+      "color": "#c6c8ca",
+      "bodyColor": "#c6c8ca",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#26272a",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "gain3",
+      "label": "GAIN 3",
+      "kind": "knob",
+      "xMm": 37.45,
+      "yMm": 105.17,
+      "diameterMm": 11.8,
+      "color": "#c6c8ca",
+      "bodyColor": "#c6c8ca",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#26272a",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "spectrum",
+      "label": "SPECTRUM",
+      "kind": "knob",
+      "xMm": 91.89,
+      "yMm": 76.81,
+      "diameterMm": 11.8,
+      "color": "#c6c8ca",
+      "bodyColor": "#c6c8ca",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#26272a",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "brilliance",
+      "label": "BRILLIANCE",
+      "kind": "knob",
+      "xMm": 119.28,
+      "yMm": 76.48,
+      "diameterMm": 11.8,
+      "color": "#c6c8ca",
+      "bodyColor": "#c6c8ca",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#26272a",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "keytrack",
+      "label": "KEYTRACK",
+      "kind": "knob",
+      "xMm": 92.06,
+      "yMm": 105.17,
+      "diameterMm": 11.8,
+      "color": "#c6c8ca",
+      "bodyColor": "#c6c8ca",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#26272a",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "noisy",
+      "label": "NOISY",
+      "kind": "knob",
+      "xMm": 119.28,
+      "yMm": 105.17,
+      "diameterMm": 11.8,
+      "color": "#c6c8ca",
+      "bodyColor": "#c6c8ca",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#26272a",
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "trim",
+      "label": "CV TRIM",
+      "kind": "knob",
+      "xMm": 25.94,
+      "yMm": 37.11,
+      "diameterMm": 3.6,
+      "color": "#3a3b3e",
+      "drive": "slot",
+      "default": 5
+    },
+    {
+      "id": "travelMode",
+      "label": "TRAVEL MODE",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 37.77,
+      "yMm": 22.2,
+      "diameterMm": 5.6,
+      "options": [
+        "Free",
+        "Step",
+        "Gated"
+      ],
+      "default": "Step",
+      "nut": "round",
+      "collar": "#17171a"
+    },
+    {
+      "id": "dest1",
+      "label": "IN 1 TO",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 55.92,
+      "yMm": 48.13,
+      "diameterMm": 5.6,
+      "options": [
+        "Travel",
+        "Brilliance",
+        "Tune"
+      ],
+      "default": "Brilliance",
+      "nut": "round",
+      "collar": "#17171a"
+    },
+    {
+      "id": "dest2",
+      "label": "IN 2 TO",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 55.92,
+      "yMm": 76.48,
+      "diameterMm": 5.6,
+      "options": [
+        "Travel",
+        "Position",
+        "Tune"
+      ],
+      "default": "Position",
+      "nut": "round",
+      "collar": "#17171a"
+    },
+    {
+      "id": "dest3",
+      "label": "IN 3 TO",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 55.92,
+      "yMm": 104.52,
+      "diameterMm": 5.6,
+      "options": [
+        "Noisy",
+        "Position",
+        "Spectrum"
+      ],
+      "default": "Position",
+      "nut": "round",
+      "collar": "#17171a"
+    },
+    {
+      "id": "range",
+      "label": "RANGE",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 118.14,
+      "yMm": 23.17,
+      "diameterMm": 5.6,
+      "options": [
+        "-12",
+        "0",
+        "+12"
+      ],
+      "default": "0",
+      "nut": "round",
+      "collar": "#17171a",
+      "axis": "horizontal"
+    },
+    {
+      "id": "bank",
+      "label": "BANK",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 94.81,
+      "yMm": 56.88,
+      "diameterMm": 5.6,
+      "options": [
+        "Record",
+        "User",
+        "ROM/TTS"
+      ],
+      "default": "User",
+      "nut": "round",
+      "collar": "#17171a",
+      "axis": "horizontal"
+    },
+    {
+      "id": "wavetable",
+      "label": "WAVETABLE",
+      "kind": "encoder",
+      "xMm": 133.21,
+      "yMm": 50.23,
+      "diameterMm": 27.0,
+      "color": "#7c1a1e",
+      "bodyColor": "#7c1a1e",
+      "grip": "smooth",
+      "mark": "none"
+    }
+  ],
+  "screens": [
+    {
+      "x": 90.6,
+      "y": 37.76,
+      "width": 14.91,
+      "height": 10.05,
+      "color": "#1c0c0e"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.98,
+      "y": 2.75
+    },
+    {
+      "x": 154.77,
+      "y": 2.75
+    },
+    {
+      "x": 6.98,
+      "y": 125.42
+    },
+    {
+      "x": 154.77,
+      "y": 125.42
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://downloads.waldorfmusic.com/cloud/index.php/s/F9cXtwydB3TWxzL/download/nw1_Manual_EN.pdf",
+      "label": "Waldorf nw1 reference manual: 32 HP, depth 25 mm, jacks, controls, front picture; supply given as \"+12V, -12V, 150mA\""
+    },
+    {
+      "url": "https://waldorfmusic.com/legacy-nw1",
+      "label": "Waldorf product page: features, \"+/- 12V, 150mA\""
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

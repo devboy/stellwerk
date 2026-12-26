@@ -1,0 +1,371 @@
+{
+  "id": "rossum-electro-music/morpheus",
+  "manufacturer": "Rossum Electro-Music",
+  "model": "Morpheus",
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A stereo digital filter whose response is shaped by moving a point inside a three-dimensional cube of frequency curves. Suited to vocal and formant sweeps, evolving timbres and stepping through stored filter sets from triggers.",
+  "does": [
+    "filter",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 135,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20260117105023/https://www.rossum-electro.com/products/morpheus/",
+    "label": "Rossum product page (web archive), current draw (maximum): 135mA +12V, 25mA -12V"
+  },
+  "ports": [
+    {
+      "id": "freqCv",
+      "label": "FREQ CV",
+      "xMm": 15.57,
+      "yMm": 88.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "morphCv",
+      "label": "MORPH CV",
+      "xMm": 35.75,
+      "yMm": 88.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "transCv",
+      "label": "TRANS CV",
+      "xMm": 56.03,
+      "yMm": 88.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "fullLevel",
+      "label": "FULL LEVEL",
+      "xMm": 15.31,
+      "yMm": 101.36,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "dec",
+      "label": "DEC",
+      "xMm": 35.58,
+      "yMm": 101.36,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "inc",
+      "label": "INC",
+      "xMm": 56.11,
+      "yMm": 101.36,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 76.38,
+      "yMm": 101.36,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2,
+      "nut": "hex",
+      "turnDeg": 35
+    },
+    {
+      "id": "inL",
+      "label": "INPUT L",
+      "xMm": 9.38,
+      "yMm": 114.25,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "inR",
+      "label": "INPUT R",
+      "xMm": 23.2,
+      "yMm": 114.25,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex",
+      "turnDeg": 32
+    },
+    {
+      "id": "outL",
+      "label": "OUTPUT L",
+      "xMm": 68.75,
+      "yMm": 114.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "outR",
+      "label": "OUTPUT R",
+      "xMm": 82.57,
+      "yMm": 114.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex",
+      "turnDeg": 28
+    }
+  ],
+  "controls": [
+    {
+      "id": "selectData",
+      "label": "SELECT / DATA",
+      "kind": "encoder",
+      "xMm": 60.01,
+      "yMm": 26.04,
+      "diameterMm": 18.83,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "mark": "none",
+      "grip": "knurled",
+      "bodyColor": "#2b2b2e",
+      "faceShare": 0.84,
+      "skirt": {
+        "color": "#b9babd",
+        "knob": 0.68
+      }
+    },
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "kind": "knob",
+      "xMm": 14.8,
+      "yMm": 53.86,
+      "diameterMm": 12.6,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#2b2b2e",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.84,
+      "min": -5,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "morph",
+      "label": "MORPH",
+      "kind": "knob",
+      "xMm": 34.99,
+      "yMm": 53.86,
+      "diameterMm": 12.6,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#2b2b2e",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.84,
+      "min": -5,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "transform",
+      "label": "TRANSFORM",
+      "kind": "knob",
+      "xMm": 55.86,
+      "yMm": 53.86,
+      "diameterMm": 12.6,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#2b2b2e",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.84,
+      "min": -5,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "freqCvAmount",
+      "label": "FREQ CV amount",
+      "kind": "knob",
+      "xMm": 14.8,
+      "yMm": 73.45,
+      "diameterMm": 12.6,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#2b2b2e",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.84,
+      "default": 5
+    },
+    {
+      "id": "morphCvAmount",
+      "label": "MORPH CV amount",
+      "kind": "knob",
+      "xMm": 35.08,
+      "yMm": 73.45,
+      "diameterMm": 12.6,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#2b2b2e",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.84,
+      "default": 5
+    },
+    {
+      "id": "transCvAmount",
+      "label": "TRANS CV amount",
+      "kind": "knob",
+      "xMm": 55.94,
+      "yMm": 73.45,
+      "diameterMm": 12.6,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#2b2b2e",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.84,
+      "default": 5
+    },
+    {
+      "id": "load",
+      "label": "LOAD",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 76.38,
+      "yMm": 53.86,
+      "diameterMm": 8.1,
+      "color": "#19191b"
+    },
+    {
+      "id": "program",
+      "label": "PROGRAM",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 76.38,
+      "yMm": 72.86,
+      "diameterMm": 8.1,
+      "color": "#19191b"
+    },
+    {
+      "id": "seqSave",
+      "label": "SEQUENCER SAVE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 76.38,
+      "yMm": 88.72,
+      "diameterMm": 8.1,
+      "color": "#19191b"
+    },
+    {
+      "id": "editUtilities",
+      "label": "EDIT / UTILITIES",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 37.79,
+      "yMm": 114.17,
+      "diameterMm": 8.1,
+      "color": "#19191b"
+    },
+    {
+      "id": "filterSave",
+      "label": "FILTER SAVE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 54.24,
+      "yMm": 114.17,
+      "diameterMm": 8.1,
+      "color": "#19191b"
+    }
+  ],
+  "screens": [
+    {
+      "x": 17.01,
+      "y": 16.79,
+      "width": 29.35,
+      "height": 29.01,
+      "color": "#07080a"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.51,
+      "y": 2.97
+    },
+    {
+      "x": 83.85,
+      "y": 2.97
+    },
+    {
+      "x": 7.76,
+      "y": 125.28
+    },
+    {
+      "x": 84.1,
+      "y": 125.28
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20260117105023/https://www.rossum-electro.com/products/morpheus/",
+      "label": "Rossum product page (web archive copy): 18 HP, 25 mm deep, current, jacks"
+    },
+    {
+      "url": "https://web.archive.org/web/20251211233138/https://www.rossum-electro.com/fqlzron/wp-content/uploads/2016/12/MOR_QSG_120816.pdf",
+      "label": "Rossum quick start guide (web archive copy): panel picture, controls and labels"
+    },
+    {
+      "url": "https://www.rossum-electro.com/products/morpheus-replacement-front-panel-black",
+      "label": "Rossum product listing: black replacement front panel; its bare-panel picture seen at an authorised dealer (schneidersladen.de)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver"
+}

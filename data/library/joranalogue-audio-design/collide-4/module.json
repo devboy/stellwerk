@@ -1,0 +1,611 @@
+{
+  "id": "joranalogue-audio-design/collide-4",
+  "manufacturer": "Joranalogue Audio Design",
+  "model": "Collide 4",
+  "aliases": ["Collide 4 x Hainbach"],
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "A lock-in amplifier circuit for sound, made with Hainbach: an input preamp and band filter, a quadrature sine oscillator and two multiplying detectors with low-pass filters. It processes outside signals into ring-modulated, demodulated and phase-tracking results.",
+  "does": [
+    "effect",
+    "filter",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 200,
+    "minus12Ma": 200,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/collide-4-user-manual.pdf",
+    "label": "Maker manual, maximum current draw: +12 V: 200 mA, -12 V: 200 mA"
+  },
+  "ports": [
+    {
+      "id": "oscI",
+      "label": "OSC. I",
+      "xMm": 86.05,
+      "yMm": 51,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "oscQ",
+      "label": "OSC. Q",
+      "xMm": 96.1,
+      "yMm": 51,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "xOut",
+      "label": "X' OUT",
+      "xMm": 86.05,
+      "yMm": 71,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "yOut",
+      "label": "Y' OUT",
+      "xMm": 96.1,
+      "yMm": 71,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "difference",
+      "label": "X'−Y'",
+      "xMm": 86.05,
+      "yMm": 91.45,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "sum",
+      "label": "X'+Y'",
+      "xMm": 96.1,
+      "yMm": 91.45,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "magnitude",
+      "label": "MAG.",
+      "xMm": 86.05,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "phase",
+      "label": "PHASE",
+      "xMm": 96.1,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ping",
+      "label": "PING",
+      "xMm": 5.45,
+      "yMm": 98.4,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "gainCv",
+      "label": "GAIN",
+      "xMm": 15.6,
+      "yMm": 98.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "centreCv",
+      "label": "CNTR",
+      "xMm": 25.7,
+      "yMm": 98.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "widthCv",
+      "label": "WIDTH",
+      "xMm": 35.8,
+      "yMm": 98.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "vOct",
+      "label": "V/OCT.",
+      "xMm": 45.85,
+      "yMm": 98.4,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "efm",
+      "label": "EFM",
+      "xMm": 55.95,
+      "yMm": 98.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "tzfm",
+      "label": "ØFM",
+      "xMm": 66,
+      "yMm": 98.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "tcCv",
+      "label": "TC",
+      "xMm": 76.05,
+      "yMm": 98.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "inNeg",
+      "label": "IN−",
+      "xMm": 5.45,
+      "yMm": 111.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "inPos",
+      "label": "IN+",
+      "xMm": 15.6,
+      "yMm": 111.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "resCv",
+      "label": "RES.",
+      "xMm": 25.7,
+      "yMm": 111.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "monitor",
+      "label": "MON.",
+      "xMm": 35.8,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "xIn",
+      "label": "X IN",
+      "xMm": 45.85,
+      "yMm": 111.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "yIn",
+      "label": "Y IN",
+      "xMm": 55.95,
+      "yMm": 111.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "iIn",
+      "label": "I IN",
+      "xMm": 66,
+      "yMm": 111.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "qIn",
+      "label": "Q IN",
+      "xMm": 76.05,
+      "yMm": 111.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "freeTrack",
+      "label": "FREE/TRACK",
+      "xMm": 30.55,
+      "yMm": 16.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "FREE",
+        "TRACK"
+      ],
+      "default": "FREE",
+      "diameterMm": 7.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "oscRange",
+      "label": "Oscillator range",
+      "xMm": 50.8,
+      "yMm": 16.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LOW",
+        "AUDIO"
+      ],
+      "default": "AUDIO",
+      "diameterMm": 7.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "detRange",
+      "label": "Detector range",
+      "xMm": 71.2,
+      "yMm": 16.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LOW",
+        "AUDIO"
+      ],
+      "default": "LOW",
+      "diameterMm": 7.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "hilbert",
+      "label": "X=Y/Δ90°",
+      "xMm": 91.2,
+      "yMm": 16.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "X=Y",
+        "Δ90°"
+      ],
+      "default": "X=Y",
+      "diameterMm": 7.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "vOctTrim",
+      "label": "V/OCT. trimmer 1",
+      "xMm": 40.85,
+      "yMm": 27,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 2.8,
+      "color": "#b8914a",
+      "bodyColor": "#a07c38",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "mark": "line",
+      "markColor": "#4a3810"
+    },
+    {
+      "id": "vOctTrim2",
+      "label": "V/OCT. trimmer 2",
+      "xMm": 50.95,
+      "yMm": 27,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 2.8,
+      "color": "#b8914a",
+      "bodyColor": "#a07c38",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "mark": "line",
+      "markColor": "#4a3810"
+    },
+    {
+      "id": "levelTrim",
+      "label": "LEVEL trimmer",
+      "xMm": 61,
+      "yMm": 27,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 2.8,
+      "color": "#b8914a",
+      "bodyColor": "#a07c38",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "mark": "line",
+      "markColor": "#4a3810"
+    },
+    {
+      "id": "nullTrim1",
+      "label": "NULL trimmer 1",
+      "xMm": 71,
+      "yMm": 27,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 2.8,
+      "color": "#b8914a",
+      "bodyColor": "#a07c38",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "mark": "line",
+      "markColor": "#4a3810"
+    },
+    {
+      "id": "nullTrim2",
+      "label": "NULL trimmer 2",
+      "xMm": 81,
+      "yMm": 27,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 2.8,
+      "color": "#b8914a",
+      "bodyColor": "#a07c38",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "mark": "line",
+      "markColor": "#4a3810"
+    },
+    {
+      "id": "gain",
+      "label": "Input gain",
+      "xMm": 10.2,
+      "yMm": 37.1,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "default": 0,
+      "startDeg": 0,
+      "endDeg": 180,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "filtCentre",
+      "label": "FILT. CENTRE",
+      "xMm": 30.85,
+      "yMm": 37.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "oscCoarse",
+      "label": "OSC. COARSE",
+      "xMm": 50.95,
+      "yMm": 37.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "timeConst",
+      "label": "TIME CONST.",
+      "xMm": 71.05,
+      "yMm": 37.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "filterGain",
+      "label": "FILTER GAIN",
+      "xMm": 10.8,
+      "yMm": 57.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "filtWidth",
+      "label": "FILT. WIDTH",
+      "xMm": 30.85,
+      "yMm": 57.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "oscFine",
+      "label": "OSC. FINE",
+      "xMm": 50.95,
+      "yMm": 57.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "oscSymm",
+      "label": "OSC. SYMM.",
+      "xMm": 71.05,
+      "yMm": 57.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "gainMod",
+      "label": "GAIN MOD.",
+      "xMm": 10.8,
+      "yMm": 77.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "filterRes",
+      "label": "FILTER RES.",
+      "xMm": 30.85,
+      "yMm": 77.9,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "oscExpFm",
+      "label": "OSC. EXP. FM",
+      "xMm": 50.95,
+      "yMm": 77.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "oscTzfm",
+      "label": "OSC. ØFM",
+      "xMm": 71.05,
+      "yMm": 77.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.55,
+      "y": 3
+    },
+    {
+      "x": 94.1,
+      "y": 3
+    },
+    {
+      "x": 7.55,
+      "y": 125.75
+    },
+    {
+      "x": 94.1,
+      "y": 125.75
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/collide-4-user-manual.pdf",
+      "label": "Maker manual: width, depth, current, jacks, controls, ranges"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/products/collide-4-front-wide.png",
+      "label": "Maker front picture: positions, labels, colours"
+    },
+    {
+      "url": "https://web.archive.org/web/20261129005058/https://joranalogue.com/products/collide-4",
+      "label": "Maker product page (web archive copy): width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

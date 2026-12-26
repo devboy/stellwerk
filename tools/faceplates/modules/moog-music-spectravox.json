@@ -1,0 +1,1277 @@
+{
+ "variants": {
+  "moog-music/spectravox": {
+   "panel": "#161618",
+   "ink": "#e6e6e3",
+   "led": "#575250",
+   "finish": "powder"
+  }
+ },
+ "maker": "",
+ "name": "",
+ "screwStyle": "hole",
+ "title": {
+  "text": "SPECTRAVOX",
+  "at": [
+   42.61,
+   122.08
+  ],
+  "cap": 4.2,
+  "length": 31.8,
+  "weight": 800
+ },
+ "sign": {
+  "text": "moog",
+  "at": [
+   152.08,
+   122.08
+  ],
+  "cap": 6,
+  "length": 24.5,
+  "weight": 700
+ },
+ "parts": [
+  {
+   "match": [
+    "jack:*",
+    "knob:*",
+    "button:*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 31.51,
+   "y": 56.78,
+   "d": 2.2,
+   "color": "$led"
+  },
+  {
+   "x": 203.51,
+   "y": 23.27,
+   "d": 2.2,
+   "color": "$led"
+  }
+ ],
+ "print": [
+  {
+   "ring": "vcoFreq",
+   "r": 11.4
+  },
+  {
+   "dial": "vcoFreq",
+   "r": 9.6,
+   "count": 9,
+   "length": 1.8,
+   "from": -144,
+   "to": 144
+  },
+  {
+   "ring": "pulseWidth",
+   "r": 11.4
+  },
+  {
+   "dial": "pulseWidth",
+   "r": 9.6,
+   "count": 9,
+   "length": 1.8,
+   "from": -144,
+   "to": 144
+  },
+  {
+   "ring": "lfoRate",
+   "r": 11.4
+  },
+  {
+   "dial": "lfoRate",
+   "r": 9.6,
+   "count": 9,
+   "length": 1.8,
+   "from": -144,
+   "to": 144
+  },
+  {
+   "dial": "carrierMix",
+   "r": 9.8,
+   "count": 51,
+   "length": 1.5,
+   "every": 5,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "spectralShift",
+   "r": 9.8,
+   "count": 51,
+   "length": 1.5,
+   "every": 5,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "resonance",
+   "r": 9.8,
+   "count": 51,
+   "length": 1.5,
+   "every": 5,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "lfoAmt",
+   "r": 9.8,
+   "count": 51,
+   "length": 1.5,
+   "every": 5,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "decay",
+   "r": 9.8,
+   "count": 51,
+   "length": 1.5,
+   "every": 5,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "volume",
+   "r": 9.8,
+   "count": 51,
+   "length": 1.5,
+   "every": 5,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "PROGRAM INPUT",
+   "at": [
+    21.48,
+    8.55
+   ],
+   "cap": 2.4,
+   "length": 22.8,
+   "weight": 700
+  },
+  {
+   "text": "PULSE WIDTH",
+   "at": [
+    91.26,
+    8.55
+   ],
+   "cap": 2.4,
+   "length": 18.6,
+   "weight": 700
+  },
+  {
+   "text": "SPECTRAL SHIFT",
+   "at": [
+    142.26,
+    8.55
+   ],
+   "cap": 2.4,
+   "length": 22.6,
+   "weight": 700
+  },
+  {
+   "text": "SHIFT LFO RATE",
+   "at": [
+    183.02,
+    8.55
+   ],
+   "cap": 2.4,
+   "length": 21.3,
+   "weight": 700
+  },
+  {
+   "text": "DECAY",
+   "at": [
+    223.78,
+    8.55
+   ],
+   "cap": 2.4,
+   "length": 8.7,
+   "weight": 700
+  },
+  {
+   "text": "VOLUME",
+   "at": [
+    256.65,
+    8.55
+   ],
+   "cap": 2.4,
+   "length": 11.1,
+   "weight": 700
+  },
+  {
+   "text": "VCO FREQ",
+   "at": [
+    70.77,
+    33.94
+   ],
+   "cap": 2.4,
+   "length": 13.7,
+   "weight": 700
+  },
+  {
+   "text": "CARRIER MIX",
+   "at": [
+    111.53,
+    33.94
+   ],
+   "cap": 2.4,
+   "length": 18.1,
+   "weight": 700
+  },
+  {
+   "text": "RESONANCE",
+   "at": [
+    162.54,
+    33.94
+   ],
+   "cap": 2.4,
+   "length": 16.4,
+   "weight": 700
+  },
+  {
+   "text": "SHIFT LFO AMT",
+   "at": [
+    203.3,
+    33.94
+   ],
+   "cap": 2.4,
+   "length": 20.3,
+   "weight": 700
+  },
+  {
+   "text": "VCO WAVE",
+   "at": [
+    50.5,
+    13.67
+   ],
+   "cap": 1.9,
+   "length": 11.1,
+   "weight": 700
+  },
+  {
+   "text": "GAIN LEVEL",
+   "at": [
+    21.48,
+    48.45
+   ],
+   "cap": 1.9,
+   "length": 12.8,
+   "weight": 700
+  },
+  {
+   "text": "HOLD",
+   "at": [
+    11.66,
+    70.86
+   ],
+   "cap": 1.9,
+   "length": 6.0,
+   "weight": 700
+  },
+  {
+   "text": "PROG TRIG\u2192EG",
+   "at": [
+    31.51,
+    70.86
+   ],
+   "cap": 1.9,
+   "length": 17.1,
+   "weight": 700
+  },
+  {
+   "text": "VCA MODE",
+   "at": [
+    256.65,
+    46.96
+   ],
+   "cap": 1.9,
+   "length": 11.5,
+   "weight": 700
+  },
+  {
+   "text": "BANDS",
+   "at": [
+    256.65,
+    67.87
+   ],
+   "cap": 1.9,
+   "length": 7.5,
+   "weight": 700
+  },
+  {
+   "text": "9 & 10",
+   "at": [
+    256.65,
+    70.86
+   ],
+   "cap": 1.9,
+   "length": 7.3,
+   "weight": 700
+  },
+  {
+   "text": "MODE",
+   "at": [
+    256.65,
+    94.12
+   ],
+   "cap": 1.9,
+   "length": 6.4,
+   "weight": 700
+  },
+  {
+   "text": "FILTER BANDS",
+   "at": [
+    142.26,
+    65.1
+   ],
+   "cap": 1.9,
+   "length": 15.8,
+   "weight": 700
+  },
+  {
+   "text": "TRIGGER",
+   "at": [
+    21.48,
+    95.4
+   ],
+   "cap": 1.9,
+   "length": 7.7,
+   "weight": 700
+  },
+  {
+   "text": "PULSE",
+   "at": [
+    50.5,
+    17.3
+   ],
+   "cap": 1.5,
+   "length": 5.5
+  },
+  {
+   "text": "SAW",
+   "at": [
+    50.5,
+    29.46
+   ],
+   "cap": 1.5,
+   "length": 3.6
+  },
+  {
+   "text": "ON",
+   "at": [
+    11.66,
+    74.49
+   ],
+   "cap": 1.5,
+   "length": 2.6
+  },
+  {
+   "text": "OFF",
+   "at": [
+    11.66,
+    86.65
+   ],
+   "cap": 1.5,
+   "length": 3.4
+  },
+  {
+   "text": "ON",
+   "at": [
+    31.51,
+    74.49
+   ],
+   "cap": 1.5,
+   "length": 2.6
+  },
+  {
+   "text": "OFF",
+   "at": [
+    31.51,
+    86.65
+   ],
+   "cap": 1.5,
+   "length": 3.4
+  },
+  {
+   "text": "ON",
+   "at": [
+    256.65,
+    50.8
+   ],
+   "cap": 1.5,
+   "length": 2.6
+  },
+  {
+   "text": "EG",
+   "at": [
+    256.65,
+    62.97
+   ],
+   "cap": 1.5,
+   "length": 2.3
+  },
+  {
+   "text": "HISS",
+   "at": [
+    256.65,
+    74.28
+   ],
+   "cap": 1.5,
+   "length": 4.1
+  },
+  {
+   "text": "BUZZ",
+   "at": [
+    256.65,
+    86.44
+   ],
+   "cap": 1.5,
+   "length": 4.5
+  },
+  {
+   "text": "VOCODER",
+   "at": [
+    256.65,
+    97.75
+   ],
+   "cap": 1.5,
+   "length": 8.3
+  },
+  {
+   "text": "FILTER BANK",
+   "at": [
+    256.65,
+    109.91
+   ],
+   "cap": 1.5,
+   "length": 11.1
+  },
+  {
+   "text": "(\u2212)",
+   "at": [
+    134.58,
+    35.65
+   ],
+   "cap": 1.5,
+   "length": 3.0
+  },
+  {
+   "text": "(+)",
+   "at": [
+    149.95,
+    35.65
+   ],
+   "cap": 1.5,
+   "length": 3.0
+  },
+  {
+   "text": "VCO /",
+   "at": [
+    101.93,
+    60.19
+   ],
+   "cap": 1.5,
+   "length": 4.7
+  },
+  {
+   "text": "CARRIER",
+   "at": [
+    101.93,
+    62.54
+   ],
+   "cap": 1.5,
+   "length": 7.7
+  },
+  {
+   "text": "NOISE",
+   "at": [
+    120.28,
+    61.26
+   ],
+   "cap": 1.5,
+   "length": 5.3
+  },
+  {
+   "line": [
+    [
+     82.72,
+     36.5
+    ],
+    [
+     83.79,
+     36.5
+    ],
+    [
+     83.79,
+     34.58
+    ],
+    [
+     84.43,
+     34.58
+    ],
+    [
+     84.43,
+     36.5
+    ],
+    [
+     85.5,
+     36.5
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     97.24,
+     36.5
+    ],
+    [
+     97.88,
+     36.5
+    ],
+    [
+     97.88,
+     34.58
+    ],
+    [
+     99.8,
+     34.58
+    ],
+    [
+     99.8,
+     36.5
+    ],
+    [
+     100.44,
+     36.5
+    ]
+   ],
+   "weight": "hair"
+  },
+  {
+   "text": "1",
+   "at": [
+    49.01,
+    70.86
+   ],
+   "cap": 1.9,
+   "length": 1.2,
+   "weight": 700
+  },
+  {
+   "text": "1 VCA CV",
+   "at": [
+    50.5,
+    90.49
+   ],
+   "cap": 1.5,
+   "length": 7.9
+  },
+  {
+   "box": [
+    46.69,
+    102.59,
+    7.62,
+    2.7
+   ],
+   "fill": "$ink",
+   "radius": 0.2
+  },
+  {
+   "text": "1 ENV F",
+   "at": [
+    50.5,
+    103.94
+   ],
+   "cap": 1.5,
+   "length": 6.6,
+   "color": "$panel"
+  },
+  {
+   "text": "2",
+   "at": [
+    70.77,
+    70.86
+   ],
+   "cap": 1.9,
+   "length": 1.2,
+   "weight": 700
+  },
+  {
+   "text": "2 VCA CV",
+   "at": [
+    70.77,
+    90.49
+   ],
+   "cap": 1.5,
+   "length": 7.9
+  },
+  {
+   "box": [
+    66.96,
+    102.59,
+    7.62,
+    2.7
+   ],
+   "fill": "$ink",
+   "radius": 0.2
+  },
+  {
+   "text": "2 ENV F",
+   "at": [
+    70.77,
+    103.94
+   ],
+   "cap": 1.5,
+   "length": 6.6,
+   "color": "$panel"
+  },
+  {
+   "text": "3",
+   "at": [
+    91.26,
+    70.86
+   ],
+   "cap": 1.9,
+   "length": 1.2,
+   "weight": 700
+  },
+  {
+   "text": "3 VCA CV",
+   "at": [
+    91.26,
+    90.49
+   ],
+   "cap": 1.5,
+   "length": 7.9
+  },
+  {
+   "box": [
+    87.45,
+    102.59,
+    7.62,
+    2.7
+   ],
+   "fill": "$ink",
+   "radius": 0.2
+  },
+  {
+   "text": "3 ENV F",
+   "at": [
+    91.26,
+    103.94
+   ],
+   "cap": 1.5,
+   "length": 6.6,
+   "color": "$panel"
+  },
+  {
+   "text": "4",
+   "at": [
+    111.53,
+    70.86
+   ],
+   "cap": 1.9,
+   "length": 1.2,
+   "weight": 700
+  },
+  {
+   "text": "4 VCA CV",
+   "at": [
+    111.53,
+    90.49
+   ],
+   "cap": 1.5,
+   "length": 7.9
+  },
+  {
+   "box": [
+    107.72,
+    102.59,
+    7.62,
+    2.7
+   ],
+   "fill": "$ink",
+   "radius": 0.2
+  },
+  {
+   "text": "4 ENV F",
+   "at": [
+    111.53,
+    103.94
+   ],
+   "cap": 1.5,
+   "length": 6.6,
+   "color": "$panel"
+  },
+  {
+   "text": "5",
+   "at": [
+    132.02,
+    70.86
+   ],
+   "cap": 1.9,
+   "length": 1.2,
+   "weight": 700
+  },
+  {
+   "text": "5 VCA CV",
+   "at": [
+    132.02,
+    90.49
+   ],
+   "cap": 1.5,
+   "length": 7.9
+  },
+  {
+   "box": [
+    128.21,
+    102.59,
+    7.62,
+    2.7
+   ],
+   "fill": "$ink",
+   "radius": 0.2
+  },
+  {
+   "text": "5 ENV F",
+   "at": [
+    132.02,
+    103.94
+   ],
+   "cap": 1.5,
+   "length": 6.6,
+   "color": "$panel"
+  },
+  {
+   "text": "6",
+   "at": [
+    152.29,
+    70.86
+   ],
+   "cap": 1.9,
+   "length": 1.2,
+   "weight": 700
+  },
+  {
+   "text": "6 VCA CV",
+   "at": [
+    152.29,
+    90.49
+   ],
+   "cap": 1.5,
+   "length": 7.9
+  },
+  {
+   "box": [
+    148.48,
+    102.59,
+    7.62,
+    2.7
+   ],
+   "fill": "$ink",
+   "radius": 0.2
+  },
+  {
+   "text": "6 ENV F",
+   "at": [
+    152.29,
+    103.94
+   ],
+   "cap": 1.5,
+   "length": 6.6,
+   "color": "$panel"
+  },
+  {
+   "text": "7",
+   "at": [
+    172.78,
+    70.86
+   ],
+   "cap": 1.9,
+   "length": 1.2,
+   "weight": 700
+  },
+  {
+   "text": "7 VCA CV",
+   "at": [
+    172.78,
+    90.49
+   ],
+   "cap": 1.5,
+   "length": 7.9
+  },
+  {
+   "box": [
+    168.97,
+    102.59,
+    7.62,
+    2.7
+   ],
+   "fill": "$ink",
+   "radius": 0.2
+  },
+  {
+   "text": "7 ENV F",
+   "at": [
+    172.78,
+    103.94
+   ],
+   "cap": 1.5,
+   "length": 6.6,
+   "color": "$panel"
+  },
+  {
+   "text": "8",
+   "at": [
+    193.27,
+    70.86
+   ],
+   "cap": 1.9,
+   "length": 1.2,
+   "weight": 700
+  },
+  {
+   "text": "8 VCA CV",
+   "at": [
+    193.27,
+    90.49
+   ],
+   "cap": 1.5,
+   "length": 7.9
+  },
+  {
+   "box": [
+    189.46,
+    102.59,
+    7.62,
+    2.7
+   ],
+   "fill": "$ink",
+   "radius": 0.2
+  },
+  {
+   "text": "8 ENV F",
+   "at": [
+    193.27,
+    103.94
+   ],
+   "cap": 1.5,
+   "length": 6.6,
+   "color": "$panel"
+  },
+  {
+   "text": "9",
+   "at": [
+    213.54,
+    70.86
+   ],
+   "cap": 1.9,
+   "length": 1.2,
+   "weight": 700
+  },
+  {
+   "text": "9 VCA CV",
+   "at": [
+    213.54,
+    90.49
+   ],
+   "cap": 1.5,
+   "length": 7.9
+  },
+  {
+   "box": [
+    209.73,
+    102.59,
+    7.62,
+    2.7
+   ],
+   "fill": "$ink",
+   "radius": 0.2
+  },
+  {
+   "text": "9 ENV F",
+   "at": [
+    213.54,
+    103.94
+   ],
+   "cap": 1.5,
+   "length": 6.6,
+   "color": "$panel"
+  },
+  {
+   "text": "10",
+   "at": [
+    235.52,
+    70.86
+   ],
+   "cap": 1.9,
+   "length": 2.4,
+   "weight": 700
+  },
+  {
+   "text": "10 VCA CV",
+   "at": [
+    234.03,
+    90.49
+   ],
+   "cap": 1.5,
+   "length": 9.0
+  },
+  {
+   "box": [
+    229.69,
+    102.59,
+    8.68,
+    2.7
+   ],
+   "fill": "$ink",
+   "radius": 0.2
+  },
+  {
+   "text": "10 ENV F",
+   "at": [
+    234.03,
+    103.94
+   ],
+   "cap": 1.5,
+   "length": 7.7,
+   "color": "$panel"
+  },
+  {
+   "line": [
+    [
+     50.07,
+     69.58
+    ],
+    [
+     51.36,
+     69.58
+    ],
+    [
+     52.85,
+     72.14
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "line": [
+    [
+     230.82,
+     72.14
+    ],
+    [
+     232.32,
+     69.58
+    ],
+    [
+     233.6,
+     69.58
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "text": "PROGRAM",
+   "at": [
+    280.33,
+    9.83
+   ],
+   "cap": 1.5,
+   "length": 8.5
+  },
+  {
+   "text": "CARRIER",
+   "at": [
+    280.33,
+    23.27
+   ],
+   "cap": 1.5,
+   "length": 7.7
+  },
+  {
+   "text": "1V / OCT",
+   "at": [
+    280.33,
+    36.72
+   ],
+   "cap": 1.5,
+   "length": 7.5
+  },
+  {
+   "text": "VCO PWM",
+   "at": [
+    280.33,
+    50.16
+   ],
+   "cap": 1.5,
+   "length": 8.3
+  },
+  {
+   "text": "LFO RATE",
+   "at": [
+    280.33,
+    63.61
+   ],
+   "cap": 1.5,
+   "length": 8.1
+  },
+  {
+   "text": "TRIGGER",
+   "at": [
+    280.33,
+    77.05
+   ],
+   "cap": 1.5,
+   "length": 7.5
+  },
+  {
+   "text": "SHIFT",
+   "at": [
+    280.33,
+    90.49
+   ],
+   "cap": 1.5,
+   "length": 4.9
+  },
+  {
+   "box": [
+    275.56,
+    102.59,
+    9.54,
+    2.7
+   ],
+   "fill": "$ink",
+   "radius": 0.2
+  },
+  {
+   "text": "PROGRAM",
+   "at": [
+    280.33,
+    103.94
+   ],
+   "cap": 1.5,
+   "length": 8.5,
+   "color": "$panel"
+  },
+  {
+   "box": [
+    291.36,
+    8.48,
+    4.84,
+    2.7
+   ],
+   "fill": "$ink",
+   "radius": 0.2
+  },
+  {
+   "text": "VCA",
+   "at": [
+    293.78,
+    9.83
+   ],
+   "cap": 1.5,
+   "length": 3.8,
+   "color": "$panel"
+  },
+  {
+   "text": "VCA CV",
+   "at": [
+    293.78,
+    23.27
+   ],
+   "cap": 1.5,
+   "length": 6.2
+  },
+  {
+   "box": [
+    291.36,
+    35.37,
+    4.84,
+    2.7
+   ],
+   "fill": "$ink",
+   "radius": 0.2
+  },
+  {
+   "text": "VCO",
+   "at": [
+    293.78,
+    36.72
+   ],
+   "cap": 1.5,
+   "length": 3.8,
+   "color": "$panel"
+  },
+  {
+   "box": [
+    290.61,
+    48.81,
+    6.33,
+    2.7
+   ],
+   "fill": "$ink",
+   "radius": 0.2
+  },
+  {
+   "text": "NOISE",
+   "at": [
+    293.78,
+    50.16
+   ],
+   "cap": 1.5,
+   "length": 5.3,
+   "color": "$panel"
+  },
+  {
+   "box": [
+    291.57,
+    62.26,
+    4.41,
+    2.7
+   ],
+   "fill": "$ink",
+   "radius": 0.2
+  },
+  {
+   "text": "LFO",
+   "at": [
+    293.78,
+    63.61
+   ],
+   "cap": 1.5,
+   "length": 3.4,
+   "color": "$panel"
+  },
+  {
+   "box": [
+    292.11,
+    75.7,
+    3.35,
+    2.7
+   ],
+   "fill": "$ink",
+   "radius": 0.2
+  },
+  {
+   "text": "EG",
+   "at": [
+    293.78,
+    77.05
+   ],
+   "cap": 1.5,
+   "length": 2.3,
+   "color": "$panel"
+  },
+  {
+   "text": "HOLD GATE",
+   "at": [
+    293.78,
+    90.49
+   ],
+   "cap": 1.5,
+   "length": 9.2
+  },
+  {
+   "box": [
+    288.27,
+    102.59,
+    11.03,
+    2.7
+   ],
+   "fill": "$ink",
+   "radius": 0.2
+  },
+  {
+   "text": "PROG ENV F",
+   "at": [
+    293.78,
+    103.94
+   ],
+   "cap": 1.5,
+   "length": 10.0,
+   "color": "$panel"
+  },
+  {
+   "text": "IN /",
+   "at": [
+    284.17,
+    4.07
+   ],
+   "cap": 2,
+   "length": 3.8,
+   "weight": 700
+  },
+  {
+   "box": [
+    287.19,
+    2.72,
+    5.05,
+    2.7
+   ],
+   "fill": "$ink",
+   "radius": 0.2
+  },
+  {
+   "text": "OUT",
+   "at": [
+    289.72,
+    4.07
+   ],
+   "cap": 1.9,
+   "length": 4.1,
+   "color": "$panel"
+  },
+  {
+   "text": "SEMI-MODULAR ANALOG",
+   "at": [
+    76.75,
+    120.8
+   ],
+   "cap": 2,
+   "length": 26.9,
+   "weight": 700
+  },
+  {
+   "text": "SPECTRAL PROCESSOR",
+   "at": [
+    76.32,
+    123.78
+   ],
+   "cap": 2,
+   "length": 25.8,
+   "weight": 700
+  },
+  {
+   "line": [
+    [
+     60.96,
+     119.3
+    ],
+    [
+     60.96,
+     125.06
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "ring": "programInput",
+   "r": 13.4,
+   "weight": "frame"
+  },
+  {
+   "ring": "programInput",
+   "r": 11.2
+  }
+ ]
+}

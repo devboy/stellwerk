@@ -1,0 +1,227 @@
+{
+  "id": "steady-state-fate/steady-state-gate",
+  "manufacturer": "Steady State Fate",
+  "model": "Steady State Gate",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 23,
+  "description": "A low pass gate with an excite input for plucked sounds, three filter responses and a timbre stage that folds, saturates or bends the resonance. Good for percussive voices and also usable as a plain filter or amplifier.",
+  "does": [
+    "filter",
+    "mixer",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 75,
+    "minus12Ma": 75,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20251213204900/https://steadystatefate.com/products/steady-state-gate",
+    "label": "Steady State Fate product page (web archive): +/-75mA"
+  },
+  "ports": [
+    {
+      "id": "decayCv",
+      "label": "DECAY CV in",
+      "xMm": 6.59,
+      "yMm": 85.07,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "freqCv",
+      "label": "FREQ CV in",
+      "xMm": 34.46,
+      "yMm": 85.07,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "excite",
+      "label": "EXCITE",
+      "xMm": 6.59,
+      "yMm": 98.75,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "timbreCv",
+      "label": "TIMBRE CV in",
+      "xMm": 20.44,
+      "yMm": 98.75,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "qCv",
+      "label": "Q-FCTR",
+      "xMm": 34.46,
+      "yMm": 98.75,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "input",
+      "label": "INPUT",
+      "xMm": 6.59,
+      "yMm": 111.86,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "envOut",
+      "label": "ENV OUT",
+      "xMm": 20.44,
+      "yMm": 111.86,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "output",
+      "label": "OUTPUT",
+      "xMm": 34.46,
+      "yMm": 111.86,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "qFactor",
+      "label": "Q-FACTOR",
+      "kind": "knob",
+      "xMm": 30,
+      "yMm": 18.1,
+      "diameterMm": 11.8,
+      "color": "#e6e6e9",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      },
+      "default": 5
+    },
+    {
+      "id": "response",
+      "label": "RESPONSE",
+      "kind": "switch",
+      "physicalType": "slide",
+      "xMm": 10.44,
+      "yMm": 22.78,
+      "axis": "horizontal",
+      "options": [
+        "BP",
+        "1PLP",
+        "2PLP"
+      ],
+      "diameterMm": 3.2,
+      "color": "#19191b",
+      "capWidthMm": 3,
+      "capLengthMm": 3,
+      "default": "1PLP",
+      "travelMm": 6.6
+    },
+    {
+      "id": "timbreMode",
+      "label": "TIMBRE mode",
+      "kind": "switch",
+      "physicalType": "slide",
+      "xMm": 20.44,
+      "yMm": 83.18,
+      "options": [
+        "QAOS",
+        "SAT",
+        "FOLD"
+      ],
+      "diameterMm": 3.2,
+      "color": "#19191b",
+      "capWidthMm": 2.8,
+      "capLengthMm": 2.8,
+      "travelMm": 6.6
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "kind": "fader",
+      "xMm": 6.76,
+      "yMm": 50.3,
+      "default": 0,
+      "diameterMm": 1.6,
+      "travelMm": 36,
+      "capWidthMm": 2.2,
+      "capLengthMm": 4,
+      "color": "#141416",
+      "grip": "lit",
+      "markColor": "#d8202a"
+    },
+    {
+      "id": "timbre",
+      "label": "TIMBRE",
+      "kind": "fader",
+      "xMm": 20.44,
+      "yMm": 50.3,
+      "default": 0,
+      "diameterMm": 1.6,
+      "travelMm": 36,
+      "capWidthMm": 2.2,
+      "capLengthMm": 4,
+      "color": "#141416",
+      "grip": "lit",
+      "markColor": "#d8202a"
+    },
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "kind": "fader",
+      "xMm": 34.37,
+      "yMm": 50.3,
+      "default": 0,
+      "diameterMm": 1.6,
+      "travelMm": 36,
+      "capWidthMm": 2.2,
+      "capLengthMm": 4,
+      "color": "#141416",
+      "grip": "lit",
+      "markColor": "#d8202a"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.99,
+      "y": 3.11
+    },
+    {
+      "x": 7.99,
+      "y": 125.39
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20251213204900/https://steadystatefate.com/products/steady-state-gate",
+      "label": "Steady State Fate product page (web archive copy): 8 HP, 23 mm deep, current"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/files/SSG_manual_rev1.0.pdf",
+      "label": "Steady State Fate manual: jacks, controls"
+    },
+    {
+      "url": "https://steadystatefate.com/products/steady-state-gate",
+      "label": "Maker's product picture: front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

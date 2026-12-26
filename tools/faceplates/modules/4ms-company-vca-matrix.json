@@ -1,0 +1,305 @@
+{
+  "variants": {
+    "4ms-company/vca-matrix/silver": {
+      "panel": "#e6e6e4",
+      "ink": "#14141a",
+      "finish": "brushed",
+      "lamp": "#d9dcc4",
+      "inp": "#1f9a40",
+      "outp": "#1aa8d8",
+      "zig": "#e6e6e4",
+      "edge": "#111113",
+      "t": "#111113"
+    },
+    "4ms-company/vca-matrix/black": {
+      "panel": "#101012",
+      "ink": "#f2f2ee",
+      "finish": "satin",
+      "lamp": "#d6d6d2",
+      "inp": "#f2f2ee",
+      "outp": "#f2f2ee",
+      "zig": "#f2f2ee",
+      "edge": "#f2f2ee",
+      "t": "#111113"
+    }
+  },
+  "maker": "4ms",
+  "title": {
+    "text": " ",
+    "at": [
+      3,
+      127
+    ],
+    "cap": 0.1,
+    "length": 0.1
+  },
+  "sign": {
+    "at": [
+      112.5,
+      5
+    ],
+    "cap": 4,
+    "length": 12.5
+  },
+  "screwStyle": "slot",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "box": [
+        15.3,
+        8,
+        10.2,
+        49.2
+      ],
+      "fill": "$inp",
+      "radius": 5,
+      "free": true
+    },
+    {
+      "box": [
+        15.3,
+        8,
+        10.2,
+        49.2
+      ],
+      "radius": 5,
+      "color": "$edge",
+      "free": true
+    },
+    {
+      "box": [
+        30.6,
+        8.4,
+        96.4,
+        10
+      ],
+      "fill": "$outp",
+      "radius": 5,
+      "free": true
+    },
+    {
+      "box": [
+        30.6,
+        8.4,
+        96.4,
+        10
+      ],
+      "radius": 5,
+      "color": "$edge",
+      "free": true
+    },
+    {
+      "box": [
+        29.6,
+        19.8,
+        24.1,
+        41
+      ],
+      "radius": 4,
+      "color": "$edge",
+      "free": true,
+      "weight": 0.6
+    },
+    {
+      "box": [
+        54.4,
+        19.8,
+        24.2,
+        41
+      ],
+      "radius": 4,
+      "color": "$edge",
+      "free": true,
+      "weight": 0.6
+    },
+    {
+      "box": [
+        79.4,
+        19.8,
+        23.6,
+        41
+      ],
+      "radius": 4,
+      "color": "$edge",
+      "free": true,
+      "weight": 0.6
+    },
+    {
+      "box": [
+        104,
+        19.8,
+        24,
+        41
+      ],
+      "radius": 4,
+      "color": "$edge",
+      "free": true,
+      "weight": 0.6
+    },
+    {
+      "text": "Input",
+      "at": [
+        20.2,
+        4.6
+      ],
+      "cap": 2.6,
+      "length": 8,
+      "weight": 900
+    },
+    {
+      "text": "Output",
+      "at": [
+        66.8,
+        4.6
+      ],
+      "cap": 2.6,
+      "length": 10.6,
+      "weight": 900
+    },
+    {
+      "text": "A",
+      "at": [
+        8.3,
+        13.5
+      ],
+      "cap": 2.6,
+      "length": 2,
+      "weight": 900
+    },
+    {
+      "text": "B",
+      "at": [
+        8.3,
+        26.1
+      ],
+      "cap": 2.6,
+      "length": 2,
+      "weight": 900
+    },
+    {
+      "text": "C",
+      "at": [
+        8.3,
+        38.9
+      ],
+      "cap": 2.6,
+      "length": 2,
+      "weight": 900
+    },
+    {
+      "text": "D",
+      "at": [
+        8.3,
+        51.3
+      ],
+      "cap": 2.6,
+      "length": 2,
+      "weight": 900
+    },
+    {
+      "text": "1",
+      "at": [
+        43.9,
+        13.5
+      ],
+      "cap": 2.6,
+      "length": 1,
+      "color": "$t",
+      "weight": 900
+    },
+    {
+      "text": "2",
+      "at": [
+        69.6,
+        13.5
+      ],
+      "cap": 2.6,
+      "length": 1.6,
+      "color": "$t",
+      "weight": 900
+    },
+    {
+      "text": "3",
+      "at": [
+        94.1,
+        13.5
+      ],
+      "cap": 2.6,
+      "length": 1.6,
+      "color": "$t",
+      "weight": 900
+    },
+    {
+      "text": "4",
+      "at": [
+        118.4,
+        13.5
+      ],
+      "cap": 2.6,
+      "length": 1.6,
+      "color": "$t",
+      "weight": 900
+    },
+    {
+      "box": [
+        6.7,
+        64.1,
+        65.7,
+        50.9
+      ],
+      "radius": 4,
+      "free": true
+    },
+    {
+      "box": [
+        77.8,
+        63.9,
+        51.6,
+        51.1
+      ],
+      "radius": 4,
+      "free": true
+    },
+    {
+      "text": "Level",
+      "at": [
+        39.6,
+        118.4
+      ],
+      "cap": 2.6,
+      "length": 7.8,
+      "weight": 900
+    },
+    {
+      "text": "Mute",
+      "at": [
+        104.2,
+        118.2
+      ],
+      "cap": 2.6,
+      "length": 7.6,
+      "weight": 900
+    },
+    {
+      "text": "VCA MATRIX",
+      "at": [
+        67,
+        122.9
+      ],
+      "cap": 3.8,
+      "length": 33,
+      "weight": 900
+    }
+  ],
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "id": "joranalogue-audio-design/compare-2",
+  "manufacturer": "Joranalogue Audio Design",
+  "model": "Compare 2",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Two window comparators that tell whether a signal is below, inside or above a range set by shift and size controls. A logic section combines the two results into AND, OR, XOR and flip-flop gates for rhythms, pulse shaping and switching.",
+  "does": [
+    "utility",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/compare-2-user-manual.pdf",
+    "label": "Maker manual, maximum current draw: +12 V: 20 mA, -12 V: 15 mA"
+  },
+  "ports": [
+    {
+      "id": "shiftCv1",
+      "label": "SHIFT CV 1",
+      "xMm": 5.2,
+      "yMm": 63.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "sizeCv1",
+      "label": "SIZE CV 1",
+      "xMm": 15.3,
+      "yMm": 63.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "sizeCv2",
+      "label": "SIZE CV 2",
+      "xMm": 25.4,
+      "yMm": 63.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "shiftCv2",
+      "label": "SHIFT CV 2",
+      "xMm": 35.45,
+      "yMm": 63.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 15.3,
+      "yMm": 77.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 25.4,
+      "yMm": 77.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 5.2,
+      "yMm": 91.1,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "not1",
+      "label": "NOT 1",
+      "xMm": 15.3,
+      "yMm": 91.1,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "not2",
+      "label": "NOT 2",
+      "xMm": 25.4,
+      "yMm": 91.1,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 35.45,
+      "yMm": 91.1,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "and",
+      "label": "AND",
+      "xMm": 5.2,
+      "yMm": 111.4,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "or",
+      "label": "OR",
+      "xMm": 15.3,
+      "yMm": 111.4,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "xor",
+      "label": "XOR",
+      "xMm": 25.4,
+      "yMm": 111.4,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ff",
+      "label": "FF",
+      "xMm": 35.45,
+      "yMm": 111.4,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "shift1",
+      "label": "SHIFT 1",
+      "xMm": 10.25,
+      "yMm": 23.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "size1",
+      "label": "SIZE 1",
+      "xMm": 10.25,
+      "yMm": 43.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "shift2",
+      "label": "SHIFT 2",
+      "xMm": 30.4,
+      "yMm": 23.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "size2",
+      "label": "SIZE 2",
+      "xMm": 30.4,
+      "yMm": 43.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.65,
+      "y": 2.75
+    },
+    {
+      "x": 7.65,
+      "y": 125.8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/compare-2-user-manual.pdf",
+      "label": "Maker manual: width, depth, current, jacks, controls, ranges"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/products/compare-2-front-wide.png",
+      "label": "Maker front picture: positions, labels, colours"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

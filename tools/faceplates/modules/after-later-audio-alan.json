@@ -1,0 +1,406 @@
+{
+  "variants": {
+    "after-later-audio/alan": {
+      "panel": "#111113",
+      "ink": "#f2f1ec",
+      "gold": "#d8bc84",
+      "goldInk": "#d8bc84",
+      "inset": "#111113",
+      "finish": "satin"
+    }
+  },
+  "name": "ALAN",
+  "maker": "",
+  "screwStyle": "slot",
+  "title": {
+    "at": [
+      15.24,
+      7.27
+    ],
+    "cap": 2.6,
+    "length": 8.57,
+    "color": "$goldInk",
+    "weight": 850
+  },
+  "sign": {
+    "at": [
+      3,
+      120
+    ],
+    "cap": 0.3,
+    "length": 0.3
+  },
+  "parts": [
+    {
+      "match": [
+        "*"
+      ],
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 26.01,
+      "y": 39.2,
+      "d": 3.12,
+      "color": "#8d1f1f",
+      "lit": false
+    },
+    {
+      "x": 26.01,
+      "y": 45.69,
+      "d": 3.12,
+      "color": "#8d1f1f",
+      "lit": false
+    },
+    {
+      "x": 26.01,
+      "y": 52.05,
+      "d": 3.12,
+      "color": "#8d1f1f",
+      "lit": false
+    },
+    {
+      "x": 26.01,
+      "y": 58.54,
+      "d": 3.12,
+      "color": "#8d1f1f",
+      "lit": false
+    },
+    {
+      "x": 26.01,
+      "y": 64.9,
+      "d": 3.12,
+      "color": "#8d1f1f",
+      "lit": false
+    },
+    {
+      "x": 26.01,
+      "y": 71.13,
+      "d": 3.12,
+      "color": "#8d1f1f",
+      "lit": false
+    },
+    {
+      "x": 26.01,
+      "y": 77.36,
+      "d": 3.12,
+      "color": "#8d1f1f",
+      "lit": false
+    },
+    {
+      "x": 26.01,
+      "y": 83.72,
+      "d": 3.12,
+      "color": "#8d1f1f",
+      "lit": false
+    },
+    {
+      "x": 12.25,
+      "y": 90.6,
+      "d": 3.12,
+      "color": "#8d1f1f",
+      "lit": false
+    },
+    {
+      "x": 21.08,
+      "y": 90.6,
+      "d": 3.12,
+      "color": "#8d1f1f",
+      "lit": false
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        20.56,
+        93.32,
+        8.57,
+        11.42
+      ],
+      "free": true,
+      "fill": "$gold",
+      "color": "$gold",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        21.34,
+        101.5,
+        7.01,
+        2.86
+      ],
+      "free": true,
+      "fill": "$inset",
+      "color": "$inset",
+      "radius": 0.6
+    },
+    {
+      "box": [
+        11.22,
+        107.21,
+        8.57,
+        11.42
+      ],
+      "free": true,
+      "fill": "$gold",
+      "color": "$gold",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        12,
+        115.52,
+        7.01,
+        2.86
+      ],
+      "free": true,
+      "fill": "$inset",
+      "color": "$inset",
+      "radius": 0.6
+    },
+    {
+      "box": [
+        20.56,
+        107.21,
+        8.57,
+        11.42
+      ],
+      "free": true,
+      "fill": "$gold",
+      "color": "$gold",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        21.34,
+        115.52,
+        7.01,
+        2.86
+      ],
+      "free": true,
+      "fill": "$inset",
+      "color": "$inset",
+      "radius": 0.6
+    },
+    {
+      "ring": [
+        15.11,
+        77.75
+      ],
+      "r": 4.28,
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "box": [
+        3.01,
+        0.69,
+        9.4,
+        4.59
+      ],
+      "free": true,
+      "radius": 2.3,
+      "weight": 0.6,
+      "color": "$gold"
+    },
+    {
+      "box": [
+        17.93,
+        0.69,
+        9.4,
+        4.59
+      ],
+      "free": true,
+      "radius": 2.3,
+      "weight": 0.6,
+      "color": "$gold"
+    },
+    {
+      "box": [
+        3.01,
+        122.96,
+        9.4,
+        4.59
+      ],
+      "free": true,
+      "radius": 2.3,
+      "weight": 0.6,
+      "color": "$gold"
+    },
+    {
+      "box": [
+        18.32,
+        122.96,
+        9.4,
+        4.59
+      ],
+      "free": true,
+      "radius": 2.3,
+      "weight": 0.6,
+      "color": "$gold"
+    },
+    {
+      "text": "2",
+      "at": [
+        6.54,
+        25.7
+      ],
+      "cap": 1.82,
+      "weight": 800
+    },
+    {
+      "text": "3",
+      "at": [
+        7.45,
+        21.16
+      ],
+      "cap": 1.82,
+      "weight": 800
+    },
+    {
+      "text": "4",
+      "at": [
+        10.44,
+        18.17
+      ],
+      "cap": 1.82,
+      "weight": 800
+    },
+    {
+      "text": "5",
+      "at": [
+        15.24,
+        17.13
+      ],
+      "cap": 1.82,
+      "weight": 800
+    },
+    {
+      "text": "6",
+      "at": [
+        19.65,
+        18.3
+      ],
+      "cap": 1.82,
+      "weight": 800
+    },
+    {
+      "text": "8",
+      "at": [
+        23.16,
+        21.68
+      ],
+      "cap": 1.82,
+      "weight": 800
+    },
+    {
+      "text": "12",
+      "at": [
+        24.2,
+        26.09
+      ],
+      "cap": 1.82,
+      "weight": 800
+    },
+    {
+      "text": "16",
+      "at": [
+        23.16,
+        30.76
+      ],
+      "cap": 1.82,
+      "weight": 800
+    },
+    {
+      "text": "LENGTH",
+      "at": [
+        15.24,
+        34.66
+      ],
+      "cap": 2.08,
+      "length": 10.64,
+      "weight": 800
+    },
+    {
+      "text": "CHANGE",
+      "at": [
+        15.24,
+        52.18
+      ],
+      "cap": 2.08,
+      "length": 11.42,
+      "weight": 800
+    },
+    {
+      "text": "WRITE",
+      "at": [
+        15.24,
+        68.92
+      ],
+      "cap": 2.08,
+      "length": 8.05,
+      "weight": 800
+    },
+    {
+      "text": "SCALE",
+      "at": [
+        15.24,
+        85.28
+      ],
+      "cap": 2.08,
+      "length": 8.05,
+      "weight": 800
+    },
+    {
+      "text": "CLOCK",
+      "at": [
+        15.24,
+        102.93
+      ],
+      "cap": 1.95,
+      "length": 7.53,
+      "weight": 800
+    },
+    {
+      "text": "PULSE",
+      "at": [
+        24.85,
+        102.93
+      ],
+      "cap": 1.95,
+      "length": 5.97,
+      "weight": 800
+    },
+    {
+      "text": "CV",
+      "at": [
+        5.89,
+        116.95
+      ],
+      "cap": 1.95,
+      "length": 3.12,
+      "weight": 800
+    },
+    {
+      "text": "NOISE",
+      "at": [
+        15.5,
+        116.95
+      ],
+      "cap": 1.95,
+      "length": 5.97,
+      "weight": 800
+    },
+    {
+      "text": "OUT",
+      "at": [
+        24.85,
+        116.95
+      ],
+      "cap": 1.95,
+      "length": 4.15,
+      "weight": 800
+    }
+  ]
+}

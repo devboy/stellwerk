@@ -1,0 +1,126 @@
+{
+  "id": "worng-electronics/lrmsmslr",
+  "manufacturer": "WORNG Electronics",
+  "model": "LRMSMSLR",
+  "aliases": ["LRMSMSLR Mid/Side Encoder-Decoder"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 37,
+  "description": "A mid/side encoder and decoder for stereo signals, with send and return points so that the middle and the sides can be processed separately. Direct current passes, so it also gives sums and differences of control voltages.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 15,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.worngelectronics.com/",
+    "label": "Maker page: current draw +12V 15 mA, -12V 15 mA"
+  },
+  "ports": [
+    {
+      "id": "lIn",
+      "label": "L in",
+      "xMm": 10.13,
+      "yMm": 18.42,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "rIn",
+      "label": "R in",
+      "xMm": 10.13,
+      "yMm": 30.72,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "mOut",
+      "label": "M out",
+      "xMm": 10.13,
+      "yMm": 43.37,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "sOut",
+      "label": "S out",
+      "xMm": 10.13,
+      "yMm": 56.19,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "mIn",
+      "label": "M in",
+      "xMm": 10.13,
+      "yMm": 68.75,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "sIn",
+      "label": "S in",
+      "xMm": 10.13,
+      "yMm": 81.56,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "lOut",
+      "label": "L out",
+      "xMm": 10.13,
+      "yMm": 94.21,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "rOut",
+      "label": "R out",
+      "xMm": 10.13,
+      "yMm": 107.11,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.worngelectronics.com/",
+      "label": "Maker page: width, depth, current, front picture"
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/5a1bddaccc80bd0001f015dd/5b432d3d3631e80542f6c2e6_LRMSMSLR%20Manual%20v1.03.pdf",
+      "label": "Maker manual: jacks, controls and normalling"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,403 @@
+{
+  "id": "mutable-instruments/shelves",
+  "manufacturer": "Mutable Instruments",
+  "model": "Shelves",
+  "aliases": ["Shelves (2015)"],
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Analog voltage-controlled equaliser with a low shelf, a high shelf and two parametric bands, each sweepable over the whole audio range. The parametric bands also have their own filter outputs. Good for reshaping drones and feedback patches.",
+  "does": [
+    "filter",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 75,
+    "minus12Ma": 75,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/shelves/",
+    "label": "Maker documentation, key data: +12V current 75mA, -12V current 75mA."
+  },
+  "ports": [
+    {
+      "id": "hsFreqCv",
+      "label": "High shelf FREQ CV",
+      "xMm": 6.95,
+      "yMm": 17.29,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "hsGainCv",
+      "label": "High shelf GAIN CV",
+      "xMm": 20.59,
+      "yMm": 17.29,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "p1FreqCv",
+      "label": "Parametric 1 FREQ CV",
+      "xMm": 6.95,
+      "yMm": 33.81,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "p1GainCv",
+      "label": "Parametric 1 GAIN CV",
+      "xMm": 20.59,
+      "yMm": 33.81,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "p2FreqCv",
+      "label": "Parametric 2 FREQ CV",
+      "xMm": 6.95,
+      "yMm": 77.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "p2GainCv",
+      "label": "Parametric 2 GAIN CV",
+      "xMm": 20.59,
+      "yMm": 77.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "lsFreqCv",
+      "label": "Low shelf FREQ CV",
+      "xMm": 6.95,
+      "yMm": 94.24,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "lsGainCv",
+      "label": "Low shelf GAIN CV",
+      "xMm": 20.59,
+      "yMm": 94.24,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "p1QCv",
+      "label": "Parametric 1 Q CV",
+      "xMm": 6.95,
+      "yMm": 48.05,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "p2QCv",
+      "label": "Parametric 2 Q CV",
+      "xMm": 6.95,
+      "yMm": 63.47,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "freqCv",
+      "label": "FREQ CV all",
+      "xMm": 6.95,
+      "yMm": 109.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gainCv",
+      "label": "GAIN CV all",
+      "xMm": 20.59,
+      "yMm": 109.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 41.53,
+      "yMm": 109.58,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 65.68,
+      "yMm": 109.58,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "p1Hp",
+      "label": "Parametric 1 HP",
+      "xMm": 84.41,
+      "yMm": 17.29,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "p1Bp",
+      "label": "Parametric 1 BP",
+      "xMm": 84.41,
+      "yMm": 32.71,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "p1Lp",
+      "label": "Parametric 1 LP",
+      "xMm": 84.41,
+      "yMm": 48.05,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "p2Hp",
+      "label": "Parametric 2 HP",
+      "xMm": 84.41,
+      "yMm": 63.47,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "p2Bp",
+      "label": "Parametric 2 BP",
+      "xMm": 84.41,
+      "yMm": 78.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "p2Lp",
+      "label": "Parametric 2 LP",
+      "xMm": 84.41,
+      "yMm": 94.24,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "hsFreq",
+      "label": "High shelf FREQ",
+      "xMm": 41.53,
+      "yMm": 19.66,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "hsGain",
+      "label": "High shelf GAIN",
+      "xMm": 65.68,
+      "yMm": 19.66,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      },
+      "default": 5
+    },
+    {
+      "id": "p1Freq",
+      "label": "Parametric 1 FREQ",
+      "xMm": 41.53,
+      "yMm": 43.47,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#a3124c",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#a3124c",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "p1Gain",
+      "label": "Parametric 1 GAIN",
+      "xMm": 65.68,
+      "yMm": 43.47,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#a3124c",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#a3124c",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      },
+      "default": 5
+    },
+    {
+      "id": "p2Freq",
+      "label": "Parametric 2 FREQ",
+      "xMm": 41.53,
+      "yMm": 67.29,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#00939b",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#00939b",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "p2Gain",
+      "label": "Parametric 2 GAIN",
+      "xMm": 65.68,
+      "yMm": 67.29,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#00939b",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#00939b",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      },
+      "default": 5
+    },
+    {
+      "id": "lsFreq",
+      "label": "Low shelf FREQ",
+      "xMm": 41.53,
+      "yMm": 91.1,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "lsGain",
+      "label": "Low shelf GAIN",
+      "xMm": 65.68,
+      "yMm": 91.1,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      },
+      "default": 5
+    },
+    {
+      "id": "p1Q",
+      "label": "Parametric 1 Q",
+      "xMm": 20.59,
+      "yMm": 48.05,
+      "kind": "knob",
+      "diameterMm": 7,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "p2Q",
+      "label": "Parametric 2 Q",
+      "xMm": 20.59,
+      "yMm": 63.47,
+      "kind": "knob",
+      "diameterMm": 7,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/shelves/",
+      "label": "Maker documentation: 18 HP, depth, current, functions"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pichenettes/eurorack/master/shelves/hardware_design/panel/shelves_mk2.ai",
+      "label": "Maker panel design file: layout and lettering positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

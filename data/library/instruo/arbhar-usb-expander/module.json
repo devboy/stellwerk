@@ -1,0 +1,40 @@
+{
+  "id": "instruo/arbhar-usb-expander",
+  "manufacturer": "Instruō",
+  "model": "arbhar USB Expander",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "description": "Passive 2 HP panel that brings arbhar's rear USB port to the front, for loading and saving samples without pulling the module. It needs arbhar to do anything.",
+  "does": [
+    "connection",
+    "utility"
+  ],
+  "passive": true,
+  "ports": [],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.instruomodular.com/wp-content/uploads/2024/01/Arbhar-Manual-Firmware-2.0-web.pdf",
+      "label": "Instruō arbhar manual (firmware 2): 2 HP passive USB expansion, USB port, panel drawing"
+    },
+    {
+      "url": "https://www.instruomodular.com/product/arbhar/",
+      "label": "Instruō arbhar product page: passive USB expansion included"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "arbhar USB Expansion"
+  ],
+  "screws": [
+    {
+      "x": 2.9,
+      "y": 3
+    },
+    {
+      "x": 2.9,
+      "y": 125.5
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "id": "random-source/serge-wave-multipliers",
+  "manufacturer": "Random*Source",
+  "model": "Serge Wave Multipliers",
+  "aliases": ["VCM", "Serge Wave Multipliers (VCM)", "Wave Multipliers"],
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Three voltage-controlled waveshapers in one: an overdriving gain stage, a folder that adds odd harmonics and a rectifying folder that adds even ones. It turns plain waves into bright, moving timbres.",
+  "does": [
+    "effect",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 45,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://serge-modular.com/serge_eurorack?mod=RS_VCM_E",
+    "label": "Maker page, assembled module: 45mA @ +12V, 40mA @ -12V"
+  },
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3.17
+    },
+    {
+      "x": 83.65,
+      "y": 3.17
+    },
+    {
+      "x": 7.55,
+      "y": 125.48
+    },
+    {
+      "x": 83.5,
+      "y": 125.48
+    }
+  ],
+  "ports": [
+    {
+      "id": "topOut",
+      "label": "OUT",
+      "xMm": 15.1,
+      "yMm": 18.42,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gainCv",
+      "label": "VC",
+      "xMm": 35.64,
+      "yMm": 18.42,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "topIn",
+      "label": "IN",
+      "xMm": 15.1,
+      "yMm": 41.68,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "midCv",
+      "label": "middle VC",
+      "xMm": 76.41,
+      "yMm": 41.68,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "midOut",
+      "label": "middle OUT",
+      "xMm": 15.1,
+      "yMm": 64.33,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "midIn1",
+      "label": "middle IN 1",
+      "xMm": 35.64,
+      "yMm": 64.33,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "midIn2",
+      "label": "middle IN 2",
+      "xMm": 56.02,
+      "yMm": 64.33,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "botOut1",
+      "label": "OUT 1",
+      "xMm": 15.1,
+      "yMm": 87.28,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "botOut2",
+      "label": "OUT 2",
+      "xMm": 35.64,
+      "yMm": 87.28,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "botCv",
+      "label": "bottom VC",
+      "xMm": 56.02,
+      "yMm": 87.28,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "botIn1",
+      "label": "bottom IN 1",
+      "xMm": 15.1,
+      "yMm": 109.93,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "botIn2",
+      "label": "bottom IN 2",
+      "xMm": 35.64,
+      "yMm": 109.93,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "gainCvAmount",
+      "label": "gain VC amount",
+      "xMm": 56.02,
+      "yMm": 18.42,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "gain",
+      "label": "GAIN",
+      "xMm": 76.41,
+      "yMm": 18.42,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "inLevel",
+      "label": "IN level",
+      "xMm": 35.18,
+      "yMm": 41.53,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "mode",
+      "label": "HI / LO",
+      "xMm": 55.87,
+      "yMm": 41.68,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LO",
+        "HI"
+      ],
+      "default": "LO",
+      "diameterMm": 6.8
+    },
+    {
+      "id": "midCvAmount",
+      "label": "middle VC amount",
+      "xMm": 76.41,
+      "yMm": 64.48,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "midFold",
+      "label": "middle FOLD",
+      "xMm": 76.41,
+      "yMm": 87.13,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "botCvAmount",
+      "label": "bottom VC amount",
+      "xMm": 55.87,
+      "yMm": 110.23,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8
+    },
+    {
+      "id": "botFold",
+      "label": "bottom FOLD",
+      "xMm": 76.41,
+      "yMm": 110.23,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://serge-modular.com/serge_eurorack?mod=RS_VCM_E",
+      "label": "Maker page: HP, depth, current, functions"
+    },
+    {
+      "url": "https://serge-modular.com/docs/RandomSource_Serge_VCM_Euro.pdf",
+      "label": "Maker's build document: the three sections and their controls, front photo"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

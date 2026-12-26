@@ -1,0 +1,264 @@
+{
+  "id": "xaoc-devices/katowice",
+  "manufacturer": "Xaoc Devices",
+  "model": "Katowice",
+  "aliases": ["Katowice 1978"],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "description": "Stereo three-band isolator: two knobs set where the middle band sits and how wide it is, and three faders with control inputs set the level of low, middle and high. Each band has its own stereo output beside the mixed sum, so it works as a crossover, a DJ-style kill filter or a band splitter for further processing.",
+  "does": [
+    "filter",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 100,
+    "minus12Ma": 100,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20201201113703/http://xaocdevices.com/main/katowice/",
+    "label": "Maker page: Current draw: +100mA / –100mA"
+  },
+  "ports": [
+    {
+      "id": "lowGain",
+      "label": "LOW GAIN CV",
+      "xMm": 6.21,
+      "yMm": 17.72,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "midGain",
+      "label": "MID GAIN CV",
+      "xMm": 25.45,
+      "yMm": 17.72,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "highGain",
+      "label": "HIGH GAIN CV",
+      "xMm": 44.86,
+      "yMm": 17.72,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "midFreq",
+      "label": "MID FREQ CV",
+      "xMm": 6.21,
+      "yMm": 83.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "inL",
+      "label": "INPUT L",
+      "xMm": 18.91,
+      "yMm": 83.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "inR",
+      "label": "INPUT R",
+      "xMm": 31.98,
+      "yMm": 83.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "midWidth",
+      "label": "MID WIDTH CV",
+      "xMm": 44.86,
+      "yMm": 83.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "highL",
+      "label": "HIGH L",
+      "xMm": 6.21,
+      "yMm": 97.63,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "highR",
+      "label": "HIGH R",
+      "xMm": 18.91,
+      "yMm": 97.63,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "midL",
+      "label": "MID L",
+      "xMm": 31.98,
+      "yMm": 97.63,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "midR",
+      "label": "MID R",
+      "xMm": 44.86,
+      "yMm": 97.63,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "lowL",
+      "label": "LOW L",
+      "xMm": 6.21,
+      "yMm": 111.77,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "lowR",
+      "label": "LOW R",
+      "xMm": 18.91,
+      "yMm": 111.77,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "sumL",
+      "label": "SUM L",
+      "xMm": 31.98,
+      "yMm": 111.77,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "sumR",
+      "label": "SUM R",
+      "xMm": 44.86,
+      "yMm": 111.77,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "low",
+      "label": "LOW",
+      "xMm": 11.31,
+      "yMm": 40.45,
+      "kind": "fader",
+      "default": 10,
+      "diameterMm": 3.1,
+      "travelMm": 27,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#1a1920",
+      "grip": "lit",
+      "markColor": "#e8251f"
+    },
+    {
+      "id": "mid",
+      "label": "MID",
+      "xMm": 25.45,
+      "yMm": 40.45,
+      "kind": "fader",
+      "default": 10,
+      "diameterMm": 3.1,
+      "travelMm": 27,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#1a1920",
+      "grip": "lit",
+      "markColor": "#e8251f"
+    },
+    {
+      "id": "high",
+      "label": "HIGH",
+      "xMm": 39.4,
+      "yMm": 40.45,
+      "kind": "fader",
+      "default": 10,
+      "diameterMm": 3.1,
+      "travelMm": 27,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#1a1920",
+      "grip": "lit",
+      "markColor": "#e8251f"
+    },
+    {
+      "id": "midFrequency",
+      "label": "MID FREQ",
+      "xMm": 11.13,
+      "yMm": 67.74,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    },
+    {
+      "id": "midBandwidth",
+      "label": "MID WIDTH",
+      "xMm": 39.4,
+      "yMm": 67.74,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20201201113703/http://xaocdevices.com/main/katowice/",
+      "label": "Xaoc Devices product page, archived copy: 10 HP, +100/-100 mA, functions, panel photo (positions and labels)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.82,
+      "y": 2.6
+    },
+    {
+      "x": 7.82,
+      "y": 125.64
+    },
+    {
+      "x": 43.34,
+      "y": 2.6
+    },
+    {
+      "x": 43.34,
+      "y": 125.64
+    }
+  ]
+}

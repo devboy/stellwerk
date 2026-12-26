@@ -1,0 +1,510 @@
+{
+  "id": "squarp-instruments/hermod",
+  "manufacturer": "Squarp Instruments",
+  "model": "Hermod",
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "An eight-track sequencer and interface with a CV and gate pair per track, four assignable inputs, MIDI and USB. Good for running a whole rack from recorded or step-entered patterns, or for bridging it to external instruments.",
+  "does": [
+    "sequencer",
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 310,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://squarp.net/legacy/hermod/",
+    "label": "Squarp Hermod page: consume 310mA from the +12V rail and 30mA from the -12V rail"
+  },
+  "ports": [
+    {
+      "id": "cvOut1",
+      "label": "CV 1",
+      "xMm": 99.55,
+      "yMm": 20.41,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 6.2,
+      "nut": "round"
+    },
+    {
+      "id": "gateOut1",
+      "label": "GATE 1",
+      "xMm": 113.32,
+      "yMm": 20.41,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 6.2,
+      "nut": "round"
+    },
+    {
+      "id": "cvOut2",
+      "label": "CV 2",
+      "xMm": 99.55,
+      "yMm": 33.43,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 6.2,
+      "nut": "round"
+    },
+    {
+      "id": "gateOut2",
+      "label": "GATE 2",
+      "xMm": 113.32,
+      "yMm": 33.43,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 6.2,
+      "nut": "round"
+    },
+    {
+      "id": "cvOut3",
+      "label": "CV 3",
+      "xMm": 99.55,
+      "yMm": 46.44,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 6.2,
+      "nut": "round"
+    },
+    {
+      "id": "gateOut3",
+      "label": "GATE 3",
+      "xMm": 113.32,
+      "yMm": 46.44,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 6.2,
+      "nut": "round"
+    },
+    {
+      "id": "cvOut4",
+      "label": "CV 4",
+      "xMm": 99.55,
+      "yMm": 59.46,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 6.2,
+      "nut": "round"
+    },
+    {
+      "id": "gateOut4",
+      "label": "GATE 4",
+      "xMm": 113.32,
+      "yMm": 59.46,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 6.2,
+      "nut": "round"
+    },
+    {
+      "id": "cvOut5",
+      "label": "CV 5",
+      "xMm": 99.55,
+      "yMm": 72.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 6.2,
+      "nut": "round"
+    },
+    {
+      "id": "gateOut5",
+      "label": "GATE 5",
+      "xMm": 113.32,
+      "yMm": 72.4,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 6.2,
+      "nut": "round"
+    },
+    {
+      "id": "cvOut6",
+      "label": "CV 6",
+      "xMm": 99.55,
+      "yMm": 85.41,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 6.2,
+      "nut": "round"
+    },
+    {
+      "id": "gateOut6",
+      "label": "GATE 6",
+      "xMm": 113.32,
+      "yMm": 85.41,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 6.2,
+      "nut": "round"
+    },
+    {
+      "id": "cvOut7",
+      "label": "CV 7",
+      "xMm": 99.55,
+      "yMm": 98.35,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 6.2,
+      "nut": "round"
+    },
+    {
+      "id": "gateOut7",
+      "label": "GATE 7",
+      "xMm": 113.32,
+      "yMm": 98.35,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 6.2,
+      "nut": "round"
+    },
+    {
+      "id": "cvOut8",
+      "label": "CV 8",
+      "xMm": 99.55,
+      "yMm": 111.37,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 6.2,
+      "nut": "round"
+    },
+    {
+      "id": "gateOut8",
+      "label": "GATE 8",
+      "xMm": 113.32,
+      "yMm": 111.37,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 6.2,
+      "nut": "round"
+    },
+    {
+      "id": "inA",
+      "label": "A",
+      "xMm": 86.03,
+      "yMm": 59.46,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 6.2,
+      "nut": "round"
+    },
+    {
+      "id": "inB",
+      "label": "B",
+      "xMm": 86.03,
+      "yMm": 72.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 6.2,
+      "nut": "round"
+    },
+    {
+      "id": "inC",
+      "label": "C",
+      "xMm": 86.03,
+      "yMm": 85.41,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 6.2,
+      "nut": "round"
+    },
+    {
+      "id": "inD",
+      "label": "D",
+      "xMm": 86.03,
+      "yMm": 98.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 6.2,
+      "nut": "round"
+    },
+    {
+      "id": "midiIn",
+      "label": "midi in",
+      "xMm": 17.66,
+      "yMm": 111.28,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 16.46,
+      "socket": "din-ring",
+      "color": "#1c1c1f"
+    },
+    {
+      "id": "midiOut",
+      "label": "midi out",
+      "xMm": 37.4,
+      "yMm": 111.28,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 16.46,
+      "socket": "din-ring",
+      "color": "#1c1c1f"
+    }
+  ],
+  "controls": [
+    {
+      "id": "encoder",
+      "label": "MENU",
+      "kind": "encoder",
+      "xMm": 14.14,
+      "yMm": 24.1,
+      "diameterMm": 12.77,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "mark": "none",
+      "grip": "scalloped",
+      "flutes": 6
+    },
+    {
+      "id": "step",
+      "label": "Step",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 14.89,
+      "yMm": 45.69,
+      "color": "#e2e3e6",
+      "keycap": {
+        "widthMm": 10.83,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "effects",
+      "label": "Effects",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 30.6,
+      "yMm": 45.69,
+      "color": "#e2e3e6",
+      "keycap": {
+        "widthMm": 10.83,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "track",
+      "label": "Track",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 46.39,
+      "yMm": 45.69,
+      "color": "#e2e3e6",
+      "keycap": {
+        "widthMm": 10.83,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "seq",
+      "label": "Seq",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 62.09,
+      "yMm": 45.69,
+      "color": "#e2e3e6",
+      "keycap": {
+        "widthMm": 10.83,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 14.89,
+      "yMm": 58.96,
+      "color": "#121214",
+      "keycap": {
+        "widthMm": 10.83,
+        "heightMm": 8.4
+      },
+      "bezel": "#d9dadd"
+    },
+    {
+      "id": "y",
+      "label": "Y",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 30.6,
+      "yMm": 58.96,
+      "color": "#121214",
+      "keycap": {
+        "widthMm": 10.83,
+        "heightMm": 8.4
+      },
+      "bezel": "#d9dadd"
+    },
+    {
+      "id": "record",
+      "label": "RECORD",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 46.39,
+      "yMm": 58.96,
+      "color": "#e2e3e6",
+      "keycap": {
+        "widthMm": 10.83,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "play",
+      "label": "PLAY",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 62.09,
+      "yMm": 58.96,
+      "color": "#e2e3e6",
+      "keycap": {
+        "widthMm": 10.83,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "pad1",
+      "label": "1",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 14.89,
+      "yMm": 77.77,
+      "color": "#e2e3e6",
+      "keycap": {
+        "widthMm": 10.83,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "pad2",
+      "label": "2",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 30.6,
+      "yMm": 77.77,
+      "color": "#e2e3e6",
+      "keycap": {
+        "widthMm": 10.83,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "pad3",
+      "label": "3",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 46.39,
+      "yMm": 77.77,
+      "color": "#e2e3e6",
+      "keycap": {
+        "widthMm": 10.83,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "pad4",
+      "label": "4",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 62.09,
+      "yMm": 77.77,
+      "color": "#e2e3e6",
+      "keycap": {
+        "widthMm": 10.83,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "pad5",
+      "label": "5",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 14.89,
+      "yMm": 91.04,
+      "color": "#e2e3e6",
+      "keycap": {
+        "widthMm": 10.83,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "pad6",
+      "label": "6",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 30.6,
+      "yMm": 91.04,
+      "color": "#e2e3e6",
+      "keycap": {
+        "widthMm": 10.83,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "pad7",
+      "label": "7",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 46.39,
+      "yMm": 91.04,
+      "color": "#e2e3e6",
+      "keycap": {
+        "widthMm": 10.83,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "pad8",
+      "label": "8",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 62.09,
+      "yMm": 91.04,
+      "color": "#e2e3e6",
+      "keycap": {
+        "widthMm": 10.83,
+        "heightMm": 8.4
+      }
+    }
+  ],
+  "screens": [
+    {
+      "x": 31.61,
+      "y": 21.08,
+      "width": 35.02,
+      "height": 12.01,
+      "color": "#c5d0bd"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.75,
+      "y": 3.36
+    },
+    {
+      "x": 124.49,
+      "y": 3.36
+    },
+    {
+      "x": 7.75,
+      "y": 125.14
+    },
+    {
+      "x": 124.49,
+      "y": 125.14
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://squarp.net/legacy/hermod/",
+      "label": "Squarp product page: 26 HP, up to 30 mm deep, current, inputs and outputs"
+    },
+    {
+      "url": "https://squarp.net/legacy/hermod/manual/",
+      "label": "Squarp manual: front panel artwork, controls and labels"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

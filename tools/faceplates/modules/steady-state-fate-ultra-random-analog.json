@@ -1,0 +1,1151 @@
+{
+ "variants": {
+  "steady-state-fate/ultra-random-analog": {
+   "panel": "#d8d8da",
+   "ink": "#161618",
+   "finish": "satin",
+   "red": "#a81c34",
+   "blue": "#33719f",
+   "navy": "#31296a",
+   "teal": "#24455c",
+   "green": "#1f9150",
+   "purple": "#5c1c70",
+   "magenta": "#a8175f",
+   "white": "#f6f6f8"
+  }
+ },
+ "name": "ULTRA-RANDOM",
+ "maker": "SSF",
+ "screwStyle": "hole",
+ "title": {
+  "at": [
+   25.52,
+   3.28
+  ],
+  "cap": 2.62,
+  "length": 27.7,
+  "slant": 10
+ },
+ "sign": {
+  "at": [
+   25.52,
+   124.73
+  ],
+  "cap": 3.77,
+  "length": 9.18,
+  "weight": 900
+ },
+ "parts": [
+  {
+   "match": [
+    "jack:*",
+    "knob:*",
+    "button:*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 20.52,
+   "y": 28.76,
+   "d": 2.62,
+   "color": "#b9b29c",
+   "lit": false
+  },
+  {
+   "x": 30.85,
+   "y": 28.76,
+   "d": 2.62,
+   "color": "#b9b29c",
+   "lit": false
+  },
+  {
+   "x": 25.52,
+   "y": 48.68,
+   "d": 2.79,
+   "color": "#b9b29c",
+   "lit": false
+  },
+  {
+   "x": 11.1,
+   "y": 72.2,
+   "d": 2.62,
+   "color": "#b9b29c",
+   "lit": false
+  },
+  {
+   "x": 39.95,
+   "y": 72.2,
+   "d": 2.62,
+   "color": "#b9b29c",
+   "lit": false
+  },
+  {
+   "x": 15.12,
+   "y": 76.87,
+   "d": 2.46,
+   "color": "#b9b29c",
+   "lit": false
+  },
+  {
+   "x": 35.68,
+   "y": 76.87,
+   "d": 2.46,
+   "color": "#b9b29c",
+   "lit": false
+  },
+  {
+   "x": 25.52,
+   "y": 63.35,
+   "d": 2.62,
+   "color": "#d68a6a",
+   "lit": false
+  }
+ ],
+ "print": [
+  {
+   "box": [
+    10.53,
+    77.03,
+    9.51,
+    28.27
+   ],
+   "free": true,
+   "fill": "$blue",
+   "color": "$blue",
+   "radius": 1
+  },
+  {
+   "box": [
+    31.26,
+    77.03,
+    9.51,
+    30.32
+   ],
+   "free": true,
+   "fill": "$green",
+   "color": "$green",
+   "radius": 1
+  },
+  {
+   "box": [
+    20.85,
+    84.41,
+    9.34,
+    6.56
+   ],
+   "free": true,
+   "fill": "$navy",
+   "color": "$navy",
+   "radius": 1
+  },
+  {
+   "box": [
+    20.85,
+    97.52,
+    9.34,
+    6.56
+   ],
+   "free": true,
+   "fill": "$teal",
+   "color": "$teal",
+   "radius": 1
+  },
+  {
+   "box": [
+    41.26,
+    84.41,
+    9.34,
+    6.72
+   ],
+   "free": true,
+   "fill": "$purple",
+   "color": "$purple",
+   "radius": 1
+  },
+  {
+   "box": [
+    41.26,
+    97.52,
+    9.34,
+    6.56
+   ],
+   "free": true,
+   "fill": "$magenta",
+   "color": "$magenta",
+   "radius": 1
+  },
+  {
+   "box": [
+    0.36,
+    97.11,
+    9.51,
+    9.18
+   ],
+   "free": true,
+   "fill": "$red",
+   "color": "$red",
+   "radius": 1
+  },
+  {
+   "ring": [
+    5.04,
+    84
+   ],
+   "r": 4.51,
+   "fill": "$red",
+   "color": "$red"
+  },
+  {
+   "ring": [
+    5.04,
+    111.29
+   ],
+   "r": 4.51,
+   "fill": "$purple",
+   "color": "$purple"
+  },
+  {
+   "ring": [
+    15.28,
+    111.29
+   ],
+   "r": 4.51,
+   "fill": "$blue",
+   "color": "$blue"
+  },
+  {
+   "ring": [
+    25.52,
+    111.29
+   ],
+   "r": 4.51,
+   "fill": "$purple",
+   "color": "$purple"
+  },
+  {
+   "ring": [
+    35.77,
+    111.29
+   ],
+   "r": 4.51,
+   "fill": "$green",
+   "color": "$green"
+  },
+  {
+   "ring": [
+    45.93,
+    111.29
+   ],
+   "r": 4.51,
+   "fill": "$magenta",
+   "color": "$magenta"
+  },
+  {
+   "ring": [
+    15.28,
+    76.87
+   ],
+   "r": 2.21,
+   "fill": "$blue",
+   "color": "$blue"
+  },
+  {
+   "ring": [
+    35.77,
+    76.87
+   ],
+   "r": 2.21,
+   "fill": "$green",
+   "color": "$green"
+  },
+  {
+   "arc": [
+    9.13,
+    17.55
+   ],
+   "r": 8.05,
+   "from": -146,
+   "to": 146,
+   "weight": 0.45,
+   "color": "$ink"
+  },
+  {
+   "arc": [
+    9.13,
+    17.55
+   ],
+   "r": 6.28,
+   "from": -146,
+   "to": 146,
+   "weight": 0.2,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     5.62,
+     22.76
+    ],
+    [
+     4.63,
+     24.22
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     12.64,
+     22.76
+    ],
+    [
+     13.63,
+     24.22
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "color": "$ink",
+   "r": 6.75,
+   "count": 10,
+   "length": 1.1,
+   "from": -131.4,
+   "to": 131.4,
+   "dial": [
+    9.13,
+    17.55
+   ]
+  },
+  {
+   "color": "$ink",
+   "r": 6.45,
+   "count": 9,
+   "length": 1.4,
+   "from": -116.8,
+   "to": 116.8,
+   "dial": [
+    9.13,
+    17.55
+   ]
+  },
+  {
+   "arc": [
+    41.75,
+    17.55
+   ],
+   "r": 8.05,
+   "from": -146,
+   "to": 146,
+   "weight": 0.45,
+   "color": "$ink"
+  },
+  {
+   "arc": [
+    41.75,
+    17.55
+   ],
+   "r": 6.28,
+   "from": -146,
+   "to": 146,
+   "weight": 0.2,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     38.24,
+     22.76
+    ],
+    [
+     37.25,
+     24.22
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     45.26,
+     22.76
+    ],
+    [
+     46.25,
+     24.22
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "color": "$ink",
+   "r": 6.75,
+   "count": 10,
+   "length": 1.1,
+   "from": -131.4,
+   "to": 131.4,
+   "dial": [
+    41.75,
+    17.55
+   ]
+  },
+  {
+   "color": "$ink",
+   "r": 6.45,
+   "count": 9,
+   "length": 1.4,
+   "from": -116.8,
+   "to": 116.8,
+   "dial": [
+    41.75,
+    17.55
+   ]
+  },
+  {
+   "arc": [
+    9.13,
+    37.65
+   ],
+   "r": 8.05,
+   "from": -146,
+   "to": 146,
+   "weight": 0.45,
+   "color": "$ink"
+  },
+  {
+   "arc": [
+    9.13,
+    37.65
+   ],
+   "r": 6.28,
+   "from": -146,
+   "to": 146,
+   "weight": 0.2,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     5.62,
+     42.86
+    ],
+    [
+     4.63,
+     44.32
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     12.64,
+     42.86
+    ],
+    [
+     13.63,
+     44.32
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "color": "$ink",
+   "r": 6.75,
+   "count": 10,
+   "length": 1.1,
+   "from": -131.4,
+   "to": 131.4,
+   "dial": [
+    9.13,
+    37.65
+   ]
+  },
+  {
+   "color": "$ink",
+   "r": 6.45,
+   "count": 9,
+   "length": 1.4,
+   "from": -116.8,
+   "to": 116.8,
+   "dial": [
+    9.13,
+    37.65
+   ]
+  },
+  {
+   "arc": [
+    41.75,
+    37.65
+   ],
+   "r": 8.05,
+   "from": -146,
+   "to": 146,
+   "weight": 0.45,
+   "color": "$ink"
+  },
+  {
+   "arc": [
+    41.75,
+    37.65
+   ],
+   "r": 6.28,
+   "from": -146,
+   "to": 146,
+   "weight": 0.2,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     38.24,
+     42.86
+    ],
+    [
+     37.25,
+     44.32
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     45.26,
+     42.86
+    ],
+    [
+     46.25,
+     44.32
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "color": "$ink",
+   "r": 6.75,
+   "count": 10,
+   "length": 1.1,
+   "from": -131.4,
+   "to": 131.4,
+   "dial": [
+    41.75,
+    37.65
+   ]
+  },
+  {
+   "color": "$ink",
+   "r": 6.45,
+   "count": 9,
+   "length": 1.4,
+   "from": -116.8,
+   "to": 116.8,
+   "dial": [
+    41.75,
+    37.65
+   ]
+  },
+  {
+   "arc": [
+    9.13,
+    57.8
+   ],
+   "r": 8.05,
+   "from": -146,
+   "to": 146,
+   "weight": 0.45,
+   "color": "$ink"
+  },
+  {
+   "arc": [
+    9.13,
+    57.8
+   ],
+   "r": 6.28,
+   "from": -146,
+   "to": 146,
+   "weight": 0.2,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     5.62,
+     63.01
+    ],
+    [
+     4.63,
+     64.47
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     12.64,
+     63.01
+    ],
+    [
+     13.63,
+     64.47
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "color": "$ink",
+   "r": 6.75,
+   "count": 10,
+   "length": 1.1,
+   "from": -131.4,
+   "to": 131.4,
+   "dial": [
+    9.13,
+    57.8
+   ]
+  },
+  {
+   "color": "$ink",
+   "r": 6.45,
+   "count": 9,
+   "length": 1.4,
+   "from": -116.8,
+   "to": 116.8,
+   "dial": [
+    9.13,
+    57.8
+   ]
+  },
+  {
+   "arc": [
+    41.75,
+    57.8
+   ],
+   "r": 8.05,
+   "from": -146,
+   "to": 146,
+   "weight": 0.45,
+   "color": "$ink"
+  },
+  {
+   "arc": [
+    41.75,
+    57.8
+   ],
+   "r": 6.28,
+   "from": -146,
+   "to": 146,
+   "weight": 0.2,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     38.24,
+     63.01
+    ],
+    [
+     37.25,
+     64.47
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     45.26,
+     63.01
+    ],
+    [
+     46.25,
+     64.47
+    ]
+   ],
+   "weight": 0.35,
+   "color": "$ink"
+  },
+  {
+   "color": "$ink",
+   "r": 6.75,
+   "count": 10,
+   "length": 1.1,
+   "from": -131.4,
+   "to": 131.4,
+   "dial": [
+    41.75,
+    57.8
+   ]
+  },
+  {
+   "color": "$ink",
+   "r": 6.45,
+   "count": 9,
+   "length": 1.4,
+   "from": -116.8,
+   "to": 116.8,
+   "dial": [
+    41.75,
+    57.8
+   ]
+  },
+  {
+   "box": [
+    1.68,
+    69,
+    6.39,
+    6.23
+   ],
+   "free": true,
+   "fill": "$red",
+   "color": "$red",
+   "radius": 1
+  },
+  {
+   "box": [
+    6.43,
+    70.31,
+    6.72,
+    3.77
+   ],
+   "free": true,
+   "fill": "$red",
+   "color": "$red",
+   "radius": 1
+  },
+  {
+   "box": [
+    42.81,
+    69,
+    6.39,
+    6.23
+   ],
+   "free": true,
+   "fill": "$teal",
+   "color": "$teal",
+   "radius": 1
+  },
+  {
+   "box": [
+    37.82,
+    70.31,
+    6.72,
+    3.77
+   ],
+   "free": true,
+   "fill": "$teal",
+   "color": "$teal",
+   "radius": 1
+  },
+  {
+   "box": [
+    17.9,
+    26.39,
+    7.05,
+    4.92
+   ],
+   "free": true,
+   "fill": "$purple",
+   "color": "$purple",
+   "radius": 1
+  },
+  {
+   "box": [
+    25.93,
+    26.39,
+    7.05,
+    4.92
+   ],
+   "free": true,
+   "fill": "$magenta",
+   "color": "$magenta",
+   "radius": 1
+  },
+  {
+   "ring": [
+    25.52,
+    48.68
+   ],
+   "r": 2.46,
+   "fill": "$purple",
+   "color": "$purple"
+  },
+  {
+   "text": "A-LEVEL",
+   "at": [
+    9.13,
+    26.39
+   ],
+   "cap": 1.8,
+   "length": 8.85,
+   "weight": 700
+  },
+  {
+   "text": "B-LEVEL",
+   "at": [
+    41.75,
+    26.39
+   ],
+   "cap": 1.8,
+   "length": 8.85,
+   "weight": 700
+  },
+  {
+   "text": "INTEGR8",
+   "at": [
+    9.13,
+    46.71
+   ],
+   "cap": 1.8,
+   "length": 9.18,
+   "weight": 700
+  },
+  {
+   "text": "B-SLEW",
+   "at": [
+    41.75,
+    46.71
+   ],
+   "cap": 1.8,
+   "length": 7.87,
+   "weight": 700
+  },
+  {
+   "text": "PLS-DENSITY",
+   "at": [
+    9.13,
+    66.79
+   ],
+   "cap": 1.8,
+   "length": 13.77,
+   "weight": 700
+  },
+  {
+   "text": "CLOCK-RATE",
+   "at": [
+    41.83,
+    66.79
+   ],
+   "cap": 1.8,
+   "length": 13.11,
+   "weight": 700
+  },
+  {
+   "text": "TOGGLE",
+   "at": [
+    25.52,
+    52.69
+   ],
+   "cap": 1.8,
+   "length": 7.54,
+   "weight": 700
+  },
+  {
+   "text": "PLS-DIV",
+   "at": [
+    4.87,
+    76.79
+   ],
+   "cap": 1.8,
+   "length": 7.38,
+   "weight": 700
+  },
+  {
+   "text": "CLK OUT",
+   "at": [
+    25.52,
+    76.87
+   ],
+   "cap": 1.8,
+   "length": 9.34,
+   "weight": 700
+  },
+  {
+   "text": "CLK-RNG",
+   "at": [
+    46.01,
+    76.79
+   ],
+   "cap": 1.8,
+   "length": 8.36,
+   "weight": 700
+  },
+  {
+   "text": "A",
+   "at": [
+    23.39,
+    28.76
+   ],
+   "cap": 1.8,
+   "color": "$white",
+   "weight": 700
+  },
+  {
+   "text": "B",
+   "at": [
+    27.57,
+    28.76
+   ],
+   "cap": 1.8,
+   "color": "$white",
+   "weight": 700
+  },
+  {
+   "text": "INPUT",
+   "at": [
+    15.28,
+    89.65
+   ],
+   "cap": 1.64,
+   "length": 6.56,
+   "color": "$white",
+   "weight": 700
+  },
+  {
+   "text": "CLK FM",
+   "at": [
+    25.52,
+    89.65
+   ],
+   "cap": 1.64,
+   "length": 7.87,
+   "color": "$white",
+   "weight": 700
+  },
+  {
+   "text": "A-IN",
+   "at": [
+    45.93,
+    89.65
+   ],
+   "cap": 1.64,
+   "length": 4.59,
+   "color": "$white",
+   "weight": 700
+  },
+  {
+   "text": "R-FLUX",
+   "at": [
+    35.85,
+    89.41
+   ],
+   "cap": 1.64,
+   "length": 7.7,
+   "color": "$white",
+   "weight": 700
+  },
+  {
+   "text": "INFLNCE",
+   "at": [
+    35.85,
+    91.7
+   ],
+   "cap": 1.64,
+   "length": 7.54,
+   "color": "$white",
+   "weight": 700
+  },
+  {
+   "text": "INT CV",
+   "at": [
+    15.28,
+    102.77
+   ],
+   "cap": 1.64,
+   "length": 7.21,
+   "color": "$white",
+   "weight": 700
+  },
+  {
+   "text": "EXT CLK",
+   "at": [
+    25.52,
+    102.77
+   ],
+   "cap": 1.64,
+   "length": 8.2,
+   "color": "$white",
+   "weight": 700
+  },
+  {
+   "text": "R-FLUX",
+   "at": [
+    35.85,
+    102.77
+   ],
+   "cap": 1.64,
+   "length": 7.7,
+   "color": "$white",
+   "weight": 700
+  },
+  {
+   "text": "PROB",
+   "at": [
+    35.85,
+    105.14
+   ],
+   "cap": 1.64,
+   "length": 5.08,
+   "color": "$white",
+   "weight": 700
+  },
+  {
+   "text": "B-IN",
+   "at": [
+    45.93,
+    102.77
+   ],
+   "cap": 1.64,
+   "length": 4.59,
+   "color": "$white",
+   "weight": 700
+  },
+  {
+   "text": "R-PULSE",
+   "at": [
+    5.04,
+    102.77
+   ],
+   "cap": 1.64,
+   "length": 7.87,
+   "color": "$white",
+   "weight": 700
+  },
+  {
+   "text": "DENSITY",
+   "at": [
+    5.04,
+    105.14
+   ],
+   "cap": 1.64,
+   "length": 6.88,
+   "color": "$white",
+   "weight": 700
+  },
+  {
+   "text": "R-PULSE",
+   "at": [
+    5.04,
+    89.82
+   ],
+   "cap": 1.64,
+   "length": 7.87,
+   "weight": 700
+  },
+  {
+   "text": "OUT",
+   "at": [
+    5.04,
+    91.95
+   ],
+   "cap": 1.64,
+   "length": 3.77,
+   "weight": 700
+  },
+  {
+   "text": "A-OUT",
+   "at": [
+    5.04,
+    117.27
+   ],
+   "cap": 1.64,
+   "length": 6.88,
+   "weight": 700
+  },
+  {
+   "text": "INTEGR8",
+   "at": [
+    15.28,
+    117.27
+   ],
+   "cap": 1.64,
+   "length": 8.85,
+   "weight": 700
+  },
+  {
+   "text": "OUT",
+   "at": [
+    15.28,
+    119.49
+   ],
+   "cap": 1.64,
+   "length": 4.59,
+   "weight": 700
+  },
+  {
+   "text": "TOGGLE",
+   "at": [
+    25.52,
+    117.27
+   ],
+   "cap": 1.64,
+   "length": 8.52,
+   "weight": 700
+  },
+  {
+   "text": "OUT",
+   "at": [
+    25.52,
+    119.49
+   ],
+   "cap": 1.64,
+   "length": 4.59,
+   "weight": 700
+  },
+  {
+   "text": "R-FLUX",
+   "at": [
+    35.77,
+    117.27
+   ],
+   "cap": 1.64,
+   "length": 7.7,
+   "weight": 700
+  },
+  {
+   "text": "OUT",
+   "at": [
+    35.77,
+    119.49
+   ],
+   "cap": 1.64,
+   "length": 4.59,
+   "weight": 700
+  },
+  {
+   "text": "B-OUT",
+   "at": [
+    45.93,
+    117.27
+   ],
+   "cap": 1.64,
+   "length": 6.88,
+   "weight": 700
+  },
+  {
+   "text": "ANALOG",
+   "at": [
+    25.52,
+    6.56
+   ],
+   "cap": 2.13,
+   "length": 15.73,
+   "weight": 700
+  }
+ ]
+}

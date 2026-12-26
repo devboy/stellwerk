@@ -1,0 +1,274 @@
+{
+  "id": "expert-sleepers/es-10",
+  "manufacturer": "Expert Sleepers",
+  "model": "ES-10",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "An ADAT audio interface with eight inputs and eight outputs, all usable for audio or control voltages. It connects a computer's audio interface to the rack through optical cables, and each input can be set to modular or line level with a jumper.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 132,
+    "minus12Ma": 90,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://expert-sleepers.co.uk/downloads/manuals/es10_manual.pdf",
+    "label": "Maker manual: up to 132 mA on +12 V and 90 mA on -12 V, no 5 V."
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "Input 1",
+      "xMm": 30.45,
+      "yMm": 18.85,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.3,
+      "nut": "hex",
+      "sleeveColor": "#aebace",
+      "turnDeg": 30
+    },
+    {
+      "id": "in2",
+      "label": "Input 2",
+      "xMm": 30.45,
+      "yMm": 31.95,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.3,
+      "nut": "hex",
+      "sleeveColor": "#aebace",
+      "turnDeg": 45
+    },
+    {
+      "id": "in3",
+      "label": "Input 3",
+      "xMm": 30.45,
+      "yMm": 45.0,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.3,
+      "nut": "hex",
+      "sleeveColor": "#aebace",
+      "turnDeg": 45
+    },
+    {
+      "id": "in4",
+      "label": "Input 4",
+      "xMm": 30.45,
+      "yMm": 58.05,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.3,
+      "nut": "hex",
+      "sleeveColor": "#aebace",
+      "turnDeg": 40
+    },
+    {
+      "id": "in5",
+      "label": "Input 5",
+      "xMm": 51.2,
+      "yMm": 18.85,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.3,
+      "nut": "hex",
+      "sleeveColor": "#aebace",
+      "turnDeg": 25
+    },
+    {
+      "id": "in6",
+      "label": "Input 6",
+      "xMm": 51.2,
+      "yMm": 31.95,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.3,
+      "nut": "hex",
+      "sleeveColor": "#aebace",
+      "turnDeg": 45
+    },
+    {
+      "id": "in7",
+      "label": "Input 7",
+      "xMm": 51.2,
+      "yMm": 45.0,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.3,
+      "nut": "hex",
+      "sleeveColor": "#aebace",
+      "turnDeg": 45
+    },
+    {
+      "id": "in8",
+      "label": "Input 8",
+      "xMm": 51.2,
+      "yMm": 58.05,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.3,
+      "nut": "hex",
+      "sleeveColor": "#aebace",
+      "turnDeg": 45
+    },
+    {
+      "id": "out1",
+      "label": "Output 1",
+      "xMm": 30.45,
+      "yMm": 71.05,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.3,
+      "nut": "hex",
+      "sleeveColor": "#aebace",
+      "turnDeg": 0
+    },
+    {
+      "id": "out2",
+      "label": "Output 2",
+      "xMm": 30.45,
+      "yMm": 84.15,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.3,
+      "nut": "hex",
+      "sleeveColor": "#aebace",
+      "turnDeg": 30
+    },
+    {
+      "id": "out3",
+      "label": "Output 3",
+      "xMm": 30.45,
+      "yMm": 97.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.3,
+      "nut": "hex",
+      "sleeveColor": "#aebace",
+      "turnDeg": 10
+    },
+    {
+      "id": "out4",
+      "label": "Output 4",
+      "xMm": 30.45,
+      "yMm": 110.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.3,
+      "nut": "hex",
+      "sleeveColor": "#aebace",
+      "turnDeg": 15
+    },
+    {
+      "id": "out5",
+      "label": "Output 5",
+      "xMm": 51.2,
+      "yMm": 71.05,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.3,
+      "nut": "hex",
+      "sleeveColor": "#aebace",
+      "turnDeg": 25
+    },
+    {
+      "id": "out6",
+      "label": "Output 6",
+      "xMm": 51.2,
+      "yMm": 84.15,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.3,
+      "nut": "hex",
+      "sleeveColor": "#aebace",
+      "turnDeg": 30
+    },
+    {
+      "id": "out7",
+      "label": "Output 7",
+      "xMm": 51.2,
+      "yMm": 97.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.3,
+      "nut": "hex",
+      "sleeveColor": "#aebace",
+      "turnDeg": 5
+    },
+    {
+      "id": "out8",
+      "label": "Output 8",
+      "xMm": 51.2,
+      "yMm": 110.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.3,
+      "nut": "hex",
+      "sleeveColor": "#aebace",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://expert-sleepers.co.uk/es10.html",
+      "label": "Maker product page: width, depth, current, jacks"
+    },
+    {
+      "url": "https://expert-sleepers.co.uk/downloads/manuals/es10_manual.pdf",
+      "label": "Maker manual: front picture, inputs, outputs, indicator, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 3
+    },
+    {
+      "x": 53.2,
+      "y": 3
+    },
+    {
+      "x": 7.45,
+      "y": 125.5
+    },
+    {
+      "x": 53.2,
+      "y": 125.5
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 11.3,
+      "y": 74.3,
+      "diameterMm": 5.1,
+      "color": "#141416"
+    },
+    {
+      "x": 11.3,
+      "y": 96.3,
+      "diameterMm": 5.1,
+      "color": "#141416"
+    },
+    {
+      "x": 23.0,
+      "y": 64.4,
+      "diameterMm": 3.1,
+      "color": "#2a2a2d",
+      "drive": "hex"
+    },
+    {
+      "x": 43.0,
+      "y": 64.4,
+      "diameterMm": 3.1,
+      "color": "#2a2a2d",
+      "drive": "hex"
+    }
+  ]
+}

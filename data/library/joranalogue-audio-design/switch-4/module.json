@@ -1,0 +1,300 @@
+{
+  "id": "joranalogue-audio-design/switch-4",
+  "manufacturer": "Joranalogue Audio Design",
+  "model": "Switch 4",
+  "aliases": [
+    "JORS4"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Performance switching with four latching or momentary levers that pass or cut four signals. Two rotary selectors above send any of those inputs on to two more switched outputs.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/switch-4-user-manual.pdf",
+    "label": "Maker manual, maximum current draw: +12 V: 25 mA, -12 V: 25 mA"
+  },
+  "ports": [
+    {
+      "id": "inA",
+      "label": "IN A",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 5.1,
+      "yMm": 71.0,
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "inB",
+      "label": "IN B",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 5.1,
+      "yMm": 84.6,
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "inC",
+      "label": "IN C",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 5.1,
+      "yMm": 98.2,
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "inD",
+      "label": "IN D",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 5.1,
+      "yMm": 111.7,
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "outA",
+      "label": "OUT A",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 35.2,
+      "yMm": 71.0,
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 50
+    },
+    {
+      "id": "outB",
+      "label": "OUT B",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 35.2,
+      "yMm": 84.6,
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "outC",
+      "label": "OUT C",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 35.2,
+      "yMm": 98.2,
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "outD",
+      "label": "OUT D",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 35.2,
+      "yMm": 111.7,
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out1",
+      "label": "Routing OUT 1",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 35.2,
+      "yMm": 30.1,
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "out2",
+      "label": "Routing OUT 2",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 35.2,
+      "yMm": 57.4,
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "select1",
+      "label": "Routing 1 input",
+      "xMm": 10.3,
+      "yMm": 23.4,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 1,
+      "startDeg": 0,
+      "endDeg": 90,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "select2",
+      "label": "Routing 2 input",
+      "xMm": 10.3,
+      "yMm": 50.5,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 1,
+      "startDeg": 0,
+      "endDeg": 90,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "route1",
+      "label": "Routing 1 switch",
+      "xMm": 25.4,
+      "yMm": 16.5,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Momentary on",
+        "Off",
+        "Latched on"
+      ],
+      "default": "Off",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "route2",
+      "label": "Routing 2 switch",
+      "xMm": 25.4,
+      "yMm": 43.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Momentary on",
+        "Off",
+        "Latched on"
+      ],
+      "default": "Off",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "swA",
+      "label": "A",
+      "xMm": 15.2,
+      "yMm": 71.0,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Momentary on",
+        "Off",
+        "Latched on"
+      ],
+      "default": "Off",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "swB",
+      "label": "B",
+      "xMm": 25.2,
+      "yMm": 84.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Momentary on",
+        "Off",
+        "Latched on"
+      ],
+      "default": "Off",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "swC",
+      "label": "C",
+      "xMm": 15.2,
+      "yMm": 98.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Momentary on",
+        "Off",
+        "Latched on"
+      ],
+      "default": "Off",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "swD",
+      "label": "D",
+      "xMm": 25.2,
+      "yMm": 111.7,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Momentary on",
+        "Off",
+        "Latched on"
+      ],
+      "default": "Off",
+      "diameterMm": 8.6,
+      "nut": "round"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 2.8
+    },
+    {
+      "x": 7.5,
+      "y": 125.7
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://joranalogue.com/products/switch-4",
+      "label": "Maker product page: width, current, features"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/products/switch-4-front-wide.png",
+      "label": "Maker front picture"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/switch-4-user-manual.pdf",
+      "label": "Maker manual: jacks, controls, depth 30 with cable, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

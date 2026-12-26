@@ -1,0 +1,552 @@
+{
+  "id": "ai-synthesis/ai018-stereo-matrix-mixer",
+  "manufacturer": "AI Synthesis",
+  "model": "AI018 Stereo Matrix Mixer",
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "A stereo matrix mixer that sends any of four stereo inputs to any of four stereo outputs, with a level knob at every crossing. Handy for effect sends, parallel processing and feedback patches between effects.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://aisynthesis.com/product/ai018-eurorack-stereo-matrix-mixer/",
+    "label": "Maker product page: +V 20 mA, -V 15 mA"
+  },
+  "ports": [
+    {
+      "id": "in1L",
+      "label": "IN 1 L",
+      "xMm": 6.7,
+      "yMm": 15.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in1R",
+      "label": "IN 1 R",
+      "xMm": 6.7,
+      "yMm": 26.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in2L",
+      "label": "IN 2 L",
+      "xMm": 6.7,
+      "yMm": 37.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in2R",
+      "label": "IN 2 R",
+      "xMm": 6.7,
+      "yMm": 48.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in3L",
+      "label": "IN 3 L",
+      "xMm": 6.7,
+      "yMm": 59.0,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in3R",
+      "label": "IN 3 R",
+      "xMm": 6.7,
+      "yMm": 69.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in4L",
+      "label": "IN 4 L",
+      "xMm": 6.7,
+      "yMm": 80.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in4R",
+      "label": "IN 4 R",
+      "xMm": 6.7,
+      "yMm": 90.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outAL",
+      "label": "OUT A L",
+      "xMm": 23.8,
+      "yMm": 103.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outAR",
+      "label": "OUT A R",
+      "xMm": 23.8,
+      "yMm": 114.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outBL",
+      "label": "OUT B L",
+      "xMm": 42.3,
+      "yMm": 103.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outBR",
+      "label": "OUT B R",
+      "xMm": 42.3,
+      "yMm": 114.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outCL",
+      "label": "OUT C L",
+      "xMm": 61.1,
+      "yMm": 103.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outCR",
+      "label": "OUT C R",
+      "xMm": 61.1,
+      "yMm": 114.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outDL",
+      "label": "OUT D L",
+      "xMm": 79.8,
+      "yMm": 103.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outDR",
+      "label": "OUT D R",
+      "xMm": 79.8,
+      "yMm": 114.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "in1OutA",
+      "label": "IN 1 to OUT A",
+      "xMm": 23.3,
+      "yMm": 20.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#c81e24",
+      "bodyColor": "#c81e24",
+      "grip": "scalloped",
+      "flutes": 9,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "in1OutB",
+      "label": "IN 1 to OUT B",
+      "xMm": 42.8,
+      "yMm": 20.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#c81e24",
+      "bodyColor": "#c81e24",
+      "grip": "scalloped",
+      "flutes": 9,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "in1OutC",
+      "label": "IN 1 to OUT C",
+      "xMm": 61.8,
+      "yMm": 20.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#c81e24",
+      "bodyColor": "#c81e24",
+      "grip": "scalloped",
+      "flutes": 9,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "in1OutD",
+      "label": "IN 1 to OUT D",
+      "xMm": 80.7,
+      "yMm": 20.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#c81e24",
+      "bodyColor": "#c81e24",
+      "grip": "scalloped",
+      "flutes": 9,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "in2OutA",
+      "label": "IN 2 to OUT A",
+      "xMm": 23.3,
+      "yMm": 42.3,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#c81e24",
+      "bodyColor": "#c81e24",
+      "grip": "scalloped",
+      "flutes": 9,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "in2OutB",
+      "label": "IN 2 to OUT B",
+      "xMm": 42.8,
+      "yMm": 42.3,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#c81e24",
+      "bodyColor": "#c81e24",
+      "grip": "scalloped",
+      "flutes": 9,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "in2OutC",
+      "label": "IN 2 to OUT C",
+      "xMm": 61.8,
+      "yMm": 42.3,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#c81e24",
+      "bodyColor": "#c81e24",
+      "grip": "scalloped",
+      "flutes": 9,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "in2OutD",
+      "label": "IN 2 to OUT D",
+      "xMm": 80.7,
+      "yMm": 42.3,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#c81e24",
+      "bodyColor": "#c81e24",
+      "grip": "scalloped",
+      "flutes": 9,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "in3OutA",
+      "label": "IN 3 to OUT A",
+      "xMm": 23.3,
+      "yMm": 64.0,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#c81e24",
+      "bodyColor": "#c81e24",
+      "grip": "scalloped",
+      "flutes": 9,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "in3OutB",
+      "label": "IN 3 to OUT B",
+      "xMm": 42.8,
+      "yMm": 64.0,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#c81e24",
+      "bodyColor": "#c81e24",
+      "grip": "scalloped",
+      "flutes": 9,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "in3OutC",
+      "label": "IN 3 to OUT C",
+      "xMm": 61.8,
+      "yMm": 64.0,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#c81e24",
+      "bodyColor": "#c81e24",
+      "grip": "scalloped",
+      "flutes": 9,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "in3OutD",
+      "label": "IN 3 to OUT D",
+      "xMm": 80.7,
+      "yMm": 64.0,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#c81e24",
+      "bodyColor": "#c81e24",
+      "grip": "scalloped",
+      "flutes": 9,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "in4OutA",
+      "label": "IN 4 to OUT A",
+      "xMm": 23.3,
+      "yMm": 85.4,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#c81e24",
+      "bodyColor": "#c81e24",
+      "grip": "scalloped",
+      "flutes": 9,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "in4OutB",
+      "label": "IN 4 to OUT B",
+      "xMm": 42.8,
+      "yMm": 85.4,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#c81e24",
+      "bodyColor": "#c81e24",
+      "grip": "scalloped",
+      "flutes": 9,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "in4OutC",
+      "label": "IN 4 to OUT C",
+      "xMm": 61.8,
+      "yMm": 85.4,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#c81e24",
+      "bodyColor": "#c81e24",
+      "grip": "scalloped",
+      "flutes": 9,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "in4OutD",
+      "label": "IN 4 to OUT D",
+      "xMm": 80.7,
+      "yMm": 85.4,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.4,
+      "color": "#c81e24",
+      "bodyColor": "#c81e24",
+      "grip": "scalloped",
+      "flutes": 9,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://aisynthesis.com/product/ai018-eurorack-stereo-matrix-mixer/",
+      "label": "Maker product page: HP, depth, current, aluminium panel photo"
+    },
+    {
+      "url": "https://aisynthesis.com/diy-stereo-matrix-mixer",
+      "label": "Maker build guide: parts"
+    },
+    {
+      "url": "https://eu.elevatorsound.com/product/ai-synthesis-ai018-stereo-eurorack-matrix-mixer-module-black",
+      "label": "Dealer page (Elevator Sound): photo of the black panel"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 82.9,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 125.5
+    },
+    {
+      "x": 82.9,
+      "y": 125.5
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Aluminium"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "controls": {
+        "in1OutA": {
+          "color": "#141416",
+          "bodyColor": "#141416"
+        },
+        "in1OutB": {
+          "color": "#141416",
+          "bodyColor": "#141416"
+        },
+        "in1OutC": {
+          "color": "#141416",
+          "bodyColor": "#141416"
+        },
+        "in1OutD": {
+          "color": "#141416",
+          "bodyColor": "#141416"
+        },
+        "in2OutA": {
+          "color": "#141416",
+          "bodyColor": "#141416"
+        },
+        "in2OutB": {
+          "color": "#141416",
+          "bodyColor": "#141416"
+        },
+        "in2OutC": {
+          "color": "#141416",
+          "bodyColor": "#141416"
+        },
+        "in2OutD": {
+          "color": "#141416",
+          "bodyColor": "#141416"
+        },
+        "in3OutA": {
+          "color": "#141416",
+          "bodyColor": "#141416"
+        },
+        "in3OutB": {
+          "color": "#141416",
+          "bodyColor": "#141416"
+        },
+        "in3OutC": {
+          "color": "#141416",
+          "bodyColor": "#141416"
+        },
+        "in3OutD": {
+          "color": "#141416",
+          "bodyColor": "#141416"
+        },
+        "in4OutA": {
+          "color": "#141416",
+          "bodyColor": "#141416"
+        },
+        "in4OutB": {
+          "color": "#141416",
+          "bodyColor": "#141416"
+        },
+        "in4OutC": {
+          "color": "#141416",
+          "bodyColor": "#141416"
+        },
+        "in4OutD": {
+          "color": "#141416",
+          "bodyColor": "#141416"
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

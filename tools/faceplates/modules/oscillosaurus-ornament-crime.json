@@ -1,0 +1,181 @@
+{
+ "variants": {
+  "oscillosaurus/ornament-crime": {
+   "panel": "#0e0e10",
+   "ink": "#f0f0ee",
+   "gold": "#d9b44a",
+   "finish": "satin"
+  }
+ },
+ "maker": "",
+ "name": "",
+ "screwStyle": "hole",
+ "title": {
+  "at": [
+   23.89,
+   71.34
+  ],
+  "cap": 0.4,
+  "length": 0.4
+ },
+ "sign": {
+  "at": [
+   23.89,
+   75.76
+  ],
+  "cap": 0.4,
+  "length": 0.4
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 46.51,
+   "y": 19.13,
+   "d": 3,
+   "color": "#8a8b84",
+   "lit": false
+  }
+ ],
+ "print": [
+  {
+   "text": "TR1",
+   "at": [
+    8.54,
+    86.57
+   ],
+   "cap": 1.7,
+   "length": 4.6,
+   "weight": 700
+  },
+  {
+   "text": "TR2",
+   "at": [
+    17.93,
+    86.57
+   ],
+   "cap": 1.7,
+   "length": 4.6,
+   "weight": 700
+  },
+  {
+   "text": "TR3",
+   "at": [
+    27.53,
+    86.57
+   ],
+   "cap": 1.7,
+   "length": 4.6,
+   "weight": 700
+  },
+  {
+   "text": "TR4",
+   "at": [
+    37.02,
+    86.57
+   ],
+   "cap": 1.7,
+   "length": 4.6,
+   "weight": 700
+  },
+  {
+   "text": "CV1",
+   "at": [
+    8.54,
+    112.4
+   ],
+   "cap": 1.7,
+   "length": 4.8,
+   "weight": 700
+  },
+  {
+   "text": "CV2",
+   "at": [
+    17.93,
+    112.4
+   ],
+   "cap": 1.7,
+   "length": 4.8,
+   "weight": 700
+  },
+  {
+   "text": "CV3",
+   "at": [
+    27.53,
+    112.4
+   ],
+   "cap": 1.7,
+   "length": 4.8,
+   "weight": 700
+  },
+  {
+   "text": "CV4",
+   "at": [
+    37.02,
+    112.4
+   ],
+   "cap": 1.7,
+   "length": 4.8,
+   "weight": 700
+  },
+  {
+   "text": "A",
+   "at": [
+    52.03,
+    86.57
+   ],
+   "cap": 2,
+   "length": 1.7,
+   "weight": 700,
+   "color": "$gold"
+  },
+  {
+   "text": "B",
+   "at": [
+    61.52,
+    86.57
+   ],
+   "cap": 2,
+   "length": 1.7,
+   "weight": 700,
+   "color": "$gold"
+  },
+  {
+   "text": "C",
+   "at": [
+    52.03,
+    112.4
+   ],
+   "cap": 2,
+   "length": 1.7,
+   "weight": 700,
+   "color": "$gold"
+  },
+  {
+   "text": "D",
+   "at": [
+    61.52,
+    112.4
+   ],
+   "cap": 2,
+   "length": 1.7,
+   "weight": 700,
+   "color": "$gold"
+  },
+  {
+   "text": "O_C",
+   "at": [
+    35.14,
+    123.66
+   ],
+   "cap": 4.2,
+   "length": 15,
+   "weight": 800,
+   "color": "$gold"
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "pittsburgh-modular/multiple",
+  "manufacturer": "Pittsburgh Modular",
+  "model": "Multiple",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "Narrow unpowered multiple with two separate groups of four linked jacks. Each group copies one audio or control signal to three other destinations.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "screws": [
+    {
+      "x": 2.6,
+      "y": 3.2
+    },
+    {
+      "x": 2.6,
+      "y": 125.3
+    }
+  ],
+  "powerSource": {
+    "url": "https://pittsburghmodular.com/multiple",
+    "label": "Maker page: a passive utility module."
+  },
+  "ports": [
+    {
+      "id": "group1Jack1",
+      "label": "1.1",
+      "xMm": 5.05,
+      "yMm": 17.9,
+      "direction": "both",
+      "diameterMm": 8
+    },
+    {
+      "id": "group1Jack2",
+      "label": "1.2",
+      "xMm": 5.05,
+      "yMm": 31.1,
+      "direction": "both",
+      "diameterMm": 8
+    },
+    {
+      "id": "group1Jack3",
+      "label": "1.3",
+      "xMm": 5.05,
+      "yMm": 44.3,
+      "direction": "both",
+      "diameterMm": 8
+    },
+    {
+      "id": "group1Jack4",
+      "label": "1.4",
+      "xMm": 5.05,
+      "yMm": 57.5,
+      "direction": "both",
+      "diameterMm": 8
+    },
+    {
+      "id": "group2Jack1",
+      "label": "2.1",
+      "xMm": 5.05,
+      "yMm": 70.7,
+      "direction": "both",
+      "diameterMm": 8
+    },
+    {
+      "id": "group2Jack2",
+      "label": "2.2",
+      "xMm": 5.05,
+      "yMm": 83.9,
+      "direction": "both",
+      "diameterMm": 8
+    },
+    {
+      "id": "group2Jack3",
+      "label": "2.3",
+      "xMm": 5.05,
+      "yMm": 97.1,
+      "direction": "both",
+      "diameterMm": 8
+    },
+    {
+      "id": "group2Jack4",
+      "label": "2.4",
+      "xMm": 5.05,
+      "yMm": 110.3,
+      "direction": "both",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://pittsburghmodular.com/multiple",
+      "label": "Maker page: passive, two groups of four jacks, 2 HP, 20 mm depth"
+    },
+    {
+      "url": "https://pittsburghmodular.com/multiple",
+      "label": "Maker page picture: panel layout and print"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

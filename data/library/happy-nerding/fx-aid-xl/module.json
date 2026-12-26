@@ -3,6 +3,7 @@
   "manufacturer": "Happy Nerding",
   "model": "FX AID XL",
   "aliases": [
+    "FX AID XL (black & gold)",
     "FX AID XL_black"
   ],
   "variant": "",
@@ -30,7 +31,9 @@
       "yMm": 86.5,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 105
     },
     {
       "id": "srr",
@@ -39,7 +42,9 @@
       "yMm": 86.5,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 45
     },
     {
       "id": "dwCv",
@@ -48,7 +53,9 @@
       "yMm": 86.5,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 65
     },
     {
       "id": "cv2",
@@ -57,7 +64,9 @@
       "yMm": 98.4,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 35
     },
     {
       "id": "inL",
@@ -66,7 +75,9 @@
       "yMm": 98.4,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 7.9
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 85
     },
     {
       "id": "outL",
@@ -75,7 +86,9 @@
       "yMm": 98.4,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 7.9
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 30
     },
     {
       "id": "cv3",
@@ -84,7 +97,9 @@
       "yMm": 110.4,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 150
     },
     {
       "id": "inR",
@@ -93,7 +108,9 @@
       "yMm": 110.4,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 7.9
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 165
     },
     {
       "id": "outR",
@@ -102,7 +119,9 @@
       "yMm": 110.4,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 7.9
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 35
     }
   ],
   "controls": [
@@ -199,6 +218,39 @@
     {
       "id": "black",
       "name": "Black"
+    },
+    {
+      "id": "gold",
+      "name": "Black and gold",
+      "ports": {
+        "cv1": {
+          "nutColor": "#a98b52"
+        },
+        "srr": {
+          "nutColor": "#a98b52"
+        },
+        "dwCv": {
+          "nutColor": "#a98b52"
+        },
+        "cv2": {
+          "nutColor": "#a98b52"
+        },
+        "inL": {
+          "nutColor": "#a98b52"
+        },
+        "outL": {
+          "nutColor": "#a98b52"
+        },
+        "cv3": {
+          "nutColor": "#a98b52"
+        },
+        "inR": {
+          "nutColor": "#a98b52"
+        },
+        "outR": {
+          "nutColor": "#a98b52"
+        }
+      }
     }
   ],
   "screws": [
@@ -223,6 +275,10 @@
     {
       "url": "https://happynerding.com/wp-content/uploads/2022/05/FxAidPro-04-08.pdf",
       "label": "Happy Nerding FX AID Pro manual: the outlined L/R pair is the input, the filled pair the output, as on the maker's other FX AID panel"
+    },
+    {
+      "url": "https://schneidersladen.de/en/happy-nerding-fx-aid-xl-black-gold",
+      "label": "SchneidersLaden photo: black and gold faceplate, same layout"
     }
   ],
   "annotationStatus": "Places and sizes of jacks and controls are approximate.",

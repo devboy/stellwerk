@@ -6,7 +6,7 @@
   "hp": 12,
   "panelHeightMm": 128.5,
   "depthMm": 30,
-  "description": "Two deliberately unruly digital voices with morphing waveforms, one with a filter and one with pulse width, plus a low-frequency oscillator with two outputs, one four times faster. A cheap way to add raw chip-style sound and modulation to a small system.",
+  "description": "Two deliberately unruly voices with morphing waveforms, one with a filter and one with pulse width, plus a low-frequency oscillator with two outputs, the second one faster. A cheap way to add raw chip-style sound and modulation to a small system.",
   "does": [
     "source",
     "modulation"
@@ -279,11 +279,15 @@
   "sources": [
     {
       "url": "https://www.cre8audio.com/chipz",
-      "label": "Maker page: width, depth, current, voltage ranges, front pictures"
+      "label": "Maker page: width, depth, current, voltage and frequency ranges, waveforms, front pictures with the printed names"
     },
     {
-      "url": "https://www.youtube.com/watch?v=U-ECR0YlxzU",
-      "label": "Maker video manual: oscillators, filter, width, LFO outputs, reset, waveforms"
+      "url": "https://www.cre8audio.com/frequently-asked-questions",
+      "label": "Maker FAQ: filter and width, the voices' unruly behaviour"
+    },
+    {
+      "url": "https://www.synthtopia.com/content/2019/10/31/cre8audio-debuts-eurorack-compatible-modular-synthesizer-system",
+      "label": "Synthtopia, launch announcement: waveforms morph with the knob"
     }
   ],
   "annotationStatus": "Places and sizes of jacks and controls are approximate.",

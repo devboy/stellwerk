@@ -41,7 +41,6 @@
   "weight": 800,
   "slant": 10
  },
- "screwStyle": "oval",
  "parts": [
   {
    "match": "jack:*",
@@ -294,7 +293,7 @@
    "length": 7.5
   },
   {
-   "text": "±Fback",
+   "text": "\u00b1Fback",
    "at": [
     19.4,
     46.74

@@ -1,0 +1,621 @@
+{
+  "id": "orthogonal-devices/er-301",
+  "manufacturer": "Orthogonal Devices",
+  "model": "ER-301",
+  "aliases": ["ER-301 Sound Computer"],
+  "variant": "",
+  "hp": 30,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "A voltage controllable signal processing computer with two screens, four channels with gate, audio input and output, and twelve further inputs for modulation. You build loopers, samplers, oscillators or effects from units in software, without stopping the sound.",
+  "does": [
+    "source",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 250,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.orthogonaldevices.com/er-301",
+    "label": "Maker product page, current consumption (+12V/-12V/+5V): 250mA/30mA/0mA"
+  },
+  "ports": [
+    {
+      "id": "g1",
+      "label": "G1",
+      "xMm": 115.0,
+      "yMm": 17.3,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "in1",
+      "label": "IN1",
+      "xMm": 129.1,
+      "yMm": 17.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "out1",
+      "label": "OUT1",
+      "xMm": 143.3,
+      "yMm": 17.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "g2",
+      "label": "G2",
+      "xMm": 115.0,
+      "yMm": 33.3,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "in2",
+      "label": "IN2",
+      "xMm": 129.1,
+      "yMm": 33.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "out2",
+      "label": "OUT2",
+      "xMm": 143.3,
+      "yMm": 33.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "g3",
+      "label": "G3",
+      "xMm": 115.0,
+      "yMm": 49.2,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "in3",
+      "label": "IN3",
+      "xMm": 129.1,
+      "yMm": 49.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "out3",
+      "label": "OUT3",
+      "xMm": 143.3,
+      "yMm": 49.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "g4",
+      "label": "G4",
+      "xMm": 115.0,
+      "yMm": 65.2,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "in4",
+      "label": "IN4",
+      "xMm": 129.1,
+      "yMm": 65.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "out4",
+      "label": "OUT4",
+      "xMm": 143.3,
+      "yMm": 65.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "a1",
+      "label": "A1",
+      "xMm": 100.9,
+      "yMm": 81.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "b1",
+      "label": "B1",
+      "xMm": 115.0,
+      "yMm": 81.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "c1",
+      "label": "C1",
+      "xMm": 129.1,
+      "yMm": 81.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "d1",
+      "label": "D1",
+      "xMm": 143.3,
+      "yMm": 81.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "a2",
+      "label": "A2",
+      "xMm": 100.9,
+      "yMm": 97.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "b2",
+      "label": "B2",
+      "xMm": 115.0,
+      "yMm": 97.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "c2",
+      "label": "C2",
+      "xMm": 129.1,
+      "yMm": 97.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "d2",
+      "label": "D2",
+      "xMm": 143.3,
+      "yMm": 97.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "a3",
+      "label": "A3",
+      "xMm": 100.9,
+      "yMm": 113.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "b3",
+      "label": "B3",
+      "xMm": 115.0,
+      "yMm": 113.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "c3",
+      "label": "C3",
+      "xMm": 129.1,
+      "yMm": 113.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "round"
+    },
+    {
+      "id": "d3",
+      "label": "D3",
+      "xMm": 143.3,
+      "yMm": 113.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "round"
+    }
+  ],
+  "controls": [
+    {
+      "id": "m1",
+      "label": "M1 / Quicksave",
+      "xMm": 9.6,
+      "yMm": 49.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#6f7174",
+      "keycap": {
+        "widthMm": 8.4,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "m2",
+      "label": "M2",
+      "xMm": 23.7,
+      "yMm": 49.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#6f7174",
+      "keycap": {
+        "widthMm": 8.4,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "m3",
+      "label": "M3",
+      "xMm": 37.9,
+      "yMm": 49.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#6f7174",
+      "keycap": {
+        "widthMm": 8.4,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "m4",
+      "label": "M4",
+      "xMm": 52.0,
+      "yMm": 49.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#6f7174",
+      "keycap": {
+        "widthMm": 8.4,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "m5",
+      "label": "M5",
+      "xMm": 66.3,
+      "yMm": 49.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#6f7174",
+      "keycap": {
+        "widthMm": 8.4,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "m6",
+      "label": "M6 / Focus",
+      "xMm": 80.4,
+      "yMm": 49.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#6f7174",
+      "keycap": {
+        "widthMm": 8.4,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "fineCoarse",
+      "label": "Fine / Coarse",
+      "xMm": 9.6,
+      "yMm": 97.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#3d7fe8",
+      "keycap": {
+        "widthMm": 8.4,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "cancel",
+      "label": "Cancel",
+      "xMm": 23.7,
+      "yMm": 97.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#3d7fe8",
+      "keycap": {
+        "widthMm": 8.4,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "home",
+      "label": "Home / Zero",
+      "xMm": 37.9,
+      "yMm": 97.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#3d7fe8",
+      "keycap": {
+        "widthMm": 8.4,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "s1",
+      "label": "S1",
+      "xMm": 52.0,
+      "yMm": 97.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#6f7174",
+      "keycap": {
+        "widthMm": 8.4,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "s2",
+      "label": "S2",
+      "xMm": 66.3,
+      "yMm": 97.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#6f7174",
+      "keycap": {
+        "widthMm": 8.4,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "s3",
+      "label": "S3 / Focus",
+      "xMm": 80.4,
+      "yMm": 97.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#6f7174",
+      "keycap": {
+        "widthMm": 8.4,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "commit",
+      "label": "Enter / Commit",
+      "xMm": 52.0,
+      "yMm": 113.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#3d7fe8",
+      "keycap": {
+        "widthMm": 8.4,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "up",
+      "label": "Up",
+      "xMm": 66.3,
+      "yMm": 113.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#3d7fe8",
+      "keycap": {
+        "widthMm": 8.4,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "shift",
+      "label": "Shift",
+      "xMm": 80.4,
+      "yMm": 113.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#3d7fe8",
+      "keycap": {
+        "widthMm": 8.4,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "channel1",
+      "label": "Channel 1",
+      "xMm": 100.7,
+      "yMm": 17.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#6f7174",
+      "keycap": {
+        "widthMm": 8.4,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "channel2",
+      "label": "Channel 2",
+      "xMm": 100.7,
+      "yMm": 33.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#6f7174",
+      "keycap": {
+        "widthMm": 8.4,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "channel3",
+      "label": "Channel 3",
+      "xMm": 100.7,
+      "yMm": 49.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#6f7174",
+      "keycap": {
+        "widthMm": 8.4,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "channel4",
+      "label": "Channel 4",
+      "xMm": 100.7,
+      "yMm": 65.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#6f7174",
+      "keycap": {
+        "widthMm": 8.4,
+        "heightMm": 8.4
+      }
+    },
+    {
+      "id": "knob",
+      "label": "The Knob",
+      "xMm": 23.9,
+      "yMm": 73.3,
+      "kind": "encoder",
+      "diameterMm": 27,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "storage",
+      "label": "Storage",
+      "xMm": 8.3,
+      "yMm": 113.3,
+      "kind": "switch",
+      "options": [
+        "eject",
+        "admin",
+        "user"
+      ],
+      "default": "user",
+      "diameterMm": 5.5
+    },
+    {
+      "id": "mode",
+      "label": "Mode",
+      "xMm": 36.4,
+      "yMm": 113.3,
+      "kind": "switch",
+      "options": [
+        "scope",
+        "edit",
+        "hold"
+      ],
+      "default": "edit",
+      "diameterMm": 5.5
+    }
+  ],
+  "screens": [
+    {
+      "x": 5.4,
+      "y": 14.7,
+      "width": 79.28,
+      "height": 21.23,
+      "color": "#1c0f08"
+    },
+    {
+      "x": 47.9,
+      "y": 63.3,
+      "width": 37.01,
+      "height": 19.73,
+      "color": "#1c0f08"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3.4
+    },
+    {
+      "x": 144.5,
+      "y": 3.4
+    },
+    {
+      "x": 7.5,
+      "y": 125.1
+    },
+    {
+      "x": 144.5,
+      "y": 125.1
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.orthogonaldevices.com/er-301",
+      "label": "Maker product page: width 30 HP, depth 35 mm, current draw, inputs and outputs, front photo"
+    },
+    {
+      "url": "https://docs.orthogonaldevices.com/er-301/front-panel/",
+      "label": "Maker documentation, front panel: every button, switch, jack and lamp, annotated panel drawing"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

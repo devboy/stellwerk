@@ -1,0 +1,183 @@
+{
+  "id": "4ms-company/listen-io",
+  "manufacturer": "4ms Company",
+  "model": "Listen IO",
+  "aliases": ["LIO"],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "Level converter between outside gear and a modular system: one half boosts two line signals up to modular level, the other turns two modular signals down to line or headphone level. Useful for bringing in instruments and for listening or sending the patch out.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 62,
+    "minus12Ma": 55,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://4mscompany.com/p.php?c=5&p=889",
+    "label": "Maker page: +12V 62mA, -12V 55mA (maximum values)"
+  },
+  "ports": [
+    {
+      "id": "lineInL",
+      "label": "Line In L",
+      "xMm": 7.2,
+      "yMm": 39.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "lineInR",
+      "label": "Line In R",
+      "xMm": 23.3,
+      "yMm": 39.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "modOutL",
+      "label": "Mod Out L",
+      "xMm": 7.1,
+      "yMm": 53.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "modOutR",
+      "label": "Mod Out R",
+      "xMm": 23.3,
+      "yMm": 53.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "modInL",
+      "label": "Mod In L",
+      "xMm": 7.3,
+      "yMm": 97.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "modInR",
+      "label": "Mod In R",
+      "xMm": 23.4,
+      "yMm": 97.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "lineOutL",
+      "label": "Line Out L",
+      "xMm": 7.2,
+      "yMm": 111.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "lineOutR",
+      "label": "Line Out R",
+      "xMm": 23.1,
+      "yMm": 111.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain",
+      "label": "Gain",
+      "xMm": 15,
+      "yMm": 20.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level",
+      "label": "Level",
+      "xMm": 15.1,
+      "yMm": 79,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver",
+      "ports": {
+        "lineOutL": {
+          "nutColor": "#cbb26a"
+        },
+        "lineOutR": {
+          "nutColor": "#cbb26a"
+        }
+      }
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 125.3
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://4mscompany.com/p.php?c=5&p=889",
+      "label": "4ms product page: size, depth, current, front photo"
+    },
+    {
+      "url": "https://4mscompany.com/media/LISTEN/manual/Listen-IO-user-manual-v1.1.pdf",
+      "label": "4ms Listen IO manual v1.1: jacks, knobs, LEDs"
+    },
+    {
+      "url": "https://4mscompany.com/p.php?c=7&p=917",
+      "label": "4ms: black faceplate, photo of the bare panel used for positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "silver"
+}

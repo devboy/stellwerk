@@ -1,0 +1,542 @@
+{
+  "variants": {
+    "after-later-audio/popple": {
+      "panel": "#111113",
+      "ink": "#f2f1ec",
+      "gold": "#d8bc84",
+      "goldInk": "#d8bc84",
+      "inset": "#111113",
+      "finish": "satin"
+    }
+  },
+  "name": "POPPLE",
+  "maker": "",
+  "screwStyle": "slot",
+  "title": {
+    "at": [
+      20.58,
+      2.99
+    ],
+    "cap": 2.6,
+    "length": 13.67,
+    "color": "$goldInk",
+    "weight": 850
+  },
+  "sign": {
+    "at": [
+      3,
+      120
+    ],
+    "cap": 0.3,
+    "length": 0.3
+  },
+  "parts": [
+    {
+      "match": [
+        "*"
+      ],
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "box": [
+        20.71,
+        78.51,
+        8.59,
+        11.72
+      ],
+      "free": true,
+      "fill": "$gold",
+      "color": "$gold",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        21.49,
+        86.58,
+        7.03,
+        3.12
+      ],
+      "free": true,
+      "fill": "$inset",
+      "color": "$inset",
+      "radius": 0.6
+    },
+    {
+      "box": [
+        20.71,
+        93.09,
+        8.59,
+        11.72
+      ],
+      "free": true,
+      "fill": "$gold",
+      "color": "$gold",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        21.49,
+        101.16,
+        7.03,
+        3.12
+      ],
+      "free": true,
+      "fill": "$inset",
+      "color": "$inset",
+      "radius": 0.6
+    },
+    {
+      "box": [
+        20.71,
+        107.54,
+        8.59,
+        11.59
+      ],
+      "free": true,
+      "fill": "$gold",
+      "color": "$gold",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        21.49,
+        115.48,
+        7.03,
+        3.12
+      ],
+      "free": true,
+      "fill": "$inset",
+      "color": "$inset",
+      "radius": 0.6
+    },
+    {
+      "box": [
+        30.21,
+        78.51,
+        8.59,
+        11.72
+      ],
+      "free": true,
+      "fill": "$gold",
+      "color": "$gold",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        31,
+        86.58,
+        7.03,
+        3.12
+      ],
+      "free": true,
+      "fill": "$inset",
+      "color": "$inset",
+      "radius": 0.6
+    },
+    {
+      "box": [
+        30.21,
+        93.09,
+        8.59,
+        11.72
+      ],
+      "free": true,
+      "fill": "$gold",
+      "color": "$gold",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        31,
+        101.16,
+        7.03,
+        3.12
+      ],
+      "free": true,
+      "fill": "$inset",
+      "color": "$inset",
+      "radius": 0.6
+    },
+    {
+      "box": [
+        30.21,
+        107.54,
+        8.59,
+        11.59
+      ],
+      "free": true,
+      "fill": "$gold",
+      "color": "$gold",
+      "radius": 1.2
+    },
+    {
+      "box": [
+        31,
+        115.48,
+        7.03,
+        3.12
+      ],
+      "free": true,
+      "fill": "$inset",
+      "color": "$inset",
+      "radius": 0.6
+    },
+    {
+      "text": "-",
+      "at": [
+        6.52,
+        56.89
+      ],
+      "cap": 2.08,
+      "weight": 800
+    },
+    {
+      "text": "+",
+      "at": [
+        12.64,
+        56.89
+      ],
+      "cap": 2.08,
+      "weight": 800
+    },
+    {
+      "line": [
+        [
+          9.51,
+          55.59
+        ],
+        [
+          9.51,
+          58.2
+        ]
+      ],
+      "weight": 0.5,
+      "radius": 0
+    },
+    {
+      "text": "-",
+      "at": [
+        27.74,
+        56.89
+      ],
+      "cap": 2.08,
+      "weight": 800
+    },
+    {
+      "text": "+",
+      "at": [
+        33.86,
+        56.89
+      ],
+      "cap": 2.08,
+      "weight": 800
+    },
+    {
+      "line": [
+        [
+          30.74,
+          55.59
+        ],
+        [
+          30.74,
+          58.2
+        ]
+      ],
+      "weight": 0.5,
+      "radius": 0
+    },
+    {
+      "box": [
+        3.92,
+        0.56,
+        7.81,
+        4.61
+      ],
+      "free": true,
+      "radius": 2.3,
+      "weight": 0.6,
+      "color": "$gold"
+    },
+    {
+      "box": [
+        29.43,
+        0.56,
+        7.81,
+        4.61
+      ],
+      "free": true,
+      "radius": 2.3,
+      "weight": 0.6,
+      "color": "$gold"
+    },
+    {
+      "box": [
+        3.92,
+        123.46,
+        7.81,
+        4.61
+      ],
+      "free": true,
+      "radius": 2.3,
+      "weight": 0.6,
+      "color": "$gold"
+    },
+    {
+      "box": [
+        29.17,
+        123.46,
+        7.81,
+        4.61
+      ],
+      "free": true,
+      "radius": 2.3,
+      "weight": 0.6,
+      "color": "$gold"
+    },
+    {
+      "text": "RES",
+      "at": [
+        8.34,
+        28.51
+      ],
+      "cap": 2.08,
+      "length": 4.69,
+      "weight": 800
+    },
+    {
+      "text": "CUTOFF",
+      "at": [
+        20.19,
+        51.82
+      ],
+      "cap": 2.08,
+      "length": 10.68,
+      "weight": 800
+    },
+    {
+      "text": "FM",
+      "at": [
+        20.32,
+        64.84
+      ],
+      "cap": 2.08,
+      "length": 3.91,
+      "weight": 800
+    },
+    {
+      "text": "L",
+      "at": [
+        9.51,
+        72.65
+      ],
+      "cap": 2.08,
+      "weight": 800
+    },
+    {
+      "text": "R",
+      "at": [
+        30.87,
+        72.65
+      ],
+      "cap": 2.08,
+      "weight": 800
+    },
+    {
+      "text": "RES",
+      "at": [
+        5.74,
+        89.44
+      ],
+      "cap": 2.08,
+      "length": 4.69,
+      "weight": 800
+    },
+    {
+      "text": "CUT",
+      "at": [
+        15.37,
+        89.44
+      ],
+      "cap": 2.08,
+      "length": 5.21,
+      "weight": 800
+    },
+    {
+      "text": "L-BP",
+      "at": [
+        25.01,
+        88.27
+      ],
+      "cap": 1.95,
+      "length": 5.99,
+      "weight": 800
+    },
+    {
+      "text": "R-BP",
+      "at": [
+        34.51,
+        88.27
+      ],
+      "cap": 1.95,
+      "length": 5.99,
+      "weight": 800
+    },
+    {
+      "text": "L-LP2",
+      "at": [
+        25.01,
+        102.85
+      ],
+      "cap": 1.95,
+      "length": 6.77,
+      "weight": 800
+    },
+    {
+      "text": "R-LP2",
+      "at": [
+        34.51,
+        102.85
+      ],
+      "cap": 1.95,
+      "length": 6.77,
+      "weight": 800
+    },
+    {
+      "text": "L-LP4",
+      "at": [
+        25.01,
+        117.17
+      ],
+      "cap": 1.95,
+      "length": 6.77,
+      "weight": 800
+    },
+    {
+      "text": "R-LP4",
+      "at": [
+        34.51,
+        117.17
+      ],
+      "cap": 1.95,
+      "length": 6.77,
+      "weight": 800
+    },
+    {
+      "text": "IN",
+      "at": [
+        5.35,
+        104.02
+      ],
+      "cap": 1.95,
+      "length": 3.12,
+      "weight": 800
+    },
+    {
+      "text": "L",
+      "at": [
+        10.69,
+        104.02
+      ],
+      "cap": 1.95,
+      "weight": 800
+    },
+    {
+      "text": "FM",
+      "at": [
+        15.89,
+        104.02
+      ],
+      "cap": 1.95,
+      "length": 3.65,
+      "weight": 800
+    },
+    {
+      "line": [
+        [
+          7.56,
+          104.02
+        ],
+        [
+          9.12,
+          104.02
+        ]
+      ],
+      "weight": 0.5,
+      "radius": 0
+    },
+    {
+      "line": [
+        [
+          12.12,
+          104.02
+        ],
+        [
+          13.55,
+          104.02
+        ]
+      ],
+      "weight": 0.5,
+      "radius": 0
+    },
+    {
+      "text": "IN",
+      "at": [
+        5.35,
+        118.21
+      ],
+      "cap": 1.95,
+      "length": 3.12,
+      "weight": 800
+    },
+    {
+      "text": "R",
+      "at": [
+        10.69,
+        118.21
+      ],
+      "cap": 1.95,
+      "weight": 800
+    },
+    {
+      "text": "FM",
+      "at": [
+        15.89,
+        118.21
+      ],
+      "cap": 1.95,
+      "length": 3.65,
+      "weight": 800
+    },
+    {
+      "line": [
+        [
+          7.56,
+          118.21
+        ],
+        [
+          9.12,
+          118.21
+        ]
+      ],
+      "weight": 0.5,
+      "radius": 0
+    },
+    {
+      "line": [
+        [
+          12.12,
+          118.21
+        ],
+        [
+          13.55,
+          118.21
+        ]
+      ],
+      "weight": 0.5,
+      "radius": 0
+    }
+  ]
+}

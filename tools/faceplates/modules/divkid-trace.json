@@ -1,0 +1,241 @@
+{
+ "variants": {
+  "divkid/trace": {
+   "panel": "#2c2e31",
+   "ink": "#f4f4f2",
+   "finish": "powder",
+   "c0": "#e8c86a",
+   "c1": "#f4f4f2",
+   "c2": "#17181a",
+   "c3": "#8b8d86"
+  }
+ },
+ "maker": "DivKid",
+ "name": "",
+ "title": {
+  "at": [
+   13.99,
+   9.14
+  ],
+  "cap": 3,
+  "length": 8.9,
+  "text": "Trace"
+ },
+ "sign": {
+  "at": [
+   14.32,
+   126.85
+  ],
+  "cap": 1.4
+ },
+ "screwStyle": "oval",
+ "parts": [
+  {
+   "match": [
+    "jack:*",
+    "position",
+    "polarity",
+    "scanCv"
+   ],
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 15.64,
+   "y": 57,
+   "d": 2.8,
+   "color": "$c3",
+   "lit": false
+  },
+  {
+   "x": 4.76,
+   "y": 67.13,
+   "d": 2.8,
+   "color": "$c3",
+   "lit": false
+  },
+  {
+   "x": 15.8,
+   "y": 77.18,
+   "d": 2.8,
+   "color": "$c3",
+   "lit": false
+  },
+  {
+   "x": 4.93,
+   "y": 87.15,
+   "d": 2.8,
+   "color": "$c3",
+   "lit": false
+  }
+ ],
+ "print": [
+  {
+   "text": "SCAN",
+   "at": [
+    5.42,
+    22.41
+   ],
+   "cap": 1.7,
+   "length": 5.6,
+   "weight": 700,
+   "color": "$c0"
+  },
+  {
+   "shape": [
+    [
+     12.75,
+     20.51
+    ],
+    [
+     17.7,
+     20.51
+    ],
+    [
+     17.7,
+     22.98
+    ],
+    [
+     12.75,
+     22.98
+    ]
+   ],
+   "fill": "$c1",
+   "color": "$c1",
+   "radius": 0.41
+  },
+  {
+   "text": "OUT",
+   "at": [
+    15.23,
+    20.9
+   ],
+   "cap": 1.7,
+   "length": 3.79,
+   "weight": 700,
+   "color": "$c2"
+  },
+  {
+   "text": "IN 3",
+   "at": [
+    5.34,
+    35.67
+   ],
+   "cap": 1.7,
+   "length": 3.79,
+   "weight": 700,
+   "color": "$c1"
+  },
+  {
+   "text": "IN 4",
+   "at": [
+    15.14,
+    35.67
+   ],
+   "cap": 1.7,
+   "length": 3.79,
+   "weight": 700,
+   "color": "$c1"
+  },
+  {
+   "text": "IN 1",
+   "at": [
+    5.34,
+    48.85
+   ],
+   "cap": 1.7,
+   "length": 3.62,
+   "weight": 700,
+   "color": "$c1"
+  },
+  {
+   "text": "IN 2",
+   "at": [
+    15.23,
+    48.85
+   ],
+   "cap": 1.7,
+   "length": 3.79,
+   "weight": 700,
+   "color": "$c1"
+  },
+  {
+   "text": "4",
+   "at": [
+    15.64,
+    54.53
+   ],
+   "cap": 1.7,
+   "length": 1.15,
+   "weight": 700,
+   "color": "$c1"
+  },
+  {
+   "text": "3",
+   "at": [
+    4.76,
+    64.66
+   ],
+   "cap": 1.7,
+   "length": 1.15,
+   "weight": 700,
+   "color": "$c1"
+  },
+  {
+   "text": "2",
+   "at": [
+    15.8,
+    74.71
+   ],
+   "cap": 1.7,
+   "length": 1.15,
+   "weight": 700,
+   "color": "$c1"
+  },
+  {
+   "text": "1",
+   "at": [
+    4.93,
+    84.68
+   ],
+   "cap": 1.7,
+   "length": 1.15,
+   "weight": 700,
+   "color": "$c1"
+  },
+  {
+   "text": "SCAN",
+   "at": [
+    10.28,
+    94.48
+   ],
+   "cap": 1.7,
+   "length": 5.6,
+   "weight": 700,
+   "color": "$c0"
+  },
+  {
+   "text": "+|-",
+   "at": [
+    10.2,
+    103.46
+   ],
+   "cap": 1.7,
+   "length": 3.13,
+   "weight": 700,
+   "color": "$c0"
+  },
+  {
+   "text": "SCAN CV",
+   "at": [
+    10.2,
+    119.11
+   ],
+   "cap": 1.7,
+   "length": 8.9,
+   "weight": 700,
+   "color": "$c0"
+  }
+ ]
+}

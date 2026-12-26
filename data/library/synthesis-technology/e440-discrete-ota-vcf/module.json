@@ -1,0 +1,212 @@
+{
+  "id": "synthesis-technology/e440-discrete-ota-vcf",
+  "manufacturer": "Synthesis Technology",
+  "model": "E440 Discrete OTA VCF",
+  "aliases": [
+    "E440",
+    "Discrete OTA VCF"
+  ],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "A discrete low-pass filter with separate two, three and four pole outputs, voltage control of resonance and a drive control. It self-oscillates and can then serve as a sine source.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 23,
+    "minus12Ma": 23,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://synthtech.com/docs/E440_manual.pdf",
+    "label": "Maker manual: +12V 23 mA, -12V 23 mA nominal (the product page says 12 mA on -12V)"
+  },
+  "ports": [
+    {
+      "id": "vOct",
+      "label": "1V / OCT",
+      "xMm": 10.33,
+      "yMm": 87.53,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "fm1In",
+      "label": "FM 1",
+      "xMm": 26.92,
+      "yMm": 87.53,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "fm2In",
+      "label": "FM 2",
+      "xMm": 43.51,
+      "yMm": 87.53,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "resCv",
+      "label": "RES CV",
+      "xMm": 60.27,
+      "yMm": 87.53,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "audioIn",
+      "label": "AUDIO IN",
+      "xMm": 10.33,
+      "yMm": 107.17,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out2Pole",
+      "label": "2 POLE OUT",
+      "xMm": 26.92,
+      "yMm": 107.17,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out3Pole",
+      "label": "3 POLE OUT",
+      "xMm": 43.51,
+      "yMm": 107.17,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out4Pole",
+      "label": "4 POLE OUT",
+      "xMm": 60.27,
+      "yMm": 107.17,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "resonance",
+      "label": "RESONANCE",
+      "xMm": 16.25,
+      "yMm": 21.33,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68
+    },
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "xMm": 47.91,
+      "yMm": 33,
+      "kind": "knob",
+      "diameterMm": 24,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68
+    },
+    {
+      "id": "fm1",
+      "label": "FM 1",
+      "xMm": 16.25,
+      "yMm": 43.68,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68
+    },
+    {
+      "id": "fm2",
+      "label": "FM 2",
+      "xMm": 16.42,
+      "yMm": 66.03,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68,
+      "min": -5,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "drive",
+      "label": "DRIVE",
+      "xMm": 47.91,
+      "yMm": 66.03,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://synthtech.com/eurorack/E440/",
+      "label": "Maker page: width, depth, current, front picture"
+    },
+    {
+      "url": "https://synthtech.com/docs/E440_manual.pdf",
+      "label": "Maker manual: jacks, controls, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
