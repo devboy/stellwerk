@@ -128,7 +128,7 @@ func (d Desk) validateStudio() error {
 		if !slices.Contains(StudioKinds, t.Kind) || i > 0 && d.Studio[i-1].Kind >= t.Kind {
 			return fmt.Errorf("invalid or repeated thing of the studio %q", t.Kind)
 		}
-		if (t.Place == nil) == !t.Off || t.Off && t.Kind == Holder || t.Place != nil && !t.Place.valid() {
+		if (t.Place == nil) == !t.Off || t.Place != nil && !t.Place.valid() {
 			return fmt.Errorf("invalid place of the %s", t.Kind)
 		}
 	}

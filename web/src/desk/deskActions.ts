@@ -38,8 +38,6 @@ export type DeskDoings = {
   control: { turn(notches: number): void; forget: (() => void) | null } | null;
   /** Null while this rack has to stay. */
   takeRackAway: (() => void) | null;
-  /** Takes the cable holder in hand; `pointed` while the pointer is on it. */
-  holder: { pointed(): boolean; take(): void };
   /** The other racks of the desk and its gear, to be gone to by name. */
   places: readonly { id: string; name: string; go(): void }[];
   nextThing: (() => void) | null;
@@ -85,16 +83,6 @@ export function deskActions(d: DeskDoings): Action[] {
       run: () => choose.put(device.id),
     })),
   ];
-  // A click on the holder takes a cable, so it is moved by the key alone.
-  actions.push({
-    id: 'desk.holder.take',
-    title: 'Move the cable holder',
-    words: 'take grab',
-    group: 'Studio',
-    keys: ['g'],
-    when: () => d.empty && d.holder.pointed(),
-    run: d.holder.take,
-  });
   if (d.look.leave)
     actions.push({
       id: 'desk.look.leave',
