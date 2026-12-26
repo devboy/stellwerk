@@ -8,11 +8,21 @@ import { useCallback, useEffect, useReducer, useRef } from 'react';
 export function useQueue<Operations>(operations: Operations, busy: boolean) {
   type Job = { work(operations: Operations): Promise<boolean>; done(result: boolean): void };
   const jobs = useRef<Job[]>([]);
-  const [turn, nextTurn] = useReducer((count: number) => count + 1, 0);
+  const [turn, nextTurn] = useReducer((count: number) => count + 1, 0),
+    running = useRef(false);
   useEffect(() => {
-    if (busy) return;
+    // Not every job makes the project busy, as a change of the desk doesn't.
+    if (busy || running.current) return;
     const job = jobs.current.shift();
-    if (job) void job.work(operations).then(job.done).finally(nextTurn);
+    if (!job) return;
+    running.current = true;
+    void job
+      .work(operations)
+      .then(job.done)
+      .finally(() => {
+        running.current = false;
+        nextTurn();
+      });
   }, [busy, operations, turn]);
   return useCallback(
     (work: Job['work']) =>
