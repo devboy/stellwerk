@@ -6,9 +6,9 @@
 import { DESK_GRID, DESK_LIMITS, type DeskOp, type Place, type StudioThing } from '../generated/contracts.ts';
 import { lampAndPlant, smallThings, STUDIO_NAMES, STUDIO_SIZE, type StudioDecor } from '../model/desk/decor.ts';
 import { studioSet } from '../model/desk/decor.ts';
-import { deskHolds, deskUnder } from '../model/desk/deskSize.ts';
+import { deskUnder } from '../model/desk/deskSize.ts';
 import { fits } from '../model/desk/fit.ts';
-import { outlineAt, rectAround, type Outline, type Rect } from '../model/desk/outline.ts';
+import { middleOf, outlineAt, rectAround, type Outline, type Rect } from '../model/desk/outline.ts';
 import { snapped } from '../model/desk/place.ts';
 import { studioId } from '../views/desk.ts';
 import { inSteps, outlinesOf, type Standing } from './layout.ts';
@@ -27,8 +27,7 @@ export function studioStanding(standing: readonly Standing[], kept: readonly Stu
   const outlines = standing.flatMap(outlinesOf),
     desk = deskUnder(outlines),
     rects = outlines.map(rectAround),
-    first = rectAround(outlinesOf(standing[0]!)[0]!),
-    centre = (first.minX + first.maxX) / 2,
+    centre = middleOf(desk).x,
     set = studioSet(kept);
   const corners = lampAndPlant(desk, rects, set),
     where = { ...corners, ...smallThings(desk, rects, corners, centre, set) };
@@ -75,17 +74,13 @@ function* around({ x, z }: Place) {
 const within = (outline: Outline, { minX, maxX, minZ, maxZ }: Rect) =>
   outline.every(({ x, z }) => x >= minX && x <= maxX && z >= minZ && z <= maxZ);
 
-/** The nearest free place on the desk as it is, else the nearest one the desk can grow to hold. */
-function nearestFree(item: StudioStanding, taken: readonly Outline[]): Place | null {
-  const surface = deskUnder(taken);
-  const free = (allowed: (outline: Outline) => boolean) => {
-    for (const at of around(item.place)) {
-      const outline = outlineAt(item.size, { ...item.place, ...at });
-      if (allowed(outline) && taken.every(other => fits(outline, other))) return { ...item.place, ...at };
-    }
-    return null;
-  };
-  return free(outline => within(outline, surface)) ?? free(outline => deskHolds([...taken, outline]));
+/** The free place on the desk nearest to where it stands. The desk does not grow for what is of the studio. */
+function nearestFree(item: StudioStanding, surface: Rect, taken: readonly Outline[]): Place | null {
+  for (const at of around(item.place)) {
+    const outline = outlineAt(item.size, { ...item.place, ...at });
+    if (within(outline, surface) && taken.every(other => fits(outline, other))) return { ...item.place, ...at };
+  }
+  return null;
 }
 
 /**
@@ -94,11 +89,13 @@ function nearestFree(item: StudioStanding, taken: readonly Outline[]): Place | n
  */
 export function givingWay(studio: readonly StudioStanding[], after: readonly Standing[]): DeskOp[] {
   const things = after.flatMap(outlinesOf),
+    surface = deskUnder(things),
     now = [...studio];
   return studio.flatMap((item, index) => {
-    const covered = outlinesOf(item).some(own => things.some(other => !fits(own, other, 0)));
+    // Something is put on it, or the desk has moved away from under it.
+    const covered = outlinesOf(item).some(own => !within(own, surface) || things.some(other => !fits(own, other, 0)));
     const others = now.filter((_, at) => at !== index).flatMap(outlinesOf),
-      aside = covered ? nearestFree(item, [...things, ...others]) : null;
+      aside = covered ? nearestFree(item, surface, [...things, ...others]) : null;
     if (aside) now[index] = { ...item, place: aside };
     return item.placed && !aside ? [] : [{ studio: { kind: item.studio, place: inSteps(aside ?? item.place) } }];
   });

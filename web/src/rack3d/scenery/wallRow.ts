@@ -43,7 +43,7 @@ const BACK_FROM = -1000;
 export const lineHeight = ({ floorY }: Pick<WorkspaceLayout, 'floorY'>, narrow = false) =>
   floorY + (narrow ? LINE.narrow : LINE.wide);
 
-/** Where the front group of this width begins: against the right pier, or, above the case in a narrow picture. */
+/** Where the front group of this width begins from the middle of the wall: against the right pier, or, above the case in a narrow picture. */
 function frontFrom(narrow: boolean, width: number): number {
   const most = BACK_PIERS.offset - BACK_PIERS.width / 2 - AIR.edge;
   return narrow ? NARROW_MIDDLE - width / 2 : most - width;
@@ -77,13 +77,14 @@ export function wallRow(layout: Layout, frames: readonly Hung[], narrow = false)
     y = lineHeight(layout, narrow),
     free = stretches(layout),
     taken = new Map<Stretch, number>(),
-    spots: (WallSpot | undefined)[] = frames.map(() => undefined);
+    spots: (WallSpot | undefined)[] = frames.map(() => undefined),
+    middle = (room.minX + room.maxX) / 2;
   /** Hangs one beside the other on the back wall, the last ending at `end`; what would reach too far gets no place. */
   const leftOfThePair = (row: readonly number[], end: number) => {
     let right = end;
     for (const index of row.toReversed()) {
       const left = right - frames[index]!.width;
-      if (left < BACK_FROM) return;
+      if (left < middle + BACK_FROM) return;
       spots[index] = { x: (left + right) / 2, y, z: room.minZ + ON_THE_BACK, turn: 0 };
       right = left - AIR.apart;
     }
@@ -101,8 +102,8 @@ export function wallRow(layout: Layout, frames: readonly Hung[], narrow = false)
       }
     };
     if (group === FRONT_GROUP) {
-      const from = frontFrom(narrow, width);
-      sideBySide(middle => ({ x: from + middle, z: room.minZ + ON_THE_BACK, turn: 0 }));
+      const from = middle + frontFrom(narrow, width);
+      sideBySide(along => ({ x: from + along, z: room.minZ + ON_THE_BACK, turn: 0 }));
       leftOfThePair(
         frames.flatMap(({ wall, group }, index) => (wall === 'back' && group !== FRONT_GROUP ? [index] : [])),
         from - AIR.apart,

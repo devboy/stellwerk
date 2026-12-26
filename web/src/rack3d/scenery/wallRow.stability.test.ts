@@ -40,22 +40,32 @@ const desks = [
 
 const size = ({ minX, maxX, minZ, maxZ }: { minX: number; maxX: number; minZ: number; maxZ: number }) =>
   [maxX - minX, maxZ - minZ, minX].join();
-/** Where the pictures hang, as seen from the back wall's own floor. */
+/** The room lies about the middle of the desk, so places are told from there. */
+const middle = ({ minX, maxX }: { minX: number; maxX: number }) => (minX + maxX) / 2;
 const hung = (layout: WorkspaceLayout) =>
-  wallRow(layout, frames).map(spot => spot && { ...spot, y: spot.y - layout.floorY, z: spot.z - layout.room.minZ });
+  wallRow(layout, frames).map(
+    spot =>
+      spot && {
+        ...spot,
+        x: spot.x - middle(layout.room),
+        y: spot.y - layout.floorY,
+        z: spot.z - layout.room.minZ,
+      },
+  );
+const beside = (layout: WorkspaceLayout) => layout.speakers.map(({ x, z }) => ({ x: x - middle(layout.desk), z }));
 
 test('what is added without the desk growing moves neither speakers nor pictures', () => {
   const [bare] = desks,
     one = planWorkspace(cabinet.bounds, undefined, [device(420, 150)]);
-  assert.deepEqual(one.desk, bare!.desk);
-  assert.deepEqual(one.speakers, bare!.speakers);
-  assert.deepEqual(wallRow(one, frames), wallRow(bare!, frames));
+  assert.equal(one.desk.maxX - one.desk.minX, bare!.desk.maxX - bare!.desk.minX);
+  assert.deepEqual(beside(one), beside(bare!));
+  assert.deepEqual(hung(one), hung(bare!));
 });
 
 test('speakers follow the desk and pictures the room, and nothing else', () => {
   for (const one of desks)
     for (const other of desks) {
-      if (size(one.desk) === size(other.desk)) assert.deepEqual(one.speakers, other.speakers);
+      if (size(one.desk) === size(other.desk)) assert.deepEqual(beside(one), beside(other));
       if (size(one.room) === size(other.room)) assert.deepEqual(hung(one), hung(other));
     }
 });
@@ -67,13 +77,13 @@ test('the row on the back wall stays where it is and nothing stands before it as
     const all = wallRow(layout, frames),
       spots = all.slice(0, 2),
       row = [all[5]!, all[6]!, ...spots];
-    places.add(row.map(spot => spot!.x).join());
+    places.add(row.map(spot => (spot!.x - middle(room)).toFixed(3)).join());
     assert.ok(row[0]!.x < row[1]!.x && row[1]!.x < spots[0]!.x!, 'the own pair stays the rightmost');
     assert.equal(new Set(row.map(spot => spot!.y)).size, 1, 'one line');
     const left = all[5]!.x - frames[5]!.width / 2,
       right = spots[1]!.x + frames[1]!.width / 2,
       bottom = spots[0]!.y - frameSize({ width: 0, height: PAIR_HEIGHT }).height / 2;
-    assert.ok(right <= BACK_PIERS.offset - BACK_PIERS.width / 2, 'clear of the pillar');
+    assert.ok(right - middle(room) <= BACK_PIERS.offset - BACK_PIERS.width / 2, 'clear of the pillar');
     const { deskPlant, deskLamp, floorLamp } = layout;
     const standing = [
       ...speakers.map(({ x, z, tweeterY }) => ({ x, z, half: SPEAKER.width / 2, top: tweeterY + SPEAKER.height / 2 })),

@@ -20,7 +20,7 @@ export type StripLine = { x: number; y: number; minZ: number; maxZ: number };
 export function stripLines(layout: WorkspaceLayout): StripLine[] {
   const { room } = layout;
   return [-1, 1].map(side => ({
-    x: side * 880,
+    x: (room.minX + room.maxX) / 2 + side * 880,
     y: room.ceilingY - 330,
     minZ: room.minZ + 260,
     maxZ: room.maxZ - 300,
