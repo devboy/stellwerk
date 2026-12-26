@@ -42,6 +42,8 @@ import { useThingHand } from './useThingHand.ts';
 export const DESK_CHOICE = 'desk.put';
 
 type Store = ReturnType<typeof useProject>;
+const NOTHING_OF_THE_STUDIO: DeskScene['studio'] = [];
+
 type Options = {
   store: Store;
   hand: HandControl;
@@ -104,7 +106,7 @@ export function useDesk(options: Options) {
   const [noting, setNoting] = useState<string | null>(null),
     framedRack = useRef(false);
   /** There is a desk to show: something stands or is plugged beside the rack. */
-  const shown = !!desk && (desk.things.length > 1 || desk.cables.length > 0);
+  const shown = !!desk && (desk.things.length > 1 || desk.cables.length > 0 || !!desk.studio?.length);
   const empty = hand.hand.kind === 'empty' && !thingHand.now;
   const chosenCable = chosen?.on === 'cable' ? cables.find(({ id }) => id === chosen.cable) : undefined;
   const chosenDevice = chosen && 'thing' in chosen ? chosen.thing : null,
@@ -229,6 +231,7 @@ export function useDesk(options: Options) {
           things: views,
           atHand,
           cables: lines,
+          studio: desk!.studio ?? NOTHING_OF_THE_STUDIO,
           selectedThing: thingHand.now?.thing.id ?? (chosen?.on === 'thing' ? chosen.thing : null),
           selectedCable: chosen?.on === 'cable' ? chosen.cable : null,
           chosen: chosen && (chosen.on === 'jack' || chosen.on === 'control') ? chosen : null,

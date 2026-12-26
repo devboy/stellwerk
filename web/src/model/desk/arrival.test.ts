@@ -74,3 +74,14 @@ test('a desk that holds one of the racks is changed thing by thing, under one’
   ]);
   assert.deepEqual(deskDifferences(next, asHere(theirs, next, 'unused', here)), [], 'opened again, nothing differs');
 });
+
+test('where the studio stands comes along, and a desk that says nothing of it leaves one’s own', () => {
+  const mine = { ...desk('mine', [rack('one', 'low-end')]), studio: [{ kind: 'lamp', off: true }] },
+    moved = { ...desk('t', [rack('a', 'rack')]), studio: [{ kind: 'plant', place: place(-20) }] };
+  const here = () => 'low-end';
+  assert.deepEqual(deskOps(mine, asHere(moved, mine, 'x', here)), [
+    { studio: { kind: 'lamp' } },
+    { studio: { kind: 'plant', place: place(-20) } },
+  ]);
+  assert.deepEqual(deskOps(mine, asHere(desk('t', [rack('a', 'rack')]), mine, 'x', here)), []);
+});

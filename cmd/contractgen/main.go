@@ -179,7 +179,7 @@ func limits(out *strings.Builder) {
 	fmt.Fprintf(out, "/** The rows of each half of a folding case and how far its upper one leans back. It is as wide as a travel case. */\nexport const FOLD_LIMITS = { rows: { min: %d, max: %d }, tiltDeg: { max: %d } } as const;\n",
 		project.FoldMinRows, project.FoldMaxRows, project.FoldMaxTiltDeg)
 	fmt.Fprintf(out, "/** What a desk holds, how large it is, and the steps its things stand and turn in. */\nexport const DESK_LIMITS = { racks: %d, things: %d, cables: %d, widthMm: { min: %d, max: %d }, depthMm: { min: %d, max: %d } } as const;\nexport const DESK_FORMAT = %d;\nexport const DESK_GRID = { stepMm: %d, turnDeg: %d } as const;\n",
-		desk.MaxRacks, desk.MaxThings, desk.MaxCables, desk.MinWidthMM, desk.MaxWidthMM, desk.MinDepthMM, desk.MaxDepthMM, desk.Format, desk.GridMM, desk.TurnStepDeg)
+		desk.MaxRacks, desk.MaxThings, desk.MaxCables, desk.MinWidthMM, desk.MaxWidthMM, desk.MinDepthMM, desk.MaxDepthMM, desk.FormatPlain, desk.GridMM, desk.TurnStepDeg)
 	fmt.Fprintf(out, "/** The thing every desk has without holding it, and its jacks. */\nexport const SPEAKERS = '%s';\nexport const SPEAKER_PORTS = ['%s'] as const;\n", desk.Speakers, strings.Join(desk.SpeakerPorts, "', '"))
 	fmt.Fprintf(out, "/** The sizes a skiff is made in. */\nexport const SKIFF_LIMITS = { hp: { min: %d, max: %d }, rows: { min: %d, max: %d }, depthMm: { min: %d, max: %d } } as const;\n",
 		project.SkiffMinHP, project.SkiffMaxHP, project.SkiffMinRows, project.SkiffMaxRows, project.SkiffMinDepthMM, project.SkiffMaxDepthMM)

@@ -55,6 +55,8 @@ export function asHere(theirs: Desk, mine: Desk | null, id: string, rackHere: (t
     id: mine?.id ?? id,
     things: things.map(thing => ({ ...thing, id: own(thing.id) })),
     cables: theirs.cables.map(cable => ({ ...cable, from: end(cable.from), to: end(cable.to) })),
+    // A desk that says nothing about the studio leaves one's own as it is.
+    studio: theirs.studio ?? mine?.studio,
   };
 }
 
@@ -133,7 +135,17 @@ export function deskOps(before: Desk, after: Desk): DeskOp[] {
     ...of('restyled').map(({ cable }): DeskOp => ({
       style: { cable: cable.id, color: cable.color, annotation: cable.annotation },
     })),
+    ...studioOps(before, after),
   ];
+}
+
+/** What of the studio stands differently; a thing with no word left about it goes back to where it always stands. */
+function studioOps({ studio: before = [] }: Desk, { studio: after = [] }: Desk): DeskOp[] {
+  return [...new Set([...before, ...after].map(({ kind }) => kind))].flatMap(kind => {
+    const was = before.find(item => item.kind === kind),
+      is = after.find(item => item.kind === kind);
+    return JSON.stringify(was) === JSON.stringify(is) ? [] : [{ studio: is ?? { kind } }];
+  });
 }
 
 /** The differences in plain words. `thing` and `end` name what is on either desk. */
