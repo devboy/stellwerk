@@ -1,0 +1,230 @@
+{
+  "id": "intellijel/stereo-io-1u",
+  "manufacturer": "Intellijel",
+  "model": "Stereo I/O 1U",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 39.65,
+  "depthMm": 42,
+  "description": "Line inputs and outputs for a modular in a 1U row, with a headphone output, meters and a cue pair that can be heard alone or added to the main mix. The line sockets are those of the case or of a companion tile behind the panel.",
+  "does": [
+    "connection",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 48,
+    "minus12Ma": 29,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/shop/eurorack/1u/stereo-i-o-1u/",
+    "label": "Maker product page: 48 mA @ +12V, 29 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "extL",
+      "label": "Ext L",
+      "xMm": 17.6,
+      "yMm": 13.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 32
+    },
+    {
+      "id": "extR",
+      "label": "Ext R",
+      "xMm": 17.6,
+      "yMm": 25.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 72
+    },
+    {
+      "id": "cueL",
+      "label": "Cue L",
+      "xMm": 29.9,
+      "yMm": 13.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 46
+    },
+    {
+      "id": "cueR",
+      "label": "Cue R",
+      "xMm": 29.9,
+      "yMm": 25.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 96
+    },
+    {
+      "id": "mainL",
+      "label": "Main L",
+      "xMm": 42.6,
+      "yMm": 13.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 120
+    },
+    {
+      "id": "mainR",
+      "label": "Main R",
+      "xMm": 42.6,
+      "yMm": 25.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 72
+    },
+    {
+      "id": "phones",
+      "label": "Phones",
+      "xMm": 55.5,
+      "yMm": 13.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 47
+    }
+  ],
+  "controls": [
+    {
+      "id": "gainL",
+      "label": "Gain L",
+      "xMm": 4.7,
+      "yMm": 13.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4,
+      "collar": "#de9082",
+      "nut": "round",
+      "options": [
+        "0dB",
+        "+20",
+        "+6"
+      ],
+      "default": "+20"
+    },
+    {
+      "id": "gainR",
+      "label": "Gain R",
+      "xMm": 4.7,
+      "yMm": 25.7,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4,
+      "collar": "#de9082",
+      "nut": "round",
+      "options": [
+        "0dB",
+        "+20",
+        "+6"
+      ],
+      "default": "+20"
+    },
+    {
+      "id": "phonesSource",
+      "label": "Phones Source",
+      "xMm": 71.7,
+      "yMm": 13,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4,
+      "collar": "#de9082",
+      "nut": "round",
+      "options": [
+        "CUE",
+        "OUT"
+      ],
+      "default": "OUT",
+      "axis": "horizontal"
+    },
+    {
+      "id": "moduleOut",
+      "label": "Module Out",
+      "xMm": 90.2,
+      "yMm": 13,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4,
+      "collar": "#de9082",
+      "nut": "round",
+      "options": [
+        "CUE+MAIN",
+        "MAIN"
+      ],
+      "default": "MAIN",
+      "axis": "horizontal"
+    },
+    {
+      "id": "phonesLevel",
+      "label": "Phones Level",
+      "xMm": 71.4,
+      "yMm": 24.4,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#222327",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.68
+    },
+    {
+      "id": "outLevel",
+      "label": "Out",
+      "xMm": 90.2,
+      "yMm": 24.4,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/stereo-i-o-1u/",
+      "label": "Maker product page: 20 HP, 1U, 42 mm deep, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/stereo-i-o-1u_manual_2025.12.22.pdf",
+      "label": "Maker manual: switches, knobs, meters, jacks, normalling"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 93.8,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 36.65
+    },
+    {
+      "x": 93.9,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Stereo I/O"
+  ]
+}

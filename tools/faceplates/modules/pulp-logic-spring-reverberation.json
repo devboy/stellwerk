@@ -1,0 +1,266 @@
+{
+  "variants": {
+    "pulp-logic/spring-reverberation": {
+      "panel": "#19191b",
+      "ink": "#f2f2ee",
+      "lamp": "#c9cbcc",
+      "field": "#1e1e21",
+      "edge": "#5d5e62",
+      "track": "#c9c596",
+      "finish": "satin"
+    },
+    "pulp-logic/spring-reverberation/black-on-silver": {
+      "panel": "#c3c6c7",
+      "ink": "#f2f2ee",
+      "lamp": "#c9cbcc",
+      "field": "#19191b",
+      "edge": "#5d5e62",
+      "track": "#c9c596",
+      "finish": "satin"
+    },
+    "pulp-logic/spring-reverberation/silver": {
+      "panel": "#c3c6c7",
+      "ink": "#151517",
+      "lamp": "#55575a",
+      "field": "#d3d5d6",
+      "edge": "#7f8285",
+      "track": "#c9c596",
+      "finish": "brushed"
+    }
+  },
+  "screwStyle": "hole",
+  "maker": "",
+  "sign": {
+    "at": [
+      30.48,
+      42.4
+    ],
+    "cap": 0.8
+  },
+  "name": "",
+  "title": {
+    "at": [
+      11,
+      42.4
+    ],
+    "cap": 0.8
+  },
+  "parts": [
+    {
+      "match": "fader:*",
+      "unnamed": true
+    },
+    {
+      "match": "jack:in",
+      "label": "IN",
+      "gap": 0.8,
+      "labelCap": 2.2,
+      "labelLength": 2.8
+    },
+    {
+      "match": "jack:extFb",
+      "label": "EXT FB",
+      "gap": 0.8,
+      "labelCap": 2.2,
+      "labelLength": 9.4
+    },
+    {
+      "match": "jack:tank",
+      "label": "TANK",
+      "gap": 0.8,
+      "labelCap": 2.2,
+      "labelLength": 7
+    },
+    {
+      "match": "jack:out",
+      "label": "OUT",
+      "gap": 0.8,
+      "labelCap": 2.2,
+      "labelLength": 5.8
+    }
+  ],
+  "print": [
+    {
+      "shape": [
+        [
+          7.8,
+          0.7
+        ],
+        [
+          53.16,
+          0.7
+        ],
+        [
+          53.16,
+          4.4
+        ],
+        [
+          54.86,
+          5.9
+        ],
+        [
+          59.76,
+          5.9
+        ],
+        [
+          59.76,
+          37.3
+        ],
+        [
+          54.86,
+          37.3
+        ],
+        [
+          53.16,
+          38.8
+        ],
+        [
+          53.16,
+          42.5
+        ],
+        [
+          7.8,
+          42.5
+        ],
+        [
+          7.8,
+          38.8
+        ],
+        [
+          6.1,
+          37.3
+        ],
+        [
+          1.2,
+          37.3
+        ],
+        [
+          1.2,
+          5.9
+        ],
+        [
+          6.1,
+          5.9
+        ],
+        [
+          7.8,
+          4.4
+        ]
+      ],
+      "fill": "$field",
+      "radius": 1.2
+    },
+    {
+      "line": [
+        [
+          7.8,
+          0.7
+        ],
+        [
+          53.16,
+          0.7
+        ],
+        [
+          53.16,
+          4.4
+        ],
+        [
+          54.86,
+          5.9
+        ],
+        [
+          59.76,
+          5.9
+        ],
+        [
+          59.76,
+          37.3
+        ],
+        [
+          54.86,
+          37.3
+        ],
+        [
+          53.16,
+          38.8
+        ],
+        [
+          53.16,
+          42.5
+        ],
+        [
+          7.8,
+          42.5
+        ],
+        [
+          7.8,
+          38.8
+        ],
+        [
+          6.1,
+          37.3
+        ],
+        [
+          1.2,
+          37.3
+        ],
+        [
+          1.2,
+          5.9
+        ],
+        [
+          6.1,
+          5.9
+        ],
+        [
+          7.8,
+          4.4
+        ],
+        [
+          7.8,
+          0.7
+        ]
+      ],
+      "radius": 1.2,
+      "weight": "hair",
+      "color": "$edge"
+    },
+    {
+      "text": "Spring Reverberation",
+      "style": "title",
+      "at": [
+        30.4,
+        3.4
+      ],
+      "cap": 2.8,
+      "length": 34
+    },
+    {
+      "text": "DRIVE",
+      "at": [
+        16.6,
+        16.4
+      ],
+      "cap": 2.2,
+      "length": 8.2
+    },
+    {
+      "text": "FEEDBACK",
+      "at": [
+        16.6,
+        25.6
+      ],
+      "cap": 2.2,
+      "length": 14
+    },
+    {
+      "text": "OUTPUT MIX",
+      "at": [
+        16.6,
+        35.0
+      ],
+      "cap": 2.2,
+      "length": 17.6
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "variants": {
+    "intellijel/umidi-1u": {
+      "panel": "#dcdde0",
+      "ink": "#1d1e2b",
+      "paper": "#f4f4f2",
+      "grey": "#747b91",
+      "blue": "#0f7597",
+      "finish": "brushed"
+    }
+  },
+  "title": {
+    "at": [
+      55.88,
+      1.5
+    ],
+    "cap": 1
+  },
+  "sign": {
+    "at": [
+      55.88,
+      38
+    ],
+    "cap": 1
+  },
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  },
+  "name": "",
+  "maker": "",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 6.5,
+      "y": 16.2,
+      "d": 2.7,
+      "color": "#e8e32a"
+    },
+    {
+      "x": 17.4,
+      "y": 16.2,
+      "d": 2.7,
+      "color": "#e8e32a"
+    },
+    {
+      "x": 28.4,
+      "y": 16.2,
+      "d": 2.7,
+      "color": "#8c1d22"
+    },
+    {
+      "x": 39.4,
+      "y": 16.2,
+      "d": 2.7,
+      "color": "#8c1d22"
+    },
+    {
+      "x": 50.4,
+      "y": 16.2,
+      "d": 2.7,
+      "color": "#8fd9a4"
+    },
+    {
+      "x": 61.5,
+      "y": 16.2,
+      "d": 2.7,
+      "color": "#8fd9a4"
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        1.4,
+        21,
+        9.9,
+        11.8
+      ],
+      "fill": "$blue",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "RUN",
+      "at": [
+        6.4,
+        31.5
+      ],
+      "cap": 1.9,
+      "length": 5.9,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        12.5,
+        21,
+        9.9,
+        11.8
+      ],
+      "fill": "$blue",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "RESET",
+      "at": [
+        17.4,
+        31.5
+      ],
+      "cap": 1.9,
+      "length": 8.7,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        23.5,
+        21,
+        9.9,
+        11.8
+      ],
+      "fill": "$blue",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "1/16",
+      "at": [
+        27.4,
+        31.5
+      ],
+      "cap": 1.9,
+      "length": 4.7,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        34.5,
+        21,
+        9.9,
+        11.8
+      ],
+      "fill": "$blue",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "CLK",
+      "at": [
+        39.4,
+        31.5
+      ],
+      "cap": 1.9,
+      "length": 5.6,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        45.4,
+        21,
+        9.9,
+        11.8
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "GATE",
+      "at": [
+        50.4,
+        31.5
+      ],
+      "cap": 1.9,
+      "length": 7.1,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        56.5,
+        21,
+        9.9,
+        11.8
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "TRIG",
+      "at": [
+        61.5,
+        31.5
+      ],
+      "cap": 1.9,
+      "length": 6.4,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        67.5,
+        21,
+        9.9,
+        11.8
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "CC",
+      "at": [
+        72.5,
+        31.5
+      ],
+      "cap": 1.9,
+      "length": 3.9,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        78.6,
+        21,
+        9.9,
+        11.8
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "MOD",
+      "at": [
+        83.5,
+        31.5
+      ],
+      "cap": 1.9,
+      "length": 6.5,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        89.6,
+        21,
+        9.9,
+        11.8
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "VEL",
+      "at": [
+        94.6,
+        31.5
+      ],
+      "cap": 1.9,
+      "length": 5.2,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        100.6,
+        21,
+        9.9,
+        11.8
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "PITCH",
+      "at": [
+        105.6,
+        31.5
+      ],
+      "cap": 1.9,
+      "length": 8,
+      "color": "$paper"
+    },
+    {
+      "text": "th",
+      "at": [
+        30.8,
+        31
+      ],
+      "cap": 1.1,
+      "length": 1.5,
+      "color": "$paper"
+    },
+    {
+      "line": [
+        [
+          39.4,
+          14.9
+        ],
+        [
+          39.4,
+          11.4
+        ],
+        [
+          71.1,
+          11.4
+        ]
+      ]
+    },
+    {
+      "line": [
+        [
+          74.1,
+          11.4
+        ],
+        [
+          80.9,
+          11.4
+        ]
+      ]
+    },
+    {
+      "box": [
+        71.4,
+        10.2,
+        2.5,
+        2.6
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "÷",
+      "at": [
+        72.6,
+        11.4
+      ],
+      "cap": 1.6,
+      "color": "$paper"
+    },
+    {
+      "text": "CLK DIV",
+      "at": [
+        83.6,
+        16.5
+      ],
+      "cap": 2,
+      "length": 10.8
+    },
+    {
+      "text": "LEARN",
+      "at": [
+        105.6,
+        16.5
+      ],
+      "cap": 2,
+      "length": 8.9
+    }
+  ]
+}

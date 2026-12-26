@@ -1,0 +1,49 @@
+{
+  "id": "intellijel/usb-power-1u",
+  "manufacturer": "Intellijel",
+  "model": "USB Power 1U",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 39.65,
+  "depthMm": 18,
+  "description": "A USB socket on a narrow 1U tile that takes 5 V from the case, up to 1 A, for a lamp, a small fan or charging a device. The case needs a 5 V supply.",
+  "does": [
+    "connection"
+  ],
+  "ports": [],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/usb-power-1u/",
+      "label": "Maker product page: 4 HP, 1U, 18 mm deep, up to 1 A at 5 V for the device plugged in (no current of its own stated), front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 3
+    },
+    {
+      "x": 7.3,
+      "y": 36.65
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 9.9,
+      "y": 12.3,
+      "diameterMm": 5.4,
+      "color": "#c9cbce"
+    },
+    {
+      "x": 9.9,
+      "y": 27.4,
+      "diameterMm": 5.4,
+      "color": "#c9cbce"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "USB Power"
+  ]
+}

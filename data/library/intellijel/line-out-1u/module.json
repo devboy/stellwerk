@@ -1,0 +1,94 @@
+{
+  "id": "intellijel/line-out-1u",
+  "manufacturer": "Intellijel",
+  "model": "Line Out 1U",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 39.65,
+  "depthMm": 27,
+  "description": "A level shifter in a 1U row that takes a modular signal from a 3.5 mm jack and sends it out balanced on a quarter inch jack, with a knob for the level. It connects a patch to desk, interface or effects.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 9,
+    "minus12Ma": 9,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/shop/eurorack/1u/line-out-1u/",
+    "label": "Maker product page: 10 HP, 27 mm deep, +12 V 9 mA, -12 V 9 mA, front picture"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 25.0,
+      "yMm": 19.65,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 80
+    },
+    {
+      "id": "out",
+      "label": "LINE OUT",
+      "xMm": 39.85,
+      "yMm": 19.75,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 14.2,
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 0,
+      "color": "#1d1e21",
+      "nutColor": "#34353a",
+      "sleeveColor": "#26272b"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "Level",
+      "xMm": 9.9,
+      "yMm": 19.65,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/line-out-1u/",
+      "label": "Maker product page: 10 HP, 27 mm deep, +12 V 9 mA, -12 V 9 mA, front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 36.65
+    },
+    {
+      "x": 42.8,
+      "y": 3
+    },
+    {
+      "x": 42.8,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Line Out",
+    "Line-out 1U"
+  ]
+}

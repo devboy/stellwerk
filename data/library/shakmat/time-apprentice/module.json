@@ -1,0 +1,140 @@
+{
+  "id": "shakmat/time-apprentice",
+  "manufacturer": "Shakmat",
+  "model": "Time Apprentice",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 22,
+  "description": "A dual clock divider in a 1U row with one set of divisions from 1 to 8 and one of powers of two up to 128. Jumpers on the back chain the two, change the reset jack or turn the triggers into gates. This is the Intellijel panel; a second panel for Pulp Logic rows comes with it.",
+  "does": [
+    "sequencer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://shakmat.com/doc/ta/TA-User_Manual.pdf",
+    "label": "Maker manual: 10 mA @ +12V, 0 mA @ -12V, 0 mA @ +5V"
+  },
+  "ports": [
+    {
+      "id": "clk",
+      "label": "CLK",
+      "xMm": 7.15,
+      "yMm": 13.15,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "rst",
+      "label": "RST",
+      "xMm": 20.4,
+      "yMm": 13.1,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 163
+    },
+    {
+      "id": "o1",
+      "label": "O1",
+      "xMm": 7.05,
+      "yMm": 26.85,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 27
+    },
+    {
+      "id": "o2",
+      "label": "O2",
+      "xMm": 20.65,
+      "yMm": 26.95,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 146
+    }
+  ],
+  "controls": [
+    {
+      "id": "div1",
+      "label": "Divider 1",
+      "xMm": 39.5,
+      "yMm": 16.8,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 1,
+      "startDeg": -124,
+      "endDeg": 124,
+      "diameterMm": 6.4,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "div2",
+      "label": "Divider 2",
+      "xMm": 61.25,
+      "yMm": 16.8,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 1,
+      "startDeg": -124,
+      "endDeg": 124,
+      "diameterMm": 6.4,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 2.35
+    },
+    {
+      "x": 64.2,
+      "y": 2.45
+    },
+    {
+      "x": 7.7,
+      "y": 36.8
+    },
+    {
+      "x": 63.75,
+      "y": 37
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "sources": [
+    {
+      "url": "https://shakmat.com/doc/ta/TA-User_Manual.pdf",
+      "label": "Maker manual: 14 HP, 22 mm deep, current draw, jacks and controls; Intellijel panel fitted, Pulp Logic panel in the box"
+    },
+    {
+      "url": "https://shakmat.com/products/time-apprentice/",
+      "label": "Maker product page: front picture"
+    }
+  ]
+}

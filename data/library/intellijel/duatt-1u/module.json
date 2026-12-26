@@ -27,7 +27,9 @@
       "xMm": 49.2,
       "yMm": 13.8,
       "direction": "in",
-      "diameterMm": 8
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 116
     },
     {
       "id": "b-in",
@@ -35,7 +37,9 @@
       "xMm": 63.6,
       "yMm": 13.8,
       "direction": "in",
-      "diameterMm": 8
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 145
     },
     {
       "id": "a-out",
@@ -43,7 +47,9 @@
       "xMm": 49.2,
       "yMm": 26.1,
       "direction": "out",
-      "diameterMm": 8
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 39
     },
     {
       "id": "b-out",
@@ -51,7 +57,9 @@
       "xMm": 63.6,
       "yMm": 26.1,
       "direction": "out",
-      "diameterMm": 8
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 61
     }
   ],
   "controls": [
@@ -66,10 +74,11 @@
         "UNI",
         "-/+"
       ],
-      "default": "-/+",
-      "diameterMm": 4.8,
+      "default": "UNI",
+      "diameterMm": 4,
+      "nut": "round",
       "axis": "horizontal",
-      "collar": "#c2412d"
+      "collar": "#de9082"
     },
     {
       "id": "b-range",
@@ -82,10 +91,11 @@
         "UNI",
         "-/+"
       ],
-      "default": "-/+",
-      "diameterMm": 4.8,
+      "default": "UNI",
+      "diameterMm": 4,
+      "nut": "round",
       "axis": "horizontal",
-      "collar": "#c2412d"
+      "collar": "#de9082"
     },
     {
       "id": "a-double",
@@ -98,9 +108,10 @@
         "x1",
         "x2"
       ],
-      "default": "x1",
-      "diameterMm": 4.8,
-      "collar": "#c2412d"
+      "default": "x2",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#de9082"
     },
     {
       "id": "a",
@@ -110,10 +121,10 @@
       "kind": "knob",
       "diameterMm": 13.6,
       "color": "#eceef0",
-      "bodyColor": "#3b3d40",
-      "grip": "knurled",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
       "markColor": "#1b1c1e",
-      "faceShare": 0.74
+      "faceShare": 0.68
     },
     {
       "id": "b",
@@ -123,10 +134,10 @@
       "kind": "knob",
       "diameterMm": 13.6,
       "color": "#eceef0",
-      "bodyColor": "#3b3d40",
-      "grip": "knurled",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
       "markColor": "#1b1c1e",
-      "faceShare": 0.74
+      "faceShare": 0.68
     }
   ],
   "sources": [
@@ -153,7 +164,7 @@
       "y": 36.65
     }
   ],
-  "annotationStatus": "Measured: the 39.65 mm height and the mounting holes are read off the dealer's front picture, not from a maker's drawing. Places and sizes of jacks and controls are approximate.",
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
   "aliases": [
     "Duatt"
   ]

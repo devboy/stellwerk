@@ -1,0 +1,121 @@
+{
+  "id": "intellijel/zeroscope-1u",
+  "manufacturer": "Intellijel",
+  "model": "Zeroscope 1U",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 39.65,
+  "depthMm": 26,
+  "description": "A two-channel oscilloscope for a 1U row, made with vpme.de, that also shows X-Y traces and reads frequency or note names for tuning. Both inputs carry on to outputs below, so it sits inside a patch.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 8,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/zeroscope-1u_manual_2020.10.26.pdf",
+    "label": "Maker manual: 8 mA @ +12V, 0 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "ch1In",
+      "label": "CH 1 In",
+      "xMm": 7.3,
+      "yMm": 13.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 136
+    },
+    {
+      "id": "ch2In",
+      "label": "CH 2 In",
+      "xMm": 19.7,
+      "yMm": 13.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 114
+    },
+    {
+      "id": "ch1Out",
+      "label": "CH 1 Out",
+      "xMm": 7.2,
+      "yMm": 25.7,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 44
+    },
+    {
+      "id": "ch2Out",
+      "label": "CH 2 Out",
+      "xMm": 19.7,
+      "yMm": 25.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 36
+    }
+  ],
+  "controls": [
+    {
+      "id": "encoder",
+      "label": "Encoder",
+      "xMm": 67.7,
+      "yMm": 17.2,
+      "kind": "encoder",
+      "diameterMm": 14.4,
+      "color": "#1c1d20",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "none",
+      "faceShare": 0.66
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/zeroscope-1u/",
+      "label": "Maker product page: 16 HP, 1U, 26 mm deep, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/zeroscope-1u_manual_2020.10.26.pdf",
+      "label": "Maker manual: screen, encoder, jacks, current"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 73.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 36.65
+    },
+    {
+      "x": 73.6,
+      "y": 36.65
+    }
+  ],
+  "screens": [
+    {
+      "x": 30.6,
+      "y": 10.5,
+      "width": 23.7,
+      "height": 12.9,
+      "color": "#0b0d10"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

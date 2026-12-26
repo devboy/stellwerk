@@ -23,59 +23,71 @@
     {
       "id": "in-l",
       "label": "In L",
-      "xMm": 7.8,
-      "yMm": 13.8,
+      "xMm": 8.1,
+      "yMm": 14.1,
       "direction": "in",
-      "diameterMm": 7.8
+      "diameterMm": 7.8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 155
     },
     {
       "id": "in-r",
       "label": "In R",
-      "xMm": 7.8,
-      "yMm": 25.8,
+      "xMm": 8.1,
+      "yMm": 25.6,
       "direction": "in",
-      "diameterMm": 7.8
+      "diameterMm": 7.8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 140
     },
     {
       "id": "out-l",
       "label": "Out L",
-      "xMm": 21.2,
-      "yMm": 13.8,
+      "xMm": 21.4,
+      "yMm": 14.1,
       "direction": "out",
-      "diameterMm": 7.8
+      "diameterMm": 7.8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 135
     },
     {
       "id": "out-r",
       "label": "Out R",
-      "xMm": 21.2,
-      "yMm": 25.8,
+      "xMm": 21.4,
+      "yMm": 25.6,
       "direction": "out",
-      "diameterMm": 7.8
+      "diameterMm": 7.8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 130
     }
   ],
   "controls": [
     {
       "id": "gain",
       "label": "Gain",
-      "xMm": 43.6,
-      "yMm": 19,
+      "xMm": 43.4,
+      "yMm": 18.8,
       "kind": "knob",
-      "diameterMm": 21,
+      "diameterMm": 22.6,
       "color": "#d9dbde",
       "capFinish": "metal",
-      "markColor": "#f2f2f0",
       "skirt": {
         "color": "#141416",
-        "knob": 0.52,
+        "knob": 0.55,
         "dot": "#f2f2f0",
         "sign": "triangle"
-      }
+      },
+      "mark": "none"
     },
     {
       "id": "color-l",
       "label": "Color L",
       "xMm": 59.7,
-      "yMm": 19,
+      "yMm": 18.8,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -84,13 +96,14 @@
         "High"
       ],
       "default": "Neutral",
-      "diameterMm": 4.8
+      "diameterMm": 5.2,
+      "nut": "round"
     },
     {
       "id": "color-r",
       "label": "Color R",
-      "xMm": 65.9,
-      "yMm": 19,
+      "xMm": 65.8,
+      "yMm": 18.8,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -99,7 +112,8 @@
         "High"
       ],
       "default": "Neutral",
-      "diameterMm": 4.8
+      "diameterMm": 5.2,
+      "nut": "round"
     }
   ],
   "sources": [

@@ -1,0 +1,370 @@
+{
+  "variants": {
+    "ritual-electronics/repression": {
+      "panel": "#1a1b1c",
+      "ink": "#f1f1ee",
+      "gold": "#e8c96a",
+      "yellow": "#f6e27c",
+      "white": "#e9ebec",
+      "finish": "satin"
+    }
+  },
+  "maker": "Ritual Electronics",
+  "name": "Répression",
+  "title": {
+    "at": [
+      30.1,
+      3.2
+    ],
+    "cap": 2.3,
+    "length": 12.399999999999999,
+    "color": "$gold"
+  },
+  "sign": {
+    "at": [
+      30.4,
+      37.3
+    ],
+    "cap": 1.9
+  },
+  "type": {
+    "title": {
+      "weight": 600
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        22.5,
+        1.2,
+        15.2,
+        4
+      ],
+      "color": "$gold",
+      "weight": "hair",
+      "radius": 0.2
+    },
+    {
+      "line": [
+        [
+          19.1,
+          10.2
+        ],
+        [
+          20.5,
+          10.2
+        ]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          28.4,
+          10.2
+        ],
+        [
+          29.8,
+          10.2
+        ]
+      ],
+      "weight": "hair",
+      "color": "$gold"
+    },
+    {
+      "line": [
+        [
+          29.1,
+          9.5
+        ],
+        [
+          29.1,
+          10.9
+        ]
+      ],
+      "weight": "hair",
+      "color": "$gold"
+    },
+    {
+      "line": [
+        [
+          24.3,
+          9
+        ],
+        [
+          24.3,
+          12.4
+        ]
+      ],
+      "weight": "hair"
+    },
+    {
+      "text": "Threshold",
+      "at": [
+        24.2,
+        28.4
+      ],
+      "cap": 1.7,
+      "length": 10.6
+    },
+    {
+      "box": [
+        13.9,
+        24.3,
+        2.6,
+        2.6
+      ],
+      "color": "$ink",
+      "radius": 0.2,
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          14.5,
+          25.6
+        ],
+        [
+          15.9,
+          25.6
+        ]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          15.2,
+          24.9
+        ],
+        [
+          15.2,
+          26.3
+        ]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          11.1,
+          25.6
+        ],
+        [
+          13.6,
+          25.6
+        ]
+      ],
+      "weight": "hair",
+      "dash": "dashed"
+    },
+    {
+      "line": [
+        [
+          16.7,
+          24.4
+        ],
+        [
+          18.9,
+          22.9
+        ]
+      ],
+      "weight": "hair",
+      "dash": "dashed"
+    },
+    {
+      "line": [
+        [
+          34.9,
+          14
+        ],
+        [
+          37.4,
+          14
+        ]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          46.2,
+          14
+        ],
+        [
+          50,
+          14
+        ]
+      ],
+      "weight": "hair",
+      "dash": "dashed"
+    },
+    {
+      "line": [
+        [
+          34.9,
+          19.7
+        ],
+        [
+          49.4,
+          19.7
+        ],
+        [
+          52.3,
+          22.5
+        ]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          34.9,
+          25.6
+        ],
+        [
+          37.4,
+          25.6
+        ]
+      ],
+      "weight": "hair"
+    },
+    {
+      "box": [
+        1.7,
+        6.25,
+        10,
+        3.3
+      ],
+      "color": "$ink",
+      "weight": "hair",
+      "radius": 0.2
+    },
+    {
+      "text": "In",
+      "at": [
+        6.7,
+        7.9
+      ],
+      "cap": 1.7,
+      "length": 2
+    },
+    {
+      "box": [
+        1.7,
+        30.35,
+        10,
+        3.3
+      ],
+      "color": "$ink",
+      "weight": "hair",
+      "radius": 0.2
+    },
+    {
+      "text": "Thrsh CV",
+      "at": [
+        6.7,
+        32
+      ],
+      "cap": 1.7,
+      "length": 8.6
+    },
+    {
+      "text": "Above",
+      "at": [
+        41.8,
+        7.9
+      ],
+      "cap": 1.7,
+      "length": 6.4,
+      "color": "$panel",
+      "badge": {
+        "fill": "$white",
+        "shape": "box",
+        "width": 10,
+        "height": 3.3,
+        "radius": 0.2
+      }
+    },
+    {
+      "text": "Bipolar",
+      "at": [
+        54.6,
+        7.9
+      ],
+      "cap": 1.7,
+      "length": 7.4,
+      "color": "$panel",
+      "badge": {
+        "fill": "$yellow",
+        "shape": "box",
+        "width": 10,
+        "height": 3.3,
+        "radius": 0.2
+      }
+    },
+    {
+      "text": "Below",
+      "at": [
+        41.8,
+        32
+      ],
+      "cap": 1.7,
+      "length": 6.2,
+      "color": "$panel",
+      "badge": {
+        "fill": "$white",
+        "shape": "box",
+        "width": 10,
+        "height": 3.3,
+        "radius": 0.2
+      }
+    },
+    {
+      "text": "Equal",
+      "at": [
+        54.6,
+        32
+      ],
+      "cap": 1.7,
+      "length": 6,
+      "color": "$panel",
+      "badge": {
+        "fill": "$white",
+        "shape": "box",
+        "width": 10,
+        "height": 3.3,
+        "radius": 0.2
+      }
+    }
+  ],
+  "leds": [
+    {
+      "x": 33.7,
+      "y": 14,
+      "d": 1.8,
+      "color": "#c8453a",
+      "lit": false
+    },
+    {
+      "x": 33.7,
+      "y": 19.7,
+      "d": 1.8,
+      "color": "#8f9030",
+      "lit": false
+    },
+    {
+      "x": 33.7,
+      "y": 25.6,
+      "d": 1.8,
+      "color": "#8f9030",
+      "lit": false
+    }
+  ]
+}

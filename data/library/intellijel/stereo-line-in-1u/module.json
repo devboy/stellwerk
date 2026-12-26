@@ -1,0 +1,106 @@
+{
+  "id": "intellijel/stereo-line-in-1u",
+  "manufacturer": "Intellijel",
+  "model": "Stereo Line In 1U",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 39.65,
+  "depthMm": 38,
+  "description": "Brings line-level audio up to modular level, fed from quarter-inch jacks behind the panel on a companion tile or in an Intellijel case. Each side has a gain knob, two signal lamps and an output.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 18,
+    "minus12Ma": 12,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/shop/eurorack/1u/stereo-line-in-1u/",
+    "label": "Maker product page: 18 mA @ +12V, 12 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "outL",
+      "label": "Out L",
+      "xMm": 53.3,
+      "yMm": 13.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 54
+    },
+    {
+      "id": "outR",
+      "label": "Out R",
+      "xMm": 53.3,
+      "yMm": 25.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 158
+    }
+  ],
+  "controls": [
+    {
+      "id": "l",
+      "label": "L",
+      "xMm": 10.9,
+      "yMm": 20.1,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    },
+    {
+      "id": "r",
+      "label": "R",
+      "xMm": 36.5,
+      "yMm": 19.9,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/stereo-line-in-1u/",
+      "label": "Maker product page: 12 HP, 1U, 38 mm deep, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/stereo-line-in-1u_manual_2021.08.15.pdf",
+      "label": "Maker manual: controls, lamps, outputs, depth"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 53.2,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 36.65
+    },
+    {
+      "x": 53.2,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Stereo Line In"
+  ]
+}

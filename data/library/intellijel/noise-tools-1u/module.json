@@ -1,0 +1,203 @@
+{
+  "id": "intellijel/noise-tools-1u",
+  "manufacturer": "Intellijel",
+  "model": "Noise Tools 1U",
+  "variant": "",
+  "hp": 22,
+  "panelHeightMm": 39.65,
+  "depthMm": 29,
+  "description": "White and pink noise, a clock or random pulse generator, sample and hold and a slew limiter in one 1U tile. The parts are wired together behind the panel and can also be used on their own.",
+  "does": [
+    "source",
+    "modulation",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/shop/eurorack/1u/noise-tools-1u/",
+    "label": "Maker product page: 30 mA @ +12V, 30 mA @ -12V (the manual of 2021 says 20 and 15)"
+  },
+  "ports": [
+    {
+      "id": "pulse",
+      "label": "Pulse",
+      "xMm": 40.5,
+      "yMm": 13.6,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 86
+    },
+    {
+      "id": "pink",
+      "label": "Pink",
+      "xMm": 27.5,
+      "yMm": 25.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 8
+    },
+    {
+      "id": "white",
+      "label": "White",
+      "xMm": 40.5,
+      "yMm": 25.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "trig",
+      "label": "Trig",
+      "xMm": 55.4,
+      "yMm": 13.3,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "shIn",
+      "label": "S&H In",
+      "xMm": 55.4,
+      "yMm": 25.5,
+      "direction": "in",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 140
+    },
+    {
+      "id": "hold",
+      "label": "Hold",
+      "xMm": 68.5,
+      "yMm": 25.5,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 129
+    },
+    {
+      "id": "slewIn",
+      "label": "Slew In",
+      "xMm": 83.6,
+      "yMm": 13.6,
+      "direction": "in",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 2
+    },
+    {
+      "id": "slew",
+      "label": "Slew",
+      "xMm": 83.4,
+      "yMm": 25.5,
+      "direction": "out",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 80
+    }
+  ],
+  "controls": [
+    {
+      "id": "pulseRate",
+      "label": "Pulse Rate",
+      "xMm": 10.7,
+      "yMm": 19.5,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    },
+    {
+      "id": "mode",
+      "label": "Clock/Random",
+      "xMm": 27.5,
+      "yMm": 14.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4,
+      "collar": "#de9082",
+      "nut": "round",
+      "options": [
+        "RANDOM",
+        "CLOCK"
+      ],
+      "default": "RANDOM"
+    },
+    {
+      "id": "sampleMode",
+      "label": "Sample/Track",
+      "xMm": 68.6,
+      "yMm": 14.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4,
+      "collar": "#de9082",
+      "nut": "round",
+      "options": [
+        "TRACK",
+        "SAMPLE"
+      ],
+      "default": "TRACK"
+    },
+    {
+      "id": "slewTime",
+      "label": "Slew Time",
+      "xMm": 100.2,
+      "yMm": 19.5,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/noise-tools-1u/",
+      "label": "Maker product page: 22 HP, 1U, 29 mm deep, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/noise-tools-1u_manual_2021.08.04.pdf",
+      "label": "Maker manual: controls, jacks, normalling"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 103.9,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 36.65
+    },
+    {
+      "x": 103.9,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Noise Tools"
+  ]
+}

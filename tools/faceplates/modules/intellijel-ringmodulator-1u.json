@@ -1,0 +1,27 @@
+{
+  "variants": {"intellijel/ringmodulator-1u":{"panel":"#dcdde0","ink":"#1d1e2b","paper":"#f4f4f2","well":"#1d1e2b","red":"#a3122c","grey":"#9598a3","slate":"#747b91","blue":"#0f72bd","finish":"brushed"}},
+  "title": {"at":[2,20.3],"cap":1},
+  "sign": {"at":[28.48,20.3],"cap":1},
+  "screwStyle": "slot",
+  "type": {"all":{"weight":700}},
+  "name": "",
+  "maker": "",
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "leds": [
+    {"x":23.1,"y":13.85,"d":4.5,"color":"#d3d5d6"}
+  ],
+  "print": [
+    {"box":[18.05,21.55,9.9,11.6],"fill":"$well","radius":0.4,"free":true},
+    {"text":"X","at":[6.95,8.0],"cap":1.9,"length":1.6},
+    {"text":"Y","at":[6.95,31.9],"cap":1.9,"length":1.6},
+    {"text":"RING","at":[23.0,31.85],"cap":2.1,"length":6.8,"color":"$paper"},
+    {"line":[[10.9,13.85],[13.9,13.85],[13.9,17.5]],"radius":0.6},
+    {"line":[[11.0,25.9],[13.9,25.9],[13.9,22.2]],"radius":0.6},
+    {"line":[[16.4,19.85],[22.9,19.85],[22.9,21.6]],"radius":0.6},
+    {"ring":[14.0,19.85],"r":2.3,"weight":"frame"},
+    {"line":[[12.4,18.25],[15.6,21.45]],"weight":"frame"},
+    {"line":[[12.4,21.45],[15.6,18.25]],"weight":"frame"}
+  ]
+}
