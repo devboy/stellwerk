@@ -33,6 +33,8 @@ export type Shape =
   | 'ball'
   | 'hexNut'
   | 'keycap'
+  | 'pad'
+  | 'crossfaderCap'
   | 'ballCap';
 
 type ProfilePoint = readonly [radius: number, height: number, fluted?: boolean];
@@ -138,10 +140,21 @@ const LOBE_PROFILE: readonly ProfilePoint[] = [
   [0, 1],
 ];
 
-/** A square cap with rounded corners and a softened top edge. */
-function keycap() {
-  const half = 0.47,
-    round = 0.1,
+/** A tall cap: level on top, its flanks hollow. */
+function crossfaderCap() {
+  const outline = new THREE.Shape();
+  outline.moveTo(-0.5, 0);
+  outline.quadraticCurveTo(-0.24, 0.42, -0.3, 0.9);
+  outline.quadraticCurveTo(-0.3, 1, -0.22, 1);
+  outline.lineTo(0.22, 1);
+  outline.quadraticCurveTo(0.3, 1, 0.3, 0.9);
+  outline.quadraticCurveTo(0.24, 0.42, 0.5, 0);
+  return acrossWidth(outline);
+}
+
+/** A square cap with rounded corners and a softened top edge, `bevel` of it wide and `drop` of its height. */
+function keycap(round = 0.1, bevel = 0.03, drop = 0.1) {
+  const half = 0.5 - bevel,
     outline = new THREE.Shape();
   outline.moveTo(-half + round, -half);
   for (const [x, y, from] of [
@@ -160,10 +173,10 @@ function keycap() {
     );
   }
   return new THREE.ExtrudeGeometry(outline, {
-    depth: 0.9,
+    depth: 1 - drop,
     bevelEnabled: true,
-    bevelThickness: 0.1,
-    bevelSize: 0.03,
+    bevelThickness: drop,
+    bevelSize: bevel,
     bevelSegments: 2,
     curveSegments: 4,
   });
@@ -253,7 +266,9 @@ const BUILDERS: Record<Exclude<Shape, `${CutShape}/${number}`>, (count?: number)
       ],
       count,
     ),
-  keycap,
+  keycap: () => keycap(),
+  pad: () => keycap(0.12, 0.06, 0.3),
+  crossfaderCap,
   // Half a ball's height stands below the plate, as on the oval caps of long faders.
   ballCap: () => new THREE.SphereGeometry(0.5, 24, 16).rotateX(Math.PI / 2).translate(0, 0, 0.5),
   hexNut: () =>
