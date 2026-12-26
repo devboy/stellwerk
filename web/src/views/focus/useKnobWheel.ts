@@ -21,7 +21,7 @@ export function useKnobWheel(workbench: Workbench, sheet: RefObject<HTMLElement 
       if (target.instanceId !== focusedId || part.instanceId !== focusedId) return;
       event.preventDefault();
       event.stopPropagation();
-      const { x, y } = wheelTravel(event, 40);
+      const { x, y } = wheelTravel(event);
       turned -= Math.abs(y) > Math.abs(x) ? y : -x;
       const notches = Math.trunc(turned / NOTCH_PX);
       if (!notches) return;
