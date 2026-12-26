@@ -1,0 +1,1226 @@
+{
+  "variants": {
+    "moog-music/dfam.top": {
+      "panel": "#161618",
+      "ink": "#e6e6e3",
+      "led": "#575250",
+      "silver": "#b9bbbd",
+      "key": "#c4c6be",
+      "finish": "powder",
+      "wood": "#6a4128"
+    }
+  },
+  "maker": "MOOG",
+  "name": "DFAM",
+  "title": {
+    "at": [37.55, 126.56],
+    "cap": 5.6,
+    "length": 14.6
+  },
+  "sign": {
+    "at": [160.25, 126.86],
+    "cap": 5,
+    "length": 22
+  },
+  "parts": [
+    {
+      "match": "trigger",
+      "unnamed": true
+    },
+    {
+      "match": "vcaCv",
+      "unnamed": true
+    },
+    {
+      "match": "vca",
+      "unnamed": true
+    },
+    {
+      "match": "velocity",
+      "unnamed": true
+    },
+    {
+      "match": "vcaDecayIn",
+      "unnamed": true
+    },
+    {
+      "match": "vcaEg",
+      "unnamed": true
+    },
+    {
+      "match": "extAudio",
+      "unnamed": true
+    },
+    {
+      "match": "vcfDecayIn",
+      "unnamed": true
+    },
+    {
+      "match": "vcfEg",
+      "unnamed": true
+    },
+    {
+      "match": "noiseLevelIn",
+      "unnamed": true
+    },
+    {
+      "match": "vcoDecayIn",
+      "unnamed": true
+    },
+    {
+      "match": "vcoEg",
+      "unnamed": true
+    },
+    {
+      "match": "vcfMod",
+      "unnamed": true
+    },
+    {
+      "match": "vco1Cv",
+      "unnamed": true
+    },
+    {
+      "match": "vco1",
+      "unnamed": true
+    },
+    {
+      "match": "fmAmt",
+      "unnamed": true
+    },
+    {
+      "match": "vco2Cv",
+      "unnamed": true
+    },
+    {
+      "match": "vco2",
+      "unnamed": true
+    },
+    {
+      "match": "tempo",
+      "unnamed": true
+    },
+    {
+      "match": "runStop",
+      "unnamed": true
+    },
+    {
+      "match": "advClock",
+      "unnamed": true
+    },
+    {
+      "match": "triggerOut",
+      "unnamed": true
+    },
+    {
+      "match": "velocityOut",
+      "unnamed": true
+    },
+    {
+      "match": "pitchOut",
+      "unnamed": true
+    },
+    {
+      "match": "vcoDecay",
+      "unnamed": true
+    },
+    {
+      "match": "vco1EgAmount",
+      "unnamed": true
+    },
+    {
+      "match": "vco1Frequency",
+      "unnamed": true
+    },
+    {
+      "match": "cutoff",
+      "unnamed": true
+    },
+    {
+      "match": "resonance",
+      "unnamed": true
+    },
+    {
+      "match": "volume",
+      "unnamed": true
+    },
+    {
+      "match": "fmAmount",
+      "unnamed": true
+    },
+    {
+      "match": "vco2EgAmount",
+      "unnamed": true
+    },
+    {
+      "match": "vco2Frequency",
+      "unnamed": true
+    },
+    {
+      "match": "vcfDecay",
+      "unnamed": true
+    },
+    {
+      "match": "vcfEgAmount",
+      "unnamed": true
+    },
+    {
+      "match": "noiseVcfMod",
+      "unnamed": true
+    },
+    {
+      "match": "vcaDecay",
+      "unnamed": true
+    },
+    {
+      "match": "tempoKnob",
+      "unnamed": true
+    },
+    {
+      "match": "vco1Level",
+      "unnamed": true
+    },
+    {
+      "match": "noiseExtLevel",
+      "unnamed": true
+    },
+    {
+      "match": "vco2Level",
+      "unnamed": true
+    },
+    {
+      "match": "pitch1",
+      "unnamed": true
+    },
+    {
+      "match": "velocity1",
+      "unnamed": true
+    },
+    {
+      "match": "pitch2",
+      "unnamed": true
+    },
+    {
+      "match": "velocity2",
+      "unnamed": true
+    },
+    {
+      "match": "pitch3",
+      "unnamed": true
+    },
+    {
+      "match": "velocity3",
+      "unnamed": true
+    },
+    {
+      "match": "pitch4",
+      "unnamed": true
+    },
+    {
+      "match": "velocity4",
+      "unnamed": true
+    },
+    {
+      "match": "pitch5",
+      "unnamed": true
+    },
+    {
+      "match": "velocity5",
+      "unnamed": true
+    },
+    {
+      "match": "pitch6",
+      "unnamed": true
+    },
+    {
+      "match": "velocity6",
+      "unnamed": true
+    },
+    {
+      "match": "pitch7",
+      "unnamed": true
+    },
+    {
+      "match": "velocity7",
+      "unnamed": true
+    },
+    {
+      "match": "pitch8",
+      "unnamed": true
+    },
+    {
+      "match": "velocity8",
+      "unnamed": true
+    },
+    {
+      "match": "seqPitchMod",
+      "unnamed": true
+    },
+    {
+      "match": "hardSync",
+      "unnamed": true
+    },
+    {
+      "match": "vco1Wave",
+      "unnamed": true
+    },
+    {
+      "match": "vco2Wave",
+      "unnamed": true
+    },
+    {
+      "match": "vcfMode",
+      "unnamed": true
+    },
+    {
+      "match": "vcaEgSpeed",
+      "unnamed": true
+    },
+    {
+      "match": "triggerButton",
+      "unnamed": true
+    },
+    {
+      "match": "runStopButton",
+      "unnamed": true
+    },
+    {
+      "match": "advance",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 86.75,
+      "y": 99.86,
+      "d": 2.6,
+      "color": "$led",
+      "lit": false
+    },
+    {
+      "x": 110.75,
+      "y": 99.86,
+      "d": 2.6,
+      "color": "$led",
+      "lit": false
+    },
+    {
+      "x": 134.75,
+      "y": 99.86,
+      "d": 2.6,
+      "color": "$led",
+      "lit": false
+    },
+    {
+      "x": 158.75,
+      "y": 99.86,
+      "d": 2.6,
+      "color": "$led",
+      "lit": false
+    },
+    {
+      "x": 182.75,
+      "y": 99.86,
+      "d": 2.6,
+      "color": "$led",
+      "lit": false
+    },
+    {
+      "x": 206.75,
+      "y": 99.86,
+      "d": 2.6,
+      "color": "$led",
+      "lit": false
+    },
+    {
+      "x": 230.75,
+      "y": 99.86,
+      "d": 2.6,
+      "color": "$led",
+      "lit": false
+    },
+    {
+      "x": 254.75,
+      "y": 99.86,
+      "d": 2.6,
+      "color": "$led",
+      "lit": false
+    },
+    {
+      "x": 35.15,
+      "y": 104.26,
+      "d": 2.6,
+      "color": "$led",
+      "lit": false
+    }
+  ],
+  "print": [
+    {
+      "box": [0, 0, 7.25, 135.42],
+      "fill": "$wood",
+      "color": "$wood"
+    },
+    {
+      "box": [312.05, 0, 7.25, 135.42],
+      "fill": "$wood",
+      "color": "$wood"
+    },
+    {
+      "text": "TRIGGER",
+      "at": ["trigger", 0, -6.4],
+      "cap": 1.8,
+      "length": 7.6
+    },
+    {
+      "text": "VCA CV",
+      "at": ["vcaCv", 0, -6.4],
+      "cap": 1.8,
+      "length": 6.5
+    },
+    {
+      "text": "VCA",
+      "at": ["vca", 0, -6.4],
+      "cap": 1.8,
+      "length": 3.2,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 4.2,
+        "height": 2.7,
+        "radius": 0.2
+      }
+    },
+    {
+      "text": "VELOCITY",
+      "at": ["velocity", 0, -6.4],
+      "cap": 1.8,
+      "length": 8.6
+    },
+    {
+      "text": "VCA DECAY",
+      "at": ["vcaDecayIn", 0, -6.4],
+      "cap": 1.8,
+      "length": 9.7
+    },
+    {
+      "text": "VCA EG",
+      "at": ["vcaEg", 0, -6.4],
+      "cap": 1.8,
+      "length": 6.5,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 7.5,
+        "height": 2.7,
+        "radius": 0.2
+      }
+    },
+    {
+      "text": "EXT AUDIO",
+      "at": ["extAudio", 0, -6.4],
+      "cap": 1.8,
+      "length": 9.7
+    },
+    {
+      "text": "VCF DECAY",
+      "at": ["vcfDecayIn", 0, -6.4],
+      "cap": 1.8,
+      "length": 9.7
+    },
+    {
+      "text": "VCF EG",
+      "at": ["vcfEg", 0, -6.4],
+      "cap": 1.8,
+      "length": 6.5,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 7.5,
+        "height": 2.7,
+        "radius": 0.2
+      }
+    },
+    {
+      "text": "NOISE LEVEL",
+      "at": ["noiseLevelIn", 0, -6.4],
+      "cap": 1.8,
+      "length": 11.9
+    },
+    {
+      "text": "VCO DECAY",
+      "at": ["vcoDecayIn", 0, -6.4],
+      "cap": 1.8,
+      "length": 9.7
+    },
+    {
+      "text": "VCO EG",
+      "at": ["vcoEg", 0, -6.4],
+      "cap": 1.8,
+      "length": 6.5,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 7.5,
+        "height": 2.7,
+        "radius": 0.2
+      }
+    },
+    {
+      "text": "VCF MOD",
+      "at": ["vcfMod", 0, -6.4],
+      "cap": 1.8,
+      "length": 7.6
+    },
+    {
+      "text": "VCO 1 CV",
+      "at": ["vco1Cv", 0, -6.4],
+      "cap": 1.8,
+      "length": 8.6
+    },
+    {
+      "text": "VCO 1",
+      "at": ["vco1", 0, -6.4],
+      "cap": 1.8,
+      "length": 5.4,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 6.4,
+        "height": 2.7,
+        "radius": 0.2
+      }
+    },
+    {
+      "text": "1→2 FM AMT",
+      "at": ["fmAmt", 0, -6.4],
+      "cap": 1.8,
+      "length": 10.8
+    },
+    {
+      "text": "VCO 2 CV",
+      "at": ["vco2Cv", 0, -6.4],
+      "cap": 1.8,
+      "length": 8.6
+    },
+    {
+      "text": "VCO 2",
+      "at": ["vco2", 0, -6.4],
+      "cap": 1.8,
+      "length": 5.4,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 6.4,
+        "height": 2.7,
+        "radius": 0.2
+      }
+    },
+    {
+      "text": "TEMPO",
+      "at": ["tempo", 0, -6.4],
+      "cap": 1.8,
+      "length": 5.4
+    },
+    {
+      "text": "RUN / STOP",
+      "at": ["runStop", 0, -6.4],
+      "cap": 1.8,
+      "length": 10.8
+    },
+    {
+      "text": "ADV / CLOCK",
+      "at": ["advClock", 0, -6.4],
+      "cap": 1.8,
+      "length": 11.9
+    },
+    {
+      "text": "TRIGGER",
+      "at": ["triggerOut", 0, -6.4],
+      "cap": 1.8,
+      "length": 7.6,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 8.6,
+        "height": 2.7,
+        "radius": 0.2
+      }
+    },
+    {
+      "text": "VELOCITY",
+      "at": ["velocityOut", 0, -6.4],
+      "cap": 1.8,
+      "length": 8.6,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 9.6,
+        "height": 2.7,
+        "radius": 0.2
+      }
+    },
+    {
+      "text": "PITCH",
+      "at": ["pitchOut", 0, -6.4],
+      "cap": 1.8,
+      "length": 5.4,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 6.4,
+        "height": 2.7,
+        "radius": 0.2
+      }
+    },
+    {
+      "text": "IN /",
+      "at": [285.85, 10.26],
+      "cap": 2.2,
+      "length": 5
+    },
+    {
+      "text": "OUT",
+      "at": [292.25, 10.26],
+      "cap": 2.2,
+      "length": 5.2,
+      "color": "$panel",
+      "badge": {
+        "fill": "$ink",
+        "shape": "box",
+        "width": 6.2,
+        "height": 3.1,
+        "radius": 0.2
+      }
+    },
+    {
+      "text": "VCO DECAY",
+      "at": [25.35, 13.26],
+      "cap": 2.7,
+      "length": 15.4,
+      "style": "heading"
+    },
+    {
+      "text": "VCO 1 EG AMOUNT",
+      "at": [68.25, 13.26],
+      "cap": 2.7,
+      "length": 24.4,
+      "style": "heading"
+    },
+    {
+      "text": "VCO 1 FREQUENCY",
+      "at": [97.35, 13.26],
+      "cap": 2.7,
+      "length": 25,
+      "style": "heading"
+    },
+    {
+      "text": "VCO 1 LEVEL",
+      "at": [138.15, 13.26],
+      "cap": 2.7,
+      "length": 13.7,
+      "style": "heading"
+    },
+    {
+      "text": "CUTOFF",
+      "at": [180.55, 13.26],
+      "cap": 2.7,
+      "length": 10.5,
+      "style": "heading"
+    },
+    {
+      "text": "RESONANCE",
+      "at": [209.75, 13.26],
+      "cap": 2.7,
+      "length": 16.4,
+      "style": "heading"
+    },
+    {
+      "text": "VOLUME",
+      "at": [254.55, 13.26],
+      "cap": 2.7,
+      "length": 11.1,
+      "style": "heading"
+    },
+    {
+      "text": "1→2 FM AMOUNT",
+      "at": [25.35, 45.66],
+      "cap": 2.7,
+      "length": 22.2,
+      "style": "heading"
+    },
+    {
+      "text": "VCO 2 EG AMOUNT",
+      "at": [68.25, 45.66],
+      "cap": 2.7,
+      "length": 24.4,
+      "style": "heading"
+    },
+    {
+      "text": "VCO 2 FREQUENCY",
+      "at": [97.35, 45.66],
+      "cap": 2.7,
+      "length": 25,
+      "style": "heading"
+    },
+    {
+      "text": "VCF DECAY",
+      "at": [164.85, 45.66],
+      "cap": 2.7,
+      "length": 15,
+      "style": "heading"
+    },
+    {
+      "text": "VCF EG AMOUNT",
+      "at": [193.85, 45.66],
+      "cap": 2.7,
+      "length": 22,
+      "style": "heading"
+    },
+    {
+      "text": "NOISE / VCF MOD",
+      "at": [222.95, 45.66],
+      "cap": 2.7,
+      "length": 23.4,
+      "style": "heading"
+    },
+    {
+      "text": "VCA DECAY",
+      "at": [254.45, 45.66],
+      "cap": 2.7,
+      "length": 15,
+      "style": "heading"
+    },
+    {
+      "text": "TEMPO",
+      "at": [53.05, 76.96],
+      "cap": 2.7,
+      "length": 9.3,
+      "style": "heading"
+    },
+    {
+      "text": "NOISE / EXT LEVEL",
+      "at": [138.15, 35.06],
+      "cap": 2.6,
+      "length": 20.4
+    },
+    {
+      "text": "VCO 2 LEVEL",
+      "at": [138.15, 56.76],
+      "cap": 2.6,
+      "length": 13.7
+    },
+    {
+      "ring": ["vco1Frequency", 0, 0],
+      "r": 11.4
+    },
+    {
+      "dial": "vco1Frequency",
+      "r": 9.6,
+      "count": 9,
+      "length": 1.8,
+      "from": -153,
+      "to": 153
+    },
+    {
+      "ring": ["vco2Frequency", 0, 0],
+      "r": 11.4
+    },
+    {
+      "dial": "vco2Frequency",
+      "r": 9.6,
+      "count": 9,
+      "length": 1.8,
+      "from": -153,
+      "to": 153
+    },
+    {
+      "ring": ["tempoKnob", 0, 0],
+      "r": 11.4
+    },
+    {
+      "dial": "tempoKnob",
+      "r": 9.6,
+      "count": 9,
+      "length": 1.8,
+      "from": -153,
+      "to": 153
+    },
+    {
+      "dial": "vcoDecay",
+      "r": 9.8,
+      "count": 51,
+      "length": 1.45,
+      "every": 5,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "dial": "vco1EgAmount",
+      "r": 9.8,
+      "count": 51,
+      "length": 1.45,
+      "every": 5,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "dial": "cutoff",
+      "r": 9.8,
+      "count": 51,
+      "length": 1.45,
+      "every": 5,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "dial": "resonance",
+      "r": 9.8,
+      "count": 51,
+      "length": 1.45,
+      "every": 5,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "dial": "volume",
+      "r": 9.8,
+      "count": 51,
+      "length": 1.45,
+      "every": 5,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "dial": "fmAmount",
+      "r": 9.8,
+      "count": 51,
+      "length": 1.45,
+      "every": 5,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "dial": "vco2EgAmount",
+      "r": 9.8,
+      "count": 51,
+      "length": 1.45,
+      "every": 5,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "dial": "vcfDecay",
+      "r": 9.8,
+      "count": 51,
+      "length": 1.45,
+      "every": 5,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "dial": "vcfEgAmount",
+      "r": 9.8,
+      "count": 51,
+      "length": 1.45,
+      "every": 5,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "dial": "noiseVcfMod",
+      "r": 9.8,
+      "count": 51,
+      "length": 1.45,
+      "every": 5,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "dial": "vcaDecay",
+      "r": 9.8,
+      "count": 51,
+      "length": 1.45,
+      "every": 5,
+      "from": -150,
+      "to": 150
+    },
+    {
+      "text": "SEQ PITCH MOD",
+      "at": [47.15, 17.56],
+      "cap": 2.2,
+      "length": 17.8,
+      "style": "small"
+    },
+    {
+      "text": "HARD SYNC",
+      "at": [46.95, 49.96],
+      "cap": 2.2,
+      "length": 12.7,
+      "style": "small"
+    },
+    {
+      "text": "VCO 1 WAVE",
+      "at": [119.05, 17.56],
+      "cap": 2.2,
+      "length": 13,
+      "style": "small"
+    },
+    {
+      "text": "VCO 2 WAVE",
+      "at": [119.05, 49.96],
+      "cap": 2.2,
+      "length": 13,
+      "style": "small"
+    },
+    {
+      "text": "VCF",
+      "at": [158.65, 17.56],
+      "cap": 2.2,
+      "length": 4.1,
+      "style": "small"
+    },
+    {
+      "text": "VCA EG",
+      "at": [232.55, 17.56],
+      "cap": 2.2,
+      "length": 8,
+      "style": "small"
+    },
+    {
+      "text": "VCO 1&2",
+      "at": [46.85, 21.16],
+      "cap": 1.7,
+      "length": 7.3,
+      "style": "small"
+    },
+    {
+      "text": "VCO 2",
+      "at": [47.05, 33.16],
+      "cap": 1.7,
+      "length": 4.9,
+      "style": "small"
+    },
+    {
+      "text": "ON",
+      "at": [46.95, 53.66],
+      "cap": 1.7,
+      "length": 2.3,
+      "style": "small"
+    },
+    {
+      "text": "HP",
+      "at": [158.65, 21.16],
+      "cap": 1.7,
+      "length": 2.4,
+      "style": "small"
+    },
+    {
+      "text": "SLOW",
+      "at": [232.55, 33.16],
+      "cap": 1.7,
+      "length": 4.9,
+      "style": "small"
+    },
+    {
+      "box": [50.85, 25.06, 4.2, 4.2],
+      "radius": 2.1
+    },
+    {
+      "text": "OFF",
+      "at": [52.95, 27.16],
+      "cap": 1.7,
+      "length": 3,
+      "style": "small"
+    },
+    {
+      "box": [42.75, 63.86, 8.4, 3.4],
+      "radius": 1.7
+    },
+    {
+      "text": "OFF",
+      "at": [46.95, 65.56],
+      "cap": 1.7,
+      "length": 3.2,
+      "style": "small"
+    },
+    {
+      "box": [156.55, 31.06, 4.2, 4.2],
+      "radius": 2.1
+    },
+    {
+      "text": "LP",
+      "at": [158.65, 33.16],
+      "cap": 1.7,
+      "length": 2.2,
+      "style": "small"
+    },
+    {
+      "box": [227.95, 19.46, 9.2, 3.4],
+      "radius": 1.7
+    },
+    {
+      "text": "FAST",
+      "at": [232.55, 21.16],
+      "cap": 1.7,
+      "length": 4.2,
+      "style": "small"
+    },
+    {
+      "line": [
+        [51.05, 21.16],
+        [52.95, 21.16],
+        [52.95, 25.06]
+      ],
+      "radius": 0
+    },
+    {
+      "line": [
+        [52.95, 29.26],
+        [52.95, 33.16],
+        [51.05, 33.16]
+      ],
+      "radius": 0
+    },
+    {
+      "icon": "pulse",
+      "at": [119.05, 21.16],
+      "size": 2.4
+    },
+    {
+      "ring": [119.05, 33.06],
+      "r": 2.1
+    },
+    {
+      "line": [
+        [118.05, 33.66],
+        [119.05, 32.26],
+        [120.05, 33.66]
+      ]
+    },
+    {
+      "icon": "pulse",
+      "at": [119.05, 53.66],
+      "size": 2.4
+    },
+    {
+      "ring": [119.05, 65.46],
+      "r": 2.1
+    },
+    {
+      "line": [
+        [118.05, 66.06],
+        [119.05, 64.66],
+        [120.05, 66.06]
+      ]
+    },
+    {
+      "text": "(-)",
+      "at": [60.25, 39.96],
+      "cap": 2.2,
+      "length": 2.6,
+      "style": "small"
+    },
+    {
+      "text": "(+)",
+      "at": [76.25, 39.96],
+      "cap": 2.2,
+      "length": 2.6,
+      "style": "small"
+    },
+    {
+      "text": "(-)",
+      "at": [60.25, 72.26],
+      "cap": 2.2,
+      "length": 2.6,
+      "style": "small"
+    },
+    {
+      "text": "(+)",
+      "at": [76.25, 72.26],
+      "cap": 2.2,
+      "length": 2.6,
+      "style": "small"
+    },
+    {
+      "text": "(-)",
+      "at": [185.95, 72.26],
+      "cap": 2.2,
+      "length": 2.6,
+      "style": "small"
+    },
+    {
+      "text": "(+)",
+      "at": [201.95, 72.26],
+      "cap": 2.2,
+      "length": 2.6,
+      "style": "small"
+    },
+    {
+      "text": "200Hz",
+      "at": [166.95, 19.26],
+      "cap": 1.9,
+      "length": 5.4,
+      "style": "small"
+    },
+    {
+      "text": "2kHz",
+      "at": [193.95, 19.26],
+      "cap": 1.9,
+      "length": 4.4,
+      "style": "small"
+    },
+    {
+      "text": "20Hz",
+      "at": [173.35, 40.06],
+      "cap": 1.9,
+      "length": 4.3,
+      "style": "small"
+    },
+    {
+      "text": "20kHz",
+      "at": [188.15, 40.06],
+      "cap": 1.9,
+      "length": 5.4,
+      "style": "small"
+    },
+    {
+      "text": "PITCH",
+      "at": [78.05, 87.96],
+      "cap": 1.9,
+      "length": 5.2,
+      "style": "small"
+    },
+    {
+      "text": "VELOCITY",
+      "at": [76.55, 111.76],
+      "cap": 1.9,
+      "length": 8.4,
+      "style": "small"
+    },
+    {
+      "text": "1",
+      "at": [86.75, 78.46],
+      "cap": 3,
+      "length": 1.6,
+      "style": "heading"
+    },
+    {
+      "text": "2",
+      "at": [110.75, 78.46],
+      "cap": 3,
+      "length": 1.6,
+      "style": "heading"
+    },
+    {
+      "text": "3",
+      "at": [134.75, 78.46],
+      "cap": 3,
+      "length": 1.6,
+      "style": "heading"
+    },
+    {
+      "text": "4",
+      "at": [158.75, 78.46],
+      "cap": 3,
+      "length": 1.6,
+      "style": "heading"
+    },
+    {
+      "text": "5",
+      "at": [182.75, 78.46],
+      "cap": 3,
+      "length": 1.6,
+      "style": "heading"
+    },
+    {
+      "text": "6",
+      "at": [206.75, 78.46],
+      "cap": 3,
+      "length": 1.6,
+      "style": "heading"
+    },
+    {
+      "text": "7",
+      "at": [230.75, 78.46],
+      "cap": 3,
+      "length": 1.6,
+      "style": "heading"
+    },
+    {
+      "text": "8",
+      "at": [254.75, 78.46],
+      "cap": 3,
+      "length": 1.6,
+      "style": "heading"
+    },
+    {
+      "text": "TRIGGER",
+      "at": [25.55, 83.46],
+      "cap": 1.9,
+      "length": 7.6,
+      "style": "small"
+    },
+    {
+      "text": "RUN / STOP",
+      "at": [43.65, 104.26],
+      "cap": 1.9,
+      "length": 9.9,
+      "style": "small"
+    },
+    {
+      "text": "ADVANCE",
+      "at": [62.65, 104.26],
+      "cap": 1.9,
+      "length": 7.9,
+      "style": "small"
+    },
+    {
+      "line": [
+        [47.35, 123.86],
+        [47.35, 129.46]
+      ]
+    },
+    {
+      "line": [
+        [74.65, 123.86],
+        [74.65, 129.46]
+      ]
+    },
+    {
+      "text": "DRUMMER FROM",
+      "at": [49.85, 124.76],
+      "cap": 2.4,
+      "length": 20.6,
+      "align": "start"
+    },
+    {
+      "text": "ANOTHER MOTHER",
+      "at": [49.85, 128.06],
+      "cap": 2.4,
+      "length": 22.4,
+      "align": "start"
+    },
+    {
+      "text": "SEMI-MODULAR ANALOG",
+      "at": [77.25, 124.76],
+      "cap": 2.4,
+      "length": 29.8,
+      "align": "start"
+    },
+    {
+      "text": "PERCUSSION SYNTHESIZER",
+      "at": [77.25, 128.06],
+      "cap": 2.4,
+      "length": 33.8,
+      "align": "start"
+    }
+  ]
+}

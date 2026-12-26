@@ -1,0 +1,166 @@
+{
+  "variants": {
+    "universal-audio/apollo-twin-x.front": {
+      "panel": "#1a1a1c",
+      "ink": "#303134",
+      "black": "#0a0a0b",
+      "off": "#55565a",
+      "print": "#e4e5e6",
+      "metal": "#8e9094",
+      "hole": "#050506",
+      "finish": "satin"
+    }
+  },
+  "maker": "UNIVERSAL AUDIO",
+  "name": "Apollo Twin X",
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 600
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "text": "HI-Z",
+      "at": [8.8, 15],
+      "cap": 2,
+      "length": 6.0,
+      "color": "$print"
+    },
+    {
+      "text": "PHONES",
+      "at": [152, 15],
+      "cap": 1.7,
+      "length": 9.5,
+      "color": "$print"
+    },
+    {
+      "text": "UNIVERSAL AUDIO",
+      "at": [80.2, 15.5],
+      "cap": 3,
+      "length": 44,
+      "color": "$print"
+    },
+    {
+      "box": [36.0, 24, 2.2, 9],
+      "fill": "$hole",
+      "color": "$hole",
+      "radius": 0.8
+    },
+    {
+      "box": [40.9, 24, 2.2, 9],
+      "fill": "$hole",
+      "color": "$hole",
+      "radius": 0.8
+    },
+    {
+      "box": [45.8, 24, 2.2, 9],
+      "fill": "$hole",
+      "color": "$hole",
+      "radius": 0.8
+    },
+    {
+      "box": [50.7, 24, 2.2, 9],
+      "fill": "$hole",
+      "color": "$hole",
+      "radius": 0.8
+    },
+    {
+      "box": [55.6, 24, 2.2, 9],
+      "fill": "$hole",
+      "color": "$hole",
+      "radius": 0.8
+    },
+    {
+      "box": [60.5, 24, 2.2, 9],
+      "fill": "$hole",
+      "color": "$hole",
+      "radius": 0.8
+    },
+    {
+      "box": [65.4, 24, 2.2, 9],
+      "fill": "$hole",
+      "color": "$hole",
+      "radius": 0.8
+    },
+    {
+      "box": [70.3, 24, 2.2, 9],
+      "fill": "$hole",
+      "color": "$hole",
+      "radius": 0.8
+    },
+    {
+      "box": [75.2, 24, 2.2, 9],
+      "fill": "$hole",
+      "color": "$hole",
+      "radius": 0.8
+    },
+    {
+      "box": [80.1, 24, 2.2, 9],
+      "fill": "$hole",
+      "color": "$hole",
+      "radius": 0.8
+    },
+    {
+      "box": [85.0, 24, 2.2, 9],
+      "fill": "$hole",
+      "color": "$hole",
+      "radius": 0.8
+    },
+    {
+      "box": [89.9, 24, 2.2, 9],
+      "fill": "$hole",
+      "color": "$hole",
+      "radius": 0.8
+    },
+    {
+      "box": [94.8, 24, 2.2, 9],
+      "fill": "$hole",
+      "color": "$hole",
+      "radius": 0.8
+    },
+    {
+      "box": [99.7, 24, 2.2, 9],
+      "fill": "$hole",
+      "color": "$hole",
+      "radius": 0.8
+    },
+    {
+      "box": [104.6, 24, 2.2, 9],
+      "fill": "$hole",
+      "color": "$hole",
+      "radius": 0.8
+    },
+    {
+      "box": [109.5, 24, 2.2, 9],
+      "fill": "$hole",
+      "color": "$hole",
+      "radius": 0.8
+    },
+    {
+      "box": [114.4, 24, 2.2, 9],
+      "fill": "$hole",
+      "color": "$hole",
+      "radius": 0.8
+    },
+    {
+      "box": [119.3, 24, 2.2, 9],
+      "fill": "$hole",
+      "color": "$hole",
+      "radius": 0.8
+    },
+    {
+      "box": [124.2, 24, 2.2, 9],
+      "fill": "$hole",
+      "color": "$hole",
+      "radius": 0.8
+    }
+  ]
+}
