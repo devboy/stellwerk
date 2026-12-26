@@ -3,6 +3,7 @@ import { IconButton, Sheet, TextField } from '../design';
 import type { Gear } from '../generated/contracts.ts';
 import { gearFace } from '../hardware/gearFace.ts';
 import { Thumbnail } from '../views/ui/Thumbnail.tsx';
+import { ADD_TO_DESK } from './words.ts';
 import './desk.css';
 
 type Outline = { id: string; name: string; detail: string; width: number; depth: number };
@@ -16,19 +17,21 @@ type Props = {
   onRack(id: string): void;
   /** A rack that isn't in the list yet; absent while only gear can be put beside a rack. */
   elsewhere?: { onNew(): void; onFile(): void };
+  /** The way over to what goes into a rack. */
+  onModules(): void;
   onClose(): void;
 };
 
 const ARROWS: Readonly<Record<string, number>> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -2, ArrowDown: 2 };
 
 /** What can be put on the desk, each with what it takes of it, to scale. */
-export function DeskChoice({ gear, racks, onGear, onRack, elsewhere, onClose }: Props) {
+export function DeskChoice({ gear, racks, onGear, onRack, elsewhere, onModules, onClose }: Props) {
   const list = useRef<HTMLDivElement>(null),
     [sought, setSought] = useState('');
   const here = gear.length > 0,
     searched = gear.length + racks.length > AT_A_GLANCE;
   useEffect(() => {
-    if (here && !searched) list.current?.querySelector('button')?.focus();
+    if (here && !searched) list.current?.querySelector<HTMLElement>('.desk-offer')?.focus({ preventScroll: true });
   }, [here, searched]);
   const words = sought.toLocaleLowerCase().split(/\s+/).filter(Boolean),
     wanted = (text: string) => words.every(word => text.toLocaleLowerCase().includes(word));
@@ -51,8 +54,11 @@ export function DeskChoice({ gear, racks, onGear, onRack, elsewhere, onClose }: 
   );
   const scaled = (width: number, depth: number) => ({ '--width': width, '--depth': depth }) as CSSProperties;
   return (
-    <Sheet title="Put on the desk" detail="Everything is to scale" onClose={onClose}>
+    <Sheet title={ADD_TO_DESK} detail="Everything is to scale" onClose={onClose}>
       <div ref={list} className="desk-choice" data-testid="desk-choice" onKeyDown={move}>
+        <button type="button" className="chip-button desk-choice__over" onClick={onModules}>
+          Add a module instead
+        </button>
         {searched && <TextField label="Find" type="text" autoFocus value={sought} onChange={setSought} />}
         {(racks.length > 0 || elsewhere) && (
           <section aria-label="A rack">
@@ -112,11 +118,11 @@ export function DeskChoice({ gear, racks, onGear, onRack, elsewhere, onClose }: 
   );
 }
 
-/** The quiet + on the free desk. The view puts its middle where the desk has room. */
+/** The small round button on the free desk, which says what it does when one comes near. */
 export function DeskPlus({ onClick }: { onClick(): void }) {
   return (
     <span className="desk-plus k-ui">
-      <IconButton icon="plus" label="Put something on the desk" keys={['⇧', 'A']} side="left" onClick={onClick} />
+      <IconButton icon="plus" label={ADD_TO_DESK} keys={['⇧', 'A']} side="left" onClick={onClick} />
     </span>
   );
 }

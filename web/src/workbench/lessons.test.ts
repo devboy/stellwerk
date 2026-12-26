@@ -5,11 +5,11 @@ import { after, lessonNow, START, type Deed } from './lessons.ts';
 const did = (...deeds: Deed[]) => deeds.reduce(after, START);
 const now = (...deeds: Deed[]) => lessonNow(did(...deeds), false);
 
-test('looking around comes first, then a cable, then a module, then nothing', () => {
+test('looking around comes first, then a cable, then a module, then the desk', () => {
   assert.equal(now(), 'look');
   assert.equal(now('looked'), 'cable');
   assert.equal(now('looked', 'took-cable'), 'module');
-  assert.equal(now('looked', 'took-cable', 'added'), null);
+  assert.equal(now('looked', 'took-cable', 'added'), 'desk');
 });
 
 test('who takes a cable or adds a module straight away is not sent back', () => {
@@ -37,4 +37,10 @@ test('once closed it stays closed, and nothing new keeps the progress as it is',
 test('an empty rack is only asked to get a module', () => {
   assert.equal(lessonNow(START, false, true), 'module');
   assert.equal(lessonNow(after(START, 'added'), false, true), null);
+});
+
+test('after the first module the desk is named once: opening something is enough to have seen it', () => {
+  assert.equal(now('looked', 'took-cable', 'added'), 'desk');
+  assert.equal(now('looked', 'took-cable', 'added', 'went-on'), null);
+  assert.equal(now('looked', 'took-cable', 'went-on'), 'module', 'not before the first module');
 });

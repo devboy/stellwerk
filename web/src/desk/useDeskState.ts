@@ -62,7 +62,7 @@ export function useDeskState(
   const parts = useMemo(() => partsOf(onDesk, racks, gear), [onDesk, racks, gear]);
   /** The racks that could be put on the desk, with what they would take of it. */
   const offers = offered.flatMap(({ id, name }) => {
-    const size = footprints.get(id);
+    const size = footprints.get(id)?.size;
     return size ? [{ id, name, detail: `${racks.get(id)!.instances.length} modules`, ...size }] : [];
   });
   return {

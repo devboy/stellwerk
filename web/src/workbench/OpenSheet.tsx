@@ -72,6 +72,7 @@ export function OpenSheet({ workbench, view, shown, features, files }: Props) {
           onGear={putGear}
           onRack={putRack}
           elsewhere={OTHER_RACKS ? { onNew: ask('planning.new'), onFile: ask('files.open') } : undefined}
+          onModules={() => openSheet('modules')}
           onClose={close}
         />
       );

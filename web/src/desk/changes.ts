@@ -2,7 +2,7 @@
 import type { DeskCable, DeskOp, Gear } from '../generated/contracts.ts';
 import { freePlace } from '../model/desk/freePlace.ts';
 import type { Size } from '../model/desk/outline.ts';
-import { inSteps, outlineOf, type Standing } from './layout.ts';
+import { inSteps, obstaclesOf, type Standing } from './layout.ts';
 
 type Options = {
   change(ops: DeskOp[], title: string): Promise<boolean>;
@@ -18,7 +18,7 @@ export function deskChanges({ change, standing, cables, gear, say }: Options) {
     const place = freePlace(
       size,
       'rack' in thing,
-      standing.map(item => ({ outline: outlineOf(item), tall: item.thing.rack !== undefined })),
+      obstaclesOf(standing),
     );
     if (!place) {
       say('There is no room left on the desk');
@@ -27,7 +27,7 @@ export function deskChanges({ change, standing, cables, gear, say }: Options) {
     const id = crypto.randomUUID();
     const done = await change(
       [{ put: { thing: { id, ...thing, place: inSteps(place) } } }],
-      `Put the ${name} on the desk`,
+      `Added the ${name}`,
     );
     return done ? id : null;
   }

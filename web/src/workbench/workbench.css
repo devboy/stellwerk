@@ -131,6 +131,7 @@
 .studio:is([data-covered], [data-sheet='signal']) .focus-sheet { display: none; }
 .studio[data-covered] :is(.floating, .focus-sheet) { display: none; }
 .search-column { width: var(--list-width); max-height: 100%; display: flex; flex-direction: column; }
+.search-column__over { align-self: flex-start; margin-bottom: var(--gap-2); }
 /* A narrow window, also a zoomed one: the field keeps its words, and the bar gets the whole width, above the holder. */
 @media (max-width: 900px) {
   .search-place .k-search__line input { font-size: var(--text-l); }

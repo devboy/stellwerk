@@ -25,7 +25,7 @@ import { DeskPlus } from './DeskChoice.tsx';
 import { landing, type Asked } from './landing.ts';
 import { DeskMenus } from './DeskMenus.tsx';
 import { deskDoings } from './doings.ts';
-import { outlineOf } from './layout.ts';
+import { outlinesOf } from './layout.ts';
 import { patchLines } from './patchList.ts';
 import { cableViews, thingViews } from './sceneViews.ts';
 import { spokenDesk } from './spoken.ts';
@@ -236,7 +236,7 @@ export function useDesk(options: Options) {
 
   const plusAt = useMemo((): Point | null => {
     if (!standing.length || !project) return null;
-    const outlines = standing.map(outlineOf),
+    const outlines = standing.flatMap(outlinesOf),
       first = rectAround(outlines[0]!),
       top = deskFor(first, outlines.slice(1).map(rectAround), (first.minX + first.maxX) / 2);
     return plusPlace(outlines, top);
@@ -253,6 +253,7 @@ export function useDesk(options: Options) {
       standing,
       atHand,
       shown,
+      quiet,
       lookOnly,
       hand: hand.hand.kind,
       held: thingHand.now?.thing.id ?? null,

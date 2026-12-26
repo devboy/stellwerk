@@ -9,12 +9,14 @@ const standing: Standing[] = [
     thing: { id: 'rack', rack: 'rack', place: { x: 0, z: 0 } },
     name: 'Night Shift',
     size: { width: 500, depth: 400 },
+    beside: null,
     place: { x: 0, z: 0 },
   },
   {
     thing: { id: 'octa', gear: 'a/b', place: { x: 0, z: 0 } },
     name: 'Octatrack',
     size: { width: 300, depth: 200 },
+    beside: null,
     place: { x: 500, z: 0 },
   },
 ];
