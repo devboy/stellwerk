@@ -103,7 +103,9 @@ export function buildWallPictures(layout: WorkspaceLayout, assets: StudioAssets)
     hang(
       index + 1,
       map,
-      picture.group === FRONT_GROUP || picture.wall === 'back' ? ofHeight(pixels, PAIR_HEIGHT) : printSize(pixels, picture.width),
+      picture.group === FRONT_GROUP || picture.wall === 'back'
+        ? ofHeight(pixels, PAIR_HEIGHT)
+        : printSize(pixels, picture.width),
       {
         name: picture.name,
         own: picture.own,

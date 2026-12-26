@@ -106,4 +106,3 @@ const beside = (x: number, height: number) => ({
   min: { x: x - 250, y: cabinet.bounds.min.y, z: -100 },
   max: { x: x + 250, y: cabinet.bounds.min.y + height, z: 100 },
 });
-

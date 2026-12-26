@@ -11,10 +11,7 @@ type Box = { width: number; height: number; depth: number };
 
 const TRIM = 14;
 
-type Finishes = Record<
-  'floor' | 'wall' | 'ceiling' | 'brick' | 'fabric' | 'timber',
-  THREE.MeshStandardMaterial
->;
+type Finishes = Record<'floor' | 'wall' | 'ceiling' | 'brick' | 'fabric' | 'timber', THREE.MeshStandardMaterial>;
 
 function createFinishes(assets: StudioAssets): Finishes {
   const mapped = (
@@ -148,13 +145,15 @@ function roomMeshes(layout: WorkspaceLayout, finishes: Finishes): THREE.Group {
     const count = pieces ?? Math.max(1, Math.round(w / 620)),
       each = w / count;
     for (let index = 0; index < count; index += 1) {
-      fixed.get(group)!.parts.add(
-        wallBox({ width: each - 12, height: h, depth: 64 }, finishes.fabric, 'acoustic-panel', [
-          x - w / 2 + each * (index + 0.5),
-          y,
-          0,
-        ]),
-      );
+      fixed
+        .get(group)!
+        .parts.add(
+          wallBox({ width: each - 12, height: h, depth: 64 }, finishes.fabric, 'acoustic-panel', [
+            x - w / 2 + each * (index + 0.5),
+            y,
+            0,
+          ]),
+        );
     }
   };
 
