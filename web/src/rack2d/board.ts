@@ -68,7 +68,8 @@ export function layBoard(
     if (item.thing.id === atHandId) continue;
     if (item.kind === 'gear')
       others.push({ kind: 'gear', thing: item.thing, bounds, layout: movedGear(item.layout, by) });
-    else others.push({ kind: 'rack', thing: item.thing, bounds, layout: movedLayout(item.layout, by) });
+    // Each knows that it stands among others, so that an empty strip of its own is not drawn.
+    else others.push({ kind: 'rack', thing: item.thing, bounds, layout: { ...movedLayout(item.layout, by), things } });
   }
   const home = things.get(atHandId)!;
   if (speakers) {
