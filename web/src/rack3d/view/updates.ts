@@ -114,7 +114,10 @@ export function createUpdates(todo: Updates): (next: RackSceneProps) => void {
               ? { kind: 'thing', id: device }
               : null,
       );
-    if (next.active && next.cameraRequest && before?.cameraRequest?.serial !== next.cameraRequest.serial)
+    if (next.active && next.cameraRequest && before?.cameraRequest?.serial !== next.cameraRequest.serial) {
       todo.request(next.cameraRequest);
+      // A back may have to stand up, or lie down, for where the camera goes.
+      if (next.desk) todo.look();
+    }
   };
 }
