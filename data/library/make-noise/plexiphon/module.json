@@ -1,0 +1,377 @@
+{
+  "id": "make-noise/plexiphon",
+  "manufacturer": "Make Noise",
+  "model": "Plexiphon",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 34,
+  "description": "A stereo processor that moves continuously between reverb and multi-tap echo, with control over size, feedback, colour and how the two sides interact. It suits spatial textures on almost any sound.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 240,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoisemusic.com/modules/plexiphon",
+    "label": "Make Noise product page: 240mA @ +12V, 5mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "inL",
+      "label": "L (M) IN",
+      "xMm": 8.43,
+      "yMm": 14.75,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 44
+    },
+    {
+      "id": "inR",
+      "label": "R IN",
+      "xMm": 23.18,
+      "yMm": 14.75,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outL",
+      "label": "L (M) OUT",
+      "xMm": 60.47,
+      "yMm": 14.75,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "outR",
+      "label": "R OUT",
+      "xMm": 74.57,
+      "yMm": 14.75,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "mixCv",
+      "label": "MIX CV",
+      "xMm": 74.57,
+      "yMm": 26.22,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "diffuseCv",
+      "label": "DIFFUSE CV",
+      "xMm": 74.57,
+      "yMm": 38.19,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "coupleCv",
+      "label": "COUPLE CV",
+      "xMm": 6.38,
+      "yMm": 60.89,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "sizeCv",
+      "label": "SIZE CV",
+      "xMm": 53.75,
+      "yMm": 86.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "send",
+      "label": "SEND",
+      "xMm": 53.75,
+      "yMm": 98.1,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "plexusCv",
+      "label": "PLEXUS CV",
+      "xMm": 5.97,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "decayCv",
+      "label": "DECAY CV",
+      "xMm": 23.59,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cvOut",
+      "label": "CV OUT",
+      "xMm": 40.56,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "colorCv",
+      "label": "COLOR CV",
+      "xMm": 74.81,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "mix",
+      "label": "MIX",
+      "kind": "knob",
+      "xMm": 41.79,
+      "yMm": 16.72,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee",
+      "default": 5
+    },
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "kind": "knob",
+      "xMm": 9.01,
+      "yMm": 31.39,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee",
+      "default": 7
+    },
+    {
+      "id": "size",
+      "label": "SIZE",
+      "kind": "knob",
+      "xMm": 50.23,
+      "yMm": 40.98,
+      "diameterMm": 14.0,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee",
+      "default": 5
+    },
+    {
+      "id": "couple",
+      "label": "COUPLE",
+      "kind": "knob",
+      "xMm": 30.15,
+      "yMm": 54.09,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee",
+      "default": 5
+    },
+    {
+      "id": "diffuse",
+      "label": "DIFFUSE",
+      "kind": "knob",
+      "xMm": 71.13,
+      "yMm": 54.09,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee",
+      "default": 5
+    },
+    {
+      "id": "sizeAmount",
+      "label": "SIZE CV AMOUNT",
+      "kind": "knob",
+      "xMm": 50.47,
+      "yMm": 67.04,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee",
+      "default": 5
+    },
+    {
+      "id": "plexus",
+      "label": "PLEXUS",
+      "kind": "knob",
+      "xMm": 9.01,
+      "yMm": 77.28,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee",
+      "default": 5
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "kind": "knob",
+      "xMm": 29.9,
+      "yMm": 77.28,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee",
+      "default": 5
+    },
+    {
+      "id": "color",
+      "label": "COLOR",
+      "kind": "knob",
+      "xMm": 71.29,
+      "yMm": 77.28,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee",
+      "default": 5
+    },
+    {
+      "id": "plexusAmount",
+      "label": "PLEXUS CV AMOUNT",
+      "kind": "knob",
+      "xMm": 8.84,
+      "yMm": 97.93,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee",
+      "default": 5
+    },
+    {
+      "id": "decayAmount",
+      "label": "DECAY CV AMOUNT",
+      "kind": "knob",
+      "xMm": 29.9,
+      "yMm": 97.93,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee",
+      "default": 5
+    },
+    {
+      "id": "colorAmount",
+      "label": "COLOR CV AMOUNT",
+      "kind": "knob",
+      "xMm": 71.21,
+      "yMm": 97.93,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee",
+      "default": 5
+    },
+    {
+      "id": "skew",
+      "label": "SKEW",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 54.9,
+      "yMm": 112.44,
+      "diameterMm": 9.6,
+      "color": "#141416",
+      "bezel": "#eeede8"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.2,
+      "y": 2.87
+    },
+    {
+      "x": 73.99,
+      "y": 2.87
+    },
+    {
+      "x": 7.2,
+      "y": 125.55
+    },
+    {
+      "x": 74.16,
+      "y": 125.55
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/plexiphon",
+      "label": "Make Noise product page: width, depth, power, front picture"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/plexiphon/plexiphon-manual.pdf",
+      "label": "Make Noise Plexiphon manual: jacks, controls, LEDs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

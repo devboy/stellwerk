@@ -1,0 +1,294 @@
+{
+  "id": "bastl-instruments/timber",
+  "manufacturer": "Bastl Instruments",
+  "model": "Timber",
+  "variant": "",
+  "hp": 7,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "Waveshaper with two circuits, an overdrive with one folding stage and a multi-stage wave folder, plus a voltage-controlled crossfader between them or the clean input. Useful for adding harmonics to simple waveforms or distorting other signals.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://bastl-instruments.com/eurorack/modules/timber",
+    "label": "Maker page, power: power consumption +12V: < 50 mA, -12V: <50 mA"
+  },
+  "ports": [
+    {
+      "id": "xfadeCv",
+      "label": "X-FADE",
+      "xMm": 6.15,
+      "yMm": 90.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "symmetryCv",
+      "label": "SYMMETRY",
+      "xMm": 17.7,
+      "yMm": 90.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "shapeCv",
+      "label": "SHAPE",
+      "xMm": 29.45,
+      "yMm": 90.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "fbkCv",
+      "label": "FBK CV",
+      "xMm": 6.15,
+      "yMm": 101.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "input",
+      "label": "INPUT",
+      "xMm": 17.7,
+      "yMm": 101.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "xfadeIn",
+      "label": "X-FADE IN",
+      "xMm": 29.45,
+      "yMm": 101.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "out1",
+      "label": "I. OUT",
+      "xMm": 6.15,
+      "yMm": 113,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "xfadeOut",
+      "label": "X-FADE OUT",
+      "xMm": 17.7,
+      "yMm": 113,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "out2",
+      "label": "II. OUT",
+      "xMm": 29.45,
+      "yMm": 113,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 45
+    }
+  ],
+  "controls": [
+    {
+      "id": "shape",
+      "label": "SHAPE",
+      "xMm": 17.85,
+      "yMm": 13.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.4,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "faceShare": 0.82
+    },
+    {
+      "id": "drive",
+      "label": "DRIVE",
+      "xMm": 3.4,
+      "yMm": 26.7,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "SOFT",
+        "MID",
+        "HARD"
+      ],
+      "default": "SOFT",
+      "diameterMm": 2.8,
+      "travelMm": 6,
+      "color": "#17181a",
+      "capWidthMm": 2.4,
+      "capLengthMm": 3.2
+    },
+    {
+      "id": "fold1",
+      "label": "I. FOLD",
+      "xMm": 9.45,
+      "yMm": 26.7,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "LO",
+        "NO",
+        "HI"
+      ],
+      "default": "LO",
+      "diameterMm": 2.8,
+      "travelMm": 6,
+      "color": "#17181a",
+      "capWidthMm": 2.4,
+      "capLengthMm": 3.2
+    },
+    {
+      "id": "fold2",
+      "label": "II. FOLD",
+      "xMm": 30.15,
+      "yMm": 26.7,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "OK",
+        "NO",
+        "KO"
+      ],
+      "default": "OK",
+      "diameterMm": 2.8,
+      "travelMm": 6,
+      "color": "#17181a",
+      "capWidthMm": 2.4,
+      "capLengthMm": 3.2
+    },
+    {
+      "id": "symmetry",
+      "label": "SYMMETRY",
+      "xMm": 17.85,
+      "yMm": 37.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.4,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "faceShare": 0.82
+    },
+    {
+      "id": "xfade",
+      "label": "X-FADE",
+      "xMm": 17.8,
+      "yMm": 60.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.4,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "faceShare": 0.82
+    },
+    {
+      "id": "xfadeSource",
+      "label": "X-FADE source",
+      "xMm": 5.8,
+      "yMm": 63.2,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "INPUT",
+        "I. WAVE DRIVER"
+      ],
+      "default": "INPUT",
+      "diameterMm": 2.8,
+      "travelMm": 6,
+      "color": "#17181a",
+      "capWidthMm": 2.4,
+      "capLengthMm": 3.2
+    },
+    {
+      "id": "xfadeAtt",
+      "label": "X-FADE CV amount",
+      "xMm": 7.3,
+      "yMm": 75.55,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "faceShare": 0.82
+    },
+    {
+      "id": "shapeAtt",
+      "label": "SHAPE CV amount",
+      "xMm": 28.4,
+      "yMm": 75.55,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.5,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "faceShare": 0.82
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://bastl-instruments.com/eurorack/modules/timber",
+      "label": "Bastl product page: name, functions, width, depth, current"
+    },
+    {
+      "url": "https://bastl-instruments.com/files/manual-timber-web.pdf",
+      "label": "Bastl user manual: jacks, controls, directions, ranges"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.65
+    },
+    {
+      "x": 27.85,
+      "y": 2.65
+    },
+    {
+      "x": 7.4,
+      "y": 125.9
+    },
+    {
+      "x": 27.85,
+      "y": 125.9
+    }
+  ]
+}

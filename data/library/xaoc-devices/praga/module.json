@@ -1,0 +1,506 @@
+{
+  "id": "xaoc-devices/praga",
+  "manufacturer": "Xaoc Devices",
+  "model": "Praga",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "description": "Four channel voltage controlled stereo mixer with level, pan and a bipolar send to two auxiliary buses on every channel, stereo returns, direct outputs and LED meters. Units can be chained, which makes it the mixing desk of a larger system.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 210,
+    "minus12Ma": 180,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20180613152223/http://xaocdevices.com:80/manuals/xaoc_praga_manual.pdf",
+    "label": "Maker manual, technical details: 20hp, +210mA/-180mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "INPUT 1",
+      "xMm": 7.36,
+      "yMm": 83.57,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "vcaOut1",
+      "label": "VCA OUT 1",
+      "xMm": 19.78,
+      "yMm": 83.57,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "panCv1",
+      "label": "PAN CV 1",
+      "xMm": 7.36,
+      "yMm": 97.53,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "volCv1",
+      "label": "VOL CV 1",
+      "xMm": 19.78,
+      "yMm": 97.53,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in2",
+      "label": "INPUT 2",
+      "xMm": 32.12,
+      "yMm": 83.57,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "vcaOut2",
+      "label": "VCA OUT 2",
+      "xMm": 44.55,
+      "yMm": 83.57,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "panCv2",
+      "label": "PAN CV 2",
+      "xMm": 32.12,
+      "yMm": 97.53,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "volCv2",
+      "label": "VOL CV 2",
+      "xMm": 44.55,
+      "yMm": 97.53,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in3",
+      "label": "INPUT 3",
+      "xMm": 56.89,
+      "yMm": 83.57,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "vcaOut3",
+      "label": "VCA OUT 3",
+      "xMm": 69.31,
+      "yMm": 83.57,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "panCv3",
+      "label": "PAN CV 3",
+      "xMm": 56.89,
+      "yMm": 97.53,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "volCv3",
+      "label": "VOL CV 3",
+      "xMm": 69.31,
+      "yMm": 97.53,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "in4",
+      "label": "INPUT 4",
+      "xMm": 81.65,
+      "yMm": 83.57,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "vcaOut4",
+      "label": "VCA OUT 4",
+      "xMm": 94.07,
+      "yMm": 83.57,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "panCv4",
+      "label": "PAN CV 4",
+      "xMm": 81.65,
+      "yMm": 97.53,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "volCv4",
+      "label": "VOL CV 4",
+      "xMm": 94.07,
+      "yMm": 97.53,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "retAL",
+      "label": "AUX RETURN A L",
+      "xMm": 7.36,
+      "yMm": 111.63,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "retAR",
+      "label": "AUX RETURN A R",
+      "xMm": 19.78,
+      "yMm": 111.63,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "sendA",
+      "label": "AUX SEND A",
+      "xMm": 32.2,
+      "yMm": 111.63,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "outL",
+      "label": "STEREO SUM L",
+      "xMm": 44.62,
+      "yMm": 111.63,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "outR",
+      "label": "STEREO SUM R",
+      "xMm": 56.89,
+      "yMm": 111.63,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "sendB",
+      "label": "AUX SEND B",
+      "xMm": 69.31,
+      "yMm": 111.63,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "retBL",
+      "label": "AUX RETURN B L",
+      "xMm": 81.73,
+      "yMm": 111.63,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "retBR",
+      "label": "AUX RETURN B R",
+      "xMm": 94.15,
+      "yMm": 111.63,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "vol1",
+      "label": "VOL 1",
+      "xMm": 13.65,
+      "yMm": 24.53,
+      "kind": "knob",
+      "default": 6,
+      "diameterMm": 12.6,
+      "color": "#c01820",
+      "bodyColor": "#c01820",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    },
+    {
+      "id": "mode1",
+      "label": "ACTIVE/MODE 1",
+      "xMm": 22.69,
+      "yMm": 38.03,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#dddce8",
+      "bezel": "#1a1920"
+    },
+    {
+      "id": "pan1",
+      "label": "PAN 1",
+      "xMm": 10.73,
+      "yMm": 45.85,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    },
+    {
+      "id": "aux1",
+      "label": "AUX 1",
+      "xMm": 10.73,
+      "yMm": 66.86,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    },
+    {
+      "id": "vol2",
+      "label": "VOL 2",
+      "xMm": 38.41,
+      "yMm": 24.53,
+      "kind": "knob",
+      "default": 6,
+      "diameterMm": 12.6,
+      "color": "#c01820",
+      "bodyColor": "#c01820",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    },
+    {
+      "id": "mode2",
+      "label": "ACTIVE/MODE 2",
+      "xMm": 47.46,
+      "yMm": 38.03,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#dddce8",
+      "bezel": "#1a1920"
+    },
+    {
+      "id": "pan2",
+      "label": "PAN 2",
+      "xMm": 35.5,
+      "yMm": 45.85,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    },
+    {
+      "id": "aux2",
+      "label": "AUX 2",
+      "xMm": 35.5,
+      "yMm": 66.86,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    },
+    {
+      "id": "vol3",
+      "label": "VOL 3",
+      "xMm": 63.18,
+      "yMm": 24.53,
+      "kind": "knob",
+      "default": 6,
+      "diameterMm": 12.6,
+      "color": "#c01820",
+      "bodyColor": "#c01820",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    },
+    {
+      "id": "mode3",
+      "label": "ACTIVE/MODE 3",
+      "xMm": 72.22,
+      "yMm": 38.03,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#dddce8",
+      "bezel": "#1a1920"
+    },
+    {
+      "id": "pan3",
+      "label": "PAN 3",
+      "xMm": 60.26,
+      "yMm": 45.85,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    },
+    {
+      "id": "aux3",
+      "label": "AUX 3",
+      "xMm": 60.26,
+      "yMm": 66.86,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    },
+    {
+      "id": "vol4",
+      "label": "VOL 4",
+      "xMm": 87.94,
+      "yMm": 24.53,
+      "kind": "knob",
+      "default": 6,
+      "diameterMm": 12.6,
+      "color": "#c01820",
+      "bodyColor": "#c01820",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    },
+    {
+      "id": "mode4",
+      "label": "ACTIVE/MODE 4",
+      "xMm": 96.99,
+      "yMm": 38.03,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#dddce8",
+      "bezel": "#1a1920"
+    },
+    {
+      "id": "pan4",
+      "label": "PAN 4",
+      "xMm": 85.03,
+      "yMm": 45.85,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    },
+    {
+      "id": "aux4",
+      "label": "AUX 4",
+      "xMm": 85.03,
+      "yMm": 66.86,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20180613152223/http://xaocdevices.com:80/manuals/xaoc_praga_manual.pdf",
+      "label": "Xaoc Devices Praga operator's manual rev. 1967/1.0, archived copy: names, directions, ranges, controls, panel drawing, HP, current"
+    },
+    {
+      "url": "https://web.archive.org/web/20170704044234/http://xaocdevices.com/main/praga/",
+      "label": "Xaoc Devices Praga product page, archived copy: photos"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 125.5
+    },
+    {
+      "x": 93.4,
+      "y": 3
+    },
+    {
+      "x": 93.4,
+      "y": 125.5
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "id": "instruo/ceis",
+  "manufacturer": "Instruō",
+  "model": "cèis",
+  "aliases": ["ceis"],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 27,
+  "description": "Analog ADSR envelope generator with a slider and a control voltage input for every stage and a gate output that follows each one. A manual button, a combined trigger output and a continuously variable curve shape make it a flexible modulation centre.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.instruomodular.com/wp-content/uploads/2019/09/Ceis-Manual-A5-v.2.pdf",
+    "label": "Instruō manual and product page: +12V 60mA, -12V 30mA"
+  },
+  "ports": [
+    {
+      "id": "aGate",
+      "label": "ATTACK GATE OUT",
+      "xMm": 5.4,
+      "yMm": 15.33,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "dGate",
+      "label": "DECAY GATE OUT",
+      "xMm": 15.35,
+      "yMm": 15.33,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "sGate",
+      "label": "SUSTAIN GATE OUT",
+      "xMm": 25.25,
+      "yMm": 15.33,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "rGate",
+      "label": "RELEASE GATE OUT",
+      "xMm": 35.0,
+      "yMm": 15.33,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "aCv",
+      "label": "ATTACK CV",
+      "xMm": 5.4,
+      "yMm": 76.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "dCv",
+      "label": "DECAY CV",
+      "xMm": 15.35,
+      "yMm": 76.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "sCv",
+      "label": "SUSTAIN CV",
+      "xMm": 25.25,
+      "yMm": 76.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "rCv",
+      "label": "RELEASE CV",
+      "xMm": 35.0,
+      "yMm": 76.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "gateIn",
+      "label": "GATE/TRIG IN",
+      "xMm": 5.58,
+      "yMm": 89.33,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "color": "#c6a96a",
+      "voltage": "3 V threshold"
+    },
+    {
+      "id": "trigOut",
+      "label": "COMBINED TRIGGER OUT",
+      "xMm": 20.33,
+      "yMm": 89.33,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "color": "#c6a96a",
+      "voltage": "10 V"
+    },
+    {
+      "id": "cvOut",
+      "label": "CV OUT",
+      "xMm": 35.0,
+      "yMm": 89.33,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a",
+      "voltage": "0 to 10 V"
+    }
+  ],
+  "controls": [
+    {
+      "id": "a",
+      "label": "ATTACK",
+      "xMm": 5.4,
+      "yMm": 45.67,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2.8,
+      "travelMm": 37.5,
+      "capWidthMm": 2.4,
+      "capLengthMm": 4.5,
+      "color": "#1b1b1d",
+      "grip": "lit",
+      "markColor": "#fff6c8"
+    },
+    {
+      "id": "d",
+      "label": "DECAY",
+      "xMm": 15.35,
+      "yMm": 45.67,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2.8,
+      "travelMm": 37.5,
+      "capWidthMm": 2.4,
+      "capLengthMm": 4.5,
+      "color": "#1b1b1d",
+      "grip": "lit",
+      "markColor": "#fff6c8"
+    },
+    {
+      "id": "s",
+      "label": "SUSTAIN",
+      "xMm": 25.25,
+      "yMm": 45.67,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2.8,
+      "travelMm": 37.5,
+      "capWidthMm": 2.4,
+      "capLengthMm": 4.5,
+      "color": "#1b1b1d",
+      "grip": "lit",
+      "markColor": "#fff6c8"
+    },
+    {
+      "id": "r",
+      "label": "RELEASE",
+      "xMm": 35.0,
+      "yMm": 45.67,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2.8,
+      "travelMm": 37.5,
+      "capWidthMm": 2.4,
+      "capLengthMm": 4.5,
+      "color": "#1b1b1d",
+      "grip": "lit",
+      "markColor": "#fff6c8"
+    },
+    {
+      "id": "mode",
+      "label": "GATE/TRIG",
+      "xMm": 5.58,
+      "yMm": 101.83,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "TRIG",
+        "GATE"
+      ],
+      "default": "GATE",
+      "diameterMm": 5.5,
+      "nut": "round"
+    },
+    {
+      "id": "gate",
+      "label": "GATE/TRIG BUTTON",
+      "xMm": 10.0,
+      "yMm": 114.33,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#d6d7d5",
+      "bezel": "#d6d7d5"
+    },
+    {
+      "id": "shape",
+      "label": "SHAPE",
+      "xMm": 26.83,
+      "yMm": 105.42,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#ecede9",
+      "bodyColor": "#1a1a1c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.instruomodular.com/product/ceis/",
+      "label": "Instruō product page: depth, current, panel photo"
+    },
+    {
+      "url": "https://www.instruomodular.com/wp-content/uploads/2019/09/Ceis-Manual-A5-v.2.pdf",
+      "label": "Instruō manual: HP, depth, current, inputs, outputs, controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.2,
+      "y": 3
+    },
+    {
+      "x": 7.3,
+      "y": 125.4
+    }
+  ]
+}

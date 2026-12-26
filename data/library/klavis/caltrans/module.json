@@ -1,0 +1,223 @@
+{
+  "id": "klavis/caltrans",
+  "manufacturer": "Klavis",
+  "model": "CalTrans",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 36,
+  "description": "Four channels that calibrate and transpose volt-per-octave control voltages so that any oscillator tracks in tune. It adds semitone and octave shifts, quantizing, portamento and presets.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 44,
+    "minus12Ma": 8,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.klavis.com/all-products/caltrans",
+    "label": "Maker product page: +12V 44mA, -12V 8mA, +5V 0mA"
+  },
+  "sources": [
+    {
+      "url": "https://www.klavis.com/all-products/caltrans",
+      "label": "Maker product page: HP, depth, current, photos"
+    },
+    {
+      "url": "https://www.klavis.com/images/Klavis_-_CalTrans_manual_V16.pdf",
+      "label": "Maker's manual: jacks and controls"
+    }
+  ],
+  "ports": [
+    {
+      "id": "cal",
+      "label": "Cal.",
+      "xMm": 22.03,
+      "yMm": 62.23,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 7.99,
+      "yMm": 75.45,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 22.12,
+      "yMm": 75.45,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 7.99,
+      "yMm": 88.3,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 22.12,
+      "yMm": 88.3,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "in3",
+      "label": "In 3",
+      "xMm": 7.99,
+      "yMm": 101.24,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out3",
+      "label": "Out 3",
+      "xMm": 22.12,
+      "yMm": 101.24,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "in4",
+      "label": "In 4",
+      "xMm": 7.99,
+      "yMm": 114.28,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out4",
+      "label": "Out 4",
+      "xMm": 22.12,
+      "yMm": 114.28,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "ch1Button",
+      "label": "Channel 1",
+      "xMm": 5.23,
+      "yMm": 16.98,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#161618"
+    },
+    {
+      "id": "ch2Button",
+      "label": "Channel 2",
+      "xMm": 5.23,
+      "yMm": 25.98,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#161618"
+    },
+    {
+      "id": "ch3Button",
+      "label": "Channel 3",
+      "xMm": 5.23,
+      "yMm": 35.06,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#161618"
+    },
+    {
+      "id": "ch4Button",
+      "label": "Channel 4",
+      "xMm": 5.23,
+      "yMm": 44.06,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#161618"
+    },
+    {
+      "id": "qtzButton",
+      "label": "Qtz",
+      "xMm": 5.23,
+      "yMm": 53.15,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#161618"
+    },
+    {
+      "id": "portaButton",
+      "label": "p / g",
+      "xMm": 5.05,
+      "yMm": 62.14,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#161618"
+    },
+    {
+      "id": "semi",
+      "label": "Semi / L",
+      "xMm": 19.64,
+      "yMm": 23.8,
+      "kind": "encoder",
+      "mark": "none",
+      "diameterMm": 12.9,
+      "color": "#0f0f11",
+      "bodyColor": "#0f0f11",
+      "grip": "knurled"
+    },
+    {
+      "id": "octave",
+      "label": "Octave / S",
+      "xMm": 19.64,
+      "yMm": 46.35,
+      "kind": "encoder",
+      "mark": "none",
+      "diameterMm": 12.9,
+      "color": "#0f0f11",
+      "bodyColor": "#0f0f11",
+      "grip": "knurled"
+    }
+  ],
+  "screws": [
+    {
+      "x": 22.67,
+      "y": 2.75
+    },
+    {
+      "x": 7.53,
+      "y": 125.29
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver",
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,343 @@
+{
+  "id": "dreadbox/utopia",
+  "manufacturer": "Dreadbox",
+  "model": "Utopia",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 23,
+  "description": "A patch toolbox with four attenuverters, two of which also supply an offset and a triangle LFO, a mixer with three outputs and a pulse-shaping effect. It covers the small jobs of scaling, combining and reshaping signals.",
+  "does": [
+    "utility",
+    "mixer",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 27,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://dreadbox-fx.com/utopia-eurorack-module/",
+    "label": "Dreadbox product page: Current Draw: 40mA (+12V), 27mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 6.37,
+      "yMm": 24.75,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 19.06,
+      "yMm": 24.75,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "offsetIn3",
+      "label": "OFFSET (3)",
+      "xMm": 31.85,
+      "yMm": 24.75,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "lfoIn4",
+      "label": "LFO (4)",
+      "xMm": 44.84,
+      "yMm": 24.75,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 6.37,
+      "yMm": 51.15,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 19.06,
+      "yMm": 51.15,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 31.85,
+      "yMm": 51.15,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 44.84,
+      "yMm": 51.15,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "mixInA",
+      "label": "IN A",
+      "xMm": 6.37,
+      "yMm": 74.77,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "mixInB",
+      "label": "IN B",
+      "xMm": 19.26,
+      "yMm": 74.77,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "mixInC",
+      "label": "IN C",
+      "xMm": 32.05,
+      "yMm": 74.77,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "mixInD",
+      "label": "IN D",
+      "xMm": 44.74,
+      "yMm": 74.77,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "mixOut1",
+      "label": "OUTPUTS 1",
+      "xMm": 6.37,
+      "yMm": 87.35,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "mixOut2",
+      "label": "OUTPUTS 2",
+      "xMm": 19.26,
+      "yMm": 87.35,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "mixOut3",
+      "label": "OUTPUTS 3",
+      "xMm": 32.05,
+      "yMm": 87.35,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "pulseIn",
+      "label": "PULSERIZER IN",
+      "xMm": 6.37,
+      "yMm": 107.87,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "pulseOut",
+      "label": "PULSERIZER OUT",
+      "xMm": 32.05,
+      "yMm": 107.87,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "lfoCv",
+      "label": "LFO CV",
+      "xMm": 44.74,
+      "yMm": 107.87,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "att1",
+      "label": "Attenuverter 1",
+      "kind": "knob",
+      "xMm": 6.37,
+      "yMm": 37.33,
+      "default": 5,
+      "diameterMm": 6.81,
+      "color": "#17171a",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f4"
+    },
+    {
+      "id": "att2",
+      "label": "Attenuverter 2",
+      "kind": "knob",
+      "xMm": 19.06,
+      "yMm": 37.33,
+      "default": 5,
+      "diameterMm": 6.81,
+      "color": "#17171a",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f4"
+    },
+    {
+      "id": "att3",
+      "label": "Attenuverter 3",
+      "kind": "knob",
+      "xMm": 31.85,
+      "yMm": 37.33,
+      "default": 5,
+      "diameterMm": 6.81,
+      "color": "#17171a",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f4"
+    },
+    {
+      "id": "att4",
+      "label": "Attenuverter 4",
+      "kind": "knob",
+      "xMm": 44.84,
+      "yMm": 37.33,
+      "default": 5,
+      "diameterMm": 6.81,
+      "color": "#17171a",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f4"
+    },
+    {
+      "id": "pulseOffset",
+      "label": "PULSERIZER offset",
+      "kind": "knob",
+      "xMm": 19.16,
+      "yMm": 107.87,
+      "default": 5,
+      "diameterMm": 7.22,
+      "color": "#8f8a86",
+      "bodyColor": "#b0aaa4",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f4"
+    },
+    {
+      "id": "lfoRate",
+      "label": "LFO RATE",
+      "kind": "knob",
+      "xMm": 44.84,
+      "yMm": 91.48,
+      "default": 5,
+      "diameterMm": 7.22,
+      "color": "#8f8a86",
+      "bodyColor": "#b0aaa4",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f4"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.51,
+      "y": 2.68
+    },
+    {
+      "x": 43.09,
+      "y": 2.68
+    },
+    {
+      "x": 7.51,
+      "y": 125.61
+    },
+    {
+      "x": 43.09,
+      "y": 125.61
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://dreadbox-fx.com/utopia-eurorack-module/",
+      "label": "Dreadbox product page: functions, current, front panel picture"
+    },
+    {
+      "url": "https://web.archive.org/web/20250112225439/https://www.dreadbox-fx.com/utopia/",
+      "label": "Dreadbox's archived product page: 10 HP, 23 mm deep"
+    },
+    {
+      "url": "https://dreadbox-fx.com/wp-content/uploads/2025/04/Utopia_User_Manual.pdf",
+      "label": "Maker manual: jacks, controls, ranges"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

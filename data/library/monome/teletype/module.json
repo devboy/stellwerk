@@ -1,0 +1,293 @@
+{
+  "id": "monome/teletype",
+  "manufacturer": "Monome",
+  "model": "Teletype",
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "A module that runs short text scripts, typed on a USB keyboard, each time one of its eight trigger inputs fires. It sets four voltage and four trigger outputs, which makes it a base for self-written sequencers, clock logic and generative patches.",
+  "does": [
+    "sequencer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 72,
+    "minus12Ma": 12,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20190824161526/https://market.monome.org/products/teletype",
+    "label": "Monome shop page (web archive): 12v: 72ma, -12v: 12ma, 5v: none"
+  },
+  "ports": [
+    {
+      "id": "trIn1",
+      "label": "TR IN 1",
+      "xMm": 8.23,
+      "yMm": 16.72,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "trIn3",
+      "label": "TR IN 3",
+      "xMm": 21.75,
+      "yMm": 16.72,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 5
+    },
+    {
+      "id": "trIn5",
+      "label": "TR IN 5",
+      "xMm": 35.19,
+      "yMm": 16.72,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "trIn7",
+      "label": "TR IN 7",
+      "xMm": 48.55,
+      "yMm": 16.72,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "trIn2",
+      "label": "TR IN 2",
+      "xMm": 14.95,
+      "yMm": 30.16,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 7
+    },
+    {
+      "id": "trIn4",
+      "label": "TR IN 4",
+      "xMm": 28.39,
+      "yMm": 30.16,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "trIn6",
+      "label": "TR IN 6",
+      "xMm": 41.75,
+      "yMm": 30.16,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 25
+    },
+    {
+      "id": "trIn8",
+      "label": "TR IN 8",
+      "xMm": 55.02,
+      "yMm": 30.16,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "cvIn",
+      "label": "in",
+      "xMm": 61.5,
+      "yMm": 16.72,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 55
+    },
+    {
+      "id": "trOut1",
+      "label": "TR 1",
+      "xMm": 34.7,
+      "yMm": 43.43,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "trOut2",
+      "label": "TR 2",
+      "xMm": 48.22,
+      "yMm": 43.43,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "trOut3",
+      "label": "TR 3",
+      "xMm": 61.66,
+      "yMm": 43.43,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "trOut4",
+      "label": "TR 4",
+      "xMm": 75.02,
+      "yMm": 43.43,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "cvOut1",
+      "label": "CV 1",
+      "xMm": 41.5,
+      "yMm": 56.79,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cvOut2",
+      "label": "CV 2",
+      "xMm": 54.86,
+      "yMm": 56.79,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 18
+    },
+    {
+      "id": "cvOut3",
+      "label": "CV 3",
+      "xMm": 68.22,
+      "yMm": 56.79,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 53
+    },
+    {
+      "id": "cvOut4",
+      "label": "CV 4",
+      "xMm": 81.66,
+      "yMm": 56.79,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "param",
+      "label": "param",
+      "kind": "knob",
+      "xMm": 78.05,
+      "yMm": 23.52,
+      "diameterMm": 14.1,
+      "color": "#e6e7e9",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68,
+      "default": 0
+    },
+    {
+      "id": "frontKey",
+      "label": "KEY",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 23.47,
+      "yMm": 116.7,
+      "diameterMm": 5.57,
+      "color": "#161618"
+    }
+  ],
+  "screens": [
+    {
+      "x": 10.93,
+      "y": 69.41,
+      "width": 68.84,
+      "height": 35.57,
+      "color": "#0b0a0b"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.41,
+      "y": 2.95
+    },
+    {
+      "x": 83.46,
+      "y": 2.95
+    },
+    {
+      "x": 7.82,
+      "y": 125.63
+    },
+    {
+      "x": 83.46,
+      "y": 125.63
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 6.92,
+      "y": 108.59,
+      "diameterMm": 3.8,
+      "color": "#c6c7ca",
+      "drive": "hex"
+    },
+    {
+      "x": 84.2,
+      "y": 108.59,
+      "diameterMm": 3.8,
+      "color": "#c6c7ca",
+      "drive": "hex"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20190824161526/https://market.monome.org/products/teletype",
+      "label": "Monome shop page (web archive copy): 18 HP, 26 mm deep, current, inputs and outputs"
+    },
+    {
+      "url": "https://web.archive.org/web/20190426192758/https://cdn.shopify.com/s/files/1/0265/4183/products/teletype_1024x1024.jpg?v=1473366988",
+      "label": "Monome shop photo (web archive copy): front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,277 @@
+{
+  "id": "happy-nerding/tritone",
+  "manufacturer": "Happy Nerding",
+  "model": "TriTone",
+  "aliases": [
+    "Tri-Tone"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Three-band equaliser with a high shelf, a band pass and a low shelf, each with frequency, strong boost and cut, and CV over frequency. The sections work alone or in series and saturate when driven hard.",
+  "does": [
+    "effect",
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 55,
+    "minus12Ma": 65,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://happynerding.com/category/tritone/",
+    "label": "Maker page: 55 mA +12V, 65 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "highIn",
+      "label": "Hi shelf IN",
+      "xMm": 5.25,
+      "yMm": 86.35,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "highFcv",
+      "label": "Hi shelf FCV",
+      "xMm": 15.25,
+      "yMm": 86.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 105
+    },
+    {
+      "id": "highOut",
+      "label": "Hi shelf OUT",
+      "xMm": 24.95,
+      "yMm": 86.35,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "midIn",
+      "label": "Band pass IN",
+      "xMm": 5.25,
+      "yMm": 97.75,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 140
+    },
+    {
+      "id": "midFcv",
+      "label": "Band pass FCV",
+      "xMm": 15.25,
+      "yMm": 97.75,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 25
+    },
+    {
+      "id": "midOut",
+      "label": "Band pass OUT",
+      "xMm": 24.95,
+      "yMm": 97.75,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "lowIn",
+      "label": "Low shelf IN",
+      "xMm": 5.25,
+      "yMm": 109.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 165
+    },
+    {
+      "id": "lowFcv",
+      "label": "Low shelf FCV",
+      "xMm": 15.25,
+      "yMm": 109.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "lowOut",
+      "label": "Low shelf OUT",
+      "xMm": 24.95,
+      "yMm": 109.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 115
+    }
+  ],
+  "controls": [
+    {
+      "id": "highGain",
+      "label": "Hi shelf gain (outer concentric)",
+      "xMm": 14.95,
+      "yMm": 19.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 16.2,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "highFreq",
+      "label": "Hi shelf frequency (inner concentric)",
+      "xMm": 14.95,
+      "yMm": 19.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.4,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "midGain",
+      "label": "Band pass gain (outer concentric)",
+      "xMm": 14.95,
+      "yMm": 42.05,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 16.2,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "midFreq",
+      "label": "Band pass frequency (inner concentric)",
+      "xMm": 14.95,
+      "yMm": 42.05,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.4,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "lowGain",
+      "label": "Low shelf gain (outer concentric)",
+      "xMm": 14.95,
+      "yMm": 65.0,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 16.2,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "lowFreq",
+      "label": "Low shelf frequency (inner concentric)",
+      "xMm": 14.95,
+      "yMm": 65.0,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.4,
+      "color": "#121315",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "chain1",
+      "label": "Hi shelf into band pass",
+      "xMm": 26.6,
+      "yMm": 29.55,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "chain",
+        "off"
+      ],
+      "default": "off",
+      "diameterMm": 3,
+      "capWidthMm": 5.2,
+      "capLengthMm": 4.2,
+      "travelMm": 7,
+      "color": "#1c1d1f"
+    },
+    {
+      "id": "chain2",
+      "label": "Band pass into low shelf",
+      "xMm": 26.6,
+      "yMm": 52.85,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "chain",
+        "off"
+      ],
+      "default": "off",
+      "diameterMm": 3,
+      "capWidthMm": 5.2,
+      "capLengthMm": 4.2,
+      "travelMm": 7,
+      "color": "#1c1d1f"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.35,
+      "y": 3.2
+    },
+    {
+      "x": 7.35,
+      "y": 125.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://happynerding.com/category/tritone/",
+      "label": "Happy Nerding product page: function, inner knob frequency and outer gain, switches, width, depth, current, silver and black fronts"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver"
+}

@@ -1,0 +1,343 @@
+{
+  "id": "after-later-audio/uburst",
+  "manufacturer": "After Later Audio",
+  "model": "uBurst",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "description": "A small version of Mutable Instruments Clouds that records incoming stereo audio and replays it as clouds of grains, with freeze, reverb and feedback. Ships with the Parasites firmware.",
+  "does": [
+    "effect",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 120,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20250809214848/https://afterlateraudio.com/products/uburst",
+    "label": "Maker shop page (archived): 12V: 120mA, -12V: 10mA"
+  },
+  "ports": [
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 5.17,
+      "yMm": 88.32,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "blendCv",
+      "label": "BLEND CV",
+      "xMm": 15.04,
+      "yMm": 88.32,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "trigger",
+      "label": "TRG",
+      "xMm": 25.03,
+      "yMm": 88.32,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "freezeGate",
+      "label": "FREEZE",
+      "xMm": 34.91,
+      "yMm": 88.32,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "textureCv",
+      "label": "TEXT",
+      "xMm": 5.17,
+      "yMm": 100.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "densityCv",
+      "label": "DENS",
+      "xMm": 15.04,
+      "yMm": 100.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 10
+    },
+    {
+      "id": "positionCv",
+      "label": "POS CV",
+      "xMm": 25.03,
+      "yMm": 100.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "sizeCv",
+      "label": "SIZE CV",
+      "xMm": 34.91,
+      "yMm": 100.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "inL",
+      "label": "IN L",
+      "xMm": 5.17,
+      "yMm": 112.95,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 120
+    },
+    {
+      "id": "inR",
+      "label": "IN R",
+      "xMm": 15.04,
+      "yMm": 112.95,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 25.03,
+      "yMm": 112.95,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 75
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 34.91,
+      "yMm": 112.95,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 150
+    }
+  ],
+  "controls": [
+    {
+      "id": "blend",
+      "label": "BLEND",
+      "kind": "knob",
+      "xMm": 6.41,
+      "yMm": 14.19,
+      "default": 5,
+      "diameterMm": 7.04,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "knurled",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "kind": "knob",
+      "xMm": 34.11,
+      "yMm": 14.19,
+      "default": 5,
+      "diameterMm": 7.04,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "knurled",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "texture",
+      "label": "TEXTURE",
+      "kind": "knob",
+      "xMm": 6.41,
+      "yMm": 28.72,
+      "default": 5,
+      "diameterMm": 7.04,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "knurled",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "size",
+      "label": "SIZE",
+      "kind": "knob",
+      "xMm": 34.11,
+      "yMm": 37.8,
+      "default": 5,
+      "diameterMm": 7.04,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "knurled",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "density",
+      "label": "DENSITY",
+      "kind": "knob",
+      "xMm": 6.41,
+      "yMm": 43.25,
+      "default": 5,
+      "diameterMm": 7.04,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "knurled",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "position",
+      "label": "POS",
+      "kind": "knob",
+      "xMm": 34.11,
+      "yMm": 61.07,
+      "default": 5,
+      "diameterMm": 7.04,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "knurled",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "inGain",
+      "label": "IN GAIN",
+      "kind": "knob",
+      "xMm": 6.53,
+      "yMm": 71.63,
+      "default": 5,
+      "diameterMm": 11.92,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "fluted",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "write",
+      "label": "write",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 16.4,
+      "yMm": 75.49,
+      "diameterMm": 5.11,
+      "color": "#18181b"
+    },
+    {
+      "id": "mode",
+      "label": "mode",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 23.9,
+      "yMm": 75.49,
+      "diameterMm": 5.11,
+      "color": "#18181b"
+    },
+    {
+      "id": "freeze",
+      "label": "FREEZE button",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 33.66,
+      "yMm": 75.49,
+      "diameterMm": 7.72,
+      "color": "#a9a9ac"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.21,
+      "y": 3.18
+    },
+    {
+      "x": 33.54,
+      "y": 3.18
+    },
+    {
+      "x": 7.21,
+      "y": 125.89
+    },
+    {
+      "x": 33.09,
+      "y": 125.89
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250809214848/https://afterlateraudio.com/products/uburst",
+      "label": "Maker shop page (archived; the live shop answered 429): 8 HP, current, photo. No depth stated"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black and gold"
+    },
+    {
+      "id": "white",
+      "name": "White and gold"
+    },
+    {
+      "id": "magpie",
+      "name": "Magpie (µBursts)",
+      "screws": [
+        {
+          "x": 7.5,
+          "y": 3.2
+        },
+        {
+          "x": 7.5,
+          "y": 125.6
+        }
+      ]
+    }
+  ],
+  "defaultVariant": "black"
+}

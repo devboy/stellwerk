@@ -1,0 +1,312 @@
+{
+  "id": "4ms-company/listen-four-quarters",
+  "manufacturer": "4ms Company",
+  "model": "Listen Four Quarters",
+  "aliases": [
+    "L4Q"
+  ],
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 29,
+  "description": "Four-channel stereo mixer with two panned mono and two stereo channels, balanced quarter-inch main outputs and a headphone output. Useful for feeding a mixing desk or monitors straight from the rack, alone or chained with other Listen modules.",
+  "does": [
+    "mixer",
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 290,
+    "minus12Ma": 101,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://4mscompany.com/p.php?c=5&p=818",
+    "label": "Maker page: +12V 290mA worst case with all outputs including headphones shorted (107mA without headphones); -12V 101mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 9.6,
+      "yMm": 15.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 9.3,
+      "yMm": 35.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "in3L",
+      "label": "In 3 L",
+      "xMm": 9.6,
+      "yMm": 56.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "in3R",
+      "label": "In 3 R",
+      "xMm": 27.4,
+      "yMm": 56.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "in4L",
+      "label": "In 4 L",
+      "xMm": 9.6,
+      "yMm": 76.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "in4R",
+      "label": "In 4 R",
+      "xMm": 27.4,
+      "yMm": 76.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "phonesOut",
+      "label": "Headphones",
+      "xMm": 8.5,
+      "yMm": 93.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "nutColor": "#cbb26a"
+    },
+    {
+      "id": "outL",
+      "label": "Out Left",
+      "xMm": 33,
+      "yMm": 111.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 12.8,
+      "socket": "6.35",
+      "nut": "hex"
+    },
+    {
+      "id": "outR",
+      "label": "Out Right",
+      "xMm": 51.4,
+      "yMm": 111.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 12.8,
+      "socket": "6.35",
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "pan1",
+      "label": "Pan 1",
+      "xMm": 27,
+      "yMm": 16.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "flutes": 8,
+      "mark": "dot",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level1",
+      "label": "Level 1",
+      "xMm": 50.4,
+      "yMm": 21,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "pan2",
+      "label": "Pan 2",
+      "xMm": 27,
+      "yMm": 36.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "flutes": 8,
+      "mark": "dot",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2",
+      "xMm": 50.3,
+      "yMm": 42,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level3",
+      "label": "Level 3",
+      "xMm": 50.4,
+      "yMm": 62.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level4",
+      "label": "Level 4",
+      "xMm": 50.3,
+      "yMm": 82.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "mainLevel",
+      "label": "Main",
+      "xMm": 30,
+      "yMm": 93.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "phonesLevel",
+      "label": "Headphones Level",
+      "xMm": 8.8,
+      "yMm": 112.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "flutes": 8,
+      "mark": "dot",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "outputType",
+      "label": "Stereo TRS / Balanced",
+      "xMm": 20.9,
+      "yMm": 113.9,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "Balanced",
+        "Stereo TRS"
+      ],
+      "default": 0,
+      "diameterMm": 2,
+      "travelMm": 2,
+      "capWidthMm": 2,
+      "capLengthMm": 2
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.8,
+      "y": 3
+    },
+    {
+      "x": 53.9,
+      "y": 3
+    },
+    {
+      "x": 7.8,
+      "y": 125.3
+    },
+    {
+      "x": 53.9,
+      "y": 125.3
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://4mscompany.com/p.php?c=5&p=818",
+      "label": "4ms product page: size, depth, current, front photo"
+    },
+    {
+      "url": "https://4mscompany.com/media/LISTEN/manual/Listen-Four-Quarters-manual-1.0b.pdf",
+      "label": "4ms Listen Four Quarters manual v1.0b: jacks, knobs, switch, lights"
+    },
+    {
+      "url": "https://4mscompany.com/p.php?c=7&p=916",
+      "label": "4ms: black faceplate, photo of the bare panel used for positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "silver"
+}

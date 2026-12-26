@@ -1,0 +1,310 @@
+{
+  "id": "4ms-company/listen-four",
+  "manufacturer": "4ms Company",
+  "model": "Listen Four",
+  "aliases": [
+    "L4"
+  ],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Four-channel stereo mixer with two panned mono and two stereo channels, its own headphone output and a main output that runs at line or modular level. Useful as the last stage of a patch, and it chains with the other Listen modules for more channels.",
+  "does": [
+    "mixer",
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 200,
+    "minus12Ma": 62,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://4mscompany.com/p.php?c=5&p=813",
+    "label": "Maker page: +12V 200mA worst case with all outputs including headphones shorted (70mA without headphones); -12V 62mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 8,
+      "yMm": 16.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 8,
+      "yMm": 36.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "in3L",
+      "label": "In 3 L",
+      "xMm": 8,
+      "yMm": 56.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "in3R",
+      "label": "In 3 R",
+      "xMm": 22.3,
+      "yMm": 56.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "in4L",
+      "label": "In 4 L",
+      "xMm": 8.2,
+      "yMm": 77.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "in4R",
+      "label": "In 4 R",
+      "xMm": 22.3,
+      "yMm": 77.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "phonesOut",
+      "label": "Headphones",
+      "xMm": 8,
+      "yMm": 93.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "nutColor": "#cbb26a"
+    },
+    {
+      "id": "outL",
+      "label": "Out Left",
+      "xMm": 43.5,
+      "yMm": 99.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "outR",
+      "label": "Out Right",
+      "xMm": 43.5,
+      "yMm": 114.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "pan1",
+      "label": "Pan 1",
+      "xMm": 22.2,
+      "yMm": 16.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "flutes": 8,
+      "mark": "dot",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level1",
+      "label": "Level 1",
+      "xMm": 40.3,
+      "yMm": 20.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "pan2",
+      "label": "Pan 2",
+      "xMm": 22.2,
+      "yMm": 36.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "flutes": 8,
+      "mark": "dot",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2",
+      "xMm": 40.3,
+      "yMm": 41.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level3",
+      "label": "Level 3",
+      "xMm": 39.7,
+      "yMm": 61.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "level4",
+      "label": "Level 4",
+      "xMm": 39.5,
+      "yMm": 81.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "modLine",
+      "label": "Mod. / Line",
+      "xMm": 23.7,
+      "yMm": 90.8,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "Mod.",
+        "Line"
+      ],
+      "axis": "horizontal",
+      "diameterMm": 2.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.2,
+      "travelMm": 4.2
+    },
+    {
+      "id": "phonesLevel",
+      "label": "Headphones Level",
+      "xMm": 8.4,
+      "yMm": 112.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 8,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "flutes": 8,
+      "mark": "dot",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "mainLevel",
+      "label": "Main Level",
+      "xMm": 25.7,
+      "yMm": 107,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 43,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 125.4
+    },
+    {
+      "x": 43,
+      "y": 125.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://4mscompany.com/p.php?c=5&p=813",
+      "label": "4ms product page: size, depth, current, front photo"
+    },
+    {
+      "url": "https://4mscompany.com/LISTEN/manual/Listen-Four-manual-1.0.pdf",
+      "label": "4ms Listen Four manual v1.0: jacks, knobs, switch, lights"
+    },
+    {
+      "url": "https://4mscompany.com/p.php?c=7&p=914",
+      "label": "4ms: black faceplate, photo of the bare panel used for positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "silver"
+}

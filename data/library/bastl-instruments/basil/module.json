@@ -1,0 +1,262 @@
+{
+  "id": "bastl-instruments/basil",
+  "manufacturer": "Bastl Instruments",
+  "model": "Basil",
+  "aliases": ["Basil Delay"],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "Digital stereo delay with freeze, selectable buffer speed, ping-pong feedback and controls for blur, filter and extra taps. Useful for clean echoes, chorus and reverb-like washes, or tuned plucked-string sounds.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 90,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://bastl-instruments.com/eurorack/modules/basil",
+    "label": "Maker page, power: current consumption: +12 V: 90 mA; -12 V: 20 mA"
+  },
+  "ports": [
+    {
+      "id": "spaceCv",
+      "label": "SPACE CV",
+      "xMm": 4.9,
+      "yMm": 69.75,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 4.9,
+      "yMm": 100.8,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 50
+    },
+    {
+      "id": "ctrlCv",
+      "label": "CTRL CV",
+      "xMm": 15.2,
+      "yMm": 100.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "inL",
+      "label": "L IN",
+      "xMm": 25.4,
+      "yMm": 100.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "inR",
+      "label": "R IN",
+      "xMm": 35.4,
+      "yMm": 100.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "delayVoct",
+      "label": "DELAY V/OCT",
+      "xMm": 4.9,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "feedbackCv",
+      "label": "FEEDBACK CV",
+      "xMm": 15.2,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "outL",
+      "label": "L OUT",
+      "xMm": 25.4,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "outR",
+      "label": "R OUT",
+      "xMm": 35.4,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 45
+    }
+  ],
+  "controls": [
+    {
+      "id": "delay",
+      "label": "DELAY",
+      "xMm": 19.8,
+      "yMm": 13.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 15.2,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "faceShare": 0.82
+    },
+    {
+      "id": "delayBtn",
+      "label": "DELAY Button",
+      "xMm": 35.5,
+      "yMm": 19.75,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#17181a"
+    },
+    {
+      "id": "dryWet",
+      "label": "DRY/WET",
+      "xMm": 20.35,
+      "yMm": 33.2,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2,
+      "travelMm": 28.3,
+      "capWidthMm": 4.8,
+      "capLengthMm": 6.6,
+      "axis": "horizontal",
+      "color": "#17181a"
+    },
+    {
+      "id": "speed",
+      "label": "SPEED",
+      "xMm": 5,
+      "yMm": 49.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#17181a"
+    },
+    {
+      "id": "feedback",
+      "label": "FEEDBACK",
+      "xMm": 20,
+      "yMm": 50.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.6,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "faceShare": 0.82
+    },
+    {
+      "id": "freeze",
+      "label": "FREEZE",
+      "xMm": 35.6,
+      "yMm": 49.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#17181a"
+    },
+    {
+      "id": "space",
+      "label": "SPACE",
+      "xMm": 24.1,
+      "yMm": 69.8,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2,
+      "travelMm": 28,
+      "capWidthMm": 4.2,
+      "capLengthMm": 6.6,
+      "angleDeg": 50,
+      "color": "#17181a"
+    },
+    {
+      "id": "spaceBtn",
+      "label": "SPACE Button",
+      "xMm": 4.95,
+      "yMm": 86.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#17181a"
+    },
+    {
+      "id": "ctrl",
+      "label": "CTRL",
+      "xMm": 30.75,
+      "yMm": 88.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "faceShare": 0.82
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://bastl-instruments.com/eurorack/modules/basil",
+      "label": "Bastl product page: name, functions, width, depth, current"
+    },
+    {
+      "url": "https://bastl-instruments.com/files/manual-basil-delay-web.pdf",
+      "label": "Bastl user manual: jacks, controls, directions, ranges"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 2.6
+    },
+    {
+      "x": 33,
+      "y": 2.6
+    },
+    {
+      "x": 7.5,
+      "y": 125.6
+    },
+    {
+      "x": 33,
+      "y": 125.6
+    }
+  ]
+}

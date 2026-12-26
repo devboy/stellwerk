@@ -33,9 +33,7 @@ export type CameraRequest = { serial: number } & (
         | 'up'
         | 'down'
         | 'holder'
-        | 'actual'
-        /** Frames anew what is framed, because what lay over the picture is gone. */
-        | 'refit';
+        | 'actual';
     }
   | { to: 'modules'; instanceIds: readonly string[] }
   /** Makes sure that this stretch of a row can be seen; does nothing if it can already. */

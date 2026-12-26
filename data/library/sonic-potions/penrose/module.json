@@ -1,0 +1,228 @@
+{
+  "id": "sonic-potions/penrose",
+  "manufacturer": "Sonic Potions",
+  "model": "Penrose",
+  "aliases": ["Penrose Quantizer"],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "A pitch quantizer whose active notes are picked on twelve lit buttons, with a trigger input and a gate output on every note change. It keeps sequences and random voltages in a chosen scale.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 2.5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "http://sonic-potions.com/penrose",
+    "label": "Sonic Potions product page: +12V 60mA | -12V 2.5mA"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 7.59,
+      "yMm": 95.21,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.4,
+      "nut": "round",
+      "color": "#1d1d20",
+      "nutColor": "#85868a"
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 22.59,
+      "yMm": 95.21,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.4,
+      "nut": "round",
+      "color": "#1d1d20",
+      "nutColor": "#85868a"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 7.59,
+      "yMm": 111.41,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 9.4,
+      "nut": "round",
+      "color": "#1d1d20",
+      "nutColor": "#85868a"
+    },
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 22.59,
+      "yMm": 111.41,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.4,
+      "nut": "round",
+      "color": "#1d1d20",
+      "nutColor": "#85868a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "noteC",
+      "label": "C",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 7.59,
+      "yMm": 69.72,
+      "diameterMm": 5.8,
+      "color": "#d8dadd",
+      "bezel": "#2a2e36"
+    },
+    {
+      "id": "noteCs",
+      "label": "C#",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 22.74,
+      "yMm": 65.52,
+      "diameterMm": 5.8,
+      "color": "#d8dadd",
+      "bezel": "#2a2e36"
+    },
+    {
+      "id": "noteD",
+      "label": "D",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 7.59,
+      "yMm": 60.43,
+      "diameterMm": 5.8,
+      "color": "#d8dadd",
+      "bezel": "#2a2e36"
+    },
+    {
+      "id": "noteDs",
+      "label": "D#",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 22.74,
+      "yMm": 56.53,
+      "diameterMm": 5.8,
+      "color": "#d8dadd",
+      "bezel": "#2a2e36"
+    },
+    {
+      "id": "noteE",
+      "label": "E",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 7.59,
+      "yMm": 51.43,
+      "diameterMm": 5.8,
+      "color": "#d8dadd",
+      "bezel": "#2a2e36"
+    },
+    {
+      "id": "noteF",
+      "label": "F",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 7.59,
+      "yMm": 42.43,
+      "diameterMm": 5.8,
+      "color": "#d8dadd",
+      "bezel": "#2a2e36"
+    },
+    {
+      "id": "noteFs",
+      "label": "F#",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 22.74,
+      "yMm": 47.53,
+      "diameterMm": 5.8,
+      "color": "#d8dadd",
+      "bezel": "#2a2e36"
+    },
+    {
+      "id": "noteG",
+      "label": "G",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 7.59,
+      "yMm": 33.44,
+      "diameterMm": 5.8,
+      "color": "#d8dadd",
+      "bezel": "#2a2e36"
+    },
+    {
+      "id": "noteGs",
+      "label": "G#",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 22.74,
+      "yMm": 28.94,
+      "diameterMm": 5.8,
+      "color": "#d8dadd",
+      "bezel": "#2a2e36"
+    },
+    {
+      "id": "noteA",
+      "label": "A",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 7.59,
+      "yMm": 24.44,
+      "diameterMm": 5.8,
+      "color": "#d8dadd",
+      "bezel": "#2a2e36"
+    },
+    {
+      "id": "noteAs",
+      "label": "A#",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 22.74,
+      "yMm": 19.94,
+      "diameterMm": 5.8,
+      "color": "#d8dadd",
+      "bezel": "#2a2e36"
+    },
+    {
+      "id": "noteB",
+      "label": "B",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 7.59,
+      "yMm": 15.29,
+      "diameterMm": 5.8,
+      "color": "#d8dadd",
+      "bezel": "#2a2e36"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.29,
+      "y": 3.3
+    },
+    {
+      "x": 7.29,
+      "y": 125.05
+    }
+  ],
+  "sources": [
+    {
+      "url": "http://sonic-potions.com/penrose",
+      "label": "Sonic Potions product page: 6 HP, depth 40 mm, current, front picture"
+    },
+    {
+      "url": "http://sonic-potions.com/penroseManual",
+      "label": "Sonic Potions Penrose manual: jacks, buttons, LED, voltages"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

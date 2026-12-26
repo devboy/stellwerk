@@ -1,0 +1,634 @@
+{
+ "variants": {
+  "after-later-audio/monsoon/white": {
+   "panel": "#c3c8d1",
+   "ink": "#1c1c20",
+   "gold": "#c3a360",
+   "inset": "#2b2b30",
+   "onInk": "#d9dade",
+   "finish": "satin",
+   "goldInk": "#7a5a14"
+  }
+ },
+ "maker": "",
+ "name": "",
+ "screwStyle": "oval",
+ "title": {
+  "at": [
+   28.98,
+   122.3
+  ],
+  "cap": 0.5
+ },
+ "sign": {
+  "at": [
+   31.98,
+   122.3
+  ],
+  "cap": 0.5,
+  "length": 0.5
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 18.85,
+   "y": 13.1,
+   "d": 3,
+   "color": "#c9a98c",
+   "lit": false
+  },
+  {
+   "x": 26.6,
+   "y": 13.1,
+   "d": 3,
+   "color": "#c9a98c",
+   "lit": false
+  },
+  {
+   "x": 34.35,
+   "y": 13.1,
+   "d": 3,
+   "color": "#c9a98c",
+   "lit": false
+  },
+  {
+   "x": 42.15,
+   "y": 13.1,
+   "d": 3,
+   "color": "#c9a98c",
+   "lit": false
+  }
+ ],
+ "print": [
+  {
+   "text": "MONSOON",
+   "at": [
+    30.55,
+    4.6
+   ],
+   "cap": 3.3,
+   "length": 22,
+   "weight": 800,
+   "color": "$goldInk"
+  },
+  {
+   "text": "DISP",
+   "at": [
+    5.6,
+    9.1
+   ],
+   "cap": 2,
+   "length": 6.64,
+   "weight": 800
+  },
+  {
+   "text": "WRITE",
+   "at": [
+    56.5,
+    9.1
+   ],
+   "cap": 2,
+   "length": 8.56,
+   "weight": 800
+  },
+  {
+   "dial": [
+    9.75,
+    28.5
+   ],
+   "r": 7.2,
+   "length": 2.1,
+   "count": 17,
+   "from": -140,
+   "to": 140,
+   "color": "$gold",
+   "weight": 0.4
+  },
+  {
+   "text": "PITCH",
+   "at": [
+    9.75,
+    36.4
+   ],
+   "cap": 2.1,
+   "length": 8.69,
+   "weight": 800
+  },
+  {
+   "dial": [
+    9.75,
+    48.4
+   ],
+   "r": 7.2,
+   "length": 2.1,
+   "count": 17,
+   "from": -140,
+   "to": 140,
+   "color": "$gold",
+   "weight": 0.4
+  },
+  {
+   "text": "IN GAIN",
+   "at": [
+    9.75,
+    56.9
+   ],
+   "cap": 2.1,
+   "length": 10.77,
+   "weight": 800
+  },
+  {
+   "text": "POS",
+   "at": [
+    25.65,
+    61.9
+   ],
+   "cap": 2.2,
+   "length": 6.47,
+   "weight": 800,
+   "color": "$goldInk"
+  },
+  {
+   "text": "DENS",
+   "at": [
+    35.5,
+    61.9
+   ],
+   "cap": 2.2,
+   "length": 8.23,
+   "weight": 800,
+   "color": "$goldInk"
+  },
+  {
+   "text": "SIZE",
+   "at": [
+    45.45,
+    61.9
+   ],
+   "cap": 2.2,
+   "length": 6.91,
+   "weight": 800,
+   "color": "$goldInk"
+  },
+  {
+   "text": "TEXT",
+   "at": [
+    55.35,
+    61.9
+   ],
+   "cap": 2.2,
+   "length": 7.52,
+   "weight": 800,
+   "color": "$goldInk"
+  },
+  {
+   "line": [
+    [
+     27.15,
+     39.9
+    ],
+    [
+     34,
+     39.9
+    ]
+   ],
+   "weight": 0.6,
+   "color": "$gold"
+  },
+  {
+   "line": [
+    [
+     37,
+     39.9
+    ],
+    [
+     43.95,
+     39.9
+    ]
+   ],
+   "weight": 0.6,
+   "color": "$gold"
+  },
+  {
+   "line": [
+    [
+     46.95,
+     39.9
+    ],
+    [
+     53.85,
+     39.9
+    ]
+   ],
+   "weight": 0.6,
+   "color": "$gold"
+  },
+  {
+   "ring": [
+    9.7,
+    73.6
+   ],
+   "r": 4.1,
+   "color": "$gold",
+   "weight": "heavy"
+  },
+  {
+   "line": [
+    [
+     9.7,
+     78.2
+    ],
+    [
+     9.7,
+     79.9
+    ]
+   ],
+   "weight": 0.35
+  },
+  {
+   "box": [
+    6,
+    79.9,
+    7.4,
+    3.4
+   ],
+   "radius": 0.3,
+   "weight": "frame"
+  },
+  {
+   "text": "WET",
+   "at": [
+    9.7,
+    81.65
+   ],
+   "cap": 1.9,
+   "length": 5.55,
+   "weight": 800
+  },
+  {
+   "line": [
+    [
+     9.7,
+     83.3
+    ],
+    [
+     9.7,
+     85.2
+    ]
+   ],
+   "weight": 0.35
+  },
+  {
+   "ring": [
+    23.7,
+    73.6
+   ],
+   "r": 4.1,
+   "color": "$gold",
+   "weight": "heavy"
+  },
+  {
+   "line": [
+    [
+     23.7,
+     78.2
+    ],
+    [
+     23.7,
+     79.9
+    ]
+   ],
+   "weight": 0.35
+  },
+  {
+   "box": [
+    20,
+    79.9,
+    7.4,
+    3.4
+   ],
+   "radius": 0.3,
+   "weight": "frame"
+  },
+  {
+   "text": "PAN",
+   "at": [
+    23.7,
+    81.65
+   ],
+   "cap": 1.9,
+   "length": 5.59,
+   "weight": 800
+  },
+  {
+   "line": [
+    [
+     23.7,
+     83.3
+    ],
+    [
+     23.7,
+     85.2
+    ]
+   ],
+   "weight": 0.35
+  },
+  {
+   "ring": [
+    37.6,
+    73.6
+   ],
+   "r": 4.1,
+   "color": "$gold",
+   "weight": "heavy"
+  },
+  {
+   "line": [
+    [
+     37.6,
+     78.2
+    ],
+    [
+     37.6,
+     79.9
+    ]
+   ],
+   "weight": 0.35
+  },
+  {
+   "box": [
+    33.9,
+    79.9,
+    7.4,
+    3.4
+   ],
+   "radius": 0.3,
+   "weight": "frame"
+  },
+  {
+   "text": "FBK",
+   "at": [
+    37.6,
+    81.65
+   ],
+   "cap": 1.9,
+   "length": 5.15,
+   "weight": 800
+  },
+  {
+   "line": [
+    [
+     37.6,
+     83.3
+    ],
+    [
+     37.6,
+     85.2
+    ]
+   ],
+   "weight": 0.35
+  },
+  {
+   "ring": [
+    51.7,
+    73.6
+   ],
+   "r": 4.1,
+   "color": "$gold",
+   "weight": "heavy"
+  },
+  {
+   "line": [
+    [
+     51.7,
+     78.2
+    ],
+    [
+     51.7,
+     79.9
+    ]
+   ],
+   "weight": 0.35
+  },
+  {
+   "box": [
+    48,
+    79.9,
+    7.4,
+    3.4
+   ],
+   "radius": 0.3,
+   "weight": "frame"
+  },
+  {
+   "text": "RVB",
+   "at": [
+    51.7,
+    81.65
+   ],
+   "cap": 1.9,
+   "length": 5.59,
+   "weight": 800
+  },
+  {
+   "line": [
+    [
+     51.7,
+     83.3
+    ],
+    [
+     51.7,
+     85.2
+    ]
+   ],
+   "weight": 0.35
+  },
+  {
+   "text": "V/OCT",
+   "at": [
+    5.6,
+    105.7
+   ],
+   "cap": 1.9,
+   "length": 8.19,
+   "weight": 800
+  },
+  {
+   "text": "TRIG",
+   "at": [
+    15.35,
+    105.7
+   ],
+   "cap": 1.9,
+   "length": 6,
+   "weight": 800
+  },
+  {
+   "text": "POS",
+   "at": [
+    25.5,
+    105.7
+   ],
+   "cap": 1.9,
+   "length": 5.59,
+   "weight": 800
+  },
+  {
+   "text": "DENS",
+   "at": [
+    35.85,
+    105.7
+   ],
+   "cap": 1.9,
+   "length": 7.11,
+   "weight": 800
+  },
+  {
+   "text": "SIZE",
+   "at": [
+    45.9,
+    105.7
+   ],
+   "cap": 1.9,
+   "length": 5.97,
+   "weight": 800
+  },
+  {
+   "text": "TEXT",
+   "at": [
+    55.8,
+    105.7
+   ],
+   "cap": 1.9,
+   "length": 6.5,
+   "weight": 800
+  },
+  {
+   "text": "L IN R",
+   "at": [
+    10.2,
+    117.85
+   ],
+   "cap": 2,
+   "length": 7.98,
+   "weight": 800
+  },
+  {
+   "text": "FREEZE",
+   "at": [
+    30.7,
+    117.85
+   ],
+   "cap": 2,
+   "length": 10.22,
+   "weight": 800
+  },
+  {
+   "box": [
+    41.3,
+    107.3,
+    18.9,
+    13.3
+   ],
+   "radius": 1.2,
+   "color": "$gold",
+   "weight": "rule"
+  },
+  {
+   "line": [
+    [
+     41.3,
+     116.4
+    ],
+    [
+     60.2,
+     116.4
+    ]
+   ],
+   "color": "$gold",
+   "weight": 0.35
+  },
+  {
+   "text": "L",
+   "at": [
+    44.3,
+    118.6
+   ],
+   "cap": 2,
+   "length": 1.5,
+   "weight": 800,
+   "color": "$goldInk"
+  },
+  {
+   "text": "OUT",
+   "at": [
+    50.5,
+    118.6
+   ],
+   "cap": 2,
+   "length": 5.56,
+   "weight": 800,
+   "color": "$goldInk"
+  },
+  {
+   "text": "R",
+   "at": [
+    57,
+    118.6
+   ],
+   "cap": 2,
+   "length": 1.96,
+   "weight": 800,
+   "color": "$goldInk"
+  },
+  {
+   "box": [
+    3.3,
+    0.6,
+    8,
+    4.6
+   ],
+   "radius": 2.3,
+   "color": "$gold",
+   "weight": "heavy"
+  },
+  {
+   "box": [
+    49.6,
+    0.6,
+    8,
+    4.6
+   ],
+   "radius": 2.3,
+   "color": "$gold",
+   "weight": "heavy"
+  },
+  {
+   "box": [
+    3.8,
+    122.8,
+    8,
+    4.6
+   ],
+   "radius": 2.3,
+   "color": "$gold",
+   "weight": "heavy"
+  },
+  {
+   "box": [
+    49.4,
+    122.8,
+    8,
+    4.6
+   ],
+   "radius": 2.3,
+   "color": "$gold",
+   "weight": "heavy"
+  }
+ ]
+}

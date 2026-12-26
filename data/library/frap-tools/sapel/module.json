@@ -1,0 +1,729 @@
+{
+  "id": "frap-tools/sapel",
+  "manufacturer": "Frap Tools",
+  "model": "SAPÈL",
+  "aliases": ["Sapel"],
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "An analogue random source with two identical sections of clocks, quantized and unquantized stepped voltages and fluctuating voltages, plus four colours of noise. It adds controlled chance to melodies, rhythm and timbre.",
+  "does": [
+    "modulation",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 250,
+    "minus12Ma": 170,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://frap.tools/docs/MANUALONE.pdf",
+    "label": "Maker manual (Manualone), SAPÈL specifications: current draw 250 mA on +12 V and 170 mA on -12 V."
+  },
+  "ports": [
+    {
+      "id": "yPowCv",
+      "label": "Yellow 2n value CV",
+      "xMm": 7.39,
+      "yMm": 13.67,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "yIncCv",
+      "label": "Yellow n+1 value CV",
+      "xMm": 14.74,
+      "yMm": 24.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "yFlucCv",
+      "label": "Yellow rate of change CV",
+      "xMm": 7.39,
+      "yMm": 35.31,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "yClockIn",
+      "label": "Yellow clock input",
+      "xMm": 14.74,
+      "yMm": 46.12,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8
+    },
+    {
+      "id": "yModIn",
+      "label": "Yellow gate/CV",
+      "xMm": 22.36,
+      "yMm": 56.94,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "yPow",
+      "label": "Yellow 2n out",
+      "xMm": 68.39,
+      "yMm": 13.67,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "yInc",
+      "label": "Yellow n+1 out",
+      "xMm": 76.18,
+      "yMm": 24.58,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "yFluc",
+      "label": "Yellow fluctuating out",
+      "xMm": 68.39,
+      "yMm": 35.31,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "ySh",
+      "label": "Yellow S&H out",
+      "xMm": 76.18,
+      "yMm": 46.12,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "yRandom",
+      "label": "Yellow random clock",
+      "xMm": 68.39,
+      "yMm": 56.94,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "yClock",
+      "label": "Yellow main clock",
+      "xMm": 83.79,
+      "yMm": 56.94,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8
+    },
+    {
+      "id": "gPowCv",
+      "label": "Green 2n value CV",
+      "xMm": 7.39,
+      "yMm": 114.74,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "gIncCv",
+      "label": "Green n+1 value CV",
+      "xMm": 14.74,
+      "yMm": 104.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "gFlucCv",
+      "label": "Green rate of change CV",
+      "xMm": 7.39,
+      "yMm": 93.28,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "gClockIn",
+      "label": "Green clock input",
+      "xMm": 14.74,
+      "yMm": 82.12,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8
+    },
+    {
+      "id": "gModIn",
+      "label": "Green gate/CV",
+      "xMm": 22.36,
+      "yMm": 71.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "gPow",
+      "label": "Green 2n out",
+      "xMm": 68.39,
+      "yMm": 114.74,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "gInc",
+      "label": "Green n+1 out",
+      "xMm": 76.18,
+      "yMm": 104.1,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "gFluc",
+      "label": "Green fluctuating out",
+      "xMm": 68.39,
+      "yMm": 93.28,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "gSh",
+      "label": "Green S&H out",
+      "xMm": 76.18,
+      "yMm": 82.29,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "gRandom",
+      "label": "Green random clock",
+      "xMm": 68.39,
+      "yMm": 71.3,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "gClock",
+      "label": "Green main clock",
+      "xMm": 83.79,
+      "yMm": 71.3,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8
+    },
+    {
+      "id": "blue",
+      "label": "Blue noise",
+      "xMm": 84.14,
+      "yMm": 13.67,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "white",
+      "label": "White noise",
+      "xMm": 84.14,
+      "yMm": 35.31,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "pink",
+      "label": "Pink noise",
+      "xMm": 84.14,
+      "yMm": 93.28,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "red",
+      "label": "Red noise",
+      "xMm": 84.14,
+      "yMm": 114.74,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "yPowValue",
+      "label": "Yellow 2n value",
+      "xMm": 27.89,
+      "yMm": 13.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "yIncValue",
+      "label": "Yellow n+1 value",
+      "xMm": 44.77,
+      "yMm": 24.75,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "yFlucRate",
+      "label": "Yellow rate of change",
+      "xMm": 27.89,
+      "yMm": 35.82,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "yRate",
+      "label": "Yellow clock rate",
+      "xMm": 39.84,
+      "yMm": 55.21,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "yProb",
+      "label": "Yellow probability distribution",
+      "xMm": 56.02,
+      "yMm": 56.94,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6,
+      "color": "#161618",
+      "bodyColor": "#0e0e10",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "yButton",
+      "label": "Yellow S&H",
+      "xMm": 6.95,
+      "yMm": 56.94,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "color": "#ffe02a",
+      "diameterMm": 9,
+      "capFinish": "plastic",
+      "bezel": "#e6a81c"
+    },
+    {
+      "id": "ySingle",
+      "label": "Yellow single/both clock",
+      "xMm": 46.93,
+      "yMm": 46.12,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.6,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#141415",
+      "options": [
+        "single",
+        "both"
+      ],
+      "default": "single"
+    },
+    {
+      "id": "yModMode",
+      "label": "Yellow gate/CV mode",
+      "xMm": 27.03,
+      "yMm": 48.37,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.6,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#141415",
+      "options": [
+        "gate",
+        "off",
+        "rate CV"
+      ],
+      "default": "off",
+      "axis": "horizontal"
+    },
+    {
+      "id": "yRandomMode",
+      "label": "Yellow random clock mode",
+      "xMm": 76.18,
+      "yMm": 56.94,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.6,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#141415",
+      "options": [
+        "subtract",
+        "add"
+      ],
+      "default": "add"
+    },
+    {
+      "id": "yPowDist",
+      "label": "Yellow 2n distribution",
+      "xMm": 56.45,
+      "yMm": 15.4,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.6,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#141415",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "axis": "horizontal"
+    },
+    {
+      "id": "yIncDist",
+      "label": "Yellow n+1 distribution",
+      "xMm": 56.45,
+      "yMm": 26.13,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.6,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#141415",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "axis": "horizontal"
+    },
+    {
+      "id": "yFlucDist",
+      "label": "Yellow fluctuating distribution",
+      "xMm": 56.45,
+      "yMm": 37.04,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.6,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#141415",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "axis": "horizontal"
+    },
+    {
+      "id": "yShDist",
+      "label": "Yellow S&H distribution",
+      "xMm": 56.45,
+      "yMm": 47.77,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.6,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#141415",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "axis": "horizontal"
+    },
+    {
+      "id": "gPowValue",
+      "label": "Green 2n value",
+      "xMm": 29.02,
+      "yMm": 111.11,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "gIncValue",
+      "label": "Green n+1 value",
+      "xMm": 44.77,
+      "yMm": 99.17,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "gFlucRate",
+      "label": "Green rate of change",
+      "xMm": 27.89,
+      "yMm": 90.51,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "gRate",
+      "label": "Green clock rate",
+      "xMm": 39.32,
+      "yMm": 72.77,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#1a1b1d",
+      "bodyColor": "#101012",
+      "capFinish": "metal",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "gProb",
+      "label": "Green probability distribution",
+      "xMm": 56.02,
+      "yMm": 71.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6,
+      "color": "#161618",
+      "bodyColor": "#0e0e10",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "gButton",
+      "label": "Green S&H",
+      "xMm": 6.95,
+      "yMm": 71.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "color": "#2ee86c",
+      "diameterMm": 9,
+      "capFinish": "plastic",
+      "bezel": "#17a548"
+    },
+    {
+      "id": "gSingle",
+      "label": "Green single/both clock",
+      "xMm": 46.93,
+      "yMm": 82.03,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.6,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#141415",
+      "options": [
+        "both",
+        "single"
+      ],
+      "default": "single"
+    },
+    {
+      "id": "gModMode",
+      "label": "Green gate/CV mode",
+      "xMm": 26.86,
+      "yMm": 79.87,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.6,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#141415",
+      "options": [
+        "gate",
+        "off",
+        "rate CV"
+      ],
+      "default": "off",
+      "axis": "horizontal"
+    },
+    {
+      "id": "gRandomMode",
+      "label": "Green random clock mode",
+      "xMm": 76.18,
+      "yMm": 71.3,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.6,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#141415",
+      "options": [
+        "subtract",
+        "add"
+      ],
+      "default": "add"
+    },
+    {
+      "id": "gPowDist",
+      "label": "Green 2n distribution",
+      "xMm": 56.45,
+      "yMm": 116.47,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.6,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#141415",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "axis": "horizontal"
+    },
+    {
+      "id": "gIncDist",
+      "label": "Green n+1 distribution",
+      "xMm": 56.45,
+      "yMm": 105.66,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.6,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#141415",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "axis": "horizontal"
+    },
+    {
+      "id": "gFlucDist",
+      "label": "Green fluctuating distribution",
+      "xMm": 56.45,
+      "yMm": 94.67,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.6,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#141415",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "axis": "horizontal"
+    },
+    {
+      "id": "gShDist",
+      "label": "Green S&H distribution",
+      "xMm": 56.45,
+      "yMm": 83.94,
+      "kind": "switch",
+      "physicalType": "slide",
+      "diameterMm": 2.6,
+      "travelMm": 3,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#141415",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "axis": "horizontal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://frap.tools/products/sapel/",
+      "label": "Maker product page: front picture"
+    },
+    {
+      "url": "https://frap.tools/docs/MANUALONE.pdf",
+      "label": "Maker manual (rev. 12, May 2024), SAPÈL chapter: panel legend, switches, width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.56,
+      "y": 3.12
+    },
+    {
+      "x": 83.79,
+      "y": 3.12
+    },
+    {
+      "x": 7.39,
+      "y": 125.73
+    },
+    {
+      "x": 83.79,
+      "y": 125.73
+    }
+  ]
+}

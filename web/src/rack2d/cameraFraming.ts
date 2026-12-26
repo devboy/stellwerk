@@ -4,7 +4,7 @@ import type { CameraStore } from './cameraStore';
 import { ROW_GUTTER_PX, RULER_PX } from './annotations';
 import { scaled } from '../design/scale';
 import { coveredEdges } from '../views/covered';
-import type { RackLayout } from './rackLayout';
+import { union, type RackLayout } from './rackLayout';
 
 const MARGIN_PX = 20;
 /** The hint line lies over the canvas, though it only says so while it is there. */
@@ -27,6 +27,9 @@ export function coveredStage(canvas: Element): Insets {
   };
 }
 
+/** A camera that was put around something: these modules, or with none the whole rack. */
+export type Framed = { instanceIds: readonly string[]; camera: Camera };
+
 /** The ways the camera is put somewhere: over the whole rack, around a part of it, or closer and further. */
 export function cameraFraming(
   store: CameraStore,
@@ -36,8 +39,15 @@ export function cameraFraming(
 ) {
   /** Jumps to a place, as far as the rack stays in the picture there. */
   const fly = (camera: Camera) => store.flyTo(keepInView(camera, store.limits), animated);
-  return {
+  const framing = {
     fly,
+    /** The camera that shows these modules, or with none of them there the whole rack. */
+    shot(instanceIds: readonly string[]): Framed {
+      const found = instanceIds.flatMap(id => layout.current.modules.get(id) ?? []);
+      return found.length
+        ? { instanceIds, camera: keepInView(framing.around(found.reduce(union)), store.limits) }
+        : { instanceIds: [], camera: framing.whole() };
+    },
     /** The camera that shows the whole rack. */
     whole(): Camera {
       const { view } = store.stage,
@@ -72,5 +82,6 @@ export function cameraFraming(
       );
     },
   };
+  return framing;
 }
 export type CameraFraming = ReturnType<typeof cameraFraming>;

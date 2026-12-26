@@ -1,0 +1,868 @@
+{
+  "id": "industrial-music-electronics/stillson-hammer-mkii",
+  "manufacturer": "Industrial Music Electronics",
+  "model": "Stillson Hammer Mk II",
+  "aliases": ["Stillson Hammer MK2", "HM1974-2"],
+  "variant": "",
+  "hp": 32,
+  "panelHeightMm": 128.5,
+  "description": "Four-track CV and gate sequencer with sixteen sliders, per-step slides, bursts and delays, a quantizer, preset memory and two assignable controllers. Built for reshaping sequences by hand while playing live.",
+  "does": [
+    "sequencer"
+  ],
+  "ports": [
+    {
+      "id": "extClk",
+      "label": "EXT CLK",
+      "xMm": 6.75,
+      "yMm": 14.3,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "runIn",
+      "label": "RUN/STOP",
+      "xMm": 21.99,
+      "yMm": 14.3,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "resetOut",
+      "label": "RESET out",
+      "xMm": 35.85,
+      "yMm": 14.3,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "resetIn",
+      "label": "RESET in",
+      "xMm": 47.89,
+      "yMm": 14.3,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "clockCv",
+      "label": "Clock CV IN",
+      "xMm": 6.33,
+      "yMm": 32.42,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "memoryCv",
+      "label": "Memory CV",
+      "xMm": 97.99,
+      "yMm": 34.98,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cvA",
+      "label": "CV IN A",
+      "xMm": 5.79,
+      "yMm": 52.56,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cvB",
+      "label": "CV IN B",
+      "xMm": 5.69,
+      "yMm": 66.42,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv1",
+      "label": "CV OUT I",
+      "xMm": 104.17,
+      "yMm": 16.22,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv2",
+      "label": "CV OUT II",
+      "xMm": 117.28,
+      "yMm": 16.22,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv3",
+      "label": "CV OUT III",
+      "xMm": 130.07,
+      "yMm": 16.22,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv4",
+      "label": "CV OUT IV",
+      "xMm": 143.39,
+      "yMm": 16.22,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "clkOut",
+      "label": "CLK OUT",
+      "xMm": 155.65,
+      "yMm": 16,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "gate1",
+      "label": "GATE OUT I",
+      "xMm": 110.56,
+      "yMm": 26.66,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "gate2",
+      "label": "GATE OUT II",
+      "xMm": 124.1,
+      "yMm": 26.66,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "gate3",
+      "label": "GATE OUT III",
+      "xMm": 136.68,
+      "yMm": 26.66,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "gate4",
+      "label": "GATE OUT IV",
+      "xMm": 149.15,
+      "yMm": 26.66,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "runStop",
+      "label": "RUN/STOP",
+      "xMm": 22.53,
+      "yMm": 24.21,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#f2a0a4",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "transportOptions",
+      "label": "Transport options",
+      "xMm": 35.42,
+      "yMm": 24.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d9d6cf",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 48.43,
+      "yMm": 23.46,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d9d6cf",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "clockAttenuverter",
+      "label": "Clock CV amount",
+      "xMm": 19.86,
+      "yMm": 39.34,
+      "kind": "knob",
+      "diameterMm": 11,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      },
+      "default": 5
+    },
+    {
+      "id": "clockMode",
+      "label": "MODE",
+      "xMm": 35,
+      "yMm": 37,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d9d6cf",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "clock",
+      "label": "Clock",
+      "xMm": 51.62,
+      "yMm": 39.13,
+      "kind": "knob",
+      "diameterMm": 15,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "copyPaste",
+      "label": "COPY/PASTE",
+      "xMm": 67.82,
+      "yMm": 32.31,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d9d6cf",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "loadCompare",
+      "label": "LOAD/COMPARE",
+      "xMm": 77.84,
+      "yMm": 32.31,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d9d6cf",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "save",
+      "label": "SAVE",
+      "xMm": 87.97,
+      "yMm": 32.31,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d9d6cf",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "assignA",
+      "label": "A",
+      "xMm": 14.11,
+      "yMm": 51.92,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d9d6cf",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "controllerA",
+      "label": "Controller A",
+      "xMm": 32.97,
+      "yMm": 56.72,
+      "kind": "knob",
+      "diameterMm": 15.6,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "controllerB",
+      "label": "Controller B",
+      "xMm": 56.74,
+      "yMm": 60.45,
+      "kind": "knob",
+      "diameterMm": 15.4,
+      "color": "#ff6a2a",
+      "bodyColor": "#1d1d21",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#ff6a2a",
+      "faceShare": 0.66,
+      "skirt": {
+        "color": "#1d1d21",
+        "knob": 0.9
+      },
+      "default": 5
+    },
+    {
+      "id": "assignB",
+      "label": "B",
+      "xMm": 14.11,
+      "yMm": 60.77,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d9d6cf",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "track1",
+      "label": "Track I",
+      "xMm": 69.74,
+      "yMm": 54.27,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#f2a0a4",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "track2",
+      "label": "Track II",
+      "xMm": 78.59,
+      "yMm": 54.27,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d9d6cf",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "track3",
+      "label": "Track III",
+      "xMm": 86.8,
+      "yMm": 54.27,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d9d6cf",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "track4",
+      "label": "Track IV",
+      "xMm": 95.22,
+      "yMm": 54.27,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d9d6cf",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "pageCv",
+      "label": "CV",
+      "xMm": 111.42,
+      "yMm": 40.52,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#f2a0a4",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "pageGate",
+      "label": "GATE",
+      "xMm": 132.52,
+      "yMm": 40.73,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d9d6cf",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "init",
+      "label": "INIT",
+      "xMm": 147.65,
+      "yMm": 40.62,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d9d6cf",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "pageSlide",
+      "label": "SLIDE",
+      "xMm": 106.41,
+      "yMm": 49.36,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d9d6cf",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "pageSpeed",
+      "label": "SPEED",
+      "xMm": 116.11,
+      "yMm": 49.36,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d9d6cf",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "pageCount",
+      "label": "COUNT",
+      "xMm": 127.4,
+      "yMm": 49.36,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d9d6cf",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "pageDelay",
+      "label": "DELAY",
+      "xMm": 137.21,
+      "yMm": 49.36,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d9d6cf",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "random",
+      "label": "RANDOM",
+      "xMm": 155.01,
+      "yMm": 48.94,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d9d6cf",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "rangeLeft",
+      "label": "RANGE left",
+      "xMm": 110.78,
+      "yMm": 61.94,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d9d6cf",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "rangeRight",
+      "label": "RANGE right",
+      "xMm": 121.22,
+      "yMm": 61.94,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d9d6cf",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "shift",
+      "label": "SHIFT",
+      "xMm": 134.23,
+      "yMm": 61.73,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d9d6cf",
+      "bezel": "#cfcecf"
+    },
+    {
+      "id": "encoder",
+      "label": "Encoder",
+      "xMm": 152.02,
+      "yMm": 62.15,
+      "kind": "encoder",
+      "diameterMm": 13.8,
+      "color": "#1d1d21",
+      "bodyColor": "#1d1d21",
+      "grip": "knurled",
+      "mark": "none"
+    },
+    {
+      "id": "step1",
+      "label": "Step 1",
+      "xMm": 8.46,
+      "yMm": 95.6,
+      "kind": "fader",
+      "default": 2,
+      "diameterMm": 3,
+      "travelMm": 37.3,
+      "capWidthMm": 3.2,
+      "capLengthMm": 6,
+      "color": "#1d1d21",
+      "grip": "lit",
+      "markColor": "#d0d2d6"
+    },
+    {
+      "id": "step2",
+      "label": "Step 2",
+      "xMm": 18.26,
+      "yMm": 95.6,
+      "kind": "fader",
+      "default": 2,
+      "diameterMm": 3,
+      "travelMm": 37.3,
+      "capWidthMm": 3.2,
+      "capLengthMm": 6,
+      "color": "#1d1d21",
+      "grip": "lit",
+      "markColor": "#d0d2d6"
+    },
+    {
+      "id": "step3",
+      "label": "Step 3",
+      "xMm": 27.86,
+      "yMm": 95.6,
+      "kind": "fader",
+      "default": 2,
+      "diameterMm": 3,
+      "travelMm": 37.3,
+      "capWidthMm": 3.2,
+      "capLengthMm": 6,
+      "color": "#1d1d21",
+      "grip": "lit",
+      "markColor": "#d0d2d6"
+    },
+    {
+      "id": "step4",
+      "label": "Step 4",
+      "xMm": 37.55,
+      "yMm": 95.6,
+      "kind": "fader",
+      "default": 2,
+      "diameterMm": 3,
+      "travelMm": 37.3,
+      "capWidthMm": 3.2,
+      "capLengthMm": 6,
+      "color": "#1d1d21",
+      "grip": "lit",
+      "markColor": "#d0d2d6"
+    },
+    {
+      "id": "step5",
+      "label": "Step 5",
+      "xMm": 47.15,
+      "yMm": 95.6,
+      "kind": "fader",
+      "default": 2,
+      "diameterMm": 3,
+      "travelMm": 37.3,
+      "capWidthMm": 3.2,
+      "capLengthMm": 6,
+      "color": "#1d1d21",
+      "grip": "lit",
+      "markColor": "#d0d2d6"
+    },
+    {
+      "id": "step6",
+      "label": "Step 6",
+      "xMm": 57.06,
+      "yMm": 95.6,
+      "kind": "fader",
+      "default": 2,
+      "diameterMm": 3,
+      "travelMm": 37.3,
+      "capWidthMm": 3.2,
+      "capLengthMm": 6,
+      "color": "#1d1d21",
+      "grip": "lit",
+      "markColor": "#d0d2d6"
+    },
+    {
+      "id": "step7",
+      "label": "Step 7",
+      "xMm": 66.65,
+      "yMm": 95.6,
+      "kind": "fader",
+      "default": 2,
+      "diameterMm": 3,
+      "travelMm": 37.3,
+      "capWidthMm": 3.2,
+      "capLengthMm": 6,
+      "color": "#1d1d21",
+      "grip": "lit",
+      "markColor": "#d0d2d6"
+    },
+    {
+      "id": "step8",
+      "label": "Step 8",
+      "xMm": 76.35,
+      "yMm": 95.6,
+      "kind": "fader",
+      "default": 2,
+      "diameterMm": 3,
+      "travelMm": 37.3,
+      "capWidthMm": 3.2,
+      "capLengthMm": 6,
+      "color": "#1d1d21",
+      "grip": "lit",
+      "markColor": "#d0d2d6"
+    },
+    {
+      "id": "step9",
+      "label": "Step 9",
+      "xMm": 86.26,
+      "yMm": 95.6,
+      "kind": "fader",
+      "default": 2,
+      "diameterMm": 3,
+      "travelMm": 37.3,
+      "capWidthMm": 3.2,
+      "capLengthMm": 6,
+      "color": "#1d1d21",
+      "grip": "lit",
+      "markColor": "#d0d2d6"
+    },
+    {
+      "id": "step10",
+      "label": "Step 10",
+      "xMm": 96.07,
+      "yMm": 95.6,
+      "kind": "fader",
+      "default": 2,
+      "diameterMm": 3,
+      "travelMm": 37.3,
+      "capWidthMm": 3.2,
+      "capLengthMm": 6,
+      "color": "#1d1d21",
+      "grip": "lit",
+      "markColor": "#d0d2d6"
+    },
+    {
+      "id": "step11",
+      "label": "Step 11",
+      "xMm": 105.77,
+      "yMm": 95.6,
+      "kind": "fader",
+      "default": 2,
+      "diameterMm": 3,
+      "travelMm": 37.3,
+      "capWidthMm": 3.2,
+      "capLengthMm": 6,
+      "color": "#1d1d21",
+      "grip": "lit",
+      "markColor": "#d0d2d6"
+    },
+    {
+      "id": "step12",
+      "label": "Step 12",
+      "xMm": 115.68,
+      "yMm": 95.6,
+      "kind": "fader",
+      "default": 2,
+      "diameterMm": 3,
+      "travelMm": 37.3,
+      "capWidthMm": 3.2,
+      "capLengthMm": 6,
+      "color": "#1d1d21",
+      "grip": "lit",
+      "markColor": "#d0d2d6"
+    },
+    {
+      "id": "step13",
+      "label": "Step 13",
+      "xMm": 125.59,
+      "yMm": 95.6,
+      "kind": "fader",
+      "default": 2,
+      "diameterMm": 3,
+      "travelMm": 37.3,
+      "capWidthMm": 3.2,
+      "capLengthMm": 6,
+      "color": "#1d1d21",
+      "grip": "lit",
+      "markColor": "#d0d2d6"
+    },
+    {
+      "id": "step14",
+      "label": "Step 14",
+      "xMm": 135.61,
+      "yMm": 95.6,
+      "kind": "fader",
+      "default": 2,
+      "diameterMm": 3,
+      "travelMm": 37.3,
+      "capWidthMm": 3.2,
+      "capLengthMm": 6,
+      "color": "#1d1d21",
+      "grip": "lit",
+      "markColor": "#d0d2d6"
+    },
+    {
+      "id": "step15",
+      "label": "Step 15",
+      "xMm": 145.31,
+      "yMm": 95.6,
+      "kind": "fader",
+      "default": 2,
+      "diameterMm": 3,
+      "travelMm": 37.3,
+      "capWidthMm": 3.2,
+      "capLengthMm": 6,
+      "color": "#1d1d21",
+      "grip": "lit",
+      "markColor": "#d0d2d6"
+    },
+    {
+      "id": "step16",
+      "label": "Step 16",
+      "xMm": 155.22,
+      "yMm": 95.6,
+      "kind": "fader",
+      "default": 2,
+      "diameterMm": 3,
+      "travelMm": 37.3,
+      "capWidthMm": 3.2,
+      "capLengthMm": 6,
+      "color": "#1d1d21",
+      "grip": "lit",
+      "markColor": "#d0d2d6"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.92,
+      "y": 3.43
+    },
+    {
+      "x": 155.97,
+      "y": 3.21
+    },
+    {
+      "x": 7.92,
+      "y": 125.78
+    },
+    {
+      "x": 155.97,
+      "y": 125.57
+    }
+  ],
+  "screens": [
+    {
+      "x": 58.12,
+      "y": 13.23,
+      "width": 39.86,
+      "height": 13.96,
+      "color": "#2a0306"
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 8.46,
+      "y": 116.62,
+      "diameterMm": 3.6
+    },
+    {
+      "x": 47.25,
+      "y": 116.62,
+      "diameterMm": 3.6
+    },
+    {
+      "x": 86.26,
+      "y": 116.62,
+      "diameterMm": 3.6
+    },
+    {
+      "x": 125.81,
+      "y": 116.4,
+      "diameterMm": 3.6
+    },
+    {
+      "x": 159.91,
+      "y": 70.57,
+      "diameterMm": 3.6,
+      "drive": "hex"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.industrialmusicelectronics.com/products/stillson-hammer-mkii/",
+      "label": "Maker product page: identity, functions; front picture used to place parts"
+    },
+    {
+      "url": "https://schneidersladen.de/en/industrial-music-electronics-stillson-hammer-mk2",
+      "label": "Dealer page (SchneidersLaden): 32 HP, which the maker does not state"
+    },
+    {
+      "url": "https://www.industrialmusicelectronics.com/products/stillson-hammer-mkii/stillsonMK2manual20.pdf",
+      "label": "Maker manual 2.0: controls, jacks, voltages"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

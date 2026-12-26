@@ -1,0 +1,420 @@
+{
+  "id": "erogenous-tones/levit8",
+  "manufacturer": "Erogenous Tones",
+  "model": "LEVIT8",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 29,
+  "description": "Eight channels that attenuate, boost up to about twice or give offset voltages, with inverters on the even-numbered ones. Switches at channels 4 and 8 turn it into one or two four-input mixers, or one eight-input mixer.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://schneidersladen.de/en/erogenous-tones-levit8",
+    "label": "Dealer page (SchneidersLaden): +12V 50, -12V 50 (mA)"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 5.4,
+      "yMm": 14.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 5.4,
+      "yMm": 28.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 5.4,
+      "yMm": 42.85,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 5.4,
+      "yMm": 56.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in5",
+      "label": "IN 5",
+      "xMm": 5.4,
+      "yMm": 70.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in6",
+      "label": "IN 6",
+      "xMm": 5.4,
+      "yMm": 84.95,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in7",
+      "label": "IN 7",
+      "xMm": 5.4,
+      "yMm": 98.95,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in8",
+      "label": "IN 8",
+      "xMm": 5.4,
+      "yMm": 113.0,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 45.5,
+      "yMm": 14.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 45.5,
+      "yMm": 28.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 45.5,
+      "yMm": 42.85,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 45.5,
+      "yMm": 56.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out5",
+      "label": "OUT 5",
+      "xMm": 45.5,
+      "yMm": 70.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out6",
+      "label": "OUT 6",
+      "xMm": 45.5,
+      "yMm": 84.95,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out7",
+      "label": "OUT 7",
+      "xMm": 45.5,
+      "yMm": 98.95,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out8",
+      "label": "OUT 8",
+      "xMm": 45.5,
+      "yMm": 113.0,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain1",
+      "label": "Gain 1",
+      "xMm": 25.4,
+      "yMm": 14.8,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 9.8,
+      "color": "#222225",
+      "bodyColor": "#222225",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "gain2",
+      "label": "Gain 2",
+      "xMm": 25.4,
+      "yMm": 28.8,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 9.8,
+      "color": "#222225",
+      "bodyColor": "#222225",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "gain3",
+      "label": "Gain 3",
+      "xMm": 25.4,
+      "yMm": 42.85,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 9.8,
+      "color": "#222225",
+      "bodyColor": "#222225",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "gain4",
+      "label": "Gain 4",
+      "xMm": 25.4,
+      "yMm": 56.9,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 9.8,
+      "color": "#222225",
+      "bodyColor": "#222225",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "gain5",
+      "label": "Gain 5",
+      "xMm": 25.4,
+      "yMm": 70.9,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 9.8,
+      "color": "#222225",
+      "bodyColor": "#222225",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "gain6",
+      "label": "Gain 6",
+      "xMm": 25.4,
+      "yMm": 84.95,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 9.8,
+      "color": "#222225",
+      "bodyColor": "#222225",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "gain7",
+      "label": "Gain 7",
+      "xMm": 25.4,
+      "yMm": 98.95,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 9.8,
+      "color": "#222225",
+      "bodyColor": "#222225",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "gain8",
+      "label": "Gain 8",
+      "xMm": 25.4,
+      "yMm": 113.0,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 9.8,
+      "color": "#222225",
+      "bodyColor": "#222225",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "inv2",
+      "label": "INV 2",
+      "xMm": 13.5,
+      "yMm": 26.55,
+      "kind": "switch",
+      "physicalType": "slide",
+      "travelMm": 4.6,
+      "diameterMm": 3.7,
+      "capWidthMm": 3.4,
+      "capLengthMm": 2.6,
+      "color": "#19191b",
+      "options": [
+        "normal",
+        "INV"
+      ],
+      "default": "normal"
+    },
+    {
+      "id": "inv4",
+      "label": "INV 4",
+      "xMm": 13.5,
+      "yMm": 54.65,
+      "kind": "switch",
+      "physicalType": "slide",
+      "travelMm": 4.6,
+      "diameterMm": 3.7,
+      "capWidthMm": 3.4,
+      "capLengthMm": 2.6,
+      "color": "#19191b",
+      "options": [
+        "normal",
+        "INV"
+      ],
+      "default": "normal"
+    },
+    {
+      "id": "inv6",
+      "label": "INV 6",
+      "xMm": 13.5,
+      "yMm": 82.7,
+      "kind": "switch",
+      "physicalType": "slide",
+      "travelMm": 4.6,
+      "diameterMm": 3.7,
+      "capWidthMm": 3.4,
+      "capLengthMm": 2.6,
+      "color": "#19191b",
+      "options": [
+        "normal",
+        "INV"
+      ],
+      "default": "normal"
+    },
+    {
+      "id": "inv8",
+      "label": "INV 8",
+      "xMm": 13.5,
+      "yMm": 110.75,
+      "kind": "switch",
+      "physicalType": "slide",
+      "travelMm": 4.6,
+      "diameterMm": 3.7,
+      "capWidthMm": 3.4,
+      "capLengthMm": 2.6,
+      "color": "#19191b",
+      "options": [
+        "normal",
+        "INV"
+      ],
+      "default": "normal"
+    },
+    {
+      "id": "mix4",
+      "label": "MIX 4",
+      "xMm": 37.4,
+      "yMm": 54.65,
+      "kind": "switch",
+      "physicalType": "slide",
+      "travelMm": 4.6,
+      "diameterMm": 3.7,
+      "capWidthMm": 3.4,
+      "capLengthMm": 2.6,
+      "color": "#19191b",
+      "options": [
+        "off",
+        "MIX"
+      ],
+      "default": "off"
+    },
+    {
+      "id": "mix8",
+      "label": "MIX 8",
+      "xMm": 37.4,
+      "yMm": 110.75,
+      "kind": "switch",
+      "physicalType": "slide",
+      "travelMm": 4.6,
+      "diameterMm": 3.7,
+      "capWidthMm": 3.4,
+      "capLengthMm": 2.6,
+      "color": "#19191b",
+      "options": [
+        "off",
+        "MIX"
+      ],
+      "default": "off"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.85,
+      "y": 3.1
+    },
+    {
+      "x": 44.1,
+      "y": 3.1
+    },
+    {
+      "x": 6.85,
+      "y": 125.6
+    },
+    {
+      "x": 44.1,
+      "y": 125.6
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://schneidersladen.de/en/erogenous-tones-levit8",
+      "label": "Dealer page: 10HP, depth 29mm, current, switch functions"
+    },
+    {
+      "url": "https://postmodular.co.uk/modules/levit8",
+      "label": "Dealer page quoting the maker's feature list, and the front picture the panel was measured from"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

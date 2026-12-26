@@ -1,0 +1,119 @@
+{
+  "id": "monome/crow",
+  "manufacturer": "Monome",
+  "model": "crow",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 41,
+  "description": "A narrow scriptable module with two voltage inputs and four voltage outputs, programmed over USB. It can run its own script as an LFO, quantizer or sequencer, or link a computer to the rack.",
+  "does": [
+    "utility",
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20191014210513/https://market.monome.org/products/crow",
+    "label": "Monome shop page (web archive): 60mA @ +12v, -15mA @ -12V, no 5V"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 5.12,
+      "yMm": 15.24,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 6,
+      "nut": "round",
+      "nutColor": "#1b1b1d",
+      "turnDeg": 0
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 5.12,
+      "yMm": 30.73,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 6,
+      "nut": "round",
+      "nutColor": "#1b1b1d",
+      "turnDeg": 0
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 5.12,
+      "yMm": 46.06,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 6,
+      "nut": "round",
+      "nutColor": "#1b1b1d",
+      "turnDeg": 0
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 5.12,
+      "yMm": 61.14,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 6,
+      "nut": "round",
+      "nutColor": "#1b1b1d",
+      "turnDeg": 0
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 5.12,
+      "yMm": 76.46,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 6,
+      "nut": "round",
+      "nutColor": "#1b1b1d",
+      "turnDeg": 0
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 5.12,
+      "yMm": 91.87,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 6,
+      "nut": "round",
+      "nutColor": "#1b1b1d",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 2.87
+    },
+    {
+      "x": 7.5,
+      "y": 125.96
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20191014210513/https://market.monome.org/products/crow",
+      "label": "Monome shop page (web archive copy): 2 HP, 41 mm deep, current, inputs and outputs"
+    },
+    {
+      "url": "https://www.ctrl-mod.com/products/used-monome-crow-173a500c-6b60-4d9d-8125-cdfbf6044c33",
+      "label": "Dealer photo of a used unit: panel layout (the panel has no print)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

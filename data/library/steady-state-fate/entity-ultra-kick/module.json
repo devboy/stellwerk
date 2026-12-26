@@ -1,0 +1,391 @@
+{
+  "id": "steady-state-fate/entity-ultra-kick",
+  "manufacturer": "Steady State Fate",
+  "model": "Entity Ultra-Kick",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 23,
+  "description": "An analog kick drum voice built from two resonator cores, with pitch envelope, punch, distortion and its own compressor. Good for kicks and bass drum lines, with envelope and ducking outputs to move the rest of a patch in time.",
+  "does": [
+    "drum",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 110,
+    "minus12Ma": 110,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20250831222520/https://steadystatefate.com/products/entity-ultra-kick",
+    "label": "Steady State Fate product page (web archive): 110 mA +12V, 110 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 6.1,
+      "yMm": 97.69,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "decayCv",
+      "label": "DECAY CV in",
+      "xMm": 17.9,
+      "yMm": 97.69,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "charCv",
+      "label": "CHAR CV in",
+      "xMm": 29.62,
+      "yMm": 97.69,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "bassCv",
+      "label": "BASS",
+      "xMm": 41.42,
+      "yMm": 97.69,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "sidechain",
+      "label": "SDCHN",
+      "xMm": 53.14,
+      "yMm": 97.69,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "gainCv",
+      "label": "GAIN",
+      "xMm": 64.86,
+      "yMm": 97.69,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "resonCv",
+      "label": "RESON",
+      "xMm": 6.1,
+      "yMm": 111.29,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 17.9,
+      "yMm": 111.29,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "punchCv",
+      "label": "PUNCH CV in",
+      "xMm": 29.62,
+      "yMm": 111.29,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "env",
+      "label": "ENV",
+      "xMm": 41.42,
+      "yMm": 111.29,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "duck",
+      "label": "DUCK",
+      "xMm": 53.14,
+      "yMm": 111.29,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 64.86,
+      "yMm": 111.29,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "depth",
+      "label": "DEPTH",
+      "kind": "knob",
+      "xMm": 9.29,
+      "yMm": 17.05,
+      "diameterMm": 11.31,
+      "color": "#e6e6e9",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      },
+      "default": 5
+    },
+    {
+      "id": "pitchDecay",
+      "label": "PITCH DECAY",
+      "kind": "knob",
+      "xMm": 35.52,
+      "yMm": 17.05,
+      "diameterMm": 11.31,
+      "color": "#e6e6e9",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      },
+      "default": 5
+    },
+    {
+      "id": "ripple",
+      "label": "RIPPLE",
+      "kind": "knob",
+      "xMm": 61.74,
+      "yMm": 17.05,
+      "diameterMm": 11.31,
+      "color": "#e6e6e9",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      },
+      "default": 5
+    },
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "kind": "knob",
+      "xMm": 13.56,
+      "yMm": 39.99,
+      "diameterMm": 14.14,
+      "color": "#e6e6e9",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      },
+      "default": 5
+    },
+    {
+      "id": "character",
+      "label": "CHARACTER",
+      "kind": "knob",
+      "xMm": 57.48,
+      "yMm": 39.99,
+      "diameterMm": 14.14,
+      "color": "#e6e6e9",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      },
+      "default": 5
+    },
+    {
+      "id": "punch",
+      "label": "PUNCH",
+      "kind": "knob",
+      "xMm": 35.6,
+      "yMm": 57.37,
+      "diameterMm": 11.31,
+      "color": "#e6e6e9",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      },
+      "default": 5
+    },
+    {
+      "id": "resonate",
+      "label": "RESONATE",
+      "kind": "knob",
+      "xMm": 9.38,
+      "yMm": 62.69,
+      "diameterMm": 11.31,
+      "color": "#e6e6e9",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      },
+      "default": 5
+    },
+    {
+      "id": "gainDist",
+      "label": "GAIN-DIST",
+      "kind": "knob",
+      "xMm": 61.74,
+      "yMm": 62.69,
+      "diameterMm": 11.31,
+      "color": "#e6e6e9",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#161618",
+        "knob": 0.8
+      },
+      "default": 5
+    },
+    {
+      "id": "decayCvAmount",
+      "label": "DECAY CV",
+      "kind": "knob",
+      "xMm": 9.54,
+      "yMm": 80.72,
+      "diameterMm": 7.3,
+      "color": "#151517",
+      "bodyColor": "#151517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "default": 5
+    },
+    {
+      "id": "charCvAmount",
+      "label": "CHAR CV",
+      "kind": "knob",
+      "xMm": 26.91,
+      "yMm": 80.72,
+      "diameterMm": 7.3,
+      "color": "#151517",
+      "bodyColor": "#151517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "default": 5
+    },
+    {
+      "id": "bassDrive",
+      "label": "BASS DRIVE",
+      "kind": "knob",
+      "xMm": 44.45,
+      "yMm": 80.72,
+      "diameterMm": 7.3,
+      "color": "#151517",
+      "bodyColor": "#151517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "default": 5
+    },
+    {
+      "id": "dynamics",
+      "label": "DYNAMICS",
+      "kind": "knob",
+      "xMm": 61.83,
+      "yMm": 80.72,
+      "diameterMm": 7.3,
+      "color": "#151517",
+      "bodyColor": "#151517",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f4",
+      "faceShare": 0.8,
+      "default": 5
+    },
+    {
+      "id": "trigButton",
+      "label": "TRIG button",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 35.6,
+      "yMm": 36.96,
+      "diameterMm": 6.1,
+      "color": "#c9c9cd",
+      "bezel": "#d8b36a"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.16,
+      "y": 3.03
+    },
+    {
+      "x": 63.87,
+      "y": 3.03
+    },
+    {
+      "x": 7.16,
+      "y": 125.47
+    },
+    {
+      "x": 63.87,
+      "y": 125.47
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250831222520/https://steadystatefate.com/products/entity-ultra-kick",
+      "label": "Steady State Fate product page (web archive copy): 14 HP, 23 mm deep, current"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/files/SSF-entity-ultra-kick-manual.pdf",
+      "label": "Steady State Fate manual: jacks, controls, button, LED"
+    },
+    {
+      "url": "https://steadystatefate.com/products/entity-ultra-kick",
+      "label": "Maker's product picture: front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

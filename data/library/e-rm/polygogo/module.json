@@ -1,0 +1,391 @@
+{
+  "id": "e-rm/polygogo",
+  "manufacturer": "E-RM",
+  "model": "polygogo",
+  "variant": "",
+  "hp": 32,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "A digital stereo oscillator that builds its sound by tracing a polygon, with shape, teeth, rotation and internal modulation on faders, an analogue wave folder and a screen showing the figure. Its two outputs give wide, evolving tones and complex harmonics.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 110,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.e-rm.de/polygogo",
+    "label": "Maker page: 110 mA @ +12 V, 15 mA @ -12 V"
+  },
+  "ports": [
+    {
+      "id": "vOct",
+      "label": "v/oct",
+      "xMm": 10.9,
+      "yMm": 111.5,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "orderCv",
+      "label": "order",
+      "xMm": 24.6,
+      "yMm": 111.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "teethCv",
+      "label": "teeth",
+      "xMm": 38.2,
+      "yMm": 111.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "rollCv",
+      "label": "roll",
+      "xMm": 51.8,
+      "yMm": 111.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "opRatioCv",
+      "label": "OP ratio",
+      "xMm": 65.4,
+      "yMm": 111.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "opAmtCv",
+      "label": "OP amt",
+      "xMm": 78.9,
+      "yMm": 111.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "expIn",
+      "label": "exp in",
+      "xMm": 101.1,
+      "yMm": 111.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "sync",
+      "label": "sync",
+      "xMm": 114.6,
+      "yMm": 111.5,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "foldCv",
+      "label": "fold CV",
+      "xMm": 128.2,
+      "yMm": 111.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "outX",
+      "label": "out X",
+      "xMm": 148.0,
+      "yMm": 94.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "outY",
+      "label": "out Y",
+      "xMm": 148.0,
+      "yMm": 111.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "pitchTrim",
+      "label": "pitch knob",
+      "xMm": 10.9,
+      "yMm": 30.6,
+      "kind": "knob",
+      "diameterMm": 8.2,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "mark": "pip",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "orderTrim",
+      "label": "order knob",
+      "xMm": 24.5,
+      "yMm": 30.6,
+      "kind": "knob",
+      "diameterMm": 8.2,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "mark": "pip",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "teethTrim",
+      "label": "teeth knob",
+      "xMm": 38.2,
+      "yMm": 30.6,
+      "kind": "knob",
+      "diameterMm": 8.2,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "mark": "pip",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "rollTrim",
+      "label": "roll knob",
+      "xMm": 51.8,
+      "yMm": 30.6,
+      "kind": "knob",
+      "diameterMm": 8.2,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "mark": "pip",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "opRatioTrim",
+      "label": "OP ratio knob",
+      "xMm": 65.4,
+      "yMm": 30.6,
+      "kind": "knob",
+      "diameterMm": 8.2,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "mark": "pip",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "opAmtTrim",
+      "label": "OP amt knob",
+      "xMm": 78.9,
+      "yMm": 30.6,
+      "kind": "knob",
+      "diameterMm": 8.2,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "mark": "pip",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "pitch",
+      "label": "pitch",
+      "xMm": 10.9,
+      "yMm": 71.1,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 3.6,
+      "travelMm": 50,
+      "color": "#1b1b1d",
+      "grip": "ball",
+      "capWidthMm": 3.6,
+      "capLengthMm": 5.4
+    },
+    {
+      "id": "order",
+      "label": "order",
+      "xMm": 24.5,
+      "yMm": 71.1,
+      "kind": "fader",
+      "default": 10,
+      "diameterMm": 3.6,
+      "travelMm": 50,
+      "color": "#1b1b1d",
+      "grip": "ball",
+      "capWidthMm": 3.6,
+      "capLengthMm": 5.4
+    },
+    {
+      "id": "teeth",
+      "label": "teeth",
+      "xMm": 38.2,
+      "yMm": 71.1,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 3.6,
+      "travelMm": 50,
+      "color": "#1b1b1d",
+      "grip": "ball",
+      "capWidthMm": 3.6,
+      "capLengthMm": 5.4
+    },
+    {
+      "id": "roll",
+      "label": "roll",
+      "xMm": 51.8,
+      "yMm": 71.1,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 3.6,
+      "travelMm": 50,
+      "color": "#1b1b1d",
+      "grip": "ball",
+      "capWidthMm": 3.6,
+      "capLengthMm": 5.4
+    },
+    {
+      "id": "opRatio",
+      "label": "OP ratio",
+      "xMm": 65.4,
+      "yMm": 71.1,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 3.6,
+      "travelMm": 50,
+      "color": "#1b1b1d",
+      "grip": "ball",
+      "capWidthMm": 3.6,
+      "capLengthMm": 5.4
+    },
+    {
+      "id": "opAmt",
+      "label": "OP amt",
+      "xMm": 78.9,
+      "yMm": 71.1,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 3.6,
+      "travelMm": 50,
+      "color": "#1b1b1d",
+      "grip": "ball",
+      "capWidthMm": 3.6,
+      "capLengthMm": 5.4
+    },
+    {
+      "id": "fm",
+      "label": "FM in",
+      "xMm": 101.1,
+      "yMm": 94.6,
+      "kind": "knob",
+      "diameterMm": 7.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "mark": "pip",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "fold",
+      "label": "fold",
+      "xMm": 128.3,
+      "yMm": 94.6,
+      "kind": "knob",
+      "diameterMm": 7.4,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "mark": "pip",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "cycle",
+      "label": "cycle",
+      "xMm": 101.1,
+      "yMm": 68.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.8,
+      "color": "#39393c"
+    },
+    {
+      "id": "regular",
+      "label": "regular",
+      "xMm": 124.5,
+      "yMm": 68.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.8,
+      "color": "#39393c"
+    },
+    {
+      "id": "opRatioKey",
+      "label": "OP ratio key",
+      "xMm": 148.0,
+      "yMm": 68.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.8,
+      "color": "#39393c"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.e-rm.de/polygogo",
+      "label": "Maker product page: HP, depth, current, inputs and outputs, front photo"
+    }
+  ],
+  "screws": [
+    {
+      "x": 8.3,
+      "y": 3
+    },
+    {
+      "x": 156.2,
+      "y": 3
+    },
+    {
+      "x": 8.3,
+      "y": 125.5
+    },
+    {
+      "x": 156.2,
+      "y": 125.5
+    }
+  ],
+  "screens": [
+    {
+      "x": 92.1,
+      "y": 14.3,
+      "width": 65.3,
+      "height": 40.2,
+      "color": "#07080a"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

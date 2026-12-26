@@ -1,6 +1,6 @@
 {
   "variants": {
-    "xor-electronics/nerdseq": {"panel":"#c6c7c8","ink":"#17181a","field":"#17181b","onField":"#e8ebee","red":"#8c1d22","finish":"brushed","screen":"#8fd6a2","dim":"#4f7a62","amber":"#e0a95a"}
+    "xor-electronics/nerdseq/grey-black": {"panel":"#c6c7c8","ink":"#17181a","field":"#17181b","onField":"#e8ebee","red":"#8c1d22","finish":"brushed","screen":"#8fd6a2","dim":"#4f7a62","amber":"#e0a95a"}
   },
   "type": {"all":{"weight":560,"width":120},"title":{"weight":620}},
   "title": {"text":" ","at":[65.78,125.86],"cap":1.06},

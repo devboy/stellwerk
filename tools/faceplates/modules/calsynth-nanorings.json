@@ -1,0 +1,327 @@
+{
+ "variants": {
+  "calsynth/nanorings/black": {
+   "panel": "#141416",
+   "ink": "#f0f0ee",
+   "finish": "anodised"
+  },
+  "calsynth/nanorings/silver": {
+   "panel": "#d6d5d2",
+   "ink": "#3a3a3e",
+   "finish": "brushed"
+  }
+ },
+ "maker": "",
+ "name": "",
+ "screwStyle": "hole",
+ "title": {
+  "at": [
+   14.03,
+   78.28
+  ],
+  "cap": 0.4,
+  "length": 0.4
+ },
+ "sign": {
+  "at": [
+   14.03,
+   80.39
+  ],
+  "cap": 0.4,
+  "length": 0.4
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 20.26,
+   "y": 33.97,
+   "d": 3,
+   "color": "#e8e8e4",
+   "lit": false
+  },
+  {
+   "x": 20.26,
+   "y": 49.37,
+   "d": 3,
+   "color": "#e8e8e4",
+   "lit": false
+  }
+ ],
+ "print": [
+  {
+   "text": "NANORINGS",
+   "at": [
+    20.57,
+    7.81
+   ],
+   "cap": 3.3,
+   "length": 35.5,
+   "weight": 500
+  },
+  {
+   "text": "1",
+   "at": [
+    20.26,
+    19.62
+   ],
+   "cap": 1.9,
+   "length": 0.8,
+   "weight": 500
+  },
+  {
+   "text": "2",
+   "at": [
+    20.26,
+    23
+   ],
+   "cap": 1.9,
+   "length": 1.2,
+   "weight": 500
+  },
+  {
+   "text": "4",
+   "at": [
+    20.26,
+    26.27
+   ],
+   "cap": 1.9,
+   "length": 1.4,
+   "weight": 500
+  },
+  {
+   "text": "POLY",
+   "at": [
+    20.57,
+    29.75
+   ],
+   "cap": 1.9,
+   "length": 5.6,
+   "weight": 500
+  },
+  {
+   "text": "MODE",
+   "at": [
+    20.78,
+    60.45
+   ],
+   "cap": 1.9,
+   "length": 6.6,
+   "weight": 500
+  },
+  {
+   "text": "M",
+   "at": [
+    20.26,
+    63.93
+   ],
+   "cap": 1.9,
+   "length": 2,
+   "weight": 500
+  },
+  {
+   "text": "1",
+   "at": [
+    20.26,
+    67.2
+   ],
+   "cap": 1.9,
+   "length": 0.8,
+   "weight": 500
+  },
+  {
+   "text": "2",
+   "at": [
+    20.26,
+    70.37
+   ],
+   "cap": 1.9,
+   "length": 1.2,
+   "weight": 500
+  },
+  {
+   "text": "FREQ",
+   "at": [
+    30.6,
+    24.48
+   ],
+   "cap": 2.7,
+   "length": 8,
+   "weight": 500
+  },
+  {
+   "text": "SHAPE",
+   "at": [
+    30.6,
+    39.77
+   ],
+   "cap": 2.7,
+   "length": 9.8,
+   "weight": 500
+  },
+  {
+   "text": "BRIGHT",
+   "at": [
+    30.91,
+    54.86
+   ],
+   "cap": 2.7,
+   "length": 11.5,
+   "weight": 500
+  },
+  {
+   "text": "DAMP",
+   "at": [
+    30.6,
+    69.84
+   ],
+   "cap": 2.7,
+   "length": 9,
+   "weight": 500
+  },
+  {
+   "text": "POSITION",
+   "at": [
+    30.49,
+    84.72
+   ],
+   "cap": 2.7,
+   "length": 15,
+   "weight": 500
+  },
+  {
+   "text": "POSITION",
+   "at": [
+    7.49,
+    96.32
+   ],
+   "cap": 2,
+   "length": 11.4,
+   "weight": 500
+  },
+  {
+   "text": "INPUT",
+   "at": [
+    33.34,
+    96.32
+   ],
+   "cap": 2,
+   "length": 7,
+   "weight": 500
+  },
+  {
+   "text": "BRIGHT",
+   "at": [
+    6.22,
+    108.67
+   ],
+   "cap": 2,
+   "length": 8.6,
+   "weight": 500
+  },
+  {
+   "text": "DAMP",
+   "at": [
+    15.72,
+    108.67
+   ],
+   "cap": 2,
+   "length": 6.6,
+   "weight": 500
+  },
+  {
+   "text": "V OCT",
+   "at": [
+    25.43,
+    108.67
+   ],
+   "cap": 2,
+   "length": 7.4,
+   "weight": 500
+  },
+  {
+   "text": "STRUM",
+   "at": [
+    34.71,
+    108.67
+   ],
+   "cap": 2,
+   "length": 7.8,
+   "weight": 500
+  },
+  {
+   "text": "SHAPE",
+   "at": [
+    6.12,
+    120.38
+   ],
+   "cap": 2,
+   "length": 7.2,
+   "weight": 500
+  },
+  {
+   "text": "FM",
+   "at": [
+    15.3,
+    120.38
+   ],
+   "cap": 2,
+   "length": 3,
+   "weight": 500
+  },
+  {
+   "text": "ODD",
+   "at": [
+    24.9,
+    120.38
+   ],
+   "cap": 2,
+   "length": 5.8,
+   "weight": 500
+  },
+  {
+   "text": "OUT",
+   "at": [
+    30.28,
+    119.5
+   ],
+   "cap": 1.5,
+   "length": 3.6,
+   "weight": 500
+  },
+  {
+   "text": "EVEN",
+   "at": [
+    36.19,
+    120.38
+   ],
+   "cap": 2,
+   "length": 5.8,
+   "weight": 500
+  },
+  {
+   "text": "calsynth",
+   "at": [
+    18.88,
+    124.49
+   ],
+   "cap": 2.4,
+   "length": 9.6,
+   "weight": 800
+  },
+  {
+   "text": "JAK PLUGG",
+   "at": [
+    21.1,
+    126.71
+   ],
+   "cap": 1.3,
+   "length": 8.6,
+   "weight": 500
+  }
+ ]
+}

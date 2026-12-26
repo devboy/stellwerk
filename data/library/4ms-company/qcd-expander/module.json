@@ -1,0 +1,420 @@
+{
+  "id": "4ms-company/qcd-expander",
+  "manufacturer": "4ms Company",
+  "model": "QCD Expander",
+  "aliases": ["QCDEXP", "Quad Clock Distributor Expander"],
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Expander for the Quad Clock Distributor that gives every channel a second output with delayed, inverted or shuffled clocks, control over pulse width or delay, and attenuverters for the control voltage inputs. It turns the divider into a source of complex rhythms.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 44,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://4mscompany.com/p.php?c=5&p=621",
+    "label": "Maker page: +12V 44mA max, -12V 30mA max, +5V not used"
+  },
+  "ports": [
+    {
+      "id": "ch1PwCv",
+      "label": "Red Gate PW / Trig Delay CV",
+      "xMm": 8.3,
+      "yMm": 18.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1InvOut",
+      "label": "Red INV OUT",
+      "xMm": 8.2,
+      "yMm": 31.5,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2PwCv",
+      "label": "Black Gate PW / Trig Delay CV",
+      "xMm": 8.3,
+      "yMm": 45.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2InvOut",
+      "label": "Black INV OUT",
+      "xMm": 8.2,
+      "yMm": 58.1,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch3PwCv",
+      "label": "Blue Gate PW / Trig Delay CV",
+      "xMm": 8.3,
+      "yMm": 72.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch3InvOut",
+      "label": "Blue INV OUT",
+      "xMm": 8.2,
+      "yMm": 84.9,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch4PwCv",
+      "label": "Green Gate PW / Trig Delay CV",
+      "xMm": 8.3,
+      "yMm": 99.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch4InvOut",
+      "label": "Green INV OUT",
+      "xMm": 8.2,
+      "yMm": 111.7,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "ch1PwCvAtt",
+      "label": "Red PW CV attenuverter",
+      "xMm": 23.2,
+      "yMm": 20.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch1GatePw",
+      "label": "Red Gate PW (Trig Delay)",
+      "xMm": 38.2,
+      "yMm": 20.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch1Mode",
+      "label": "Red mode",
+      "xMm": 52.5,
+      "yMm": 17,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Delayed Trigger",
+        "Inverted Gate",
+        "Shuffle"
+      ],
+      "diameterMm": 7,
+      "axis": "horizontal",
+      "default": 1
+    },
+    {
+      "id": "ch1DivCvAtt",
+      "label": "Red Div/Mult CV attenuverter",
+      "xMm": 52.7,
+      "yMm": 29.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch2PwCvAtt",
+      "label": "Black PW CV attenuverter",
+      "xMm": 23.2,
+      "yMm": 47.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch2GatePw",
+      "label": "Black Gate PW (Trig Delay)",
+      "xMm": 38.2,
+      "yMm": 47.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch2Mode",
+      "label": "Black mode",
+      "xMm": 52.5,
+      "yMm": 43.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Delayed Trigger",
+        "Inverted Gate",
+        "Shuffle"
+      ],
+      "diameterMm": 7,
+      "axis": "horizontal",
+      "default": 1
+    },
+    {
+      "id": "ch2DivCvAtt",
+      "label": "Black Div/Mult CV attenuverter",
+      "xMm": 52.7,
+      "yMm": 56.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch3PwCvAtt",
+      "label": "Blue PW CV attenuverter",
+      "xMm": 23.2,
+      "yMm": 74.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch3GatePw",
+      "label": "Blue Gate PW (Trig Delay)",
+      "xMm": 38.2,
+      "yMm": 74.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch3Mode",
+      "label": "Blue mode",
+      "xMm": 52.5,
+      "yMm": 69.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Delayed Trigger",
+        "Inverted Gate",
+        "Shuffle"
+      ],
+      "diameterMm": 7,
+      "axis": "horizontal",
+      "default": 1
+    },
+    {
+      "id": "ch3DivCvAtt",
+      "label": "Blue Div/Mult CV attenuverter",
+      "xMm": 52.7,
+      "yMm": 83,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch4PwCvAtt",
+      "label": "Green PW CV attenuverter",
+      "xMm": 23.2,
+      "yMm": 101,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch4GatePw",
+      "label": "Green Gate PW (Trig Delay)",
+      "xMm": 38.2,
+      "yMm": 101.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch4Mode",
+      "label": "Green mode",
+      "xMm": 52.5,
+      "yMm": 96.7,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Delayed Trigger",
+        "Inverted Gate",
+        "Shuffle"
+      ],
+      "diameterMm": 7,
+      "axis": "horizontal",
+      "default": 1
+    },
+    {
+      "id": "ch4DivCvAtt",
+      "label": "Green Div/Mult CV attenuverter",
+      "xMm": 52.7,
+      "yMm": 109.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ledBrightness",
+      "label": "LED brightness (trimmer through the panel)",
+      "xMm": 23.7,
+      "yMm": 115.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 2.6,
+      "color": "#9aa0a8",
+      "bodyColor": "#141416",
+      "capFinish": "plastic",
+      "drive": "slot"
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 3
+    },
+    {
+      "x": 53,
+      "y": 3
+    },
+    {
+      "x": 7.3,
+      "y": 125.3
+    },
+    {
+      "x": 53,
+      "y": 125.3
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://4mscompany.com/p.php?c=5&p=621",
+      "label": "4ms product page: size, depth, current, front photo"
+    },
+    {
+      "url": "http://4mspedals.com/QCD/QCDEXP-manual-v1.1b.pdf",
+      "label": "4ms QCD Expander manual v1.1b: jacks, knobs, switches"
+    },
+    {
+      "url": "https://4mscompany.com/p.php?c=7&p=843",
+      "label": "4ms: black faceplate, photo of the bare panel used for positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "silver"
+}

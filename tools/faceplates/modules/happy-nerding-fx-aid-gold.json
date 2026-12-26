@@ -1,0 +1,366 @@
+{
+ "variants": {
+  "happy-nerding/fx-aid/gold": {
+   "panel": "#1b1c20",
+   "ink": "#e6d2a0",
+   "chip": "#cdb073",
+   "onChip": "#1b1c22",
+   "lamp": "#b79a55",
+   "finish": "satin",
+   "ring": "#cdb073"
+  }
+ },
+ "maker": "Happy",
+ "title": {
+  "text": "FX",
+  "at": [
+   15.8,
+   2.2
+  ],
+  "cap": 2.3,
+  "length": 4.6,
+  "weight": 900
+ },
+ "sign": {
+  "at": [
+   14,
+   123.8
+  ],
+  "cap": 2,
+  "length": 8,
+  "weight": 800
+ },
+ "parts": [
+  {
+   "match": "jack:*",
+   "unnamed": true
+  },
+  {
+   "match": "knob:*",
+   "unnamed": true
+  },
+  {
+   "match": "button:*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 3,
+   "y": 69.3,
+   "d": 2.1,
+   "color": "$lamp"
+  },
+  {
+   "x": 7.9,
+   "y": 69.3,
+   "d": 2.1,
+   "color": "$lamp"
+  },
+  {
+   "x": 12.9,
+   "y": 69.3,
+   "d": 2.1,
+   "color": "$lamp"
+  },
+  {
+   "x": 17.7,
+   "y": 69.3,
+   "d": 2.1,
+   "color": "$lamp"
+  },
+  {
+   "x": 3,
+   "y": 77.3,
+   "d": 2.1,
+   "color": "$lamp"
+  },
+  {
+   "x": 7.9,
+   "y": 77.3,
+   "d": 2.1,
+   "color": "$lamp"
+  },
+  {
+   "x": 12.9,
+   "y": 77.3,
+   "d": 2.1,
+   "color": "$lamp"
+  },
+  {
+   "x": 17.7,
+   "y": 77.3,
+   "d": 2.1,
+   "color": "$lamp"
+  }
+ ],
+ "print": [
+  {
+   "dial": "param1",
+   "r": 6.4,
+   "count": 11,
+   "length": 1.2,
+   "from": -150,
+   "to": 150,
+   "weight": 0.35
+  },
+  {
+   "dial": "param2",
+   "r": 6.4,
+   "count": 11,
+   "length": 1.2,
+   "from": -150,
+   "to": 150,
+   "weight": 0.35
+  },
+  {
+   "dial": "param3",
+   "r": 6.4,
+   "count": 11,
+   "length": 1.2,
+   "from": -150,
+   "to": 150,
+   "weight": 0.35
+  },
+  {
+   "dial": "dryWet",
+   "r": 6.4,
+   "count": 11,
+   "length": 1.2,
+   "from": -150,
+   "to": 150,
+   "weight": 0.35
+  },
+  {
+   "text": "1",
+   "at": [
+    18.4,
+    15.4
+   ],
+   "cap": 2.6
+  },
+  {
+   "text": "2",
+   "at": [
+    2.6,
+    30.6
+   ],
+   "cap": 2.6,
+   "length": 1.8
+  },
+  {
+   "text": "3",
+   "at": [
+    18.2,
+    45.6
+   ],
+   "cap": 2.6,
+   "length": 1.8
+  },
+  {
+   "text": "D",
+   "at": [
+    2.7,
+    59
+   ],
+   "cap": 2.3,
+   "length": 1.9
+  },
+  {
+   "line": [
+    [
+     1.2,
+     60.8
+    ],
+    [
+     4.2,
+     60.8
+    ]
+   ],
+   "weight": 0.35
+  },
+  {
+   "text": "W",
+   "at": [
+    2.7,
+    62.6
+   ],
+   "cap": 2.3,
+   "length": 2.6
+  },
+  {
+   "box": [
+    1.2,
+    68,
+    17.8,
+    10.8
+   ],
+   "radius": 1.2,
+   "weight": 0.35
+  },
+  {
+   "shape": [
+    [
+     1.5,
+     73.4
+    ],
+    [
+     2.9,
+     72.3
+    ],
+    [
+     2.9,
+     74.5
+    ]
+   ],
+   "fill": "$ink"
+  },
+  {
+   "shape": [
+    [
+     19,
+     73.4
+    ],
+    [
+     17.6,
+     72.3
+    ],
+    [
+     17.6,
+     74.5
+    ]
+   ],
+   "fill": "$ink"
+  },
+  {
+   "box": [
+    1.2,
+    91.2,
+    8.5,
+    23.3
+   ],
+   "radius": 1.6,
+   "weight": 0.35
+  },
+  {
+   "box": [
+    10.7,
+    91.2,
+    8.8,
+    23.3
+   ],
+   "radius": 1.6,
+   "fill": "$chip"
+  },
+  {
+   "text": "CV",
+   "at": [
+    5.3,
+    80.9
+   ],
+   "cap": 2.2,
+   "length": 3.8
+  },
+  {
+   "text": "D/W",
+   "at": [
+    15.2,
+    80.9
+   ],
+   "cap": 2.2,
+   "length": 5.4
+  },
+  {
+   "text": "L",
+   "at": [
+    5.3,
+    93
+   ],
+   "cap": 2.2,
+   "length": 1.4
+  },
+  {
+   "text": "R",
+   "at": [
+    5.3,
+    104.5
+   ],
+   "cap": 2.2,
+   "length": 1.6
+  },
+  {
+   "text": "L",
+   "at": [
+    15.4,
+    93
+   ],
+   "cap": 2.2,
+   "length": 1.4,
+   "color": "$onChip"
+  },
+  {
+   "text": "R",
+   "at": [
+    15.4,
+    104.5
+   ],
+   "cap": 2.2,
+   "length": 1.6,
+   "color": "$onChip"
+  },
+  {
+   "text": "AID",
+   "at": [
+    15.8,
+    4.9
+   ],
+   "cap": 2.3,
+   "length": 6.6,
+   "weight": 900
+  },
+  {
+   "text": "Nerding",
+   "at": [
+    14,
+    126.4
+   ],
+   "cap": 2,
+   "length": 10,
+   "weight": 800,
+   "slant": 10
+  },
+  {
+   "box": [
+    1.0,
+    79.2,
+    18.4,
+    11.3
+   ],
+   "radius": 1.3,
+   "weight": 0.35
+  },
+  {
+   "ring": [
+    5.6,
+    73.4
+   ],
+   "r": 2.35,
+   "weight": 0.45,
+   "color": "$ring"
+  },
+  {
+   "ring": [
+    15.6,
+    73.4
+   ],
+   "r": 2.35,
+   "weight": 0.45,
+   "color": "$ring"
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 750
+  }
+ }
+}

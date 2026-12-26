@@ -47,7 +47,7 @@ export function useFactsSheet(workbench: Workbench) {
         : null,
     [project, chosen],
   );
-  useScenery(workbench, isOpen, { shown, whole: true, light: null });
+  useScenery(workbench, isOpen, { shown, light: null });
   const actions: Action[] = [
     {
       id: 'planning.facts',

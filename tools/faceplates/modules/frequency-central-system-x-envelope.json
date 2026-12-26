@@ -1,0 +1,225 @@
+{
+ "variants": {
+  "frequency-central/system-x-envelope": {
+   "panel": "#0c0c0e",
+   "ink": "#f2f2f2",
+   "finish": "satin"
+  }
+ },
+ "maker": "",
+ "name": "",
+ "screwStyle": "oval",
+ "title": {
+  "at": [
+   10.3,
+   115
+  ],
+  "cap": 0.4,
+  "length": 0.4
+ },
+ "sign": {
+  "at": [
+   10.3,
+   100
+  ],
+  "cap": 0.4,
+  "length": 0.4
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 10.3,
+   "y": 86.9,
+   "d": 3.2,
+   "color": "#c81818",
+   "lit": false
+  }
+ ],
+ "print": [
+  {
+   "text": "FREQUENCY",
+   "at": [
+    10.3,
+    7
+   ],
+   "cap": 2.2,
+   "length": 17,
+   "weight": 800,
+   "width": 125
+  },
+  {
+   "text": "CENTRAL",
+   "at": [
+    10.3,
+    9.8
+   ],
+   "cap": 2.2,
+   "length": 14,
+   "weight": 800,
+   "width": 125
+  },
+  {
+   "dial": [
+    10.3,
+    19.97
+   ],
+   "r": 6.6,
+   "count": 11,
+   "length": 1.7,
+   "from": -150,
+   "to": 150,
+   "weight": 0.3
+  },
+  {
+   "dial": [
+    10.3,
+    37.9
+   ],
+   "r": 6.6,
+   "count": 11,
+   "length": 1.7,
+   "from": -150,
+   "to": 150,
+   "weight": 0.3
+  },
+  {
+   "dial": [
+    10.3,
+    55.75
+   ],
+   "r": 6.6,
+   "count": 11,
+   "length": 1.7,
+   "from": -150,
+   "to": 150,
+   "weight": 0.3
+  },
+  {
+   "dial": [
+    10.3,
+    73.6
+   ],
+   "r": 6.6,
+   "count": 11,
+   "length": 1.7,
+   "from": -150,
+   "to": 150,
+   "weight": 0.3
+  },
+  {
+   "text": "ATTACK",
+   "at": [
+    10.3,
+    28.6
+   ],
+   "cap": 1.8,
+   "length": 11,
+   "weight": 800,
+   "width": 125
+  },
+  {
+   "text": "DECAY",
+   "at": [
+    10.3,
+    46.5
+   ],
+   "cap": 1.8,
+   "length": 9.4,
+   "weight": 800,
+   "width": 125
+  },
+  {
+   "text": "SUSTAIN",
+   "at": [
+    10.3,
+    64.3
+   ],
+   "cap": 1.8,
+   "length": 12,
+   "weight": 800,
+   "width": 125
+  },
+  {
+   "text": "RELEASE",
+   "at": [
+    10.3,
+    82.1
+   ],
+   "cap": 1.8,
+   "length": 12.6,
+   "weight": 800,
+   "width": 125
+  },
+  {
+   "text": "GATE",
+   "at": [
+    5.1,
+    90.6
+   ],
+   "cap": 1.8,
+   "length": 7,
+   "weight": 800,
+   "width": 125
+  },
+  {
+   "text": "RANGE",
+   "at": [
+    15.2,
+    90.6
+   ],
+   "cap": 1.8,
+   "length": 8.6,
+   "weight": 800,
+   "width": 125
+  },
+  {
+   "text": "NORM",
+   "at": [
+    5.1,
+    105
+   ],
+   "cap": 1.8,
+   "length": 7.6,
+   "weight": 800,
+   "width": 125
+  },
+  {
+   "text": "INV",
+   "at": [
+    15.2,
+    105
+   ],
+   "cap": 1.8,
+   "length": 4.6,
+   "weight": 800,
+   "width": 125
+  },
+  {
+   "text": "SYSTEM X",
+   "at": [
+    10.3,
+    117.8
+   ],
+   "cap": 2.3,
+   "length": 16.6,
+   "weight": 800,
+   "width": 125
+  },
+  {
+   "text": "ENVELOPE",
+   "at": [
+    10.3,
+    120.9
+   ],
+   "cap": 2.3,
+   "length": 17,
+   "weight": 800,
+   "width": 125
+  }
+ ]
+}

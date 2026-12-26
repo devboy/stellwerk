@@ -2,6 +2,7 @@
   "id": "mordax/data",
   "manufacturer": "Mordax",
   "model": "DATA",
+  "aliases": ["DATA (System 5V)"],
   "variant": "",
   "hp": 16,
   "panelHeightMm": 128.5,

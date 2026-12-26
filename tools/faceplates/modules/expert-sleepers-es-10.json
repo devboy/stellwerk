@@ -1,0 +1,299 @@
+{
+ "variants": {
+  "expert-sleepers/es-10": {
+   "panel": "#221e25",
+   "ink": "#ecedf0",
+   "white": "#dfe4ea",
+   "dark": "#2a262d",
+   "socket": "#111113",
+   "hole": "#050506",
+   "flap": "#c9c9cc",
+   "finish": "powder"
+  }
+ },
+ "maker": "",
+ "name": "",
+ "title": {
+  "text": "expert sleepers",
+  "at": [
+   30.3,
+   119.1
+  ],
+  "cap": 2.9,
+  "length": 25.6,
+  "weight": 400
+ },
+ "sign": {
+  "text": "ES-10",
+  "at": [
+   30.3,
+   123.3
+  ],
+  "cap": 2.9,
+  "length": 9.3,
+  "weight": 400
+ },
+ "screwStyle": "hole",
+ "parts": [
+  {
+   "match": "jack:*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 10.2,
+   "y": 20.1,
+   "d": 5.8,
+   "color": "#7a1218"
+  }
+ ],
+ "print": [
+  {
+   "box": [
+    19.45,
+    14.6,
+    4.6,
+    47.5
+   ],
+   "fill": "$white",
+   "radius": 1.6
+  },
+  {
+   "box": [
+    39.55,
+    14.6,
+    4.6,
+    47.5
+   ],
+   "fill": "$white",
+   "radius": 1.6
+  },
+  {
+   "box": [
+    5.75,
+    58.1,
+    9.9,
+    10.2
+   ],
+   "fill": "$socket",
+   "radius": 0.4
+  },
+  {
+   "box": [
+    7.5,
+    59.9,
+    6.4,
+    6.6
+   ],
+   "fill": "$hole",
+   "radius": 0.8
+  },
+  {
+   "box": [
+    5.75,
+    80.1,
+    9.9,
+    10.2
+   ],
+   "fill": "$socket",
+   "radius": 0.4
+  },
+  {
+   "box": [
+    7.5,
+    81.8,
+    6.4,
+    6.8
+   ],
+   "fill": "$flap",
+   "radius": 0.8
+  },
+  {
+   "text": "ADAT",
+   "at": [
+    10.6,
+    52.3
+   ],
+   "cap": 3.2,
+   "length": 10.3
+  },
+  {
+   "text": "In",
+   "at": [
+    2.9,
+    63.2
+   ],
+   "cap": 3.0,
+   "length": 2.9,
+   "rotate": -90
+  },
+  {
+   "text": "Out",
+   "at": [
+    2.9,
+    85.2
+   ],
+   "cap": 3.0,
+   "length": 5.2,
+   "rotate": -90
+  },
+  {
+   "text": "1",
+   "at": [
+    21.8,
+    18.85
+   ],
+   "cap": 3.1,
+   "length": 1.0,
+   "color": "$dark"
+  },
+  {
+   "text": "2",
+   "at": [
+    21.8,
+    31.95
+   ],
+   "cap": 3.1,
+   "length": 1.9,
+   "color": "$dark"
+  },
+  {
+   "text": "3",
+   "at": [
+    21.8,
+    45.0
+   ],
+   "cap": 3.1,
+   "length": 1.9,
+   "color": "$dark"
+  },
+  {
+   "text": "4",
+   "at": [
+    21.8,
+    58.05
+   ],
+   "cap": 3.1,
+   "length": 1.9,
+   "color": "$dark"
+  },
+  {
+   "text": "5",
+   "at": [
+    41.85,
+    18.85
+   ],
+   "cap": 3.1,
+   "length": 1.9,
+   "color": "$dark"
+  },
+  {
+   "text": "6",
+   "at": [
+    41.85,
+    31.95
+   ],
+   "cap": 3.1,
+   "length": 1.9,
+   "color": "$dark"
+  },
+  {
+   "text": "7",
+   "at": [
+    41.85,
+    45.0
+   ],
+   "cap": 3.1,
+   "length": 1.9,
+   "color": "$dark"
+  },
+  {
+   "text": "8",
+   "at": [
+    41.85,
+    58.05
+   ],
+   "cap": 3.1,
+   "length": 1.9,
+   "color": "$dark"
+  },
+  {
+   "text": "1",
+   "at": [
+    21.8,
+    71.05
+   ],
+   "cap": 3.1,
+   "length": 1.0
+  },
+  {
+   "text": "2",
+   "at": [
+    21.8,
+    84.15
+   ],
+   "cap": 3.1,
+   "length": 1.9
+  },
+  {
+   "text": "3",
+   "at": [
+    21.8,
+    97.2
+   ],
+   "cap": 3.1,
+   "length": 1.9
+  },
+  {
+   "text": "4",
+   "at": [
+    21.8,
+    110.2
+   ],
+   "cap": 3.1,
+   "length": 1.9
+  },
+  {
+   "text": "5",
+   "at": [
+    41.85,
+    71.05
+   ],
+   "cap": 3.1,
+   "length": 1.9
+  },
+  {
+   "text": "6",
+   "at": [
+    41.85,
+    84.15
+   ],
+   "cap": 3.1,
+   "length": 1.9
+  },
+  {
+   "text": "7",
+   "at": [
+    41.85,
+    97.2
+   ],
+   "cap": 3.1,
+   "length": 1.9
+  },
+  {
+   "text": "8",
+   "at": [
+    41.85,
+    110.2
+   ],
+   "cap": 3.1,
+   "length": 1.9
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 400
+  }
+ }
+}

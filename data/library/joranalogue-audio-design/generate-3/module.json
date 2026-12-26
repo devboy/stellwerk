@@ -1,0 +1,365 @@
+{
+  "id": "joranalogue-audio-design/generate-3",
+  "manufacturer": "Joranalogue Audio Design",
+  "model": "Generate 3",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "An analogue through-zero oscillator that splits its wave into fundamental, even and odd harmonics, each with its own bipolar level control. Phase and linear frequency modulation that runs through zero make it a source of complex and multiphonic tones.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 130,
+    "minus12Ma": 115,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/generate-3-user-manual.pdf",
+    "label": "Maker manual, maximum current draw: +12 V: 130 mA, -12 V: 115 mA"
+  },
+  "ports": [
+    {
+      "id": "vOct",
+      "label": "V/OCT.",
+      "xMm": 5.2,
+      "yMm": 85,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "efm",
+      "label": "EFM",
+      "xMm": 15.3,
+      "yMm": 85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "tzfmIn",
+      "label": "ØFM",
+      "xMm": 25.4,
+      "yMm": 91.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "phaseIn",
+      "label": "PHASE",
+      "xMm": 35.5,
+      "yMm": 91.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "coreOut",
+      "label": "CORE",
+      "xMm": 45.6,
+      "yMm": 91.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "fullOut",
+      "label": "FULL",
+      "xMm": 55.7,
+      "yMm": 91.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 5.2,
+      "yMm": 98.5,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "flip",
+      "label": "FLIP",
+      "xMm": 15.3,
+      "yMm": 98.5,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "fundCv",
+      "label": "FUND. CV",
+      "xMm": 5.2,
+      "yMm": 111.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "evenCv",
+      "label": "EVEN CV",
+      "xMm": 15.3,
+      "yMm": 111.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "oddCv",
+      "label": "ODD CV",
+      "xMm": 25.4,
+      "yMm": 111.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "fundOut",
+      "label": "FUND.",
+      "xMm": 35.5,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "evenOut",
+      "label": "EVEN",
+      "xMm": 45.6,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "oddOut",
+      "label": "ODD",
+      "xMm": 55.7,
+      "yMm": 111.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "range",
+      "label": "Range",
+      "xMm": 30.48,
+      "yMm": 16.5,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LOW",
+        "AUDIO"
+      ],
+      "default": "AUDIO",
+      "diameterMm": 7.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "fine",
+      "label": "FINE",
+      "xMm": 10.2,
+      "yMm": 23.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "coarse",
+      "label": "COARSE",
+      "xMm": 50.75,
+      "yMm": 23.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "tzfm",
+      "label": "ØFM",
+      "xMm": 30.48,
+      "yMm": 33.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "expFm",
+      "label": "EXP. FM",
+      "xMm": 10.2,
+      "yMm": 43.85,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "phase",
+      "label": "PHASE",
+      "xMm": 50.75,
+      "yMm": 43.85,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "evenLevel",
+      "label": "EVEN LEVEL",
+      "xMm": 30.48,
+      "yMm": 54.15,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "fundLevel",
+      "label": "FUND. LEVEL",
+      "xMm": 10.2,
+      "yMm": 64.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "oddLevel",
+      "label": "ODD LEVEL",
+      "xMm": 50.75,
+      "yMm": 64.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ac",
+      "label": "AC",
+      "xMm": 25.4,
+      "yMm": 75.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "ON",
+        "OFF"
+      ],
+      "default": "OFF",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "bias",
+      "label": "BIAS",
+      "xMm": 35.45,
+      "yMm": 75.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "ON",
+        "OFF"
+      ],
+      "default": "OFF",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "vOctTrim",
+      "label": "V/OCT. trimmer",
+      "xMm": 30.45,
+      "yMm": 101.85,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 2.8,
+      "color": "#b8914a",
+      "bodyColor": "#a07c38",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "mark": "line",
+      "markColor": "#4a3810"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 2.6
+    },
+    {
+      "x": 53.46,
+      "y": 2.6
+    },
+    {
+      "x": 7.5,
+      "y": 125.9
+    },
+    {
+      "x": 53.46,
+      "y": 125.9
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/generate-3-user-manual.pdf",
+      "label": "Maker manual: width, depth, current, jacks, controls, ranges"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/products/generate-3-front-wide.png",
+      "label": "Maker front picture: positions, labels, colours"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,66 @@
+{
+  "id": "mutable-instruments/cvpal",
+  "manufacturer": "Mutable Instruments",
+  "model": "CVpal",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "description": "Small USB MIDI to CV interface, sold as a kit, with two pitch or control voltage outputs and two gate outputs. The MIDI channel picks the mode: mono, two voices, drum triggers or clock and reset.",
+  "does": [
+    "connection"
+  ],
+  "powerSource": {
+    "url": "https://web.archive.org/web/20161116152816/http://mutable-instruments.net/modules/cvpal/specifications",
+    "label": "Maker specifications: USB-bus powered, current draw < 20mA; no eurorack supply."
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 10.13,
+      "yMm": 55.25,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 10.13,
+      "yMm": 69.3,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate1",
+      "label": "GATE 1",
+      "xMm": 10.13,
+      "yMm": 83.23,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate2",
+      "label": "GATE 2",
+      "xMm": 10.13,
+      "yMm": 97.16,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20161116152816/http://mutable-instruments.net/modules/cvpal/manual",
+      "label": "Maker manual (archived): outputs, modes, voltages"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pichenettes/cvpal/master/cvpal/hardware_design/panel/cvpal.ai",
+      "label": "Maker panel design file: 4 HP (its width), layout and lettering positions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,286 @@
+{
+  "id": "divkid/manic",
+  "manufacturer": "DivKid",
+  "model": "Manic",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "A dual VCA with a unipolar or bipolar mode on each channel and a second output per channel that clips, inverts or wavefolds the signal. It can treat two mono signals or a stereo pair, for level control, ring modulation or distortion.",
+  "does": [
+    "mixer",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 180,
+    "minus12Ma": 135,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://divkidvideo.com/manic/",
+    "label": "Maker product page: +12V 180mA, -12V 135mA."
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 4.8,
+      "yMm": 96.0,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "nut": "slotted",
+      "turnDeg": 75,
+      "nutColor": "#141416",
+      "color": "#141416",
+      "sleeveColor": "#cfd0d2"
+    },
+    {
+      "id": "mod1",
+      "label": "Mod 1",
+      "xMm": 15.1,
+      "yMm": 96.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "slotted",
+      "turnDeg": 55,
+      "nutColor": "#141416",
+      "color": "#141416",
+      "sleeveColor": "#cfd0d2"
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 25.3,
+      "yMm": 96.0,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "nut": "slotted",
+      "turnDeg": 170,
+      "nutColor": "#141416",
+      "color": "#141416",
+      "sleeveColor": "#cfd0d2"
+    },
+    {
+      "id": "shape1",
+      "label": "Shape 1",
+      "xMm": 35.55,
+      "yMm": 96.0,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "nut": "slotted",
+      "turnDeg": 0,
+      "nutColor": "#141416",
+      "color": "#141416",
+      "sleeveColor": "#cfd0d2"
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 4.8,
+      "yMm": 112.25,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "nut": "slotted",
+      "turnDeg": 140,
+      "nutColor": "#141416",
+      "color": "#141416",
+      "sleeveColor": "#cfd0d2"
+    },
+    {
+      "id": "mod2",
+      "label": "Mod 2",
+      "xMm": 15.1,
+      "yMm": 112.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "slotted",
+      "turnDeg": 45,
+      "nutColor": "#141416",
+      "color": "#141416",
+      "sleeveColor": "#cfd0d2"
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 25.3,
+      "yMm": 112.25,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "nut": "slotted",
+      "turnDeg": 110,
+      "nutColor": "#141416",
+      "color": "#141416",
+      "sleeveColor": "#cfd0d2"
+    },
+    {
+      "id": "shape2",
+      "label": "Shape 2",
+      "xMm": 35.55,
+      "yMm": 112.25,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "nut": "slotted",
+      "turnDeg": 0,
+      "nutColor": "#141416",
+      "color": "#141416",
+      "sleeveColor": "#cfd0d2"
+    }
+  ],
+  "controls": [
+    {
+      "id": "bias1",
+      "label": "Input bias 1",
+      "xMm": 9.65,
+      "yMm": 32.2,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2,
+      "travelMm": 35.4,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.3,
+      "color": "#d8131b",
+      "grip": "lit",
+      "markColor": "#ff5a50"
+    },
+    {
+      "id": "bias2",
+      "label": "Input bias 2",
+      "xMm": 30.1,
+      "yMm": 32.2,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2,
+      "travelMm": 35.4,
+      "capWidthMm": 2.8,
+      "capLengthMm": 4.3,
+      "color": "#d8131b",
+      "grip": "lit",
+      "markColor": "#ff5a50"
+    },
+    {
+      "id": "mod1",
+      "label": "Mod 1",
+      "xMm": 8.85,
+      "yMm": 60.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 9.8,
+      "color": "#161618",
+      "bodyColor": "#111113",
+      "grip": "smooth"
+    },
+    {
+      "id": "mod2",
+      "label": "Mod 2",
+      "xMm": 30.45,
+      "yMm": 60.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 9.8,
+      "color": "#161618",
+      "bodyColor": "#111113",
+      "grip": "smooth"
+    },
+    {
+      "id": "vcaMode1",
+      "label": "Uni / Bi 1",
+      "xMm": 4.8,
+      "yMm": 80.1,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Bi",
+        "Uni"
+      ],
+      "default": "Bi",
+      "diameterMm": 8
+    },
+    {
+      "id": "shapeMode1",
+      "label": "Clip / Inverted / Fold 1",
+      "xMm": 14.9,
+      "yMm": 80.1,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Fold",
+        "Inverted",
+        "Clip"
+      ],
+      "default": "Fold",
+      "diameterMm": 8
+    },
+    {
+      "id": "vcaMode2",
+      "label": "Uni / Bi 2",
+      "xMm": 25.2,
+      "yMm": 80.1,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Bi",
+        "Uni"
+      ],
+      "default": "Bi",
+      "diameterMm": 8
+    },
+    {
+      "id": "shapeMode2",
+      "label": "Clip / Inverted / Fold 2",
+      "xMm": 35.4,
+      "yMm": 80.1,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Fold",
+        "Inverted",
+        "Clip"
+      ],
+      "default": "Fold",
+      "diameterMm": 8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://divkidvideo.com/manic/",
+      "label": "Maker product page: front picture, width, depth, current"
+    },
+    {
+      "url": "https://www.apolloviewmodular.com/manuals/modules/manic/manic-manual-v1.0.pdf",
+      "label": "Apollo View Modular (co-maker) manual: controls, switch positions, jacks"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 33.7,
+      "y": 125.5
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 9.9,
+      "y": 10.9,
+      "diameterMm": 2.8,
+      "color": "#222224"
+    },
+    {
+      "x": 30.1,
+      "y": 10.9,
+      "diameterMm": 2.8,
+      "color": "#222224"
+    }
+  ]
+}

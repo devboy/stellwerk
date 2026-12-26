@@ -1,0 +1,239 @@
+{
+  "id": "pittsburgh-modular/filter",
+  "manufacturer": "Pittsburgh Modular",
+  "model": "Filter",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Analog state-variable filter with lowpass, highpass, bandpass and a fourth output that can be swept from lowpass through notch to highpass. It can also be switched to oscillate as a sine voice.",
+  "does": [
+    "filter",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pittsburghmodular.com/filter",
+    "label": "Maker page: +12v 30mA, -12v 30mA. Does not require +5v."
+  },
+  "ports": [
+    {
+      "id": "resonanceCv",
+      "label": "RESONANCE CV",
+      "xMm": 11.6,
+      "yMm": 98.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "frequencyCv",
+      "label": "FREQUENCY CV",
+      "xMm": 49.2,
+      "yMm": 98.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "in",
+      "label": "INPUT",
+      "xMm": 7.4,
+      "yMm": 113.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "lowpass",
+      "label": "LOWPASS",
+      "xMm": 18.9,
+      "yMm": 113.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "variableOut",
+      "label": "VARIABLE",
+      "xMm": 30.4,
+      "yMm": 113.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "highpass",
+      "label": "HIGHPASS",
+      "xMm": 42,
+      "yMm": 113.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "bandpass",
+      "label": "BANDPASS",
+      "xMm": 53.5,
+      "yMm": 113.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "resonance",
+      "label": "RESONANCE",
+      "xMm": 10.85,
+      "yMm": 19.9,
+      "kind": "knob",
+      "diameterMm": 19.1,
+      "faceShare": 0.62,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "variable",
+      "label": "VARIABLE",
+      "xMm": 49.3,
+      "yMm": 19.9,
+      "kind": "knob",
+      "diameterMm": 19.1,
+      "faceShare": 0.62,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0",
+      "default": 5
+    },
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "xMm": 30,
+      "yMm": 49.3,
+      "kind": "knob",
+      "diameterMm": 32,
+      "faceShare": 0.88,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "resonanceCvAmount",
+      "label": "RESONANCE CV",
+      "xMm": 10.85,
+      "yMm": 79.5,
+      "kind": "knob",
+      "diameterMm": 19.1,
+      "faceShare": 0.62,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0",
+      "default": 5
+    },
+    {
+      "id": "frequencyCvAmount",
+      "label": "FREQUENCY CV",
+      "xMm": 49.1,
+      "yMm": 79.5,
+      "kind": "knob",
+      "diameterMm": 19.1,
+      "faceShare": 0.62,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0",
+      "default": 5
+    },
+    {
+      "id": "gain",
+      "label": "GAIN OF 1 / GAIN OF Q",
+      "xMm": 30.4,
+      "yMm": 91.5,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "1",
+        "Q"
+      ],
+      "default": "Q",
+      "diameterMm": 7,
+      "axis": "horizontal"
+    },
+    {
+      "id": "mode",
+      "label": "FILTER MODE / OSC MODE",
+      "xMm": 30.8,
+      "yMm": 101.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "FILTER",
+        "OSC"
+      ],
+      "default": "FILTER",
+      "diameterMm": 7,
+      "axis": "horizontal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pittsburghmodular.com/filter",
+      "label": "Maker page: controls, jacks, 12 HP, 35 mm depth, current"
+    },
+    {
+      "url": "https://pittsburghmodular.com/filter",
+      "label": "Maker page picture: panel layout and print"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

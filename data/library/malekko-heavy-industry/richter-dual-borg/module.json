@@ -1,0 +1,289 @@
+{
+  "id": "malekko-heavy-industry/richter-dual-borg",
+  "manufacturer": "Malekko Heavy Industry",
+  "model": "Richter Dual Borg",
+  "aliases": ["Dual Borg", "Richter Dual Borg Filter", "Borg Filter"],
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Two vactrol filters side by side, each usable as a low pass gate, with a sweep from low pass to high pass, run in series or in parallel. They give percussive plucks and rubbery filtering, and the two sides differ in speed and character.",
+  "does": [
+    "filter"
+  ],
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 8.8,
+      "yMm": 46.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 71.2,
+      "yMm": 46.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 9.3,
+      "yMm": 109.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "key1",
+      "label": "Key 1",
+      "xMm": 19.9,
+      "yMm": 109.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "ext1",
+      "label": "Ext 1",
+      "xMm": 30,
+      "yMm": 109.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "ext2",
+      "label": "Ext 2",
+      "xMm": 50,
+      "yMm": 109.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "key2",
+      "label": "Key 2",
+      "xMm": 59.9,
+      "yMm": 109.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.5
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 71.2,
+      "yMm": 109.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.5
+    }
+  ],
+  "controls": [
+    {
+      "id": "freq1",
+      "label": "Freq 1",
+      "xMm": 19.9,
+      "yMm": 29.9,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 23.4,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "grip": "lobed",
+      "mark": "line",
+      "markColor": "#f4f1e8",
+      "skirt": {
+        "color": "#17171c",
+        "knob": 0.76,
+        "dot": "#f4f1e8"
+      }
+    },
+    {
+      "id": "freq2",
+      "label": "Freq 2",
+      "xMm": 60,
+      "yMm": 29.9,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 23.4,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "grip": "lobed",
+      "mark": "line",
+      "markColor": "#f4f1e8",
+      "skirt": {
+        "color": "#17171c",
+        "knob": 0.76,
+        "dot": "#f4f1e8"
+      }
+    },
+    {
+      "id": "vca1",
+      "label": "VCA 1",
+      "xMm": 32.6,
+      "yMm": 47.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#f4f4f2"
+    },
+    {
+      "id": "vca2",
+      "label": "VCA 2",
+      "xMm": 47.1,
+      "yMm": 47.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#f4f4f2"
+    },
+    {
+      "id": "peaking1",
+      "label": "Peaking 1",
+      "xMm": 14.5,
+      "yMm": 64,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.8,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#e8ecff"
+    },
+    {
+      "id": "mode1",
+      "label": "LP / BP / HP 1",
+      "xMm": 39.8,
+      "yMm": 64,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.8,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#e8ecff"
+    },
+    {
+      "id": "peaking2",
+      "label": "Peaking 2",
+      "xMm": 64.8,
+      "yMm": 64,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.8,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#e8ecff"
+    },
+    {
+      "id": "control1",
+      "label": "Control 1",
+      "xMm": 14.5,
+      "yMm": 88.2,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.8,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#e8ecff"
+    },
+    {
+      "id": "mode2",
+      "label": "LP / BP / HP 2",
+      "xMm": 39.8,
+      "yMm": 88.2,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.8,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#e8ecff"
+    },
+    {
+      "id": "control2",
+      "label": "Control 2",
+      "xMm": 64.8,
+      "yMm": 88.2,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.8,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#e8ecff"
+    },
+    {
+      "id": "seriesParallel",
+      "label": "Series / Parallel",
+      "xMm": 39.8,
+      "yMm": 109.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#f4f4f2"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7,
+      "y": 2.9
+    },
+    {
+      "x": 73.1,
+      "y": 2.9
+    },
+    {
+      "x": 7,
+      "y": 125.6
+    },
+    {
+      "x": 73.1,
+      "y": 125.6
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20191209083412/https://malekkoheavyindustry.com/product/richter-dual-borg-filter/",
+      "label": "Maker product page (web archive): width 16 HP, depth 25 mm, signal path, jacks and controls, front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

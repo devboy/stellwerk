@@ -1,0 +1,109 @@
+{
+  "id": "mannequins/rip",
+  "manufacturer": "Mannequins",
+  "model": "RIP",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "A passive two-channel transformer module that takes modular audio down towards line level on isolated, balanced quarter-inch outputs. It also works backwards for bringing line signals in, and driving the transformers hard adds saturation.",
+  "does": [
+    "connection",
+    "effect"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "inA",
+      "label": "A",
+      "xMm": 8.84,
+      "yMm": 14.55,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "inB",
+      "label": "B",
+      "xMm": 21.6,
+      "yMm": 14.55,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outB",
+      "label": "B (1/4 in)",
+      "xMm": 15.27,
+      "yMm": 94.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 17,
+      "nut": "hex",
+      "socket": "6.35",
+      "color": "#151517",
+      "nutColor": "#151517",
+      "turnDeg": 30
+    },
+    {
+      "id": "outA",
+      "label": "A (1/4 in)",
+      "xMm": 15.27,
+      "yMm": 113.85,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 17,
+      "nut": "hex",
+      "socket": "6.35",
+      "color": "#151517",
+      "nutColor": "#151517",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "lift",
+      "label": "lift",
+      "xMm": 15.27,
+      "yMm": 53.05,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Off",
+        "Lift"
+      ],
+      "default": "Lift",
+      "diameterMm": 5.6,
+      "nut": "round"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250814044143/https://www.whimsicalraps.com/products/rip",
+      "label": "Archived copy of the maker's product page: width, depth, passive, channels, front picture"
+    },
+    {
+      "url": "https://github.com/whimsicalraps/MannequinsPanels",
+      "label": "Maker's panel drawing (RIP.pdf): positions and lettering"
+    },
+    {
+      "url": "https://github.com/whimsicalraps/RIP_DIY",
+      "label": "Maker's build guide: jacks and switch"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 6.9,
+      "y": 3.3
+    },
+    {
+      "x": 6.9,
+      "y": 125.6
+    }
+  ]
+}

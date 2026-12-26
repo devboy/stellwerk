@@ -1,0 +1,246 @@
+{
+  "id": "after-later-audio/popple",
+  "manufacturer": "After Later Audio",
+  "model": "Popple",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "description": "A stereo filter with two matched signal paths taken from the Mutable Instruments Ripples design, each with band-pass and two low-pass outputs. Cutoff and resonance are shared, with a separate modulation depth per side, and it can ring as two sine oscillators.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 35,
+    "minus12Ma": 35,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20250712155619/https://afterlateraudio.com/products/popple-presale",
+    "label": "Maker shop page (archived): 12V: 35mA, -12V: 35mA"
+  },
+  "ports": [
+    {
+      "id": "resCv",
+      "label": "RES CV",
+      "xMm": 6,
+      "yMm": 82.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "cutCv",
+      "label": "CUT",
+      "xMm": 15.5,
+      "yMm": 82.8,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "outLbp",
+      "label": "L-BP",
+      "xMm": 25.01,
+      "yMm": 82.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 110
+    },
+    {
+      "id": "outRbp",
+      "label": "R-BP",
+      "xMm": 34.51,
+      "yMm": 82.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "inL",
+      "label": "IN L",
+      "xMm": 6,
+      "yMm": 97.25,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "fmLcv",
+      "label": "FM L",
+      "xMm": 15.5,
+      "yMm": 97.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 80
+    },
+    {
+      "id": "outLlp2",
+      "label": "L-LP2",
+      "xMm": 25.01,
+      "yMm": 97.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 10
+    },
+    {
+      "id": "outRlp2",
+      "label": "R-LP2",
+      "xMm": 34.51,
+      "yMm": 97.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 95
+    },
+    {
+      "id": "inR",
+      "label": "IN R",
+      "xMm": 6,
+      "yMm": 111.84,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 120
+    },
+    {
+      "id": "fmRcv",
+      "label": "FM R",
+      "xMm": 15.5,
+      "yMm": 111.84,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "outLlp4",
+      "label": "L-LP4",
+      "xMm": 25.01,
+      "yMm": 111.84,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "outRlp4",
+      "label": "R-LP4",
+      "xMm": 34.51,
+      "yMm": 111.84,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 25
+    }
+  ],
+  "controls": [
+    {
+      "id": "res",
+      "label": "RES",
+      "kind": "knob",
+      "xMm": 8.86,
+      "yMm": 20.31,
+      "default": 5,
+      "diameterMm": 11.72,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "fluted",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "cutoff",
+      "label": "CUTOFF",
+      "kind": "knob",
+      "xMm": 20.45,
+      "yMm": 42.44,
+      "default": 5,
+      "diameterMm": 11.98,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "fluted",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "fmL",
+      "label": "FM L",
+      "kind": "knob",
+      "xMm": 9.51,
+      "yMm": 64.84,
+      "default": 0,
+      "diameterMm": 11.98,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "fluted",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "min": -5,
+      "max": 5
+    },
+    {
+      "id": "fmR",
+      "label": "FM R",
+      "kind": "knob",
+      "xMm": 30.74,
+      "yMm": 64.84,
+      "default": 0,
+      "diameterMm": 11.98,
+      "color": "#1b1b1d",
+      "bodyColor": "#1b1b1d",
+      "grip": "fluted",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "min": -5,
+      "max": 5
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.82,
+      "y": 2.86
+    },
+    {
+      "x": 33.34,
+      "y": 2.86
+    },
+    {
+      "x": 7.82,
+      "y": 125.77
+    },
+    {
+      "x": 33.08,
+      "y": 125.77
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250712155619/https://afterlateraudio.com/products/popple-presale",
+      "label": "Maker shop page (archived; the live shop answered 429): 8 HP, current, photo. No depth stated"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

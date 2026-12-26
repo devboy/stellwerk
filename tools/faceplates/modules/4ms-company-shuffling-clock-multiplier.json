@@ -1,0 +1,511 @@
+{
+  "variants": {
+    "4ms-company/shuffling-clock-multiplier/silver": {
+      "panel": "#e6e6e4",
+      "ink": "#14141a",
+      "finish": "brushed",
+      "lamp": "#d9dcc4",
+      "lw": "#d9dcc4",
+      "lc": "#d9dcc4",
+      "lg": "#d9dcc4",
+      "w": "#e6e6e4",
+      "we": "#111113",
+      "wt": "#111113",
+      "c": "#1aa8d8",
+      "ce": "#111113",
+      "ct": "#111113",
+      "g": "#1f9a40",
+      "ge": "#111113",
+      "gt": "#111113"
+    },
+    "4ms-company/shuffling-clock-multiplier/black": {
+      "panel": "#101012",
+      "ink": "#f2f2ee",
+      "finish": "satin",
+      "lamp": "#d6d6d2",
+      "lw": "#d9dadb",
+      "lc": "#7ccbe2",
+      "lg": "#9fd99a",
+      "w": "#f2f2ee",
+      "we": "#f2f2ee",
+      "wt": "#111113",
+      "c": "#101012",
+      "ce": "#f2f2ee",
+      "ct": "#f2f2ee",
+      "g": "#f2f2ee",
+      "ge": "#f2f2ee",
+      "gt": "#111113"
+    }
+  },
+  "maker": "4ms",
+  "title": {
+    "text": " ",
+    "at": [
+      3,
+      127
+    ],
+    "cap": 0.1,
+    "length": 0.1
+  },
+  "sign": {
+    "at": [
+      14.6,
+      5
+    ],
+    "cap": 3.2,
+    "length": 7.5
+  },
+  "screwStyle": "slot",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 3.6,
+      "y": 27.4,
+      "d": 2.6,
+      "color": "$lw"
+    },
+    {
+      "x": 3.6,
+      "y": 37.6,
+      "d": 2.6,
+      "color": "$lc"
+    },
+    {
+      "x": 3.6,
+      "y": 47.7,
+      "d": 2.6,
+      "color": "$lc"
+    },
+    {
+      "x": 3.6,
+      "y": 57.6,
+      "d": 2.6,
+      "color": "$lg"
+    },
+    {
+      "x": 3.6,
+      "y": 67.7,
+      "d": 2.6,
+      "color": "$lg"
+    },
+    {
+      "x": 3.6,
+      "y": 77.8,
+      "d": 2.6,
+      "color": "$lg"
+    },
+    {
+      "x": 3.6,
+      "y": 88,
+      "d": 2.6,
+      "color": "$lg"
+    },
+    {
+      "x": 3.6,
+      "y": 98.7,
+      "d": 2.6,
+      "color": "$lg"
+    },
+    {
+      "x": 3.6,
+      "y": 108.9,
+      "d": 2.6,
+      "color": "$lc"
+    }
+  ],
+  "print": [
+    {
+      "text": "Rotate",
+      "at": [
+        5.3,
+        9.1
+      ],
+      "cap": 2,
+      "length": 8.6
+    },
+    {
+      "text": "Slip",
+      "at": [
+        15.4,
+        9.1
+      ],
+      "cap": 2,
+      "length": 4.8
+    },
+    {
+      "box": [
+        0.7,
+        22.8,
+        19.3,
+        9.2
+      ],
+      "fill": "$w",
+      "radius": 4.6,
+      "free": true
+    },
+    {
+      "box": [
+        0.7,
+        22.8,
+        19.3,
+        9.2
+      ],
+      "radius": 4.6,
+      "color": "$we",
+      "free": true
+    },
+    {
+      "text": "In",
+      "at": [
+        7.3,
+        25.5
+      ],
+      "cap": 2.1,
+      "length": 2.4,
+      "color": "$wt"
+    },
+    {
+      "line": [
+        [
+          5.9,
+          30.4
+        ],
+        [
+          7.2,
+          30.4
+        ],
+        [
+          7.2,
+          27.8
+        ]
+      ],
+      "color": "$wt"
+    },
+    {
+      "line": [
+        [
+          6.5,
+          28.7
+        ],
+        [
+          7.2,
+          27.7
+        ],
+        [
+          7.9,
+          28.7
+        ]
+      ],
+      "color": "$wt"
+    },
+    {
+      "box": [
+        0.7,
+        33,
+        19.3,
+        9.2
+      ],
+      "fill": "$c",
+      "radius": 4.6,
+      "free": true
+    },
+    {
+      "box": [
+        0.7,
+        33,
+        19.3,
+        9.2
+      ],
+      "radius": 4.6,
+      "color": "$ce",
+      "free": true
+    },
+    {
+      "text": "x1",
+      "at": [
+        7.3,
+        37.6
+      ],
+      "cap": 2.2,
+      "length": 2.9,
+      "color": "$ct"
+    },
+    {
+      "box": [
+        0.7,
+        43.1,
+        19.3,
+        9.2
+      ],
+      "fill": "$c",
+      "radius": 4.6,
+      "free": true
+    },
+    {
+      "box": [
+        0.7,
+        43.1,
+        19.3,
+        9.2
+      ],
+      "radius": 4.6,
+      "color": "$ce",
+      "free": true
+    },
+    {
+      "text": "x2",
+      "at": [
+        7.3,
+        47.7
+      ],
+      "cap": 2.2,
+      "length": 2.9,
+      "color": "$ct"
+    },
+    {
+      "box": [
+        0.7,
+        53,
+        19.3,
+        9.2
+      ],
+      "fill": "$g",
+      "radius": 4.6,
+      "free": true
+    },
+    {
+      "box": [
+        0.7,
+        53,
+        19.3,
+        9.2
+      ],
+      "radius": 4.6,
+      "color": "$ge",
+      "free": true
+    },
+    {
+      "text": "S3",
+      "at": [
+        7.3,
+        57.6
+      ],
+      "cap": 2.2,
+      "length": 3.1,
+      "color": "$gt"
+    },
+    {
+      "box": [
+        0.7,
+        63.1,
+        19.3,
+        9.2
+      ],
+      "fill": "$g",
+      "radius": 4.6,
+      "free": true
+    },
+    {
+      "box": [
+        0.7,
+        63.1,
+        19.3,
+        9.2
+      ],
+      "radius": 4.6,
+      "color": "$ge",
+      "free": true
+    },
+    {
+      "text": "S4",
+      "at": [
+        7.3,
+        67.7
+      ],
+      "cap": 2.2,
+      "length": 3.1,
+      "color": "$gt"
+    },
+    {
+      "box": [
+        0.7,
+        73.2,
+        19.3,
+        9.2
+      ],
+      "fill": "$g",
+      "radius": 4.6,
+      "free": true
+    },
+    {
+      "box": [
+        0.7,
+        73.2,
+        19.3,
+        9.2
+      ],
+      "radius": 4.6,
+      "color": "$ge",
+      "free": true
+    },
+    {
+      "text": "S5",
+      "at": [
+        7.3,
+        77.8
+      ],
+      "cap": 2.2,
+      "length": 3.1,
+      "color": "$gt"
+    },
+    {
+      "box": [
+        0.7,
+        83.4,
+        19.3,
+        9.2
+      ],
+      "fill": "$g",
+      "radius": 4.6,
+      "free": true
+    },
+    {
+      "box": [
+        0.7,
+        83.4,
+        19.3,
+        9.2
+      ],
+      "radius": 4.6,
+      "color": "$ge",
+      "free": true
+    },
+    {
+      "text": "S6",
+      "at": [
+        7.3,
+        88
+      ],
+      "cap": 2.2,
+      "length": 3.1,
+      "color": "$gt"
+    },
+    {
+      "box": [
+        0.7,
+        94.1,
+        19.3,
+        9.2
+      ],
+      "fill": "$g",
+      "radius": 4.6,
+      "free": true
+    },
+    {
+      "box": [
+        0.7,
+        94.1,
+        19.3,
+        9.2
+      ],
+      "radius": 4.6,
+      "color": "$ge",
+      "free": true
+    },
+    {
+      "text": "S8",
+      "at": [
+        7.3,
+        98.7
+      ],
+      "cap": 2.2,
+      "length": 3.1,
+      "color": "$gt"
+    },
+    {
+      "box": [
+        0.7,
+        104.3,
+        19.3,
+        9.2
+      ],
+      "fill": "$c",
+      "radius": 4.6,
+      "free": true
+    },
+    {
+      "box": [
+        0.7,
+        104.3,
+        19.3,
+        9.2
+      ],
+      "radius": 4.6,
+      "color": "$ce",
+      "free": true
+    },
+    {
+      "text": "x8",
+      "at": [
+        7.3,
+        108.9
+      ],
+      "cap": 2.2,
+      "length": 2.9,
+      "color": "$ct"
+    },
+    {
+      "text": "SHUFFLING",
+      "at": [
+        10.2,
+        115.2
+      ],
+      "cap": 2.3,
+      "length": 17,
+      "weight": 900
+    },
+    {
+      "text": "CLOCK",
+      "at": [
+        10.2,
+        118.2
+      ],
+      "cap": 2.3,
+      "length": 11.6,
+      "weight": 900
+    },
+    {
+      "text": "MULTIPLIER",
+      "at": [
+        10.2,
+        121.2
+      ],
+      "cap": 2.3,
+      "length": 17.2,
+      "weight": 900
+    },
+    {
+      "line": [
+        [
+          7.2,
+          27.75
+        ],
+        [
+          8.7,
+          27.75
+        ]
+      ],
+      "color": "$wt"
+    }
+  ],
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  }
+}

@@ -1,0 +1,340 @@
+{
+ "variants": {
+  "oxi-instruments/meta/original": {
+   "panel": "#1c1b1d",
+   "ink": "#f3f3f1",
+   "onInk": "#141315",
+   "cyan": "#14a3b8",
+   "violet": "#7b6fb5",
+   "magenta": "#b0459c",
+   "finish": "anodised"
+  }
+ },
+ "maker": "OXI",
+ "name": "",
+ "screwStyle": "hole",
+ "title": {
+  "at": [
+   12.54,
+   121.62
+  ],
+  "cap": 0.4,
+  "length": 0.4
+ },
+ "sign": {
+  "at": [
+   22.85,
+   5.4
+  ],
+  "cap": 3.4,
+  "length": 8,
+  "weight": 800
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "dot": [
+    15.16,
+    61.06
+   ],
+   "r": 12.3,
+   "color": "$cyan"
+  },
+  {
+   "line": [
+    [
+     15.16,
+     49.76
+    ],
+    [
+     15.16,
+     54.18
+    ]
+   ],
+   "weight": 1.1,
+   "color": "$panel"
+  },
+  {
+   "dot": [
+    20.72,
+    113.11
+   ],
+   "r": 7.4,
+   "color": "$violet"
+  },
+  {
+   "ring": [
+    15.16,
+    15.71
+   ],
+   "r": 4.45,
+   "color": "$magenta",
+   "weight": 0.8
+  },
+  {
+   "ring": [
+    15.16,
+    28.81
+   ],
+   "r": 4.45,
+   "color": "$violet",
+   "weight": 0.8
+  },
+  {
+   "ring": [
+    5.17,
+    41.91
+   ],
+   "r": 4.45,
+   "color": "$cyan",
+   "weight": 0.8
+  },
+  {
+   "ring": [
+    5.17,
+    15.71
+   ],
+   "r": 4.45,
+   "weight": 0.8
+  },
+  {
+   "ring": [
+    5.17,
+    28.81
+   ],
+   "r": 4.45,
+   "weight": 0.8
+  },
+  {
+   "box": [
+    20.89,
+    10.8,
+    9,
+    12.6
+   ],
+   "radius": 2,
+   "fill": "$ink",
+   "color": "$ink"
+  },
+  {
+   "box": [
+    20.89,
+    24.23,
+    9,
+    12.44
+   ],
+   "radius": 2,
+   "fill": "$ink",
+   "color": "$ink"
+  },
+  {
+   "text": "L IN",
+   "at": [
+    5.17,
+    22.1
+   ],
+   "cap": 2,
+   "length": 5,
+   "weight": 800,
+   "width": 80
+  },
+  {
+   "text": "CLK",
+   "at": [
+    15.16,
+    22.1
+   ],
+   "cap": 2,
+   "length": 4.4,
+   "weight": 800,
+   "width": 80,
+   "color": "$magenta"
+  },
+  {
+   "text": "L OUT",
+   "at": [
+    25.31,
+    21.94
+   ],
+   "cap": 2,
+   "length": 6,
+   "weight": 800,
+   "width": 80,
+   "color": "$onInk"
+  },
+  {
+   "text": "R IN",
+   "at": [
+    5.17,
+    35.52
+   ],
+   "cap": 2,
+   "length": 5,
+   "weight": 800,
+   "width": 80
+  },
+  {
+   "text": "CTRL",
+   "at": [
+    15.16,
+    35.52
+   ],
+   "cap": 2,
+   "length": 5.6,
+   "weight": 800,
+   "width": 80,
+   "color": "$violet"
+  },
+  {
+   "text": "R OUT",
+   "at": [
+    25.31,
+    35.19
+   ],
+   "cap": 2,
+   "length": 6.4,
+   "weight": 800,
+   "width": 80,
+   "color": "$onInk"
+  },
+  {
+   "text": "FX",
+   "at": [
+    5.17,
+    48.45
+   ],
+   "cap": 2,
+   "length": 3,
+   "weight": 800,
+   "width": 80,
+   "color": "$cyan"
+  },
+  {
+   "text": "OFF",
+   "at": [
+    25.14,
+    81.36
+   ],
+   "cap": 2.6,
+   "length": 5.4,
+   "weight": 800,
+   "width": 80
+  },
+  {
+   "text": "SPACE",
+   "at": [
+    5.5,
+    92
+   ],
+   "cap": 2,
+   "length": 7,
+   "weight": 800,
+   "width": 80
+  },
+  {
+   "text": "RISER",
+   "at": [
+    15.32,
+    92
+   ],
+   "cap": 2,
+   "length": 6.8,
+   "weight": 800,
+   "width": 80
+  },
+  {
+   "text": "FILTER",
+   "at": [
+    25.14,
+    92
+   ],
+   "cap": 2,
+   "length": 7.2,
+   "weight": 800,
+   "width": 80
+  },
+  {
+   "text": "LOOP",
+   "at": [
+    5.5,
+    103.13
+   ],
+   "cap": 2,
+   "length": 6,
+   "weight": 800,
+   "width": 80
+  },
+  {
+   "text": "DELAY",
+   "at": [
+    15.32,
+    103.13
+   ],
+   "cap": 2,
+   "length": 7,
+   "weight": 800,
+   "width": 80
+  },
+  {
+   "text": "GATER",
+   "at": [
+    25.14,
+    103.13
+   ],
+   "cap": 2,
+   "length": 7,
+   "weight": 800,
+   "width": 80
+  },
+  {
+   "box": [
+    2.39,
+    112.79,
+    6.22,
+    3.76
+   ],
+   "radius": 2,
+   "fill": "$magenta",
+   "color": "$magenta"
+  },
+  {
+   "text": "TAP",
+   "at": [
+    5.5,
+    114.67
+   ],
+   "cap": 2,
+   "length": 4.4,
+   "weight": 800,
+   "width": 80
+  },
+  {
+   "text": "CTRL",
+   "at": [
+    11.55,
+    119.66
+   ],
+   "cap": 2.6,
+   "length": 6.6,
+   "weight": 800,
+   "width": 80,
+   "color": "$violet"
+  },
+  {
+   "text": "meta",
+   "at": [
+    23.18,
+    125.06
+   ],
+   "cap": 3,
+   "length": 9,
+   "weight": 800,
+   "width": 80
+  }
+ ]
+}

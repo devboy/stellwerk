@@ -1,0 +1,294 @@
+{
+  "id": "instruo/i-o47",
+  "manufacturer": "Instruō",
+  "model": "I-ō47",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 27,
+  "description": "Multimode filter and resonator with low pass, band pass, high pass and notch outputs at once, modelled loosely on a 1970s design. It self-oscillates, can be pinged through a strike input and has a switchable limiter and an inverting input.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.instruomodular.com/wp-content/uploads/2020/05/I-047-Manual-A5.pdf",
+    "label": "Instruō manual and product page: +12V 50mA, -12V 50mA"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 47.12,
+      "yMm": 21.72,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "inInv",
+      "label": "IN INVERTED",
+      "xMm": 47.37,
+      "yMm": 42.21,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "strike",
+      "label": "STRIKE",
+      "xMm": 47.12,
+      "yMm": 54.5,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "vOct",
+      "label": "1V/OCT",
+      "xMm": 32.62,
+      "yMm": 60.64,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "lp",
+      "label": "LP",
+      "xMm": 62.45,
+      "yMm": 67.36,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "bp",
+      "label": "BP",
+      "xMm": 62.45,
+      "yMm": 79.33,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "hp",
+      "label": "HP",
+      "xMm": 62.28,
+      "yMm": 91.38,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "notch",
+      "label": "N",
+      "xMm": 62.53,
+      "yMm": 103.42,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 32.62,
+      "yMm": 79.08,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "qCv",
+      "label": "CV",
+      "xMm": 32.62,
+      "yMm": 90.97,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "notchCv",
+      "label": "NOTCH CV",
+      "xMm": 32.62,
+      "yMm": 103.42,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "coarse",
+      "label": "COARSE",
+      "xMm": 22.37,
+      "yMm": 27.04,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 29,
+      "color": "#ecede9",
+      "bodyColor": "#1a1a1c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.45
+    },
+    {
+      "id": "fine",
+      "label": "FINE",
+      "xMm": 12.95,
+      "yMm": 55.73,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.0,
+      "color": "#ecede9",
+      "bodyColor": "#1a1a1c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "fmAmount",
+      "label": "FM AMOUNT",
+      "xMm": 13.11,
+      "yMm": 80.15,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.0,
+      "color": "#ecede9",
+      "bodyColor": "#1a1a1c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "q",
+      "label": "Q",
+      "xMm": 12.95,
+      "yMm": 104.24,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 14.0,
+      "color": "#ecede9",
+      "bodyColor": "#1a1a1c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "notchOffset",
+      "label": "NOTCH OFFSET",
+      "xMm": 47.7,
+      "yMm": 103.42,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.0,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "gain",
+      "label": "GAIN",
+      "xMm": 62.12,
+      "yMm": 31.8,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2.8,
+      "travelMm": 28,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#19191b",
+      "grip": "lit",
+      "markColor": "#f4f6ff"
+    },
+    {
+      "id": "limiter",
+      "label": "LIMITER",
+      "xMm": 53.27,
+      "yMm": 32.12,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "ON",
+        "OFF"
+      ],
+      "default": "ON",
+      "diameterMm": 5.5,
+      "nut": "round"
+    },
+    {
+      "id": "feedback",
+      "label": "FEEDBACK",
+      "xMm": 62.12,
+      "yMm": 55.07,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "diameterMm": 5.5,
+      "nut": "round"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.instruomodular.com/product/io47/",
+      "label": "Instruō product page: HP, depth, current, panel photo"
+    },
+    {
+      "url": "https://www.instruomodular.com/wp-content/uploads/2020/05/I-047-Manual-A5.pdf",
+      "label": "Instruō manual: jacks, controls, ranges"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "I-047",
+    "i-o47",
+    "I-o47"
+  ],
+  "screws": [
+    {
+      "x": 7.54,
+      "y": 2.7
+    },
+    {
+      "x": 64.0,
+      "y": 2.7
+    },
+    {
+      "x": 7.54,
+      "y": 125.55
+    },
+    {
+      "x": 64.09,
+      "y": 125.55
+    }
+  ]
+}

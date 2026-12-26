@@ -1,0 +1,212 @@
+{
+  "id": "instruo/cnoc",
+  "manufacturer": "Instruō",
+  "model": "cnōc",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 27,
+  "description": "Analogue two-stage function generator with voltage control over rise and fall, usable as an envelope, a looping LFO, a gate delay or a slew limiter. It has a unipolar and a bipolar output plus end-of-cycle and assignable gate outputs.",
+  "does": [
+    "modulation",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 45,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.instruomodular.com/product/cnoc/",
+    "label": "Instruō product page and manual: +12V 45mA, -12V 40mA"
+  },
+  "ports": [
+    {
+      "id": "bipolar",
+      "label": "OUT BIPOLAR",
+      "xMm": 5.08,
+      "yMm": 14.92,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "unipolar",
+      "label": "OUT UNIPOLAR",
+      "xMm": 15.16,
+      "yMm": 14.92,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "eoc",
+      "label": "EOC",
+      "xMm": 5.08,
+      "yMm": 27.7,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 15.16,
+      "yMm": 27.7,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "attackCv",
+      "label": "ATTACK CV",
+      "xMm": 5.08,
+      "yMm": 94.24,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "releaseCv",
+      "label": "RELEASE CV",
+      "xMm": 15.16,
+      "yMm": 94.24,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 15.41,
+      "yMm": 113.91,
+      "direction": "in",
+      "diameterMm": 9.0,
+      "color": "#c6a96a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "response",
+      "label": "RESPONSE",
+      "xMm": 5.08,
+      "yMm": 38.11,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "LIN",
+        "EXP"
+      ],
+      "default": "EXP",
+      "axis": "horizontal",
+      "travelMm": 5.4,
+      "diameterMm": 2.4,
+      "capWidthMm": 2.6,
+      "capLengthMm": 2.2,
+      "color": "#141416"
+    },
+    {
+      "id": "stage",
+      "label": "GATE STAGE",
+      "xMm": 15.41,
+      "yMm": 38.11,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "A",
+        "R"
+      ],
+      "default": "R",
+      "axis": "horizontal",
+      "diameterMm": 5.5,
+      "nut": "round"
+    },
+    {
+      "id": "attack",
+      "label": "ATTACK",
+      "xMm": 5.08,
+      "yMm": 64.91,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2.8,
+      "travelMm": 37.5,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#19191b",
+      "grip": "lit",
+      "markColor": "#e2ee8a"
+    },
+    {
+      "id": "release",
+      "label": "RELEASE",
+      "xMm": 15.16,
+      "yMm": 64.91,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2.8,
+      "travelMm": 37.5,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#19191b",
+      "grip": "lit",
+      "markColor": "#b9c2ff"
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 10.08,
+      "yMm": 105.31,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "ASR",
+        "AR",
+        "LOOP"
+      ],
+      "default": "LOOP",
+      "axis": "horizontal",
+      "diameterMm": 5.5,
+      "nut": "round"
+    },
+    {
+      "id": "trigger",
+      "label": "TRIGGER",
+      "xMm": 5.08,
+      "yMm": 114.73,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#141416"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.instruomodular.com/product/cnoc/",
+      "label": "Instruō product page: HP, depth, current, panel photo"
+    },
+    {
+      "url": "https://www.instruomodular.com/wp-content/uploads/2022/08/cnōc-Manual.pdf",
+      "label": "Instruō manual: jacks, controls, modes"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "cnoc"
+  ],
+  "screws": [
+    {
+      "x": 7.29,
+      "y": 2.7
+    },
+    {
+      "x": 7.46,
+      "y": 125.96
+    }
+  ]
+}

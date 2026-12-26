@@ -1,0 +1,254 @@
+{
+ "variants": {
+  "rides-in-the-storm/feg": {
+   "panel": "#141417",
+   "ink": "#e8e8e8",
+   "finish": "satin"
+  }
+ },
+ "name": "FEG",
+ "screwStyle": "oval",
+ "maker": "RIDES",
+ "title": {
+  "at": [
+   15.28,
+   3.2
+  ],
+  "cap": 3.11,
+  "length": 8.03,
+  "weight": 800
+ },
+ "sign": {
+  "at": [
+   13.23,
+   63.84
+  ],
+  "cap": 1.23,
+  "length": 5.74
+ },
+ "parts": [
+  {
+   "match": [
+    "*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 2.99,
+   "y": 24.83,
+   "d": 1.97,
+   "color": "#24348c",
+   "lit": false
+  }
+ ],
+ "print": [
+  {
+   "text": "A",
+   "at": [
+    2.01,
+    27.62
+   ],
+   "cap": 2.95,
+   "weight": 800
+  },
+  {
+   "text": "MIN",
+   "at": [
+    2.17,
+    36.63
+   ],
+   "cap": 1.31,
+   "length": 3.44,
+   "weight": 800
+  },
+  {
+   "text": "MAX",
+   "at": [
+    17.99,
+    36.63
+   ],
+   "cap": 1.31,
+   "length": 3.61,
+   "weight": 800
+  },
+  {
+   "text": "D",
+   "at": [
+    2.01,
+    49.83
+   ],
+   "cap": 2.95,
+   "weight": 800
+  },
+  {
+   "text": "S",
+   "at": [
+    2.01,
+    72.61
+   ],
+   "cap": 2.95,
+   "weight": 800
+  },
+  {
+   "text": "MIN",
+   "at": [
+    2.17,
+    82.36
+   ],
+   "cap": 1.31,
+   "length": 3.44,
+   "weight": 800
+  },
+  {
+   "text": "MAX",
+   "at": [
+    17.99,
+    82.36
+   ],
+   "cap": 1.31,
+   "length": 3.61,
+   "weight": 800
+  },
+  {
+   "text": "R",
+   "at": [
+    2.01,
+    95.64
+   ],
+   "cap": 2.95,
+   "weight": 800
+  },
+  {
+   "text": "MIN",
+   "at": [
+    2.17,
+    105.39
+   ],
+   "cap": 1.31,
+   "length": 3.44,
+   "weight": 800
+  },
+  {
+   "text": "MAX",
+   "at": [
+    17.99,
+    105.39
+   ],
+   "cap": 1.31,
+   "length": 3.61,
+   "weight": 800
+  },
+  {
+   "text": "TRIG",
+   "at": [
+    4.87,
+    7.05
+   ],
+   "cap": 2.13,
+   "length": 6.88,
+   "weight": 800
+  },
+  {
+   "text": "GATE",
+   "at": [
+    4.96,
+    9.92
+   ],
+   "cap": 2.13,
+   "length": 7.38,
+   "weight": 800
+  },
+  {
+   "text": "S/F 1V",
+   "at": [
+    15.28,
+    9.92
+   ],
+   "cap": 2.13,
+   "length": 9.18,
+   "weight": 800
+  },
+  {
+   "text": "IN",
+   "at": [
+    10.04,
+    21.55
+   ],
+   "cap": 2.13,
+   "length": 2.95,
+   "weight": 800
+  },
+  {
+   "text": "MAN",
+   "at": [
+    4.79,
+    46.71
+   ],
+   "cap": 2.13,
+   "length": 6.56,
+   "weight": 800
+  },
+  {
+   "text": "F/S",
+   "at": [
+    15.2,
+    46.71
+   ],
+   "cap": 2.13,
+   "length": 4.92,
+   "weight": 800
+  },
+  {
+   "text": "LOOP",
+   "at": [
+    4.87,
+    92.69
+   ],
+   "cap": 2.13,
+   "length": 7.54,
+   "weight": 800
+  },
+  {
+   "text": "1SHOT",
+   "at": [
+    15.2,
+    92.69
+   ],
+   "cap": 2.13,
+   "length": 9.18,
+   "weight": 800
+  },
+  {
+   "text": "OUT / INV",
+   "at": [
+    9.96,
+    118.67
+   ],
+   "cap": 2.13,
+   "length": 14.1,
+   "weight": 800
+  },
+  {
+   "text": "IN THE",
+   "at": [
+    13.23,
+    65.48
+   ],
+   "cap": 1.15,
+   "length": 5.74,
+   "weight": 800
+  },
+  {
+   "text": "STORM",
+   "at": [
+    13.23,
+    67.12
+   ],
+   "cap": 1.15,
+   "length": 5.57,
+   "weight": 800
+  }
+ ]
+}

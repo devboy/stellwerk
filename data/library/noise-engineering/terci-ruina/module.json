@@ -1,0 +1,143 @@
+{
+  "id": "noise-engineering/terci-ruina",
+  "manufacturer": "Noise Engineering",
+  "model": "Terci Ruina",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 20.3,
+  "description": "Three analog distortions in series: a diode feedback stage, a feed-forward clipper and a transistor fuzz, each with its own drive knob, input and output. Good for gritty, noisy destruction, or for using the three stages separately and in any order.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://noiseengineering.us/manuals/terci-ruina/",
+    "label": "Maker manual, power: +12 V 30 mA, -12 V 25 mA."
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "FB In",
+      "xMm": 5.6,
+      "yMm": 82.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "in2",
+      "label": "FF In",
+      "xMm": 5.75,
+      "yMm": 96.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "in3",
+      "label": "FZ In",
+      "xMm": 5.35,
+      "yMm": 107.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "out1",
+      "label": "FB Out",
+      "xMm": 15.4,
+      "yMm": 85,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "out2",
+      "label": "FF Out",
+      "xMm": 15.65,
+      "yMm": 99,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "out3",
+      "label": "FZ Out",
+      "xMm": 15.4,
+      "yMm": 110.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "fb",
+      "label": "FB",
+      "xMm": 11.7,
+      "yMm": 16.3,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "ff",
+      "label": "FF",
+      "xMm": 9.5,
+      "yMm": 35.2,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "fz",
+      "label": "FZ",
+      "xMm": 11.7,
+      "yMm": 54.7,
+      "kind": "knob",
+      "diameterMm": 10.2,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://noiseengineering.us/products/terci-ruina/",
+      "label": "Noise Engineering product page: identity, width, power, legacy product; panel picture"
+    },
+    {
+      "url": "https://noiseengineering.us/manuals/terci-ruina/",
+      "label": "Noise Engineering manual: HP, depth, jacks, knobs, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

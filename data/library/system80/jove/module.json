@@ -1,0 +1,202 @@
+{
+  "id": "system80/jove",
+  "manufacturer": "System80",
+  "model": "JOVE",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 28,
+  "description": "A multimode filter modelled on the Roland Jupiter-6, with low pass at two slopes, band pass and high pass chosen by one button. A second input with its own level and two frequency CV inputs make it easy to patch into a voice.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 15,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://system80.net/wp-content/uploads/2017/09/JOVE-Manual.pdf",
+    "label": "System80 JOVE manual, power consumption: 15 mA +12 V, 10 mA -12 V"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 10.04,
+      "yMm": 95.17,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 61.5,
+      "yMm": 95.17,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "resCv",
+      "label": "RES CV",
+      "xMm": 10.04,
+      "yMm": 109.42,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 24.4,
+      "yMm": 109.42,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 47.35,
+      "yMm": 109.42,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 61.61,
+      "yMm": 109.42,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "kind": "knob",
+      "xMm": 17.27,
+      "yMm": 20.44,
+      "diameterMm": 16.6,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "resonance",
+      "label": "RESONANCE",
+      "kind": "knob",
+      "xMm": 17.69,
+      "yMm": 48.74,
+      "diameterMm": 12.6,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 0
+    },
+    {
+      "id": "level2",
+      "label": "LEVEL 2",
+      "kind": "knob",
+      "xMm": 53.43,
+      "yMm": 48.74,
+      "diameterMm": 12.6,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "cv1Amount",
+      "label": "CV 1 AMOUNT",
+      "kind": "knob",
+      "xMm": 17.69,
+      "yMm": 75.05,
+      "diameterMm": 12.6,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 5
+    },
+    {
+      "id": "cv2Amount",
+      "label": "CV 2 AMOUNT",
+      "kind": "knob",
+      "xMm": 53.43,
+      "yMm": 75.05,
+      "diameterMm": 12.6,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "default": 0
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 53.22,
+      "yMm": 22.85,
+      "diameterMm": 8.8,
+      "color": "#1b1b1d",
+      "bezel": "#0c0c0d"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.42,
+      "y": 2.93
+    },
+    {
+      "x": 58.25,
+      "y": 2.93
+    },
+    {
+      "x": 7.63,
+      "y": 125.46
+    },
+    {
+      "x": 59.3,
+      "y": 125.46
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://system80.net/product/jove",
+      "label": "System80 product page: width, depth, power, front picture"
+    },
+    {
+      "url": "https://system80.net/wp-content/uploads/2017/09/JOVE-Manual.pdf",
+      "label": "System80 manual rev. 9/17: controls, jacks, specifications"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

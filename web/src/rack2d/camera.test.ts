@@ -4,6 +4,7 @@ import {
   between,
   frame,
   keepInView,
+  movedInto,
   panBy,
   scaleRange,
   toScreen,
@@ -130,4 +131,20 @@ test('a flight starts and ends exactly at its cameras and never swings past them
   for (let t = 0.1; t < 1; t += 0.1)
     assert.ok(between(fit, close, t).scale > fit.scale && between(fit, close, t).scale < close.scale);
   assert.deepEqual(keepInView(close, stage), close);
+});
+
+test('a panel moves a view out of its way, shrinking only a rack that would not fit, and closing undoes it', () => {
+  const open = { left: 0, right: 0, top: 0, bottom: 0 },
+    sheet = { ...open, right: 500 };
+  for (const scale of [0.6, 1.1]) {
+    const camera = { x: 750 - 417 * scale, y: 40, scale },
+      moved = movedInto(camera, stage, open, sheet),
+      left = moved.x + stage.content.x * moved.scale;
+    assert.ok(left >= -0.5 && left + stage.content.width * moved.scale <= 1000.5);
+    assert.equal(moved.scale, Math.min(scale, 1000 / stage.content.width));
+    const back = movedInto(moved, stage, sheet, open);
+    assert.ok(back.x + stage.content.x * back.scale >= 0);
+  }
+  const close = { x: -900, y: -700, scale: 4 };
+  assert.deepEqual(movedInto(close, stage, open, sheet), { x: -1150, y: -700, scale: 4 });
 });

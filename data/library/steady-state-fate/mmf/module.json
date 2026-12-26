@@ -1,0 +1,182 @@
+{
+  "id": "steady-state-fate/mmf",
+  "manufacturer": "Steady State Fate",
+  "model": "MMF",
+  "aliases": ["WMD MMF", "WMD SSF MMF"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A narrow two-pole filter with simultaneous low, band and high pass outputs, voltage control of resonance and a ping input that plucks it from a trigger. Good as a second filter, a percussive voice or a sine source when it oscillates.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 62,
+    "minus12Ma": 24,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20230528095438/https://steadystatefate.com/products/mmf",
+    "label": "Steady State Fate product page (web archive): 62 mA +12V, 24 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 4.83,
+      "yMm": 77.44,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7
+    },
+    {
+      "id": "ping",
+      "label": "PING",
+      "xMm": 15.08,
+      "yMm": 77.44,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7
+    },
+    {
+      "id": "vOct",
+      "label": "1V/OCT",
+      "xMm": 4.83,
+      "yMm": 88.75,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7
+    },
+    {
+      "id": "resCv",
+      "label": "RES CV",
+      "xMm": 15.08,
+      "yMm": 88.75,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 4.83,
+      "yMm": 99.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7
+    },
+    {
+      "id": "hp",
+      "label": "HP",
+      "xMm": 15.08,
+      "yMm": 99.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7
+    },
+    {
+      "id": "lp",
+      "label": "LP",
+      "xMm": 4.83,
+      "yMm": 111.04,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7
+    },
+    {
+      "id": "bp",
+      "label": "BP",
+      "xMm": 15.08,
+      "yMm": 111.04,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7
+    }
+  ],
+  "controls": [
+    {
+      "id": "cutoff",
+      "label": "CUTOFF",
+      "kind": "knob",
+      "xMm": 9.91,
+      "yMm": 17.62,
+      "diameterMm": 11.31,
+      "color": "#2a2b2f",
+      "bodyColor": "#1a1a1d",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f6",
+      "faceShare": 0.85,
+      "default": 5
+    },
+    {
+      "id": "resonance",
+      "label": "RESONANCE",
+      "kind": "knob",
+      "xMm": 9.91,
+      "yMm": 39.34,
+      "diameterMm": 11.31,
+      "color": "#2a2b2f",
+      "bodyColor": "#1a1a1d",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f6",
+      "faceShare": 0.85,
+      "default": 5
+    },
+    {
+      "id": "fmLevel",
+      "label": "FM LEVEL",
+      "kind": "knob",
+      "xMm": 9.91,
+      "yMm": 61.46,
+      "diameterMm": 11.31,
+      "color": "#2a2b2f",
+      "bodyColor": "#1a1a1d",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f6",
+      "faceShare": 0.85,
+      "default": 0,
+      "min": -5,
+      "max": 5
+    },
+    {
+      "id": "frontTrim",
+      "label": "TRIM",
+      "kind": "knob",
+      "xMm": 15.98,
+      "yMm": 71.38,
+      "diameterMm": 2.79,
+      "drive": "slot",
+      "color": "#c69a3e",
+      "default": 5
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.72,
+      "y": 3.2
+    },
+    {
+      "x": 6.72,
+      "y": 125.39
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20230528095438/https://steadystatefate.com/products/mmf",
+      "label": "Steady State Fate product page (web archive copy): 4 HP, 25 mm deep, current"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0616/1206/4946/files/ssf-mmf-manual.pdf",
+      "label": "Steady State Fate manual: jacks, controls, LED"
+    },
+    {
+      "url": "https://steadystatefate.com/products/mmf",
+      "label": "Maker's product picture: front panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

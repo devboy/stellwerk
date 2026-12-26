@@ -1,0 +1,186 @@
+{
+  "id": "joranalogue-audio-design/mix-3",
+  "manufacturer": "Joranalogue Audio Design",
+  "model": "Mix 3",
+  "aliases": [
+    "JORM3"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Three voltage controlled channels and a fourth inverting input summed to one output, with CV over the overall level. The DC-coupled paths mix audio or control voltages, and can be pushed past unity into symmetrical clipping.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/mix-3-user-manual.pdf",
+    "label": "Maker manual, maximum current draw: +12 V: 30 mA, -12 V: 25 mA"
+  },
+  "ports": [
+    {
+      "id": "inA",
+      "label": "A IN",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 5.1,
+      "yMm": 84.7,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "inB",
+      "label": "B IN",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 15.2,
+      "yMm": 84.7,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "inC",
+      "label": "C IN",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 25.3,
+      "yMm": 84.7,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvA",
+      "label": "A CV",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 5.1,
+      "yMm": 98.4,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvB",
+      "label": "B CV",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 15.2,
+      "yMm": 98.4,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvC",
+      "label": "C CV",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 25.3,
+      "yMm": 98.4,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "inD",
+      "label": "D IN",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 5.1,
+      "yMm": 111.9,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "levelCv",
+      "label": "LEVEL",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 15.2,
+      "yMm": 111.9,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 25.3,
+      "yMm": 111.9,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "levelA",
+      "label": "A",
+      "xMm": 14.9,
+      "yMm": 23.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelB",
+      "label": "B",
+      "xMm": 14.9,
+      "yMm": 43.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "levelC",
+      "label": "C",
+      "xMm": 14.9,
+      "yMm": 64.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 2.8
+    },
+    {
+      "x": 7.6,
+      "y": 125.7
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://joranalogue.com/products/mix-3",
+      "label": "Maker product page: width, current, features"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/products/mix-3-front-wide.png",
+      "label": "Maker front picture"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/mix-3-user-manual.pdf",
+      "label": "Maker manual: jacks, controls, depth 30 with cable, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

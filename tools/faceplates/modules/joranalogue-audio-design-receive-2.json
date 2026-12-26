@@ -1,0 +1,491 @@
+{
+ "variants": {
+  "joranalogue-audio-design/receive-2": {
+   "panel": "#d3d4d5",
+   "ink": "#19191b",
+   "band": "#1c1c1f",
+   "rev": "#f4f4f2",
+   "finish": "brushed",
+   "hole": "#141417",
+   "rim": "#3a3b40",
+   "insert": "#2e2f34"
+  }
+ },
+ "maker": "",
+ "name": "",
+ "screwStyle": "hole",
+ "title": {
+  "at": [
+   1.5,
+   9.9
+  ],
+  "cap": 0.5
+ },
+ "sign": {
+  "at": [
+   28.98,
+   9.9
+  ],
+  "cap": 0.5,
+  "length": 0.5
+ },
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 5.25,
+   "y": 13.95,
+   "d": 2.9,
+   "color": "#e6e6e0",
+   "lit": false
+  },
+  {
+   "x": 10.25,
+   "y": 13.95,
+   "d": 2.9,
+   "color": "#e6e6e0",
+   "lit": false
+  },
+  {
+   "x": 15.25,
+   "y": 13.95,
+   "d": 2.9,
+   "color": "#e6e6e0",
+   "lit": false
+  },
+  {
+   "x": 20.25,
+   "y": 13.95,
+   "d": 2.9,
+   "color": "#e6e6e0",
+   "lit": false
+  },
+  {
+   "x": 25.25,
+   "y": 13.95,
+   "d": 2.9,
+   "color": "#b0202a",
+   "lit": false
+  },
+  {
+   "x": 5.25,
+   "y": 19.05,
+   "d": 2.9,
+   "color": "#e6e6e0",
+   "lit": false
+  },
+  {
+   "x": 10.25,
+   "y": 19.05,
+   "d": 2.9,
+   "color": "#e6e6e0",
+   "lit": false
+  },
+  {
+   "x": 15.25,
+   "y": 19.05,
+   "d": 2.9,
+   "color": "#e6e6e0",
+   "lit": false
+  },
+  {
+   "x": 20.25,
+   "y": 19.05,
+   "d": 2.9,
+   "color": "#e6e6e0",
+   "lit": false
+  },
+  {
+   "x": 25.25,
+   "y": 19.05,
+   "d": 2.9,
+   "color": "#b0202a",
+   "lit": false
+  }
+ ],
+ "print": [
+  {
+   "box": [
+    -0.6,
+    -0.8,
+    31.68,
+    10.05
+   ],
+   "radius": 0,
+   "fill": "$band",
+   "color": "$band"
+  },
+  {
+   "box": [
+    -0.6,
+    119.33,
+    31.68,
+    10.4
+   ],
+   "radius": 0,
+   "fill": "$band",
+   "color": "$band"
+  },
+  {
+   "text": "RX 2",
+   "at": [
+    28.6,
+    2.8
+   ],
+   "cap": 2.66,
+   "length": 8.54,
+   "weight": 600,
+   "color": "$rev",
+   "align": "end"
+  },
+  {
+   "text": "DUAL LINE INPUTS",
+   "at": [
+    15.24,
+    6.8
+   ],
+   "cap": 1.85,
+   "length": 24,
+   "weight": 400,
+   "color": "$rev"
+  },
+  {
+   "text": "JORANALOGUE",
+   "at": [
+    15.24,
+    123
+   ],
+   "cap": 1.5,
+   "length": 16,
+   "weight": 500,
+   "color": "$rev"
+  },
+  {
+   "text": "−18",
+   "at": [
+    5.25,
+    11
+   ],
+   "cap": 1.8,
+   "length": 4.01,
+   "weight": 650
+  },
+  {
+   "text": "−12",
+   "at": [
+    10.25,
+    11
+   ],
+   "cap": 1.8,
+   "length": 4.01,
+   "weight": 650
+  },
+  {
+   "text": "−6",
+   "at": [
+    15.25,
+    11
+   ],
+   "cap": 1.8,
+   "length": 3.02,
+   "weight": 650
+  },
+  {
+   "text": "0",
+   "at": [
+    20.25,
+    11
+   ],
+   "cap": 1.8,
+   "length": 1.67,
+   "weight": 650
+  },
+  {
+   "text": "+6",
+   "at": [
+    25.25,
+    11
+   ],
+   "cap": 1.8,
+   "length": 3.35,
+   "weight": 650
+  },
+  {
+   "text": "A",
+   "at": [
+    1.7,
+    14.1
+   ],
+   "cap": 1.9,
+   "length": 1.77,
+   "weight": 650
+  },
+  {
+   "line": [
+    [
+     5.25,
+     13.95
+    ],
+    [
+     25.25,
+     13.95
+    ]
+   ],
+   "weight": 0.4
+  },
+  {
+   "text": "B",
+   "at": [
+    1.7,
+    19.2
+   ],
+   "cap": 1.9,
+   "length": 1.77,
+   "weight": 650
+  },
+  {
+   "line": [
+    [
+     5.25,
+     19.05
+    ],
+    [
+     25.25,
+     19.05
+    ]
+   ],
+   "weight": 0.4
+  },
+  {
+   "arc": [
+    10.25,
+    30
+   ],
+   "r": 7.54,
+   "from": -145,
+   "to": 145,
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     5.93,
+     36.18
+    ],
+    [
+     5.29,
+     37.08
+    ]
+   ],
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     14.57,
+     36.18
+    ],
+    [
+     15.21,
+     37.08
+    ]
+   ],
+   "weight": 0.4
+  },
+  {
+   "text": "A GAIN",
+   "at": [
+    10.25,
+    39.9
+   ],
+   "cap": 1.8,
+   "length": 8.14,
+   "weight": 650
+  },
+  {
+   "arc": [
+    10.25,
+    50.4
+   ],
+   "r": 7.54,
+   "from": -145,
+   "to": 145,
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     5.93,
+     56.58
+    ],
+    [
+     5.29,
+     57.48
+    ]
+   ],
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     14.57,
+     56.58
+    ],
+    [
+     15.21,
+     57.48
+    ]
+   ],
+   "weight": 0.4
+  },
+  {
+   "text": "B GAIN",
+   "at": [
+    10.25,
+    60.3
+   ],
+   "cap": 1.8,
+   "length": 8.14,
+   "weight": 650
+  },
+  {
+   "line": [
+    [
+     17.8,
+     30
+    ],
+    [
+     21,
+     30
+    ]
+   ],
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     16,
+     45.4
+    ],
+    [
+     17.8,
+     43.7
+    ],
+    [
+     21,
+     43.7
+    ]
+   ],
+   "weight": 0.4
+  },
+  {
+   "box": [
+    21.26,
+    34.7,
+    7.99,
+    2.4
+   ],
+   "radius": 0.6,
+   "fill": "$ink",
+   "color": "$ink"
+  },
+  {
+   "text": "OUT A",
+   "at": [
+    25.25,
+    35.9
+   ],
+   "cap": 1.71,
+   "length": 6.89,
+   "color": "$rev",
+   "weight": 650
+  },
+  {
+   "box": [
+    21.26,
+    48.3,
+    7.99,
+    2.4
+   ],
+   "radius": 0.6,
+   "fill": "$ink",
+   "color": "$ink"
+  },
+  {
+   "text": "OUT B",
+   "at": [
+    25.25,
+    49.5
+   ],
+   "cap": 1.71,
+   "length": 6.89,
+   "color": "$rev",
+   "weight": 650
+  },
+  {
+   "box": [
+    22.62,
+    61.8,
+    5.26,
+    2.4
+   ],
+   "radius": 0.6,
+   "fill": "$ink",
+   "color": "$ink"
+  },
+  {
+   "text": "MIX",
+   "at": [
+    25.25,
+    63
+   ],
+   "cap": 1.71,
+   "length": 4.16,
+   "color": "$rev",
+   "weight": 650
+  },
+  { "dot": [15.24, 78], "r": 11, "color": "$hole", "over": true },
+  { "dot": [15.24, 78], "r": 7.6, "color": "$insert", "over": true },
+  { "dot": [11.04, 78], "r": 1.4, "color": "$hole", "over": true },
+  { "dot": [19.44, 78], "r": 1.4, "color": "$hole", "over": true },
+  { "dot": [15.24, 82.2], "r": 1.4, "color": "$hole", "over": true },
+  { "dot": [15.24, 78], "r": 2.7, "color": "$rim", "over": true },
+  { "dot": [15.24, 78], "r": 2.2, "color": "$hole", "over": true },
+  { "dot": [15.24, 105.3], "r": 11, "color": "$hole", "over": true },
+  { "dot": [15.24, 105.3], "r": 7.6, "color": "$insert", "over": true },
+  { "dot": [11.04, 105.3], "r": 1.4, "color": "$hole", "over": true },
+  { "dot": [19.44, 105.3], "r": 1.4, "color": "$hole", "over": true },
+  { "dot": [15.24, 109.5], "r": 1.4, "color": "$hole", "over": true },
+  { "dot": [15.24, 105.3], "r": 2.7, "color": "$rim", "over": true },
+  { "dot": [15.24, 105.3], "r": 2.2, "color": "$hole", "over": true },
+  {
+   "text": "A",
+   "at": [
+    26.9,
+    67.9
+   ],
+   "cap": 3.4,
+   "length": 3.16,
+   "weight": 650
+  },
+  {
+   "text": "B",
+   "at": [
+    26.9,
+    95.5
+   ],
+   "cap": 3.4,
+   "length": 3.16,
+   "weight": 650
+  }
+ ]
+}

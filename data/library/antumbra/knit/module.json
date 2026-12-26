@@ -1,0 +1,273 @@
+{
+  "id": "antumbra/knit",
+  "manufacturer": "Antumbra",
+  "model": "KNIT",
+  "aliases": ["Knit (uPlaits)", "Mini Plaits"],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "A six HP redesign of the Plaits macro oscillator by Mutable Instruments, open for DIY building. It gives a small case one voice that can be tuned, struck and morphed across many sound models.",
+  "does": [
+    "source",
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://antumbra.eu/redesign/knit",
+    "label": "Antumbra KNIT page: +12V 50mA, -12V 5mA, +5V 0mA"
+  },
+  "ports": [
+    {
+      "id": "fmCv",
+      "label": "FM",
+      "xMm": 15.15,
+      "yMm": 73.97,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted"
+    },
+    {
+      "id": "timbCv",
+      "label": "TIMB",
+      "xMm": 5.52,
+      "yMm": 86.23,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted"
+    },
+    {
+      "id": "level",
+      "label": "LVL",
+      "xMm": 15.15,
+      "yMm": 86.23,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted"
+    },
+    {
+      "id": "morphCv",
+      "label": "MRPH",
+      "xMm": 24.97,
+      "yMm": 86.23,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted"
+    },
+    {
+      "id": "vOct",
+      "label": "V/O",
+      "xMm": 5.33,
+      "yMm": 99.26,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8,
+      "nut": "slotted"
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 15.05,
+      "yMm": 99.26,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "slotted"
+    },
+    {
+      "id": "harmCv",
+      "label": "HARM",
+      "xMm": 24.97,
+      "yMm": 99.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 5.33,
+      "yMm": 112.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted"
+    },
+    {
+      "id": "model",
+      "label": "MODL",
+      "xMm": 15.34,
+      "yMm": 112.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted"
+    },
+    {
+      "id": "aux",
+      "label": "AUX",
+      "xMm": 24.97,
+      "yMm": 112.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "kind": "knob",
+      "xMm": 5.23,
+      "yMm": 23.1,
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "harm",
+      "label": "HARM",
+      "kind": "knob",
+      "xMm": 24.97,
+      "yMm": 23.1,
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "timb",
+      "label": "TIMB",
+      "kind": "knob",
+      "xMm": 5.23,
+      "yMm": 37.3,
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "morph",
+      "label": "MRPH",
+      "kind": "knob",
+      "xMm": 24.97,
+      "yMm": 37.3,
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "timbAtt",
+      "label": "TIMB CV amount",
+      "kind": "knob",
+      "xMm": 5.23,
+      "yMm": 51.6,
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "morphAtt",
+      "label": "MORPH CV amount",
+      "kind": "knob",
+      "xMm": 24.97,
+      "yMm": 51.6,
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "fmAtt",
+      "label": "FM amount",
+      "kind": "knob",
+      "xMm": 15.15,
+      "yMm": 60.16,
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#161618",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "model1",
+      "label": "Model button 1",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 5.23,
+      "yMm": 73.68,
+      "diameterMm": 5,
+      "color": "#1b1c1e",
+      "bezel": "#0c0c0d"
+    },
+    {
+      "id": "model2",
+      "label": "Model button 2",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 24.97,
+      "yMm": 73.68,
+      "diameterMm": 5,
+      "color": "#1b1c1e",
+      "bezel": "#0c0c0d"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.85,
+      "y": 3.06
+    },
+    {
+      "x": 22.74,
+      "y": 3.06
+    },
+    {
+      "x": 7.85,
+      "y": 125.72
+    },
+    {
+      "x": 22.74,
+      "y": 125.72
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://antumbra.eu/redesign/knit",
+      "label": "Antumbra KNIT page: 6 HP, 30 mm, current, panel pictures"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

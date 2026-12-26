@@ -1,0 +1,158 @@
+{
+  "id": "divkid/path",
+  "manufacturer": "DivKid",
+  "model": "Path",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "A four-channel interpolating router that fades one input across four outputs in turn, by hand or with control voltage. With nothing patched in, a fixed voltage makes it a source of moving modulation.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 70,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://divkidvideo.com/path/",
+    "label": "Maker product page: +/-12V 70mA, +5V 0mA."
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 5.15,
+      "yMm": 15.15,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.4,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "route",
+      "label": "Route",
+      "xMm": 14.9,
+      "yMm": 15.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "slotted",
+      "turnDeg": 95
+    },
+    {
+      "id": "out3",
+      "label": "Out 3",
+      "xMm": 5.15,
+      "yMm": 28.15,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.4,
+      "nut": "slotted",
+      "turnDeg": 125
+    },
+    {
+      "id": "out4",
+      "label": "Out 4",
+      "xMm": 14.9,
+      "yMm": 28.15,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.4,
+      "nut": "slotted",
+      "turnDeg": 95
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 5.15,
+      "yMm": 41.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.4,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 14.9,
+      "yMm": 41.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.4,
+      "nut": "slotted",
+      "turnDeg": 95
+    }
+  ],
+  "controls": [
+    {
+      "id": "routeFader",
+      "label": "Route",
+      "xMm": 10.05,
+      "yMm": 71,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2,
+      "travelMm": 37,
+      "capWidthMm": 2.3,
+      "capLengthMm": 5,
+      "color": "#141415"
+    },
+    {
+      "id": "polarity",
+      "label": "Route CV polarity",
+      "xMm": 10.0,
+      "yMm": 98.4,
+      "kind": "switch",
+      "physicalType": "slide",
+      "axis": "horizontal",
+      "options": [
+        "Original",
+        "Inverted"
+      ],
+      "default": "Original",
+      "travelMm": 6,
+      "capWidthMm": 3,
+      "capLengthMm": 2.4,
+      "color": "#111113"
+    },
+    {
+      "id": "routeCv",
+      "label": "Route CV",
+      "xMm": 10.0,
+      "yMm": 109.8,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10,
+      "color": "#141416",
+      "bodyColor": "#1b1c1f",
+      "capFinish": "metal",
+      "grip": "knurled"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://divkidvideo.com/path/",
+      "label": "Maker product page: front picture, width, depth, current"
+    },
+    {
+      "url": "https://www.vostokinstruments.com/path-user-manual",
+      "label": "Vostok Instruments (co-maker) manual: panel drawing, controls, jacks"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

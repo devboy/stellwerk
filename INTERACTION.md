@@ -16,6 +16,10 @@ There are no modes. What a click does follows from what is in the hand.
 - Double-click on a module goes into focus. Out again: a double-click on it, a click on the dark beside the group, "Back" at the bottom, F or Escape. The module stays selected.
 - In focus the module is always framed the same, straight on beside the words, wherever the camera was. Scrolling goes from there to close enough to read the smallest print and a little back, a drag moves along the module, and it never leaves the picture. 0 shows it whole again. While the module lies under the words beside it, they step back; Tab brings them out on ground of their own. Leaving goes back to where the camera was.
 
+## Room for panels
+
+A panel that stays beside the rack (the list of cables, "All racks", "Space and power", the guide, the bar of the case and every other sheet) moves the rack into the part of the picture it leaves free, and closing it brings the rack back. A view you have turned or come close to keeps its direction and closeness; only a rack that was wholly in sight and would no longer fit is drawn further back. The lists to pick a module from, the bars at the top and the module in focus move nothing.
+
 ## The first steps
 
 A newcomer gets one line at the start of the action bar, one step at a time, and each goes by doing it: looking around (drag, scroll or a click on a module), then taking a cable, then adding a module. After the first plug it offers the sounds once. It is never over the rack and never a second line. Done or closed, it does not come back in this browser. Who takes a cable straight away is not sent back to looking around. Rules in `workbench/lessons.ts`.
@@ -53,7 +57,6 @@ There are racks, and under a rack its variations: copies of it, to try something
 - "Lock modules" holds modules and case of one rack in place, the one that is built. Locking another frees it.
 - A rack from a link or from a file is added to the list and opened.
 - The page opens with the rack used last in this browser, and a reload keeps the window's own. If that one is deleted, the rack it was a variation of opens, or else the first. A link wins.
-- Closing "All racks" or "Compare" gives the picture its framing back.
 
 In a window narrower than 1280 px the logo is its mark alone.
 

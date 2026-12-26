@@ -41,7 +41,6 @@ export function useRacks(
   );
   useScenery(workbench, isOpen, {
     shown,
-    whole: true,
     cables: isOpen ? allCables(shown?.project ?? workbench.project) : null,
     light: { look: 'choose', instanceIds: [] },
   });

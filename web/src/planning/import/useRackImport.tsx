@@ -68,7 +68,6 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
   const shown = useMemo(() => preview && { project: preview, marks: [], name }, [preview]);
   useScenery(workbench, isOpen, {
     shown,
-    whole: true,
     cables: isOpen ? [] : null,
     light: { look: 'choose', instanceIds: [] },
   });

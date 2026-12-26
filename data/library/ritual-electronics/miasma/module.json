@@ -1,0 +1,218 @@
+{
+  "id": "ritual-electronics/miasma",
+  "manufacturer": "Ritual Electronics",
+  "model": "Miasma",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 37,
+  "description": "A voltage controlled distortion with swappable clipping diodes, a dry and wet blend and a feedback loop that can run through other modules. Good for anything from mild grit to self oscillating noise.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 35,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ritualelectronics.com/web/content/2756?unique=dce09ab9595edb47848770a79f349c066f5e52db&download=true",
+    "label": "Ritual Electronics Miasma manual: 35 mA +12V, 30 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "gainCv",
+      "label": "Gain CV",
+      "xMm": 9.25,
+      "yMm": 98.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 138
+    },
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 25.35,
+      "yMm": 98.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "feedbackCv",
+      "label": "Fdbk CV",
+      "xMm": 41.45,
+      "yMm": 98.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "feedbackIn",
+      "label": "Fdbk In",
+      "xMm": 9.25,
+      "yMm": 110.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 144
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 25.35,
+      "yMm": 110.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 160
+    },
+    {
+      "id": "feedbackOut",
+      "label": "Fdbk Out",
+      "xMm": 41.45,
+      "yMm": 110.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 140
+    }
+  ],
+  "controls": [
+    {
+      "id": "feedback",
+      "label": "Feedback",
+      "kind": "knob",
+      "xMm": 25.45,
+      "yMm": 25.2,
+      "diameterMm": 29.4,
+      "color": "#dcdee0",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "none",
+      "markColor": "#f2f2f2",
+      "faceShare": 0.8,
+      "default": 5,
+      "skirt": {
+        "color": "#101012",
+        "knob": 0.58,
+        "sign": "triangle",
+        "dot": "#f2f2f2"
+      },
+      "capFinish": "metal"
+    },
+    {
+      "id": "gain",
+      "label": "Gain",
+      "kind": "knob",
+      "xMm": 9.25,
+      "yMm": 53.6,
+      "diameterMm": 12.2,
+      "color": "#dcdee0",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#151517",
+      "faceShare": 0.78,
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "blend",
+      "label": "Blend",
+      "kind": "knob",
+      "xMm": 41.45,
+      "yMm": 53.6,
+      "diameterMm": 12.2,
+      "color": "#dcdee0",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#151517",
+      "faceShare": 0.78,
+      "default": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "gainCvAmount",
+      "label": "gain CV amount",
+      "kind": "knob",
+      "xMm": 9.25,
+      "yMm": 77.8,
+      "diameterMm": 12.2,
+      "color": "#dcdee0",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#151517",
+      "faceShare": 0.78,
+      "default": 0,
+      "min": -5,
+      "max": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "feedbackCvAmount",
+      "label": "feedback CV amount",
+      "kind": "knob",
+      "xMm": 41.45,
+      "yMm": 77.8,
+      "diameterMm": 12.2,
+      "color": "#dcdee0",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#151517",
+      "faceShare": 0.78,
+      "default": 0,
+      "min": -5,
+      "max": 5,
+      "capFinish": "metal"
+    },
+    {
+      "id": "level",
+      "label": "Level",
+      "kind": "knob",
+      "xMm": 24.9,
+      "yMm": 75,
+      "diameterMm": 2.87,
+      "drive": "slot",
+      "color": "#c69a3e",
+      "default": 5
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.95,
+      "y": 2.67
+    },
+    {
+      "x": 42.85,
+      "y": 125.83
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ritualelectronics.com/web/content/2756?unique=dce09ab9595edb47848770a79f349c066f5e52db&download=true",
+      "label": "Ritual Electronics Miasma manual: 10 HP, 37 mm deep, jacks, controls, current and the panel drawing"
+    },
+    {
+      "url": "https://www.ritualelectronics.com/manuals",
+      "label": "Ritual Electronics manuals page: Miasma listed"
+    },
+    {
+      "url": "https://schneidersladen.de/en/ritual-electronics-miasma",
+      "label": "SchneidersLaden dealer page: front photo of the module (colours, knobs, nuts, positions)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

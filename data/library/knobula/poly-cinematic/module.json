@@ -1,0 +1,346 @@
+{
+  "id": "knobula/poly-cinematic",
+  "manufacturer": "Knobula",
+  "model": "Poly Cinematic",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "description": "An eight voice synthesizer with envelope, filter and reverb, its oscillators switching between stacked saws, pulses and organ tones, with stored chords selectable by voltage. It plays pads and stabs from MIDI or from a single pitch and trigger pair.",
+  "does": [
+    "source"
+  ],
+  "ports": [
+    {
+      "id": "trigger",
+      "label": "Trigger",
+      "xMm": 19.0,
+      "yMm": 100.2,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "filtFreq",
+      "label": "Filt Freq",
+      "xMm": 29.3,
+      "yMm": 100.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "midiIn",
+      "label": "Midi In",
+      "xMm": 8.9,
+      "yMm": 113.0,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "chordSelect",
+      "label": "Chord Select",
+      "xMm": 19.0,
+      "yMm": 113.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "vOct",
+      "label": "V/Oct",
+      "xMm": 29.3,
+      "yMm": 113.0,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outL",
+      "label": "Out L",
+      "xMm": 41.6,
+      "yMm": 113.0,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outR",
+      "label": "Out R",
+      "xMm": 51.8,
+      "yMm": 113.0,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "attack",
+      "label": "Attack",
+      "xMm": 12.3,
+      "yMm": 19.9,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#3f75bd",
+      "bodyColor": "#3563a0",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "grip": "knurled"
+    },
+    {
+      "id": "decaySustain",
+      "label": "Decay / Sustain",
+      "xMm": 30.3,
+      "yMm": 23,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#4a8bd8",
+      "bodyColor": "#16171a",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "grip": "smooth"
+    },
+    {
+      "id": "release",
+      "label": "Release",
+      "xMm": 48.2,
+      "yMm": 19.9,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#3f75bd",
+      "bodyColor": "#3563a0",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "grip": "knurled"
+    },
+    {
+      "id": "frequency",
+      "label": "Frequency",
+      "xMm": 11.9,
+      "yMm": 40.0,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#e3b4be",
+      "bodyColor": "#171516",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "grip": "smooth"
+    },
+    {
+      "id": "envDepth",
+      "label": "Env Depth",
+      "xMm": 48.6,
+      "yMm": 40.0,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#e3b4be",
+      "bodyColor": "#171516",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "grip": "smooth"
+    },
+    {
+      "id": "resonance",
+      "label": "Resonance (Midi Channel)",
+      "xMm": 30.2,
+      "yMm": 55.9,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.8,
+      "color": "#2a2628",
+      "bodyColor": "#2a2628",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "grip": "knurled"
+    },
+    {
+      "id": "detune",
+      "label": "Detune",
+      "xMm": 11.8,
+      "yMm": 79.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#dededf",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "grip": "smooth"
+    },
+    {
+      "id": "pitch",
+      "label": "Pitch (Fine Tune)",
+      "xMm": 30.2,
+      "yMm": 71.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.6,
+      "color": "#d9d2d6",
+      "bodyColor": "#c4bdc1",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "grip": "knurled"
+    },
+    {
+      "id": "reverb",
+      "label": "Reverb",
+      "xMm": 48.4,
+      "yMm": 100.0,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#98999b",
+      "bodyColor": "#86878a",
+      "capFinish": "plastic",
+      "bodyFinish": "plastic",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "grip": "knurled"
+    },
+    {
+      "id": "triggerButton",
+      "label": "Trigger (Save Chords)",
+      "xMm": 30.2,
+      "yMm": 41.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9,
+      "color": "#e9e9e7"
+    },
+    {
+      "id": "shift",
+      "label": "Shift",
+      "xMm": 30.1,
+      "yMm": 86.0,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#b9bab8"
+    },
+    {
+      "id": "filterType",
+      "label": "Filter type",
+      "xMm": 12.7,
+      "yMm": 56.4,
+      "kind": "switch",
+      "options": [
+        "low",
+        "notch",
+        "high"
+      ],
+      "default": "high",
+      "diameterMm": 7,
+      "axis": "horizontal"
+    },
+    {
+      "id": "keyFollow",
+      "label": "Key Follow",
+      "xMm": 48.5,
+      "yMm": 56.4,
+      "kind": "switch",
+      "options": [
+        "off",
+        "half",
+        "full"
+      ],
+      "default": "full",
+      "diameterMm": 7,
+      "axis": "horizontal"
+    },
+    {
+      "id": "wave",
+      "label": "Wave",
+      "xMm": 48.5,
+      "yMm": 71.7,
+      "kind": "switch",
+      "options": [
+        "saw",
+        "square",
+        "organ"
+      ],
+      "default": "organ",
+      "diameterMm": 7,
+      "axis": "horizontal"
+    },
+    {
+      "id": "mode",
+      "label": "Mode",
+      "xMm": 48.5,
+      "yMm": 84.6,
+      "kind": "switch",
+      "options": [
+        "I",
+        "II",
+        "III"
+      ],
+      "default": "III",
+      "diameterMm": 7,
+      "axis": "horizontal"
+    }
+  ],
+  "screws": [
+    {
+      "x": 8.4,
+      "y": 3.0
+    },
+    {
+      "x": 52.0,
+      "y": 3.0
+    },
+    {
+      "x": 8.4,
+      "y": 125.7
+    },
+    {
+      "x": 52.0,
+      "y": 125.7
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.knobula.com/poly-cinematic",
+      "label": "Maker product page: 12 HP, features, MIDI and CV control"
+    },
+    {
+      "url": "https://web.archive.org/web/20220528132919/https://www.knobula.com/poly-cinematic",
+      "label": "Maker page (web archive): front picture with every control and jack named"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,234 @@
+{
+  "id": "xaoc-devices/sarajewo",
+  "manufacturer": "Xaoc Devices",
+  "model": "Sarajewo",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "Analog delay built on bucket brigade chips with three taps, a mix output, tap tempo, clock sync and a tilt filter in the feedback path. Delay time is set on one large dial, so it covers short comb effects through long echoes.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 180,
+    "minus12Ma": 120,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20260613090622/http://xaocdevices.com/manuals/xaoc_sarajewo_manual_A4.pdf",
+    "label": "Maker manual, technical specification: 12hp, 32mm, +180mA / -120mA"
+  },
+  "ports": [
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 17.62,
+      "yMm": 18.03,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "voltage": "+5 V gate"
+    },
+    {
+      "id": "extFbk",
+      "label": "EXT FEEDBACK LOOP",
+      "xMm": 43.27,
+      "yMm": 18.03,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "voltage": "0 to 10 Vpp"
+    },
+    {
+      "id": "t3TimeCv",
+      "label": "T3 TIME CV",
+      "xMm": 30.32,
+      "yMm": 83.51,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "voltage": "-5 to +5 V"
+    },
+    {
+      "id": "t1",
+      "label": "T1",
+      "xMm": 17.29,
+      "yMm": 90.56,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "t2",
+      "label": "T2",
+      "xMm": 30.32,
+      "yMm": 97.52,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "t3",
+      "label": "T3",
+      "xMm": 43.27,
+      "yMm": 90.56,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "input",
+      "label": "INPUT",
+      "xMm": 10.0,
+      "yMm": 104.57,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "voltage": "0 to 10 Vpp"
+    },
+    {
+      "id": "mixCv",
+      "label": "MIX CV",
+      "xMm": 50.65,
+      "yMm": 104.57,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "voltage": "-10 to +10 V"
+    },
+    {
+      "id": "mixedOut",
+      "label": "MIXED OUTPUT",
+      "xMm": 30.32,
+      "yMm": 111.54,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "fbck",
+      "label": "FBCK",
+      "xMm": 5.98,
+      "yMm": 26.59,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 3.1,
+      "travelMm": 27,
+      "capWidthMm": 2.4,
+      "capLengthMm": 6,
+      "color": "#1a1920",
+      "grip": "lit",
+      "markColor": "#3fce63"
+    },
+    {
+      "id": "tone",
+      "label": "TONE",
+      "xMm": 54.58,
+      "yMm": 26.59,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 3.1,
+      "travelMm": 27,
+      "capWidthMm": 2.4,
+      "capLengthMm": 6,
+      "color": "#1a1920",
+      "grip": "lit",
+      "markColor": "#3fce63"
+    },
+    {
+      "id": "tapTempo",
+      "label": "TAP TEMPO",
+      "xMm": 30.24,
+      "yMm": 18.11,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#dddce8",
+      "bezel": "#1a1920"
+    },
+    {
+      "id": "t3Time",
+      "label": "T3 TIME",
+      "xMm": 30.32,
+      "yMm": 49.58,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 28.6,
+      "skirt": {
+        "color": "#17171a",
+        "knob": 0.67
+      },
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    },
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "xMm": 10.0,
+      "yMm": 75.56,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    },
+    {
+      "id": "effect",
+      "label": "EFFECT",
+      "xMm": 50.73,
+      "yMm": 75.56,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#17171a",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20201201112557/http://xaocdevices.com/main/sarajewo/",
+      "label": "Xaoc Devices Sarajewo product page, archived copy: HP, current"
+    },
+    {
+      "url": "https://web.archive.org/web/20260613090622/http://xaocdevices.com/manuals/xaoc_sarajewo_manual_A4.pdf",
+      "label": "Xaoc Devices Sarajewo operator's manual, archived copy: names, directions, ranges, controls, panel drawing, HP, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 125.5
+    },
+    {
+      "x": 53.1,
+      "y": 3
+    },
+    {
+      "x": 53.1,
+      "y": 125.5
+    }
+  ]
+}

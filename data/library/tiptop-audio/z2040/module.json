@@ -1,0 +1,221 @@
+{
+  "id": "tiptop-audio/z2040",
+  "manufacturer": "Tiptop Audio",
+  "model": "Z2040 LP-VCF",
+  "variant": "white",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 42,
+  "description": "Four-pole 24 dB lowpass filter with voltage control of gain, resonance and frequency modulation depth and a built-in VCA. It oscillates as a sine wave at full resonance.",
+  "does": [
+    "filter",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://tiptopaudio.com/z2040/",
+    "label": "Maker page: Power: +12V 20ma / -12V 20ma"
+  },
+  "ports": [
+    {
+      "id": "vcGain",
+      "label": "VC-GAIN",
+      "xMm": 8.2,
+      "yMm": 19.77,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "color": "#efeeea",
+      "nutColor": "#efeeea"
+    },
+    {
+      "id": "vcRes",
+      "label": "VC-RES",
+      "xMm": 8.2,
+      "yMm": 37.66,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "color": "#efeeea",
+      "nutColor": "#efeeea"
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 8.2,
+      "yMm": 55.45,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "color": "#e8df1c",
+      "nutColor": "#e8df1c"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 8.2,
+      "yMm": 73.14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "color": "#55b83a",
+      "nutColor": "#55b83a"
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 8.2,
+      "yMm": 90.74,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.2,
+      "color": "#efeeea",
+      "nutColor": "#efeeea"
+    },
+    {
+      "id": "vcFm",
+      "label": "VC-FM",
+      "xMm": 8.2,
+      "yMm": 108.53,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "color": "#efeeea",
+      "nutColor": "#efeeea"
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain",
+      "label": "GAIN",
+      "xMm": 29.75,
+      "yMm": 19.67,
+      "kind": "knob",
+      "diameterMm": 14,
+      "color": "#f4f4f2",
+      "bodyColor": "#1a1b1d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "flutes": 6,
+      "mark": "tab",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.68
+    },
+    {
+      "id": "resonance",
+      "label": "RESONANCE",
+      "xMm": 29.75,
+      "yMm": 44.18,
+      "kind": "knob",
+      "diameterMm": 14,
+      "color": "#f4f4f2",
+      "bodyColor": "#1a1b1d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "flutes": 6,
+      "mark": "tab",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.68
+    },
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "xMm": 29.75,
+      "yMm": 65.24,
+      "kind": "knob",
+      "diameterMm": 14,
+      "color": "#55b83a",
+      "bodyColor": "#1a1b1d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "flutes": 6,
+      "mark": "tab",
+      "markColor": "#55b83a",
+      "faceShare": 0.68
+    },
+    {
+      "id": "fmAmount",
+      "label": "FM",
+      "xMm": 29.75,
+      "yMm": 87.67,
+      "kind": "knob",
+      "diameterMm": 14,
+      "color": "#f4f4f2",
+      "bodyColor": "#1a1b1d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "flutes": 6,
+      "mark": "tab",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.68
+    },
+    {
+      "id": "vcFmAmount",
+      "label": "VC-FM",
+      "xMm": 29.75,
+      "yMm": 109.42,
+      "kind": "knob",
+      "diameterMm": 14,
+      "color": "#f4f4f2",
+      "bodyColor": "#1a1b1d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "flutes": 6,
+      "mark": "tab",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.68
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tiptopaudio.com/z2040/",
+      "label": "Maker page: 8 HP, 42 mm depth, current, both faceplate pictures"
+    },
+    {
+      "url": "https://tiptopaudio.com/manuals/Tiptop_Audio_z2040v2.pdf",
+      "label": "Maker manual: gain stage, VCA jumpers"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "ports": {
+        "in": {
+          "color": "#efeeea",
+          "nutColor": "#efeeea"
+        },
+        "out": {
+          "color": "#efeeea",
+          "nutColor": "#efeeea"
+        }
+      },
+      "controls": {
+        "frequency": {
+          "color": "#f4f4f2",
+          "markColor": "#f4f4f2"
+        }
+      }
+    }
+  ],
+  "defaultVariant": "white"
+}

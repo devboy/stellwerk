@@ -26,6 +26,8 @@ export type CameraRig = {
     view: { yaw: number; pitch: number; margin: number },
     free?: FreeArea,
   ): CameraPose;
+  /** The same look in another free part of the picture: a shape wholly in sight stays in sight, a closer look only moves along. */
+  makeRoom(pose: CameraPose, from: FreeArea, to: FreeArea, shape: THREE.Box3): CameraPose;
   /** Pointer slop in world units per unit of distance, for a tolerance given in pixels. */
   pixelReach(pixels: number, viewportHeight: number): number;
 };
@@ -54,6 +56,17 @@ function sidestep(
 
 export const boxCorners = ({ min, max }: THREE.Box3) =>
   [min.x, max.x].flatMap(x => [min.y, max.y].flatMap(y => [min.z, max.z].map(z => new THREE.Vector3(x, y, z))));
+
+/** The axes of the picture seen from a direction. */
+function pictureAxes(view: { yaw: number; pitch: number }) {
+  const toward = directionOf(view),
+    right = new THREE.Vector3().crossVectors(toward.clone().negate(), new THREE.Vector3(0, 1, 0)).normalize(),
+    up = new THREE.Vector3().crossVectors(toward, right).normalize();
+  return { toward, right, up };
+}
+
+/** The middle of a free part of the picture, in the units the camera projects to. */
+const middleOf = ({ aside = 0, raise = 0 }: FreeArea) => ({ x: -aside, y: 2 * raise });
 
 /** The middle of what is seen of these points, so that nothing is wasted on one side of the picture. */
 function seenMiddle(points: readonly THREE.Vector3[], right: THREE.Vector3, up: THREE.Vector3): THREE.Vector3 {
@@ -113,10 +126,7 @@ export function createCameraRig(onChange: () => void): CameraRig {
       camera.updateProjectionMatrix();
     },
     framing(bounds, { yaw, pitch, margin }, free: FreeArea = { width: 1, height: 1 }) {
-      const toward = directionOf({ yaw, pitch }),
-        forward = toward.clone().negate();
-      const right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize();
-      const up = new THREE.Vector3().crossVectors(right, forward).normalize();
+      const { toward, right, up } = pictureAxes({ yaw, pitch });
       const points = bounds instanceof THREE.Box3 ? boxCorners(bounds) : bounds,
         center = seenMiddle(points, right, up);
       const tanVertical = Math.tan(THREE.MathUtils.degToRad(RACK_FOV / 2)),
@@ -138,6 +148,44 @@ export function createCameraRig(onChange: () => void): CameraRig {
         .addScaledVector(right, sidestep(corners, distance, tanHorizontal, free.aside ?? 0))
         .addScaledVector(up, -(free.raise ?? 0) * 2 * tanVertical * distance);
       return { target: center, yaw, pitch, distance, fov: RACK_FOV };
+    },
+    makeRoom(pose, from, to, shape) {
+      const { toward, right, up } = pictureAxes(pose);
+      const tanVertical = Math.tan(THREE.MathUtils.degToRad(pose.fov / 2)),
+        tanHorizontal = tanVertical * Math.max(camera.aspect, 0.1);
+      const was = middleOf(from),
+        now = middleOf(to);
+      const seen = boxCorners(shape).map(corner => {
+        const at = corner.sub(pose.target),
+          depth = pose.distance - at.dot(toward);
+        return depth > 0
+          ? { x: at.dot(right) / (depth * tanHorizontal), y: at.dot(up) / (depth * tanVertical) }
+          : { x: Infinity, y: Infinity };
+      });
+      const extent = (axis: 'x' | 'y') => {
+        const all = seen.map(point => point[axis]),
+          least = Math.min(...all),
+          most = Math.max(...all);
+        return { middle: (least + most) / 2, half: (most - least) / 2 };
+      };
+      const across = extent('x'),
+        high = extent('y');
+      const inSight =
+        Math.abs(across.middle - was.x) + across.half <= from.width * 1.02 &&
+        Math.abs(high.middle - was.y) + high.half <= from.height * 1.02;
+      const scale = inSight ? Math.min(1, to.width / across.half, to.height / high.half) : 1,
+        distance = pose.distance / scale;
+      /** How far what is seen has to move on the picture. */
+      const shift = (axis: 'x' | 'y', { middle, half }: { middle: number; half: number }, room: number) => {
+        if (!inSight) return now[axis] - was[axis];
+        const spare = Math.max(0, room - half * scale);
+        return now[axis] + THREE.MathUtils.clamp(middle - was[axis], -spare, spare) - middle * scale;
+      };
+      const target = pose.target
+        .clone()
+        .addScaledVector(right, -shift('x', across, to.width) * tanHorizontal * distance)
+        .addScaledVector(up, -shift('y', high, to.height) * tanVertical * distance);
+      return { ...pose, target, distance };
     },
     pixelReach: (pixels, viewportHeight) =>
       (2 * Math.tan(THREE.MathUtils.degToRad(current.fov / 2)) * pixels) / Math.max(viewportHeight, 1),

@@ -1,0 +1,520 @@
+{
+ "variants": {
+  "acidlab/m303": {
+   "panel": "#d7dae0",
+   "ink": "#16171b",
+   "disc": "#14151a",
+   "metal": "#f2f3f5",
+   "finish": "brushed"
+  }
+ },
+ "maker": "www.acidlab.de",
+ "sign": {
+  "at": [
+   20.6,
+   7.3
+  ],
+  "cap": 2.3,
+  "length": 25,
+  "weight": 600
+ },
+ "title": {
+  "text": "M303",
+  "at": [
+   52.5,
+   5.2
+  ],
+  "cap": 6.6,
+  "weight": 900,
+  "length": 25.5
+ },
+ "screwStyle": "hole",
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "ring": "cvIn",
+   "r": 7.4,
+   "fill": "$disc"
+  },
+  {
+   "ring": "slideIn",
+   "r": 7.4,
+   "fill": "$disc"
+  },
+  {
+   "ring": "vcoCv",
+   "r": 7.4,
+   "fill": "$disc"
+  },
+  {
+   "ring": "vcfCv",
+   "r": 7.4,
+   "fill": "$disc"
+  },
+  {
+   "ring": "vcfIn",
+   "r": 7.4,
+   "fill": "$disc"
+  },
+  {
+   "ring": "vcaIn",
+   "r": 7.4,
+   "fill": "$disc"
+  },
+  {
+   "ring": "gateIn",
+   "r": 7.4,
+   "fill": "$disc"
+  },
+  {
+   "ring": "accentIn",
+   "r": 7.4,
+   "fill": "$disc"
+  },
+  {
+   "text": "CV IN",
+   "at": [
+    8.4,
+    31.4
+   ],
+   "cap": 2.1,
+   "length": 9,
+   "weight": 700
+  },
+  {
+   "text": "SLIDE IN",
+   "at": [
+    28.6,
+    31
+   ],
+   "cap": 2.1,
+   "length": 12.6,
+   "weight": 700
+  },
+  {
+   "text": "VCO OUT",
+   "at": [
+    72.6,
+    31
+   ],
+   "cap": 2.1,
+   "length": 11.2,
+   "weight": 700
+  },
+  {
+   "text": "VCO CV",
+   "at": [
+    8.4,
+    52.8
+   ],
+   "cap": 2.1,
+   "length": 9.8,
+   "weight": 700
+  },
+  {
+   "text": "VCF CV",
+   "at": [
+    72.4,
+    52.6
+   ],
+   "cap": 2.1,
+   "length": 9.6,
+   "weight": 700
+  },
+  {
+   "text": "VCF IN",
+   "at": [
+    8.4,
+    74.6
+   ],
+   "cap": 2.1,
+   "length": 9.4,
+   "weight": 700
+  },
+  {
+   "text": "VCA IN",
+   "at": [
+    72.3,
+    74.6
+   ],
+   "cap": 2.1,
+   "length": 9.6,
+   "weight": 700
+  },
+  {
+   "text": "GATE IN",
+   "at": [
+    8.6,
+    96.6
+   ],
+   "cap": 2.1,
+   "length": 11.6,
+   "weight": 700
+  },
+  {
+   "text": "ENV OUT",
+   "at": [
+    72.2,
+    96.6
+   ],
+   "cap": 2.1,
+   "length": 11.8,
+   "weight": 700
+  },
+  {
+   "text": "ACCENT IN",
+   "at": [
+    8.4,
+    118.6
+   ],
+   "cap": 2.1,
+   "length": 14.4,
+   "weight": 700
+  },
+  {
+   "text": "OUT",
+   "at": [
+    72.4,
+    118.8
+   ],
+   "cap": 2.1,
+   "length": 5.4,
+   "weight": 700
+  },
+  {
+   "text": "TUNE",
+   "at": [
+    52.3,
+    30.8
+   ],
+   "cap": 2.1,
+   "length": 7.6,
+   "weight": 700
+  },
+  {
+   "text": "VCO MOD",
+   "at": [
+    28.5,
+    52.4
+   ],
+   "cap": 2.1,
+   "length": 12.6,
+   "weight": 700
+  },
+  {
+   "text": "VCF MOD",
+   "at": [
+    52.3,
+    52.4
+   ],
+   "cap": 2.1,
+   "length": 12.6,
+   "weight": 700
+  },
+  {
+   "text": "CUTOFF",
+   "at": [
+    28.5,
+    74.4
+   ],
+   "cap": 2.1,
+   "length": 11.6,
+   "weight": 700
+  },
+  {
+   "text": "RESONANCE",
+   "at": [
+    51.9,
+    74.4
+   ],
+   "cap": 2.1,
+   "length": 15.8,
+   "weight": 700
+  },
+  {
+   "text": "ENV MOD",
+   "at": [
+    28.5,
+    96.4
+   ],
+   "cap": 2.1,
+   "length": 12.2,
+   "weight": 700
+  },
+  {
+   "text": "DECAY",
+   "at": [
+    52.3,
+    96.4
+   ],
+   "cap": 2.1,
+   "length": 9.6,
+   "weight": 700
+  },
+  {
+   "text": "ACCENT",
+   "at": [
+    28.5,
+    118.4
+   ],
+   "cap": 2.1,
+   "length": 11.4,
+   "weight": 700
+  },
+  {
+   "text": "VOLUME",
+   "at": [
+    52,
+    118.4
+   ],
+   "cap": 2.1,
+   "length": 11.8,
+   "weight": 700
+  },
+  {
+   "text": "GATE",
+   "at": [
+    40.6,
+    89.4
+   ],
+   "cap": 2.1,
+   "length": 7.6,
+   "weight": 700
+  },
+  {
+   "text": "VCA",
+   "at": [
+    40.6,
+    105.3
+   ],
+   "cap": 2.1,
+   "length": 5.8,
+   "weight": 700
+  },
+  {
+   "dial": "tune",
+   "r": 7.7,
+   "count": 9,
+   "length": 1.7,
+   "from": -120,
+   "to": 120
+  },
+  {
+   "dial": "vcoMod",
+   "r": 7.7,
+   "count": 9,
+   "length": 1.7,
+   "from": -120,
+   "to": 120
+  },
+  {
+   "dial": "vcfMod",
+   "r": 7.7,
+   "count": 9,
+   "length": 1.7,
+   "from": -120,
+   "to": 120
+  },
+  {
+   "dial": "cutoff",
+   "r": 7.7,
+   "count": 9,
+   "length": 1.7,
+   "from": -120,
+   "to": 120
+  },
+  {
+   "dial": "resonance",
+   "r": 7.7,
+   "count": 9,
+   "length": 1.7,
+   "from": -120,
+   "to": 120
+  },
+  {
+   "dial": "envMod",
+   "r": 7.7,
+   "count": 9,
+   "length": 1.7,
+   "from": -120,
+   "to": 120
+  },
+  {
+   "dial": "decay",
+   "r": 7.7,
+   "count": 9,
+   "length": 1.7,
+   "from": -120,
+   "to": 120
+  },
+  {
+   "dial": "accent",
+   "r": 7.7,
+   "count": 9,
+   "length": 1.7,
+   "from": -120,
+   "to": 120
+  },
+  {
+   "dial": "volume",
+   "r": 7.7,
+   "count": 9,
+   "length": 1.7,
+   "from": -120,
+   "to": 120
+  },
+  {
+   "line": [
+    [
+     17.3,
+     42.2
+    ],
+    [
+     19.2,
+     42.2
+    ]
+   ]
+  },
+  {
+   "line": [
+    [
+     61.6,
+     42.2
+    ],
+    [
+     63.5,
+     42.2
+    ]
+   ]
+  },
+  {
+   "line": [
+    [
+     17.3,
+     107.8
+    ],
+    [
+     19.2,
+     107.8
+    ]
+   ]
+  },
+  {
+   "line": [
+    [
+     61.6,
+     107.8
+    ],
+    [
+     63.5,
+     107.8
+    ]
+   ]
+  },
+  {
+   "line": [
+    [
+     38,
+     24.8
+    ],
+    [
+     38,
+     22.8
+    ],
+    [
+     40.4,
+     24.8
+    ],
+    [
+     40.4,
+     22.8
+    ],
+    [
+     43,
+     24.8
+    ]
+   ],
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     37.6,
+     39.8
+    ],
+    [
+     39.1,
+     39.8
+    ],
+    [
+     39.1,
+     37.6
+    ],
+    [
+     41.9,
+     37.6
+    ],
+    [
+     41.9,
+     39.8
+    ],
+    [
+     43.4,
+     39.8
+    ]
+   ],
+   "weight": "frame"
+  },
+  {
+   "box": [
+    37.4,
+    26.6,
+    6.2,
+    9.8
+   ],
+   "fill": "$metal",
+   "radius": 3.1
+  },
+  {
+   "box": [
+    38,
+    27.200000000000003,
+    5,
+    8.6
+   ],
+   "fill": "$disc",
+   "radius": 2.5
+  },
+  {
+   "box": [
+    37.4,
+    92.4,
+    6.2,
+    9.8
+   ],
+   "fill": "$metal",
+   "radius": 3.1
+  },
+  {
+   "box": [
+    38,
+    93.0,
+    5,
+    8.6
+   ],
+   "fill": "$disc",
+   "radius": 2.5
+  }
+ ]
+}

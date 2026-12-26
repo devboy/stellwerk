@@ -1,0 +1,327 @@
+{
+  "id": "mannequins/silhouette",
+  "manufacturer": "Mannequins",
+  "model": "Silhouette",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "A six-input combiner that spotlights some signals as a foreground with an analogue delay and sends the rest to a stereo background with dynamics and reverb. It serves as a mixer, scanner and effect for moving several sources in space.",
+  "does": [
+    "mixer",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 104,
+    "minus12Ma": 91,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/0714/9931/files/SILHOUETTE-Manual-5_875x17_ONLINE_Native.pdf",
+    "label": "Maker manual: 104mA @ +12V, 91mA @ -12V."
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "Input 1",
+      "xMm": 18.18,
+      "yMm": 86.44,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in2",
+      "label": "Input 2",
+      "xMm": 29.61,
+      "yMm": 93.23,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "in3",
+      "label": "Input 3",
+      "xMm": 29.61,
+      "yMm": 106.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "in4",
+      "label": "Input 4",
+      "xMm": 18.18,
+      "yMm": 113.41,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "in5",
+      "label": "Input 5",
+      "xMm": 6.75,
+      "yMm": 106.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "in6",
+      "label": "Input 6",
+      "xMm": 6.75,
+      "yMm": 93.23,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "all",
+      "label": "All",
+      "xMm": 18.18,
+      "yMm": 100.02,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "blurCv",
+      "label": "Blur CV",
+      "xMm": 18.18,
+      "yMm": 73.05,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "lensCv",
+      "label": "Lens CV",
+      "xMm": 6.75,
+      "yMm": 79.83,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "spotCv",
+      "label": "Spot CV",
+      "xMm": 29.61,
+      "yMm": 79.83,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "focusCv",
+      "label": "Focus CV",
+      "xMm": 41.04,
+      "yMm": 86.44,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "shadow",
+      "label": "Shadow",
+      "xMm": 52.56,
+      "yMm": 100.02,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "light",
+      "label": "Light",
+      "xMm": 41.13,
+      "yMm": 106.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "rightOut",
+      "label": "Right",
+      "xMm": 63.99,
+      "yMm": 106.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "leftOut",
+      "label": "Left",
+      "xMm": 52.56,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "blur",
+      "label": "Blur",
+      "xMm": 18.9,
+      "yMm": 19.38,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#1d1d1f",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "smooth"
+    },
+    {
+      "id": "spot",
+      "label": "Spot",
+      "xMm": 52.56,
+      "yMm": 26.34,
+      "kind": "encoder",
+      "diameterMm": 21.8,
+      "color": "#1d1d1f",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "knurled"
+    },
+    {
+      "id": "lens",
+      "label": "Lens",
+      "xMm": 12.02,
+      "yMm": 43.94,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#1d1d1f",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "smooth"
+    },
+    {
+      "id": "spotDepth",
+      "label": "Spot modulation depth",
+      "xMm": 36.76,
+      "yMm": 55.19,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.8,
+      "color": "#a9a9a8",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "smooth",
+      "faceShare": 0.72
+    },
+    {
+      "id": "focus",
+      "label": "Focus",
+      "xMm": 58.1,
+      "yMm": 73.58,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#1d1d1f",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "smooth"
+    },
+    {
+      "id": "atmos",
+      "label": "ATMOS",
+      "xMm": 6.66,
+      "yMm": 66.35,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "axis": "horizontal",
+      "options": [
+        "level",
+        "chain",
+        "expand"
+      ],
+      "default": "level",
+      "diameterMm": 5.4,
+      "nut": "round"
+    },
+    {
+      "id": "mix",
+      "label": "split / mix",
+      "xMm": 63.99,
+      "yMm": 93.32,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "mix",
+        "split"
+      ],
+      "default": "mix",
+      "diameterMm": 5.4,
+      "nut": "round"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20251018102316/https://www.whimsicalraps.com/products/silhouette",
+      "label": "Archived copy of the maker's product page: width, depth, front picture"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0714/9931/files/SILHOUETTE-Manual-5_875x17_ONLINE_Native.pdf",
+      "label": "Maker manual: controls, switch positions, jacks, lamps, current"
+    },
+    {
+      "url": "https://github.com/whimsicalraps/MannequinsPanels",
+      "label": "Maker's panel drawing (Silhouette_Public.pdf): positions and print"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.2,
+      "y": 2.9
+    },
+    {
+      "x": 63.3,
+      "y": 2.9
+    },
+    {
+      "x": 7.2,
+      "y": 125.6
+    },
+    {
+      "x": 63.3,
+      "y": 125.6
+    }
+  ]
+}

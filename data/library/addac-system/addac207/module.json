@@ -1,0 +1,413 @@
+{
+  "id": "addac-system/addac207",
+  "manufacturer": "ADDAC System",
+  "model": "ADDAC207",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 60,
+  "description": "A four-voice quantizer with a twelve-button keyboard for choosing scales and chords, a key and octave selector and gate inputs and outputs per voice. It suits keeping several melody lines in one key.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 140,
+    "minus12Ma": 70,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.addacsystem.com/en/products/modules/addac200-series/addac207",
+    "label": "ADDAC System product page, max current: +140mA/-70mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 31.55,
+      "yMm": 25.73,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 31.55,
+      "yMm": 38.19,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "gateIn1",
+      "label": "GATE IN 1",
+      "xMm": 44.9,
+      "yMm": 25.73,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "gateOut1",
+      "label": "GATE OUT 1",
+      "xMm": 44.9,
+      "yMm": 38.19,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 31.55,
+      "yMm": 50.89,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 31.55,
+      "yMm": 63.59,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "gateIn2",
+      "label": "GATE IN 2",
+      "xMm": 44.9,
+      "yMm": 50.89,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "gateOut2",
+      "label": "GATE OUT 2",
+      "xMm": 44.9,
+      "yMm": 63.59,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 31.55,
+      "yMm": 76.21,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 31.55,
+      "yMm": 88.92,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "gateIn3",
+      "label": "GATE IN 3",
+      "xMm": 44.9,
+      "yMm": 76.21,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "gateOut3",
+      "label": "GATE OUT 3",
+      "xMm": 44.9,
+      "yMm": 88.92,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 31.55,
+      "yMm": 100.96,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 31.55,
+      "yMm": 113.67,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "gateIn4",
+      "label": "GATE IN 4",
+      "xMm": 44.9,
+      "yMm": 100.96,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "gateOut4",
+      "label": "GATE OUT 4",
+      "xMm": 44.9,
+      "yMm": 113.67,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.0,
+      "nut": "hex"
+    },
+    {
+      "id": "assign",
+      "label": "ASSIGN",
+      "xMm": 19.58,
+      "yMm": 68.43,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 6.5,
+      "nut": "round",
+      "color": "#1a1a1c",
+      "nutColor": "#1a1a1c"
+    }
+  ],
+  "controls": [
+    {
+      "id": "keyOctave",
+      "label": "KEY/OCTAVE",
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "xMm": 13.35,
+      "yMm": 21.06,
+      "diameterMm": 13.2,
+      "min": 1,
+      "max": 7,
+      "step": 1,
+      "default": 1,
+      "startDeg": -90,
+      "endDeg": 90,
+      "color": "#efe9d2",
+      "bodyColor": "#efe9d2",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#17171a"
+    },
+    {
+      "id": "pitchShift",
+      "label": "b N #",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 31.87,
+      "yMm": 14.75,
+      "diameterMm": 7.6,
+      "options": [
+        "b",
+        "N",
+        "#"
+      ],
+      "default": "N",
+      "axis": "horizontal"
+    },
+    {
+      "id": "minorMajor",
+      "label": "MINOR/MAJOR",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 45.07,
+      "yMm": 14.75,
+      "diameterMm": 7.6,
+      "options": [
+        "MINOR",
+        "MAJOR"
+      ],
+      "default": "MAJOR",
+      "axis": "horizontal"
+    },
+    {
+      "id": "setKey",
+      "label": "SET KEY",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 20.97,
+      "yMm": 33.19,
+      "diameterMm": 3.2,
+      "color": "#1c1c1e",
+      "bezel": "#2a2a2e"
+    },
+    {
+      "id": "button1",
+      "label": "1 KEYBOARD",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 7.62,
+      "yMm": 36.71,
+      "diameterMm": 9.8,
+      "color": "#dcdcd6",
+      "bezel": "#b9b9b2"
+    },
+    {
+      "id": "button2",
+      "label": "2 NOTE 2",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 18.76,
+      "yMm": 43.19,
+      "diameterMm": 9.8,
+      "color": "#dcdcd6",
+      "bezel": "#b9b9b2"
+    },
+    {
+      "id": "button3",
+      "label": "3 NOTE 3",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 7.62,
+      "yMm": 49.42,
+      "diameterMm": 9.8,
+      "color": "#dcdcd6",
+      "bezel": "#b9b9b2"
+    },
+    {
+      "id": "button4",
+      "label": "4 NOTE 4",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 18.76,
+      "yMm": 55.89,
+      "diameterMm": 9.8,
+      "color": "#dcdcd6",
+      "bezel": "#b9b9b2"
+    },
+    {
+      "id": "button5",
+      "label": "5 Q.TYPE/PURE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 7.7,
+      "yMm": 62.04,
+      "diameterMm": 9.8,
+      "color": "#dcdcd6",
+      "bezel": "#b9b9b2"
+    },
+    {
+      "id": "button6",
+      "label": "6 GATE.L./EQUAL",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 7.7,
+      "yMm": 74.66,
+      "diameterMm": 9.8,
+      "color": "#dcdcd6",
+      "bezel": "#b9b9b2"
+    },
+    {
+      "id": "button7",
+      "label": "7 TRIG.R./B-P",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 18.84,
+      "yMm": 81.05,
+      "diameterMm": 9.8,
+      "color": "#dcdcd6",
+      "bezel": "#b9b9b2"
+    },
+    {
+      "id": "button8",
+      "label": "8 REACT.T./JUST",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 7.78,
+      "yMm": 87.2,
+      "diameterMm": 9.8,
+      "color": "#dcdcd6",
+      "bezel": "#b9b9b2"
+    },
+    {
+      "id": "button9",
+      "label": "9 OCT.OFS./EX",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 18.93,
+      "yMm": 93.42,
+      "diameterMm": 9.8,
+      "color": "#dcdcd6",
+      "bezel": "#b9b9b2"
+    },
+    {
+      "id": "button10",
+      "label": "10 TUNING",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 7.86,
+      "yMm": 99.57,
+      "diameterMm": 9.8,
+      "color": "#dcdcd6",
+      "bezel": "#b9b9b2"
+    },
+    {
+      "id": "button11",
+      "label": "11 SCALE MODE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 19.01,
+      "yMm": 105.72,
+      "diameterMm": 9.8,
+      "color": "#dcdcd6",
+      "bezel": "#b9b9b2"
+    },
+    {
+      "id": "button12",
+      "label": "12 PRESETS",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 7.94,
+      "yMm": 111.78,
+      "diameterMm": 9.8,
+      "color": "#dcdcd6",
+      "bezel": "#b9b9b2"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.29,
+      "y": 3.03
+    },
+    {
+      "x": 8.19,
+      "y": 125.63
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.addacsystem.com/en/products/modules/addac200-series/addac207",
+      "label": "ADDAC System product page: HP, current, front picture; depth given as 5.2 cm"
+    },
+    {
+      "url": "https://www.addacsystem.com/contents/productdownload/ADDAC_207_Quantizer_REV05.pdf",
+      "label": "ADDAC207 user's guide rev. 05: controls, jacks, depth 6 cm"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

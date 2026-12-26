@@ -1,0 +1,277 @@
+{
+  "id": "noise-engineering/manis-iteritas",
+  "manufacturer": "Noise Engineering",
+  "model": "Manis Iteritas",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 38.1,
+  "description": "Digital drum and synth voice built on sawtooth oscillators with wave mangling, detuning, a pitch-tracking low-pass filter and its own envelope. Good for harsh basses, metallic percussion and drones.",
+  "does": [
+    "source",
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 150,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/0552/0923/0485/files/18a_MI_Manual.pdf",
+    "label": "Maker manual, specs: +12 150 mA (80 mA with the +5 V switch on), -12 5 mA, +5 0 mA (90 mA optional)."
+  },
+  "ports": [
+    {
+      "id": "pitchCv",
+      "label": "Pitch",
+      "xMm": 6.74,
+      "yMm": 81.14,
+      "direction": "in",
+      "signal": "pitch CV",
+      "voltage": "0 to 8 V",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "envCv",
+      "label": "Env",
+      "xMm": 29.67,
+      "yMm": 81.31,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "modeCv",
+      "label": "S/L/M",
+      "xMm": 44.71,
+      "yMm": 80.56,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "bashCv",
+      "label": "Bash",
+      "xMm": 6.74,
+      "yMm": 96.01,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "lpfCv",
+      "label": "LPF",
+      "xMm": 18.25,
+      "yMm": 96.01,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "sawModCv",
+      "label": "Saw Mod",
+      "xMm": 29.51,
+      "yMm": 95.84,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "rangeCv",
+      "label": "B/A/T",
+      "xMm": 44.63,
+      "yMm": 94.67,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "deepCv",
+      "label": "Deep",
+      "xMm": 6.83,
+      "yMm": 110.38,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "smashCv",
+      "label": "Smash CV",
+      "xMm": 18.25,
+      "yMm": 110.38,
+      "direction": "in",
+      "signal": "CV",
+      "voltage": "0 to 5 V",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "trig",
+      "label": "Trig",
+      "xMm": 29.59,
+      "yMm": 110.46,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 44.63,
+      "yMm": 110.46,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9
+    }
+  ],
+  "controls": [
+    {
+      "id": "pitch",
+      "label": "Pitch",
+      "xMm": 9.93,
+      "yMm": 17.47,
+      "kind": "encoder",
+      "diameterMm": 10.4,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal",
+      "mark": "none"
+    },
+    {
+      "id": "envelope",
+      "label": "Envelope",
+      "xMm": 43.11,
+      "yMm": 17.56,
+      "kind": "knob",
+      "diameterMm": 10.4,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "lpf",
+      "label": "LPF",
+      "xMm": 26.57,
+      "yMm": 28.39,
+      "kind": "knob",
+      "diameterMm": 10.4,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "bash",
+      "label": "Bash",
+      "xMm": 10.27,
+      "yMm": 38.98,
+      "kind": "knob",
+      "diameterMm": 10.4,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "sawMod",
+      "label": "Saw Mod",
+      "xMm": 42.78,
+      "yMm": 39.23,
+      "kind": "knob",
+      "diameterMm": 10.4,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "smash",
+      "label": "Smash",
+      "xMm": 26.15,
+      "yMm": 49.98,
+      "kind": "knob",
+      "diameterMm": 10.4,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "profundity",
+      "label": "Profundity",
+      "xMm": 9.93,
+      "yMm": 61.74,
+      "kind": "knob",
+      "diameterMm": 10.4,
+      "color": "#27282b",
+      "bodyColor": "#0b0c0e",
+      "capFinish": "metal"
+    },
+    {
+      "id": "mode",
+      "label": "Mode",
+      "xMm": 42.27,
+      "yMm": 56.11,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "S",
+        "L",
+        "M"
+      ],
+      "default": "L",
+      "diameterMm": 7.2,
+      "axis": "horizontal"
+    },
+    {
+      "id": "range",
+      "label": "Range",
+      "xMm": 42.27,
+      "yMm": 65.27,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "B",
+        "A",
+        "T"
+      ],
+      "default": "A",
+      "diameterMm": 7.2,
+      "axis": "horizontal"
+    },
+    {
+      "id": "hit",
+      "label": "HIT",
+      "xMm": 24.47,
+      "yMm": 67.62,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#141416"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20210923154546/https://noiseengineering.us/products/manis-iteritas",
+      "label": "Archived Noise Engineering product page: identity, HP, current, black panel, manual link"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0552/0923/0485/files/18a_MI_Manual.pdf",
+      "label": "Noise Engineering manual: HP, depth, current, jacks, controls, voltages"
+    },
+    {
+      "url": "https://noiseengineering.us/products/manis-iteritas/",
+      "label": "Noise Engineering product page: discontinued; panel picture used to place parts"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

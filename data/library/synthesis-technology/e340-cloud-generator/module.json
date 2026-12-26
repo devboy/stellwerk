@@ -1,0 +1,240 @@
+{
+  "id": "synthesis-technology/e340-cloud-generator",
+  "manufacturer": "Synthesis Technology",
+  "model": "E340 Cloud Generator",
+  "aliases": [
+    "E340",
+    "Cloud Generator"
+  ],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 47,
+  "description": "Eight detunable oscillators in one voice with sine and sawtooth outputs. Spread and chaos controls turn a plain tone into a thick swarm, from large sawtooth leads to drifting drones.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 55,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://synthtech.com/eurorack/E340/",
+    "label": "Maker page: 55mA from +12V, 25mA from -12V"
+  },
+  "ports": [
+    {
+      "id": "vOct",
+      "label": "1V / OCT",
+      "xMm": 10.33,
+      "yMm": 87.53,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "fmIn",
+      "label": "FM",
+      "xMm": 26.92,
+      "yMm": 87.53,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 43.51,
+      "yMm": 87.53,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "spreadCv",
+      "label": "SPREAD CV",
+      "xMm": 60.27,
+      "yMm": 87.53,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "chaosCv",
+      "label": "CHAOS CV",
+      "xMm": 10.33,
+      "yMm": 107.17,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "chaosBwCv",
+      "label": "CHAOS BW CV",
+      "xMm": 26.92,
+      "yMm": 107.17,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "sawOut",
+      "label": "SAW OUT",
+      "xMm": 43.51,
+      "yMm": 107.17,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "sineOut",
+      "label": "SINE OUT",
+      "xMm": 60.27,
+      "yMm": 107.17,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "coarse",
+      "label": "COARSE",
+      "xMm": 16.42,
+      "yMm": 21.84,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68
+    },
+    {
+      "id": "fine",
+      "label": "FINE",
+      "xMm": 54.35,
+      "yMm": 21.84,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 16.42,
+      "yMm": 43.85,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68
+    },
+    {
+      "id": "spread",
+      "label": "SPREAD",
+      "xMm": 54.35,
+      "yMm": 43.85,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68
+    },
+    {
+      "id": "chaos",
+      "label": "CHAOS",
+      "xMm": 16.42,
+      "yMm": 65.86,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68
+    },
+    {
+      "id": "chaosBw",
+      "label": "CHAOS BW",
+      "xMm": 54.35,
+      "yMm": 65.86,
+      "kind": "knob",
+      "diameterMm": 16,
+      "color": "#cfd0d3",
+      "capFinish": "metal",
+      "bodyColor": "#151517",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "pip",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.68
+    },
+    {
+      "id": "density",
+      "label": "DENSITY",
+      "xMm": 34.54,
+      "yMm": 54.52,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "2",
+        "4",
+        "8"
+      ],
+      "default": "8",
+      "diameterMm": 7.6
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://synthtech.com/eurorack/E340/",
+      "label": "Maker page: width, depth, current, front picture"
+    },
+    {
+      "url": "https://synthtech.com/docs/E340_manual.pdf",
+      "label": "Maker manual: jacks, controls, density switch"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

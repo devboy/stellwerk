@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react';
-import { frame, heldBack, type Bounds, type Camera, type Insets, type Size } from './camera';
+import { frame, heldBack, keepInView, movedInto, type Bounds, type Camera, type Insets, type Size } from './camera';
 import { watchCovering } from '../views/covered';
-import { cameraFraming, coveredStage, openBelow } from './cameraFraming';
+import { cameraFraming, coveredStage, openBelow, type Framed } from './cameraFraming';
+import { createRoomMaker, sameMeasures } from '../views/makingRoom';
 import { CameraStore } from './cameraStore';
 import type { FlatStage } from './focusStage';
 import type { CameraRequest } from '../views/scene';
@@ -15,7 +16,7 @@ let lastView: {
   projectName: string;
   camera: Camera;
   size: Size;
-  fitted: Camera | null;
+  framed: Framed | null;
   beforeFocus: Camera | null;
   focusedId: string | null;
 } | null = null;
@@ -45,11 +46,13 @@ export function useRackCamera(
   const [store] = useState(() => new CameraStore(() => coveredStage(canvas.current!)));
   const subscribeSettled = useCallback((listener: () => void) => store.onSettle(listener), [store]);
   const settledScale = useSyncExternalStore(subscribeSettled, () => store.settled.scale);
-  useEffect(() => watchCovering(() => store.coverChanged()), [store]);
   const latest = useRef(layout);
   latest.current = layout;
-  /** The camera that last showed the whole rack. While it is still the current one, a new window size fits the rack again. */
-  const fitted = useRef<Camera | null>(null);
+  /** What the camera was last put around. While it is still there, a new window size or a new panel frames it again. */
+  const framed = useRef<Framed | null>(null);
+  /** What lay over the canvas when the camera was last placed. */
+  const covered = useRef(NO_INSETS);
+  const makeRoom = useRoomMaker(store);
   /** Where the camera was before a module was focused, and which one is. */
   const beforeFocus = useRef(lastView?.beforeFocus ?? null),
     focusedNow = useRef(lastView?.focusedId ?? null);
@@ -65,6 +68,26 @@ export function useRackCamera(
     store.setFocus(shot);
     return shot && shot.camera;
   };
+
+  /** Where a camera belongs now that something else lies over the canvas. */
+  const moved = (camera: Camera, was: Insets, now: Insets) => {
+    if (!framed.current || !sameCamera(framed.current.camera, camera)) return makeRoom(camera, was, now);
+    framed.current = framing.shot(framed.current.instanceIds);
+    return framed.current.camera;
+  };
+  const onCover = () => {
+    const was = covered.current,
+      now = coveredStage(canvas.current!);
+    covered.current = now;
+    store.coverChanged();
+    if (!store.stage.view.width || sameMeasures(was, now)) return;
+    // In focus the module keeps its place, and what there is to go back to moves.
+    if (!focusedNow.current) store.flyTo(moved(store.destination, was, now), animated);
+    else if (beforeFocus.current) beforeFocus.current = moved(beforeFocus.current, was, now);
+  };
+  const coverNow = useRef(onCover);
+  coverNow.current = onCover;
+  useEffect(() => watchCovering(() => coverNow.current()), []);
 
   useLayoutEffect(() => {
     const element = canvas.current!;
@@ -83,22 +106,23 @@ export function useRackCamera(
       // A bar that comes or goes above the canvas must not move the rack on screen.
       const still = { ...camera, x: camera.x + corner.left - box.left, y: camera.y + corner.top - box.top };
       if (resizedFocus) store.jumpTo(resizedFocus);
-      else if (resized && fitted.current && sameCamera(fitted.current, camera))
-        store.jumpTo((fitted.current = framing.whole()));
+      else if (resized && framed.current && sameCamera(framed.current.camera, camera))
+        store.jumpTo((framed.current = framing.shot(framed.current.instanceIds)).camera);
       else if (before) store.jumpTo(heldBack(still, store.limits, camera, before));
       else if (box.left !== corner.left || box.top !== corner.top) store.jumpTo(still);
       corner = box;
       windowSize = windowNow;
+      covered.current = coveredStage(element);
       store.flush();
     };
     measure();
     const known = lastView?.projectName === projectName ? lastView : null;
     if (known && known.size.width === corner.width && known.size.height === corner.height) {
-      fitted.current = known.fitted;
+      framed.current = known.framed;
       store.jumpTo(known.camera);
       holdFocus();
     } else {
-      store.jumpTo((fitted.current = framing.whole()));
+      store.jumpTo((framed.current = framing.shot([])).camera);
       const home = holdFocus();
       if (home) store.jumpTo(home);
     }
@@ -114,7 +138,7 @@ export function useRackCamera(
         projectName,
         camera: store.camera,
         size: { width, height },
-        fitted: fitted.current,
+        framed: framed.current,
         beforeFocus: beforeFocus.current,
         focusedId: focusedNow.current,
       };
@@ -124,7 +148,7 @@ export function useRackCamera(
 
   useEffect(() => store.setStage({ content: layout.content, view: store.stage.view }), [store, layout]);
 
-  useCameraRequests(store, framing, latest, fitted, animated, request);
+  useCameraRequests(store, framing, latest, framed, animated, request);
   useFocusFlight(store, holdFocus, focusedId, animated, beforeFocus, focusedNow);
   return {
     store,
@@ -147,6 +171,16 @@ export function useRackCamera(
       });
     },
   };
+}
+
+/** Moves a view the user has chosen along with the free part of the canvas; all of the rack in sight stays in sight. */
+function useRoomMaker(store: CameraStore) {
+  const [makeRoom] = useState(() =>
+    createRoomMaker<Camera, Insets>((camera, from, to) => {
+      return keepInView(movedInto(camera, store.stage, from, to), store.limits);
+    }, sameCamera),
+  );
+  return makeRoom;
 }
 
 function sameCamera(a: Camera, b: Camera) {
