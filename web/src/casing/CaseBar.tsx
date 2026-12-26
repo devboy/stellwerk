@@ -50,6 +50,48 @@ function WidthField({ hp, onHp }: { hp: number; onHp(hp: number): void }) {
   );
 }
 
+const ANGLE_STEP = 5;
+
+/** A number that goes up and down in steps. */
+function Stepper({
+  name,
+  what,
+  value,
+  range,
+  step,
+  shown,
+  onValue,
+}: {
+  name: string;
+  /** What one step is, as its buttons name it. */ what: string;
+  value: number;
+  range: { min: number; max: number };
+  step: number;
+  shown: string;
+  onValue(value: number): void;
+}) {
+  return (
+    <div className="case-bar__group" role="group" aria-label={name}>
+      <span>{name}</span>
+      <IconButton
+        icon="minus"
+        label={`One ${what} less`}
+        side="above"
+        disabled={value <= range.min}
+        onClick={() => onValue(Math.max(range.min, value - step))}
+      />
+      <output aria-label={name === 'Rows' ? 'Number of rows' : name}>{shown}</output>
+      <IconButton
+        icon="plus"
+        label={`One ${what} more`}
+        side="above"
+        disabled={value >= range.max}
+        onClick={() => onValue(Math.min(range.max, value + step))}
+      />
+    </div>
+  );
+}
+
 /** Everything about the case that can be chosen, in the place of the hint line. */
 export function CaseBar({ cases, chosen, size, range, model, like, cost, onCase, onSize, onDone, onBack }: Props) {
   return (
@@ -78,24 +120,26 @@ export function CaseBar({ cases, chosen, size, range, model, like, cost, onCase,
                 </button>
               ))}
             </div>
-            <div className="case-bar__group" role="group" aria-label="Rows">
-              <span>Rows</span>
-              <IconButton
-                icon="minus"
-                label="One row less"
-                side="above"
-                disabled={size.rows <= range.rows.min}
-                onClick={() => onSize({ rows: size.rows - 1 })}
+            <Stepper
+              name="Rows"
+              what="row"
+              value={size.rows}
+              range={range.rows}
+              step={1}
+              shown={size.angle === undefined ? String(size.rows) : `${size.rows} + ${size.rows}`}
+              onValue={rows => onSize({ rows })}
+            />
+            {size.angle !== undefined && range.angle && (
+              <Stepper
+                name="Angle"
+                what="step"
+                value={size.angle}
+                range={range.angle}
+                step={ANGLE_STEP}
+                shown={`${size.angle}°`}
+                onValue={angle => onSize({ angle })}
               />
-              <output aria-label="Number of rows">{size.rows}</output>
-              <IconButton
-                icon="plus"
-                label="One row more"
-                side="above"
-                disabled={size.rows >= range.rows.max}
-                onClick={() => onSize({ rows: size.rows + 1 })}
-              />
-            </div>
+            )}
             {size.base !== undefined && (
               <Choice
                 label="Base"

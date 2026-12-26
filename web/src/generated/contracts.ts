@@ -258,7 +258,7 @@ export type CaseLimits = {
   depthAboveSupplyMm?: number;
 };
 export type Case = {
-  body?: 'lake' | 'travel';
+  body?: 'lake' | 'travel' | 'fold';
   name: string;
   banks: Bank[];
   rows: Row[];
@@ -567,6 +567,8 @@ export const MAX_TEXT_BYTES = 4096;
 export const MAX_NOTE_BYTES = 4000;
 /** The sizes a travel case is made in. */
 export const TRAVEL_LIMITS = { hp: { min: 42, max: 208 }, rows: { min: 1, max: 6 } } as const;
+/** The rows of each half of a folding case and how far its upper one leans back. It is as wide as a travel case. */
+export const FOLD_LIMITS = { rows: { min: 1, max: 3 }, tiltDeg: { max: 30 } } as const;
 /** Parts of an address that carry a secret. */
 export const UNSAFE_QUERY_KEYS: readonly string[] = ['access_token', 'api_key', 'apikey', 'authorization', 'key', 'password', 'secret', 'signature', 'token'];
 /** The kind of control each type of hardware is for. */

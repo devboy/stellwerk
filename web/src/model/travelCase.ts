@@ -1,5 +1,5 @@
 import { TRAVEL_LIMITS, type Bank, type Case, type Row } from '../generated/contracts.ts';
-import { clamp, newRowId, widestHp, type CaseSizing } from './caseSizes.ts';
+import { clamp, newRowId, span, widestHp, type CaseSizing } from './caseSizes.ts';
 
 export type TravelSize = { hp: number; rows: number; base: boolean };
 
@@ -110,6 +110,10 @@ export const travelSizing: CaseSizing = {
   range: { ...TRAVEL_LIMITS, commonHp: COMMON_HP },
   sizeOf: travelSize,
   like: value => travelSize(value) ?? { hp: widestHp(value), rows: value.rows.length - 2, base: true },
+  // The base adds an angled and a flat row to the upright ones, and is there only where those alone are too few.
+  totals: span({ min: TRAVEL_LIMITS.rows.min, max: TRAVEL_LIMITS.rows.max + 2 }),
+  holding: (hp, total) =>
+    total > TRAVEL_LIMITS.rows.max ? { hp, rows: total - 2, base: true } : { hp, rows: total, base: false },
   resized(value, size) {
     const now = travelSize(value);
     return { ...value, ...travelCase({ ...size, base: size.base ?? now?.base ?? true }, value) };
