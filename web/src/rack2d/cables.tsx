@@ -1,4 +1,5 @@
-import { memo, useMemo, type CSSProperties } from 'react';
+import { memo, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { STEPPED_BACK } from '../design/scene';
 import type { Project } from '../generated/contracts';
 import type { CableEmphasis } from '../views/cableEmphasis';
 import type { CableInHand } from '../model/cableInHand';
@@ -15,11 +16,27 @@ const COUNTED_FROM = 3;
 const own = (colour: string | undefined) =>
   ({ '--own': colour || DEFAULT_COLOUR, '--cable': 'var(--own)' }) as CSSProperties;
 
+/**
+ * The cables that have stepped back, seen through as one layer: where they cross they are no denser than one of them.
+ * With `away` false it lets them come back.
+ */
+function SteppedBack({ away, solid, children }: { away: boolean; solid: number; children: ReactNode }) {
+  return (
+    <g
+      className="rack2d-stepped-back"
+      data-away={away || undefined}
+      style={{ opacity: away ? solid : 1, '--kept': `${STEPPED_BACK.light * 100}%` } as CSSProperties}
+    >
+      {children}
+    </g>
+  );
+}
+
 function CableLine({ cable, from, to, faded, selected }: PluggedCable & { faded: boolean; selected: boolean }) {
   const path = hangingPath(from, to);
   return (
     <g
-      className={`rack2d-cable-wrap${faded ? ' faded' : ''}${selected ? ' selected' : ''}`}
+      className={`rack2d-cable-wrap${selected ? ' selected' : ''}`}
       style={own(cable.color)}
       data-testid={`rack-cable-${cable.id}`}
       data-connection-id={cable.id}
@@ -44,11 +61,9 @@ export function Plug({
   level,
   count,
   colour,
-  faded = false,
   plug,
 }: Pick<PlugPlace, 'at' | 'radius' | 'level' | 'count'> & {
   colour: string;
-  faded?: boolean;
   /** What a click on it means; a plug in the user's hand has none. */ plug?: PlugPlace;
 }) {
   const identity = plug && {
@@ -62,7 +77,7 @@ export function Plug({
   return (
     <g
       {...identity}
-      className={`rack2d-plug${top ? '' : ' stackable'}${faded ? ' faded' : ''}`}
+      className={`rack2d-plug${top ? '' : ' stackable'}`}
       style={own(colour)}
       transform={`translate(${at.x} ${at.y})`}
     >
@@ -122,31 +137,34 @@ export const RackCables = memo(function RackCables({
   const joined = useMemo(() => joinedInputs(project, cables), [project, cables]);
   const plugs = useMemo(() => cables.flatMap(({ from, to }) => [from, to]).sort((a, b) => a.level - b.level), [cables]);
   const faded = (id: string) => highlighted !== null && !highlighted.has(id);
-  const lines = highlighted
-    ? [...cables].sort((a, b) => Number(faded(b.cable.id)) - Number(faded(a.cable.id)))
-    : cables;
+  // Those that last stepped back stay together, so that they come back as calmly as they went.
+  const [last, keep] = useState(highlighted);
+  if (highlighted && highlighted !== last) keep(highlighted);
+  const behind = (id: string) => last !== null && !last.has(id);
+  const line = (cable: PluggedCable) => (
+    <CableLine
+      key={cable.cable.id}
+      {...cable}
+      faded={faded(cable.cable.id)}
+      selected={selected.has(cable.cable.id) || marked.includes(cable.cable.id)}
+    />
+  );
+  const plugOf = (plug: PlugPlace) => (
+    <Plug key={`${plug.cable.id}-${plug.side}`} {...plug} plug={plug} colour={plug.cable.color || DEFAULT_COLOUR} />
+  );
   return (
     <g className="rack2d-cables" role="group" aria-label="Patch cables">
-      {lines.map(line => (
-        <CableLine
-          key={line.cable.id}
-          {...line}
-          faded={faded(line.cable.id)}
-          selected={selected.has(line.cable.id) || marked.includes(line.cable.id)}
-        />
-      ))}
+      <SteppedBack away={highlighted !== null} solid={STEPPED_BACK.sheath}>
+        {cables.filter(({ cable }) => behind(cable.id)).map(line)}
+      </SteppedBack>
+      {cables.filter(({ cable }) => !behind(cable.id)).map(line)}
       {joined.map(({ at, radius, cable }) => (
         <circle key={cable.id} cx={at.x} cy={at.y} r={radius + 1.1} className="rack2d-joined" />
       ))}
-      {plugs.map(plug => (
-        <Plug
-          key={`${plug.cable.id}-${plug.side}`}
-          {...plug}
-          plug={plug}
-          colour={plug.cable.color || DEFAULT_COLOUR}
-          faded={faded(plug.cable.id)}
-        />
-      ))}
+      <SteppedBack away={highlighted !== null} solid={STEPPED_BACK.plug}>
+        {plugs.filter(({ cable }) => behind(cable.id)).map(plugOf)}
+      </SteppedBack>
+      {plugs.filter(({ cable }) => !behind(cable.id)).map(plugOf)}
     </g>
   );
 });
