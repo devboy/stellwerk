@@ -1,6 +1,6 @@
 # Contributing
 
-Pull requests are closed for now, as it is early days. Bugs, missing modules and ideas are welcome as [issues](https://github.com/devboy/stellwerk/issues/new/choose). The rest of this page is for running and changing Stellwerk yourself.
+For now only the people working on it open issues and pull requests, as it is early days; comments on the [issues](https://github.com/devboy/stellwerk/issues) are welcome. The rest of this page is for running and changing Stellwerk yourself.
 
 ## Start
 
@@ -47,8 +47,6 @@ In the app, the library adds and edits modules and takes module bundles; the rac
 `does` in `module.json` says what a module does, one to three kinds with the main one first, the way a musician would look for it: `source` (oscillators, voices, samplers, noise), `drum`, `filter`, `effect` (delay, reverb, distortion, wavefolder used as one), `modulation` (envelopes, LFOs, function generators, random), `sequencer` (and clock), `mixer` (and VCA), `utility` (mults, attenuators, logic, switches, quantizers, slew) or `connection` (MIDI, audio interfaces, output, controllers, power). Every module of the library has it; your own may leave it out.
 
 `builds.json` beside it holds what its maker says about the other sizes it builds. Other names a module is known by are its `aliases`, those of a maker are in `data/library/makers.json`; the import of a ModularGrid rack finds modules by them. How a faceplate is drawn is in [docs/faceplates.md](docs/faceplates.md).
-
-To have one added for everybody, open a "Module" issue.
 
 ## Sources and pictures
 

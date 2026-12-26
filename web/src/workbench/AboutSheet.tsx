@@ -27,7 +27,7 @@ export function AboutSheet({ onClose }: { onClose(): void }) {
         </p>
         <p className="k-small">
           Product and company names belong to their owners. No maker endorses Stellwerk.{' '}
-          <Outside href={`${REPOSITORY}/issues/new?template=maker.yml`}>For makers</Outside>
+          <Outside href={`${REPOSITORY}/blob/main/MAKERS.md`}>For makers</Outside>
         </p>
       </div>
     </Sheet>
