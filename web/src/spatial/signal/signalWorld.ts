@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { SPEAKERS } from '../../generated/contracts.ts';
 import { LIGHT, LIT } from '../../design/scene.ts';
 import type { Project } from '../../generated/contracts.ts';
 import type { LitScene } from '../../rack3d/attention.ts';
@@ -147,7 +148,7 @@ export function createSignalWorld({
       modules.set(id, {
         position: placeIn(SIGNAL_VIEW, x, y, z).add(middle),
         quaternion: new THREE.Quaternion().setFromAxisAngle(upright, SIGNAL_VIEW.yaw * STAGE.turned - x / STAGE.arc),
-        scale: 1,
+        scale: rack.shrink(id),
       });
     }
     for (const point of cornersOf(modules)) bounds.expandByPoint(point);
@@ -164,6 +165,7 @@ export function createSignalWorld({
         ? [-0.5, 0.5].flatMap(x =>
             [-0.5, 0.5].map(y =>
               new THREE.Vector3(x * panel.width, y * panel.height, 0)
+                .multiplyScalar(pose.scale)
                 .applyQuaternion(pose.quaternion)
                 .add(pose.position),
             ),
@@ -209,7 +211,7 @@ export function createSignalWorld({
       [...layout.modules].map(([id, pose]) => [id, frameOf(new THREE.Matrix4(), pose, rack.size(id)!)]),
     );
     for (const cable of cables.all()) {
-      const [start, end] = cable.jacks.map((jack, side) => {
+      const [start, end] = cable.away.map((jack, side) => {
         const id = cable.instanceIds[side]!,
           frame = frames.get(id);
         return frame && plugTail(anchorIn(jack, rack.asSeen(id, frame)));
@@ -270,8 +272,9 @@ export function createSignalWorld({
         wanted: known?.wanted ?? LEVEL.patch,
         destination: stream.reversed ? 0 : 1,
       });
-      cable.jacks.forEach(({ position: { x, y } }, side) => {
-        const { width, height } = rack.size(cable.instanceIds[side]!) ?? { width: 0, height: 0 };
+      cable.away.forEach(({ position }, side) => {
+        const { width, height } = rack.size(cable.instanceIds[side]!) ?? { width: 0, height: 0 },
+          { x, y } = rack.onPanel(cable.instanceIds[side]!, position, at);
         glow.within(cable.index * 2 + side, x, width - x, height + y, -y);
       });
     }
@@ -295,8 +298,7 @@ export function createSignalWorld({
   const pose = ({ cable }: Stream, progress: number) => {
     cables.draw(cable, glide((progress - 0.04) / 0.8));
     for (let side = 0; side < 2; side += 1) {
-      const module = rack.object(cable.instanceIds[side]!);
-      if (module) glow.place(cable.index * 2 + side, cable.seats[side]!.position, module.getWorldQuaternion(facing));
+      glow.place(cable.index * 2 + side, cable.seats[side]!.position, rack.facing(cable.instanceIds[side]!, facing));
     }
   };
   const shine = ({ cable, coat, level, destination }: Stream, strength: number, seconds: number) => {
@@ -319,7 +321,16 @@ export function createSignalWorld({
     read(next, caseBounds) {
       project = next;
       graph = readSignals(project);
-      arrangement = arrangeSignals(graph, rack.size);
+      // A large device stands a little smaller among the modules, and the speakers are where it all ends.
+      arrangement = arrangeSignals(
+        graph,
+        id => {
+          const panel = rack.size(id),
+            shrink = rack.shrink(id);
+          return panel && { width: panel.width * shrink, height: panel.height * shrink };
+        },
+        SPEAKERS,
+      );
       caseBounds.getCenter(caseMiddle).setZ(caseBounds.max.z);
       caseBounds.getCenter(rackPlace.center);
       // The desk it stands on stays dark.

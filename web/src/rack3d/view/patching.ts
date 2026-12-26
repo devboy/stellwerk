@@ -1,12 +1,12 @@
 import * as THREE from 'three';
-import { SPEAKERS, type Connection, type Endpoint, type Project } from '../../generated/contracts.ts';
+import { SPEAKERS, type Endpoint, type Project } from '../../generated/contracts.ts';
 import { invites, type CableInHand, type CableSide } from '../../model/cableInHand.ts';
 import { equalEndpoints } from '../../model/projectIndex.ts';
 import type { PlugTarget } from '../../model/patchTarget.ts';
 import { cableFloors } from '../deskGear.ts';
 import type { DeskScene } from '../../views/desk.ts';
 import { scoped, unscoped } from '../../model/desk/ends.ts';
-import { deskConnections, LOOSE } from './deskEnds.ts';
+import { deskConnections, LOOSE } from '../../model/desk/wiring.ts';
 import type { DeskThings } from './deskThings.ts';
 import type { SpeakerJacks } from './speakerJacks.ts';
 import { plugTail } from '../cableBody.ts';
@@ -95,21 +95,6 @@ export function createPatching({
     ];
   };
 
-  /** The cables of the rack at hand, and on a desk those of the other racks and between things. */
-  const allCables = (project: Project, desk: DeskScene | null | undefined): readonly Connection[] => {
-    if (!desk) return project.patch.connections;
-    const racks = desk.things.flatMap(thing =>
-      thing.kind === 'rack' && thing.id !== desk.atHand
-        ? thing.project.patch.connections.map(({ id, from, to, color }) => ({
-            id: scoped(thing.id, id),
-            color,
-            from: { instanceId: scoped(thing.id, from.instanceId), portId: from.portId },
-            to: { instanceId: scoped(thing.id, to.instanceId), portId: to.portId },
-          }))
-        : [],
-    );
-    return [...project.patch.connections, ...racks, ...deskConnections(desk)];
-  };
   /** The jacks of everything on a desk but the rack at hand, and where loose plugs lie. */
   const collectDesk = (desk: DeskScene) => {
     const hand = things.hand();
@@ -177,7 +162,7 @@ export function createPatching({
     seats: () => seats,
     hang(atHome) {
       const { project, presentation, cableInHand, resizingCase, animations, desk } = props(),
-        connections = allCables(project, desk);
+        connections = desk ? deskConnections(project, desk) : project.patch.connections;
       anchors.clear();
       model.modules.collectAnchors(anchors);
       if (desk) collectDesk(desk);

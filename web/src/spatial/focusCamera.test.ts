@@ -177,6 +177,7 @@ function createScene(animations: boolean, stands: THREE.Matrix4): Scene {
   };
   let director: CameraDirector;
   const views = createSpecialViews({
+    signalDesk: { parts: () => [], wired: () => null },
     modules: modules as never,
     cables: cables as never,
     rig,
