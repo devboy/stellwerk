@@ -1,3 +1,4 @@
+import { endpointOf } from '../model/desk/wiring.ts';
 import * as THREE from 'three';
 import type { Connection } from '../generated/contracts.ts';
 import { heldCable, type CableSide } from '../model/cableInHand.ts';
@@ -102,6 +103,8 @@ export function highlightsFor(
   props: SceneProps,
   hovered: HoverTarget | null,
   panelOf: (instanceId: string) => PickPanel | undefined,
+  /** The front that has a jack now, which on a desk may be a device's or a speaker's. */
+  panelOfJack: (instanceId: string, portId: string) => PickPanel | undefined,
   surface: RowSurface,
   onDesk: DeskLanding,
 ): Highlights {
@@ -120,7 +123,7 @@ export function highlightsFor(
       });
   }
   const mark = (instanceId: string, kind: 'port' | 'control', id: string, look: FrameLook) => {
-    const panel = panelOf(instanceId);
+    const panel = kind === 'port' ? panelOfJack(instanceId, id) : panelOf(instanceId);
     const outline = panel?.outlines[kind === 'port' ? 'ports' : 'controls'].get(id),
       key = `${kind}:${instanceId}:${id}`;
     if (!panel || !outline) return;
@@ -150,7 +153,7 @@ export function highlightsFor(
 
   /** The jack in reach of the cable in the hand, with a ring larger than those of the others. */
   const aimAt = (instanceId: string, id: string) => {
-    const panel = panelOf(instanceId),
+    const panel = panelOfJack(instanceId, id),
       site = panel?.sites.find(item => item.kind === 'port' && item.id === id);
     if (!panel || site?.kind !== 'port') return;
     const radiusMm = JACK_RING_MM * 1.3,
@@ -183,7 +186,10 @@ export function highlightsFor(
   if (menuCableId)
     for (const chosen of project.patch.connections.filter(({ id }) => selectedCableIds.has(id)))
       markCable(chosen, 'selected', hovered?.cable?.id === chosen.id ? hovered.cable.side : undefined);
-  const plugged = cableInHand && heldCable(project, cableInHand)?.plugged;
+  const { desk } = props,
+    away = desk?.cableInHand?.plugged;
+  if (desk?.chosen?.on === 'jack') mark(desk.chosen.thing, 'port', desk.chosen.id, 'primary');
+  const plugged = (cableInHand && heldCable(project, cableInHand)?.plugged) || (away && endpointOf(away, desk.atHand));
   if (plugged) mark(plugged.instanceId, 'port', plugged.portId, 'hovered');
   const marked = props.marks.flatMap(mark => {
     if ('cableId' in mark) {

@@ -1,6 +1,6 @@
 /**
- * Which device's back is folded up, from where the pointer is on the screen. A back comes up when the pointer is over its
- * device or near it, and then stays up while the pointer is anywhere over or about the device and the risen back, so that
+ * Which device the pointer has come to with a cable in the hand, from where it is on the screen. Its back comes up when
+ * the pointer is over the device or near it, and then stays up while the pointer is anywhere over or about the device and the risen back, so that
  * a hand can travel to every jack. All lengths are pixels of the screen.
  */
 export type ScreenPoint = { x: number; y: number };
@@ -11,18 +11,12 @@ export type BackReach = {
   body: readonly ScreenPoint[];
   plate: readonly ScreenPoint[];
   full: readonly ScreenPoint[];
-  /** The edge the back folds up from. */
-  edge: readonly [ScreenPoint, ScreenPoint];
 };
 
 export type BackPointer = {
   at: ScreenPoint;
   /** What the pointer is on, as far as that is not the back that is up: the rack, one of its jacks, or a device. */
   over: 'rack' | 'jack' | { thing: string } | null;
-  /** The things a cable or plug under the pointer ends at. */
-  cableTo: readonly string[];
-  /** With a cable in the hand a device's whole surroundings ask for its back; with an empty one only the back itself. */
-  holds: boolean;
 };
 
 export type BackHold = {
@@ -38,8 +32,6 @@ export const BACK_HOLD = {
   keepPx: 56,
   /** Another device takes over only this far beyond the edge of the one that is up. */
   slackPx: 14,
-  /** With an empty hand: so near to the edge the back folds up from. */
-  edgePx: 16,
   /** So long well outside lets it down. */
   outsideMs: 400,
 } as const;
@@ -87,13 +79,7 @@ export function hullOf(points: readonly ScreenPoint[]): ScreenPoint[] {
 }
 
 /** The device the pointer asks for while no back is up. */
-function asked(reaches: readonly BackReach[], { at, over, cableTo, holds }: BackPointer): string | null {
-  if (!holds)
-    return (
-      reaches.find(({ thing }) => cableTo.includes(thing))?.thing ??
-      reaches.find(({ edge }) => toSegment(at, ...edge) <= BACK_HOLD.edgePx)?.thing ??
-      null
-    );
+function asked(reaches: readonly BackReach[], { at, over }: BackPointer): string | null {
   if (typeof over === 'object' && over && reaches.some(({ thing }) => thing === over.thing)) return over.thing;
   // Beside a device, but on the rack, what is wanted is the rack.
   if (over) return null;
@@ -109,12 +95,9 @@ export function holdBack(state: BackHold, reaches: readonly BackReach[], pointer
   const up = reaches.find(({ thing }) => thing === state.up),
     coming = (): BackHold => ({ up: asked(reaches, pointer), outside: null });
   if (!up) return coming();
-  const { at, over, cableTo, holds } = pointer,
-    // With an empty hand the device itself is for its knobs, and only the back keeps the back.
-    away = outsideOf(holds ? up.full : up.plate, at),
+  const { at, over } = pointer,
+    away = outsideOf(up.full, at),
     elsewhere = typeof over === 'object' && over ? over.thing !== up.thing : false;
-  if (!holds && (cableTo.includes(up.thing) || toSegment(at, ...up.edge) <= BACK_HOLD.edgePx))
-    return { up: up.thing, outside: null };
   if (elsewhere && away > BACK_HOLD.slackPx) return coming();
   if (away <= BACK_HOLD.keepPx) return { up: up.thing, outside: null };
   // On the rack, well away from the device, the hand has plainly gone there.

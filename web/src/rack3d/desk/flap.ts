@@ -12,6 +12,8 @@ import { standard } from '../surfaceMaterial.ts';
 import type { CableAnchor } from '../cableRoute.ts';
 import { endpointKey } from '../cableSeats.ts';
 import { collectSiteAnchors } from '../moduleLayer.ts';
+import { panelSize } from '../faceplates.ts';
+import type { PickPanel } from '../picker.ts';
 import { backJacks, jackAt, type BackJack } from './backJacks.ts';
 import type { DeskLibraries } from './libraries.ts';
 import { createEased } from './motion.ts';
@@ -47,6 +49,14 @@ export function createFlap(libraries: DeskLibraries, thing: string, gear: Gear, 
   hinge.add(plate, side.group);
   batches.set(thing, side.group, side.parts);
 
+  const panel: PickPanel = {
+    instanceId: thing,
+    object: side.group,
+    ...panelSize(side.definition),
+    sites: side.sites,
+    outlines: side.outlines,
+    movable: false,
+  };
   let jacks: BackJack[] = [];
   const mark = ({ cables, skipped }: Plugged) => {
     jacks = backJacks(side.definition, body.widthMm, thing, cables, skipped);
@@ -66,6 +76,8 @@ export function createFlap(libraries: DeskLibraries, thing: string, gear: Gear, 
   return {
     object,
     values,
+    /** Its front, for what is shown on its jacks. */
+    panel,
     /** How far it has come up, from 0 to 1. */
     get up() {
       return fold.value;
@@ -106,15 +118,15 @@ export function createFlap(libraries: DeskLibraries, thing: string, gear: Gear, 
       pose();
       return true;
     },
-    /** The jack or plug the pointer is on. `ray` is in the world. */
-    pick(ray: THREE.Ray) {
+    /** The jack or plug the pointer is on. `ray` is in the world, `reach` its slop per millimetre of distance. */
+    pick(ray: THREE.Ray, reach: number) {
       if (fold.value < 0.5) return null;
       local.copy(ray).applyMatrix4(into.copy(hinge.matrixWorld).invert());
       if (!local.intersectPlane(front, hit)) return null;
-      const jack = jackAt(jacks, hit.x, hit.y);
-      if (!jack) return null;
-      const distance = hit.applyMatrix4(hinge.matrixWorld).distanceTo(ray.origin);
-      return { distance, jack };
+      const { x, y } = hit,
+        distance = hit.applyMatrix4(hinge.matrixWorld).distanceTo(ray.origin),
+        jack = jackAt(jacks, x, y, reach * distance);
+      return jack && { distance, jack };
     },
     dispose() {
       batches.dispose();
