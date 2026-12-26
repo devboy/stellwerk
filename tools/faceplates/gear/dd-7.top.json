@@ -1,0 +1,456 @@
+{
+  "variants": {
+    "boss/dd-7.top": {
+      "panel": "#e7e2d4",
+      "ink": "#1f4aa8",
+      "black": "#17181b",
+      "blue": "#1f4aa8",
+      "paper": "#e7e2d4",
+      "edge": "#c9c3b3",
+      "lamp": "#bdb6b4",
+      "dot": "#d6d8da",
+      "slot": "#111113",
+      "steel": "#b9bbbe",
+      "finish": "satin",
+      "pale": "#eceeee"
+    }
+  },
+  "maker": "BOSS",
+  "name": "DD-7",
+  "title": {
+    "at": [57.2, 74.5],
+    "cap": 3.4
+  },
+  "sign": {
+    "at": [13.6, 75.2],
+    "cap": 2.6,
+    "length": 12
+  },
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "print": [
+    {
+      "box": [3.6, 2.1, 65.5, 37.4],
+      "free": true,
+      "fill": "$black",
+      "color": "$black",
+      "radius": 1.0
+    },
+    {
+      "line": [
+        [1.0, 44.6],
+        [72.0, 44.6]
+      ],
+      "color": "$edge",
+      "weight": 0.8
+    },
+    {
+      "text": "E.LEVEL",
+      "at": [11.0, 11.7],
+      "cap": 1.8,
+      "color": "$pale"
+    },
+    {
+      "text": "F.BACK",
+      "at": [27.9, 11.7],
+      "cap": 1.8,
+      "color": "$pale"
+    },
+    {
+      "text": "D.TIME",
+      "at": [45.1, 11.7],
+      "cap": 1.8,
+      "color": "$pale"
+    },
+    {
+      "dot": [6.4, 28.3],
+      "r": 0.7,
+      "color": "$dot"
+    },
+    {
+      "dot": [15.0, 28.3],
+      "r": 0.7,
+      "color": "$dot"
+    },
+    {
+      "text": "MIN",
+      "at": [7.2, 31.0],
+      "cap": 1.4,
+      "color": "$pale"
+    },
+    {
+      "text": "MAX",
+      "at": [13.7, 31.0],
+      "cap": 1.4,
+      "color": "$pale"
+    },
+    {
+      "dot": [24.2, 28.3],
+      "r": 0.7,
+      "color": "$dot"
+    },
+    {
+      "dot": [32.2, 28.3],
+      "r": 0.7,
+      "color": "$dot"
+    },
+    {
+      "text": "MIN",
+      "at": [24.9, 31.0],
+      "cap": 1.4,
+      "color": "$pale"
+    },
+    {
+      "text": "MAX",
+      "at": [30.9, 31.0],
+      "cap": 1.4,
+      "color": "$pale"
+    },
+    {
+      "dot": [40.5, 28.3],
+      "r": 0.7,
+      "color": "$dot"
+    },
+    {
+      "dot": [49.4, 28.3],
+      "r": 0.7,
+      "color": "$dot"
+    },
+    {
+      "text": "MIN",
+      "at": [41.2, 31.0],
+      "cap": 1.4,
+      "color": "$pale"
+    },
+    {
+      "text": "MAX",
+      "at": [48.1, 31.0],
+      "cap": 1.4,
+      "color": "$pale"
+    },
+    {
+      "text": "CHECK",
+      "at": [36.6, 4.1],
+      "cap": 1.7,
+      "color": "$pale"
+    },
+    {
+      "text": "MODE",
+      "at": [62.1, 4.4],
+      "cap": 1.8,
+      "color": "$pale"
+    },
+    {
+      "text": "3200ms",
+      "at": [68.2, 7.0],
+      "cap": 1.2,
+      "align": "end",
+      "color": "$pale"
+    },
+    {
+      "text": "800ms",
+      "at": [66.0, 9.3],
+      "cap": 1.2,
+      "align": "end",
+      "color": "$pale"
+    },
+    {
+      "text": "200ms",
+      "at": [64.2, 11.5],
+      "cap": 1.2,
+      "align": "end",
+      "color": "$pale"
+    },
+    {
+      "text": "50ms",
+      "at": [60.2, 13.7],
+      "cap": 1.2,
+      "align": "end",
+      "color": "$pale"
+    },
+    {
+      "text": "HOLD",
+      "at": [57.1, 15.9],
+      "cap": 1.2,
+      "align": "end",
+      "color": "$pale"
+    },
+    {
+      "text": "REVERSE",
+      "at": [67.8, 29.9],
+      "cap": 1.2,
+      "align": "end",
+      "color": "$pale"
+    },
+    {
+      "text": "ANALOG",
+      "at": [64.7, 32.5],
+      "cap": 1.2,
+      "align": "end",
+      "color": "$pale"
+    },
+    {
+      "text": "MODULATE",
+      "at": [66.0, 35.1],
+      "cap": 1.2,
+      "align": "end",
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [68.0, 8.2],
+        [68.0, 17.7]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [65.4, 10.5],
+        [65.4, 15.5]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [62.0, 12.7],
+        [62.0, 15.1]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [57.9, 15.1],
+        [58.9, 16.6]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [54.6, 17.3],
+        [54.6, 17.9],
+        [56.8, 19.0]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [52.8, 33.8],
+        [52.8, 22.2],
+        [53.9, 21.6],
+        [56.1, 21.6]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [54.6, 31.3],
+        [54.6, 25.4],
+        [55.2, 24.9],
+        [56.8, 24.4]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [57.9, 28.6],
+        [57.9, 27.6],
+        [58.9, 26.6]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "text": "STOP HOLD: PRESS TWICE",
+      "at": [20.9, 34.8],
+      "cap": 1.2,
+      "color": "$pale"
+    },
+    {
+      "text": "SET TEMPO: PRESS & HOLD (>2 sec.)",
+      "at": [26.3, 37.2],
+      "cap": 1.2,
+      "color": "$pale"
+    },
+    {
+      "text": "OUTPUT",
+      "at": [17.6, 51.9],
+      "cap": 2.2,
+      "color": "$blue"
+    },
+    {
+      "text": "OUTPUT",
+      "at": [17.6, 57.9],
+      "cap": 2.2,
+      "color": "$blue"
+    },
+    {
+      "text": "INPUT",
+      "at": [49.6, 51.9],
+      "cap": 2.2,
+      "color": "$blue"
+    },
+    {
+      "text": "INPUT",
+      "at": [49.6, 57.9],
+      "cap": 2.2,
+      "color": "$blue"
+    },
+    {
+      "text": "B",
+      "at": [31.2, 51.9],
+      "cap": 2.0,
+      "color": "$paper",
+      "badge": {
+        "fill": "$blue",
+        "shape": "box",
+        "width": 3.8,
+        "height": 3.8,
+        "r": 0.6
+      }
+    },
+    {
+      "text": "A",
+      "at": [31.2, 57.9],
+      "cap": 2.0,
+      "color": "$paper",
+      "badge": {
+        "fill": "$blue",
+        "shape": "box",
+        "width": 3.8,
+        "height": 3.8,
+        "r": 0.6
+      }
+    },
+    {
+      "text": "B",
+      "at": [59.2, 51.9],
+      "cap": 2.0,
+      "color": "$paper",
+      "badge": {
+        "fill": "$blue",
+        "shape": "box",
+        "width": 3.8,
+        "height": 3.8,
+        "r": 0.6
+      }
+    },
+    {
+      "text": "A",
+      "at": [59.2, 57.9],
+      "cap": 2.0,
+      "color": "$paper",
+      "badge": {
+        "fill": "$blue",
+        "shape": "box",
+        "width": 3.8,
+        "height": 3.8,
+        "r": 0.6
+      }
+    },
+    {
+      "line": [
+        [7.7, 51.5],
+        [3.1, 51.5]
+      ],
+      "arrow": "end",
+      "headStyle": "open",
+      "color": "$blue",
+      "weight": 0.6
+    },
+    {
+      "line": [
+        [7.7, 57.5],
+        [3.1, 57.5]
+      ],
+      "arrow": "end",
+      "headStyle": "open",
+      "color": "$blue",
+      "weight": 0.6
+    },
+    {
+      "line": [
+        [68.5, 51.5],
+        [63.9, 51.5]
+      ],
+      "arrow": "end",
+      "headStyle": "open",
+      "color": "$blue",
+      "weight": 0.6
+    },
+    {
+      "line": [
+        [68.5, 57.5],
+        [63.9, 57.5]
+      ],
+      "arrow": "end",
+      "headStyle": "open",
+      "color": "$blue",
+      "weight": 0.6
+    },
+    {
+      "line": [
+        [68.9, 65.5],
+        [65.5, 65.5]
+      ],
+      "arrow": "end",
+      "headStyle": "open",
+      "color": "$blue",
+      "weight": 0.6
+    },
+    {
+      "text": "(MONO)",
+      "at": [15.3, 61.0],
+      "cap": 1.5,
+      "color": "$blue"
+    },
+    {
+      "text": "(MONO)",
+      "at": [50.8, 61.0],
+      "cap": 1.5,
+      "color": "$blue"
+    },
+    {
+      "text": "TEMPO/EXP",
+      "at": [54.6, 65.7],
+      "cap": 1.7,
+      "color": "$blue"
+    },
+    {
+      "text": "Digital Delay",
+      "at": [26.8, 69.8],
+      "cap": 3.4,
+      "color": "$blue"
+    },
+    {
+      "box": [2.1, 80.9, 68.4, 38.8],
+      "free": true,
+      "fill": "$slot",
+      "color": "$slot",
+      "radius": 1.6
+    }
+  ],
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 36.5,
+      "y": 7.6,
+      "d": 3.6,
+      "color": "$lamp"
+    }
+  ]
+}

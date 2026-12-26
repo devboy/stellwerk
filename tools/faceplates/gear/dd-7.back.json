@@ -1,0 +1,46 @@
+{
+  "variants": {
+    "boss/dd-7.back": {
+      "panel": "#e7e2d4",
+      "ink": "#3a3b40",
+      "black": "#17181b",
+      "blue": "#1f4aa8",
+      "paper": "#e7e2d4",
+      "edge": "#c9c3b3",
+      "lamp": "#8d4a48",
+      "dot": "#d6d8da",
+      "slot": "#111113",
+      "steel": "#b9bbbe",
+      "finish": "satin"
+    }
+  },
+  "maker": "BOSS",
+  "name": "DD-7",
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "print": [
+    {
+      "box": [28.6, 17.3, 14, 13],
+      "free": true,
+      "fill": "$slot",
+      "color": "$slot",
+      "radius": 0.8
+    },
+    {
+      "ring": [35.6, 23.8],
+      "r": 3.6,
+      "color": "$steel"
+    },
+    {
+      "ring": [35.6, 23.8],
+      "r": 1.1,
+      "fill": "$steel",
+      "color": "$steel"
+    }
+  ]
+}
