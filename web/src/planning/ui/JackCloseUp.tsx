@@ -1,6 +1,7 @@
 import type { Endpoint, Project } from '../../generated/contracts';
 import { scaled } from '../../design';
 import { panelImageURL } from '../../client/assetURL';
+import { useAskingAgain } from '../../views/useAskingAgain';
 import { BLANK_PANEL } from '../../views/blankFace';
 import { HP_MM } from '../../generated/contracts.ts';
 import { indexProject } from '../../model/projectIndex';
@@ -38,6 +39,7 @@ export function JackCloseUp({
     definition = definitionOf(instanceId),
     port = definition?.ports.find(({ id }) => id === portId);
   const href = definition && panelImageURL(definition, (scaled(SIZE_PX) / VIEW_MM) * window.devicePixelRatio);
+  const again = useAskingAgain();
   if (!definition || !port || (!href && !definition.standIn)) return null;
   const width = definition.hp * HP_MM,
     turned = instance?.rotationDeg === 180;
@@ -49,7 +51,13 @@ export function JackCloseUp({
     >
       {href ? (
         <g transform={turned ? `rotate(180 ${port.xMm} ${port.yMm})` : undefined}>
-          <image href={href} width={width} height={definition.panelHeightMm} />
+          <image
+            key={again.attempt}
+            href={href}
+            width={width}
+            height={definition.panelHeightMm}
+            onError={again.failed}
+          />
         </g>
       ) : (
         <>

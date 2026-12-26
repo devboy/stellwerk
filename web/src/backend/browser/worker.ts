@@ -12,7 +12,8 @@ let base = '';
 let core: Promise<Core> | null = null;
 
 async function get(name: string) {
-  const response = await fetch(new URL(name, base));
+  // These keep their names from build to build, so a copy the browser still holds is checked before it is used.
+  const response = await fetch(new URL(name, base), { cache: 'no-cache' });
   if (!response.ok)
     throw new BackendError({ kind: 'storage', error: `${name} could not be loaded. Reload to try again.` });
   return response;

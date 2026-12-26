@@ -50,7 +50,7 @@ func acceptsGzip(r *http.Request) bool {
 // serve sends the file at a path below the web root that the caller has vetted.
 func (f *webFiles) serve(w http.ResponseWriter, r *http.Request, name string) {
 	header := w.Header()
-	if strings.HasPrefix(name, "assets/") || strings.HasPrefix(name, "faces/") && path.Ext(name) == ".webp" || r.URL.Query().Has("v") {
+	if strings.HasPrefix(name, "assets/") || r.URL.Query().Has("v") {
 		header.Set("Cache-Control", immutable)
 	} else {
 		header.Set("Cache-Control", "no-cache")

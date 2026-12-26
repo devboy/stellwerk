@@ -22,7 +22,7 @@ export type PipelineEvents = {
   onOutdated(): void;
   /** A print arrived that modules are built from. */
   onPrints(): void;
-  /** A finer print is on the graphics card and can be seen. */
+  /** A print is on the graphics card and can be seen. */
   onSharpened(): void;
   /** Asks for a frame in which to send what waits. */
   wake(): void;
@@ -52,7 +52,7 @@ export function createPipeline(
         anisotropy: renderer.capabilities.getMaxAnisotropy(),
       }),
     onChange: onPrints,
-    onSharpened,
+    onRepainted: onSharpened,
   });
   return {
     uploads,

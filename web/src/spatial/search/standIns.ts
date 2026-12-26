@@ -6,11 +6,10 @@ import { createHardwareBatches } from '../../rack3d/hardwareBatches.ts';
 import type { ShapeLibrary } from '../../rack3d/hardwareShapes.ts';
 import { buildModuleObject, type ModuleKit } from '../../rack3d/moduleObject.ts';
 import type { PickPanel } from '../../rack3d/picker.ts';
-import { isMappedPanelAsset, panelAssetURL } from '../../client/assets.ts';
 
 /**
- * A module as the search shows it: its own object, apart from the one in the rack. Until its picture is there it is a
- * plain dark panel.
+ * A module as the search shows it: its own object, apart from the one in the rack. It has its hardware from the start,
+ * and its print as soon as that is there; until it is built it is a plain panel.
  */
 export type StandIn = {
   definition: Definition;
@@ -61,7 +60,7 @@ export function createStandIns(kit: ModuleKit, shapes: ShapeLibrary): StandIns {
   const placeholder = (key: string, definition: Definition): StandIn => {
     const { width, height } = panelSize(definition),
       group = new THREE.Group(),
-      body = new THREE.Mesh(slab, slate);
+      body = new THREE.Mesh(slab, kit.faceplates.material(definition, 1) ?? slate);
     body.position.set(width / 2, -height / 2, -SLAB_MM / 2);
     body.scale.set(width - 0.4, height, SLAB_MM);
     body.castShadow = body.receiveShadow = true;
@@ -91,12 +90,6 @@ export function createStandIns(kit: ModuleKit, shapes: ShapeLibrary): StandIns {
       panel: { instanceId: instance.id, object: group, ...panelSize(definition), sites, outlines, movable: false },
     };
   };
-  /** Asks for the picture, too, and so decides what is loaded first. */
-  const printed = (definition: Definition, opacity: number) => {
-    const readable = kit.faceplates.isReadable(definition, opacity);
-    if (!panelAssetURL(definition)) return true;
-    return opacity > 0 ? kit.faceplates.material(definition, opacity) !== null : true;
-  };
 
   return {
     object,
@@ -107,11 +100,12 @@ export function createStandIns(kit: ModuleKit, shapes: ShapeLibrary): StandIns {
       for (const { instance, definition } of wanted) {
         const key = instance.id;
         let standIn = standIns.get(key);
+        // Asking decides what is loaded first.
+        kit.faceplates.isReadable(definition, opacity);
+        const stale = !standIn?.built || standIn.definition !== definition;
         // One that is shown with another panel keeps the old one until the new print is there.
-        const stale = !standIn?.built || standIn.definition !== definition,
-          ready = stale && printed(definition, opacity);
-        if (stale && !ready && standIn?.built) building = true;
-        if (ready) {
+        if (stale && standIn?.built && kit.faceplates.awaits(definition, opacity)) building = true;
+        else if (stale) {
           if (mayBuild) {
             const panel = standIn?.panel.object;
             drop(key);

@@ -3,7 +3,7 @@ import { litAsOne } from './attention.ts';
 import type { Definition, PictureAddress } from '../generated/contracts.ts';
 import { isPanelDrawing, panelPicture } from '../client/assets.ts';
 import { panelFinish } from './panelFinish.ts';
-import { versioned } from '../backend/versioned.ts';
+import { untilAnswered } from '../backend/retrying.ts';
 import { HP_MM } from '../generated/contracts.ts';
 import { CLOSE_LIMITS, DISPLAY_LIMITS, type TextureLimits } from './panelTexture.ts';
 import type { StreamedTexture } from './streamedTexture.ts';
@@ -13,12 +13,14 @@ import type { UploadQueue } from './uploadQueue.ts';
 import { coated } from './surfaceMaterial.ts';
 
 /** The larger texture of a panel seen from close by. It only exists while it is needed. */
-type CloseUp = { state: 'loading' | 'ready' | 'failed'; print: StreamedTexture | null };
+type CloseUp = { state: 'loading' | 'ready' | 'failed'; print: StreamedTexture | null; dropped: AbortController };
 type Artwork = {
   url: string;
+  /** The colour of the panel itself, which is shown until the print is there. */
+  tone: string;
   print: StreamedTexture | null;
-  /** It could not be loaded, so nothing is on the way. */
-  failed: boolean;
+  /** It could not be loaded so far. It is asked for again, but nobody waits for it. */
+  missing: boolean;
   closeUp: CloseUp | null;
   /** Its picture is decoded and on the way to being drawn. */
   read: boolean;
@@ -26,7 +28,10 @@ type Artwork = {
 };
 
 export type FaceplateLibrary = {
-  /** The lit print for a module, or null while it is missing, loading or fully transparent. */
+  /**
+   * The lit print for a module; until it has arrived, the panel in its own colour, which takes the print on by itself.
+   * Null for a module without a picture, or a fully transparent one.
+   */
   material(definition: Definition, opacity: number): THREE.MeshStandardMaterial | null;
   /** Whether a module that shows its print at this opacity still waits for it. Asking starts loading it. */
   awaits(definition: Definition, opacity: number): boolean;
@@ -51,6 +56,8 @@ const CLOSE_UP_UNTIL = 4;
 const MOST_CLOSE_UPS = 16;
 /** Larger than any panel gets, so that what comes next goes ahead of what is close already. */
 const NEXT = 1000;
+/** For a picture whose panel colour isn't known. */
+const PLAIN_TONE = '#2b3a3f';
 
 export function panelSize(definition: Definition) {
   return { width: Math.max(1, definition.hp) * HP_MM, height: definition.panelHeightMm };
@@ -92,15 +99,16 @@ export type FaceplateOptions = {
   uploads: UploadQueue;
   /** A print arrived or failed. */
   onChange: () => void;
-  /** Only the sharpness of a print changed. */
-  onSharpened: () => void;
+  /** A panel that is already built looks different now: its print is there, or a sharper one. */
+  onRepainted: () => void;
 };
 
 export function createFaceplateLibrary(options: FaceplateOptions): FaceplateLibrary {
   const artworks = new Map<string, Artwork>();
   const grain = createGrain();
-  let disposed = false,
-    unread = 0,
+  const tones = new Map<string, THREE.DataTexture>();
+  const disposal = new AbortController();
+  let unread = 0,
     undrawn = 0;
   /** What will probably be looked at closely next. */
   const comesNext = new Set<Artwork>();
@@ -121,7 +129,7 @@ export function createFaceplateLibrary(options: FaceplateOptions): FaceplateLibr
     options.uploads.add(
       print.fill(texels),
       () => {
-        if (disposed) print.dispose();
+        if (disposal.signal.aborted) print.dispose();
         else use(print);
       },
       urgent,
@@ -131,6 +139,18 @@ export function createFaceplateLibrary(options: FaceplateOptions): FaceplateLibr
     artwork.materials.forEach(material => {
       material.map = texture;
     });
+  /** A single point of a colour, so that a panel without its print is drawn like one with it. */
+  const toneOf = (color: string) => {
+    let texture = tones.get(color);
+    if (!texture) {
+      const { r, g, b } = new THREE.Color(color).convertLinearToSRGB();
+      texture = new THREE.DataTexture(new Uint8Array([r * 255, g * 255, b * 255, 255]), 1, 1);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.needsUpdate = true;
+      tones.set(color, texture);
+    }
+    return texture;
+  };
 
   const artworkOf = (definition: Definition): Artwork | null => {
     const picture = printOf(definition);
@@ -140,8 +160,10 @@ export function createFaceplateLibrary(options: FaceplateOptions): FaceplateLibr
     if (known) return known;
     const artwork: Artwork = {
       url: picture.full,
+      // The bare face is the same panel, so it has the same colour.
+      tone: panelPicture(definition)?.tone ?? PLAIN_TONE,
       print: null,
-      failed: false,
+      missing: false,
       closeUp: null,
       read: false,
       materials: new Map(),
@@ -149,56 +171,61 @@ export function createFaceplateLibrary(options: FaceplateOptions): FaceplateLibr
     artworks.set(key, artwork);
     unread += 1;
     undrawn += 1;
-    load(definition, picture.display, DISPLAY_LIMITS)
-      .then(texels => {
-        if (disposed) return;
-        artwork.read = true;
-        unread -= 1;
-        upload(texels, print => {
-          artwork.print = print;
-          undrawn -= 1;
-          options.onChange();
-        });
-        options.onChange();
-      })
-      .catch(error => {
-        if (disposed) return;
+    void untilAnswered(() => load(definition, picture.display, DISPLAY_LIMITS), {
+      signal: disposal.signal,
+      onTrouble(error) {
         console.warn(error);
-        artwork.failed = true;
+        artwork.missing = true;
         unread -= 1;
         undrawn -= 1;
         options.onChange();
+      },
+    }).then(texels => {
+      if (artwork.missing) undrawn += 1;
+      else unread -= 1;
+      artwork.missing = false;
+      artwork.read = true;
+      upload(texels, print => {
+        artwork.print = print;
+        show(artwork, artwork.closeUp?.print ?? print);
+        undrawn -= 1;
+        options.onChange();
+        options.onRepainted();
       });
+      options.onChange();
+    });
     return artwork;
   };
 
   const openCloseUp = (artwork: Artwork, definition: Definition) => {
-    const closeUp: CloseUp = { state: 'loading', print: null };
+    const closeUp: CloseUp = { state: 'loading', print: null, dropped: new AbortController() };
     artwork.closeUp = closeUp;
-    load(definition, versioned(artwork.url), CLOSE_LIMITS)
-      .then(texels => {
-        if (disposed || artwork.closeUp !== closeUp) return;
-        upload(
-          texels,
-          print => {
-            if (artwork.closeUp !== closeUp) {
-              print.dispose();
-              return;
-            }
-            Object.assign(closeUp, { state: 'ready', print } satisfies CloseUp);
-            show(artwork, print);
-            options.onSharpened();
-          },
-          () => comesNext.has(artwork),
-        );
-      })
-      .catch(error => {
+    void untilAnswered(() => load(definition, artwork.url, CLOSE_LIMITS), {
+      signal: closeUp.dropped.signal,
+      onTrouble(error) {
+        console.warn(error);
         closeUp.state = 'failed';
-        if (!disposed) console.warn(error);
-      });
+      },
+    }).then(texels => {
+      upload(
+        texels,
+        print => {
+          if (artwork.closeUp !== closeUp) {
+            print.dispose();
+            return;
+          }
+          closeUp.state = 'ready';
+          closeUp.print = print;
+          show(artwork, print);
+          options.onRepainted();
+        },
+        () => comesNext.has(artwork),
+      );
+    });
   };
   const closeCloseUp = (artwork: Artwork) => {
     if (artwork.print) show(artwork, artwork.print);
+    artwork.closeUp?.dropped.abort();
     artwork.closeUp?.print?.dispose();
     artwork.closeUp = null;
   };
@@ -207,7 +234,7 @@ export function createFaceplateLibrary(options: FaceplateOptions): FaceplateLibr
     material(definition, opacity) {
       if (opacity <= 0) return null;
       const artwork = artworkOf(definition);
-      if (!artwork?.print) return null;
+      if (!artwork) return null;
       // At full opacity the print is a solid surface with holes; only a partly faded one needs blending.
       const solid = opacity >= 1,
         variant = solid ? 'solid' : 'blended';
@@ -218,7 +245,7 @@ export function createFaceplateLibrary(options: FaceplateOptions): FaceplateLibr
         roughnessMap.repeat.set(width / 14, height / 14);
         material = litAsOne(
           coated({
-            map: (artwork.closeUp?.print ?? artwork.print).texture,
+            map: (artwork.closeUp?.print ?? artwork.print)?.texture ?? toneOf(artwork.tone),
             color: 0xf6f6f2,
             roughness: 0.5,
             roughnessMap,
@@ -238,7 +265,7 @@ export function createFaceplateLibrary(options: FaceplateOptions): FaceplateLibr
     },
     awaits(definition, opacity) {
       const artwork = opacity > 0 ? artworkOf(definition) : null;
-      return !!artwork && !artwork.print && !artwork.failed;
+      return !!artwork && !artwork.print && !artwork.missing;
     },
     isReadable(definition, opacity) {
       return !!(opacity > 0 ? artworkOf(definition) : artworks.get(artworkKey(definition)))?.read;
@@ -268,9 +295,10 @@ export function createFaceplateLibrary(options: FaceplateOptions): FaceplateLibr
         if (!artwork.closeUp && pixelsPerMm > CLOSE_UP_FROM) openCloseUp(artwork, definition);
     },
     dispose() {
-      disposed = true;
+      disposal.abort();
       for (const artwork of artworks.values()) {
         artwork.print?.dispose();
+        artwork.closeUp?.dropped.abort();
         artwork.closeUp?.print?.dispose();
         artwork.materials.forEach(material => {
           material.roughnessMap?.dispose();
@@ -278,6 +306,7 @@ export function createFaceplateLibrary(options: FaceplateOptions): FaceplateLibr
         });
       }
       artworks.clear();
+      tones.forEach(texture => texture.dispose());
       grain.dispose();
     },
   };
