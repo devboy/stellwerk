@@ -11,7 +11,7 @@ import {
   type Aim,
 } from '../model/moduleInHand';
 import { PALETTE } from '../model/commands';
-import type { Hand } from './api';
+import type { RackHand } from './api';
 import { usePreference } from '../client/preferences';
 import { cableHandling } from './hand/cableHandling';
 import { EMPTY, type Held, type HandCore, type HandOptions } from './hand/held';
@@ -39,7 +39,7 @@ function useHeldIn(project: Project | undefined, held: Held) {
     [shown, modules, held.aim],
   );
   const hand = useMemo(
-    (): Hand =>
+    (): RackHand =>
       cable ? { kind: 'cable', cable } : modules && drop ? { kind: 'modules', modules, drop } : { kind: 'empty' },
     [cable, modules, drop],
   );

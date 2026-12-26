@@ -42,13 +42,13 @@ export type CasePreview = {
   /** The case is being pulled wider or narrower, so only the case itself has to keep up. */ resizing: boolean;
 };
 
-/** What the user carries. Nothing of it is in the project until it is put down. */
-export type Hand =
+/** What the user carries of a rack. Nothing of it is in the project until it is put down. */
+export type RackHand =
   | { kind: 'empty' }
   | { kind: 'cable'; cable: CableInHand }
-  | { kind: 'modules'; modules: ModulesInHand; drop: DropPlan }
-  /** A thing of the desk that is being moved. */
-  | { kind: 'thing'; thing: string };
+  | { kind: 'modules'; modules: ModulesInHand; drop: DropPlan };
+/** What the user carries, which may also be a thing of the desk that is being moved. */
+export type Hand = RackHand | { kind: 'thing'; thing: string };
 
 export type ActionGroup = 'Cables' | 'Modules' | 'Look around' | 'Find' | 'Plan' | 'Share' | 'Studio';
 
