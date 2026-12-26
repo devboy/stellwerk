@@ -36,6 +36,15 @@ document.querySelectorAll('[data-zoom]').forEach(button => button.addEventListen
 // Pinching on a trackpad arrives as a wheel with Ctrl. An ordinary wheel keeps scrolling the page.
 drawing.addEventListener('wheel', event => { if (event.ctrlKey || event.metaKey) { event.preventDefault(); zoom(Math.exp(event.deltaY * 0.01), placeOf(event)); } }, { passive: false });
 drawing.addEventListener('dblclick', event => { if (seen.width < all.width) look(all); else zoom(1 / 3, placeOf(event)); });
+// Safari on a Mac reports a pinch as gesture events instead, and zooms the page unless they are taken.
+let pinched = 1;
+for (const type of ['gesturestart', 'gesturechange', 'gestureend']) drawing.addEventListener(type, event => {
+  if (navigator.maxTouchPoints) return;
+  event.preventDefault();
+  if (type === 'gesturestart') pinched = 1;
+  zoom(pinched / event.scale, placeOf(event));
+  pinched = event.scale;
+});
 
 const fingers = new Map();
 drawing.addEventListener('pointerdown', event => { fingers.set(event.pointerId, event); drawing.setPointerCapture(event.pointerId); });

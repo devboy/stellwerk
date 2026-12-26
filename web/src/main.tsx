@@ -2,10 +2,12 @@ import { createRoot } from 'react-dom/client';
 import { setBackend } from './backend';
 import { endStartScreen } from './startScreen';
 import { ErrorBoundary } from './views/ErrorBoundary';
+import { pinchAsWheel } from './views/pinchAsWheel';
 import { Studio } from './workbench/Studio';
 import './app.css';
 
 const root = createRoot(document.getElementById('root')!);
+pinchAsWheel(window);
 
 async function start() {
   // A build for plain files has no server to ask.
