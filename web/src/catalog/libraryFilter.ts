@@ -10,8 +10,10 @@ export const WIDTHS = [
 export type WidthId = (typeof WIDTHS)[number]['id'];
 export type LibraryFilter = { query: string; maker: string; width: WidthId | '' };
 
+const byName = new Intl.Collator().compare;
+
 export const makers = (definitions: readonly Definition[]) =>
-  [...new Set(definitions.map(({ manufacturer }) => manufacturer))].sort((a, b) => a.localeCompare(b));
+  [...new Set(definitions.map(({ manufacturer }) => manufacturer))].sort(byName);
 
 /** The modules that every word of the query is found in, as in every search, and that match the chosen maker and width; by name. */
 export function filterLibrary(
@@ -27,5 +29,5 @@ export function filterLibrary(
         (!range || (hp >= range.from && hp <= range.to)) &&
         matchModule(words, { names: [model, variant, id], maker: manufacturer, description }) !== null,
     )
-    .sort((a, b) => a.model.localeCompare(b.model));
+    .sort((a, b) => byName(a.model, b.model));
 }

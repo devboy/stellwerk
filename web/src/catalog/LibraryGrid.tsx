@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Definition } from '../generated/contracts';
-import { Button, MenuButton } from '../design';
+import { Button, MenuButton, useStretch } from '../design';
 import { Thumbnail } from '../views/ui/Thumbnail';
 import { filterLibrary, makers, WIDTHS, type LibraryFilter, type WidthId } from './libraryFilter';
 
@@ -54,10 +54,46 @@ function LibraryCard({
   );
 }
 
-/** Every module the project knows, whether or not it is in the case. */
+/** How many cards stand in a line, and how high a line is with the room below it. */
+function useGridLines() {
+  const grid = useRef<HTMLDivElement>(null),
+    box = useRef<HTMLElement | null>(null);
+  const [lines, setLines] = useState({ columns: 6, height: 260, gap: 16 });
+  useLayoutEffect(() => {
+    const element = grid.current;
+    if (!element) return;
+    box.current = element.closest<HTMLElement>('.workspace-sheet-body');
+    const measure = () => {
+      const card = element.querySelector<HTMLElement>('.library-card');
+      // While it is hidden it has no size, and what was measured before holds.
+      if (!card?.offsetHeight) return;
+      const style = getComputedStyle(element),
+        columns = style.gridTemplateColumns.split(' ').length,
+        gap = parseFloat(style.rowGap) || 0,
+        height = card.offsetHeight + gap;
+      setLines(before =>
+        before.columns === columns && before.height === height && before.gap === gap
+          ? before
+          : { columns, height, gap },
+      );
+    };
+    measure();
+    const sized = new ResizeObserver(measure);
+    sized.observe(element);
+    return () => sized.disconnect();
+  }, []);
+  return { grid, box, ...lines };
+}
+
+/** Every module there is, whether or not it is in the case. */
 export function LibraryGrid({ definitions, ...actions }: Actions & { definitions: readonly Definition[] }) {
   const [filter, setFilter] = useState<LibraryFilter>({ query: '', maker: '', width: '' });
-  const shown = useMemo(() => filterLibrary(definitions, filter), [definitions, filter]);
+  const shown = useMemo(() => filterLibrary(definitions, filter), [definitions, filter]),
+    choices = useMemo(() => makers(definitions), [definitions]);
+  const { grid, box, columns, height, gap } = useGridLines();
+  const { from, to, before, after } = useStretch(box, grid, Math.ceil(shown.length / columns), () => height);
+  /** Room for the lines that are not built; the grid adds its own gap below and above. */
+  const room = (space: number) => space > 0 && <div style={{ gridColumn: '1 / -1', height: space - gap }} />;
   return (
     <>
       <div className="library-filter" role="search">
@@ -76,7 +112,7 @@ export function LibraryGrid({ definitions, ...actions }: Actions & { definitions
           onChange={event => setFilter({ ...filter, maker: event.target.value })}
         >
           <option value="">All makers</option>
-          {makers(definitions).map(maker => (
+          {choices.map(maker => (
             <option key={maker}>{maker}</option>
           ))}
         </select>
@@ -97,10 +133,12 @@ export function LibraryGrid({ definitions, ...actions }: Actions & { definitions
           {shown.length} {shown.length === 1 ? 'module' : 'modules'}
         </small>
       </div>
-      <div className="library-grid">
-        {shown.map(definition => (
+      <div className="library-grid" ref={grid}>
+        {room(before)}
+        {shown.slice(from * columns, to * columns).map(definition => (
           <LibraryCard key={definition.id} definition={definition} {...actions} />
         ))}
+        {room(after)}
       </div>
       {!shown.length && <p className="search-empty">No module matches</p>}
     </>

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import type { Instance, Project } from '../../generated/contracts.ts';
+import type { Definition, Instance, Project } from '../../generated/contracts.ts';
 import { createCarousel, type CarouselItem } from '../../design/carousel.ts';
 import {
   carouselLayout,
@@ -11,7 +11,6 @@ import type { Shot } from '../../design/layouts/stage.ts';
 import type { LitPlace } from '../../rack3d/attention.ts';
 import { panelPlace } from '../../rack3d/attentionFor.ts';
 import { panelSize } from '../../rack3d/faceplates.ts';
-import { indexProject } from '../../model/projectIndex.ts';
 import type { FollowingCables } from '../followingCables.ts';
 import { TIMES, glide } from '../../design/motion.ts';
 import { LIT } from '../../design/scene.ts';
@@ -23,6 +22,7 @@ export type FoundOnDesk = CarouselScene & {
   /** Everything the search lists, best first, and which of it is chosen. */
   instances: readonly Instance[];
   chosen: number;
+  drawn(instance: Instance): Definition | undefined;
   faceplateOpacity: number;
 };
 
@@ -79,7 +79,7 @@ export function createSearchView({
     open = false,
     stale = false;
   let listed = new Map<string, { instance: Instance; index: number }>();
-  let drawn: ReturnType<typeof indexProject>['drawn'];
+  let drawn: FoundOnDesk['drawn'];
   /** What is on show, nearest the middle first. */
   let shown: { key: string; instance: Instance; standIn: StandIn; item: CarouselItem; light: number }[] = [];
   /** How far a module that just got its picture has come up to its light. */
@@ -124,6 +124,7 @@ export function createSearchView({
     const { standIns: present, building } = standIns.present(
       held ? [held, ...wanted] : wanted,
       found?.faceplateOpacity ?? 1,
+      found?.project.instances ?? [],
     );
     let rising = building;
     shown = wanted.map(({ instance, item }) => {
@@ -200,7 +201,7 @@ export function createSearchView({
       open = true;
       found = next;
       layout = carouselLayout(next);
-      ({ drawn } = indexProject(next.project));
+      ({ drawn } = next);
       listed = new Map(next.instances.map((instance, index) => [instance.id, { instance, index }]));
       const entries = next.instances.flatMap(instance => {
         const { id } = instance,

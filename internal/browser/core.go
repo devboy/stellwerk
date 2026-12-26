@@ -35,9 +35,10 @@ type State struct {
 	Own  library.Library `json:"own"`
 }
 
-// Core answers operations over what a site ships: its modules, and the rack of someone who has saved none.
+// Core answers operations over what a site ships: its modules, asked for as they are wanted, and the rack of someone
+// who has saved none.
 type Core struct {
-	Shipped library.Library
+	Library library.Catalog
 	First   library.Rack
 }
 
@@ -58,7 +59,7 @@ func (c Core) compose(s *session) (app.App, error) {
 			}
 			return document, nil
 		},
-		Versions: planner, Pictures: pictures{s}, Published: c.Shipped,
+		Versions: planner, Pictures: pictures{s}, Library: c.Library,
 	}), nil
 }
 

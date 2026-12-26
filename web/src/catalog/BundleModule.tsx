@@ -1,14 +1,14 @@
 import { SelectField } from '../design';
-import type { BundlePreview, Project } from '../generated/contracts';
+import type { BundlePreview } from '../generated/contracts';
 import { counted } from '../model/counted';
 import { freeID } from '../model/libraryDraft';
 import { inUse } from './inUse';
 import type { BundleImportState } from './useBundleImport';
 
-type Props = { entry: BundlePreview['definitions'][number]; project: Project; state: BundleImportState };
+type Props = { entry: BundlePreview['definitions'][number]; state: BundleImportState };
 
 /** One module of a module file, and what to do with it. */
-export function BundleModule({ entry: { definition, assets }, project, state }: Props) {
+export function BundleModule({ entry: { definition, assets }, state }: Props) {
   const { id, manufacturer, model, hp, ports, controls } = definition;
   const choice = state.choices[id] ?? { mode: 'create' as const };
   const lost = state.lost(definition),
@@ -17,7 +17,7 @@ export function BundleModule({ entry: { definition, assets }, project, state }: 
     state.decide(
       id,
       mode === 'create'
-        ? { mode: 'create', targetId: choice.mode === 'create' ? choice.targetId : freeID(id, project.definitions) }
+        ? { mode: 'create', targetId: choice.mode === 'create' ? choice.targetId : freeID(id, state.listed) }
         : { mode: 'update' },
     );
   return (
@@ -44,7 +44,7 @@ export function BundleModule({ entry: { definition, assets }, project, state }: 
             onChange={targetId => state.decide(id, { mode: 'update', targetId })}
           >
             <option value="">Choose a module</option>
-            {project.definitions.map(target => (
+            {state.listed.map(target => (
               <option key={target.id} value={target.id}>
                 {target.manufacturer} {target.model}
               </option>

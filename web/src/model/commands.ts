@@ -1,4 +1,4 @@
-import type { Connection, Endpoint, Instance, Project } from '../generated/contracts';
+import type { Connection, Definition, Endpoint, Instance, Project } from '../generated/contracts';
 import { equalEndpoints, indexProject } from './projectIndex.ts';
 import { panelChoices, panelKept, panelOf } from './moduleLook.ts';
 
@@ -6,6 +6,13 @@ export const PALETTE = ['#75e1ba', '#fd985f', '#83bbff', '#e7bb68', '#c6a3fb', '
 
 export function canRotateInstance(instance: Instance | undefined): boolean {
   return Boolean(instance && !instance.locked && (instance.status === 'owned' || instance.status === 'off-rack'));
+}
+
+/** The project holding these modules too, such as ones from the library that are about to stand in it. */
+export function withDefinitions(project: Project, definitions: readonly Definition[]): Project {
+  const held = new Set(project.definitions.map(({ id }) => id)),
+    missing = definitions.filter(({ id }) => !held.has(id));
+  return missing.length ? { ...project, definitions: [...project.definitions, ...missing] } : project;
 }
 
 export function addOffRackInstance(project: Project, definitionId: string, instanceId: string): Project {

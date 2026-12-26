@@ -80,6 +80,7 @@ export function createSpecialViews(host: ViewsHost): SpecialViews {
             project,
             instances: found.instances,
             chosen: found.chosen,
+            drawn: found.drawn,
             faceplateOpacity: presentation?.faceplateOpacity ?? 1,
             aspect: rig.camera.aspect,
             words: roomForList(host.viewport().width),

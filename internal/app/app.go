@@ -57,8 +57,9 @@ type Ports struct {
 	Versions Versions
 	Pictures Pictures
 	Pages    Pages
-	// Published are the modules the public page has; a link carries the others along.
-	Published library.Library
+	// Library is the public library. A rack holds only those of its modules it uses or has changed, and a link carries
+	// those the library does not have.
+	Library library.Catalog
 }
 
 // App implements contract.API.
@@ -69,6 +70,7 @@ var _ contract.API = App{}
 func New(ports Ports) App { return App{ports} }
 
 const (
+	noLibrary  = "The module library is not available here."
 	noVersions = "Racks and saved patches are not available here."
 	noPictures = "Module pictures and module files are not available here."
 	noPages    = "Share pages can't be written to a folder here."
@@ -88,6 +90,48 @@ func (a App) rack(id string) (Rack, error) {
 		return nil, classify(err)
 	}
 	return rack, nil
+}
+
+// followed is a rack as it is handed out and kept: following the library, without the modules it holds for the rack.
+// held are the modules the rack holds already.
+func (a App) followed(p project.Project, held []project.Definition) (project.Project, error) {
+	if a.ports.Library == nil {
+		return p, nil
+	}
+	now, err := library.Follow(p, a.ports.Library, held)
+	if err != nil {
+		return p, classify(err)
+	}
+	return now, nil
+}
+
+// published are those of these modules that the library has.
+func (a App) published(ids []string) (library.Library, error) {
+	if a.ports.Library == nil {
+		return nil, nil
+	}
+	found, err := a.ports.Library.Modules(ids)
+	var missing *library.Unavailable
+	if errors.As(err, &missing) {
+		return found, contract.Refuse(contract.Storage, missing.Problem)
+	}
+	if err != nil {
+		return nil, classify(err)
+	}
+	return found, nil
+}
+
+// withLibrary is the project with those of these modules added that it does not hold and the library has.
+func (a App) withLibrary(p project.Project, ids []string) (project.Project, error) {
+	held := make(map[string]bool, len(p.Definitions))
+	for _, d := range p.Definitions {
+		held[d.ID] = true
+	}
+	found, err := a.published(slices.DeleteFunc(slices.Clone(ids), func(id string) bool { return held[id] }))
+	if len(found) > 0 {
+		p.Definitions = append(slices.Clip(p.Definitions), found...)
+	}
+	return p, err
 }
 
 // edited is the rack a write is for, if it is the one the edit was made in.
@@ -111,7 +155,8 @@ func (a App) LoadRack(_ context.Context, q contract.RackQuery) (contract.RackSta
 	if err != nil {
 		return contract.RackState{}, classify(err)
 	}
-	return contract.RackState{Project: p, Warnings: warnings, Revision: revision}, nil
+	p, err = a.followed(p, p.Definitions)
+	return contract.RackState{Project: p, Warnings: warnings, Revision: revision}, err
 }
 
 func (a App) SaveRack(_ context.Context, q contract.RackSave) (contract.RackState, error) {
@@ -119,11 +164,20 @@ func (a App) SaveRack(_ context.Context, q contract.RackSave) (contract.RackStat
 	if err != nil {
 		return contract.RackState{}, err
 	}
-	warnings, revision, err := rack.SaveIfMatch(q.Project, q.Revision)
+	// What is saved may be a step taken back, from before the library was what it is now.
+	stored, _, _, err := rack.Snapshot()
 	if err != nil {
 		return contract.RackState{}, classify(err)
 	}
-	return contract.RackState{Project: q.Project, Warnings: warnings, Revision: revision}, nil
+	p, err := a.followed(q.Project, stored.Definitions)
+	if err != nil {
+		return contract.RackState{}, err
+	}
+	warnings, revision, err := rack.SaveIfMatch(p, q.Revision)
+	if err != nil {
+		return contract.RackState{}, classify(err)
+	}
+	return contract.RackState{Project: p, Warnings: warnings, Revision: revision}, nil
 }
 
 func (a App) ExportRack(_ context.Context, q contract.RackQuery) (contract.File, error) {
@@ -138,6 +192,25 @@ func (a App) ExportRack(_ context.Context, q contract.RackQuery) (contract.File,
 	return contract.File{Name: "stellwerk-project.yaml", MediaType: "application/yaml; charset=utf-8", Content: data}, nil
 }
 
+func (a App) LoadLibrary(context.Context, contract.None) (contract.LibraryIndex, error) {
+	if a.ports.Library == nil {
+		return contract.LibraryIndex{}, unsupported(noLibrary)
+	}
+	entries, err := a.ports.Library.Index()
+	if err != nil {
+		return contract.LibraryIndex{}, classify(err)
+	}
+	return contract.LibraryIndex{Modules: entries}, nil
+}
+
+func (a App) LoadModules(_ context.Context, q contract.ModuleQuery) (contract.LibraryModules, error) {
+	if a.ports.Library == nil {
+		return contract.LibraryModules{}, unsupported(noLibrary)
+	}
+	modules, err := a.published(q.IDs)
+	return contract.LibraryModules{Modules: modules}, err
+}
+
 func (a App) ExportModules(_ context.Context, q contract.ModuleExport) (contract.File, error) {
 	rack, err := a.rack(q.Rack)
 	if err != nil {
@@ -150,7 +223,22 @@ func (a App) ExportModules(_ context.Context, q contract.ModuleExport) (contract
 	if err != nil {
 		return contract.File{}, classify(err)
 	}
-	data, err := modulebundle.Export(p, q.DefinitionIDs, a.ports.Pictures.Read)
+	// Without a choice it is every module there is to see: those of the rack and those of the library.
+	wanted := q.DefinitionIDs
+	if len(wanted) == 0 && a.ports.Library != nil {
+		entries, err := a.ports.Library.Index()
+		if err != nil {
+			return contract.File{}, classify(err)
+		}
+		for _, e := range entries {
+			wanted = append(wanted, e.ID)
+		}
+	}
+	p, err = a.withLibrary(p, wanted)
+	if err != nil {
+		return contract.File{}, err
+	}
+	data, err := modulebundle.Export(p.Filed(), q.DefinitionIDs, a.ports.Pictures.Read)
 	if err != nil {
 		return contract.File{}, contract.Because(contract.Invalid, err)
 	}
@@ -185,9 +273,23 @@ func (a App) ImportModules(_ context.Context, q contract.ModuleImport) (contract
 	if revision != q.Revision {
 		return none, classify(&project.RevisionConflictError{})
 	}
+	// A module of the library can be replaced, and none of its names can be taken by another.
+	targets := make([]string, len(q.Choices))
+	for i, c := range q.Choices {
+		targets[i] = c.TargetID
+	}
+	held := existing.Definitions
+	existing, err = a.withLibrary(existing, targets)
+	if err != nil {
+		return none, err
+	}
 	next, err := withModules(existing, decoded, q.Choices, a.ports.Pictures)
 	if err != nil {
 		return none, contract.Because(contract.Invalid, err)
+	}
+	next, err = a.followed(next, held)
+	if err != nil {
+		return none, err
 	}
 	_, revision, err = rack.SaveIfMatch(next, q.Revision)
 	if err != nil {
@@ -314,6 +416,10 @@ func (a App) AddVersion(_ context.Context, q contract.VersionCopy) (contract.Pla
 		if err != nil {
 			return contract.PlanningState{}, contract.Because(contract.Invalid, err)
 		}
+		opened, err = a.followed(opened, nil)
+		if err != nil {
+			return contract.PlanningState{}, err
+		}
 		return planned(a.ports.Versions.Import(q.Name, q.Revision, opened))
 	case q.CSV != "":
 		return a.importRack(q)
@@ -338,7 +444,8 @@ func (a App) LoadLockedRack(context.Context, contract.None) (contract.RackState,
 	if err != nil {
 		return contract.RackState{}, classifyPlanning(err)
 	}
-	return contract.RackState{Project: p, Warnings: []string{}}, nil
+	p, err = a.followed(p, p.Definitions)
+	return contract.RackState{Project: p, Warnings: []string{}}, err
 }
 
 func planned(workspace planning.PlanningWorkspace, revision string, err error) (contract.PlanningState, error) {

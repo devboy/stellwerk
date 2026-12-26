@@ -1,10 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { CaseSettings } from '../casing/CaseSettings';
 import { LibraryOverlay } from '../catalog/LibraryOverlay';
 import type { DefinitionEditor } from '../catalog/useDefinitionEditor';
+import { loadModules, moduleInFull } from '../client/library';
 import type { useProject } from '../client/useProject';
 import type { Case, Definition } from '../generated/contracts';
-import { addOffRackInstance } from '../model/commands';
+import { addOffRackInstance, withDefinitions } from '../model/commands';
 import { oneModule } from '../model/selection';
 import { CASE_MODE, definitionOfSheet, type Workbench } from './api';
 
@@ -24,20 +25,35 @@ export function LargeSheets({ workbench, store, editor, onCaseDirty }: Props) {
     if (opened) editor.edit(opened, true);
   }, [opened]);
 
+  /** A module of the library that is changed becomes one the rack holds. */
   const saveDefinition = (next: Definition) =>
     change(current => ({
       ...current,
-      definitions: current.definitions.map(item => (item.id === next.id ? next : item)),
+      definitions: current.definitions.some(({ id }) => id === next.id)
+        ? current.definitions.map(item => (item.id === next.id ? next : item))
+        : [...current.definitions, next],
     }));
-  const createDefinition = (next: Definition) =>
-    change(current =>
-      current.definitions.some(({ id }) => id === next.id)
-        ? current
-        : { ...current, definitions: [...current.definitions, next] },
-    );
+  const createDefinition = (next: Definition) => change(current => withDefinitions(current, [next]));
+  /** What is being waited for, and the sheet it is wanted from: closing that ends the wish. */
+  const waiting = useRef(new Set<string>()),
+    sheetNow = useRef(sheet);
+  sheetNow.current = sheet;
   const addToDesk = async (definitionId: string) => {
     const id = `instance-${crypto.randomUUID()}`;
-    if (!(await change(current => addOffRackInstance(current, definitionId, id)))) return false;
+    if (waiting.current.has(definitionId)) return false;
+    waiting.current.add(definitionId);
+    try {
+      await loadModules([definitionId]);
+    } catch (cause) {
+      if (sheetNow.current === sheet) notify({ text: (cause as Error).message, tone: 'problem' });
+      return false;
+    } finally {
+      waiting.current.delete(definitionId);
+    }
+    const module = moduleInFull(project.definitions, definitionId);
+    if (!module || sheetNow.current !== sheet) return false;
+    if (!(await change(current => addOffRackInstance(withDefinitions(current, [module]), definitionId, id))))
+      return false;
     openSheet(null);
     workbench.select(oneModule(id));
     workbench.camera({ to: 'modules', instanceIds: [id] });

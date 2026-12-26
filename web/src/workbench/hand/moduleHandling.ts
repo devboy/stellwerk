@@ -1,3 +1,4 @@
+import type { Definition } from '../../generated/contracts';
 import {
   copiesInHand,
   fittingPlaces,
@@ -63,9 +64,17 @@ export function moduleHandling({
         aim: start ? { on: 'row', rowId: start.rowId, xHp: start.xHp } : firstFree(modules),
       });
     },
-    takeNew(definitionId: string, variant?: string) {
-      const added = newInstance(definitionId, { variant });
-      takeAdded({ ids: [added.id], leader: added.id, grip: null, added: [added], formation: null, turned: false });
+    takeNew(definition: Definition, variant?: string) {
+      const added = newInstance(definition.id, { variant });
+      takeAdded({
+        ids: [added.id],
+        leader: added.id,
+        grip: null,
+        added: [added],
+        definitions: [definition],
+        formation: null,
+        turned: false,
+      });
     },
     takeCopies(ids: readonly string[], leader: string, grip: Point | null) {
       const copies = project && copiesInHand(project, ids, leader, grip);

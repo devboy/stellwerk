@@ -3,7 +3,7 @@ import { removalImpact } from './libraryDraft.ts';
 
 export type BundleChoice = { definitionId: string; mode: 'create' | 'update'; targetId?: string };
 
-export function collidingDefinitionIds(incoming: string[], current: Definition[]): Set<string> {
+export function collidingDefinitionIds(incoming: string[], current: readonly Definition[]): Set<string> {
   const existingIds = new Set(current.map(definition => definition.id));
   return new Set(incoming.filter(id => existingIds.has(id)));
 }
@@ -41,7 +41,8 @@ export function bundleTargetProject(
     if (choice.mode === 'create') definitions.push(replacement);
     else {
       const targetIndex = definitions.findIndex(definition => definition.id === choice.targetId);
-      if (targetIndex >= 0) definitions[targetIndex] = replacement;
+      // One of the library that the rack does not hold yet.
+      definitions.splice(targetIndex < 0 ? definitions.length : targetIndex, targetIndex < 0 ? 0 : 1, replacement);
     }
   }
   return { ...project, definitions };

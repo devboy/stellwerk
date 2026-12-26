@@ -64,7 +64,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	api := newAPI(filepath.Dir(dataPath), rack, app.Ports{Pictures: store, Pages: pages, Published: published})
+	api := newAPI(filepath.Dir(dataPath), rack, app.Ports{Pictures: store, Pages: pages, Library: published})
 	handler := guard(withSharing(newRouter(api, store, displays, webRoot), pages.Viewer()))
 	log.Printf("Stellwerk listening on http://%s", *addr)
 	// Only a slow header is cut off: a film or a page of many megabytes may take its time.

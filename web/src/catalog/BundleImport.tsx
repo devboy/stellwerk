@@ -43,7 +43,7 @@ export function BundleImport({
       {preview && (
         <div className="library-preview" aria-label="What is in the file">
           {preview.definitions.map(entry => (
-            <BundleModule key={entry.definition.id} entry={entry} project={project} state={state} />
+            <BundleModule key={entry.definition.id} entry={entry} state={state} />
           ))}
           <Button look="main" disabled={disabled || working || state.blocked} onClick={() => void state.apply()}>
             Import

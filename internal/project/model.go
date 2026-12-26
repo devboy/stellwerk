@@ -81,6 +81,8 @@ type Port struct {
 	// Socket is "din" for a five-pin DIN socket on a metal flange with screws or "din-ring" for one in a plain round ring,
 	// DiameterMM then being the flange or ring, or "6.35" for a quarter-inch jack.
 	Socket string `json:"socket,omitempty" yaml:"socket,omitempty"`
+	// Kept marks a jack the library no longer has, which a rack holds on to for its cable.
+	Kept bool `json:"kept,omitempty" yaml:"kept,omitempty"`
 }
 
 // Display is the glass of a screen.
@@ -180,6 +182,9 @@ type Control struct {
 }
 
 type Definition struct {
+	// AsShipped is the form in which the library handed this module out; internal/library reads it. It is not written into
+	// files, which older versions of the app have to go on reading.
+	AsShipped     string  `json:"asShipped,omitempty" yaml:"-"`
 	ID            string  `json:"id" yaml:"id"`
 	Manufacturer  string  `json:"manufacturer" yaml:"manufacturer"`
 	Model         string  `json:"model" yaml:"model"`

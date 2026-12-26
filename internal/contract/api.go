@@ -16,6 +16,12 @@ type Racks interface {
 	ExportRack(context.Context, RackQuery) (File, error)
 }
 
+// Library reads the public library, which no rack holds as a whole.
+type Library interface {
+	LoadLibrary(context.Context, None) (LibraryIndex, error)
+	LoadModules(context.Context, ModuleQuery) (LibraryModules, error)
+}
+
 // Modules brings modules and their pictures into the library and out of it.
 type Modules interface {
 	// PreviewRackSheet reads a rack as ModularGrid exports it, without saving anything.
@@ -61,6 +67,7 @@ type Archives interface {
 // API is the whole contract. Every operation fails with an *Error.
 type API interface {
 	Racks
+	Library
 	Modules
 	Planning
 	Sharing

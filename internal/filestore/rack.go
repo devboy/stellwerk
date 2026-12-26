@@ -93,7 +93,7 @@ func (f *rackFile) Newer() (*project.Project, error) {
 }
 
 func (f *rackFile) Write(p project.Project) (bool, error) {
-	data, err := json.MarshalIndent(p, "", "  ")
+	data, err := json.MarshalIndent(p.Filed(), "", "  ")
 	if err != nil {
 		return false, err
 	}

@@ -24,6 +24,8 @@ type Artwork = {
   closeUp: CloseUp | null;
   /** Its picture is decoded and on the way to being drawn. */
   read: boolean;
+  /** It is not wanted any more: nothing of it may stay. */
+  released: AbortController;
   materials: Map<string, THREE.MeshStandardMaterial>;
 };
 
@@ -44,6 +46,8 @@ export type FaceplateLibrary = {
    * and which will probably be looked at closely next: those get theirs first.
    */
   sharpen(panels: Iterable<{ definition: Definition; pixelsPerMm: number; next?: boolean }>): void;
+  /** Frees the print of a module that is nowhere to be seen. Asked for again, it is loaded again. */
+  release(definition: Definition): void;
   dispose(): void;
 };
 
@@ -166,13 +170,14 @@ export function createFaceplateLibrary(options: FaceplateOptions): FaceplateLibr
       missing: false,
       closeUp: null,
       read: false,
+      released: new AbortController(),
       materials: new Map(),
     };
     artworks.set(key, artwork);
     unread += 1;
     undrawn += 1;
     void untilAnswered(() => load(definition, picture.display, DISPLAY_LIMITS), {
-      signal: disposal.signal,
+      signal: AbortSignal.any([disposal.signal, artwork.released.signal]),
       onTrouble(error) {
         console.warn(error);
         artwork.missing = true;
@@ -186,6 +191,7 @@ export function createFaceplateLibrary(options: FaceplateOptions): FaceplateLibr
       artwork.missing = false;
       artwork.read = true;
       upload(texels, print => {
+        if (artwork.released.signal.aborted) return print.dispose();
         artwork.print = print;
         show(artwork, artwork.closeUp?.print ?? print);
         undrawn -= 1;
@@ -230,7 +236,29 @@ export function createFaceplateLibrary(options: FaceplateOptions): FaceplateLibr
     artwork.closeUp = null;
   };
 
+  const free = (artwork: Artwork) => {
+    closeCloseUp(artwork);
+    artwork.print?.dispose();
+    artwork.materials.forEach(material => {
+      material.roughnessMap?.dispose();
+      material.dispose();
+    });
+  };
+
   return {
+    release(definition) {
+      const key = artworkKey(definition),
+        artwork = artworks.get(key);
+      if (!artwork) return;
+      artworks.delete(key);
+      comesNext.delete(artwork);
+      artwork.released.abort();
+      if (!artwork.missing) {
+        if (!artwork.read) unread -= 1;
+        if (!artwork.print) undrawn -= 1;
+      }
+      free(artwork);
+    },
     material(definition, opacity) {
       if (opacity <= 0) return null;
       const artwork = artworkOf(definition);
@@ -296,15 +324,7 @@ export function createFaceplateLibrary(options: FaceplateOptions): FaceplateLibr
     },
     dispose() {
       disposal.abort();
-      for (const artwork of artworks.values()) {
-        artwork.print?.dispose();
-        artwork.closeUp?.dropped.abort();
-        artwork.closeUp?.print?.dispose();
-        artwork.materials.forEach(material => {
-          material.roughnessMap?.dispose();
-          material.dispose();
-        });
-      }
+      artworks.forEach(free);
       artworks.clear();
       tones.forEach(texture => texture.dispose());
       grain.dispose();

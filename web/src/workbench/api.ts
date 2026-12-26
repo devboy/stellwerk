@@ -10,7 +10,7 @@ import type { Turning } from './useTurning.ts';
 import type { ReactNode } from 'react';
 import type { IconName, MenuEntry } from '../design';
 import type { StageLight } from '../design/scene.ts';
-import type { Endpoint, Project } from '../generated/contracts.ts';
+import type { Definition, Endpoint, Project } from '../generated/contracts.ts';
 import type { CableInHand, CableSide } from '../model/cableInHand.ts';
 import type { Aim, DropPlan, ModulesInHand, Point } from '../model/moduleInHand.ts';
 import type { CameraRequest, CablesShown, ModulePart, Pointed } from '../views/scene.ts';
@@ -167,7 +167,7 @@ export interface Workbench {
   /** Takes modules into the hand and asks for the exact place to put them. */
   placeExactly(ids: readonly string[], leader: string): void;
   /** Takes a module from the library that is not in the project yet. */
-  takeNewModule(definitionId: string, variant?: string): void;
+  takeNewModule(definition: Definition, variant?: string): void;
   aim(aim: Aim): void;
   /** Plugs in, or puts the modules down where they were last aimed. */
   plugIn(jack: Endpoint, again?: boolean): void;

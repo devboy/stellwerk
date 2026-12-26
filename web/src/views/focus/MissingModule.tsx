@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { loadModules, moduleInFull, useArrivals, useListed } from '../../client/library';
 import { Button } from '../../design';
 import type { Definition, Instance } from '../../generated/contracts';
 import type { Workbench } from '../../workbench/api';
@@ -13,6 +15,17 @@ export function MissingModule({
   instance: Instance;
   definition: Definition;
 }) {
+  // A plain panel of an import becomes the module by itself, so nothing is offered in its place.
+  const sameWidth = useListed(project.definitions).filter(({ hp }) => !definition.imported && hp === definition.hp);
+  useArrivals();
+  const wanted = sameWidth.map(({ id }) => id);
+  // Without them there is nothing to offer in its place, which the next look tries again.
+  useEffect(() => void loadModules(wanted).catch(() => undefined), [wanted.join('\n')]);
+  const others = standsInFor(
+    project,
+    definition,
+    wanted.flatMap(id => moduleInFull(project.definitions, id) ?? []),
+  ).sort((a, b) => `${a.manufacturer} ${a.model}`.localeCompare(`${b.manufacturer} ${b.model}`));
   if (definition.imported)
     return (
       <section className="missing-module" aria-label="Not in the library yet">
@@ -23,7 +36,6 @@ export function MissingModule({
         <Button onClick={() => openSheet('library')}>Look in the library</Button>
       </section>
     );
-  const others = standsInFor(project, definition);
   return (
     <section className="missing-module" aria-label="Not in your library">
       <p>
@@ -35,7 +47,7 @@ export function MissingModule({
       </Button>
       <Button onClick={() => openSheet('library')}>Look in the library</Button>
       {others.map(other => (
-        <Button key={other.id} onClick={() => void change(current => replaceModule(current, instance.id, other.id))}>
+        <Button key={other.id} onClick={() => void change(current => replaceModule(current, instance.id, other))}>
           Replace with {other.manufacturer} {other.model}
         </Button>
       ))}

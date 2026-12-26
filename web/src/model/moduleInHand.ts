@@ -1,5 +1,5 @@
-import type { Instance, Placement, Project } from '../generated/contracts.ts';
-import { parkModules, rotateModules } from './commands.ts';
+import type { Definition, Instance, Placement, Project } from '../generated/contracts.ts';
+import { parkModules, rotateModules, withDefinitions } from './commands.ts';
 import { planPlacement } from './placementPlan.ts';
 import { groupPlacement, HAND_BANK, mounts } from './placement.ts';
 import { indexProject } from './projectIndex.ts';
@@ -18,6 +18,8 @@ export type ModulesInHand = {
   grip: Point | null;
   /** The ones that are not in the project yet: from the library, or copies. */
   added: readonly Instance[];
+  /** The modules of those from the library that the rack does not hold yet. */
+  definitions?: readonly Definition[];
   /** How copies stand to each other, as their originals do. Null while the places in the rack say so. */
   formation: Formation | null;
   turned: boolean;
@@ -96,7 +98,8 @@ export const sameAim = (a: Aim, b: Aim) =>
 export function projectWithHand(project: Project, hand: ModulesInHand | null): Project {
   if (!hand) return project;
   const unknown = hand.added.filter(({ id }) => !project.instances.some(instance => instance.id === id));
-  const present = unknown.length ? { ...project, instances: [...project.instances, ...unknown] } : project;
+  const held = withDefinitions(project, hand.definitions ?? []),
+    present = unknown.length ? { ...held, instances: [...held.instances, ...unknown] } : held;
   return hand.turned ? rotateModules(present, hand.ids) : present;
 }
 

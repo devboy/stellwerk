@@ -127,9 +127,9 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
         takeCable,
         pullPlug: hand.pullPlug,
         takeModules: hand.takeModules,
-        takeNewModule: (id, variant) => {
+        takeNewModule: (definition, variant) => {
           select(NOTHING);
-          hand.takeNew(id, variant);
+          hand.takeNew(definition, variant);
         },
         aim: hand.aim,
         plugIn: (jack, again = false) => void hand.plugIn(jack, again),
@@ -242,4 +242,11 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   };
 }
 
-const NOTHING_FOUND: SceneProps['found'] = { instances: [], chosen: -1, choose() {}, take() {}, close() {} };
+const NOTHING_FOUND: SceneProps['found'] = {
+  instances: [],
+  chosen: -1,
+  drawn: () => undefined,
+  choose() {},
+  take() {},
+  close() {},
+};

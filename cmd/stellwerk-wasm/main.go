@@ -13,6 +13,7 @@ import (
 
 	"github.com/devboy/stellwerk/internal/browser"
 	"github.com/devboy/stellwerk/internal/contract"
+	"github.com/devboy/stellwerk/internal/library"
 )
 
 var core browser.Core
@@ -91,12 +92,45 @@ func failure(err error) map[string]any {
 	return map[string]any{"error": string(data)}
 }
 
-// open takes the shipped library and the first rack as JSON.
-func open(_ js.Value, args []js.Value) any {
-	err := errors.Join(json.Unmarshal(bytesOf(args[0]), &core.Shipped), json.Unmarshal(bytesOf(args[1]), &core.First))
+// shipped is the site's library, which the worker reads file by file and keeps as it first came.
+type shipped struct{ host js.Value }
+
+func (s shipped) asked(into any, method string, args ...any) error {
+	value, err := await(s.host.Call(method, args...))
 	if err != nil {
+		return err
+	}
+	return json.Unmarshal([]byte(value.String()), into)
+}
+
+func (s shipped) Index() (entries []library.Entry, err error) {
+	return entries, s.asked(&entries, "index")
+}
+
+func (s shipped) Modules(ids []string) (library.Library, error) {
+	wanted := make([]any, len(ids))
+	for i, id := range ids {
+		wanted[i] = id
+	}
+	var answer struct {
+		Modules library.Library `json:"modules"`
+		Problem string          `json:"problem"`
+	}
+	if err := s.asked(&answer, "modules", js.ValueOf(wanted)); err != nil {
+		return nil, err
+	}
+	if answer.Problem != "" {
+		return answer.Modules, &library.Unavailable{Problem: answer.Problem}
+	}
+	return answer.Modules, nil
+}
+
+// open takes the first rack as JSON, and the library the site ships: its index() and modules(ids) give promises of JSON.
+func open(_ js.Value, args []js.Value) any {
+	if err := json.Unmarshal(bytesOf(args[0]), &core.First); err != nil {
 		return failure(err)
 	}
+	core.Library = shipped{args[1]}
 	return nil
 }
 

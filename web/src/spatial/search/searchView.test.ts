@@ -43,6 +43,7 @@ function createView() {
       material: () => null,
       colors: () => null,
       outline: () => null,
+      release() {},
     } as unknown as ModuleKit['faceplates'],
     markings: { material: () => null } as unknown as ModuleKit['markings'],
   };
@@ -54,6 +55,7 @@ const show = (stage: SearchView, instances: Instance[], chosen = 0) =>
     project,
     instances,
     chosen,
+    drawn: ({ definitionId }) => definitions.find(({ id }) => id === definitionId),
     faceplateOpacity: 0,
     aspect: 2,
     words: 0.3,

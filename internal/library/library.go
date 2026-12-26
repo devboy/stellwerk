@@ -110,7 +110,12 @@ func Split(p project.Project, base Library) (rack Rack, own Library) {
 		if used[d.ID] {
 			rack.Modules = append(rack.Modules, reference(d))
 		}
-		if i, known := at[d.ID]; !d.StandIn && (!known || !same(base[i], d)) {
+		var listed *project.Definition
+		if i, known := at[d.ID]; known {
+			listed = &base[i]
+		}
+		if !d.StandIn && !theLibrarys(d, listed) {
+			d.AsShipped = ""
 			own = append(own, d)
 		}
 	}
@@ -118,7 +123,7 @@ func Split(p project.Project, base Library) (rack Rack, own Library) {
 }
 
 // Join puts a project together again. A later library replaces a module of an earlier one, in its place. A module the
-// rack uses and no library has stands in.
+// rack uses and no library has stands in. The rack follows what the libraries say about the modules since it was kept.
 func Join(rack Rack, libraries ...Library) project.Project {
 	modules := Library{}
 	at := map[string]int{}
@@ -132,13 +137,16 @@ func Join(rack Rack, libraries ...Library) project.Project {
 			modules = append(modules, d)
 		}
 	}
+	cabled := cabledJacks(rack.Instances, rack.Patch)
 	for _, ref := range rack.Modules {
-		if _, known := at[ref.ID]; !known {
-			at[ref.ID] = len(modules)
-			modules = append(modules, StandIn(ref))
+		if i, known := at[ref.ID]; known {
+			modules[i] = keepCabled(modules[i], ref, cabled[ref.ID])
+			continue
 		}
+		at[ref.ID] = len(modules)
+		modules = append(modules, StandIn(ref))
 	}
-	return project.Project{Version: 1, Name: rack.Name, Definitions: modules, Instances: rack.Instances, Case: rack.Case, Patch: rack.Patch}
+	return project.Project{Version: 1, Name: rack.Name, Definitions: modules, Instances: noteUnfit(rack.Instances, modules), Case: rack.Case, Patch: rack.Patch}
 }
 
 // Merge makes one library of several. The first form of a module wins; differing names those that exist in two forms,

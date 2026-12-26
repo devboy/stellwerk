@@ -22,6 +22,9 @@ func (a App) SaveEverything(context.Context, contract.None) (contract.File, erro
 	if err != nil {
 		return contract.File{}, classifyPlanning(err)
 	}
+	if err := a.lighten(&all); err != nil {
+		return contract.File{}, err
+	}
 	pictures := map[string][]byte{}
 	for _, p := range racksOf(&all) {
 		for _, path := range picturesOf(p.Definitions) {
@@ -70,6 +73,9 @@ func (a App) OpenEverything(_ context.Context, q contract.ArchiveUpload) (contra
 	if in.Locked != nil {
 		in.Locked.Definitions = repictured(in.Locked.Definitions, moved)
 	}
+	if err := a.lighten(&in.Everything); err != nil {
+		return contract.None{}, err
+	}
 	if err := a.ports.Versions.ReplaceAll(in.Everything); err != nil {
 		return contract.None{}, classifyPlanning(err)
 	}
@@ -84,6 +90,21 @@ func (a App) UndoOpening(context.Context, contract.None) (contract.None, error) 
 		return contract.None{}, classifyPlanning(err)
 	}
 	return contract.None{}, nil
+}
+
+// lighten leaves out of every rack what the library holds for it.
+func (a App) lighten(all *planning.Everything) (err error) {
+	for id, p := range all.Racks {
+		if all.Racks[id], err = a.followed(p, p.Definitions); err != nil {
+			return err
+		}
+	}
+	if all.Locked != nil {
+		light, err := a.followed(*all.Locked, all.Locked.Definitions)
+		all.Locked = &light
+		return err
+	}
+	return nil
 }
 
 func racksOf(all *planning.Everything) []project.Project {

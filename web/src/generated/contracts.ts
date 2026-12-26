@@ -28,6 +28,7 @@ export type Port = {
   turnDeg?: number;
   nutColor?: string;
   socket?: string;
+  kept?: boolean;
 };
 export type PhysicalBinding = {
   actuatorControlId: string;
@@ -182,6 +183,7 @@ export type Variant = {
   screwColor?: string;
 };
 export type Definition = {
+  asShipped?: string;
   id: string;
   manufacturer: string;
   model: string;
@@ -322,6 +324,36 @@ export type SavedFile = {
   name: string;
   mediaType: string;
   content: Blob;
+};
+export type Face = {
+  id: string;
+  name: string;
+  finish?: string;
+};
+export type Entry = {
+  id: string;
+  manufacturer: string;
+  model: string;
+  variant?: string;
+  hp: number;
+  panelHeightMm: number;
+  depthMm?: number;
+  power?: Rails;
+  description?: string;
+  jacks?: string;
+  does?: ('source' | 'drum' | 'filter' | 'effect' | 'modulation' | 'sequencer' | 'mixer' | 'utility' | 'connection')[];
+  aliases?: string[];
+  faces?: Face[];
+  defaultVariant?: string;
+};
+export type LibraryIndex = {
+  modules: Entry[];
+};
+export type ModuleQuery = {
+  ids: string[];
+};
+export type LibraryModules = {
+  modules: Definition[];
 };
 export type RackSheetUpload = {
   rack?: string;
@@ -529,6 +561,8 @@ export type Operations = {
   loadRack(request: RackQuery, signal?: AbortSignal): Promise<RackState>;
   saveRack(request: RackSave, signal?: AbortSignal): Promise<RackState>;
   exportRack(request: RackQuery, signal?: AbortSignal): Promise<SavedFile>;
+  loadLibrary(signal?: AbortSignal): Promise<LibraryIndex>;
+  loadModules(request: ModuleQuery, signal?: AbortSignal): Promise<LibraryModules>;
   previewRackSheet(request: RackSheetUpload, signal?: AbortSignal): Promise<Sheet>;
   buildRackSheet(request: RackSheetBuild, signal?: AbortSignal): Promise<RackPreview>;
   standInUpgrades(request: RackQuery, signal?: AbortSignal): Promise<Upgrades>;
@@ -588,6 +622,8 @@ export const wires: Record<OperationName, Wire> = {
   loadRack: { method: 'GET', path: 'project', fields: { rack: 'rack' }, blobs: [], reply: 'json', revision: true },
   saveRack: { method: 'PUT', path: 'project', fields: { rack: 'rack', revision: 'revision', madeIn: 'made-in', project: 'body' }, blobs: [], reply: 'json', revision: true, changes: true },
   exportRack: { method: 'GET', path: 'export', fields: { rack: 'rack' }, blobs: [], reply: 'file' },
+  loadLibrary: { method: 'GET', path: 'library', fields: {  }, blobs: [], reply: 'json' },
+  loadModules: { method: 'POST', path: 'library/modules', fields: {  }, blobs: [], reply: 'json' },
   previewRackSheet: { method: 'POST', path: 'modulargrid/rack/preview', fields: { rack: 'rack', csv: 'part,file' }, blobs: ['csv'], reply: 'json' },
   buildRackSheet: { method: 'POST', path: 'modulargrid/rack/build', fields: { rack: 'rack' }, blobs: [], reply: 'json' },
   standInUpgrades: { method: 'GET', path: 'modulargrid/upgrades', fields: { rack: 'rack' }, blobs: [], reply: 'json' },
@@ -617,6 +653,8 @@ export function operationsOver(invoke: (operation: OperationName, request: objec
     loadRack: (request, signal) => invoke('loadRack', request, signal) as Promise<RackState>,
     saveRack: (request, signal) => invoke('saveRack', request, signal) as Promise<RackState>,
     exportRack: (request, signal) => invoke('exportRack', request, signal) as Promise<SavedFile>,
+    loadLibrary: (signal) => invoke('loadLibrary', {}, signal) as Promise<LibraryIndex>,
+    loadModules: (request, signal) => invoke('loadModules', request, signal) as Promise<LibraryModules>,
     previewRackSheet: (request, signal) => invoke('previewRackSheet', request, signal) as Promise<Sheet>,
     buildRackSheet: (request, signal) => invoke('buildRackSheet', request, signal) as Promise<RackPreview>,
     standInUpgrades: (request, signal) => invoke('standInUpgrades', request, signal) as Promise<Upgrades>,

@@ -27,6 +27,8 @@ export type StandIns = {
   present(
     wanted: readonly { instance: Instance; definition: Definition }[],
     faceplateOpacity: number,
+    /** The modules of the rack, whose prints stay. */
+    inRack: readonly Instance[],
   ): { standIns: ReadonlyMap<string, StandIn>; building: boolean };
   /** Takes over the hardware of modules that moved. World matrices must be current. */
   follow(): void;
@@ -38,6 +40,8 @@ export type StandIns = {
 
 /** How many of those out of view are kept. */
 const KEPT = 12;
+/** And of how many that went by before them the prints are kept, so that going back is quick and memory stays small. */
+const PRINTS = 48;
 const SLAB_MM = 4;
 
 export function createStandIns(kit: ModuleKit, shapes: ShapeLibrary): StandIns {
@@ -49,6 +53,9 @@ export function createStandIns(kit: ModuleKit, shapes: ShapeLibrary): StandIns {
     slate = litAsOne(new THREE.MeshStandardMaterial({ color: 0x17181a, roughness: 0.7, metalness: 0.1 }));
   /** In the order they were last asked for. */
   const standIns = new Map<string, StandIn>();
+  /** Modules taken down, by their ids, the latest last. */
+  const gone = new Map<string, Definition>();
+  let inRack: ReadonlySet<string> = new Set();
 
   const drop = (key: string) => {
     const standIn = standIns.get(key);
@@ -56,6 +63,18 @@ export function createStandIns(kit: ModuleKit, shapes: ShapeLibrary): StandIns {
     standIn.panel.object.removeFromParent();
     batches.delete(key);
     standIns.delete(key);
+    const { id } = standIn.definition;
+    gone.delete(id);
+    gone.set(id, standIn.definition);
+  };
+  /** Frees the prints of those that went by long ago. */
+  const forget = () => {
+    if (gone.size <= PRINTS) return;
+    const shown = new Set([...standIns.values()].map(({ definition }) => definition.id));
+    for (const [id, definition] of [...gone].slice(0, gone.size - PRINTS)) {
+      gone.delete(id);
+      if (!shown.has(id) && !inRack.has(id)) kit.faceplates.release(definition);
+    }
   };
   const placeholder = (key: string, definition: Definition): StandIn => {
     const { width, height } = panelSize(definition),
@@ -93,7 +112,8 @@ export function createStandIns(kit: ModuleKit, shapes: ShapeLibrary): StandIns {
 
   return {
     object,
-    present(wanted, opacity) {
+    present(wanted, opacity, rack) {
+      inRack = new Set(rack.map(({ definitionId }) => definitionId));
       let mayBuild = true,
         building = false;
       const present = new Map<string, StandIn>();
@@ -128,6 +148,7 @@ export function createStandIns(kit: ModuleKit, shapes: ShapeLibrary): StandIns {
       const unused = [...standIns.keys()].filter(key => !present.has(key));
       for (const key of unused) standIns.get(key)!.panel.object.visible = false;
       for (const key of unused.slice(0, Math.max(0, unused.length - KEPT))) drop(key);
+      forget();
       return { standIns: present, building };
     },
     follow() {
@@ -136,6 +157,7 @@ export function createStandIns(kit: ModuleKit, shapes: ShapeLibrary): StandIns {
     drop,
     clear() {
       for (const key of [...standIns.keys()]) drop(key);
+      forget();
       batches.sync();
     },
     dispose() {

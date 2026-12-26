@@ -73,6 +73,8 @@ var Operations = []Operation{
 	operation("loadRack", get, "project", 0, API.LoadRack),
 	operation("saveRack", put, "project", MaxPayload, API.SaveRack).changes(),
 	operation("exportRack", get, "export", 0, API.ExportRack),
+	operation("loadLibrary", get, "library", 0, API.LoadLibrary),
+	operation("loadModules", post, "library/modules", 1<<20, API.LoadModules),
 	operation("previewRackSheet", post, "modulargrid/rack/preview", MaxPayload, API.PreviewRackSheet),
 	operation("buildRackSheet", post, "modulargrid/rack/build", MaxPayload, API.BuildRackSheet),
 	operation("standInUpgrades", get, "modulargrid/upgrades", 0, API.StandInUpgrades),

@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { loadModules, moduleInFull, useArrivals, useListed } from '../client/library';
 import { Button } from '../design';
 import type { Definition, Project } from '../generated/contracts';
 import { BundleImport, type ApplyBundle } from './BundleImport';
@@ -45,8 +46,39 @@ export function LibraryOverlay({
     if (open) setPage(startOn);
   }, [open, startOn]);
   const [notice, setNotice] = useState('');
-  const inLibrary = useMemo(() => project.definitions.filter(({ standIn }) => !standIn), [project.definitions]);
-  const named = (id: string | null) => project.definitions.find(item => item.id === id);
+  const listed = useListed(project.definitions, open);
+  const inLibrary = useMemo(() => listed.filter(({ standIn }) => !standIn), [listed]);
+  useArrivals();
+  const named = (id: string | null) => (id ? moduleInFull(project.definitions, id) : undefined);
+  useEffect(() => {
+    const wanted = [editor.definitionId, editor.waitingId].filter(id => id !== null);
+    if (!wanted.length) return;
+    let left = false;
+    loadModules(wanted).catch((cause: Error) => {
+      if (left) return;
+      setNotice(cause.message);
+      if (editor.waitingId) editor.keepCurrent();
+      else editor.close();
+    });
+    return () => void (left = true);
+  }, [editor.definitionId, editor.waitingId]);
+  /** One copy is waited for at a time, and only while the sheet is open. */
+  const copying = useRef(false),
+    openNow = useRef(open);
+  openNow.current = open;
+  const duplicate = (id: string) => {
+    if (copying.current) return;
+    copying.current = true;
+    setNotice('');
+    loadModules([id])
+      .then(
+        async () => {
+          if (openNow.current) await create(duplicateDefinition(named(id)!, freeID(id, listed)));
+        },
+        (cause: Error) => setNotice(cause.message),
+      )
+      .finally(() => (copying.current = false));
+  };
   const definition = named(editor.definitionId),
     waiting = named(editor.waitingId);
   const finishEditing = () => {
@@ -127,9 +159,7 @@ export function LibraryOverlay({
           }}
         />
       ) : (
-        page === 'new' && (
-          <NewModule definitions={project.definitions} disabled={disabled} onCreate={next => void create(next)} />
-        )
+        page === 'new' && <NewModule definitions={listed} disabled={disabled} onCreate={next => void create(next)} />
       )}
       <div hidden={!!definition || page !== 'grid'}>
         <LibraryGrid
@@ -137,7 +167,7 @@ export function LibraryOverlay({
           disabled={disabled}
           onOpen={id => editor.edit(id)}
           onAddToDesk={id => void onAddToDesk(id)}
-          onDuplicate={original => void create(duplicateDefinition(original, freeID(original.id, project.definitions)))}
+          onDuplicate={({ id }) => duplicate(id)}
           onExport={({ id, model }) => save([id], model)}
         />
       </div>

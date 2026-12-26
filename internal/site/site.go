@@ -4,8 +4,6 @@ package site
 
 import (
 	"context"
-	"crypto/sha256"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -19,6 +17,9 @@ import (
 	"github.com/devboy/stellwerk/internal/library"
 	"github.com/devboy/stellwerk/internal/project"
 )
+
+// answers counts the changes of what the kept answers hold.
+const answers = 3
 
 // Options say what goes into the site.
 type Options struct {
@@ -56,8 +57,9 @@ func read(file string) (project.Project, library.Library, error) {
 	if err != nil {
 		return first, nil, err
 	}
-	first.Definitions = library.Join(library.Rack{}, public, first.Definitions).Definitions
-	return first, first.Definitions, nil
+	// Only what the first rack has of its own goes into the library of the site beside the public modules.
+	_, own := library.Split(first, public)
+	return first, library.Join(library.Rack{}, public, own).Definitions, nil
 }
 
 func write(dir string, first project.Project, modules library.Library) error {
@@ -68,9 +70,15 @@ func write(dir string, first project.Project, modules library.Library) error {
 		return err
 	}
 	rack, _ := library.Split(first, nil)
-	files := map[string]any{"rack.json": rack, "library.json": modules}
+	files := map[string]any{"rack.json": rack}
+	version, err := writeLibrary(filepath.Join(dir, "library"), modules)
+	if err != nil {
+		return err
+	}
 	// The first answers are worked out by the browser core itself, over what it will be given, so that their revisions are
 	// the ones it will expect.
+	var shipped library.Library
+	var core browser.Core
 	encodedRack, err := json.Marshal(rack)
 	if err != nil {
 		return err
@@ -79,10 +87,10 @@ func write(dir string, first project.Project, modules library.Library) error {
 	if err != nil {
 		return err
 	}
-	var core browser.Core
-	if err := errors.Join(json.Unmarshal(encodedLibrary, &core.Shipped), json.Unmarshal(encodedRack, &core.First)); err != nil {
+	if err := errors.Join(json.Unmarshal(encodedLibrary, &shipped), json.Unmarshal(encodedRack, &core.First)); err != nil {
 		return err
 	}
+	core.Library = shipped
 	for name, operation := range map[string]string{"state.json": "loadRack", "planning.json": "loadPlanning"} {
 		response, _, err := core.Call(context.Background(), operation, []byte("{}"), nil, browser.Nothing{})
 		if err != nil {
@@ -92,14 +100,10 @@ func write(dir string, first project.Project, modules library.Library) error {
 		body, revision := contract.Body(response)
 		files[name] = map[string]any{"body": body, "revision": revision}
 	}
-	sum := sha256.Sum256(encodedLibrary)
-	files["site.json"] = map[string]any{"library": hex.EncodeToString(sum[:])}
+	// Answers a browser has kept are worked out again after a change of the library or of what an answer holds.
+	files["site.json"] = map[string]any{"library": fmt.Sprintf("%d.%s", answers, version)}
 	for name, value := range files {
-		encoded, err := json.Marshal(value)
-		if err != nil {
-			return err
-		}
-		if err := os.WriteFile(filepath.Join(dir, name), encoded, 0o644); err != nil {
+		if _, err := writeJSON(filepath.Join(dir, name), value); err != nil {
 			return err
 		}
 	}
