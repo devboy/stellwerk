@@ -24,7 +24,11 @@ export function useCameraRequests(
   useEffect(() => {
     if (!request || request.serial === requested.current) return;
     requested.current = request.serial;
-    const whole = () => framing.fly((fitted.current = framing.whole()));
+    const whole = () => {
+      const { focus } = store.stage;
+      if (focus) store.flyTo(focus.camera, animated);
+      else framing.fly((fitted.current = framing.whole()));
+    };
     switch (request.to) {
       case 'closer':
       case 'further':
@@ -44,6 +48,7 @@ export function useCameraRequests(
         return;
       }
       case 'actual':
+        if (store.stage.focus) return whole();
         framing.zoomBy(1 / store.destination.scale);
         return;
       case 'stretch': {

@@ -1,14 +1,5 @@
 import * as THREE from 'three';
-import {
-  directionOf,
-  eased,
-  lowestPitch,
-  PITCH_LIMIT,
-  reachable,
-  roundToFront,
-  YAW_LIMIT,
-  type CameraLimits,
-} from './cameraLimits.ts';
+import { ANYWHERE, directionOf, DISTANCE, PITCH_LIMIT, type CameraLimits } from './cameraLimits.ts';
 
 export type CameraPose = { target: THREE.Vector3; yaw: number; pitch: number; distance: number; fov: number };
 
@@ -40,13 +31,8 @@ export type CameraRig = {
 };
 
 const RACK_FOV = 38;
-/** Radians for a way as long as the picture is high, and the most that scrolling turns the camera, for each unit of the wheel. */
-const TURN = { yaw: 1.9, pitch: 1.5, perScroll: 0.0008 };
-/** This far before a limit the camera begins to slow down. */
-const SOFT = { turn: 0.35, way: 90 };
 /** Through a longer lens than this the camera stands far back, with nothing before it for most of the way. */
 const LONG_LENS = 18;
-const DISTANCE = { min: 130, max: 5200 };
 
 /**
  * How far to step to the right so that the box appears in the middle of the uncovered part. Its near side moves further
@@ -79,24 +65,11 @@ function seenMiddle(points: readonly THREE.Vector3[], right: THREE.Vector3, up: 
   return center;
 }
 
-const EVERYWHERE = new THREE.Box3(new THREE.Vector3().setScalar(-Infinity), new THREE.Vector3().setScalar(Infinity));
-
 export function createCameraRig(onChange: () => void): CameraRig {
   const camera = new THREE.PerspectiveCamera(RACK_FOV, 1, 20, 14000);
   let current: CameraPose = { target: new THREE.Vector3(), yaw: 0.34, pitch: 0.28, distance: 1220, fov: RACK_FOV };
 
-  let limits: CameraLimits | null = null;
-  const lowest = (pose: CameraPose) => (limits ? lowestPitch(pose, limits) : -PITCH_LIMIT);
-  /** Goes there, or as far as it can. */
-  const go = (next: Partial<CameraPose>) => {
-    const wanted = { ...current, ...next };
-    current = limits ? reachable(current, wanted, limits) : wanted;
-  };
-  /** What brings the camera nearer to the desk lets it look down more, instead of into it. */
-  const goAbove = (next: Partial<CameraPose>) => {
-    const wanted = { ...current, ...next };
-    go({ ...next, pitch: Math.max(current.pitch, lowest(wanted)) });
-  };
+  let limits = ANYWHERE;
   const apply = () => {
     current.pitch = THREE.MathUtils.clamp(current.pitch, -PITCH_LIMIT, PITCH_LIMIT);
     camera.position.copy(directionOf(current)).multiplyScalar(current.distance).add(current.target);
@@ -118,48 +91,21 @@ export function createCameraRig(onChange: () => void): CameraRig {
       apply();
     },
     limitTo(next) {
-      limits = next;
+      limits = next ?? ANYWHERE;
     },
-    within(pose) {
-      if (!limits) return pose;
-      const target = pose.target.clone().clamp(limits.around.min, limits.around.max),
-        kept = { ...pose, target, yaw: THREE.MathUtils.clamp(pose.yaw, -YAW_LIMIT, YAW_LIMIT) };
-      return reachable(
-        current,
-        { ...kept, pitch: THREE.MathUtils.clamp(pose.pitch, lowest(kept), PITCH_LIMIT) },
-        limits,
-      );
-    },
+    within: pose => limits.within(current, pose),
     orbit(dx, dy, viewportHeight) {
-      const part = 1 / Math.max(viewportHeight, 1),
-        yaw = current.yaw - Math.round(current.yaw / (2 * Math.PI)) * 2 * Math.PI,
-        side = limits ? YAW_LIMIT : Infinity;
-      current = { ...current, yaw };
-      // One after the other, so that what stops one doesn't stop the other.
-      go({ yaw: eased(yaw, -dx * part * TURN.yaw, -side, side, SOFT.turn) });
-      go({ pitch: eased(current.pitch, dy * part * TURN.pitch, lowest(current), PITCH_LIMIT, SOFT.turn) });
+      const part = 1 / Math.max(viewportHeight, 1);
+      current = limits.turn(current, dx * part, dy * part);
       apply();
     },
     pan(dx, dy, viewportHeight) {
-      const scale =
-        (2 * current.distance * Math.tan(THREE.MathUtils.degToRad(current.fov / 2))) / Math.max(viewportHeight, 1);
-      const { min, max } = limits?.around ?? EVERYWHERE,
-        across = current.target.clone();
-      across.x = eased(across.x, -dx * scale * Math.cos(current.yaw), min.x, max.x, SOFT.way);
-      across.z = eased(across.z, dx * scale * Math.sin(current.yaw), min.z, max.z, SOFT.way);
-      go({ target: across });
-      goAbove({ target: current.target.clone().setY(eased(current.target.y, dy * scale, min.y, max.y, SOFT.way)) });
+      const part = 1 / Math.max(viewportHeight, 1);
+      current = limits.pan(current, dx * part, dy * part);
       apply();
     },
     zoom(delta) {
-      const farthest = Math.max(limits?.farthest ?? DISTANCE.max, current.distance),
-        distance = THREE.MathUtils.clamp(current.distance * Math.exp(delta * 0.001), DISTANCE.min, farthest);
-      if (limits) {
-        const round = roundToFront({ ...current, distance }, limits).yaw - current.yaw,
-          most = Math.abs(delta) * TURN.perScroll;
-        go({ yaw: current.yaw + THREE.MathUtils.clamp(round, -most, most) });
-      }
-      goAbove({ distance });
+      current = limits.zoom(current, delta * 0.001);
       apply();
     },
     setAspect(aspect) {

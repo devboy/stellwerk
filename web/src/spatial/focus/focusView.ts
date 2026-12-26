@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import type { Project } from '../../generated/contracts.ts';
 import { focusLayout } from '../../design/layouts/focusLayout.ts';
-import { seenHeight, type Shot, type Standing } from '../../design/layouts/stage.ts';
+import { seenHeight, type Standing } from '../../design/layouts/stage.ts';
 import { springStep, SPRINGS, TIMES, type Moving } from '../../design/motion.ts';
+import type { CloseShot } from '../../rack3d/cameraLimits.ts';
 import { plugTail } from '../../rack3d/cableBody.ts';
 import { routeCable, type CableAnchor } from '../../rack3d/cableRoute.ts';
 import type { KeyPlace } from '../../rack3d/lighting.ts';
@@ -41,7 +42,7 @@ export type FocusRequest = {
  */
 export type FocusView = {
   /** Puts a module in focus, or takes everything back. Returns where to look from, or null if it isn't there. */
-  show(focus: FocusRequest | null, animated: boolean): Shot | null;
+  show(focus: FocusRequest | null, animated: boolean): CloseShot | null;
   /** The rack changed while everything was put back where it belongs. */
   refresh(project: Project, caseBounds: THREE.Box3, animated: boolean): void;
   /** Whether any module is, or is about to be, away from its place. */
@@ -224,7 +225,7 @@ export function createFocusView({
   let standings: ReadonlyMap<string, Standing> = new Map(),
     wasOwn: ReadonlySet<string> = new Set(),
     lowest = 0;
-  const layOut = (animated: boolean): Shot | null => {
+  const layOut = (animated: boolean): CloseShot | null => {
     const { id, project, caseBounds, aspect, words } = shown!,
       size = rack.size(id);
     if (!size) return null;
@@ -249,11 +250,13 @@ export function createFocusView({
       bounds.expandByPoint(half.clone().add(position)).expandByPoint(half.negate().add(position));
     }
     bounds.min.y -= AROUND_MM.below;
-    key.onto.copy(center);
+    const { position } = standings.get(id)!,
+      half = new THREE.Vector3(size.width / 2, size.height / 2, 0);
+    key.onto.copy(position);
     key.from.copy(KEY.from).multiplyScalar(shot.distance);
-    key.from.setLength(Math.max(KEY.nearest, key.from.length())).add(center);
+    key.from.setLength(Math.max(KEY.nearest, key.from.length())).add(position);
     stale = true;
-    return shot;
+    return { pose: shot, face: new THREE.Box3(position.clone().sub(half), position.clone().add(half)) };
   };
   const active = () => shown !== null || director.progress('focus') > 0 || unfolded.size > 0 || seen.size > 0;
 

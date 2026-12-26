@@ -1,6 +1,7 @@
 import { LIGHT } from '../design/scene.ts';
 import { roomForWords } from '../views/focus/roomForWords.ts';
 import { roomForList } from '../views/searchPlace.ts';
+import type { CloseShot } from '../rack3d/cameraLimits.ts';
 import type { CameraPose } from '../rack3d/cameraRig.ts';
 import { UNFOLDED_MM } from '../rack3d/hardwareParts.ts';
 import type { SpecialViews, ViewsHost } from '../rack3d/view/specialViews.ts';
@@ -55,7 +56,7 @@ export function createSpecialViews(host: ViewsHost): SpecialViews {
     host.cables.emphasise({ lit: null, shown: null });
   };
   /** Brings a module in focus to the front. While a view has the rack over, it stays where it is. */
-  const closeUp = (id: string, animated: boolean): CameraPose | null => {
+  const closeUp = (id: string, animated: boolean): CloseShot | null => {
     if (takeovers.active()) return null;
     closeSearch();
     if (!focus.active()) host.arrive();

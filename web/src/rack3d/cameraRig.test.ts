@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
+import { roomLimits } from './cameraLimits.ts';
 import { createCameraRig } from './cameraRig.ts';
 
 function seenAcross(covered: number) {
@@ -31,12 +32,14 @@ const frontAt = (x: number, y: number) =>
 const limited = () => {
   const rig = createCameraRig(() => {});
   rig.setPose({ target: new THREE.Vector3(0, 200, 0), yaw: 0.2, pitch: 0.26, distance: 1200, fov: 38 });
-  rig.limitTo({
-    around: new THREE.Box3(new THREE.Vector3(-350, -40, -250), new THREE.Vector3(700, 450, 300)),
-    deskY: -52,
-    farthest: 2600,
-    frontAt,
-  });
+  rig.limitTo(
+    roomLimits({
+      around: new THREE.Box3(new THREE.Vector3(-350, -40, -250), new THREE.Vector3(700, 450, 300)),
+      deskY: -52,
+      farthest: 2600,
+      frontAt,
+    }),
+  );
   return rig;
 };
 

@@ -7,7 +7,7 @@ import { type CameraRequest } from '../../views/scene.ts';
 import type { Arrival } from '../arrival.ts';
 import { caseFrontAt } from '../cabinet.ts';
 import { createCameraFlight } from '../cameraFlight.ts';
-import type { CameraLimits } from '../cameraLimits.ts';
+import { closeLimits, inRoom, roomLimits, STILL, type CloseShot, type Room } from '../cameraLimits.ts';
 import { boxCorners, type CameraPose, type CameraRig, type FreeArea } from '../cameraRig.ts';
 import type { CableStand } from '../cableStand.ts';
 import { pointBox } from '../highlights.ts';
@@ -64,6 +64,8 @@ export type CameraDirector = {
 };
 
 const MODULE_MARGIN = 1.65;
+/** What asks to see more than one module, which in focus means the module as a whole. */
+const OVERVIEWS: readonly CameraRequest['to'][] = ['rack', 'front', 'side', 'studio', 'holder'];
 const ZOOM_STEP = 1.3,
   TURN_STEP = { yaw: 0.35, pitch: 0.28 };
 /** From further away the rack is too small to do anything with. */
@@ -93,9 +95,13 @@ export function createCameraDirector({
   let postponed: CameraRequest | null = null;
   /** Where the camera was before it drew back to show something on the desk. */
   let unrevealed: { pose: CameraPose; framing: Framing | null } | null = null;
+  /** The module in focus as it was framed. */
+  let close: CloseShot | null = null;
   /** A stretch of a row somebody wants to have in the picture, once the camera rests. */
   let toSee: { rowId: string; xHp: number; hp: number } | null = null;
 
+  /** Whether the camera is with the module in focus. */
+  const atModule = () => framing?.kind === 'module' && framing.id === props().focusedId;
   /** The part of the picture that nothing lies over. */
   const uncovered = (): FreeArea => {
     const { left, right, bottom } = coveredEdges(host),
@@ -119,7 +125,7 @@ export function createCameraDirector({
     return [...boxCorners(rackBounds(project)), ...boxCorners(stand.bounds()), ...onDesk.flatMap(panelCorners)];
   };
   /** The user can take the camera anywhere around the rack and what belongs to it, but not away from it. */
-  const limits = (): CameraLimits => {
+  const room = (): Room => {
     const cabinet = model.cabinet,
       around = new THREE.Box3().setFromPoints(setUp()).union(cabinet.bounds),
       beyond = views.bounds();
@@ -134,6 +140,8 @@ export function createCameraDirector({
       frontAt: (x, y) => (x > min.x && x < max.x ? caseFrontAt(cabinet, y) : max.z),
     };
   };
+  /** In focus the module keeps the camera in front of it. */
+  const limits = () => (atModule() && close ? closeLimits(close) : roomLimits(room()));
 
   /** Seen from between the ways they face, panels fill the picture, not the empty corners of a box around them. */
   const several = (panels: readonly PickPanel[]): CameraPose =>
@@ -167,7 +175,13 @@ export function createCameraDirector({
     const panel = model.panels.get(id),
       inFocus = props().focusedId === id;
     if (!panel) return null;
-    return (inFocus ? views.closeUp(id, animated) : null) ?? one(panel, inFocus);
+    if (!inFocus) return one(panel, false);
+    // While a view has the rack, the module is looked at where it stands.
+    close = views.closeUp(id, animated) ?? {
+      pose: one(panel, true),
+      face: new THREE.Box3().setFromPoints(panelCorners(panel)),
+    };
+    return close.pose;
   };
   const poseFor = (next: Framing, animated: boolean): CameraPose | null => {
     if (next.kind === 'studio') return studioPose(model.layout, rig.camera.aspect);
@@ -203,13 +217,18 @@ export function createCameraDirector({
     wake();
   };
 
+  /** The camera isn't kept on what it framed any more. Only a module in focus keeps it. */
+  const letGo = () => {
+    if (!atModule()) framing = null;
+    unrevealed = null;
+  };
   /** One step of the keys that turn the camera or move it nearer. */
   const nudge = (to: 'closer' | 'further' | 'left' | 'right' | 'up' | 'down') => {
-    framing = unrevealed = null;
     const { target, ...pose } = flight.destination(),
       turn = { left: [-1, 0], right: [1, 0], up: [0, 1], down: [0, -1], closer: [0, 0], further: [0, 0] }[to];
     const distance = pose.distance * (to === 'closer' ? 1 / ZOOM_STEP : to === 'further' ? ZOOM_STEP : 1);
     rig.limitTo(limits());
+    letGo();
     flight.to(
       rig.within({
         ...pose,
@@ -223,6 +242,7 @@ export function createCameraDirector({
     wake();
   };
   const request = (wanted: CameraRequest) => {
+    if (atModule() && OVERVIEWS.includes(wanted.to)) return frame(framing!);
     if ('rack front side studio'.includes(wanted.to) && views.overview(props().animations)) return;
     if (views.folded()) {
       if (views.travelling()) postponed = wanted;
@@ -252,7 +272,7 @@ export function createCameraDirector({
   };
   /** Frames the whole set-up if a wanted stretch of a row is out of sight. */
   const showStretch = () => {
-    if (!toSee || flight.flying()) return;
+    if (!toSee || flight.flying() || atModule()) return;
     const surface = model.rowSurface(toSee.rowId),
       { xHp, hp } = toSee,
       view = viewportOf(host);
@@ -283,13 +303,15 @@ export function createCameraDirector({
         frame(next);
         return;
       }
-      flight.to(before!.pose, props().animations);
-      framing = before!.framing;
+      const { pose, framing: was } = before!;
       before = null;
+      if (!inRoom(pose, room())) return frame({ kind: 'home' });
+      flight.to(pose, props().animations);
+      framing = was;
       wake();
     },
     reveal(points) {
-      if (!loaded() || arrival.running() || setAside) return;
+      if (!loaded() || arrival.running() || setAside || atModule()) return;
       const { left, right, bottom } = coveredEdges(host),
         width = Math.max(1, host.clientWidth),
         height = Math.max(1, host.clientHeight),
@@ -323,9 +345,12 @@ export function createCameraDirector({
       wake();
     },
     userTakes() {
-      rig.limitTo(limits());
-      framing = setAside = unrevealed = null;
-      flight.stop();
+      // A flight to the module in focus is finished first, so that it always arrives in front.
+      const arriving = atModule() && flight.flying();
+      rig.limitTo(arriving ? STILL : limits());
+      letGo();
+      setAside = null;
+      if (!arriving) flight.stop();
       views.release();
     },
     viewTakes() {

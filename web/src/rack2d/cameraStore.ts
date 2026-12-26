@@ -1,6 +1,6 @@
 import { pictureFrames } from '../frames/pictureFrames.ts';
 import { TIMES } from '../design/motion.ts';
-import { between, panBy, zoomAt, type Camera, type Insets, type Point, type Stage } from './camera.ts';
+import { between, panBy, zoomAt, type Camera, type CloseShot, type Insets, type Point, type Stage } from './camera.ts';
 
 type Listener = (camera: Camera) => void;
 
@@ -54,8 +54,12 @@ export class CameraStore {
     return this.#stage;
   }
   setStage({ content, view }: Stage) {
-    this.#stage = { content, view };
+    this.#stage = { content, view, focus: this.#stage.focus };
     this.#show();
+  }
+  /** Keeps what the user does on this module, or with null on the rack. */
+  setFocus(focus: CloseShot | null) {
+    this.#stage.focus = focus;
   }
 
   onFrame(listener: Listener) {
