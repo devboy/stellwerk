@@ -82,11 +82,21 @@ export function DeskFromAbove({ desk, inHand }: { desk: DeskScene; inHand: NonNu
             >
               <polygon points={corners(outline)} />
               {/* A small box gets a small name, so that it stays inside. */}
-            <text x={middle.x} y={middle.z} fontSize={Math.min(NAME_MM, sizeOf(rectAround(outline)).width / (thing.name.length * GLYPH))}>
+              <text
+                x={middle.x}
+                y={middle.z}
+                fontSize={Math.min(NAME_MM, sizeOf(rectAround(outline)).width / (thing.name.length * GLYPH))}
+              >
                 {thing.name}
               </text>
               {held && (
-                <text className="rack2d-above-why" x={middle.x} y={rectAround(outline).minZ - 12} fontSize={NAME_MM} role="status">
+                <text
+                  className="rack2d-above-why"
+                  x={middle.x}
+                  y={rectAround(outline).minZ - 12}
+                  fontSize={NAME_MM}
+                  role="status"
+                >
                   {inHand.fits ? 'Fits here' : inHand.why}
                 </text>
               )}

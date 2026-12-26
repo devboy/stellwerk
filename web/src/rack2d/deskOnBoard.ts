@@ -53,7 +53,9 @@ export function deskPlaces(
             ...joined.project,
             patch: {
               paths: [],
-              connections: [{ id: selected.id, from: joined.endpoint(selected.from), to: joined.endpoint(selected.to) }],
+              connections: [
+                { id: selected.id, from: joined.endpoint(selected.from), to: joined.endpoint(selected.to) },
+              ],
             },
           },
           joined.modules,
@@ -72,6 +74,7 @@ export function deskPlaces(
   return { thing: (chosen && things?.get(chosen)) || null, plus, cable, names: things ? [...things.values()] : [] };
 }
 
+/** The speakers' plates say themselves what they are. */
 export const namedThings = (desk: DeskScene, { layout }: Board, rulers: boolean) =>
   desk.things.map(({ id, name }) => ({ name, bounds: layout.things!.get(id)!, ruled: rulers && id === desk.atHand }));
 

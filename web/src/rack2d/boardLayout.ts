@@ -2,7 +2,7 @@ import type { Bounds, Point } from './camera.ts';
 import { union, type RackLayout } from './rackLayout.ts';
 
 /** What stays free between two things of the board, and the room above each for its name. */
-export const BOARD_GAP_MM = 40;
+export const BOARD_GAP_MM = 14;
 export const NAME_MM = 28;
 /** How far two plates may lie on each other from left to right: their rims meet where things stand as near as allowed. */
 const RIMS_MM = 12;
