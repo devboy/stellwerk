@@ -1,0 +1,205 @@
+{
+  "id": "boss/dd-7",
+  "manufacturer": "BOSS",
+  "model": "DD-7",
+  "description": "Compact digital delay pedal with mode selector, stereo in and out, tap and expression jack; discontinued",
+  "kind": ["effect"],
+  "size": {
+    "widthMm": 73,
+    "heightMm": 59,
+    "depthMm": 129
+  },
+  "body": {
+    "widthMm": 73,
+    "depthMm": 124,
+    "heightMm": 36,
+    "edgeMm": 2,
+    "feetMm": 2.5,
+    "color": "#e7e2d4"
+  },
+  "top": {
+    "finish": "white",
+    "ports": [],
+    "controls": [
+      {
+        "id": "eLevel",
+        "label": "E.Level",
+        "xMm": 10.3,
+        "yMm": 21.4,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 12.2,
+        "color": "#43a3d8",
+        "bodyColor": "#141517",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#141517",
+        "faceShare": 0.8
+      },
+      {
+        "id": "fBack",
+        "label": "F.Back",
+        "xMm": 28.0,
+        "yMm": 21.4,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 12.2,
+        "color": "#43a3d8",
+        "bodyColor": "#141517",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#141517",
+        "faceShare": 0.8
+      },
+      {
+        "id": "dTime",
+        "label": "D.Time",
+        "xMm": 45.4,
+        "yMm": 21.4,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 12.2,
+        "color": "#43a3d8",
+        "bodyColor": "#141517",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#141517",
+        "faceShare": 0.8
+      },
+      {
+        "id": "mode",
+        "label": "Mode",
+        "xMm": 62.5,
+        "yMm": 21.4,
+        "kind": "switch",
+        "physicalType": "rotary-selector",
+        "diameterMm": 12.2,
+        "color": "#43a3d8",
+        "bodyColor": "#141517",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#141517",
+        "faceShare": 0.8,
+        "min": 1,
+        "max": 8,
+        "step": 1,
+        "default": 6,
+        "startDeg": -143,
+        "endDeg": 49
+      },
+      {
+        "id": "pedal",
+        "label": "Pedal switch",
+        "xMm": 36.3,
+        "yMm": 100.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 38,
+        "keycap": {
+          "widthMm": 67,
+          "heightMm": 37.8
+        },
+        "grip": "pad",
+        "color": "#232327",
+        "bezel": "#1a1a1d"
+      }
+    ]
+  },
+  "back": {
+    "finish": "white",
+    "ports": [],
+    "controls": []
+  },
+  "left": {
+    "finish": "white",
+    "controls": [],
+    "ports": [
+      {
+        "id": "outputB",
+        "label": "Output B",
+        "xMm": 37.0,
+        "yMm": 16.5,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.0,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "outputA",
+        "label": "Output A (mono)",
+        "xMm": 55.0,
+        "yMm": 16.5,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.0,
+        "socket": "6.35",
+        "nut": "hex"
+      }
+    ]
+  },
+  "right": {
+    "finish": "white",
+    "controls": [],
+    "ports": [
+      {
+        "id": "tempoExp",
+        "label": "Tempo / EXP",
+        "xMm": 52.7,
+        "yMm": 21.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 14.0,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "inputA",
+        "label": "Input A (mono)",
+        "xMm": 69.2,
+        "yMm": 16.5,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.0,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "inputB",
+        "label": "Input B",
+        "xMm": 87.2,
+        "yMm": 16.5,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14.0,
+        "socket": "6.35",
+        "nut": "hex"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://www.boss.info/global/products/dd-7/specifications",
+      "label": "Maker's specifications of the DD-7: size 73 x 129 x 59 mm, jacks; marked discontinued"
+    },
+    {
+      "url": "https://www.gear4music.com/us/en/G4M/Boss-DD-7-Digital-Delay-Effects-Pedal/6NKZ",
+      "label": "Dealer's photos of the DD-7: top, right side, back with the adaptor jack"
+    },
+    {
+      "url": "https://proaudioland.com/boss-dd-7-digital-delay-guitar-effect-pedal",
+      "label": "Dealer's pictures of the DD-7: top and both sides at an angle"
+    }
+  ]
+}
