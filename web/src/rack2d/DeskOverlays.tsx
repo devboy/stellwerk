@@ -5,7 +5,14 @@ import type { Point } from './camera';
 import type { CameraStore } from './cameraStore';
 
 /** What floats beside something of the board: its place there in millimetres, and how it hangs from it. */
-export type Floating = { key: string; at: Point; hang: 'above' | 'middle' | 'beside'; content: ReactNode };
+export type Floating = {
+  key: string;
+  at: Point;
+  hang: 'above' | 'middle' | 'beside';
+  content: ReactNode;
+  /** Where one that hangs beside goes over to where the picture ends before it does. */
+  otherSide?: Point;
+};
 
 type Props = {
   store: CameraStore;
@@ -18,9 +25,16 @@ export function DeskOverlays({ store, items }: Props) {
   useLayoutEffect(() => {
     const follow = () => {
       const { x, y, scale } = store.camera;
-      for (const { key, at } of items) {
+      for (const { key, at, otherSide } of items) {
         const element = places.current.get(key);
-        if (element) element.style.transform = `translate(${at.x * scale + x}px, ${at.y * scale + y}px)`;
+        if (!element) continue;
+        const over =
+          otherSide &&
+          at.x * scale + x + (element.firstElementChild as HTMLElement).offsetWidth >
+            (element.parentElement?.clientWidth ?? Infinity);
+        const where = over ? otherSide : at;
+        element.toggleAttribute('data-over', !!over);
+        element.style.transform = `translate(${where.x * scale + x}px, ${where.y * scale + y}px)`;
       }
     };
     follow();

@@ -38,7 +38,13 @@ export function floatingOnDesk(board: Board | null, layout: RackLayout, { desk, 
       const at = { x: chosen.x + chosen.width / 2, y: chosen.y };
       items.push({ key: 'grip', at, hang: 'above', content: <ThingGrip desk={desk} thing={desk.selectedThing!} /> });
       if (deskMenu)
-        items.push({ key: 'menu', at: { x: chosen.x + chosen.width, y: chosen.y }, hang: 'beside', content: deskMenu });
+        items.push({
+          key: 'menu',
+          at: { x: chosen.x + chosen.width, y: chosen.y },
+          otherSide: { x: chosen.x, y: chosen.y },
+          hang: 'beside',
+          content: deskMenu,
+        });
     } else if (cable && deskMenu) {
       const ends = [cable.from, cable.to].flatMap(({ thing }) => things.get(thing) ?? []),
         mean = (of: (bounds: Bounds) => number) => ends.reduce((sum, bounds) => sum + of(bounds), 0) / ends.length;
