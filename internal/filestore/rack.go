@@ -59,19 +59,6 @@ func OpenProject(path, seed string, follows library.Catalog) (*project.Service, 
 	return service, nil
 }
 
-// Start writes the rack a new user begins with to the file at path, unless there is one already.
-func Start(path string, first func() (project.Project, error)) error {
-	if _, err := os.Stat(path); !errors.Is(err, os.ErrNotExist) {
-		return err
-	}
-	p, err := first()
-	if err != nil {
-		return err
-	}
-	_, err = (&rackFile{path: path}).Write(p)
-	return err
-}
-
 // ReadProject reads a YAML or JSON project.
 func ReadProject(path string) (project.Project, error) {
 	data, err := os.ReadFile(path)

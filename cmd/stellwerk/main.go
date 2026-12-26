@@ -14,6 +14,7 @@ import (
 	"github.com/devboy/stellwerk/internal/filestore"
 	"github.com/devboy/stellwerk/internal/httpapi"
 	"github.com/devboy/stellwerk/internal/panelasset"
+	"github.com/devboy/stellwerk/internal/planning"
 	"github.com/devboy/stellwerk/internal/project"
 	"github.com/devboy/stellwerk/internal/share"
 	"github.com/devboy/stellwerk/internal/wallpictures"
@@ -25,7 +26,7 @@ const defaultData = "stellwerk-project.json"
 func main() {
 	addr := flag.String("addr", "127.0.0.1:8000", "HTTP listen address (loopback only)")
 	data := flag.String("data", defaultData, "durable project snapshot file")
-	seed := flag.String("seed", "", "optional JSON or YAML project to start a new data file with, instead of the demonstration rack")
+	seed := flag.String("seed", "", "optional JSON or YAML project to start a new data file with, instead of the first example")
 	web := flag.String("web", "", "optional built web directory to serve")
 	assetsDir := flag.String("panel-assets-dir", "", "optional directory for imported panel images")
 	cacheDir := flag.String("cache-dir", "", "optional directory for regenerable files; defaults to the user cache")
@@ -34,14 +35,19 @@ func main() {
 	if !loopbackListenAddress(*addr) {
 		log.Fatal("HTTP listen address must be a loopback address")
 	}
-	if *seed == "" {
-		if err := filestore.Start(*data, shipped.Demo); err != nil {
-			log.Fatal(err)
-		}
-	}
 	published, err := shipped.Library()
 	if err != nil {
 		log.Fatal(err)
+	}
+	examples, err := shipped.Examples(published)
+	if err != nil {
+		log.Fatal(err)
+	}
+	if *seed == "" {
+		first := func(kept bool) (planning.Everything, error) { return examples.Begin.For(kept).Everything(published) }
+		if err := filestore.Start(*data, planningDir(filepath.Dir(*data)), first); err != nil {
+			log.Fatal(err)
+		}
 	}
 	devices, err := shipped.Gear()
 	if err != nil {
@@ -69,7 +75,7 @@ func main() {
 	}
 	displays := newDisplays(*cacheDir, store)
 	pages := share.NewPages(filepath.Join(filepath.Dir(dataPath), "shared"))
-	api := newAPI(filepath.Dir(dataPath), rack, app.Ports{Pictures: store, Pages: pages, Library: published, Gear: devices})
+	api := newAPI(filepath.Dir(dataPath), rack, app.Ports{Pictures: store, Pages: pages, Library: published, Gear: devices, Examples: examples})
 	handler := guard(withSharing(newRouter(api, store, displays, wallpictures.Handler(filepath.Join(filepath.Dir(dataPath), "posters")), webRoot), pages.Viewer()))
 	log.Printf("Stellwerk listening on http://%s", *addr)
 	// Only a slow header is cut off: a film or a page of many megabytes may take its time.
@@ -116,10 +122,13 @@ func newDisplays(cacheDir string, store *panelasset.Store) *panelasset.Displays 
 	return displays
 }
 
+// planningDir holds the versions, patches and desks of a data folder.
+func planningDir(dataDir string) string { return filepath.Join(dataDir, "planning") }
+
 // newAPI serves the contract over the files of the data folder, which add the rack and its versions to the ports.
 func newAPI(dataDir string, rack *project.Service, ports app.Ports) http.Handler {
-	planned := filepath.Join(dataDir, "planning")
-	desks := filestore.OpenDesks(filepath.Join(planned, "desks"))
+	planned := planningDir(dataDir)
+	desks := filestore.OpenDesks(filestore.DesksIn(planned))
 	versions := filestore.OpenPlanning(planned, rack, ports.Library, desks)
 	ports.Versions, ports.Desks = versions, desks
 	ports.Rack = func(id string) (app.Rack, error) {
