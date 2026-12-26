@@ -1,5 +1,6 @@
 import type * as THREE from 'three';
 import { SPEAKERS } from '../../generated/contracts.ts';
+import { risenBacks } from '../../model/desk/risenBacks.ts';
 import type { DeskScene } from '../../views/desk.ts';
 import { backCorners } from '../desk/backReach.ts';
 import type { CameraDirector } from './cameraDirector.ts';
@@ -29,15 +30,15 @@ export function createDeskCamera({ director, overlay }: Watched) {
     const stands = next?.inHand ? stood : placesOf(next);
     if (stands !== stood) director.refit();
     stood = stands;
-    const keyed = next?.cableInHand && !next.pointedBack && next.chosen?.on === 'jack' ? next.chosen.thing : null,
-      raised = next?.things.find(thing => thing.id === keyed);
+    const keyed = next && !next.pointedBack && next.chosen?.on === 'jack' ? next.chosen.thing : null,
+      raised = keyed && risenBacks(next!, []).includes(keyed) ? next!.things.find(thing => thing.id === keyed) : null;
     if (raised?.kind === 'gear' && raised.id !== shown) {
       director.unreveal();
       director.reveal(backCorners(raised).map(corner => corner.applyMatrix4(overlay.matrixWorld)));
       shown = raised.id;
     }
     // The camera stays where it is while the pointer only leaves: moving it then would take the jacks from under it.
-    else if (shown && !next?.cableInHand) {
+    else if (shown && !raised && !next?.cableInHand) {
       director.unreveal();
       shown = null;
     }
