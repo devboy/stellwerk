@@ -2,6 +2,7 @@
   "id": "make-noise/optomix",
   "manufacturer": "Make Noise",
   "model": "Optomix",
+  "aliases": ["Optomix rev2 2016"],
   "variant": "Rev2",
   "hp": 8,
   "panelHeightMm": 128.5,

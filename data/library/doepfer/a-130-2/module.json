@@ -2,6 +2,7 @@
   "id": "doepfer/a-130-2",
   "manufacturer": "Doepfer",
   "model": "A-130-2",
+  "aliases": ["A-130-2 Dual VCA"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

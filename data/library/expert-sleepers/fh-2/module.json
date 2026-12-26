@@ -2,6 +2,7 @@
   "id": "expert-sleepers/fh-2",
   "manufacturer": "Expert Sleepers",
   "model": "FH-2",
+  "aliases": ["FH-2 factotum"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

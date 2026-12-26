@@ -2,6 +2,7 @@
   "id": "happy-nerding/fx-aid",
   "manufacturer": "Happy Nerding",
   "model": "FX AID",
+  "aliases": ["FX AID_black"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

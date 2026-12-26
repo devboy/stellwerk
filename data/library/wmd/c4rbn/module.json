@@ -2,6 +2,7 @@
   "id": "wmd/c4rbn",
   "manufacturer": "WMD",
   "model": "C4RBN",
+  "aliases": ["Carbon"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

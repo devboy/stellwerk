@@ -2,6 +2,7 @@
   "id": "make-noise/rene-classic",
   "manufacturer": "Make Noise",
   "model": "René Classic",
+  "aliases": ["Rene (original)"],
   "variant": "",
   "hp": 34,
   "panelHeightMm": 128.5,

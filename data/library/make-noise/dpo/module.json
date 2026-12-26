@@ -2,6 +2,7 @@
   "id": "make-noise/dpo",
   "manufacturer": "Make Noise",
   "model": "DPO",
+  "aliases": ["Dual Prismatic Oscillator", "Dual Primary Oscillator"],
   "variant": "",
   "hp": 28,
   "panelHeightMm": 128.5,

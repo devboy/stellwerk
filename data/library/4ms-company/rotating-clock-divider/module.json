@@ -2,6 +2,7 @@
   "id": "4ms-company/rotating-clock-divider",
   "manufacturer": "4ms Company",
   "model": "Rotating Clock Divider",
+  "aliases": ["RCD", "Rotating Clock Divider V2", "Rotating Clock Divider Rev 2"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

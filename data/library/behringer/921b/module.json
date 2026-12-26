@@ -2,6 +2,7 @@
   "id": "behringer/921b",
   "manufacturer": "Behringer",
   "model": "921B Oscillator",
+  "aliases": ["921B"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

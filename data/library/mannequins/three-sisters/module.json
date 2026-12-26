@@ -2,6 +2,7 @@
   "id": "mannequins/three-sisters",
   "manufacturer": "Mannequins",
   "model": "Three Sisters",
+  "aliases": ["Sisters"],
   "variant": "",
   "hp": 10,
   "panelHeightMm": 128.5,

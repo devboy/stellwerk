@@ -2,6 +2,7 @@
   "id": "doepfer/a-135-2",
   "manufacturer": "Doepfer",
   "model": "A-135-2",
+  "aliases": ["Quad VCA / VC Mixer", "Quad VCA / Voltage Controlled Mixer", "A-135-2 Quad VCA / VC Mixer"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

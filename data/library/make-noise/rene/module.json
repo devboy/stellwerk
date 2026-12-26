@@ -2,6 +2,7 @@
   "id": "make-noise/rene",
   "manufacturer": "Make Noise",
   "model": "René",
+  "aliases": ["Rene Mk2"],
   "variant": "Mk2",
   "hp": 34,
   "panelHeightMm": 128.5,

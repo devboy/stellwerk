@@ -2,6 +2,7 @@
   "id": "befaco/out",
   "manufacturer": "Befaco",
   "model": "OUT",
+  "aliases": ["OUT V3", "Output V3", "Output Module"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

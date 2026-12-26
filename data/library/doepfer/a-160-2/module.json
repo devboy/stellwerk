@@ -2,6 +2,7 @@
   "id": "doepfer/a-160-2",
   "manufacturer": "Doepfer",
   "model": "A-160-2",
+  "aliases": ["Clock Divider II", "Clock/Trigger Divider II"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

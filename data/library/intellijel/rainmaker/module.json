@@ -2,6 +2,7 @@
   "id": "intellijel/rainmaker",
   "manufacturer": "Intellijel",
   "model": "Rainmaker",
+  "aliases": ["Cylonix Rainmaker"],
   "variant": "",
   "hp": 36,
   "panelHeightMm": 128.5,

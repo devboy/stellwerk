@@ -2,6 +2,7 @@
   "id": "behringer/system-100-121",
   "manufacturer": "Behringer",
   "model": "System 100 121 Dual VCF",
+  "aliases": ["121 Dual VCF"],
   "variant": "",
   "hp": 16,
   "panelHeightMm": 128.5,

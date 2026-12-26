@@ -2,6 +2,7 @@
   "id": "expert-sleepers/disting-mk4",
   "manufacturer": "Expert Sleepers",
   "model": "disting mk4",
+  "aliases": ["Disting"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

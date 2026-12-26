@@ -2,6 +2,7 @@
   "id": "doepfer/a-138a",
   "manufacturer": "Doepfer",
   "model": "A-138a",
+  "aliases": ["A-138 Mixer lin"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

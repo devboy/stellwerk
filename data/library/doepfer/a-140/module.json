@@ -2,6 +2,7 @@
   "id": "doepfer/a-140",
   "manufacturer": "Doepfer",
   "model": "A-140",
+  "aliases": ["A-140-1", "A-140 ADSR"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

@@ -2,6 +2,7 @@
   "id": "instruo/arbhar-cv-expander",
   "manufacturer": "Instruō",
   "model": "arbhar CV expander",
+  "aliases": ["arbhar CV Expansion", "arbhar expander"],
   "variant": "",
   "hp": 2,
   "panelHeightMm": 128.5,

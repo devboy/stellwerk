@@ -2,6 +2,7 @@
   "id": "doepfer/a-148v",
   "manufacturer": "Doepfer",
   "model": "A-148v",
+  "aliases": ["A-148", "A-148 Dual S&H"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

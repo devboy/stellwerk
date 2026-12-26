@@ -2,6 +2,7 @@
   "id": "doepfer/a-124",
   "manufacturer": "Doepfer",
   "model": "A-124",
+  "aliases": ["A-124 Wasp Filter", "A-124 VCF 5", "A-124SE"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

@@ -2,6 +2,7 @@
   "id": "moog-music/dfam",
   "manufacturer": "Moog Music",
   "model": "DFAM",
+  "aliases": ["Drummer From Another Mother", "Moog DFAM", "DFAM - Drummer From Another Mother"],
   "variant": "",
   "hp": 60,
   "panelHeightMm": 128.5,

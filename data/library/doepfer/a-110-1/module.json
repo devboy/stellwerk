@@ -2,6 +2,7 @@
   "id": "doepfer/a-110-1",
   "manufacturer": "Doepfer",
   "model": "A-110-1",
+  "aliases": ["A-110", "A-110 VCO", "A-110-1 Standard VCO"],
   "variant": "",
   "hp": 10,
   "panelHeightMm": 128.5,

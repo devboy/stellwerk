@@ -2,6 +2,7 @@
   "id": "make-noise/lxd",
   "manufacturer": "Make Noise",
   "model": "LxD",
+  "aliases": ["Low Strike Duo", "LxD (Low Strike Duo)"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

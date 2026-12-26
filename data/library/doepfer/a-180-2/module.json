@@ -2,6 +2,7 @@
   "id": "doepfer/a-180-2",
   "manufacturer": "Doepfer",
   "model": "A-180-2",
+  "aliases": ["A-180-2 Multiples", "A-180-2v"],
   "variant": "",
   "hp": 2,
   "panelHeightMm": 128.5,

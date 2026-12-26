@@ -2,6 +2,7 @@
   "id": "mannequins/mangrove",
   "manufacturer": "Mannequins",
   "model": "Mangrove",
+  "aliases": ["Mangrove + PPM"],
   "variant": "",
   "hp": 10,
   "panelHeightMm": 128.5,

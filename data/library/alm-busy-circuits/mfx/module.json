@@ -2,6 +2,7 @@
   "id": "alm-busy-circuits/mfx",
   "manufacturer": "ALM Busy Circuits",
   "model": "MFX",
+  "aliases": ["ALM032 MFX", "ALM-032"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,

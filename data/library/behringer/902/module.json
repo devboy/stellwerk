@@ -2,6 +2,7 @@
   "id": "behringer/902",
   "manufacturer": "Behringer",
   "model": "902 Voltage Controlled Amplifier",
+  "aliases": ["902 VCA", "902"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

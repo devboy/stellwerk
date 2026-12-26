@@ -2,6 +2,7 @@
   "id": "doepfer/a-180-9",
   "manufacturer": "Doepfer",
   "model": "A-180-9",
+  "aliases": ["Multicore"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

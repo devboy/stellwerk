@@ -2,6 +2,7 @@
   "id": "instruo/arbhar",
   "manufacturer": "Instruō",
   "model": "arbhar",
+  "aliases": ["Arbhar V2", "arbhar 2.0"],
   "variant": "",
   "hp": 18,
   "panelHeightMm": 128.5,

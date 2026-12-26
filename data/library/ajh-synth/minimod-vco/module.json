@@ -2,6 +2,7 @@
   "id": "ajh-synth/minimod-vco",
   "manufacturer": "AJH Synth",
   "model": "MiniMod VCO",
+  "aliases": ["MiniMod VCO Dark Edition", "MiniMod Vintage Transistor Core VCO", "MiniMod VCO Vintage Black", "MiniMod Vintage Transistor Core VCO \"Dark Edition\""],
   "variant": "",
   "hp": 14,
   "panelHeightMm": 128.5,

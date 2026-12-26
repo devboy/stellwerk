@@ -2,6 +2,7 @@
   "id": "doepfer/a-119",
   "manufacturer": "Doepfer",
   "model": "A-119",
+  "aliases": ["External Input / Envelope Follower", "Ext. In"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

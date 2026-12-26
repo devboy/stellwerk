@@ -2,6 +2,7 @@
   "id": "doepfer/a-145",
   "manufacturer": "Doepfer",
   "model": "A-145",
+  "aliases": ["A-145-1", "A-145 LFO"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

@@ -2,6 +2,7 @@
   "id": "make-noise/mult",
   "manufacturer": "Make Noise",
   "model": "Mult",
+  "aliases": ["Multiple"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

@@ -2,6 +2,7 @@
   "id": "doepfer/a-132-3",
   "manufacturer": "Doepfer",
   "model": "A-132-3",
+  "aliases": ["Dual linear/exponential VCA", "DVCA"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

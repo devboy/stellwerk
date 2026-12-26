@@ -2,6 +2,7 @@
   "id": "tiptop-audio/buchla-258t",
   "manufacturer": "Tiptop Audio",
   "model": "Buchla 258t",
+  "aliases": ["258t", "Model 258t", "Dual Oscillator Model 258t"],
   "variant": "",
   "hp": 18,
   "panelHeightMm": 128.5,

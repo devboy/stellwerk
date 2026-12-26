@@ -2,6 +2,7 @@
   "id": "doepfer/a-138b",
   "manufacturer": "Doepfer",
   "model": "A-138b",
+  "aliases": ["A-138 Mixer exp"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,
