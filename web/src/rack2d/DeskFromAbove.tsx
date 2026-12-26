@@ -1,7 +1,8 @@
 import { useImperativeHandle, useRef, type Ref } from 'react';
 import { deskUnder } from '../model/desk/deskSize.ts';
 import { middleOf, outlinesAt, rectAround, sizeOf, type Outline } from '../model/desk/outline.ts';
-import type { DeskScene } from '../views/desk';
+import { studioOnDesk, studioSet } from '../model/desk/decor.ts';
+import { studioId, type DeskScene } from '../views/desk';
 
 const LINE_MM = 50;
 /** The size of a name, and how wide a letter of it is for that size. */
@@ -11,6 +12,10 @@ const NAME_MM = 22,
 const EDGE_MM = 40;
 
 const corners = (outline: Outline) => outline.map(({ x, z }) => `${x},${z}`).join(' ');
+
+/** A small box gets a small name, so that it stays inside. */
+const smallName = (outline: Outline, name: string) =>
+  Math.min(NAME_MM, sizeOf(rectAround(outline)).width / (name.length * GLYPH));
 
 /** Where the thing in hand is wanted, told by where the pointer is over the window. */
 export type Above = { aim(at: { clientX: number; clientY: number }): void };
@@ -25,6 +30,11 @@ export function DeskFromAbove({ ref, desk, inHand }: Props) {
   const shapes = desk.things.map(thing => ({ thing, outlines: outlinesAt(thing.footprint, thing.place) }));
   const surface = deskUnder(
     shapes.filter(({ thing }) => thing.id !== inHand.thing).flatMap(({ outlines }) => outlines),
+  );
+  const studio = studioOnDesk(
+    surface,
+    shapes.flatMap(({ outlines }) => outlines.map(rectAround)),
+    studioSet(desk.studio),
   );
   const view = {
     x: surface.minX - EDGE_MM,
@@ -69,6 +79,24 @@ export function DeskFromAbove({ ref, desk, inHand }: Props) {
           ...lines(surface.minZ, surface.maxZ).map(z => `M${surface.minX} ${z}H${surface.maxX}`),
         ].join('')}
       />
+      {studio.map(({ kind, name, outline }) => {
+        const held = studioId(kind) === inHand.thing,
+          middle = middleOf(rectAround(outline));
+        return (
+          <g
+            key={kind}
+            className="rack2d-above-thing rack2d-above-studio"
+            data-held={held || undefined}
+            data-fits={held ? inHand.fits : undefined}
+            data-testid={`desk-above-${studioId(kind)}`}
+          >
+            <polygon points={corners(outline)} />
+            <text x={middle.x} y={middle.z} fontSize={smallName(outline, name)}>
+              {name}
+            </text>
+          </g>
+        );
+      })}
       {/* The thing in hand lies over the others, with what is said about it. */}
       {[...shapes]
         .sort((a, b) => Number(a.thing.id === inHand.thing) - Number(b.thing.id === inHand.thing))
@@ -87,12 +115,7 @@ export function DeskFromAbove({ ref, desk, inHand }: Props) {
               {outlines.map((taken, part) => (
                 <polygon key={part} points={corners(taken)} />
               ))}
-              {/* A small box gets a small name, so that it stays inside. */}
-              <text
-                x={middle.x}
-                y={middle.z}
-                fontSize={Math.min(NAME_MM, sizeOf(rectAround(outline)).width / (thing.name.length * GLYPH))}
-              >
+              <text x={middle.x} y={middle.z} fontSize={smallName(outline, thing.name)}>
                 {thing.name}
               </text>
               {held && (

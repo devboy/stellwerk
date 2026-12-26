@@ -1,4 +1,5 @@
 /** Where speakers, lamp, plants and what else decorates the desk go, so that they are never in the way of a thing. */
+import { DESK_GRID, type StudioThing } from '../../generated/contracts.ts';
 import { fits } from './fit.ts';
 import { cornersOf, rectAround, type Point, type Rect } from './outline.ts';
 
@@ -31,6 +32,12 @@ export const STUDIO_SIZE = {
   headphones: { width: HEADPHONES.width, depth: HEADPHONES.width, height: 110 },
 } as const;
 export type StudioDecor = keyof typeof STUDIO_SIZE;
+export const STUDIO_NAMES: Readonly<Record<StudioDecor, string>> = {
+  plant: 'Plant',
+  lamp: 'Lamp',
+  cactus: 'Cactus',
+  headphones: 'Headphones',
+};
 /** Where the user put what of the studio, or that it is off the desk. What is not named steps aside by itself. */
 export type StudioSet = Partial<Record<StudioDecor, Point | 'off'>>;
 
@@ -126,3 +133,24 @@ export const subwooferPlace = (desk: Rect, centre = 0): Point => ({
   x: centre + SUBWOOFER.x,
   z: desk.minZ + SUBWOOFER.z,
 });
+
+/** What a desk keeps about them, as places in millimetres of its top; `origin` is where the desk counts from. */
+export function studioSet(studio: readonly StudioThing[] | undefined, origin: Point = { x: 0, z: 0 }): StudioSet {
+  const set: StudioSet = {};
+  for (const { kind, place, off } of studio ?? [])
+    if (kind in STUDIO_SIZE && (off || place))
+      set[kind as StudioDecor] = off
+        ? 'off'
+        : { x: origin.x + place!.x * DESK_GRID.stepMm, z: origin.z + place!.z * DESK_GRID.stepMm };
+  return set;
+}
+
+/** Those that stand on the desk itself, each with what it takes of it. */
+export function studioOnDesk(desk: Rect, standing: readonly Rect[], set: StudioSet) {
+  const decor = lampAndPlant(desk, standing, set),
+    places = { ...decor, ...smallThings(desk, standing, decor, 0, set) };
+  return (Object.keys(STUDIO_SIZE) as StudioDecor[]).flatMap(kind => {
+    const at = places[kind];
+    return at?.onDesk ? [{ kind, name: STUDIO_NAMES[kind], outline: squareAt(at, STUDIO_SIZE[kind].width) }] : [];
+  });
+}
