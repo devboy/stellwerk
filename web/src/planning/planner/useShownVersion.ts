@@ -7,8 +7,8 @@ import { rackOfVersion } from '../store/planningClient';
 const OPEN_KEY = 'stellwerk.openVersion';
 
 /**
- * Which version is on the workbench, and the waiting it takes to get there and to change it. The version that was open
- * is opened again when the page is loaded anew.
+ * Which rack is on the workbench, and the waiting it takes to get there and to change it. The rack that was open
+ * is opened again when the page is loaded anew, and another one if the first one is deleted.
  */
 export function useShownVersion(latest: RefObject<Workbench>, workspace: PlanningWorkspace | undefined | null) {
   const attempt = useCallback(async (work: () => Promise<unknown>): Promise<boolean> => {
@@ -48,18 +48,24 @@ export function useShownVersion(latest: RefObject<Workbench>, workspace: Plannin
     },
     [changeable],
   );
+  /** Puts a rack on the workbench. Another one than before arrives as a whole. */
   const show = useCallback(async (version: RackVersion) => {
     const rack = rackOfVersion(version.id),
+      isOther = latest.current.document?.rack !== rack,
       opened = await latest.current.openDocument(rack ? { rack, name: version.name } : null);
-    if (opened) window.sessionStorage.setItem(OPEN_KEY, version.id);
-    return opened;
+    if (!opened) return false;
+    window.sessionStorage.setItem(OPEN_KEY, version.id);
+    if (isOther) latest.current.camera({ to: 'rack' });
+    return true;
   }, []);
 
   const restored = useRef(false);
   useEffect(() => {
     if (!workspace || restored.current) return;
     restored.current = true;
-    const last = versions(workspace).find(({ id }) => id === window.sessionStorage.getItem(OPEN_KEY));
+    const living = versions(workspace),
+      find = (wanted: string | null) => living.find(({ id }) => id === wanted),
+      last = find(window.sessionStorage.getItem(OPEN_KEY)) ?? find(RACK_ID) ?? living[0];
     if (last && last.id !== RACK_ID) void show(last);
   }, [workspace, show]);
 

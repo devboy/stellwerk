@@ -26,7 +26,7 @@ func (e *DamagedError) Unwrap() error { return e.Err }
 type ConflictError struct{}
 
 func (*ConflictError) Error() string {
-	return "versions and patches have changed since they were loaded"
+	return "racks and patches have changed since they were loaded"
 }
 
 // InvalidError rejects a change of the list.
@@ -90,7 +90,7 @@ func firstWorkspace(rack *project.Service) PlanningWorkspace {
 func (s *Store) load() {
 	switch workspace, err := s.shelf.Read(); {
 	case err != nil:
-		s.damage = &DamagedError{What: "The list of versions and patches", Err: err}
+		s.damage = &DamagedError{What: "The list of racks and patches", Err: err}
 	case workspace != nil:
 		s.workspace, s.onDisk, s.damage = *workspace, true, nil
 	}
@@ -255,7 +255,7 @@ func (e Everything) check() error {
 		return err
 	}
 	if len(e.Racks) != len(e.Workspace.Versions) {
-		return errors.New("versions and their contents do not match")
+		return errors.New("racks and their contents do not match")
 	}
 	for _, version := range e.Workspace.Versions {
 		content, ok := e.Racks[version.ID]
@@ -338,29 +338,29 @@ func (s *Store) PutBack() error {
 
 // Copy adds a version that starts as an exact copy of another one. It becomes the last in the list.
 func (s *Store) Copy(fromID, name, revision string) (PlanningWorkspace, string, error) {
-	return s.add(fromID, name, revision, false)
+	return s.create(name, fromID, revision, func() (project.Project, error) { return s.content(fromID) })
 }
 
-// Empty saves a new rack without modules and cables, in the case and with the module library of a version.
-func (s *Store) Empty(fromID, name, revision string) (PlanningWorkspace, string, error) {
-	return s.add(fromID, name, revision, true)
-}
-
-func (s *Store) add(fromID, name, revision string, empty bool) (PlanningWorkspace, string, error) {
-	origin := fromID
-	if empty {
-		origin = ""
-	}
-	return s.create(name, origin, revision, func() (project.Project, error) {
+// Empty saves a new rack without modules and cables, with the module library of a version and in its case or another one.
+func (s *Store) Empty(fromID, name, revision string, in *project.Case) (PlanningWorkspace, string, error) {
+	return s.create(name, "", revision, func() (project.Project, error) {
 		content, err := s.content(fromID)
-		if empty {
-			content = emptied(content)
+		if err != nil {
+			return content, err
 		}
-		return content, err
+		content = emptied(content)
+		if in != nil {
+			content.Case = *in
+			content.Case.Placements = []project.Placement{}
+			if _, err := project.Validate(content); err != nil {
+				return content, &InvalidError{err}
+			}
+		}
+		return content, nil
 	})
 }
 
-// Import adds a rack that comes from outside as a version of its own.
+// Import adds a rack that comes from outside as one of its own. Without a name it is called what the project is called.
 func (s *Store) Import(name, revision string, content project.Project) (PlanningWorkspace, string, error) {
 	if _, err := project.Validate(content); err != nil {
 		return PlanningWorkspace{}, "", &InvalidError{err}
@@ -370,13 +370,16 @@ func (s *Store) Import(name, revision string, content project.Project) (Planning
 
 // create saves a new version. origin names the one it is a copy of; none if it stands for itself.
 func (s *Store) create(name, origin, revision string, content func() (project.Project, error)) (PlanningWorkspace, string, error) {
-	if err := validateName(name); err != nil {
-		return PlanningWorkspace{}, "", &InvalidError{err}
-	}
 	return s.update(revision, func(current PlanningWorkspace) error {
 		p, err := content()
 		if err != nil {
 			return err
+		}
+		if name == "" {
+			name = current.freeName(p.Name)
+		}
+		if err := validateName(name); err != nil {
+			return &InvalidError{err}
 		}
 		id, err := newID()
 		if err != nil {
@@ -482,11 +485,11 @@ func (s *Store) document(id string) (*project.Service, error) {
 	}
 	version, ok := s.workspace.Version(id)
 	if !ok {
-		return nil, &InvalidError{fmt.Errorf("there is no version %q", id)}
+		return nil, &InvalidError{fmt.Errorf("there is no rack %q", id)}
 	}
 	document, err := s.shelf.Version(id)
 	if err != nil {
-		return nil, &DamagedError{What: fmt.Sprintf("The version %q", version.Name), Err: err}
+		return nil, &DamagedError{What: fmt.Sprintf("The rack %q", version.Name), Err: err}
 	}
 	s.documents[id] = document
 	return document, nil

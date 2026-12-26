@@ -1,0 +1,164 @@
+import type { Project } from '../../generated/contracts';
+import { sameBuild } from '../model/build';
+import { besideDeleted, canDelete, duplicateName, goesWith } from '../model/racks';
+import {
+  deleteVersions,
+  detachVersion,
+  freeAmong,
+  isLocked,
+  markRealRack,
+  markSteps,
+  renameVersion,
+  restoreVersions,
+  RACK_ID,
+  unlockRealRack,
+  unmarkRealRack,
+  versions,
+} from '../model/workspace';
+import { loadVersionState } from '../store/planningClient';
+import type { PlannerContext } from './context';
+import type { Planner } from '../usePlanner';
+
+type RackActions = Pick<
+  Planner,
+  | 'openRack'
+  | 'duplicate'
+  | 'newRack'
+  | 'addFile'
+  | 'keepLinked'
+  | 'rename'
+  | 'remove'
+  | 'restore'
+  | 'detach'
+  | 'makeLike'
+  | 'needsRebuilding'
+  | 'acceptChange'
+  | 'setLocked'
+  | 'markDone'
+>;
+
+/** Everything that can be done with racks and variations. `takeOver` is told of the two ways a rack may then be built. */
+export function rackActions(context: PlannerContext, takeOver: (agreed: readonly Project[]) => void): RackActions {
+  const { latest, store, workspace, openId, attempt, say, list, undoTo, show, settle, changeable, lockShown } = context;
+  const version = (id: string) => workspace.versions.find(item => item.id === id) ?? workspace.versions[0]!;
+  const freeName = (wanted: string) => freeAmong(wanted, versions(workspace));
+  /** Does something to the modules of a rack that was agreed to, also while they are locked. */
+  const rebuild = async <Result>(id: string, work: () => Promise<Result>): Promise<Result> => {
+    if (!isLocked(workspace, id)) return work();
+    await store.change(current => unlockRealRack(current, true));
+    try {
+      await lockShown(id, false);
+      return await work();
+    } finally {
+      await store.change(current => unlockRealRack(current, false));
+    }
+  };
+  const openRack = (id: string) =>
+    attempt(async () => {
+      // While another rack is being opened, choosing this one means staying here.
+      if (id === openId && latest.current.canChange) return true;
+      return show(version(id));
+    });
+
+  return {
+    openRack,
+    duplicate: async id => {
+      let made: string | null = null;
+      await attempt(async () => {
+        if (id === openId) await settle(openId);
+        const name = duplicateName(version(id).name, versions(workspace)),
+          copy = await store.copy(id, name);
+        if (await show({ id: copy, name, createdAt: '' })) made = copy;
+      });
+      return made;
+    },
+    newRack: (name, inCase) =>
+      attempt(async () => {
+        await settle(openId);
+        const id = await store.empty(openId, name, inCase);
+        return show({ id, name, createdAt: '' });
+      }),
+    addFile: file =>
+      attempt(async () => {
+        await settle(openId);
+        const added = await store.addFile(await file.text());
+        if (!(await show(added))) return false;
+        say(`${added.name} is in your racks`);
+        return true;
+      }),
+    keepLinked: (link, name) =>
+      attempt(async () => {
+        const wanted = freeName(name),
+          id = await store.adopt(link, wanted);
+        if (!(await show({ id, name: wanted, createdAt: '' }))) return false;
+        say(`${wanted} is in your racks now`);
+        return true;
+      }),
+    rename: (id, name) =>
+      attempt(async () => {
+        await store.change(current => renameVersion(current, id, name));
+        if (id === openId && id !== RACK_ID) await show({ ...version(id), name });
+      }),
+    remove: id =>
+      attempt(async () => {
+        if (!canDelete(workspace, id))
+          throw new Error('This is your only rack. Start another one before you delete it.');
+        const ids = goesWith(workspace, id).map(item => item.id);
+        if (ids.includes(openId) && !(await openRack(besideDeleted(workspace, id).id))) return false;
+        await store.change(current => deleteVersions(current, ids));
+        say(`Deleted ${version(id).name}`, () => void list(current => restoreVersions(current, ids)));
+      }),
+    restore: ids =>
+      attempt(async () => {
+        await store.change(current => restoreVersions(current, ids));
+        say(`${version(ids[0]!).name} is back`);
+      }),
+    detach: id =>
+      attempt(async () => {
+        await store.change(current => detachVersion(current, id));
+        say(`${version(id).name} is a rack of its own now`);
+      }),
+    makeLike: (targetId, sourceId) =>
+      attempt(async () => {
+        await settle(openId);
+        const { project: wanted } = await loadVersionState(sourceId);
+        latest.current.openSheet(null);
+        if (!(await openRack(targetId)) || !(await changeable(targetId))) return false;
+        const target = version(targetId).name,
+          source = version(sourceId).name,
+          kept = freeName(`${target} before ${source}`);
+        await store.copy(targetId, kept);
+        const before = latest.current.project;
+        const rebuilt = await rebuild(
+          targetId,
+          async () =>
+            (await latest.current.change(() => wanted, undefined, { title: `Made ${target} like ${source}` })) &&
+            sameBuild((await loadVersionState(targetId)).project, wanted),
+        );
+        if (!rebuilt) return false;
+        takeOver([before, wanted]);
+        say(`${target} is now like ${source}. How it was is kept as ${kept}.`, undoTo(targetId, before));
+      }),
+    needsRebuilding: async (targetId, sourceId) => {
+      if (!isLocked(workspace, targetId)) return false;
+      await settle(openId);
+      const [target, source] = await Promise.all([loadVersionState(targetId), loadVersionState(sourceId)]);
+      return !sameBuild(target.project, source.project);
+    },
+    acceptChange: () =>
+      attempt(async () => {
+        await store.change(current => unlockRealRack(current, true));
+        await store.change(current => unlockRealRack(current, false));
+      }),
+    setLocked: async locked => {
+      takeOver([]);
+      const other = workspace.realRack?.versionId;
+      const saved = await list(current => (locked ? markRealRack(current, openId) : unmarkRealRack(current)));
+      // Only one rack is locked at a time, so the other one has just come free.
+      if (saved && locked && other && other !== openId)
+        say(`Locked here. The modules of ${version(other).name} can move again.`);
+      return saved;
+    },
+    markDone: (versionId, keys, done) => list(current => markSteps(current, versionId, keys, done)),
+  };
+}

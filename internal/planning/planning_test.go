@@ -257,7 +257,11 @@ func TestNothingCanDropOutOfTheList(t *testing.T) {
 		}
 	}
 	refused("dropped version", func(w *PlanningWorkspace) { w.Versions = w.Versions[:1] })
-	refused("deleted rack", func(w *PlanningWorkspace) { w.Versions[0].DeletedAt = "now" })
+	refused("every rack deleted", func(w *PlanningWorkspace) {
+		for i := range w.Versions {
+			w.Versions[i].DeletedAt = "now"
+		}
+	})
 	refused("nameless version", func(w *PlanningWorkspace) { w.Versions[1].Name = " " })
 	refused("deleted real rack", func(w *PlanningWorkspace) {
 		w.Versions[1].DeletedAt, w.RealRack = "now", &RealRack{VersionID: w.Versions[1].ID}
@@ -647,7 +651,7 @@ func TestNewRackIsEmptyWithTheSameLibraryAndCase(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	workspace, _, err := s.Empty(RackID, "New", revision)
+	workspace, _, err := s.Empty(RackID, "New", revision, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -689,4 +693,81 @@ func save(s *project.Service, p project.Project) error {
 	}
 	_, _, err = s.SaveIfMatch(p, revision)
 	return err
+}
+
+func TestTheFirstRackCanBeDeletedAndAVariationMadeItsOwn(t *testing.T) {
+	f := newFolder(t)
+	s := f.start(t)
+	variation := copyRack(t, s, "Test 2")
+	workspace, revision := list(t, s)
+	next := workspace
+	next.Versions = append([]RackVersion{}, workspace.Versions...)
+	next.Versions[0].DeletedAt = "2026-01-01T00:00:00Z"
+	next.Versions[1].FromID = ""
+	if _, _, err := s.Replace(next, revision); err != nil {
+		t.Fatal(err)
+	}
+	kept, _ := list(t, f.start(t))
+	if version, _ := kept.Version(variation); version.FromID != "" || kept.Versions[0].DeletedAt == "" {
+		t.Fatalf("not kept: %+v", kept.Versions)
+	}
+	// What is deleted is not changed, also the rack in the project file.
+	if err := move(t, s, RackID, 16); err == nil {
+		t.Fatal("a deleted rack was changed")
+	}
+}
+
+func TestANewRackTakesTheCaseItIsGiven(t *testing.T) {
+	s := newFolder(t).start(t)
+	source, _, _, _ := s.Rack().Snapshot()
+	wider := source.Case
+	wider.Rows = []project.Row{source.Case.Rows[0]}
+	wider.Rows[0].CapacityHP = 168
+	_, revision := list(t, s)
+	workspace, _, err := s.Empty(RackID, "Wide", revision, &wider)
+	if err != nil {
+		t.Fatal(err)
+	}
+	document, _ := s.Document(workspace.Versions[1].ID)
+	got, _, _, _ := document.Snapshot()
+	if got.Case.Rows[0].CapacityHP != 168 || len(got.Case.Placements) != 0 {
+		t.Fatalf("case: %+v", got.Case)
+	}
+	broken := project.Case{}
+	_, revision = list(t, s)
+	if _, _, err := s.Empty(RackID, "Broken", revision, &broken); err == nil {
+		t.Fatal("a case that is none was taken")
+	}
+}
+
+func TestAProjectFileIsAddedAsARackNamedLikeIt(t *testing.T) {
+	s := newFolder(t).start(t)
+	api := served(s)
+	yaml, err := project.EncodeYAML(rackProject())
+	if err != nil {
+		t.Fatal(err)
+	}
+	add := func(text string) *httptest.ResponseRecorder {
+		_, revision := list(t, s)
+		body, _ := json.Marshal(map[string]any{"fromId": "", "name": "", "yaml": text})
+		request := httptest.NewRequest(http.MethodPost, "/api/planning/versions", bytes.NewReader(body))
+		request.Header.Set("Content-Type", "application/json")
+		request.Header.Set("If-Match", revision)
+		request.Header.Set("X-Stellwerk-Intent", "write")
+		response := httptest.NewRecorder()
+		api.ServeHTTP(response, request)
+		return response
+	}
+	for range 2 {
+		if response := add(string(yaml)); response.Code != http.StatusCreated {
+			t.Fatalf("add: %d %s", response.Code, response.Body)
+		}
+	}
+	workspace, _ := list(t, s)
+	if len(workspace.Versions) != 3 || workspace.Versions[1].Name != "Test 2" || workspace.Versions[2].Name != "Test 3" || workspace.Versions[1].FromID != "" {
+		t.Fatalf("added: %+v", workspace.Versions)
+	}
+	if response := add("nothing of a rack"); response.Code < 400 {
+		t.Fatalf("not a rack: %d", response.Code)
+	}
 }

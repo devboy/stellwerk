@@ -6,19 +6,19 @@ import { useFactsSheet } from './ui/useFactsSheet';
 import { useGuideSheet } from './ui/useGuideSheet';
 import { useLinkedRack } from './ui/useLinkedRack';
 import { LeftoverList, usePatchesSheet } from './ui/usePatchesSheet';
-import { useVersionsSheet, VERSIONS } from './ui/useVersionsSheet';
-import { isOwnRack } from './model/workspace';
-import { AS_LOCKED } from './store/planningClient';
+import { RACKS, useRacks } from './ui/useRacks';
+import { useRackFile } from './ui/useRackFile';
 import { usePlanner } from './usePlanner';
 import './planning.css';
 
-/** Versions of the rack, saved patches, comparison, the guide at the real rack, and free space. */
+/** Racks and their variations, saved patches, comparison, the guide at the real rack, and free space. */
 export function usePlanning(workbench: Workbench): Feature {
   const { planner, problem, retry, restore } = usePlanner(workbench),
     { sheet, openSheet } = workbench;
   const guide = useGuideSheet(workbench, planner),
     compare = useCompareSheet(workbench, planner, guide.rebuild),
-    versions = useVersionsSheet(workbench, planner, compare.compareWith),
+    racks = useRacks(workbench, planner, compare.compareOutside),
+    file = useRackFile(planner),
     patches = usePatchesSheet(workbench, planner),
     facts = useFactsSheet(workbench),
     linked = useLinkedRack(workbench, planner);
@@ -39,7 +39,7 @@ export function usePlanning(workbench: Workbench): Feature {
     [isLocked, openName, allowsWhileLocked],
   );
   const lookAtChange = useRef(() => {});
-  lookAtChange.current = () => compare.compareWith(AS_LOCKED);
+  lookAtChange.current = compare.compareOutside;
   const changedOutside = planner?.changedOutside ?? null;
   useEffect(() => {
     if (changedOutside)
@@ -53,29 +53,29 @@ export function usePlanning(workbench: Workbench): Feature {
   useEffect(() => {
     if (isMissing)
       workbench.notify({
-        text: 'Versions and patches cannot be opened. The rack itself is fine.',
+        text: 'Your racks and patches cannot be opened. This one is fine.',
         tone: 'problem',
-        action: { label: 'Look at it', run: () => openSheet(VERSIONS) },
+        action: { label: 'Look at it', run: () => openSheet(RACKS) },
       });
   }, [isMissing]);
   if (!planner) {
     // The rack works without any of this, so it only says so when asked.
-    const text = problem ?? 'Versions and patches are still loading.';
+    const text = problem ?? 'Racks and patches are still loading.';
     return {
       actions: [
         {
-          id: 'planning.versions',
-          title: 'Versions of the rack',
+          id: 'planning.racks',
+          title: 'Racks',
           group: 'Plan',
           keys: ['b', 'o', 'm', 't', 'i'],
-          run: () => openSheet(VERSIONS),
+          run: () => openSheet(RACKS),
         },
         ...facts.actions,
       ],
       layer:
         facts.sheet ??
-        (sheet === VERSIONS && (
-          <Sheet size="beside" title="Versions" onClose={() => openSheet(null)}>
+        (sheet === RACKS && (
+          <Sheet size="beside" title="Racks" onClose={() => openSheet(null)}>
             <p role="status">{text}</p>
             <p className="planning-actions">
               {problem && (
@@ -91,19 +91,17 @@ export function usePlanning(workbench: Workbench): Feature {
   }
   const { leftovers } = planner;
   return {
-    actions: [guide, compare, versions, patches, facts].flatMap(part => part.actions),
+    actions: [guide, compare, racks, file, patches, facts].flatMap(part => part.actions),
     locked,
     patchName: planner.openPatch?.name,
-    title: linked.title ?? {
-      mark: isOwnRack(planner.open) ? undefined : 'Idea',
-      text: planner.open.name,
-      locked: planner.locked,
-    },
+    title: linked.title ?? racks.title,
     forPatch: patches.forPatch,
     layer: (
       <>
-        {guide.sheet ?? compare.sheet ?? versions.sheet ?? patches.sheet ?? facts.sheet}
+        {guide.sheet ?? compare.sheet ?? racks.sheet ?? patches.sheet ?? facts.sheet}
+        {racks.question}
         {linked.card}
+        {file.input}
         {leftovers && !sheet && (
           <div className="planning-aside k-shade k-ui">
             <LeftoverList leftovers={leftovers} onClose={planner.forgetLeftovers} />

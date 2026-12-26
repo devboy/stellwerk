@@ -85,7 +85,7 @@ func secretsOf(p project.Project, dir string, withNotes bool) []secret {
 func named(texts []string) []secret {
 	var all []secret
 	for _, text := range texts {
-		all = addSecret(all, "something private of this version", text)
+		all = addSecret(all, "something private of this rack", text)
 	}
 	return all
 }

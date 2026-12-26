@@ -35,10 +35,23 @@ A phone or small tablet (coarse pointer in a narrow or low window) gets the pict
 ## The bar at the top left
 
 - The logo says who this is and does nothing.
-- The name of the rack in view opens what belongs to this rack: case, versions, ideas, comparing, space and power, changes. Before the name stands "Idea" if it is not the rack itself, and a lock while its modules are locked. A name that is too long is cut off and shows in full on pointing at it.
+- The name of the rack in view opens all racks, to switch between them, then "New rack…" and what belongs to the open one: rename, duplicate as a variation, compare, case, space and power, lock, delete. Before the name stands "Variation" if it is one, and a lock while its modules are locked. A name that is too long is cut off and shows in full on pointing at it.
 - Behind the name stands a word only when there is something to say: Saving, Not saved, Unsaved change, Reload needed.
 - The menu sign holds the rest: patch, show and share, studio. What each of the two menus lists is data in `web/src/workbench/projectMenus.ts`.
 - By keyboard: Tab to a button, Enter, Space or the down arrow opens its menu, the arrows move in it, Escape or Tab leaves.
+
+## Racks and variations
+
+There are racks, and under a rack its variations: copies of it, to try something without touching it. Nothing has to be saved before switching; each rack keeps its own undo.
+
+- The rack menu lists every rack with how many modules it holds, variations set in under their rack, a tick at the open one. A click or Enter switches. With more than eight, typing narrows the list down.
+- "Duplicate as variation" (I) opens the copy with its name ready to be typed over, where the name stands. "Rename" does the same for the open rack.
+- "New rack…" asks for a name and a case, and starts it empty with the module library of the open one.
+- B, "All racks" (also in the menu sign), is the same list beside the rack: pointing at one shows it; each can be renamed, duplicated and deleted, a variation made a rack of its own, and what was deleted brought back.
+- "Delete…" asks once and names what goes: a rack takes its variations with it. The last rack stays, and a locked one has to be unlocked first. "Undo" in the line at the bottom brings it back.
+- "Compare with…" (M) lays two racks over each other. From there: rebuild one like the other step by step, make it like the other (how it was stays as a variation), or go through what changed in the open one (Z).
+- "Lock modules" holds modules and case of one rack in place, the one that is built. Locking another frees it.
+- A rack from a link or from a file is added to the list and opened.
 
 In a window narrower than 1280 px the logo is its mark alone.
 
@@ -83,7 +96,6 @@ It stands as a grey blank panel of its width with its screws, says which module 
 - On a travel case there is a handle at the right side for the width, a plus above the top row and a minus beside the row the pointer is on. Dragging the handle sizes in steps of 1 HP and settles on the common widths; its label says the size and how many modules would not fit, and those are marked. The camera stays still during a drag and frames the new size afterwards. With the handle focused the arrows change the width by 1 HP, with Shift from one common width to the next.
 - "Done" (Enter) saves it as one change, one undo. "Back" (Esc), another sheet or leaving the page keeps the rack as it was. Meanwhile the rack itself can't be worked on; V, 0, + and - still work.
 - Nothing is lost. What no longer fits goes to the desk and keeps its settings and cables; what fits does not move. A new row is added on top. A locked module that would have to leave has to be unlocked first, and a locked rack refuses changes of its case.
-- "New rack…" (rack menu, versions) names an empty rack with the same module library and opens case mode on it. It is a rack of its own, not marked as an idea. Racks that exist are not touched.
 
 ## Power and depth
 
@@ -117,8 +129,8 @@ Nothing in the hand is ever saved by an interruption.
 | letting go of it where it came from | empty, nothing is saved |
 | Escape, Q, Undo or Redo (these first empty the hand and do nothing else) | empty |
 | Escape while search or keys are open | closes them first, the hand stays full |
-| library, case settings, import, versions, photo mode and every other sheet | empty |
-| another version is opened | empty, selection cleared |
+| library, case settings, racks, photo mode and every other sheet | empty |
+| another rack is opened | empty, selection cleared |
 | reload of the page | empty, the project is as last saved |
 | another window of this browser saved | the rack follows it; keeps it, or is empty if the cable, jack or module is gone |
 | something else saved, such as another program: the click is refused with a message | keeps it until the project is loaded again; then empty if the cable, jack or module is gone |
@@ -126,9 +138,9 @@ Nothing in the hand is ever saved by an interruption.
 
 ## Your data
 
-With the server, racks live in its data folder. The page without a server keeps them in the browser: the same versions, saved patches, locked rack, own modules and pictures. A window follows what another window of the same browser saves; if both change the same thing at once, the second one is refused and keeps its copy.
+With the server, racks live in its data folder. The page without a server keeps them in the browser: the same racks, saved patches, locked rack, own modules and pictures. A window follows what another window of the same browser saves; if both change the same thing at once, the second one is refused and keeps its copy.
 
-- "Save everything to a file" (menu) gives one file with all racks, versions, saved patches, own modules and pictures. "Open a file with everything…" asks first, offers to save what is there, and then replaces all of it. "Undo" brings back what was there, until something is changed.
+- "Save everything to a file" (menu) gives one file with all racks and variations, saved patches, own modules and pictures. "Open a file with everything…" asks first, offers to save what is there, and then replaces all of it. "Undo" brings back what was there, until something is changed.
 - The page without a server says so calmly when it matters, once after some real work: that the work is only in this browser, and that the browser has not promised to keep it, if it has not. It says it each time the browser is nearly full. A save that does not fit is refused with the reason and the unsaved copy is kept.
 - A module's picture: say whose it is (your own, open licence, the maker's with permission, may not be passed on) and where it is from, on one line, then choose the file. Straightening and cropping are as before.
 
@@ -137,7 +149,7 @@ With the server, racks live in its data folder. The page without a server keeps 
 U, "Share a link or a page".
 
 - The link carries the rack itself behind the `#`: modules and variants, places, cables, colours, tags, knob positions, the case, and notes only if asked. Nothing is uploaded. Modules the public library does not have travel as blank stand-ins of their width with the jacks that have a cable; the sheet names them before. A link over 8000 characters is too long for many apps, and the sheet offers the rack as a file instead.
-- Opening a link shows the rack to look at, like a comparison, with "Link" before its name in the bar. "Make it mine" keeps it as a version of your own; "Close" or Escape goes back to your rack. A broken link, or one of a newer Stellwerk, says so.
+- Opening a link shows the rack to look at, like a comparison, with "Link" before its name in the bar. "Make it mine" adds it to your racks; "Close" or Escape goes back to your rack. A broken link, or one of a newer Stellwerk, says so.
 - A page of its own is a folder of plain files; with the server it is written to your computer, without it you download it as one zip file.
 
 ## Photo mode
@@ -209,7 +221,7 @@ One registry: `Action` in `workbench/api.ts`. Key presses, hint line, search and
 | K | cables: all, only of what is selected (with nothing selected, of what is pointed at), none |
 | P | the whole patch |
 | V | 2D or 3D |
-| B, I, M, O, T, W | versions, idea, compare, saved patches, guide, space and power |
+| B, I, M, O, T, W | all racks, duplicate as variation, compare, saved patches, guide, space and power |
 | X, Z | signal world, go through what changed |
 | H, U | photo mode, share a link or a page |
 | 0, + and - | whole rack, closer, further |

@@ -2,15 +2,7 @@
  * The open rack and everything that changes it: opening, saving, undo and redo, imports, and what to do when a save does
  * not work. It knows no view; `useProject` is how React sees it.
  */
-import type {
-  ImportedModules,
-  ModuleChoice,
-  ModuleImport,
-  Project,
-  RackImport,
-  RackSave,
-  RackState,
-} from '../generated/contracts';
+import type { ImportedModules, ModuleChoice, ModuleImport, Project, RackSave, RackState } from '../generated/contracts';
 import { RACK_ID } from '../planning/model/workspace.ts';
 import type { KeptHistory } from './historyStore';
 import { preserveProjectReferences } from '../model/preserveProjectReferences.ts';
@@ -33,7 +25,6 @@ export type History = { past: Project[]; future: Project[] };
 export type Racks = {
   loadRack(request: { rack?: string }): Promise<RackState>;
   saveRack(request: RackSave): Promise<RackState>;
-  importRack(request: RackImport): Promise<RackState>;
   importModules(request: ModuleImport): Promise<ImportedModules>;
 };
 export type Histories = {
@@ -204,21 +195,6 @@ export function createSession(racks: Racks, histories: Histories) {
         if (!applied) return false;
         history.changed(project, target);
         done(bundle);
-        return true;
-      }),
-    importFile: (file: File) =>
-      run(async () => {
-        if (!writable()) return false;
-        if (
-          !(await write({
-            what: 'import',
-            unsaved: { recoveryImportFile: file },
-            operation: (revision, rack) => racks.importRack({ rack, revision, madeIn: rack ?? RACK_ID, yaml: file }),
-          }))
-        )
-          return false;
-        history.forget();
-        done(file);
         return true;
       }),
     discardRecovery: () => set({ recoveryDraft: null, recoveryImportFile: null, recoveryFrom: null, error: '' }),

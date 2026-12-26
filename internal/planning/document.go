@@ -10,7 +10,7 @@ import (
 var (
 	// ErrLocked and ErrDeleted refuse a change of a version.
 	ErrLocked  = errors.New("The modules are locked. Unlock them to change modules or case.")
-	ErrDeleted = errors.New("This version was deleted in another window. Bring it back under Versions to go on with it.")
+	ErrDeleted = errors.New("This rack was deleted in another window. Bring it back under Racks to go on with it.")
 )
 
 // Document is the project of one version. It behaves like the project service, but refuses to change the locked real rack.

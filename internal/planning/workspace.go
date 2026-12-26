@@ -114,12 +114,27 @@ func (w PlanningWorkspace) revision() string {
 	return `"` + hex.EncodeToString(sum[:]) + `"`
 }
 
+// freeName is what a rack from outside is called that wants to be named so: with a number if the name is taken.
+func (w PlanningWorkspace) freeName(wanted string) string {
+	if validateName(wanted) != nil {
+		wanted = "Rack from a file"
+	}
+	taken := func(name string) bool {
+		return slices.ContainsFunc(w.Versions, func(v RackVersion) bool { return v.DeletedAt == "" && strings.EqualFold(v.Name, name) })
+	}
+	name := wanted
+	for number := 2; taken(name); number++ {
+		name = fmt.Sprintf("%s %d", wanted, number)
+	}
+	return name
+}
+
 // WithFound adds versions whose content was found but that the list does not name.
 func (w PlanningWorkspace) WithFound(ids []string) PlanningWorkspace {
 	w.Versions = slices.Clone(w.Versions)
 	for _, id := range ids {
 		if _, known := w.Version(id); !known && ValidID(id) {
-			w.Versions = append(w.Versions, RackVersion{ID: id, Name: "Found version", CreatedAt: time.Now().UTC().Format(time.RFC3339)})
+			w.Versions = append(w.Versions, RackVersion{ID: id, Name: "Found rack", CreatedAt: time.Now().UTC().Format(time.RFC3339)})
 		}
 	}
 	return w
@@ -166,7 +181,7 @@ func (w PlanningWorkspace) validate() error {
 		return fmt.Errorf("unknown format %d", w.Format)
 	}
 	if w.Versions == nil || w.Patches == nil {
-		return errors.New("versions and patches must be lists")
+		return errors.New("racks and patches must be lists")
 	}
 	seen := map[string]bool{}
 	for _, version := range w.Versions {
@@ -181,8 +196,11 @@ func (w PlanningWorkspace) validate() error {
 			return errors.New("too many steps in the patch guide")
 		}
 	}
-	if rack, ok := w.Version(RackID); !ok || rack.DeletedAt != "" {
-		return errors.New("the rack itself cannot be deleted")
+	if _, ok := w.Version(RackID); !ok {
+		return errors.New("the first rack is missing from the list")
+	}
+	if !slices.ContainsFunc(w.Versions, func(v RackVersion) bool { return v.DeletedAt == "" }) {
+		return errors.New("the last rack cannot be deleted")
 	}
 	if w.RealRack != nil {
 		if real, ok := w.Version(w.RealRack.VersionID); !ok || real.DeletedAt != "" {
@@ -233,12 +251,13 @@ func (w PlanningWorkspace) validateSuccessor(next PlanningWorkspace) error {
 		return err
 	}
 	if len(next.Versions) != len(w.Versions) {
-		return errors.New("versions can only be added as a copy, and are only marked when deleted")
+		return errors.New("racks can only be added as a copy, and are only marked when deleted")
 	}
 	for _, old := range w.Versions {
 		version, ok := next.Version(old.ID)
-		if !ok || version.CreatedAt != old.CreatedAt || version.FromID != old.FromID {
-			return errors.New("versions can only be renamed or marked as deleted")
+		// A variation can become a rack of its own, which forgets what it was a copy of.
+		if !ok || version.CreatedAt != old.CreatedAt || version.FromID != old.FromID && version.FromID != "" {
+			return errors.New("racks can only be renamed, made their own or marked as deleted")
 		}
 	}
 	kept := map[string]bool{}

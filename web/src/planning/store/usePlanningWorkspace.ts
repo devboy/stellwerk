@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { isKind } from '../../backend/errors';
 import { onSavedElsewhere } from '../../backend/windows';
-import type { PlanningWorkspace } from '../../generated/contracts';
+import type { Case, PlanningWorkspace, RackVersion } from '../../generated/contracts';
 import {
   copyVersion,
   emptyVersion,
+  fileVersion,
   linkedVersion,
   loadWorkspace,
   restoreWorkspace,
@@ -24,9 +25,11 @@ export type PlanningStore = {
   /** Saves a copy of a version and gives back the id of the new one. */
   copy(fromId: string, name: string): Promise<string>;
   /** Saves a new, empty rack and gives back its id. */
-  empty(fromId: string, name: string): Promise<string>;
+  empty(fromId: string, name: string, inCase: Case): Promise<string>;
   /** Saves the rack of a share link and gives back its id. */
   adopt(link: string, name: string): Promise<string>;
+  /** Saves the rack of a project file and gives it back as listed. */
+  addFile(yaml: string): Promise<RackVersion>;
   refresh(): Promise<void>;
   /** Brings back the last good list. */
   restore(): Promise<void>;
@@ -118,8 +121,8 @@ export function usePlanningWorkspace(): PlanningStore {
     [save],
   );
   const empty = useCallback(
-    async (fromId: string, name: string) =>
-      (await save(({ etag }) => emptyVersion(fromId, name, etag))).workspace.versions.at(-1)!.id,
+    async (fromId: string, name: string, inCase: Case) =>
+      (await save(({ etag }) => emptyVersion(fromId, name, inCase, etag))).workspace.versions.at(-1)!.id,
     [save],
   );
   const adopt = useCallback(
@@ -127,9 +130,13 @@ export function usePlanningWorkspace(): PlanningStore {
       (await save(({ etag }) => linkedVersion(link, name, etag))).workspace.versions.at(-1)!.id,
     [save],
   );
+  const addFile = useCallback(
+    async (yaml: string) => (await save(({ etag }) => fileVersion(yaml, etag))).workspace.versions.at(-1)!,
+    [save],
+  );
   const workspace = revised?.workspace ?? null;
   return useMemo(
-    () => ({ workspace, problem, change, copy, empty, adopt, refresh, restore }),
-    [workspace, problem, change, copy, empty, adopt, refresh, restore],
+    () => ({ workspace, problem, change, copy, empty, adopt, addFile, refresh, restore }),
+    [workspace, problem, change, copy, empty, adopt, addFile, refresh, restore],
   );
 }

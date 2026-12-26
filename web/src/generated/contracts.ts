@@ -400,6 +400,8 @@ export type VersionCopy = {
   fromId: string;
   name: string;
   empty?: boolean;
+  case?: Case;
+  yaml?: string;
   link?: string;
 };
 export type LinkOrder = {

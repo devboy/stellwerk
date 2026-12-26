@@ -17,7 +17,6 @@ export function useProject() {
       {
         loadRack: request => backend().loadRack(request),
         saveRack: request => backend().saveRack(request),
-        importRack: request => backend().importRack(request),
         importModules: request => backend().importModules(request),
       },
       HISTORIES,
@@ -52,7 +51,6 @@ export function useProject() {
     commit: session.commit,
     undo: session.undo,
     redo: session.redo,
-    importFile: session.importFile,
     applyBundle: (bundle: File, choices: ModuleChoice[], target: Project, importedTargetIds: string[]) =>
       session.applyBundle(bundle, choices, target, stored => bundleTargetMatches(stored, target, importedTargetIds)),
     discardRecoveryDraft: session.discardRecovery,

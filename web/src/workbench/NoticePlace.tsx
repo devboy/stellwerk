@@ -6,13 +6,11 @@ import { download } from './fileActions';
 import { keyNames } from './keys';
 import type { Workbench } from './api';
 import type { useWorkbench } from './useWorkbench';
-import type { ProjectImport } from './useProjectImport';
 
 type Props = {
   store: ReturnType<typeof useProject>;
   view: ReturnType<typeof useWorkbench>;
   workbench: Workbench;
-  importing: ProjectImport;
 };
 
 function Recovery({ store }: { store: Props['store'] }) {
@@ -40,10 +38,9 @@ function Recovery({ store }: { store: Props['store'] }) {
 }
 
 /** The one line that says what matters most right now, with what can be done about it. */
-export function NoticePlace({ store, view, workbench, importing }: Props) {
+export function NoticePlace({ store, view, workbench }: Props) {
   const { needsReload, hasRecovery, error, lastChange, dismissLastChange, dismissError, load } = store,
-    { notice } = view,
-    { file } = importing;
+    { notice } = view;
   const changeText = useMemo(() => {
     if (!lastChange) return null;
     const { how, title, before, after, lead } = lastChange,
@@ -51,14 +48,6 @@ export function NoticePlace({ store, view, workbench, importing }: Props) {
     return how === 'done' ? what : `${how === 'undone' ? 'Undone' : 'Redone'}: ${what ?? 'a detail'}`;
   }, [lastChange]);
   const line = () => {
-    if (file)
-      return (
-        <div className="k-notice k-solid k-ui" role="alertdialog" aria-label="Import">
-          <span>Replace this project with {file.name}?</span>
-          <Button onClick={() => void importing.confirm()}>Replace</Button>
-          <Button onClick={() => importing.choose(null)}>Cancel</Button>
-        </div>
-      );
     if (needsReload)
       return (
         <NoticeLine
