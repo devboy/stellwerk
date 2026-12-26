@@ -96,8 +96,8 @@ func TestShippedDataIsValid(t *testing.T) {
 		if err := decoder.Decode(&entry); err != nil {
 			t.Fatalf("%s: %v", name, err)
 		}
-		// A travel case has no size of its own.
-		if entry.Body == project.BodyTravel && entry.Rows == nil {
+		// A case that comes in any size has none of its own.
+		if entry.Rows == nil {
 			continue
 		}
 		rack := project.Blank()

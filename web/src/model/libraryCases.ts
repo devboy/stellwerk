@@ -1,8 +1,10 @@
 import lake from '../../../data/library/cases/case-from-lake/15u-portable/case.json' with { type: 'json' };
 import builds from '../../../data/library/cases/doepfer/a-100-suitcase/builds.json' with { type: 'json' };
 import doepfer from '../../../data/library/cases/doepfer/a-100-suitcase/case.json' with { type: 'json' };
+import fold from '../../../data/library/cases/generic/folding/case.json' with { type: 'json' };
 import type { Case } from '../generated/contracts.ts';
 import { newRowId, sameSize, type CaseSize, type CaseSizing } from './caseSizes.ts';
+import { foldCase, foldSizing } from './foldCase.ts';
 import { lakeSizing } from './lakeCase.ts';
 import { travelCase, travelSizing, type TravelSize } from './travelCase.ts';
 
@@ -44,6 +46,24 @@ export const DOEPFER_CASE: LibraryCase = {
   },
 };
 
+export const FOLD_CASE: LibraryCase = {
+  name: fold.name,
+  body: 'fold',
+  geometryConfidence: fold.geometryConfidence,
+  sizing: foldSizing,
+  holds: value => value.body === 'fold',
+  taking: value => ({
+    body: 'fold',
+    name: fold.name,
+    placements: value.placements,
+    sourceNotes: value.sourceNotes,
+    geometryConfidence: fold.geometryConfidence,
+    ...foldCase(foldSizing.like(value), value),
+  }),
+  // No maker: what its supplies give and how deep it is are the user's to say.
+  makes: () => ({}),
+};
+
 /** The case as its maker builds it: its own width and rows. */
 export const LAKE_BUILT: Case = { ...(lake as Case), body: 'lake' };
 const sizing = lakeSizing(LAKE_BUILT);
@@ -80,4 +100,4 @@ export const LAKE_CASE: LibraryCase = {
 };
 
 /** The cases to choose from, in the order they are offered. */
-export const CASES: readonly LibraryCase[] = [DOEPFER_CASE, LAKE_CASE];
+export const CASES: readonly LibraryCase[] = [DOEPFER_CASE, LAKE_CASE, FOLD_CASE];

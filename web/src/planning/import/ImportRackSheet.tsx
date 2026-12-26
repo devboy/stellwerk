@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } 
 import { Button, ListRow, SelectField, Sheet as Panel, TextField } from '../../design';
 import type { Case, Choice, Item, Sheet } from '../../generated/contracts';
 import { counted } from '../../model/counted';
-import { CASES } from '../../model/libraryCases';
-import { caseFor, kinds, onDesk, proposedSize, rowChoices, type Kind } from '../model/rackSheet';
+import { CASES, FOLD_CASE } from '../../model/libraryCases';
+import { caseFor, kinds, onDesk, proposedSize, type Kind } from '../model/rackSheet';
 import { Rows } from '../ui/parts';
 
 export const WHERE_FROM = 'In ModularGrid, open the rack’s data sheet and export it as CSV.';
@@ -81,7 +81,8 @@ function Review({
   onFoot,
 }: Props & { sheet: Sheet; onFoot(foot: ReactNode): void }) {
   const [name, setName] = useState(proposal),
-    [chosen, setChosen] = useState(0),
+    // Four rows are what a case in two halves commonly holds.
+    [chosen, setChosen] = useState(() => (sheet.rows === 4 ? CASES.indexOf(FOLD_CASE) : 0)),
     [sizes, setSizes] = useState(() => CASES.map(entry => proposedSize(entry, sheet))),
     [choices, setChoices] = useState<Choices>({}),
     [busy, setBusy] = useState(false),
@@ -152,7 +153,7 @@ function Review({
           ))}
         </SelectField>
         <SelectField label="Rows" value={String(size.rows)} onChange={value => resize({ rows: Number(value) })}>
-          {rowChoices(entry).map(value => (
+          {entry.sizing.totals.map(value => (
             <option key={value} value={value}>
               {value}
             </option>

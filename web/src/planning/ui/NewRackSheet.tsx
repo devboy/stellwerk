@@ -1,18 +1,16 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { Case } from '../../generated/contracts';
 import { Button, ListRow, Sheet, TextField } from '../../design';
-import { entryOf, otherCase } from '../../model/caseChange';
+import { entryOf, otherCase, sizeOf } from '../../model/caseChange';
+import { rowsWords } from '../../model/caseSizes';
 import { counted } from '../../model/counted';
 import { CASES } from '../../model/libraryCases';
-import { travelSize } from '../../model/travelCase';
 import { WHERE_FROM } from '../import/ImportRackSheet';
 import { Rows } from './parts';
 
 const inWords = (value: Case) => {
-  const size = travelSize(value);
-  return size
-    ? `${size.hp} HP, ${counted(size.rows, 'row')}${size.base ? ' and a base' : ''}`
-    : counted(value.rows.length, 'row');
+  const size = sizeOf(value);
+  return size ? `${size.hp} HP, ${rowsWords(size)}` : counted(value.rows.length, 'row');
 };
 
 /** The cases of the library and, if the open rack has one of its own, that one; each empty and sized like the open one. */

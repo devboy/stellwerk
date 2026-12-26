@@ -276,7 +276,7 @@ type CaseLimits struct {
 }
 
 type Case struct {
-	// Body is the kind of case: missing or BodyLake for the own one, BodyTravel for a travel case.
+	// Body is the kind of case: missing or BodyLake for the own one, BodyTravel for a travel case, BodyFold for one in two halves.
 	Body               CaseBody           `json:"body,omitempty" yaml:"body,omitempty"`
 	Name               string             `json:"name" yaml:"name"`
 	Banks              []Bank             `json:"banks" yaml:"banks"`

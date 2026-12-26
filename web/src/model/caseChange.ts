@@ -1,7 +1,7 @@
 import type { Case, CaseSpecification, Project, Row } from '../generated/contracts.ts';
 import { equalValue } from './equalValue.ts';
 import { indexProject } from './projectIndex.ts';
-import { uprightRows, type CaseSize } from './caseSizes.ts';
+import { rowsWords, uprightRows, type CaseSize } from './caseSizes.ts';
 import { bodyOf, CASES, DOEPFER_CASE, type LibraryCase } from './libraryCases.ts';
 
 /** A project in another case, and the modules that went to the desk for it. */
@@ -142,9 +142,9 @@ export function recase(project: Project, next: Case): Recased {
 export function caseWords(value: Case): string {
   const entry = entryOf(value),
     size = entry?.sizing.sizeOf(value);
-  return entry && size
-    ? `${entry.name}, ${size.hp} HP, ${size.rows} row${size.rows === 1 ? '' : 's'}${size.base ? ' with base' : ''}`
-    : value.name;
+  if (!entry || !size) return value.name;
+  const angle = size.angle === undefined ? '' : `, ${size.angle}°`;
+  return `${entry.name}, ${size.hp} HP, ${rowsWords(size)}${angle}`;
 }
 
 /** The same kind of case, banks and rows. */
