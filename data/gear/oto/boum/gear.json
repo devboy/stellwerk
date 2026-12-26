@@ -7,7 +7,7 @@
   "size": {
     "widthMm": 145,
     "heightMm": 65,
-    "depthMm": 150
+    "depthMm": 145
   },
   "body": {
     "widthMm": 145,
@@ -273,7 +273,8 @@
         "signal": "MIDI",
         "diameterMm": 15.6,
         "socket": "din-ring",
-        "color": "#14140f"
+        "color": "#14140f",
+        "turnDeg": 180
       },
       {
         "id": "sidechain",
