@@ -9,17 +9,16 @@ import type { CableLayer } from '../cableLayer.ts';
 import type { CableAnchor } from '../cableRoute.ts';
 import { endpointKey, seatCables, seatKey, type CableSeats } from '../cableSeats.ts';
 import type { CableStand } from '../cableStand.ts';
-import type { ExternalGear } from '../externalGear.ts';
 import { handPose } from '../handPose.ts';
 import type { HeldCable } from '../heldCable.ts';
 import type { LitJack } from '../jackLights.ts';
-import type { ModuleLayer } from '../moduleLayer.ts';
 import { barSolid, type Obstacle } from '../obstacles.ts';
 import { partSolids } from '../partObstacles.ts';
 import type { Picker } from '../picker.ts';
 import { handOf } from '../pointerInput.ts';
 import type { createStackCounts } from '../stackCounts.ts';
 import type { RackModel } from './rackModel.ts';
+import type { Surroundings } from './surroundings.ts';
 import type { Scene3DProps } from './updates.ts';
 
 export type PatchingParts = {
@@ -28,9 +27,8 @@ export type PatchingParts = {
   counts: ReturnType<typeof createStackCounts>;
   stand: CableStand;
   picker: Picker;
-  modules: ModuleLayer;
-  external: ExternalGear;
   model: RackModel;
+  surroundings: Surroundings;
   props(): Scene3DProps;
   /** Modules that are on their way, whose cables hang loosely. */
   moving(): ReadonlySet<string>;
@@ -59,9 +57,8 @@ export function createPatching({
   counts,
   stand,
   picker,
-  modules,
-  external,
   model,
+  surroundings,
   props,
   moving,
 }: PatchingParts): Patching {
@@ -78,7 +75,7 @@ export function createPatching({
     const { cableInHand } = props(),
       own = cableInHand?.kind === 'replug' ? cableInHand.cableId : 'new';
     return [
-      ...model.obstacles,
+      ...surroundings.obstacles,
       partSolids(model.panels.values()),
       ...[...seats.plugs]
         .filter(([key]) => !key.startsWith(own))
@@ -93,8 +90,8 @@ export function createPatching({
       const { project, presentation, cableInHand, resizingCase, animations } = props(),
         { connections } = project.patch;
       anchors.clear();
-      modules.collectAnchors(anchors);
-      external.collectAnchors(anchors);
+      model.modules.collectAnchors(anchors);
+      model.external.collectAnchors(anchors);
       seats = seatCables(connections, anchors, held.shows(cableInHand) ? cableInHand : null);
       const handed = held.sync({
         project,
@@ -121,11 +118,14 @@ export function createPatching({
       cables.sync({
         connections,
         seats: atHome ? seats : seatCables(connections, homeAnchors, held.shows(cableInHand) ? cableInHand : null),
-        obstacles: atHome && handOf(props()) !== 'modules' && !resizingCase ? model.restingObstacles() : model.hungOver,
-        floors: cableFloors(model.layout),
+        obstacles:
+          atHome && handOf(props()) !== 'modules' && !resizingCase
+            ? surroundings.restingObstacles()
+            : surroundings.hungOver,
+        floors: cableFloors(surroundings.layout, model.footprint().beside.gear.values()),
         inHand,
         handed,
-        loose: { ids: loose, obstacles: model.obstacles, swings: animations },
+        loose: { ids: loose, obstacles: surroundings.obstacles, swings: animations },
       });
     },
     plugOnTop(jack) {

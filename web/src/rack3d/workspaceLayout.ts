@@ -1,37 +1,47 @@
-/** Pure placement of everything around the case. World units are millimetres, Y up, +Z toward the listener. */
+/**
+ * Pure placement of what lies beside a case, and of everything around what stands on the desk. Units are millimetres, Y up,
+ * +Z toward the listener. A rack has its own frame; the desk and the room are laid out in the world, which is the frame of
+ * the first thing on the desk.
+ */
+import { lampAndPlant, speakerPlaces, type DecorPlace } from '../model/desk/decor.ts';
+import { deskFor } from '../model/desk/deskSize.ts';
+import { caseOutline, type Rect } from '../model/desk/outline.ts';
 
 export type Point3 = { x: number; y: number; z: number };
 export type Bounds3 = { min: Point3; max: Point3 };
 export type GearFootprint = { id: string; width: number; depth: number };
-export type SurfaceRect = { minX: number; maxX: number; minZ: number; maxZ: number };
+export type SurfaceRect = Rect;
 export type GearSlot = GearFootprint & { x: number; z: number };
 
-export type WorkspaceLayout = {
-  floorY: number;
-  /** How high the case reaches. */
-  caseTop: number;
-  desk: SurfaceRect & { topY: number; thickness: number };
-  /** The desktop beside the case: anything dropped here is parked. */
-  dropArea: SurfaceRect;
+/** What lies beside one case, in the frame of its rack. */
+export type RackLayout = {
+  /** The top of the desk, which the case stands on. */
+  topY: number;
   /** Footprints by id; x/z is the corner nearest the case and the back wall. */
   gear: Map<string, GearSlot>;
   /** The right side and the back of the case, which gear lies beside: it moves along when they move. */
   gearOrigin: { x: number; z: number };
+  /** The desktop beside the case: anything dropped here is parked. */
+  dropArea: SurfaceRect;
+};
+
+export type WorkspaceLayout = {
+  floorY: number;
+  /** How high the cases reach. */
+  caseTop: number;
+  desk: SurfaceRect & { topY: number; thickness: number };
   rug: SurfaceRect & { thickness: number };
   listener: Point3;
   speakers: { x: number; z: number; yaw: number; tweeterY: number }[];
   floorPlant: { x: number; z: number; height: number };
-  deskPlant: { x: number; z: number };
-  deskLamp: { x: number; z: number };
+  deskPlant: Point3;
+  deskLamp: Point3;
   floorLamp: { x: number; z: number };
   room: SurfaceRect & { ceilingY: number };
 };
 
-const DESK_WIDTH = 2000;
-const DESK_DEPTH = 900;
 const DESK_HEIGHT = 740;
-const DESK_THICKNESS = 40;
-const REAR_CLEARANCE = 130;
+export const DESK_THICKNESS = 40;
 const GEAR_GAP = 16;
 const GEAR_CASE_GAP = 72;
 const DROP_CASE_GAP = 8;
@@ -41,9 +51,6 @@ const RUG = { width: 3200, depth: 1690, thickness: 10, underDesk: 560 };
 const ROOM = { width: 5400, depth: 6900, height: 2460, behindDesk: 2250 };
 const TWEETER_HEIGHT = 1200;
 const LISTENER_DISTANCE = 1500;
-/** The speakers stand this far from the middle, and further out for a case that needs the room. */
-const SPEAKER_SPREAD = 700,
-  SPEAKER_CASE_GAP = 365;
 /** The part of the desk from its back edge that gear may lie in, two modules deep, however shallow the case is. */
 const GEAR_ROOM_DEPTH = 340;
 
@@ -101,27 +108,19 @@ function packGear(footprints: readonly GearFootprint[], area: SurfaceRect, kept:
 }
 
 /** `before` is how things lay until now: gear keeps its place beside the case, whatever size that has become. */
-export function planWorkspace(
+export function planRack(
   caseBounds: Bounds3,
   footprints: readonly GearFootprint[],
-  before?: Pick<WorkspaceLayout, 'gear' | 'gearOrigin'>,
-): WorkspaceLayout {
+  before?: Pick<RackLayout, 'gear' | 'gearOrigin'>,
+): RackLayout {
   const { min, max } = caseBounds;
-  // The room is laid out about the middle of the world, where a case stands; one that grows to one side doesn't drag it along.
-  const centerX = 0,
-    reach = Math.max(-min.x, max.x);
-  const caseDepth = max.z - min.z;
-  const topY = min.y;
-  const floorY = topY - DESK_HEIGHT;
-
-  const halfDesk = Math.max(DESK_WIDTH, reach * 2 + 1300) / 2;
-  const deskBack = min.z - REAR_CLEARANCE;
-  const deskFront = deskBack + Math.max(DESK_DEPTH, caseDepth + REAR_CLEARANCE + 160);
+  // The desk this rack would have to itself: gear lies on that, wherever else things stand.
+  const own = deskFor(caseOutline(caseBounds), []);
   const area: SurfaceRect = {
     minX: max.x + GEAR_CASE_GAP,
-    maxX: centerX + halfDesk - GEAR_EDGE_MARGIN,
-    minZ: deskBack + GEAR_EDGE_MARGIN,
-    maxZ: deskFront - GEAR_EDGE_MARGIN,
+    maxX: own.maxX - GEAR_EDGE_MARGIN,
+    minZ: own.minZ + GEAR_EDGE_MARGIN,
+    maxZ: own.maxZ - GEAR_EDGE_MARGIN,
   };
   const gearOrigin = { x: max.x, z: min.z };
   const kept = new Map(
@@ -133,52 +132,84 @@ export function planWorkspace(
   );
   const packed = packGear(
     footprints,
-    { ...area, maxZ: Math.min(area.maxZ, Math.max(max.z, deskBack + GEAR_ROOM_DEPTH)) },
+    { ...area, maxZ: Math.min(area.maxZ, Math.max(max.z, own.minZ + GEAR_ROOM_DEPTH)) },
     kept,
   );
+  return {
+    topY: min.y,
+    gear: packed.slots,
+    gearOrigin,
+    dropArea: { minX: max.x + DROP_CASE_GAP, maxX: packed.maxX + GEAR_EDGE_MARGIN, minZ: own.minZ, maxZ: own.maxZ },
+  };
+}
+
+/**
+ * The desk and the room around all that stands on it. The first thing stands at `first` in the world, with `beside` it
+ * what lies there; `others` is what else takes a part of the desk.
+ */
+export function planWorkspace(
+  first: Bounds3,
+  beside?: Pick<RackLayout, 'gear' | 'dropArea'>,
+  others: readonly Bounds3[] = [],
+): WorkspaceLayout {
+  // The room is laid out about the middle of the world, where a case stands; one that grows to one side doesn't drag it along.
+  const centerX = 0;
+  const topY = first.min.y;
+  const floorY = topY - DESK_HEIGHT;
+
+  const standing = [first, ...others].map(caseOutline);
+  const needed = deskFor(standing[0]!, standing.slice(1));
+  // Gear that is parked has widened the desk as far as it needed to.
   const desk = {
-    minX: centerX - halfDesk,
-    maxX: packed.maxX + GEAR_EDGE_MARGIN,
-    minZ: deskBack,
-    maxZ: deskFront,
+    ...needed,
+    maxX: Math.max(needed.maxX, beside?.dropArea.maxX ?? needed.maxX),
     topY,
     thickness: DESK_THICKNESS,
   };
+  const deskBack = desk.minZ,
+    deskFront = desk.maxZ;
 
   const listener = { x: centerX, y: floorY + TWEETER_HEIGHT, z: deskFront + LISTENER_DISTANCE };
-  const speakerZ = deskBack - 215;
-  const speakers = [-1, 1].map(side => {
-    const x = centerX + side * Math.max(SPEAKER_SPREAD, reach + SPEAKER_CASE_GAP);
-    return {
-      x,
-      z: speakerZ,
-      yaw: Math.atan2(listener.x - x, listener.z - speakerZ),
-      tweeterY: floorY + TWEETER_HEIGHT,
-    };
-  });
+  const speakers = speakerPlaces(desk, standing, centerX).map(({ x, z }) => ({
+    x,
+    z,
+    yaw: Math.atan2(listener.x - x, listener.z - z),
+    tweeterY: floorY + TWEETER_HEIGHT,
+  }));
 
   const rugBack = deskFront - RUG.underDesk;
+  const rug = {
+    minX: centerX - RUG.width / 2,
+    maxX: centerX + RUG.width / 2,
+    minZ: rugBack,
+    maxZ: rugBack + RUG.depth,
+    thickness: RUG.thickness,
+  };
+  const lying = [...(beside?.gear.values() ?? [])].map(({ x, z, width, depth }) => ({
+    minX: x,
+    maxX: x + width,
+    minZ: z,
+    maxZ: z + depth,
+  }));
+  const { lamp, plant } = lampAndPlant(desk, [...standing, ...lying]);
+  const setDown = ({ x, z, onDesk }: DecorPlace) => ({
+    x,
+    y: onDesk ? topY : standingHeight({ rug, floorY }, x, z),
+    z,
+  });
+
   const roomBack = deskBack - ROOM.behindDesk;
-  const roomHalf = Math.max(ROOM.width / 2, desk.maxX - centerX + 900);
+  const roomHalf = Math.max(ROOM.width / 2, desk.maxX - centerX + 900, centerX - desk.minX + 900);
   return {
     floorY,
-    caseTop: max.y,
+    caseTop: Math.max(first.max.y, ...others.map(({ max }) => max.y)),
     desk,
-    gear: packed.slots,
-    gearOrigin,
-    dropArea: { minX: max.x + DROP_CASE_GAP, maxX: desk.maxX, minZ: desk.minZ, maxZ: desk.maxZ },
-    rug: {
-      minX: centerX - RUG.width / 2,
-      maxX: centerX + RUG.width / 2,
-      minZ: rugBack,
-      maxZ: rugBack + RUG.depth,
-      thickness: RUG.thickness,
-    },
+    rug,
     listener,
     speakers,
     floorPlant: { x: desk.minX - 460, z: deskBack - 160, height: 1450 },
-    deskPlant: { x: desk.minX + 200, z: deskBack + 240 },
-    deskLamp: { x: desk.minX + 430, z: deskBack + 105 },
+    deskPlant: setDown(plant),
+    deskLamp: setDown(lamp),
     floorLamp: { x: desk.maxX + 420, z: deskBack - 1780 },
     room: {
       minX: centerX - roomHalf,
@@ -191,7 +222,7 @@ export function planWorkspace(
 }
 
 /** The height something standing at this point rests on. */
-export function standingHeight(layout: WorkspaceLayout, x: number, z: number): number {
+export function standingHeight(layout: Pick<WorkspaceLayout, 'rug' | 'floorY'>, x: number, z: number): number {
   const { rug, floorY } = layout;
   const onRug = x >= rug.minX && x <= rug.maxX && z >= rug.minZ && z <= rug.maxZ;
   return onRug ? floorY + rug.thickness : floorY;

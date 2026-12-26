@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { Gear } from '../generated/contracts.ts';
-import type { Cabinet } from '../rack3d/cabinet.ts';
+import { createHardwareBatches } from '../rack3d/hardwareBatches.ts';
 import { buildGearObject, type GearValues } from '../rack3d/gear/object.ts';
 import { createHandShadow } from '../rack3d/hand/shadow.ts';
 import '../rack3d/normalDetail.ts';
@@ -10,7 +10,7 @@ import { areaLight } from '../rack3d/areaLighting.ts';
 import { createDetailMeter } from '../rack3d/panelDetail.ts';
 import { createRoom } from '../rack3d/room.ts';
 import { createScreen } from '../rack3d/screen.ts';
-import { createHardware } from '../rack3d/view/hardware.ts';
+import { createHardwareLibraries } from '../rack3d/view/hardware.ts';
 import { createPipeline } from '../rack3d/view/pipeline.ts';
 import { planWorkspace } from '../rack3d/workspaceLayout.ts';
 
@@ -43,12 +43,13 @@ export function openStage(host: HTMLElement, gear: Gear, values: GearValues, onR
     onSharpened: changed,
     wake() {},
   });
-  const hardware = createHardware(pipeline.faceplates),
-    device = buildGearObject(hardware.kit, gear, values),
+  const libraries = createHardwareLibraries(pipeline.faceplates),
+    batches = createHardwareBatches(libraries.shapes, libraries.surfaces),
+    device = buildGearObject(libraries.kit, gear, values),
     thing = new THREE.Group();
-  thing.add(device.object, hardware.batches.object);
+  thing.add(device.object, batches.object);
   scene.add(thing);
-  for (const { side, group, parts } of device.sides) hardware.batches.set(side, group, parts);
+  for (const { side, group, parts } of device.sides) batches.set(side, group, parts);
   const room = createRoom(scene, renderer, pipeline, changed),
     // Nothing is ever in the hand here, but every material asks for its shadow.
     handShadow = createHandShadow(renderer);
@@ -57,7 +58,7 @@ export function openStage(host: HTMLElement, gear: Gear, values: GearValues, onR
       new THREE.Vector3(-widthMm / 2, 0, -depthMm / 2),
       new THREE.Vector3(widthMm / 2, heightMm, depthMm / 2),
     );
-  for (const _ of room.arrange(planWorkspace(bounds, []), { bounds } as Cabinet, true));
+  for (const _ of room.arrange(planWorkspace(bounds), bounds.getCenter(new THREE.Vector3()), true));
   room.follow();
 
   const sharpen = () => {
@@ -89,7 +90,7 @@ export function openStage(host: HTMLElement, gear: Gear, values: GearValues, onR
     onRest(!left);
     drawnAt = now;
     scene.updateMatrixWorld();
-    hardware.batches.sync();
+    batches.sync();
     sharpen();
     room.updateReflections(thing);
     if (shadowsDue && room.collectShadowCasters()) room.lighting().markStale();
@@ -124,7 +125,8 @@ export function openStage(host: HTMLElement, gear: Gear, values: GearValues, onR
       fit.disconnect();
       orbit.dispose();
       device.dispose();
-      hardware.dispose();
+      batches.dispose();
+      libraries.dispose();
       room.dispose();
       handShadow.dispose();
       pipeline.dispose();

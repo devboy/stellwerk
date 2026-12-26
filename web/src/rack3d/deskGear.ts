@@ -5,17 +5,24 @@ import type { Floor } from './cableShading.ts';
 import { EXTERNAL_BOX } from './externalGear.ts';
 import { panelSize } from './faceplates.ts';
 import { isParked, MODULE_DEPTH_MM } from './moduleObject.ts';
-import { boxSolid, extrudedSolid, tabletop, type Obstacle } from './obstacles.ts';
+import { boxSolid, extrudedSolid, type Obstacle } from './obstacles.ts';
 import { extrusionBlocker, slabBlocker, turnedBoxBlocker, type RayBlocker } from './rayBlockers.ts';
 import { SPEAKER } from './scenery/speakers.ts';
-import { planWorkspace, type GearFootprint, type WorkspaceLayout } from './workspaceLayout.ts';
+import {
+  DESK_THICKNESS,
+  planRack,
+  type GearFootprint,
+  type GearSlot,
+  type RackLayout,
+  type WorkspaceLayout,
+} from './workspaceLayout.ts';
 
 /** Cables cross a populated panel on top of its knobs, not through them. */
 const KNOB_CLEARANCE = 9;
 const GEAR_HEIGHT = Math.max(EXTERNAL_BOX.height, MODULE_DEPTH_MM + 3);
 
-/** Footprints of everything that lies on the desk, in project order, followed by what is about to join it. */
-function deskFootprints(project: Project, alsoParked: ReadonlySet<string> = new Set()): GearFootprint[] {
+/** Footprints of everything that lies beside the case, in project order, followed by what is about to join it. */
+function gearFootprints(project: Project, alsoParked: ReadonlySet<string> = new Set()): GearFootprint[] {
   const { drawn, placements } = indexProject(project);
   const joining = (id: string) => alsoParked.has(id) && placements.has(id);
   const ordered = [
@@ -35,20 +42,20 @@ function deskFootprints(project: Project, alsoParked: ReadonlySet<string> = new 
 }
 
 /** `before` is the layout until now; gear stays where it lay, whatever comes or goes around it. */
-export function planDesk(
+export function planBeside(
   project: Project,
   cabinet: Cabinet,
-  before?: WorkspaceLayout,
+  before?: RackLayout,
   alsoParked?: ReadonlySet<string>,
-): WorkspaceLayout {
-  return planWorkspace(cabinet.bounds, deskFootprints(project, alsoParked), before);
+): RackLayout {
+  return planRack(cabinet.bounds, gearFootprints(project, alsoParked), before);
 }
 
-/** The level surfaces cables shade where they rest on them: the desk and what lies on it. */
-export function cableFloors({ desk, gear }: WorkspaceLayout): Floor[] {
+/** The level surfaces cables shade where they rest on them: the desk and what lies on it, both in the world. */
+export function cableFloors({ desk }: WorkspaceLayout, gear: Iterable<GearSlot>): Floor[] {
   return [
     { ...desk, y: desk.topY },
-    ...[...gear.values()].map(({ x, z, width, depth }) => ({
+    ...[...gear].map(({ x, z, width, depth }) => ({
       minX: x,
       maxX: x + width,
       minZ: z,
@@ -58,31 +65,26 @@ export function cableFloors({ desk, gear }: WorkspaceLayout): Floor[] {
   ];
 }
 
-/** What cables come to rest on. */
-export function cableObstacles(cabinet: Cabinet, layout: WorkspaceLayout): Obstacle[] {
-  const { desk } = layout;
+/** What cables come to rest on in a rack, in its own frame. */
+export function rackSolids(cabinet: Cabinet, { gear, topY }: RackLayout): Obstacle[] {
   return [
     ...cabinet.outlines.map(({ points, minX, maxX }) => extrudedSolid(points, minX, maxX, KNOB_CLEARANCE)),
-    ...[...layout.gear.values()].map(({ x, z, width, depth }) =>
-      boxSolid(
-        { minX: x, maxX: x + width, minZ: z, maxZ: z + depth },
-        desk.topY - desk.thickness,
-        desk.topY + GEAR_HEIGHT,
-      ),
+    ...[...gear.values()].map(({ x, z, width, depth }) =>
+      boxSolid({ minX: x, maxX: x + width, minZ: z, maxZ: z + depth }, topY - DESK_THICKNESS, topY + GEAR_HEIGHT),
     ),
-    tabletop(desk, desk.topY),
   ];
 }
 
-/** What hides the rack from a pointer: the case always, the furniture only while it is shown. */
-export function pointerBlockers(cabinet: Cabinet, layout: WorkspaceLayout, studioVisible: boolean): RayBlocker[] {
-  const blockers = cabinet.outlines.map(({ points, minX, maxX }) => extrusionBlocker(points, minX, maxX));
-  if (!studioVisible) return blockers;
-  const { desk, speakers } = layout;
-  blockers.push(slabBlocker(desk, desk.topY - desk.thickness, desk.topY));
-  for (const { x, z, yaw, tweeterY } of speakers)
-    blockers.push(
+/** What of a case hides what lies behind it from a pointer, in the frame of its rack. */
+export const caseBlockers = (cabinet: Cabinet): RayBlocker[] =>
+  cabinet.outlines.map(({ points, minX, maxX }) => extrusionBlocker(points, minX, maxX));
+
+/** What of the furniture hides what lies behind it, while it is shown. */
+export function furnitureBlockers({ desk, speakers }: WorkspaceLayout): RayBlocker[] {
+  return [
+    slabBlocker(desk, desk.topY - desk.thickness, desk.topY),
+    ...speakers.map(({ x, z, yaw, tweeterY }) =>
       turnedBoxBlocker({ x, y: tweeterY - 87, z }, { x: SPEAKER.width, y: SPEAKER.height, z: SPEAKER.depth }, yaw),
-    );
-  return blockers;
+    ),
+  ];
 }
