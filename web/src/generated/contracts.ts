@@ -701,17 +701,7 @@ export type PictureAddress = {
   tone?: string;
 };
 export type ContractError = {
-  kind:
-    | 'conflict'
-    | 'elsewhere'
-    | 'invalid'
-    | 'missing'
-    | 'locked'
-    | 'damaged'
-    | 'storage'
-    | 'unsupported'
-    | 'malformed'
-    | 'too-large';
+  kind: 'conflict' | 'elsewhere' | 'invalid' | 'missing' | 'locked' | 'damaged' | 'storage' | 'unsupported' | 'malformed' | 'too-large';
   error: string;
   reasons?: string[];
 };
@@ -761,16 +751,7 @@ export type Backend = Omit<Operations, ComputerOperation> & {
 };
 
 /** How an operation travels: `fields` says which parts of a request are not in its JSON body. */
-export type Wire = {
-  method: string;
-  path: string;
-  fields: Record<string, string>;
-  blobs: string[];
-  reply: 'json' | 'file' | 'none';
-  revision?: true;
-  body?: string;
-  changes?: true;
-};
+export type Wire = { method: string; path: string; fields: Record<string, string>; blobs: string[]; reply: 'json' | 'file' | 'none'; revision?: true; body?: string; changes?: true };
 export const VERSION_PATH = 'planning/versions/{rack}/';
 export const PART_PREFIX = 'part:';
 
@@ -783,44 +764,18 @@ export const TRAVEL_LIMITS = { hp: { min: 42, max: 208 }, rows: { min: 1, max: 6
 /** The rows of each half of a folding case and how far its upper one leans back. It is as wide as a travel case. */
 export const FOLD_LIMITS = { rows: { min: 1, max: 3 }, tiltDeg: { max: 30 } } as const;
 /** The sizes a skiff is made in. */
-export const SKIFF_LIMITS = {
-  hp: { min: 42, max: 168 },
-  rows: { min: 1, max: 2 },
-  depthMm: { min: 40, max: 90 },
-} as const;
+export const SKIFF_LIMITS = { hp: { min: 42, max: 168 }, rows: { min: 1, max: 2 }, depthMm: { min: 40, max: 90 } } as const;
 /** What a desk holds, how large it is, and the steps its things stand and turn in. */
-export const DESK_LIMITS = {
-  racks: 8,
-  things: 24,
-  cables: 512,
-  widthMm: { min: 2000, max: 3200 },
-  depthMm: { min: 900, max: 1400 },
-} as const;
+export const DESK_LIMITS = { racks: 8, things: 24, cables: 512, widthMm: { min: 2000, max: 3200 }, depthMm: { min: 900, max: 1400 } } as const;
 export const DESK_FORMAT = 1;
 export const DESK_GRID = { stepMm: 25, turnDeg: 15 } as const;
 /** The thing every desk has without holding it, and its jacks. */
 export const SPEAKERS = 'speakers';
 export const SPEAKER_PORTS = ['left', 'right'] as const;
 /** Parts of an address that carry a secret. */
-export const UNSAFE_QUERY_KEYS: readonly string[] = [
-  'access_token',
-  'api_key',
-  'apikey',
-  'authorization',
-  'key',
-  'password',
-  'secret',
-  'signature',
-  'token',
-];
+export const UNSAFE_QUERY_KEYS: readonly string[] = ['access_token', 'api_key', 'apikey', 'authorization', 'key', 'password', 'secret', 'signature', 'token'];
 /** The kind of control each type of hardware is for. */
-export const KIND_OF_CONTROL_TYPE = {
-  pushbutton: 'button',
-  touchpad: 'button',
-  toggle: 'switch',
-  'rotary-selector': 'switch',
-  slide: 'switch',
-} as const;
+export const KIND_OF_CONTROL_TYPE = { 'pushbutton': 'button', 'touchpad': 'button', 'toggle': 'switch', 'rotary-selector': 'switch', 'slide': 'switch' } as const;
 /** The pitch of a row of 3U and of 1U. */
 export const PITCH_MM = 133.35;
 export const SHALLOW_PITCH_MM = 44.45;
@@ -831,166 +786,46 @@ export const SHALLOW_FORMATS = {
 } as const;
 export const MAX_MODULE_KINDS = 3;
 /** What a module can do, in the order and the words the user reads. */
-export const MODULE_KIND_NAMES = {
-  source: 'Sound source',
-  drum: 'Drums',
-  filter: 'Filter',
-  effect: 'Effect',
-  modulation: 'Modulation',
-  sequencer: 'Sequencer and clock',
-  mixer: 'Mixer and VCA',
-  utility: 'Utility',
-  connection: 'In and out',
-} as const;
+export const MODULE_KIND_NAMES = { 'source': 'Sound source', 'drum': 'Drums', 'filter': 'Filter', 'effect': 'Effect', 'modulation': 'Modulation', 'sequencer': 'Sequencer and clock', 'mixer': 'Mixer and VCA', 'utility': 'Utility', 'connection': 'In and out' } as const;
 export const wires: Record<OperationName, Wire> = {
   loadRack: { method: 'GET', path: 'project', fields: { rack: 'rack' }, blobs: [], reply: 'json', revision: true },
-  saveRack: {
-    method: 'PUT',
-    path: 'project',
-    fields: { rack: 'rack', revision: 'revision', madeIn: 'made-in', project: 'body' },
-    blobs: [],
-    reply: 'json',
-    revision: true,
-    changes: true,
-  },
+  saveRack: { method: 'PUT', path: 'project', fields: { rack: 'rack', revision: 'revision', madeIn: 'made-in', project: 'body' }, blobs: [], reply: 'json', revision: true, changes: true },
   exportRack: { method: 'GET', path: 'export', fields: { rack: 'rack' }, blobs: [], reply: 'file' },
-  loadLibrary: { method: 'GET', path: 'library', fields: {}, blobs: [], reply: 'json' },
-  loadModules: { method: 'POST', path: 'library/modules', fields: {}, blobs: [], reply: 'json' },
-  previewRackSheet: {
-    method: 'POST',
-    path: 'modulargrid/rack/preview',
-    fields: { rack: 'rack', csv: 'part,file' },
-    blobs: ['csv'],
-    reply: 'json',
-  },
-  buildRackSheet: {
-    method: 'POST',
-    path: 'modulargrid/rack/build',
-    fields: { rack: 'rack' },
-    blobs: [],
-    reply: 'json',
-  },
+  loadLibrary: { method: 'GET', path: 'library', fields: {  }, blobs: [], reply: 'json' },
+  loadModules: { method: 'POST', path: 'library/modules', fields: {  }, blobs: [], reply: 'json' },
+  previewRackSheet: { method: 'POST', path: 'modulargrid/rack/preview', fields: { rack: 'rack', csv: 'part,file' }, blobs: ['csv'], reply: 'json' },
+  buildRackSheet: { method: 'POST', path: 'modulargrid/rack/build', fields: { rack: 'rack' }, blobs: [], reply: 'json' },
   standInUpgrades: { method: 'GET', path: 'modulargrid/upgrades', fields: { rack: 'rack' }, blobs: [], reply: 'json' },
   exportModules: { method: 'POST', path: 'module-bundle/export', fields: { rack: 'rack' }, blobs: [], reply: 'file' },
-  previewModules: {
-    method: 'POST',
-    path: 'module-bundle/import/preview',
-    fields: { bundle: 'part,bundle' },
-    blobs: ['bundle'],
-    reply: 'json',
-  },
-  importModules: {
-    method: 'POST',
-    path: 'module-bundle/import/apply',
-    fields: { rack: 'rack', revision: 'revision', madeIn: 'made-in', bundle: 'part,bundle', choices: 'part,choices' },
-    blobs: ['bundle'],
-    reply: 'json',
-    body: 'project',
-    revision: true,
-    changes: true,
-  },
-  addPicture: {
-    method: 'POST',
-    path: 'panel-assets',
-    fields: { image: 'part,image' },
-    blobs: ['image'],
-    reply: 'json',
-  },
-  addPreparedPicture: {
-    method: 'POST',
-    path: 'panel-assets/canonical-png',
-    fields: { png: 'raw,image/png' },
-    blobs: ['png'],
-    reply: 'json',
-  },
-  loadPlanning: {
-    method: 'GET',
-    path: 'planning',
-    fields: {},
-    blobs: [],
-    reply: 'json',
-    body: 'workspace',
-    revision: true,
-  },
-  savePlanning: {
-    method: 'PUT',
-    path: 'planning',
-    fields: { revision: 'revision', workspace: 'body' },
-    blobs: [],
-    reply: 'json',
-    body: 'workspace',
-    revision: true,
-    changes: true,
-  },
-  addVersion: {
-    method: 'POST',
-    path: 'planning/versions',
-    fields: { revision: 'revision' },
-    blobs: [],
-    reply: 'json',
-    body: 'workspace',
-    revision: true,
-    changes: true,
-  },
-  restorePlanning: {
-    method: 'POST',
-    path: 'planning/restore',
-    fields: {},
-    blobs: [],
-    reply: 'json',
-    body: 'workspace',
-    revision: true,
-    changes: true,
-  },
-  loadLockedRack: {
-    method: 'GET',
-    path: 'planning/locked/project',
-    fields: {},
-    blobs: [],
-    reply: 'json',
-    revision: true,
-  },
-  loadDesks: { method: 'GET', path: 'desks', fields: {}, blobs: [], reply: 'json' },
-  changeDesk: { method: 'POST', path: 'desks/change', fields: {}, blobs: [], reply: 'json', changes: true },
-  loadGear: { method: 'GET', path: 'gear', fields: {}, blobs: [], reply: 'json' },
+  previewModules: { method: 'POST', path: 'module-bundle/import/preview', fields: { bundle: 'part,bundle' }, blobs: ['bundle'], reply: 'json' },
+  importModules: { method: 'POST', path: 'module-bundle/import/apply', fields: { rack: 'rack', revision: 'revision', madeIn: 'made-in', bundle: 'part,bundle', choices: 'part,choices' }, blobs: ['bundle'], reply: 'json', body: 'project', revision: true, changes: true },
+  addPicture: { method: 'POST', path: 'panel-assets', fields: { image: 'part,image' }, blobs: ['image'], reply: 'json' },
+  addPreparedPicture: { method: 'POST', path: 'panel-assets/canonical-png', fields: { png: 'raw,image/png' }, blobs: ['png'], reply: 'json' },
+  loadPlanning: { method: 'GET', path: 'planning', fields: {  }, blobs: [], reply: 'json', body: 'workspace', revision: true },
+  savePlanning: { method: 'PUT', path: 'planning', fields: { revision: 'revision', workspace: 'body' }, blobs: [], reply: 'json', body: 'workspace', revision: true, changes: true },
+  addVersion: { method: 'POST', path: 'planning/versions', fields: { revision: 'revision' }, blobs: [], reply: 'json', body: 'workspace', revision: true, changes: true },
+  restorePlanning: { method: 'POST', path: 'planning/restore', fields: {  }, blobs: [], reply: 'json', body: 'workspace', revision: true, changes: true },
+  loadLockedRack: { method: 'GET', path: 'planning/locked/project', fields: {  }, blobs: [], reply: 'json', revision: true },
+  loadDesks: { method: 'GET', path: 'desks', fields: {  }, blobs: [], reply: 'json' },
+  changeDesk: { method: 'POST', path: 'desks/change', fields: {  }, blobs: [], reply: 'json', changes: true },
+  loadGear: { method: 'GET', path: 'gear', fields: {  }, blobs: [], reply: 'json' },
   makeLink: { method: 'POST', path: 'link', fields: { rack: 'rack' }, blobs: [], reply: 'json' },
-  readLink: { method: 'POST', path: 'link/read', fields: {}, blobs: [], reply: 'json' },
-  writePage: {
-    method: 'POST',
-    path: 'share/page',
-    fields: { order: 'part,order', files: 'parts' },
-    blobs: [],
-    reply: 'json',
-  },
-  revealPage: { method: 'POST', path: 'share/reveal', fields: {}, blobs: [], reply: 'none' },
-  packPage: {
-    method: 'POST',
-    path: 'share/download',
-    fields: { order: 'part,order', files: 'parts' },
-    blobs: [],
-    reply: 'file',
-  },
-  saveEverything: { method: 'GET', path: 'everything', fields: {}, blobs: [], reply: 'file' },
-  openEverything: {
-    method: 'POST',
-    path: 'everything',
-    fields: { archive: 'part,archive' },
-    blobs: ['archive'],
-    reply: 'none',
-    changes: true,
-  },
-  undoOpening: { method: 'POST', path: 'everything/undo', fields: {}, blobs: [], reply: 'none', changes: true },
+  readLink: { method: 'POST', path: 'link/read', fields: {  }, blobs: [], reply: 'json' },
+  writePage: { method: 'POST', path: 'share/page', fields: { order: 'part,order', files: 'parts' }, blobs: [], reply: 'json' },
+  revealPage: { method: 'POST', path: 'share/reveal', fields: {  }, blobs: [], reply: 'none' },
+  packPage: { method: 'POST', path: 'share/download', fields: { order: 'part,order', files: 'parts' }, blobs: [], reply: 'file' },
+  saveEverything: { method: 'GET', path: 'everything', fields: {  }, blobs: [], reply: 'file' },
+  openEverything: { method: 'POST', path: 'everything', fields: { archive: 'part,archive' }, blobs: ['archive'], reply: 'none', changes: true },
+  undoOpening: { method: 'POST', path: 'everything/undo', fields: {  }, blobs: [], reply: 'none', changes: true },
 };
 
 /** The typed client over one way of getting an operation done. */
-export function operationsOver(
-  invoke: (operation: OperationName, request: object, signal?: AbortSignal) => Promise<unknown>,
-): Operations {
+export function operationsOver(invoke: (operation: OperationName, request: object, signal?: AbortSignal) => Promise<unknown>): Operations {
   return {
     loadRack: (request, signal) => invoke('loadRack', request, signal) as Promise<RackState>,
     saveRack: (request, signal) => invoke('saveRack', request, signal) as Promise<RackState>,
     exportRack: (request, signal) => invoke('exportRack', request, signal) as Promise<SavedFile>,
-    loadLibrary: signal => invoke('loadLibrary', {}, signal) as Promise<LibraryIndex>,
+    loadLibrary: (signal) => invoke('loadLibrary', {}, signal) as Promise<LibraryIndex>,
     loadModules: (request, signal) => invoke('loadModules', request, signal) as Promise<LibraryModules>,
     previewRackSheet: (request, signal) => invoke('previewRackSheet', request, signal) as Promise<Sheet>,
     buildRackSheet: (request, signal) => invoke('buildRackSheet', request, signal) as Promise<RackPreview>,
@@ -1000,21 +835,21 @@ export function operationsOver(
     importModules: (request, signal) => invoke('importModules', request, signal) as Promise<ImportedModules>,
     addPicture: (request, signal) => invoke('addPicture', request, signal) as Promise<Picture>,
     addPreparedPicture: (request, signal) => invoke('addPreparedPicture', request, signal) as Promise<Picture>,
-    loadPlanning: signal => invoke('loadPlanning', {}, signal) as Promise<PlanningState>,
+    loadPlanning: (signal) => invoke('loadPlanning', {}, signal) as Promise<PlanningState>,
     savePlanning: (request, signal) => invoke('savePlanning', request, signal) as Promise<PlanningState>,
     addVersion: (request, signal) => invoke('addVersion', request, signal) as Promise<PlanningState>,
-    restorePlanning: signal => invoke('restorePlanning', {}, signal) as Promise<PlanningState>,
-    loadLockedRack: signal => invoke('loadLockedRack', {}, signal) as Promise<RackState>,
-    loadDesks: signal => invoke('loadDesks', {}, signal) as Promise<DeskList>,
+    restorePlanning: (signal) => invoke('restorePlanning', {}, signal) as Promise<PlanningState>,
+    loadLockedRack: (signal) => invoke('loadLockedRack', {}, signal) as Promise<RackState>,
+    loadDesks: (signal) => invoke('loadDesks', {}, signal) as Promise<DeskList>,
     changeDesk: (request, signal) => invoke('changeDesk', request, signal) as Promise<ChangedDesk>,
-    loadGear: signal => invoke('loadGear', {}, signal) as Promise<GearList>,
+    loadGear: (signal) => invoke('loadGear', {}, signal) as Promise<GearList>,
     makeLink: (request, signal) => invoke('makeLink', request, signal) as Promise<Link>,
     readLink: (request, signal) => invoke('readLink', request, signal) as Promise<LinkedRack>,
     writePage: (request, signal) => invoke('writePage', request, signal) as Promise<Page>,
     revealPage: (request, signal) => invoke('revealPage', request, signal) as Promise<void>,
     packPage: (request, signal) => invoke('packPage', request, signal) as Promise<SavedFile>,
-    saveEverything: signal => invoke('saveEverything', {}, signal) as Promise<SavedFile>,
+    saveEverything: (signal) => invoke('saveEverything', {}, signal) as Promise<SavedFile>,
     openEverything: (request, signal) => invoke('openEverything', request, signal) as Promise<void>,
-    undoOpening: signal => invoke('undoOpening', {}, signal) as Promise<void>,
+    undoOpening: (signal) => invoke('undoOpening', {}, signal) as Promise<void>,
   };
 }
