@@ -32,7 +32,7 @@ type Options = {
 
 /** The work that takes a while, saving a picture or making a film, one at a time with the controls out of the way. */
 export function useShooting({ studio, operator, settings, caption, among, viewfinder, notify }: Options) {
-  const { format, mood, title, times, film, seconds, soft } = settings,
+  const { format, mood, title, times, film, seconds, soft, of } = settings,
     size = formatOf(format).size;
   const [work, setWork] = useState<Work>(null),
     leaving = useRef(new AbortController());
@@ -94,7 +94,7 @@ export function useShooting({ studio, operator, settings, caption, among, viewfi
           throw new Error('This browser cannot write H.264 films. Safari and Chrome can.');
         let shown = 0;
         const file = await recordFilm(
-          { film, size, seconds, among, soft, look: moodOf(mood).look, caption, span: { start, end } },
+          { film, size, seconds, among, soft, of, look: moodOf(mood).look, caption, span: { start, end } },
           studio!.set,
           studio!.darkroom,
           progress => {

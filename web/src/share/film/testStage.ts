@@ -127,6 +127,7 @@ export async function testSet() {
       target: new THREE.Vector3(0, 200, 0),
     } as unknown as LentScene['pose'],
     layout: {} as LentScene['layout'],
+    table: () => null,
     panels: () => panels,
     cables: layer.puppets,
     signals: () => signals,

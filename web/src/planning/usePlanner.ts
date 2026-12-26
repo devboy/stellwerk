@@ -3,6 +3,7 @@ import type {
   Case,
   Choice,
   FileContent,
+  LinkedTable,
   PlanningWorkspace,
   Project,
   RackVersion,
@@ -62,6 +63,8 @@ export type Planner = {
   takeFile(file: File, found: FileContent, seen: Project, spare?: string): Promise<boolean>;
   /** Keeps the rack of a share link as a rack of its own and opens it. */
   keepLinked(link: string, name: string): Promise<boolean>;
+  /** Takes the desk of a link over, with all its racks, as one's own. */
+  keepLinkedDesk(link: string, table: LinkedTable): Promise<boolean>;
   rename(id: string, name: string): Promise<boolean>;
   /** Deletes a variation, or a rack with its variations. It can be brought back. */
   remove(id: string): Promise<boolean>;

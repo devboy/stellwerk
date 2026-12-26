@@ -36,6 +36,42 @@ export function rackSubject(scene: LentScene, project: Project, withDesk: boolea
   return { points: [...cornersOf(rackBounds(project)), ...beside], facing: FRONT };
 }
 
+/** Of what a picture shows as a whole: the desk with all on it, or the rack at hand. */
+export type Of = 'desk' | 'rack';
+/** The whole of a picture, as the shots and films that show all of it need it. */
+export type Whole = {
+  /** What has to be in the picture; with `withBench`, also the modules beside the case that belong to the patch. */
+  body(withBench: boolean): Subject;
+  /** What has to be sharp of it, cables apart. */
+  faces(): THREE.Vector3[];
+  cables(): THREE.Vector3[];
+  /** Whether it is a desk: wide and flat, so it is seen from further above. */
+  wide: boolean;
+};
+
+/** With one rack alone, whatever is asked for is that rack. */
+export function wholeOf(scene: LentScene, project: Project, of: Of): Whole {
+  const table = scene.table(),
+    desk = table && of === 'desk' ? table : null;
+  const others = desk?.things.filter(({ atHand }) => !atHand).flatMap(({ points }) => points) ?? [];
+  const own = table && !desk ? project.patch.connections.map(({ id }) => id) : undefined;
+  return {
+    wide: !!desk,
+    body(withBench) {
+      const rack = rackSubject(scene, project, withBench);
+      return desk ? { points: [...desk.things.flatMap(({ points }) => points), ...rack.points], facing: FRONT } : rack;
+    },
+    faces: () => [...rackFaces(scene, project), ...others],
+    cables: () => cableLines(scene, own),
+  };
+}
+
+/** One thing of the desk, seen from in front and above. */
+export function thingSubject(scene: LentScene, thingId: string): Subject | null {
+  const thing = scene.table()?.things.find(({ id }) => id === thingId);
+  return thing ? { points: thing.points, facing: new THREE.Vector3(0, 1, 0.6).normalize() } : null;
+}
+
 /** Where most cables come together. */
 export function bundleSubject(scene: LentScene): Subject | null {
   const plugs = [...scene.cables().values()].flatMap(({ plugs: { from, to } }) => [from, to]);

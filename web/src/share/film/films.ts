@@ -1,18 +1,15 @@
 import * as THREE from 'three';
-import type { Endpoint } from '../../generated/contracts.ts';
 import { JACKET_RADIUS } from '../../rack3d/cableBody.ts';
 import { createNames } from '../../model/names.ts';
-import { indexProject } from '../../model/projectIndex.ts';
 import type { CaptionText } from '../darkroom/caption.ts';
 import { verticalFov, type Stand } from '../darkroom/lens.ts';
-import { jackName } from '../../model/jackName.ts';
 import type { MoodId } from '../studio/moods.ts';
 import type { Visit } from '../studio/set.ts';
 import { compose, direction, heroShot, type Side, type View } from '../studio/shots.ts';
-import { cableLines, faceGrid, facesOf, rackFaces, rackSubject } from '../studio/subjects.ts';
+import { cableLines, faceGrid, rackFaces, wholeOf, type Of } from '../studio/subjects.ts';
 import { firstPart, revealCable } from './cableReveal.ts';
 import { createNameplate } from './nameplates.ts';
-import { longestPath, stationsOf } from './signalPath.ts';
+import { deskRoute, rackRoute } from './route.ts';
 
 /** Where the camera stands, its lens, and the widest it may be opened. Focus and opening follow from what has to be sharp. */
 export type Framing = { stand: Stand; focalMm: number; widest: number };
@@ -28,7 +25,7 @@ export type FilmPlan = {
   /** What is written into the picture, if the film tells something itself. */
   words?(seconds: number): Words | null;
 };
-export type FilmOptions = { aspect: number; seconds: number; among: ReadonlySet<string> | null };
+export type FilmOptions = { aspect: number; seconds: number; among: ReadonlySet<string> | null; of: Of };
 export type FilmId = 'around' | 'patching' | 'signal' | 'world';
 export type Film = {
   id: FilmId;
@@ -78,8 +75,9 @@ const around: Film = {
   description: 'One slow move from side to side',
   seconds: 10,
   mood: 'golden',
-  plan({ scene, project }, { aspect, seconds }) {
-    const middle = compose(rackSubject(scene, project, false), { yaw: 0, pitch: 0.28 }, aspect, {
+  plan({ scene, project }, { aspect, seconds, of }) {
+    const whole = wholeOf(scene, project, of);
+    const middle = compose(whole.body(false), { yaw: 0, pitch: whole.wide ? 0.46 : 0.28 }, aspect, {
       focalMm: 50,
       stop: 2,
       fill: isTall(aspect) ? 0.88 : 0.74,
@@ -88,7 +86,7 @@ const around: Film = {
     const swing = arc(middle, { yaw: -0.72, pitch: 0.16, closer: 0.94 }, { yaw: 0.58, pitch: 0.38, closer: 1 });
     return {
       view: second => swing(glide(second / seconds)),
-      sharp: always([...rackFaces(scene, project), ...cableLines(scene)]),
+      sharp: always([...whole.faces(), ...whole.cables()]),
       stage: () => false,
     };
   },
@@ -102,10 +100,12 @@ const patching: Film = {
   description: 'Cable by cable, until the patch is complete',
   seconds: 12,
   mood: 'studio',
-  plan({ scene, project }, { aspect, seconds, among }) {
+  plan({ scene, project }, { aspect, seconds, among, of }) {
+    const whole = wholeOf(scene, project, of),
+      between = whole.wide && !among ? (scene.table()?.cables.map(({ id }) => id) ?? []) : [];
     const byTag = new Set(project.patch.paths.flatMap(({ connectionIds }) => connectionIds)),
       puppets = scene.cables();
-    const order = [...new Set([...byTag, ...project.patch.connections.map(({ id }) => id)])].filter(
+    const order = [...new Set([...byTag, ...project.patch.connections.map(({ id }) => id), ...between])].filter(
       id => puppets.has(id) && (!among || among.has(id)),
     );
     if (!order.length) return null;
@@ -114,10 +114,10 @@ const patching: Film = {
     const pause = order.length > 1 ? (time - each) / (order.length - 1) : 0;
     // Seen from further above, the rack fills more of a tall picture.
     const tall = isTall(aspect),
-      middle = compose(rackSubject(scene, project, !tall), { yaw: 0.1, pitch: tall ? 0.6 : 0.36 }, aspect, {
+      middle = compose(whole.body(!tall), { yaw: 0.1, pitch: tall || whole.wide ? 0.6 : 0.36 }, aspect, {
         focalMm: 50,
         stop: 2.8,
-        fill: tall ? 1.02 : 0.88,
+        fill: tall && !whole.wide ? 1.02 : 0.88,
         offset: [0, tall ? 0 : -0.04],
       });
     const swing = arc(
@@ -131,7 +131,7 @@ const patching: Film = {
     for (const [id, { object }] of puppets) object.visible = !order.includes(id) && !among;
     return {
       view: second => swing(glide(second / seconds)),
-      sharp: always([...rackFaces(scene, project), ...cableLines(scene, order)]),
+      sharp: always([...whole.faces(), ...cableLines(scene, order)]),
       stage(second) {
         const next = order.map((_, index) => progressOf(index, second));
         const moved = next.map((progress, index) => progress !== shown[index]);
@@ -154,6 +154,8 @@ const SIGNAL = {
   through: 0.55,
   calm: 0.55,
   away: 430,
+  /** Things are larger than modules and further apart, and a cable behind them is looked at from over them. */
+  overDesk: { away: 820, pitch: 0.95 },
   side: { yaw: 0.26, pitch: 0.62 } satisfies Side,
 };
 /** Drawn just outside the jacket, bright enough for the finish to let it shine. */
@@ -180,24 +182,19 @@ function createLight(parent: THREE.Object3D, color: string) {
 const signal: Film = {
   id: 'signal',
   name: 'Following a signal',
-  description: 'From module to module, along the cables',
+  description: 'From one to the next, along the cables',
   seconds: 14,
   mood: 'night',
-  plan({ scene, project, props }, { aspect, seconds, among }) {
+  plan({ scene, project, props }, { aspect, seconds, among, of }) {
     const puppets = scene.cables(),
-      { placements, definitionOf } = indexProject(project),
-      names = createNames(project);
-    const jackOf = ({ instanceId, portId }: Endpoint) => jackName(definitionOf(instanceId), portId);
-    const path = stationsOf(
-      longestPath(project, among).filter(({ id }) => puppets.has(id)),
-      SIGNAL.stations,
-      id => placements.has(id),
-    );
+      whole = wholeOf(scene, project, of),
+      overDesk = whole.wide && !among ? deskRoute(scene, SIGNAL.stations) : [],
+      path = overDesk.length ? overDesk : rackRoute(scene, project, among, SIGNAL.stations);
     if (!path.length) return null;
     const travel = seconds - SIGNAL.before - SIGNAL.after - SIGNAL.through * (path.length - 1);
     // Long cables take longer, but not in proportion: a short one would flash by.
     const weights = path.map(({ id }) => Math.sqrt(new THREE.CatmullRomCurve3([...puppets.get(id)!.line]).getLength())),
-      whole = weights.reduce((sum, weight) => sum + weight, 0);
+      total = weights.reduce((sum, weight) => sum + weight, 0);
     const stretches: Stretch[] = [];
     let at = SIGNAL.before;
     path.forEach(({ id }, index) => {
@@ -207,7 +204,7 @@ const signal: Film = {
         stretches.push({ points: [before.points.at(-1)!, line[0]!], cableId: null, from: at, to: at + SIGNAL.through });
         at += SIGNAL.through;
       }
-      const time = (travel * weights[index]!) / whole;
+      const time = (travel * weights[index]!) / total;
       stretches.push({ points: line, cableId: id, from: at, to: at + time });
       at += time;
     });
@@ -229,8 +226,9 @@ const signal: Film = {
       }
       return sum.divideScalar(total);
     };
-    const ending = heroShot(scene, project, aspect),
-      distance = SIGNAL.away,
+    const ending = heroShot(scene, project, aspect, of),
+      distance = overDesk.length ? SIGNAL.overDesk.away : SIGNAL.away,
+      pitch = overDesk.length ? SIGNAL.overDesk.pitch : SIGNAL.side.pitch,
       last = stretches.at(-1)!.to;
     const lights = path.map(({ id, color }) => ({ id, light: createLight(props, color ?? '#ffffff') }));
     const ids = new Set(path.map(({ id }) => id));
@@ -238,21 +236,15 @@ const signal: Film = {
     let still = false;
     const stretchAt = (second: number) =>
       path.findIndex(({ id }) => second <= stretches.find(({ cableId }) => cableId === id)!.to + SIGNAL.through / 2);
-    // The modules of the case stay sharp throughout, and whatever stands beside it while the signal is on its way there.
+    // The modules of the case stay sharp throughout.
     const always = [...rackFaces(scene, project), ...cableLines(scene, ids)];
-    const sharp = path.map(({ from, to }) => [
-      ...always,
-      ...facesOf(
-        scene,
-        [from.instanceId, to.instanceId].filter(id => !placements.has(id)),
-      ),
-    ]);
+    const sharp = path.map(({ faces }) => [...always, ...faces]);
     return {
       sharp: second => sharp[stretchAt(second)] ?? always,
       view(second) {
         const target = calmPlaceAt(second),
           turn = SIGNAL.side.yaw * Math.cos((second / seconds) * Math.PI * 1.2);
-        const eye = direction({ yaw: turn, pitch: SIGNAL.side.pitch }).multiplyScalar(distance).add(target),
+        const eye = direction({ yaw: turn, pitch }).multiplyScalar(distance).add(target),
           back = smootherstep(second, last + 0.1, seconds - 0.25);
         return {
           stand: { eye: eye.lerp(ending.stand.eye, back), target: target.lerp(ending.stand.target, back), rollRad: 0 },
@@ -277,11 +269,7 @@ const signal: Film = {
           smoothstep(second, from - 0.25, from + 0.1),
           1 - smoothstep(second, to - 0.05, to + SIGNAL.through / 2),
         );
-        return {
-          title: `${names.module(cable.from.instanceId)} → ${names.module(cable.to.instanceId)}`,
-          detail: `${jackOf(cable.from)} to ${jackOf(cable.to)}`,
-          opacity,
-        };
+        return { title: cable.title, detail: cable.detail, opacity };
       },
     };
   },
@@ -308,7 +296,8 @@ const world: Film = {
     const signals = scene.signals();
     if (!signals) return null;
     for (const [id, cable] of scene.cables()) cable.emphasis(!among || among.has(id) ? 1 : 0);
-    const rack = heroShot(scene, project, aspect),
+    // The patch leaves the rack at hand, so that is what it starts from.
+    const rack = heroShot(scene, project, aspect, 'rack'),
       corners = signals.corners(),
       whole = compose({ points: corners }, WORLD.side, aspect, { focalMm: 40, stop: 4, fill: 0.9 });
     const names = createNames(project),

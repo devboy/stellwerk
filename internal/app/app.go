@@ -418,11 +418,11 @@ func (a App) AddVersion(_ context.Context, q contract.VersionCopy) (contract.Pla
 	}
 	switch {
 	case q.Link != "":
-		linked, _, err := a.linked(q.Link)
+		linked, err := a.linked(q.Link, q.Member)
 		if err != nil {
 			return contract.PlanningState{}, err
 		}
-		return planned(a.ports.Versions.Import(q.Name, q.Revision, linked))
+		return planned(a.ports.Versions.Import(q.Name, q.Revision, linked.Project))
 	case q.YAML != "":
 		opened, err := project.DecodeYAML([]byte(q.YAML))
 		if err != nil {

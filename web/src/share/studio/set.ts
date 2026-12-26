@@ -36,7 +36,7 @@ export type PhotoSet = {
 };
 
 /** Belongs to the interface, not to the rack: nobody photographs their cable holder. */
-const BEHIND_THE_SCENES = ['cable-stand', 'jack-lights'];
+const BEHIND_THE_SCENES = ['cable-stand', 'jack-lights', 'desk-overlay'];
 
 export function createPhotoSet(scene: LentScene, project: Project): PhotoSet {
   const lamps = createLamps(scene),

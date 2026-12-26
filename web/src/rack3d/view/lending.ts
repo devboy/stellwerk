@@ -6,6 +6,8 @@ import { lendScene, type Costume, type LentScene, type LentSignals } from '../le
 import type { Room } from '../room.ts';
 import type { Look } from './look.ts';
 import { endpointOf } from './deskEnds.ts';
+import type { DeskThings } from './deskThings.ts';
+import { lentTable } from './lentTable.ts';
 import type { Pipeline } from './pipeline.ts';
 import type { RackModel } from './rackModel.ts';
 import type { SpecialViews } from './specialViews.ts';
@@ -73,6 +75,7 @@ export type LendingParts = {
   cables: CableLayer;
   stand: CableStand;
   model: RackModel;
+  things: DeskThings;
   surroundings: Surroundings;
   look: Look;
   views: SpecialViews;
@@ -100,6 +103,7 @@ export function createLending(parts: LendingParts) {
       cables,
       stand,
       model,
+      things,
       surroundings,
       look,
       views,
@@ -168,6 +172,7 @@ export function createLending(parts: LendingParts) {
       pose: rig.pose,
       layout: () => surroundings.layout,
       panels: () => model.panels,
+      table: () => lentTable(own().desk, things.standing()),
       lighting: room.lighting,
       collectShadowCasters: room.collectShadowCasters,
       follow: attention.follow,

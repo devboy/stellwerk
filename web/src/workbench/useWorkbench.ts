@@ -23,6 +23,7 @@ import { stepBack } from './back';
 import { handMoves } from './handSteps';
 import { useLit } from './useLit';
 import { useDesk } from '../desk/useDesk';
+import { useLookedAtDesk } from '../desk/useLookedAtDesk';
 
 /** Holds together what the studio is about: the open project, the hand, the selection, the camera and what is open above the rack. */
 export function useWorkbench(store: ReturnType<typeof useProject>) {
@@ -76,7 +77,8 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     select,
     onChange: showing.clear,
   });
-  const desk = useDesk({
+  const lookedAt = useLookedAtDesk(shown?.table);
+  const ownDesk = useDesk({
     store,
     hand,
     selected,
@@ -89,6 +91,8 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     change: editing.change,
     changeDesk: editing.changeDesk,
   });
+  // What is only looked at takes the place of one's own desk.
+  const desk = lookedAt ? { ...ownDesk, scene: lookedAt } : ownDesk;
   /** A sheet waits under the focus, and what it shows with it. */
   const aside = sheet !== frontSheet;
   const lost = view === '3D' && !reports.rackInView;
@@ -154,6 +158,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
         undo: () => fromHand(editing.undo),
         redo: () => fromHand(editing.redo),
         document,
+        deskId: ownDesk.scene && !shown ? (store.desk?.desk.id ?? null) : null,
         reload: load,
         patchName: shown?.name ?? pluggedIn ?? document?.name ?? patchName(saved.name),
         openDocument(next) {

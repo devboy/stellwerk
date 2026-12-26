@@ -1,0 +1,45 @@
+import { useMemo } from 'react';
+import { useGear } from '../client/gear.ts';
+import type { LinkedTable } from '../generated/contracts.ts';
+import type { DeskScene } from '../views/desk.ts';
+import { partsOf, standingOf } from './layout.ts';
+import { cableViews, thingViews } from './sceneViews.ts';
+import { useFootprints } from './useFootprints.ts';
+
+const nothing = () => {};
+
+/** The desk of somebody else, to look at: it shows everything and lets nothing be done. Null while there is none. */
+export function useLookedAtDesk(table: LinkedTable | undefined): DeskScene | null {
+  const catalog = useGear(!!table);
+  const gear = useMemo(() => new Map(catalog.map(device => [device.id, device])), [catalog]);
+  const racks = useMemo(() => new Map(Object.entries(table?.racks ?? {})), [table]);
+  const footprints = useFootprints(racks);
+  return useMemo(() => {
+    if (!table) return null;
+    const { things, cables, size } = table.desk,
+      standing = standingOf(things, gear, footprints, rack => racks.get(rack)!.name),
+      atHand = standing.find(({ thing }) => thing.rack);
+    // Until every case is measured there is nothing to stand anything beside.
+    if (!atHand || standing.length < things.length) return null;
+    return {
+      things: thingViews({ standing, gear, racks, aimed: null, valuesOf: (_, kept) => kept }),
+      atHand: atHand.thing.id,
+      cables: cableViews(cables, partsOf(things, racks, gear)),
+      selectedThing: null,
+      selectedCable: null,
+      chosen: null,
+      raised: null,
+      inHand: null,
+      cableInHand: null,
+      size: size ?? null,
+      invites: () => false,
+      onDeskClick: nothing,
+      onDeskPoint: nothing,
+      deskTurnOf: () => null,
+      onTakeThing: nothing,
+      onAimThing: nothing,
+      onPutThing: nothing,
+      onPutBackThing: nothing,
+    };
+  }, [table, gear, racks, footprints]);
+}

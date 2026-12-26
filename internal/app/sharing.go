@@ -23,36 +23,55 @@ func (a App) shown(id string) (project.Project, error) {
 	return p, nil
 }
 
-// linked reads a link over the modules of the current rack and of the library.
-func (a App) linked(code string) (project.Project, []string, error) {
+// linked reads a link over the modules of the current rack and of the library. member names the rack that is meant of the
+// link of a desk; without one it is the first that stands on it.
+func (a App) linked(code, member string) (contract.LinkedRack, error) {
 	current, err := a.shown("")
 	if err != nil {
-		return project.Project{}, nil, err
+		return contract.LinkedRack{}, err
 	}
 	current, err = a.withLibrary(current, sharelink.Modules(code))
 	if err != nil {
-		return project.Project{}, nil, err
+		return contract.LinkedRack{}, err
 	}
-	p, standIns, err := sharelink.Decode(code, current.Definitions)
+	if !sharelink.IsDesk(code) {
+		p, standIns, err := sharelink.Decode(code, current.Definitions)
+		if err != nil {
+			return contract.LinkedRack{}, contract.Because(contract.Invalid, err)
+		}
+		p, err = a.followed(p)
+		return contract.LinkedRack{Project: p, StandIns: standIns}, err
+	}
+	table, standIns, err := sharelink.DecodeDesk(code, current.Definitions)
 	if err != nil {
-		return project.Project{}, nil, contract.Because(contract.Invalid, err)
+		return contract.LinkedRack{}, contract.Because(contract.Invalid, err)
 	}
-	p, err = a.followed(p)
-	return p, standIns, err
+	for name, p := range table.Racks {
+		if table.Racks[name], err = a.followed(p); err != nil {
+			return contract.LinkedRack{}, err
+		}
+	}
+	for _, thing := range table.Desk.Things {
+		if thing.Rack != "" && (member == "" || member == thing.Rack) {
+			return contract.LinkedRack{Project: table.Racks[thing.Rack], StandIns: standIns, Table: &contract.LinkedTable{Desk: table.Desk, Racks: table.Racks}}, nil
+		}
+	}
+	return contract.LinkedRack{}, contract.Refuse(contract.Invalid, "The link has no such rack.")
 }
 
 func (a App) MakeLink(_ context.Context, q contract.LinkOrder) (contract.Link, error) {
-	p, err := a.shown(q.Rack)
+	var (
+		code     string
+		standIns []string
+		err      error
+	)
+	if q.Desk != "" {
+		code, standIns, err = a.deskLink(q.Desk, q.Notes)
+	} else {
+		code, standIns, err = a.rackLink(q.Rack, q.Notes)
+	}
 	if err != nil {
 		return contract.Link{}, err
-	}
-	published, err := a.published(library.Used(p.Instances))
-	if err != nil {
-		return contract.Link{}, err
-	}
-	code, standIns, err := sharelink.Encode(p, published, q.Notes)
-	if err != nil {
-		return contract.Link{}, contract.Because(contract.Invalid, err)
 	}
 	if standIns == nil {
 		standIns = []string{}
@@ -60,9 +79,51 @@ func (a App) MakeLink(_ context.Context, q contract.LinkOrder) (contract.Link, e
 	return contract.Link{Code: code, StandIns: standIns}, nil
 }
 
+func (a App) rackLink(id string, notes bool) (string, []string, error) {
+	p, err := a.shown(id)
+	if err != nil {
+		return "", nil, err
+	}
+	published, err := a.published(library.Used(p.Instances))
+	if err != nil {
+		return "", nil, err
+	}
+	code, standIns, err := sharelink.Encode(p, published, notes)
+	if err != nil {
+		return "", nil, contract.Because(contract.Invalid, err)
+	}
+	return code, standIns, nil
+}
+
+func (a App) deskLink(id string, notes bool) (string, []string, error) {
+	d, err := a.keptDesk(id)
+	if err != nil {
+		return "", nil, err
+	}
+	racks, used := map[string]project.Project{}, []project.Instance{}
+	for _, thing := range d.Things {
+		if thing.Rack == "" {
+			continue
+		}
+		p, err := a.shown(thing.Rack)
+		if err != nil {
+			return "", nil, err
+		}
+		racks[thing.Rack], used = p, append(used, p.Instances...)
+	}
+	published, err := a.published(library.Used(used))
+	if err != nil {
+		return "", nil, err
+	}
+	code, standIns, err := sharelink.EncodeDesk(d, racks, published, notes)
+	if err != nil {
+		return "", nil, contract.Because(contract.Invalid, err)
+	}
+	return code, standIns, nil
+}
+
 func (a App) ReadLink(_ context.Context, q contract.LinkCode) (contract.LinkedRack, error) {
-	p, standIns, err := a.linked(q.Code)
-	return contract.LinkedRack{Project: p, StandIns: standIns}, err
+	return a.linked(q.Code, "")
 }
 
 func (a App) WritePage(_ context.Context, q contract.PageRequest) (contract.Page, error) {
