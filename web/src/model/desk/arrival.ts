@@ -2,8 +2,19 @@
  * A desk from a file beside one's own: which desk it meets, how it stands here, what differs, and the changes that make
  * one's own the same. It knows nothing of files or views.
  */
-import type { Desk, DeskCable, DeskEnd, DeskOp, Project, Thing } from '../../generated/contracts.ts';
+import {
+  DESK_FORMAT,
+  type Desk,
+  type DeskCable,
+  type DeskEnd,
+  type DeskOp,
+  type Project,
+  type Thing,
+} from '../../generated/contracts.ts';
 import { portAt, sameEnd, type DeskParts } from './cables.ts';
+
+/** A desk before anything is put on it. */
+export const emptyDesk = (id: string): Desk => ({ format: DESK_FORMAT, id, things: [], cables: [] });
 
 /** Of one's desks the one that holds most of the racks theirs are here; theirs meets none if none holds any. */
 export function meetingDesk(desks: readonly Desk[], racks: ReadonlySet<string>): Desk | null {

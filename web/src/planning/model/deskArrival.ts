@@ -1,6 +1,13 @@
 /** A desk with its racks as it came in a file, what is chosen about it, and what that amounts to here. */
 import type { Desk, DeskOp, FileContent, Gear, Project } from '../../generated/contracts.ts';
-import { asHere, deskDifferences, deskOps, meetingDesk, type DeskDifference } from '../../model/desk/arrival.ts';
+import {
+  asHere,
+  emptyDesk,
+  deskDifferences,
+  deskOps,
+  meetingDesk,
+  type DeskDifference,
+} from '../../model/desk/arrival.ts';
 
 /** What becomes of one rack of the file: the file's takes one's own place, or stands beside it, or stays out. */
 export type RackChoice = 'take' | 'variation' | 'keep';
@@ -64,7 +71,7 @@ export function onOwnDesk(arrival: DeskArrival): DeskDifference[] {
 /** The changes of the desk for what was chosen, and the desk they are made on. */
 export function deskStep(arrival: DeskArrival, takesDesk: boolean, came: ReadonlyMap<string, string>, id: string) {
   const { mine, next } = deskHere(arrival, came, id),
-    before = mine ?? { format: next.format, id, things: [], cables: [] };
+    before = mine ?? emptyDesk(id);
   const ops: DeskOp[] = takesDesk || !mine ? deskOps(before, next) : [];
   return { desk: before.id, ops, members: next.things.flatMap(thing => thing.rack ?? []) };
 }
