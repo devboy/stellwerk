@@ -12,6 +12,8 @@ import './casing.css';
 
 /** How far outside the case the handles stand, in interface pixels. */
 const OUT_PX = 26;
+/** The minus of a row stands further out than the plus between two, so that a low row has room for both. */
+const MINUS_PX = OUT_PX + 34;
 /** How far the format of a 1U row stands inside its right end. */
 const INSIDE_PX = 8;
 
@@ -78,7 +80,10 @@ function AddRow({
       onPointerLeave={event => {
         if (!event.currentTarget.contains(document.activeElement)) onGap(false);
       }}
-      onFocus={() => onGap(true)}
+      // A click leaves the focus on the +, which must not leave the gap lit.
+      onFocus={event => {
+        if (event.target.matches(':focus-visible')) onGap(true);
+      }}
       onBlur={leave}
     >
       <MenuButton label={name} icon="plus" align="start" entries={entries} />
@@ -97,6 +102,7 @@ function FormatChoice({ format, onFormat }: { format: ShallowFormat; onFormat(fo
           label: formatName(option),
           group: 'Two 1U heights that don’t swap. Check your case.',
           checked: option === format,
+          find: true,
           run: () => onFormat(option),
         }))}
       >
@@ -127,6 +133,8 @@ export function CaseHandles({
     bands = useRef(new Map<number, HTMLElement | SVGElement>()),
     formats = useRef(new Map<string, HTMLElement | SVGElement>()),
     minus = useRef(new Map<string, HTMLElement | SVGElement>());
+  /** Puts the keyboard at the + of this place, once the rows have changed. */
+  const goTo = (at: number) => requestAnimationFrame(() => gaps.current.get(at)?.querySelector('button')?.focus());
   const rowsNow = useRef(rows);
   rowsNow.current = rows;
   const places = useRef<ReturnType<typeof handlePlaces>>(null),
@@ -137,7 +145,7 @@ export function CaseHandles({
     places.current?.ends.forEach((ends, index) =>
       minus.current
         .get(rowsNow.current[index]?.id ?? '')
-        ?.toggleAttribute('data-near', onRow(pointer.current, ends, scaled(OUT_PX * 2))),
+        ?.toggleAttribute('data-near', onRow(pointer.current, ends, scaled(MINUS_PX + OUT_PX))),
     );
   };
   useEffect(
@@ -171,7 +179,7 @@ export function CaseHandles({
           );
         });
         next.ends.forEach(({ left, right }, index) => {
-          place(minus.current.get(reported[index]!.id), beside(left, scaled(OUT_PX)));
+          place(minus.current.get(reported[index]!.id), beside(left, scaled(MINUS_PX)));
           place(formats.current.get(reported[index]!.id), beside(right, scaled(INSIDE_PX)));
         });
         point();
@@ -265,7 +273,7 @@ export function CaseHandles({
             const row = rows[at],
               before = rows[at - 1];
             return (
-              <Fragment key={at}>
+              <Fragment key={row?.id ?? 'end'}>
                 <div ref={kept(gaps, at)} className="case-place">
                   <AddRow
                     name={`Add a row ${!before ? 'on top' : !row ? `below ${before.label}` : `between ${before.label} and ${row.label}`}`}
@@ -274,6 +282,8 @@ export function CaseHandles({
                     onAdd={format => {
                       bands.current.get(at)?.removeAttribute('data-shown');
                       onAddRow(at, format);
+                      // On top of the new row, so that its format and minus come next.
+                      goTo(at);
                     }}
                   />
                 </div>
@@ -288,7 +298,11 @@ export function CaseHandles({
                       type="button"
                       aria-label={`Remove ${row.label}`}
                       title={`Remove ${row.label}`}
-                      onClick={() => onRemoveRow(row.id)}
+                      onClick={event => {
+                        onRemoveRow(row.id);
+                        // By keyboard one goes on at the + of the place the row was, not at another row's minus.
+                        if (!event.detail) goTo(at);
+                      }}
                     >
                       <i />
                     </button>

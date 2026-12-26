@@ -4,7 +4,7 @@ import { planPlacement } from './placementPlan.ts';
 import { groupPlacement, HAND_BANK, ladder, mounts } from './placement.ts';
 import { indexProject } from './projectIndex.ts';
 import { takenUp, withOfferedRows } from './offeredRows.ts';
-import { formatOf } from './rowFormat.ts';
+import { formatOf, takes } from './rowFormat.ts';
 
 export type Point = { x: number; y: number };
 
@@ -208,11 +208,16 @@ function lackingSpace(project: Project, hand: ModulesInHand, aim: Extract<Aim, {
     members = new Set(hand.ids);
   const width = (id: string) => definitionOf(id)?.hp ?? 0;
   const lined = linedUp(project, hand, aim.xHp);
-  // In a row of another format it is not the space that is lacking.
-  if (!ladder(lined, members).some(row => row.id === aim.rowId)) return null;
+  const { placements } = groupPlacement(lined, members, hand.leader, aim.rowId, aim.xHp);
+  // Where one would stand in a row of another format, it is not the space that is lacking.
+  const misfit = placements.some(({ instanceId, rowId }) => {
+    const definition = definitionOf(instanceId);
+    return definition && !takes(rows.get(rowId)!, definition);
+  });
+  if (misfit) return null;
   for (const { id, label, capacityHp } of rows.values()) {
-    const wanted = groupPlacement(lined, members, hand.leader, aim.rowId, aim.xHp)
-      .placements.filter(({ rowId }) => rowId === id)
+    const wanted = placements
+      .filter(({ rowId }) => rowId === id)
       .reduce((sum, { instanceId }) => sum + width(instanceId), 0);
     const others = project.case.placements
       .filter(({ rowId, instanceId }) => rowId === id && !members.has(instanceId))
