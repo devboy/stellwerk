@@ -98,6 +98,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     changeDesk: editing.changeDesk,
     canChange,
     in3D: view === '3D',
+    pointsHolder: () => reports.pointed()?.target.on === 'holder',
   });
   // What is only looked at takes the place of one's own desk.
   const desk = lookedAt ? { ...ownDesk, scene: lookedAt } : ownDesk;

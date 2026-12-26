@@ -64,6 +64,7 @@ type Options = {
   /** False also while another rack is being opened. */
   canChange: boolean;
   in3D: boolean;
+  pointsHolder(): boolean;
   changeDesk(
     work: (operations: Pick<Store, 'changeDesk' | 'changeBoth' | 'changeTogether'>) => Promise<boolean>,
   ): Promise<boolean>;
@@ -334,6 +335,7 @@ export function useDesk(options: Options) {
       shown,
       quiet,
       lookOnly,
+      pointsHolder: options.pointsHolder,
       closeUp,
       hand: hand.hand.kind,
       held: thingHand.now?.thing.id ?? null,

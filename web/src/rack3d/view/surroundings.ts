@@ -169,7 +169,7 @@ export function createSurroundings({
       }
       return moved;
     },
-    studio: () => (desk() && layout ? studioBodies(layout, stand.bounds().applyMatrix4(holder.matrixWorld)) : []),
+    studio: () => (desk() && layout ? studioBodies(layout) : []),
     holderApart: () => stand.apart(),
     holderBounds: () => stand.bounds().applyMatrix4(holder.matrixWorld),
     get obstacles() {
