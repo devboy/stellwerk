@@ -10,10 +10,12 @@ function renderSpan(
   start: CableAnchor,
   end: CableAnchor,
   routeIndex = 0,
-  obstacles: Parameters<ReturnType<ReturnType<typeof createCableFactory>['create']>['route']>[3] = [],
+  obstacles: Parameters<
+    ReturnType<ReturnType<ReturnType<typeof createCableFactory>['createSet']>['create']>['route']
+  >[3] = [],
 ) {
   const factory = createCableFactory();
-  const render = factory.create();
+  const render = factory.createSet().create();
   render.route(start, end, routeIndex, obstacles);
   render.style('#d94f68', true);
   const mesh = render.object.getObjectByName('cable-span') as THREE.Mesh;

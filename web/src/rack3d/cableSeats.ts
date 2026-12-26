@@ -35,6 +35,8 @@ export function seatCables(
   jacks: ReadonlyMap<string, CableAnchor>,
   hand?: CableInHand | null,
   knobs: readonly Solid[] = [],
+  /** Where the thing with these jacks stands. */
+  standsAt: (instanceId: string) => THREE.Matrix4 | null = () => null,
 ): CableSeats {
   const stacks = new Map<string, string[]>();
   for (const cable of connections)
@@ -89,7 +91,7 @@ export function seatCables(
     (['from', 'to'] as const).flatMap(side => {
       const plug = covered.get(seatKey(cable.id, side));
       const toward = jacks.get(endpointKey(cable[side === 'from' ? 'to' : 'from']))?.position ?? null;
-      return plug ? [{ ...plug, toward }] : [];
+      return plug ? [{ ...plug, toward, stand: standsAt(cable[side].instanceId) }] : [];
     }),
   );
   for (const [key, exit] of chooseExits(inOrder, columns, knobs)) plugs.set(key, { ...plugs.get(key)!, exit });

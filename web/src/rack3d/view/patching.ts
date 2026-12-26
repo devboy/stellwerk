@@ -8,7 +8,7 @@ import type { DeskScene } from '../../views/desk.ts';
 import { scoped, unscoped } from '../../model/desk/ends.ts';
 import { deskConnections, LOOSE } from '../../model/desk/wiring.ts';
 import type { DeskOverlay } from '../desk/overlay.ts';
-import type { DeskThings } from './deskThings.ts';
+import type { DeskThings, Standing } from './deskThings.ts';
 import type { SpeakerJacks } from './speakerJacks.ts';
 import { plugTail } from '../cableBody.ts';
 import type { CableLayer } from '../cableLayer.ts';
@@ -18,6 +18,7 @@ import type { CableStand } from '../cableStand.ts';
 import { handPose } from '../handPose.ts';
 import type { HeldCable } from '../heldCable.ts';
 import type { LitJack } from '../jackLights.ts';
+import { createCableFrames, sharedFrame, type CableFrame } from '../cableFrames.ts';
 import { barSolid, type Obstacle } from '../obstacles.ts';
 import { partSolids, knobSolids } from '../partObstacles.ts';
 import type { PickPanel, Picker } from '../picker.ts';
@@ -83,6 +84,7 @@ export function createPatching({
   /** Where the jacks are when every module is where it belongs. Cables hang from there, whatever is shown. */
   let homeAnchors: ReadonlyMap<string, CableAnchor> = new Map();
   let seats: CableSeats = seatCables([], anchors);
+  const frames = createCableFrames();
   /** Pointing somewhere else changes none of the inviting jacks, so they are kept. */
   let known: { hand: CableInHand; project: Project; seats: CableSeats; among: string; jacks: LitJack[] } | null = null;
 
@@ -162,6 +164,14 @@ export function createPatching({
     ];
   };
 
+  /** The thing of the desk this id of the scene is on; none for the speakers and for loose ends. */
+  const thingOf = (instanceId: string) => {
+    const { desk } = props();
+    if (!desk) return things.standing()[0];
+    if (instanceId === SPEAKERS || instanceId === LOOSE) return undefined;
+    return things.of(unscoped(instanceId).thing ?? (deviceOf(desk, instanceId) ? instanceId : desk.atHand));
+  };
+
   return {
     anchors,
     seats: () => seats,
@@ -172,7 +182,8 @@ export function createPatching({
       model.modules.collectAnchors(anchors);
       if (desk) collectDesk(desk);
       const knobs = knobSolids(jackPanels());
-      seats = seatCables(connections, anchors, held.shows(cableInHand) ? cableInHand : null, knobs);
+      const standsAt = (instanceId: string) => thingOf(instanceId)?.unit.object.matrixWorld ?? null;
+      seats = seatCables(connections, anchors, held.shows(cableInHand) ? cableInHand : null, knobs, standsAt);
       const handed = held.sync({
         project,
         hand: cableInHand,
@@ -182,32 +193,42 @@ export function createPatching({
         animated: animations,
         holderPlug: stand.plug,
       });
-      if (handed) seats = seatCables(connections, anchors, null, knobs);
+      if (handed) seats = seatCables(connections, anchors, null, knobs, standsAt);
       counts.sync(seats);
       counts.object.visible = presentation.cables === 'all';
       const inHand = held.shows(cableInHand) && cableInHand?.kind === 'replug' ? cableInHand.cableId : null;
       if (atHome) homeAnchors = new Map(anchors);
       const unsettled = atHome ? moving() : null,
         carried = desk?.inHand?.thing;
-      /** Whether this end is on the way: its module is, or the thing it is on is in the hand. */
-      const onTheWay = ({ instanceId }: Endpoint) =>
-        !!unsettled?.has(instanceId) ||
-        (!!carried &&
-          (unscoped(instanceId).thing ?? (deviceOf(desk!, instanceId) ? instanceId : desk!.atHand)) === carried);
-      const loose = new Set(
-        unsettled?.size || carried
-          ? connections.filter(({ from, to }) => onTheWay(from) || onTheWay(to)).map(({ id }) => id)
-          : [],
-      );
+      const endsOn = (matches: (end: Endpoint) => boolean) =>
+        new Set(connections.filter(({ from, to }) => matches(from) || matches(to)).map(({ id }) => id));
+      /** Cables at modules that are on their way hang loosely. */
+      const loose: ReadonlySet<string> = unsettled?.size
+        ? endsOn(({ instanceId }) => unsettled.has(instanceId))
+        : new Set();
+      /** Whether this is on a thing that is carried or still on its way down. */
+      const aloft = ({ instanceId }: Endpoint) => {
+        const id = thingOf(instanceId)?.id;
+        return !!id && (id === carried || overlay.liftOf(id) > 0);
+      };
+      const stretched: ReadonlySet<string> = desk ? endsOn(aloft) : new Set();
+      const resting = atHome && handOf(props()) !== 'modules' && !resizingCase && !carried;
+      const framed = new Map<Standing['unit'], CableFrame>();
+      const frameAt = ({ instanceId }: Endpoint) => {
+        const unit = thingOf(instanceId)?.unit;
+        if (!unit) return null;
+        let frame = framed.get(unit);
+        if (!frame) framed.set(unit, (frame = frames.of(unit, resting)));
+        return frame;
+      };
       cables.sync({
         connections,
+        frame: ({ from, to }) => sharedFrame(frameAt(from), frameAt(to)),
+        stretched,
         seats: atHome
           ? seats
-          : seatCables(connections, homeAnchors, held.shows(cableInHand) ? cableInHand : null, knobs),
-        obstacles:
-          atHome && handOf(props()) !== 'modules' && !resizingCase && !carried
-            ? surroundings.restingObstacles()
-            : surroundings.hungOver,
+          : seatCables(connections, homeAnchors, held.shows(cableInHand) ? cableInHand : null, knobs, standsAt),
+        obstacles: resting ? surroundings.restingObstacles() : surroundings.hungOver,
         floors: cableFloors(
           surroundings.layout,
           things.standing().flatMap(({ unit }) => [...unit.footprint().beside.gear.values()]),

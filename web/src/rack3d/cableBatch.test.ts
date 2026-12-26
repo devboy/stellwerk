@@ -9,10 +9,11 @@ const jack = (x: number) => ({ position: new THREE.Vector3(x, 0, 0), normal: new
 
 test('each cable is drawn once: with the solid or the see-through ones, or by itself while outlined', () => {
   const factory = createCableFactory(),
+    set = factory.createSet(),
     scene = new THREE.Group();
-  scene.add(factory.together);
+  scene.add(set.together);
   const cables = [500, 1500, 2500].map(x => {
-    const cable = factory.create();
+    const cable = set.create();
     cable.route(jack(x), jack(x + 100), 0);
     scene.add(cable.object);
     return cable;
@@ -21,7 +22,7 @@ test('each cable is drawn once: with the solid or the see-through ones, or by it
   const drawn = () => {
     scene.updateMatrixWorld();
     const ways = { solid: [] as number[], through: [] as number[] };
-    for (const object of factory.together.getObjectsByProperty('isMesh', true)) {
+    for (const object of set.together.getObjectsByProperty('isMesh', true)) {
       const mesh = object as THREE.Mesh;
       if (mesh instanceof THREE.InstancedMesh || (mesh.material as THREE.Material).colorWrite === false) continue;
       const points = mesh.geometry.getAttribute('position'),
