@@ -1,0 +1,157 @@
+{
+  "id": "plum-audio/rect",
+  "manufacturer": "Plum Audio",
+  "model": "RECT",
+  "aliases": [
+    "RECT (Black Panel)",
+    "RECT (Silver Panel)"
+  ],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 39.65,
+  "depthMm": 20,
+  "description": "Rectifier, combiner and inverter: half- and full-wave outputs for a positive and a negative section, their sum, and its inverted copy. With one signal patched it is also a plain inverter and breaks the wave into all its parts.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 17,
+    "minus12Ma": 17,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.plum-audio.com/product-page/rect",
+    "label": "Maker product page: 10 HP Intellijel 1U, 20 mm deep, +12 V 17 mA, -12 V 17 mA, silver or black faceplate"
+  },
+  "ports": [
+    {
+      "id": "posIn",
+      "label": "Positive In",
+      "xMm": 6.0,
+      "yMm": 13.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "inverted",
+      "label": "Inverted Combined",
+      "xMm": 18.2,
+      "yMm": 13.3,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "negIn",
+      "label": "Negative In",
+      "xMm": 32.8,
+      "yMm": 13.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 120
+    },
+    {
+      "id": "combined",
+      "label": "Combined",
+      "xMm": 45.0,
+      "yMm": 13.3,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "posHalf",
+      "label": "Positive Half",
+      "xMm": 6.1,
+      "yMm": 26.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 10
+    },
+    {
+      "id": "posFull",
+      "label": "Positive Full",
+      "xMm": 18.3,
+      "yMm": 26.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "negHalf",
+      "label": "Negative Half",
+      "xMm": 33.0,
+      "yMm": 26.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "negFull",
+      "label": "Negative Full",
+      "xMm": 44.9,
+      "yMm": 26.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 70
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.plum-audio.com/product-page/rect",
+      "label": "Maker product page: 10 HP Intellijel 1U, 20 mm deep, +12 V 17 mA, -12 V 17 mA, silver or black faceplate"
+    },
+    {
+      "url": "https://www.plum-audio.com/1u",
+      "label": "Maker 1U list: this module is for the Intellijel 1U row"
+    }
+  ],
+  "screws": [
+    {
+      "x": 4.8,
+      "y": 2.9
+    },
+    {
+      "x": 45.6,
+      "y": 2.9
+    },
+    {
+      "x": 4.8,
+      "y": 36.9
+    },
+    {
+      "x": 45.6,
+      "y": 36.9
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver"
+}

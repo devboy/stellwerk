@@ -2,7 +2,7 @@
   "id": "pulp-logic/cyclic-skew",
   "manufacturer": "Pulp Logic",
   "model": "Cyclic Skew",
-  "aliases": ["Cyclic-Skew", "Cyclic Skew Tile", "Cyclic Skew black", "Cyclic Skew silver", "Voltage Block", "333"],
+  "aliases": ["Cyclic-Skew", "Cyclic Skew Tile", "Cyclic Skew black", "Cyclic Skew silver"],
   "variant": "",
   "hp": 12,
   "panelHeightMm": 43.18,

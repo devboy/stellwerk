@@ -1,0 +1,144 @@
+{
+  "id": "flame/c-1u-knobrekorder",
+  "manufacturer": "Flame",
+  "model": "C-1U Knobrekorder",
+  "aliases": [
+    "C-1U Knob Recorder",
+    "C1U"
+  ],
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 39.65,
+  "depthMm": 41,
+  "description": "One channel that records the movements of its knob, or a voltage fed into it, for up to a minute and plays them back once or as a loop. The knob then changes playback speed or shifts the output voltage.",
+  "does": [
+    "modulation",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 9,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.flame-instruments.com/pdf/Manual_Flame_C1U_module_v100_eng.pdf",
+    "label": "Maker manual: current consumption +20mA / -9mA"
+  },
+  "ports": [
+    {
+      "id": "cvIn",
+      "label": "CV-In",
+      "xMm": 5.9,
+      "yMm": 14,
+      "direction": "in",
+      "diameterMm": 9.6,
+      "signal": "CV",
+      "nut": "slotted",
+      "sleeveColor": "#232325",
+      "turnDeg": 95
+    },
+    {
+      "id": "reset",
+      "label": "Reset",
+      "xMm": 5.9,
+      "yMm": 25.8,
+      "direction": "in",
+      "diameterMm": 9.6,
+      "signal": "gate/trigger",
+      "nut": "slotted",
+      "sleeveColor": "#232325",
+      "turnDeg": 115
+    },
+    {
+      "id": "cvOut",
+      "label": "CV-Out",
+      "xMm": 55.1,
+      "yMm": 19.6,
+      "direction": "out",
+      "diameterMm": 9.6,
+      "signal": "CV",
+      "nut": "slotted",
+      "sleeveColor": "#232325",
+      "turnDeg": 45
+    }
+  ],
+  "controls": [
+    {
+      "id": "cv",
+      "label": "CV",
+      "xMm": 30.4,
+      "yMm": 20.1,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f2f2f0",
+      "bodyColor": "#4a4b4e",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.72,
+      "default": 5
+    },
+    {
+      "id": "rec",
+      "label": "Rec",
+      "xMm": 16.5,
+      "yMm": 27.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#55585b",
+      "bezel": "#141416"
+    },
+    {
+      "id": "play",
+      "label": "Play",
+      "xMm": 43.9,
+      "yMm": 11.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#55585b",
+      "bezel": "#141416"
+    },
+    {
+      "id": "stop",
+      "label": "Stop",
+      "xMm": 43.8,
+      "yMm": 27.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.4,
+      "color": "#55585b",
+      "bezel": "#141416"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.flame-instruments.com/pdf/Manual_Flame_C1U_module_v100_eng.pdf",
+      "label": "Maker manual: jacks, knob, keys, LED, 12 HP, 41 mm deep, current"
+    },
+    {
+      "url": "https://moogaudio.com/products/flame-c-1u-knob-recorder",
+      "label": "Dealer page: front picture used to place parts"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 3
+    },
+    {
+      "x": 53.3,
+      "y": 3
+    },
+    {
+      "x": 7.45,
+      "y": 36.6
+    },
+    {
+      "x": 53.3,
+      "y": 36.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

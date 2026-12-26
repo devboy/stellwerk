@@ -1,0 +1,204 @@
+{
+  "id": "plum-audio/apex-x",
+  "manufacturer": "Plum Audio",
+  "model": "Apex X",
+  "aliases": [
+    "Apex X (Black)",
+    "Apex X (Silver)"
+  ],
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 39.65,
+  "depthMm": 25,
+  "description": "Apex and its CV expander in one panel: a dual-channel function module with 23 modes, four click knobs and four CV inputs. A slide switch on the side turns the normalling between the two trigger inputs on or off.",
+  "does": [
+    "modulation",
+    "drum",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 65,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.plum-audio.com/product-page/apex-x",
+    "label": "Maker product page: 26 HP Intellijel 1U, 25 mm deep, +12 V 65 mA, -12 V 30 mA, silver or black faceplate"
+  },
+  "ports": [
+    {
+      "id": "trA",
+      "label": "TR A",
+      "xMm": 6.4,
+      "yMm": 13.2,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 140
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 18.9,
+      "yMm": 13.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 30.8,
+      "yMm": 13.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "trB",
+      "label": "TR B",
+      "xMm": 6.4,
+      "yMm": 26.5,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "xMm": 18.9,
+      "yMm": 26.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "cv4",
+      "label": "CV 4",
+      "xMm": 30.8,
+      "yMm": 26.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 140
+    },
+    {
+      "id": "outA",
+      "label": "Out A",
+      "xMm": 126.4,
+      "yMm": 12.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "outB",
+      "label": "Out B",
+      "xMm": 126.4,
+      "yMm": 26.5,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 90
+    }
+  ],
+  "controls": [
+    {
+      "id": "k1",
+      "label": "Knob 1",
+      "xMm": 47.4,
+      "yMm": 14.3,
+      "kind": "knob",
+      "diameterMm": 16.2,
+      "color": "#161618",
+      "grip": "knurled",
+      "mark": "line"
+    },
+    {
+      "id": "k2",
+      "label": "Knob 2",
+      "xMm": 68.2,
+      "yMm": 14.3,
+      "kind": "knob",
+      "diameterMm": 16.2,
+      "color": "#161618",
+      "grip": "knurled",
+      "mark": "line"
+    },
+    {
+      "id": "k3",
+      "label": "Knob 3",
+      "xMm": 88.7,
+      "yMm": 14.3,
+      "kind": "knob",
+      "diameterMm": 16.2,
+      "color": "#161618",
+      "grip": "knurled",
+      "mark": "line"
+    },
+    {
+      "id": "k4",
+      "label": "Knob 4",
+      "xMm": 109.0,
+      "yMm": 14.3,
+      "kind": "knob",
+      "diameterMm": 16.2,
+      "color": "#161618",
+      "grip": "knurled",
+      "mark": "line"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.plum-audio.com/product-page/apex-x",
+      "label": "Maker product page: 26 HP Intellijel 1U, 25 mm deep, +12 V 65 mA, -12 V 30 mA, silver or black faceplate"
+    },
+    {
+      "url": "https://www.plum-audio.com/1u",
+      "label": "Maker 1U list: this module is for the Intellijel 1U row"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.3,
+      "y": 2.9
+    },
+    {
+      "x": 126.8,
+      "y": 2.9
+    },
+    {
+      "x": 5.3,
+      "y": 36.9
+    },
+    {
+      "x": 126.8,
+      "y": 36.9
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver"
+}

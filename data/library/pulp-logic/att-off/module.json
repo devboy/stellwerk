@@ -2,7 +2,7 @@
   "id": "pulp-logic/att-off",
   "manufacturer": "Pulp Logic",
   "model": "Att-Off",
-  "aliases": ["Att Off", "Attenuator Offset Tile", "Att-Off black", "Att-Off silver", "Stmix", "Lúbadh"],
+  "aliases": ["Att Off", "Attenuator Offset Tile", "Att-Off black", "Att-Off silver"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 43.18,

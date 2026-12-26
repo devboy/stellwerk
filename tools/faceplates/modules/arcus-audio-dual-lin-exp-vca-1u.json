@@ -1,0 +1,314 @@
+{
+  "variants": {
+    "arcus-audio/dual-lin-exp-vca-1u": {
+      "panel": "#0d0d10",
+      "ink": "#e8a548",
+      "gold": "#e8a548",
+      "white": "#e6eaea",
+      "finish": "satin"
+    }
+  },
+  "name": "",
+  "maker": "",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "title": {
+    "at": [
+      30.5,
+      6.0
+    ],
+    "cap": 0.5
+  },
+  "sign": {
+    "at": [
+      32.1,
+      6.0
+    ],
+    "cap": 0.5
+  },
+  "screwStyle": "hole",
+  "leds": [
+    {
+      "x": 11.95,
+      "y": 10.3,
+      "d": 2.98,
+      "color": "#c9c4ba"
+    },
+    {
+      "x": 12.12,
+      "y": 29.52,
+      "d": 2.98,
+      "color": "#c9c4ba"
+    }
+  ],
+  "print": [
+    {
+      "ring": [
+        7.53,
+        2.86
+      ],
+      "r": 2.63,
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        53.66,
+        2.86
+      ],
+      "r": 2.63,
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        7.64,
+        36.39
+      ],
+      "r": 2.63,
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        53.55,
+        36.27
+      ],
+      "r": 2.63,
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "line": [
+        [
+          0.11,
+          7.55
+        ],
+        [
+          60.79,
+          7.55
+        ]
+      ],
+      "color": "$white",
+      "weight": "frame"
+    },
+    {
+      "line": [
+        [
+          0.11,
+          32.15
+        ],
+        [
+          60.79,
+          32.15
+        ]
+      ],
+      "color": "$white",
+      "weight": "frame"
+    },
+    {
+      "box": [
+        1.15,
+        8.18,
+        36.43,
+        10.53
+      ],
+      "radius": 2.57,
+      "free": true,
+      "fill": "$white",
+      "color": "$white"
+    },
+    {
+      "box": [
+        50.04,
+        8.18,
+        10.29,
+        10.53
+      ],
+      "radius": 2.29,
+      "free": true,
+      "color": "$white",
+      "weight": "frame"
+    },
+    {
+      "box": [
+        1.15,
+        21.17,
+        36.43,
+        10.53
+      ],
+      "radius": 2.57,
+      "free": true,
+      "fill": "$white",
+      "color": "$white"
+    },
+    {
+      "box": [
+        50.04,
+        21.17,
+        10.29,
+        10.53
+      ],
+      "radius": 2.29,
+      "free": true,
+      "color": "$white",
+      "weight": "frame"
+    },
+    {
+      "ring": [
+        29.99,
+        13.56
+      ],
+      "r": 4.12,
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        29.99,
+        26.49
+      ],
+      "r": 4.12,
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "text": "DUAL LIN/EXP VCA",
+      "at": [
+        30.74,
+        3.6
+      ],
+      "cap": 1.95,
+      "length": 21.72,
+      "weight": 700
+    },
+    {
+      "text": "IN",
+      "at": [
+        5.23,
+        20.03
+      ],
+      "cap": 1.72,
+      "length": 2.18,
+      "weight": 700
+    },
+    {
+      "shape": [
+        [
+          7.01,
+          19.4
+        ],
+        [
+          9.08,
+          19.4
+        ],
+        [
+          8.04,
+          20.6
+        ]
+      ],
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "text": "CV",
+      "at": [
+        16.03,
+        20.03
+      ],
+      "cap": 1.72,
+      "length": 2.64,
+      "weight": 700
+    },
+    {
+      "shape": [
+        [
+          17.93,
+          19.4
+        ],
+        [
+          19.99,
+          19.4
+        ],
+        [
+          18.96,
+          20.6
+        ]
+      ],
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "text": "OUT",
+      "at": [
+        53.49,
+        20.03
+      ],
+      "cap": 1.72,
+      "length": 4.37,
+      "weight": 700
+    },
+    {
+      "shape": [
+        [
+          56.19,
+          19.4
+        ],
+        [
+          58.26,
+          19.4
+        ],
+        [
+          57.23,
+          20.6
+        ]
+      ],
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "text": "LIN/EXP",
+      "at": [
+        43.9,
+        16.08
+      ],
+      "cap": 1.72,
+      "length": 7.81,
+      "weight": 700
+    },
+    {
+      "text": "LIN/EXP",
+      "at": [
+        43.9,
+        23.74
+      ],
+      "cap": 1.72,
+      "length": 7.81,
+      "weight": 700
+    },
+    {
+      "text": "Arcus",
+      "at": [
+        24.25,
+        35.93
+      ],
+      "cap": 1.83,
+      "length": 5.98,
+      "weight": 700
+    },
+    {
+      "text": "Audio",
+      "at": [
+        36.77,
+        35.93
+      ],
+      "cap": 1.83,
+      "length": 5.98,
+      "weight": 700
+    }
+  ]
+}

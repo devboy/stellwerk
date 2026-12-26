@@ -1,0 +1,147 @@
+{
+  "id": "after-later-audio/shth-1u",
+  "manufacturer": "After Later Audio",
+  "model": "SHTH 1U",
+  "aliases": [
+    "SHTH",
+    "Sample and Hold / Track and Hold 1U"
+  ],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 39.65,
+  "depthMm": 25,
+  "description": "A sample and hold and a track and hold side by side in a 1U row, for stepped or frozen voltages. White noise feeds the first and a slowly wandering voltage the second when their inputs are left empty.",
+  "does": [
+    "modulation",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 15,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20250712165133/https://afterlateraudio.com/products/shth-1u",
+    "label": "Maker product page (archived): 15 mA +12V, 15 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN (sample)",
+      "xMm": 8.05,
+      "yMm": 13.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 105
+    },
+    {
+      "id": "samp",
+      "label": "SAMP",
+      "xMm": 19.75,
+      "yMm": 13.2,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 132
+    },
+    {
+      "id": "nse",
+      "label": "NSE",
+      "xMm": 31.6,
+      "yMm": 13.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "out1",
+      "label": "OUT (sample)",
+      "xMm": 43.45,
+      "yMm": 13.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 105
+    },
+    {
+      "id": "in2",
+      "label": "IN (track)",
+      "xMm": 8.05,
+      "yMm": 26.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 95
+    },
+    {
+      "id": "track",
+      "label": "TRACK",
+      "xMm": 19.65,
+      "yMm": 26.15,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "walk",
+      "label": "WALK",
+      "xMm": 31.6,
+      "yMm": 26.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 110
+    },
+    {
+      "id": "out2",
+      "label": "OUT (track)",
+      "xMm": 43.55,
+      "yMm": 26.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 170
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250712165133/https://afterlateraudio.com/products/shth-1u",
+      "label": "Maker product page (archived): 10 HP, 15 mA +12V / 15 mA -12V, functions and front picture"
+    },
+    {
+      "url": "https://eu.elevatorsound.com/product/after-later-audio-shth-1u-eurorack-sample-and-hold-module/",
+      "label": "Dealer's figure: 25 mm deep"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.85
+    },
+    {
+      "x": 43.25,
+      "y": 2.85
+    },
+    {
+      "x": 7.5,
+      "y": 36.9
+    },
+    {
+      "x": 43.35,
+      "y": 36.9
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

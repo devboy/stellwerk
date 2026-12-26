@@ -1,0 +1,105 @@
+{
+  "id": "intellijel/mems-mic-1u",
+  "manufacturer": "Intellijel",
+  "model": "MEMS Mic 1U",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 39.65,
+  "depthMm": 35,
+  "description": "A small omnidirectional microphone for a 1U row that brings room sound, voice or taps into a patch. Its level follows the knob or a control voltage, and a switch rolls off the lows.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 19,
+    "minus12Ma": 19,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/shop/eurorack/1u/mems-mic-1u/",
+    "label": "Maker product page: 19 mA @ +12V, 19 mA @ -12V"
+  },
+  "screws": [
+    {
+      "x": 7.55,
+      "y": 2.9
+    },
+    {
+      "x": 43.2,
+      "y": 2.9
+    },
+    {
+      "x": 7.55,
+      "y": 36.7
+    },
+    {
+      "x": 43.2,
+      "y": 36.7
+    }
+  ],
+  "ports": [
+    {
+      "id": "levelCv",
+      "label": "Level CV",
+      "xMm": 43.56,
+      "yMm": 13.81,
+      "direction": "in",
+      "diameterMm": 8,
+      "signal": "CV",
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 43.56,
+      "yMm": 26.12,
+      "direction": "out",
+      "diameterMm": 8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 90
+    }
+  ],
+  "controls": [
+    {
+      "id": "highPass",
+      "label": "High-Pass",
+      "xMm": 10.12,
+      "yMm": 11.31,
+      "kind": "switch",
+      "options": [
+        "Off",
+        "On"
+      ],
+      "default": "Off",
+      "axis": "horizontal",
+      "diameterMm": 4,
+      "collar": "#de9082",
+      "nut": "round"
+    },
+    {
+      "id": "level",
+      "label": "Level",
+      "xMm": 10.25,
+      "yMm": 22.62,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.66
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/mems-mic-1u/",
+      "label": "Maker product page: 10 HP, 35 mm deep, current, functions, front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

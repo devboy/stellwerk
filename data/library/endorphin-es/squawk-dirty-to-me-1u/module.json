@@ -1,0 +1,198 @@
+{
+  "id": "endorphin-es/squawk-dirty-to-me-1u",
+  "manufacturer": "Endorphin.es",
+  "model": "Squawk Dirty To Me 1U",
+  "aliases": ["Squawk Dirty To Me 1U (black)"],
+  "variant": "",
+  "hp": 22,
+  "panelHeightMm": 39.65,
+  "depthMm": 30,
+  "description": "A stereo digital filter for a 1U row with eight filter types, an extra high-pass, a built-in VCA and a widener on the right output. Every main setting has its own CV jack, so it can close a compact voice.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 130,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://endorphines.info/manuals/Squawk_Dirty_manual.pdf",
+    "label": "Endorphin.es manual: 130 mA +12V, 25 mA -12V (product page: 120 and 15 mA)"
+  },
+  "ports": [
+    {
+      "id": "vcaCv",
+      "label": "VCA CV",
+      "xMm": 7.34,
+      "yMm": 26.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.22,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "vcfCv",
+      "label": "VCF CV",
+      "xMm": 25.02,
+      "yMm": 26.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.22,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "resoCv",
+      "label": "Reso CV / Meta",
+      "xMm": 43.12,
+      "yMm": 26.72,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.22,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "hpfCv",
+      "label": "HPF CV",
+      "xMm": 60.87,
+      "yMm": 26.72,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.22,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 78.62,
+      "yMm": 13.07,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.22,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 78.62,
+      "yMm": 26.15,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.22,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 105.63,
+      "yMm": 13.07,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.22,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 105.63,
+      "yMm": 26.15,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.22,
+      "nut": "slotted",
+      "turnDeg": 50
+    }
+  ],
+  "controls": [
+    {
+      "id": "mode",
+      "label": "Mode",
+      "xMm": 6.34,
+      "yMm": 14.0,
+      "kind": "button",
+      "diameterMm": 9.0,
+      "physicalType": "pushbutton",
+      "color": "#202226",
+      "bezel": "#2c2e32"
+    },
+    {
+      "id": "cutoff",
+      "label": "Cutoff Freq",
+      "xMm": 24.45,
+      "yMm": 13.0,
+      "kind": "knob",
+      "diameterMm": 10.57,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "resonance",
+      "label": "Resonance",
+      "xMm": 42.69,
+      "yMm": 13.0,
+      "kind": "knob",
+      "diameterMm": 10.57,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "hpf",
+      "label": "HPF / Spread",
+      "xMm": 60.23,
+      "yMm": 13.0,
+      "kind": "knob",
+      "diameterMm": 10.57,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.endorphin.es/modules/p/squawk-dirty-to-me-1u",
+      "label": "Endorphin.es product page: 1U, 30 mm deep, current, filter modes (it says 6 HP, meaning the 3U version)"
+    },
+    {
+      "url": "https://endorphines.info/manuals/Squawk_Dirty_manual.pdf",
+      "label": "Endorphin.es manual: controls, jacks, mode lamps"
+    },
+    {
+      "url": "https://www.nightlife-electronics.com/products/endorphin-es-squawk-dirty-to-me-1u",
+      "label": "Dealer (Nightlife Electronics): 22 HP, straight front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.41,
+      "y": 3.0
+    },
+    {
+      "x": 104.28,
+      "y": 2.93
+    },
+    {
+      "x": 7.41,
+      "y": 36.65
+    },
+    {
+      "x": 104.28,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

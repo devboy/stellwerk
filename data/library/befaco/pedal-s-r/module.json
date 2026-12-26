@@ -1,0 +1,146 @@
+{
+  "id": "befaco/pedal-s-r",
+  "manufacturer": "Befaco",
+  "model": "Pedal S-R",
+  "aliases": [
+    "1U Pedal S-R"
+  ],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 39.65,
+  "depthMm": 30,
+  "description": "Stereo insert that brings modular levels down for guitar pedals and other outboard effects and raises their output back up. It sends line or instrument level and has one volume control for both returns.",
+  "does": [
+    "utility",
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/pedal-s-r/",
+    "label": "Maker product page: +12V: 30mA, -12V: 30mA"
+  },
+  "ports": [
+    {
+      "turnDeg": 50,
+      "id": "sendL",
+      "label": "Send L(M)",
+      "xMm": 5.9,
+      "yMm": 12.8,
+      "direction": "in",
+      "diameterMm": 9,
+      "nut": "slotted",
+      "nutColor": "#151517",
+      "signal": "audio"
+    },
+    {
+      "turnDeg": 92,
+      "id": "sendR",
+      "label": "Send R",
+      "xMm": 17.7,
+      "yMm": 12.8,
+      "direction": "in",
+      "diameterMm": 9,
+      "nut": "slotted",
+      "nutColor": "#151517",
+      "signal": "audio"
+    },
+    {
+      "turnDeg": 45,
+      "id": "returnL",
+      "label": "Return L",
+      "xMm": 5.9,
+      "yMm": 26.8,
+      "direction": "out",
+      "diameterMm": 9,
+      "nut": "slotted",
+      "nutColor": "#b4202a",
+      "signal": "audio"
+    },
+    {
+      "turnDeg": 112,
+      "id": "returnR",
+      "label": "Return R",
+      "xMm": 17.7,
+      "yMm": 26.8,
+      "direction": "out",
+      "diameterMm": 9,
+      "nut": "slotted",
+      "nutColor": "#b4202a",
+      "signal": "audio"
+    }
+  ],
+  "controls": [
+    {
+      "id": "sendLevel",
+      "label": "Send Level",
+      "xMm": 28.6,
+      "yMm": 13.5,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "INST",
+        "LINE"
+      ],
+      "default": "INST",
+      "diameterMm": 2.9,
+      "travelMm": 6.5,
+      "color": "#0d0d0f"
+    },
+    {
+      "id": "returnZ",
+      "label": "Return Impedance",
+      "xMm": 28.6,
+      "yMm": 26.2,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "HI Z",
+        "LINE"
+      ],
+      "default": "LINE",
+      "diameterMm": 2.9,
+      "travelMm": 6.5,
+      "color": "#0d0d0f"
+    },
+    {
+      "id": "level",
+      "label": "Return Level",
+      "xMm": 40.4,
+      "yMm": 20.1,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#8d959b",
+      "bodyColor": "#7f878e",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/pedal-s-r/",
+      "label": "Maker product page: 10 HP, Intellijel 1U, 30 mm deep, current, front picture"
+    },
+    {
+      "url": "https://www.befaco.org/docs/Pedal_S-R/Pedal_SR_User_Manual.pdf",
+      "label": "Maker manual: jacks, switches, LEDs, level knob (its 16 HP figure does not fit the panel)"
+    }
+  ],
+  "screws": [
+    {
+      "x": 43.3,
+      "y": 2.8
+    },
+    {
+      "x": 7.5,
+      "y": 36.8
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

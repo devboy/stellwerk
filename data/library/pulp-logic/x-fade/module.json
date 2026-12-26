@@ -1,0 +1,187 @@
+{
+  "id": "pulp-logic/x-fade",
+  "manufacturer": "Pulp Logic",
+  "model": "X-Fade",
+  "aliases": [
+    "X Fade",
+    "X-Fade Black",
+    "Voltage Controlled Crossfader"
+  ],
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 43.18,
+  "depthMm": 15,
+  "description": "Voltage controlled crossfader tile for sound and control voltages. With one input patched it works as a linear VCA.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pulplogic.com/product/x-fade/",
+    "label": "Maker product page: 12 HP, 15 mm deep, +12 V 20 mA, -12 V 20 mA, voltage controlled DC coupled crossfader and linear VCA (AS3360), inputs on top, CV lower left, output lower right, BIAS and CV sliders, front pictures"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 38.6,
+      "yMm": 13.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.4,
+      "nut": "slotted",
+      "turnDeg": 29
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 53,
+      "yMm": 13.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.4,
+      "nut": "slotted",
+      "turnDeg": 10
+    },
+    {
+      "id": "cv",
+      "label": "CV",
+      "xMm": 38.6,
+      "yMm": 30,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "slotted",
+      "turnDeg": 123
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 53,
+      "yMm": 30,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.4,
+      "nut": "slotted",
+      "turnDeg": 25
+    }
+  ],
+  "controls": [
+    {
+      "id": "bias",
+      "label": "Bias",
+      "xMm": 16.9,
+      "yMm": 13.4,
+      "kind": "fader",
+      "axis": "horizontal",
+      "default": 5,
+      "diameterMm": 2.4,
+      "travelMm": 21.2,
+      "capWidthMm": 3.6,
+      "capLengthMm": 5.4,
+      "color": "#eeeeec",
+      "grip": "ball"
+    },
+    {
+      "id": "cvAmount",
+      "label": "CV Amount",
+      "xMm": 16.9,
+      "yMm": 29.7,
+      "kind": "fader",
+      "axis": "horizontal",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 21.2,
+      "capWidthMm": 3.6,
+      "capLengthMm": 5.4,
+      "color": "#eeeeec",
+      "grip": "ball"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pulplogic.com/product/x-fade/",
+      "label": "Maker product page: 12 HP, 15 mm deep, +12 V 20 mA, -12 V 20 mA, voltage controlled DC coupled crossfader and linear VCA (AS3360), inputs on top, CV lower left, output lower right, BIAS and CV sliders, front pictures"
+    },
+    {
+      "url": "https://pulplogic.com/1u_tiles/",
+      "label": "Maker page: 1U tiles are 43.18 mm high, their power plug, rails and mounting holes"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.1,
+      "y": 2.6
+    },
+    {
+      "x": 56,
+      "y": 2.6
+    },
+    {
+      "x": 5.1,
+      "y": 40.6
+    },
+    {
+      "x": 56,
+      "y": 40.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "black-on-silver",
+      "name": "Black on Silver"
+    },
+    {
+      "id": "silver",
+      "name": "Silver",
+      "controls": {
+        "bias": {
+          "color": "#161618"
+        },
+        "cvAmount": {
+          "color": "#161618"
+        }
+      }
+    }
+  ],
+  "defaultVariant": "black",
+  "screwHeads": [
+    {
+      "x": 3.5,
+      "y": 13.4,
+      "diameterMm": 3,
+      "color": "#141416",
+      "drive": "hex"
+    },
+    {
+      "x": 30,
+      "y": 13.4,
+      "diameterMm": 3,
+      "color": "#141416",
+      "drive": "hex"
+    },
+    {
+      "x": 3.5,
+      "y": 29.7,
+      "diameterMm": 3,
+      "color": "#141416",
+      "drive": "hex"
+    },
+    {
+      "x": 30,
+      "y": 29.7,
+      "diameterMm": 3,
+      "color": "#141416",
+      "drive": "hex"
+    }
+  ]
+}

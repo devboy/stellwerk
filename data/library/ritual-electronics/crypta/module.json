@@ -1,0 +1,170 @@
+{
+  "id": "ritual-electronics/crypta",
+  "manufacturer": "Ritual Electronics",
+  "model": "Crypta",
+  "aliases": [
+    "RE1U009 Crypta"
+  ],
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 39.65,
+  "depthMm": 25,
+  "description": "A digital delay for a 1U row, built on the PT2399 chip, with times up to nearly four seconds under voltage control. A three-way switch bends the circuit into two broken flavours.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 34,
+    "minus12Ma": 6,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ritualelectronics.com/web/content/2766",
+    "label": "Maker manual: 34 mA +12V, 6 mA -12V"
+  },
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 2.75
+    },
+    {
+      "x": 84.0,
+      "y": 2.75
+    },
+    {
+      "x": 7.5,
+      "y": 36.7
+    },
+    {
+      "x": 84.0,
+      "y": 36.7
+    }
+  ],
+  "screwColor": "#c9a64b",
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 6.47,
+      "yMm": 13.44,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 120
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 6.41,
+      "yMm": 25.75,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 120
+    },
+    {
+      "id": "timeCv",
+      "label": "Time CV",
+      "xMm": 18.79,
+      "yMm": 25.88,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "signal": "CV",
+      "nut": "slotted",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "poubelle",
+      "label": "Poubelle",
+      "xMm": 19.16,
+      "yMm": 13.62,
+      "kind": "switch",
+      "options": [
+        "Down",
+        "Middle",
+        "Up"
+      ],
+      "default": "Middle",
+      "diameterMm": 5.4,
+      "nut": "round"
+    },
+    {
+      "id": "timeAmount",
+      "label": "Time CV amount",
+      "xMm": 30.85,
+      "yMm": 19.88,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 6,
+      "color": "#18191c",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "time",
+      "label": "Time",
+      "xMm": 46.29,
+      "yMm": 19.44,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 21,
+      "color": "#d9dbde",
+      "capFinish": "metal",
+      "skirt": {
+        "color": "#141416",
+        "knob": 0.55,
+        "dot": "#f2f2f0",
+        "sign": "triangle"
+      },
+      "mark": "none"
+    },
+    {
+      "id": "feedback",
+      "label": "Feedback",
+      "xMm": 67.54,
+      "yMm": 19.25,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#d9dbde",
+      "capFinish": "metal",
+      "bodyColor": "#141416",
+      "markColor": "#141416"
+    },
+    {
+      "id": "blend",
+      "label": "Blend",
+      "xMm": 84.29,
+      "yMm": 18.88,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#d9dbde",
+      "capFinish": "metal",
+      "bodyColor": "#141416",
+      "markColor": "#141416"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ritualelectronics.com/web/content/2766",
+      "label": "Maker manual: 18 HP, 25 mm deep, current, controls and jacks, Intellijel 1U only"
+    },
+    {
+      "url": "https://www.ritualelectronics.com/shop/1u-4/re1u009-crypta-130",
+      "label": "Maker product page: specifications and front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

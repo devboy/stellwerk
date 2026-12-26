@@ -1,0 +1,61 @@
+{
+  "id": "motley-modular/disting-ex-flush-external-display",
+  "manufacturer": "Motley Modular",
+  "model": "Disting EX Flush External Display",
+  "aliases": [
+    "Disting EX External Display"
+  ],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 20,
+  "description": "Second screen for the Expert Sleepers Disting EX in the 1U row, a 2.23 inch blue OLED powered through the Disting. It shows parameters of both algorithms at once and has no jacks or controls.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://motleymodular.com/disting-ex-flush-external-display/",
+    "label": "Maker product page: +12 V 20 mA, -12 V 0 mA"
+  },
+  "ports": [],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://motleymodular.com/disting-ex-flush-external-display/",
+      "label": "Maker product page: 14 HP, Intellijel 1U, 20 mm deep, current, screen, front picture"
+    }
+  ],
+  "screens": [
+    {
+      "x": 6.5,
+      "y": 9.4,
+      "width": 57.6,
+      "height": 15.2,
+      "color": "#0a0b10"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 3
+    },
+    {
+      "x": 63.18,
+      "y": 3
+    },
+    {
+      "x": 7.3,
+      "y": 36.6
+    },
+    {
+      "x": 63.18,
+      "y": 36.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

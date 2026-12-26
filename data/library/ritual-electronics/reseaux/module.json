@@ -1,0 +1,152 @@
+{
+  "id": "ritual-electronics/reseaux",
+  "manufacturer": "Ritual Electronics",
+  "model": "Réseaux",
+  "aliases": [
+    "RE1U007 Réseaux",
+    "Reseaux"
+  ],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 12,
+  "description": "Two passive resistor ladders that work in either direction: one signal in gives four copies at stepped levels, or four signals in are mixed at fixed weights. It needs no power.",
+  "does": [
+    "mixer",
+    "utility"
+  ],
+  "passive": true,
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 2.75
+    },
+    {
+      "x": 63.9,
+      "y": 2.75
+    },
+    {
+      "x": 7.5,
+      "y": 36.7
+    },
+    {
+      "x": 63.9,
+      "y": 36.7
+    }
+  ],
+  "screwColor": "#c9a64b",
+  "ports": [
+    {
+      "id": "aInOut",
+      "label": "A In/Out",
+      "xMm": 9.56,
+      "yMm": 13.88,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "a1",
+      "label": "A Out/In I",
+      "xMm": 22.56,
+      "yMm": 13.88,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "a2",
+      "label": "A Out/In II",
+      "xMm": 35.69,
+      "yMm": 13.88,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 140
+    },
+    {
+      "id": "a3",
+      "label": "A Out/In III",
+      "xMm": 48.69,
+      "yMm": 13.88,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 140
+    },
+    {
+      "id": "a4",
+      "label": "A Out/In IV",
+      "xMm": 61.81,
+      "yMm": 13.88,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 140
+    },
+    {
+      "id": "bInOut",
+      "label": "B In/Out",
+      "xMm": 9.56,
+      "yMm": 25.5,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "b1",
+      "label": "B Out/In I",
+      "xMm": 22.56,
+      "yMm": 25.5,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "b2",
+      "label": "B Out/In II",
+      "xMm": 35.69,
+      "yMm": 25.5,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 140
+    },
+    {
+      "id": "b3",
+      "label": "B Out/In III",
+      "xMm": 48.69,
+      "yMm": 25.5,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "b4",
+      "label": "B Out/In IV",
+      "xMm": 61.81,
+      "yMm": 25.5,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.ritualelectronics.com/web/content/2750",
+      "label": "Maker manual: 14 HP, unpowered, Intellijel 1U, how the jacks work"
+    },
+    {
+      "url": "https://www.ritualelectronics.com/shop/1u-4/re1u007-reseaux-17",
+      "label": "Maker product page: 12 mm deep, front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,105 @@
+{
+  "id": "nonlinearcircuits/diff-rect-1u",
+  "manufacturer": "Nonlinearcircuits",
+  "model": "1U Diff-Rect",
+  "aliases": ["Diff-Rect 1U", "1U Difference Rectifier"],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 39.65,
+  "description": "A difference rectifier in a 1U row: it subtracts the second input from the first and splits the result into its two halves on separate outputs. Good for unexpected mixes of audio or control voltages.",
+  "does": [
+    "utility",
+    "effect"
+  ],
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "white",
+  "screws": [
+    {
+      "x": 7.55,
+      "y": 3.0
+    },
+    {
+      "x": 22.8,
+      "y": 3.0
+    },
+    {
+      "x": 7.55,
+      "y": 36.6
+    },
+    {
+      "x": 22.8,
+      "y": 36.6
+    }
+  ],
+  "ports": [
+    {
+      "id": "outA",
+      "label": "Out 1",
+      "xMm": 15.22,
+      "yMm": 13.87,
+      "direction": "out",
+      "diameterMm": 8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "inPlus",
+      "label": "IN+",
+      "xMm": 5.23,
+      "yMm": 24.88,
+      "direction": "in",
+      "diameterMm": 8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "outB",
+      "label": "Out 2",
+      "xMm": 15.22,
+      "yMm": 24.88,
+      "direction": "out",
+      "diameterMm": 8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "inMinus",
+      "label": "IN-",
+      "xMm": 25.2,
+      "yMm": 24.88,
+      "direction": "in",
+      "diameterMm": 8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 90
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.nonlinearcircuits.com/modules/p/1u-diff-rect",
+      "label": "Maker page: 6 HP, Intellijel and Pulp Logic formats, black and white panels, functions and front pictures"
+    },
+    {
+      "url": "https://www.nonlinearcircuits.com/s/diffrect-int-pnl.pdf",
+      "label": "Maker panel template (Intellijel): places of holes, jacks and print"
+    },
+    {
+      "url": "https://www.nonlinearcircuits.com/s/1u_diff-rect_build_and_bom.pdf",
+      "label": "Maker build guide: circuit and jacks"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

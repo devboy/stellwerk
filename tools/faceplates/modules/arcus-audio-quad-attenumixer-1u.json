@@ -1,0 +1,217 @@
+{
+  "variants": {
+    "arcus-audio/quad-attenumixer-1u": {
+      "panel": "#0d0d0f",
+      "ink": "#e6c064",
+      "gold": "#e6c064",
+      "white": "#dfe6e8",
+      "finish": "satin"
+    }
+  },
+  "name": "",
+  "maker": "",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "title": {
+    "at": [
+      30.5,
+      6.2
+    ],
+    "cap": 0.5
+  },
+  "sign": {
+    "at": [
+      32.1,
+      6.2
+    ],
+    "cap": 0.5
+  },
+  "screwStyle": "hole",
+  "leds": [
+    {
+      "x": 49.57,
+      "y": 22.21,
+      "d": 3.18,
+      "color": "#c9c4ba"
+    }
+  ],
+  "print": [
+    {
+      "ring": [
+        7.7,
+        2.64
+      ],
+      "r": 2.56,
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        53.5,
+        2.72
+      ],
+      "r": 2.56,
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        7.66,
+        36.5
+      ],
+      "r": 2.56,
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        53.5,
+        36.43
+      ],
+      "r": 2.56,
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        5.29,
+        13.59
+      ],
+      "r": 4.04,
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        18.12,
+        13.59
+      ],
+      "r": 4.04,
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        30.87,
+        13.59
+      ],
+      "r": 4.04,
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        43.54,
+        13.59
+      ],
+      "r": 4.04,
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "ring": [
+        55.91,
+        13.59
+      ],
+      "r": 4.04,
+      "fill": "$gold",
+      "color": "$gold"
+    },
+    {
+      "line": [
+        [
+          0.31,
+          7.26
+        ],
+        [
+          60.73,
+          7.26
+        ]
+      ],
+      "color": "$white",
+      "weight": "frame"
+    },
+    {
+      "line": [
+        [
+          0.31,
+          32.0
+        ],
+        [
+          60.73,
+          32.0
+        ]
+      ],
+      "color": "$white",
+      "weight": "frame"
+    },
+    {
+      "box": [
+        1.17,
+        20.97,
+        47.04,
+        10.68
+      ],
+      "radius": 1.94,
+      "free": true,
+      "fill": "$white",
+      "color": "$white"
+    },
+    {
+      "box": [
+        50.42,
+        21.05,
+        9.06,
+        10.52
+      ],
+      "radius": 1.94,
+      "free": true,
+      "color": "$white",
+      "weight": "frame"
+    },
+    {
+      "text": "QUAD ATTENUMIXER",
+      "at": [
+        30.71,
+        3.3
+      ],
+      "cap": 1.94,
+      "length": 22.16,
+      "weight": 700
+    },
+    {
+      "text": "OUT",
+      "at": [
+        55.05,
+        19.46
+      ],
+      "cap": 1.86,
+      "length": 4.2,
+      "weight": 700
+    },
+    {
+      "text": "Arcus",
+      "at": [
+        24.49,
+        35.77
+      ],
+      "cap": 1.71,
+      "length": 6.06,
+      "weight": 700
+    },
+    {
+      "text": "Audio",
+      "at": [
+        36.93,
+        35.77
+      ],
+      "cap": 1.71,
+      "length": 5.99,
+      "weight": 700
+    }
+  ]
+}

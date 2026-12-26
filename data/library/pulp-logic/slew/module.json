@@ -2,7 +2,7 @@
   "id": "pulp-logic/slew",
   "manufacturer": "Pulp Logic",
   "model": "Slew",
-  "aliases": ["Slew Tile", "Slew Limiter", "Slew black", "Sealegs"],
+  "aliases": ["Slew Tile", "Slew Limiter", "Slew black"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 43.18,

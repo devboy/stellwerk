@@ -69,7 +69,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   }, [offering]);
   const turning = useTurning(shown?.project ?? casing?.project ?? hand.shown, change);
   const project = turning.shown;
-  const { sheet, openSheet, focusedId, focus, setFocused } = useSheets({
+  const { sheet, frontSheet, openSheet, focusedId, focus, setFocused } = useSheets({
     project,
     carriesModules: hand.hand.kind === 'modules',
     putBack: hand.putBack,
@@ -80,7 +80,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     store,
     hand,
     selected,
-    sheet,
+    sheet: frontSheet,
     openSheet,
     focusedId,
     lookOnly: display.lookOnly || !!shown || !!casing,
@@ -89,6 +89,8 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     change: editing.change,
     changeDesk: editing.changeDesk,
   });
+  /** A sheet waits under the focus, and what it shows with it. */
+  const aside = sheet !== frontSheet;
   const lost = view === '3D' && !reports.rackInView;
   const tagging = useTagging(project, change),
     tagFilter = useTagFilter(project);
@@ -108,8 +110,20 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     else hand.putBack();
   };
   const back = () => {
-    if (!desk.back())
-      stepBack({ sheet, hand, showing, focusedId, selection, tagFilter, lost, openSheet, focus, select, camera });
+    if (desk.back()) return;
+    stepBack({
+      sheet: frontSheet,
+      hand,
+      showing: aside ? { shown: null, show: showing.show } : showing,
+      focusedId,
+      selection,
+      tagFilter,
+      lost,
+      openSheet,
+      focus,
+      select,
+      camera,
+    });
   };
   const { aimAt, nudge, nextFit } = handMoves(hand, project, camera, notify);
 
@@ -187,10 +201,15 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
         tagFilter,
         view,
         setView: display.setView,
-        camera,
+        camera(request) {
+          // Asking to see other modules leaves the one in focus.
+          if (request.to === 'modules' && request.instanceIds.some(id => id !== focusedId)) setFocused(null);
+          camera(request);
+        },
         focusedId,
         focus,
         sheet,
+        frontSheet,
         openSheet,
         notify,
         animations,
@@ -218,7 +237,8 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     saved,
     hand: hand.hand.kind,
     showing,
-    sheet,
+    sheet: frontSheet,
+    aside,
     selection,
     part,
     focused: !!focusedId,
@@ -240,7 +260,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
           takeCable,
           openSheet,
           focus,
-          sheet,
+          sheet: frontSheet,
           focusedId,
           menuCableId,
           lookOnly: display.lookOnly,

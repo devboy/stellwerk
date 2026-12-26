@@ -1,0 +1,130 @@
+{
+  "id": "transient-modules/u2x",
+  "manufacturer": "Transient Modules",
+  "model": "u2X",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 39.65,
+  "depthMm": 20,
+  "description": "Two buffered multiples, each copying one input to three outputs, with two-colour lamps to watch the signal. The upper input also feeds the lower one when that is unpatched.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://transientmodules.com/1u-modules",
+    "label": "Maker 1U page: +12 V 20 mA, -12 V 20 mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 7.2,
+      "yMm": 13.05,
+      "direction": "in",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 98
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 7.2,
+      "yMm": 26.6,
+      "direction": "in",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 153
+    },
+    {
+      "id": "out1a",
+      "label": "Out 1A",
+      "xMm": 26.45,
+      "yMm": 12.9,
+      "direction": "out",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 49
+    },
+    {
+      "id": "out1b",
+      "label": "Out 1B",
+      "xMm": 40.1,
+      "yMm": 12.9,
+      "direction": "out",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "out1c",
+      "label": "Out 1C",
+      "xMm": 53.4,
+      "yMm": 12.9,
+      "direction": "out",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 72
+    },
+    {
+      "id": "out2a",
+      "label": "Out 2A",
+      "xMm": 26.45,
+      "yMm": 26.5,
+      "direction": "out",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 96
+    },
+    {
+      "id": "out2b",
+      "label": "Out 2B",
+      "xMm": 40.1,
+      "yMm": 26.5,
+      "direction": "out",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 12
+    },
+    {
+      "id": "out2c",
+      "label": "Out 2C",
+      "xMm": 53.4,
+      "yMm": 26.5,
+      "direction": "out",
+      "diameterMm": 7.9,
+      "nut": "slotted",
+      "turnDeg": 77
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://transientmodules.com/1u-modules",
+      "label": "Maker 1U page: 12 HP, Intellijel 1U size, 20 mm deep, current, front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.35,
+      "y": 2.85
+    },
+    {
+      "x": 53.6,
+      "y": 2.85
+    },
+    {
+      "x": 7.35,
+      "y": 37
+    },
+    {
+      "x": 53.6,
+      "y": 37
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
