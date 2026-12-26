@@ -18,15 +18,16 @@ type Watched = {
 const placesOf = (desk: DeskScene | null | undefined): string =>
   desk?.things.map(({ id, place }) => `${id}:${place.x}:${place.z}:${place.turn}`).join() ?? '';
 
-/** Lets the camera follow what happens on the desk: speakers that come into use, and a back that folds up. */
+/** Lets the camera follow what happens on the desk: things that stand elsewhere, and a back that keys fold up. */
 export function createDeskCamera({ director, overlay }: Watched) {
   let shown: string | null = null,
     /** How things stood when the camera last took them in. */
     stood = '';
   return (before: DeskScene | null | undefined, next: DeskScene | null | undefined) => {
     // What was put elsewhere, or arrives after the first picture, may now be in front, where the view has to take it in.
+    // Nothing else moves the camera: with a cable in the hand one is close to hit jacks.
     const stands = next?.inHand ? stood : placesOf(next);
-    if (stands !== stood || speakersInUse(before) !== speakersInUse(next)) director.refit();
+    if (stands !== stood) director.refit();
     stood = stands;
     const raised = next?.revealRaised ? next.things.find(thing => thing.id === next.raised) : undefined;
     if (raised?.kind === 'gear' && raised.id !== shown) {
