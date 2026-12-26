@@ -17,7 +17,10 @@ import type { WorkspaceLayout } from './workspaceLayout.ts';
 /** What surrounds and lights the rack: the studio, or a neutral sweep. It owns every resource either one uses. */
 export type Room = {
   /** Fits the surroundings to the desk, yielding between pieces. Builds only what is not there yet. */
-  arrange(layout: WorkspaceLayout, lit: Lit, studioVisible: boolean): Generator<void, void>;
+  /** The layout glides to a new one of the desk it shows; that of another desk, named by `opened`, is simply there. */
+  arrange(layout: WorkspaceLayout, lit: Lit, studioVisible: boolean, opened: string): Generator<void, void>;
+  /** The layout as far as the surroundings have got. */
+  shown(): WorkspaceLayout;
   /** Lets the room glide to where a case of another size wants it. Returns whether anything moved. */
   step(seconds: number, animated: boolean): boolean;
   /** Fits the surroundings to the shape of the picture. Returns whether anything moved. */
@@ -32,6 +35,8 @@ export type Room = {
   updateReflections(rack: THREE.Object3D): void;
   /** Whether there is enough light in the room to see it. Belongs before every picture. */
   showRoom(seen: boolean): void;
+  /** Fades what of the room stands between the camera and the desk. Belongs before every picture. */
+  look(camera: THREE.Camera, target: THREE.Vector3): boolean[];
   lighting(): RackLighting;
   /** Takes stock of what casts shadows after objects may have come, gone or changed shape. Returns whether any did. */
   collectShadowCasters(): boolean;
@@ -59,7 +64,8 @@ export function createRoom(
   const backdropColor = new THREE.Color(BACKDROP_COLOR),
     roomColor = new THREE.Color(0x060606),
     nothing = new THREE.Color(0x000000);
-  const way = createGlide<Setting>();
+  let way = createGlide<Setting>(),
+    of: string | undefined;
   /** The layout as far as the surroundings have got, as they read it. */
   const shown = () => way.shown().layout;
   let key = '';
@@ -73,7 +79,13 @@ export function createRoom(
     aspect = 1.6;
 
   return {
-    *arrange(layout, lit, studioVisible) {
+    shown: () => shown(),
+    *arrange(layout, lit, studioVisible, opened) {
+      if (opened !== of) {
+        of = opened;
+        way = createGlide<Setting>();
+        key = '';
+      }
       const setting: Setting = { layout, lit };
       const next = JSON.stringify(setting);
       if (next !== key) {
@@ -140,6 +152,7 @@ export function createRoom(
       const { desk } = shown();
       rack.visible = false;
       studio.prepareCapture(true);
+      studio.look(null);
       const eye = new THREE.Vector3((desk.minX + desk.maxX) / 2, desk.topY + 380, desk.maxZ - 160);
       reflections = withRawLight(() => maps.captureStudio(scene, eye));
       studio.prepareCapture(false);
@@ -147,6 +160,9 @@ export function createRoom(
       scene.environment = reflections;
     },
     // Plants that arrive later have to be seen like everything else, so nothing is left out before all of it is there.
+    look(camera, target) {
+      return (showStudio && studio?.look({ eye: camera.position, target })) || [];
+    },
     showRoom(seen) {
       if (!showStudio || !studio) return;
       const shown = seen || !!assets?.pending() || !!assets?.following();

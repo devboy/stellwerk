@@ -164,6 +164,12 @@ export function createFrame(parts: FrameParts, due: Due) {
       const handMoves = held.step(seconds, animated),
         standMoves = stand.step(seconds, animated),
         roomMoves = room.step(seconds, animated);
+      if (roomMoves) {
+        // What is plugged into the speakers goes where they go.
+        surroundings.follow();
+        positions.update();
+        due.hand = true;
+      }
       if (handMoves || standMoves || roomMoves) changed();
     },
     draw() {
@@ -179,6 +185,7 @@ export function createFrame(parts: FrameParts, due: Due) {
       handShadow.draw(scene, areaLight.key[0]!);
       look.attention.follow(rig.camera);
       room.showRoom(look.attention.roomSeen());
+      surroundings.hideSpeakers(room.look(rig.camera, rig.pose().target));
       reporting.report();
       views.tellPlaces(rig.camera, host.clientWidth, host.clientHeight);
       picture.draw(scene, rig.camera);
