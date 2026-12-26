@@ -44,7 +44,10 @@ export function ProjectBar({
             <RackMenu
               {...(title ?? { text: document?.name ?? patchName(project.name) })}
               entries={menuEntries(
-                rackMenu(headingOf(title?.text ?? document?.name ?? project.name, project)),
+                rackMenu(
+                  headingOf(title?.text ?? document?.name ?? project.name, project),
+                  actions.some(({ id }) => id === 'desk.rack.takeoff'),
+                ),
                 actions,
               )}
             />

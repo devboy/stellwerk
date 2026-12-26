@@ -53,7 +53,16 @@ export function DeskBar({
   return (
     <>
       {!narrow && racks.length <= SIDE_BY_SIDE ? (
-        racks.map(rack => (rack.atHand ? <span key={rack.id}>{atHand}</span> : <Name key={rack.id} thing={rack} />))
+        racks.map(rack =>
+          rack.atHand ? (
+            // Beside another name it has to be seen which of the two is at hand.
+            <span key={rack.id} className={racks.length > 1 ? 'desk-bar__at-hand' : undefined}>
+              {atHand}
+            </span>
+          ) : (
+            <Name key={rack.id} thing={rack} />
+          ),
+        )
       ) : (
         <>
           {atHand}
@@ -76,12 +85,16 @@ export function DeskBar({
               list={[...entries(others, 'Racks'), ...entries(gear, 'Gear')]}
             />
           )
-        : gear.length > 0 &&
-          (gear.length === 1 ? (
-            <Name thing={gear[0]!} />
-          ) : (
-            <ThingList label={`Gear ${gear.length}`} name="Gear on the desk" list={entries(gear, 'Gear')} />
-          ))}
+        : gear.length > 0 && (
+            <>
+              <i />
+              {gear.length === 1 ? (
+                <Name thing={gear[0]!} />
+              ) : (
+                <ThingList label={`Gear ${gear.length}`} name="Gear on the desk" list={entries(gear, 'Gear')} />
+              )}
+            </>
+          )}
       <IconButton icon="plus" label={ADD_TO_DESK} keys={['⇧', 'A']} onClick={add} />
     </>
   );
