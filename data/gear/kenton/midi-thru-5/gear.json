@@ -3,6 +3,7 @@
   "manufacturer": "Kenton",
   "model": "MIDI THRU-5",
   "description": "One MIDI input to five thru outputs, in a small aluminium box",
+  "kind": ["utility"],
   "size": {
     "widthMm": 101,
     "heightMm": 35,

@@ -667,6 +667,7 @@ export type Gear = {
   left?: GearFace;
   right?: GearFace;
   sources: Source[];
+  kind?: ('synth' | 'drum-machine' | 'sampler' | 'sequencer' | 'groovebox' | 'mixer' | 'effect' | 'interface' | 'controller' | 'recorder' | 'clock' | 'utility')[];
 };
 export type GearList = {
   gear: Gear[];

@@ -3,6 +3,7 @@
   "manufacturer": "Oxi Instruments",
   "model": "OXI One MKII",
   "description": "MIDI and CV sequencer with a grid of 128 pads and a battery, Black Edition",
+  "kind": ["sequencer", "controller"],
   "size": {
     "widthMm": 375,
     "heightMm": 30,
