@@ -38,6 +38,8 @@ export type Skirt = {
   knob: number;
   ink?: string;
   dot?: string;
+  sign?: string;
+  ribs?: number;
 };
 export type Keycap = {
   widthMm: number;
@@ -45,6 +47,7 @@ export type Keycap = {
   oval?: boolean;
   dish?: boolean;
   point?: string;
+  flat?: boolean;
 };
 export type Control = {
   id: string;
@@ -144,6 +147,7 @@ export type SkirtLook = {
   color?: string;
   ink?: string;
   dot?: string;
+  ribs?: number;
 };
 export type ControlLook = {
   color?: string;

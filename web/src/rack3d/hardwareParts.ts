@@ -75,6 +75,8 @@ const NUT_HEIGHT = 1.9;
 const TOUCH_POINT_RISE = 0.45;
 const SKIRT_HEIGHT = 5;
 const FLANGE_HEIGHT = 2;
+/** How wide the hole of a quarter-inch jack is. */
+const QUARTER_INCH_MM = 6.35;
 const JACK_SEAT = PANEL_FRONT_Z + NUT_HEIGHT;
 const CAP_BLACK = colorValue(BLACK_CAP);
 
@@ -82,8 +84,12 @@ const knobHeight = (diameter: number) => Math.min(16, Math.max(5.5, diameter * 0
 
 /** A coloured jack is a collar with a smaller nut in it; together they are as wide as a metal one. */
 function jackParts(x: number, y: number, diameter: number, port: Port): HardwarePart[] {
-  const { color, nut: kind, sleeveColor, nutColor, turnDeg = 8 } = port;
-  const nut = color ? diameter * JACK_NUT_SHARE : diameter;
+  const { color, nut: kind, sleeveColor, nutColor, socket, turnDeg = 8 } = port;
+  const large = socket === '6.35';
+  const nut = color ? diameter * (large ? 0.82 : JACK_NUT_SHARE) : diameter;
+  // A quarter-inch jack has its wide hole whatever the size of its nut; the collar or a bare ring lines it.
+  const hole = large ? Math.min(QUARTER_INCH_MM, nut * 0.75) : nut * 0.36,
+    collar = large ? Math.min(nut * 0.9, hole * (sleeveColor ? 1.35 : 1.18)) : nut * 0.69;
   const parts: HardwarePart[] = [
     // A six-sided nut stands with a corner 30 degrees from upright when it is not turned.
     {
@@ -93,20 +99,21 @@ function jackParts(x: number, y: number, diameter: number, port: Port): Hardware
       scale: [nut, nut, NUT_HEIGHT],
       ...(kind === 'hex' ? { turn: ((30 - turnDeg) * Math.PI) / 180 } : {}),
     },
-    ...(sleeveColor
+    ...(sleeveColor || large
       ? ([
           {
             shape: 'capInsert',
-            finish: 'plastic',
-            color: colorValue(sleeveColor),
+            ...(sleeveColor
+              ? ({ finish: 'plastic', color: colorValue(sleeveColor) } as const)
+              : ({ finish: 'nickel' } as const)),
             position: [x, y, PANEL_FRONT_Z],
-            scale: [nut * 0.69, nut * 0.69, NUT_HEIGHT * 1.15],
+            scale: [collar, collar, NUT_HEIGHT * 1.15],
           },
           {
             shape: 'disc',
             finish: 'bore',
             position: [x, y, PANEL_FRONT_Z + NUT_HEIGHT * 1.15 + 0.02],
-            scale: [nut * 0.36, nut * 0.36, 1],
+            scale: [hole, hole, 1],
           },
         ] satisfies HardwarePart[])
       : ([
@@ -167,6 +174,14 @@ function dinParts(x: number, y: number, diameter: number, { color, turnDeg = 0 }
     },
     { shape: 'sleeve', finish: 'nickel', position: [x, y, top - 0.4], scale: [diameter * 0.66, diameter * 0.66, 0.6] },
     { shape: 'disc', finish: 'bore', position: [x, y, top + 0.02], scale: [diameter * 0.56, diameter * 0.56, 1] },
+    // The notch that keys the plug.
+    {
+      shape: 'box',
+      finish: 'steel',
+      position: at(0, 0.48, top),
+      turn: (-turnDeg * Math.PI) / 180,
+      scale: [diameter * 0.09, diameter * 0.08, 0.15],
+    },
     ...[-90, -135, 180, 135, 90].map((degrees): HardwarePart => ({
       shape: 'disc',
       finish: 'steel',
@@ -187,6 +202,7 @@ const GRIP_SHAPES: Partial<Record<string, CutShape | 'knob' | 'knobSmooth'>> = {
   fluted: 'knobFluted',
   scalloped: 'knobScalloped',
   notched: 'knobNotched',
+  keyed: 'knobKeyed',
   faceted: 'knobFaceted',
   smooth: 'knobSmooth',
   beak: 'knobSmooth',
@@ -201,7 +217,7 @@ function flangeParts(
   x: number,
   y: number,
   diameter: number,
-  { color, knob: share, dot }: Skirt,
+  { color, knob: share, dot, sign, ribs }: Skirt,
   { mark, markColor }: Control,
   look: ControlAppearance,
   turn: number,
@@ -214,7 +230,7 @@ function flangeParts(
   ];
   return [
     {
-      shape: 'capInsert',
+      shape: ribs ? `knobNotched/${ribs}` : 'capInsert',
       finish: 'plastic',
       color: colorValue(color),
       position: [x, y, PANEL_FRONT_Z],
@@ -222,13 +238,23 @@ function flangeParts(
     },
     ...(dot
       ? [
-          {
-            shape: 'disc',
-            finish: 'paint',
-            color: colorValue(dot),
-            position: at((1 + share) / 4, top + 0.05),
-            scale: [diameter * (1 - share) * 0.3, diameter * (1 - share) * 0.3, 1],
-          } satisfies HardwarePart,
+          sign === 'triangle'
+            ? ({
+                shape: 'triangle',
+                finish: 'paint',
+                color: colorValue(dot),
+                // Its base, towards the knob; the tip points outwards.
+                position: at((1 + share) / 4 - (1 - share) * 0.17, top),
+                turn: -turn,
+                scale: [diameter * (1 - share) * 0.22, diameter * (1 - share) * 0.35, 0.3],
+              } satisfies HardwarePart)
+            : ({
+                shape: 'disc',
+                finish: 'paint',
+                color: colorValue(dot),
+                position: at((1 + share) / 4, top + 0.05),
+                scale: [diameter * (1 - share) * 0.3, diameter * (1 - share) * 0.3, 1],
+              } satisfies HardwarePart),
         ]
       : []),
     ...(mark === 'tab'
@@ -816,13 +842,15 @@ export function describePanelHardware(definition: Definition, instance: Instance
       }
     } else if (control.kind === 'button') {
       if (control.keycap && physicalType === 'touchpad') {
-        const { widthMm: width, heightMm: height } = control.keycap;
-        parts.push({
-          shape: 'box',
-          finish: 'touchFill',
-          position: [x, y, PANEL_FRONT_Z],
-          scale: [width, height, 0.02],
-        });
+        const { widthMm: width, heightMm: height, flat } = control.keycap;
+        // A flat pad is all in the panel's picture.
+        if (!flat)
+          parts.push({
+            shape: 'box',
+            finish: 'touchFill',
+            position: [x, y, PANEL_FRONT_Z],
+            scale: [width, height, 0.02],
+          });
         volume = { shape: 'box', width, height, depth: 0.1, angleDeg: 0 };
       } else if (diameter > 0 && physicalType === 'touchpad') {
         parts.push(...touchpadParts(x, y, diameter));

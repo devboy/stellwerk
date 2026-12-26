@@ -285,6 +285,22 @@ test('a clear cap has a lamp, a pointed key is a triangle, and screw heads and n
   );
 });
 
+test('a quarter-inch jack has a wide hole, a DIN key turns, and a flat pad is only print', () => {
+  const at = (port: Partial<Port>) =>
+    describePanelHardware(
+      { ...definitionWith([]), screws: [], ports: [{ id: 'p', label: '', xMm: 20, yMm: 60, ...port } as Port] },
+      instance,
+    ).parts;
+  const bore = at({ diameterMm: 14, socket: '6.35' }).find(part => part.finish === 'bore')!;
+  assert.equal(bore.scale[0], 6.35);
+  const key = at({ diameterMm: 16, socket: 'din', turnDeg: 180 }).find(part => part.shape === 'box')!;
+  assert.ok(key.position[1] < -60);
+  const pad = { kind: 'button', physicalType: 'touchpad', keycap: { widthMm: 20, heightMm: 60, flat: true } } as const;
+  const flat = slotted(pad);
+  assert.equal(flat.parts.filter(part => part.shape !== 'screw').length, 0);
+  assert.equal(flat.sites[0]!.volume!.width, 20);
+});
+
 test('a knob looks as the library says, and else is black plastic', () => {
   const look = (control: Partial<Control>) =>
     describePanelHardware(definitionWith([{ diameterMm: 10, ...control }]), instance)

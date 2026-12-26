@@ -163,7 +163,10 @@ function dinSocket({ x, y, d, color, turn: turned = 0 }) {
     circle(x, y, r * 0.66, { fill: 'url(#nickel-inner)', stroke: METAL.edge, 'stroke-width': 0.14 }),
     circle(x, y, r * 0.56, { fill: '#111214' }),
     // The notch that keys the plug, at the top, and five pins below on a half circle.
-    rect(x - r * 0.09, y - r * 0.56, r * 0.18, r * 0.16, { fill: '#77797c' }),
+    rect(x - r * 0.09, y - r * 0.56, r * 0.18, r * 0.16, {
+      fill: '#77797c',
+      transform: turned ? `rotate(${turned} ${x} ${y})` : undefined,
+    }),
     ...[-90, -135, 180, 135, 90].map(angle =>
       circle(...around([x, y], r * 0.34, angle + turned), r * 0.075, {
         fill: BORE,
@@ -188,6 +191,37 @@ const notches = (x, y, r, turned) =>
     },
   );
 
+/** How wide the hole of a quarter-inch jack is, in millimetres. */
+const QUARTER_INCH = 6.35;
+
+/** A quarter-inch jack: its nut, a ring of collar or bare metal, and the wide hole. */
+function quarterInch({ x, y, d, color, nut: kind, turn: turned = 8, sleeve: collar, nutColor }) {
+  const r = d / 2,
+    nut = color ? r * 0.82 : r,
+    hole = Math.min(QUARTER_INCH / 2, nut * 0.75);
+  const outline =
+    kind === 'hex'
+      ? `M${spots(Array.from({ length: 6 }, (_, index) => around([x, y], nut, index * 60 + turned)))}Z`
+      : disc(x, y, nut);
+  return [
+    shadow(x, y, r, 0.8),
+    color ? circle(x, y, r, { fill: color }) : '',
+    kind === 'hex'
+      ? hexNut(x, y, nut, turned)
+      : circle(x, y, nut, { fill: 'url(#nickel)', stroke: '#3c3f42', 'stroke-width': 0.18 }),
+    finished(outline, nutColor),
+    kind === 'slotted' ? notches(x, y, nut, turned) : '',
+    collar
+      ? circle(x, y, Math.min(nut * 0.9, hole * 1.35), { fill: collar })
+      : circle(x, y, Math.min(nut * 0.9, hole * 1.18), {
+          fill: 'url(#nickel-inner)',
+          stroke: '#45484b',
+          'stroke-width': 0.16,
+        }),
+    circle(x, y, hole, { fill: BORE }),
+  ].join('');
+}
+
 /** A threaded collar of plastic standing in the nut, with the hole in it. */
 const sleeve = (x, y, r, color) =>
   circle(x, y, r * 0.7, { fill: color }) +
@@ -196,6 +230,7 @@ const sleeve = (x, y, r, color) =>
 
 function jack(part) {
   if (part.socket === 'din') return dinSocket(part);
+  if (part.socket === '6.35') return quarterInch(part);
   const { x, y, d, color, nut: kind, turn: turned = 8, sleeve: collar, nutColor } = part,
     r = d / 2,
     nut = color ? r * 0.7 : r,
@@ -254,16 +289,18 @@ const CUTS = {
   fluted: { count: 9, depth: 0.085, sharpness: 3, falloff: 0.5 },
   scalloped: { count: 6, depth: 0.11, sharpness: 1.6 },
   notched: { count: 10, depth: 0.09, sharpness: 0.25 },
+  // Narrow notches on the diagonals.
+  keyed: { count: 4, depth: 0.11, sharpness: 24, from: 45 },
 };
 
 /** The outline of a knob grip with rounded cuts in it. */
-function cutOutline(x, y, r, count, { count: usual, depth: deepest, sharpness, falloff = 1.5 }) {
+function cutOutline(x, y, r, count, { count: usual, depth: deepest, sharpness, falloff = 1.5, from = 0 }) {
   // More cuts are shallower ones.
   const points = [],
     depth = deepest * Math.min(1, (usual / count) ** falloff);
   for (let step = 0; step < count * 14; step += 1) {
     const angle = (step / (count * 14)) * 360,
-      groove = Math.max(0, Math.cos((angle * count * Math.PI) / 180)) ** sharpness;
+      groove = Math.max(0, Math.cos(((angle - from) * count * Math.PI) / 180)) ** sharpness;
     points.push(around([x, y], r * (1 - depth * groove), angle));
   }
   return `M${spots(points)}Z`;
@@ -294,15 +331,33 @@ function skirtDial(x, y, r, { color, ink }) {
   return parts.join('');
 }
 
-/** A plain round foot, wider than the knob on it, which turns with it and may carry a dot. */
-function flange(x, y, d, turn, { color, knob: share, dot }) {
-  const r = d / 2;
+/** The dot or triangle on a turning skirt, halfway between the knob and the rim. */
+function skirtSign(x, y, r, angle, { knob: share, dot, sign }) {
+  const at = (reach, turned = 0) => around([x, y], reach, angle + turned),
+    middle = (r * (1 + share)) / 2,
+    size = r * (1 - share);
+  if (sign !== 'triangle') return circle(...at(middle), size * 0.3, { fill: dot });
+  // Its tip outwards.
+  const spread = ((size * 0.22) / middle) * (180 / Math.PI);
+  return path(
+    `M${spots([at(middle + size * 0.36), at(middle - size * 0.34, spread), at(middle - size * 0.34, -spread)])}Z`,
+    {
+      fill: dot,
+    },
+  );
+}
+
+/** A round foot, wider than the knob on it, which turns with it: plain or ribbed, and it may carry a sign. */
+function flange(x, y, d, turn, skirt) {
+  const r = d / 2,
+    { color, dot, ribs } = skirt,
+    edge = { stroke: '#000', 'stroke-opacity': 0.45, 'stroke-width': r * 0.025 };
   return [
-    circle(x, y, r, { fill: color, stroke: '#000', 'stroke-opacity': 0.45, 'stroke-width': r * 0.025 }),
-    circle(x, y, r * 0.95, { fill: 'none', stroke: 'url(#relief)', 'stroke-width': r * 0.09 }),
-    dot
-      ? circle(...around([x, y], (r * (1 + share)) / 2, (turn * 180) / Math.PI), r * (1 - share) * 0.3, { fill: dot })
-      : '',
+    ribs
+      ? path(cutOutline(x, y, r, ribs, CUTS.notched), { fill: color, ...edge })
+      : circle(x, y, r, { fill: color, ...edge }),
+    circle(x, y, r * (ribs ? 0.86 : 0.95), { fill: 'none', stroke: 'url(#relief)', 'stroke-width': r * 0.09 }),
+    dot ? skirtSign(x, y, r, (turn * 180) / Math.PI, skirt) : '',
   ].join('');
 }
 
@@ -650,6 +705,14 @@ function keycap(part) {
   const { x, y, key, cap, color, clear, oval, dish, point, bezel = '#141517' } = part,
     [width, height] = key;
   const face = color ?? (clear ? CLEAR_CAP : cap);
+  // Part of the panel: only its colour, and a hairline where a rim colour is given.
+  if (part.flat)
+    return rect(x - width / 2, y - height / 2, width, height, {
+      rx: oval ? Math.min(width, height) / 2 : 0.4,
+      fill: face,
+      stroke: part.bezel,
+      'stroke-width': part.bezel && 0.3,
+    });
   if (point) return arrowKey({ ...part, face, bezel });
   const block = (inset, attributes) =>
     rect(x - width / 2 + inset, y - height / 2 + inset, width - inset * 2, height - inset * 2, {

@@ -145,6 +145,7 @@ function actuator(definition, control, rings) {
       oval: keycap.oval,
       dish: keycap.dish,
       point: keycap.point,
+      flat: keycap.flat,
     };
     return { ...HARDWARE.button, ...part, ...key, shape: type === 'touchpad' ? 'touchpad' : 'button', d };
   }
