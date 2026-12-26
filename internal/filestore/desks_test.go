@@ -31,8 +31,31 @@ func TestDesksLieInFilesOfTheirOwnAndTheListDoesNotMissThem(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	list, _, err := filestore.OpenPlanning(planned, rack, nil).Snapshot()
+	list, _, err := filestore.OpenPlanning(planned, rack, nil, filestore.OpenDesks(filepath.Join(planned, "desks"))).Snapshot()
 	if err != nil || len(list.Versions) != 1 {
 		t.Errorf("the list with a desk beside it: %+v, %v", list, err)
+	}
+}
+
+func TestOtherDesksTakeThePlaceOfAllThereAre(t *testing.T) {
+	store := filestore.OpenDesks(filepath.Join(t.TempDir(), "desks"))
+	anything := func(desk.Desk, desk.Desk) error { return nil }
+	for _, id := range []string{"goes", "stays"} {
+		put := desk.PutThing{Thing: desk.Thing{ID: "ot", Gear: "maker/box"}}
+		if _, _, err := store.Change(desk.DeskChange{ID: "one", Desk: id, Ops: []desk.DeskOp{{Put: &put}}}, anything); err != nil {
+			t.Fatal(err)
+		}
+	}
+	next := desk.Empty("stays")
+	next.Name, next.Things = "Live", []desk.Thing{{ID: "left", Rack: "real"}}
+	if err := store.ReplaceAll([]desk.Desk{next, next}); err == nil {
+		t.Error("one desk twice was taken")
+	}
+	if err := store.ReplaceAll([]desk.Desk{next}); err != nil {
+		t.Fatal(err)
+	}
+	kept, err := store.Kept()
+	if err != nil || len(kept) != 1 || kept[0].Revision() != next.Revision() {
+		t.Errorf("%+v, %v", kept, err)
 	}
 }

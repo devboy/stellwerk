@@ -56,6 +56,10 @@ export function useRackFile(workbench: Workbench, planner: Planner | null, impor
       return true;
     },
     everything: async () => false,
+    desk: async () => {
+      problem(new Error('This file holds a desk with its racks, which cannot be opened yet.'));
+      return true;
+    },
   };
 
   const opens: Feature['opens'] = async file => {

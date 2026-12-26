@@ -54,7 +54,7 @@ func (f folder) start(t *testing.T) *Store {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return filestore.OpenPlanning(filepath.Join(f.dir, "planning"), rack, nil)
+	return filestore.OpenPlanning(filepath.Join(f.dir, "planning"), rack, nil, filestore.OpenDesks(filepath.Join(f.dir, "planning", "desks")))
 }
 
 func (f folder) read(t *testing.T, name string) string {

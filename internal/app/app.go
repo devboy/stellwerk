@@ -60,6 +60,8 @@ type Pages interface {
 // Desks keeps desks. *desk.Store is one.
 type Desks interface {
 	All() (desks []desk.Desk, damaged []string, err error)
+	// Kept are those worth handing on.
+	Kept() ([]desk.Desk, error)
 	Change(desk.DeskChange, desk.Judge) (next desk.Desk, back []desk.DeskOp, err error)
 }
 

@@ -9,6 +9,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/devboy/stellwerk/internal/desk"
 	"github.com/devboy/stellwerk/internal/project"
 )
 
@@ -64,10 +65,17 @@ type Shelf interface {
 	LastAside() (*Everything, error)
 }
 
+// Desks are what the racks stand on. They are kept by themselves, but go wherever everything goes. *desk.Store is one.
+type Desks interface {
+	Kept() ([]desk.Desk, error)
+	ReplaceAll([]desk.Desk) error
+}
+
 // Store applies the rules of versions and patches to what a shelf holds.
 type Store struct {
 	mu        sync.Mutex
 	shelf     Shelf
+	desks     Desks
 	rack      *project.Service
 	documents map[string]*project.Service
 	workspace PlanningWorkspace
@@ -76,8 +84,8 @@ type Store struct {
 }
 
 // Open reads the list. A damaged one does not keep the rack from being used: planning is then off and says why.
-func Open(shelf Shelf, rack *project.Service) *Store {
-	s := &Store{shelf: shelf, rack: rack, documents: map[string]*project.Service{}, workspace: firstWorkspace(rack)}
+func Open(shelf Shelf, rack *project.Service, desks Desks) *Store {
+	s := &Store{shelf: shelf, desks: desks, rack: rack, documents: map[string]*project.Service{}, workspace: firstWorkspace(rack)}
 	s.load()
 	return s
 }
@@ -210,7 +218,7 @@ func (s *Store) view() PlanningWorkspace {
 	return shown
 }
 
-// Everything is all that is kept: the list, what every version holds, and the real rack as it was locked.
+// Everything is all that is kept: the list, what every version holds, the real rack as it was locked, and the desks.
 type Everything struct {
 	Workspace PlanningWorkspace
 	// Racks by version id, the rack itself included.
@@ -218,6 +226,8 @@ type Everything struct {
 	Locked *project.Project
 	// Passports by version id, of those that have one.
 	Passports map[string]Passport `json:",omitempty"`
+	// Desks are nil in what was set aside before there were any: it does not say, so those that are here stay.
+	Desks []desk.Desk
 }
 
 // Everything reads all that is kept, deleted versions too.
@@ -232,7 +242,11 @@ func (s *Store) Everything() (Everything, error) {
 }
 
 func (s *Store) everything() (Everything, error) {
-	all := Everything{Workspace: s.view(), Racks: map[string]project.Project{}}
+	desks, err := s.desks.Kept()
+	if err != nil {
+		return Everything{}, err
+	}
+	all := Everything{Workspace: s.view(), Racks: map[string]project.Project{}, Desks: desks}
 	for _, version := range all.Workspace.Versions {
 		content, err := s.content(version.ID)
 		if err != nil {
@@ -290,6 +304,11 @@ func (e Everything) check() error {
 			return fmt.Errorf("the locked rack: %w", err)
 		}
 	}
+	for _, d := range e.Desks {
+		if err := d.Validate(); err != nil {
+			return fmt.Errorf("a desk: %w", err)
+		}
+	}
 	return nil
 }
 
@@ -344,6 +363,11 @@ func (s *Store) ReplaceAll(next Everything) error {
 	}
 	if err := s.rack.Replace(next.Racks[RackID]); err != nil {
 		return err
+	}
+	if next.Desks != nil {
+		if err := s.desks.ReplaceAll(next.Desks); err != nil {
+			return err
+		}
 	}
 	return s.write(next.Workspace)
 }

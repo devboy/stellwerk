@@ -704,25 +704,34 @@ export type ArchiveUpload = {
 export type FileLook = {
   file: Blob;
   target: string;
+  member: string;
+};
+export type FileMember = {
+  id: string;
+  name: string;
 };
 export type FileContent = {
-  kind: 'everything' | 'rack';
+  kind: 'everything' | 'rack' | 'desk';
   name: string;
   savedAt: string;
   relation?: 'new' | 'same' | 'further' | 'older' | 'both' | 'unlinked';
   target?: string;
   taken?: Project;
   replaced: string[];
+  desk?: Desk;
+  members?: FileMember[];
 };
 export type FileOpening = {
   revision: string;
   file: Blob;
   as: 'new' | 'variation';
   target: string;
+  member: string;
 };
 export type FileNote = {
   file: Blob;
   target: string;
+  member: string;
 };
 export type PassportStates = {
   states: string[];
@@ -731,6 +740,9 @@ export type PassportChange = {
   rack?: string;
   states: string[];
   present: boolean;
+};
+export type DeskQuery = {
+  desk: string;
 };
 export type PictureAddress = {
   full: string;
@@ -779,6 +791,7 @@ export type Operations = {
   openRackFile(request: FileOpening, signal?: AbortSignal): Promise<PlanningState>;
   noteRackFile(request: FileNote, signal?: AbortSignal): Promise<PassportStates>;
   restatePassport(request: PassportChange, signal?: AbortSignal): Promise<void>;
+  saveDeskFile(request: DeskQuery, signal?: AbortSignal): Promise<SavedFile>;
 };
 export type OperationName = keyof Operations;
 
@@ -861,10 +874,11 @@ export const wires: Record<OperationName, Wire> = {
   openEverything: { method: 'POST', path: 'everything', fields: { archive: 'part,archive' }, blobs: ['archive'], reply: 'none', changes: true },
   undoOpening: { method: 'POST', path: 'everything/undo', fields: {  }, blobs: [], reply: 'none', changes: true },
   saveRackFile: { method: 'POST', path: 'rack-file', fields: { rack: 'rack' }, blobs: [], reply: 'file' },
-  readRackFile: { method: 'POST', path: 'rack-file/read', fields: { file: 'part,file', target: 'part,target' }, blobs: ['file'], reply: 'json' },
-  openRackFile: { method: 'POST', path: 'rack-file/open', fields: { revision: 'revision', file: 'part,file', as: 'part,as', target: 'part,target' }, blobs: ['file'], reply: 'json', body: 'workspace', revision: true, changes: true },
-  noteRackFile: { method: 'POST', path: 'rack-file/note', fields: { file: 'part,file', target: 'part,target' }, blobs: ['file'], reply: 'json' },
+  readRackFile: { method: 'POST', path: 'rack-file/read', fields: { file: 'part,file', target: 'part,target', member: 'part,member' }, blobs: ['file'], reply: 'json' },
+  openRackFile: { method: 'POST', path: 'rack-file/open', fields: { revision: 'revision', file: 'part,file', as: 'part,as', target: 'part,target', member: 'part,member' }, blobs: ['file'], reply: 'json', body: 'workspace', revision: true, changes: true },
+  noteRackFile: { method: 'POST', path: 'rack-file/note', fields: { file: 'part,file', target: 'part,target', member: 'part,member' }, blobs: ['file'], reply: 'json' },
   restatePassport: { method: 'POST', path: 'passport', fields: { rack: 'rack' }, blobs: [], reply: 'none' },
+  saveDeskFile: { method: 'POST', path: 'desk-file', fields: {  }, blobs: [], reply: 'file' },
 };
 
 /** The typed client over one way of getting an operation done. */
@@ -904,5 +918,6 @@ export function operationsOver(invoke: (operation: OperationName, request: objec
     openRackFile: (request, signal) => invoke('openRackFile', request, signal) as Promise<PlanningState>,
     noteRackFile: (request, signal) => invoke('noteRackFile', request, signal) as Promise<PassportStates>,
     restatePassport: (request, signal) => invoke('restatePassport', request, signal) as Promise<void>,
+    saveDeskFile: (request, signal) => invoke('saveDeskFile', request, signal) as Promise<SavedFile>,
   };
 }

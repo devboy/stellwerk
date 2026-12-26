@@ -224,11 +224,20 @@ type ArchiveUpload struct {
 	Archive []byte `json:"archive" wire:"part,archive"`
 }
 
-// FileLook asks what a file with one rack holds: a .stellwerk file or a project file.
+// FileLook asks what a file with a rack or a desk holds: a .stellwerk file or a project file.
 type FileLook struct {
 	File []byte `json:"file" wire:"part,file"`
 	// Target names the rack to hold the file's against, for one that does not say which it is; "" finds it.
 	Target string `json:"target" wire:"part,target"`
+	// Member picks a rack of a file with a desk, which is then looked at like that of a file with one. "" for any other.
+	Member string `json:"member" wire:"part,member"`
+}
+
+// FileMember is a rack in a file with a desk.
+type FileMember struct {
+	// ID is what the desk of the file calls it, which means nothing here.
+	ID   string `json:"id"`
+	Name string `json:"name"`
 }
 
 // FileContent is what a file holds. A file with everything says only that.
@@ -243,6 +252,14 @@ type FileContent struct {
 	Taken *project.Project `json:"taken,omitempty"`
 	// Replaced names the user's own modules that would change with it.
 	Replaced []string `json:"replaced"`
+	// Desk and Members are those of a file with a desk. Each rack is then looked at and opened by itself.
+	Desk    *desk.Desk   `json:"desk,omitempty"`
+	Members []FileMember `json:"members,omitempty"`
+}
+
+// DeskQuery names a desk that is kept.
+type DeskQuery struct {
+	Desk string `json:"desk"`
 }
 
 // FileOpen is how the rack of a file comes in.
@@ -262,12 +279,14 @@ type FileOpening struct {
 	File     []byte   `json:"file" wire:"part,file"`
 	As       FileOpen `json:"as" wire:"part,as"`
 	Target   string   `json:"target" wire:"part,target"`
+	Member   string   `json:"member" wire:"part,member"`
 }
 
 // FileNote names the rack here that has what is in a file.
 type FileNote struct {
 	File   []byte `json:"file" wire:"part,file"`
 	Target string `json:"target" wire:"part,target"`
+	Member string `json:"member" wire:"part,member"`
 }
 
 // PassportStates are states of a rack as its passport notes them.

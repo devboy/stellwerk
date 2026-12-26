@@ -77,13 +77,15 @@ type Archives interface {
 	UndoOpening(context.Context, None) (None, error)
 }
 
-// RackFiles hand one rack to somebody else and take theirs in.
+// RackFiles hand a rack, or a desk of them, to somebody else and take theirs in.
 type RackFiles interface {
 	SaveRackFile(context.Context, RackQuery) (File, error)
 	ReadRackFile(context.Context, FileLook) (FileContent, error)
 	OpenRackFile(context.Context, FileOpening) (PlanningState, error)
 	NoteRackFile(context.Context, FileNote) (PassportStates, error)
 	RestatePassport(context.Context, PassportChange) (None, error)
+	// SaveDeskFile gives a desk with all its racks. Such a file is read rack by rack, by the operations above.
+	SaveDeskFile(context.Context, DeskQuery) (File, error)
 }
 
 // API is the whole contract. Every operation fails with an *Error.

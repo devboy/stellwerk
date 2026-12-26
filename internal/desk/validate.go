@@ -22,6 +22,27 @@ var idPattern = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,63}$`)
 // ValidID reports whether a desk, a thing, a cable or a change may be called this.
 func ValidID(id string) bool { return idPattern.MatchString(id) }
 
+// ErrNewer means that a desk was written by a newer Stellwerk.
+var ErrNewer = errors.New("this desk is of a newer Stellwerk")
+
+// Decode reads a desk that comes from outside.
+func Decode(data []byte) (Desk, error) {
+	var version struct {
+		Format int `json:"format"`
+	}
+	if err := json.Unmarshal(data, &version); err != nil {
+		return Desk{}, err
+	}
+	if version.Format > Format {
+		return Desk{}, ErrNewer
+	}
+	var d Desk
+	if err := decodeStrictly(data, &d); err != nil {
+		return d, err
+	}
+	return d, d.Validate()
+}
+
 // decodeStrictly refuses a field it does not know: a newer Stellwerk wrote it.
 func decodeStrictly(data []byte, into any) error {
 	decoder := json.NewDecoder(bytes.NewReader(data))
