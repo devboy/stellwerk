@@ -1,3 +1,4 @@
+import type { Endpoint } from '../generated/contracts.ts';
 import * as THREE from 'three';
 import type { Project } from '../generated/contracts.ts';
 import { bodyOf } from './body/bodies.ts';
@@ -16,6 +17,8 @@ export type Framing =
   | { kind: 'desk' }
   /** One thing on the desk, from its own front. */
   | { kind: 'thing'; id: string }
+  /** Jacks anywhere on the desk. */
+  | { kind: 'jacks'; jacks: readonly Endpoint[] }
   | { kind: 'found' };
 
 /** The rack with the cable holder beside it and the modules on the desk: where everything begins, and where the camera comes home to. */

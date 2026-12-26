@@ -1,0 +1,24 @@
+name: Make with drawn faces
+description: Runs a make target that draws the faces, starting from the ones an earlier run drew
+inputs:
+  target:
+    description: The make target
+    required: true
+runs:
+  using: composite
+  steps:
+    # Drawn faces are kept by what they were made of, so an older cache only means fewer of them to draw.
+    - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      id: faces
+      with:
+        path: build/faces
+        key: faces-${{ hashFiles('tools/faceplates/**', 'data/library/**', 'data/gear/**', 'web/src/design/fonts/**', 'web/src/hardware/**', 'web/src/model/moduleLook.ts', 'web/src/rack3d/panelTexture.ts', 'web/package-lock.json') }}
+        restore-keys: faces-
+    - run: make ${{ inputs.target }}
+      shell: bash
+    # Kept at once: a newer push may cancel the job before it ends, and drawing them all takes minutes.
+    - if: steps.faces.outputs.cache-hit != 'true'
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: build/faces
+        key: ${{ steps.faces.outputs.cache-primary-key }}

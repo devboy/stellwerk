@@ -1,5 +1,8 @@
 import * as THREE from 'three';
 import { yawOf } from '../../model/desk/place.ts';
+import type { Endpoint } from '../../generated/contracts.ts';
+import type { CableAnchor } from '../cableRoute.ts';
+import { endpointKey } from '../cableSeats.ts';
 import { backCorners } from '../desk/backReach.ts';
 import { coveredEdges } from '../../views/covered.ts';
 import { createRoomMaker, sameMeasures } from '../../views/makingRoom.ts';
@@ -49,6 +52,8 @@ export type CameraSurroundings = {
   model: RackModel;
   things: DeskThings;
   surroundings: Surroundings;
+  /** Where the jacks are, by the key of their endpoint. */
+  anchors(): ReadonlyMap<string, CableAnchor>;
   /** Everything that stands on the desk. */
   instruments: THREE.Object3D;
   views: ViewCamera;
@@ -85,6 +90,8 @@ export type CameraDirector = {
   unreveal(): void;
   /** Goes where it was sent, without framing anything. */
   land(pose: CameraPose): void;
+  /** The device whose back stands up for the jacks the camera was sent to, or null. */
+  backShown(): string | null;
   /** Where it is going, or where it is. */
   destination(): CameraPose;
   flying(): boolean;
@@ -93,6 +100,8 @@ export type CameraDirector = {
 };
 
 const MODULE_MARGIN = 1.65;
+const AROUND_JACK = new THREE.Vector3(120, 90, 90),
+  JACK_VIEW = { yaw: 0.1, pitch: 0.55, margin: 1.15 };
 /** What asks to see more than one module, which in focus means the module as a whole. */
 const OVERVIEWS: readonly CameraRequest['to'][] = ['rack', 'front', 'side', 'studio', 'holder', 'desk', 'thing'];
 const ZOOM_STEP = 1.3,
@@ -111,6 +120,7 @@ export function createCameraDirector({
   model,
   things,
   surroundings,
+  anchors,
   instruments,
   views,
   arrival,
@@ -137,6 +147,7 @@ export function createCameraDirector({
   } | null = null;
   /** What somebody asked to see while the rack was folding. */
   let postponed: CameraRequest | null = null;
+  let standsUp: string | null = null;
   /** Where the camera was before it drew back to show something on the desk. */
   let unrevealed: { pose: CameraPose; framing: Framing | null } | null = null;
   /** The module in focus as it was framed, in the frame of its rack. */
@@ -295,6 +306,23 @@ export function createCameraDirector({
       uncovered(),
     );
   };
+  /** The device at this end, if the jack is one on its back. */
+  const deviceBehind = ({ instanceId, portId }: Endpoint) => {
+    const thing = props().desk?.things.find(item => item.id === instanceId);
+    return thing?.kind === 'gear' && thing.gear.back?.ports.some(({ id }) => id === portId) ? thing : null;
+  };
+  /** Room for a hand around each jack; a device's back is taken whole, as that is what stands up. */
+  const jacks = (ends: readonly Endpoint[]): CameraPose | null => {
+    const { origin, layout } = surroundings,
+      seats = anchors();
+    const points = ends.flatMap(end => {
+      const behind = deviceBehind(end);
+      if (behind) return backCorners(behind).map(point => point.add({ x: origin.x, y: layout.desk.topY, z: origin.z }));
+      const seat = seats.get(endpointKey(end));
+      return seat ? boxCorners(new THREE.Box3().setFromCenterAndSize(seat.position, AROUND_JACK)) : [];
+    });
+    return points.length ? rig.framing(points, facing(JACK_VIEW), uncovered()) : null;
+  };
   const poseFor = (next: Framing, animated: boolean): CameraPose | null => {
     if (next.kind === 'studio') return studioPose(surroundings.layout, rig.camera.aspect);
     if (next.kind === 'home') {
@@ -318,6 +346,7 @@ export function createCameraDirector({
     instruments.updateMatrixWorld(true);
     if (next.kind === 'desk') return rig.framing([...wholeDesk(), ...speakers()], DESK_VIEW, uncovered());
     if (next.kind === 'thing') return device(next.id);
+    if (next.kind === 'jacks') return jacks(next.jacks);
     if (next.kind === 'module') return module(next.id, animated);
     const panels = next.ids.flatMap(id => model.panels.get(id) ?? []);
     if (panels.length > 1) return several(panels);
@@ -326,6 +355,8 @@ export function createCameraDirector({
 
   const frame = (next: Framing, animated = props().animations) => {
     framing = next;
+    // It stays up while the user looks around, until the camera is sent somewhere else.
+    standsUp = next.kind === 'jacks' ? (next.jacks.map(deviceBehind).find(Boolean)?.id ?? null) : null;
     unrevealed = null;
     if (!loaded()) return;
     sync();
@@ -368,7 +399,10 @@ export function createCameraDirector({
   };
   const request = (wanted: CameraRequest) => {
     if (atModule() && OVERVIEWS.includes(wanted.to)) return frame(framing!);
-    if (['rack', 'front', 'side', 'studio', 'desk', 'thing'].includes(wanted.to) && views.overview(props().animations))
+    if (
+      ['rack', 'front', 'side', 'studio', 'desk', 'thing', 'jacks'].includes(wanted.to) &&
+      views.overview(props().animations)
+    )
       return;
     if (views.folded()) {
       if (views.travelling()) postponed = wanted;
@@ -387,6 +421,8 @@ export function createCameraDirector({
         return frame({ kind: wanted.to });
       case 'thing':
         return frame({ kind: 'thing', id: wanted.thing });
+      case 'jacks':
+        return frame({ kind: 'jacks', jacks: wanted.jacks });
       case 'modules':
         return frame({ kind: 'modules', ids: wanted.instanceIds });
       case 'stretch':
@@ -419,6 +455,7 @@ export function createCameraDirector({
   return {
     frame,
     request,
+    backShown: () => standsUp,
     refit() {
       free = uncovered();
       if (framing) frame(framing, false);
