@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
-import demo from '../../../data/demo.json' with { type: 'json' };
+import demo from '../../../data/examples/night-shift/rack.json' with { type: 'json' };
 import type { Definition, Project } from '../generated/contracts.ts';
 import { PALETTE } from '../model/cableColor.ts';
 import { createCaseKit } from '../rack3d/body/kit.ts';

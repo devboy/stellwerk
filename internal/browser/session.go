@@ -33,6 +33,8 @@ type session struct {
 	core    Core
 	store   Store
 	written Changes
+	// beneath are the records of the example that somebody without a rack of their own finds.
+	beneath map[string][]byte
 	// otherwise says that a rack written reads back with its modules in another order.
 	otherwise bool
 }
@@ -44,6 +46,9 @@ func (s *session) read(name string) ([]byte, error) {
 	data, err := s.store.Record(name)
 	if err != nil {
 		return nil, &project.StorageError{Err: err}
+	}
+	if data == nil {
+		data = s.beneath[name]
 	}
 	return data, nil
 }
@@ -62,6 +67,7 @@ func (s *session) names() ([]string, error) {
 		return nil, err
 	}
 	names = append(names, slices.Collect(maps.Keys(s.written.Records))...)
+	names = append(names, slices.Collect(maps.Keys(s.beneath))...)
 	slices.Sort(names)
 	return slices.Compact(names), nil
 }
@@ -73,15 +79,11 @@ func (s *session) content(name string) (project.Project, error) {
 		return project.Project{}, err
 	}
 	state := State{}
-	switch {
-	case data != nil:
-		if err := json.Unmarshal(data, &state); err != nil {
-			return project.Project{}, err
-		}
-	case name == rackRecord:
-		state.Rack = s.core.First
-	default:
+	if data == nil {
 		return project.Project{}, fs.ErrNotExist
+	}
+	if err := json.Unmarshal(data, &state); err != nil {
+		return project.Project{}, err
 	}
 	own := map[string]bool{}
 	for _, d := range state.Own {

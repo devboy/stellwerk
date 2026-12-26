@@ -11,7 +11,9 @@ import (
 
 	"github.com/devboy/stellwerk/data"
 	"github.com/devboy/stellwerk/internal/desk"
+	"github.com/devboy/stellwerk/internal/example"
 	"github.com/devboy/stellwerk/internal/library"
+	"github.com/devboy/stellwerk/internal/planning"
 	"github.com/devboy/stellwerk/internal/project"
 	"github.com/devboy/stellwerk/internal/sharelink"
 )
@@ -184,15 +186,21 @@ func formatOne() []byte {
 	return data
 }
 
-func TestTheDemonstrationRackFitsIntoALink(t *testing.T) {
-	demo, err := data.Demo()
-	if err != nil {
-		t.Fatal(err)
-	}
+func TestASmallPatchedRackFitsIntoALink(t *testing.T) {
 	public, err := data.Library()
 	if err != nil {
 		t.Fatal(err)
 	}
+	examples, err := data.Examples(public)
+	if err != nil {
+		t.Fatal(err)
+	}
+	at := slices.IndexFunc(examples.All, func(e example.Example) bool { return e.Name == "night-shift" })
+	all, err := examples.All[at].Everything(public)
+	if err != nil {
+		t.Fatal(err)
+	}
+	demo := all.Racks[planning.RackID]
 	code, standIns := encode(t, demo, public, true)
 	got, _ := decode(t, code, public)
 	if len(standIns) != 0 || len(code) > 8000 || len(got.Patch.Connections) != len(demo.Patch.Connections) {

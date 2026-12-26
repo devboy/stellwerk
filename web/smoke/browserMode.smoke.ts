@@ -1,7 +1,7 @@
 // The published page, as anyone first meets it: `make site` below /stellwerk/.
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import demo from '../../data/demo.json' with { type: 'json' };
+import demo from '../../data/examples/night-shift/rack.json' with { type: 'json' };
 import { studio } from './app.ts';
 import { ROOT, scenario } from './scenario.ts';
 import { serveFolder } from './staticSite.ts';

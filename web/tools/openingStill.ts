@@ -4,12 +4,12 @@ import { join } from 'node:path';
 import type { Plugin } from 'vite';
 import { SHADERS_KEY } from '../src/rack3d/shaderMemory.ts';
 
-/** The first moment of the demonstration rack's arrival, soft. `still.mjs` renders it from the app. */
+/** The first moment of the first example's arrival, soft. `still.mjs` renders it from the app. */
 const PICTURE = join(import.meta.dirname, 'opening.webp');
 
 /**
  * Puts that picture behind the start screen of the page without a server, on a first visit only: that shows the
- * demonstration rack, and only the first visit is kept waiting while the driver builds shaders.
+ * first example, and only the first visit is kept waiting while the driver builds shaders.
  */
 export function openingStill(): Plugin {
   const source = readFileSync(PICTURE);
