@@ -1,0 +1,38 @@
+import { HP_MM, SPEAKERS, type Definition } from '../generated/contracts.ts';
+import { SPEAKER_JACKS } from '../model/desk/cables.ts';
+import type { DeskScene } from '../views/desk';
+import type { Bounds } from './camera';
+import type { GearLayout } from './gearLayout.ts';
+
+const WIDTH_MM = 70,
+  HEIGHT_MM = 50,
+  CLEAR_MM = 70;
+
+/** A desk without a cable for its speakers looks as if it had none. */
+export const speakersWanted = ({ cables, cableInHand }: DeskScene) =>
+  !!cableInHand || cables.some(({ from, to }) => from.thing === SPEAKERS || to.thing === SPEAKERS);
+
+const plate = (port: (typeof SPEAKER_JACKS)[number]): Definition => ({
+  id: `${SPEAKERS}.${port.id}`,
+  manufacturer: 'Speaker',
+  model: port.label,
+  variant: '',
+  hp: WIDTH_MM / HP_MM,
+  panelHeightMm: HEIGHT_MM,
+  finish: 'black',
+  ports: [{ ...port, xMm: WIDTH_MM / 2, yMm: HEIGHT_MM * 0.6 }],
+  controls: [],
+  screens: [],
+  screws: [],
+  sources: [],
+});
+
+/** The two speakers as plates over the top corners of the board, each with its jack. */
+export function speakerLayout({ x, y, width }: Bounds): GearLayout {
+  const top = y - HEIGHT_MM - CLEAR_MM;
+  const parts = SPEAKER_JACKS.map((port, index) => {
+    const panel = { x: index ? x + width - WIDTH_MM : x, y: top, width: WIDTH_MM, height: HEIGHT_MM };
+    return { side: port.id, definition: plate(port), panel, plate: panel };
+  });
+  return { parts, extent: { x, y: top, width, height: HEIGHT_MM }, color: '#222426', corner: 4 };
+}

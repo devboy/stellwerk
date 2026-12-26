@@ -28,3 +28,24 @@ test('things stand left to right as on the desk, what is behind makes way upward
   assert.equal(front!.y + front!.height, rack!.y + rack!.height);
   assert.ok(behind!.y + behind!.height < front!.y);
 });
+
+test('things that stand as near as the desk allows stay side by side', () => {
+  const rim = 6,
+    gear = (id: string, from: number, to: number, front: number) =>
+      piece(id, (from + to) / 2, front, to - from + 2 * rim, 300);
+  const pieces = [
+    piece('rack', 0, 200, 625, 600),
+    gear('octa', 355, 695, 200),
+    gear('rytm', 357, 743, -60),
+    gear('xone', 780, 970, 200),
+    gear('near', 980, 1076, 200),
+  ];
+  const { offsets } = boardOffsets(pieces, 'rack');
+  const bottom = (id: string) => {
+    const { extent } = pieces.find(piece => piece.id === id)!;
+    return extent.y + extent.height + offsets.get(id)!.y;
+  };
+  assert.equal(bottom('xone'), bottom('octa'));
+  assert.equal(bottom('near'), bottom('octa'));
+  assert.ok(bottom('rytm') < bottom('octa'));
+});

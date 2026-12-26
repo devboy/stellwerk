@@ -1,4 +1,4 @@
-import type { DeskEnd, Project } from '../generated/contracts';
+import { SPEAKERS, type DeskEnd, type Project } from '../generated/contracts.ts';
 import { scoped } from '../model/desk/ends.ts';
 import { yawOf } from '../model/desk/place.ts';
 import { indexProject } from '../model/projectIndex.ts';
@@ -6,12 +6,14 @@ import type { DeskScene, ThingView } from '../views/desk';
 import { boardOffsets, moved, movedLayout, unionOf, type BoardPiece } from './boardLayout.ts';
 import type { Bounds, Point } from './camera';
 import { gearLayout, type GearLayout } from './gearLayout.ts';
+import { speakerLayout, speakersWanted } from './speakers.ts';
 import { layoutRack, union, type RackLayout } from './rackLayout.ts';
 
 /** A thing beside the rack at hand, drawn where it lies on the board. */
 export type BoardThing = { bounds: Bounds } & (
   | { kind: 'rack'; thing: Extract<ThingView, { kind: 'rack' }>; layout: RackLayout }
-  | { kind: 'gear'; thing: Extract<ThingView, { kind: 'gear' }>; layout: GearLayout }
+  /** A device, or the speakers, which every desk has without holding them. */
+  | { kind: 'gear'; thing: Pick<Extract<ThingView, { kind: 'gear' }>, 'id' | 'name' | 'values'>; layout: GearLayout }
 );
 
 export type Board = {
@@ -60,10 +62,17 @@ export function layBoard(desk: DeskScene, atHand: RackLayout): Board {
     else others.push({ kind: 'rack', thing: item.thing, bounds, layout: movedLayout(item.layout, by) });
   }
   const home = things.get(desk.atHand)!;
+  if (speakersWanted(desk)) {
+    const layout = speakerLayout(unionOf([...things.values()])),
+      thing = { id: SPEAKERS, name: 'Speakers', values: {} };
+    things.set(SPEAKERS, layout.extent);
+    others.push({ kind: 'gear', thing, bounds: layout.extent, layout });
+  }
   return { others, desk: origin, layout: { ...atHand, home, content: unionOf([...things.values()]), things } };
 }
 
-const movedGear = ({ parts, extent }: GearLayout, by: Point): GearLayout => ({
+const movedGear = ({ parts, extent, ...look }: GearLayout, by: Point): GearLayout => ({
+  ...look,
   extent: moved(extent, by),
   parts: parts.map(part => ({ ...part, panel: moved(part.panel, by), plate: moved(part.plate, by) })),
 });

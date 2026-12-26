@@ -106,11 +106,12 @@ function DeskRings({ desk, joined: { project, modules } }: { desk: DeskScene; jo
     ownRings = desk.cableInHand!.plugged?.thing === desk.atHand;
   const rings = project.instances.flatMap(({ id, definitionId }) => {
     const { thing: other, own } = unscoped(id),
-      thing = desk.things.find(thing => thing.id === (other ?? desk.atHand));
-    if (!thing || (!other && ownRings)) return [];
+      thing = other ?? desk.atHand,
+      rack = desk.things.find(({ id }) => id === thing)?.kind === 'rack';
+    if (!other && ownRings) return [];
     const definition = project.definitions.find(definition => definition.id === definitionId);
     return (definition?.ports ?? []).flatMap(({ id: port }) => {
-      const end = { thing: thing.id, instance: thing.kind === 'rack' ? own : undefined, port };
+      const end = { thing, instance: rack ? own : undefined, port };
       const place = desk.invites(end) && find({ instanceId: id, portId: port });
       if (!place) return [];
       const { at, scale } = place,
