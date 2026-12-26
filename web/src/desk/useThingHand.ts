@@ -4,7 +4,8 @@ import type { Point } from '../model/desk/outline.ts';
 import { turnedBy } from '../model/desk/place.ts';
 import { inSteps, placeAt, whyNot, type Standing } from './layout.ts';
 
-type Held = { thing: string; place: Place; /** Where it is held, from its middle. */ grip: Point };
+/** `grip` is where it is held, from its middle; null until the pointer first says where it is. */
+type Held = { thing: string; place: Place; grip: Point | null };
 
 const same = (a: Place, b: Place) => a.x === b.x && a.z === b.z && (a.turn ?? 0) === (b.turn ?? 0);
 
@@ -26,10 +27,19 @@ export function useThingHand(
     why,
     take(thing: string, grip: Point | null) {
       const taken = standing.find(item => item.thing.id === thing);
-      if (taken) setHeld({ thing, place: taken.place, grip: grip ?? { x: 0, z: 0 } });
+      if (taken) setHeld({ thing, place: taken.place, grip });
     },
+    /**
+     * The thing goes along with the pointer from where it was taken hold of, and does not jump to it: a handle can be far
+     * from the middle of what it moves, and above the desk.
+     */
     aim(at: Point) {
-      move(place => placeAt(place, { x: at.x - held!.grip.x, z: at.z - held!.grip.z }));
+      setHeld(current => {
+        if (!current) return current;
+        const { place } = current,
+          grip = current.grip ?? { x: at.x - place.x, z: at.z - place.z };
+        return { ...current, grip, place: placeAt(place, { x: at.x - grip.x, z: at.z - grip.z }) };
+      });
     },
     nudge(x: number, z: number) {
       move(place => placeAt(place, { x: place.x + x * DESK_GRID.stepMm, z: place.z + z * DESK_GRID.stepMm }));

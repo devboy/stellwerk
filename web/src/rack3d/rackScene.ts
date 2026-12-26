@@ -1,3 +1,4 @@
+import { gripBox } from './view/gripBox.ts';
 import { indexProject } from '../model/projectIndex.ts';
 import { onInterfaceScale } from '../design/scale.ts';
 import { watchCovering } from '../views/covered.ts';
@@ -6,6 +7,7 @@ import { createBreather, runAtOnce } from './backgroundWork.ts';
 import * as THREE from 'three';
 import { createCarriedModules } from './carriedModules.ts';
 import { planBeside } from './deskGear.ts';
+import { createSignalDesk } from './view/signalDesk.ts';
 import { createFrameLoop, type FrameObserver } from './frameLoop.ts';
 import { gpuCaughtUp } from './gpuFence.ts';
 import type { LentScene } from './lentScene.ts';
@@ -151,7 +153,16 @@ export function createRackScene(
       alsoParked ? planBeside(props().project, model.cabinet, model.layout, alsoParked).gear : model.layout.gear,
   });
 
+  const signalDesk = createSignalDesk({
+    instruments,
+    things,
+    libraries,
+    layout: () => surroundings.layout,
+    stands,
+    props,
+  });
   const views = createViews({
+    signalDesk,
     modules,
     cables,
     rig,
@@ -320,7 +331,7 @@ export function createRackScene(
           { x, z } = surroundings.origin;
         return {
           cable: shown && !shown.inHand ? shown.selectedCable : null,
-          thing: thing?.unit.footprint().case ?? null,
+          thing: thing ? gripBox(thing) : null,
           plus: plusAt ? new THREE.Vector3(x + plusAt.x, surroundings.layout.desk.topY, z + plusAt.z) : null,
         };
       },
@@ -551,6 +562,7 @@ export function createRackScene(
       reporting.dispose();
       pointer.dispose();
       views.dispose();
+      signalDesk.dispose();
       assembly.dispose();
     },
   };

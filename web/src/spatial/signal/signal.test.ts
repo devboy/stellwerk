@@ -6,6 +6,7 @@ import { frameFrom, placeIn, vantage } from '../motion/vantage.ts';
 import { followStream } from './followStream.ts';
 import { readSignals } from './signalGraph.ts';
 import { routeStream } from './streamRoute.ts';
+import { deskPatch, type WiredDesk } from '../../model/desk/wiring.ts';
 
 const port = (id: string, direction: Port['direction'], signal?: string, label = id): Port => ({
   id,
@@ -209,4 +210,60 @@ test('cables go around modules they are not plugged into', () => {
         y = way[index - 1]!.y + (way[index]!.y - way[index - 1]!.y) * part;
       assert.ok(!(x > 75 && x < 125 && y > -64 && y < 64), `crosses at ${x}, ${y}`);
     }
+});
+
+test('a signal is followed from a sequencer through one HDMI cable and the module behind it', () => {
+  const jack = (id: string, direction: 'in' | 'out', signal: string) => ({
+    id,
+    label: id,
+    xMm: 0,
+    yMm: 0,
+    direction,
+    signal,
+  });
+  const hand = {
+    definitions: [
+      { id: 'pipe', ports: [jack('hdmi', 'in', 'CV / gate / clock'), jack('cv1', 'out', 'CV')] },
+      { id: 'voice', ports: [jack('pitch', 'in', 'CV')] },
+    ],
+    instances: [
+      { id: 'breakout', definitionId: 'pipe', status: 'owned', values: {} },
+      { id: 'voice', definitionId: 'voice', status: 'owned', values: {} },
+    ],
+    case: { rows: [], banks: [], placements: [] },
+    patch: {
+      connections: [
+        { id: 'cv', from: { instanceId: 'breakout', portId: 'cv1' }, to: { instanceId: 'voice', portId: 'pitch' } },
+      ],
+      paths: [],
+    },
+  } as unknown as Project;
+  const sequencer = {
+    id: 'seq',
+    name: 'Sequencer',
+    kind: 'gear',
+    gear: {
+      manufacturer: 'm',
+      model: 'n',
+      body: { widthMm: 300 },
+      top: { ports: [] },
+      back: { ports: [jack('pipe', 'out', 'CV / gate / clock')] },
+    },
+  } as unknown as WiredDesk['things'][number];
+  const desk: WiredDesk = {
+    atHand: 'a',
+    things: [{ id: 'a', name: 'A', kind: 'rack', project: hand }, sequencer],
+    cables: [
+      {
+        id: 'link',
+        from: { thing: 'seq', port: 'pipe' },
+        to: { thing: 'a', instance: 'breakout', port: 'hdmi' },
+        loose: { from: false, to: false },
+      },
+    ],
+  };
+  const graph = readSignals(deskPatch(hand, desk));
+  assert.equal(followStream(graph, null, 'onwards', null), 'link');
+  assert.equal(followStream(graph, 'link', 'onwards', null), 'cv');
+  assert.equal(followStream(graph, 'cv', 'back', null), 'link');
 });

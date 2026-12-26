@@ -23,7 +23,7 @@ export const HOME_VIEW = { yaw: 0.2, pitch: 0.26, margin: 1.04 };
 /** The whole desk is looked down on, so that what stands further back is seen too. */
 export const DESK_VIEW = { yaw: 0.12, pitch: 0.55, margin: 1.06 };
 /** A device is flat, so it is looked at from above its front. */
-export const THING_VIEW = { yaw: 0.14, pitch: 0.7, margin: 1.5 };
+export const THING_VIEW = { yaw: 0.06, pitch: 0.95, margin: 1.15 };
 
 export const RACK_VIEWS: Record<RackView, { yaw: number; pitch: number; margin: number }> = {
   isometric: { yaw: 0.34, pitch: 0.28, margin: 1.12 },

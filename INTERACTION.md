@@ -15,6 +15,7 @@ There are no modes. What a click does follows from what is in the hand.
 
 - Shift-click adds a module or a cable to the selection or takes it out. Shift-drag draws a box around modules; it does not collect cables. While cables are selected, Shift is for cables: one close by wins over what is behind it, and a Shift-click that only hits a module or nothing changes nothing. Right-drag or Space-drag pans. In 2D the rack stays in the picture and below the bars at the top: while it fits into the window it can't leave it, and once it is larger its edge comes in by 12 % of the window at most, slowing down before it ends there.
 - Double-click on a module goes into focus. Out again: a double-click on it, a click on the dark beside the group, "Back" at the bottom, F or Escape. The module stays selected.
+- Double-click on a device, or F with it chosen, looks at it closely: from above, with room for its back. Its knobs turn there; F, Escape or another double-click go back to where one was. The signal world steps aside for it, as for a module.
 - Focus lies over whatever is open: the signal world, the patch guide, the history, a comparison or a panel beside the rack steps aside, and leaving focus brings it back as it was, with its camera. The lists and sheets that lie over the whole rack close. Asking to see other modules, or for the signal world, leaves focus.
 - In focus the module is always framed the same, straight on beside the words, wherever the camera was. Scrolling goes from there to close enough to read the smallest print and a little back, a drag moves along the module, and it never leaves the picture. 0 shows it whole again. While the module lies under the words beside it, they step back; Tab brings them out on ground of their own. Leaving goes back to where the camera was.
 
@@ -81,6 +82,8 @@ A tag is any word. A cable can have any number of them, and there is nothing els
 - A tag is renamed, coloured, noted and deleted in the overview. Taking the name of another tag joins the two, after asking. Deleting a tag leaves its cables.
 
 ## The signal world
+
+On a desk the signal world and the patch guide take in everything that is cabled: the modules of every rack, the devices and the speakers. A module of another rack says which one; a step of the guide there, or on a device, shows the whole desk.
 
 The light runs as long as the world is open. A hidden tab gets no frames; with animations off it stands still. The flow is a quiet second to the modules: a cable keeps its thickness, and only the light inside it moves, in its own colour (a lighter shade of it where the cable is dark), so that rhythm, edges and fineness tell the kinds apart without colour:
 

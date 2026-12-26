@@ -5,11 +5,12 @@ import type { CableLayer } from '../rack3d/cableLayer.ts';
 import type { CameraPose } from '../rack3d/cameraRig.ts';
 import type { KeyPlace } from '../rack3d/lighting.ts';
 import type { ModuleLayer } from '../rack3d/moduleLayer.ts';
-import type { FlatView, Nameplates } from '../rack3d/view/specialViews.ts';
+import type { FlatView, Nameplates, ViewsHost } from '../rack3d/view/specialViews.ts';
 import { createFoldView } from './flat/foldView.ts';
 import { createFollowingCables, type FollowingCables } from './followingCables.ts';
 import { createHomecoming } from './home/homecoming.ts';
 import { createDirector, type Director } from './motion/director.ts';
+import { rackParts } from '../rack3d/view/movable.ts';
 import { createMovableRack, type MovableRack } from './movableRack.ts';
 import { createSignalView } from './signal/signalView.ts';
 import type { SignalWorld } from './signal/signalWorld.ts';
@@ -73,6 +74,7 @@ export type TakeoverHost = Omit<ViewKit, 'rack' | 'cables' | 'director'> & {
   modules: ModuleLayer;
   cables: CableLayer;
   stands(): THREE.Matrix4;
+  signalDesk: ViewsHost['signalDesk'];
   /** Clears away what else has the rack or stands in front of it, before one of these views takes it over. */
   makeRoom(): void;
 };
@@ -82,9 +84,13 @@ export function createTakeoverViews({
   cables: cableLayer,
   makeRoom,
   stands,
+  signalDesk,
   ...scene
 }: TakeoverHost): TakeoverViews {
-  const rack = createMovableRack(modules, stands),
+  const rack = createMovableRack(function* () {
+      yield* rackParts(modules);
+      yield* signalDesk.parts();
+    }, stands),
     cables = createFollowingCables(rack, cableLayer),
     director = createDirector(rack);
   const kit: ViewKit = { ...scene, rack, cables, director };
@@ -108,13 +114,15 @@ export function createTakeoverViews({
     lastRead: RackAtHome | null = null;
   const takeOver = (): RackAtHome | null => {
     makeRoom();
-    if (!unread) return lastRead;
     // From focus, modules set off from where they are; the places they belong to are known already.
     if (!director.busy()) rack.settle();
+    if (!unread) return lastRead;
     lastRead = unread;
     unread = null;
     return lastRead;
   };
+  /** The signal world shows everything that is cabled, which on a desk is more than the rack. */
+  const wired = (home: RackAtHome | null): RackAtHome | null => home && (signalDesk.wired() ?? home);
   const on = () => Object.values(views).find(view => view.active());
   const foldNow = ({ to, view, arrived }: Fold) => {
     const home = flat.active() ? null : takeOver();
@@ -150,11 +158,11 @@ export function createTakeoverViews({
       wished = open;
       if (open) stayUp();
       if (!open) signal.leave(animated);
-      else if (!flat.active()) signal.enter(signal.active() ? null : takeOver(), animated);
+      else if (!flat.active()) signal.enter(signal.active() ? null : wired(takeOver()), animated);
     },
     standAside(aside, animated) {
       if (aside) signal.standAside(animated);
-      else if (signal.aside()) signal.comeBack(signal.active() ? null : takeOver(), animated);
+      else if (signal.aside()) signal.comeBack(signal.active() ? null : wired(takeOver()), animated);
     },
     waits: () => wished,
     heading: signal.heading,
@@ -185,7 +193,7 @@ export function createTakeoverViews({
       unread = { project, caseBounds };
       const view = on();
       // Somebody may have asked before there was anything to show.
-      if (view) view.refresh(takeOver()!, animated);
+      if (view) view.refresh(view === signal ? wired(takeOver())! : takeOver()!, animated);
       else if (wished && !signal.aside()) takeovers.enterSignal(true, animated);
       else if (!director.busy() || homecoming.active()) {
         rack.settle();

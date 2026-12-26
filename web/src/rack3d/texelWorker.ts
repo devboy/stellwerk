@@ -10,6 +10,8 @@ export type TexelRequest = {
   topRowFirst?: boolean;
   /** For a panel: the physical size it is fitted to, and how large the result may get. Other images are taken as they are. */
   panel?: { envelope: SizeMm; limits: TextureLimits; finish: PanelFinish };
+  /** Longer than this, in pixels, an image is made smaller. */
+  longest?: number;
 };
 /** Texture data for WebGL, with straight alpha. */
 export type Texels = { width: number; height: number; data: Uint8Array };
@@ -25,18 +27,13 @@ async function download(url: string) {
 let decoding: Promise<unknown> = Promise.resolve();
 
 /** Decodes an image. The result needs no further work before it goes to the GPU. */
-async function decode({ topRowFirst, panel }: TexelRequest, file: Blob): Promise<Texels> {
+async function decode({ topRowFirst, panel, longest }: TexelRequest, file: Blob): Promise<Texels> {
   const source = await createImageBitmap(file);
+  const shrink = longest ? Math.min(1, longest / Math.max(source.width, source.height)) : 1,
+    whole = { width: Math.round(source.width * shrink), height: Math.round(source.height * shrink) };
   const placed = panel
     ? fitPanelTexture(source.width, source.height, panel.envelope, panel.limits)
-    : {
-        canvasWidth: source.width,
-        canvasHeight: source.height,
-        x: 0,
-        y: 0,
-        width: source.width,
-        height: source.height,
-      };
+    : { canvasWidth: whole.width, canvasHeight: whole.height, x: 0, y: 0, ...whole };
   if (!placed) throw new Error('unusable image size');
   const { canvasWidth: width, canvasHeight: height } = placed;
   const context = new OffscreenCanvas(width, height).getContext('2d', { willReadFrequently: true });

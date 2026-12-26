@@ -4,7 +4,7 @@
 .floating--menu { z-index: calc(var(--over-labels) + 1); }
 .floating[data-large] > .k-label { font-size: var(--text-l); }
 
-.grip button { display: grid; place-items: center; position: relative; min-width: 48px; height: 32px; padding: 0 10px; border: 0; border-radius: 16px; background: var(--light); box-shadow: 0 0 0 1.5px rgb(0 0 0 / .55), var(--shadow-near); color: var(--ink); cursor: grab; }
+.grip button { display: grid; place-items: center; position: relative; min-width: 48px; height: 32px; padding: 0 10px; border: 0; border-radius: 16px; background: var(--light); box-shadow: 0 0 0 1.5px rgb(0 0 0 / .55), var(--shadow-near); color: var(--ink); cursor: grab; touch-action: none; }
 .grip button:hover { transform: scale(1.12); }
 .grip button:active { cursor: grabbing; }
 /* Easier to hit than it looks. */

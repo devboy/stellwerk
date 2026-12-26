@@ -72,7 +72,7 @@ export type Updates = Record<Ask, () => void> & {
   resize(): void;
   /** The cable in hand was clicked where there is no jack. */
   nudge(): void;
-  visit(what: Extract<Framing, { kind: 'module' | 'found' }> | null): void;
+  visit(what: Extract<Framing, { kind: 'module' | 'found' | 'thing' }> | null): void;
   request(wanted: CameraRequest): void;
 };
 
@@ -101,9 +101,19 @@ export function createUpdates(todo: Updates): (next: RackSceneProps) => void {
     if (differs('active')) todo.setActive(next.active);
     if (differs('sharpness')) todo.resize();
     if (next.missedJack && differs('missedJack')) todo.nudge();
-    // The camera stays with what a search found, or with the module in focus.
-    if (!before || (before.found === null) !== (next.found === null) || differs('focusedId'))
-      todo.visit(next.found ? { kind: 'found' } : next.focusedId ? { kind: 'module', id: next.focusedId } : null);
+    // The camera stays with what a search found, with the module in focus, or with the device looked at.
+    const device = next.desk?.closeUp ?? null,
+      elsewhere = device !== (before?.desk?.closeUp ?? null);
+    if (!before || (before.found === null) !== (next.found === null) || differs('focusedId') || elsewhere)
+      todo.visit(
+        next.found
+          ? { kind: 'found' }
+          : next.focusedId
+            ? { kind: 'module', id: next.focusedId }
+            : device
+              ? { kind: 'thing', id: device }
+              : null,
+      );
     if (next.active && next.cameraRequest && before?.cameraRequest?.serial !== next.cameraRequest.serial)
       todo.request(next.cameraRequest);
   };

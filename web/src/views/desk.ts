@@ -67,6 +67,8 @@ export type DeskState = {
   chosen: { thing: string; on: 'jack' | 'control'; id: string } | null;
   /** The one device whose back is folded up. */
   raised: string | null;
+  /** The device looked at closely: the camera is with it. */
+  closeUp: string | null;
   /** It was folded up by keys, so the camera has to see to it that it is in the picture. */
   revealRaised: boolean;
   inHand: ThingInHand | null;
@@ -80,6 +82,8 @@ export type DeskActions = {
   onDeskClick(target: DeskTarget, shift: boolean): void;
   /** The back of this device is to fold up, as the pointer asks, or none. */
   onRaiseBack(thing: string | null): void;
+  /** A double-click on a thing: a device is looked at closely, or left again. */
+  onLookAt(thing: string): void;
   /** A drag on this would turn it, or null. */
   deskTurnOf(target: DeskTarget): Turn | null;
   /** A plug of a cable between things is dragged out, whether that cable was chosen before or not. */

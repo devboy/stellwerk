@@ -9,6 +9,7 @@ import { endName, portAt, SPEAKER_JACKS } from '../model/desk/cables.ts';
 import { gearControls, gearPorts } from '../hardware/gearFace.ts';
 import { deskUnder } from '../model/desk/deskSize.ts';
 import { rectAround, type Point } from '../model/desk/outline.ts';
+import { freePlace } from '../model/desk/freePlace.ts';
 import { plusPlace } from '../model/desk/plusPlace.ts';
 import { positioningOf } from '../model/knobPosition.ts';
 import { patchName } from '../model/patchName.ts';
@@ -26,7 +27,7 @@ import type { BarThings } from './DeskBar.tsx';
 import { landing, type Asked } from './landing.ts';
 import { DeskMenus } from './DeskMenus.tsx';
 import { deskDoings } from './doings.ts';
-import { outlinesOf } from './layout.ts';
+import { obstaclesOf, outlinesOf } from './layout.ts';
 import { patchLines } from './patchList.ts';
 import { cableViews, thingViews } from './sceneViews.ts';
 import { spokenDesk } from './spoken.ts';
@@ -128,7 +129,7 @@ export function useDesk(options: Options) {
     asked.current = null;
     if (from.known.has(rack)) return;
     const step = landing(from, rack, landed.name, landed.size, () => crypto.randomUUID());
-    if (!step) return say('There is no room left on the desk');
+    if (!step) return say(`No room left on the desk: ${landed.name} is open by itself`);
     void changeDesk(operations => operations.changeTogether(step)).then(done => done && camera({ to: 'desk' }));
   }, [rack, !!landed, options.canChange]);
   /** Takes the rack that stands there to hand; the first one goes by no document of its own. */
@@ -167,6 +168,21 @@ export function useDesk(options: Options) {
   const putGear = (id: string) => {
     openSheet(null);
     arrived(changes.putGear(id));
+  };
+
+  const [lookedAtId, setLookedAt] = useState<string | null>(null);
+  const isDevice = (id: string) => standing.some(item => item.thing.id === id && !!item.thing.gear);
+  /** A module in focus, a sheet or the thing in hand comes before looking at a device. */
+  const closeUp = lookedAtId && !focusedId && !sheet && !thingHand.now && isDevice(lookedAtId) ? lookedAtId : null;
+  useEffect(() => {
+    if (lookedAtId && !closeUp) setLookedAt(null);
+  }, [lookedAtId, closeUp]);
+  /** Its knobs turn while it is looked at, so it is chosen. The same one again, or none, steps back. */
+  const lookAt = (id: string | null) => {
+    if (id && id !== closeUp && isDevice(id)) {
+      choose({ on: 'thing', thing: id });
+      setLookedAt(id);
+    } else setLookedAt(null);
   };
 
   function click(target: DeskTarget) {
@@ -223,6 +239,7 @@ export function useDesk(options: Options) {
                 ? pointed
                 : null,
           revealRaised: !pointed,
+          closeUp,
           inHand: thingHand.now ? { thing: thingHand.now.thing.id, fits: !thingHand.why, why: thingHand.why } : null,
           cableInHand:
             hand.hand.kind === 'cable'
@@ -231,6 +248,7 @@ export function useDesk(options: Options) {
           invites: cable.invites,
           onDeskClick: click,
           onRaiseBack: setPointed,
+          onLookAt: lookAt,
           deskTurnOf(target) {
             // A drag over a device that is not chosen moves the picture, so that nothing is turned in passing.
             if (!empty || target.on !== 'control' || chosenDevice !== target.thing) return null;
@@ -259,7 +277,8 @@ export function useDesk(options: Options) {
     const outlines = standing.flatMap(outlinesOf);
     return plusPlace(outlines, deskUnder(outlines));
   }, [standing]);
-  const quiet = empty && !chosen && selected.selection.kind === 'nothing' && !focusedId && !sheet && !lookOnly;
+  const quiet =
+    empty && !chosen && !closeUp && selected.selection.kind === 'nothing' && !focusedId && !sheet && !lookOnly;
   const openChoice = () => {
     asked.current = null;
     openSheet(DESK_CHOICE);
@@ -273,6 +292,7 @@ export function useDesk(options: Options) {
       shown,
       quiet,
       lookOnly,
+      closeUp,
       hand: hand.hand.kind,
       held: thingHand.now?.thing.id ?? null,
       moving: cable.moving,
@@ -286,6 +306,7 @@ export function useDesk(options: Options) {
     {
       choose: { open: openChoice, gear: [...gear.values()], put: putGear },
       choosing: choose,
+      lookAt,
       goTo(next) {
         choose(next);
         camera({ to: 'desk' });
@@ -383,6 +404,7 @@ export function useDesk(options: Options) {
     /** One step back on the desk; false if there was nothing of its own. */
     back() {
       if (thingHand.now) thingHand.putBack();
+      else if (closeUp) setLookedAt(null);
       else if (chosen && !sheet && hand.hand.kind === 'empty') choose(null);
       else return false;
       return true;
@@ -417,6 +439,19 @@ export function useDesk(options: Options) {
         asked.current = wanted ? { desk, rack, standing, known: new Set([rack, ...state.ownRacks]) } : null;
       },
       putGear,
+      /**
+       * Whether a rack as large as this one would still find room. If not, that is said before one is made, with the way
+       * to make it all the same, by itself.
+       */
+      roomForRack(byItself: () => void): boolean {
+        const size = standing.find(item => item.thing.rack === rack)?.size;
+        if (!size || freePlace(size, true, obstaclesOf(standing))) return true;
+        notify({
+          text: 'There is no room on the desk for another rack. Take something off first, or open one by itself.',
+          action: { label: 'Open it by itself', run: byItself },
+        });
+        return false;
+      },
       putRack(id: string) {
         const offer = state.offers.find(item => item.id === id);
         if (!offer) return;

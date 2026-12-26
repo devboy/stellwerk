@@ -16,6 +16,7 @@ import (
 	"github.com/devboy/stellwerk/internal/panelasset"
 	"github.com/devboy/stellwerk/internal/project"
 	"github.com/devboy/stellwerk/internal/share"
+	"github.com/devboy/stellwerk/internal/wallpictures"
 	"github.com/devboy/stellwerk/internal/webp"
 )
 
@@ -69,7 +70,7 @@ func main() {
 	displays := newDisplays(*cacheDir, store)
 	pages := share.NewPages(filepath.Join(filepath.Dir(dataPath), "shared"))
 	api := newAPI(filepath.Dir(dataPath), rack, app.Ports{Pictures: store, Pages: pages, Library: published, Gear: devices})
-	handler := guard(withSharing(newRouter(api, store, displays, webRoot), pages.Viewer()))
+	handler := guard(withSharing(newRouter(api, store, displays, wallpictures.Handler(filepath.Join(filepath.Dir(dataPath), "posters")), webRoot), pages.Viewer()))
 	log.Printf("Stellwerk listening on http://%s", *addr)
 	// Only a slow header is cut off: a film or a page of many megabytes may take its time.
 	server := &http.Server{Addr: *addr, Handler: handler, ReadHeaderTimeout: 10 * time.Second}
