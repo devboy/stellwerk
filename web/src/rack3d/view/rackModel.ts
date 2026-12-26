@@ -1,124 +1,126 @@
 import * as THREE from 'three';
 import type { Project } from '../../generated/contracts.ts';
+import { caseOutline } from '../../model/desk/outline.ts';
 import type { createCaseKit } from '../body/kit.ts';
 import { buildCabinet, type Cabinet } from '../cabinet.ts';
-import type { CableStand } from '../cableStand.ts';
-import { cableObstacles, planDesk, pointerBlockers } from '../deskGear.ts';
+import { caseBlockers, planBeside, rackSolids } from '../deskGear.ts';
 import { DRAW_ORDER } from '../drawOrder.ts';
-import type { ExternalGear } from '../externalGear.ts';
+import { createExternalGear, type ExternalGear } from '../externalGear.ts';
+import { createHardwareBatches, type HardwareBatches } from '../hardwareBatches.ts';
 import type { RowSurface } from '../highlights.ts';
-import type { ModuleLayer } from '../moduleLayer.ts';
-import type { Obstacle } from '../obstacles.ts';
-import { partSolids } from '../partObstacles.ts';
-import type { PickPanel, Picker } from '../picker.ts';
-import type { Room } from '../room.ts';
+import { createModuleLayer, type ModuleLayer } from '../moduleLayer.ts';
+import { solidAt, type Obstacle } from '../obstacles.ts';
+import type { PickPanel } from '../picker.ts';
+import { blockerAt, type RayBlocker } from '../rayBlockers.ts';
 import { mergeStaticMeshes } from '../staticMerge.ts';
-import type { WorkspaceLayout } from '../workspaceLayout.ts';
-import type { Scene3DProps } from './updates.ts';
+import type { Bounds3, RackLayout, SurfaceRect } from '../workspaceLayout.ts';
+import type { HardwareLibraries } from './hardware.ts';
 
-/** The rack as the project has it, built: the case, the desk beside it, and every module where it belongs. */
+/**
+ * One rack as the project has it, built: the case, every module where it belongs and the gear beside it. All of it hangs
+ * under `object` and is placed in that frame, so the rack can stand anywhere on the desk and face any way.
+ */
 export type RackModel = {
-  /** Builds the case and the room around it. Can pause wherever it yields. Everything below needs it to have run. */
-  arrangeSurroundings(): Generator<void, void>;
+  object: THREE.Group;
+  modules: ModuleLayer;
+  external: ExternalGear;
+  /** The knobs, jacks and screws of all of them. */
+  batches: HardwareBatches;
+  /** Builds the case and finds the gear its place. Can pause wherever it yields. Everything below needs it to have run. */
+  arrange(): Generator<void, void>;
   /** Builds and places the modules. With `readableOnly`, only those whose prints have arrived. */
   syncModules(readableOnly: boolean): Generator<void, void>;
   /** Takes over the panels of all modules and gear, for pointing at them. */
   adoptPanels(): void;
   readonly isBuilt: boolean;
   readonly cabinet: Cabinet;
-  readonly layout: WorkspaceLayout;
+  readonly layout: RackLayout;
   /** Changes whenever the case is built anew. */
   readonly caseKey: string;
+  /** Changes whenever the case is built anew or the gear lies elsewhere. */
+  readonly key: string;
   readonly panels: ReadonlyMap<string, PickPanel>;
   rowSurface: RowSurface;
-  /** What cables must not go through: the case, the desk and the cable holder. */
-  readonly obstacles: readonly Obstacle[];
-  /** What cables hang over while no module moves: all obstacles and the knobs. */
-  restingObstacles(): readonly Obstacle[];
-  /** The same as last worked out. */
-  readonly hungOver: readonly Obstacle[];
+  /** What the case takes of the world, and where what lies beside it is in the world, along the desk's edges. */
+  footprint(): { case: Bounds3; beside: Pick<RackLayout, 'gear' | 'dropArea'> };
+  /** What cables must not go through, in the world. */
+  solids(): Obstacle[];
+  /** What hides what lies behind it from a pointer, in the world. */
+  blockers(): RayBlocker[];
   /** Whether the ray meets the body of the case. */
   hitsCase(ray: THREE.Ray): boolean;
   dispose(): void;
 };
 
 export type ModelParts = {
-  rack: THREE.Group;
+  libraries: HardwareLibraries;
   caseKit: ReturnType<typeof createCaseKit>;
-  modules: ModuleLayer;
-  external: ExternalGear;
-  stand: CableStand;
-  room: Room;
-  picker: Picker;
-  props(): Scene3DProps;
+  project(): Project;
+  faceplateOpacity(): number;
 };
 
 const caseKeyOf = ({ case: { body, banks, rows } }: Project) => JSON.stringify([body, banks, rows]);
 
-export function createRackModel({
-  rack,
-  caseKit,
-  modules,
-  external,
-  stand,
-  room,
-  picker,
-  props,
-}: ModelParts): RackModel {
+export function createRackModel({ libraries, caseKit, project, faceplateOpacity }: ModelParts): RackModel {
+  const object = new THREE.Group();
+  object.name = 'rack-unit';
+  const batches = createHardwareBatches(libraries.shapes, libraries.surfaces),
+    modules = createModuleLayer(libraries.kit, batches),
+    external = createExternalGear(batches);
+  // Its instances carry where they are in the world, so it stays at the origin of the world wherever the rack stands.
+  batches.object.matrixWorldAutoUpdate = false;
+  object.add(modules.object, external.object, batches.object);
+
   let cabinet: Cabinet | undefined,
     meshes: THREE.Group | undefined,
-    caseKey = '';
-  let layout: WorkspaceLayout | undefined,
-    layoutKey = '';
-  let obstacles: Obstacle[] = [],
+    caseKey = '',
+    key = '';
+  let layout: RackLayout | undefined,
     panels = new Map<string, PickPanel>();
-  let resting: { key: string; solids: Obstacle[] } = { key: '', solids: [] };
 
   const takeDownCase = () => {
     if (!cabinet || !meshes) return;
-    rack.remove(cabinet.object, meshes);
+    object.remove(cabinet.object, meshes);
     meshes.traverse(child => {
       if (child instanceof THREE.Mesh) child.geometry.dispose();
     });
     cabinet.dispose();
   };
   return {
-    *arrangeSurroundings() {
-      const { project, studioEnvironment = true } = props(),
-        nextCaseKey = caseKeyOf(project);
+    object,
+    modules,
+    external,
+    batches,
+    *arrange() {
+      const shown = project(),
+        nextCaseKey = caseKeyOf(shown);
       if (nextCaseKey !== caseKey) {
         takeDownCase();
         caseKey = nextCaseKey;
-        cabinet = buildCabinet(project, caseKit);
+        cabinet = buildCabinet(shown, caseKit);
         meshes = mergeStaticMeshes(cabinet.object, DRAW_ORDER.case);
-        rack.add(cabinet.object, meshes);
+        object.add(cabinet.object, meshes);
         yield;
       }
-      const nextLayout = planDesk(project, cabinet!, layout);
-      const nextLayoutKey = `${caseKey}${JSON.stringify([nextLayout.desk, ...nextLayout.gear.values()])}`;
-      if (nextLayoutKey !== layoutKey) {
-        layoutKey = nextLayoutKey;
-        layout = nextLayout;
-        stand.arrange(cabinet!, layout.desk.topY);
-        obstacles = [...cableObstacles(cabinet!, layout), stand.obstacle()];
+      const next = planBeside(project(), cabinet!, layout);
+      const nextKey = `${caseKey}${JSON.stringify([next.dropArea, ...next.gear.values()])}`;
+      if (nextKey !== key) {
+        key = nextKey;
+        layout = next;
       }
-      yield* room.arrange(layout!, cabinet!, studioEnvironment);
-      picker.setBlockers(pointerBlockers(cabinet!, layout!, studioEnvironment));
     },
     *syncModules(readableOnly) {
-      const { project, presentation } = props();
       yield* modules.sync({
-        project,
+        project: project(),
         cabinet: cabinet!,
         layout: layout!,
         readableOnly,
-        faceplateOpacity: presentation?.faceplateOpacity ?? 1,
+        faceplateOpacity: faceplateOpacity(),
       });
     },
     adoptPanels() {
-      external.sync(props().project, layout!);
+      external.sync(project(), layout!);
       panels = new Map([...modules.panels(), ...external.panels()].map(panel => [panel.instanceId, panel]));
-      picker.setPanels([...panels.values()]);
     },
     get isBuilt() {
       return cabinet !== undefined;
@@ -132,37 +134,46 @@ export function createRackModel({
     get caseKey() {
       return caseKey;
     },
+    get key() {
+      return key;
+    },
     get panels() {
       return panels;
     },
     rowSurface(rowId) {
-      const row = props().project.case.rows.find(({ id }) => id === rowId),
+      const row = project().case.rows.find(({ id }) => id === rowId),
         bank = row && cabinet?.bankGroups.get(row.bankId);
       return row && bank
         ? { host: bank, left: cabinet!.bankLeftOffsets.get(row.bankId) ?? 0, top: -row.offsetMm, height: row.pitchMm }
         : null;
     },
-    get obstacles() {
-      return obstacles;
+    footprint() {
+      const { topY, gear, dropArea } = layout!;
+      const inWorld = ({ minX, maxX, minZ, maxZ }: SurfaceRect) =>
+        caseOutline(
+          new THREE.Box3(new THREE.Vector3(minX, topY, minZ), new THREE.Vector3(maxX, topY, maxZ)).applyMatrix4(
+            object.matrixWorld,
+          ),
+        );
+      const slots = [...gear].map(([id, { x, z, width, depth }]) => {
+        const at = inWorld({ minX: x, maxX: x + width, minZ: z, maxZ: z + depth });
+        return [id, { id, x: at.minX, z: at.minZ, width: at.maxX - at.minX, depth: at.maxZ - at.minZ }] as const;
+      });
+      return {
+        case: cabinet!.bounds.clone().applyMatrix4(object.matrixWorld),
+        beside: { dropArea: inWorld(dropArea), gear: new Map(slots) },
+      };
     },
-    restingObstacles() {
-      // Working this out is only worth it if something cables could rest on has moved.
-      const key = [...panels.values()]
-        .map(
-          ({ instanceId, object }) =>
-            `${instanceId}:${object.matrixWorld.elements.map(value => value.toFixed(2)).join()}`,
-        )
-        .join('|');
-      if (key !== resting.key || resting.solids[0] !== obstacles[0])
-        resting = { key, solids: [...obstacles, partSolids(panels.values())] };
-      return resting.solids;
-    },
-    get hungOver() {
-      return resting.solids;
-    },
+    solids: () => rackSolids(cabinet!, layout!).map(solid => solidAt(solid, object.matrixWorld)),
+    blockers: () => caseBlockers(cabinet!).map(blocker => blockerAt(blocker, object.matrixWorld)),
     // The case's plain meshes are baked together; what has to stay separate is still in the cabinet.
     hitsCase: ray =>
       !!meshes && new THREE.Raycaster(ray.origin, ray.direction).intersectObjects([meshes, cabinet!.object]).length > 0,
-    dispose: takeDownCase,
+    dispose() {
+      modules.dispose();
+      external.dispose();
+      batches.dispose();
+      takeDownCase();
+    },
   };
 }

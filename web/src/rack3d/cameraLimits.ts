@@ -14,7 +14,7 @@ export type CameraLimits = {
   within(from: CameraPose, wanted: CameraPose): CameraPose;
 };
 
-/** Around the rack: in front of it, above the desk, and never away from what belongs to it. */
+/** Around a rack, in its own frame: in front of it, above the desk, and never away from what belongs to it. */
 export type Room = {
   /** What the camera looks at stays in here. */
   around: THREE.Box3;
@@ -162,6 +162,33 @@ export function roomLimits(room: Room): CameraLimits {
         room,
       );
     },
+  };
+}
+
+/** How far about the upright axis a matrix turns what it moves. */
+export const yawOfMatrix = ({ elements }: THREE.Matrix4) => Math.atan2(elements[8]!, elements[10]!);
+
+/** The pose as it is after `by` has turned and moved all of it. */
+export const movedPose = (pose: CameraPose, by: THREE.Matrix4): CameraPose => ({
+  ...pose,
+  target: pose.target.clone().applyMatrix4(by),
+  yaw: pose.yaw + yawOfMatrix(by),
+});
+
+/**
+ * Limits that are measured from the front of something that stands at `at` in the world, turned and moved as it may be,
+ * for poses in the world.
+ */
+export function limitsAt(limits: CameraLimits, at: THREE.Matrix4): CameraLimits {
+  const matrix = at.clone(),
+    back = at.clone().invert();
+  const there = (pose: CameraPose) => movedPose(pose, back),
+    here = (pose: CameraPose) => movedPose(pose, matrix);
+  return {
+    turn: (pose, right, down) => here(limits.turn(there(pose), right, down)),
+    pan: (pose, right, down) => here(limits.pan(there(pose), right, down)),
+    zoom: (pose, by) => here(limits.zoom(there(pose), by)),
+    within: (from, wanted) => here(limits.within(there(from), there(wanted))),
   };
 }
 

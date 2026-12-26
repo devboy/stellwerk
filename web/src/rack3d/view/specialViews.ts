@@ -124,6 +124,8 @@ export type SpecialViews = {
 
 /** What the rack gives its special views to work with. */
 export type ViewsHost = {
+  /** Where the rack at hand stands in the world. What the views lay out is in its frame. */
+  stands(): THREE.Matrix4;
   modules: ModuleLayer;
   external: ExternalGear;
   cables: CableLayer;
