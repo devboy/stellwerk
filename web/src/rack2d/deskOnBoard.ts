@@ -32,7 +32,8 @@ export function deskPlaces(
     selected = desk && !desk.inHand ? desk.cables.find(({ id }) => id === desk.selectedCable) : undefined;
   const cable = selected && joined && things ? cableOnBoard(selected, desk!.cables, joined, things) : undefined;
   let plus: Point | null = null;
-  if (plusAt && board) plus = { x: board.desk.x + plusAt.x, y: board.desk.y + plusAt.z };
+  if (plusAt && board)
+    plus = clearOf([...things!.values()], { x: board.desk.x + plusAt.x, y: board.desk.y + plusAt.z });
   else if (plusAt) {
     // The flat picture is wider than the case itself, so the + stands clear of everything that is drawn of a rack alone.
     const { caseBounds, content } = layout;
@@ -85,4 +86,16 @@ export function useStayingPut(
     });
     store.flush();
   }, [store, origin, atHand]);
+}
+
+/** The board draws things wider than they are on the desk, so what floats between them moves on until it is clear. */
+function clearOf(things: readonly Bounds[], { x, y }: Point): Point {
+  const covering = things.find(
+    thing =>
+      x > thing.x - PLUS_CLEAR_MM &&
+      x < thing.x + thing.width + PLUS_CLEAR_MM - 1e-6 &&
+      y > thing.y &&
+      y < thing.y + thing.height,
+  );
+  return covering ? clearOf(things, { x: covering.x + covering.width + PLUS_CLEAR_MM, y }) : { x, y };
 }
