@@ -105,8 +105,9 @@ export function useSignalWorld(workbench: Workbench): Feature {
   const actions: Action[] = [
     {
       id: 'signal.open',
-      title: 'Show how the signal flows',
-      words: 'signal world flow graph path source output',
+      title: 'Signal flow',
+      detail: 'Where sound and control signals go',
+      words: 'show how the signal flows world graph path source output',
       group: 'Look around',
       keys: ['x'],
       when: () => project.patch.connections.length > 0 && hand.kind !== 'modules',

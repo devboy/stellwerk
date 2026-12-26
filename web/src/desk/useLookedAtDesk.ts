@@ -17,7 +17,7 @@ export function useLookedAtDesk(table: LinkedTable | undefined): DeskScene | nul
   const footprints = useFootprints(racks);
   return useMemo(() => {
     if (!table || !catalog.length) return null;
-    const { things, cables, size } = knownDesk(table.desk, new Set(gear.keys())).desk,
+    const { things, cables } = knownDesk(table.desk, new Set(gear.keys())).desk,
       standing = standingOf(things, gear, footprints, rack => racks.get(rack)!.name),
       atHand = standing.find(({ thing }) => thing.rack);
     // Until every case is measured there is nothing to stand anything beside.
@@ -30,12 +30,12 @@ export function useLookedAtDesk(table: LinkedTable | undefined): DeskScene | nul
       selectedCable: null,
       chosen: null,
       raised: null,
+      revealRaised: false,
       inHand: null,
       cableInHand: null,
-      size: size ?? null,
       invites: () => false,
       onDeskClick: nothing,
-      onDeskPoint: nothing,
+      onRaiseBack: nothing,
       onPullDeskPlug: nothing,
       deskTurnOf: () => null,
       onTakeThing: nothing,

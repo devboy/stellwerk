@@ -109,7 +109,7 @@ func TestWhatADeskRefuses(t *testing.T) {
 	}
 	for says, ops := range map[string][]DeskOp{
 		"no operation":                       {{}},
-		"two at once":                        {{Rename: &RenameDesk{"x"}, TakeAway: &TakeAway{"ot"}}},
+		"two at once":                        {{Swap: &SwapRack{"left", "other"}, TakeAway: &TakeAway{"ot"}}},
 		"a rack twice":                       {rack("right", "real")},
 		"a name twice":                       {rack("ot", "other")},
 		"the name of the speakers":           {rack(Speakers, "other")},
@@ -132,9 +132,7 @@ func TestWhatADeskRefuses(t *testing.T) {
 		"a cable into its own beginning":     {cable("c2", jack, jack)},
 		"the same cable from the other side": {cable("c2", DeskEnd{Thing: "ot", Port: "inputA"}, DeskEnd{Thing: "left", Instance: "fx", Port: "out"})},
 		"a colour that is none":              {{Style: &StyleCable{Cable: "c1", Color: "red;"}}},
-		"a name on two lines":                {{Rename: &RenameDesk{"a\nb"}}},
-		"a desk too small":                   {{Resize: &ResizeDesk{&DeskSize{1000, 900}}}},
-		"a step after a good one":            {{Rename: &RenameDesk{"x"}}, {TakeAway: &TakeAway{"gone"}}},
+		"a step after a good one":            {{Swap: &SwapRack{"left", "other"}}, {TakeAway: &TakeAway{"gone"}}},
 	} {
 		next, back, err := desk.Apply(ops)
 		if err == nil {

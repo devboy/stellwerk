@@ -313,6 +313,42 @@ type PassportChange struct {
 	Present bool     `json:"present"`
 }
 
+// FileUpload is a file as the user has it, whatever it is.
+type FileUpload struct {
+	File []byte `json:"file" wire:"part,file"`
+}
+
+// Found is what a file turned out to be: a file of Stellwerk's own by what it holds, or else what else it is.
+type Found string
+
+const (
+	FoundRack              = Found(archive.KindRack)
+	FoundDesk              = Found(archive.KindDesk)
+	FoundEverything        = Found(archive.KindEverything)
+	FoundProject     Found = "project"
+	FoundModularGrid Found = "modulargrid"
+	FoundModules     Found = "modules"
+	FoundPicture     Found = "picture"
+	// FoundNewer is a file of a newer Stellwerk, and FoundBroken one that cannot be read.
+	FoundNewer   Found = "newer"
+	FoundBroken  Found = "broken"
+	FoundUnknown Found = "unknown"
+)
+
+func (Found) Values() []Found {
+	return []Found{FoundRack, FoundDesk, FoundEverything, FoundProject, FoundModularGrid, FoundModules, FoundPicture, FoundNewer, FoundBroken, FoundUnknown}
+}
+
+// FileIdentity says what a file is and, as far as it is known, what is in it.
+type FileIdentity struct {
+	Kind    Found  `json:"kind"`
+	Name    string `json:"name,omitempty"`
+	SavedAt string `json:"savedAt,omitempty"`
+	Racks   int    `json:"racks,omitempty"`
+	Devices int    `json:"devices,omitempty"`
+	Modules int    `json:"modules,omitempty"`
+}
+
 // PageOrder is what the user decided about a share page.
 type PageOrder struct {
 	Title   string `json:"title"`

@@ -31,7 +31,7 @@ const (
 	MaxBytes   = 512 << 20
 	maxContent = 128 << 20
 	maxEntries = 20000
-	manifest   = "stellwerk.json"
+	Manifest   = "stellwerk.json"
 )
 
 // Kind is what a file holds.
@@ -223,7 +223,7 @@ func Write(a Archive, now time.Time) ([]byte, string, error) {
 	}
 	var buffer bytes.Buffer
 	zipped := zip.NewWriter(&buffer)
-	entry, err := zipped.Create(manifest)
+	entry, err := zipped.Create(Manifest)
 	if err == nil {
 		err = json.NewEncoder(entry).Encode(out)
 	}
@@ -270,7 +270,7 @@ func Read(data []byte) (Archive, error) {
 	total := int64(0)
 	for _, file := range zipped.File {
 		limit := int64(panelimage.MaxCanonicalBytes)
-		if file.Name == manifest {
+		if file.Name == Manifest {
 			limit = maxContent
 		} else if !picturePath.MatchString(file.Name) {
 			return a, errNotOurs
@@ -282,7 +282,7 @@ func Read(data []byte) (Archive, error) {
 		if total += int64(len(content)); total > 2*MaxBytes {
 			return a, errNotOurs
 		}
-		if file.Name == manifest {
+		if file.Name == Manifest {
 			listing = content
 		} else {
 			a.Pictures[file.Name] = content

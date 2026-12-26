@@ -21,6 +21,7 @@ export function LibraryOverlay({
   rack,
   open,
   startOn = 'grid',
+  moduleFile,
   disabled,
   editor,
   onSave,
@@ -33,6 +34,7 @@ export function LibraryOverlay({
   /** The version whose library this is; none for the current rack. */ rack?: string;
   open: boolean;
   /** The page it opens on. */ startOn?: 'grid' | 'import';
+  /** A module file to look into right away. */ moduleFile: File | null;
   disabled: boolean;
   editor: DefinitionEditor;
   onApplyBundle: ApplyBundle;
@@ -173,7 +175,7 @@ export function LibraryOverlay({
         />
       </div>
       <div className="form-page library-imports" hidden={!!definition || page !== 'import'}>
-        <BundleImport project={project} disabled={disabled} onApplyBundle={onApplyBundle} />
+        <BundleImport project={project} given={moduleFile} disabled={disabled} onApplyBundle={onApplyBundle} />
       </div>
     </WorkspaceOverlay>
   );

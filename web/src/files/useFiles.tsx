@@ -1,0 +1,154 @@
+import { useEffect, useRef, useState } from 'react';
+import { backend } from '../backend';
+import type { Feature, Saving, Workbench } from '../workbench/api';
+import { otherFormats } from './formats';
+import { OpenPage, type Looked, type Where } from './OpenPage';
+import { SavePage } from './SavePage';
+import './files.css';
+
+/** The two pages; after the colon stands what is chosen on them as they open. */
+export const OPEN_PAGE = 'files.load',
+  SAVE_PAGE = 'files.save';
+const ORDER: readonly Saving['id'][] = ['rack', 'desk', 'everything'];
+
+const holdsFiles = (event: DragEvent) =>
+  !!event.dataTransfer?.types.includes('Files') && !(event.target instanceof HTMLInputElement);
+
+/**
+ * Every file goes through here, in and out. What a file is, is told by what is in it; the features say what they take
+ * and what they can save.
+ */
+export function useFiles(workbench: Workbench, features: readonly Feature[]): Feature {
+  const [files, setFiles] = useState<readonly Looked[]>([]),
+    [where, setWhere] = useState<Where>('alone');
+  const { sheet, openSheet } = workbench,
+    latest = useRef({ workbench, features });
+  latest.current = { workbench, features };
+  const page = sheet?.split(':')[0],
+    chosen = sheet?.split(':')[1];
+
+  const look = async (file: File) => {
+    const tell = (looked: Looked) => setFiles(all => all.map(item => (item.file === file ? looked : item)));
+    try {
+      tell({ file, found: await backend().identifyFile({ file }) });
+    } catch (cause) {
+      tell({ file, problem: cause instanceof Error ? cause.message : String(cause) });
+    }
+  };
+  const take = (brought: readonly File[]) => {
+    latest.current.workbench.putBack();
+    setFiles(brought.map(file => ({ file })));
+    latest.current.workbench.openSheet(OPEN_PAGE);
+    for (const file of brought) void look(file);
+  };
+
+  useEffect(() => {
+    const over = (event: DragEvent) => {
+      if (holdsFiles(event)) event.preventDefault();
+    };
+    const drop = (event: DragEvent) => {
+      // A place that takes files of its own has had it already.
+      if (!holdsFiles(event) || event.defaultPrevented) return;
+      // Whatever it is, the browser must not leave the page to show it.
+      event.preventDefault();
+      take([...event.dataTransfer!.files]);
+    };
+    window.addEventListener('dragover', over);
+    window.addEventListener('drop', drop);
+    return () => {
+      window.removeEventListener('dragover', over);
+      window.removeEventListener('drop', drop);
+    };
+  }, []);
+  useEffect(() => {
+    if (page === OPEN_PAGE) setWhere(chosen === 'beside' ? 'beside' : 'alone');
+  }, [sheet]);
+  // Of several files the others wait until the questions about one are answered.
+  const waiting = useRef(false);
+  useEffect(() => {
+    if (sheet !== null || !waiting.current) return;
+    waiting.current = false;
+    openSheet(OPEN_PAGE);
+  }, [sheet]);
+
+  const open = async (looked: Looked) => {
+    const kind = looked.found!.kind,
+      handler = features.find(feature => feature.opens?.[kind])?.opens![kind];
+    if (!handler) return workbench.notify({ text: 'This cannot be opened right now', tone: 'problem' });
+    const rest = files.filter(item => item !== looked);
+    setFiles(rest);
+    waiting.current = rest.length > 0;
+    openSheet(null);
+    if (workbench.desk) workbench.putNextRackOnDesk(where === 'beside');
+    try {
+      await handler(looked.file);
+    } catch (cause) {
+      workbench.notify({ text: cause instanceof Error ? cause.message : String(cause), tone: 'problem' });
+    }
+  };
+  const close = () => {
+    setFiles([]);
+    waiting.current = false;
+    openSheet(null);
+  };
+
+  const savings = features
+    .flatMap(feature => feature.saves ?? [])
+    .sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+  return {
+    actions: [
+      {
+        id: OPEN_PAGE,
+        title: 'Open…',
+        words:
+          'load import restore backup file drop rack desk project yaml csv modulargrid module bundle stellwerk zip',
+        group: 'Studio',
+        run: () => {
+          workbench.putBack();
+          setFiles([]);
+          openSheet(OPEN_PAGE);
+        },
+      },
+      {
+        id: SAVE_PAGE,
+        title: 'Save a file…',
+        words: 'export download backup share send hand over rack desk everything yaml text csv stellwerk',
+        group: 'Studio',
+        run: () => openSheet(SAVE_PAGE),
+      },
+      {
+        id: 'files.saveRack',
+        title: 'Save this rack to a file',
+        inMenu: 'Save a file…',
+        words: 'export download share send',
+        group: 'Plan',
+        run: () => openSheet(`${SAVE_PAGE}:rack`),
+      },
+    ],
+    layer:
+      page === OPEN_PAGE ? (
+        <OpenPage
+          files={files}
+          where={workbench.desk ? where : null}
+          onWhere={setWhere}
+          onFiles={take}
+          onOpen={looked => void open(looked)}
+          onRacks={() =>
+            latest.current.features
+              .flatMap(f => f.actions)
+              .find(a => a.id === 'planning.racks')
+              ?.run()
+          }
+          onClose={close}
+        />
+      ) : page === SAVE_PAGE && savings.length ? (
+        <SavePage
+          key={sheet}
+          savings={savings}
+          first={(chosen as Saving['id'] | undefined) ?? 'rack'}
+          formats={otherFormats(workbench)}
+          onClose={() => openSheet(null)}
+        />
+      ) : null,
+  };
+}

@@ -18,15 +18,6 @@ import { createEased } from './motion.ts';
 const PLATE_MM = 1.6,
   STUB_MM = 17;
 
-/** The corners of a device's back once it is folded up, in the desk's millimetres. */
-export function backCorners({ gear: { body, size }, place }: ThingView & { kind: 'gear' }): THREE.Vector3[] {
-  const { topY, backZ } = standOf(body, size.depthMm),
-    turned = new THREE.Matrix4().makeRotationY(yawOf(place.turn)).setPosition(place.x, 0, place.z);
-  return [-1, 1].flatMap(side =>
-    [topY, topY + body.heightMm].map(y => new THREE.Vector3((side * body.widthMm) / 2, y, backZ).applyMatrix4(turned)),
-  );
-}
-
 type Plugged = { cables: readonly DeskCableView[]; skipped: string | null; invites(port: string): boolean };
 
 /**

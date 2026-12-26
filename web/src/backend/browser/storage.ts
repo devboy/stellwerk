@@ -84,9 +84,7 @@ export const indexedStorage: Storage = {
       }),
     );
     await transaction(STORES, 'readwrite', at => {
-      for (const [name, value] of Object.entries(records))
-        if (value === null) at('records').delete(name);
-        else at('records').put(value, name);
+      for (const [name, value] of Object.entries(records)) at('records').put(value, name);
       for (const [path, picture] of made) at('pictures').put(picture, path);
       if (forget) at('answers').clear();
       for (const [key, answer] of Object.entries(answers)) at('answers').put(answer, key);

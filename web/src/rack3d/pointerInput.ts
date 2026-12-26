@@ -235,6 +235,8 @@ export function createPointerInput(world: PointerWorld): PointerInput {
   };
   const listeners: { [Type in keyof HTMLElementEventMap]?: (event: HTMLElementEventMap[Type]) => void } = {
     pointerdown(event) {
+      // A finger says where it is only as it comes down.
+      if (event.isPrimary) world.desk.follow(sampleOf(event), rayAt(sampleOf(event)));
       if (pinch.take(event) || onDesk(event)) return;
       if (press.phase() !== 'idle') return;
       const at = sampleOf(event);
@@ -244,6 +246,11 @@ export function createPointerInput(world: PointerWorld): PointerInput {
       press.down(at);
     },
     pointermove(event) {
+      const phase = press.phase();
+      if (event.isPrimary && phase !== 'camera' && phase !== 'pan') {
+        const at = sampleOf(event);
+        world.desk.follow(at, rayAt(at));
+      }
       if (pinch.take(event) || onDesk(event)) return;
       const at = sampleOf(event);
       if (!press.move(at)) return;

@@ -18,7 +18,7 @@ function Result({ desk: { written, reveal } }: { desk: Desk }) {
         <h3 className="k-heading">The page is ready</h3>
         <p className="k-small">{written.name} is in your downloads. Unpack it and put its folder on a web server.</p>
         <div className="page-buttons">
-          <Button onClick={() => download(written.name, written.content)}>Download it again</Button>
+          <Button onClick={() => download(written)}>Download it again</Button>
         </div>
       </section>
     );

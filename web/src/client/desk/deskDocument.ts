@@ -4,7 +4,7 @@
  */
 import { BackendError } from '../../backend/errors.ts';
 import { type ChangedDesk, type Desk, type DeskChange, type DeskList, type DeskOp } from '../../generated/contracts.ts';
-import { emptyDesk } from '../../model/desk/arrival.ts';
+import { emptyDesk } from '../../model/desk/ownDesk.ts';
 import { nextSerial } from '../session/history.ts';
 import { messageOf } from '../session/store.ts';
 import type { Page } from '../session/page.ts';

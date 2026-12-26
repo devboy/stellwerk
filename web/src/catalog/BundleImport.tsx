@@ -9,14 +9,16 @@ export type { ApplyBundle };
 /** Brings in modules exported from another project, after a look at what would change. */
 export function BundleImport({
   project,
+  given,
   disabled,
   onApplyBundle,
 }: {
   project: Project;
+  /** A file that was opened elsewhere. */ given: File | null;
   disabled: boolean;
   onApplyBundle: ApplyBundle;
 }) {
-  const state = useBundleImport(project, onApplyBundle),
+  const state = useBundleImport(project, given, onApplyBundle),
     { notice, bundle, preview, working } = state;
   return (
     <FormSection
@@ -35,7 +37,7 @@ export function BundleImport({
         )}
       </Field>
       <div className="form-actions">
-        <Button disabled={!bundle || working} onClick={() => void state.look()}>
+        <Button disabled={!bundle || working} onClick={() => void state.look(bundle)}>
           Look inside
         </Button>
         {preview && <Button onClick={state.cancel}>Cancel</Button>}
