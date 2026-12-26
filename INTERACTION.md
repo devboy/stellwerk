@@ -143,6 +143,7 @@ One rack is used as it always was; the only new thing is a quiet + on the free d
 - Knobs, faders and switches of the chosen device are turned as those of a module in focus, and saved; a drag over any other device moves the picture.
 - Undo goes back in the order things were done, on the desk and in the rack alike. A device taken off comes back with its cables.
 - Modules stay in their rack. Locking a rack holds its modules and case; it can still be patched.
+- A thing with an action of its own: the click does the action, never selects it. A click on the cable holder or a cable in it takes a cable, the speakers are ends for cables, the + opens its choice. So the holder is moved with G while the pointer is on it; plant, lamp, cactus and headphones have no action, and a click chooses them.
 
 ## Modules in the hand
 

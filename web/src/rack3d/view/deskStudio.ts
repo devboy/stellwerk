@@ -46,22 +46,23 @@ export function placeHolder(
   holder.updateMatrixWorld(true);
 }
 
-export function studioBodies(layout: WorkspaceLayout, holder: THREE.Box3): StudioBody[] {
-  return [
-    { thing: studioId('holder'), box: holder },
-    ...KINDS.flatMap(kind => {
-      const at = layout[AT[kind]];
-      if (!at) return [];
-      const { width, depth, height } = STUDIO_SIZE[kind];
-      return [
-        {
-          thing: studioId(kind),
-          box: new THREE.Box3(
-            new THREE.Vector3(at.x - width / 2, at.y, at.z - depth / 2),
-            new THREE.Vector3(at.x + width / 2, at.y + height, at.z + depth / 2),
-          ),
-        },
-      ];
-    }),
-  ];
+/**
+ * What the pointer chooses by a click. Only what a click has no other use for: the cable holder gives a cable, so it is
+ * not among them, and is moved with G.
+ */
+export function studioBodies(layout: WorkspaceLayout): StudioBody[] {
+  return KINDS.flatMap(kind => {
+    const at = layout[AT[kind]];
+    if (!at) return [];
+    const { width, depth, height } = STUDIO_SIZE[kind];
+    return [
+      {
+        thing: studioId(kind),
+        box: new THREE.Box3(
+          new THREE.Vector3(at.x - width / 2, at.y, at.z - depth / 2),
+          new THREE.Vector3(at.x + width / 2, at.y + height, at.z + depth / 2),
+        ),
+      },
+    ];
+  });
 }
