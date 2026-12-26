@@ -102,7 +102,7 @@ func (s *Store) Kept() ([]Desk, error) {
 	return slices.DeleteFunc(all, Desk.Bare), err
 }
 
-// ReplaceAll puts these desks in the place of all there are. A desk that is not among them is left with nothing on it.
+// ReplaceAll puts these desks in the place of all there are. A desk that is not among them is gone.
 func (s *Store) ReplaceAll(next []Desk) error {
 	byID := make(map[string]Desk, len(next))
 	for _, d := range next {
@@ -135,7 +135,7 @@ func (s *Store) ReplaceAll(next []Desk) error {
 		}
 	}
 	for _, id := range slices.Sorted(maps.Keys(byID)) {
-		if err := s.shelf.Write(Kept{Desk: byID[id], Back: []DeskOp{}}); err != nil {
+		if err := s.shelf.Write(Kept{Desk: byID[id], Back: []DeskOp{}, Gone: byID[id].Bare()}); err != nil {
 			return err
 		}
 	}

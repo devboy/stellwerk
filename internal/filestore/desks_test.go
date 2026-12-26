@@ -54,6 +54,17 @@ func TestOtherDesksTakeThePlaceOfAllThereAre(t *testing.T) {
 	if err := store.ReplaceAll([]desk.Desk{next}); err != nil {
 		t.Fatal(err)
 	}
+	if all, _, err := store.All(); err != nil || len(all) != 1 {
+		t.Errorf("%+v is still here, %v", all, err)
+	}
+	// One that is gone can be made anew.
+	again := desk.DeskChange{ID: "two", Desk: "goes", Ops: []desk.DeskOp{{Put: &desk.PutThing{Thing: desk.Thing{ID: "ot", Gear: "maker/box"}}}}}
+	if _, _, err := store.Change(again, anything); err != nil {
+		t.Error(err)
+	}
+	if err := store.ReplaceAll([]desk.Desk{next}); err != nil {
+		t.Fatal(err)
+	}
 	kept, err := store.Kept()
 	if err != nil || len(kept) != 1 || kept[0].Revision() != next.Revision() {
 		t.Errorf("%+v, %v", kept, err)
