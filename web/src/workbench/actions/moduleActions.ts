@@ -1,11 +1,5 @@
-import {
-  canRotateInstance,
-  lockModules,
-  PALETTE,
-  parkModules,
-  removeModule,
-  rotateModules,
-} from '../../model/commands.ts';
+import { canRotateInstance, lockModules, parkModules, removeModule, rotateModules } from '../../model/commands.ts';
+import { PALETTE } from '../../model/cableColor.ts';
 import { canCopy, type Point } from '../../model/moduleInHand.ts';
 import { createNames } from '../../model/names.ts';
 import { canMove } from '../../model/placement.ts';

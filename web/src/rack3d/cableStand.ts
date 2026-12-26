@@ -31,7 +31,7 @@ export type CableStand = {
   dispose(): void;
 };
 
-const SLOT_MM = 9.5,
+const SLOT_MM = 7.6,
   ROW_MM = 9;
 /** From the last slot to the case, so that the side of the case hides no colour from someone who sits a little to the right. */
 const ARM_MM = 14;

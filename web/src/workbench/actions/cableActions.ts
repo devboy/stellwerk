@@ -1,4 +1,5 @@
-import { PALETTE, recolorCables, removeCables } from '../../model/commands.ts';
+import { recolorCables, removeCables } from '../../model/commands.ts';
+import { colorKey, colorName, PALETTE } from '../../model/cableColor.ts';
 import { createNames } from '../../model/names.ts';
 import { NOTHING } from '../../model/selection.ts';
 import { jackStack, restack } from '../../model/stacks.ts';
@@ -59,9 +60,9 @@ export function cableActions(
     },
     ...PALETTE.map((color, index): Action => ({
       id: `cable.color.${index + 1}`,
-      title: `Cable colour ${index + 1}`,
+      title: `Cable colour ${colorName(color)}`,
       group: 'Cables',
-      keys: [String(index + 1)],
+      keys: [colorKey(index)],
       when: () => carriesCable || cables.length > 0,
       run: () => {
         if (cables.length) change(current => recolorCables(current, cables, color));
