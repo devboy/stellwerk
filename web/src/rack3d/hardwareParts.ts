@@ -76,6 +76,8 @@ const NUT_HEIGHT = 1.9;
 const TOUCH_POINT_RISE = 0.45;
 const SKIRT_HEIGHT = 5;
 const FLANGE_HEIGHT = 2;
+/** A clear skirt is a thin flat disc. */
+const CLEAR_FLANGE_HEIGHT = 1;
 /** How wide the hole of a quarter-inch jack is. */
 const QUARTER_INCH_MM = 6.35;
 const JACK_SEAT = PANEL_FRONT_Z + NUT_HEIGHT;
@@ -252,7 +254,9 @@ function flangeParts(
   look: ControlAppearance,
   turn: number,
 ): HardwarePart[] {
-  const top = PANEL_FRONT_Z + FLANGE_HEIGHT;
+  const clear = finish === 'clear',
+    thick = clear ? CLEAR_FLANGE_HEIGHT : FLANGE_HEIGHT,
+    top = PANEL_FRONT_Z + thick;
   const at = (reach: number, z: number): Triple => [
     x + Math.sin(turn) * diameter * reach,
     y + Math.cos(turn) * diameter * reach,
@@ -261,11 +265,15 @@ function flangeParts(
   return [
     {
       shape: ribs ? `knobNotched/${ribs}` : 'capInsert',
-      finish: finish === 'clear' ? 'smoked' : (finish ?? 'plastic'),
+      finish: clear ? 'smoked' : (finish ?? 'plastic'),
       color: colorValue(color),
       position: [x, y, PANEL_FRONT_Z],
-      scale: [diameter, diameter, FLANGE_HEIGHT],
+      scale: [diameter, diameter, thick],
     },
+    // The lit edge of a clear disc.
+    ...(clear
+      ? [{ shape: 'ring', finish: 'steel', position: [x, y, top + 0.05], scale: [diameter, diameter, 1] } as const]
+      : []),
     ...(dot
       ? [
           sign === 'triangle'
@@ -458,7 +466,17 @@ function knobParts(
           } satisfies HardwarePart,
         ]
       : []),
-    ...pointerParts(x, y, top, diameter, control, look, turn, bar ? { from: faceShare * 0.57, to: 0.46 } : line, rim),
+    ...pointerParts(
+      x,
+      y,
+      grip === 'lobed' ? top - 0.3 : top,
+      diameter,
+      control,
+      look,
+      turn,
+      bar ? { from: faceShare * 0.57, to: 0.46 } : line,
+      rim,
+    ),
   ];
   // A lobed knob is one piece unless its cap has a colour of its own.
   if (look.cap !== look.body && (grip !== 'lobed' || control.color)) {
@@ -1010,8 +1028,10 @@ export function describePanelHardware(definition: Definition, instance: Instance
         // A numbered dial is flat print under a smaller knob; a plain skirt is a foot the knob stands on.
         const across = control.skirt ? diameter * control.skirt.knob : diameter;
         const foot = control.skirt && !control.skirt.ink ? control.skirt : undefined;
-        const lowerTier = (ring && !stacked ? SKIRT_HEIGHT : 0) + (foot ? FLANGE_HEIGHT : 0);
-        const height = stacked ? SKIRT_HEIGHT : knobHeight(across);
+        const footHeight = !foot ? 0 : foot.finish === 'clear' ? CLEAR_FLANGE_HEIGHT : FLANGE_HEIGHT;
+        const lowerTier = (ring && !stacked ? SKIRT_HEIGHT : 0) + footHeight;
+        // A lobed knob stands taller than others of its width.
+        const height = stacked ? SKIRT_HEIGHT : knobHeight(across) * (control.grip === 'lobed' ? 1.25 : 1);
         const look = lookOf(control),
           turn = pointerAt(control, instance.values[control.id]),
           full = foot ? diameter : across;

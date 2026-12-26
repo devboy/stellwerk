@@ -128,12 +128,13 @@ const KNOB_PROFILE: readonly ProfilePoint[] = [
   [0, 1],
 ];
 
-/** A knob cut all the way up, so that the hollows between its lobes show on top. */
+/** A knob cut all the way up under a low dome, which shows its lobes on top and catches the light. */
 const LOBE_PROFILE: readonly ProfilePoint[] = [
   [0.5, 0, true],
-  [0.485, 0.7, true],
-  [0.45, 0.92, true],
-  [0.39, 1, true],
+  [0.49, 0.78, true],
+  [0.465, 0.9, true],
+  [0.42, 0.955, true],
+  [0.3, 0.985, true],
   [0, 1],
 ];
 

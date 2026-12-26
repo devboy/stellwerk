@@ -399,7 +399,7 @@ function flange({ x, y, d, turn = 0, skirt, mark, markColor }) {
     { color, dot, ribs, finish } = skirt,
     angle = (turn * 180) / Math.PI,
     clear = finish === 'clear',
-    fill = { fill: color, 'fill-opacity': clear ? 0.4 : undefined },
+    fill = { fill: color, 'fill-opacity': clear ? 0.22 : undefined },
     edge = { stroke: clear ? color : '#000', 'stroke-opacity': clear ? 0.9 : 0.45, 'stroke-width': r * 0.025 };
   return [
     ribs ? path(cutOutline(x, y, r, ribs, CUTS.notched), { ...fill, ...edge }) : circle(x, y, r, { ...fill, ...edge }),

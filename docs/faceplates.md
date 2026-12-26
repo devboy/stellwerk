@@ -30,8 +30,9 @@ you have looked at it.
 - What may follow the original: lines that show a function, frames that group, plain technical signs (arrows, wave
   shapes, ticks, scales), colours, and where labels and parts are.
 - What may not: anything drawn for its own sake or with an individual form, such as sunbursts, spirals, groups of dots,
-  shaped title badges, drawn letterforms or unusual key outlines. Put an ornament of ours at other places and in other
-  shapes, or leave it out. Plain is fine.
+  shaped title badges, drawn letterforms or unusual key outlines. The test: is what we drew the same kind of figure as
+  the maker's at that place? Then it goes, even if its lines differ: his stars are not ours in another number. A
+  different figure of our own may stay, also where he has something. Plain is always fine.
 
 ## Parts belong to the library
 
