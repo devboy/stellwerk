@@ -22,6 +22,7 @@ export function createRacks(racks: Racks, histories: Histories) {
     create: id => createSession(id === RACK_ID ? undefined : id, racks, histories, page),
     warm: WARM,
     refuse: error => page.set({ error }),
+    trouble: () => page.state().error,
   });
   /** The rack that was asked for last, for another try if none could be opened yet. */
   let wanted: Document | null = null;

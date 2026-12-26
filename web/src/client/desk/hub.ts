@@ -24,9 +24,11 @@ type Options<D> = {
   warm: number;
   /** Says why a step was not taken. */
   refuse(why: string): void;
+  /** What was last said to have gone wrong. */
+  trouble(): string;
 };
 
-export function createHub<D extends HeldDocument>({ create, warm, refuse }: Options<D>) {
+export function createHub<D extends HeldDocument>({ create, warm, refuse, trouble }: Options<D>) {
   /** The one used longest ago comes first. */
   const held = new Map<string, { document: D; unheard: () => void }>();
   const desks = new Map<string, readonly string[]>(),
@@ -89,8 +91,11 @@ export function createHub<D extends HeldDocument>({ create, warm, refuse }: Opti
         from = document?.revision();
       if (!document || !(await make(document))) {
         if (!made.length) return false;
+        // Taking the parts back would wipe what was said about the one that failed.
+        const why = trouble();
         for (const part of made.reverse()) await (await open(part.id))?.step('undo', true);
         journal.did([]);
+        if (why) refuse(why);
         return false;
       }
       made.push({ id, from, to: document.revision() });
@@ -109,25 +114,27 @@ export function createHub<D extends HeldDocument>({ create, warm, refuse }: Opti
     atHand: (): D | null => (atHand === null ? null : held.get(atHand)!.document),
     opening: () => opening > 0,
     /**
-     * Takes a document to hand; `call` tells it what it is called. A warm one is there at once and brought up to date
-     * behind it, another one once it has been read. The one at hand stays until then.
+     * Takes a document to hand; `call` tells it what it is called. A warm one is there at once, another one once it has
+     * been read; the one at hand stays until then. The answer comes after the reading and says whether it could be.
      */
     async take(id: string, call: (document: D) => void = () => {}): Promise<boolean> {
       const document = hold(id);
       call(document);
       if (document.ready()) {
-        const before = atHand;
-        void document.load().then(loaded => {
-          // One that cannot be read is not held on to: the one before comes back, with the reason.
-          if (loaded || document.busy() || atHand !== id || before === null || !held.has(before)) return;
-          atHand = before;
-          drop(id);
-          tell();
-        });
+        const before = atHand,
+          reading = document.load();
         atHand = id;
         letGo();
         tell();
-        return true;
+        // Busy with something of its own, it is as good as it gets.
+        if ((await reading) || document.busy()) return true;
+        // One that cannot be read is not held on to: the one before comes back.
+        if (atHand === id && before !== null && before !== id && held.has(before)) {
+          atHand = before;
+          drop(id);
+          tell();
+        }
+        return false;
       }
       opening++;
       tell();

@@ -80,8 +80,7 @@ export function createSession(rack: string | undefined, racks: Racks, histories:
     racks.saveRack({ rack, revision, madeIn: rack ?? RACK_ID, project });
   const name = () => store.state().document?.name ?? 'your rack';
 
-  /** Reads the rack and its history. Again, it brings the session up to date and keeps what did not change. */
-  const load = () =>
+  const read = () =>
     store.run(async () => {
       const [current, stored] = await Promise.all([racks.loadRack({ rack }), histories.read(rack)]);
       // A history also belongs to a rack with the same content, whose modules the library may have changed since. The
@@ -99,6 +98,9 @@ export function createSession(rack: string | undefined, racks: Racks, histories:
       else history.forget();
       return true;
     }, true);
+  /** Reads the rack and its history. Again, it brings the session up to date and keeps what did not change. */
+  let reading: Promise<boolean> | null = null;
+  const load = () => (reading ??= read().finally(() => (reading = null)));
 
   /** Takes over what another window has saved, with the history it kept. Nothing happens if the open rack is the same. */
   async function follow(): Promise<void> {
@@ -193,8 +195,6 @@ export function createSession(rack: string | undefined, racks: Racks, histories:
         done(bundle);
         return true;
       }),
-    discardRecovery: () => page.set({ recoveryDraft: null, recoveryImportFile: null, recoveryFrom: null, error: '' }),
-    dismissError: () => store.fail(''),
     dismissLastChange: () => set({ lastChange: null }),
   };
 }

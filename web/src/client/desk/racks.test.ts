@@ -120,8 +120,17 @@ test('a warm rack that cannot be read gives way to the one before, and says why'
   await take('rack');
   await take('b');
   cutOff();
+  assert.equal(await take('rack'), false, 'so that nothing is done to it as if it were there');
+  assert.equal(shown(), 'b 0');
+  assert.equal(racks.state().error, 'offline');
+});
+
+test('taking the rack at hand again while it cannot be read leaves it there', async () => {
+  const { racks, take, shown, cutOff } = open();
   await take('rack');
-  await settled();
+  await take('b');
+  cutOff();
+  assert.equal(await take('b'), false);
   assert.equal(shown(), 'b 0');
   assert.equal(racks.state().error, 'offline');
 });
