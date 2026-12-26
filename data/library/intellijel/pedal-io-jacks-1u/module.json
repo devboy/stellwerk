@@ -1,0 +1,76 @@
+{
+  "id": "intellijel/pedal-io-jacks-1u",
+  "manufacturer": "Intellijel",
+  "model": "Pedal I/O Jacks 1U",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 39.65,
+  "depthMm": 44,
+  "description": "A passive 1U panel with the two quarter inch jacks for the Pedal I/O 1U module, which it is wired to behind the panel. Send goes to a pedal and return comes back from it.",
+  "does": [
+    "connection"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "return",
+      "label": "RETURN",
+      "xMm": 10.15,
+      "yMm": 19.95,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 14.2,
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 0,
+      "color": "#1d1e21",
+      "nutColor": "#34353a",
+      "sleeveColor": "#26272b"
+    },
+    {
+      "id": "send",
+      "label": "SEND",
+      "xMm": 29.2,
+      "yMm": 19.95,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 14.2,
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 0,
+      "color": "#1d1e21",
+      "nutColor": "#34353a",
+      "sleeveColor": "#26272b"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/pedal-io-jacks-1u/",
+      "label": "Maker product page: 8 HP, 44 mm deep, passive, send and return, front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.2,
+      "y": 3.2
+    },
+    {
+      "x": 7.2,
+      "y": 36.8
+    },
+    {
+      "x": 32.6,
+      "y": 3.2
+    },
+    {
+      "x": 32.6,
+      "y": 36.8
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Pedal I/O Jacks",
+    "Pedal IO Jacks 1U"
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "id": "intellijel/vco-1u",
+  "manufacturer": "Intellijel",
+  "model": "VCO 1U",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 37.5,
+  "description": "An analog oscillator for a 1U row with sine, triangle, square and saw outputs, hard sync and a 1 V/oct input. A switch drops it to LFO rates and a second one shifts the range by two octaves.",
+  "does": [
+    "source",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 19,
+    "minus12Ma": 16,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/shop/eurorack/1u/vco-1u/",
+    "label": "Maker product page: 14 HP, 37.5 mm deep, +12 V 19 mA, -12 V 16 mA, front picture"
+  },
+  "ports": [
+    {
+      "id": "pitchIn",
+      "label": "PITCH",
+      "xMm": 38.0,
+      "yMm": 13.85,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 38.0,
+      "yMm": 25.8,
+      "direction": "in",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "sine",
+      "label": "SINE OUT",
+      "xMm": 51.0,
+      "yMm": 13.85,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 65
+    },
+    {
+      "id": "triangle",
+      "label": "TRIANGLE OUT",
+      "xMm": 64.1,
+      "yMm": 13.85,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 160
+    },
+    {
+      "id": "saw",
+      "label": "SAW OUT",
+      "xMm": 51.0,
+      "yMm": 25.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "square",
+      "label": "SQUARE OUT",
+      "xMm": 64.1,
+      "yMm": 25.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 130
+    }
+  ],
+  "controls": [
+    {
+      "id": "mode",
+      "label": "VCO/LFO",
+      "xMm": 6.45,
+      "yMm": 13.3,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LFO",
+        "VCO"
+      ],
+      "default": "VCO",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#de9082"
+    },
+    {
+      "id": "octave",
+      "label": "OCTAVE",
+      "xMm": 6.45,
+      "yMm": 26.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "-2 OCT",
+        "0",
+        "+2 OCT"
+      ],
+      "default": "+2 OCT",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#de9082"
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 19.8,
+      "yMm": 19.85,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68,
+      "default": 5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/vco-1u/",
+      "label": "Maker product page: 14 HP, 37.5 mm deep, +12 V 19 mA, -12 V 16 mA, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/vco-1u_manual_2021.07.18.pdf",
+      "label": "Manual: jacks, switches, ranges, lamp"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.6,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 36.65
+    },
+    {
+      "x": 63.2,
+      "y": 3
+    },
+    {
+      "x": 63.2,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "VCO"
+  ]
+}

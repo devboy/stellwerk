@@ -1,0 +1,235 @@
+{
+  "id": "plum-audio/1uo-c-4robots",
+  "manufacturer": "Plum Audio",
+  "model": "1uO_c - 4ROBOTS",
+  "variant": "",
+  "hp": 30,
+  "panelHeightMm": 39.65,
+  "depthMm": 25,
+  "description": "Screen module running open Ornament and Crime firmware: quantisers, sequencers, envelopes, LFOs and other apps on four trigger inputs, four CV inputs and four outputs with selectable voltage ranges.",
+  "does": [
+    "modulation",
+    "sequencer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.plum-audio.com/product-page/1uo-c-4robots",
+    "label": "Maker product page: 30 HP Intellijel 1U, 25 mm deep, +12 V 40 mA, -12 V 10 mA, silver or black faceplate"
+  },
+  "ports": [
+    {
+      "id": "tr1",
+      "label": "TR1",
+      "xMm": 7.0,
+      "yMm": 13.1,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "tr2",
+      "label": "TR2",
+      "xMm": 18.8,
+      "yMm": 13.1,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "tr3",
+      "label": "TR3",
+      "xMm": 31.6,
+      "yMm": 13.1,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "tr4",
+      "label": "TR4",
+      "xMm": 44.6,
+      "yMm": 13.1,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv1",
+      "label": "CV1",
+      "xMm": 7.0,
+      "yMm": 26.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv2",
+      "label": "CV2",
+      "xMm": 18.8,
+      "yMm": 26.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv3",
+      "label": "CV3",
+      "xMm": 31.6,
+      "yMm": 26.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv4",
+      "label": "CV4",
+      "xMm": 44.6,
+      "yMm": 26.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outA",
+      "label": "A",
+      "xMm": 133.6,
+      "yMm": 13.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outB",
+      "label": "B",
+      "xMm": 144.9,
+      "yMm": 13.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outC",
+      "label": "C",
+      "xMm": 133.6,
+      "yMm": 26.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outD",
+      "label": "D",
+      "xMm": 144.9,
+      "yMm": 26.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "up",
+      "label": "Up",
+      "xMm": 62.0,
+      "yMm": 11.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#1b1b1e",
+      "bezel": "#2c2c30"
+    },
+    {
+      "id": "down",
+      "label": "Down",
+      "xMm": 113.3,
+      "yMm": 11.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#1b1b1e",
+      "bezel": "#2c2c30"
+    },
+    {
+      "id": "left",
+      "label": "Left Encoder",
+      "xMm": 62.0,
+      "yMm": 24.0,
+      "kind": "encoder",
+      "diameterMm": 12.4,
+      "color": "#3a393f",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "right",
+      "label": "Right Encoder",
+      "xMm": 113.3,
+      "yMm": 24.0,
+      "kind": "encoder",
+      "diameterMm": 12.4,
+      "color": "#3a393f",
+      "grip": "smooth",
+      "mark": "none"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.plum-audio.com/product-page/1uo-c-4robots",
+      "label": "Maker product page: 30 HP Intellijel 1U, 25 mm deep, +12 V 40 mA, -12 V 10 mA, silver or black faceplate"
+    },
+    {
+      "url": "https://www.plum-audio.com/1u",
+      "label": "Maker 1U list: this module is for the Intellijel 1U row"
+    }
+  ],
+  "aliases": [
+    "1uO_C 4Robots",
+    "1U Ornament and Crime",
+    "Ornament and Crime 1U",
+    "1uO_c 4ROBOTS"
+  ],
+  "screens": [
+    {
+      "x": 72.0,
+      "y": 8.6,
+      "width": 31.6,
+      "height": 17.6,
+      "color": "#07080b"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.1,
+      "y": 2.7
+    },
+    {
+      "x": 145.1,
+      "y": 2.7
+    },
+    {
+      "x": 7.1,
+      "y": 36.8
+    },
+    {
+      "x": 145.1,
+      "y": 36.8
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver"
+}

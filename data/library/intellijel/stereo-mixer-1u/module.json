@@ -1,0 +1,150 @@
+{
+  "id": "intellijel/stereo-mixer-1u",
+  "manufacturer": "Intellijel",
+  "model": "Stereo Mixer 1U",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 39.65,
+  "depthMm": 25,
+  "description": "Mixes two stereo pairs to one stereo output, each pair on its own level knob, with a lamp that warns of clipping. A single cable on the left is heard on both sides, and more units can be chained behind the panel.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 17,
+    "minus12Ma": 23,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/shop/eurorack/1u/stereo-mixer-1u/",
+    "label": "Maker product page: 17 mA @ +12V, 23 mA @ -12V (the manual says 6 mA for -12V)"
+  },
+  "ports": [
+    {
+      "id": "in1L",
+      "label": "1L",
+      "xMm": 48.2,
+      "yMm": 14.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 129
+    },
+    {
+      "id": "in1R",
+      "label": "1R",
+      "xMm": 48.2,
+      "yMm": 25.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "in2L",
+      "label": "2L",
+      "xMm": 61.3,
+      "yMm": 14.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 6
+    },
+    {
+      "id": "in2R",
+      "label": "2R",
+      "xMm": 61.3,
+      "yMm": 25.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 82
+    },
+    {
+      "id": "mixL",
+      "label": "Mix L",
+      "xMm": 74.4,
+      "yMm": 14.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 66
+    },
+    {
+      "id": "mixR",
+      "label": "Mix R",
+      "xMm": 74.4,
+      "yMm": 25.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 73
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "Level 1",
+      "xMm": 10.3,
+      "yMm": 19.9,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    },
+    {
+      "id": "level2",
+      "label": "Level 2",
+      "xMm": 31.3,
+      "yMm": 19.9,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/stereo-mixer-1u/",
+      "label": "Maker product page: 16 HP, 1U, 25 mm deep, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/stereo-mixer-1u_manual_2024.10.15.pdf",
+      "label": "Maker manual: knobs, jacks, normalling, clip lamp"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 73.7,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 36.65
+    },
+    {
+      "x": 73.7,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Stereo Mixer"
+  ]
+}

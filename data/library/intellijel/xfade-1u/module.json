@@ -1,0 +1,212 @@
+{
+  "id": "intellijel/xfade-1u",
+  "manufacturer": "Intellijel",
+  "model": "Xfade 1U",
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 39.65,
+  "depthMm": 38,
+  "description": "A stereo crossfader in a 1U row that blends an A and a B pair into one stereo mix, with three fade curves. It also sends two control voltages that follow the fader, either 0 to 5 V or -5 to +5 V.",
+  "does": [
+    "mixer",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 48,
+    "minus12Ma": 41,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/shop/eurorack/1u/xfade-1u/",
+    "label": "Maker product page: 26 HP, 38 mm deep, +12 V 48 mA, -12 V 41 mA, front picture"
+  },
+  "ports": [
+    {
+      "id": "aL",
+      "label": "A L",
+      "xMm": 6.0,
+      "yMm": 13.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "aR",
+      "label": "A R",
+      "xMm": 17.4,
+      "yMm": 13.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "bL",
+      "label": "B L",
+      "xMm": 29.0,
+      "yMm": 13.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "bR",
+      "label": "B R",
+      "xMm": 40.35,
+      "yMm": 13.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "mixL",
+      "label": "MIX L",
+      "xMm": 5.75,
+      "yMm": 25.85,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 140
+    },
+    {
+      "id": "mixR",
+      "label": "MIX R",
+      "xMm": 17.6,
+      "yMm": 25.85,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "cvA",
+      "label": "CV A",
+      "xMm": 28.9,
+      "yMm": 25.85,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 55
+    },
+    {
+      "id": "cvB",
+      "label": "CV B",
+      "xMm": 40.65,
+      "yMm": 25.85,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 135
+    }
+  ],
+  "controls": [
+    {
+      "id": "shape",
+      "label": "XFADE Shape",
+      "xMm": 52.6,
+      "yMm": 13.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "DJ CUT",
+        "CONSTANT POWER",
+        "LINEAR"
+      ],
+      "default": "CONSTANT POWER",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#de9082",
+      "axis": "horizontal"
+    },
+    {
+      "id": "polarity",
+      "label": "Polarity",
+      "xMm": 52.6,
+      "yMm": 26.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "-/+",
+        "UNI"
+      ],
+      "default": "UNI",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#de9082",
+      "axis": "horizontal"
+    },
+    {
+      "id": "crossfader",
+      "label": "Crossfader",
+      "xMm": 96.0,
+      "yMm": 19.8,
+      "kind": "fader",
+      "diameterMm": 2.8,
+      "color": "#2b2c2f",
+      "markColor": "#f7f7f5",
+      "capWidthMm": 21,
+      "capLengthMm": 11.6,
+      "travelMm": 54.8,
+      "axis": "horizontal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/xfade-1u/",
+      "label": "Maker product page: 26 HP, 38 mm deep, +12 V 48 mA, -12 V 41 mA, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/xfade-1u_manual_2022.11.18.pdf",
+      "label": "Manual: jacks, fader, switch positions"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 36.65
+    },
+    {
+      "x": 124.45,
+      "y": 3
+    },
+    {
+      "x": 124.45,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Xfade",
+    "X-Fade 1U",
+    "Crossfade 1U"
+  ],
+  "screwHeads": [
+    {
+      "x": 63.15,
+      "y": 19.75,
+      "diameterMm": 5.2,
+      "color": "#b9bbbe"
+    },
+    {
+      "x": 128.45,
+      "y": 19.8,
+      "diameterMm": 5.2,
+      "color": "#b9bbbe"
+    }
+  ]
+}

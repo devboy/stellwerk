@@ -1,0 +1,223 @@
+{
+  "id": "endorphin-es/golden-master-1u",
+  "manufacturer": "Endorphin.es",
+  "model": "Golden Master 1U",
+  "variant": "",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver",
+  "hp": 22,
+  "panelHeightMm": 39.65,
+  "depthMm": 42,
+  "description": "Stereo three-band processor for the end of a patch, with equaliser, compressor, stereo width and a limiter in a 1U row. It helps to level, thicken and protect a whole mix, and can send it to the case's rear jacks.",
+  "does": [
+    "effect",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 125,
+    "minus12Ma": 12,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.endorphin.es/modules/p/golden-master-1u",
+    "label": "Endorphin.es product page, power consumption: 125 mA +12V, 12 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "in 1",
+      "xMm": 6.2,
+      "yMm": 13.34,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "in2",
+      "label": "in 2",
+      "xMm": 6.2,
+      "yMm": 25.82,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "vcaCv",
+      "label": "vca cv",
+      "xMm": 79.9,
+      "yMm": 25.82,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "out1",
+      "label": "out 1",
+      "xMm": 93.01,
+      "yMm": 13.34,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "out2",
+      "label": "out 2",
+      "xMm": 105.84,
+      "yMm": 13.34,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "lowBand",
+      "label": "LOW BAND",
+      "xMm": 19.39,
+      "yMm": 13.69,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.4,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "midBand",
+      "label": "MID BAND",
+      "xMm": 38.7,
+      "yMm": 13.69,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.4,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "highBand",
+      "label": "HIGH BAND",
+      "xMm": 58.09,
+      "yMm": 13.69,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.4,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "lowMute",
+      "label": "LOW mute",
+      "xMm": 29.22,
+      "yMm": 25.17,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#dcddda",
+      "bezel": "#a7aaae"
+    },
+    {
+      "id": "midMute",
+      "label": "MID mute",
+      "xMm": 48.18,
+      "yMm": 25.17,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#dcddda",
+      "bezel": "#a7aaae"
+    },
+    {
+      "id": "highMute",
+      "label": "HIGH mute",
+      "xMm": 67.21,
+      "yMm": 25.17,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#dcddda",
+      "bezel": "#a7aaae"
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 79.9,
+      "yMm": 14.05,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#202226"
+    },
+    {
+      "id": "inGain",
+      "label": "input gain",
+      "xMm": 92.02,
+      "yMm": 26.96,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 5.6,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "knurled",
+      "mark": "none"
+    },
+    {
+      "id": "volume",
+      "label": "volume",
+      "xMm": 106.98,
+      "yMm": 26.96,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 5.6,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "knurled",
+      "mark": "none"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.34,
+      "y": 2.85
+    },
+    {
+      "x": 104.42,
+      "y": 2.85
+    },
+    {
+      "x": 7.34,
+      "y": 36.73
+    },
+    {
+      "x": 104.42,
+      "y": 36.73
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.endorphin.es/modules/p/golden-master-1u",
+      "label": "Endorphin.es product page: 22 HP, depth, current, front pictures of the silver and black panel"
+    },
+    {
+      "url": "https://endorphines.info/manuals/Golden_Master_3U_1U_manual.pdf",
+      "label": "Endorphin.es manual (3U and 1U): jacks, knobs, buttons, lamps, depth, current, rear connections"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

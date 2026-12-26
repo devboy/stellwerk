@@ -1,0 +1,97 @@
+{
+  "id": "intellijel/fsr-1u",
+  "manufacturer": "Intellijel",
+  "model": "FSR 1U",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 39.65,
+  "depthMm": 23,
+  "description": "A round pressure pad in a 1U row that sends a gate while it is touched and a control voltage that rises with the force. Good for playing accents, sweeps and notes by hand.",
+  "does": [
+    "modulation",
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 24,
+    "minus12Ma": 9,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/shop/eurorack/1u/fsr-1u/",
+    "label": "Maker product page: 24 mA @ +12V, 9 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "cv",
+      "label": "CV",
+      "xMm": 43.4,
+      "yMm": 13.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 164
+    },
+    {
+      "id": "gate",
+      "label": "Gate",
+      "xMm": 43.4,
+      "yMm": 25.5,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 78
+    }
+  ],
+  "controls": [
+    {
+      "id": "fsr",
+      "label": "FSR",
+      "xMm": 17.8,
+      "yMm": 19.8,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 30.4,
+      "color": "#1a1a1e",
+      "keycap": {
+        "widthMm": 30.4,
+        "heightMm": 30.4,
+        "oval": true,
+        "flat": true
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/fsr-1u/",
+      "label": "Maker product page: 10 HP, 1U, 23 mm deep, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/fsr-1u_manual_2021.07.26.pdf",
+      "label": "Maker manual: pad, lamps, outputs"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 43,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 36.65
+    },
+    {
+      "x": 43,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "FSR"
+  ]
+}

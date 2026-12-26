@@ -1,0 +1,120 @@
+{
+  "variants": {
+    "intellijel/line-in-1u": {
+      "panel": "#dcdde0",
+      "ink": "#1d1e2b",
+      "paper": "#f4f4f2",
+      "grey": "#747b91",
+      "blue": "#0f7597",
+      "finish": "brushed"
+    }
+  },
+  "title": {
+    "at": [
+      25.4,
+      1.5
+    ],
+    "cap": 1
+  },
+  "sign": {
+    "at": [
+      25.4,
+      38
+    ],
+    "cap": 1
+  },
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  },
+  "name": "",
+  "maker": "",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        19.1,
+        4.6,
+        12.5,
+        4.5
+      ],
+      "fill": "$grey",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "text": "LINE IN",
+      "at": [
+        25.4,
+        6.9
+      ],
+      "cap": 2,
+      "length": 9.9,
+      "color": "$paper"
+    },
+    {
+      "line": [
+        [
+          17.2,
+          19.8
+        ],
+        [
+          20.7,
+          19.8
+        ]
+      ]
+    },
+    {
+      "box": [
+        20.4,
+        14.9,
+        10,
+        10
+      ],
+      "fill": "$blue",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "shape": [
+        [
+          30.7,
+          20
+        ],
+        [
+          32.5,
+          18.9
+        ],
+        [
+          32.5,
+          21
+        ]
+      ],
+      "fill": "$ink"
+    },
+    {
+      "text": "-INF",
+      "at": [
+        3.3,
+        27.7
+      ],
+      "cap": 1.5,
+      "length": 4.2
+    },
+    {
+      "text": "+20dB",
+      "at": [
+        17.8,
+        27.7
+      ],
+      "cap": 1.5,
+      "length": 6.3
+    }
+  ]
+}

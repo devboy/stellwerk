@@ -15,20 +15,22 @@
     {
       "id": "in",
       "label": "In",
-      "xMm": 6.8,
-      "yMm": 12.8,
+      "xMm": 8.0,
+      "yMm": 13.1,
       "direction": "in",
-      "diameterMm": 8.8,
-      "nut": "hex"
+      "diameterMm": 10.0,
+      "nut": "hex",
+      "turnDeg": 0
     },
     {
       "id": "out",
       "label": "Out",
       "xMm": 22.4,
-      "yMm": 12.8,
+      "yMm": 13.1,
       "direction": "out",
-      "diameterMm": 8.8,
-      "nut": "hex"
+      "diameterMm": 10.0,
+      "nut": "hex",
+      "turnDeg": 20
     }
   ],
   "controls": [
@@ -36,7 +38,7 @@
       "id": "level",
       "label": "Level",
       "xMm": 15.2,
-      "yMm": 31.6,
+      "yMm": 30.3,
       "kind": "knob",
       "diameterMm": 11.6,
       "color": "#161618",
@@ -56,19 +58,19 @@
   ],
   "screws": [
     {
-      "x": 4.0,
+      "x": 5.08,
       "y": 2.6
     },
     {
-      "x": 26.4,
+      "x": 25.4,
       "y": 2.6
     },
     {
-      "x": 4.0,
+      "x": 5.08,
       "y": 40.6
     },
     {
-      "x": 26.4,
+      "x": 25.4,
       "y": 40.6
     }
   ],
@@ -76,5 +78,16 @@
   "aliases": [
     "Atten A",
     "Atten-A Tile"
-  ]
+  ],
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black"
 }

@@ -1,0 +1,140 @@
+{
+  "id": "pulp-logic/cyclic-skew",
+  "manufacturer": "Pulp Logic",
+  "model": "Cyclic Skew",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 43.18,
+  "depthMm": 20,
+  "description": "Function tile that runs as an LFO with variable shape or as a one-shot AR or ASR envelope, with an end-of-rise trigger output.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pulplogic.com/product/cyclic-skew/",
+    "label": "Maker product page: 12 HP, 20 mm deep, +12 V 10 mA, -12 V 5 mA, what the controls and jacks do, front pictures of each panel colour"
+  },
+  "ports": [
+    {
+      "id": "trig",
+      "label": "Trig",
+      "xMm": 8.1,
+      "yMm": 12.7,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "eor",
+      "label": "EOR",
+      "xMm": 37.9,
+      "yMm": 12.8,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 53.1,
+      "yMm": 12.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "mode",
+      "label": "Mode",
+      "xMm": 23.0,
+      "yMm": 12.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "axis": "horizontal",
+      "options": [
+        "CYC",
+        "AR",
+        "ASR"
+      ],
+      "default": "CYC",
+      "diameterMm": 5.6,
+      "nut": "round"
+    },
+    {
+      "id": "rate",
+      "label": "Rate",
+      "xMm": 14.6,
+      "yMm": 30.3,
+      "kind": "knob",
+      "diameterMm": 11.6,
+      "color": "#161618",
+      "grip": "scalloped",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "skew",
+      "label": "Skew",
+      "xMm": 45.7,
+      "yMm": 30.3,
+      "kind": "knob",
+      "diameterMm": 11.6,
+      "color": "#161618",
+      "grip": "scalloped",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pulplogic.com/product/cyclic-skew/",
+      "label": "Maker product page: 12 HP, 20 mm deep, +12 V 10 mA, -12 V 5 mA, what the controls and jacks do, front pictures of each panel colour"
+    },
+    {
+      "url": "https://pulplogic.com/1u_tiles/",
+      "label": "Maker page: 1U tiles are 43.18 mm high, their power plug, rails and mounting holes"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.1,
+      "y": 2.6
+    },
+    {
+      "x": 56.0,
+      "y": 2.6
+    },
+    {
+      "x": 5.1,
+      "y": 40.6
+    },
+    {
+      "x": 56.0,
+      "y": 40.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Cyclic-Skew",
+    "Cyclic Skew Tile"
+  ],
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "black-on-silver",
+      "name": "Black on Silver"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black"
+}

@@ -1,0 +1,138 @@
+{
+  "id": "intellijel/audio-io-1u",
+  "manufacturer": "Intellijel",
+  "model": "Audio I/O 1U",
+  "variant": "",
+  "hp": 24,
+  "panelHeightMm": 39.65,
+  "depthMm": 36,
+  "description": "Balanced line in and line out for a modular, in a 1U row, with gain knobs and a two-lamp meter on every channel. The quarter-inch sockets sit behind it, on a companion tile or in an Intellijel case.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 39,
+    "minus12Ma": 28,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/undefined",
+    "label": "Maker manual: 39 mA @ +12V, 28 mA @ -12V, 36 mm deep"
+  },
+  "ports": [
+    {
+      "id": "lineInL",
+      "label": "Line In L",
+      "xMm": 50.5,
+      "yMm": 25.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 31
+    },
+    {
+      "id": "lineInR",
+      "label": "Line In R",
+      "xMm": 63.5,
+      "yMm": 25.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "lineOutL",
+      "label": "Line Out L",
+      "xMm": 77.2,
+      "yMm": 25.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 54
+    },
+    {
+      "id": "lineOutR",
+      "label": "Line Out R",
+      "xMm": 90,
+      "yMm": 25.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 142
+    }
+  ],
+  "controls": [
+    {
+      "id": "inGainL",
+      "label": "Line In L",
+      "xMm": 11,
+      "yMm": 19.5,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    },
+    {
+      "id": "inGainR",
+      "label": "Line In R",
+      "xMm": 33.2,
+      "yMm": 19.5,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    },
+    {
+      "id": "outGain",
+      "label": "Line Out L+R",
+      "xMm": 108.1,
+      "yMm": 19.7,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/downloads/manuals/audio-io-1u_manual_2019.02.05.pdf",
+      "label": "Maker manual: 24 HP, 36 mm deep, current, knobs, lamps, jacks, normalling"
+    },
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/audio-io-1u/",
+      "label": "Maker legacy page: front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 114.4,
+      "y": 3
+    },
+    {
+      "x": 7.6,
+      "y": 36.65
+    },
+    {
+      "x": 114.4,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

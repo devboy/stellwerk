@@ -1,0 +1,110 @@
+{
+  "id": "pulp-logic/fsr",
+  "manufacturer": "Pulp Logic",
+  "model": "FSR",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 43.18,
+  "depthMm": 15,
+  "description": "Force sensor tile: pressing the round pad makes a control voltage that follows the pressure, and a gate.",
+  "does": [
+    "connection",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pulplogic.com/product/fsr/",
+    "label": "Maker product page: 6 HP, 15 mm deep, +12 V 10 mA, -12 V 10 mA, front pictures of each panel colour"
+  },
+  "ports": [
+    {
+      "id": "cv",
+      "label": "CV",
+      "xMm": 7.9,
+      "yMm": 13.0,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 10.0,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "gate",
+      "label": "Gate",
+      "xMm": 22.3,
+      "yMm": 13.0,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 10.0,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "pad",
+      "label": "Force Sensor",
+      "xMm": 14.9,
+      "yMm": 30.7,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 19.2,
+      "color": "#3d3d36",
+      "keycap": {
+        "widthMm": 19.2,
+        "heightMm": 19.2,
+        "oval": true,
+        "flat": true
+      },
+      "bezel": "#c6cacb"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pulplogic.com/product/fsr/",
+      "label": "Maker product page: 6 HP, 15 mm deep, +12 V 10 mA, -12 V 10 mA, front pictures of each panel colour"
+    },
+    {
+      "url": "https://pulplogic.com/1u_tiles/",
+      "label": "Maker page: 1U tiles are 43.18 mm high, their power plug, rails and mounting holes"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.08,
+      "y": 2.6
+    },
+    {
+      "x": 25.4,
+      "y": 2.6
+    },
+    {
+      "x": 5.08,
+      "y": 40.6
+    },
+    {
+      "x": 25.4,
+      "y": 40.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "FSR Tile",
+    "Force Sensor"
+  ],
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black"
+}

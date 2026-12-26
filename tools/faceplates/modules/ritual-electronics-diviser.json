@@ -1,0 +1,392 @@
+{
+  "variants": {
+    "ritual-electronics/diviser": {
+      "panel": "#1a1b1c",
+      "ink": "#f1f1ee",
+      "gold": "#e8c96a",
+      "yellow": "#f6e27c",
+      "white": "#e9ebec",
+      "finish": "satin"
+    }
+  },
+  "maker": "Ritual Electronics",
+  "name": "Diviser",
+  "title": {
+    "at": [
+      35.6,
+      3.2
+    ],
+    "cap": 2.3,
+    "length": 13.599999999999998,
+    "color": "$gold"
+  },
+  "sign": {
+    "at": [
+      35.6,
+      37.2
+    ],
+    "cap": 1.9
+  },
+  "type": {
+    "title": {
+      "weight": 600
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        27.4,
+        1.2,
+        16.4,
+        4
+      ],
+      "color": "$gold",
+      "weight": "hair",
+      "radius": 0.2
+    },
+    {
+      "box": [
+        4.3,
+        5.85,
+        10.8,
+        3.3
+      ],
+      "color": "$ink",
+      "weight": "hair",
+      "radius": 0.2
+    },
+    {
+      "text": "Clock",
+      "at": [
+        9.7,
+        7.5
+      ],
+      "cap": 1.7,
+      "length": 5.8
+    },
+    {
+      "box": [
+        4.3,
+        30.55,
+        10.8,
+        3.3
+      ],
+      "color": "$ink",
+      "weight": "hair",
+      "radius": 0.2
+    },
+    {
+      "text": "Reset",
+      "at": [
+        9.7,
+        32.2
+      ],
+      "cap": 1.7,
+      "length": 5.8
+    },
+    {
+      "text": "/2",
+      "at": [
+        22.6,
+        7.5
+      ],
+      "cap": 1.7,
+      "length": 2.5,
+      "color": "$panel",
+      "badge": {
+        "fill": "$white",
+        "shape": "box",
+        "width": 10.8,
+        "height": 3.3,
+        "radius": 0.2
+      }
+    },
+    {
+      "text": "/3",
+      "at": [
+        22.6,
+        32.2
+      ],
+      "cap": 1.7,
+      "length": 2.5,
+      "color": "$panel",
+      "badge": {
+        "fill": "$white",
+        "shape": "box",
+        "width": 10.8,
+        "height": 3.3,
+        "radius": 0.2
+      }
+    },
+    {
+      "line": [
+        [
+          19.900000000000002,
+          18.9
+        ],
+        [
+          20.8,
+          17.3
+        ]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          25.3,
+          20.9
+        ],
+        [
+          24.400000000000002,
+          22.4
+        ]
+      ],
+      "weight": "hair"
+    },
+    {
+      "text": "/4",
+      "at": [
+        35.5,
+        7.5
+      ],
+      "cap": 1.7,
+      "length": 2.5,
+      "color": "$panel",
+      "badge": {
+        "fill": "$white",
+        "shape": "box",
+        "width": 10.8,
+        "height": 3.3,
+        "radius": 0.2
+      }
+    },
+    {
+      "text": "/5",
+      "at": [
+        35.5,
+        32.2
+      ],
+      "cap": 1.7,
+      "length": 2.5,
+      "color": "$panel",
+      "badge": {
+        "fill": "$white",
+        "shape": "box",
+        "width": 10.8,
+        "height": 3.3,
+        "radius": 0.2
+      }
+    },
+    {
+      "line": [
+        [
+          32.8,
+          18.9
+        ],
+        [
+          33.7,
+          17.3
+        ]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          38.2,
+          20.9
+        ],
+        [
+          37.3,
+          22.4
+        ]
+      ],
+      "weight": "hair"
+    },
+    {
+      "text": "/7",
+      "at": [
+        48.4,
+        7.5
+      ],
+      "cap": 1.7,
+      "length": 2.5,
+      "color": "$panel",
+      "badge": {
+        "fill": "$white",
+        "shape": "box",
+        "width": 10.8,
+        "height": 3.3,
+        "radius": 0.2
+      }
+    },
+    {
+      "text": "/8",
+      "at": [
+        48.4,
+        32.2
+      ],
+      "cap": 1.7,
+      "length": 2.5,
+      "color": "$panel",
+      "badge": {
+        "fill": "$white",
+        "shape": "box",
+        "width": 10.8,
+        "height": 3.3,
+        "radius": 0.2
+      }
+    },
+    {
+      "line": [
+        [
+          45.699999999999996,
+          18.9
+        ],
+        [
+          46.6,
+          17.3
+        ]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          51.1,
+          20.9
+        ],
+        [
+          50.199999999999996,
+          22.4
+        ]
+      ],
+      "weight": "hair"
+    },
+    {
+      "text": "/16",
+      "at": [
+        61.3,
+        7.5
+      ],
+      "cap": 1.7,
+      "length": 3.6,
+      "color": "$panel",
+      "badge": {
+        "fill": "$white",
+        "shape": "box",
+        "width": 10.8,
+        "height": 3.3,
+        "radius": 0.2
+      }
+    },
+    {
+      "text": "/32",
+      "at": [
+        61.3,
+        32.2
+      ],
+      "cap": 1.7,
+      "length": 3.6,
+      "color": "$panel",
+      "badge": {
+        "fill": "$white",
+        "shape": "box",
+        "width": 10.8,
+        "height": 3.3,
+        "radius": 0.2
+      }
+    },
+    {
+      "line": [
+        [
+          58.599999999999994,
+          18.9
+        ],
+        [
+          59.5,
+          17.3
+        ]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          64,
+          20.9
+        ],
+        [
+          63.099999999999994,
+          22.4
+        ]
+      ],
+      "weight": "hair"
+    }
+  ],
+  "leds": [
+    {
+      "x": 19.4,
+      "y": 19.9,
+      "d": 1.8,
+      "color": "#8fd07a",
+      "lit": true
+    },
+    {
+      "x": 25.8,
+      "y": 19.9,
+      "d": 1.8,
+      "color": "#f2b25c",
+      "lit": true
+    },
+    {
+      "x": 32.3,
+      "y": 19.9,
+      "d": 1.8,
+      "color": "#f2b25c",
+      "lit": true
+    },
+    {
+      "x": 38.7,
+      "y": 19.9,
+      "d": 1.8,
+      "color": "#f2b25c",
+      "lit": true
+    },
+    {
+      "x": 45.2,
+      "y": 19.9,
+      "d": 1.8,
+      "color": "#f2b25c",
+      "lit": true
+    },
+    {
+      "x": 51.6,
+      "y": 19.9,
+      "d": 1.8,
+      "color": "#f2b25c",
+      "lit": true
+    },
+    {
+      "x": 58.1,
+      "y": 19.9,
+      "d": 1.8,
+      "color": "#f2b25c",
+      "lit": true
+    },
+    {
+      "x": 64.5,
+      "y": 19.9,
+      "d": 1.8,
+      "color": "#f2b25c",
+      "lit": true
+    }
+  ]
+}

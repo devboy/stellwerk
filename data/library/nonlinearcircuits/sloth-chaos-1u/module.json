@@ -1,0 +1,96 @@
+{
+  "id": "nonlinearcircuits/sloth-chaos-1u",
+  "manufacturer": "Nonlinearcircuits",
+  "model": "1U Sloth Chaos (Intellijel)",
+  "aliases": [
+    "1U Sloth Chaos",
+    "Sloth Chaos 1U"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 39.65,
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "white",
+  "description": "A very slow chaos circuit in a Intellijel 1U row with two related outputs and an input that nudges its path. It is built as Torpor, Apathy or Inertia, from seconds to many minutes per orbit, and suits patches that should drift.",
+  "does": [
+    "modulation"
+  ],
+  "ports": [
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 15.31,
+      "yMm": 13.85,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 6.33,
+      "yMm": 24.93,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 24.32,
+      "yMm": 24.93,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 90
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 7.64,
+      "y": 2.92
+    },
+    {
+      "x": 22.88,
+      "y": 2.92
+    },
+    {
+      "x": 7.64,
+      "y": 36.73
+    },
+    {
+      "x": 22.88,
+      "y": 36.73
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "sources": [
+    {
+      "url": "https://www.nonlinearcircuits.com/modules/p/1u-sloth-chaos",
+      "label": "Maker page: 6 HP, both 1U formats, black and white panels, functions and front pictures"
+    },
+    {
+      "url": "https://www.nonlinearcircuits.com/s/1u_sloth_intelli_panel_template.pdf",
+      "label": "Maker panel template (Intellijel): places of holes and print"
+    },
+    {
+      "url": "https://www.nonlinearcircuits.com/s/1u_sloth_build_and_bom.pdf",
+      "label": "Maker build guide: the Torpor, Apathy and Inertia builds"
+    }
+  ]
+}

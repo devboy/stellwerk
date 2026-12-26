@@ -1,0 +1,42 @@
+{
+  "variants": {"intellijel/svf-1u":{"panel":"#dcdde0","ink":"#1d1e2b","paper":"#f4f4f2","well":"#1d1e2b","red":"#a3122c","grey":"#9598a3","slate":"#747b91","blue":"#0f72bd","finish":"brushed"}},
+  "title": {"at":[2,20.3],"cap":1},
+  "sign": {"at":[99.6,20.3],"cap":1},
+  "screwStyle": "slot",
+  "type": {"all":{"weight":700}},
+  "name": "",
+  "maker": "",
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "leds": [
+    {"x":20.6,"y":13.95,"d":3.0,"color":"#8c1d22"}
+  ],
+  "print": [
+    {"box":[63.3,21.65,9.9,11.65],"fill":"$well","radius":0.4,"free":true},
+    {"box":[76.2,21.65,9.85,11.65],"fill":"$well","radius":0.4,"free":true},
+    {"box":[89.2,21.65,9.85,11.65],"fill":"$well","radius":0.4,"free":true},
+    {"text":"FM","at":[68.3,8.05],"cap":1.95,"length":3.9},
+    {"text":"PITCH","at":[81.1,8.05],"cap":1.95,"length":8.0},
+    {"text":"IN","at":[94.15,8.05],"cap":1.95,"length":2.6},
+    {"text":"CUTOFF","at":[9.9,29.4],"cap":2.0,"length":11.0},
+    {"text":"Q","at":[31.0,29.4],"cap":2.0,"length":1.9},
+    {"text":"FM","at":[51.8,29.4],"cap":2.0,"length":3.9},
+    {"text":"BP/N","at":[68.3,32.1],"cap":1.9,"length":6.9,"color":"$paper"},
+    {"text":"LP","at":[81.15,32.1],"cap":1.9,"length":3.1,"color":"$paper"},
+    {"text":"HP","at":[94.2,32.1],"cap":1.9,"length":3.7,"color":"$paper"},
+    {"text":"−","at":[49.05,11.85],"cap":1.3,"length":1.4},
+    {"line":[[51.85,10.95],[51.85,12.75]]},
+    {"text":"+","at":[54.45,11.85],"cap":1.4,"length":1.4},
+    {"text":"+6dB","at":[20.45,21.9],"cap":1.45,"length":5.2},
+    {"text":"SOFT","at":[20.4,31.0],"cap":1.45,"length":5.4},
+    {"text":"CLIP","at":[20.4,33.15],"cap":1.45,"length":4.6},
+    {"line":[[22.7,26.45],[23.5,26.45]]},
+    {"text":"×","at":[24.5,26.45],"cap":1.5,"length":1.3},
+    {"text":"BP","at":[41.35,21.9],"cap":1.45,"length":2.5},
+    {"text":"NOTCH","at":[41.35,31.0],"cap":1.45,"length":7.1},
+    {"line":[[20.35,16.4],[20.35,20.6]],"dash":"dotted"},
+    {"line":[[57.6,15.65],[59.9,13.9],[64.6,13.9]]},
+    {"line":[[41.3,32.5],[41.3,36.05],[68.1,36.05],[68.1,33.6]],"dash":"dotted","radius":0.6}
+  ]
+}

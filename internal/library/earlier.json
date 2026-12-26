@@ -217,6 +217,9 @@
 	"after-later-audio/beehive": [
 		"7f26aed48498e51d"
 	],
+	"after-later-audio/flip": [
+		"d617777ad04e4346"
+	],
 	"after-later-audio/knit": [
 		"40cdbd63c957a821"
 	],
@@ -226,12 +229,18 @@
 	"after-later-audio/mult": [
 		"b6b53ef9890cd4fa"
 	],
+	"after-later-audio/mult-1u": [
+		"b14e29b7660df200"
+	],
 	"after-later-audio/nrings": [
 		"7773d8ebd3a1ca39",
 		"d0f9b111f0c280ab"
 	],
 	"after-later-audio/pachinko": [
 		"723192e63cb8dce2"
+	],
+	"after-later-audio/pique-1u": [
+		"96bdda7c011c0fde"
 	],
 	"after-later-audio/popple": [
 		"3b9675a78ce13da3"
@@ -249,6 +258,9 @@
 	"after-later-audio/uo-c": [
 		"2d325cb8e3c0c240",
 		"62b48c8ea0ca0bac"
+	],
+	"after-later-audio/uo-c-1u": [
+		"1b8952626b763453"
 	],
 	"ai-synthesis/ai018-stereo-matrix-mixer": [
 		"f7bf7271b18c3324"
@@ -490,6 +502,9 @@
 		"b6d3f6e8d1b94709",
 		"c110371e9b7544e6"
 	],
+	"befaco/motion-mtr-1u": [
+		"4a36063a479b66c6"
+	],
 	"befaco/muxlicer": [
 		"285c75bcfcf2e87d"
 	],
@@ -503,11 +518,17 @@
 		"499270418f5a14f5",
 		"679190e78efc3ad2"
 	],
+	"befaco/out-1u": [
+		"e9294faf56b5180d"
+	],
 	"befaco/percall": [
 		"35d224fb90b19cf2"
 	],
 	"befaco/pony-vco": [
 		"1aceab05721259fd"
+	],
+	"befaco/pony-vco-1u": [
+		"f4c586d90d41b229"
 	],
 	"befaco/rampage": [
 		"cfd2a51dcd2d82aa"
@@ -515,8 +536,17 @@
 	"befaco/spring-reverb": [
 		"3ab20772daae4f35"
 	],
+	"befaco/st-amp-1u": [
+		"e3af3c35fd4f30c7"
+	],
 	"befaco/stmix": [
 		"5368196feb66d557"
+	],
+	"befaco/stmix-1u": [
+		"0fb3ea549ec0f2d6"
+	],
+	"befaco/trs-1u": [
+		"3c3a77e439d1a7d4"
 	],
 	"befaco/vc-adsr": [
 		"76b475c332894d93"
@@ -1191,6 +1221,12 @@
 	"endorphin-es/blck-noir": [
 		"24f9a79788686add"
 	],
+	"endorphin-es/cockpit-1u": [
+		"04a1bcfc2150ad81"
+	],
+	"endorphin-es/cockpit-x-1u": [
+		"e8ad2321c26414b4"
+	],
 	"endorphin-es/furthrrrr-generator": [
 		"1cb73ffe6571eee1",
 		"9169f875835cb4ae"
@@ -1201,11 +1237,20 @@
 	"endorphin-es/golden-master": [
 		"d9a5fae672560216"
 	],
+	"endorphin-es/golden-master-1u": [
+		"68f6c0d3d2b713c8"
+	],
 	"endorphin-es/milky-way": [
 		"f9fdda0f90c22b87"
 	],
+	"endorphin-es/milky-way-1u": [
+		"98a8c4d63a2f45de"
+	],
 	"endorphin-es/queen-of-pentacles": [
 		"144f2d01e3e11472"
+	],
+	"endorphin-es/running-order-1u": [
+		"273d7b671669a2f9"
 	],
 	"endorphin-es/squawk-dirty-to-me": [
 		"17d57d626b2ceba9",
@@ -1705,9 +1750,21 @@
 		"3cbe0456529d2624",
 		"dd5ed65fd74a30c3"
 	],
+	"intellijel/att-1u": [
+		"0b18d3ed14d7dc56"
+	],
 	"intellijel/audio-io": [
 		"a929f1aa0c337096",
 		"de52f488bfd09f91"
+	],
+	"intellijel/audio-io-1u": [
+		"e207e65e1a5d5127"
+	],
+	"intellijel/audio-io-jacks-1u": [
+		"f1a6720dfccc3e34"
+	],
+	"intellijel/aux-mix-1u": [
+		"b485acb8e1ff74c9"
 	],
 	"intellijel/bifold": [
 		"1037c9ed5a849235"
@@ -1715,6 +1772,15 @@
 	"intellijel/buff-mult": [
 		"00a66c250531b677",
 		"0f0fce3181789fc9"
+	],
+	"intellijel/buff-mult-1u": [
+		"224f2aa258dd87bf"
+	],
+	"intellijel/cvx-1u": [
+		"ac80b3d662e5e223"
+	],
+	"intellijel/digiverb-1u": [
+		"a7acd4308087012b"
 	],
 	"intellijel/dixie-ii": [
 		"1a08408de0f409ff",
@@ -1725,18 +1791,34 @@
 	"intellijel/dual-adsr": [
 		"cde01e89d11b5416"
 	],
+	"intellijel/dual-vca-1u": [
+		"9ac61b76963d8119"
+	],
 	"intellijel/duatt-1u": [
-		"07a01323c4311fa2"
+		"07a01323c4311fa2",
+		"931d100d02621077"
 	],
 	"intellijel/flurry": [
 		"1d4cdbdc12fab04e"
+	],
+	"intellijel/fsr-1u": [
+		"2ab24507def9d2f6"
 	],
 	"intellijel/gx": [
 		"0c297007a11462b0",
 		"e63303759d43c9b4"
 	],
+	"intellijel/headphones-1u": [
+		"87bc0f2916f65cbb"
+	],
 	"intellijel/korgasmatron-ii": [
 		"e6aae338cd678c4d"
+	],
+	"intellijel/line-in-1u": [
+		"c1d5cb7e3f86fbb6"
+	],
+	"intellijel/line-out-1u": [
+		"c7a9df68d1e74370"
 	],
 	"intellijel/linix": [
 		"27496015145d34d1"
@@ -1748,6 +1830,9 @@
 		"1875dc428ccf39a2",
 		"cb44decb02cb7d98"
 	],
+	"intellijel/midi-1u": [
+		"15bcb4de10aea400"
+	],
 	"intellijel/mixup": [
 		"34b5d5a11a3a983b",
 		"ad0aa0cee8911888"
@@ -1758,17 +1843,38 @@
 	"intellijel/mult": [
 		"7b462087be5f1d69"
 	],
+	"intellijel/mult-1u": [
+		"91d930951cf2ca6a"
+	],
+	"intellijel/multi-fx-1u": [
+		"238ede79f9869b87"
+	],
 	"intellijel/multigrain": [
 		"2851b514be94646c"
 	],
 	"intellijel/mutamix": [
 		"b28c9658c8f243be"
 	],
+	"intellijel/noise-tools-1u": [
+		"edc3e967767fc678"
+	],
+	"intellijel/octalink-1u": [
+		"eb537a4201c29553"
+	],
 	"intellijel/or": [
 		"cbd3ffa1bd09b3fa"
 	],
 	"intellijel/outs": [
 		"ee86a4c9eb5742f0"
+	],
+	"intellijel/passive-lpg-1u": [
+		"498e8e14190955fe"
+	],
+	"intellijel/pedal-io-1u": [
+		"a4fa0250a88c6aef"
+	],
+	"intellijel/pedal-io-jacks-1u": [
+		"493cd7f2914f8d5b"
 	],
 	"intellijel/planar2": [
 		"62f0b113076f0c85",
@@ -1795,6 +1901,9 @@
 	"intellijel/quadra-expander": [
 		"3f7b9cf9091094c2"
 	],
+	"intellijel/quadratt-1u": [
+		"6a6ec5ab97354309"
+	],
 	"intellijel/quadrax": [
 		"322a22e5070cfc72",
 		"973400118eb9c507"
@@ -1805,6 +1914,9 @@
 	"intellijel/rainmaker": [
 		"a5eb693f9a7b5a6b",
 		"c1594d5acd123546"
+	],
+	"intellijel/ringmodulator-1u": [
+		"951283266361661a"
 	],
 	"intellijel/rubicon": [
 		"3edf29d13b91d790"
@@ -1834,8 +1946,35 @@
 		"88f2ed93436af02b",
 		"e0c979cd30f87f0c"
 	],
+	"intellijel/steppy-1u": [
+		"05aeac23a36f1840"
+	],
+	"intellijel/stereo-io-1u": [
+		"c5ae622c444488f9"
+	],
+	"intellijel/stereo-line-in-1u": [
+		"6f270226b7c087ca"
+	],
+	"intellijel/stereo-line-in-jacks-1u": [
+		"50f5c13bd10eb3e5"
+	],
+	"intellijel/stereo-line-out-1u": [
+		"1fd0d72cad157dbd"
+	],
+	"intellijel/stereo-line-out-jacks-1u": [
+		"d02eb3d1582b7f9f"
+	],
+	"intellijel/stereo-mixer-1u": [
+		"994859881ba340b1"
+	],
+	"intellijel/svf-1u": [
+		"a4c5fe349d73867c"
+	],
 	"intellijel/swells": [
 		"3cd173ce746a741b"
+	],
+	"intellijel/switched-mult-1u": [
+		"b27f386b8333791d"
 	],
 	"intellijel/tangrams": [
 		"224b7f700fc2758e"
@@ -1864,8 +2003,17 @@
 		"416794444227316a",
 		"4b323e54134133d8"
 	],
+	"intellijel/umidi-1u": [
+		"74062c272a4b9ca1"
+	],
+	"intellijel/umidi-jacks-1u": [
+		"f8d702dd61694c57"
+	],
 	"intellijel/unity-mixer": [
 		"b0f027db18ca46fe"
+	],
+	"intellijel/usb-power-1u": [
+		"026dbd7c0d2ed6a9"
 	],
 	"intellijel/uscale-2": [
 		"655e027016d53a97",
@@ -1878,8 +2026,18 @@
 	"intellijel/uvcf": [
 		"53be8642b85d8bf0"
 	],
+	"intellijel/vco-1u": [
+		"8d21c2a2d4796317"
+	],
+	"intellijel/xfade-1u": [
+		"c13a3fde7c29e190"
+	],
 	"intellijel/xy-io-1u": [
+		"4a20833152e7c629",
 		"c0aa23e79e55354a"
+	],
+	"intellijel/zeroscope-1u": [
+		"dc942e5746a7477a"
 	],
 	"jasmine-olive-trees/traffic": [
 		"0e9f06781bdb05d5"
@@ -2429,6 +2587,12 @@
 		"5dee590b62686532",
 		"aa62b6971f136c84"
 	],
+	"nonlinearcircuits/sloth-chaos-1u": [
+		"d08b990018fbdcc1"
+	],
+	"nonlinearcircuits/sloth-chaos-1u-pulp-logic": [
+		"d17a471c88587074"
+	],
 	"nonlinearcircuits/triple-sloth": [
 		"a396343d7025e3b7",
 		"b271321c35c4a603"
@@ -2497,6 +2661,15 @@
 		"a1fceb3e1e9b6b2e",
 		"a4c30f884ba27e46"
 	],
+	"plum-audio/1uo-c-4robots": [
+		"568795fe93bf44e3"
+	],
+	"plum-audio/mult": [
+		"dcb188d8047e5f38"
+	],
+	"plum-audio/rackplumber-1u": [
+		"3707aa77106d3aa6"
+	],
 	"plum-audio/ujove": [
 		"960cb506abb881f7",
 		"e6d83c246dfcf35f"
@@ -2504,14 +2677,38 @@
 	"polyend/poly-2": [
 		"119915b3aed7651d"
 	],
+	"pulp-logic/att-off": [
+		"9b93577a817ad001"
+	],
 	"pulp-logic/atten-a": [
+		"3f216a84b1f61a45",
 		"4af80049ee25177b"
 	],
 	"pulp-logic/bmult": [
+		"10c13fd61480ffdf",
 		"c49d6e0e82effe5c"
 	],
+	"pulp-logic/cyclic-skew": [
+		"9fc42f62d11a2c57"
+	],
+	"pulp-logic/fsr": [
+		"67f979dd3fcc9016"
+	],
 	"pulp-logic/mix-a": [
+		"08c6012549c71488",
 		"2fb3003ea5b643fe"
+	],
+	"pulp-logic/mix-b": [
+		"e71b93b9d5a4750e"
+	],
+	"pulp-logic/mult": [
+		"b6f3a5c4b18a15dd"
+	],
+	"pulp-logic/slew": [
+		"144edcb7cc9948d9"
+	],
+	"pulp-logic/spring-reverberation": [
+		"78411a15bb27f351"
 	],
 	"qu-bit-electronix/aurora": [
 		"758902812916656d"
@@ -2585,11 +2782,24 @@
 		"1e8e89445e885564",
 		"46ed610ccdd835a3"
 	],
+	"ritual-electronics/diviser": [
+		"57de900722ca59a1"
+	],
 	"ritual-electronics/guillotine": [
+		"94cc71c4e00d16b1",
 		"ad1fef2ed58ada27"
+	],
+	"ritual-electronics/krach": [
+		"e33329c389155d1f"
 	],
 	"ritual-electronics/miasma": [
 		"7b200185f1cb4c13"
+	],
+	"ritual-electronics/pointeuse": [
+		"bb4b0aea8fafc75b"
+	],
+	"ritual-electronics/repression": [
+		"98bf231945bc2a76"
 	],
 	"roland/system-500-512": [
 		"1ef90031a329fe6b",
@@ -2678,6 +2888,12 @@
 	"shakmat/sumdif": [
 		"37c1ebed25c297ab",
 		"66dcf9d18210cf59"
+	],
+	"shakmat/tessitura-tailor": [
+		"bc1eeb0c511ea621"
+	],
+	"shakmat/time-apprentice": [
+		"4536166ec4a7e593"
 	],
 	"shakmat/time-wizard": [
 		"699e1c275ed2de3c",

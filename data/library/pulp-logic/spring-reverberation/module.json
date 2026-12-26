@@ -1,0 +1,211 @@
+{
+  "id": "pulp-logic/spring-reverberation",
+  "manufacturer": "Pulp Logic",
+  "model": "Spring Reverberation",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 43.18,
+  "depthMm": 24,
+  "description": "Spring reverb tile with a small tank behind it: sliders for drive, feedback and wet/dry mix, an external feedback input and a separate output of the tank.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pulplogic.com/product/spring-reverberation/",
+    "label": "Maker product page: 12 HP, 24 mm deep, +12 V 30 mA, -12 V 30 mA, Accutronics 2BF2 tank, what the controls and jacks do, front pictures of each panel colour"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 38.8,
+      "yMm": 13.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "extFb",
+      "label": "Ext FB",
+      "xMm": 53.6,
+      "yMm": 13.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "tank",
+      "label": "Tank",
+      "xMm": 38.8,
+      "yMm": 30.0,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 53.6,
+      "yMm": 30.0,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "drive",
+      "label": "Drive",
+      "xMm": 16.9,
+      "yMm": 12.2,
+      "kind": "fader",
+      "axis": "horizontal",
+      "default": 5,
+      "diameterMm": 2.4,
+      "travelMm": 21.2,
+      "capWidthMm": 3.6,
+      "capLengthMm": 5.4,
+      "color": "#eeeeec",
+      "grip": "ball"
+    },
+    {
+      "id": "feedback",
+      "label": "Feedback",
+      "xMm": 16.9,
+      "yMm": 21.4,
+      "kind": "fader",
+      "axis": "horizontal",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 21.2,
+      "capWidthMm": 3.6,
+      "capLengthMm": 5.4,
+      "color": "#eeeeec",
+      "grip": "ball"
+    },
+    {
+      "id": "mix",
+      "label": "Output Mix",
+      "xMm": 16.9,
+      "yMm": 31.0,
+      "kind": "fader",
+      "axis": "horizontal",
+      "default": 5,
+      "diameterMm": 2.4,
+      "travelMm": 21.2,
+      "capWidthMm": 3.6,
+      "capLengthMm": 5.4,
+      "color": "#eeeeec",
+      "grip": "ball"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pulplogic.com/product/spring-reverberation/",
+      "label": "Maker product page: 12 HP, 24 mm deep, +12 V 30 mA, -12 V 30 mA, Accutronics 2BF2 tank, what the controls and jacks do, front pictures of each panel colour"
+    },
+    {
+      "url": "https://pulplogic.com/1u_tiles/",
+      "label": "Maker page: 1U tiles are 43.18 mm high, their power plug, rails and mounting holes"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.1,
+      "y": 2.6
+    },
+    {
+      "x": 56.0,
+      "y": 2.6
+    },
+    {
+      "x": 5.1,
+      "y": 40.6
+    },
+    {
+      "x": 56.0,
+      "y": 40.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Spring Reverb",
+    "Spring Reverberation Tile",
+    "Spring Verb"
+  ],
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "black-on-silver",
+      "name": "Black on Silver"
+    },
+    {
+      "id": "silver",
+      "name": "Silver",
+      "controls": {
+        "drive": {
+          "color": "#161618"
+        },
+        "feedback": {
+          "color": "#161618"
+        },
+        "mix": {
+          "color": "#161618"
+        }
+      }
+    }
+  ],
+  "defaultVariant": "black",
+  "screwHeads": [
+    {
+      "x": 3.6,
+      "y": 12.2,
+      "diameterMm": 3.0,
+      "color": "#141416",
+      "drive": "hex"
+    },
+    {
+      "x": 30.2,
+      "y": 12.2,
+      "diameterMm": 3.0,
+      "color": "#141416",
+      "drive": "hex"
+    },
+    {
+      "x": 3.6,
+      "y": 21.4,
+      "diameterMm": 3.0,
+      "color": "#141416",
+      "drive": "hex"
+    },
+    {
+      "x": 30.2,
+      "y": 21.4,
+      "diameterMm": 3.0,
+      "color": "#141416",
+      "drive": "hex"
+    },
+    {
+      "x": 3.6,
+      "y": 31.0,
+      "diameterMm": 3.0,
+      "color": "#141416",
+      "drive": "hex"
+    },
+    {
+      "x": 30.2,
+      "y": 31.0,
+      "diameterMm": 3.0,
+      "color": "#141416",
+      "drive": "hex"
+    }
+  ]
+}

@@ -18,7 +18,9 @@
       "xMm": 10.0,
       "yMm": 13.6,
       "direction": "both",
-      "diameterMm": 8
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 90
     },
     {
       "id": "y",
@@ -26,7 +28,9 @@
       "xMm": 10.0,
       "yMm": 27.1,
       "direction": "both",
-      "diameterMm": 8
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 130
     }
   ],
   "controls": [],

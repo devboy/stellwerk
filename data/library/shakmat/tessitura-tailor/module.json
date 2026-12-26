@@ -1,0 +1,94 @@
+{
+  "id": "shakmat/tessitura-tailor",
+  "manufacturer": "Shakmat",
+  "model": "Tessitura Tailor",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 39.65,
+  "depthMm": 22,
+  "description": "A precise octave shifter in a 1U row that adds or takes away up to two volts from a pitch signal with a five position switch. With nothing patched in it works as an octave voltage source. This is the Intellijel panel; a second panel for Pulp Logic rows comes with it.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 1,
+    "minus12Ma": 1,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://shakmat.com/doc/tt/TT-User_Manual.pdf",
+    "label": "Maker manual: 1 mA @ +12V, 1 mA @ -12V, 0 mA @ +5V"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 7.3,
+      "yMm": 13.35,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 55
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 7.4,
+      "yMm": 26.9,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "octave",
+      "label": "Octave",
+      "xMm": 32.5,
+      "yMm": 20.85,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": -2,
+      "max": 2,
+      "step": 1,
+      "default": 0,
+      "startDeg": -90,
+      "endDeg": 90,
+      "diameterMm": 18.4,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "skirt": {
+        "color": "#8b8e91",
+        "knob": 0.82,
+        "finish": "clear"
+      },
+      "grip": "smooth"
+    }
+  ],
+  "screws": [
+    {
+      "x": 43.35,
+      "y": 2.95
+    },
+    {
+      "x": 43.2,
+      "y": 36.7
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "sources": [
+    {
+      "url": "https://shakmat.com/doc/tt/TT-User_Manual.pdf",
+      "label": "Maker manual: 10 HP, 22 mm deep, current draw, jacks and controls; Intellijel panel fitted, Pulp Logic panel in the box"
+    },
+    {
+      "url": "https://shakmat.com/products/tessitura-tailor/",
+      "label": "Maker product page: front picture"
+    }
+  ]
+}

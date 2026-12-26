@@ -1,0 +1,101 @@
+{
+  "id": "pulp-logic/mult",
+  "manufacturer": "Pulp Logic",
+  "model": "Mult",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 43.18,
+  "depthMm": 15,
+  "description": "Passive multiple tile with four jacks wired together, for splitting one audio or control signal to several places.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "j1",
+      "label": "Mult 1",
+      "xMm": 8.1,
+      "yMm": 12.8,
+      "direction": "both",
+      "diameterMm": 10.0,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "j2",
+      "label": "Mult 2",
+      "xMm": 22.3,
+      "yMm": 12.8,
+      "direction": "both",
+      "diameterMm": 10.0,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "j3",
+      "label": "Mult 3",
+      "xMm": 8.1,
+      "yMm": 30.6,
+      "direction": "both",
+      "diameterMm": 10.0,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "j4",
+      "label": "Mult 4",
+      "xMm": 22.3,
+      "yMm": 30.6,
+      "direction": "both",
+      "diameterMm": 10.0,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://pulplogic.com/product/mult/",
+      "label": "Maker product page: 6 HP, 15 mm deep, passive, listed as retired, front pictures of each panel colour"
+    },
+    {
+      "url": "https://pulplogic.com/1u_tiles/",
+      "label": "Maker page: 1U tiles are 43.18 mm high, their power plug, rails and mounting holes"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.08,
+      "y": 2.6
+    },
+    {
+      "x": 25.4,
+      "y": 2.6
+    },
+    {
+      "x": 5.08,
+      "y": 40.6
+    },
+    {
+      "x": 25.4,
+      "y": 40.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Mult Tile",
+    "Passive Mult"
+  ],
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black"
+}

@@ -1,0 +1,133 @@
+{
+  "id": "plum-audio/mult",
+  "manufacturer": "Plum Audio",
+  "model": "Mult",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 39.65,
+  "depthMm": 20,
+  "description": "Buffered multiple that copies one signal to six outputs, or two signals to three outputs each. The second input takes the first signal while nothing is patched into it.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 15,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.plum-audio.com/product-page/mult",
+    "label": "Maker product page: 10 HP Intellijel 1U, 20 mm deep, +12 V 15 mA, -12 V 15 mA, silver or black faceplate"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 6.0,
+      "yMm": 13.6,
+      "direction": "in",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 18.0,
+      "yMm": 13.6,
+      "direction": "out",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 32.6,
+      "yMm": 13.6,
+      "direction": "in",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out4",
+      "label": "Out 4",
+      "xMm": 44.7,
+      "yMm": 13.6,
+      "direction": "out",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 6.1,
+      "yMm": 26.7,
+      "direction": "out",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out3",
+      "label": "Out 3",
+      "xMm": 18.0,
+      "yMm": 26.7,
+      "direction": "out",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out5",
+      "label": "Out 5",
+      "xMm": 32.9,
+      "yMm": 26.7,
+      "direction": "out",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out6",
+      "label": "Out 6",
+      "xMm": 44.6,
+      "yMm": 26.7,
+      "direction": "out",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.plum-audio.com/product-page/mult",
+      "label": "Maker product page: 10 HP Intellijel 1U, 20 mm deep, +12 V 15 mA, -12 V 15 mA, silver or black faceplate"
+    },
+    {
+      "url": "https://www.plum-audio.com/1u",
+      "label": "Maker 1U list: this module is for the Intellijel 1U row"
+    }
+  ],
+  "aliases": [
+    "1U Mult",
+    "Buffered Mult"
+  ],
+  "screws": [
+    {
+      "x": 5.0,
+      "y": 2.9
+    },
+    {
+      "x": 45.4,
+      "y": 2.9
+    },
+    {
+      "x": 5.0,
+      "y": 37.0
+    },
+    {
+      "x": 45.4,
+      "y": 37.0
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver"
+}

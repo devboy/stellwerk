@@ -57,13 +57,13 @@
     {
       "id": "level1",
       "label": "Level 1",
-      "xMm": 17.0,
+      "xMm": 16.9,
       "yMm": 12.1,
       "kind": "fader",
       "axis": "horizontal",
       "default": 0,
       "diameterMm": 2.4,
-      "travelMm": 17,
+      "travelMm": 21.2,
       "capWidthMm": 3.6,
       "capLengthMm": 5.4,
       "color": "#eeeeec",
@@ -72,13 +72,13 @@
     {
       "id": "level2",
       "label": "Level 2",
-      "xMm": 17.0,
+      "xMm": 16.9,
       "yMm": 21.7,
       "kind": "fader",
       "axis": "horizontal",
       "default": 0,
       "diameterMm": 2.4,
-      "travelMm": 17,
+      "travelMm": 21.2,
       "capWidthMm": 3.6,
       "capLengthMm": 5.4,
       "color": "#eeeeec",
@@ -87,13 +87,13 @@
     {
       "id": "level3",
       "label": "Level 3",
-      "xMm": 17.0,
+      "xMm": 16.9,
       "yMm": 31.1,
       "kind": "fader",
       "axis": "horizontal",
       "default": 0,
       "diameterMm": 2.4,
-      "travelMm": 17,
+      "travelMm": 21.2,
       "capWidthMm": 3.6,
       "capLengthMm": 5.4,
       "color": "#eeeeec",
@@ -135,46 +135,72 @@
   ],
   "screwHeads": [
     {
-      "x": 3.4,
+      "x": 3.6,
       "y": 12.1,
-      "diameterMm": 2.4,
-      "color": "#2a2a2c",
+      "diameterMm": 3.0,
+      "color": "#141416",
       "drive": "hex"
     },
     {
-      "x": 30.6,
+      "x": 30.2,
       "y": 12.1,
-      "diameterMm": 2.4,
-      "color": "#2a2a2c",
+      "diameterMm": 3.0,
+      "color": "#141416",
       "drive": "hex"
     },
     {
-      "x": 3.4,
+      "x": 3.6,
       "y": 21.7,
-      "diameterMm": 2.4,
-      "color": "#2a2a2c",
+      "diameterMm": 3.0,
+      "color": "#141416",
       "drive": "hex"
     },
     {
-      "x": 30.6,
+      "x": 30.2,
       "y": 21.7,
-      "diameterMm": 2.4,
-      "color": "#2a2a2c",
+      "diameterMm": 3.0,
+      "color": "#141416",
       "drive": "hex"
     },
     {
-      "x": 3.4,
+      "x": 3.6,
       "y": 31.1,
-      "diameterMm": 2.4,
-      "color": "#2a2a2c",
+      "diameterMm": 3.0,
+      "color": "#141416",
       "drive": "hex"
     },
     {
-      "x": 30.6,
+      "x": 30.2,
       "y": 31.1,
-      "diameterMm": 2.4,
-      "color": "#2a2a2c",
+      "diameterMm": 3.0,
+      "color": "#141416",
       "drive": "hex"
     }
-  ]
+  ],
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "black-on-silver",
+      "name": "Black on Silver"
+    },
+    {
+      "id": "silver",
+      "name": "Silver",
+      "controls": {
+        "level1": {
+          "color": "#161618"
+        },
+        "level2": {
+          "color": "#161618"
+        },
+        "level3": {
+          "color": "#161618"
+        }
+      }
+    }
+  ],
+  "defaultVariant": "black"
 }

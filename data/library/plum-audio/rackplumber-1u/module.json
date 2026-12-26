@@ -1,0 +1,134 @@
+{
+  "id": "plum-audio/rackplumber-1u",
+  "manufacturer": "Plum Audio",
+  "model": "RackPlumber 1U",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 28,
+  "description": "Passive patch extender: eight jacks wired to a network socket, so that one network cable to a second unit carries eight signals between cases.",
+  "does": [
+    "connection",
+    "utility"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "j1",
+      "label": "Link 1",
+      "xMm": 44.4,
+      "yMm": 13.3,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nutColor": "#3b3b3f"
+    },
+    {
+      "id": "j2",
+      "label": "Link 2",
+      "xMm": 44.4,
+      "yMm": 26.7,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nutColor": "#3b3b3f"
+    },
+    {
+      "id": "j3",
+      "label": "Link 3",
+      "xMm": 32.0,
+      "yMm": 13.3,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nutColor": "#3b3b3f"
+    },
+    {
+      "id": "j4",
+      "label": "Link 4",
+      "xMm": 32.0,
+      "yMm": 26.7,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nutColor": "#3b3b3f"
+    },
+    {
+      "id": "j5",
+      "label": "Link 5",
+      "xMm": 19.6,
+      "yMm": 13.3,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nutColor": "#3b3b3f"
+    },
+    {
+      "id": "j6",
+      "label": "Link 6",
+      "xMm": 19.6,
+      "yMm": 26.7,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nutColor": "#3b3b3f"
+    },
+    {
+      "id": "j7",
+      "label": "Link 7",
+      "xMm": 7.1,
+      "yMm": 13.3,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nutColor": "#3b3b3f"
+    },
+    {
+      "id": "j8",
+      "label": "Link 8",
+      "xMm": 7.1,
+      "yMm": 26.7,
+      "direction": "both",
+      "diameterMm": 8.2,
+      "nutColor": "#3b3b3f"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.plum-audio.com/product-page/rackplumber-1u",
+      "label": "Maker product page: 14 HP Intellijel 1U, 28 mm deep, passive, RJ45 on front and back, silver or black faceplate"
+    },
+    {
+      "url": "https://www.plum-audio.com/1u",
+      "label": "Maker 1U list: this module is for the Intellijel 1U row"
+    }
+  ],
+  "aliases": [
+    "Rack Plumber 1U",
+    "Rack Plumber"
+  ],
+  "screws": [
+    {
+      "x": 7.8,
+      "y": 2.8
+    },
+    {
+      "x": 64.5,
+      "y": 2.8
+    },
+    {
+      "x": 7.8,
+      "y": 37.0
+    },
+    {
+      "x": 64.5,
+      "y": 37.0
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver"
+}

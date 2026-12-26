@@ -1,0 +1,62 @@
+{
+  "variants": {
+    "intellijel/mult-1u": {
+      "panel": "#dcdde0",
+      "ink": "#1d1e2b",
+      "paper": "#f4f4f2",
+      "grey": "#747b91",
+      "finish": "brushed"
+    }
+  },
+  "title": {
+    "at": [
+      35.56,
+      1.5
+    ],
+    "cap": 1
+  },
+  "sign": {
+    "at": [
+      35.56,
+      38
+    ],
+    "cap": 1
+  },
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  },
+  "name": "",
+  "maker": "",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        7.8,
+        13.3,
+        55.9,
+        1.5
+      ],
+      "fill": "$ink",
+      "radius": 0,
+      "free": true
+    },
+    {
+      "box": [
+        7.8,
+        25.3,
+        55.9,
+        1.5
+      ],
+      "fill": "$ink",
+      "radius": 0,
+      "free": true
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "variants": {
+    "after-later-audio/flip": {
+      "panel": "#111216",
+      "ink": "#f2f1ec",
+      "gold": "#e5cf95",
+      "finish": "satin"
+    }
+  },
+  "name": "FLIP",
+  "maker": "",
+  "title": {
+    "at": [
+      35.75,
+      3.05
+    ],
+    "cap": 2.6,
+    "length": 7.2
+  },
+  "screwStyle": "oval",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        3.6,
+        0.8,
+        7.6,
+        4.4
+      ],
+      "radius": 2.2,
+      "color": "$gold",
+      "weight": "frame",
+      "free": true
+    },
+    {
+      "box": [
+        60.2,
+        0.35,
+        7.6,
+        4.4
+      ],
+      "radius": 2.2,
+      "color": "$gold",
+      "weight": "frame",
+      "free": true
+    },
+    {
+      "box": [
+        4,
+        34.45,
+        7.6,
+        4.4
+      ],
+      "radius": 2.2,
+      "color": "$gold",
+      "weight": "frame",
+      "free": true
+    },
+    {
+      "box": [
+        60.35,
+        33.95,
+        7.6,
+        4.4
+      ],
+      "radius": 2.2,
+      "color": "$gold",
+      "weight": "frame",
+      "free": true
+    },
+    {
+      "box": [
+        3.05,
+        23.55,
+        7,
+        7
+      ],
+      "radius": 3.5,
+      "color": "$gold",
+      "weight": "rule",
+      "free": true
+    },
+    {
+      "box": [
+        61.75,
+        23.15,
+        7,
+        7
+      ],
+      "radius": 3.5,
+      "color": "$gold",
+      "weight": "rule",
+      "free": true
+    },
+    {
+      "line": [
+        [
+          35.8,
+          5.9
+        ],
+        [
+          35.8,
+          33
+        ]
+      ],
+      "weight": "frame"
+    },
+    {
+      "line": [
+        [
+          12.6,
+          14.2
+        ],
+        [
+          14.4,
+          14.2
+        ]
+      ]
+    },
+    {
+      "line": [
+        [
+          57.55,
+          13.85
+        ],
+        [
+          59.25,
+          13.85
+        ]
+      ]
+    },
+    {
+      "box": [
+        25.1,
+        5.65,
+        9.2,
+        11.25
+      ],
+      "radius": 1.3,
+      "fill": "$gold",
+      "color": "$gold",
+      "free": true
+    },
+    {
+      "box": [
+        25.55,
+        6.35,
+        8.3,
+        2.35
+      ],
+      "radius": 0.4,
+      "fill": "$panel",
+      "color": "$panel",
+      "free": true
+    },
+    {
+      "text": "A",
+      "at": [
+        29.7,
+        7.55
+      ],
+      "cap": 1.9,
+      "length": 1.4
+    },
+    {
+      "box": [
+        37.2,
+        5.55,
+        9.1,
+        11.25
+      ],
+      "radius": 1.3,
+      "fill": "$gold",
+      "color": "$gold",
+      "free": true
+    },
+    {
+      "box": [
+        37.65,
+        6.25,
+        8.2,
+        2.35
+      ],
+      "radius": 0.4,
+      "fill": "$panel",
+      "color": "$panel",
+      "free": true
+    },
+    {
+      "text": "A",
+      "at": [
+        41.75,
+        7.45
+      ],
+      "cap": 1.9,
+      "length": 1.4
+    },
+    {
+      "box": [
+        25.25,
+        22.1,
+        9.2,
+        11.2
+      ],
+      "radius": 1.3,
+      "fill": "$gold",
+      "color": "$gold",
+      "free": true
+    },
+    {
+      "box": [
+        25.7,
+        30.2,
+        8.3,
+        2.5
+      ],
+      "radius": 0.4,
+      "fill": "$panel",
+      "color": "$panel",
+      "free": true
+    },
+    {
+      "text": "B",
+      "at": [
+        29.85,
+        31.45
+      ],
+      "cap": 1.9,
+      "length": 1.4
+    },
+    {
+      "box": [
+        37.45,
+        21.95,
+        9.15,
+        11.2
+      ],
+      "radius": 1.3,
+      "fill": "$gold",
+      "color": "$gold",
+      "free": true
+    },
+    {
+      "box": [
+        37.9,
+        30.1,
+        8.25,
+        2.45
+      ],
+      "radius": 0.4,
+      "fill": "$panel",
+      "color": "$panel",
+      "free": true
+    },
+    {
+      "text": "B",
+      "at": [
+        42.05,
+        31.3
+      ],
+      "cap": 1.9,
+      "length": 1.4
+    },
+    {
+      "text": "CV",
+      "at": [
+        18.3,
+        7.55
+      ],
+      "cap": 2,
+      "length": 3.4
+    },
+    {
+      "text": "CV",
+      "at": [
+        53.4,
+        7.15
+      ],
+      "cap": 2,
+      "length": 3.4
+    },
+    {
+      "text": "IN",
+      "at": [
+        18.5,
+        31.9
+      ],
+      "cap": 2,
+      "length": 2.6
+    },
+    {
+      "text": "IN",
+      "at": [
+        53.9,
+        31.6
+      ],
+      "cap": 2,
+      "length": 2.6
+    }
+  ],
+  "leds": [
+    {
+      "x": 24.1,
+      "y": 19.3,
+      "d": 2.8,
+      "color": "#d9d6c8"
+    },
+    {
+      "x": 47.85,
+      "y": 19.2,
+      "d": 2.8,
+      "color": "#d9d6c8"
+    }
+  ]
+}
