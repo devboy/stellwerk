@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import type { Project } from '../generated/contracts.ts';
-import { caseWithoutRow, entryOf, lockedOut, otherCase, recase, sizedCase } from './caseChange.ts';
+import { caseWithoutRow, entryOf, lockedOut, makersWord, otherCase, recase, sizedCase } from './caseChange.ts';
 import { uprightRows } from './caseSizes.ts';
 import { DOEPFER_CASE, LAKE_BUILT, LAKE_CASE } from './libraryCases.ts';
 import { TRAVEL_LIMITS } from '../generated/contracts.ts';
@@ -191,15 +191,19 @@ test('each kind of case keeps its own supplies and depths on the way there and b
   assert.deepEqual(otherCase(back, DOEPFER_CASE).limits, { moduleDepthMm: 50 });
 });
 
-test('the Case From Lake at another size says nothing about the 126 HP one, and all of it again back there', () => {
-  // A rack saved before the entry said which body it has.
-  const { body: _, ...own } = LAKE_BUILT;
-  const narrow = sizedCase(own, { hp: 84, rows: 5 }, own);
+test('the Case From Lake keeps the user’s name and finish at any size, and shows 126 HP figures only there', () => {
+  // A rack saved before the entry said which body it has, named and coloured by its owner.
+  const { body: _, ...built } = LAKE_BUILT;
+  const own = { ...built, name: 'Mine', specification: { ...built.specification!, finish: 'grey' } };
+  const narrow = sizedCase(own, { hp: 84, rows: 5 });
   assert.equal(entryOf(narrow), LAKE_CASE);
-  assert.deepEqual([narrow.specification, narrow.limits], [undefined, { moduleDepthMm: 80, depthAboveSupplyMm: 40 }]);
   assert.ok(narrow.rows.every(row => row.capacityHp === 84));
-  const back = sizedCase(narrow, { hp: 126, rows: 5 }, own);
-  assert.deepEqual([back.specification, back.limits, back.name], [own.specification, own.limits, own.name]);
+  assert.equal(narrow.name, 'Mine');
+  assert.deepEqual(makersWord(narrow), { manufacturer: 'Case From Lake', finish: 'grey' });
+  assert.deepEqual(narrow.limits, { moduleDepthMm: 80, depthAboveSupplyMm: 40 });
+  // Also once the narrow one has been saved.
+  const back = sizedCase(narrow, { hp: 126, rows: 5 });
+  assert.deepEqual([back.name, back.limits, makersWord(back)?.build], [own.name, own.limits, own.specification]);
 });
 
 test('rows of the Case From Lake come and go in its upright part, which grows from its lower edge', () => {

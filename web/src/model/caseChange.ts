@@ -1,6 +1,7 @@
-import type { Case, Project, Row } from '../generated/contracts.ts';
+import type { Case, CaseSpecification, Project, Row } from '../generated/contracts.ts';
+import { equalValue } from './equalValue.ts';
 import { indexProject } from './projectIndex.ts';
-import { sameSize, uprightRows, type CaseSize } from './caseSizes.ts';
+import { uprightRows, type CaseSize } from './caseSizes.ts';
 import { bodyOf, CASES, DOEPFER_CASE, type LibraryCase } from './libraryCases.ts';
 
 /** A project in another case, and the modules that went to the desk for it. */
@@ -12,36 +13,26 @@ export const entryOf = (value: Case): LibraryCase | undefined => CASES.find(entr
 /** The size the case has, where it can be chosen. */
 export const sizeOf = (value: Case): CaseSize | undefined => entryOf(value)?.sizing.sizeOf(value);
 
-const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+/** What a maker says about a case: its name and finish at any size, its figures only at a size the maker builds. */
+export type MakersWord = { manufacturer: string; finish?: string; build?: CaseSpecification };
 
-/**
- * What is said about the case at its new size. Back at the size it had before, that is what was said then. Elsewhere it
- * is what the maker says about this size, and nothing about another one; figures the user has given stay.
- */
-function withFacts(entry: LibraryCase, value: Case, shaped: Case, earlier: Case): Case {
-  const size = entry.sizing.sizeOf(shaped)!;
-  const restored = entryOf(earlier) === entry && sameSize(size, entry.sizing.sizeOf(earlier));
-  if (!restored && sameSize(size, entry.sizing.sizeOf(value))) return shaped;
-  const makers = entry.makes(size),
-    own = !same(value.limits, entry.makes(entry.sizing.sizeOf(value)!).limits);
-  const facts = restored
-    ? earlier
-    : {
-        name: entry.name,
-        geometryConfidence: entry.geometryConfidence,
-        specification: makers.specification,
-        limits: own ? value.limits : makers.limits,
-      };
-  const { specification: _, limits: __, ...rest } = shaped;
-  return {
-    ...rest,
-    // A case named by its maker alone has to go on saying which it is when that is left out.
-    body: entry.body,
-    name: facts.name,
-    geometryConfidence: facts.geometryConfidence,
-    ...(facts.specification && { specification: facts.specification }),
-    ...(facts.limits && { limits: facts.limits }),
-  };
+/** The rack keeps all of this, whatever its size; what holds at the size it has is read from it. */
+export function makersWord(value: Case): MakersWord | undefined {
+  const { specification } = value;
+  if (!specification) return undefined;
+  const entry = entryOf(value),
+    size = entry?.sizing.sizeOf(value);
+  const { manufacturer, finish } = specification;
+  return { manufacturer, finish, ...((!entry || !size || entry.makes(size).model) && { build: specification }) };
+}
+
+/** The maker's limits follow the size; figures the user has given stay. */
+function withMakersLimits(entry: LibraryCase, value: Case, resized: Case): Case {
+  const limitsOf = (of: Case) => entry.makes(entry.sizing.sizeOf(of)!).limits;
+  if (!equalValue(value.limits, limitsOf(value))) return resized;
+  const { limits: _, ...rest } = resized,
+    limits = limitsOf(resized);
+  return { ...rest, ...(limits && { limits }) };
 }
 
 /**
@@ -62,7 +53,7 @@ export function sizedCase(value: Case, size: CaseSize, earlier: Case = value): C
     const old = known.has(row.id) ? undefined : was.get(slot(row, shaped.rows));
     return old === undefined || used.has(old) ? row : { ...row, id: old };
   });
-  return withFacts(entry, value, { ...shaped, rows }, earlier);
+  return withMakersLimits(entry, value, { ...shaped, rows });
 }
 
 /** The case that is this wide and otherwise holds what this one does: itself where its maker builds that wide. */
@@ -95,9 +86,8 @@ function swappedLimits({ limits, otherLimits }: Case, stated?: Case['limits']): 
 /** Another case of the library, holding what this one does as far as it can. */
 export function otherCase(value: Case, entry: LibraryCase): Case {
   if (entryOf(value) === entry) return value;
-  const next = entry.taking(value),
-    { specification, limits } = entry.makes(entry.sizing.sizeOf(next)!);
-  return { ...next, ...(specification && { specification }), ...swappedLimits(value, limits) };
+  const next = entry.taking(value);
+  return { ...next, ...swappedLimits(value, entry.makes(entry.sizing.sizeOf(next)!).limits) };
 }
 
 /** Puts these modules on the desk. They keep settings and cables, and lie behind what is there already. */
