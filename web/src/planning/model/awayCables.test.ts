@@ -3,7 +3,7 @@ import test from 'node:test';
 import type { DeskCable, DeskOp, Project, Thing } from '../../generated/contracts.ts';
 import type { Around } from '../../model/desk/around.ts';
 import { cable, patched } from '../../model/testProject.ts';
-import { capturePatch, clearPatch, isOpenPatch, placePatch } from './savedPatch.ts';
+import { capturePatch, clearPatch, hasUnsavedCables, isOpenPatch, openPatchOf, placePatch } from './savedPatch.ts';
 
 const rack = patched(cable('r', 'a.out1', 'b.in1'));
 const place = { x: 0, z: 0 };
@@ -74,7 +74,7 @@ test('a patch keeps the cables that leave its rack, by what is at their far end'
   );
   assert.equal(saved.modules.find((module: { instanceId: string }) => module.instanceId === 'c').jacks.out1, 'OUT1');
   assert.ok(isOpenPatch(rack, saved, here));
-  assert.equal(capturePatch(rack, around(all)).away, undefined);
+  assert.deepEqual(capturePatch(rack, around(all)).away, [], 'saved with none there');
 });
 
 test('plugging it in puts them back, and leaves the other cables of the desk alone', () => {
@@ -135,8 +135,17 @@ test('a cable id that another cable of the desk has by now is not used twice', (
   assert.equal(after([copy], placed.ops).length, 4);
 });
 
-test('a patch from before has none, so plugging it takes the desk cables of the rack out', () => {
+test('a patch from before says nothing about the desk, so its cables stay, and are not taken for saved', () => {
   const old = { patch: saved.patch, modules: saved.modules };
-  assert.ok(!isOpenPatch(rack, old, here), 'so that it is asked about before they go');
-  assert.deepEqual(after(here.cables, placePatch(rack, old, here).ops), ['low.a.out2 speakers.left']);
+  assert.deepEqual(placePatch(rack, old, here).ops, []);
+  assert.equal(openPatchOf(rack, [saved, old], here), saved);
+  assert.equal(openPatchOf(rack, [old], here), old);
+  assert.ok(hasUnsavedCables(rack, old, here), 'another patch would take them out unasked');
+  assert.ok(!hasUnsavedCables(rack, saved, here));
+});
+
+test('a patch saved with none on the desk takes the desk cables of the rack out', () => {
+  const bare = capturePatch(rack, around(all));
+  assert.ok(!isOpenPatch(rack, bare, here), 'so that it is asked about before they go');
+  assert.deepEqual(after(here.cables, placePatch(rack, bare, here).ops), ['low.a.out2 speakers.left']);
 });

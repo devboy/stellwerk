@@ -20,12 +20,12 @@ export type PlacedPatch = {
 
 /** Everything the open patch consists of, with the names it takes to understand it in a rack without some of its modules. */
 export function capturePatch(project: Project, around: Around | null): PatchContent {
-  const away = around ? captureAway(around) : [],
+  const away = around ? captureAway(around) : undefined,
     places = createPlaces(project),
     jacks = new Map<string, Record<string, string>>();
   for (const end of [
     ...project.patch.connections.flatMap(({ from, to }) => [from, to]),
-    ...away.map(({ jack }) => jack),
+    ...(away ?? []).map(({ jack }) => jack),
   ]) {
     const known = jacks.get(end.instanceId) ?? {};
     known[end.portId] = places.jack(end);
@@ -42,7 +42,7 @@ export function capturePatch(project: Project, around: Around | null): PatchCont
       values: instance.values,
       ...(instance.settings && { settings: instance.settings }),
     }));
-  return { patch: project.patch, modules, away: away.length ? away : undefined };
+  return { patch: project.patch, modules, away };
 }
 
 /**
@@ -99,7 +99,10 @@ export function placePatch(
         : patch.paths,
     },
   };
-  const desk = placeAway(next, around, away ?? [], jack => `${nameOf(jack.instanceId)} ${jackOf(jack)}`, problem);
+  // A patch from before there were desks says nothing about their cables, so they stay as they are.
+  const desk = away
+    ? placeAway(next, around, away, jack => `${nameOf(jack.instanceId)} ${jackOf(jack)}`, problem)
+    : { ops: [], missing: [] };
   return {
     project: projectsEqual(next, project) ? project : next,
     ops: desk.ops,
@@ -131,6 +134,23 @@ export function isOpenPatch(project: Project, saved: PatchContent, around: Aroun
   const placed = placePatch(project, saved, around);
   return placed.project === project && !placed.ops.length;
 }
+
+/**
+ * The saved patch that is plugged in right now, if it is exactly one of them; one that knows the desk's cables goes
+ * before one that says nothing about them.
+ */
+export function openPatchOf<Patch extends PatchContent>(
+  project: Project,
+  patches: readonly Patch[],
+  around: Around | null,
+): Patch | null {
+  const open = patches.filter(saved => isOpenPatch(project, saved, around));
+  return open.findLast(saved => saved.away) ?? open.at(-1) ?? null;
+}
+
+/** Whether cables are plugged in that no saved patch holds, so that taking them out would lose them. */
+export const hasUnsavedCables = (project: Project, open: PatchContent | null, around: Around | null) =>
+  open ? !open.away && cablesAt(around).length > 0 : cableCount(project, around) > 0;
 
 /** How many cables a saved patch has, those that leave the rack included. */
 export const patchSize = ({ patch, away }: PatchContent) => patch.connections.length + (away?.length ?? 0);

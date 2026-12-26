@@ -73,38 +73,9 @@ type SavedPatch struct {
 	DeletedAt string          `json:"deletedAt,omitempty"`
 	Patch     project.Patch   `json:"patch"`
 	Modules   []PatchedModule `json:"modules"`
-	// Away are the cables from the rack's jacks to other things of its desk. A list with none of them is read by an older
-	// Stellwerk too.
-	Away []AwayCable `json:"away,omitempty"`
-}
-
-// AwayCable is a cable of the desk as a saved patch of one rack keeps it.
-type AwayCable struct {
-	ID         string `json:"id"`
-	Color      string `json:"color,omitempty"`
-	Annotation string `json:"annotation,omitempty"`
-	// Jack is the end in the rack of the patch.
-	Jack project.Endpoint `json:"jack"`
-	// Into means that the cable runs into that jack rather than out of it.
-	Into bool   `json:"into,omitempty"`
-	Far  FarEnd `json:"far"`
-}
-
-// FarEnd is a jack outside the rack. Name and Was say what it was once it is gone.
-type FarEnd struct {
-	Thing string `json:"thing"`
-	// Gear is the device and Rack the rack that the thing was; the speakers are neither.
-	Gear     string `json:"gear,omitempty"`
-	Rack     string `json:"rack,omitempty"`
-	Instance string `json:"instance,omitempty"`
-	Port     string `json:"port"`
-	Name     string `json:"name"`
-	Was      string `json:"was,omitempty"`
-}
-
-// HasAway reports whether a patch keeps cables to the desk.
-func (w PlanningWorkspace) HasAway() bool {
-	return slices.ContainsFunc(w.Patches, func(p SavedPatch) bool { return len(p.Away) > 0 })
+	// Away are the cables from the rack's jacks to other things of its desk; none at all, as in a patch saved before there
+	// were desks, means that it is not known. They are kept beside the list, never in it: see KeptAway.
+	Away []AwayCable `json:"away,omitzero"`
 }
 
 // PatchedModule is what a patch needs from one module. The names say what is missing in a rack without it.

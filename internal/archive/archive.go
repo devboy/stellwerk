@@ -101,12 +101,23 @@ type contents struct {
 	// Names are those of the racks beside a desk; in everything the list has them.
 	Names map[string]string `json:"names,omitempty"`
 	Desks []json.RawMessage `json:"desks,omitempty"`
+	// Away is what is kept beside the patches of the list, which an older Stellwerk would not read in it.
+	Away map[string]planning.KeptAway `json:"away,omitempty"`
+}
+
+func hasCables(away map[string]planning.KeptAway) bool {
+	for _, kept := range away {
+		if len(kept.Cables) > 0 {
+			return true
+		}
+	}
+	return false
 }
 
 // formatOf is the oldest format that can say what the file holds, so that an older Stellwerk opens what it can and calls
 // the rest newer.
 func formatOf(a Archive) int {
-	if a.Kind == KindEverything && a.Workspace.HasAway() {
+	if a.Kind == KindEverything && hasCables(a.Away) {
 		return formatAway
 	}
 	if a.Kind == KindDesk || len(a.Desks) > 0 {
@@ -205,6 +216,10 @@ func Write(a Archive, now time.Time) ([]byte, string, error) {
 		}
 	case KindEverything:
 		out.List = &a.Workspace
+		// Without a cable among them they are left out, so that the file opens in an older Stellwerk.
+		if out.Format >= formatAway {
+			out.Away = a.Away
+		}
 		for _, id := range slices.Sorted(maps.Keys(a.Racks)) {
 			r, err := packed(a.Racks[id])
 			if err != nil {
@@ -376,7 +391,7 @@ func Read(data []byte) (Archive, error) {
 	if in.List == nil {
 		return a, errNotOurs
 	}
-	a.Workspace, a.Racks, a.Desks = *in.List, map[string]project.Project{}, desks
+	a.Workspace, a.Away, a.Racks, a.Desks = *in.List, in.Away, map[string]project.Project{}, desks
 	for id, r := range in.Racks {
 		if a.Racks[id], err = unpacked(r); err != nil {
 			return a, err

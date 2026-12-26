@@ -10,7 +10,7 @@ import type {
   SavedPatch,
 } from '../generated/contracts';
 import type { Workbench } from '../workbench/api';
-import { cableCount, isOpenPatch, type PlacedPatch } from './model/savedPatch';
+import { hasUnsavedCables, openPatchOf, type PlacedPatch } from './model/savedPatch';
 import { isLocked, RACK_ID, savedPatches } from './model/workspace';
 import { sameBuild } from './model/build';
 import { rackFamilies, type RackFamily } from './model/racks';
@@ -138,7 +138,7 @@ export function usePlanner(workbench: Workbench): PlannerState {
   useDeletedElsewhere(latest, store, workspace, openId, shown.attempt);
   const changedOutside = useOutsideChange(workspace?.realRack);
   const openPatch = useMemo(
-    () => workspace && (savedPatches(workspace).findLast(saved => isOpenPatch(project, saved, around)) ?? null),
+    () => workspace && openPatchOf(project, savedPatches(workspace), around),
     [workspace, project, around],
   );
 
@@ -158,7 +158,7 @@ export function usePlanner(workbench: Workbench): PlannerState {
       allowsWhileLocked,
       changedOutside,
       openPatch: openPatch ?? null,
-      unsavedCables: cableCount(project, around) > 0 && !openPatch,
+      unsavedCables: hasUnsavedCables(project, openPatch ?? null, around),
       leftovers: leftovers.found,
       forgetLeftovers: leftovers.forget,
       ...rackActions(context, setTakenOver),
