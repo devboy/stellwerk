@@ -27,6 +27,8 @@
 /* A dark of its own that ends softly towards the rack, because the studio behind it may be fully lit. */
 .k-sheet--beside::before { content: ''; position: absolute; z-index: -1; inset: -84px -170px -84px calc(-1 * var(--from-edge)); background: linear-gradient(90deg, rgb(6 6 7 / .9) calc(100% - 210px), transparent); pointer-events: none; }
 .k-sheet__foot { display: flex; align-items: center; gap: var(--gap-3); flex: none; padding: var(--gap-3) 0 0; }
+/* On a phone there is no room beside the rack. */
+@media (max-width: 700px) { .k-sheet--beside { --wide: calc(100vw - 2 * var(--edge)); } }
 .k-sheet--beside > .k-sheet__head { padding: 0 0 var(--gap-3); }
 .k-sheet--beside > .k-sheet__body { margin-inline: -12px; padding: 0 12px var(--gap-3); }
 @keyframes k-from-side { from { opacity: 0; transform: translateX(36px); } }

@@ -4154,19 +4154,30 @@
 		"61ce3b0851f0705a",
 		"9ca251b19f98453b"
 	],
+	"xor-electronics/nerdseq-midi-io-expander": [
+		"509315433bd71a4a"
+	],
 	"xor-electronics/nerdseq-multi-io-expander": [
 		"1951acded65a4af9",
 		"1c1838507ca148ad",
+		"c20a374f8cc4f5eb",
 		"ce26b17939223684",
 		"d04fdade6f7eb2a1",
 		"e5ac369e414bcadc",
 		"feb8cc81041fad64"
 	],
+	"xor-electronics/nerdseq-sega-gamepad-expander": [
+		"3ee4dd026010489d"
+	],
 	"xor-electronics/nerdseq-trs-a-midi-expander": [
+		"3496057bc36cc94e",
 		"72d0adc54706d2bc",
 		"9d785154bbb971cb",
 		"de53396e92524391",
 		"f77c36371e4cbcfd"
+	],
+	"xor-electronics/nerdseq-video-io-expander": [
+		"fcd66a987be0c00d"
 	],
 	"zlob/diode-chaos": [
 		"b9588a43d4bf443a"

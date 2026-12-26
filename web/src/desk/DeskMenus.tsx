@@ -5,7 +5,8 @@ import { DeskCableMenu, ThingMenu } from './DeskMenu.tsx';
 
 type Props = {
   cable: DeskCableView | undefined;
-  thing: { id: string; name: string } | undefined;
+  /** `leaves` is false for what has to stay. */
+  thing: { id: string; name: string; leaves: boolean } | undefined;
   name(end: DeskEnd): string;
   writing: boolean;
   onWriting(cable: string | null): void;
@@ -34,6 +35,10 @@ export function DeskMenus({ cable, thing, name, writing, onWriting, onStyle, ...
       />
     );
   return thing ? (
-    <ThingMenu name={thing.name} onTake={() => on.onTake(thing.id)} onRemove={() => on.onTakeAway(thing.id)} />
+    <ThingMenu
+      name={thing.name}
+      onTake={() => on.onTake(thing.id)}
+      onRemove={thing.leaves ? () => on.onTakeAway(thing.id) : undefined}
+    />
   ) : null;
 }

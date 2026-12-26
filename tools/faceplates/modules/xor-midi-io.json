@@ -1,0 +1,157 @@
+{
+  "variants": {
+    "xor-electronics/nerdseq-midi-io-expander/grey-black": {
+      "panel": "#c6c7c8",
+      "ink": "#17181a",
+      "field": "#17181b",
+      "onField": "#e8ebee",
+      "finish": "brushed"
+    }
+  },
+  "type": {
+    "all": {
+      "weight": 560,
+      "width": 120
+    },
+    "title": {
+      "weight": 620
+    }
+  },
+  "maker": "XOR ELECTRONICS",
+  "sign": {
+    "at": [20.3, 126.65],
+    "cap": 1.45,
+    "length": 16.7,
+    "weight": 700
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [2.5, 7.2, 25.6, 11.5],
+      "fill": "$field",
+      "radius": 0
+    },
+    {
+      "box": [2.5, 30.9, 25.4, 25.5],
+      "fill": "$field",
+      "radius": 0
+    },
+    {
+      "box": [2.4, 73.8, 25.4, 20.9],
+      "fill": "$field",
+      "radius": 0
+    },
+    {
+      "box": [2.3, 112.1, 25.5, 9.5],
+      "fill": "$field",
+      "radius": 0
+    },
+    {
+      "text": "NERDSEQ",
+      "at": [15.3, 10.2],
+      "cap": 2.45,
+      "length": 19,
+      "color": "$onField",
+      "style": "title"
+    },
+    {
+      "text": "IO-EXPANDER",
+      "at": [15.3, 13.45],
+      "cap": 1.65,
+      "length": 18.4,
+      "color": "$onField"
+    },
+    {
+      "text": "GAMEPAD",
+      "at": [15.3, 33.15],
+      "cap": 1.6,
+      "length": 13.7,
+      "color": "$onField"
+    },
+    {
+      "text": "MIDI IN",
+      "at": [15.2, 76.95],
+      "cap": 1.65,
+      "length": 8.7,
+      "color": "$onField"
+    },
+    {
+      "text": "MIDI OUT",
+      "at": [15.1, 115.9],
+      "cap": 1.65,
+      "length": 11.9,
+      "color": "$onField"
+    },
+    {
+      "shape": [
+        [6.45, 20.1],
+        [24, 20.1],
+        [23, 29.2],
+        [7.4, 29.2]
+      ],
+      "fill": "#8b8e92",
+      "radius": 1.6
+    },
+    {
+      "shape": [
+        [7.2, 20.75],
+        [23.25, 20.75],
+        [22.4, 28.55],
+        [8, 28.55]
+      ],
+      "fill": "#111214",
+      "radius": 1.3
+    },
+    {
+      "dot": [9.9, 23.4],
+      "r": 0.38,
+      "color": "#b9b4a0"
+    },
+    {
+      "dot": [12.6, 23.4],
+      "r": 0.38,
+      "color": "#b9b4a0"
+    },
+    {
+      "dot": [15.4, 23.4],
+      "r": 0.38,
+      "color": "#b9b4a0"
+    },
+    {
+      "dot": [18.1, 23.4],
+      "r": 0.38,
+      "color": "#b9b4a0"
+    },
+    {
+      "dot": [20.8, 23.4],
+      "r": 0.38,
+      "color": "#b9b4a0"
+    },
+    {
+      "dot": [11.3, 26.4],
+      "r": 0.38,
+      "color": "#b9b4a0"
+    },
+    {
+      "dot": [14, 26.4],
+      "r": 0.38,
+      "color": "#b9b4a0"
+    },
+    {
+      "dot": [16.7, 26.4],
+      "r": 0.38,
+      "color": "#b9b4a0"
+    },
+    {
+      "dot": [19.5, 26.4],
+      "r": 0.38,
+      "color": "#b9b4a0"
+    }
+  ],
+  "title": false
+}

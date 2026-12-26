@@ -1,3 +1,4 @@
+import { STACKABLE } from './plugShapes.ts';
 import type { Ray, Vector3 } from 'three';
 import type { CableSide } from '../model/cableInHand.ts';
 import { JACKET_RADIUS, plugTail } from './cableBody.ts';
@@ -54,7 +55,7 @@ export function pickCables(
     for (const side of ['from', 'to'] as const) {
       const anchor = plugs[side],
         tail = plugTail(anchor).position;
-      const middle = anchor.exit ? anchor.position.clone().addScaledVector(anchor.normal, 6.4) : tail;
+      const middle = anchor.exit ? anchor.position.clone().addScaledVector(anchor.normal, STACKABLE.height) : tail;
       for (const [a, b] of anchor.exit
         ? ([
             [anchor.position, anchor.position.clone().addScaledVector(anchor.normal, 10)],

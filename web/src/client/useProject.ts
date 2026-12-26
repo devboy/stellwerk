@@ -93,6 +93,7 @@ export function useProject() {
     changeBoth: racks.changeBoth,
     changeTogether: racks.changeTogether,
     upcoming: racks.upcoming,
+    undoWith: racks.undoWith,
     undo: racks.undo,
     redo: racks.redo,
     applyBundle: (bundle: File, choices: ModuleChoice[], target: Project, importedTargetIds: string[]) =>
