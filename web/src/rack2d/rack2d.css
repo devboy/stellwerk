@@ -150,3 +150,4 @@
 .rack2d-speaker-slot { fill: #08090a; stroke: #2c2f33; stroke-width: 1; }
 .rack2d-speaker-light { fill: #e9e4d6; }
 .rack2d-speaker-name { fill: #dfe4e2; font-size: 14px; font-weight: 600; text-anchor: end; pointer-events: none; }
+.rack2d-above-studio polygon { stroke-dasharray: 8 6; fill-opacity: .35; }

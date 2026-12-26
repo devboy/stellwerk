@@ -1,0 +1,47 @@
+{
+  "variants": {
+    "roland/sp-404mkii.right": {
+      "panel": "#19191b",
+      "ink": "#eceeef",
+      "plate": "#55575d",
+      "well": "#1d1e21",
+      "black": "#111214",
+      "amber": "#9a7248",
+      "orange": "#d98a3c",
+      "cyan": "#35b7cf",
+      "pink": "#d879c4",
+      "red": "#c98a8a",
+      "dim": "#8b8e93",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "print": [
+    {
+      "shape": [
+        [7.7, 15.4],
+        [268.4, 5.3],
+        [268.4, 15.1],
+        [183, 18.6],
+        [159, 26.5],
+        [13, 34]
+      ],
+      "fill": "$plate",
+      "radius": 1.5
+    },
+    {
+      "box": [210.4, 28.2, 27, 3.4],
+      "fill": "$black",
+      "color": "$dim",
+      "weight": 0.3,
+      "radius": 0.5
+    },
+    {
+      "text": "SDHC",
+      "at": [203, 31.4],
+      "cap": 1.8,
+      "color": "$dim"
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "variants": {
+    "elektron/analog-four.back": {
+      "panel": "#222327",
+      "ink": "#f2f2ee",
+      "soft": "#c6c8c9",
+      "red": "#d8675f",
+      "lamp": "#6a5b46",
+      "dark": "#08090a",
+      "stripe": "#a5403a",
+      "strip": "#e4e4e0",
+      "finish": "powder"
+    }
+  },
+  "type": {
+    "all": {
+      "weight": 620
+    }
+  },
+  "leds": [],
+  "print": [
+    {
+      "text": "Power",
+      "at": [34.1, 18.5],
+      "cap": 1.9
+    },
+    {
+      "text": "12 V DC, 2 A",
+      "at": [61.1, 19.6],
+      "cap": 1.8
+    },
+    {
+      "text": "USB",
+      "at": [114.8, 22.6],
+      "cap": 1.9
+    },
+    {
+      "box": [57.3, 23.5, 9.4, 11.7],
+      "fill": "$dark",
+      "radius": 0.6
+    },
+    {
+      "ring": [62, 29.4],
+      "r": 2.9,
+      "weight": 0.5,
+      "color": "$soft"
+    },
+    {
+      "ring": [62, 29.4],
+      "r": 0.8,
+      "fill": "$soft"
+    },
+    {
+      "ring": [56.4, 22.6],
+      "r": 1.2,
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [55.7, 22.6],
+        [57.1, 22.6]
+      ],
+      "weight": "hair"
+    },
+    {
+      "ring": [68, 22.6],
+      "r": 1.2,
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [67.3, 22.6],
+        [68.7, 22.6]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [68, 21.9],
+        [68, 23.3]
+      ],
+      "weight": "hair"
+    },
+    {
+      "ring": [62.2, 22.6],
+      "r": 1.3,
+      "weight": "hair"
+    },
+    {
+      "ring": [62.2, 22.6],
+      "r": 0.45,
+      "fill": "$ink"
+    },
+    {
+      "line": [
+        [57.6, 22.6],
+        [62.2, 22.6]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [63.5, 22.6],
+        [66.8, 22.6]
+      ],
+      "weight": "hair"
+    },
+    {
+      "ring": ["power", -4.6, 0],
+      "r": 1.2,
+      "over": true
+    },
+    {
+      "line": [
+        ["power", 4.6, -1.4],
+        ["power", 4.6, 1.4]
+      ],
+      "over": true
+    },
+    {
+      "text": "Thru",
+      "at": [148.9, 15.0],
+      "cap": 1.9
+    },
+    {
+      "text": "Out",
+      "at": [168.9, 15.0],
+      "cap": 1.9
+    },
+    {
+      "text": "In",
+      "at": [188.9, 15.0],
+      "cap": 1.9
+    },
+    {
+      "text": "MIDI",
+      "at": [168.9, 12.4],
+      "cap": 1.9
+    },
+    {
+      "text": "Sync Out B",
+      "at": [148.9, 38.7],
+      "cap": 1.9
+    },
+    {
+      "text": "Sync Out A",
+      "at": [168.9, 38.7],
+      "cap": 1.9
+    },
+    {
+      "line": [
+        [143.3, 12.4],
+        [164.3, 12.4]
+      ],
+      "weight": "hair",
+      "color": "$soft"
+    },
+    {
+      "line": [
+        [173.7, 12.4],
+        [194.6, 12.4]
+      ],
+      "weight": "hair",
+      "color": "$soft"
+    },
+    {
+      "text": "CV/Gate Out",
+      "at": [226.7, 19.3],
+      "cap": 1.9
+    },
+    {
+      "line": [
+        [215.0, 19.3],
+        [217.4, 19.3]
+      ],
+      "weight": "hair",
+      "color": "$soft"
+    },
+    {
+      "line": [
+        [236.1, 19.3],
+        [238.5, 19.3]
+      ],
+      "weight": "hair",
+      "color": "$soft"
+    },
+    {
+      "text": "Input",
+      "at": [257.0, 19.3],
+      "cap": 1.9
+    },
+    {
+      "line": [
+        [245.4, 19.3],
+        [251.7, 19.3]
+      ],
+      "weight": "hair",
+      "color": "$soft"
+    },
+    {
+      "line": [
+        [262.6, 19.3],
+        [268.7, 19.3]
+      ],
+      "weight": "hair",
+      "color": "$soft"
+    },
+    {
+      "text": "Output",
+      "at": [287.2, 19.3],
+      "cap": 1.9
+    },
+    {
+      "line": [
+        [275.7, 19.3],
+        [281.5, 19.3]
+      ],
+      "weight": "hair",
+      "color": "$soft"
+    },
+    {
+      "line": [
+        [293.0, 19.3],
+        [298.9, 19.3]
+      ],
+      "weight": "hair",
+      "color": "$soft"
+    },
+    {
+      "text": "D  C",
+      "at": [219.1, 38.7],
+      "cap": 1.8
+    },
+    {
+      "text": "B  A",
+      "at": [234.3, 38.7],
+      "cap": 1.8
+    },
+    {
+      "text": "Right",
+      "at": [249.1, 38.7],
+      "cap": 1.8
+    },
+    {
+      "text": "Left",
+      "at": [264.3, 38.7],
+      "cap": 1.8
+    },
+    {
+      "text": "Right",
+      "at": [279.6, 38.7],
+      "cap": 1.8
+    },
+    {
+      "text": "Left",
+      "at": [294.6, 38.7],
+      "cap": 1.8
+    },
+    {
+      "text": "Headphones",
+      "at": [309.8, 38.7],
+      "cap": 1.8
+    },
+    {
+      "text": "4 Voice Analog",
+      "at": [78.7, 9.1],
+      "cap": 1.8,
+      "length": 18.0,
+      "align": "start"
+    },
+    {
+      "text": "Synthesizer",
+      "at": [78.7, 12.2],
+      "cap": 1.8,
+      "length": 14.6,
+      "align": "start"
+    }
+  ],
+  "title": {
+    "at": [25.7, 11.7],
+    "cap": 4.4,
+    "align": "start",
+    "weight": 640
+  },
+  "sign": {
+    "at": [282.2, 11.1],
+    "cap": 3.4,
+    "align": "start"
+  },
+  "parts": []
+}

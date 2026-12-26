@@ -15,6 +15,9 @@ type Props = {
   racks: readonly Outline[];
   onGear(id: string): void;
   onRack(id: string): void;
+  /** What of the studio is off the desk, to be set back. */
+  studio: readonly { kind: string; name: string }[];
+  onStudio(kind: string): void;
   /** For a rack that isn't in the list yet. */
   onNewRack(): void;
   onRackFile(): void;
@@ -26,7 +29,18 @@ type Props = {
 const ARROWS: Readonly<Record<string, number>> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -2, ArrowDown: 2 };
 
 /** What can be put on the desk, each with what it takes of it, to scale. */
-export function DeskChoice({ gear, racks, onGear, onRack, onNewRack, onRackFile, onModules, onClose }: Props) {
+export function DeskChoice({
+  gear,
+  racks,
+  studio,
+  onStudio,
+  onGear,
+  onRack,
+  onNewRack,
+  onRackFile,
+  onModules,
+  onClose,
+}: Props) {
   const list = useRef<HTMLDivElement>(null),
     find = useRef<HTMLDivElement>(null),
     [sought, setSought] = useState(''),
@@ -64,6 +78,7 @@ export function DeskChoice({ gear, racks, onGear, onRack, onNewRack, onRackFile,
       {words}
     </button>
   );
+  const studioFound = studio.filter(({ name }) => wanted(name));
   const scaled = (width: number, depth: number) => ({ '--width': width, '--depth': depth }) as CSSProperties;
   return (
     <Sheet title={ADD_TO_DESK} detail="Everything is to scale" onClose={onClose}>
@@ -131,6 +146,12 @@ export function DeskChoice({ gear, racks, onGear, onRack, onNewRack, onRackFile,
             </div>
           </section>
         ))}
+        {studioFound.length > 0 && (
+          <section aria-label="Studio">
+            <h3 className="k-heading">Studio</h3>
+            <div>{studioFound.map(({ kind, name }) => offer(kind, onStudio, null, <strong>{name}</strong>))}</div>
+          </section>
+        )}
       </div>
     </Sheet>
   );
