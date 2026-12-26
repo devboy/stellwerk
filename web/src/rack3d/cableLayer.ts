@@ -185,7 +185,8 @@ export function createCableLayer(): CableLayer {
         } else if (swinging) {
           // Its modules have arrived. It swings on until its turn to be hung, as working out how takes a while.
           waiting.set(id, () => {
-            render.inLight(known.standsOut);
+            // What stands out may have changed while it waited.
+            render.inLight(cables.get(id)!.standsOut);
             render.receive(render.swinging() ?? render.centers, [0, 0], start, end, routeIndex, obstacles);
             movedAt.set(id, performance.now());
           });
