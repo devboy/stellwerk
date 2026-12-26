@@ -20,5 +20,5 @@ function firefoxWheel(lines: number) {
 }
 
 test('one notch of a mouse that scrolls in lines counts in lines in Firefox', () => {
-  assert.deepEqual(wheelTravel(firefoxWheel(3), 40), { x: 0, y: 120 });
+  assert.deepEqual(wheelTravel(firefoxWheel(3)), { x: 0, y: 100 });
 });

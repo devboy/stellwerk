@@ -20,6 +20,17 @@ export function gpuCaughtUp(gl: WebGL2RenderingContext): Promise<void> {
   });
 }
 
+/** Whether the driver builds one shader after another, and keeps whoever asks about one waiting for all before it. */
+export const buildsOneByOne = (gl: WebGL2RenderingContext) => !gl.getExtension('KHR_parallel_shader_compile');
+
+/**
+ * Belongs after each shader asked for. Where the driver builds them one by one, it resolves once this one is built, so
+ * that no call of the page ever stands behind a queue of them; where it builds them side by side, nothing waits.
+ */
+export function shaderBuilt(gl: WebGL2RenderingContext): Promise<void> | undefined {
+  return buildsOneByOne(gl) ? gpuCaughtUp(gl) : undefined;
+}
+
 /** Tells whether the graphics card has fallen behind. That it still works on the last picture is normal, on the one before it is not. */
 export type GpuBacklog = {
   drew(): void;

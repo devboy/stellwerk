@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { indexProject } from '../../model/projectIndex.ts';
 import { type SceneProps } from '../../views/scene.ts';
-import { runInPieces, type Breather } from '../backgroundWork.ts';
+import { runInPieces, type Breather, type Pieces } from '../backgroundWork.ts';
 import type { CableLayer } from '../cableLayer.ts';
-import { gpuCaughtUp } from '../gpuFence.ts';
+import { buildsOneByOne } from '../gpuFence.ts';
 import type { PictureRenderer } from '../pictureRenderer.ts';
 import { shadersFinished } from '../shaderMemory.ts';
 import type { Room } from '../room.ts';
@@ -12,6 +12,8 @@ import type { RackModel } from './rackModel.ts';
 
 const LOADING_UPLOAD_MS = 10,
   FOLLOWING_UPLOAD_MS = 2;
+/** The line's share for the prints, up to the 0.9 that loading takes. Shaders take the rest where they take most of the time. */
+const PRINTS_SHARE = { sideBySide: 0.9, oneByOne: 0.3 } as const;
 
 export type Loading = {
   breather: Breather;
@@ -51,10 +53,20 @@ export async function loadRack({
   progress,
 }: Loading): Promise<void> {
   const { uploads, faceplates } = pipeline,
-    run = <Result>(job: Generator<void, Result>) => runInPieces(job, breather, stopped);
+    run = <Result>(job: Pieces<Result>) => runInPieces(job, breather, stopped);
+  const oneByOne = buildsOneByOne(renderer.getContext() as WebGL2RenderingContext),
+    share = oneByOne ? PRINTS_SHARE.oneByOne : PRINTS_SHARE.sideBySide;
+  let prints = 0,
+    warmed = 0;
+  // How many shaders there will be isn't known, so each one built or drawn with brings the line a little closer.
+  const report = () => {
+    const shaders = (renderer.info.programs?.length ?? 0) + warmed;
+    progress(share * prints + (0.9 - share) * (1 - 0.97 ** shaders));
+  };
   // Only what the first picture shows: everything else waits, see below.
   const compile = async () => {
-    const { finished } = (await run(picture.compile(scene, camera, scene, false))) ?? {};
+    const { finished } =
+      (await runInPieces(picture.compile(scene, camera, scene, false), breather, stopped, report)) ?? {};
     await finished;
     await room.compileShadows();
   };
@@ -70,12 +82,15 @@ export async function loadRack({
 
   await run(model.arrangeSurroundings());
   const total = Math.max(1, outstanding()),
-    report = () => progress(0.9 * (1 - outstanding() / total));
+    reportPrints = () => {
+      prints = 1 - outstanding() / total;
+      report();
+    };
   // Shaders take the longest on a first visit, so what is already there is compiled while the rest arrives.
   const compiling = compile();
   // Hardware takes its sizes and colours from the prints, so every module waits for its own.
   for (let unread = Infinity; unread > 0 && !stopped();) {
-    report();
+    reportPrints();
     const next = faceplates.pending().unread;
     if (next < unread) await run(model.syncModules(true));
     else await catchUp();
@@ -86,11 +101,12 @@ export async function loadRack({
     cables.hang(0);
     await breather.pause();
   }
-  // The rack's shaders build while the pictures of its modules are still on their way.
-  const compilingRack = compile();
+  // The rack's shaders build while the pictures of its modules are still on their way. Where they are built one by one,
+  // a second line of them would only stand behind the first.
+  const compilingRack = oneByOne ? compiling.then(compile) : compile();
   while (!stopped() && outstanding()) {
     await catchUp();
-    report();
+    reportPrints();
   }
   await run(model.syncModules(false));
   if (stopped()) return;
@@ -101,10 +117,11 @@ export async function loadRack({
   await compile();
   if (stopped()) return;
   // The driver builds shaders in the background too; asking for more before it is done would stall the page.
-  const gl = renderer.getContext() as WebGL2RenderingContext;
   if (!shadersFinished())
-    for (const _ of picture.warmUp(scene, camera, rack)) {
-      await gpuCaughtUp(gl);
+    for (const finished of picture.warmUp(scene, camera, rack)) {
+      await finished;
+      warmed += 1;
+      report();
       if (stopped()) return;
     }
 }

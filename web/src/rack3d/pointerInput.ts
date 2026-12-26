@@ -4,6 +4,7 @@ import type { Endpoint } from '../generated/contracts.ts';
 import type { PlugTarget } from '../model/patchTarget.ts';
 import { cursorOver, jackOf, type HandFull, type PointerAt } from '../views/rackGesture.ts';
 import { coveredBy } from '../views/covering.ts';
+import { wheelTravel } from '../views/wheelTravel.ts';
 import { capturing, listenBeyondView, sampleOf } from '../views/pressDom.ts';
 import { createPressMachine } from '../views/pressMachine.ts';
 import type { SceneProps } from '../views/scene.ts';
@@ -254,7 +255,7 @@ export function createPointerInput(world: PointerWorld): PointerInput {
     wheel(event) {
       event.preventDefault();
       world.onCameraGesture();
-      rig.zoom(event.deltaY * (event.ctrlKey ? 6 : 1));
+      rig.zoom(wheelTravel(event).y * (event.ctrlKey ? 6 : 1));
       zoomed = true;
       if (!press.holds()) pending = { x: event.clientX, y: event.clientY };
     },

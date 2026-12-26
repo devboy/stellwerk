@@ -114,7 +114,7 @@ export function createSearchInput({
     wheel(event) {
       event.preventDefault();
       const open = found()!,
-        { x, y } = wheelTravel(event, 20);
+        { x, y } = wheelTravel(event);
       turned += Math.abs(x) > Math.abs(y) ? x : y;
       const steps = Math.trunc(turned / WHEEL_STEP);
       if (!steps || !open.instances.length) return;

@@ -1,4 +1,5 @@
 import { useEffect, useRef, type PointerEvent, type RefObject } from 'react';
+import { wheelTravel } from '../../views/wheelTravel.ts';
 import type { Place } from '../darkroom/darkroom.ts';
 import type { Hand } from './Viewfinder.tsx';
 
@@ -20,7 +21,7 @@ export function useFrameGestures(
     const wheel = (event: WheelEvent) => {
       event.preventDefault();
       if (latest.current.busy) return;
-      latest.current.hand.wheel?.(event.deltaY * (event.ctrlKey ? WHEEL * 6 : WHEEL));
+      latest.current.hand.wheel?.(wheelTravel(event).y * (event.ctrlKey ? WHEEL * 6 : WHEEL));
     };
     element.addEventListener('wheel', wheel, { passive: false });
     return () => element.removeEventListener('wheel', wheel);
