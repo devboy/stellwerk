@@ -11,21 +11,28 @@ import type { Action, ActionGroup, Workbench } from './api';
 import type { WorkbenchInside } from './coreActions';
 import { hintsOf, keyNames } from './keys';
 import { roomFor, type Room } from './noRoom';
+import type { DeskControl } from '../desk/useDesk';
 import './workbench.css';
 
 /** With something in the hand, only what can be done with it is offered. */
 const HANDLING: ReadonlySet<ActionGroup> = new Set(['Cables', 'Modules', 'Studio']);
 
 /** The cable in the hand and what a click here would do. */
-function CableInHandLead({ workbench: { hand, project, color } }: { workbench: WorkbenchInside }) {
+function CableInHandLead({
+  workbench: { hand, project, color },
+  elsewhere,
+}: {
+  workbench: WorkbenchInside;
+  /** Where the cable comes from, if that is not a jack of this rack. */ elsewhere: string | null;
+}) {
   if (hand.kind !== 'cable') return null;
   const held = heldCable(project, hand.cable),
     names = createNames(project),
-    from = held?.plugged;
+    from = elsewhere ?? (held?.plugged && names.place(held.plugged));
   return (
     <span className="in-hand">
       <Swatch color={held?.color ?? ''} name="" />
-      <strong>{from ? `From ${names.place(from)}` : 'Cable'}</strong>
+      <strong>{from ? `From ${from}` : 'Cable'}</strong>
       <span>{from ? 'Click the other jack' : 'Click a jack'}</span>
       <span className="hand-colours" role="group" aria-label="Colour">
         {PALETTE.map((item, index) => (
@@ -102,6 +109,7 @@ export function Hints({
   actions,
   shown,
   guide,
+  desk,
 }: {
   workbench: WorkbenchInside;
   actions: readonly Action[];
@@ -109,6 +117,7 @@ export function Hints({
   shown: Workbench['project'];
   /** Shows a newcomer around while the hand is empty. */
   guide: ReactNode;
+  desk: Pick<DeskControl, 'held' | 'cableFrom'>;
 }) {
   const { hand } = workbench,
     carried = hand.kind === 'modules' ? hand.modules : null;
@@ -122,7 +131,12 @@ export function Hints({
         : undefined,
     [shown, carried],
   );
-  const lead = stuck ? (
+  const lead = desk.held ? (
+    <span className="in-hand" data-tone={desk.held.why ? 'blocked' : undefined}>
+      <strong>{desk.held.name} in the hand</strong>
+      <span>{desk.held.why ?? 'Click puts it down'}</span>
+    </span>
+  ) : stuck ? (
     <NoRoomLead
       workbench={workbench}
       what={carried!.ids.length > 1 ? `${carried!.ids.length} modules` : createNames(shown).module(carried!.leader)}
@@ -135,7 +149,7 @@ export function Hints({
       {offeredPlace && <AddRowWay workbench={workbench} place={offeredPlace} />}
     </span>
   ) : hand.kind === 'cable' ? (
-    <CableInHandLead workbench={workbench} />
+    <CableInHandLead workbench={workbench} elsewhere={desk.cableFrom} />
   ) : (
     guide || undefined
   );
