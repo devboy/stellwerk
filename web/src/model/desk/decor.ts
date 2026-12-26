@@ -1,4 +1,4 @@
-/** Where speakers, lamp and plant go, so that they are never in the way of a thing. */
+/** Where speakers, lamp, plants and what else decorates the desk go, so that they are never in the way of a thing. */
 import { fits } from './fit.ts';
 import { cornersOf, rectAround, type Point, type Rect } from './outline.ts';
 
@@ -9,6 +9,11 @@ const PLANT = { x: 200, z: 240, width: 200 },
   LAMP = { x: 430, z: 105, width: 120 };
 /** Where they stand on the floor, from the side of the desk and from its back. */
 const ON_FLOOR = { beside: 220, z: 300 };
+/** Small things keep to the right of the middle, where they are seen: from the middle, and from the back of the desk. */
+const CACTUS = { x: 640, z: 120, width: 90 },
+  HEADPHONES = { x: 590, z: 400, width: 260 };
+/** Under the desk, right of the middle. */
+const SUBWOOFER = { x: 520, z: 190 };
 
 export type DecorPlace = Point & { onDesk: boolean };
 
@@ -33,4 +38,39 @@ function cornerFor({ x, z, width }: typeof PLANT, desk: Rect, standing: readonly
 export const lampAndPlant = (desk: Rect, standing: readonly Rect[]) => ({
   plant: cornerFor(PLANT, desk, standing, desk.minX - ON_FLOOR.beside),
   lamp: cornerFor(LAMP, desk, standing, desk.maxX + ON_FLOOR.beside),
+});
+
+const squareOf = (place: DecorPlace, width: number) => rectAround(squareAt(place, width));
+
+/**
+ * The cactus and the headphones: at their spot, else its mirror image on the left, else further in or out, so that they
+ * are on top of nothing. Where the desk is that full they are on the floor beside it.
+ */
+export function smallThings(
+  desk: Rect,
+  standing: readonly Rect[],
+  { lamp, plant }: { lamp: DecorPlace; plant: DecorPlace },
+  centre = 0,
+) {
+  const taken = [...standing, squareOf(plant, PLANT.width), squareOf(lamp, LAMP.width)];
+  const spotFor = ({ x, z, width }: typeof CACTUS, floorZ: number): DecorPlace => {
+    const columns = [centre + x, desk.maxX - width, centre - x, desk.minX + width],
+      rows = [desk.minZ + z, desk.maxZ - width];
+    for (const row of rows)
+      for (const column of columns) {
+        const at = { x: column, z: Math.min(row, desk.maxZ - width / 2), onDesk: true };
+        const square = squareAt(at, width);
+        if (taken.every(thing => fits(square, cornersOf(thing)))) {
+          taken.push(squareOf(at, width));
+          return at;
+        }
+      }
+    return { x: desk.maxX + ON_FLOOR.beside, z: desk.minZ + floorZ, onDesk: false };
+  };
+  return { cactus: spotFor(CACTUS, 700), headphones: spotFor(HEADPHONES, 1000) };
+}
+
+export const subwooferPlace = (desk: Rect, centre = 0): Point => ({
+  x: centre + SUBWOOFER.x,
+  z: desk.minZ + SUBWOOFER.z,
 });

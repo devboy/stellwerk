@@ -7,7 +7,7 @@ import { panelSize } from './faceplates.ts';
 import { isParked, MODULE_DEPTH_MM } from './moduleObject.ts';
 import { boxSolid, extrudedSolid, type Obstacle } from './obstacles.ts';
 import { extrusionBlocker, slabBlocker, turnedBoxBlocker, type RayBlocker } from './rayBlockers.ts';
-import { SPEAKER } from './scenery/speakers.ts';
+import { SPEAKER, speakerMiddle } from './scenery/speakers.ts';
 import {
   DESK_THICKNESS,
   planRack,
@@ -85,7 +85,11 @@ export function furnitureBlockers({ desk, speakers }: WorkspaceLayout): RayBlock
   return [
     slabBlocker(desk, desk.topY - desk.thickness, desk.topY),
     ...speakers.map(({ x, z, yaw, tweeterY }) =>
-      turnedBoxBlocker({ x, y: tweeterY - 87, z }, { x: SPEAKER.width, y: SPEAKER.height, z: SPEAKER.depth }, yaw),
+      turnedBoxBlocker(
+        { x, y: speakerMiddle(tweeterY), z },
+        { x: SPEAKER.width, y: SPEAKER.height, z: SPEAKER.depth },
+        yaw,
+      ),
     ),
   ];
 }
