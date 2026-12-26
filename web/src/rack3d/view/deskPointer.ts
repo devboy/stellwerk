@@ -62,6 +62,8 @@ export type DeskPointer = {
   take(event: PointerEvent, ray: (at: { x: number; y: number }) => THREE.Ray): boolean;
   /** Moves the thing in hand to where the ray meets the desk. */
   carry(ray: THREE.Ray): void;
+  /** Gives up a press that has turned out to be something else, as the first of two fingers. */
+  cancel(): void;
 };
 
 type Hit = { target: DeskTarget; distance: number };
@@ -301,6 +303,10 @@ export function createDeskPointer({
       // What the rack at hand hides of the others is hidden from the pointer too.
       others.setBlockers(shown ? things.standing().flatMap(({ unit }) => unit.blockers()) : []);
       bodies.refresh();
+    },
+    cancel() {
+      press?.turn?.cancel();
+      release();
     },
     carry(ray) {
       const wanted = onTop(ray);
