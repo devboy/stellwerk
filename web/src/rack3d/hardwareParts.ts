@@ -228,6 +228,122 @@ function dinParts(x: number, y: number, diameter: number, { color, socket, turnD
   ];
 }
 
+/** Where the three pins or holes of an XLR socket sit, its key being at the top. */
+const XLR_PINS = [60, 180, 300];
+
+/** An XLR socket: a wide ring around an insert with pins in an output and holes in an input; "combo" takes a quarter-inch plug too. */
+function xlrParts(
+  x: number,
+  y: number,
+  diameter: number,
+  { color = '#17181a', direction, socket }: Port,
+): HardwarePart[] {
+  const input = direction !== 'out',
+    top = PANEL_FRONT_Z + NUT_HEIGHT * 0.8;
+  return [
+    {
+      shape: 'hoop',
+      finish: 'plastic',
+      color: colorValue(color),
+      position: [x, y, PANEL_FRONT_Z],
+      scale: [diameter, diameter, NUT_HEIGHT],
+    },
+    {
+      shape: 'capInsert',
+      ...(input ? ({ finish: 'plastic', color: 0x232528 } as const) : ({ finish: 'bore' } as const)),
+      position: [x, y, PANEL_FRONT_Z],
+      scale: [diameter * 0.78, diameter * 0.78, input ? NUT_HEIGHT * 0.8 : 0.2],
+    },
+    {
+      shape: 'box',
+      finish: input ? 'bore' : 'steel',
+      position: [x, y + diameter * 0.35, input ? top : PANEL_FRONT_Z + 0.2],
+      scale: [diameter * 0.12, diameter * 0.08, 0.1],
+    },
+    ...XLR_PINS.map((degrees): HardwarePart => {
+      const angle = (degrees * Math.PI) / 180,
+        at = [x + Math.sin(angle) * diameter * 0.23, y + Math.cos(angle) * diameter * 0.23] as const;
+      return input
+        ? { shape: 'disc', finish: 'bore', position: [...at, top + 0.03], scale: [diameter * 0.1, diameter * 0.1, 1] }
+        : {
+            shape: 'button',
+            finish: 'nickel',
+            position: [...at, PANEL_FRONT_Z],
+            scale: [diameter * 0.1, diameter * 0.1, NUT_HEIGHT * 0.9],
+          };
+    }),
+    ...(socket === 'combo'
+      ? ([
+          {
+            shape: 'disc',
+            finish: 'bore',
+            position: [x, y, top + 0.05],
+            scale: [QUARTER_INCH_MM, QUARTER_INCH_MM, 1],
+          },
+        ] satisfies HardwarePart[])
+      : []),
+  ];
+}
+
+/** How far the shell of a phono jack stands out. */
+const RCA_HEIGHT = 7.5;
+
+/** A phono jack: a bright shell filled with an insulator in the colour of its channel. */
+function rcaParts(x: number, y: number, diameter: number, { color = '#e9e9e6' }: Port): HardwarePart[] {
+  const centre = diameter * 0.36;
+  return [
+    { shape: 'nut', finish: 'nickel', position: [x, y, PANEL_FRONT_Z], scale: [diameter * 1.25, diameter * 1.25, 1.2] },
+    { shape: 'sleeve', finish: 'nickel', position: [x, y, PANEL_FRONT_Z], scale: [diameter, diameter, RCA_HEIGHT] },
+    {
+      shape: 'capInsert',
+      finish: 'plastic',
+      color: colorValue(color),
+      position: [x, y, PANEL_FRONT_Z],
+      scale: [diameter * 0.76, diameter * 0.76, RCA_HEIGHT - 0.5],
+    },
+    {
+      shape: 'disc',
+      finish: 'bore',
+      position: [x, y, PANEL_FRONT_Z + RCA_HEIGHT - 0.45],
+      scale: [centre, centre, 1],
+    },
+  ];
+}
+
+/** A USB socket: the shell, its hole and the tongue in it; the diameter is its width. */
+function usbParts(x: number, y: number, width: number, { socket }: Port): HardwarePart[] {
+  const flat = socket === 'usb-c',
+    shape = flat ? 'button' : 'box';
+  const piece = (
+    across: number,
+    along: number,
+    base: number,
+    rise: number,
+    made: Pick<HardwarePart, 'finish' | 'color'>,
+  ): HardwarePart => ({
+    shape,
+    ...made,
+    position: [x, y, PANEL_FRONT_Z + base],
+    scale: [width * across, width * along, rise],
+  });
+  return [
+    piece(1, flat ? 0.36 : 0.88, 0, 0.8, { finish: 'steel' }),
+    piece(flat ? 0.9 : 0.72, flat ? 0.27 : 0.66, 0.8, 0.02, { finish: 'bore' }),
+    piece(flat ? 0.66 : 0.43, flat ? 0.08 : 0.26, 0.8, 0.05, { finish: 'plastic', color: flat ? 0x3a3d40 : 0xd9d9d4 }),
+  ];
+}
+
+/** What a jack is built as, by its socket; without one it is a small jack. */
+const SOCKET_PARTS: Record<string, typeof jackParts> = {
+  din: dinParts,
+  'din-ring': dinParts,
+  xlr: xlrParts,
+  combo: xlrParts,
+  rca: rcaParts,
+  'usb-b': usbParts,
+  'usb-c': usbParts,
+};
+
 const GRIP_SHAPES: Partial<Record<string, CutShape | 'knob' | 'knobSmooth'>> = {
   knurled: 'knob',
   fluted: 'knobFluted',
@@ -580,7 +696,7 @@ function keyParts(
       finish: keyFinish(look),
       color: look.cap,
       position: [x, y, PANEL_FRONT_Z],
-      scale: [width - 0.9, height - 0.9, 2.7],
+      scale: [width - KEY_RIM, height - KEY_RIM, KEY_HEIGHT],
     },
     ...(dish
       ? [
@@ -594,6 +710,25 @@ function keyParts(
       : []),
   ];
 }
+
+const KEY_HEIGHT = 2.7,
+  KEY_RIM = 0.9;
+
+/** The level top of every key that can carry lettering, just above its cap and clear of its rounded corners. */
+export const keyTops = (definition: Definition) =>
+  definition.controls.flatMap(({ kind, grip, keycap, xMm, yMm }) =>
+    kind !== 'button' || !keycap || keycap.oval || keycap.point || keycap.flat || keycap.dish
+      ? []
+      : [
+          {
+            x: xMm,
+            y: -yMm,
+            z: PANEL_FRONT_Z + (grip === 'pad' ? PAD_HEIGHT : KEY_HEIGHT) + 0.03,
+            width: (keycap.widthMm - KEY_RIM) * 0.88,
+            height: (keycap.heightMm - KEY_RIM) * 0.88,
+          },
+        ],
+  );
 
 /** A rocker on its frame, the end it leans to pressed in. Laid out to travel bottom to top, like a lever. */
 function rockerParts(
@@ -773,6 +908,67 @@ function roundedParts(
   ];
 }
 
+/** How far the cap of a crossfader stands out. */
+const CROSSFADER_HEIGHT = 9;
+
+/** A tall cap on a stem, hollowed for a finger on each side, with a line across its top. */
+function crossfaderParts(
+  x: number,
+  y: number,
+  { width, length, capWidth, capLength }: Slot,
+  travel: number,
+  color = BLACK_CAP,
+  markColor = markOn(color),
+): HardwarePart[] {
+  const capY = y + (travel - 0.5) * (length - capLength);
+  return [
+    { shape: 'box', finish: 'bore', position: [x, y, PANEL_FRONT_Z], scale: [width, length, 0.12] },
+    { shape: 'box', finish: 'steel', position: [x, capY, PANEL_FRONT_Z], scale: [Math.min(1.1, width), 2.2, 3] },
+    {
+      shape: 'crossfaderCap',
+      finish: 'plastic',
+      color: colorValue(color),
+      position: [x, capY, PANEL_FRONT_Z + 1],
+      scale: [capWidth, capLength, CROSSFADER_HEIGHT - 1],
+    },
+    {
+      shape: 'box',
+      finish: 'paint',
+      color: colorValue(markColor),
+      position: [x, capY, PANEL_FRONT_Z + CROSSFADER_HEIGHT - 0.05],
+      scale: [capWidth * 0.9, capLength * 0.09, 0.1],
+    },
+  ];
+}
+
+/** The caps that take the colour of a mark as well. */
+const MARKED_CAPS: Record<string, typeof litParts> = {
+  lit: litParts,
+  rounded: roundedParts,
+  crossfader: crossfaderParts,
+};
+
+/** A soft pad to be played: matt, on a rim of its own. */
+const PAD_HEIGHT = 3.6;
+function padParts(
+  x: number,
+  y: number,
+  { widthMm, heightMm }: Keycap,
+  look: ControlAppearance,
+  bezel?: string,
+): HardwarePart[] {
+  return [
+    { shape: 'keycap', ...rim(bezel), position: [x, y, PANEL_FRONT_Z], scale: [widthMm, heightMm, 1] },
+    {
+      shape: 'pad',
+      finish: 'paint',
+      color: look.cap,
+      position: [x, y, PANEL_FRONT_Z],
+      scale: [widthMm - 1.2, heightMm - 1.2, PAD_HEIGHT],
+    },
+  ];
+}
+
 /** How high the stick of a joystick stands. */
 const stickHeight = (diameter: number, long: boolean) =>
   long ? Math.min(30, diameter * 0.9) : Math.min(14, Math.max(6, diameter * 0.6));
@@ -902,7 +1098,7 @@ function keyVolume(keycap: Keycap, depth: number): SiteVolume {
 }
 
 /** Describes every jack and actuator on a module: where it is, what it is made of and how much room it takes. */
-export function describePanelHardware(definition: Definition, instance: Instance): PanelHardware {
+export function describePanelHardware(definition: Definition, instance: Pick<Instance, 'values'>): PanelHardware {
   const concentric = concentricControlRings(definition.controls);
   const sites: PanelSite[] = [];
   const parts: HardwarePart[] = [];
@@ -916,8 +1112,16 @@ export function describePanelHardware(definition: Definition, instance: Instance
       sites.push({ ...site, volume: null });
       continue;
     }
-    parts.push(...(port.socket?.startsWith('din') ? dinParts : jackParts)(x, y, diameter, port));
-    sites.push({ ...site, volume: { shape: 'round', width: diameter, height: diameter, depth: NUT_HEIGHT } });
+    parts.push(...(SOCKET_PARTS[port.socket ?? ''] ?? jackParts)(x, y, diameter, port));
+    sites.push({
+      ...site,
+      volume: {
+        shape: 'round',
+        width: diameter,
+        height: diameter,
+        depth: port.socket === 'rca' ? RCA_HEIGHT : NUT_HEIGHT,
+      },
+    });
   }
 
   const firstControlPart = parts.length;
@@ -953,17 +1157,17 @@ export function describePanelHardware(definition: Definition, instance: Instance
       if (slot.width > 0 && slot.length > 0) {
         const slide = physicalType === 'slide';
         const travel = slotTravel(control, instance);
-        const built =
-          control.grip === 'lit' || control.grip === 'rounded'
-            ? (control.grip === 'lit' ? litParts : roundedParts)(x, y, slot, travel, control.color, control.markColor)
-            : (control.grip === 'ball' ? ballParts : slide ? slideParts : faderParts)(
-                x,
-                y,
-                slot,
-                travel,
-                control.color,
-              );
-        volume = slotted(built, slot.angleDeg, Math.max(slot.width, slot.capWidth), slot.length, slide ? 2.8 : 4);
+        const marked = MARKED_CAPS[control.grip ?? ''];
+        const built = marked
+          ? marked(x, y, slot, travel, control.color, control.markColor)
+          : (control.grip === 'ball' ? ballParts : slide ? slideParts : faderParts)(x, y, slot, travel, control.color);
+        volume = slotted(
+          built,
+          slot.angleDeg,
+          Math.max(slot.width, slot.capWidth),
+          slot.length,
+          slide ? 2.8 : control.grip === 'crossfader' ? CROSSFADER_HEIGHT : 4,
+        );
       }
     } else if (control.kind === 'button') {
       if (control.keycap && physicalType === 'touchpad') {
@@ -980,9 +1184,12 @@ export function describePanelHardware(definition: Definition, instance: Instance
       } else if (diameter > 0 && physicalType === 'touchpad') {
         parts.push(...touchpadParts(x, y, diameter));
         volume = round(diameter, 0.1);
+      } else if (control.keycap && control.grip === 'pad') {
+        parts.push(...padParts(x, y, control.keycap, lookOf(control), control.bezel));
+        volume = keyVolume(control.keycap, PAD_HEIGHT);
       } else if (control.keycap) {
         parts.push(...keyParts(x, y, control.keycap, lookOf(control), control.bezel));
-        volume = keyVolume(control.keycap, 2.7);
+        volume = keyVolume(control.keycap, KEY_HEIGHT);
       } else if (diameter > 0) {
         parts.push(...buttonParts(x, y, diameter, lookOf(control), control.bezel));
         volume = round(diameter, 2.7);
