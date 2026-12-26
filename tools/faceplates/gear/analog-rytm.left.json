@@ -1,0 +1,46 @@
+{
+  "variants": {
+    "elektron/analog-rytm.left": {
+      "panel": "#222327",
+      "ink": "#f2f2ee",
+      "finish": "powder",
+      "dark": "#030304"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "parts": [],
+  "leds": [],
+  "print": [
+    {
+      "shape": [
+        [57.0, 10.3],
+        [76.5, 10.3],
+        [76.5, 8.3],
+        [57.0, 8.3]
+      ],
+      "fill": "$dark",
+      "radius": 1.0
+    },
+    {
+      "shape": [
+        [57.0, 15.4],
+        [76.5, 15.4],
+        [76.5, 13.4],
+        [57.0, 13.4]
+      ],
+      "fill": "$dark",
+      "radius": 1.0
+    },
+    {
+      "shape": [
+        [57.0, 20.4],
+        [76.5, 20.4],
+        [76.5, 18.4],
+        [57.0, 18.4]
+      ],
+      "fill": "$dark",
+      "radius": 1.0
+    }
+  ]
+}

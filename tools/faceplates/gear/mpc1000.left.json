@@ -1,0 +1,74 @@
+{
+  "variants": {
+    "akai/mpc1000.left": {
+      "panel": "#18181a",
+      "ink": "#eeeeea",
+      "yellow": "#e6cf45",
+      "well": "#0e0e10",
+      "edge": "#3a3a3e",
+      "dim": "#8a8c8e",
+      "dark": "#050506",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "print": [
+    {
+      "box": [26, 22, 5, 18],
+      "fill": "$dark",
+      "color": "$edge",
+      "weight": 0.3,
+      "radius": 2.4
+    },
+    {
+      "box": [39, 22, 5, 18],
+      "fill": "$dark",
+      "color": "$edge",
+      "weight": 0.3,
+      "radius": 2.4
+    },
+    {
+      "box": [52, 22, 5, 18],
+      "fill": "$dark",
+      "color": "$edge",
+      "weight": 0.3,
+      "radius": 2.4
+    },
+    {
+      "box": [65, 22, 5, 18],
+      "fill": "$dark",
+      "color": "$edge",
+      "weight": 0.3,
+      "radius": 2.4
+    },
+    {
+      "box": [78, 22, 5, 18],
+      "fill": "$dark",
+      "color": "$edge",
+      "weight": 0.3,
+      "radius": 2.4
+    },
+    {
+      "box": [91, 22, 5, 18],
+      "fill": "$dark",
+      "color": "$edge",
+      "weight": 0.3,
+      "radius": 2.4
+    },
+    {
+      "box": [104, 22, 5, 18],
+      "fill": "$dark",
+      "color": "$edge",
+      "weight": 0.3,
+      "radius": 2.4
+    },
+    {
+      "box": [117, 22, 5, 18],
+      "fill": "$dark",
+      "color": "$edge",
+      "weight": 0.3,
+      "radius": 2.4
+    }
+  ]
+}

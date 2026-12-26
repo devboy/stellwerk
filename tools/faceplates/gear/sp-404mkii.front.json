@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "roland/sp-404mkii.front": {
+      "panel": "#19191b",
+      "ink": "#eceeef",
+      "plate": "#55575d",
+      "well": "#1d1e21",
+      "black": "#111214",
+      "amber": "#9a7248",
+      "orange": "#d98a3c",
+      "cyan": "#35b7cf",
+      "pink": "#d879c4",
+      "red": "#c98a8a",
+      "dim": "#8b8e93",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "text": "PHONES",
+      "at": [51.07, 11.35],
+      "cap": 1.6
+    },
+    {
+      "text": "GAIN",
+      "at": [103.35, 11.35],
+      "cap": 1.6
+    },
+    {
+      "text": "MIC/GUITAR",
+      "at": [121.64, 11.35],
+      "cap": 1.6
+    },
+    {
+      "text": "INPUT",
+      "at": [139.92, 11.35],
+      "cap": 1.6
+    },
+    {
+      "text": "MIN",
+      "at": [98.06, 27.76],
+      "cap": 1.3
+    },
+    {
+      "text": "MAX",
+      "at": [108.64, 27.76],
+      "cap": 1.3
+    },
+    {
+      "box": [116.04, 21.68, 10.88, 5.28],
+      "fill": "$black",
+      "radius": 0.4
+    }
+  ]
+}

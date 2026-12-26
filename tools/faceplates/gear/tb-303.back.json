@@ -1,0 +1,113 @@
+{
+  "variants": {
+    "roland/tb-303.back": {
+      "panel": "#c6c6c2",
+      "ink": "#17181a",
+      "plate": "#e2e2de",
+      "black": "#151517",
+      "white": "#f1f1ee",
+      "orange": "#e65a1c",
+      "lamp": "#6b1418",
+      "seam": "#9a9a96",
+      "finish": "satin"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "line": [
+        [0, 24.3],
+        [15, 24.3]
+      ],
+      "weight": 0.5,
+      "color": "$seam"
+    },
+    {
+      "line": [
+        [24.5, 24.3],
+        [30, 24.3]
+      ],
+      "weight": 0.5,
+      "color": "$seam"
+    },
+    {
+      "line": [
+        [44, 24.3],
+        [49.5, 24.3]
+      ],
+      "weight": 0.5,
+      "color": "$seam"
+    },
+    {
+      "line": [
+        [63, 24.3],
+        [67, 24.3]
+      ],
+      "weight": 0.5,
+      "color": "$seam"
+    },
+    {
+      "line": [
+        [77, 24.3],
+        [79, 24.3]
+      ],
+      "weight": 0.5,
+      "color": "$seam"
+    },
+    {
+      "line": [
+        [90, 24.3],
+        [230, 24.3]
+      ],
+      "weight": 0.5,
+      "color": "$seam"
+    },
+    {
+      "line": [
+        [249, 24.3],
+        [254, 24.3]
+      ],
+      "weight": 0.5,
+      "color": "$seam"
+    },
+    {
+      "line": [
+        [269, 24.3],
+        [274, 24.3]
+      ],
+      "weight": 0.5,
+      "color": "$seam"
+    },
+    {
+      "line": [
+        [290, 24.3],
+        [300, 24.3]
+      ],
+      "weight": 0.5,
+      "color": "$seam"
+    },
+    {
+      "box": [14.790000000000001, 20.27, 9.8, 10],
+      "fill": "$black",
+      "radius": 0.5
+    },
+    {
+      "ring": [19.69, 25.27],
+      "r": 2.9,
+      "weight": 0.6,
+      "color": "$seam"
+    },
+    {
+      "ring": [19.69, 25.27],
+      "r": 0.9,
+      "fill": "$seam"
+    }
+  ]
+}

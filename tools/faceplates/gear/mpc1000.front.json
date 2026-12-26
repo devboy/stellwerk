@@ -1,0 +1,103 @@
+{
+  "variants": {
+    "akai/mpc1000.front": {
+      "panel": "#18181a",
+      "ink": "#eeeeea",
+      "yellow": "#e6cf45",
+      "well": "#0e0e10",
+      "edge": "#3a3a3e",
+      "dim": "#8a8c8e",
+      "dark": "#050506",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "line": [
+        [68.43, 51.55],
+        [68.43, 16.5],
+        [319.82, 16.5]
+      ],
+      "weight": 0.4,
+      "color": "$edge"
+    },
+    {
+      "line": [
+        [10.37, 0.68],
+        [10.37, 51.32]
+      ],
+      "weight": 0.4,
+      "color": "$edge"
+    },
+    {
+      "line": [
+        [319.59, 0.68],
+        [319.59, 51.32]
+      ],
+      "weight": 0.4,
+      "color": "$edge"
+    },
+    {
+      "text": "Akai",
+      "at": [38.02, 30.52],
+      "cap": 4.4,
+      "weight": 700
+    },
+    {
+      "text": "CARD SLOT",
+      "at": [212.21, 25.77],
+      "cap": 1.4,
+      "color": "$dark"
+    },
+    {
+      "box": [182.03, 21.7, 60.37, 17.64],
+      "radius": 1,
+      "fill": "$dim"
+    },
+    {
+      "box": [188.25, 27.58, 46.31, 6.79],
+      "fill": "$dark",
+      "color": "$edge",
+      "weight": 0.4,
+      "radius": 0.5
+    },
+    {
+      "box": [234.56, 27.58, 5.53, 5.65],
+      "fill": "$dark",
+      "radius": 0.6
+    },
+    {
+      "text": "FOOTSWITCH",
+      "at": [269.59, 11.08],
+      "cap": 1.5
+    },
+    {
+      "text": "1",
+      "at": [260.37, 15.15],
+      "cap": 1.5
+    },
+    {
+      "text": "2",
+      "at": [278.8, 15.15],
+      "cap": 1.5
+    },
+    {
+      "text": "PHONES",
+      "at": [302.3, 12.89],
+      "cap": 1.5
+    }
+  ]
+}
