@@ -21,7 +21,7 @@ import {
 import { boxCorners, type CameraPose, type CameraRig, type FreeArea } from '../cameraRig.ts';
 import { pointBox } from '../highlights.ts';
 import type { PickPanel } from '../picker.ts';
-import { SPEAKER, TWEETER_Y } from '../scenery/speakers.ts';
+import { SPEAKER, speakerMiddle } from '../scenery/speakers.ts';
 import { speakersInUse } from './deskCamera.ts';
 import {
   DESK_VIEW,
@@ -205,7 +205,7 @@ export function createCameraDirector({
       ? surroundings.layout.speakers.flatMap(({ x, z, tweeterY }) =>
           boxCorners(
             new THREE.Box3().setFromCenterAndSize(
-              new THREE.Vector3(x, tweeterY - TWEETER_Y + SPEAKER.height / 2, z),
+              new THREE.Vector3(x, speakerMiddle(tweeterY), z),
               new THREE.Vector3(SPEAKER.width, SPEAKER.height, SPEAKER.depth),
             ),
           ),

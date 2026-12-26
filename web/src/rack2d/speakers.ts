@@ -5,7 +5,7 @@ import type { Bounds } from './camera';
 import type { GearLayout } from './gearLayout.ts';
 
 /** The front of a speaker, at half its size, with its input at the foot where 3D has it. */
-export const SPEAKER_MM = { width: 110, height: 175, jack: { x: 24, y: 148 } };
+export const SPEAKER_MM = { width: 132, height: 184, jack: { x: 20, y: 163 } };
 const { width: WIDTH_MM, height: HEIGHT_MM, jack } = SPEAKER_MM,
   CLEAR_MM = 50;
 

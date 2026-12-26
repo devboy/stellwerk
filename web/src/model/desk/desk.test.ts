@@ -6,7 +6,7 @@ import { DESK_LIMITS, type Case, type Project } from '../../generated/contracts.
 import { foldCase } from '../foldCase.ts';
 import { LAKE_BUILT } from '../libraryCases.ts';
 import { travelCase } from '../travelCase.ts';
-import { lampAndPlant, speakerPlaces } from './decor.ts';
+import { lampAndPlant, smallThings, speakerPlaces } from './decor.ts';
 import { deskFor, fitsDesk } from './deskSize.ts';
 import { fits } from './fit.ts';
 import { freePlace } from './freePlace.ts';
@@ -178,4 +178,15 @@ test('speakers move out with what stands on the desk', () => {
   const [left, right] = speakerPlaces(desk, [case104, rect(340, 184, 900)]);
   assert.ok(right!.x > rectAround(cornersOf(rect(340, 184, 900))).maxX);
   assert.equal(left!.x, -right!.x);
+});
+
+test('the cactus and the headphones are on top of nothing, and leave the desk only when it is full', () => {
+  const desk = deskFor(case104, []);
+  const decor = lampAndPlant(desk, [case104]);
+  const bare = smallThings(desk, [case104], decor);
+  assert.ok(bare.cactus.onDesk && bare.headphones.onDesk);
+  const device = rect(200, 120, bare.cactus.x, bare.cactus.z);
+  assert.notDeepEqual(smallThings(desk, [case104, device], decor).cactus, bare.cactus);
+  const full = smallThings(desk, [desk], decor);
+  assert.ok(!full.cactus.onDesk && !full.headphones.onDesk);
 });
