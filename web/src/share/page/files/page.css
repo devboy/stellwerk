@@ -31,8 +31,8 @@ h1 { max-width: 22ch; font-size: clamp(36px, 5.2vw, 76px); font-weight: 560; fon
 .pointer { stroke: #fbfaf6; stroke-width: .9; stroke-linecap: round; }
 .panel:not(.used) { opacity: .5; }
 .panel text { fill: var(--light); font-weight: 600; text-anchor: middle; }
-.cables path { fill: none; stroke-linecap: round; } .cables .shadow { stroke: #000; stroke-opacity: .5; stroke-width: 3; } .cables .edge { stroke: #060607; stroke-width: 3.4; } .cables .line { stroke: currentColor; stroke-width: 2.2; }
-.plug { fill: currentColor; stroke: #060607; stroke-width: .6; } .tip { fill: #060607; }
+.cables path { fill: none; stroke-linecap: round; } .cables .shadow { stroke: #000; stroke-opacity: .5; stroke-width: 3; } .cables .edge { stroke: var(--rim, #060607); stroke-width: 3.4; } .cables .line { stroke: currentColor; stroke-width: 2.2; }
+.plug { fill: currentColor; stroke: var(--rim, #060607); stroke-width: .6; } .tip { fill: #060607; }
 [data-cable] { transition: opacity .17s; } .showing [data-cable]:not(.on) { opacity: .1; }
 
 .list { display: grid; gap: 34px; }
@@ -43,7 +43,7 @@ h3 { font-size: 19px; font-weight: 580; font-stretch: 106%; letter-spacing: -.01
 .list li { border-bottom: 1px solid var(--line); }
 .list button { position: relative; display: grid; width: 100%; padding: 10px 8px 10px 24px; }
 .list h3 button { padding-block: 4px; }
-.list i { position: absolute; left: 3px; top: 16px; width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+.list i { position: absolute; left: 3px; top: 16px; width: 10px; height: 10px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 1px var(--rim, transparent); }
 .list h3 i { top: 12px; }
 .list li i { bottom: 18px; height: auto; }
 .list span { color: var(--light-2); font-size: 15px; } .list h3 span { color: var(--light); font-size: inherit; } .list b { font-weight: 580; color: var(--light); }

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { Gear, Port, Thing } from '../../generated/contracts.ts';
-import { cableHome, endName, plugsOf, portAt, unpluggable, type DeskParts } from './cables.ts';
+import { cableWords, unpluggable } from '../cableWords.ts';
+import { cableHome, endName, portAt, type DeskParts } from './cables.ts';
 
 const port = (id: string, socket?: string): Port => ({ id, label: 'In A', xMm: 0, yMm: 0, direction: 'in', socket });
 const things: Thing[] = [
@@ -33,9 +34,9 @@ test('a jack is named with its device, and one that is gone by what it was calle
 });
 
 test('different plugs are named and USB only goes into USB', () => {
-  assert.equal(plugsOf(port('a'), port('b', '6.35')), '3.5 to 6.35 mm');
-  assert.equal(plugsOf(port('a'), port('b', 'din-ring')), '3.5 to MIDI DIN');
-  assert.equal(plugsOf(port('a', 'din'), port('b', 'din-ring')), null);
+  assert.equal(cableWords(port('a'), port('b', '6.35')), '3.5 to 6.35 mm');
+  assert.equal(cableWords(port('a'), port('b', 'din-ring')), '3.5 to MIDI DIN');
+  assert.equal(cableWords(port('a', 'din'), port('b', 'din-ring')), null);
   assert.equal(unpluggable(port('a'), port('b', 'usb-b')), 'USB only goes into USB');
   assert.equal(unpluggable(port('a', 'usb-c'), port('b', 'usb-b')), null);
 });

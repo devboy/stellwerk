@@ -10,7 +10,7 @@ import {
   stretchesOf,
   type Aim,
 } from '../model/moduleInHand';
-import { PALETTE } from '../model/commands';
+import { PALETTE } from '../model/cableColor';
 import type { RackHand } from './api';
 import { usePreference } from '../client/preferences';
 import { cableHandling } from './hand/cableHandling';

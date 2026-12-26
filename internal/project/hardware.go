@@ -11,6 +11,7 @@ import (
 const (
 	maxScreens = 32
 	maxScrews  = 32
+	maxSockets = 32
 )
 
 var hexColor = regexp.MustCompile(`^#[0-9a-fA-F]{6}$`)
@@ -26,13 +27,18 @@ func shapeOf(c Control) string {
 	return string(c.PhysicalType)
 }
 
+func validMidiType(p Port) bool {
+	return p.MidiType == "" || slices.Contains(p.MidiType.Values(), p.MidiType) && p.MIDI() && (p.Socket == "" || p.Socket == "6.35")
+}
+
 func validPortLook(p Port) bool {
 	// A socket with a shell of its own has no nut to colour and no sleeve.
 	own := p.Socket == SocketDIN || p.Socket == SocketDINRing || p.Socket == SocketBNC
 	return optionalColor(p.Color) && optionalColor(p.SleeveColor) && optionalColor(p.NutColor) && (p.SleeveColor == "" && p.NutColor == "" || !own) &&
-		slices.Contains(portNuts, p.Nut) && (p.Socket == "" || slices.Contains(p.Socket.Values(), p.Socket)) &&
-		finite(p.TurnDeg) && p.TurnDeg >= -360 && p.TurnDeg <= 360
+		slices.Contains(portNuts, p.Nut) && (p.Socket == "" || slices.Contains(p.Socket.Values(), p.Socket)) && validTurn(p.TurnDeg)
 }
+
+func validTurn(degrees float64) bool { return finite(degrees) && degrees >= -360 && degrees <= 360 }
 
 var (
 	grips    = []string{"", "knurled", "fluted", "scalloped", "notched", "keyed", "lobed", "smooth", "beak", "faceted", "bar", "ball", "lit", "rounded", "crossfader", "stick", "pad"}
@@ -163,6 +169,15 @@ func validScrewHeads(d Definition) bool {
 		}
 	}
 	return len(d.ScrewHeads) <= maxScrews
+}
+
+func validSockets(d Definition) bool {
+	for _, s := range d.Sockets {
+		if !slices.Contains(s.Socket.Values(), s.Socket) || !finite(s.X) || !finite(s.Y) || s.X < 0 || s.Y < 0 || s.X > d.HP*HPMillimetres || s.Y > d.PanelHeightMM || !(s.WidthMM > 0 && s.WidthMM <= 40) || !validTurn(s.TurnDeg) || !optionalColor(s.Color) {
+			return false
+		}
+	}
+	return len(d.Sockets) <= maxSockets
 }
 
 func validScrews(d Definition) bool {

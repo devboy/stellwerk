@@ -18,7 +18,8 @@
       "xMm": 5.1,
       "yMm": 16.281,
       "direction": "in",
-      "signal": "midi",
+      "signal": "MIDI",
+      "midiType": "A",
       "diameterMm": 8.87,
       "nut": "hex"
     },
@@ -28,7 +29,8 @@
       "xMm": 5.1,
       "yMm": 89.567,
       "direction": "out",
-      "signal": "midi",
+      "signal": "MIDI",
+      "midiType": "A",
       "diameterMm": 8.87,
       "nut": "hex"
     },
@@ -38,7 +40,8 @@
       "xMm": 5.1,
       "yMm": 111.552,
       "direction": "out",
-      "signal": "midi",
+      "signal": "MIDI",
+      "midiType": "A",
       "diameterMm": 8.87,
       "nut": "hex"
     }

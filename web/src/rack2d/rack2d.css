@@ -91,7 +91,7 @@
 /* The shadow is a second line instead of a filter: filters cost more than the rest of the scene together. */
 .rack2d-cables path, :is(.rack2d-held-cable, .rack2d-falling-cable) path { fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 .rack2d-cable { stroke-width: 2.1; }
-.rack2d-cable-edge { stroke: #0b1214; stroke-width: 3.1; }
+.rack2d-cable-edge { stroke: var(--rim, #0b1214); stroke-width: 3.1; }
 .rack2d-cable-shadow { stroke: #000; stroke-opacity: .28; stroke-width: 4.2; }
 /* Cables are thin, so they are also taken from close by. */
 .rack2d-cable-reach { stroke: transparent; stroke-width: max(3.1px, calc(12 * var(--px) * 1px)); }
@@ -109,7 +109,7 @@
 
 .rack2d-plug, :is(.rack2d-held-cable, .rack2d-falling-cable) { pointer-events: none; }
 .rack2d-cables .rack2d-plug { pointer-events: auto; }
-.rack2d-plug-body { stroke: #0b1214; stroke-width: .7; }
+.rack2d-plug-body { stroke: var(--rim, #0b1214); stroke-width: .7; }
 .rack2d-plug[data-pointed] .rack2d-plug-body { stroke: var(--light); stroke-width: max(.7px, calc(2 * var(--px) * 1px)); }
 .rack2d-plug-shadow { fill: #000; fill-opacity: .45; }
 .rack2d-plug-socket { fill: #c9d2cf; stroke: #0b1214; stroke-width: .3; }

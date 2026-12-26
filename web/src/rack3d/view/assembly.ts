@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { interfaceScale } from '../../design/scale.ts';
-import { PALETTE } from '../../model/commands.ts';
+import { PALETTE } from '../../model/cableColor.ts';
 import type { Scene3DProps } from './updates.ts';
 import { createCaseKit } from '../body/kit.ts';
 import { createCableLayer } from '../cableLayer.ts';

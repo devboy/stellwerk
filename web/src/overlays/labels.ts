@@ -7,6 +7,7 @@ import { joinedOutputs, jackStack, stackName } from '../model/stacks.ts';
 import { indexProject } from '../model/projectIndex.ts';
 import { type SceneProps } from '../views/scene.ts';
 import { namesOnCable } from '../model/tags.ts';
+import { connectionWords } from '../model/commands.ts';
 
 export type Label = { title: string; detail?: string; warning?: boolean };
 
@@ -52,7 +53,9 @@ function pointedLabel(
     const tags = namesOnCable(project, cable.id)
       .filter(name => name !== kind)
       .join(', ');
-    const detail = (...facts: (string | false)[]) => [kind, ...facts, tags].filter(Boolean).join(' · ') || undefined;
+    const plugs = connectionWords(project, cable);
+    const detail = (...facts: (string | false)[]) =>
+      [kind, ...facts, plugs, tags].filter(Boolean).join(' · ') || undefined;
     // A plug is named by the jack it is in, so that it is clear which end comes out.
     if (target.on === 'plug')
       return {

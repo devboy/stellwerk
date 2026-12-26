@@ -49,6 +49,7 @@ The module itself also says what else is on the panel:
 | `screens`    | `{ x, y, width, height, color }`: the glass of a display, dark without a colour                                           |
 | `screws`     | mounting places; `screwColor` for screws that are not bare metal                                                          |
 | `screwHeads` | `{ x, y, diameterMm, color, drive }`: screws that are seen but hold no rail; `drive` `slot` or `hex`, a cross without one |
+| `sockets`    | `{ socket, x, y, widthMm, turnDeg, color }`: sockets that are seen but take no patch cable; `socket` as on a jack         |
 
 | field                                                 | on             | meaning                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | ----------------------------------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -72,7 +73,9 @@ The top, back and front of a device beside the racks are drawn the same way; [En
 
 Positions, ids, jack names and settings are the library's too. Never move a part in a description.
 
-A socket is a port only if a cable of the patch goes into it, with `socket` and the `signal` it carries (`USB` for data or power from or to other gear). One for a memory stick, firmware or loading files, or for a signal the library has no word for yet (optical, HDMI), is part of the print: a `socket` mark.
+A socket is a port only if a cable of the patch goes into it, with `socket` and the `signal` it carries (`USB` for data or power from or to other gear). An HDMI socket that links one device to another is a port, a video output is not. That one, and one for a memory stick, firmware or loading files, or for a signal the library has no word for yet (optical), is none: it is one of the module's `sockets`.
+
+A MIDI jack of any size has `"signal": "MIDI"` (beside another use as `"clock / MIDI"`); a USB socket that carries it says `"USB / MIDI"`, one for power or other data only `"USB"`. On a 3.5 or 6.35 mm MIDI jack, `midiType` says `"A"`, `"B"`, `"switchable"` (a switch or setting) or `"both"` (takes either by itself) where the maker states it, and is left out where nothing does: it is never guessed.
 
 ## The description
 
@@ -134,7 +137,6 @@ give `cap` (height of a capital) and `length`: the font's width follows the leng
 | scale     | `{ "scale": "faderId", "side": "left\|right", "count", "offset", "length", "every", "numbers", "cap" }`                                             |
 | icon      | `{ "icon": name, "at": p, "size" }`: `saw ramp tri square pulse sine steps random exp lin glide down up left right peaks:LH`                        |
 | dot       | `{ "dot": p, "r" }`                                                                                                                                 |
-| socket    | `{ "socket": "usb-a", "at": p, "width", "turn", "color" }`: a socket no patch cable goes into, drawn like a jack's                                  |
 
 `"headStyle": "open"` makes the arrow heads of a `line`, `curve` or `arc` two small strokes, for short ones.
 

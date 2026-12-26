@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import type { Gear } from '../../generated/contracts.ts';
 import type { DeskCableView, ThingView, Values } from '../../views/desk.ts';
-import { LIT } from '../../design/scene.ts';
 import { yawOf } from '../../model/desk/place.ts';
 import type { LitPlace } from '../attention.ts';
 import { DRAW_ORDER } from '../drawOrder.ts';
@@ -102,13 +101,13 @@ export function createFlap(libraries: DeskLibraries, thing: string, gear: Gear, 
       object.rotation.y = yawOf(place.turn);
     },
     mark,
-    /** The raised back as something to be lit: while patching it is what the user reads. */
-    lit: (): LitPlace => ({
+    /** The raised back as something to be lit. */
+    lit: (light: number): LitPlace => ({
       key: object.name,
       object: hinge,
       center: new THREE.Vector3(0, body.heightMm / 2, 0),
       half: new THREE.Vector3(body.widthMm / 2, body.heightMm / 2, STUB_MM),
-      light: LIT.carried,
+      light,
     }),
     raise(up: boolean, moves: boolean) {
       fold.aim(up ? 1 : 0, moves);

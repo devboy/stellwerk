@@ -2,7 +2,10 @@
   "id": "tubbutec/drummertime-1u",
   "manufacturer": "Tubbutec",
   "model": "Drummertime 1U",
-  "aliases": ["Drummertime", "Drummertime 74HP"],
+  "aliases": [
+    "Drummertime",
+    "Drummertime 74HP"
+  ],
   "variant": "",
   "hp": 74,
   "panelHeightMm": 39.65,
@@ -115,7 +118,8 @@
       "xMm": 369.58,
       "yMm": 13.38,
       "direction": "in",
-      "signal": "clock",
+      "signal": "clock / MIDI",
+      "midiType": "A",
       "diameterMm": 7.68,
       "nut": "slotted",
       "turnDeg": 50
@@ -126,6 +130,8 @@
       "xMm": 369.58,
       "yMm": 25.9,
       "direction": "in",
+      "signal": "reset / MIDI",
+      "midiType": "A",
       "diameterMm": 7.68,
       "nut": "slotted",
       "turnDeg": 40

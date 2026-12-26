@@ -5,6 +5,7 @@ import { drawScrewHole, plateLight } from './material.mjs';
 import { faceplate, lampIssues, reach, ruleIssues } from './model.mjs';
 import { drawMotifs } from './motifs.mjs';
 import { emptyPrint, nameOf, printMarks } from './print.mjs';
+import { drawSocket } from './sockets.mjs';
 import { document, el, group, rect } from './svg.mjs';
 
 /**
@@ -132,7 +133,9 @@ export function compose(definition, description, look = definition.id) {
       ...print.svg,
       ...plate.screws.map(screw => drawScrewHole(screw, own.screwStyle, plate.height)),
       // A view that builds the parts itself builds these too.
-      ...(hardware === drawPart ? [...coloured(plate), ...plate.screwHeads].map(drawScrewHead) : []),
+      ...(hardware === drawPart
+        ? [...[...coloured(plate), ...plate.screwHeads].map(drawScrewHead), ...plate.sockets.map(drawSocket)]
+        : []),
       ...inOrder.map(hardware),
       ...(hardware === drawFlat ? plate.parts.filter(hasCap).map(drawCapTop) : []),
       ...print.top,

@@ -30,8 +30,8 @@ const LOOKS: Record<RimLook, { color: number; layers: readonly { pixels: number;
 };
 
 export type CableRims = {
-  /** The shells to draw around a mesh, outermost first. */
-  materials(look: RimLook): readonly THREE.Material[];
+  /** The shells to draw around a mesh, outermost first. `dark` is for a cable a bright edge would outshine. */
+  materials(look: RimLook, dark?: boolean): readonly THREE.Material[];
   setViewport(height: number): void;
   dispose(): void;
 };
@@ -58,19 +58,25 @@ export function createCableRims(): CableRims {
       toneMapped: false,
     });
   const dark = new THREE.Color(0.006, 0.006, 0.006);
-  const all = new Map(
-    (Object.keys(LOOKS) as RimLook[]).map(look => [
-      look,
-      LOOKS[look].layers.map(layer => create(layer.dark ? dark : new THREE.Color(LOOKS[look].color), layer.pixels)),
-    ]),
-  );
+  const edged = (bright: (color: number) => number) =>
+    new Map(
+      (Object.keys(LOOKS) as RimLook[]).map(look => [
+        look,
+        LOOKS[look].layers.map(layer =>
+          create(layer.dark ? dark : new THREE.Color(bright(LOOKS[look].color)), layer.pixels),
+        ),
+      ]),
+    );
+  const all = edged(color => color),
+    muted = edged(() => LINES.muted);
   return {
-    materials: look => all.get(look)!,
+    materials: (look, onDark) => (onDark ? muted : all).get(look)!,
     setViewport(height) {
       viewport.value = Math.max(1, height);
     },
     dispose() {
-      for (const materials of all.values()) for (const material of materials) material.dispose();
+      for (const materials of [...all.values(), ...muted.values()])
+        for (const material of materials) material.dispose();
     },
   };
 }

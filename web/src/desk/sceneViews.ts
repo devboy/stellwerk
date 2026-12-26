@@ -1,6 +1,7 @@
 /** What both views are shown of the things and cables of a desk. */
 import type { DeskCable, Gear, Project } from '../generated/contracts.ts';
-import { plugsOf, portAt, type DeskParts } from '../model/desk/cables.ts';
+import { cableHint, cableWords } from '../model/cableWords.ts';
+import { portAt, type DeskParts } from '../model/desk/cables.ts';
 import type { Position } from '../model/knobPosition.ts';
 import type { DeskCableView, ThingView } from '../views/desk.ts';
 import type { Standing } from './layout.ts';
@@ -35,5 +36,10 @@ export const cableViews = (cables: readonly DeskCable[], parts: DeskParts): Desk
   cables.map(cable => {
     const from = portAt(parts, cable.from),
       to = portAt(parts, cable.to);
-    return { ...cable, loose: { from: from === null, to: to === null }, plugs: from && to ? plugsOf(from, to) : null };
+    return {
+      ...cable,
+      loose: { from: from === null, to: to === null },
+      words: from && to ? cableWords(from, to) : null,
+      hint: from && to ? cableHint(from, to) : null,
+    };
   });

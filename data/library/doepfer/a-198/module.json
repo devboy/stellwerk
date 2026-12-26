@@ -2,19 +2,13 @@
   "id": "doepfer/a-198",
   "manufacturer": "Doepfer",
   "model": "A-198",
-  "aliases": [
-    "A-198 TRC",
-    "A-198 Trautonium Manual / Ribbon Controller",
-    "A-198-1"
-  ],
+  "aliases": ["A-198 TRC", "A-198 Trautonium Manual / Ribbon Controller", "A-198-1"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,
   "depthMm": 40,
   "description": "Module for a long ribbon manual with a pressure sensor, turning finger position and pressure into two control voltages and two gates. The playing manual is a separate part in its own frame, joined by a cable.",
-  "does": [
-    "connection"
-  ],
+  "does": ["connection"],
   "power": {
     "plus12Ma": 40,
     "minus12Ma": 20,
@@ -24,6 +18,16 @@
     "url": "https://doepfer.de/a198.htm",
     "label": "Maker page: Strombedarf/Current +40mA (+12V) / -20mA (-12V) (module and manual together)"
   },
+  "sockets": [
+    {
+      "socket": "usb-a",
+      "x": 18.2,
+      "y": 105,
+      "widthMm": 14.5,
+      "turnDeg": 270,
+      "color": "#3a3d40"
+    }
+  ],
   "ports": [
     {
       "id": "positionGate",
@@ -80,10 +84,7 @@
       "label": "Hold",
       "kind": "switch",
       "physicalType": "toggle",
-      "options": [
-        "On",
-        "Off"
-      ],
+      "options": ["On", "Off"],
       "default": "Off",
       "xMm": 27.3,
       "yMm": 23.5,

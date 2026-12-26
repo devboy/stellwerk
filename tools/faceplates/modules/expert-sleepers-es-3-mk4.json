@@ -165,8 +165,7 @@
         ]
       ],
       "color": "$hole"
-    },
-    { "socket": "toslink", "at": [10.55, 39.1], "width": 10, "turn": 270 }
+    }
   ],
   "type": {
     "all": {

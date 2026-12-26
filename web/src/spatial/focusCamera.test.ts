@@ -5,7 +5,7 @@ import test from 'node:test';
 import * as THREE from 'three';
 import demo from '../../../data/demo.json' with { type: 'json' };
 import type { Definition, Project } from '../generated/contracts.ts';
-import { PALETTE } from '../model/commands.ts';
+import { PALETTE } from '../model/cableColor.ts';
 import { createCaseKit } from '../rack3d/body/kit.ts';
 import { buildCabinet } from '../rack3d/cabinet.ts';
 import { createCableStand } from '../rack3d/cableStand.ts';

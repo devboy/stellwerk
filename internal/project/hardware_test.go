@@ -142,7 +142,12 @@ func TestHardwareFieldsAreAcceptedOnlyWhereTheyMeanSomething(t *testing.T) {
 		"screen past the edge":     screens(Display{X: 10, Y: 2, Width: 11, Height: 10}),
 		"screen without a height":  screens(Display{X: 1, Y: 2, Width: 5}),
 		"head without a size":      func() Definition { d := hardwareModule(); d.ScrewHeads = []ScrewHead{{X: 10, Y: 40}}; return d }(),
-		"screw off the panel":      screws(PointMm{X: 21, Y: 3}),
+		"socket of no known kind": func() Definition {
+			d := hardwareModule()
+			d.Sockets = []PanelSocket{{X: 10, Y: 40, WidthMM: 12}}
+			return d
+		}(),
+		"screw off the panel": screws(PointMm{X: 21, Y: 3}),
 	}
 	for name, d := range invalid {
 		if err := ValidateDefinition(d); err == nil {
