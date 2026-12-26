@@ -6,6 +6,7 @@ import type { Scene3DProps } from '../rack3d/view/updates';
 import type { RackScene } from '../rack3d/rackScene';
 import type { Rack3DProps } from './Rack3D';
 import type { Sharpness } from '../rack3d/sharpness';
+import { warmGraphics } from './warmGraphics';
 import './rack3dLayer.css';
 
 const HINT_AFTER_MS = 1000;
@@ -64,8 +65,8 @@ export function Rack3DLayer({ visible, performanceMeter, onUnavailable, children
     if (!wanted) return;
     // Not React.lazy: that holds back what it loaded for 300 ms. A failure means the server has moved on to another build.
     let current = true;
-    import('./Rack3D')
-      .then(({ Rack3D }) => {
+    Promise.all([import('./Rack3D'), warmGraphics()])
+      .then(([{ Rack3D }]) => {
         if (current) setView(() => Rack3D);
       })
       .catch(error => {
