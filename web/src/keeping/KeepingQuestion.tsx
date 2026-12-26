@@ -18,7 +18,7 @@ export function KeepingQuestion({ sheet, file, files, storage: { said, kept, dis
   const { busy, opened } = files;
   if (sheet === OPENING && file)
     return (
-      <Ask title={`Open ${file.name}?`} text="It takes the place of every rack and saved patch here.">
+      <Ask title={`Open ${file.name}?`} text="It takes the place of every rack and saved patch here." turn="first">
         <Button disabled={busy} onClick={() => void files.save()}>
           Save mine first
         </Button>
@@ -45,6 +45,7 @@ export function KeepingQuestion({ sheet, file, files, storage: { said, kept, dis
   if (!said) return null;
   return (
     <Ask
+      turn="later"
       title={said === 'full' ? 'This browser is nearly full' : 'Your work is only in this browser'}
       text={
         said === 'full'
