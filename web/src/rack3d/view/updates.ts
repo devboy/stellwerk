@@ -79,8 +79,7 @@ export type Updates = Record<Ask, () => void> & {
 /** The desk is made anew with every render; what of it changed decides what is asked. */
 function askedByDesk(before: DeskScene | null | undefined, next: DeskScene | null | undefined): Ask {
   if (!before || !next || before.things !== next.things || before.cables !== next.cables) return 'rack';
-  if (before.atHand !== next.atHand || before.size !== next.size || before.inHand?.thing !== next.inHand?.thing)
-    return 'rack';
+  if (before.atHand !== next.atHand || before.inHand?.thing !== next.inHand?.thing) return 'rack';
   const [was, is] = [before.cableInHand, next.cableInHand];
   return was?.cable !== is?.cable || was?.color !== is?.color || was?.plugged?.port !== is?.plugged?.port
     ? 'hand'

@@ -1,13 +1,17 @@
 import * as THREE from 'three';
 import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import type { Port } from '../generated/contracts.ts';
 
 /** A plug other than the 3.5 mm one of the rack. */
 export type PlugKind = 'jack' | 'rca' | 'xlr' | 'din' | 'usb';
 
-const KINDS: Readonly<Record<string, PlugKind>> = {
+type Socket = NonNullable<Port['socket']>;
+const KINDS: Readonly<Record<Socket, PlugKind>> = {
   '6.35': 'jack',
   combo: 'jack',
   rca: 'rca',
+  // Its plug is a slim metal shell as well.
+  bnc: 'rca',
   xlr: 'xlr',
   din: 'din',
   'din-ring': 'din',
@@ -21,7 +25,7 @@ const KINDS: Readonly<Record<string, PlugKind>> = {
   toslink: 'usb',
 };
 /** The plug that goes into a socket as a port names it; null for the 3.5 mm one. */
-export const plugKind = (socket = ''): PlugKind | null => KINDS[socket] ?? null;
+export const plugKind = (socket: Socket | undefined): PlugKind | null => (socket ? KINDS[socket] : null);
 
 /** How far the moulding reaches from its seat, how thick it is, and how much metal shows below the seat. */
 const OTHERS: Readonly<Record<PlugKind, { length: number; radius: number; sleeve: number; pin: number }>> = {

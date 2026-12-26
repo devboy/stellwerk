@@ -49,11 +49,11 @@ export function useEverythingFile(workbench: Workbench, record: Pick<StorageAdvi
         record.openedFile(file.lastModified);
       }, file.name),
     undoOpening: () => replace(() => backend().undoOpening(), null),
-    async save() {
+    /** `chosen` is what the file is to be called, without its ending. */
+    async save(chosen?: string) {
       setBusy(true);
       try {
-        const { name, content } = await backend().saveEverything();
-        download(name, content);
+        const name = download(await backend().saveEverything(), chosen);
         record.savedToFile();
         latest.current.notify({ text: `Everything is in ${name}` });
       } catch (cause) {

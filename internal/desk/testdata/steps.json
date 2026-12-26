@@ -809,18 +809,14 @@
       ]
     },
     {
-      "says": "the Octatrack elsewhere, raised",
+      "says": "the Octatrack elsewhere",
       "ops": [
         {
           "place": {
             "thing": "ot",
             "place": {
               "x": 22,
-              "z": 10,
-              "support": {
-                "heightMm": 80,
-                "tiltDeg": 20
-              }
+              "z": 10
             }
           }
         }
@@ -842,11 +838,7 @@
             "gear": "elektron/octatrack-mkii",
             "place": {
               "x": 22,
-              "z": 10,
-              "support": {
-                "heightMm": 80,
-                "tiltDeg": 20
-              }
+              "z": 10
             },
             "values": {
               "crossfader": 127
@@ -953,11 +945,7 @@
             "gear": "elektron/octatrack-mkii",
             "place": {
               "x": 22,
-              "z": 10,
-              "support": {
-                "heightMm": 80,
-                "tiltDeg": 20
-              }
+              "z": 10
             },
             "values": {
               "crossfader": 127
@@ -1075,11 +1063,7 @@
               "gear": "elektron/octatrack-mkii",
               "place": {
                 "x": 22,
-                "z": 10,
-                "support": {
-                  "heightMm": 80,
-                  "tiltDeg": 20
-                }
+                "z": 10
               },
               "values": {
                 "crossfader": 127
@@ -1140,106 +1124,6 @@
       ]
     },
     {
-      "says": "a name and a size",
-      "ops": [
-        {
-          "rename": {
-            "name": "Night Shift"
-          }
-        },
-        {
-          "resize": {
-            "size": {
-              "widthMm": 2400,
-              "depthMm": 1000
-            }
-          }
-        }
-      ],
-      "desk": {
-        "format": 1,
-        "id": "d",
-        "name": "Night Shift",
-        "size": {
-          "widthMm": 2400,
-          "depthMm": 1000
-        },
-        "things": [
-          {
-            "id": "left",
-            "rack": "v3",
-            "place": {
-              "x": 0,
-              "z": 0
-            }
-          },
-          {
-            "id": "right",
-            "rack": "v2",
-            "place": {
-              "x": 44,
-              "z": 0,
-              "turn": 23
-            }
-          }
-        ],
-        "cables": []
-      },
-      "back": [
-        {
-          "resize": {}
-        },
-        {
-          "rename": {
-            "name": ""
-          }
-        }
-      ]
-    },
-    {
-      "says": "no size again",
-      "ops": [
-        {
-          "resize": {}
-        }
-      ],
-      "desk": {
-        "format": 1,
-        "id": "d",
-        "name": "Night Shift",
-        "things": [
-          {
-            "id": "left",
-            "rack": "v3",
-            "place": {
-              "x": 0,
-              "z": 0
-            }
-          },
-          {
-            "id": "right",
-            "rack": "v2",
-            "place": {
-              "x": 44,
-              "z": 0,
-              "turn": 23
-            }
-          }
-        ],
-        "cables": []
-      },
-      "back": [
-        {
-          "resize": {
-            "size": {
-              "widthMm": 2400,
-              "depthMm": 1000
-            }
-          }
-        }
-      ]
-    },
-    {
       "says": "the second rack away, the first elsewhere",
       "ops": [
         {
@@ -1260,7 +1144,6 @@
       "desk": {
         "format": 1,
         "id": "d",
-        "name": "Night Shift",
         "things": [
           {
             "id": "left",

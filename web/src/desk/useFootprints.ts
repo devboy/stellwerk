@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Project } from '../generated/contracts.ts';
-import { middleOf, sizeOf } from '../model/desk/outline.ts';
-import type { Footprint } from './layout.ts';
+import { middleOf, sizeOf, type Footprint } from '../model/desk/outline.ts';
 
 type Measure = typeof import('../rack3d/caseFootprint.ts').rackFootprint;
 

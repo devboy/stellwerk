@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Feature, Workbench } from '../workbench/api';
 import { KeepingQuestion, OPENING } from './KeepingQuestion';
+import { SAVE_PAGE } from '../files/useFiles';
 import { useEverythingFile } from './useEverythingFile';
 import { useStorageAdvice } from './useStorageAdvice';
 
@@ -19,35 +20,32 @@ export function useKeeping(workbench: Workbench): Feature {
       });
 
   return {
-    opens: chosen => {
-      if (!/\.(zip|stellwerk)$/i.test(chosen.name)) return false;
-      workbench.putBack();
-      setFile(chosen);
-      openSheet(OPENING);
-      return true;
-    },
-    actions: [
-      {
-        id: 'files.saveAll',
-        title: 'Save everything to a file',
-        detail: storage.line,
-        words: 'backup export all racks download',
-        group: 'Studio',
-        when: () => !files.busy,
-        run: () => void files.save(),
+    opens: {
+      everything: chosen => {
+        setFile(chosen);
+        openSheet(OPENING);
       },
-      ...(keep
-        ? [
-            {
-              id: 'files.keep',
-              title: 'Ask the browser to keep your work',
-              words: 'persistent storage safe delete',
-              group: 'Studio' as const,
-              run: () => void keep(),
-            },
-          ]
-        : []),
+    },
+    saves: [
+      {
+        id: 'everything',
+        title: 'Everything',
+        detail: ['Every rack, saved patch and module of yours.', storage.line].filter(Boolean).join(' '),
+        name: `stellwerk-${new Date().toISOString().slice(0, 10)}`,
+        save: name => files.save(name),
+      },
     ],
+    actions: keep
+      ? [
+          {
+            id: 'files.keep',
+            title: 'Ask the browser to keep your work',
+            words: 'persistent storage safe delete',
+            group: 'Studio' as const,
+            run: () => void keep(),
+          },
+        ]
+      : [],
     layer: (
       <>
         <KeepingQuestion
@@ -56,6 +54,7 @@ export function useKeeping(workbench: Workbench): Feature {
           files={files}
           storage={storage}
           onKeep={keep && (() => void keep())}
+          onSaveFile={() => openSheet(`${SAVE_PAGE}:everything`)}
           onCancel={() => openSheet(null)}
         />
       </>

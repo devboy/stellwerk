@@ -80,7 +80,7 @@ export function useShooting({ studio, operator, settings, caption, among, viewfi
             type,
           );
           signal.throwIfAborted();
-          download(fileName(title, format, EXTENSIONS[type]), file);
+          download({ name: fileName(title, format, EXTENSIONS[type]), content: file });
           notify({ text: `Saved to your downloads, ${target.width} × ${target.height}` });
         } finally {
           written?.dispose();
@@ -107,7 +107,7 @@ export function useShooting({ studio, operator, settings, caption, among, viewfi
           },
           signal,
         );
-        download(fileName(title, format, 'mp4'), file);
+        download({ name: fileName(title, format, 'mp4'), content: file });
         notify({ text: `Film saved to your downloads, ${Math.max(1, Math.round(file.size / 1e6))} MB` });
       }),
   };

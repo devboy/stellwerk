@@ -43,14 +43,6 @@ func (s deskShelf) Read(id string) (desk.Kept, error) {
 	return desk.DecodeKept(data)
 }
 
-func (s deskShelf) Remove(id string) error {
-	err := os.Remove(s.path(id))
-	if errors.Is(err, os.ErrNotExist) {
-		return nil
-	}
-	return err
-}
-
 func (s deskShelf) Write(kept desk.Kept) error {
 	data, err := json.MarshalIndent(kept, "", "  ")
 	if err != nil {

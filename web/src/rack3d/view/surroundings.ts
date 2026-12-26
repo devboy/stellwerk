@@ -107,7 +107,6 @@ export function createSurroundings({
             max: { x: x + width, y: taken.min.y, z: z + depth },
           })),
         ]),
-        shown?.size ?? undefined,
       );
       const nextKey = JSON.stringify([next.desk, ...all.map(({ unit, place }) => [unit.key, place])]);
       // While a thing is moved, cables go on resting on what they did; all of them hang anew once it is down.

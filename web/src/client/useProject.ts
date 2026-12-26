@@ -4,6 +4,7 @@ import { onSavedElsewhere } from '../backend/windows';
 import type { ModuleChoice, Project } from '../generated/contracts';
 import { bundleTargetMatches } from '../model/bundleChoices';
 import { withPositionsRead } from '../model/knobPosition';
+import { deletedOnes } from '../planning/model/workspace';
 import { keepDeskRecord, keepHistory, readDeskRecord, readHistory } from './historyStore';
 import { createRacks } from './desk/racks';
 import { lastRack, rememberRack } from './lastRack';
@@ -35,6 +36,10 @@ export function useProject() {
         histories: {
           read: desk => readDeskRecord(`desk/${desk}`),
           keep: (desk, history) => keepDeskRecord(`desk/${desk}`, history),
+        },
+        deletedRacks: async () => {
+          const { workspace } = await backend().loadPlanning();
+          return new Set(deletedOnes(workspace).versions.map(({ id }) => id));
         },
         journal: desk => ({
           read: () => readDeskRecord(`journal/${desk}`),

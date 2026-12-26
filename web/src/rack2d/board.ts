@@ -28,7 +28,12 @@ export type Board = {
 const ROW_NAMES_MM = 170;
 
 /** A thing's front edge on the desk, and how wide it is from left to right, however it is turned. */
-function onTheDesk({ place, footprint: { width, depth } }: ThingView) {
+function onTheDesk({
+  place,
+  footprint: {
+    size: { width, depth },
+  },
+}: ThingView) {
   const yaw = yawOf(place.turn),
     cos = Math.abs(Math.cos(yaw)),
     sin = Math.abs(Math.sin(yaw));

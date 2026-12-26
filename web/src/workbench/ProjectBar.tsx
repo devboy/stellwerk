@@ -2,19 +2,31 @@ import { useEffect, useRef, useState } from 'react';
 import { Icon, Logo, MenuButton, useIsCut, type MenuEntry } from '../design';
 import { patchName } from '../model/patchName';
 import type { Action, Feature, Workbench } from './api';
-import { menuEntries, RACK_MENU, STUDIO_MENU } from './projectMenus';
+import { menuEntries, rackMenu, STUDIO_MENU } from './projectMenus';
+import { DeskBar, type BarThings } from '../desk/DeskBar';
+import { sizeOf } from '../model/caseChange';
+import { counted } from '../model/counted';
 
 /** What there is to say about saving. */
 export type SaveState = { text: string; problem?: boolean };
 
-/** Who this is, which rack is open and in which state, and the two menus. */
+/** A rack's menu says whose it is, and how large. */
+function headingOf(name: string, { instances, case: inCase }: Workbench['project']) {
+  const size = sizeOf(inCase),
+    modules = counted(instances.filter(item => item.status !== 'external').length, 'module');
+  return [name, modules, size && `${size.hp} HP`].filter(Boolean).join(' · ');
+}
+
+/** Who this is, what stands on the desk and in which state the rack at hand is, and the main menu. */
 export function ProjectBar({
   workbench: { document, project },
   title,
   state,
   actions,
+  desk,
 }: {
   workbench: Workbench;
+  desk: BarThings;
   title: Feature['title'];
   state: SaveState | null;
   actions: readonly Action[];
@@ -23,14 +35,25 @@ export function ProjectBar({
     <header className="top-left k-bar k-ui" data-covers="top">
       <Logo />
       <i />
-      {title?.naming ? (
-        <RackName key={title.text} name={title.text} {...title.naming} />
-      ) : (
-        <RackMenu
-          {...(title ?? { text: document?.name ?? patchName(project.name) })}
-          entries={[...(title?.racks ?? []), ...menuEntries(RACK_MENU, actions)]}
-        />
-      )}
+      <DeskBar
+        {...desk}
+        atHand={
+          title?.naming ? (
+            <RackName key={title.text} name={title.text} {...title.naming} />
+          ) : (
+            <RackMenu
+              {...(title ?? { text: document?.name ?? patchName(project.name) })}
+              entries={menuEntries(
+                rackMenu(
+                  headingOf(title?.text ?? document?.name ?? project.name, project),
+                  actions.some(({ id }) => id === 'desk.rack.takeoff'),
+                ),
+                actions,
+              )}
+            />
+          )
+        }
+      />
       {state && (
         <span className="rack-state" role="status" data-problem={state.problem || undefined}>
           {state.text}
@@ -45,27 +68,13 @@ export function ProjectBar({
 }
 
 /** The name of the rack in view, which opens the racks to switch to and what can be done with this one. */
-function RackMenu({
-  mark,
-  text,
-  locked,
-  onMenu,
-  entries,
-}: NonNullable<Feature['title']> & { entries: readonly MenuEntry[] }) {
+function RackMenu({ mark, text, locked, entries }: NonNullable<Feature['title']> & { entries: readonly MenuEntry[] }) {
   const words = useRef<HTMLSpanElement>(null),
     cut = useIsCut(words);
   const spoken = `${mark ? `${mark} ` : ''}${text}${locked ? ', locked' : ''}, rack menu`;
   return (
     <h1 data-testid="rack-menu">
-      <MenuButton
-        label="Rack"
-        name={spoken}
-        align="start"
-        tip={cut ? text : undefined}
-        entries={entries}
-        find="Find a rack"
-        onOpen={onMenu}
-      >
+      <MenuButton label="Rack" name={spoken} align="start" tip={cut ? text : undefined} entries={entries}>
         {mark && <span className="rack-mark">{mark}</span>}
         {locked && <Icon name="lock" size={18} />}
         <span ref={words} className="rack-name">

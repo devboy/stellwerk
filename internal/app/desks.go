@@ -72,6 +72,9 @@ func (a App) judgeDesk(before, next desk.Desk, list planning.PlanningWorkspace) 
 
 // knows refuses a desk from a file with gear, or a control of it, that only a newer Stellwerk has.
 func (a App) knows(theirs desk.Desk) error {
+	if _, err := a.LoadGear(context.Background(), contract.None{}); err != nil {
+		return err
+	}
 	for _, thing := range theirs.Things {
 		if thing.Gear != "" && a.judgeGear(thing) != nil {
 			return contract.Because(contract.Invalid, archive.ErrNewer)
