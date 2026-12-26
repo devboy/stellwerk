@@ -61,7 +61,10 @@ export function createFootprint() {
     show(thing: ThingView | null, fits: boolean) {
       object.visible = !!thing;
       if (!thing) return;
-      const { footprint, place } = thing;
+      const {
+        footprint: { size: footprint },
+        place,
+      } = thing;
       object.scale.set(footprint.width, footprint.depth, 1);
       object.position.set(place.x, ABOVE_MM, place.z);
       object.rotation.y = yawOf(place.turn);

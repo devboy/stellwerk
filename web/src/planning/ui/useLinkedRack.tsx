@@ -38,8 +38,7 @@ export function useLinkedRack(
         ({ project, standIns, table }) => {
           if (!current) return;
           latest.current.openSheet(null);
-          const name = table?.desk.name || project.name;
-          latest.current.show({ project, marks: [], name, table });
+          latest.current.show({ project, marks: [], name: project.name, table });
           setLinked({ code, project, standIns, table });
         },
         (cause: unknown) => {

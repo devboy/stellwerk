@@ -2,9 +2,9 @@
  * What both views get of a desk and what they ask of it. Lengths are millimetres of the desk's top, counted from the
  * middle of the first thing: x to the right, z towards the listener. A scene without a desk is one rack, as ever.
  */
-import type { DeskCable, DeskEnd, DeskSize, Gear, Place, Project } from '../generated/contracts';
+import type { DeskCable, DeskEnd, Gear, Place, Project } from '../generated/contracts';
 import type { CableSide } from '../model/cableInHand.ts';
-import type { Point, Size } from '../model/desk/outline.ts';
+import type { Footprint, Point } from '../model/desk/outline.ts';
 import type { Turn } from './rackGesture.ts';
 
 export type Values = Readonly<Record<string, number | string | boolean>>;
@@ -16,7 +16,7 @@ export type ThingView = {
   /** Where it stands now; the thing in hand stands where it is aimed. */
   place: Place;
   /** What it takes of the desk's top, not turned. */
-  footprint: Size;
+  footprint: Footprint;
 } & (
   | { kind: 'rack'; /** The rack at hand is also the scene's own project. */ project: Project }
   | {
@@ -67,8 +67,6 @@ export type DeskState = {
   raised: string | null;
   inHand: ThingInHand | null;
   cableInHand: DeskCableInHand | null;
-  /** A size that was set; without one the desk is as large as its things need. */
-  size: DeskSize | null;
   /** Whether the cable in hand could well go into this jack, so that it is ringed. */
   invites(end: DeskEnd): boolean;
 };

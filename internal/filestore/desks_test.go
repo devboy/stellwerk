@@ -47,7 +47,7 @@ func TestOtherDesksTakeThePlaceOfAllThereAre(t *testing.T) {
 		}
 	}
 	next := desk.Empty("stays")
-	next.Name, next.Things = "Live", []desk.Thing{{ID: "left", Rack: "real"}}
+	next.Things = []desk.Thing{{ID: "other", Gear: "maker/other"}}
 	if err := store.ReplaceAll([]desk.Desk{next, next}); err == nil {
 		t.Error("one desk twice was taken")
 	}

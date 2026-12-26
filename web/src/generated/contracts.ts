@@ -519,10 +519,6 @@ export type VersionCopy = {
   link?: string;
   member?: string;
 };
-export type DeskSize = {
-  widthMm: number;
-  depthMm: number;
-};
 export type Place = {
   x: number;
   z: number;
@@ -551,8 +547,6 @@ export type DeskCable = {
 export type Desk = {
   format: number;
   id: string;
-  name?: string;
-  size?: DeskSize;
   things: Thing[];
   cables: DeskCable[];
 };
@@ -597,12 +591,6 @@ export type StyleCable = {
   color?: string;
   annotation?: string;
 };
-export type RenameDesk = {
-  name: string;
-};
-export type ResizeDesk = {
-  size?: DeskSize;
-};
 export type DeskOp = {
   put?: PutThing;
   place?: PlaceThing;
@@ -612,8 +600,6 @@ export type DeskOp = {
   connect?: ConnectCable;
   disconnect?: DisconnectCable;
   style?: StyleCable;
-  rename?: RenameDesk;
-  resize?: ResizeDesk;
 };
 export type DeskChange = {
   id: string;

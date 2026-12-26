@@ -36,9 +36,9 @@ export const proposed = ({ found }: Member): RackChoice =>
 /** A rack that is not here yet goes by this until it has come in. */
 export const unread = (member: string) => `file:${member}`;
 
-/** What the desk is called: its name, or else the racks on it. */
-export const deskName = ({ desk, members }: DeskArrival, here: (rack: string) => string | undefined) =>
-  desk.name || members.map(({ found }) => (found.target && here(found.target)) || found.name).join(' and ');
+/** What the desk is called: the racks on it. */
+export const deskName = ({ members }: DeskArrival, here: (rack: string) => string | undefined) =>
+  members.map(({ found }) => (found.target && here(found.target)) || found.name).join(' and ');
 
 /** Which of one's desks theirs is about, or null if it comes as a desk of its own. */
 export const meets = ({ desks, members }: DeskArrival) =>

@@ -59,3 +59,18 @@ export function frameAt(own: Rect, place: Place, origin: Point) {
     middle = turnedPoint(middleOf(own), yaw);
   return { x: origin.x + place.x - middle.x, z: origin.z + place.z - middle.z, yaw };
 }
+
+/** What a thing takes of the desk: itself about its middle, and for a rack the strip beside it, counted from that middle. */
+export type Footprint = { size: Size; beside: Rect | null };
+
+/** All that a thing takes where it stands: itself first, then what lies beside it. Both turn with it. */
+export function outlinesAt({ size, beside }: Footprint, place: Place): Outline[] {
+  const own = outlineAt(size, place);
+  if (!beside) return [own];
+  const yaw = yawOf(place.turn);
+  const strip = cornersOf(beside).map(corner => {
+    const { x, z } = turnedPoint(corner, yaw);
+    return { x: x + place.x, z: z + place.z };
+  });
+  return [own, strip];
+}
