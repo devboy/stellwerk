@@ -25,6 +25,7 @@ export function useShare(workbench: Workbench): Feature {
       {
         id: 'share.photo',
         title: 'Photo mode',
+        inMenu: 'Photo and film',
         words: 'picture camera film video screenshot instagram export',
         group: 'Share',
         keys: ['h'],

@@ -63,6 +63,7 @@
 
 .guide { position: absolute; z-index: var(--over-sheet); right: var(--edge); bottom: 18px; left: var(--edge); display: grid; justify-items: center; gap: var(--gap-3); text-align: center; pointer-events: none; }
 .guide > * { max-width: 100%; }
+.guide__what { margin: 0; color: var(--light-2); }
 /* The panels go on right behind the words, so the floor under them darkens. */
 .guide::before { content: ''; position: absolute; z-index: -1; inset: -60px calc(-1 * var(--edge)) -18px; background: linear-gradient(transparent, rgb(6 6 7 / .86) 90px); }
 .guide :is(button, .k-hints) { pointer-events: auto; }

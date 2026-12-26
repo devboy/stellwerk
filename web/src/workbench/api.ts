@@ -98,8 +98,6 @@ export type Feature = {
     locked?: boolean;
     /** A sentence on what kind of rack this is, for the card of a phone, which has no bar to say it. */
     about?: string;
-    /** The racks to switch to, at the top of the rack menu. */ racks?: readonly MenuEntry[];
-    /** The rack menu has been opened. */ onMenu?(): void;
     /** Set while the rack is given a new name, right where its name stands. */
     naming?: { onName(name: string): void; onClose(): void };
   };

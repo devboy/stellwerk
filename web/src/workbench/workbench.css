@@ -10,6 +10,8 @@
 .studio:has(.k-sheet--beside) .top-left { z-index: calc(var(--over-sheet) + 1); }
 .top-right { right: calc(var(--edge) - 6px); }
 .top-left h1 { display: flex; font-size: var(--text-m); font-weight: 620; }
+.desk-bar__name { color: var(--light-3); font: inherit; }
+.top-left h1 .k-menu-trigger, .desk-bar__list .k-menu-trigger { color: var(--light); }
 .rack-name { max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 1279px) { .rack-name { max-width: 112px; } }
 /* On a phone the two bars don't fit beside each other. */

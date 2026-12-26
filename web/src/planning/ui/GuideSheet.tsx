@@ -40,8 +40,10 @@ export function GuideSheet({
 }: Props) {
   const nameOf = (id: string) => planner.versions.find(version => version.id === id)?.name ?? '',
     finished = steps?.filter(({ key }) => done.has(key)).length ?? 0;
-  const title = pair ? 'Rebuild' : (planner.openPatch?.name ?? 'Patch guide'),
-    from = pair ? `From ${nameOf(pair.before)} to ${nameOf(pair.after)}` : planner.open.name;
+  const title = pair ? 'Rebuild' : 'Patch guide',
+    from = pair
+      ? `From ${nameOf(pair.before)} to ${nameOf(pair.after)}`
+      : [planner.openPatch?.name, planner.open.name].filter(Boolean).join(' · ');
   const close = () => workbench.openSheet(null);
   const hints = step
     ? [
@@ -84,6 +86,11 @@ export function GuideSheet({
           <Empty title="Nothing to do" text="Both are built the same way." />
         ) : (
           <>
+            {index === 0 && !listed.on && (
+              <p className="guide__what k-small">
+                <strong>{title}</strong>: one cable after the other, to follow at the real rack.
+              </p>
+            )}
             {!listed.on && (
               <GuideWords step={step} project={shown?.project ?? workbench.project} wholeNote={wholeNote.on} />
             )}
