@@ -1,7 +1,9 @@
-import type { Connection, Endpoint, Placement, Project } from '../../generated/contracts.ts';
+import type { Connection, Control, Endpoint, Placement, Project } from '../../generated/contracts.ts';
+import { positionWords, type Position } from '../../model/knobPosition.ts';
+import { controlDisplayLabel } from '../../model/libraryDraft.ts';
 import { indexProject } from '../../model/projectIndex.ts';
 import { compareCases, type CaseChange } from './compareCases.ts';
-import { createPlaces, type Places } from './places.ts';
+import { createPlaces, inReadingOrder, type Places } from './places.ts';
 import { isReal } from '../../model/placement.ts';
 import { cableWords } from '../../model/names.ts';
 
@@ -25,10 +27,10 @@ export type ControlChange = {
   controlId: string;
   module: string;
   label: string;
-  before?: Value;
-  after?: Value;
+  /** As a musician says where it stands, such as "half past 2". */
+  before: string;
+  after: string;
 };
-type Value = string | number | boolean;
 
 /** What is physically different between two states of the rack. Names and notes don't count. */
 export type RackComparison = {
@@ -38,10 +40,14 @@ export type RackComparison = {
   enclosure: readonly CaseChange[];
 };
 
-/** Whether nothing has to be moved, plugged or turned to get from one to the other. */
-export const isBuiltAlike = ({ modules, cables, controls }: RackComparison) =>
-  !modules.length && !cables.length && !controls.length;
-export const isSame = (comparison: RackComparison) => isBuiltAlike(comparison) && !comparison.enclosure.length;
+/**
+ * Whether no module and no cable has to be handled to get from one to the other, so that there are no steps to lead
+ * through. How knobs stand and what colour a cable has is no work of its own.
+ */
+export const isBuiltAlike = ({ modules, cables }: RackComparison) =>
+  !modules.length && cables.every(({ kind }) => kind === 'recoloured');
+export const isSame = ({ modules, cables, controls, enclosure }: RackComparison) =>
+  !modules.length && !cables.length && !controls.length && !enclosure.length;
 
 const jackKey = ({ instanceId, portId }: Endpoint) => `${instanceId}.${portId}`;
 /** The same two jacks make the same cable, whichever end is called the first. */
@@ -74,6 +80,10 @@ function compareCables(before: Project, after: Project, was: Places, is: Places)
   const plugged = new Map(before.patch.connections.map(cable => [cableKey(cable), cable])),
     changes: CableChange[] = [],
     fresh: Connection[] = [];
+  const named = (places: Places, cable: Connection) => {
+    const [from, to] = inReadingOrder(places, cable);
+    return cableWords(places, { from, to });
+  };
   for (const cable of after.patch.connections) {
     const same = plugged.get(cableKey(cable));
     if (!same) {
@@ -82,7 +92,7 @@ function compareCables(before: Project, after: Project, was: Places, is: Places)
     }
     plugged.delete(cableKey(cable));
     if (same.color !== cable.color)
-      changes.push({ kind: 'recoloured', id: cable.id, name: cableWords(is, cable), before: same, after: cable });
+      changes.push({ kind: 'recoloured', id: cable.id, name: named(is, cable), before: same, after: cable });
   }
   const pulled = new Map([...plugged.values()].map(cable => [cable.id, cable]));
   for (const cable of fresh) {
@@ -91,7 +101,7 @@ function compareCables(before: Project, after: Project, was: Places, is: Places)
     changes.push({
       kind: old ? 'moved' : 'added',
       id: cable.id,
-      name: cableWords(is, cable),
+      name: named(is, cable),
       before: old,
       after: cable,
     });
@@ -101,27 +111,38 @@ function compareCables(before: Project, after: Project, was: Places, is: Places)
     ...[...pulled.values()].map((cable): CableChange => ({
       kind: 'removed',
       id: cable.id,
-      name: cableWords(was, cable),
+      name: named(was, cable),
       before: cable,
     })),
   ];
 }
 
+const said = (control: Control, value: Position | undefined) =>
+  value === undefined ? 'not noted' : positionWords(control, value);
+
+/** The knobs and switches that are said to stand differently, in the order of their panel. What has no position is left out. */
 function compareControls(before: Project, after: Project, is: Places): ControlChange[] {
   const old = indexProject(before),
     now = indexProject(after);
   return after.instances.flatMap(({ id: instanceId, values }) => {
-    const known = old.instances.get(instanceId)?.values ?? {};
-    return [...new Set([...Object.keys(known), ...Object.keys(values)])]
-      .filter(id => known[id] !== values[id])
-      .map((controlId): ControlChange => ({
-        instanceId,
-        controlId,
-        before: known[controlId],
-        after: values[controlId],
-        module: is.module(instanceId),
-        label: now.definitionOf(instanceId)?.controls.find(({ id }) => id === controlId)?.label ?? controlId,
-      }));
+    const known = old.instances.get(instanceId)?.values ?? {},
+      controls = now.definitionOf(instanceId)?.controls ?? [];
+    return controls.flatMap(control => {
+      const was = said(control, known[control.id]),
+        stands = said(control, values[control.id]);
+      return was === null || stands === null || was === stands
+        ? []
+        : [
+            {
+              instanceId,
+              controlId: control.id,
+              module: is.module(instanceId),
+              label: controlDisplayLabel(controls, control),
+              before: was,
+              after: stands,
+            },
+          ];
+    });
   });
 }
 
