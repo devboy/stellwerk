@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "novation/launch-control-xl.left": {
+      "panel": "#1b1c1e",
+      "ink": "#f1f1ee",
+      "black": "#17181a",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "text": "USB",
+      "at": [34.6, 8.0],
+      "cap": 2.6,
+      "length": 6.1
+    }
+  ]
+}

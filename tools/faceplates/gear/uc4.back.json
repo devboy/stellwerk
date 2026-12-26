@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "faderfox/uc4.back": {
+      "panel": "#161719",
+      "ink": "#e8e8e8",
+      "window": "#2a1214",
+      "finish": "powder",
+      "notch": "#050506"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [44.5, 43, 16, 5],
+      "fill": "$notch",
+      "color": "$notch"
+    }
+  ]
+}
