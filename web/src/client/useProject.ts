@@ -5,17 +5,17 @@ import type { ModuleChoice, Project } from '../generated/contracts';
 import { bundleTargetMatches } from '../model/bundleChoices';
 import { withPositionsRead } from '../model/knobPosition';
 import { keepHistory, readHistory } from './historyStore';
+import { createRacks } from './desk/racks';
 import { lastRack, rememberRack } from './lastRack';
-import { createSession } from './session';
 
 export type { LastChange } from './session';
 
 const HISTORIES = { read: readHistory, keep: keepHistory };
 
-/** The open project and what can be done with it. */
+/** The project at hand and what can be done with it. */
 export function useProject() {
-  const [session] = useState(() =>
-    createSession(
+  const [racks] = useState(() =>
+    createRacks(
       {
         // What earlier versions saved as a setting is read as a position, or else kept in the module's note.
         loadRack: async request => {
@@ -28,11 +28,11 @@ export function useProject() {
       HISTORIES,
     ),
   );
-  const state = useSyncExternalStore(session.subscribe, session.state);
+  const state = useSyncExternalStore(racks.subscribe, racks.state);
   useEffect(() => {
     // The one used last may be gone, as after other data was opened.
-    void session.open(lastRack()).then(opened => opened || session.open(null));
-  }, [session]);
+    void racks.take(lastRack()).then(opened => opened || racks.take(null));
+  }, [racks]);
   const isThere = !!state.snapshot;
   useEffect(() => {
     if (!isThere) return;
@@ -42,7 +42,7 @@ export function useProject() {
     window.addEventListener('focus', remember);
     return () => window.removeEventListener('focus', remember);
   }, [isThere, state.document]);
-  useEffect(() => onSavedElsewhere(() => void session.follow()), [session]);
+  useEffect(() => onSavedElsewhere(() => void racks.follow()), [racks]);
   const { snapshot, past, future, recoveryDraft, recoveryImportFile } = state;
 
   return {
@@ -62,15 +62,15 @@ export function useProject() {
     canUndo: past.length > 0,
     canRedo: future.length > 0,
     lastChange: state.lastChange,
-    load: session.reload,
-    open: session.open,
-    commit: session.commit,
-    undo: session.undo,
-    redo: session.redo,
+    load: racks.reload,
+    open: racks.take,
+    commit: racks.commit,
+    undo: racks.undo,
+    redo: racks.redo,
     applyBundle: (bundle: File, choices: ModuleChoice[], target: Project, importedTargetIds: string[]) =>
-      session.applyBundle(bundle, choices, target, stored => bundleTargetMatches(stored, target, importedTargetIds)),
-    discardRecoveryDraft: session.discardRecovery,
-    dismissError: session.dismissError,
-    dismissLastChange: session.dismissLastChange,
+      racks.applyBundle(bundle, choices, target, stored => bundleTargetMatches(stored, target, importedTargetIds)),
+    discardRecoveryDraft: racks.discardRecovery,
+    dismissError: racks.dismissError,
+    dismissLastChange: racks.dismissLastChange,
   };
 }

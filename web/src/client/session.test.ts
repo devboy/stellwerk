@@ -62,23 +62,23 @@ function rackServer() {
 async function opened() {
   const server = rackServer(),
     kept = new Map<string | undefined, KeptHistory>();
-  const session = createSession(server.racks, {
+  const session = createSession(undefined, server.racks, {
     read: async rack => kept.get(rack) ?? null,
     keep: async (rack, history) => {
       kept.set(rack, history);
     },
   });
-  await session.open(null);
+  await session.load();
   return { server, session, kept };
 }
 const rename = (name: string) => () => project(name);
 
 test('a change and its undo and redo are saved', async () => {
   const { server, session } = await opened();
-  assert.equal(await session.commit('rack', rename('one')), true);
-  assert.equal(await session.undo('rack'), true);
+  assert.equal(await session.commit(rename('one')), true);
+  assert.equal(await session.step('undo'), true);
   assert.equal(server.stored(), 'start');
-  assert.equal(await session.redo('rack'), true);
+  assert.equal(await session.step('redo'), true);
   assert.equal(server.stored(), 'one');
   assert.deepEqual(
     session.state().past.map(({ name }) => name),
@@ -88,50 +88,50 @@ test('a change and its undo and redo are saved', async () => {
 
 test('nothing else is saved while a save runs, and undo waits for it', async () => {
   const { server, session } = await opened();
-  await session.commit('rack', rename('one'));
+  await session.commit(rename('one'));
   const release = server.hold(),
-    saving = session.commit('rack', rename('two'));
+    saving = session.commit(rename('two'));
   assert.equal(session.state().saveState, 'saving');
-  assert.equal(await session.commit('rack', rename('three')), false);
-  assert.equal(await session.undo('rack'), false);
+  assert.equal(await session.commit(rename('three')), false);
+  assert.equal(await session.step('undo'), false);
   release();
   assert.equal(await saving, true);
   assert.equal(server.stored(), 'two');
-  assert.equal(await session.undo('rack'), true);
+  assert.equal(await session.step('undo'), true);
   assert.equal(server.stored(), 'one');
 });
 
 test('a conflict keeps the unsaved change and asks for a reload', async () => {
   const { server, session } = await opened();
   server.elsewhere('theirs');
-  assert.equal(await session.commit('rack', rename('mine')), false);
+  assert.equal(await session.commit(rename('mine')), false);
   const state = session.state();
   assert.equal(server.stored(), 'theirs');
   assert.equal(state.needsReload, true);
   assert.equal(state.recoveryDraft?.name, 'mine');
   assert.equal(state.snapshot?.project.name, 'theirs');
   session.discardRecovery();
-  assert.equal(await session.commit('rack', rename('again')), false, 'not before the reload');
-  await session.reload();
-  assert.equal(await session.commit('rack', rename('again')), true);
+  assert.equal(await session.commit(rename('again')), false, 'not before the reload');
+  await session.load();
+  assert.equal(await session.commit(rename('again')), true);
 });
 
 test('a refused change leaves everything as it was and keeps the copy', async () => {
   const { server, session } = await opened();
   server.faults.save = 'refuse';
-  assert.equal(await session.commit('rack', rename('one')), false);
+  assert.equal(await session.commit(rename('one')), false);
   const state = session.state();
   assert.deepEqual(
     [state.saveState, state.needsReload, state.error, state.recoveryDraft?.name, state.past.length],
     ['rejected', false, 'The modules overlap.', 'one', 0],
   );
-  assert.equal(await session.commit('rack', rename('two')), false, 'the copy is dealt with first');
+  assert.equal(await session.commit(rename('two')), false, 'the copy is dealt with first');
 });
 
 test('a lost answer to a save that arrived counts as saved', async () => {
   const { server, session } = await opened();
   server.faults.save = 'lose-answer';
-  assert.equal(await session.commit('rack', rename('one')), true);
+  assert.equal(await session.commit(rename('one')), true);
   assert.equal(session.state().past.length, 1);
   assert.equal(session.state().recoveryDraft, null);
 });
@@ -140,7 +140,7 @@ test('without a connection the change is kept and nothing is claimed', async () 
   const { server, session } = await opened();
   server.faults.save = 'offline';
   server.faults.load = 'offline';
-  assert.equal(await session.commit('rack', rename('one')), false);
+  assert.equal(await session.commit(rename('one')), false);
   const state = session.state();
   assert.deepEqual([state.saveState, state.needsReload, state.recoveryDraft?.name], ['uncertain', true, 'one']);
   assert.equal(state.snapshot?.project.name, 'start');
@@ -158,7 +158,7 @@ test('what another window saved is taken over with its history, but never over a
   );
 
   const release = server.hold(),
-    saving = session.commit('rack', rename('mine'));
+    saving = session.commit(rename('mine'));
   await session.follow();
   release();
   assert.equal(await saving, true);
