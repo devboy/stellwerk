@@ -57,7 +57,11 @@ export function DeskBar({
   gear,
   add,
   atHand,
-}: BarThings & { /** The rack at hand's name. */ atHand: ReactNode }) {
+  onNewRack,
+}: BarThings & {
+  /** The rack at hand's name. */ atHand: ReactNode;
+  /** Names the way to a new rack beside the +. */ onNewRack?(): void;
+}) {
   const narrow = useMedia(NARROW);
   const others = racks.filter(rack => !rack.atHand);
   const together = narrow ? others.length + gear.length : 0;
@@ -103,6 +107,11 @@ export function DeskBar({
             </>
           )}
       <IconButton icon="plus" label={ADD_TO_DESK} keys={['⇧', 'A']} onClick={add} />
+      {onNewRack && (
+        <button type="button" className="k-menu-trigger desk-bar__new-rack" onClick={onNewRack}>
+          New rack
+        </button>
+      )}
     </>
   );
 }
