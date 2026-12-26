@@ -159,7 +159,7 @@ export function createSpecialViews(host: ViewsHost): SpecialViews {
     showFound,
     step(seconds, animated, hung) {
       if (hung) takeovers.rehang();
-      takeovers.standAside(wantedInFocus() !== null, animated);
+      takeovers.standAside(wantedInFocus() !== null || !!props().desk?.closeUp, animated);
       const progress = takeovers.step(seconds, animated);
       followProps(animated);
       if (!takeovers.active()) host.cameraReturns();

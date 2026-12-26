@@ -12,6 +12,8 @@ export type Situation = {
   shown: boolean;
   quiet: boolean;
   lookOnly: boolean;
+  /** The device looked at closely. */
+  closeUp: string | null;
   hand: 'empty' | 'cable' | 'modules';
   /** The thing in the hand. */
   held: string | null;
@@ -27,6 +29,8 @@ export type Acts = {
   choosing(next: Chosen): void;
   /** Chooses another thing by keys and brings it into the picture. */
   goTo(next: Chosen): void;
+  /** Looks closely at a device, or with null steps back. */
+  lookAt(thing: string | null): void;
   take(thing: string): void;
   takeAway(thing: string): void;
   /** Whether this thing may be taken off the desk. */
@@ -79,6 +83,10 @@ export function deskDoings(now: Situation, acts: Acts): DeskDoings {
             takeAway: acts.canTakeAway(item.thing.id) ? () => acts.takeAway(item.thing.id) : null,
           }
         : null,
+    look: {
+      at: empty && item?.thing.gear ? () => acts.lookAt(item.thing.id) : null,
+      leave: now.closeUp ? () => acts.lookAt(null) : null,
+    },
     nextJack: jacks.length
       ? () => {
           const at = jacks.findIndex(({ id }) => id === jack?.port);

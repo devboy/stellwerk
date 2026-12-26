@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { yawOf } from '../../model/desk/place.ts';
+import { backCorners } from '../desk/backReach.ts';
 import { coveredEdges } from '../../views/covered.ts';
 import { createRoomMaker, sameMeasures } from '../../views/makingRoom.ts';
 import { HP_MM } from '../../generated/contracts.ts';
@@ -273,6 +275,26 @@ export function createCameraDirector({
     close = shot;
     flight.to(movedPose(shot.pose, stands()), props().animations);
   };
+  /** A device and the room its raised back takes, from where the desk has it: a view may have the object elsewhere. */
+  const device = (id: string): CameraPose | null => {
+    const thing = props().desk?.things.find(item => item.id === id);
+    if (thing?.kind !== 'gear') return null;
+    const { widthMm, heightMm, depthMm } = thing.gear.size,
+      { x, z, turn } = thing.place,
+      yaw = yawOf(turn),
+      placed = new THREE.Matrix4().makeRotationY(yaw).setPosition(x, 0, z),
+      corners = [-1, 1].flatMap(right =>
+        [-1, 1].map(front =>
+          new THREE.Vector3((right * widthMm) / 2, heightMm, (front * depthMm) / 2).applyMatrix4(placed),
+        ),
+      ),
+      { origin, layout } = surroundings;
+    return rig.framing(
+      [...corners, ...backCorners(thing)].map(point => point.add({ x: origin.x, y: layout.desk.topY, z: origin.z })),
+      { ...THING_VIEW, yaw: THING_VIEW.yaw + yaw },
+      uncovered(),
+    );
+  };
   const poseFor = (next: Framing, animated: boolean): CameraPose | null => {
     if (next.kind === 'studio') return studioPose(surroundings.layout, rig.camera.aspect);
     if (next.kind === 'home') {
@@ -295,15 +317,7 @@ export function createCameraDirector({
       return rig.framing(surroundings.holderBounds(), facing({ yaw: 0.2, pitch: 0.2, margin: 1.5 }), uncovered());
     instruments.updateMatrixWorld(true);
     if (next.kind === 'desk') return rig.framing([...wholeDesk(), ...speakers()], DESK_VIEW, uncovered());
-    if (next.kind === 'thing') {
-      const thing = things.of(next.id);
-      if (!thing) return null;
-      return rig.framing(
-        corners(thing),
-        { ...THING_VIEW, yaw: THING_VIEW.yaw + yawOfMatrix(thing.unit.object.matrixWorld) },
-        uncovered(),
-      );
-    }
+    if (next.kind === 'thing') return device(next.id);
     if (next.kind === 'module') return module(next.id, animated);
     const panels = next.ids.flatMap(id => model.panels.get(id) ?? []);
     if (panels.length > 1) return several(panels);
