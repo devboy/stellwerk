@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 45,
   "description": "Narrow four-channel DC-coupled mixer for audio or control voltages, with a level control for each input and one summed output.",
+  "does": [
+    "mixer"
+  ],
   "power": {
     "plus12Ma": 41,
     "minus12Ma": 41,

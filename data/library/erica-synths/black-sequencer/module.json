@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Four-track step sequencer for CV, gate and modulation with sixteen encoders and a display, offering song chaining, quantizer, LFO and envelope functions, MIDI and SD card storage.",
+  "does": [
+    "sequencer",
+    "modulation"
+  ],
   "power": {
     "plus12Ma": 145,
     "minus12Ma": 25,

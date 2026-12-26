@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 26,
   "description": "Pair of analog VCOs in the west coast style: one modulates the other by FM or AM, and the main one adds voltage-controlled waveshaping and wavefolding.",
+  "does": [
+    "source"
+  ],
   "power": {
     "plus12Ma": 70,
     "minus12Ma": 50,

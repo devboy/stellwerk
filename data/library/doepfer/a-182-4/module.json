@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 20,
   "description": "Two passive four-position rotary switches that work in both directions, selecting one of four inputs or sending one signal to four destinations.",
+  "does": [
+    "utility"
+  ],
   "passive": true,
   "powerSource": {
     "url": "https://doepfer.de/A1824.htm",

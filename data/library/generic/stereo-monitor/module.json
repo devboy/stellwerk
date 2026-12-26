@@ -6,6 +6,9 @@
   "hp": 8,
   "panelHeightMm": 80,
   "description": "Stands for the monitors outside the rack, so that a patch can say where its sound goes; it takes no room in the case.",
+  "does": [
+    "connection"
+  ],
   "ports": [
     {
       "id": "inputL",

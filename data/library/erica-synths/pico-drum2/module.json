@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 35,
   "description": "Compact digital drum voice with eight percussion synthesis algorithms, triggered from the rack and shaped by knobs and CV, for kicks, snares, hats and other hits.",
+  "does": [
+    "drum"
+  ],
   "power": {
     "plus12Ma": 28,
     "minus12Ma": 5,

@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Compact sampler with eight stereo pads and a touch screen: records, loops, slices and plays samples from microSD under gate, CV or MIDI control.",
+  "does": [
+    "source"
+  ],
   "power": {
     "plus12Ma": 400,
     "minus12Ma": 0,

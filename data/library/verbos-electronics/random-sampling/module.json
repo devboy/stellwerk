@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 26,
   "description": "Source of random voltages with fluctuating and quantized outputs, an analog shift register built from sample and holds, and white, pink and metallic noise.",
+  "does": [
+    "modulation",
+    "source"
+  ],
   "power": {
     "plus12Ma": 120,
     "minus12Ma": 80,

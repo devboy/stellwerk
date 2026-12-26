@@ -6,6 +6,11 @@
   "hp": 8,
   "panelHeightMm": 128.5,
   "description": "Programmable DIY carrier board for a Teensy 3.x (not included), making your own audio effect, sound source or CV and MIDI utility. Discontinued.",
+  "does": [
+    "effect",
+    "source",
+    "utility"
+  ],
   "ports": [
     {
       "id": "midi-in",

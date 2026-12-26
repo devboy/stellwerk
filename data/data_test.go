@@ -107,3 +107,18 @@ func TestShippedDataIsValid(t *testing.T) {
 		}
 	}
 }
+
+func TestEveryLibraryModuleSaysWhatItDoes(t *testing.T) {
+	modules, err := Library()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, module := range modules {
+		if len(module.Does) == 0 {
+			t.Errorf("%s does not say what it does", module.ID)
+		}
+		if err := project.ValidateDefinition(module); err != nil {
+			t.Error(err)
+		}
+	}
+}

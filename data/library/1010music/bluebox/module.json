@@ -7,6 +7,11 @@
   "panelHeightMm": 128.5,
   "depthMm": 25.4,
   "description": "Digital mixer and multitrack recorder with twelve mono inputs, effects and a touch screen, saving tracks to microSD. Needs a +5 V supply.",
+  "does": [
+    "mixer",
+    "connection",
+    "effect"
+  ],
   "power": {
     "plus12Ma": 320,
     "minus12Ma": 82,

@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 21,
   "description": "Four-output LFO whose cycle lengths follow Euclidean and other rhythmic patterns synced to a clock, with adjustable wave shape, symmetry and clock division.",
+  "does": [
+    "modulation",
+    "sequencer"
+  ],
   "power": {
     "plus12Ma": 55,
     "minus12Ma": 30,

@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Pattern generator for laser shows that sends X, Y and colour signals to an ILDA interface, synced and modulated by CV. Discontinued.",
+  "does": [
+    "modulation",
+    "sequencer"
+  ],
   "power": {
     "plus12Ma": 350,
     "minus12Ma": 0,

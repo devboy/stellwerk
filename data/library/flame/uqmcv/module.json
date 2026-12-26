@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 40,
   "description": "Compact interface converting MIDI into four voices of CV, with gate, pitch and velocity per voice, mod wheel and pitch bend CV, clock outputs and MIDI thru.",
+  "does": [
+    "connection"
+  ],
   "power": {
     "plus12Ma": 70,
     "minus12Ma": 20,

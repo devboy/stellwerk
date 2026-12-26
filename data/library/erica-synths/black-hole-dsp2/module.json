@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 35,
   "description": "Stereo effects processor covering reverb, delay, chorus and pitch programs, with a display, CV control of the parameters and clock rate, and an analogue dry/wet mix.",
+  "does": [
+    "effect"
+  ],
   "power": {
     "plus12Ma": 170,
     "minus12Ma": 56,

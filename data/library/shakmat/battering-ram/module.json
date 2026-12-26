@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 21,
   "description": "Kick drum voice with pitch, decay and click controls, two drive modes, switchable high-pass filter, envelope output, velocity input and presets.",
+  "does": [
+    "drum"
+  ],
   "power": {
     "plus12Ma": 85,
     "minus12Ma": 10,

@@ -151,6 +151,7 @@ export type Definition = {
   panelHeightMm: number;
   depthMm?: number;
   description?: string;
+  does?: ('source' | 'drum' | 'filter' | 'effect' | 'modulation' | 'sequencer' | 'mixer' | 'utility' | 'connection')[];
   passive?: boolean;
   power?: Rails;
   powerSource?: Source;
@@ -505,6 +506,9 @@ export const TRAVEL_LIMITS = { hp: { min: 42, max: 208 }, rows: { min: 1, max: 6
 export const UNSAFE_QUERY_KEYS: readonly string[] = ['access_token', 'api_key', 'apikey', 'authorization', 'key', 'password', 'secret', 'signature', 'token'];
 /** The kind of control each type of hardware is for. */
 export const KIND_OF_CONTROL_TYPE = { 'pushbutton': 'button', 'touchpad': 'button', 'toggle': 'switch', 'rotary-selector': 'switch', 'slide': 'switch' } as const;
+export const MAX_MODULE_KINDS = 3;
+/** What a module can do, in the order and the words the user reads. */
+export const MODULE_KIND_NAMES = { 'source': 'Sound source', 'drum': 'Drums', 'filter': 'Filter', 'effect': 'Effect', 'modulation': 'Modulation', 'sequencer': 'Sequencer and clock', 'mixer': 'Mixer and VCA', 'utility': 'Utility', 'connection': 'In and out' } as const;
 export const wires: Record<OperationName, Wire> = {
   loadRack: { method: 'GET', path: 'project', fields: { rack: 'rack' }, blobs: [], reply: 'json', revision: true },
   saveRack: { method: 'PUT', path: 'project', fields: { rack: 'rack', revision: 'revision', madeIn: 'made-in', project: 'body' }, blobs: [], reply: 'json', revision: true, changes: true },

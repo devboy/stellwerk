@@ -2,6 +2,7 @@ import { TextField } from '../design';
 import { FormSection } from '../views/ui/FormSection';
 import { NumberField } from '../views/ui/NumberField';
 import type { CatalogDraft } from './draftMerge';
+import { KindFields } from './KindFields';
 import { PowerFields } from './PowerFields';
 
 type Props = { draft: CatalogDraft; locked: boolean; onChange(fields: Partial<CatalogDraft>): void };
@@ -60,6 +61,9 @@ export function ModuleDetails({ draft, locked, onChange }: Props) {
             disabled={locked}
           />
         </div>
+      </FormSection>
+      <FormSection title="What it does" hint="Up to three, the main one first: click them in that order.">
+        <KindFields value={draft.does} disabled={locked} onChange={does => onChange({ does })} />
       </FormSection>
       <FormSection title="Power" hint="What it draws from each rail, and where that is written.">
         <PowerFields value={draft} disabled={locked} onChange={onChange} />

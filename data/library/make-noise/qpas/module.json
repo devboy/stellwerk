@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 45,
   "description": "Stereo analog filter with four cores and a voltage-controlled input amplifier; separate outputs give lowpass, bandpass, highpass and an extra peaked response for vowel-like sweeps.",
+  "does": [
+    "filter"
+  ],
   "power": {
     "plus12Ma": 166,
     "minus12Ma": 190,

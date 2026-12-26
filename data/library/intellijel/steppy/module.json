@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 24,
   "description": "Gate and trigger sequencer with four tracks of up to 64 steps each, programmed on a button grid, for drum patterns and rhythms.",
+  "does": [
+    "sequencer"
+  ],
   "power": {
     "plus12Ma": 15,
     "minus12Ma": 1,

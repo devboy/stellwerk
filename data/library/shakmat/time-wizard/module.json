@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 22,
   "description": "Six-way clock divider and multiplier with unusual ratios, arranged in two sections with auto reset and logic combinations for rhythmic triggers and gates.",
+  "does": [
+    "sequencer",
+    "utility"
+  ],
   "power": {
     "plus12Ma": 20,
     "minus12Ma": 0,

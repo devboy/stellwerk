@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Distortion unit with a VCA, a low-pass filter, eight brass touch points and feedback paths, ranging from warm saturation to noisy self-oscillating chaos.",
+  "does": [
+    "effect",
+    "filter"
+  ],
   "power": {
     "plus12Ma": 55,
     "minus12Ma": 70,

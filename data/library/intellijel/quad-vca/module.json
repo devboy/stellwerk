@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 29,
   "description": "Four voltage-controlled amplifiers in one module that can also be cascaded as a mixer, for shaping the level of audio and CV signals.",
+  "does": [
+    "mixer"
+  ],
   "power": {
     "plus12Ma": 65,
     "minus12Ma": 65,

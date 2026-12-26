@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 25.4,
   "description": "Digital complex oscillator with VOSIM, summation and phase modulation synthesis, two pitch controls, hard sync and voltage control of the tone.",
+  "does": [
+    "source"
+  ],
   "power": {
     "plus12Ma": 150,
     "minus12Ma": 5,

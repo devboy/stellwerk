@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 40,
   "description": "Two digital LFOs, each choosing among sixteen shapes including noise and random ones, with speed control by voltage or reset from a sync input.",
+  "does": [
+    "modulation"
+  ],
   "power": {
     "plus12Ma": 40,
     "minus12Ma": 10,

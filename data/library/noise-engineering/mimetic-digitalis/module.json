@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 20.32,
   "description": "Step sequencer with four CV channels and a trigger output; values are entered or recorded live with an encoder, and patterns can be saved.",
+  "does": [
+    "sequencer"
+  ],
   "power": {
     "plus12Ma": 58,
     "minus12Ma": 22,

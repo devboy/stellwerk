@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 29,
   "description": "Synth voice with digital subtractive, wavetable and FM oscillator engines, analog filters, VCA, envelope, random modulation and storable presets.",
+  "does": [
+    "source"
+  ],
   "power": {
     "plus12Ma": 135,
     "minus12Ma": 45,
