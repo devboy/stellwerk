@@ -1,0 +1,209 @@
+{
+  "id": "happy-nerding/fx-aid-1u",
+  "manufacturer": "Happy Nerding",
+  "model": "FX AID 1U",
+  "aliases": ["FX AID 1U black"],
+  "variant": "",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver",
+  "hp": 24,
+  "panelHeightMm": 39.65,
+  "depthMm": 45,
+  "description": "A stereo digital effects unit for a 1U row with three effect knobs, an analogue dry/wet blend and CV inputs. Its 32 programs can be exchanged with others through an editor.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 80,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.nightlife-electronics.com/products/happy-nerding-fx-aid-1u-black",
+    "label": "Dealer (Nightlife Electronics): 80 mA +12V, 30 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "dwCv",
+      "label": "D/W",
+      "xMm": 87.32,
+      "yMm": 13.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.88,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "cv",
+      "label": "CV",
+      "xMm": 87.32,
+      "yMm": 26.51,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.88,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "inL",
+      "label": "L In",
+      "xMm": 99.53,
+      "yMm": 13.91,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.88,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "inR",
+      "label": "R In",
+      "xMm": 99.53,
+      "yMm": 26.51,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.88,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "outL",
+      "label": "L Out",
+      "xMm": 111.58,
+      "yMm": 13.91,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.88,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "outR",
+      "label": "R Out",
+      "xMm": 111.58,
+      "yMm": 26.51,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.88,
+      "nut": "slotted",
+      "turnDeg": 150
+    }
+  ],
+  "controls": [
+    {
+      "id": "param1",
+      "label": "1",
+      "xMm": 8.4,
+      "yMm": 27.98,
+      "kind": "knob",
+      "diameterMm": 11.59,
+      "default": 5,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "param2",
+      "label": "2",
+      "xMm": 25.04,
+      "yMm": 15.07,
+      "kind": "knob",
+      "diameterMm": 11.59,
+      "default": 5,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "param3",
+      "label": "3",
+      "xMm": 41.29,
+      "yMm": 27.98,
+      "kind": "knob",
+      "diameterMm": 11.59,
+      "default": 5,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "dryWet",
+      "label": "D/W",
+      "xMm": 57.54,
+      "yMm": 14.61,
+      "kind": "knob",
+      "diameterMm": 11.59,
+      "default": 5,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "prev",
+      "label": "Previous effect",
+      "xMm": 73.87,
+      "yMm": 14.69,
+      "kind": "button",
+      "diameterMm": 4.1,
+      "physicalType": "pushbutton",
+      "color": "#141416"
+    },
+    {
+      "id": "next",
+      "label": "Next effect",
+      "xMm": 73.87,
+      "yMm": 24.81,
+      "kind": "button",
+      "diameterMm": 4.1,
+      "physicalType": "pushbutton",
+      "color": "#141416"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://happynerding.com/category/fx-aid/",
+      "label": "Happy Nerding product page: effects, controls, CV inputs, silver and black 1U fronts"
+    },
+    {
+      "url": "https://www.nightlife-electronics.com/products/happy-nerding-fx-aid-1u-black",
+      "label": "Dealer (Nightlife Electronics): 24 HP, 45 mm deep, current"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.54,
+      "y": 2.78
+    },
+    {
+      "x": 114.3,
+      "y": 2.63
+    },
+    {
+      "x": 7.54,
+      "y": 36.79
+    },
+    {
+      "x": 114.3,
+      "y": 36.79
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

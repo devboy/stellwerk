@@ -1,0 +1,149 @@
+{
+  "id": "after-later-audio/cloverleaf",
+  "manufacturer": "After Later Audio",
+  "model": "Cloverleaf",
+  "aliases": ["Cloverleaf 1U"],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "description": "A 1U interface for the quarter inch jacks of an Intellijel case, with line level inputs and outputs and a headphone amplifier with its own level knob. One channel can be switched to effects pedal level.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 35,
+    "minus12Ma": 35,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20251010154105/https://afterlateraudio.com/products/cloverleaf",
+    "label": "Maker product page (archived): 35 mA +12V, 35 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "inL",
+      "label": "IN-L",
+      "xMm": 7.45,
+      "yMm": 13.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 80
+    },
+    {
+      "id": "inR",
+      "label": "IN-R",
+      "xMm": 21.65,
+      "yMm": 13.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "outL",
+      "label": "OUT-L",
+      "xMm": 7.25,
+      "yMm": 26.55,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "outR",
+      "label": "OUT-R",
+      "xMm": 21.65,
+      "yMm": 26.55,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "phones",
+      "label": "Headphones",
+      "xMm": 62.95,
+      "yMm": 20.35,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 14.5,
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "levelR",
+      "label": "IN-R PEDAL / LINE",
+      "xMm": 34.2,
+      "yMm": 13,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LINE",
+        "PEDAL"
+      ],
+      "default": 1,
+      "diameterMm": 4.6,
+      "nut": "round"
+    },
+    {
+      "id": "levelOutR",
+      "label": "OUT-R PEDAL / LINE",
+      "xMm": 33.7,
+      "yMm": 26.75,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LINE",
+        "PEDAL"
+      ],
+      "default": 0,
+      "diameterMm": 4.6
+    },
+    {
+      "id": "phonesLevel",
+      "label": "Headphone level",
+      "xMm": 45.8,
+      "yMm": 20.6,
+      "kind": "knob",
+      "diameterMm": 11.6,
+      "color": "#141518",
+      "bodyColor": "#141518",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#f2f1ec"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20251010154105/https://afterlateraudio.com/products/cloverleaf",
+      "label": "Maker product page (archived): 14 HP, 35 mA +12V / 35 mA -12V, functions and front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 2.85
+    },
+    {
+      "x": 63.9,
+      "y": 2.85
+    },
+    {
+      "x": 7.5,
+      "y": 36.9
+    },
+    {
+      "x": 63.85,
+      "y": 37
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

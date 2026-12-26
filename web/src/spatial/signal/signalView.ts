@@ -12,6 +12,14 @@ export type SignalView = TakeoverView & {
   /** Goes there. Does nothing while nothing is patched. */
   enter(rack: RackAtHome | null, animated: boolean): void;
   leave(animated: boolean): void;
+  /** Gives the rack to somebody else for a while. The camera stays with whoever has it. */
+  standAside(animated: boolean): void;
+  /** Whether it has stood aside and not been left since. */
+  aside(): boolean;
+  /** Takes the rack again as it was; the camera has been brought back by then. */
+  comeBack(rack: RackAtHome | null, animated: boolean): void;
+  /** Where it is taking the camera, or null while it leaves it alone. */
+  heading(): CameraPose | null;
   /** Looks closely at some modules, or at everything there is to see. Returns false while it is closed or closing. */
   look(instanceIds: readonly string[] | null, animated: boolean): boolean;
   bringForward(cableIds: ReadonlySet<string> | null): void;
@@ -34,7 +42,8 @@ export function createSignalView(kit: ViewKit, createWorld = createSignalWorld):
     cameFrom: CameraPose | null = null,
     flowed = 0,
     stale = false,
-    travelling = false;
+    travelling = false,
+    stoodAside = false;
   let forward: ReadonlySet<string> | null = null;
   const active = () => wanted || playhead.position() > 0;
   const viewOf = (ids: readonly string[] | null) => {
@@ -66,6 +75,7 @@ export function createSignalView(kit: ViewKit, createWorld = createSignalWorld):
     travelling: () => travelling,
     enter(rack, animated) {
       if (wanted) return;
+      stoodAside = false;
       if (rack) world.read(rack.project, rack.caseBounds);
       if (world.empty()) return;
       if (!active()) cameFrom = glide.destination() ?? takeCamera();
@@ -73,10 +83,25 @@ export function createSignalView(kit: ViewKit, createWorld = createSignalWorld):
       fly(viewOf(null), animated);
     },
     leave(animated) {
+      stoodAside = false;
       if (!wanted) return;
       setOff(false, animated);
       if (cameFrom && !kit.cameraIsAway()) fly(cameFrom, animated);
     },
+    standAside(animated) {
+      if (!wanted) return;
+      stoodAside = true;
+      glide.stop();
+      setOff(false, animated);
+    },
+    aside: () => stoodAside,
+    comeBack(rack, animated) {
+      if (!stoodAside) return;
+      stoodAside = false;
+      if (rack) world.read(rack.project, rack.caseBounds);
+      if (!world.empty()) setOff(true, animated);
+    },
+    heading: glide.destination,
     look(ids, animated) {
       if (!wanted) return false;
       fly(viewOf(ids), animated);

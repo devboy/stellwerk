@@ -1,0 +1,69 @@
+{
+  "id": "crey-emporium/noise",
+  "manufacturer": "Crey Emporium",
+  "model": "Noise",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 39.65,
+  "depthMm": 48,
+  "description": "A white noise source in 2 HP of a 1U row with voltage control over its level. It fills a small gap with hiss for drums, wind or random modulation.",
+  "does": [
+    "source",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 8,
+    "minus12Ma": 8,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://crey.space/products/noise-1u",
+    "label": "Crey Emporium product page: 8 mA +12V, 8 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "cv",
+      "label": "CV",
+      "xMm": 5.03,
+      "yMm": 14.56,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.92,
+      "nut": "slotted",
+      "turnDeg": 0,
+      "nutColor": "#d2a50c",
+      "sleeveColor": "#f4f4f2"
+    },
+    {
+      "id": "out",
+      "label": "Noise Out",
+      "xMm": 5.03,
+      "yMm": 24.97,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.92,
+      "nut": "slotted",
+      "turnDeg": 0,
+      "nutColor": "#d2a50c",
+      "sleeveColor": "#f4f4f2"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://crey.space/products/noise-1u",
+      "label": "Crey Emporium product page: 2 HP, 1U Intellijel, depth, current, front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 2.89
+    },
+    {
+      "x": 7.6,
+      "y": 36.7
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

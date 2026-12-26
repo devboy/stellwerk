@@ -1,0 +1,198 @@
+{
+  "id": "mosaic/low-freq-osc",
+  "manufacturer": "Mosaic",
+  "model": "Low Freq Osc",
+  "aliases": ["LFO", "Low Freq Osc (Black Panel)", "Low Freq Osc (White Panel)"],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 38,
+  "description": "An LFO whose knob morphs from sine through triangle and saw to pulse, with two speed ranges, unipolar or bipolar output, a reset input and a CV input that ducks its level. Mosaic also sells a Pulp Logic format panel for it.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 6,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.mosaic1u.com/s/LFO-ygg4.pdf",
+    "label": "Maker manual and product page: +12V = 40mA, -12V = 6mA"
+  },
+  "ports": [
+    {
+      "id": "rateCv",
+      "label": "Rate CV",
+      "xMm": 8.1,
+      "yMm": 13.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 13
+    },
+    {
+      "id": "duckCv",
+      "label": "Duck CV",
+      "xMm": 62.7,
+      "yMm": 13.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 55
+    },
+    {
+      "id": "reset",
+      "label": "Reset",
+      "xMm": 8.1,
+      "yMm": 26.8,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "waveCv",
+      "label": "Wave CV",
+      "xMm": 35.5,
+      "yMm": 26.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 23
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 62.7,
+      "yMm": 26.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 55
+    }
+  ],
+  "controls": [
+    {
+      "id": "rate",
+      "label": "Rate",
+      "xMm": 20,
+      "yMm": 13.3,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "wave",
+      "label": "Wave",
+      "xMm": 35.5,
+      "yMm": 13.3,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "atten",
+      "label": "Atten",
+      "xMm": 51.1,
+      "yMm": 13.3,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "polarity",
+      "label": "Unipolar/Bipolar",
+      "xMm": 24.9,
+      "yMm": 25.5,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4.8,
+      "nut": "round",
+      "options": [
+        "Bipolar",
+        "Unipolar"
+      ],
+      "default": "Unipolar"
+    },
+    {
+      "id": "range",
+      "label": "Slow/Fast",
+      "xMm": 45.3,
+      "yMm": 25.5,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4.8,
+      "nut": "round",
+      "options": [
+        "Slow",
+        "Fast"
+      ],
+      "default": "Fast"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mosaic1u.com/shop/p/lfo",
+      "label": "Maker product page: 14 HP, 1U, 38 mm deep, current, pictures of the black and white panels"
+    },
+    {
+      "url": "https://www.mosaic1u.com/s/LFO-ygg4.pdf",
+      "label": "Maker manual: jacks, controls, ranges, depth, current, ships with an Intellijel format panel"
+    },
+    {
+      "url": "https://www.mosaic1u.com/faqs",
+      "label": "Maker FAQ: tiles ship in the Intellijel 1U format, Pulp Logic panels are sold apart"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.8,
+      "y": 2.85
+    },
+    {
+      "x": 65.3,
+      "y": 2.85
+    },
+    {
+      "x": 5.8,
+      "y": 36.85
+    },
+    {
+      "x": 65.3,
+      "y": 36.85
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "black",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "white",
+      "name": "White"
+    }
+  ]
+}

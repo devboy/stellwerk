@@ -1,0 +1,102 @@
+{
+  "id": "plum-audio/slew",
+  "manufacturer": "Plum Audio",
+  "model": "SLEW",
+  "aliases": ["SLEW (Black)", "SLEW (Silver)"],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 39.65,
+  "description": "Slew limiter with separate rise and fall controls, for glide on control voltages or as a simple attack-sustain-release envelope when fed a gate. Switches on the back choose the time range.",
+  "does": [
+    "utility",
+    "modulation"
+  ],
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 7.4,
+      "yMm": 26.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 23.3,
+      "yMm": 26.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 80
+    }
+  ],
+  "controls": [
+    {
+      "id": "rise",
+      "label": "Rise",
+      "xMm": 7.2,
+      "yMm": 14.2,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "grip": "knurled",
+      "mark": "line"
+    },
+    {
+      "id": "fall",
+      "label": "Fall",
+      "xMm": 23.3,
+      "yMm": 14.2,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#161618",
+      "grip": "knurled",
+      "mark": "line"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.plum-audio.com/product-page/slew",
+      "label": "Maker product page: 6 HP Intellijel 1U, silver or black faceplate; no depth or current stated"
+    },
+    {
+      "url": "https://www.plum-audio.com/1u",
+      "label": "Maker 1U list: this module is for the Intellijel 1U row"
+    }
+  ],
+  "screws": [
+    {
+      "x": 4.9,
+      "y": 2.9
+    },
+    {
+      "x": 25.2,
+      "y": 2.9
+    },
+    {
+      "x": 4.9,
+      "y": 36.9
+    },
+    {
+      "x": 25.2,
+      "y": 36.9
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver"
+}

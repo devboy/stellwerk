@@ -1,0 +1,178 @@
+{
+  "id": "black-noise/dbm-s",
+  "manufacturer": "Black Noise",
+  "model": "DBM-S",
+  "aliases": [
+    "DBM - S",
+    "Dual Buffered Multiples - S"
+  ],
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 39.65,
+  "depthMm": 20,
+  "description": "Two buffered multiples that copy a signal to four outputs each without shifting pitch voltages. With the second input free, one signal reaches all eight outputs.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://blacknoisemodular.com/products/dual-buffered-multiples-s",
+    "label": "Maker product page: +12V 10 mA, -12V 10 mA"
+  },
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.85
+    },
+    {
+      "x": 53.55,
+      "y": 2.85
+    },
+    {
+      "x": 7.4,
+      "y": 36.8
+    },
+    {
+      "x": 53.55,
+      "y": 36.8
+    }
+  ],
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 6.01,
+      "yMm": 14.06,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 125,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "out11",
+      "label": "Out 1.1",
+      "xMm": 17.95,
+      "yMm": 14.06,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 140,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "out12",
+      "label": "Out 1.2",
+      "xMm": 30.32,
+      "yMm": 14.06,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 140,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "out13",
+      "label": "Out 1.3",
+      "xMm": 42.26,
+      "yMm": 14.06,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 45,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "out14",
+      "label": "Out 1.4",
+      "xMm": 55.08,
+      "yMm": 14.06,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 130,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 6.01,
+      "yMm": 25.5,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 40,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "out21",
+      "label": "Out 2.1",
+      "xMm": 17.95,
+      "yMm": 25.5,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 85,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "out22",
+      "label": "Out 2.2",
+      "xMm": 30.32,
+      "yMm": 25.5,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 30,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "out23",
+      "label": "Out 2.3",
+      "xMm": 42.26,
+      "yMm": 25.5,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 10,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "out24",
+      "label": "Out 2.4",
+      "xMm": 55.08,
+      "yMm": 25.5,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 80,
+      "nutColor": "#dcb862"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://blacknoisemodular.com/products/dual-buffered-multiples-s",
+      "label": "Maker product page: 12 HP, Intellijel 1U, 20 mm deep, current, front picture"
+    },
+    {
+      "url": "https://web.archive.org/web/20250718224426/https://blacknoisemodular.com/products/dual-buffered-multiples-s",
+      "label": "Archived copy of the maker product page: functions and specifications"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

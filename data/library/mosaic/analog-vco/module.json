@@ -1,0 +1,231 @@
+{
+  "id": "mosaic/analog-vco",
+  "manufacturer": "Mosaic",
+  "model": "Analog VCO",
+  "aliases": ["Analog VCO (Black Panel)"],
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 39.65,
+  "depthMm": 38,
+  "description": "An analog oscillator built on the CEM3340 with sine, triangle, saw and pulse outputs at once, pulse width modulation, sync, and linear or exponential FM. Mosaic also sells a Pulp Logic format panel for it.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 27,
+    "minus12Ma": 24,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.mosaic1u.com/s/Analog_VCO-kgxa.pdf",
+    "label": "Maker manual and product page: +12V = 27mA, -12V = 24mA"
+  },
+  "ports": [
+    {
+      "id": "sync",
+      "label": "Sync",
+      "xMm": 11.7,
+      "yMm": 27.6,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 54
+    },
+    {
+      "id": "vOct",
+      "label": "1V/Oct",
+      "xMm": 24.8,
+      "yMm": 27.6,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 37
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 38.4,
+      "yMm": 27.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "pwmCv",
+      "label": "PWM CV",
+      "xMm": 63.5,
+      "yMm": 27.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 38
+    },
+    {
+      "id": "sine",
+      "label": "Sine",
+      "xMm": 77.6,
+      "yMm": 13.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "pulse",
+      "label": "Pulse",
+      "xMm": 90.8,
+      "yMm": 13.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 38
+    },
+    {
+      "id": "triangle",
+      "label": "Triangle",
+      "xMm": 77.6,
+      "yMm": 23.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 38
+    },
+    {
+      "id": "saw",
+      "label": "Saw",
+      "xMm": 90.8,
+      "yMm": 23.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    }
+  ],
+  "controls": [
+    {
+      "id": "coarse",
+      "label": "Coarse",
+      "xMm": 11.7,
+      "yMm": 14.1,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "fine",
+      "label": "Fine",
+      "xMm": 28.7,
+      "yMm": 14.1,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "fmAmt",
+      "label": "FM Amt",
+      "xMm": 44.8,
+      "yMm": 14.1,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "pwm",
+      "label": "PWM",
+      "xMm": 61.7,
+      "yMm": 14.1,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "fmMode",
+      "label": "Lin/Exp",
+      "xMm": 50.9,
+      "yMm": 27.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4.8,
+      "nut": "round",
+      "options": [
+        "Lin",
+        "Exp"
+      ],
+      "default": "Exp",
+      "axis": "horizontal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mosaic1u.com/shop/p/analog-vco",
+      "label": "Maker product page: 20 HP, 1U, 38 mm deep, current, pictures of the black and white panels"
+    },
+    {
+      "url": "https://www.mosaic1u.com/s/Analog_VCO-kgxa.pdf",
+      "label": "Maker manual: jacks, controls, ranges, depth, current, ships with an Intellijel format panel"
+    },
+    {
+      "url": "https://www.mosaic1u.com/faqs",
+      "label": "Maker FAQ: tiles ship in the Intellijel 1U format, Pulp Logic panels are sold apart"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.8,
+      "y": 2.85
+    },
+    {
+      "x": 95.8,
+      "y": 2.85
+    },
+    {
+      "x": 5.8,
+      "y": 36.85
+    },
+    {
+      "x": 95.8,
+      "y": 36.85
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "black",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "white",
+      "name": "White"
+    }
+  ]
+}

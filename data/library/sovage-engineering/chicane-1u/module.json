@@ -1,0 +1,127 @@
+{
+  "id": "sovage-engineering/chicane-1u",
+  "manufacturer": "Sovage Engineering",
+  "model": "Chicane 1U",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 24,
+  "description": "Stereo diode limiter that works from gentle dynamic control to heavy distortion, with a harder and a softer mode and a bypass. One knob moves threshold and make-up gain together.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 24,
+    "minus12Ma": 28,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.sovageengineering.com/product-page/chicane-1u",
+    "label": "Maker product page: +12v 24ma, -12v 28ma, 5v 0ma"
+  },
+  "ports": [
+    {
+      "id": "inL",
+      "label": "In Left",
+      "xMm": 8.5,
+      "yMm": 13.6,
+      "direction": "in",
+      "diameterMm": 9.4,
+      "signal": "audio",
+      "nut": "round"
+    },
+    {
+      "id": "inR",
+      "label": "In Right",
+      "xMm": 8.45,
+      "yMm": 26.3,
+      "direction": "in",
+      "diameterMm": 9.4,
+      "signal": "audio",
+      "nut": "round"
+    },
+    {
+      "id": "outL",
+      "label": "Out Left",
+      "xMm": 62.2,
+      "yMm": 13.6,
+      "direction": "out",
+      "diameterMm": 9.4,
+      "signal": "audio",
+      "nut": "round"
+    },
+    {
+      "id": "outR",
+      "label": "Out Right",
+      "xMm": 62.2,
+      "yMm": 26.3,
+      "direction": "out",
+      "diameterMm": 9.4,
+      "signal": "audio",
+      "nut": "round"
+    }
+  ],
+  "controls": [
+    {
+      "id": "mode",
+      "label": "Mode",
+      "xMm": 23.1,
+      "yMm": 19.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "CLIPPER",
+        "BYPASS",
+        "BRICKWALL"
+      ],
+      "default": "BYPASS",
+      "diameterMm": 6.8
+    },
+    {
+      "id": "intensity",
+      "label": "Intensity",
+      "xMm": 41.2,
+      "yMm": 19.9,
+      "kind": "knob",
+      "diameterMm": 23.2,
+      "color": "#d6d7d9",
+      "capFinish": "metal",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "none",
+      "faceShare": 0.8,
+      "default": 0,
+      "skirt": {
+        "color": "#c3c5c8",
+        "knob": 0.66,
+        "dot": "#151517",
+        "sign": "triangle"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.sovageengineering.com/product-page/chicane-1u",
+      "label": "Maker product page: 14 HP, Intellijel 1U, 24 mm deep, current, inputs, outputs, modes, front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.9
+    },
+    {
+      "x": 63.28,
+      "y": 2.9
+    },
+    {
+      "x": 7.4,
+      "y": 36.75
+    },
+    {
+      "x": 63.28,
+      "y": 36.75
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

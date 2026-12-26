@@ -8,13 +8,15 @@ type Options = Omit<Parameters<typeof cablesToLight>[1], 'pointed' | 'searching'
   saved: Project | undefined;
   showing: ReturnType<typeof useShowing>;
   sheet: string | null;
+  /** A sheet waits under the focus: its light would fall on the module looked at. */
+  aside: boolean;
   cablesShown: Parameters<typeof cablesToLight>[1]['shown'];
 };
 
 /** What is lit in the rack: what was asked to be shown, and the cables that stand out. */
-export function useLit({ saved, showing, sheet, hand, selection, part, focused, cablesShown, tagged }: Options) {
+export function useLit({ saved, showing, sheet, aside, hand, selection, part, focused, cablesShown, tagged }: Options) {
   const { searches } = sheetRules(sheet);
-  const lit = showing.asked?.look === 'search' && !searches ? null : showing.asked;
+  const lit = aside || (showing.asked?.look === 'search' && !searches) ? null : showing.asked;
   const highlighted = useMemo(
     () =>
       saved

@@ -1,0 +1,264 @@
+{
+ "variants": {
+  "mosaic/clock": {
+   "panel": "#1b1a1c",
+   "ink": "#f2f2f2",
+   "paper": "#ffffff",
+   "grey": "#97979a",
+   "teal": "#2ea394",
+   "blue": "#74b8e8",
+   "purple": "#9c95c6",
+   "green": "#3fdc45",
+   "finish": "satin"
+  },
+  "mosaic/clock/white": {
+   "panel": "#fdfdfd",
+   "ink": "#3a3a3c",
+   "paper": "#ffffff",
+   "grey": "#97979a",
+   "teal": "#2ea394",
+   "blue": "#74b8e8",
+   "purple": "#9c95c6",
+   "green": "#3fdc45",
+   "finish": "satin"
+  }
+ },
+ "name": "",
+ "maker": "",
+ "title": {
+  "at": [
+   0.6,
+   20
+  ],
+  "cap": 0.6
+ },
+ "sign": {
+  "at": [
+   0.6,
+   22
+  ],
+  "cap": 0.6
+ },
+ "screwStyle": "slot",
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 20.4,
+   "y": 22.2,
+   "d": 2.8,
+   "color": "#45e04a",
+   "lit": true
+  }
+ ],
+ "print": [
+  {
+   "line": [
+    [
+     11.2,
+     13.31
+    ],
+    [
+     15.74,
+     13.31
+    ]
+   ],
+   "weight": 1.375,
+   "color": "$blue"
+  },
+  {
+   "line": [
+    [
+     11.2,
+     23.44
+    ],
+    [
+     27.54,
+     23.44
+    ]
+   ],
+   "weight": 1.0625,
+   "color": "$purple"
+  },
+  {
+   "line": [
+    [
+     20.4,
+     23.75
+    ],
+    [
+     20.4,
+     25.31
+    ]
+   ],
+   "weight": 1,
+   "color": "$purple"
+  },
+  {
+   "line": [
+    [
+     11.5,
+     29.81
+    ],
+    [
+     17.43,
+     29.81
+    ],
+    [
+     19.37,
+     27.81
+    ]
+   ],
+   "weight": 1,
+   "color": "$purple"
+  },
+  {
+   "ring": [
+    20.4,
+    22.19
+   ],
+   "r": 1.9,
+   "weight": 0.75,
+   "color": "$purple",
+   "fill": "$purple"
+  },
+  {
+   "ring": [
+    32.74,
+    23.38
+   ],
+   "r": 5.4,
+   "weight": 0.8125,
+   "color": "$purple"
+  },
+  {
+   "box": [
+    4.06,
+    5.06,
+    7.6,
+    3.3
+   ],
+   "fill": "$blue",
+   "color": "$blue",
+   "radius": 1.1,
+   "free": true
+  },
+  {
+   "text": "RATE",
+   "at": [
+    7.87,
+    6.72
+   ],
+   "cap": 1.8,
+   "length": 4.5,
+   "color": "$paper"
+  },
+  {
+   "box": [
+    26.93,
+    5.06,
+    12.1,
+    3.3
+   ],
+   "fill": "$blue",
+   "color": "$blue",
+   "radius": 1.1,
+   "free": true
+  },
+  {
+   "text": "SLOW | FAST",
+   "at": [
+    32.99,
+    6.72
+   ],
+   "cap": 1.8,
+   "length": 10.9,
+   "color": "$paper"
+  },
+  {
+   "box": [
+    3.99,
+    28.44,
+    7.7,
+    3.3
+   ],
+   "fill": "$purple",
+   "color": "$purple",
+   "radius": 1.1,
+   "free": true
+  },
+  {
+   "text": "HOLD",
+   "at": [
+    7.84,
+    30.09
+   ],
+   "cap": 1.8,
+   "length": 5.4,
+   "color": "$paper"
+  },
+  {
+   "box": [
+    29.17,
+    28.44,
+    7.6,
+    3.3
+   ],
+   "fill": "$purple",
+   "color": "$purple",
+   "radius": 1.1,
+   "free": true
+  },
+  {
+   "text": "OUT",
+   "at": [
+    32.99,
+    30.09
+   ],
+   "cap": 1.8,
+   "length": 4,
+   "color": "$paper"
+  },
+  {
+   "box": [
+    14.4,
+    0.95,
+    12,
+    3.35
+   ],
+   "fill": "$purple",
+   "color": "$purple",
+   "radius": 1.1,
+   "free": true
+  },
+  {
+   "text": "CLOCK",
+   "at": [
+    20.4,
+    2.65
+   ],
+   "cap": 2.3,
+   "length": 9.5,
+   "color": "$paper"
+  },
+  {
+   "text": "MOSAIC",
+   "at": [
+    20.3,
+    37.3
+   ],
+   "cap": 2.9,
+   "length": 15.3,
+   "color": "$grey"
+  }
+ ]
+}

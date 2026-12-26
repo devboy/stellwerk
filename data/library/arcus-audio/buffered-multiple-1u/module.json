@@ -1,0 +1,159 @@
+{
+  "id": "arcus-audio/buffered-multiple-1u",
+  "manufacturer": "Arcus Audio",
+  "model": "1U Buffered Multiple",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 39.65,
+  "description": "A buffered multiple for a 1U row with two inputs that each feed four outputs and show their level on a lamp. The first input is wired through to the second, so it also works as one signal to eight outputs.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 15,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://arcusaudio.com/product/1u-buffered-multiple/",
+    "label": "Arcus Audio product page: 15 mA +12V, 15 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 6.22,
+      "yMm": 13.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "out1a",
+      "label": "Out 1A",
+      "xMm": 18.74,
+      "yMm": 13.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "out1b",
+      "label": "Out 1B",
+      "xMm": 30.83,
+      "yMm": 13.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "out1c",
+      "label": "Out 1C",
+      "xMm": 42.84,
+      "yMm": 13.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "out1d",
+      "label": "Out 1D",
+      "xMm": 55.05,
+      "yMm": 13.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 6.34,
+      "yMm": 26.29,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "hex",
+      "turnDeg": 18
+    },
+    {
+      "id": "out2a",
+      "label": "Out 2A",
+      "xMm": 18.7,
+      "yMm": 26.18,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "hex",
+      "turnDeg": 18
+    },
+    {
+      "id": "out2b",
+      "label": "Out 2B",
+      "xMm": 30.67,
+      "yMm": 26.18,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "hex",
+      "turnDeg": 18
+    },
+    {
+      "id": "out2c",
+      "label": "Out 2C",
+      "xMm": 42.77,
+      "yMm": 26.18,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "hex",
+      "turnDeg": 18
+    },
+    {
+      "id": "out2d",
+      "label": "Out 2D",
+      "xMm": 54.82,
+      "yMm": 26.18,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.96,
+      "nut": "hex",
+      "turnDeg": 18
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://arcusaudio.com/product/1u-buffered-multiple/",
+      "label": "Arcus Audio product page: 12 HP, 1U Intellijel, normalled inputs, signal lamps, current, front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.78,
+      "y": 2.97
+    },
+    {
+      "x": 53.53,
+      "y": 2.97
+    },
+    {
+      "x": 7.62,
+      "y": 36.48
+    },
+    {
+      "x": 53.38,
+      "y": 36.48
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,117 @@
+{
+  "id": "pulp-logic/sum",
+  "manufacturer": "Pulp Logic",
+  "model": "Sum",
+  "aliases": [
+    "Sum black",
+    "Sum Mixer Tile"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 43.18,
+  "depthMm": 14,
+  "description": "Small fixed mixer tile that adds three signals into one. It is DC coupled, so control voltages sum as well as sound.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 5,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pulplogic.com/product/sum/",
+    "label": "Maker product page: 6 HP, 14 mm deep, +12 V 5 mA, -12 V 5 mA, three to one DC coupled mixer for audio or CV, front pictures"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 7.8,
+      "yMm": 13,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 123
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 22.5,
+      "yMm": 13,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 25
+    },
+    {
+      "id": "in3",
+      "label": "In 3",
+      "xMm": 7.8,
+      "yMm": 30.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 22.5,
+      "yMm": 30.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "slotted",
+      "turnDeg": 110
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://pulplogic.com/product/sum/",
+      "label": "Maker product page: 6 HP, 14 mm deep, +12 V 5 mA, -12 V 5 mA, three to one DC coupled mixer for audio or CV, front pictures"
+    },
+    {
+      "url": "https://pulplogic.com/1u_tiles/",
+      "label": "Maker page: 1U tiles are 43.18 mm high, their power plug, rails and mounting holes"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.08,
+      "y": 2.6
+    },
+    {
+      "x": 25.4,
+      "y": 2.6
+    },
+    {
+      "x": 5.08,
+      "y": 40.6
+    },
+    {
+      "x": 25.4,
+      "y": 40.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "black-on-silver",
+      "name": "Black on Silver"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black"
+}

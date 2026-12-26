@@ -1,0 +1,219 @@
+{
+  "id": "after-later-audio/steps-1u",
+  "manufacturer": "After Later Audio",
+  "model": "STEPS 1U",
+  "aliases": ["STEPS"],
+  "variant": "",
+  "hp": 22,
+  "panelHeightMm": 39.65,
+  "depthMm": 25,
+  "description": "A random looping stepped voltage source and burst generator for a 1U row, with its own clock. It fires bursts of eight pulses and plays fresh random steps or repeats a loop of eight.",
+  "does": [
+    "sequencer",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 75,
+    "minus12Ma": 65,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20260108154200/https://afterlateraudio.com/products/steps-1u",
+    "label": "Maker product page (archived): 75 mA +12V, 65 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "stepsOut",
+      "label": "STEPS",
+      "xMm": 58.45,
+      "yMm": 18.75,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 155
+    },
+    {
+      "id": "seqClock",
+      "label": "SEQ CLOCK",
+      "xMm": 69.85,
+      "yMm": 13.4,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "rGate",
+      "label": "R.GATE",
+      "xMm": 69.85,
+      "yMm": 26.8,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 65
+    },
+    {
+      "id": "burstClock",
+      "label": "BURST CLOCK",
+      "xMm": 81.4,
+      "yMm": 13.4,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 93.55,
+      "yMm": 13.4,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 85
+    },
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 105.35,
+      "yMm": 13.4,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 127
+    },
+    {
+      "id": "clockOut",
+      "label": "CLOCK",
+      "xMm": 81.4,
+      "yMm": 26.8,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 165
+    },
+    {
+      "id": "pul",
+      "label": "PUL",
+      "xMm": 93.25,
+      "yMm": 26.8,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 160
+    },
+    {
+      "id": "eob",
+      "label": "EOB",
+      "xMm": 105.35,
+      "yMm": 27.1,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 125
+    }
+  ],
+  "controls": [
+    {
+      "id": "clockRate",
+      "label": "CLOCK",
+      "xMm": 6,
+      "yMm": 17.1,
+      "kind": "knob",
+      "diameterMm": 10,
+      "color": "#141518",
+      "bodyColor": "#141518",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f1ec"
+    },
+    {
+      "id": "stepsAtt",
+      "label": "STEPS",
+      "xMm": 23.4,
+      "yMm": 17.1,
+      "kind": "knob",
+      "diameterMm": 10,
+      "color": "#141518",
+      "bodyColor": "#141518",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f1ec",
+      "default": 5
+    },
+    {
+      "id": "loopBurst",
+      "label": "LOOP / BURST",
+      "xMm": 37.85,
+      "yMm": 14.85,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "BURST",
+        "LOOP"
+      ],
+      "default": 0
+    },
+    {
+      "id": "randSteps",
+      "label": "RAND / 8 STEPS",
+      "xMm": 47.7,
+      "yMm": 14.85,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "8 STEPS",
+        "RAND"
+      ],
+      "default": 1
+    },
+    {
+      "id": "trigButton",
+      "label": "TRIG button",
+      "xMm": 42.65,
+      "yMm": 26.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#141518"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20260108154200/https://afterlateraudio.com/products/steps-1u",
+      "label": "Maker product page (archived): 22 HP, 75 mA +12V / 65 mA -12V, functions and front picture"
+    },
+    {
+      "url": "https://eu.elevatorsound.com/product/after-later-audio-steps-1u-euroack-random-cv-and-burst-generator-module/",
+      "label": "Dealer's figure: 25 mm deep"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 104.5,
+      "y": 3.4
+    },
+    {
+      "x": 7.2,
+      "y": 35.9
+    },
+    {
+      "x": 104.1,
+      "y": 36.8
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

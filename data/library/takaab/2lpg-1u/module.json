@@ -1,0 +1,146 @@
+{
+  "id": "takaab/2lpg-1u",
+  "manufacturer": "Takaab",
+  "model": "2LPG 1U",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 39.65,
+  "depthMm": 25,
+  "description": "Two passive vactrol low-pass gates in a 1U row, each with a three-way switch that sets how dull the sound is. A gate or envelope at the CV jack gives soft, plucked notes without any power.",
+  "does": [
+    "filter",
+    "mixer"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 23.29,
+      "yMm": 13.07,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 110
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 37.4,
+      "yMm": 13.07,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 51.9,
+      "yMm": 13.07,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 23.29,
+      "yMm": 26.28,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 39
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 37.4,
+      "yMm": 26.28,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 51.9,
+      "yMm": 26.28,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 170
+    }
+  ],
+  "controls": [
+    {
+      "id": "tone1",
+      "label": "Tone 1",
+      "xMm": 9.37,
+      "yMm": 13.07,
+      "kind": "switch",
+      "diameterMm": 7.46,
+      "physicalType": "toggle",
+      "axis": "horizontal",
+      "options": [
+        "soft",
+        "open",
+        "dark"
+      ],
+      "default": "open"
+    },
+    {
+      "id": "tone2",
+      "label": "Tone 2",
+      "xMm": 9.37,
+      "yMm": 26.28,
+      "kind": "switch",
+      "diameterMm": 7.46,
+      "physicalType": "toggle",
+      "axis": "horizontal",
+      "options": [
+        "soft",
+        "open",
+        "dark"
+      ],
+      "default": "open"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://siammodular.com/products/takaab-2lpg-1u-dual-passive-low-pass-gate-eurorack-synthesizer-module",
+      "label": "Maker product page (Siam Modular): 12 HP, 1U Intellijel, 25 mm deep, passive, front picture"
+    },
+    {
+      "url": "https://web.archive.org/web/20251005185959/https://siammodular.com/products/takaab-2lpg-1u-dual-passive-low-pass-gate-eurorack-synthesizer-module",
+      "label": "Maker page (archived): tone switch positions, passive"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.04,
+      "y": 2.95
+    },
+    {
+      "x": 53.85,
+      "y": 2.95
+    },
+    {
+      "x": 7.04,
+      "y": 36.62
+    },
+    {
+      "x": 53.85,
+      "y": 36.62
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

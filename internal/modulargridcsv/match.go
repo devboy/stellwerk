@@ -120,7 +120,12 @@ func (m Matcher) Find(maker, name string, hp float64) (found *Candidate, suggest
 
 // faceplate is the variant the brackets name. They are not sure if they say something else than a look.
 func faceplate(e entry, brackets []string) (variant string, sure bool) {
-	_, own := unbracketed(e.Model)
+	// What any of its names has in brackets is part of what it is called.
+	own := []string{}
+	for _, name := range append([]string{e.Model}, e.Aliases...) {
+		_, inside := unbracketed(name)
+		own = append(own, inside...)
+	}
 	for _, bracket := range brackets {
 		asked := lookKey(bracket)
 		at := slices.IndexFunc(e.Variants, func(v project.Variant) bool { return lookKey(v.Name) == asked || lookKey(v.ID) == asked })

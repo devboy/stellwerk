@@ -2,7 +2,7 @@
   "id": "pulp-logic/bmult",
   "manufacturer": "Pulp Logic",
   "model": "BMULT",
-  "aliases": ["Buffered Mult", "BMULT Tile", "B-Mult black", "B-Mult silver", "arbhar expander", "Steppy", "A-130-8"],
+  "aliases": ["Buffered Mult", "BMULT Tile", "B-Mult black", "B-Mult silver"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 43.18,

@@ -1,0 +1,219 @@
+{
+  "id": "plum-audio/apex-4robots",
+  "manufacturer": "Plum Audio",
+  "model": "Apex 4ROBOTS",
+  "aliases": ["Apex", "Apex 4Robots", "Apex 4ROBOTS (Black Panel)", "Apex 4ROBOTS (Silver Panel)"],
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 39.65,
+  "depthMm": 25,
+  "description": "Dual-channel function module based on Mutable Instruments Peaks, with 23 modes from envelopes and LFOs to sequencing, Turing machine and drum voices. An expander adds CV control; Plum Audio also names a Pulp Logic version of it.",
+  "does": [
+    "modulation",
+    "drum",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 12,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.plum-audio.com/product-page/apex",
+    "label": "Maker product page: 18 HP Intellijel 1U, version 2.0 only 25 mm deep (the specification list still says 35 mm), +12 V 50 mA, -12 V 12 mA, silver or black faceplate"
+  },
+  "ports": [
+    {
+      "id": "inA",
+      "label": "In A",
+      "xMm": 6.6,
+      "yMm": 13.1,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 55
+    },
+    {
+      "id": "inB",
+      "label": "In B",
+      "xMm": 6.6,
+      "yMm": 26.7,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "outA",
+      "label": "Out A",
+      "xMm": 84.6,
+      "yMm": 13.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "outB",
+      "label": "Out B",
+      "xMm": 84.6,
+      "yMm": 26.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "slotted",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "k1",
+      "label": "1",
+      "xMm": 21.7,
+      "yMm": 14.1,
+      "kind": "knob",
+      "diameterMm": 7.0,
+      "color": "#161618",
+      "grip": "knurled",
+      "mark": "line"
+    },
+    {
+      "id": "k2",
+      "label": "2",
+      "xMm": 37.9,
+      "yMm": 14.1,
+      "kind": "knob",
+      "diameterMm": 7.0,
+      "color": "#161618",
+      "grip": "knurled",
+      "mark": "line"
+    },
+    {
+      "id": "k3",
+      "label": "3",
+      "xMm": 53.8,
+      "yMm": 14.1,
+      "kind": "knob",
+      "diameterMm": 7.0,
+      "color": "#161618",
+      "grip": "knurled",
+      "mark": "line"
+    },
+    {
+      "id": "k4",
+      "label": "4",
+      "xMm": 70.0,
+      "yMm": 14.1,
+      "kind": "knob",
+      "diameterMm": 7.0,
+      "color": "#161618",
+      "grip": "knurled",
+      "mark": "line"
+    },
+    {
+      "id": "function",
+      "label": "Split",
+      "xMm": 18.6,
+      "yMm": 27.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#1b1b1e",
+      "bezel": "#2c2c30"
+    },
+    {
+      "id": "mode",
+      "label": "Mode",
+      "xMm": 33.8,
+      "yMm": 27.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#1b1b1e",
+      "bezel": "#2c2c30"
+    },
+    {
+      "id": "trigA",
+      "label": "Trigger A",
+      "xMm": 61.1,
+      "yMm": 27.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#dcefdc",
+      "bezel": "#8d8f92"
+    },
+    {
+      "id": "trigB",
+      "label": "Trigger B",
+      "xMm": 71.8,
+      "yMm": 27.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#dcefdc",
+      "bezel": "#8d8f92"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.plum-audio.com/product-page/apex",
+      "label": "Maker product page: 18 HP Intellijel 1U, version 2.0 only 25 mm deep (the specification list still says 35 mm), +12 V 50 mA, -12 V 12 mA, silver or black faceplate"
+    },
+    {
+      "url": "https://www.plum-audio.com/1u",
+      "label": "Maker 1U list: this module is for the Intellijel 1U row"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.8,
+      "y": 2.9
+    },
+    {
+      "x": 86.6,
+      "y": 2.9
+    },
+    {
+      "x": 5.8,
+      "y": 36.9
+    },
+    {
+      "x": 86.6,
+      "y": 36.9
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "controls": {
+        "function": {
+          "color": "#f2f2ee",
+          "bezel": "#f2f2ee"
+        },
+        "mode": {
+          "color": "#f2f2ee",
+          "bezel": "#f2f2ee"
+        },
+        "trigA": {
+          "color": "#b9babd",
+          "bezel": "#2c2c30"
+        },
+        "trigB": {
+          "color": "#b9babd",
+          "bezel": "#2c2c30"
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver"
+}

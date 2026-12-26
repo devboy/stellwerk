@@ -1,0 +1,153 @@
+{
+  "id": "modulaire-maritime/isotita-1u",
+  "manufacturer": "Modulaire Maritime",
+  "model": "Isótita 1U",
+  "aliases": ["Isotita 1U", "Isótita", "Isotita"],
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 39.65,
+  "depthMm": 25,
+  "description": "Five-band graphic equalizer for the 1U row with knobs at 100 Hz, 300 Hz, 1 kHz, 3 kHz and 10 kHz, for shaping the tone of one signal. The maker also builds a 2 HP version for 3U.",
+  "does": [
+    "effect",
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.modulaire-maritime.com/product-page/isotita",
+    "label": "Maker product page: +12V: 10 mA, -12V: 0 mA, 5V: 0mA"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 8.9,
+      "yMm": 12.6,
+      "direction": "in",
+      "diameterMm": 8.2,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 112
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 51.8,
+      "yMm": 12.5,
+      "direction": "out",
+      "diameterMm": 8.2,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 115
+    }
+  ],
+  "controls": [
+    {
+      "id": "band100",
+      "label": "100 Hz",
+      "xMm": 8.85,
+      "yMm": 23,
+      "kind": "knob",
+      "diameterMm": 7.4,
+      "color": "#121214",
+      "bodyColor": "#0c0c0e",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 0
+    },
+    {
+      "id": "band300",
+      "label": "300 Hz",
+      "xMm": 19.6,
+      "yMm": 23,
+      "kind": "knob",
+      "diameterMm": 7.4,
+      "color": "#121214",
+      "bodyColor": "#0c0c0e",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 0
+    },
+    {
+      "id": "band1k",
+      "label": "1 kHz",
+      "xMm": 30.3,
+      "yMm": 23,
+      "kind": "knob",
+      "diameterMm": 7.4,
+      "color": "#121214",
+      "bodyColor": "#0c0c0e",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 0
+    },
+    {
+      "id": "band3k",
+      "label": "3 kHz",
+      "xMm": 40.9,
+      "yMm": 23,
+      "kind": "knob",
+      "diameterMm": 7.4,
+      "color": "#121214",
+      "bodyColor": "#0c0c0e",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 0
+    },
+    {
+      "id": "band10k",
+      "label": "10 kHz",
+      "xMm": 51.6,
+      "yMm": 23,
+      "kind": "knob",
+      "diameterMm": 7.4,
+      "color": "#121214",
+      "bodyColor": "#0c0c0e",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "default": 0
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.modulaire-maritime.com/product-page/isotita",
+      "label": "Maker product page: 1U, 12 HP, 25 mm deep, current, front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.55,
+      "y": 3
+    },
+    {
+      "x": 52.75,
+      "y": 3
+    },
+    {
+      "x": 7.55,
+      "y": 36.4
+    },
+    {
+      "x": 52.75,
+      "y": 36.4
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 40.8,
+      "y": 14.8,
+      "diameterMm": 4.6,
+      "color": "#0e0e10"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,141 @@
+{
+ "variants": {
+  "mosaic/led": {
+   "panel": "#1b1a1c",
+   "ink": "#f2f2f2",
+   "paper": "#ffffff",
+   "grey": "#97979a",
+   "teal": "#2ea394",
+   "blue": "#74b8e8",
+   "purple": "#9c95c6",
+   "green": "#3fdc45",
+   "finish": "satin"
+  },
+  "mosaic/led/white": {
+   "panel": "#fdfdfd",
+   "ink": "#3a3a3c",
+   "paper": "#ffffff",
+   "grey": "#97979a",
+   "teal": "#2ea394",
+   "blue": "#74b8e8",
+   "purple": "#9c95c6",
+   "green": "#3fdc45",
+   "finish": "satin"
+  }
+ },
+ "name": "",
+ "maker": "",
+ "title": {
+  "at": [
+   0.6,
+   20
+  ],
+  "cap": 0.6
+ },
+ "sign": {
+  "at": [
+   0.6,
+   22
+  ],
+  "cap": 0.6
+ },
+ "screwStyle": "slot",
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 10,
+   "y": 13.1,
+   "d": 2.8,
+   "color": "#45e04a",
+   "lit": true
+  }
+ ],
+ "print": [
+  {
+   "line": [
+    [
+     9.97,
+     14.69
+    ],
+    [
+     9.97,
+     22.19
+    ]
+   ],
+   "weight": 2.125,
+   "color": "$teal"
+  },
+  {
+   "line": [
+    [
+     9.97,
+     14.69
+    ],
+    [
+     9.97,
+     22.19
+    ]
+   ],
+   "weight": 0.875,
+   "color": "$blue"
+  },
+  {
+   "dot": [
+    9.97,
+    13.13
+   ],
+   "r": 2.95,
+   "color": "$teal"
+  },
+  {
+   "dot": [
+    9.97,
+    13.13
+   ],
+   "r": 2.2,
+   "color": "$blue"
+  },
+  {
+   "box": [
+    11.6,
+    0.95,
+    7.6,
+    3.35
+   ],
+   "fill": "$blue",
+   "color": "$blue",
+   "radius": 1.1,
+   "free": true
+  },
+  {
+   "text": "LED",
+   "at": [
+    15.4,
+    2.65
+   ],
+   "cap": 2.3,
+   "length": 5.1,
+   "color": "$paper"
+  },
+  {
+   "text": "MO",
+   "at": [
+    15.3,
+    37.3
+   ],
+   "cap": 2.9,
+   "length": 4,
+   "color": "$grey"
+  }
+ ]
+}

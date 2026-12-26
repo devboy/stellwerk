@@ -47,10 +47,16 @@ export type ViewCamera = {
   home(): CameraPose | null;
   /** How much space a view takes beyond the rack. */
   bounds(): THREE.Box3 | null;
-  /** Where to look from at a module brought close, if it can be. */
+  /** Where to look from at a module brought close, or null if there is no such module. */
   closeUp(instanceId: string, animated: boolean): CloseShot | null;
+  /** The same for the module that is close now, which a change of the rack can move. */
+  closeUpShot(): CloseShot | null;
   /** Where to look from at what a search found. */
   found(): CameraPose | null;
+  /** Where a view is taking the camera, or null while none does. */
+  heading(): CameraPose | null;
+  /** Whether a view is open that has the rack, or gets it back. */
+  waits(): boolean;
 };
 
 /** What of the picture a step of the views has put out of date. */

@@ -1,0 +1,407 @@
+{
+  "variants": {
+    "happy-nerding/fx-aid-1u": {
+      "panel": "#d9d9d6",
+      "ink": "#17171c",
+      "fill": "#17171c",
+      "onfill": "#eeeeea",
+      "finish": "brushed"
+    },
+    "happy-nerding/fx-aid-1u/silver": {
+      "panel": "#d9d9d6",
+      "ink": "#17171c",
+      "fill": "#17171c",
+      "onfill": "#eeeeea",
+      "finish": "brushed"
+    },
+    "happy-nerding/fx-aid-1u/black": {
+      "panel": "#18181b",
+      "ink": "#eeeeea",
+      "fill": "#e4e8ee",
+      "onfill": "#17171c",
+      "finish": "satin"
+    }
+  },
+  "name": "",
+  "maker": "Happy  Nerding",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "title": {
+    "at": [
+      30,
+      1.4
+    ],
+    "cap": 0.5
+  },
+  "sign": {
+    "at": [
+      59.09,
+      37.33
+    ],
+    "cap": 2.32,
+    "slant": 12,
+    "weight": 800,
+    "length": 19.44
+  },
+  "leds": [
+    {
+      "x": 69.36,
+      "y": 12.13,
+      "d": 2.16,
+      "color": "#d6d9c8"
+    },
+    {
+      "x": 69.36,
+      "y": 17.39,
+      "d": 2.16,
+      "color": "#d6d9c8"
+    },
+    {
+      "x": 69.36,
+      "y": 22.41,
+      "d": 2.16,
+      "color": "#d6d9c8"
+    },
+    {
+      "x": 69.36,
+      "y": 27.44,
+      "d": 2.16,
+      "color": "#d6d9c8"
+    },
+    {
+      "x": 78.53,
+      "y": 12.13,
+      "d": 2.16,
+      "color": "#d6d9c8"
+    },
+    {
+      "x": 78.53,
+      "y": 17.39,
+      "d": 2.16,
+      "color": "#d6d9c8"
+    },
+    {
+      "x": 78.53,
+      "y": 22.41,
+      "d": 2.16,
+      "color": "#d6d9c8"
+    },
+    {
+      "x": 78.53,
+      "y": 27.44,
+      "d": 2.16,
+      "color": "#d6d9c8"
+    }
+  ],
+  "print": [
+    {
+      "dial": [
+        8.4,
+        27.98
+      ],
+      "r": 6.88,
+      "count": 11,
+      "length": 1.78,
+      "from": -150,
+      "to": 150,
+      "weight": "rule"
+    },
+    {
+      "dial": [
+        25.04,
+        15.07
+      ],
+      "r": 6.88,
+      "count": 11,
+      "length": 1.78,
+      "from": -150,
+      "to": 150,
+      "weight": "rule"
+    },
+    {
+      "dial": [
+        41.29,
+        27.98
+      ],
+      "r": 6.88,
+      "count": 11,
+      "length": 1.78,
+      "from": -150,
+      "to": 150,
+      "weight": "rule"
+    },
+    {
+      "dial": [
+        57.54,
+        14.61
+      ],
+      "r": 6.88,
+      "count": 11,
+      "length": 1.78,
+      "from": -150,
+      "to": 150,
+      "weight": "rule"
+    },
+    {
+      "dial": [
+        8.4,
+        27.98
+      ],
+      "r": 6.88,
+      "count": 10,
+      "length": 1.1,
+      "from": -135,
+      "to": 135,
+      "weight": "hair"
+    },
+    {
+      "dial": [
+        25.04,
+        15.07
+      ],
+      "r": 6.88,
+      "count": 10,
+      "length": 1.1,
+      "from": -135,
+      "to": 135,
+      "weight": "hair"
+    },
+    {
+      "dial": [
+        41.29,
+        27.98
+      ],
+      "r": 6.88,
+      "count": 10,
+      "length": 1.1,
+      "from": -135,
+      "to": 135,
+      "weight": "hair"
+    },
+    {
+      "dial": [
+        57.54,
+        14.61
+      ],
+      "r": 6.88,
+      "count": 10,
+      "length": 1.1,
+      "from": -135,
+      "to": 135,
+      "weight": "hair"
+    },
+    {
+      "box": [
+        67.88,
+        10.67,
+        11.97,
+        18.55
+      ],
+      "radius": 1.7,
+      "free": true,
+      "color": "$ink",
+      "weight": "rule"
+    },
+    {
+      "box": [
+        81.88,
+        5.8,
+        10.34,
+        12.75
+      ],
+      "radius": 1.85,
+      "free": true,
+      "color": "$ink",
+      "weight": "rule"
+    },
+    {
+      "box": [
+        81.88,
+        19.09,
+        10.34,
+        12.44
+      ],
+      "radius": 1.85,
+      "free": true,
+      "color": "$ink",
+      "weight": "rule"
+    },
+    {
+      "box": [
+        94.16,
+        5.8,
+        10.27,
+        25.73
+      ],
+      "radius": 1.85,
+      "free": true,
+      "color": "$ink",
+      "weight": "rule"
+    },
+    {
+      "box": [
+        106.37,
+        5.8,
+        10.42,
+        25.81
+      ],
+      "radius": 1.85,
+      "free": true,
+      "fill": "$fill",
+      "color": "$fill"
+    },
+    {
+      "shape": [
+        [
+          72.47,
+          12.37
+        ],
+        [
+          75.27,
+          12.37
+        ],
+        [
+          73.87,
+          11.28
+        ]
+      ],
+      "fill": "$ink",
+      "color": "$ink"
+    },
+    {
+      "shape": [
+        [
+          72.47,
+          27.44
+        ],
+        [
+          75.27,
+          27.44
+        ],
+        [
+          73.87,
+          28.52
+        ]
+      ],
+      "fill": "$ink",
+      "color": "$ink"
+    },
+    {
+      "text": "1",
+      "at": [
+        8.55,
+        15.77
+      ],
+      "cap": 2.32,
+      "weight": 800,
+      "color": "$ink"
+    },
+    {
+      "text": "2",
+      "at": [
+        25.04,
+        22.96
+      ],
+      "cap": 2.32,
+      "weight": 800,
+      "color": "$ink"
+    },
+    {
+      "text": "3",
+      "at": [
+        41.29,
+        15.84
+      ],
+      "cap": 2.32,
+      "weight": 800,
+      "color": "$ink"
+    },
+    {
+      "text": "D/W",
+      "at": [
+        57.54,
+        22.65
+      ],
+      "cap": 2.32,
+      "length": 6.69,
+      "weight": 800,
+      "color": "$ink"
+    },
+    {
+      "text": "D/W",
+      "at": [
+        87.09,
+        7.73
+      ],
+      "cap": 2.32,
+      "length": 6.84,
+      "weight": 800,
+      "color": "$ink"
+    },
+    {
+      "text": "CV",
+      "at": [
+        87.01,
+        20.64
+      ],
+      "cap": 2.32,
+      "length": 4.2,
+      "weight": 800,
+      "color": "$ink"
+    },
+    {
+      "text": "L",
+      "at": [
+        99.29,
+        7.81
+      ],
+      "cap": 2.32,
+      "weight": 800,
+      "color": "$ink"
+    },
+    {
+      "text": "R",
+      "at": [
+        99.29,
+        20.64
+      ],
+      "cap": 2.32,
+      "weight": 800,
+      "color": "$ink"
+    },
+    {
+      "text": "L",
+      "at": [
+        111.58,
+        7.81
+      ],
+      "cap": 2.32,
+      "weight": 800,
+      "color": "$onfill"
+    },
+    {
+      "text": "R",
+      "at": [
+        111.58,
+        20.64
+      ],
+      "cap": 2.32,
+      "weight": 800,
+      "color": "$onfill"
+    },
+    {
+      "text": "FX  AID",
+      "at": [
+        58.47,
+        3.09
+      ],
+      "cap": 2.32,
+      "length": 16.48,
+      "weight": 800
+    }
+  ]
+}

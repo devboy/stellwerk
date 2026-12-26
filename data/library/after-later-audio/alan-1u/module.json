@@ -1,0 +1,167 @@
+{
+  "id": "after-later-audio/alan-1u",
+  "manufacturer": "After Later Audio",
+  "model": "Alan 1U",
+  "aliases": ["Turing Machine 1U", "Alan Micro Turing Machine"],
+  "variant": "",
+  "hp": 21,
+  "panelHeightMm": 39.65,
+  "description": "A Turing Machine style shift register sequencer for a 1U row that builds random patterns of CV and pulses and can lock them into loops of two to sixteen steps. It is based on the design by Music Thing Modular.",
+  "does": [
+    "sequencer",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 45,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20251010161013/https://afterlateraudio.com/products/alan-1u-micro-turing-machine",
+    "label": "Maker product page (archived): 45 mA +12V, 20 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "pulse",
+      "label": "PULSE",
+      "xMm": 74,
+      "yMm": 12.7,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "noise",
+      "label": "NOISE",
+      "xMm": 87.55,
+      "yMm": 12.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 120
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 99.55,
+      "yMm": 12.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "clock",
+      "label": "CLOCK",
+      "xMm": 73.95,
+      "yMm": 26.1,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "cv",
+      "label": "CV",
+      "xMm": 87.3,
+      "yMm": 25.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 20
+    }
+  ],
+  "controls": [
+    {
+      "id": "length",
+      "label": "LENGTH",
+      "xMm": 10.85,
+      "yMm": 17.15,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 0,
+      "max": 7,
+      "step": 1,
+      "default": 3,
+      "startDeg": -90,
+      "endDeg": 122,
+      "diameterMm": 9.8,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "mark": "line",
+      "markColor": "#f2f1ec",
+      "grip": "smooth"
+    },
+    {
+      "id": "change",
+      "label": "CHANGE",
+      "xMm": 29.3,
+      "yMm": 15.35,
+      "kind": "knob",
+      "diameterMm": 9.8,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f1ec"
+    },
+    {
+      "id": "write",
+      "label": "WRITE",
+      "xMm": 44.65,
+      "yMm": 15.15,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Down",
+        "Middle",
+        "Up"
+      ],
+      "default": 1
+    },
+    {
+      "id": "scale",
+      "label": "SCALE",
+      "xMm": 58.6,
+      "yMm": 15.15,
+      "kind": "knob",
+      "diameterMm": 9.8,
+      "color": "#232427",
+      "bodyColor": "#232427",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f1ec"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20251010161013/https://afterlateraudio.com/products/alan-1u-micro-turing-machine",
+      "label": "Maker product page (archived): 21 HP, 45 mA +12V / 20 mA -12V, functions and front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.15,
+      "y": 2.9
+    },
+    {
+      "x": 99.3,
+      "y": 2.85
+    },
+    {
+      "x": 7.15,
+      "y": 36.9
+    },
+    {
+      "x": 99.3,
+      "y": 36.8
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
