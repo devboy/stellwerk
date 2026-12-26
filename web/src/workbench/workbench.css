@@ -1,4 +1,4 @@
-.studio { position: relative; height: 100dvh; overflow: hidden; background: var(--night); color: var(--light); font-family: var(--font); -webkit-user-select: none; user-select: none; }
+.studio { position: relative; height: 100dvh; overflow: clip; background: var(--night); color: var(--light); font-family: var(--font); -webkit-user-select: none; user-select: none; }
 .studio :is(input, textarea, [contenteditable]) { -webkit-user-select: text; user-select: text; }
 .rack-surface { position: absolute; inset: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 .top-left, .top-right { position: absolute; z-index: var(--over-sheet); top: 14px; display: flex; align-items: center; gap: var(--gap-2); }
