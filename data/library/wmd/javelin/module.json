@@ -1,0 +1,229 @@
+{
+  "id": "wmd/javelin",
+  "manufacturer": "WMD",
+  "model": "Javelin",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "A digitally controlled envelope generator with accent, looping, three time ranges and a built-in VCA. It suits drum and bass lines where single notes should hit harder than others.",
+  "does": [
+    "modulation",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 93,
+    "minus12Ma": 65,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://docs.wmdevices.com/javelin",
+    "label": "Maker manual, specifications: +12V: 93mA, -12V: 65mA."
+  },
+  "ports": [
+    {
+      "id": "ampCv",
+      "label": "AMP CV",
+      "xMm": 5.3,
+      "yMm": 92.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "attackCv",
+      "label": "ATTACK CV",
+      "xMm": 15.3,
+      "yMm": 92.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "releaseCv",
+      "label": "RELEASE CV",
+      "xMm": 25.4,
+      "yMm": 92.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 5.3,
+      "yMm": 104.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 15.3,
+      "yMm": 104.1,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "accent",
+      "label": "ACCENT",
+      "xMm": 25.4,
+      "yMm": 104.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 5.3,
+      "yMm": 115.0,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 15.3,
+      "yMm": 115.0,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "env",
+      "label": "ENV",
+      "xMm": 25.4,
+      "yMm": 115.0,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "attack",
+      "label": "ATTACK",
+      "xMm": 15.3,
+      "yMm": 17.2,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 15.3,
+      "yMm": 35.9,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "sustain",
+      "label": "SUSTAIN",
+      "xMm": 15.3,
+      "yMm": 54.4,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "release",
+      "label": "RELEASE",
+      "xMm": 15.3,
+      "yMm": 73.3,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "loop",
+      "label": "LOOP",
+      "xMm": 5.1,
+      "yMm": 26.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#f2f2ef",
+      "bezel": "#dcdcd8"
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 25.5,
+      "yMm": 45.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#f2f2ef",
+      "bezel": "#dcdcd8"
+    },
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "xMm": 5.1,
+      "yMm": 63.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#f2f2ef",
+      "bezel": "#dcdcd8"
+    },
+    {
+      "id": "range",
+      "label": "RANGE",
+      "xMm": 25.5,
+      "yMm": 63.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#f2f2ef",
+      "bezel": "#dcdcd8"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wmdevices.com/javelin",
+      "label": "Maker manual: front picture, panel drawing, jacks, controls, width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.8,
+      "y": 3
+    },
+    {
+      "x": 7.8,
+      "y": 125.6
+    }
+  ]
+}

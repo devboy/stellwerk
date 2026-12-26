@@ -1,0 +1,131 @@
+{
+  "id": "erica-synths/pico-trigger",
+  "manufacturer": "Erica Synths",
+  "model": "Pico Trigger",
+  "variant": "",
+  "hp": 3,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Clock and four-channel trigger pattern player with up to 16 steps per channel, shuffle and eight pattern memories. Patterns are drawn in a web page and loaded as audio through the clock jack.",
+  "does": [
+    "sequencer",
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/1321/file_id/17/",
+    "label": "Maker manual and product page: Power consumption +20mA, -5mA"
+  },
+  "ports": [
+    {
+      "id": "clk",
+      "label": "CLK",
+      "xMm": 7.6,
+      "yMm": 49.6,
+      "direction": "both",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "t1",
+      "label": "T1",
+      "xMm": 7.6,
+      "yMm": 64.8,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "t2",
+      "label": "T2",
+      "xMm": 7.6,
+      "yMm": 79.8,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "t3",
+      "label": "T3",
+      "xMm": 7.6,
+      "yMm": 95,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "t4",
+      "label": "T4",
+      "xMm": 7.6,
+      "yMm": 109.8,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "ctrl",
+      "label": "CTRL",
+      "xMm": 7.6,
+      "yMm": 22.4,
+      "kind": "encoder",
+      "diameterMm": 6.6,
+      "color": "#3fa83a",
+      "bodyColor": "#b9bdc0",
+      "capFinish": "clear",
+      "grip": "knurled",
+      "mark": "none"
+    },
+    {
+      "id": "clockSource",
+      "label": "IN/OUT",
+      "xMm": 3.3,
+      "yMm": 36.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OUT",
+        "IN"
+      ],
+      "default": "OUT",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "load",
+      "label": "LOAD",
+      "xMm": 11.4,
+      "yMm": 36.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3,
+      "color": "#141416"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/pico-trigger-19/",
+      "label": "Erica Synths product page: name, width, depth, current, front photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/1321/file_id/17/",
+      "label": "Erica Synths user manual: jacks, controls, signal directions, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

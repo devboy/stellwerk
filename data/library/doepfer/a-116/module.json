@@ -1,0 +1,204 @@
+{
+  "id": "doepfer/a-116",
+  "manufacturer": "Doepfer",
+  "model": "A-116",
+  "aliases": [
+    "A-116 WP",
+    "A-116 VC Waveform Processor"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Waveform processor that mixes a clipped and an asymmetrically amplified copy of the input to make new shapes from plain oscillator waves. Clipping level and symmetry can both be moved by control voltages.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a116.htm",
+    "label": "Maker page: Strombedarf/Current +20mA (+12V) / -20mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "audioIn",
+      "label": "Audio In",
+      "xMm": 6.9,
+      "yMm": 23.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "clippingCvIn",
+      "label": "Clipping CV",
+      "xMm": 6.9,
+      "yMm": 64.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "symmetryCvIn",
+      "label": "Symm. CV",
+      "xMm": 6.9,
+      "yMm": 84.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "audioOut",
+      "label": "Audio Out",
+      "xMm": 6.9,
+      "yMm": 104.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 17,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "Lev.",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.2,
+      "yMm": 23.6
+    },
+    {
+      "id": "clippingLevel",
+      "label": "Clipping Level",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.2,
+      "yMm": 43.9
+    },
+    {
+      "id": "clippingCvAmount",
+      "label": "CCV",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.2,
+      "yMm": 64.3
+    },
+    {
+      "id": "symmetryCvAmount",
+      "label": "SCV",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.2,
+      "yMm": 84.6
+    },
+    {
+      "id": "symmetry",
+      "label": "Sym",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.2,
+      "yMm": 104.9
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a116.htm",
+      "label": "Maker product page: functions, width, depth, current and front picture"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A116_man.pdf",
+      "label": "Maker's manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

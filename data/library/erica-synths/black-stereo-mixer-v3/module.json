@@ -1,0 +1,253 @@
+{
+  "id": "erica-synths/black-stereo-mixer-v3",
+  "manufacturer": "Erica Synths",
+  "model": "Black Stereo Mixer V3",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Compact mixer for four stereo sources with one level knob per pair, signal lamps and a choice of 6 dB boost or left and right merging on the first two channels. Suits modules with stereo outputs, such as effects and clouds of voices.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/436/file_id/266/",
+    "label": "Maker manual and product page: +25mA, -15mA"
+  },
+  "ports": [
+    {
+      "id": "in1L",
+      "label": "IN1 L",
+      "xMm": 7.2,
+      "yMm": 69,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in2L",
+      "label": "IN2 L",
+      "xMm": 19.35,
+      "yMm": 69,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in3L",
+      "label": "IN3 L",
+      "xMm": 31.5,
+      "yMm": 69,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in4L",
+      "label": "IN4 L",
+      "xMm": 43.65,
+      "yMm": 69,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in1R",
+      "label": "IN1 R",
+      "xMm": 7.2,
+      "yMm": 88.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in2R",
+      "label": "IN2 R",
+      "xMm": 19.35,
+      "yMm": 88.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in3R",
+      "label": "IN3 R",
+      "xMm": 31.5,
+      "yMm": 88.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in4R",
+      "label": "IN4 R",
+      "xMm": 43.65,
+      "yMm": 88.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 31.5,
+      "yMm": 109.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 43.65,
+      "yMm": 109.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "LEVEL1",
+      "xMm": 13.4,
+      "yMm": 23.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {
+        "color": "#aeb4ba",
+        "knob": 0.78,
+        "finish": "clear"
+      }
+    },
+    {
+      "id": "level2",
+      "label": "LEVEL2",
+      "xMm": 37.5,
+      "yMm": 23.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {
+        "color": "#aeb4ba",
+        "knob": 0.78,
+        "finish": "clear"
+      }
+    },
+    {
+      "id": "level3",
+      "label": "LEVEL3",
+      "xMm": 13.4,
+      "yMm": 49.35,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {
+        "color": "#aeb4ba",
+        "knob": 0.78,
+        "finish": "clear"
+      }
+    },
+    {
+      "id": "level4",
+      "label": "LEVEL4",
+      "xMm": 37.5,
+      "yMm": 49.35,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {
+        "color": "#aeb4ba",
+        "knob": 0.78,
+        "finish": "clear"
+      }
+    },
+    {
+      "id": "mode1",
+      "label": "M/+6/0 1",
+      "xMm": 7.2,
+      "yMm": 109.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "0",
+        "+6",
+        "M"
+      ],
+      "default": "M",
+      "diameterMm": 9
+    },
+    {
+      "id": "mode2",
+      "label": "M/+6/0 2",
+      "xMm": 19.35,
+      "yMm": 109.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "0",
+        "+6",
+        "M"
+      ],
+      "default": "+6",
+      "diameterMm": 9
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/black-stereo-mixer-v3-382/",
+      "label": "Erica Synths product page: name, width, depth, current, front photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/436/file_id/266/",
+      "label": "Erica Synths user manual: jacks, controls, signal directions, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

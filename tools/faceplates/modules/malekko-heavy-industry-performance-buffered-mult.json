@@ -1,0 +1,145 @@
+{
+ "variants": {
+  "malekko-heavy-industry/performance-buffered-mult": {
+   "panel": "#dcdde0",
+   "ink": "#151518",
+   "finish": "brushed"
+  }
+ },
+ "maker": "",
+ "name": "MLT",
+ "title": {
+  "text": "MLT",
+  "at": [
+   5.1,
+   9.2
+  ],
+  "cap": 3,
+  "length": 8.4,
+  "weight": 800
+ },
+ "sign": {
+  "text": "",
+  "at": [
+   3,
+   121
+  ],
+  "cap": 1,
+  "length": 1
+ },
+ "screwStyle": "hole",
+ "type": {
+  "all": {
+   "weight": 800
+  }
+ },
+ "parts": [
+  {
+   "match": [
+    "jack:*"
+   ],
+   "unnamed": true
+  },
+  {
+   "match": [
+    "split"
+   ],
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "line": [
+    [
+     0,
+     11.4
+    ],
+    [
+     10.16,
+     11.4
+    ]
+   ],
+   "weight": 0.35
+  },
+  {
+   "box": [
+    0.6,
+    15.799999999999999,
+    9.1,
+    9.3
+   ],
+   "radius": 0.1,
+   "weight": "hair"
+  },
+  {
+   "box": [
+    0.6,
+    27.299999999999997,
+    9.1,
+    9.3
+   ],
+   "radius": 0.1,
+   "fill": "$ink"
+  },
+  {
+   "box": [
+    0.6,
+    38.4,
+    9.1,
+    9.3
+   ],
+   "radius": 0.1,
+   "fill": "$ink"
+  },
+  {
+   "box": [
+    0.6,
+    49.4,
+    9.1,
+    9.3
+   ],
+   "radius": 0.1,
+   "fill": "$ink"
+  },
+  {
+   "box": [
+    0.6,
+    60.699999999999996,
+    9.1,
+    9.3
+   ],
+   "radius": 0.1,
+   "weight": "hair"
+  },
+  {
+   "box": [
+    0.6,
+    71.80000000000001,
+    9.1,
+    9.3
+   ],
+   "radius": 0.1,
+   "fill": "$ink"
+  },
+  {
+   "box": [
+    0.6,
+    83.0,
+    9.1,
+    9.3
+   ],
+   "radius": 0.1,
+   "fill": "$ink"
+  },
+  {
+   "box": [
+    0.6,
+    93.2,
+    9.1,
+    9.3
+   ],
+   "radius": 0.1,
+   "fill": "$ink"
+  }
+ ]
+}

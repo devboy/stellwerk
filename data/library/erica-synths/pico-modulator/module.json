@@ -1,0 +1,138 @@
+{
+  "id": "erica-synths/pico-modulator",
+  "manufacturer": "Erica Synths",
+  "model": "Pico Modulator",
+  "variant": "",
+  "hp": 3,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Envelope generator and VCA in one narrow module, switchable between triggered and gated envelopes with linear or logarithmic shape. Without a gate it loops and works as a simple modulation source.",
+  "does": [
+    "modulation",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 28,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/1249/file_id/34/",
+    "label": "Maker manual and product page: Power consumption +28mA, -5mA"
+  },
+  "ports": [
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 7.6,
+      "yMm": 64.8,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "envOut",
+      "label": "ENV OUT",
+      "xMm": 7.6,
+      "yMm": 79.95,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 10.8,
+      "nut": "hex",
+      "turnDeg": 30,
+      "color": "#e9e9e6"
+    },
+    {
+      "id": "vcaIn",
+      "label": "VCA IN",
+      "xMm": 7.6,
+      "yMm": 94.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "vcaOut",
+      "label": "VCA OUT",
+      "xMm": 7.6,
+      "yMm": 109.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 10.8,
+      "nut": "hex",
+      "turnDeg": 30,
+      "color": "#e9e9e6"
+    }
+  ],
+  "controls": [
+    {
+      "id": "attack",
+      "label": "ATTACK",
+      "xMm": 7.6,
+      "yMm": 19.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#1d1e22",
+      "bodyColor": "#141417",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "release",
+      "label": "RELEASE",
+      "xMm": 7.6,
+      "yMm": 34.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#1d1e22",
+      "bodyColor": "#141417",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "shape",
+      "label": "LIN/LOG",
+      "xMm": 4.3,
+      "yMm": 50.1,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LOG",
+        "LIN"
+      ],
+      "default": "LOG",
+      "diameterMm": 4.8,
+      "nut": "round"
+    },
+    {
+      "id": "mode",
+      "label": "GATE/TRIG",
+      "xMm": 10.9,
+      "yMm": 50.1,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "TRIG",
+        "GATE"
+      ],
+      "default": "TRIG",
+      "diameterMm": 4.8,
+      "nut": "round"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/pico-modulator-8/",
+      "label": "Erica Synths product page: name, width, depth, current, front photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/1249/file_id/34/",
+      "label": "Erica Synths user manual: jacks, controls, signal directions, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

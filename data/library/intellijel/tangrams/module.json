@@ -1,0 +1,482 @@
+{
+  "id": "intellijel/tangrams",
+  "manufacturer": "Intellijel",
+  "model": "Tangrams",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Two slider-controlled ADSR envelope generators with VCA inputs, shared cycle and speed controls and a built-in dual-time pulser. The pulser can clock the envelopes or other modules, so it also serves as a rhythmic modulation source.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 66,
+    "minus12Ma": 49,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/tangrams_manual_2026.01.05.pdf",
+    "label": "Maker manual, specifications: Current Draw 66 mA @ +12V, 49 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "pulse",
+      "label": "PULSE",
+      "xMm": 7.25,
+      "yMm": 100.49,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "t1In",
+      "label": "T1",
+      "xMm": 19.07,
+      "yMm": 100.49,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "gateIn1",
+      "label": "GATE 1",
+      "xMm": 30.12,
+      "yMm": 100.49,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "retrig1",
+      "label": "RETRIG 1",
+      "xMm": 41.09,
+      "yMm": 100.49,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "vca1",
+      "label": "VCA 1",
+      "xMm": 52.14,
+      "yMm": 100.49,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "env1",
+      "label": "Envelope 1",
+      "xMm": 63.19,
+      "yMm": 100.49,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "startIn",
+      "label": "START",
+      "xMm": 7.68,
+      "yMm": 113.59,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "t2In",
+      "label": "T2",
+      "xMm": 19.07,
+      "yMm": 113.59,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "gateIn2",
+      "label": "GATE 2",
+      "xMm": 30.12,
+      "yMm": 113.59,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "retrig2",
+      "label": "RETRIG 2",
+      "xMm": 41.09,
+      "yMm": 113.59,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "vca2",
+      "label": "VCA 2",
+      "xMm": 52.14,
+      "yMm": 113.59,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "env2",
+      "label": "Envelope 2",
+      "xMm": 63.19,
+      "yMm": 113.59,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 115
+    }
+  ],
+  "controls": [
+    {
+      "id": "attack1",
+      "label": "A 1",
+      "xMm": 24.47,
+      "yMm": 26.69,
+      "kind": "fader",
+      "diameterMm": 2.4,
+      "color": "#2f3035",
+      "markColor": "#f2f2f2",
+      "capWidthMm": 5.8,
+      "capLengthMm": 6.4,
+      "travelMm": 25.3
+    },
+    {
+      "id": "decay1",
+      "label": "D 1",
+      "xMm": 35.52,
+      "yMm": 26.69,
+      "kind": "fader",
+      "diameterMm": 2.4,
+      "color": "#2f3035",
+      "markColor": "#f2f2f2",
+      "capWidthMm": 5.8,
+      "capLengthMm": 6.4,
+      "travelMm": 25.3
+    },
+    {
+      "id": "sustain1",
+      "label": "S 1",
+      "xMm": 46.48,
+      "yMm": 26.69,
+      "kind": "fader",
+      "diameterMm": 2.4,
+      "color": "#2f3035",
+      "markColor": "#f2f2f2",
+      "capWidthMm": 5.8,
+      "capLengthMm": 6.4,
+      "travelMm": 25.3
+    },
+    {
+      "id": "release1",
+      "label": "R 1",
+      "xMm": 57.53,
+      "yMm": 26.69,
+      "kind": "fader",
+      "diameterMm": 2.4,
+      "color": "#2f3035",
+      "markColor": "#f2f2f2",
+      "capWidthMm": 5.8,
+      "capLengthMm": 6.4,
+      "travelMm": 25.3
+    },
+    {
+      "id": "attack2",
+      "label": "A 2",
+      "xMm": 24.47,
+      "yMm": 72.26,
+      "kind": "fader",
+      "diameterMm": 2.4,
+      "color": "#2f3035",
+      "markColor": "#f2f2f2",
+      "capWidthMm": 5.8,
+      "capLengthMm": 6.4,
+      "travelMm": 25.3
+    },
+    {
+      "id": "decay2",
+      "label": "D 2",
+      "xMm": 35.52,
+      "yMm": 72.26,
+      "kind": "fader",
+      "diameterMm": 2.4,
+      "color": "#2f3035",
+      "markColor": "#f2f2f2",
+      "capWidthMm": 5.8,
+      "capLengthMm": 6.4,
+      "travelMm": 25.3
+    },
+    {
+      "id": "sustain2",
+      "label": "S 2",
+      "xMm": 46.48,
+      "yMm": 72.26,
+      "kind": "fader",
+      "diameterMm": 2.4,
+      "color": "#2f3035",
+      "markColor": "#f2f2f2",
+      "capWidthMm": 5.8,
+      "capLengthMm": 6.4,
+      "travelMm": 25.3
+    },
+    {
+      "id": "release2",
+      "label": "R 2",
+      "xMm": 57.53,
+      "yMm": 72.26,
+      "kind": "fader",
+      "diameterMm": 2.4,
+      "color": "#2f3035",
+      "markColor": "#f2f2f2",
+      "capWidthMm": 5.8,
+      "capLengthMm": 6.4,
+      "travelMm": 25.3
+    },
+    {
+      "id": "t1Cv",
+      "label": "T1 CV amount",
+      "xMm": 7.93,
+      "yMm": 14.56,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.7,
+      "default": 5
+    },
+    {
+      "id": "t1",
+      "label": "T1",
+      "xMm": 10.25,
+      "yMm": 31.53,
+      "kind": "knob",
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "diameterMm": 14.1
+    },
+    {
+      "id": "t2",
+      "label": "T2",
+      "xMm": 10.59,
+      "yMm": 67.76,
+      "kind": "knob",
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "diameterMm": 14.1
+    },
+    {
+      "id": "t2Cv",
+      "label": "T2 CV amount",
+      "xMm": 8.02,
+      "yMm": 84.47,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.7,
+      "default": 5
+    },
+    {
+      "id": "gate1",
+      "label": "Gate button 1",
+      "xMm": 66.61,
+      "yMm": 18.16,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#e0393f",
+      "bezel": "#b3383d"
+    },
+    {
+      "id": "speed1",
+      "label": "Speed 1",
+      "xMm": 66.61,
+      "yMm": 38.98,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SLOW",
+        "F",
+        "MED"
+      ],
+      "default": "SLOW",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "gate2",
+      "label": "Gate button 2",
+      "xMm": 66.61,
+      "yMm": 80.78,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#e0393f",
+      "bezel": "#b3383d"
+    },
+    {
+      "id": "speed2",
+      "label": "Speed 2",
+      "xMm": 66.61,
+      "yMm": 60.65,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SLOW",
+        "F",
+        "MED"
+      ],
+      "default": "SLOW",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "start",
+      "label": "START",
+      "xMm": 10.5,
+      "yMm": 49.52,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#e0393f",
+      "bezel": "#b3383d"
+    },
+    {
+      "id": "source1",
+      "label": "Pulse source 1",
+      "xMm": 24.55,
+      "yMm": 49.43,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "P1",
+        "X",
+        "P2"
+      ],
+      "default": "X",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#dd8a6c",
+      "axis": "horizontal"
+    },
+    {
+      "id": "cycle",
+      "label": "CYCLE / SINGLE",
+      "xMm": 41.09,
+      "yMm": 49.34,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SINGLE",
+        "CYCLE"
+      ],
+      "default": "CYCLE",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "source2",
+      "label": "Pulse source 2",
+      "xMm": 57.62,
+      "yMm": 49.43,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "P1",
+        "X",
+        "P2"
+      ],
+      "default": "X",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#dd8a6c",
+      "axis": "horizontal"
+    },
+    {
+      "id": "pulseOut",
+      "label": "PULSE output",
+      "xMm": 17.27,
+      "yMm": 84.04,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "P2",
+        "P1"
+      ],
+      "default": "P1",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#dd8a6c"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/tangrams/",
+      "label": "Maker product page: width, depth, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/tangrams_manual_2026.01.05.pdf",
+      "label": "Maker manual: jacks and controls, ranges, 14 HP, 35 mm, current"
+    },
+    {
+      "url": "https://intellijel.com/wp-content/uploads/2023/07/Tangrams-3U.png",
+      "label": "Maker front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screwHeads": [
+    {
+      "x": 17.53,
+      "y": 11.74,
+      "diameterMm": 4.0
+    },
+    {
+      "x": 66.36,
+      "y": 11.74,
+      "diameterMm": 4.0
+    }
+  ]
+}

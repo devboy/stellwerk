@@ -1,0 +1,155 @@
+{
+  "id": "doepfer/a-190-2",
+  "manufacturer": "Doepfer",
+  "model": "A-190-2",
+  "aliases": [
+    "A-190-2 Low Cost MIDI-to-CV/Gate Interface",
+    "A-190-2 MIDI-to-CV/Gate Interface"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "MIDI interface with a gate output and four control voltages for note, pitch bend, volume with velocity, and a freely chosen controller. A learn button sets the channel and a knob adds glide to the note voltage.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1902.htm",
+    "label": "Maker page: Strombedarf/Current +50mA (+12V) / -20mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "midiIn",
+      "label": "MIDI In",
+      "xMm": 12.9,
+      "yMm": 23.5,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 16,
+      "turnDeg": 90,
+      "socket": "din-ring",
+      "color": "#1d1e20"
+    },
+    {
+      "id": "gateOut",
+      "label": "Gate",
+      "xMm": 8.7,
+      "yMm": 52.8,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 13,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "noteOut",
+      "label": "CV Note",
+      "xMm": 9,
+      "yMm": 66.1,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 41,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "pitchOut",
+      "label": "CV Pitch",
+      "xMm": 9,
+      "yMm": 79.5,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "velocityOut",
+      "label": "CV V/V",
+      "xMm": 9,
+      "yMm": 92.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 50,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "ctrlOut",
+      "label": "CV Ctr.",
+      "xMm": 9,
+      "yMm": 106.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 43,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "learn",
+      "label": "Learn",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 6.5,
+      "yMm": 39.8,
+      "diameterMm": 4.4,
+      "color": "#232427",
+      "bezel": "#b9bbc0"
+    },
+    {
+      "id": "glide",
+      "label": "Glide",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 12,
+      "color": "#3a3b3e",
+      "bodyColor": "#303134",
+      "grip": "smooth",
+      "faceShare": 0.74,
+      "mark": "bar",
+      "markColor": "#b9bbc0",
+      "skirt": {
+        "color": "#a9abb0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 20,
+      "yMm": 39.8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1902.htm",
+      "label": "Maker product page: functions, width, depth, current and front picture"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A190_2_man.pdf",
+      "label": "Maker's manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

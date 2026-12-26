@@ -1,0 +1,237 @@
+{
+  "id": "intellijel/plog",
+  "manufacturer": "Intellijel",
+  "model": "Plog",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 29,
+  "description": "Two three-input Boolean logic channels, each switchable between six gate functions by button or voltage, plus a toggle flip-flop and a data flip-flop. It suits gate and clock processing, division and pattern variation.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 55,
+    "minus12Ma": 11,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/plog_manual.pdf",
+    "label": "Maker manual, specifications: Current Draw 55mA @ +12V, 11mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "typeA",
+      "label": "TYPE A",
+      "xMm": 6.18,
+      "yMm": 51.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "typeB",
+      "label": "TYPE B",
+      "xMm": 20.23,
+      "yMm": 51.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "toggleIn",
+      "label": "TOGGLE",
+      "xMm": 34.2,
+      "yMm": 51.4,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "xA",
+      "label": "X A",
+      "xMm": 6.18,
+      "yMm": 68.28,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "yA",
+      "label": "Y A",
+      "xMm": 6.18,
+      "yMm": 82.41,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "zA",
+      "label": "Z A",
+      "xMm": 6.18,
+      "yMm": 96.63,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "xB",
+      "label": "X B",
+      "xMm": 20.23,
+      "yMm": 68.28,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "yB",
+      "label": "Y B",
+      "xMm": 20.23,
+      "yMm": 82.41,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "zB",
+      "label": "Z B",
+      "xMm": 20.23,
+      "yMm": 96.63,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outA",
+      "label": "OUT A",
+      "xMm": 6.18,
+      "yMm": 113.25,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outB",
+      "label": "OUT B",
+      "xMm": 20.23,
+      "yMm": 113.25,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outT",
+      "label": "OUT T",
+      "xMm": 34.2,
+      "yMm": 68.28,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "clk",
+      "label": "CLK",
+      "xMm": 34.2,
+      "yMm": 82.41,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "data",
+      "label": "DATA",
+      "xMm": 34.2,
+      "yMm": 96.63,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outD",
+      "label": "OUT D",
+      "xMm": 34.2,
+      "yMm": 113.25,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "type",
+      "label": "TYPE (LOAD)",
+      "xMm": 5.41,
+      "yMm": 13.36,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#f6f6f2",
+      "bezel": "#d4d5d8"
+    },
+    {
+      "id": "out",
+      "label": "OUT (SAVE)",
+      "xMm": 35.14,
+      "yMm": 13.36,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#f6f6f2",
+      "bezel": "#d4d5d8"
+    },
+    {
+      "id": "typeACv",
+      "label": "TYPE A CV",
+      "xMm": 6.18,
+      "yMm": 36.84,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.7
+    },
+    {
+      "id": "typeBCv",
+      "label": "TYPE B CV",
+      "xMm": 20.23,
+      "yMm": 36.84,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.7
+    },
+    {
+      "id": "toggle",
+      "label": "Toggle button",
+      "xMm": 34.2,
+      "yMm": 37.44,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#e0393f",
+      "bezel": "#b3383d"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/legacy/",
+      "label": "Maker legacy modules page: front picture"
+    },
+    {
+      "url": "https://intellijel.com/wp-content/uploads/2018/07/Plog-2018.jpg",
+      "label": "Maker front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/plog_manual.pdf",
+      "label": "Maker manual: jacks and controls, normals, 8 HP, 29 mm, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

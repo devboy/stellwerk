@@ -1,0 +1,234 @@
+{
+  "id": "doepfer/a-138d",
+  "manufacturer": "Doepfer",
+  "model": "A-138d",
+  "aliases": [
+    "A-138d CFX",
+    "A-138d Crossfader / Effect Insert",
+    "A138d"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Manual crossfader for two signals that also serves as an insert for outside effect units, with quarter-inch send and return, send attenuator and return amplifier. A switch mutes either side.",
+  "does": [
+    "mixer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a138d.htm",
+    "label": "Maker page: Strombedarf/Current +20mA (+12V) / -20mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "mixOut1",
+      "label": "Mix Out 1",
+      "xMm": 7.2,
+      "yMm": 17,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "mixOut2",
+      "label": "Mix Out 2",
+      "xMm": 7.2,
+      "yMm": 30.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 52,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 7.2,
+      "yMm": 44.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 6,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in1Thru",
+      "label": "In 1 (2)",
+      "xMm": 7.2,
+      "yMm": 64.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 16,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 7.3,
+      "yMm": 78.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 40,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in2Thru",
+      "label": "In 2 (2)",
+      "xMm": 7.2,
+      "yMm": 91.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 24,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "fxSend",
+      "label": "FX Send",
+      "xMm": 10.2,
+      "yMm": 108.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 17.4,
+      "sleeveColor": "#27272a",
+      "socket": "6.35",
+      "nutColor": "#1b1c1e",
+      "nut": "hex",
+      "turnDeg": 14
+    },
+    {
+      "id": "fxReturn",
+      "label": "FX Return",
+      "xMm": 29.9,
+      "yMm": 108.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 17.4,
+      "sleeveColor": "#27272a",
+      "socket": "6.35",
+      "nutColor": "#1b1c1e",
+      "nut": "hex",
+      "turnDeg": 12
+    }
+  ],
+  "controls": [
+    {
+      "id": "crossfade",
+      "label": "CF",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.4,
+      "yMm": 23.8,
+      "default": 5
+    },
+    {
+      "id": "mute",
+      "label": "Mute",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "1",
+        "off",
+        "2"
+      ],
+      "default": "off",
+      "xMm": 21.4,
+      "yMm": 44.1,
+      "diameterMm": 6.6,
+      "axis": "horizontal",
+      "nut": "round"
+    },
+    {
+      "id": "atten",
+      "label": "Atten.",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.4,
+      "yMm": 64.5
+    },
+    {
+      "id": "amp",
+      "label": "Amp.",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.4,
+      "yMm": 84.8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a138d.htm",
+      "label": "Maker product page: functions, width, depth, current and front picture"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A138d_man.pdf",
+      "label": "Maker's manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

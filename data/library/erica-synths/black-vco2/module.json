@@ -1,0 +1,285 @@
+{
+  "id": "erica-synths/black-vco2",
+  "manufacturer": "Erica Synths",
+  "model": "Black VCO2",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Analogue oscillator with sine, triangle, saw, pulse and sub outputs at once, a saw shaper and two built-in modulation LFOs. A wide-ranging main voice that reaches from clean tones to thick animated ones.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 71,
+    "minus12Ma": 62,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/492/file_id/378/",
+    "label": "Maker manual and product page: 71mA@+12V, 62mA@-12V without the expander"
+  },
+  "screwHeads": [
+    {
+      "x": 30.5,
+      "y": 41.3,
+      "diameterMm": 2.3,
+      "color": "#8f8d88",
+      "drive": "slot"
+    }
+  ],
+  "ports": [
+    {
+      "id": "vOct",
+      "label": "1V/OCT",
+      "xMm": 8.4,
+      "yMm": 94.7,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "fmIn",
+      "label": "FM IN",
+      "xMm": 19.45,
+      "yMm": 94.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "sawCv",
+      "label": "SAW CV",
+      "xMm": 30.5,
+      "yMm": 94.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "pwmCv",
+      "label": "PWM CV",
+      "xMm": 41.55,
+      "yMm": 94.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 52.6,
+      "yMm": 94.7,
+      "direction": "in",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "sine",
+      "label": "SINE",
+      "xMm": 8.4,
+      "yMm": 109.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "tri",
+      "label": "TRI",
+      "xMm": 19.45,
+      "yMm": 109.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "saw",
+      "label": "SAW",
+      "xMm": 30.5,
+      "yMm": 109.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "pulse",
+      "label": "PULSE",
+      "xMm": 41.55,
+      "yMm": 109.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "sub",
+      "label": "SUB",
+      "xMm": 52.6,
+      "yMm": 109.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "tune",
+      "label": "TUNE",
+      "xMm": 30.5,
+      "yMm": 23.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 27,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {
+        "color": "#aeb4ba",
+        "knob": 0.78,
+        "finish": "clear"
+      }
+    },
+    {
+      "id": "fmMode",
+      "label": "FM LIN/EXP",
+      "xMm": 8.4,
+      "yMm": 23.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "EXP",
+        "LIN"
+      ],
+      "default": "LIN",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "modSelect",
+      "label": "MOD SAW/PWM",
+      "xMm": 52.6,
+      "yMm": 23.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "PWM",
+        "SAW+PWM",
+        "SAW"
+      ],
+      "default": "SAW",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "pulseWidth",
+      "label": "PULSE WIDTH",
+      "xMm": 15.2,
+      "yMm": 49.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {
+        "color": "#aeb4ba",
+        "knob": 0.78,
+        "finish": "clear"
+      }
+    },
+    {
+      "id": "octave",
+      "label": "OCTAVE",
+      "xMm": 45.6,
+      "yMm": 49.2,
+      "kind": "switch",
+      "default": 0,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {
+        "color": "#aeb4ba",
+        "knob": 0.78,
+        "finish": "clear"
+      },
+      "physicalType": "rotary-selector",
+      "min": -3,
+      "max": 3,
+      "step": 1,
+      "startDeg": -90,
+      "endDeg": 90
+    },
+    {
+      "id": "cvAmount",
+      "label": "FM/PWM CV",
+      "xMm": 15.4,
+      "yMm": 75.5,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {
+        "color": "#aeb4ba",
+        "knob": 0.78,
+        "finish": "clear"
+      }
+    },
+    {
+      "id": "sawShape",
+      "label": "SAWSHAPE",
+      "xMm": 45.6,
+      "yMm": 75.5,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {
+        "color": "#aeb4ba",
+        "knob": 0.78,
+        "finish": "clear"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/black-vco2-1069/",
+      "label": "Erica Synths product page: name, width, depth, current, front photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/492/file_id/378/",
+      "label": "Erica Synths user manual: jacks, controls, signal directions, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,281 @@
+{
+  "id": "nano-modules/ona",
+  "manufacturer": "NANO Modules",
+  "model": "ONA",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "An analog oscillator that also runs as an LFO, with eight outputs at once: the classic waveforms, two mixes with a variable pulse and two sub-octaves. Linear or exponential FM, sync and pulse width control make it a full voice source in a narrow space.",
+  "does": [
+    "source",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://nanoindustri.es/wp-content/uploads/2021/10/ONA-Manual.pdf",
+    "label": "Maker quick guide: 50 mA +12V / 30 mA -12V / 0 mA +5V"
+  },
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 3.2
+    },
+    {
+      "x": 33,
+      "y": 125.4
+    }
+  ],
+  "ports": [
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 5.6,
+      "yMm": 83.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": -32
+    },
+    {
+      "id": "oct",
+      "label": "OCT",
+      "xMm": 15.3,
+      "yMm": 83.2,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 15
+    },
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 25.5,
+      "yMm": 83.2,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 77
+    },
+    {
+      "id": "pw",
+      "label": "PW",
+      "xMm": 35.1,
+      "yMm": 83.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 39
+    },
+    {
+      "id": "complex1",
+      "label": "Complex 1",
+      "xMm": 5.6,
+      "yMm": 95.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": -61
+    },
+    {
+      "id": "complex2",
+      "label": "Complex 2",
+      "xMm": 15.3,
+      "yMm": 95.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": -9
+    },
+    {
+      "id": "sub1",
+      "label": "Sub -1 octave",
+      "xMm": 25.5,
+      "yMm": 95.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 12
+    },
+    {
+      "id": "sub2",
+      "label": "Sub -2 octave",
+      "xMm": 35.1,
+      "yMm": 95.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 63
+    },
+    {
+      "id": "sine",
+      "label": "Sine",
+      "xMm": 5.6,
+      "yMm": 108.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": -64
+    },
+    {
+      "id": "triangle",
+      "label": "Triangle",
+      "xMm": 15.3,
+      "yMm": 108.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": -73
+    },
+    {
+      "id": "saw",
+      "label": "Saw",
+      "xMm": 25.5,
+      "yMm": 108.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": -10
+    },
+    {
+      "id": "pulse",
+      "label": "Pulse",
+      "xMm": 35.1,
+      "yMm": 108.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 40
+    }
+  ],
+  "controls": [
+    {
+      "id": "octave",
+      "label": "OCT",
+      "xMm": 20.6,
+      "yMm": 17.9,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 0,
+      "max": 7,
+      "step": 1,
+      "default": 3,
+      "startDeg": -112,
+      "endDeg": 112,
+      "diameterMm": 17,
+      "color": "#141517",
+      "bodyColor": "#141517",
+      "grip": "scalloped",
+      "flutes": 7,
+      "skirt": {
+        "color": "#141517",
+        "knob": 0.76
+      },
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "fmMode",
+      "label": "FM mode",
+      "xMm": 7.9,
+      "yMm": 37,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "EXP",
+        "LIN"
+      ],
+      "default": "EXP",
+      "diameterMm": 5.6
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 32.7,
+      "yMm": 37,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LFO",
+        "VCO"
+      ],
+      "default": "VCO",
+      "diameterMm": 5.6
+    },
+    {
+      "id": "fine",
+      "label": "FINE",
+      "xMm": 19.9,
+      "yMm": 49.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#eeeeea",
+      "bodyColor": "#eeeeea",
+      "grip": "notched",
+      "mark": "line",
+      "markColor": "#17181a",
+      "capFinish": "plastic",
+      "flutes": 8,
+      "faceShare": 0.92
+    },
+    {
+      "id": "fmAmount",
+      "label": "FM amount",
+      "xMm": 7.7,
+      "yMm": 67.9,
+      "kind": "knob",
+      "diameterMm": 6.2,
+      "color": "#17181a",
+      "bodyColor": "#17181a",
+      "mark": "line",
+      "markColor": "#f4f4f0",
+      "grip": "smooth"
+    },
+    {
+      "id": "pw",
+      "label": "PW",
+      "xMm": 32.9,
+      "yMm": 67.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.2,
+      "color": "#17181a",
+      "bodyColor": "#17181a",
+      "mark": "line",
+      "markColor": "#f4f4f0",
+      "grip": "smooth"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://nanoindustri.es/product/ona",
+      "label": "Maker product page: functions, waveforms, 8 HP, 20 mm depth, current"
+    },
+    {
+      "url": "https://nanoindustri.es/wp-content/uploads/2021/10/ONA-Manual.pdf",
+      "label": "Maker quick guide: controls, ranges, jacks, current"
+    },
+    {
+      "url": "https://nanoindustri.es/wp-content/uploads/2021/06/ONA-Textura-WEB.jpg",
+      "label": "Maker front picture: panel layout and print"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

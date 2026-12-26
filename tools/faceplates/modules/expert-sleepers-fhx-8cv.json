@@ -1,0 +1,120 @@
+{
+ "variants": {
+  "expert-sleepers/fhx-8cv": {
+   "panel": "#17191c",
+   "ink": "#ecedf0",
+   "screw": "#3a3c40",
+   "metal": "#a9adb3",
+   "hole": "#07080a",
+   "finish": "brushed"
+  }
+ },
+ "maker": "",
+ "name": "",
+ "title": {
+  "text": "expert",
+  "at": [
+   10.16,
+   116.6
+  ],
+  "cap": 1.9,
+  "length": 7.4,
+  "weight": 500
+ },
+ "sign": {
+  "text": "",
+  "at": [
+   18,
+   60
+  ],
+  "cap": 1,
+  "length": 1
+ },
+ "screwStyle": "oval",
+ "parts": [
+  {
+   "match": "out1",
+   "label": "1",
+   "at": "left",
+   "gap": 1.7,
+   "labelCap": 3.3
+  },
+  {
+   "match": "out2",
+   "label": "2",
+   "at": "left",
+   "gap": 1.7,
+   "labelCap": 3.3
+  },
+  {
+   "match": "out3",
+   "label": "3",
+   "at": "left",
+   "gap": 1.7,
+   "labelCap": 3.3
+  },
+  {
+   "match": "out4",
+   "label": "4",
+   "at": "left",
+   "gap": 1.7,
+   "labelCap": 3.3
+  },
+  {
+   "match": "out5",
+   "label": "5",
+   "at": "left",
+   "gap": 1.7,
+   "labelCap": 3.3
+  },
+  {
+   "match": "out6",
+   "label": "6",
+   "at": "left",
+   "gap": 1.7,
+   "labelCap": 3.3
+  },
+  {
+   "match": "out7",
+   "label": "7",
+   "at": "left",
+   "gap": 1.7,
+   "labelCap": 3.3
+  },
+  {
+   "match": "out8",
+   "label": "8",
+   "at": "left",
+   "gap": 1.7,
+   "labelCap": 3.3
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "text": "sleepers",
+   "at": [
+    10.16,
+    119.4
+   ],
+   "cap": 1.9,
+   "length": 10.4,
+   "weight": 500
+  },
+  {
+   "text": "FHX-8CV",
+   "at": [
+    10.16,
+    121.9
+   ],
+   "cap": 1.9,
+   "length": 11.4,
+   "weight": 500
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ }
+}

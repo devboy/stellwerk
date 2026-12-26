@@ -1,0 +1,292 @@
+{
+  "id": "wmd/fracture",
+  "manufacturer": "WMD",
+  "model": "Fracture",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "A percussion voice that fires bursts of tiny samples, covering everything from drum machine claps to a whole crowd applauding. CV inputs, an infinite mode and stereo outputs with reverb make it just as usable for textures.",
+  "does": [
+    "drum",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 61,
+    "minus12Ma": 17,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://docs.wmdevices.com/fracture",
+    "label": "Maker manual, specifications: +12V: 61mA, -12V: 17mA."
+  },
+  "ports": [
+    {
+      "id": "spreadCv",
+      "label": "SPREAD CV",
+      "xMm": 5.0,
+      "yMm": 88.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "freqCv",
+      "label": "FREQ CV",
+      "xMm": 15.0,
+      "yMm": 88.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "densityCv",
+      "label": "DENSITY CV",
+      "xMm": 25.3,
+      "yMm": 88.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "reverbCv",
+      "label": "REVERB CV",
+      "xMm": 35.5,
+      "yMm": 88.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "surfaceCv",
+      "label": "SURFACE CV",
+      "xMm": 5.0,
+      "yMm": 101.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "decayCv",
+      "label": "DECAY CV",
+      "xMm": 15.0,
+      "yMm": 101.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 25.3,
+      "yMm": 101.6,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 35.5,
+      "yMm": 101.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 5.0,
+      "yMm": 114.1,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "tick",
+      "label": "TICK",
+      "xMm": 15.0,
+      "yMm": 114.1,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "inf",
+      "label": "INF",
+      "xMm": 25.3,
+      "yMm": 114.1,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 35.5,
+      "yMm": 114.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "surface",
+      "label": "SURFACE",
+      "xMm": 10.1,
+      "yMm": 16.1,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "spread",
+      "label": "SPREAD",
+      "xMm": 30.6,
+      "yMm": 16.1,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 10,
+      "yMm": 41.7,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 30.6,
+      "yMm": 41.7,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "density",
+      "label": "DENSITY",
+      "xMm": 10,
+      "yMm": 70.1,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "reverb",
+      "label": "REVERB R/H",
+      "xMm": 30.4,
+      "yMm": 70.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "button",
+      "label": "Button",
+      "xMm": 20.3,
+      "yMm": 11.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#1c1d20"
+    },
+    {
+      "id": "tail",
+      "label": "TAIL",
+      "xMm": 10.1,
+      "yMm": 55.5,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "default": "1",
+      "diameterMm": 3,
+      "axis": "horizontal",
+      "travelMm": 6.6,
+      "capWidthMm": 3.2,
+      "capLengthMm": 3,
+      "color": "#141415"
+    },
+    {
+      "id": "punch",
+      "label": "PUNCH",
+      "xMm": 30.6,
+      "yMm": 55.5,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "default": "1",
+      "diameterMm": 3,
+      "axis": "horizontal",
+      "travelMm": 6.6,
+      "capWidthMm": 3.2,
+      "capLengthMm": 3,
+      "color": "#141415"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wmdevices.com/fracture",
+      "label": "Maker manual: front picture, panel drawing, jacks, controls, width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 3
+    },
+    {
+      "x": 7.7,
+      "y": 125.5
+    }
+  ]
+}

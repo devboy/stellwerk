@@ -1,0 +1,264 @@
+{
+ "variants": {
+  "erica-synths/pico-modulator": {
+   "panel": "#111114",
+   "ink": "#eeeeea",
+   "red": "#d8323a",
+   "green": "#35b05a",
+   "redOff": "#6e1a22",
+   "greenOff": "#2f7a52",
+   "finish": "satin"
+  }
+ },
+ "screwStyle": "oval",
+ "title": {
+  "text": "MOD",
+  "at": [
+   7.6,
+   8.4
+  ],
+  "cap": 2.7,
+  "length": 8,
+  "weight": 700
+ },
+ "sign": {
+  "at": [
+   7.6,
+   12.3
+  ],
+  "cap": 1.15
+ },
+ "parts": [
+  {
+   "match": "jack:*",
+   "unnamed": true
+  },
+  {
+   "match": "knob:*",
+   "unnamed": true
+  },
+  {
+   "match": "toggle:*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 11.55,
+   "y": 57,
+   "d": 2,
+   "color": "$greenOff"
+  },
+  {
+   "x": 11.55,
+   "y": 71.8,
+   "d": 2,
+   "color": "$redOff"
+  }
+ ],
+ "print": [
+  {
+   "arc": "attack",
+   "r": 4.5,
+   "from": -146.5,
+   "to": -117.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "attack",
+   "r": 4.5,
+   "from": -102.5,
+   "to": -73.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "attack",
+   "r": 4.5,
+   "from": -58.5,
+   "to": -29.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "attack",
+   "r": 4.5,
+   "from": -14.5,
+   "to": 14.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "attack",
+   "r": 4.5,
+   "from": 29.5,
+   "to": 58.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "attack",
+   "r": 4.5,
+   "from": 73.5,
+   "to": 102.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "attack",
+   "r": 4.5,
+   "from": 117.5,
+   "to": 146.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "release",
+   "r": 4.5,
+   "from": -146.5,
+   "to": -117.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "release",
+   "r": 4.5,
+   "from": -102.5,
+   "to": -73.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "release",
+   "r": 4.5,
+   "from": -58.5,
+   "to": -29.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "release",
+   "r": 4.5,
+   "from": -14.5,
+   "to": 14.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "release",
+   "r": 4.5,
+   "from": 29.5,
+   "to": 58.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "release",
+   "r": 4.5,
+   "from": 73.5,
+   "to": 102.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "release",
+   "r": 4.5,
+   "from": 117.5,
+   "to": 146.5,
+   "weight": 0.65
+  },
+  {
+   "text": "ATTACK",
+   "at": [
+    7.6,
+    25.8
+   ],
+   "cap": 1.8,
+   "length": 9.4
+  },
+  {
+   "text": "RELEASE",
+   "at": [
+    7.6,
+    40.9
+   ],
+   "cap": 1.8,
+   "length": 10.2
+  },
+  {
+   "text": "LIN",
+   "at": [
+    4.3,
+    45.9
+   ],
+   "cap": 1.8,
+   "length": 3.4
+  },
+  {
+   "text": "LOG",
+   "at": [
+    4.3,
+    54.1
+   ],
+   "cap": 1.8,
+   "length": 4
+  },
+  {
+   "text": "GATE",
+   "at": [
+    10.9,
+    45.9
+   ],
+   "cap": 1.8,
+   "length": 5.2
+  },
+  {
+   "text": "TRIG",
+   "at": [
+    10.9,
+    54.1
+   ],
+   "cap": 1.8,
+   "length": 4.8
+  },
+  {
+   "text": "GATE",
+   "at": [
+    6.6,
+    71.6
+   ],
+   "cap": 1.8,
+   "length": 6
+  },
+  {
+   "text": "ENV OUT",
+   "at": [
+    7.6,
+    87.2
+   ],
+   "cap": 1.8,
+   "length": 10.4
+  },
+  {
+   "text": "VCA IN",
+   "at": [
+    7.6,
+    101.4
+   ],
+   "cap": 1.8,
+   "length": 8.2
+  },
+  {
+   "text": "VCA OUT",
+   "at": [
+    7.6,
+    116.9
+   ],
+   "cap": 1.8,
+   "length": 10.4
+  },
+  {
+   "text": "pico",
+   "at": [
+    7.6,
+    121
+   ],
+   "cap": 3,
+   "length": 9.6,
+   "weight": 800
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ }
+}

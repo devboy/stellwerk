@@ -1,0 +1,340 @@
+{
+  "id": "doepfer/a-138i",
+  "manufacturer": "Doepfer",
+  "model": "A-138i",
+  "aliases": [
+    "A138i",
+    "A-138i Interrupting Mixer"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Four-channel DC-coupled mixer for audio or control voltages with a mute switch on every input. Each channel has its own output, two channels have a second one that leaves them in the mix, and the sum comes out twice.",
+  "does": [
+    "mixer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a138i.htm",
+    "label": "Maker page: Strombedarf/Current +10mA (+12V) / -10mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 5.6,
+      "yMm": 78.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 18,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "singleA1",
+      "label": "Single Out A 1",
+      "xMm": 15.4,
+      "yMm": 78.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 107,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "singleB1",
+      "label": "Single Out B 1",
+      "xMm": 25.6,
+      "yMm": 78.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 72,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 5.6,
+      "yMm": 90.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 80,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "singleA2",
+      "label": "Single Out A 2",
+      "xMm": 15.4,
+      "yMm": 90.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "singleB2",
+      "label": "Single Out B 2",
+      "xMm": 25.6,
+      "yMm": 90.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 84,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in3",
+      "label": "In 3",
+      "xMm": 5.6,
+      "yMm": 101.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 12,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "singleA3",
+      "label": "Single Out A 3",
+      "xMm": 15.4,
+      "yMm": 101.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 87,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "mix1",
+      "label": "Mix Out 1",
+      "xMm": 25.6,
+      "yMm": 101.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 136,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in4",
+      "label": "In 4",
+      "xMm": 5.6,
+      "yMm": 112.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 154,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "singleA4",
+      "label": "Single Out A 4",
+      "xMm": 15.4,
+      "yMm": 112.7,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 23,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "mix2",
+      "label": "Mix Out 2",
+      "xMm": 25.6,
+      "yMm": 112.7,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 176,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "Lev.1",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.74,
+      "mark": "bar",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 9.3,
+      "yMm": 18.5
+    },
+    {
+      "id": "mute1",
+      "label": "Mute 1",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "on",
+        "off"
+      ],
+      "default": "on",
+      "xMm": 25,
+      "yMm": 18.5,
+      "diameterMm": 6.6,
+      "nut": "round"
+    },
+    {
+      "id": "level2",
+      "label": "Lev.2",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.74,
+      "mark": "bar",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 9.3,
+      "yMm": 33.8
+    },
+    {
+      "id": "mute2",
+      "label": "Mute 2",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "on",
+        "off"
+      ],
+      "default": "on",
+      "xMm": 25,
+      "yMm": 33.8,
+      "diameterMm": 6.6,
+      "nut": "round"
+    },
+    {
+      "id": "level3",
+      "label": "Lev.3",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.74,
+      "mark": "bar",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 9.3,
+      "yMm": 49.3
+    },
+    {
+      "id": "mute3",
+      "label": "Mute 3",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "on",
+        "off"
+      ],
+      "default": "on",
+      "xMm": 25,
+      "yMm": 49.3,
+      "diameterMm": 6.6,
+      "nut": "round"
+    },
+    {
+      "id": "level4",
+      "label": "Lev.4",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11.6,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.74,
+      "mark": "bar",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 9.3,
+      "yMm": 64.7
+    },
+    {
+      "id": "mute4",
+      "label": "Mute 4",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "on",
+        "off"
+      ],
+      "default": "on",
+      "xMm": 25,
+      "yMm": 64.7,
+      "diameterMm": 6.6,
+      "nut": "round"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a138i.htm",
+      "label": "Maker product page: functions, width, depth, current and front picture"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A138i_man.pdf",
+      "label": "Maker's manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

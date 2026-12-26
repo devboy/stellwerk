@@ -1,0 +1,256 @@
+{
+  "id": "erica-synths/fusion-delay-flanger-vintage-ensemble",
+  "manufacturer": "Erica Synths",
+  "model": "Fusion Delay/Flanger/Vintage Ensemble",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Analogue bucket-brigade delay with valve overdrive in its output and feedback, covering flanging, short and longer echoes and a stereo ensemble sound. A low-pass control darkens it down to sub-bass textures.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 35,
+    "minus12Ma": 185,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/937/file_id/60/",
+    "label": "Maker manual: 35mA@+12V, 185mA@-12V from the eurorack supply (product page: 170mA@-12V; -250mA for a few seconds at start-up; less on -12V with the optional 6VAC heater supply)"
+  },
+  "screens": [
+    {
+      "x": 43,
+      "y": 25.4,
+      "width": 15.8,
+      "height": 40,
+      "color": "#12291c"
+    }
+  ],
+  "ports": [
+    {
+      "id": "input",
+      "label": "INPUT",
+      "xMm": 11.2,
+      "yMm": 112.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cvIn",
+      "label": "CV IN",
+      "xMm": 25.4,
+      "yMm": 112.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "lOut",
+      "label": "L OUT",
+      "xMm": 76.8,
+      "yMm": 112.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "rOut",
+      "label": "R OUT",
+      "xMm": 90.8,
+      "yMm": 112.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "modFreq",
+      "label": "MOD. FREQ",
+      "xMm": 17.1,
+      "yMm": 24.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {
+        "color": "#aeb4ba",
+        "knob": 0.78,
+        "finish": "clear"
+      }
+    },
+    {
+      "id": "overdrive",
+      "label": "OVERDRIVE",
+      "xMm": 17.1,
+      "yMm": 49.35,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {
+        "color": "#aeb4ba",
+        "knob": 0.78,
+        "finish": "clear"
+      }
+    },
+    {
+      "id": "inLevel",
+      "label": "IN LEVEL",
+      "xMm": 17.1,
+      "yMm": 74.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {
+        "color": "#aeb4ba",
+        "knob": 0.78,
+        "finish": "clear"
+      }
+    },
+    {
+      "id": "delayTime",
+      "label": "DELAY TIME",
+      "xMm": 84.5,
+      "yMm": 24.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {
+        "color": "#aeb4ba",
+        "knob": 0.78,
+        "finish": "clear"
+      }
+    },
+    {
+      "id": "feedback",
+      "label": "FEEDBACK",
+      "xMm": 84.5,
+      "yMm": 49.35,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {
+        "color": "#aeb4ba",
+        "knob": 0.78,
+        "finish": "clear"
+      }
+    },
+    {
+      "id": "colour",
+      "label": "COLOUR",
+      "xMm": 84.5,
+      "yMm": 74.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {
+        "color": "#aeb4ba",
+        "knob": 0.78,
+        "finish": "clear"
+      }
+    },
+    {
+      "id": "cvLevel",
+      "label": "CV LEVEL",
+      "xMm": 35.4,
+      "yMm": 94,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {
+        "color": "#aeb4ba",
+        "knob": 0.78,
+        "finish": "clear"
+      }
+    },
+    {
+      "id": "dryWet",
+      "label": "DRY/WET",
+      "xMm": 66.5,
+      "yMm": 94,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {
+        "color": "#aeb4ba",
+        "knob": 0.78,
+        "finish": "clear"
+      }
+    },
+    {
+      "id": "range",
+      "label": "LONG/SHORT",
+      "xMm": 72.2,
+      "yMm": 36,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SHORT",
+        "LONG"
+      ],
+      "default": "SHORT",
+      "diameterMm": 8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/fusion-delay-flanger-vintage-ensemble-36/",
+      "label": "Erica Synths product page: name, width, depth, current, front photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/937/file_id/60/",
+      "label": "Erica Synths user manual: jacks, controls, signal directions, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

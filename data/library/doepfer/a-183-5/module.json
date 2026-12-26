@@ -1,0 +1,219 @@
+{
+  "id": "doepfer/a-183-5",
+  "manufacturer": "Doepfer",
+  "model": "A-183-5",
+  "aliases": [
+    "A183-5 Atten.",
+    "A-183-5 Quad Attenuator"
+  ],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "Four passive attenuators in a narrow panel, each with its own input, output and level knob. It tames a signal or control voltage without needing any power.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 5,
+      "yMm": 78.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 15.1,
+      "yMm": 78.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 105,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 5,
+      "yMm": 89.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 65,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 15.1,
+      "yMm": 89.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 140,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in3",
+      "label": "In 3",
+      "xMm": 5,
+      "yMm": 101.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 100,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out3",
+      "label": "Out 3",
+      "xMm": 15.1,
+      "yMm": 101.1,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 175,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in4",
+      "label": "In 4",
+      "xMm": 5,
+      "yMm": 112,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 135,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out4",
+      "label": "Out 4",
+      "xMm": 15.1,
+      "yMm": 112,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.6,
+      "nut": "slotted",
+      "turnDeg": 210,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "Lev.1",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 8.3,
+      "yMm": 18.5
+    },
+    {
+      "id": "level2",
+      "label": "Lev.2",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 8.3,
+      "yMm": 33.7
+    },
+    {
+      "id": "level3",
+      "label": "Lev.3",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 8.3,
+      "yMm": 48.8
+    },
+    {
+      "id": "level4",
+      "label": "Lev.4",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 11,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "grip": "smooth",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      },
+      "xMm": 8.3,
+      "yMm": 64.1
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1835.htm",
+      "label": "Maker product page: functions, width, depth and current where stated, front pictures"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

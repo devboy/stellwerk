@@ -1,0 +1,105 @@
+{
+  "id": "meng-qi-music/dplpg",
+  "manufacturer": "Meng Qi Music",
+  "model": "DPLPG",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 23,
+  "description": "Two passive low pass gates built on vactrols that need no power: a trigger at the CV input opens one with a natural, ringing decay. They also serve as simple VCAs for blank spaces in a case.",
+  "does": [
+    "filter",
+    "mixer"
+  ],
+  "passive": true,
+  "screws": [
+    {
+      "x": 7.52,
+      "y": 3
+    },
+    {
+      "x": 7.52,
+      "y": 125.5
+    }
+  ],
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 4.98,
+      "yMm": 17.06,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 9
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 4.98,
+      "yMm": 32.29,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 3
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 4.98,
+      "yMm": 55.98,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 6
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 4.98,
+      "yMm": 70.56,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 4.98,
+      "yMm": 87.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": -8
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 4.98,
+      "yMm": 110.66,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 90
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.analoguehaven.com/meng-qi-music/dplpg",
+      "label": "Analogue Haven, distributor, quoting the maker: dual 1-pole vactrol low pass gate, 2 HP, 23 mm depth, no power"
+    },
+    {
+      "url": "https://schneidersladen.de/en/meng-qi-music-dplpg-dual-passive-low-pass-gate",
+      "label": "SchneidersLaden product page and photo: panel layout and print"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

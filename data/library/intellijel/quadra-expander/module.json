@@ -1,0 +1,350 @@
+{
+  "id": "intellijel/quadra-expander",
+  "manufacturer": "Intellijel",
+  "model": "Quadra Expander",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "Expander for the Quadra function generator that adds attack and decay CV inputs with attenuators, end-of-cycle outputs, two OR outputs and switches that link channel pairs in quadrature. It works only with a Quadra, connected by ribbon cables.",
+  "does": [
+    "modulation",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 28,
+    "minus12Ma": 32,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20181230012025/https://intellijel.com/shop/eurorack/quadra-expander/",
+    "label": "Archived maker product page, specs: Power 28mA @ 12V, 32mA @ -12V, drawn through the Quadra (the maker manual says the expander is not powered itself)"
+  },
+  "ports": [
+    {
+      "id": "eoc1",
+      "label": "EOC 1",
+      "xMm": 6.54,
+      "yMm": 18.25,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "attackCv1",
+      "label": "ATTACK CV 1",
+      "xMm": 17.5,
+      "yMm": 13.88,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "decayCv1",
+      "label": "DECAY CV 1",
+      "xMm": 17.67,
+      "yMm": 24.24,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "eoc2",
+      "label": "EOC 2",
+      "xMm": 6.54,
+      "yMm": 40.18,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "attackCv2",
+      "label": "ATTACK CV 2",
+      "xMm": 17.5,
+      "yMm": 36.07,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "decayCv2",
+      "label": "DECAY CV 2",
+      "xMm": 17.67,
+      "yMm": 46.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "eoc3",
+      "label": "EOC 3",
+      "xMm": 6.54,
+      "yMm": 62.37,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "attackCv3",
+      "label": "ATTACK CV 3",
+      "xMm": 17.5,
+      "yMm": 58.08,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "decayCv3",
+      "label": "DECAY CV 3",
+      "xMm": 17.67,
+      "yMm": 68.19,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "eoc4",
+      "label": "EOC 4",
+      "xMm": 6.54,
+      "yMm": 84.21,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "attackCv4",
+      "label": "ATTACK CV 4",
+      "xMm": 17.5,
+      "yMm": 80.18,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "decayCv4",
+      "label": "DECAY CV 4",
+      "xMm": 17.67,
+      "yMm": 90.21,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "or12",
+      "label": "OR 1+2",
+      "xMm": 7.56,
+      "yMm": 113.34,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "or34",
+      "label": "OR 3+4",
+      "xMm": 53.74,
+      "yMm": 113.34,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "attack1",
+      "label": "A 1 CV amount",
+      "xMm": 38.66,
+      "yMm": 18.08,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.7
+    },
+    {
+      "id": "decay1",
+      "label": "D 1 CV amount",
+      "xMm": 53.65,
+      "yMm": 18.08,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.7
+    },
+    {
+      "id": "attack2",
+      "label": "A 2 CV amount",
+      "xMm": 38.66,
+      "yMm": 40.18,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.7
+    },
+    {
+      "id": "decay2",
+      "label": "D 2 CV amount",
+      "xMm": 53.65,
+      "yMm": 40.18,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.7
+    },
+    {
+      "id": "attack3",
+      "label": "A 3 CV amount",
+      "xMm": 38.66,
+      "yMm": 62.37,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.7
+    },
+    {
+      "id": "decay3",
+      "label": "D 3 CV amount",
+      "xMm": 53.65,
+      "yMm": 62.37,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.7
+    },
+    {
+      "id": "attack4",
+      "label": "A 4 CV amount",
+      "xMm": 38.66,
+      "yMm": 84.21,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.7
+    },
+    {
+      "id": "decay4",
+      "label": "D 4 CV amount",
+      "xMm": 53.65,
+      "yMm": 84.21,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.7
+    },
+    {
+      "id": "quad12",
+      "label": "QUAD 1+2",
+      "xMm": 51.51,
+      "yMm": 30.24,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "diameterMm": 3.8,
+      "travelMm": 4.6,
+      "capWidthMm": 3.6,
+      "capLengthMm": 2.8,
+      "color": "#2b2c31",
+      "axis": "horizontal"
+    },
+    {
+      "id": "quad34",
+      "label": "QUAD 3+4",
+      "xMm": 51.51,
+      "yMm": 74.36,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "diameterMm": 3.8,
+      "travelMm": 4.6,
+      "capWidthMm": 3.6,
+      "capLengthMm": 2.8,
+      "color": "#2b2c31",
+      "axis": "horizontal"
+    },
+    {
+      "id": "env2Or",
+      "label": "ENV 2 to OR 1+2",
+      "xMm": 23.67,
+      "yMm": 109.57,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.7
+    },
+    {
+      "id": "env3Or",
+      "label": "ENV 3 to OR 3+4",
+      "xMm": 37.89,
+      "yMm": 109.57,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.7
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20181230012025/https://intellijel.com/shop/eurorack/quadra-expander/",
+      "label": "Archived maker product page: width, depth, current"
+    },
+    {
+      "url": "https://intellijel.com/shop/eurorack/legacy/",
+      "label": "Maker legacy modules page: front picture"
+    },
+    {
+      "url": "https://intellijel.com/wp-content/uploads/2018/07/Quadra-Expander-2018.jpg",
+      "label": "Maker front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/quadra_manual_2018.09.13.pdf",
+      "label": "Maker manual (Quadra and Expander): jacks and controls, names and directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

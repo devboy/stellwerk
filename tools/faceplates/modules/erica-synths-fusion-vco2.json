@@ -42,7 +42,7 @@
  "print": [
   {
    "dial": "tune",
-   "r": 9.3,
+   "r": 9.5,
    "count": 11,
    "length": 0.9,
    "from": -150,
@@ -50,7 +50,7 @@
   },
   {
    "dial": "detune",
-   "r": 9.3,
+   "r": 9.5,
    "count": 11,
    "length": 0.9,
    "from": -150,
@@ -58,7 +58,7 @@
   },
   {
    "dial": "pulseWidth",
-   "r": 9.3,
+   "r": 9.5,
    "count": 11,
    "length": 0.9,
    "from": -150,
@@ -66,7 +66,7 @@
   },
   {
    "dial": "subLevel",
-   "r": 9.3,
+   "r": 9.5,
    "count": 11,
    "length": 0.9,
    "from": -150,
@@ -74,7 +74,7 @@
   },
   {
    "dial": "fmLevel",
-   "r": 9.3,
+   "r": 9.5,
    "count": 11,
    "length": 0.9,
    "from": -150,
@@ -82,7 +82,7 @@
   },
   {
    "dial": "tubeCrunch",
-   "r": 9.3,
+   "r": 9.5,
    "count": 11,
    "length": 0.9,
    "from": -150,

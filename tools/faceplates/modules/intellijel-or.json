@@ -1,0 +1,26 @@
+{
+  "variants": {"intellijel/or": {"panel": "#dfe0e3", "ink": "#1d1e2b", "finish": "brushed", "well": "#2b3048", "well_on": "#f4f3ee", "rule": "#9a9da8", "blue": "#0f7597", "red": "#9b1b45", "redout": "#c12a3c", "black": "#1b1c20", "faint": "#a3a5ad"}},
+  "maker": "",
+  "name": "",
+  "title": {"at": [5.08, 12]},
+  "sign": {"text": "", "at": [5.08, 118]},
+  "type": {"all": {"weight": 700}},
+  "screwStyle": "hole",
+  "parts": [
+    {"match": ["upperOut", "lowerOut"], "unnamed": true}
+  ],
+  "leds": [],
+  "print": [
+    {"box": [0.45, 53.78, 9.25, 9.25], "fill": "$well", "radius": 0.7},
+    {"box": [0.45, 103.93, 9.25, 9.25], "fill": "$well", "radius": 0.7},
+    {"text": "OR", "at": [5.08, 26.8], "cap": 2.2, "length": 4.11},
+    {"text": "OR", "at": [5.08, 39.2], "cap": 2.2, "length": 4.11},
+    {"text": "OR", "at": [5.08, 76.9], "cap": 2.2, "length": 4.11},
+    {"text": "OR", "at": [5.08, 89.3], "cap": 2.2, "length": 4.11},
+    {"line": [[4.05, 51.09], [6.11, 51.09]], "weight": 0.5},
+    {"line": [[4.05, 52.11], [6.11, 52.11]], "weight": 0.5},
+    {"line": [[4.05, 101.39], [6.11, 101.39]], "weight": 0.5},
+    {"line": [[4.05, 102.41], [6.11, 102.41]], "weight": 0.5},
+    {"shape": [[4.14, 63.75], [6.02, 63.75], [5.08, 65.35]], "fill": "$ink", "color": "$ink"}
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "variants": {"doepfer/a-146":{"panel":"#e2e3e5","ink":"#1a1b1d","finish":"brushed"}},
+  "maker": "Doepfer",
+  "name": "A-146 LFO2",
+  "screwStyle": "hole",
+  "title": {"at":[26.4,3.7],"cap":3.4,"length":25.6,"weight":550},
+  "sign": {"at":[25.4,125.4],"cap":3,"length":21},
+  "type": {"all":{"weight":500}},
+  "parts": [
+    {"match":["jack:*","knob:*"],"unnamed":true}
+  ],
+  "leds": [
+    {"x":27.5,"y":80.6,"d":2.8,"color":"#c23a30","lit":false},
+    {"x":27.5,"y":107.7,"d":2.8,"color":"#c23a30","lit":false}
+  ],
+  "print": [
+    {"text":"Variable Waveform LFO","at":[20.4,8.6],"cap":2.4,"length":37.6,"weight":450},
+    {"arc":"frequency","r":8.55,"from":-150,"to":150},
+    {"dial":"frequency","r":8.55,"count":11,"length":1,"from":-150,"to":150},
+    {"text":"0","at":[20.9,32.5],"cap":1.6,"weight":400},
+    {"text":"1","at":[17.9,29],"cap":1.6,"weight":400},
+    {"text":"2","at":[16.95,24.1],"cap":1.6,"weight":400},
+    {"text":"3","at":[18.05,18.55],"cap":1.6,"weight":400},
+    {"text":"4","at":[21.5,15],"cap":1.6,"weight":400},
+    {"text":"5","at":[27.4,13.15],"cap":1.6,"weight":400},
+    {"text":"6","at":[33.1,14.9],"cap":1.6,"weight":400},
+    {"text":"7","at":[36.6,18.55],"cap":1.6,"weight":400},
+    {"text":"8","at":[38.05,24.1],"cap":1.6,"weight":400},
+    {"text":"9","at":[37,29],"cap":1.6,"weight":400},
+    {"text":"10","at":[34.2,32.5],"cap":1.6,"weight":400},
+    {"text":"Frequ.","at":[9.7,23.8],"cap":2.5,"length":9.8,"weight":450},
+    {"text":"M","at":[15.2,44.1],"cap":2.3,"length":2.4,"weight":450},
+    {"text":"L","at":[27.2,44.1],"cap":2.3,"length":1.5,"weight":450},
+    {"text":"H","at":[21.4,50.3],"cap":2.3,"length":2.1,"weight":450},
+    {"text":"Frequ.","at":[7.1,43],"cap":2,"length":7.8,"weight":450},
+    {"text":"Range","at":[7.1,45.8],"cap":2,"length":8.4,"weight":450},
+    {"arc":"waveform","r":8.55,"from":-150,"to":150},
+    {"dial":"waveform","r":8.55,"count":11,"length":1,"from":-150,"to":150},
+    {"text":"Wave","at":[10.1,62.9],"cap":2.6,"length":9,"weight":450},
+    {"text":"form","at":[10.1,66.2],"cap":2.6,"length":7.2,"weight":450},
+    {"line":[[25.4,54.5],[27.4,52.6],[29.4,54.5]]},
+    {"line":[[16,75],[20,71.2],[20,75]]},
+    {"line":[[34.6,75],[34.6,71.2],[38.6,75]]},
+    {"line":[[16.2,82.9],[16.2,78.7],[19.6,78.7],[19.6,82.9],[22.9,82.9],[22.9,78.9]]},
+    {"line":[[15.6,80.8],[23.4,80.8]]},
+    {"line":[[16.2,94.4],[16.2,92.2],[19.6,92.2],[19.6,94.4],[22.9,94.4],[22.9,92.4]]},
+    {"line":[[15.6,94.4],[23.4,94.4]]},
+    {"line":[[16.2,110.3],[19.3,106.3],[22.4,110.3]]}
+  ]
+}

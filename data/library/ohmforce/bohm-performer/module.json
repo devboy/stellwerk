@@ -1,0 +1,165 @@
+{
+  "id": "ohmforce/bohm-performer",
+  "manufacturer": "OhmForce",
+  "model": "Bohm Performer",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "Expander for Bohm with a stereo input that is ducked by the kick, a switchable performance effect and a volume fader for kick and groove. It turns the kick system into the end of a live chain.",
+  "does": [
+    "effect",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://bohm-eurorack-manual.readthedocs.io/en/latest/specifications/index.html",
+    "label": "Maker manual, specifications: Performer +12V 10mA, -12V 5mA"
+  },
+  "screws": [
+    {
+      "x": 7.8,
+      "y": 3.6
+    },
+    {
+      "x": 7.8,
+      "y": 125
+    }
+  ],
+  "ports": [
+    {
+      "id": "duckCv",
+      "label": "DUCK",
+      "xMm": 7.8,
+      "yMm": 96.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fxCv",
+      "label": "FX",
+      "xMm": 20.3,
+      "yMm": 96.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "onOffCv",
+      "label": "ON/OFF",
+      "xMm": 32.9,
+      "yMm": 96.7,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inL",
+      "label": "IN L",
+      "xMm": 7.8,
+      "yMm": 110.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inR",
+      "label": "IN R",
+      "xMm": 20.3,
+      "yMm": 110.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "volCv",
+      "label": "VOL",
+      "xMm": 32.9,
+      "yMm": 110.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "duck",
+      "label": "DUCK",
+      "xMm": 12.57,
+      "yMm": 26.29,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f2f2ee",
+      "bodyColor": "#18191b",
+      "capFinish": "plastic",
+      "mark": "bar",
+      "markColor": "#f2f2ee",
+      "grip": "smooth",
+      "faceShare": 0.58
+    },
+    {
+      "id": "fx",
+      "label": "FX",
+      "xMm": 12.57,
+      "yMm": 51.04,
+      "kind": "knob",
+      "diameterMm": 13,
+      "color": "#f2f2ee",
+      "bodyColor": "#18191b",
+      "capFinish": "plastic",
+      "mark": "bar",
+      "markColor": "#f2f2ee",
+      "grip": "smooth",
+      "faceShare": 0.58
+    },
+    {
+      "id": "vol",
+      "label": "VOL",
+      "xMm": 31.26,
+      "yMm": 48.4,
+      "kind": "fader",
+      "default": 7,
+      "diameterMm": 2.6,
+      "travelMm": 63,
+      "capWidthMm": 8.7,
+      "capLengthMm": 10,
+      "color": "#f2f2ee",
+      "grip": "rounded",
+      "markColor": "#17181a"
+    },
+    {
+      "id": "onOff",
+      "label": "ON/OFF",
+      "xMm": 12.44,
+      "yMm": 77.98,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#f2f2ee"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://bohm-eurorack-manual.readthedocs.io/en/latest/specifications/index.html",
+      "label": "Maker manual, specifications: width, depth, current"
+    },
+    {
+      "url": "https://bohm-eurorack-manual.readthedocs.io/en/latest/overview/index.html",
+      "label": "Maker manual, overview: names and functions of controls and jacks"
+    },
+    {
+      "url": "https://bohm-eurorack-manual.readthedocs.io/en/latest/_images/outline-performer.svg",
+      "label": "Maker manual panel drawing: layout"
+    },
+    {
+      "url": "https://schneidersladen.de/en/ohm-force-bohm-performer-expander-for-bohm",
+      "label": "SchneidersLaden product photo: colours, knobs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

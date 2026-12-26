@@ -1,0 +1,41 @@
+{
+  "variants": {"doepfer/a-184-1/silver":{"panel":"#e2e3e5","ink":"#1a1b1d","finish":"brushed"},"doepfer/a-184-1/vintage":{"panel":"#17181a","ink":"#f2f2ef","finish":"brushed"}},
+  "maker": "Doepfer",
+  "name": "A184-1",
+  "screwStyle": "hole",
+  "title": {"at":[15.6,3],"cap":2.5,"length":8.4,"weight":550},
+  "sign": {"at":[10,120.4],"cap":3,"length":15},
+  "type": {"all":{"weight":500}},
+  "parts": [
+    {"match":["jack:*","knob:*"],"unnamed":true}
+  ],
+  "leds": [
+    {"x":10.3,"y":102.5,"d":2.8,"color":"#3a6fd8","lit":false}
+  ],
+  "print": [
+    {"text":"RM / S&H / SL","at":[10.1,8.3],"cap":2.3,"length":18.2,"weight":450},
+    {"text":"X In","at":[16.1,22],"cap":2,"length":4.6,"weight":450},
+    {"text":"Y In","at":[16.4,35.9],"cap":2,"length":4.4,"weight":450},
+    {"text":"X*Y","at":[2.9,47.7],"cap":2,"length":4.2,"weight":450},
+    {"text":"Out","at":[17,48],"cap":2,"length":4.6,"weight":450},
+    {"line":[[0.4,49.5],[20,49.5]],"weight":"frame"},
+    {"text":"SH","at":[18,51.4],"cap":1.8,"length":2.8,"weight":450},
+    {"text":"TH","at":[18,54.1],"cap":1.8,"length":2.8,"weight":450},
+    {"text":"In","at":[18,56.8],"cap":1.8,"length":2,"weight":450},
+    {"text":"Trig","at":[17.3,64.7],"cap":1.9,"length":4.4,"weight":450},
+    {"text":"In","at":[18,67.4],"cap":1.9,"length":2,"weight":450},
+    {"text":"SH","at":[4.6,77.4],"cap":1.8,"length":2.8,"weight":450},
+    {"text":"TH","at":[16.1,77.4],"cap":1.8,"length":2.8,"weight":450},
+    {"dial":"slew","r":6.6,"count":11,"length":0.8,"from":-150,"to":150},
+    {"arc":"slew","r":6.6,"from":-150,"to":150},
+    {"text":"Slew","at":[17.1,84.2],"cap":2,"length":5.4,"weight":450},
+    {"text":"Time","at":[17.1,86.9],"cap":2,"length":5.4,"weight":450},
+    {"line":[[10.3,104],[10.3,106]]},
+    {"text":"Out","at":[16.4,105.3],"cap":2,"length":4.4,"weight":450},
+    {"text":"Ring Modulator","at":[1.9,30],"cap":1.9,"length":19.5,"weight":450,"rotate":-90},
+    {"text":"S&H / T&H","at":[1.9,62.6],"cap":1.9,"length":12.4,"weight":450,"rotate":-90},
+    {"line":[[1.9,70.3],[1.9,77.3]],"arrow":"end","headStyle":"open"},
+    {"text":"Slew Limiter","at":[1.9,86.2],"cap":1.8,"length":13.8,"weight":450,"rotate":-90},
+    {"line":[[1.8,95.4],[1.8,105.5],[5.6,109.4]]}
+  ]
+}

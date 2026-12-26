@@ -1,0 +1,245 @@
+{
+  "id": "wmd/crater",
+  "manufacturer": "WMD",
+  "model": "Crater",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "description": "A hybrid kick drum with its own pitch envelope, a sampled click and a clipping stage for hard sounds. A sustain control and 1V/oct input let it play bass lines as well as drums.",
+  "does": [
+    "drum"
+  ],
+  "ports": [
+    {
+      "id": "vOct",
+      "label": "1V/OCT",
+      "xMm": 5,
+      "yMm": 101.6,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "decayCv",
+      "label": "DECAY CV",
+      "xMm": 15.2,
+      "yMm": 101.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "timbreCv",
+      "label": "TIMBRE CV",
+      "xMm": 25.4,
+      "yMm": 101.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "clickLvlCv",
+      "label": "CLICK LVL CV",
+      "xMm": 35.6,
+      "yMm": 101.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "trigger",
+      "label": "TRIGGER",
+      "xMm": 5,
+      "yMm": 114.1,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "accent",
+      "label": "ACCENT",
+      "xMm": 15.2,
+      "yMm": 114.1,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "saturation",
+      "label": "SATURATION",
+      "xMm": 25.4,
+      "yMm": 114.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "output",
+      "label": "OUTPUT",
+      "xMm": 35.6,
+      "yMm": 114.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 10,
+      "yMm": 16.4,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "clickTimbre",
+      "label": "CLICK TIMBRE",
+      "xMm": 30.6,
+      "yMm": 16.4,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 10,
+      "yMm": 38.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "clickDecay",
+      "label": "CLICK DECAY",
+      "xMm": 30.6,
+      "yMm": 38.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "pitchDecay",
+      "label": "PITCH DECAY",
+      "xMm": 10,
+      "yMm": 59.5,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "clickLevel",
+      "label": "CLICK LEVEL",
+      "xMm": 30.6,
+      "yMm": 59.5,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "amount",
+      "label": "AMOUNT",
+      "xMm": 10,
+      "yMm": 81.5,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "sustain",
+      "label": "SUSTAIN",
+      "xMm": 30.6,
+      "yMm": 81.5,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.5,
+      "color": "#3f4044",
+      "bodyColor": "#393a3e",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "bar",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "clipping",
+      "label": "CLIPPING",
+      "xMm": 20.3,
+      "yMm": 91.6,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "off",
+        "mid",
+        "max"
+      ],
+      "default": "off",
+      "diameterMm": 3,
+      "axis": "horizontal",
+      "travelMm": 6.6,
+      "capWidthMm": 3.2,
+      "capLengthMm": 3,
+      "color": "#141415"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wmdevices.com/crater",
+      "label": "Maker manual: front picture, jacks, controls, width (no depth or current given)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 3
+    },
+    {
+      "x": 7.7,
+      "y": 125.5
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "variants": {"doepfer/a-132-1":{"panel":"#e2e3e5","ink":"#1a1b1d","finish":"brushed"}},
+  "maker": "Doepfer",
+  "name": "A132-1",
+  "screwStyle": "hole",
+  "title": {"at":[15.1,3.2],"cap":2.3,"length":8.3,"weight":550},
+  "sign": {"at":[9.9,120.6],"cap":3,"length":15},
+  "type": {"all":{"weight":500}},
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "leds": [],
+  "print": [
+    {"text":"DUAL VCA","at":[9.8,8.5],"cap":2.4,"length":15.8,"weight":450},
+    {"line":[[0.2,64.3],[19.6,64.3]]},
+    {"text":"CV1","at":[3,16.6],"cap":2,"length":4.9,"weight":450},
+    {"text":"CV2","at":[3,30.4],"cap":2,"length":5.1,"weight":450},
+    {"text":"Sig.","at":[2.7,42.3],"cap":2,"length":4.1,"weight":450},
+    {"text":"In","at":[2.3,45.4],"cap":2,"length":2.1,"weight":450},
+    {"text":"Sig.","at":[2.9,55.8],"cap":2,"length":4.1,"weight":450},
+    {"text":"Out","at":[2.8,58.9],"cap":2,"length":4.4,"weight":450},
+    {"text":"CV1","at":[3,71.2],"cap":2,"length":4.9,"weight":450},
+    {"text":"CV2","at":[3,84.9],"cap":2,"length":5.1,"weight":450},
+    {"text":"Sig.","at":[2.7,96.9],"cap":2,"length":4.1,"weight":450},
+    {"text":"In","at":[2.3,100],"cap":2,"length":2.1,"weight":450},
+    {"text":"Sig.","at":[2.9,110.6],"cap":2,"length":4.1,"weight":450},
+    {"text":"Out","at":[2.8,113.6],"cap":2,"length":4.4,"weight":450}
+  ]
+}

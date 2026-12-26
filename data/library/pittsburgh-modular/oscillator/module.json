@@ -1,0 +1,196 @@
+{
+  "id": "pittsburgh-modular/oscillator",
+  "manufacturer": "Pittsburgh Modular",
+  "model": "Oscillator",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "An analog VCO with sine, triangle, saw and square outputs, linear FM, pulse width control and a reset input, whose range reaches down to LFO speeds. A plain, compact sound source for a small system.",
+  "does": [
+    "source"
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3.3
+    },
+    {
+      "x": 7.6,
+      "y": 125.5
+    }
+  ],
+  "ports": [
+    {
+      "id": "vOct",
+      "label": "1V",
+      "xMm": 6.75,
+      "yMm": 46.6,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7
+    },
+    {
+      "id": "reset",
+      "label": "RT",
+      "xMm": 6.75,
+      "yMm": 57.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 34,
+      "yMm": 76.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7
+    },
+    {
+      "id": "pw",
+      "label": "PW",
+      "xMm": 6.85,
+      "yMm": 97,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7
+    },
+    {
+      "id": "sine",
+      "label": "SIN",
+      "xMm": 6.1,
+      "yMm": 112.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7
+    },
+    {
+      "id": "triangle",
+      "label": "TRI",
+      "xMm": 15.5,
+      "yMm": 112.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7
+    },
+    {
+      "id": "saw",
+      "label": "SAW",
+      "xMm": 25.3,
+      "yMm": 112.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7
+    },
+    {
+      "id": "square",
+      "label": "SQR",
+      "xMm": 34.9,
+      "yMm": 112.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7
+    }
+  ],
+  "controls": [
+    {
+      "id": "coarse",
+      "label": "Coarse frequency",
+      "xMm": 21,
+      "yMm": 21.5,
+      "kind": "knob",
+      "diameterMm": 32,
+      "faceShare": 0.8,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.92
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "fine",
+      "label": "FINE",
+      "xMm": 28.6,
+      "yMm": 56.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 19.6,
+      "faceShare": 0.64,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "fmAmount",
+      "label": "FM amount",
+      "xMm": 12.9,
+      "yMm": 76.3,
+      "kind": "knob",
+      "diameterMm": 19.6,
+      "faceShare": 0.64,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "pulseWidth",
+      "label": "Pulse width",
+      "xMm": 29.1,
+      "yMm": 95.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 19,
+      "faceShare": 0.64,
+      "color": "#b9bcc0",
+      "bodyColor": "#131416",
+      "capFinish": "metal",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "skirt": {
+        "color": "#131416",
+        "knob": 0.8
+      },
+      "mark": "ridge",
+      "markColor": "#f4f4f0"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pittsburghmodular.com/oscillator",
+      "label": "Maker page: controls, jacks, 8 HP, 35 mm depth; the current of 30 mA is given without naming the rails"
+    },
+    {
+      "url": "https://pittsburghmodular.com/oscillator",
+      "label": "Maker page picture: panel layout and print"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

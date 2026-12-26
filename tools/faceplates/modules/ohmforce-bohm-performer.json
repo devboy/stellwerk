@@ -1,0 +1,315 @@
+{
+  "variants": {
+    "ohmforce/bohm-performer": {
+      "panel": "#37383b",
+      "ink": "#f1f1ee",
+      "silver": "#d3d4d7",
+      "dark": "#3a3b3e",
+      "olive": "#b7bd3c",
+      "grey": "#7d8490",
+      "sink": "#232427",
+      "finish": "satin"
+    }
+  },
+  "name": "",
+  "title": {
+    "text": "bohm",
+    "at": [
+      32.42,
+      4.77
+    ],
+    "cap": 2.9,
+    "length": 10.8,
+    "color": "$olive",
+    "weight": 800
+  },
+  "sign": {
+    "text": "ohmforce",
+    "at": [
+      24.6,
+      121.7
+    ],
+    "cap": 3.4,
+    "length": 23.5,
+    "color": "$dark",
+    "over": true
+  },
+  "screwStyle": "hole",
+  "parts": [
+    {
+      "match": [
+        "jack:*",
+        "knob:*",
+        "vol",
+        "onOff",
+        "fader:*"
+      ],
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 12.44,
+      "y": 69.6,
+      "d": 2.8,
+      "color": "$grey"
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        0,
+        88.4,
+        40.64,
+        40.1
+      ],
+      "fill": "$silver",
+      "radius": 0,
+      "free": true
+    },
+    {
+      "arc": [
+        12.57,
+        26.29
+      ],
+      "r": 8.3,
+      "from": 45,
+      "to": 155,
+      "color": "$silver",
+      "weight": "heavy"
+    },
+    {
+      "arc": [
+        12.57,
+        26.29
+      ],
+      "r": 8.3,
+      "from": -145,
+      "to": -45,
+      "color": "$silver",
+      "weight": "rule"
+    },
+    {
+      "arc": [
+        12.57,
+        51.04
+      ],
+      "r": 8.3,
+      "from": 45,
+      "to": 155,
+      "color": "$silver",
+      "weight": "heavy"
+    },
+    {
+      "arc": [
+        12.57,
+        51.04
+      ],
+      "r": 8.3,
+      "from": -145,
+      "to": -45,
+      "color": "$silver",
+      "weight": "rule"
+    },
+    {
+      "text": "DUCK",
+      "at": [
+        12.44,
+        36.73
+      ],
+      "cap": 2.5,
+      "length": 8.6,
+      "color": "$ink",
+      "weight": 600
+    },
+    {
+      "text": "FX",
+      "at": [
+        12.44,
+        61.99
+      ],
+      "cap": 2.5,
+      "length": 3.6,
+      "color": "$ink",
+      "weight": 600
+    },
+    {
+      "text": "ON/OFF",
+      "at": [
+        12.44,
+        83.52
+      ],
+      "cap": 2.5,
+      "length": 11.4,
+      "color": "$ink",
+      "weight": 600
+    },
+    {
+      "text": "VOL",
+      "at": [
+        31.26,
+        83.52
+      ],
+      "cap": 2.5,
+      "length": 5.8,
+      "color": "$ink",
+      "weight": 600
+    },
+    {
+      "shape": [
+        [
+          27.35,
+          18.8
+        ],
+        [
+          28.1,
+          18.8
+        ],
+        [
+          28.1,
+          75.2
+        ]
+      ],
+      "fill": "$silver",
+      "color": "$silver",
+      "radius": 0
+    },
+    {
+      "shape": [
+        [
+          34.1,
+          18.8
+        ],
+        [
+          34.9,
+          18.8
+        ],
+        [
+          34.1,
+          75.2
+        ]
+      ],
+      "fill": "$silver",
+      "color": "$silver",
+      "radius": 0
+    },
+    {
+      "text": "DUCK",
+      "at": [
+        7.8,
+        90.6
+      ],
+      "cap": 2.0,
+      "length": 7,
+      "color": "$dark",
+      "weight": 600
+    },
+    {
+      "text": "FX",
+      "at": [
+        20.3,
+        90.6
+      ],
+      "cap": 2.0,
+      "length": 3,
+      "color": "$dark",
+      "weight": 600
+    },
+    {
+      "text": "ON/OFF",
+      "at": [
+        32.9,
+        90.6
+      ],
+      "cap": 2.0,
+      "length": 9,
+      "color": "$dark",
+      "weight": 600
+    },
+    {
+      "text": "VOL",
+      "at": [
+        32.9,
+        104.6
+      ],
+      "cap": 2.0,
+      "length": 4.8,
+      "color": "$dark",
+      "weight": 600
+    },
+    {
+      "line": [
+        [
+          11.67,
+          101.18
+        ],
+        [
+          16.05,
+          101.18
+        ],
+        [
+          24.43,
+          109.3
+        ],
+        [
+          24.43,
+          112.39
+        ],
+        [
+          22.75,
+          114.45
+        ],
+        [
+          5.48,
+          114.45
+        ],
+        [
+          3.81,
+          112.39
+        ],
+        [
+          3.81,
+          109.3
+        ],
+        [
+          11.67,
+          101.18
+        ]
+      ],
+      "color": "$dark",
+      "weight": "rule",
+      "radius": 1.6
+    },
+    {
+      "text": "IN",
+      "at": [
+        14,
+        104.6
+      ],
+      "cap": 2.0,
+      "length": 2.4,
+      "color": "$dark",
+      "weight": 600
+    },
+    {
+      "icon": "right",
+      "at": [
+        13.86,
+        110.58
+      ],
+      "size": 2,
+      "color": "$dark"
+    },
+    {
+      "text": "performer",
+      "at": [
+        30.9,
+        8
+      ],
+      "cap": 2.8,
+      "length": 17.4,
+      "color": "$grey",
+      "weight": 700
+    }
+  ]
+}

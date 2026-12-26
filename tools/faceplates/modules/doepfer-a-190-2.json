@@ -1,0 +1,31 @@
+{
+  "variants": {"doepfer/a-190-2":{"panel":"#e2e3e5","ink":"#1a1b1d","finish":"brushed"}},
+  "maker": "Doepfer",
+  "name": "A-190-2",
+  "screwStyle": "hole",
+  "title": {"at":[20.2,3.2],"cap":3.4,"length":17,"weight":550},
+  "sign": {"at":[15,120],"cap":3,"length":17},
+  "type": {"all":{"weight":500}},
+  "parts": [
+    {"match":["jack:*","knob:*","button:*"],"unnamed":true}
+  ],
+  "leds": [
+    {"x":20.1,"y":52.8,"d":2.8,"color":"#c23a30","lit":false}
+  ],
+  "print": [
+    {"text":"Midi CV/G Interf.","at":[15.2,8.2],"cap":2.5,"length":25.6,"weight":450},
+    {"text":"MIDI In","at":[13,12.7],"cap":2,"length":8.6,"weight":450},
+    {"text":"Learn","at":[6.9,35.8],"cap":2,"length":7,"weight":450},
+    {"dial":"glide","r":6.6,"count":11,"length":0.8,"from":-150,"to":150},
+    {"arc":"glide","r":6.6,"from":-150,"to":150},
+    {"text":"MIN","at":[14.7,46.1],"cap":1.3,"length":3,"weight":450},
+    {"text":"MAX","at":[25.9,46.1],"cap":1.3,"length":3.6,"weight":450},
+    {"text":"Glide","at":[20.2,48.6],"cap":2,"length":7,"weight":450},
+    {"text":"Gate","at":[20,56.3],"cap":2,"length":6.4,"weight":450},
+    {"line":[[14.5,52.8],[18.3,52.8]]},
+    {"text":"CV Note","at":[23.3,66.3],"cap":2.1,"length":10.6,"weight":450},
+    {"text":"CV Pitch","at":[23.3,79.7],"cap":2.1,"length":10.6,"weight":450},
+    {"text":"CV V/V","at":[22.2,93.10000000000001],"cap":2.1,"length":8.4,"weight":450},
+    {"text":"CV Ctr.","at":[22.2,106.3],"cap":2.1,"length":8.4,"weight":450}
+  ]
+}

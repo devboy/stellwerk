@@ -1,0 +1,1319 @@
+{
+  "id": "doepfer/a-155",
+  "manufacturer": "Doepfer",
+  "model": "A-155",
+  "aliases": [
+    "A-155 Analog/Trigger Sequencer"
+  ],
+  "variant": "",
+  "hp": 50,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Eight step analogue sequencer with two rows of control voltages and switches that send each step to the trigger and gate outputs. It runs from its own keys or from outside clock, start, stop and reset signals.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 80,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a155.htm",
+    "label": "Maker page, power: Strombedarf/Current: +80mA (+12V) / -20mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "ext1",
+      "label": "External In 1",
+      "xMm": 9.9,
+      "yMm": 115.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "ext2",
+      "label": "External In 2",
+      "xMm": 30.4,
+      "yMm": 115.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "ext3",
+      "label": "External In 3",
+      "xMm": 50.7,
+      "yMm": 115.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "ext4",
+      "label": "External In 4",
+      "xMm": 71.1,
+      "yMm": 115.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "ext5",
+      "label": "External In 5",
+      "xMm": 91.6,
+      "yMm": 115.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "ext6",
+      "label": "External In 6",
+      "xMm": 111.9,
+      "yMm": 115.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "ext7",
+      "label": "External In 7",
+      "xMm": 132.2,
+      "yMm": 115.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "ext8",
+      "label": "External In 8",
+      "xMm": 152.6,
+      "yMm": 115.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "trig1Out",
+      "label": "Trig 1 Out",
+      "xMm": 214.1,
+      "yMm": 16.1,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "trig2Out",
+      "label": "Trig 2 Out",
+      "xMm": 214.1,
+      "yMm": 29.8,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "trig3Out",
+      "label": "Trig 3 Out",
+      "xMm": 214.1,
+      "yMm": 43.4,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "gateOut",
+      "label": "Gate Out",
+      "xMm": 214.1,
+      "yMm": 57.1,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "startIn",
+      "label": "Start In",
+      "xMm": 235,
+      "yMm": 16.1,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "stopIn",
+      "label": "Stop In",
+      "xMm": 235,
+      "yMm": 29.8,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "clockIn",
+      "label": "Clock In",
+      "xMm": 235,
+      "yMm": 43.4,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "resetIn",
+      "label": "Reset In",
+      "xMm": 235,
+      "yMm": 56.8,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "pre1",
+      "label": "Row 1 Pre Out",
+      "xMm": 214.4,
+      "yMm": 72.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "post1",
+      "label": "Row 1 Post Out",
+      "xMm": 235,
+      "yMm": 72.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "sh1",
+      "label": "Row 1 S&H Ctrl.",
+      "xMm": 214.4,
+      "yMm": 86.5,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "glide1",
+      "label": "Row 1 Glide Ctrl.",
+      "xMm": 235,
+      "yMm": 86.5,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "pre2",
+      "label": "Row 2 Pre Out",
+      "xMm": 214.4,
+      "yMm": 100.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "post2",
+      "label": "Row 2 Post Out",
+      "xMm": 235,
+      "yMm": 100.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "sh2",
+      "label": "Row 2 S&H Ctrl.",
+      "xMm": 214.4,
+      "yMm": 114.8,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "glide2",
+      "label": "Row 2 Glide Ctrl.",
+      "xMm": 235,
+      "yMm": 114.8,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "trig12_1",
+      "label": "Step 1 Trig 1/2",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Trig 2",
+        "off",
+        "Trig 1"
+      ],
+      "default": "off",
+      "xMm": 9.9,
+      "yMm": 27.3,
+      "diameterMm": 6.4
+    },
+    {
+      "id": "trig3_1",
+      "label": "Step 1 Trig 3/Gate",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Gate",
+        "off",
+        "Trig 3"
+      ],
+      "default": "off",
+      "xMm": 9.9,
+      "yMm": 45.5,
+      "diameterMm": 6.4
+    },
+    {
+      "id": "a1",
+      "label": "Row 1 Step 1",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 9.9,
+      "yMm": 66.4
+    },
+    {
+      "id": "b1",
+      "label": "Row 2 Step 1",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 9.9,
+      "yMm": 94.3
+    },
+    {
+      "id": "trig12_2",
+      "label": "Step 2 Trig 1/2",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Trig 2",
+        "off",
+        "Trig 1"
+      ],
+      "default": "off",
+      "xMm": 30.4,
+      "yMm": 27.3,
+      "diameterMm": 6.4
+    },
+    {
+      "id": "trig3_2",
+      "label": "Step 2 Trig 3/Gate",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Gate",
+        "off",
+        "Trig 3"
+      ],
+      "default": "off",
+      "xMm": 30.4,
+      "yMm": 45.5,
+      "diameterMm": 6.4
+    },
+    {
+      "id": "a2",
+      "label": "Row 1 Step 2",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 30.4,
+      "yMm": 66.4
+    },
+    {
+      "id": "b2",
+      "label": "Row 2 Step 2",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 30.4,
+      "yMm": 94.3
+    },
+    {
+      "id": "trig12_3",
+      "label": "Step 3 Trig 1/2",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Trig 2",
+        "off",
+        "Trig 1"
+      ],
+      "default": "off",
+      "xMm": 50.7,
+      "yMm": 27.3,
+      "diameterMm": 6.4
+    },
+    {
+      "id": "trig3_3",
+      "label": "Step 3 Trig 3/Gate",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Gate",
+        "off",
+        "Trig 3"
+      ],
+      "default": "off",
+      "xMm": 50.7,
+      "yMm": 45.5,
+      "diameterMm": 6.4
+    },
+    {
+      "id": "a3",
+      "label": "Row 1 Step 3",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 50.7,
+      "yMm": 66.4
+    },
+    {
+      "id": "b3",
+      "label": "Row 2 Step 3",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 50.7,
+      "yMm": 94.3
+    },
+    {
+      "id": "trig12_4",
+      "label": "Step 4 Trig 1/2",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Trig 2",
+        "off",
+        "Trig 1"
+      ],
+      "default": "off",
+      "xMm": 71.1,
+      "yMm": 27.3,
+      "diameterMm": 6.4
+    },
+    {
+      "id": "trig3_4",
+      "label": "Step 4 Trig 3/Gate",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Gate",
+        "off",
+        "Trig 3"
+      ],
+      "default": "off",
+      "xMm": 71.1,
+      "yMm": 45.5,
+      "diameterMm": 6.4
+    },
+    {
+      "id": "a4",
+      "label": "Row 1 Step 4",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 71.1,
+      "yMm": 66.4
+    },
+    {
+      "id": "b4",
+      "label": "Row 2 Step 4",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 71.1,
+      "yMm": 94.3
+    },
+    {
+      "id": "trig12_5",
+      "label": "Step 5 Trig 1/2",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Trig 2",
+        "off",
+        "Trig 1"
+      ],
+      "default": "off",
+      "xMm": 91.6,
+      "yMm": 27.3,
+      "diameterMm": 6.4
+    },
+    {
+      "id": "trig3_5",
+      "label": "Step 5 Trig 3/Gate",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Gate",
+        "off",
+        "Trig 3"
+      ],
+      "default": "off",
+      "xMm": 91.6,
+      "yMm": 45.5,
+      "diameterMm": 6.4
+    },
+    {
+      "id": "a5",
+      "label": "Row 1 Step 5",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 91.6,
+      "yMm": 66.4
+    },
+    {
+      "id": "b5",
+      "label": "Row 2 Step 5",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 91.6,
+      "yMm": 94.3
+    },
+    {
+      "id": "trig12_6",
+      "label": "Step 6 Trig 1/2",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Trig 2",
+        "off",
+        "Trig 1"
+      ],
+      "default": "off",
+      "xMm": 111.9,
+      "yMm": 27.3,
+      "diameterMm": 6.4
+    },
+    {
+      "id": "trig3_6",
+      "label": "Step 6 Trig 3/Gate",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Gate",
+        "off",
+        "Trig 3"
+      ],
+      "default": "off",
+      "xMm": 111.9,
+      "yMm": 45.5,
+      "diameterMm": 6.4
+    },
+    {
+      "id": "a6",
+      "label": "Row 1 Step 6",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 111.9,
+      "yMm": 66.4
+    },
+    {
+      "id": "b6",
+      "label": "Row 2 Step 6",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 111.9,
+      "yMm": 94.3
+    },
+    {
+      "id": "trig12_7",
+      "label": "Step 7 Trig 1/2",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Trig 2",
+        "off",
+        "Trig 1"
+      ],
+      "default": "off",
+      "xMm": 132.2,
+      "yMm": 27.3,
+      "diameterMm": 6.4
+    },
+    {
+      "id": "trig3_7",
+      "label": "Step 7 Trig 3/Gate",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Gate",
+        "off",
+        "Trig 3"
+      ],
+      "default": "off",
+      "xMm": 132.2,
+      "yMm": 45.5,
+      "diameterMm": 6.4
+    },
+    {
+      "id": "a7",
+      "label": "Row 1 Step 7",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 132.2,
+      "yMm": 66.4
+    },
+    {
+      "id": "b7",
+      "label": "Row 2 Step 7",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 132.2,
+      "yMm": 94.3
+    },
+    {
+      "id": "trig12_8",
+      "label": "Step 8 Trig 1/2",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Trig 2",
+        "off",
+        "Trig 1"
+      ],
+      "default": "off",
+      "xMm": 152.6,
+      "yMm": 27.3,
+      "diameterMm": 6.4
+    },
+    {
+      "id": "trig3_8",
+      "label": "Step 8 Trig 3/Gate",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Gate",
+        "off",
+        "Trig 3"
+      ],
+      "default": "off",
+      "xMm": 152.6,
+      "yMm": 45.5,
+      "diameterMm": 6.4
+    },
+    {
+      "id": "a8",
+      "label": "Row 1 Step 8",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 152.6,
+      "yMm": 66.4
+    },
+    {
+      "id": "b8",
+      "label": "Row 2 Step 8",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 152.6,
+      "yMm": 94.3
+    },
+    {
+      "id": "range",
+      "label": "Range",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "4V",
+        "2V",
+        "1V"
+      ],
+      "default": "2V",
+      "xMm": 173.4,
+      "yMm": 66.4,
+      "diameterMm": 6.4
+    },
+    {
+      "id": "glide1",
+      "label": "Glide 1",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 193.7,
+      "yMm": 66.4
+    },
+    {
+      "id": "scale2",
+      "label": "Scale",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 173.4,
+      "yMm": 94.3
+    },
+    {
+      "id": "glide2",
+      "label": "Glide 2",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 193.7,
+      "yMm": 94.3
+    },
+    {
+      "id": "startKey",
+      "label": "Start",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 246.6,
+      "yMm": 16.1,
+      "diameterMm": 4.6,
+      "color": "#1b1c1e"
+    },
+    {
+      "id": "stopKey",
+      "label": "Stop",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 246.6,
+      "yMm": 29.8,
+      "diameterMm": 4.6,
+      "color": "#1b1c1e"
+    },
+    {
+      "id": "clockKey",
+      "label": "Clock",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 246.6,
+      "yMm": 43.4,
+      "diameterMm": 4.6,
+      "color": "#1b1c1e"
+    },
+    {
+      "id": "resetKey",
+      "label": "Reset",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 246.6,
+      "yMm": 56.8,
+      "diameterMm": 4.6,
+      "color": "#1b1c1e"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a155.htm",
+      "label": "Maker product page: functions, width, depth and current where stated, front pictures"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A155_man.pdf",
+      "label": "Maker's manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition",
+      "controls": {
+        "a1": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "b1": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "a2": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "b2": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "a3": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "b3": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "a4": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "b4": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "a5": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "b5": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "a6": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "b6": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "a7": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "b7": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "a8": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "b8": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "glide1": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "scale2": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "glide2": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 246,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    },
+    {
+      "x": 246,
+      "y": 125.5
+    }
+  ]
+}

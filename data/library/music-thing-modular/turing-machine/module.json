@@ -1,0 +1,191 @@
+{
+  "id": "music-thing-modular/turing-machine",
+  "manufacturer": "Music Thing Modular",
+  "model": "Turing Machine",
+  "aliases": [
+    "Turing Machine Mk II"
+  ],
+  "variant": "aluminium",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 33,
+  "description": "A random looping sequencer built around a shift register: one knob decides whether the pattern stays locked, slowly drifts or keeps changing. It puts out stepped CV, pulses and noise for melodies that evolve on their own.",
+  "does": [
+    "sequencer",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.thonk.co.uk/shop/turingmkii",
+    "label": "Thonk, the maker's kit dealer: 40mA +12V, 0mA -12V"
+  },
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 43.3,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    },
+    {
+      "x": 43.3,
+      "y": 125.5
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 43.47,
+      "y": 81.44,
+      "diameterMm": 3,
+      "color": "#2a2b33"
+    }
+  ],
+  "ports": [
+    {
+      "id": "clock",
+      "label": "CLOCK",
+      "xMm": 6.34,
+      "yMm": 111.37,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8
+    },
+    {
+      "id": "cv",
+      "label": "CV",
+      "xMm": 18.85,
+      "yMm": 111.37,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "noise",
+      "label": "NOISE",
+      "xMm": 31.54,
+      "yMm": 111.37,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 44.04,
+      "yMm": 111.37,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "pulse",
+      "label": "PULSE",
+      "xMm": 31.54,
+      "yMm": 96.78,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "turing",
+      "label": "Turing (lock probability)",
+      "xMm": 25.19,
+      "yMm": 40.15,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 25,
+      "flutes": 7,
+      "color": "#141315",
+      "bodyColor": "#141315",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "length",
+      "label": "LENGTH",
+      "xMm": 12.6,
+      "yMm": 72.07,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 6,
+      "startDeg": -90,
+      "endDeg": 120,
+      "diameterMm": 12,
+      "flutes": 8,
+      "color": "#141315",
+      "bodyColor": "#141315",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    },
+    {
+      "id": "write",
+      "label": "WRITE",
+      "xMm": 43.47,
+      "yMm": 68.18,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "down",
+        "centre",
+        "up"
+      ],
+      "default": "centre",
+      "diameterMm": 8
+    },
+    {
+      "id": "scale",
+      "label": "SCALE",
+      "xMm": 43.47,
+      "yMm": 94.79,
+      "kind": "knob",
+      "diameterMm": 7,
+      "color": "#141315",
+      "bodyColor": "#141315",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f0"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/TomWhitwell/TuringMachine",
+      "label": "Maker repository: description of the Mk II and its panel drill drawing (positions)"
+    },
+    {
+      "url": "https://www.thonk.co.uk/shop/turingmkii",
+      "label": "Thonk, the maker's kit dealer: 10 HP, 33 mm depth, current"
+    },
+    {
+      "url": "https://www.thonk.co.uk/wp-content/uploads/2016/04/Turingmkii_Product.jpg",
+      "label": "Thonk front picture: print of the aluminium panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "aluminium",
+      "name": "Aluminium"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "aluminium"
+}

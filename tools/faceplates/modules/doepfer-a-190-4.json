@@ -1,0 +1,51 @@
+{
+  "variants": {"doepfer/a-190-4":{"panel":"#e2e3e5","ink":"#1a1b1d","finish":"brushed"}},
+  "maker": "Doepfer",
+  "name": "A-190-4",
+  "screwStyle": "hole",
+  "title": {"at":[25.9,3.5],"cap":3.3,"length":16.4,"weight":550},
+  "sign": {"at":[25.4,125.4],"cap":3,"length":21},
+  "type": {"all":{"weight":500}},
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "leds": [
+    {"x":6.3,"y":52.3,"d":2.2,"color":"#8c5a62","lit":false},
+    {"x":18.8,"y":52.3,"d":2.2,"color":"#8c5a62","lit":false},
+    {"x":31.4,"y":52.3,"d":2.2,"color":"#8c5a62","lit":false},
+    {"x":44.2,"y":52.3,"d":2.2,"color":"#8c5a62","lit":false},
+    {"x":13.7,"y":65.3,"d":2.8,"color":"#c02f28","lit":false},
+    {"x":13.7,"y":78.1,"d":2.8,"color":"#c02f28","lit":false},
+    {"x":13.7,"y":90.7,"d":2.8,"color":"#c02f28","lit":false}
+  ],
+  "print": [
+    {"text":"USB/Midi to CV/Gate/Sync Interf.","at":[25.9,8.5],"cap":2.2,"length":47.6,"weight":450},
+    {"line":[[9.5,29.5],[11.7,17.7],[15.5,17.7],[13.8,29.5]],"color":"#ff3b3b","weight":"heavy"},
+    {"line":[[21.2,29.5],[22.3,23.5],[27.1,23.5],[26,29.5],[21.2,29.5]],"color":"#ff3b3b","weight":"heavy"},
+    {"line":[[33,29.5],[34.1,23.5],[38.9,23.5],[37.8,29.5],[33,29.5]],"color":"#ff3b3b","weight":"heavy"},
+    {"line":[[41,17.7],[38.9,23.5]],"color":"#ff3b3b","weight":"heavy"},
+    {"text":"</−","at":[5.8,46.1],"cap":2.8,"length":7.9,"weight":450},
+    {"text":">/+","at":[18.4,46.1],"cap":2.8,"length":7.9,"weight":450},
+    {"line":[[30.2,45],[32,45]]},
+    {"curve":[[32,45],[33.8,45],[33.8,47.2],[32,47.2]]},
+    {"line":[[32,47.2],[29.2,47.2]]},
+    {"shape":[[28.9,45],[30.3,44],[30.3,46]],"fill":true},
+    {"line":[[46.4,44],[46.4,46.3],[43.7,46.3]]},
+    {"shape":[[41.9,46.3],[43.8,45.4],[43.8,47.3]],"fill":true},
+    {"text":"Clock","at":[16.5,72.2],"cap":2,"length":7.5,"weight":450},
+    {"text":"Reset","at":[16.2,84.8],"cap":2,"length":6.7,"weight":450},
+    {"text":"Gate","at":[16,97.6],"cap":2,"length":6.3,"weight":450},
+    {"text":"CV1","at":[5.8,118.5],"cap":2,"length":5.1,"weight":450},
+    {"text":"CV2","at":[18.6,118.5],"cap":2,"length":5.3,"weight":450},
+    {"line":[[8.5,68.9],[12.8,65.3]]},
+    {"line":[[8.5,81.7],[12.8,78.1]]},
+    {"line":[[8.5,94.3],[12.8,90.7]]},
+    {"text":"USB","at":[37.8,64.4],"cap":1.8,"length":4.3,"weight":450},
+    {"box":[31.3,67.5,13.1,11.7],"free":true},
+    {"box":[33.6,69.4,8.2,7.7],"free":true},
+    {"text":"Midi","at":[27.6,82.3],"cap":1.8,"length":5.1,"weight":450},
+    {"text":"In","at":[27.6,84.7],"cap":1.8,"length":1.9,"weight":450},
+    {"text":"Midi","at":[27.6,101.4],"cap":1.8,"length":5.1,"weight":450},
+    {"text":"Thru","at":[27.6,104],"cap":1.8,"length":5.1,"weight":450}
+  ]
+}

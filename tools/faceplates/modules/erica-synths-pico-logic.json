@@ -1,0 +1,138 @@
+{
+ "variants": {
+  "erica-synths/pico-logic": {
+   "panel": "#111114",
+   "ink": "#eeeeea",
+   "red": "#d8323a",
+   "green": "#35b05a",
+   "redOff": "#6e1a22",
+   "greenOff": "#2f7a52",
+   "finish": "satin"
+  }
+ },
+ "screwStyle": "oval",
+ "title": {
+  "text": "LOGIC",
+  "at": [
+   7.6,
+   8.4
+  ],
+  "cap": 2.7,
+  "length": 10.4,
+  "weight": 700
+ },
+ "sign": {
+  "at": [
+   7.6,
+   12.3
+  ],
+  "cap": 1.15
+ },
+ "parts": [
+  {
+   "match": "jack:*",
+   "unnamed": true
+  },
+  {
+   "match": "button:*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 4.6,
+   "y": 15.7,
+   "d": 4.8,
+   "color": "#1fa6e0"
+  },
+  {
+   "x": 4.6,
+   "y": 68.5,
+   "d": 4.8,
+   "color": "#f0c21e"
+  },
+  {
+   "x": 11.6,
+   "y": 48.5,
+   "d": 2,
+   "color": "$redOff"
+  },
+  {
+   "x": 11.55,
+   "y": 101.35,
+   "d": 2,
+   "color": "$greenOff"
+  }
+ ],
+ "print": [
+  {
+   "text": "IN1A",
+   "at": [
+    7.6,
+    32.7
+   ],
+   "cap": 1.8,
+   "length": 5.4
+  },
+  {
+   "text": "IN1B",
+   "at": [
+    7.6,
+    47.7
+   ],
+   "cap": 1.8,
+   "length": 5.4
+  },
+  {
+   "text": "OUT1",
+   "at": [
+    7.6,
+    63.5
+   ],
+   "cap": 1.8,
+   "length": 6.4
+  },
+  {
+   "text": "IN2A",
+   "at": [
+    7.6,
+    85.6
+   ],
+   "cap": 1.8,
+   "length": 5.4
+  },
+  {
+   "text": "IN2B",
+   "at": [
+    7.6,
+    100.9
+   ],
+   "cap": 1.8,
+   "length": 5.4
+  },
+  {
+   "text": "OUT2",
+   "at": [
+    7.6,
+    116.2
+   ],
+   "cap": 1.8,
+   "length": 6.4
+  },
+  {
+   "text": "pico",
+   "at": [
+    7.6,
+    121
+   ],
+   "cap": 3,
+   "length": 9.6,
+   "weight": 800
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ }
+}

@@ -1,0 +1,499 @@
+{
+  "id": "intellijel/rubicon-ii",
+  "manufacturer": "Intellijel",
+  "model": "Rubicon II",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "Analog through-zero FM oscillator with voltage control over FM index, symmetry and pulse width, a sub-oscillator and a warp circuit that reshapes it. It is built for complex frequency modulation and has many waveform outputs at once.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 142,
+    "minus12Ma": 150,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/rubicon-2_manual_2021.08.16.pdf",
+    "label": "Maker manual, technical specifications: Current Draw 142mA @ +12V, 150mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "vOct",
+      "label": "1V/OCT",
+      "xMm": 7.24,
+      "yMm": 100.32,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "tzfm",
+      "label": "TZFM",
+      "xMm": 18.12,
+      "yMm": 100.32,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "indexIn",
+      "label": "INDEX",
+      "xMm": 29.0,
+      "yMm": 100.32,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "symIn",
+      "label": "SYM",
+      "xMm": 39.79,
+      "yMm": 100.32,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "syncIn",
+      "label": "SYNC",
+      "xMm": 50.76,
+      "yMm": 100.32,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fmExpIn",
+      "label": "FM EXP",
+      "xMm": 61.72,
+      "yMm": 100.32,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "pwm",
+      "label": "PWM",
+      "xMm": 72.86,
+      "yMm": 100.32,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "xMm": 83.91,
+      "yMm": 100.32,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "warpIn",
+      "label": "WARP",
+      "xMm": 94.7,
+      "yMm": 100.32,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "sine",
+      "label": "Sine OUT",
+      "xMm": 6.81,
+      "yMm": 113.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "triangle",
+      "label": "Triangle OUT",
+      "xMm": 17.69,
+      "yMm": 113.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "rampDown",
+      "label": "Saw OUT",
+      "xMm": 28.74,
+      "yMm": 113.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "doubleSaw",
+      "label": "Double saw OUT",
+      "xMm": 39.71,
+      "yMm": 113.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "zigZag",
+      "label": "Zig zag OUT",
+      "xMm": 50.76,
+      "yMm": 113.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "pulse",
+      "label": "Pulse OUT",
+      "xMm": 61.72,
+      "yMm": 113.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "triState",
+      "label": "Tri-state pulse OUT",
+      "xMm": 72.77,
+      "yMm": 113.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "subOut",
+      "label": "SUB OUT",
+      "xMm": 83.74,
+      "yMm": 113.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "warpOut",
+      "label": "WARP OUT",
+      "xMm": 94.62,
+      "yMm": 113.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "octave",
+      "label": "OCTAVE",
+      "xMm": 12.46,
+      "yMm": 20.3,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 0,
+      "max": 7,
+      "step": 1,
+      "default": 1,
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "startDeg": -112,
+      "endDeg": 112
+    },
+    {
+      "id": "symmetryCv",
+      "label": "SYMMETRY CV amount",
+      "xMm": 31.31,
+      "yMm": 14.73,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.9
+    },
+    {
+      "id": "symmetry",
+      "label": "SYMMETRY",
+      "xMm": 50.93,
+      "yMm": 14.73,
+      "kind": "knob",
+      "color": "#4a97d2",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 14.3,
+      "default": 5
+    },
+    {
+      "id": "lock",
+      "label": "LOCK",
+      "xMm": 70.46,
+      "yMm": 14.91,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "on",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "fmExp",
+      "label": "FM EXP",
+      "xMm": 88.36,
+      "yMm": 20.65,
+      "kind": "knob",
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "diameterMm": 14.3,
+      "default": 5
+    },
+    {
+      "id": "index",
+      "label": "INDEX",
+      "xMm": 13.24,
+      "yMm": 47.97,
+      "kind": "knob",
+      "color": "#4a97d2",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 14.3
+    },
+    {
+      "id": "range",
+      "label": "VCO / LFO",
+      "xMm": 31.31,
+      "yMm": 47.89,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LFO",
+        "VCO"
+      ],
+      "default": "VCO",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 50.84,
+      "yMm": 48.06,
+      "kind": "knob",
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "diameterMm": 18.8,
+      "default": 5
+    },
+    {
+      "id": "sync",
+      "label": "HARD / FLIP",
+      "xMm": 70.46,
+      "yMm": 47.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "FLIP",
+        "HARD"
+      ],
+      "default": "HARD",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "pw",
+      "label": "PW",
+      "xMm": 88.36,
+      "yMm": 47.97,
+      "kind": "knob",
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "diameterMm": 14.3,
+      "default": 5
+    },
+    {
+      "id": "sub",
+      "label": "SUB 1 / SUB 2",
+      "xMm": 50.76,
+      "yMm": 66.65,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SUB 1",
+        "SUB 2"
+      ],
+      "default": "SUB 1",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#dd8a6c",
+      "axis": "horizontal"
+    },
+    {
+      "id": "indexCv",
+      "label": "INDEX CV amount",
+      "xMm": 13.32,
+      "yMm": 71.1,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.9
+    },
+    {
+      "id": "pwmCv",
+      "label": "PWM amount",
+      "xMm": 88.45,
+      "yMm": 71.1,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.9
+    },
+    {
+      "id": "warpCv",
+      "label": "WARP CV amount",
+      "xMm": 31.4,
+      "yMm": 81.04,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.9
+    },
+    {
+      "id": "warp",
+      "label": "WARP",
+      "xMm": 50.76,
+      "yMm": 81.04,
+      "kind": "knob",
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "diameterMm": 14.3
+    },
+    {
+      "id": "squish",
+      "label": "SQUISH",
+      "xMm": 70.46,
+      "yMm": 81.04,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "sineType",
+      "label": "Sine TYPE",
+      "xMm": 13.32,
+      "yMm": 86.61,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "sine",
+        "sigmoid",
+        "double sigmoid"
+      ],
+      "default": "sine",
+      "diameterMm": 3.8,
+      "travelMm": 6.8,
+      "capWidthMm": 3.6,
+      "capLengthMm": 2.8,
+      "color": "#2b2c31",
+      "axis": "horizontal"
+    },
+    {
+      "id": "pulseType",
+      "label": "Pulse TYPE",
+      "xMm": 88.36,
+      "yMm": 86.61,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "centre",
+        "edge",
+        "edge x2"
+      ],
+      "default": "edge",
+      "diameterMm": 3.8,
+      "travelMm": 6.8,
+      "capWidthMm": 3.6,
+      "capLengthMm": 2.8,
+      "color": "#2b2c31",
+      "axis": "horizontal"
+    },
+    {
+      "id": "scaleTrim",
+      "label": "Trimmer",
+      "xMm": 50.84,
+      "yMm": 35.55,
+      "kind": "knob",
+      "drive": "slot",
+      "diameterMm": 3,
+      "color": "#b59a5a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/legacy/",
+      "label": "Maker legacy modules page: front picture"
+    },
+    {
+      "url": "https://intellijel.com/wp-content/uploads/2018/07/Rubicon-II-2018.jpg",
+      "label": "Maker front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/rubicon-2_manual_2021.08.16.pdf",
+      "label": "Maker manual: jacks and controls, waveforms, 20 HP, 38 mm, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

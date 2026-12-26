@@ -1,0 +1,371 @@
+{
+  "id": "intellijel/linix",
+  "manufacturer": "Intellijel",
+  "model": "Linix",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 28,
+  "description": "Six linear VCAs with bias and CV attenuator per channel, the first five of which sum into the sixth. It serves as separate VCAs or as a five-channel mixer with voltage control over each level and the sum.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 88,
+    "minus12Ma": 84,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/linix_manual_2018.09.13.pdf",
+    "label": "Maker manual, specifications: Current Draw 88 mA @ +12V, 84 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 7.96,
+      "yMm": 86.95,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 7.96,
+      "yMm": 100.23,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 7.96,
+      "yMm": 113.08,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 21.07,
+      "yMm": 86.95,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 21.07,
+      "yMm": 100.23,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 21.07,
+      "yMm": 113.08,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "xMm": 33.92,
+      "yMm": 86.95,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 33.92,
+      "yMm": 100.23,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 33.92,
+      "yMm": 113.08,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv4",
+      "label": "CV 4",
+      "xMm": 46.94,
+      "yMm": 86.95,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 46.94,
+      "yMm": 100.23,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 46.94,
+      "yMm": 113.08,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv5",
+      "label": "CV 5",
+      "xMm": 59.96,
+      "yMm": 86.95,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in5",
+      "label": "IN 5",
+      "xMm": 59.96,
+      "yMm": 100.23,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out5",
+      "label": "OUT 5",
+      "xMm": 59.96,
+      "yMm": 113.08,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cvSum",
+      "label": "CV SUM",
+      "xMm": 72.89,
+      "yMm": 86.95,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inSum",
+      "label": "IN SUM",
+      "xMm": 72.89,
+      "yMm": 100.23,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outSum",
+      "label": "SUM",
+      "xMm": 72.89,
+      "yMm": 113.08,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "bias1",
+      "label": "BIAS 1",
+      "xMm": 14.13,
+      "yMm": 16.79,
+      "kind": "knob",
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "diameterMm": 14.0
+    },
+    {
+      "id": "bias2",
+      "label": "BIAS 2",
+      "xMm": 14.13,
+      "yMm": 37.78,
+      "kind": "knob",
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "diameterMm": 14.0
+    },
+    {
+      "id": "bias3",
+      "label": "BIAS 3",
+      "xMm": 40.17,
+      "yMm": 16.79,
+      "kind": "knob",
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "diameterMm": 14.0
+    },
+    {
+      "id": "bias4",
+      "label": "BIAS 4",
+      "xMm": 40.17,
+      "yMm": 37.78,
+      "kind": "knob",
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "diameterMm": 14.0
+    },
+    {
+      "id": "bias5",
+      "label": "BIAS 5",
+      "xMm": 67.24,
+      "yMm": 16.79,
+      "kind": "knob",
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "diameterMm": 14.0
+    },
+    {
+      "id": "biasSum",
+      "label": "BIAS SUM",
+      "xMm": 67.24,
+      "yMm": 37.78,
+      "kind": "knob",
+      "color": "#4a97d2",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 14.0
+    },
+    {
+      "id": "cv1Amount",
+      "label": "CV 1 amount",
+      "xMm": 7.96,
+      "yMm": 66.91,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.3
+    },
+    {
+      "id": "cv2Amount",
+      "label": "CV 2 amount",
+      "xMm": 21.07,
+      "yMm": 66.91,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.3
+    },
+    {
+      "id": "cv3Amount",
+      "label": "CV 3 amount",
+      "xMm": 33.92,
+      "yMm": 66.91,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.3
+    },
+    {
+      "id": "cv4Amount",
+      "label": "CV 4 amount",
+      "xMm": 46.94,
+      "yMm": 66.91,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.3
+    },
+    {
+      "id": "cv5Amount",
+      "label": "CV 5 amount",
+      "xMm": 59.96,
+      "yMm": 66.91,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.3
+    },
+    {
+      "id": "cvSumAmount",
+      "label": "CV SUM amount",
+      "xMm": 73.24,
+      "yMm": 66.91,
+      "kind": "knob",
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "diameterMm": 6.3
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/legacy/",
+      "label": "Maker legacy modules page: front picture"
+    },
+    {
+      "url": "https://intellijel.com/wp-content/uploads/2018/07/Linix-2018.jpg",
+      "label": "Maker front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/linix_manual_2018.09.13.pdf",
+      "label": "Maker manual: jacks and controls, normals, 16 HP, 28 mm, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

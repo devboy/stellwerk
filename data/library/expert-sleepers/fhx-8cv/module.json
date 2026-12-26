@@ -1,0 +1,151 @@
+{
+  "id": "expert-sleepers/fhx-8cv",
+  "manufacturer": "Expert Sleepers",
+  "model": "FHX-8CV",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 48,
+  "description": "An expander for the FH-2 that adds eight more control voltage outputs. It does nothing on its own, but several can be chained to give one FH-2 up to 64 outputs.",
+  "does": [
+    "connection",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 65,
+    "minus12Ma": 33,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://expert-sleepers.co.uk/fhx8cv.html",
+    "label": "Maker product page: current draw 65mA on the +12V rail, 33mA on the -12V rail."
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "Output 1",
+      "xMm": 10.2,
+      "yMm": 17.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 2
+    },
+    {
+      "id": "out2",
+      "label": "Output 2",
+      "xMm": 10.2,
+      "yMm": 30.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 0
+    },
+    {
+      "id": "out3",
+      "label": "Output 3",
+      "xMm": 10.2,
+      "yMm": 44,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 30
+    },
+    {
+      "id": "out4",
+      "label": "Output 4",
+      "xMm": 10.2,
+      "yMm": 57.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 48
+    },
+    {
+      "id": "out5",
+      "label": "Output 5",
+      "xMm": 10.2,
+      "yMm": 70.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 30
+    },
+    {
+      "id": "out6",
+      "label": "Output 6",
+      "xMm": 10.2,
+      "yMm": 83.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 30
+    },
+    {
+      "id": "out7",
+      "label": "Output 7",
+      "xMm": 10.2,
+      "yMm": 96.5,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 26
+    },
+    {
+      "id": "out8",
+      "label": "Output 8",
+      "xMm": 10.2,
+      "yMm": 109.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 55
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://expert-sleepers.co.uk/fhx8cv.html",
+      "label": "Maker product page: front picture, width, depth, current, outputs"
+    },
+    {
+      "url": "https://expert-sleepers.co.uk/fhx8cvusermanual.html",
+      "label": "Maker manual: connection to the FH-2"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 6.1,
+      "y": 3
+    },
+    {
+      "x": 14,
+      "y": 3
+    },
+    {
+      "x": 6.1,
+      "y": 125.3
+    },
+    {
+      "x": 14,
+      "y": 125.3
+    }
+  ]
+}

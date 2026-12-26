@@ -1,0 +1,244 @@
+{
+ "variants": {
+  "erica-synths/pico-trigger": {
+   "panel": "#111114",
+   "ink": "#eeeeea",
+   "red": "#d8323a",
+   "green": "#35b05a",
+   "redOff": "#6e1a22",
+   "greenOff": "#2f7a52",
+   "finish": "satin"
+  }
+ },
+ "screwStyle": "oval",
+ "title": {
+  "text": "TRIGG",
+  "at": [
+   7.6,
+   8.4
+  ],
+  "cap": 2.7,
+  "length": 10.4,
+  "weight": 700
+ },
+ "sign": {
+  "at": [
+   7.6,
+   12.3
+  ],
+  "cap": 1.15
+ },
+ "parts": [
+  {
+   "match": "jack:*",
+   "unnamed": true
+  },
+  {
+   "match": "knob:*",
+   "unnamed": true
+  },
+  {
+   "match": "toggle:*",
+   "unnamed": true
+  },
+  {
+   "match": "button:*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 11.45,
+   "y": 56.8,
+   "d": 2,
+   "color": "$greenOff"
+  },
+  {
+   "x": 11.45,
+   "y": 71.7,
+   "d": 2,
+   "color": "$greenOff"
+  },
+  {
+   "x": 11.45,
+   "y": 86.6,
+   "d": 2,
+   "color": "$greenOff"
+  },
+  {
+   "x": 11.45,
+   "y": 101.5,
+   "d": 2,
+   "color": "$greenOff"
+  }
+ ],
+ "print": [
+  {
+   "arc": "ctrl",
+   "r": 4.5,
+   "from": -146.5,
+   "to": -117.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "ctrl",
+   "r": 4.5,
+   "from": -102.5,
+   "to": -73.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "ctrl",
+   "r": 4.5,
+   "from": -58.5,
+   "to": -29.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "ctrl",
+   "r": 4.5,
+   "from": -14.5,
+   "to": 14.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "ctrl",
+   "r": 4.5,
+   "from": 29.5,
+   "to": 58.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "ctrl",
+   "r": 4.5,
+   "from": 73.5,
+   "to": 102.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "ctrl",
+   "r": 4.5,
+   "from": 117.5,
+   "to": 146.5,
+   "weight": 0.65
+  },
+  {
+   "text": "CTRL",
+   "at": [
+    7.6,
+    28.3
+   ],
+   "cap": 1.8,
+   "length": 6.4
+  },
+  {
+   "text": "IN",
+   "at": [
+    3.3,
+    32.6
+   ],
+   "cap": 1.8,
+   "length": 2.2
+  },
+  {
+   "text": "LOAD",
+   "at": [
+    11.3,
+    32.6
+   ],
+   "cap": 1.8,
+   "length": 6
+  },
+  {
+   "text": "OUT",
+   "at": [
+    3.3,
+    41.2
+   ],
+   "cap": 1.8,
+   "length": 4.4
+  },
+  {
+   "line": [
+    [
+     3.3,
+     42.9
+    ],
+    [
+     3.3,
+     43.7
+    ],
+    [
+     7.6,
+     43.7
+    ],
+    [
+     7.6,
+     45
+    ]
+   ],
+   "radius": 0.8,
+   "weight": "frame"
+  },
+  {
+   "text": "CLK",
+   "at": [
+    7.6,
+    55.9
+   ],
+   "cap": 1.8,
+   "length": 4.6
+  },
+  {
+   "text": "T1",
+   "at": [
+    7.6,
+    71
+   ],
+   "cap": 1.8,
+   "length": 2.8
+  },
+  {
+   "text": "T2",
+   "at": [
+    7.6,
+    85.9
+   ],
+   "cap": 1.8,
+   "length": 2.8
+  },
+  {
+   "text": "T3",
+   "at": [
+    7.6,
+    100.9
+   ],
+   "cap": 1.8,
+   "length": 2.8
+  },
+  {
+   "text": "T4",
+   "at": [
+    7.6,
+    116.1
+   ],
+   "cap": 1.8,
+   "length": 2.8
+  },
+  {
+   "text": "pico",
+   "at": [
+    7.6,
+    121
+   ],
+   "cap": 3,
+   "length": 9.6,
+   "weight": 800
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ }
+}
