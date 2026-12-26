@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import type { Project, RackState } from '../../generated/contracts.ts';
+import type { Desk, DeskOp, Project, RackState } from '../../generated/contracts.ts';
 import { BackendError } from '../../backend/errors.ts';
 import type { KeptHistory } from '../historyStore.ts';
 import type { Racks } from '../session.ts';
-import { createRacks } from './racks.ts';
+import type { DeskHistory } from './deskDocument.ts';
+import type { Stacks } from './journal.ts';
+import { createRacks, type DeskKeeping } from './racks.ts';
 
 const project = (name: string): Project => ({
   version: 1,
@@ -15,10 +17,53 @@ const project = (name: string): Project => ({
   patch: { connections: [], paths: [] },
 });
 
+/** Desks as the core keeps them, for the two operations these tests need, and what is kept beside them. */
+function deskShelf(): DeskKeeping {
+  const desks = new Map<string, Desk>(),
+    records = new Map<string, unknown>();
+  const revision = (desk: Desk) => JSON.stringify(desk);
+  return {
+    store: {
+      loadDesks: async () => ({
+        desks: [...desks.values()].map(desk => ({ desk: structuredClone(desk), revision: revision(desk) })),
+        damaged: [],
+      }),
+      async changeDesk({ desk: id, base, ops }) {
+        const before = desks.get(id) ?? { format: 1, id, things: [], cables: [] };
+        if (base !== (desks.has(id) ? revision(before) : '')) throw new BackendError({ kind: 'conflict', error: 'no' });
+        const next = structuredClone(before),
+          back: DeskOp[] = [];
+        for (const { put, takeAway } of ops) {
+          if (put) {
+            next.things.push(put.thing);
+            back.unshift({ takeAway: { thing: put.thing.id } });
+          } else if (takeAway) {
+            const thing = next.things.find(item => item.id === takeAway.thing)!;
+            next.things = next.things.filter(item => item !== thing);
+            back.unshift({ put: { thing } });
+          }
+        }
+        desks.set(id, next);
+        return { desk: structuredClone(next), revision: revision(next), back };
+      },
+    },
+    histories: {
+      read: async id => (records.get(id) as DeskHistory | undefined) ?? null,
+      keep: async (id, history) => void records.set(id, structuredClone(history)),
+    },
+    journal: id => ({
+      read: async () => (records.get(`journal ${id}`) as Stacks | undefined) ?? null,
+      keep: async stacks => void records.set(`journal ${id}`, structuredClone(stacks)),
+    }),
+  };
+}
+
 /** Several racks as a store keeps them, and their histories. */
-function open() {
-  const stored = new Map<string, { project: Project; revision: number }>(),
-    kept = new Map<string | undefined, KeptHistory>();
+function open(
+  desks = deskShelf(),
+  stored = new Map<string, { project: Project; revision: number }>(),
+  kept = new Map<string | undefined, KeptHistory>(),
+) {
   let loads = 0,
     offline = false;
   const at = (rack: string | undefined) => {
@@ -44,12 +89,16 @@ function open() {
     },
     importModules: async () => answer(undefined),
   };
-  const racks = createRacks(store, {
-    read: async rack => structuredClone(kept.get(rack) ?? null),
-    keep: async (rack, history) => {
-      kept.set(rack, structuredClone(history));
+  const racks = createRacks(
+    store,
+    {
+      read: async rack => structuredClone(kept.get(rack) ?? null),
+      keep: async (rack, history) => {
+        kept.set(rack, structuredClone(history));
+      },
     },
-  });
+    desks,
+  );
   return {
     racks,
     loads: () => loads,
@@ -120,8 +169,47 @@ test('a warm rack that cannot be read gives way to the one before, and says why'
   await take('rack');
   await take('b');
   cutOff();
-  await take('rack');
-  await settled();
+  assert.equal(await take('rack'), false, 'so that nothing is done to it as if it were there');
   assert.equal(shown(), 'b 0');
   assert.equal(racks.state().error, 'offline');
+});
+
+test('taking the rack at hand again while it cannot be read leaves it there', async () => {
+  const { racks, take, shown, cutOff } = open();
+  await take('rack');
+  await take('b');
+  cutOff();
+  assert.equal(await take('b'), false);
+  assert.equal(shown(), 'b 0');
+  assert.equal(racks.state().error, 'offline');
+});
+
+test('the desk comes into being with the first thing and is undone in turn with the rack, also after a reload', async () => {
+  const desks = deskShelf(),
+    stored = new Map<string, { project: Project; revision: number }>(),
+    kept = new Map<string | undefined, KeptHistory>();
+  const first = open(desks, stored, kept);
+  await first.take('rack');
+  assert.equal(first.racks.desk(), null);
+  await first.racks.commit(first.rename('a1'));
+  const gear = { id: 'octa', gear: 'elektron/octatrack-mkii', place: { x: 500, z: 0 } };
+  await first.racks.changeDesk([{ put: { thing: gear } }], 'Put the Octatrack MKII on the desk');
+  await first.racks.commit(first.rename('a2'));
+  const things = () => first.racks.desk()!.desk.things.map(thing => thing.gear ?? thing.rack);
+  assert.deepEqual(things(), ['rack', 'elektron/octatrack-mkii']);
+
+  const again = open(desks, stored, kept);
+  await again.take('rack');
+  await settled();
+  const gearOn = () => again.racks.desk()!.desk.things.some(thing => thing.gear);
+  await again.racks.undo();
+  assert.deepEqual([again.name('rack'), gearOn()], ['a1', true]);
+  await again.racks.undo();
+  assert.deepEqual([again.name('rack'), gearOn()], ['a1', false]);
+  assert.equal(again.racks.state().lastChange?.title, 'Put the Octatrack MKII on the desk');
+  await again.racks.undo();
+  assert.equal(again.name('rack'), 'rack 0');
+  await again.racks.redo();
+  await again.racks.redo();
+  assert.deepEqual([again.name('rack'), gearOn()], ['a1', true]);
 });

@@ -44,12 +44,13 @@ async function desk() {
   const documents = new Map<string, ReturnType<typeof fake>>(),
     refusals: string[] = [];
   const at = (id: string) => documents.get(id) ?? documents.set(id, fake(id)).get(id)!;
-  const hub = createHub({ create: at, warm: 4, refuse: why => refusals.push(why) });
+  const trouble = { last: '' };
+  const hub = createHub({ create: at, warm: 4, refuse: why => refusals.push(why), trouble: () => trouble.last });
   hub.share('desk/1', ['desk/1', 'low', 'high']);
   await hub.take('low');
   const set = (id: string, value: string) => ({ id, make: (document: ReturnType<typeof fake>) => document.set(value) });
   const values = () => ['desk/1', 'low', 'high'].map(id => at(id).value());
-  return { hub, at, set, values, refusals };
+  return { hub, at, set, values, refusals, trouble };
 }
 
 test('on a desk steps are taken back in the order they were made, whichever document is at hand', async () => {
@@ -108,9 +109,16 @@ test('nothing is taken back if one part was changed elsewhere or cannot be saved
 });
 
 test('a step whose second part cannot be made leaves nothing behind', async () => {
-  const { hub, set, values } = await desk();
-  const refused = { id: 'desk/1', make: async () => false };
+  const { hub, set, values, refusals, trouble } = await desk();
+  const refused = {
+    id: 'desk/1',
+    make: async () => {
+      trouble.last = 'no room on the desk';
+      return false;
+    },
+  };
   assert.equal(await hub.together([set('high', 'newer'), refused]), false);
   assert.deepEqual(values(), ['', '', '']);
   assert.equal(await hub.step('redo'), false);
+  assert.deepEqual(refusals, ['no room on the desk'], 'said again after the parts were taken back');
 });

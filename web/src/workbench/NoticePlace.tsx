@@ -43,9 +43,10 @@ export function NoticePlace({ store, view, workbench }: Props) {
     { notice } = view;
   const changeText = useMemo(() => {
     if (!lastChange) return null;
-    const { how, title, before, after, lead } = lastChange,
-      what = title ?? describeChange(before, after, lead);
-    return how === 'done' ? what : `${how === 'undone' ? 'Undone' : 'Redone'}: ${what ?? 'a detail'}`;
+    const { how, title, before, after, lead, in: where } = lastChange,
+      what = title ?? (before && describeChange(before, after, lead));
+    if (how === 'done') return what;
+    return `${how === 'undone' ? 'Undone' : 'Redone'}${where ? ` in ${where}` : ''}: ${what ?? 'a detail'}`;
   }, [lastChange]);
   const line = () => {
     if (needsReload)

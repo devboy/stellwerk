@@ -19,7 +19,15 @@ export type Change = (project: Project) => Project;
 /** What is known about a change besides its effect. `lead` are the modules it was about. */
 export type About = { title?: string; lead?: ReadonlySet<string> };
 /** The latest thing that was saved: a change, or one taken back or made again. `before` and `after` are always those of the change itself. */
-export type LastChange = About & { serial: number; before: Project; after: Project; how: 'done' | 'undone' | 'redone' };
+export type LastChange = About & {
+  serial: number;
+  how: 'done' | 'undone' | 'redone';
+  /** Where, if not here. */ in?: string;
+} & (
+    | { before: Project; after: Project }
+    /** A change that is only told by its title, as one of a desk. */
+    | { before?: undefined; after?: undefined; title: string }
+  );
 export type SaveState = 'unknown' | 'saving' | 'saved' | 'rejected' | 'uncertain';
 export type History = { past: Project[]; future: Project[] };
 
@@ -80,8 +88,7 @@ export function createSession(rack: string | undefined, racks: Racks, histories:
     racks.saveRack({ rack, revision, madeIn: rack ?? RACK_ID, project });
   const name = () => store.state().document?.name ?? 'your rack';
 
-  /** Reads the rack and its history. Again, it brings the session up to date and keeps what did not change. */
-  const load = () =>
+  const read = () =>
     store.run(async () => {
       const [current, stored] = await Promise.all([racks.loadRack({ rack }), histories.read(rack)]);
       // A history also belongs to a rack with the same content, whose modules the library may have changed since. The
@@ -99,6 +106,9 @@ export function createSession(rack: string | undefined, racks: Racks, histories:
       else history.forget();
       return true;
     }, true);
+  /** Reads the rack and its history. Again, it brings the session up to date and keeps what did not change. */
+  let reading: Promise<boolean> | null = null;
+  const load = () => (reading ??= read().finally(() => (reading = null)));
 
   /** Takes over what another window has saved, with the history it kept. Nothing happens if the open rack is the same. */
   async function follow(): Promise<void> {
@@ -193,8 +203,6 @@ export function createSession(rack: string | undefined, racks: Racks, histories:
         done(bundle);
         return true;
       }),
-    discardRecovery: () => page.set({ recoveryDraft: null, recoveryImportFile: null, recoveryFrom: null, error: '' }),
-    dismissError: () => store.fail(''),
     dismissLastChange: () => set({ lastChange: null }),
   };
 }

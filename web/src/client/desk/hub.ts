@@ -2,7 +2,7 @@
  * The open documents: which one is at hand, which share a desk and with it a journal, and how long one that was open
  * stays warm. A rack is a document; a desk will be one more.
  */
-import { createJournal, type Journal, type Part, type Undoable, type Way } from './journal.ts';
+import { createJournal, type Journal, type KeptStacks, type Part, type Undoable, type Way } from './journal.ts';
 
 export type HeldDocument = Undoable & {
   /** Reads what is stored, with its history; again, it brings itself up to date. False if it cannot. */
@@ -24,9 +24,13 @@ type Options<D> = {
   warm: number;
   /** Says why a step was not taken. */
   refuse(why: string): void;
+  /** What was last said to have gone wrong. */
+  trouble(): string;
+  /** Where the journal of a desk is kept. */
+  journal?(desk: string): KeptStacks;
 };
 
-export function createHub<D extends HeldDocument>({ create, warm, refuse }: Options<D>) {
+export function createHub<D extends HeldDocument>({ create, warm, refuse, trouble, journal: kept }: Options<D>) {
   /** The one used longest ago comes first. */
   const held = new Map<string, { document: D; unheard: () => void }>();
   const desks = new Map<string, readonly string[]>(),
@@ -73,9 +77,11 @@ export function createHub<D extends HeldDocument>({ create, warm, refuse }: Opti
     return null;
   }
   function journalOf(id: string): Journal {
-    const key = deskOf(id) ?? id;
+    const desk = deskOf(id),
+      key = desk ?? id;
     let journal = journals.get(key);
-    if (!journal) journals.set(key, (journal = createJournal(open)));
+    // A rack alone has its history, which says the same as a journal would.
+    if (!journal) journals.set(key, (journal = createJournal(open, desk === undefined ? undefined : kept?.(desk))));
     return journal;
   }
 
@@ -89,13 +95,16 @@ export function createHub<D extends HeldDocument>({ create, warm, refuse }: Opti
         from = document?.revision();
       if (!document || !(await make(document))) {
         if (!made.length) return false;
+        // Taking the parts back would wipe what was said about the one that failed.
+        const why = trouble();
         for (const part of made.reverse()) await (await open(part.id))?.step('undo', true);
-        journal.did([]);
+        await journal.did([]);
+        if (why) refuse(why);
         return false;
       }
       made.push({ id, from, to: document.revision() });
     }
-    journal.did(made);
+    await journal.did(made);
     return true;
   }
 
@@ -106,28 +115,31 @@ export function createHub<D extends HeldDocument>({ create, warm, refuse }: Opti
         listeners.delete(listener);
       };
     },
+    atHandId: () => atHand,
     atHand: (): D | null => (atHand === null ? null : held.get(atHand)!.document),
     opening: () => opening > 0,
     /**
-     * Takes a document to hand; `call` tells it what it is called. A warm one is there at once and brought up to date
-     * behind it, another one once it has been read. The one at hand stays until then.
+     * Takes a document to hand; `call` tells it what it is called. A warm one is there at once, another one once it has
+     * been read; the one at hand stays until then. The answer comes after the reading and says whether it could be.
      */
     async take(id: string, call: (document: D) => void = () => {}): Promise<boolean> {
       const document = hold(id);
       call(document);
       if (document.ready()) {
-        const before = atHand;
-        void document.load().then(loaded => {
-          // One that cannot be read is not held on to: the one before comes back, with the reason.
-          if (loaded || document.busy() || atHand !== id || before === null || !held.has(before)) return;
-          atHand = before;
-          drop(id);
-          tell();
-        });
+        const before = atHand,
+          reading = document.load();
         atHand = id;
         letGo();
         tell();
-        return true;
+        // Busy with something of its own, it is as good as it gets.
+        if ((await reading) || document.busy()) return true;
+        // One that cannot be read is not held on to: the one before comes back.
+        if (atHand === id && before !== null && before !== id && held.has(before)) {
+          atHand = before;
+          drop(id);
+          tell();
+        }
+        return false;
       }
       opening++;
       tell();
@@ -145,6 +157,9 @@ export function createHub<D extends HeldDocument>({ create, warm, refuse }: Opti
       else desks.delete(desk);
     },
     together,
+    open,
+    /** The documents that are open on the desk at hand, the one at hand among them. */
+    beside: (): D[] => (atHand === null ? [] : beside(atHand).flatMap(id => held.get(id)?.document ?? [])),
     /** Makes one step in the document at hand. */
     async make(make: (document: D) => Promise<boolean>): Promise<boolean> {
       return atHand === null ? false : together([{ id: atHand, make }]);

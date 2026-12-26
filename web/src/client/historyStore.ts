@@ -56,3 +56,20 @@ export async function readHistory(rack: string | undefined): Promise<KeptHistory
     return null;
   }
 }
+
+/** What a desk keeps beside itself, by its own keys in the same store: its history and its journal. */
+export async function keepDeskRecord(key: string, record: unknown): Promise<void> {
+  try {
+    await withStore('readwrite', store => store.put(record, key));
+  } catch (error) {
+    console.warn('Undo history of the desk was not kept.', error);
+  }
+}
+
+export async function readDeskRecord<Kept>(key: string): Promise<Kept | null> {
+  try {
+    return (await withStore<Kept | undefined>('readonly', store => store.get(key))) ?? null;
+  } catch {
+    return null;
+  }
+}
