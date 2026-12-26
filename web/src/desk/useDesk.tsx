@@ -394,8 +394,8 @@ export function useDesk(options: Options) {
       gear: [...gear.values()],
       racks: state.offers,
       /** A rack that is asked for now is to stand on this desk. */
-      askForRack() {
-        asked.current = { desk, rack, standing, known: new Set([rack, ...state.ownRacks]) };
+      askForRack(wanted = true) {
+        asked.current = wanted ? { desk, rack, standing, known: new Set([rack, ...state.ownRacks]) } : null;
       },
       putGear,
       putRack(id: string) {

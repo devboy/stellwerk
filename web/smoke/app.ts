@@ -97,7 +97,7 @@ export function studio(page: Page) {
   async function putOnDesk(model: string) {
     await page.keyboard.press('Shift+A');
     await page.getByTestId('desk-choice').getByRole('button', { name: model }).click();
-    await saved(new RegExp(`^Put the ${model}`));
+    await saved(new RegExp(`^Added the ${model}`));
     await gearOnDesk().waitFor();
   }
 

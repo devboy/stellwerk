@@ -11,7 +11,7 @@ import type { Turning } from './useTurning.ts';
 import type { ReactNode } from 'react';
 import type { IconName, MenuEntry } from '../design';
 import type { StageLight } from '../design/scene.ts';
-import type { Definition, Desk, Endpoint, Project } from '../generated/contracts.ts';
+import type { Definition, Desk, Endpoint, FileIdentity, Project } from '../generated/contracts.ts';
 import type { CableInHand, CableSide } from '../model/cableInHand.ts';
 import type { Aim, DropPlan, ModulesInHand, Point } from '../model/moduleInHand.ts';
 import type { CameraRequest, CablesShown, ModulePart, Pointed } from '../views/scene.ts';
@@ -109,11 +109,25 @@ export type Feature = {
   locked?: Locked | null;
   /** What is open that only the 3D view can show, as in "photo mode". */
   needs3D?: string;
-  /** Takes a file that was chosen or dropped, if it is one of its kind, and says whether it was. */
-  opens?(file: File): boolean | Promise<boolean>;
+  /** What it does with a file that turned out to be of one of these kinds. */
+  opens?: Partial<Record<FileIdentity['kind'], (file: File) => unknown>>;
+  /** What it can put into a file. */
+  saves?: readonly Saving[];
   /** What more there is to say about a cable that is pointed at. */
   cableFact?: (cableId: string) => string | undefined;
 };
+/** Something that can be saved to a file. */
+export type Saving = {
+  id: 'rack' | 'desk' | 'everything';
+  title: string;
+  /** One line about what is in it. */
+  detail: string;
+  /** What the file is proposed to be called. */
+  name: string;
+  /** Saves it under this name, to which the ending is added. */
+  save(name: string): unknown;
+};
+
 export type Locked = {
   /** The rack it holds, by the id of its document, which need not be the one at hand. */
   rack: string;
@@ -164,6 +178,11 @@ export interface Workbench {
   openDocument(document: Document | null): Promise<boolean>;
   /** The desk of the open rack, once something stands or is plugged beside it. */
   desk: Desk | null;
+  /** Says whether the next rack that is new here is to stand on this desk once it is there. */
+  putNextRackOnDesk(wanted: boolean): void;
+  /** A module file that waits to be looked into in the library. */
+  moduleFile: File | null;
+  openModuleFile(file: File): void;
   /** Changes a desk and racks on it as one step of Undo. */
   changeTogether(step: TogetherStep): Promise<boolean>;
   /** Loads the open document again after the server has changed it. */

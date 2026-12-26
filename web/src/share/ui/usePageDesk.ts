@@ -95,7 +95,7 @@ export function usePageDesk(workbench: Workbench) {
           ),
         stopping.signal,
       );
-      if (made.kind === 'download') download(made.name, made.content);
+      if (made.kind === 'download') download(made);
       setWritten(made);
     } catch (error) {
       if (!gone.aborted) {
