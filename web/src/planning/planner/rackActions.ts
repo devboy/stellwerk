@@ -200,7 +200,7 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
         const ids = goesWith(workspace, id).map(item => item.id);
         if (ids.includes(openId) && !(await openRack(besideDeleted(workspace, id).id))) return false;
         await store.change(current => deleteVersions(current, ids));
-        latest.current.undoWith(() => list(current => restoreVersions(current, ids)));
+        latest.current.deletedRacks(ids);
         say(`Deleted ${version(id).name}`, () => latest.current.undo());
       }),
     restore: ids =>

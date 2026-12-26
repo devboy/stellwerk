@@ -4,7 +4,8 @@ import { onSavedElsewhere } from '../backend/windows';
 import type { ModuleChoice, Project } from '../generated/contracts';
 import { bundleTargetMatches } from '../model/bundleChoices';
 import { withPositionsRead } from '../model/knobPosition';
-import { deletedOnes } from '../planning/model/workspace';
+import { deletedOnes, deleteVersions, restoreVersions } from '../planning/model/workspace';
+import { loadWorkspace, saveWorkspace } from '../planning/store/planningClient';
 import { keepDeskRecord, keepHistory, readDeskRecord, readHistory } from './historyStore';
 import { createRacks } from './desk/racks';
 import { lastRack, rememberRack } from './lastRack';
@@ -40,6 +41,14 @@ export function useProject() {
         deletedRacks: async () => {
           const { workspace } = await backend().loadPlanning();
           return new Set(deletedOnes(workspace).versions.map(({ id }) => id));
+        },
+        setDeleted: async (racks, deleted) => {
+          const { workspace, etag } = await loadWorkspace();
+          await saveWorkspace((deleted ? deleteVersions : restoreVersions)(workspace, racks), etag);
+        },
+        deletions: {
+          read: () => readDeskRecord('deletions'),
+          keep: deletions => keepDeskRecord('deletions', deletions),
         },
         journal: desk => ({
           read: () => readDeskRecord(`journal/${desk}`),
@@ -93,7 +102,7 @@ export function useProject() {
     changeBoth: racks.changeBoth,
     changeTogether: racks.changeTogether,
     upcoming: racks.upcoming,
-    undoWith: racks.undoWith,
+    deletedRacks: racks.deleted,
     undo: racks.undo,
     redo: racks.redo,
     applyBundle: (bundle: File, choices: ModuleChoice[], target: Project, importedTargetIds: string[]) =>
