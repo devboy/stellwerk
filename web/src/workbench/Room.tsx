@@ -50,7 +50,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
   const features = useFeatures(workbench, view),
     alone = features.find(({ exclusive }) => exclusive);
   const files = fileActions(workbench),
-    actions = gather([...coreActions(workbench), ...files], features, sheet);
+    actions = gather([...view.desk.actions, ...coreActions(workbench), ...files], features, sheet);
   const { display } = view,
     { lookOnly } = display;
   const steps = useFirstSteps(workbench, display.sounds);
@@ -81,6 +81,8 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
       focused && hand.kind !== 'modules'
         ? place => <FocusSheet key={focused.instance.id} workbench={workbench} {...focused} place={place} />
         : null,
+    plus: lookOnly || alone ? null : view.desk.plus,
+    deskMenu: view.desk.menu,
   };
   const parts = {
     ...scene,
@@ -138,7 +140,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
           {rackSummary(scene.project)}
         </p>
         <p className="k-unseen" role="status">
-          {spokenState(scene.project, workbench)}
+          {view.desk.spoken ?? spokenState(scene.project, workbench)}
         </p>
       </main>
       {lookOnly ? (
@@ -150,14 +152,14 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
               workbench={workbench}
               title={features.find(({ title }) => title)?.title}
               state={state}
-              actions={[...features.flatMap(feature => feature.actions), ...files]}
+              actions={[...view.desk.actions, ...features.flatMap(feature => feature.actions), ...files]}
             />
             <ViewBar workbench={workbench} />
             {!workbench.shown && !view.holderSeen && !workbench.focusedId && !sheet && (
               <EdgeHolder color={view.color} taken={taken} onTake={parts.onTakeLoose} onPutBack={workbench.putBack} />
             )}
             {(sheet === null || hand.kind !== 'empty') && (
-              <Hints workbench={workbench} actions={actions} shown={scene.project} guide={guide} />
+              <Hints workbench={workbench} actions={actions} shown={scene.project} guide={guide} desk={view.desk} />
             )}
             {tip}
             {workbench.tagFilter.cables && <TagLine workbench={workbench} />}

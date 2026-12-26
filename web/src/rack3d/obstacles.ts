@@ -1,4 +1,4 @@
-import type * as THREE from 'three';
+import * as THREE from 'three';
 import type { Point3 } from '../hardware/rope.ts';
 import type { ProfilePoint } from './cabinetProfile.ts';
 import type { SurfaceRect } from './workspaceLayout.ts';
@@ -19,6 +19,30 @@ export function tabletop(area: SurfaceRect, topY: number): Obstacle {
       )
         return;
       point.y = topY + radius;
+    },
+  };
+}
+
+const UNMOVED = new THREE.Matrix4();
+
+/** A solid that was described in the frame of something that stands at `at` in the world. */
+export function solidAt(solid: Obstacle, at: THREE.Matrix4): Obstacle {
+  if (at.equals(UNMOVED)) return solid;
+  const matrix = at.clone(),
+    back = at.clone().invert(),
+    there = new THREE.Vector3(),
+    was = new THREE.Vector3();
+  return {
+    pushOut(point, radius) {
+      there.set(point.x, point.y, point.z).applyMatrix4(back);
+      was.copy(there);
+      solid.pushOut(there, radius);
+      // What was not moved keeps every bit of itself.
+      if (there.equals(was)) return;
+      there.applyMatrix4(matrix);
+      point.x = there.x;
+      point.y = there.y;
+      point.z = there.z;
     },
   };
 }

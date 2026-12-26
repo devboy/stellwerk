@@ -101,13 +101,13 @@ export function buildFixtures(layout: WorkspaceLayout): Fixtures {
   object.add(deskLampBody, baked(floorLampBody));
 
   const arrange = (next: WorkspaceLayout) => {
-    const { room, floorY, desk, rug, deskLamp, floorLamp, floorPlant } = next;
+    const { room, floorY, rug, deskLamp, floorLamp, floorPlant } = next;
     pool.position.set((rug.minX + rug.maxX) / 2, room.ceilingY - 120, rug.maxZ + 500);
     pool.target.position.set((rug.minX + rug.maxX) / 2, floorY, rug.maxZ);
     accent.position.set(floorPlant.x + 420, room.ceilingY - 40, floorPlant.z + 1150);
     accent.target.position.set(floorPlant.x, floorY + 1000, floorPlant.z);
     fixed.arrange(next);
-    deskLampBody.position.set(deskLamp.x, desk.topY, deskLamp.z);
+    deskLampBody.position.set(deskLamp.x, deskLamp.y, deskLamp.z);
     floorLampBody.position.set(floorLamp.x, floorY, floorLamp.z);
   };
   arrange(layout);

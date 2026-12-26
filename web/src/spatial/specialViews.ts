@@ -1,4 +1,5 @@
 import { LIGHT } from '../design/scene.ts';
+import type { KeyPlace } from '../rack3d/lighting.ts';
 import { roomForWords } from '../views/focus/roomForWords.ts';
 import { roomForList } from '../views/searchPlace.ts';
 import type { CloseShot } from '../rack3d/cameraLimits.ts';
@@ -26,6 +27,7 @@ export function createSpecialViews(host: ViewsHost): SpecialViews {
     unfold: host.unfold,
     jackForwardMm: UNFOLDED_MM.jack,
     updateMatrices: host.updateMatrices,
+    stands: host.stands,
   });
   const search = createSearchView({
     standIns: createStandIns(host.kit, host.shapes),
@@ -71,6 +73,13 @@ export function createSpecialViews(host: ViewsHost): SpecialViews {
       animated,
     );
   };
+  /** The views say where their light goes as seen from the rack; the lamps are in the world. */
+  const inWorld = (key: KeyPlace | null): KeyPlace | null =>
+    key && {
+      ...key,
+      from: key.from.clone().applyMatrix4(host.stands()),
+      onto: key.onto.clone().applyMatrix4(host.stands()),
+    };
   const showFound = () => {
     const { project, found, presentation } = props();
     foundFrom =
@@ -155,9 +164,9 @@ export function createSpecialViews(host: ViewsHost): SpecialViews {
         redraw: progress.redraw || unfolds,
         searched,
         keyLight: progress.redraw
-          ? takeovers.keyLight()
+          ? inWorld(takeovers.keyLight())
           : unfolds && !takeovers.active()
-            ? focus.keyLight()
+            ? inWorld(focus.keyLight())
             : undefined,
       };
     },
@@ -197,7 +206,7 @@ export function createSpecialViews(host: ViewsHost): SpecialViews {
       return {
         show(progress, seconds) {
           world.show(progress, seconds);
-          return { light: world.light(), key: progress > 0 ? world.keyLight() : null };
+          return { light: world.light(), key: progress > 0 ? inWorld(world.keyLight()) : null };
         },
         corners: ids => world.corners(ids),
         path: world.path,

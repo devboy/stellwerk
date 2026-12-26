@@ -27,7 +27,15 @@ export type Change = (project: Project) => Project;
 /** What is known about a change besides its effect. `lead` are the modules it was about. */
 export type About = { title?: string; lead?: ReadonlySet<string>; arrived?: readonly string[] };
 /** The latest thing that was saved: a change, or one taken back or made again. `before` and `after` are always those of the change itself. */
-export type LastChange = About & { serial: number; before: Project; after: Project; how: 'done' | 'undone' | 'redone' };
+export type LastChange = About & {
+  serial: number;
+  how: 'done' | 'undone' | 'redone';
+  /** Where, if not here. */ in?: string;
+} & (
+    | { before: Project; after: Project }
+    /** A change that is only told by its title, as one of a desk. */
+    | { before?: undefined; after?: undefined; title: string }
+  );
 export type SaveState = 'unknown' | 'saving' | 'saved' | 'rejected' | 'uncertain';
 export type History = { past: Project[]; future: Project[] };
 

@@ -10,7 +10,7 @@ import type { HardwareBatches } from './hardwareBatches.ts';
 import { describePanelHardware, PANEL_FRONT_Z, type PanelSite } from './hardwareParts.ts';
 import { collectSiteAnchors } from './moduleLayer.ts';
 import type { PickPanel } from './picker.ts';
-import type { WorkspaceLayout } from './workspaceLayout.ts';
+import type { RackLayout } from './workspaceLayout.ts';
 import { jackName } from '../model/jackName.ts';
 import { standard } from './surfaceMaterial.ts';
 
@@ -19,7 +19,7 @@ export const EXTERNAL_BOX = { height: 42, rim: 7 };
 /** Gear outside the rack that cables lead to, drawn as small desktop boxes with their jacks on top. */
 export type ExternalGear = {
   object: THREE.Group;
-  sync(project: Project, layout: WorkspaceLayout): void;
+  sync(project: Project, layout: RackLayout): void;
   /** Moves boxes to other desk slots, for example while a drag makes room for a module. */
   arrange(slots: ReadonlyMap<string, { x: number; z: number }>): void;
   panels(): PickPanel[];
@@ -146,7 +146,7 @@ export function createExternalGear(batches: HardwareBatches): ExternalGear {
       }
     },
     sync(project, layout) {
-      deskY = layout.desk.topY;
+      deskY = layout.topY;
       const { drawn } = indexProject(project);
       const wanted = new Set<string>();
       for (const instance of project.instances) {

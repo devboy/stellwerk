@@ -110,6 +110,9 @@ export function browserServer({
   };
 
   const run = async (operation: OperationName, request: object): Promise<unknown> => {
+    // Nobody waits for the core to be told that there is no desk.
+    if (operation === 'loadDesks' && !(await storage.names()).some(name => name.startsWith('desk/')))
+      return { desks: [], damaged: [] };
     const key = keyOf(operation, request);
     const known = key && (await kept(key));
     if (known) return answerOf(operation, known);

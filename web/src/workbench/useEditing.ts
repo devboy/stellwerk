@@ -24,8 +24,16 @@ export function useEditing(store: ReturnType<typeof useProject>, { shown, stopSh
   // The queue takes its next job when these change, so they change only with what they do.
   const queue = useQueue(
     useMemo(
-      () => ({ document, commit: store.commit, undo: store.undo, redo: store.redo, open: store.open }),
-      [document, store.commit, store.undo, store.redo, store.open],
+      () => ({
+        document,
+        commit: store.commit,
+        changeDesk: store.changeDesk,
+        changeBoth: store.changeBoth,
+        undo: store.undo,
+        redo: store.redo,
+        open: store.open,
+      }),
+      [document, store.commit, store.changeDesk, store.changeBoth, store.undo, store.redo, store.open],
     ),
     busy,
   );
@@ -49,8 +57,9 @@ export function useEditing(store: ReturnType<typeof useProject>, { shown, stopSh
   const allows = (before: Project | undefined, after: Project | undefined) =>
     !locked || !before || !after || before === after || locked.allows(before, after);
 
+  type Operations = Pick<typeof store, 'commit' | 'changeDesk' | 'changeBoth' | 'undo' | 'redo'>;
   /** An edit waits for its turn, and is not made once another project is open. */
-  const inThisProject = (edit: (operations: Pick<typeof store, 'commit' | 'undo' | 'redo'>) => Promise<boolean>) => {
+  const inThisProject = (edit: (operations: Operations) => Promise<boolean>) => {
     const madeIn = document?.rack ?? RACK_ID;
     return queue(operations => {
       if ((operations.document?.rack ?? RACK_ID) === madeIn) return edit(operations);
@@ -85,9 +94,17 @@ export function useEditing(store: ReturnType<typeof useProject>, { shown, stopSh
     else refuse();
   };
 
+  /** A change of the desk, or of the desk and the rack at once; it waits for its turn like any other. */
+  const changeDesk = (work: (operations: Operations) => Promise<boolean>) => {
+    if (canChange && opens.current === null) return inThisProject(work);
+    refuse();
+    return Promise.resolve(false);
+  };
+
   return {
     canChange,
     change,
+    changeDesk,
     refuse,
     /** Set while modules have to stay where they are; it says why. */
     refuseLocked: locked ? refuseLocked : null,

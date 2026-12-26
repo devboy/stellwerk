@@ -1,20 +1,14 @@
 import type * as THREE from 'three';
 import type { SceneProps } from '../../views/scene.ts';
 import type { CarriedModules } from '../carriedModules.ts';
-import type { ExternalGear } from '../externalGear.ts';
 import type { HandShadow } from '../hand/shadow.ts';
-import type { HardwareBatches } from '../hardwareBatches.ts';
-import type { ModuleLayer } from '../moduleLayer.ts';
 import type { Picker } from '../picker.ts';
 import type { Patching } from './patching.ts';
 import type { RackModel } from './rackModel.ts';
 import type { SpecialViews } from './specialViews.ts';
 
 export type PositionParts = {
-  rack: THREE.Object3D;
-  batches: HardwareBatches;
-  modules: ModuleLayer;
-  external: ExternalGear;
+  instruments: THREE.Object3D;
   carried: CarriedModules;
   handShadow: HandShadow;
   model: RackModel;
@@ -32,10 +26,7 @@ export type PositionParts = {
 
 /** Follows modules to where they are shown now: hardware, pointer targets, cable ends and shadows. */
 export function createModulePositions({
-  rack,
-  batches,
-  modules,
-  external,
+  instruments,
   carried,
   handShadow,
   model,
@@ -47,8 +38,9 @@ export function createModulePositions({
   changed,
   placed,
 }: PositionParts) {
+  const { modules, external, batches } = model;
   const update = () => {
-    rack.updateMatrixWorld(true);
+    instruments.updateMatrixWorld(true);
     batches.sync();
     picker.refreshTransforms();
   };

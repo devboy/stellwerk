@@ -11,6 +11,7 @@ There are no modes. What a click does follows from what is in the hand.
 | empty | selects (module, jack, control, cable); on nothing it deselects; on the cable holder it takes a cable | moves the camera |
 | cable | on a jack it plugs in the free end; on the holder it puts back; elsewhere nothing happens and the plug shakes | moves the camera, cable stays in hand |
 | modules | puts them down where the frame shows; if they don't fit, nothing happens | moves the camera, modules stay in hand |
+| a device | puts it down where it is shown; if it doesn't fit there, it says why | moves the camera, the device stays in hand |
 
 - Shift-click adds a module or a cable to the selection or takes it out. Shift-drag draws a box around modules; it does not collect cables. While cables are selected, Shift is for cables: one close by wins over what is behind it, and a Shift-click that only hits a module or nothing changes nothing. Right-drag or Space-drag pans. In 2D the rack stays in the picture and below the bars at the top: while it fits into the window it can't leave it, and once it is larger its edge comes in by 12 % of the window at most, slowing down before it ends there.
 - Double-click on a module goes into focus. Out again: a double-click on it, a click on the dark beside the group, "Back" at the bottom, F or Escape. The module stays selected.
@@ -125,6 +126,19 @@ Notes and names save when their field is left, with a message and Undo.
 
 Escape puts everything back. Putting something back where it was saves nothing. Every placement is one save and one undo.
 
+## The desk
+
+One rack is used as it always was; the only new thing is a quiet + on the free desk. It shows while the hand is empty and nothing is chosen, and not in focus, beside a sheet, in photo mode or on a phone. With the second thing on it the desk is there; there is nothing to set up.
+
+- The +, "Put on the desk…" in the rack menu and Shift+A offer the gear, each with its outline to scale; search finds it by name, as in "octa". A chosen device goes to the next free place; no question is asked.
+- A click on a device chooses it and shows its grip. The grip or G takes it in the hand: the pointer or the arrows move it (25 mm, with Shift 100 mm), R turns it by 15 degrees (Shift+R back), a click or Enter puts it down, Escape puts it back, Delete takes it off the desk. Where it would stand on another thing or beyond the desk, the bar says why and it stays in the hand. The rack stays where it is.
+- Y goes from thing to thing and to the speakers, J through the jacks of the chosen one, C takes a cable from that jack and Enter plugs the one in hand into it.
+- A cable between two jacks of the rack is the rack's, as ever. Every other one belongs to the desk: it is named with its device, as in "Octatrack MKII, In A", says where its two plugs differ, has a colour and a note but no tags, and is listed in the patch under "On the desk". A second click on a plug of the chosen cable pulls that end out. Only USB into something else is refused.
+- A cable whose jack is gone stays, loose, under the name the jack had; a click on a jack plugs it in again, Delete removes it.
+- Knobs, faders and switches of a device are turned as on a module, and saved.
+- Undo goes back in the order things were done, on the desk and in the rack alike. A device taken off comes back with its cables.
+- Modules stay in their rack. Locking a rack holds its modules and case; it can still be patched.
+
 ## Modules in the hand
 
 They snap to HP. Free stretches they fit into are framed all the time. A 1U module for which the case has no row of its format makes the case open an empty one at every place; the one it is put into stays, in the same save as the module, and the bar offers "Add a 1U row". The arrows and the next free place go only to rows that take what is in the hand. When no row of the case has room for them, even with everything slid together, the bar says so once and offers the desk and a wider case. A module that has no place yet is offered the first free one; the pointer takes over as soon as it moves. At the pointer there are three cases, shown and written before the click: free; fits if neighbours slide into free space (they show it, and slide back when the pointer leaves); doesn't fit, with the reason, and a click does nothing. Several modules from the desk, or some from the desk and some from the rack, stand side by side in the hand. Locked modules never slide. Neighbours never change their order and are never swapped.
@@ -144,6 +158,7 @@ Nothing in the hand is ever saved by an interruption.
 | Escape while search or keys are open | closes them first, the hand stays full |
 | library, case settings, racks, photo mode and every other sheet | empty |
 | another rack is opened | empty, selection cleared |
+| undo or redo with a device in the hand | it goes back first, and nothing else happens |
 | reload of the page | empty, the project is as last saved |
 | another window of this browser saved | the rack follows it; keeps it, or is empty if the cable, jack or module is gone |
 | something else saved, such as another program: the click is refused with a message | keeps it until the project is loaded again; then empty if the cable, jack or module is gone |
@@ -242,7 +257,8 @@ One registry: `Action` in `workbench/api.ts`. Key presses, hint line, search and
 | B, I, M, O, T, W | all racks, duplicate as variation, compare, saved patches, guide, space and power |
 | X, Z | signal world, go through what changed |
 | H, U | photo mode, share a link or a page |
-| 0, + and - | whole rack, closer, further |
+| 0, + and - | whole rack (again: the whole desk), closer, further |
+| Shift+A, Y | put something on the desk; next thing on it |
 | 9 | 100% (2D) |
 | Shift+1 to 4 | front, angled, side, studio |
 | Cmd+K, Cmd+F or / | search modules, jacks, cables and commands |

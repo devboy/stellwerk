@@ -19,20 +19,20 @@ import {
   type ModuleObject,
 } from './moduleObject.ts';
 import type { PickPanel } from './picker.ts';
-import type { WorkspaceLayout } from './workspaceLayout.ts';
+import type { RackLayout } from './workspaceLayout.ts';
 
-/** Where a module is: mounted in a row, lying face up on the desk, or in the air. `lift` holds it off, in millimetres. */
+/** Where a module is: mounted in a row, lying face up beside the case, or in the air. `lift` holds it off, in millimetres. */
 export type ModulePlace =
   | { kind: 'row'; row: Row; xHp: number; lift?: number }
   | { kind: 'desk'; x: number; z: number; lift?: number }
-  /** `frame` has its origin at the top left corner of the panel as it is seen. */
+  /** `frame` has its origin at the top left corner of the panel as it is seen, in the world. */
   | { kind: 'air'; frame: THREE.Matrix4 };
 export type PlacedModule = { instance: Instance; definition: Definition; place: ModulePlace; object: ModuleObject };
 
 export type ModuleLayerInput = {
   project: Project;
   cabinet: Cabinet;
-  layout: WorkspaceLayout;
+  layout: RackLayout;
   faceplateOpacity: number;
   /** Leaves out modules whose artwork is not readable yet, for a caller that will come back for them. */
   readableOnly?: boolean;
@@ -96,7 +96,8 @@ export function createModuleLayer(kit: ModuleKit, batches: HardwareBatches): Mod
     const flipped = instance.rotationDeg === 180;
     group.visible = !withheld.has(instance.id);
     if (place.kind === 'air') {
-      inAir.copy(place.frame);
+      // Every module in the air hangs in `object`, which goes where its rack goes.
+      inAir.copy(object.matrixWorld).invert().multiply(place.frame);
       if (flipped) inAir.multiply(turnedOver(width, height));
       inAir.decompose(group.position, group.quaternion, group.scale);
       if (group.parent !== object) object.add(group);
@@ -144,7 +145,7 @@ export function createModuleLayer(kit: ModuleKit, batches: HardwareBatches): Mod
     object,
     *sync(input) {
       cabinet = input.cabinet;
-      deskY = input.layout.desk.topY;
+      deskY = input.layout.topY;
       const { drawn, placements, rows } = indexProject(input.project);
       const wanted = new Set<string>();
       for (const instance of input.project.instances) {

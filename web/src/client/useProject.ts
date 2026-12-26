@@ -4,7 +4,7 @@ import { onSavedElsewhere } from '../backend/windows';
 import type { ModuleChoice, Project } from '../generated/contracts';
 import { bundleTargetMatches } from '../model/bundleChoices';
 import { withPositionsRead } from '../model/knobPosition';
-import { keepHistory, readHistory } from './historyStore';
+import { keepDeskRecord, keepHistory, readDeskRecord, readHistory } from './historyStore';
 import { createRacks } from './desk/racks';
 import { lastRack, rememberRack } from './lastRack';
 
@@ -27,9 +27,24 @@ export function useProject() {
         restatePassport: request => backend().restatePassport(request),
       },
       HISTORIES,
+      {
+        store: {
+          loadDesks: () => backend().loadDesks(),
+          changeDesk: change => backend().changeDesk(change),
+        },
+        histories: {
+          read: desk => readDeskRecord(`desk/${desk}`),
+          keep: (desk, history) => keepDeskRecord(`desk/${desk}`, history),
+        },
+        journal: desk => ({
+          read: () => readDeskRecord(`journal/${desk}`),
+          keep: stacks => keepDeskRecord(`journal/${desk}`, stacks),
+        }),
+      },
     ),
   );
   const state = useSyncExternalStore(racks.subscribe, racks.state);
+  const desk = useSyncExternalStore(racks.subscribe, racks.desk);
   useEffect(() => {
     // The one used last may be gone, as after other data was opened.
     void racks.take(lastRack()).then(opened => opened || racks.take(null));
@@ -66,6 +81,9 @@ export function useProject() {
     load: racks.reload,
     open: racks.take,
     commit: racks.commit,
+    desk,
+    changeDesk: racks.changeDesk,
+    changeBoth: racks.changeBoth,
     undo: racks.undo,
     redo: racks.redo,
     applyBundle: (bundle: File, choices: ModuleChoice[], target: Project, importedTargetIds: string[]) =>

@@ -46,7 +46,9 @@ export type CasePreview = {
 export type Hand =
   | { kind: 'empty' }
   | { kind: 'cable'; cable: CableInHand }
-  | { kind: 'modules'; modules: ModulesInHand; drop: DropPlan };
+  | { kind: 'modules'; modules: ModulesInHand; drop: DropPlan }
+  /** A thing of the desk that is being moved. */
+  | { kind: 'thing'; thing: string };
 
 export type ActionGroup = 'Cables' | 'Modules' | 'Look around' | 'Find' | 'Plan' | 'Share' | 'Studio';
 

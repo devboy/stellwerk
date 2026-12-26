@@ -11,7 +11,6 @@ import type { Cabinet } from '../cabinet.ts';
 import type { CableLayer } from '../cableLayer.ts';
 import type { CableAnchor } from '../cableRoute.ts';
 import { endpointKey, seatKey, type CableSeats } from '../cableSeats.ts';
-import type { CableStand } from '../cableStand.ts';
 import { cornersInPicture, moduleInPicture, panelBox, pointBox, type RowSurface } from '../highlights.ts';
 import type { PickPanel, Picker } from '../picker.ts';
 import type { HoverTarget } from '../pointerInput.ts';
@@ -43,12 +42,14 @@ export type Seen = {
   camera: THREE.PerspectiveCamera;
   picker: Picker;
   cables: CableLayer;
-  stand: CableStand;
+  holderBounds(): THREE.Box3;
   rows: RowSurface;
   props(): SceneProps;
   panel(instanceId: string): PickPanel | undefined;
   patching: { anchors: ReadonlyMap<string, CableAnchor>; seats(): CableSeats };
   cabinet(): Cabinet | undefined;
+  /** Where that case stands in the world. */
+  stands(): THREE.Matrix4;
   hovered(): HoverTarget | null;
   /** What stands beside the module in focus, while it has a place in the picture at all. */
   besideFocus(): readonly string[] | 'travelling' | null;
@@ -60,7 +61,7 @@ export type Seen = {
 const HOLDER_SEEN_PX = 60;
 
 export function createReporting(seen: Seen, reports: Reports): { report(): void; dispose(): void } {
-  const { host, camera, cables, stand, rows, props } = seen;
+  const { host, camera, cables, holderBounds, rows, props } = seen;
   const sight = createRackSight(seen.picker);
   let holderSeen = false,
     rackInView = true,
@@ -147,7 +148,7 @@ export function createReporting(seen: Seen, reports: Reports): { report(): void;
     );
   };
   const reportHolder = () => {
-    const width = widthInPicture(stand.bounds(), camera, viewportOf(host)),
+    const width = widthInPicture(holderBounds(), camera, viewportOf(host)),
       visible = width !== null && width > HOLDER_SEEN_PX;
     if (visible !== holderSeen) reports.onHolderSeen((holderSeen = visible));
   };
@@ -160,7 +161,7 @@ export function createReporting(seen: Seen, reports: Reports): { report(): void;
       return;
     }
     const cabinet = seen.cabinet(),
-      inView = seen.elsewhere() || !cabinet || sight.inView(camera, cabinet);
+      inView = seen.elsewhere() || !cabinet || sight.inView(camera, cabinet, seen.stands());
     if (inView !== rackInView) reports.onRackInView((rackInView = inView));
   };
   /** Tells the handles of case mode where the upright rows are. */
