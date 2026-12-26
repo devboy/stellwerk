@@ -101,6 +101,14 @@ function LooseCable({
 }
 
 function DeskRings({ desk, joined: { project, modules } }: { desk: DeskScene; joined: JoinedDesk }) {
+  const rings = useMemo(
+    () => ringPaths(desk, project, modules),
+    [project, modules, desk.cableInHand?.plugged, desk.cableInHand?.cable],
+  );
+  return <path d={rings} className="rack2d-inviting" aria-hidden="true" />;
+}
+
+function ringPaths(desk: DeskScene, project: JoinedDesk['project'], modules: JoinedDesk['modules']) {
   const find = jackFinder(project, modules),
     // The rack at hand rings its own while its own hand holds the cable.
     ownRings = desk.cableInHand!.plugged?.thing === desk.atHand;
@@ -119,5 +127,5 @@ function DeskRings({ desk, joined: { project, modules } }: { desk: DeskScene; jo
       return `M${at.x - radius} ${at.y}a${radius} ${radius} 0 1 0 ${radius * 2} 0a${radius} ${radius} 0 1 0 ${-radius * 2} 0`;
     });
   });
-  return <path d={rings.join('')} className="rack2d-inviting" aria-hidden="true" />;
+  return rings.join('');
 }

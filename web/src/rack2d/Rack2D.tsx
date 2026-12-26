@@ -9,6 +9,7 @@ import type { Activate } from './anchorKeys';
 import { AnnotationLayer } from './AnnotationLayer';
 import type { Case } from '../generated/contracts';
 import { joinedDesk, layBoard } from './board';
+import { speakersWanted } from './speakers';
 import { deskPlaces, handlersOf, namedThings, useStayingPut } from './deskOnBoard';
 import { DeskFromAbove } from './DeskFromAbove';
 import { DeskThings } from './DeskThings';
@@ -72,7 +73,11 @@ export function Rack2D(props: Rack2DProps) {
       ),
     [project, added],
   );
-  const board = useMemo(() => (desk ? layBoard(desk, rack) : null), [desk, rack]),
+  const speakers = !!desk && speakersWanted(desk);
+  const board = useMemo(
+      () => (desk ? layBoard(desk.things, desk.atHand, speakers, rack) : null),
+      [desk?.things, desk?.atHand, speakers, rack],
+    ),
     layout = board?.layout ?? rack;
   const onStage = (picture: Size) => (focusedId ? flatStage(project, layout.modules, focusedId, picture) : null);
   // A desk keeps its view while another of its racks is taken at hand.
@@ -150,6 +155,13 @@ export function Rack2D(props: Rack2DProps) {
   /** A cable that hangs from a jack on another thing is drawn from there. */
   const fromAfar =
     desk?.cableInHand?.plugged && desk.cableInHand.plugged.thing !== desk.atHand ? desk.cableInHand : null;
+  const heldFromAfar = useMemo(
+    () =>
+      fromAfar && joined
+        ? { kind: 'new' as const, from: joined.endpoint(fromAfar.plugged!), color: fromAfar.color }
+        : null,
+    [joined, fromAfar?.plugged, fromAfar?.color],
+  );
   const pointedAt = target.on === 'desk' && target.at.on === 'jack' ? target.at : null;
   const deskFloats = useMemo(
     () => deskPlaces(board, joined, layout, props),
@@ -243,11 +255,9 @@ export function Rack2D(props: Rack2DProps) {
           )}
           {board && <ThingNames names={namedThings(desk!, board, props.showRulers)} />}
           <CableHandling
-            project={fromAfar ? joined!.project : project}
-            modules={fromAfar ? joined!.modules : modules}
-            hand={
-              fromAfar ? { kind: 'new', from: joined!.endpoint(fromAfar.plugged!), color: fromAfar.color } : cableInHand
-            }
+            project={heldFromAfar ? joined!.project : project}
+            modules={heldFromAfar ? joined!.modules : modules}
+            hand={heldFromAfar ?? cableInHand}
             pointer={pointer}
             over={pointedAt && joined ? joined.endpoint({ ...pointedAt, port: pointedAt.id }) : jackOf(target)}
             store={store}
