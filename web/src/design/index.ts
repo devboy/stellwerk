@@ -10,7 +10,7 @@ export {
   Choice,
   Field,
   IconButton,
-  CardChoice,
+  RadioChoice,
   SelectField,
   Slider,
   Swatch,
@@ -20,7 +20,7 @@ export {
 } from './controls';
 export { Icon, type IconName } from './icons';
 export { Keys } from './keys';
-export { ListRow, MenuButton, RadioRows, Search, type MenuEntry, type Result } from './lists';
+export { ListRow, MenuButton, Search, type MenuEntry, type Result } from './lists';
 export { useStretch } from './useStretch';
 export { setMotion, TIMES, weighted, type Moving, type Spring } from './motion';
 export { useIsCut } from './useIsCut';

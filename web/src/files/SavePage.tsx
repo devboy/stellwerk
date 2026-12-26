@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Button, RadioRows, Sheet, TextField } from '../design';
+import { Button, RadioChoice, Sheet, TextField } from '../design';
 import type { Saving } from '../workbench/api';
 import { fileName } from './fileName';
 import type { Format } from './formats';
@@ -31,10 +31,11 @@ export function SavePage({ savings, first, formats, onClose }: Props) {
     <Sheet size="beside" title="Save a file" onClose={onClose}>
       <form className="files-page" data-testid="files-save" onSubmit={submit}>
         <p>Your work is saved by itself. A file is a copy to keep, or to give to somebody.</p>
-        <RadioRows
+        <RadioChoice
+          look="rows"
           label="What goes into the file"
           value={saving.id}
-          options={savings.map(({ id, title, detail }) => ({ value: id, title, detail }))}
+          options={savings.map(({ id, title, detail }) => ({ value: id, label: title, detail }))}
           onChange={id => {
             setChosen(id);
             setTyped(null);

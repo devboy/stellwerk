@@ -57,24 +57,24 @@ export function OpenSheet({ workbench, view, shown, features, files }: Props) {
         />
       );
     case DESK_CHOICE: {
-      const { gear, racks, putGear, putRack, askForRack } = view.desk.choice;
-      /** Both ways lead through the action that makes a rack anyway. */
-      const ask = (id: string) => () => {
-        askForRack();
+      const { gear, racks, putGear, putRack, askForRack, roomForRack } = view.desk.choice;
+      /** On to what makes or opens a rack; it comes to the desk, unless there is no room there, which is said first. */
+      const ask = (on: () => void) => () => {
         close();
-        [...files, ...features.flatMap(feature => feature.actions)].find(action => action.id === id)!.run();
+        if (!roomForRack(on)) return;
+        askForRack();
+        on();
       };
+      const newRack = () =>
+        [...files, ...features.flatMap(feature => feature.actions)].find(action => action.id === 'planning.new')!.run();
       return (
         <DeskChoice
           gear={gear}
           racks={racks}
           onGear={putGear}
           onRack={putRack}
-          onNewRack={ask('planning.new')}
-          onRackFile={() => {
-            askForRack();
-            openSheet('files.load:beside');
-          }}
+          onNewRack={ask(newRack)}
+          onRackFile={ask(() => openSheet('files.load:beside'))}
           onModules={() => openSheet('modules')}
           onClose={close}
         />
