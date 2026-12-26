@@ -1,0 +1,156 @@
+{
+ "variants": {
+  "bela/gliss-1u": {
+   "panel": "#121213",
+   "ink": "#f1f1ee",
+   "track": "#8d8873",
+   "strip": "#e7ab78",
+   "finish": "satin"
+  }
+ },
+ "name": "GLISS",
+ "maker": "BELA.IO",
+ "title": {
+  "at": [
+   60.9,
+   5.3
+  ],
+  "cap": 3.2,
+  "length": 15
+ },
+ "sign": {
+  "at": [
+   60.9,
+   34.4
+  ],
+  "cap": 2.3,
+  "length": 14
+ },
+ "screwStyle": "slot",
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "IN",
+   "at": [
+    21.2,
+    8.3
+   ],
+   "cap": 1.7,
+   "length": 2.8
+  },
+  {
+   "text": "OUT 1",
+   "at": [
+    7.8,
+    31.4
+   ],
+   "cap": 1.6,
+   "length": 6.2
+  },
+  {
+   "text": "OUT 2",
+   "at": [
+    21.3,
+    31.4
+   ],
+   "cap": 1.6,
+   "length": 6.2
+  },
+  {
+   "box": [
+    28.75,
+    10.95,
+    86.9,
+    17.7
+   ],
+   "fill": "$strip",
+   "radius": 0.3,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     43.2,
+     11.4
+    ],
+    [
+     43.2,
+     28.2
+    ]
+   ],
+   "weight": "heavy",
+   "color": "$track",
+   "over": true
+  },
+  {
+   "line": [
+    [
+     57.7,
+     11.4
+    ],
+    [
+     57.7,
+     28.2
+    ]
+   ],
+   "weight": "heavy",
+   "color": "$track",
+   "over": true
+  },
+  {
+   "line": [
+    [
+     72.2,
+     11.4
+    ],
+    [
+     72.2,
+     28.2
+    ]
+   ],
+   "weight": "heavy",
+   "color": "$track",
+   "over": true
+  },
+  {
+   "line": [
+    [
+     86.7,
+     11.4
+    ],
+    [
+     86.7,
+     28.2
+    ]
+   ],
+   "weight": "heavy",
+   "color": "$track",
+   "over": true
+  },
+  {
+   "line": [
+    [
+     101.2,
+     11.4
+    ],
+    [
+     101.2,
+     28.2
+    ]
+   ],
+   "weight": "heavy",
+   "color": "$track",
+   "over": true
+  }
+ ]
+}

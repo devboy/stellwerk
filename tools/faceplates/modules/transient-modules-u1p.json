@@ -1,0 +1,135 @@
+{
+  "variants": {
+    "transient-modules/u1p": {
+      "panel": "#d6d6d9",
+      "ink": "#2e2030",
+      "finish": "brushed"
+    }
+  },
+  "name": "",
+  "maker": "",
+  "title": {
+    "at": [
+      15,
+      39
+    ],
+    "cap": 0.6
+  },
+  "sign": {
+    "at": [
+      10,
+      39
+    ],
+    "cap": 0.6
+  },
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  },
+  "parts": [
+    {
+      "match": "jack:*",
+      "unnamed": true
+    },
+    {
+      "match": "knob:*",
+      "unnamed": true
+    },
+    {
+      "match": "button:*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "text": "u1P",
+      "at": [
+        25,
+        2.5
+      ],
+      "cap": 3,
+      "length": 6.6,
+      "style": "title"
+    },
+    {
+      "text": "Transient Modules",
+      "at": [
+        25,
+        36.9
+      ],
+      "cap": 1.7,
+      "length": 20
+    },
+    {
+      "ring": [
+        41.8,
+        13.1
+      ],
+      "r": 4.25,
+      "fill": "$ink"
+    },
+    {
+      "ring": [
+        41.7,
+        26.25
+      ],
+      "r": 4.25,
+      "fill": "$ink"
+    },
+    {
+      "text": "PROB",
+      "at": [
+        7.5,
+        8.05
+      ],
+      "cap": 1.9,
+      "length": 6.2
+    },
+    {
+      "text": "IN",
+      "at": [
+        24.9,
+        7.2
+      ],
+      "cap": 1.9,
+      "length": 2.4
+    },
+    {
+      "text": "OUT A",
+      "at": [
+        41.85,
+        7.15
+      ],
+      "cap": 1.9,
+      "length": 7.6
+    },
+    {
+      "text": "MODE",
+      "at": [
+        24.7,
+        31.3
+      ],
+      "cap": 1.9,
+      "length": 6.2
+    },
+    {
+      "text": "OUT B",
+      "at": [
+        41.6,
+        32.1
+      ],
+      "cap": 1.9,
+      "length": 7.6
+    }
+  ],
+  "leds": [
+    {
+      "x": 7.8,
+      "y": 26.25,
+      "d": 3,
+      "color": "#77735f",
+      "lit": false
+    }
+  ]
+}

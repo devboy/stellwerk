@@ -1,0 +1,159 @@
+{
+  "id": "nonlinearcircuits/pills-1u",
+  "manufacturer": "Nonlinearcircuits",
+  "model": "1U PiLLs",
+  "aliases": ["PiLLs 1U", "PiLL 1U", "1U PiLLs (black panel)"],
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 39.65,
+  "description": "A noise maker for a 1U row with two cross-coupled phase-locked loops that drift in and out of chaos at audio rates. Every input disturbs both halves, and vactrols let control voltages change their range.",
+  "does": [
+    "source"
+  ],
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "white",
+  "screws": [
+    {
+      "x": 7.55,
+      "y": 3.0
+    },
+    {
+      "x": 53.25,
+      "y": 3.0
+    },
+    {
+      "x": 7.55,
+      "y": 36.6
+    },
+    {
+      "x": 53.25,
+      "y": 36.6
+    }
+  ],
+  "ports": [
+    {
+      "id": "range1",
+      "label": "CV RANGE 1",
+      "xMm": 12.2,
+      "yMm": 14.03,
+      "direction": "in",
+      "diameterMm": 8,
+      "signal": "CV",
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "fm",
+      "label": "FM IN",
+      "xMm": 30.19,
+      "yMm": 14.03,
+      "direction": "in",
+      "diameterMm": 8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "range2",
+      "label": "CV RANGE 2",
+      "xMm": 48.18,
+      "yMm": 14.03,
+      "direction": "in",
+      "diameterMm": 8,
+      "signal": "CV",
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 7.69,
+      "yMm": 24.96,
+      "direction": "in",
+      "diameterMm": 8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 16.72,
+      "yMm": 24.96,
+      "direction": "in",
+      "diameterMm": 8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "vco1",
+      "label": "VCO 1",
+      "xMm": 25.76,
+      "yMm": 24.96,
+      "direction": "out",
+      "diameterMm": 8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "vco2",
+      "label": "VCO 2",
+      "xMm": 34.79,
+      "yMm": 24.96,
+      "direction": "out",
+      "diameterMm": 8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "pm1",
+      "label": "PM 1",
+      "xMm": 43.75,
+      "yMm": 24.96,
+      "direction": "out",
+      "diameterMm": 8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "pm2",
+      "label": "PM 2",
+      "xMm": 52.78,
+      "yMm": 24.96,
+      "direction": "out",
+      "diameterMm": 8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 90
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.nonlinearcircuits.com/modules/p/1u-pill",
+      "label": "Maker page: 12 HP, Intellijel and Pulp Logic formats, black and white panels, functions and front pictures"
+    },
+    {
+      "url": "https://www.nonlinearcircuits.com/s/PiLLs-pnl.pdf",
+      "label": "Maker panel template (Intellijel): places of holes, jacks and print"
+    },
+    {
+      "url": "https://www.nonlinearcircuits.com/s/1u_pills_build_and_bom.pdf",
+      "label": "Maker build guide: circuit and jacks"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

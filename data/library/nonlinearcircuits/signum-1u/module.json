@@ -1,0 +1,104 @@
+{
+  "id": "nonlinearcircuits/signum-1u",
+  "manufacturer": "Nonlinearcircuits",
+  "model": "1U Signum",
+  "aliases": ["Signum 1U", "1U Signum (black panel)"],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 39.65,
+  "description": "A voltage switch with three states in a 1U row: the signal at the switch jack chooses whether an input comes out as it is, inverted or not at all. It suits control voltages best, as audio clicks at the change.",
+  "does": [
+    "utility"
+  ],
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "white",
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3.0
+    },
+    {
+      "x": 22.85,
+      "y": 3.0
+    },
+    {
+      "x": 7.6,
+      "y": 36.6
+    },
+    {
+      "x": 22.85,
+      "y": 36.6
+    }
+  ],
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 15.22,
+      "yMm": 14.42,
+      "direction": "in",
+      "diameterMm": 8,
+      "signal": "CV",
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "switch",
+      "label": "SWITCH",
+      "xMm": 5.23,
+      "yMm": 25.36,
+      "direction": "in",
+      "diameterMm": 8,
+      "signal": "CV",
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 15.22,
+      "yMm": 25.36,
+      "direction": "in",
+      "diameterMm": 8,
+      "signal": "CV",
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 25.28,
+      "yMm": 25.36,
+      "direction": "out",
+      "diameterMm": 8,
+      "signal": "CV",
+      "nut": "slotted",
+      "turnDeg": 90
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.nonlinearcircuits.com/modules/p/1u-signum",
+      "label": "Maker page: 6 HP, Intellijel and Pulp Logic formats, black and white panels, functions and front pictures"
+    },
+    {
+      "url": "https://www.nonlinearcircuits.com/s/signum-int-pnl.pdf",
+      "label": "Maker panel template (Intellijel): places of holes, jacks and print"
+    },
+    {
+      "url": "https://www.nonlinearcircuits.com/s/1u_signum_build_and_bom.pdf",
+      "label": "Maker build guide: circuit and jacks"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,159 @@
+{
+  "id": "xodes/ss14-1u",
+  "manufacturer": "XODES",
+  "model": "SS14 1U",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 39.65,
+  "depthMm": 35,
+  "description": "Bidirectional sequential switch that connects one common jack to up to four others, stepped by a clock in order or at random. With a single jack patched it becomes a clocked on/off switch.",
+  "does": [
+    "utility",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.xodes.net/product/ss14-1u-eurorack-smart-sequential-switch",
+    "label": "Maker product page: +12 V 25 mA, -12 V 5 mA"
+  },
+  "ports": [
+    {
+      "id": "clk",
+      "label": "CLK",
+      "xMm": 8.2,
+      "yMm": 12.8,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 158,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "rst",
+      "label": "RST",
+      "xMm": 8.2,
+      "yMm": 27,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 99,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "io",
+      "label": "I/O",
+      "xMm": 23.4,
+      "yMm": 12.8,
+      "direction": "both",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 18,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "oi1",
+      "label": "O/I 1",
+      "xMm": 38.5,
+      "yMm": 27,
+      "direction": "both",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 55,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "oi2",
+      "label": "O/I 2",
+      "xMm": 38.5,
+      "yMm": 12.8,
+      "direction": "both",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 141,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "oi3",
+      "label": "O/I 3",
+      "xMm": 52.4,
+      "yMm": 27,
+      "direction": "both",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 154,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    },
+    {
+      "id": "oi4",
+      "label": "O/I 4",
+      "xMm": 52.4,
+      "yMm": 12.8,
+      "direction": "both",
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 135,
+      "nutColor": "#d0b25e",
+      "sleeveColor": "#232325"
+    }
+  ],
+  "controls": [
+    {
+      "id": "mode",
+      "label": "Loop / Random",
+      "xMm": 23.2,
+      "yMm": 26,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4.1,
+      "nut": "round",
+      "options": [
+        "Loop",
+        "Random"
+      ],
+      "default": "Loop",
+      "axis": "horizontal",
+      "collar": "#8d7c58"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.xodes.net/product/ss14-1u-eurorack-smart-sequential-switch",
+      "label": "Maker product page: 12 HP, Intellijel 1U panel, 35 mm deep, +12 V 25 mA, -12 V 5 mA, front picture"
+    },
+    {
+      "url": "https://media.xodes.net/ss14/QUICKSTART_SS14.pdf",
+      "label": "Maker quickstart guide: what the jacks and controls do"
+    }
+  ],
+  "screws": [
+    {
+      "x": 12.4,
+      "y": 2.85
+    },
+    {
+      "x": 48,
+      "y": 2.85
+    },
+    {
+      "x": 12.4,
+      "y": 36.8
+    },
+    {
+      "x": 48,
+      "y": 36.8
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

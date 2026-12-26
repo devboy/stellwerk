@@ -1,0 +1,165 @@
+{
+  "id": "mosaic/dual-linear-vca",
+  "manufacturer": "Mosaic",
+  "model": "Dual Linear VCA",
+  "aliases": ["Dual Linear VCA (Black Panel)", "Dual Linear VCA (White Panel)"],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 38,
+  "description": "Two DC-coupled linear VCAs, each with a level knob, a CV input and a level light. With nothing at an input it sends a steady voltage, so a channel also serves as a voltage source. Mosaic also sells a Pulp Logic format panel for it.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 21,
+    "minus12Ma": 26,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.mosaic1u.com/s/Dual_Linear_VCA-l9wl.pdf",
+    "label": "Maker manual and product page: +12V = 21mA, -12V = 26mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 7.9,
+      "yMm": 13.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 21.9,
+      "yMm": 13.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 28
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 63.2,
+      "yMm": 13.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 42
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 7.9,
+      "yMm": 23.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 16
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 21.9,
+      "yMm": 23.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 63.2,
+      "yMm": 23.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 14
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "Level 1",
+      "xMm": 35.7,
+      "yMm": 12.5,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "level2",
+      "label": "Level 2",
+      "xMm": 49.5,
+      "yMm": 23.6,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mosaic1u.com/shop/p/dual-linear-vca",
+      "label": "Maker product page: 14 HP, 1U, 38 mm deep, current, pictures of the black and white panels"
+    },
+    {
+      "url": "https://www.mosaic1u.com/s/Dual_Linear_VCA-l9wl.pdf",
+      "label": "Maker manual: jacks, controls, ranges, depth, current, ships with an Intellijel format panel"
+    },
+    {
+      "url": "https://www.mosaic1u.com/faqs",
+      "label": "Maker FAQ: tiles ship in the Intellijel 1U format, Pulp Logic panels are sold apart"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.8,
+      "y": 2.85
+    },
+    {
+      "x": 65.3,
+      "y": 2.85
+    },
+    {
+      "x": 5.8,
+      "y": 36.85
+    },
+    {
+      "x": 65.3,
+      "y": 36.85
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "black",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "white",
+      "name": "White"
+    }
+  ]
+}

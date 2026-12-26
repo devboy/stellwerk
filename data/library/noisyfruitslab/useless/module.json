@@ -1,0 +1,58 @@
+{
+  "id": "noisyfruitslab/useless",
+  "manufacturer": "NoisyFruitsLab",
+  "model": "UseLess",
+  "aliases": [
+    "UseLess fixed Attenuator"
+  ],
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 39.65,
+  "description": "Passive fixed attenuator for the 1U row that halves whatever goes in. It is a small way to tame a signal or a control voltage that is too strong, without a knob.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 5,
+      "yMm": 14.4,
+      "direction": "in",
+      "diameterMm": 8.4,
+      "signal": "audio/CV",
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 5,
+      "yMm": 26.1,
+      "direction": "out",
+      "diameterMm": 8.4,
+      "signal": "audio/CV",
+      "nut": "hex",
+      "turnDeg": 8
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://noisyfruitslab.com/shop/useless-fixed-attenuator",
+      "label": "Maker product page: 2 HP, Intellijel 1U only, ratio 1/2, 0 mA on both rails, front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5,
+      "y": 3
+    },
+    {
+      "x": 5,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

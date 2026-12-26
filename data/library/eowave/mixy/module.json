@@ -1,0 +1,147 @@
+{
+  "id": "eowave/mixy",
+  "manufacturer": "Eowave",
+  "model": "mixy",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 39.65,
+  "description": "A small DC-coupled mixer for a 1U row that sums four inputs, three of them with their own level knob and the fourth at full level. It mixes audio as well as control voltages and can be linked to other Eowave mixers at the back.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 15,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.eowave.com/modules/mixy",
+    "label": "Eowave product page: 15 mA +12V, 5 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 6.87,
+      "yMm": 26.58,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.12,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 19.31,
+      "yMm": 26.58,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.12,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in3",
+      "label": "In 3",
+      "xMm": 31.69,
+      "yMm": 26.58,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.12,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in4",
+      "label": "In 4",
+      "xMm": 44.13,
+      "yMm": 26.58,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.12,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 44.13,
+      "yMm": 14.13,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.12,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "Level 1",
+      "xMm": 6.9,
+      "yMm": 14.13,
+      "kind": "knob",
+      "diameterMm": 8.67,
+      "color": "#111112",
+      "bodyColor": "#0b0b0c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.94
+    },
+    {
+      "id": "level2",
+      "label": "Level 2",
+      "xMm": 19.37,
+      "yMm": 14.13,
+      "kind": "knob",
+      "diameterMm": 8.67,
+      "color": "#111112",
+      "bodyColor": "#0b0b0c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.94
+    },
+    {
+      "id": "level3",
+      "label": "Level 3",
+      "xMm": 31.75,
+      "yMm": 14.13,
+      "kind": "knob",
+      "diameterMm": 8.67,
+      "color": "#111112",
+      "bodyColor": "#0b0b0c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.94
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.eowave.com/modules/mixy",
+      "label": "Eowave product page: 10 HP 1U, current, functions, front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 3.01
+    },
+    {
+      "x": 43.25,
+      "y": 3.01
+    },
+    {
+      "x": 7.45,
+      "y": 36.58
+    },
+    {
+      "x": 43.25,
+      "y": 36.58
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

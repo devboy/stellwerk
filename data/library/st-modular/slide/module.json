@@ -1,0 +1,105 @@
+{
+  "id": "st-modular/slide",
+  "manufacturer": "ST Modular",
+  "model": "SLIDE",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 39.65,
+  "depthMm": 25,
+  "description": "A two channel fader for a 1U row that mixes or crossfades two audio or CV signals into one output with a long slide control. ST Modular builds this module in Pulp Logic format as well.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.st-modular.de/modules/slide",
+    "label": "ST Modular product page: 20 mA +12V, 15 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 8.28,
+      "yMm": 14.28,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.68,
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 30.75,
+      "yMm": 14.28,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "slotted",
+      "turnDeg": 0,
+      "nutColor": "#d39a2a"
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 52.72,
+      "yMm": 14.28,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.68,
+      "nut": "slotted",
+      "turnDeg": 120
+    }
+  ],
+  "controls": [
+    {
+      "id": "fader",
+      "label": "Fader",
+      "xMm": 30.71,
+      "yMm": 24.03,
+      "kind": "fader",
+      "diameterMm": 2.61,
+      "default": 5,
+      "axis": "horizontal",
+      "travelMm": 50,
+      "capWidthMm": 3,
+      "capLengthMm": 4.8,
+      "color": "#1b1b1d",
+      "grip": "lit",
+      "markColor": "#e8a930"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.st-modular.de/modules/slide",
+      "label": "ST Modular product page: 12 HP, 25 mm deep, current, inputs, output, fader"
+    },
+    {
+      "url": "https://www.3u-shop.de/storage/images/image?remote=https%3A%2F%2Fwww.3u-shop.de%2FWebRoot%2FStore31%2FShops%2F61471354%2F6001%2F77FA%2F9798%2F1A95%2F5193%2F0A0C%2F6D12%2F613C%2FSTModular-Slide-02.jpg&shop=61471354&width=600&height=2560",
+      "label": "Dealer (3u-shop): straight front picture, Intellijel format"
+    }
+  ],
+  "screws": [
+    {
+      "x": 8.28,
+      "y": 2.99
+    },
+    {
+      "x": 53.15,
+      "y": 2.99
+    },
+    {
+      "x": 8.28,
+      "y": 35.54
+    },
+    {
+      "x": 53.11,
+      "y": 35.54
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

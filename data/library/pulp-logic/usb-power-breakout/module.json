@@ -1,0 +1,79 @@
+{
+  "id": "pulp-logic/usb-power-breakout",
+  "manufacturer": "Pulp Logic",
+  "model": "USB Power Breakout",
+  "aliases": [
+    "USB Power",
+    "USB Power black"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 43.18,
+  "depthMm": 40,
+  "description": "Tile with two USB sockets fed from the 5 volt rail of the case. It powers small accessories and carries no data.",
+  "does": [
+    "utility"
+  ],
+  "ports": [],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://pulplogic.com/product/usb-power/",
+      "label": "Maker product page: 6 HP, 40 mm deep, two USB ports on the 5 V rail through a 16 pin cable, power only, 500 mA fuse; +12 V and -12 V 0 mA (not used), 5 V up to 500 mA in total, front pictures"
+    },
+    {
+      "url": "https://pulplogic.com/1u_tiles/",
+      "label": "Maker page: 1U tiles are 43.18 mm high, their power plug, rails and mounting holes"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.08,
+      "y": 2.6
+    },
+    {
+      "x": 25.4,
+      "y": 2.6
+    },
+    {
+      "x": 5.08,
+      "y": 40.6
+    },
+    {
+      "x": 25.4,
+      "y": 40.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "black-on-silver",
+      "name": "Black on Silver"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black",
+  "screwHeads": [
+    {
+      "x": 3,
+      "y": 17,
+      "diameterMm": 3.4,
+      "color": "#141416",
+      "drive": "hex"
+    },
+    {
+      "x": 27.4,
+      "y": 26.3,
+      "diameterMm": 3.4,
+      "color": "#141416",
+      "drive": "hex"
+    }
+  ]
+}

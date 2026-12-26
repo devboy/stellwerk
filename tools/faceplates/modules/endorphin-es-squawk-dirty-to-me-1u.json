@@ -1,0 +1,942 @@
+{
+  "variants": {
+    "endorphin-es/squawk-dirty-to-me-1u": {
+      "panel": "#1d1f24",
+      "ink": "#eee4c2",
+      "finish": "powder"
+    }
+  },
+  "name": "SQUAWK DIRTY TO ME",
+  "maker": "ENDORPHINES",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "title": {
+    "at": [
+      55.81,
+      3.0
+    ],
+    "cap": 3.0,
+    "weight": 800,
+    "length": 36.07
+  },
+  "sign": {
+    "at": [
+      55.81,
+      36.65
+    ],
+    "cap": 2.86,
+    "weight": 800,
+    "length": 23.31
+  },
+  "screwStyle": "hole",
+  "leds": [
+    {
+      "x": 91.87,
+      "y": 10.72,
+      "d": 3.29,
+      "color": "#ecd9a4"
+    },
+    {
+      "x": 91.87,
+      "y": 15.15,
+      "d": 3.29,
+      "color": "#ecd9a4"
+    },
+    {
+      "x": 91.87,
+      "y": 19.65,
+      "d": 3.29,
+      "color": "#ecd9a4"
+    },
+    {
+      "x": 91.87,
+      "y": 24.08,
+      "d": 3.29,
+      "color": "#ecd9a4"
+    },
+    {
+      "x": 91.87,
+      "y": 28.65,
+      "d": 3.29,
+      "color": "#ecd9a4"
+    }
+  ],
+  "print": [
+    {
+      "line": [
+        [
+          21.1,
+          17.8
+        ],
+        [
+          20.36,
+          18.85
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          18.6,
+          13.0
+        ],
+        [
+          17.32,
+          13.0
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          20.85,
+          8.39
+        ],
+        [
+          20.06,
+          7.37
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          28.05,
+          8.39
+        ],
+        [
+          28.84,
+          7.37
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          30.29,
+          13.0
+        ],
+        [
+          31.58,
+          13.0
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          27.8,
+          17.8
+        ],
+        [
+          28.54,
+          18.85
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          39.34,
+          17.8
+        ],
+        [
+          38.61,
+          18.85
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          36.85,
+          13.0
+        ],
+        [
+          35.57,
+          13.0
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          39.1,
+          8.39
+        ],
+        [
+          38.31,
+          7.37
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          46.29,
+          8.39
+        ],
+        [
+          47.08,
+          7.37
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          48.54,
+          13.0
+        ],
+        [
+          49.82,
+          13.0
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          46.05,
+          17.8
+        ],
+        [
+          46.78,
+          18.85
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          56.88,
+          17.8
+        ],
+        [
+          56.14,
+          18.85
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          54.38,
+          13.0
+        ],
+        [
+          53.1,
+          13.0
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          56.63,
+          8.39
+        ],
+        [
+          55.84,
+          7.37
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          63.83,
+          8.39
+        ],
+        [
+          64.62,
+          7.37
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          66.07,
+          13.0
+        ],
+        [
+          67.36,
+          13.0
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          63.58,
+          17.8
+        ],
+        [
+          64.32,
+          18.85
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "text": "MODE",
+      "at": [
+        6.27,
+        7.72
+      ],
+      "cap": 2.14,
+      "length": 7.13,
+      "slant": 10,
+      "weight": 800
+    },
+    {
+      "text": "long",
+      "at": [
+        11.62,
+        11.64
+      ],
+      "cap": 1.29,
+      "length": 3.42,
+      "slant": 10,
+      "weight": 650,
+      "align": "start"
+    },
+    {
+      "text": "hold",
+      "at": [
+        11.62,
+        13.43
+      ],
+      "cap": 1.29,
+      "length": 3.42,
+      "slant": 10,
+      "weight": 650,
+      "align": "start"
+    },
+    {
+      "text": "for",
+      "at": [
+        11.62,
+        15.22
+      ],
+      "cap": 1.29,
+      "length": 2.42,
+      "slant": 10,
+      "weight": 650,
+      "align": "start"
+    },
+    {
+      "text": "spread*",
+      "at": [
+        11.62,
+        17.0
+      ],
+      "cap": 1.29,
+      "length": 6.27,
+      "slant": 10,
+      "weight": 650,
+      "align": "start"
+    },
+    {
+      "text": "hold for meta",
+      "at": [
+        6.63,
+        20.72
+      ],
+      "cap": 1.43,
+      "length": 10.69,
+      "slant": 10,
+      "weight": 650
+    },
+    {
+      "text": "CUTOFF FREQ",
+      "at": [
+        25.16,
+        21.0
+      ],
+      "cap": 2.14,
+      "length": 15.54,
+      "slant": 10,
+      "weight": 800
+    },
+    {
+      "text": "RESONANCE",
+      "at": [
+        42.84,
+        21.0
+      ],
+      "cap": 2.14,
+      "length": 14.11,
+      "slant": 10,
+      "weight": 800
+    },
+    {
+      "text": "HPF",
+      "at": [
+        60.16,
+        21.0
+      ],
+      "cap": 2.14,
+      "length": 4.7,
+      "slant": 10,
+      "weight": 800
+    },
+    {
+      "text": "/spread*",
+      "at": [
+        66.36,
+        21.22
+      ],
+      "cap": 1.57,
+      "length": 6.99,
+      "slant": 10,
+      "weight": 650
+    },
+    {
+      "text": "vca cv",
+      "at": [
+        7.56,
+        31.93
+      ],
+      "cap": 1.86,
+      "length": 6.7,
+      "slant": 10,
+      "weight": 650
+    },
+    {
+      "text": "vcf cv",
+      "at": [
+        25.09,
+        31.93
+      ],
+      "cap": 1.86,
+      "length": 6.27,
+      "slant": 10,
+      "weight": 650
+    },
+    {
+      "text": "reso cv/meta",
+      "at": [
+        44.62,
+        31.93
+      ],
+      "cap": 1.86,
+      "length": 12.26,
+      "slant": 10,
+      "weight": 650
+    },
+    {
+      "text": "hpf cv",
+      "at": [
+        60.66,
+        31.93
+      ],
+      "cap": 1.86,
+      "length": 6.7,
+      "slant": 10,
+      "weight": 650
+    },
+    {
+      "text": "in 1",
+      "at": [
+        78.69,
+        7.22
+      ],
+      "cap": 2.14,
+      "length": 3.56,
+      "slant": 10,
+      "weight": 800
+    },
+    {
+      "text": "in 2",
+      "at": [
+        78.69,
+        31.86
+      ],
+      "cap": 2.14,
+      "length": 3.85,
+      "slant": 10,
+      "weight": 800
+    },
+    {
+      "text": "out 1",
+      "at": [
+        105.42,
+        7.29
+      ],
+      "cap": 2.14,
+      "length": 4.99,
+      "slant": 10,
+      "weight": 800
+    },
+    {
+      "text": "out 2",
+      "at": [
+        105.42,
+        31.93
+      ],
+      "cap": 2.14,
+      "length": 5.42,
+      "slant": 10,
+      "weight": 800
+    },
+    {
+      "text": "audio",
+      "at": [
+        76.12,
+        19.93
+      ],
+      "cap": 1.86,
+      "length": 5.13,
+      "slant": 10,
+      "weight": 650
+    },
+    {
+      "text": "audio",
+      "at": [
+        105.56,
+        19.93
+      ],
+      "cap": 1.86,
+      "length": 5.13,
+      "slant": 10,
+      "weight": 650
+    },
+    {
+      "curve": [
+        [
+          79.26,
+          16.93
+        ],
+        [
+          80.54,
+          17.72
+        ],
+        [
+          80.68,
+          18.93
+        ],
+        [
+          80.61,
+          20.86
+        ]
+      ],
+      "arrow": "end",
+      "headStyle": "open",
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          73.91,
+          8.64
+        ],
+        [
+          75.55,
+          10.22
+        ]
+      ],
+      "arrow": "end",
+      "headStyle": "open",
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          73.91,
+          17.5
+        ],
+        [
+          75.55,
+          15.93
+        ]
+      ],
+      "arrow": "end",
+      "headStyle": "open",
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          83.32,
+          8.64
+        ],
+        [
+          81.68,
+          10.22
+        ]
+      ],
+      "arrow": "end",
+      "headStyle": "open",
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          83.32,
+          17.5
+        ],
+        [
+          81.68,
+          15.93
+        ]
+      ],
+      "arrow": "end",
+      "headStyle": "open",
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          73.91,
+          21.72
+        ],
+        [
+          75.55,
+          23.29
+        ]
+      ],
+      "arrow": "end",
+      "headStyle": "open",
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          73.91,
+          30.58
+        ],
+        [
+          75.55,
+          29.01
+        ]
+      ],
+      "arrow": "end",
+      "headStyle": "open",
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          83.32,
+          21.72
+        ],
+        [
+          81.68,
+          23.29
+        ]
+      ],
+      "arrow": "end",
+      "headStyle": "open",
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          83.32,
+          30.58
+        ],
+        [
+          81.68,
+          29.01
+        ]
+      ],
+      "arrow": "end",
+      "headStyle": "open",
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          102.07,
+          9.72
+        ],
+        [
+          100.78,
+          8.5
+        ]
+      ],
+      "arrow": "end",
+      "headStyle": "open",
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          102.07,
+          16.43
+        ],
+        [
+          100.78,
+          17.65
+        ]
+      ],
+      "arrow": "end",
+      "headStyle": "open",
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          109.19,
+          9.72
+        ],
+        [
+          110.48,
+          8.5
+        ]
+      ],
+      "arrow": "end",
+      "headStyle": "open",
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          109.19,
+          16.43
+        ],
+        [
+          110.48,
+          17.65
+        ]
+      ],
+      "arrow": "end",
+      "headStyle": "open",
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          102.07,
+          22.79
+        ],
+        [
+          100.78,
+          21.58
+        ]
+      ],
+      "arrow": "end",
+      "headStyle": "open",
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          102.07,
+          29.51
+        ],
+        [
+          100.78,
+          30.72
+        ]
+      ],
+      "arrow": "end",
+      "headStyle": "open",
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          109.19,
+          22.79
+        ],
+        [
+          110.48,
+          21.58
+        ]
+      ],
+      "arrow": "end",
+      "headStyle": "open",
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          109.19,
+          29.51
+        ],
+        [
+          110.48,
+          30.72
+        ]
+      ],
+      "arrow": "end",
+      "headStyle": "open",
+      "weight": "rule"
+    },
+    {
+      "text": "I",
+      "at": [
+        87.46,
+        10.72
+      ],
+      "cap": 1.71,
+      "slant": 10,
+      "weight": 700
+    },
+    {
+      "text": "II",
+      "at": [
+        87.46,
+        15.15
+      ],
+      "cap": 1.71,
+      "slant": 10,
+      "weight": 700
+    },
+    {
+      "text": "III",
+      "at": [
+        87.46,
+        24.08
+      ],
+      "cap": 1.71,
+      "slant": 10,
+      "weight": 700
+    },
+    {
+      "text": "IV",
+      "at": [
+        87.46,
+        28.65
+      ],
+      "cap": 1.71,
+      "slant": 10,
+      "weight": 700
+    },
+    {
+      "text": "V",
+      "at": [
+        96.01,
+        10.72
+      ],
+      "cap": 1.71,
+      "slant": 10,
+      "weight": 700
+    },
+    {
+      "text": "VI",
+      "at": [
+        96.01,
+        15.15
+      ],
+      "cap": 1.71,
+      "slant": 10,
+      "weight": 700
+    },
+    {
+      "text": "VII",
+      "at": [
+        96.01,
+        24.08
+      ],
+      "cap": 1.71,
+      "slant": 10,
+      "weight": 700
+    },
+    {
+      "text": "VIII",
+      "at": [
+        96.01,
+        28.65
+      ],
+      "cap": 1.71,
+      "slant": 10,
+      "weight": 700
+    },
+    {
+      "dot": [
+        87.38,
+        19.65
+      ],
+      "r": 0.79
+    },
+    {
+      "ring": [
+        95.94,
+        19.65
+      ],
+      "r": 0.71,
+      "weight": "hair"
+    },
+    {
+      "shape": [
+        [
+          96.72,
+          19.65
+        ],
+        [
+          96.62,
+          20.04
+        ],
+        [
+          96.33,
+          20.33
+        ],
+        [
+          95.94,
+          20.43
+        ],
+        [
+          95.54,
+          20.33
+        ],
+        [
+          95.26,
+          20.04
+        ],
+        [
+          95.15,
+          19.65
+        ]
+      ],
+      "fill": "$ink",
+      "color": "$ink"
+    },
+    {
+      "text": "1U",
+      "at": [
+        75.34,
+        1.43
+      ],
+      "cap": 1.43,
+      "length": 1.85,
+      "slant": 0,
+      "weight": 700
+    },
+    {
+      "text": "22hp",
+      "at": [
+        109.55,
+        1.43
+      ],
+      "cap": 1.43,
+      "length": 3.42,
+      "slant": 10,
+      "weight": 700
+    }
+  ]
+}

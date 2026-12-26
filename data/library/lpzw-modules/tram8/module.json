@@ -1,0 +1,257 @@
+{
+  "id": "lpzw-modules/tram8",
+  "manufacturer": "LPZW.modules",
+  "model": "TRAM8",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 39.65,
+  "depthMm": 40,
+  "description": "A MIDI to gate converter for a 1U row with eight gate outputs and a matching velocity voltage under each. A learn button assigns eight notes, which suits playing drum modules from a MIDI keyboard or sequencer.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 0,
+    "plus5Ma": 70
+  },
+  "powerSource": {
+    "url": "https://schneidersladen.de/en/lpzw.modules-tram8-1u",
+    "label": "Dealer (Schneidersladen): 25 mA +12V, 0 mA -12V, 70 mA +5V"
+  },
+  "ports": [
+    {
+      "id": "midiIn",
+      "label": "MIDI In",
+      "xMm": 5.44,
+      "yMm": 13.37,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 9.17,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "gate1",
+      "label": "Gate Out 1",
+      "xMm": 17.43,
+      "yMm": 13.37,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.17,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv1",
+      "label": "CV Out 1",
+      "xMm": 17.43,
+      "yMm": 26.86,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.17,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "gate2",
+      "label": "Gate Out 2",
+      "xMm": 28.51,
+      "yMm": 13.37,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.17,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv2",
+      "label": "CV Out 2",
+      "xMm": 28.51,
+      "yMm": 26.86,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.17,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "gate3",
+      "label": "Gate Out 3",
+      "xMm": 39.53,
+      "yMm": 13.37,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.17,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv3",
+      "label": "CV Out 3",
+      "xMm": 39.53,
+      "yMm": 26.86,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.17,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "gate4",
+      "label": "Gate Out 4",
+      "xMm": 50.61,
+      "yMm": 13.37,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.17,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv4",
+      "label": "CV Out 4",
+      "xMm": 50.61,
+      "yMm": 26.86,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.17,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "gate5",
+      "label": "Gate Out 5",
+      "xMm": 61.62,
+      "yMm": 13.37,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.17,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv5",
+      "label": "CV Out 5",
+      "xMm": 61.62,
+      "yMm": 26.86,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.17,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "gate6",
+      "label": "Gate Out 6",
+      "xMm": 72.7,
+      "yMm": 13.37,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.17,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv6",
+      "label": "CV Out 6",
+      "xMm": 72.7,
+      "yMm": 26.86,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.17,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "gate7",
+      "label": "Gate Out 7",
+      "xMm": 83.72,
+      "yMm": 13.37,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.17,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv7",
+      "label": "CV Out 7",
+      "xMm": 83.72,
+      "yMm": 26.86,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.17,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "gate8",
+      "label": "Gate Out 8",
+      "xMm": 94.8,
+      "yMm": 13.37,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.17,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv8",
+      "label": "CV Out 8",
+      "xMm": 94.8,
+      "yMm": 26.86,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.17,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "learn",
+      "label": "Learn",
+      "xMm": 4.6,
+      "yMm": 26.09,
+      "kind": "button",
+      "diameterMm": 6.46,
+      "physicalType": "pushbutton",
+      "color": "#f4f4f2",
+      "bezel": "#19191b"
+    }
+  ],
+  "sources": [
+    {
+      "url": "http://leipzigwest.org/wp-content/uploads/2019/11/LPZW-TRAM8-Manual.pdf",
+      "label": "Maker manual: MIDI input, gate and velocity outputs, learn button, internal 5 V option"
+    },
+    {
+      "url": "https://leipzigwest.org/wp-content/uploads/2019/11/TRAM8_1RU.jpg",
+      "label": "Maker picture: 1U panel drawing; width of 20 HP read from it"
+    },
+    {
+      "url": "https://schneidersladen.de/en/lpzw.modules-tram8-1u",
+      "label": "Dealer (Schneidersladen): 40 mm deep, current"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.52,
+      "y": 2.97
+    },
+    {
+      "x": 94.15,
+      "y": 2.97
+    },
+    {
+      "x": 7.52,
+      "y": 36.61
+    },
+    {
+      "x": 94.15,
+      "y": 36.61
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -2,6 +2,7 @@
   "id": "intellijel/xy-io-1u",
   "manufacturer": "Intellijel",
   "model": "XY I/O 1U",
+  "aliases": ["XY I/O", "XY IO 1U", "XY IO"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 39.65,
@@ -50,10 +51,5 @@
       "y": 36.65
     }
   ],
-  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
-  "aliases": [
-    "XY I/O",
-    "XY IO 1U",
-    "XY IO"
-  ]
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
 }

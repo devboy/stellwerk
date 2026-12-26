@@ -1,0 +1,223 @@
+{
+  "id": "intellijel/atlx-1u",
+  "manufacturer": "Intellijel",
+  "model": "Atlx 1U",
+  "aliases": ["ATLX", "Atlantix Expander 1U"],
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 39.65,
+  "depthMm": 32,
+  "description": "A passive 1U expander for the Atlantix synth voice that brings out every waveform of both oscillators, the separate filter outputs and the ring modulator. It connects to the voice with a ribbon cable.",
+  "does": [
+    "source"
+  ],
+  "passive": true,
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 2.9
+    },
+    {
+      "x": 93.95,
+      "y": 2.9
+    },
+    {
+      "x": 7.5,
+      "y": 36.7
+    },
+    {
+      "x": 93.95,
+      "y": 36.7
+    }
+  ],
+  "ports": [
+    {
+      "id": "lp",
+      "label": "LP",
+      "xMm": 6.35,
+      "yMm": 13.73,
+      "direction": "out",
+      "diameterMm": 8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 65
+    },
+    {
+      "id": "bp",
+      "label": "BP",
+      "xMm": 18.35,
+      "yMm": 13.73,
+      "direction": "out",
+      "diameterMm": 8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "sub",
+      "label": "SUB",
+      "xMm": 30.35,
+      "yMm": 13.73,
+      "direction": "out",
+      "diameterMm": 8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "hp",
+      "label": "HP",
+      "xMm": 6.35,
+      "yMm": 25.93,
+      "direction": "out",
+      "diameterMm": 8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "phz",
+      "label": "PHZ",
+      "xMm": 18.35,
+      "yMm": 25.93,
+      "direction": "out",
+      "diameterMm": 8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 145
+    },
+    {
+      "id": "ring",
+      "label": "RING",
+      "xMm": 30.35,
+      "yMm": 25.93,
+      "direction": "out",
+      "diameterMm": 8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "xMm": 47.35,
+      "yMm": 13.73,
+      "direction": "in",
+      "diameterMm": 8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "y",
+      "label": "Y",
+      "xMm": 47.22,
+      "yMm": 25.93,
+      "direction": "in",
+      "diameterMm": 8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "aSine",
+      "label": "A Sine",
+      "xMm": 59.28,
+      "yMm": 13.73,
+      "direction": "out",
+      "diameterMm": 8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "aTri",
+      "label": "A Triangle",
+      "xMm": 71.42,
+      "yMm": 13.73,
+      "direction": "out",
+      "diameterMm": 8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "aSaw",
+      "label": "A Saw",
+      "xMm": 83.35,
+      "yMm": 13.73,
+      "direction": "out",
+      "diameterMm": 8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "aSquare",
+      "label": "A Square",
+      "xMm": 95.48,
+      "yMm": 13.73,
+      "direction": "out",
+      "diameterMm": 8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "bSine",
+      "label": "B Sine",
+      "xMm": 59.28,
+      "yMm": 25.93,
+      "direction": "out",
+      "diameterMm": 8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "bTri",
+      "label": "B Triangle",
+      "xMm": 71.42,
+      "yMm": 25.93,
+      "direction": "out",
+      "diameterMm": 8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "bSaw",
+      "label": "B Saw",
+      "xMm": 83.35,
+      "yMm": 25.93,
+      "direction": "out",
+      "diameterMm": 8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "bSquare",
+      "label": "B Square",
+      "xMm": 95.48,
+      "yMm": 25.93,
+      "direction": "out",
+      "diameterMm": 8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 135
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/atlx-1u/",
+      "label": "Maker product page: 20 HP, 32 mm deep, passive, jacks, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/atlantix_manual_2024.09.12.pdf",
+      "label": "Maker manual of the Atlantix: what each expander jack does"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

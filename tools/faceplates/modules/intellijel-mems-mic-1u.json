@@ -1,0 +1,129 @@
+{
+  "variants": {
+    "intellijel/mems-mic-1u": {
+      "panel": "#dcdde0",
+      "ink": "#1d1e2b",
+      "paper": "#f4f4f2",
+      "red": "#a3122c",
+      "finish": "brushed",
+      "metal": "#c4c5c4",
+      "hole": "#3a3b3d"
+    }
+  },
+  "title": {
+    "at": [
+      0.7,
+      19
+    ],
+    "cap": 1
+  },
+  "sign": {
+    "at": [
+      0.7,
+      21
+    ],
+    "cap": 1
+  },
+  "screwStyle": "slot",
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  },
+  "name": "",
+  "maker": "",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 25.62,
+      "y": 28.25,
+      "d": 2.7,
+      "color": "#8fd9a4"
+    },
+    {
+      "x": 30.12,
+      "y": 28.25,
+      "d": 2.7,
+      "color": "#8c1d22"
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        38.38,
+        21.56,
+        9.93,
+        11.75
+      ],
+      "fill": "$red",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "LEVEL",
+      "at": [
+        43.38,
+        7.75
+      ],
+      "cap": 2.0,
+      "length": 8.5
+    },
+    {
+      "text": "LEVEL",
+      "at": [
+        9.94,
+        32.0
+      ],
+      "cap": 2.0,
+      "length": 8.4
+    },
+    {
+      "text": "OUT",
+      "at": [
+        43.38,
+        31.81
+      ],
+      "cap": 2.0,
+      "length": 5.8,
+      "color": "$paper"
+    },
+    {
+      "line": [
+        [
+          13.56,
+          12.19
+        ],
+        [
+          14.44,
+          10.81
+        ],
+        [
+          16.38,
+          10.81
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "ring": [
+        27.88,
+        17.69
+      ],
+      "r": 1.2,
+      "fill": "$metal"
+    },
+    {
+      "dot": [
+        27.88,
+        17.69
+      ],
+      "r": 0.75,
+      "color": "$hole"
+    }
+  ]
+}

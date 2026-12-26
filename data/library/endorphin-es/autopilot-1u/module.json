@@ -1,0 +1,95 @@
+{
+  "id": "endorphin-es/autopilot-1u",
+  "manufacturer": "Endorphin.es",
+  "model": "Autopilot 1U",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 39.65,
+  "depthMm": 42,
+  "description": "A single tuner for an analogue oscillator in a 1U row: patch a reference tone, put it in line with the pitch voltage and tap the button. It pulls the oscillator to the nearest A or C.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.endorphin.es/modules/p/autopilot-1u",
+    "label": "Endorphin.es product page: 20 mA +12V, 10 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "refIn",
+      "label": "Ref Osc In",
+      "xMm": 6.33,
+      "yMm": 14.46,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.62,
+      "nut": "slotted",
+      "turnDeg": 58
+    },
+    {
+      "id": "vOctIn",
+      "label": "1V/Oct In",
+      "xMm": 6.45,
+      "yMm": 26.54,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.62,
+      "nut": "slotted",
+      "turnDeg": 116
+    },
+    {
+      "id": "vOctOut",
+      "label": "1V/Oct Out",
+      "xMm": 23.81,
+      "yMm": 26.54,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.62,
+      "nut": "slotted",
+      "turnDeg": 45
+    }
+  ],
+  "controls": [
+    {
+      "id": "tune",
+      "label": "Tune",
+      "xMm": 23.78,
+      "yMm": 14.12,
+      "kind": "button",
+      "diameterMm": 9.3,
+      "physicalType": "pushbutton",
+      "color": "#202226",
+      "bezel": "#2c2e32"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.endorphin.es/modules/p/autopilot-1u",
+      "label": "Endorphin.es product page: 6 HP, 1U Intellijel, current (35 mm deep)"
+    },
+    {
+      "url": "https://endorphines.info/manuals/Autopilot_1U_3U_manual.pdf",
+      "label": "Endorphin.es manual: jacks, button, A or C reference, 42 mm deep for 1U with cable inserted"
+    },
+    {
+      "url": "https://www.nightlife-electronics.com/products/endorphin-es-autopilot-1u",
+      "label": "Dealer (Nightlife Electronics): straight front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 23.19,
+      "y": 2.84
+    },
+    {
+      "x": 7.5,
+      "y": 36.81
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

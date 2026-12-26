@@ -1,0 +1,166 @@
+{
+  "id": "synthrotek/unibuffer-1u",
+  "manufacturer": "Synthrotek",
+  "model": "1U UniBuffer",
+  "aliases": [
+    "UniBuffer 1U",
+    "UniBuffer"
+  ],
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 39.65,
+  "depthMm": 20,
+  "description": "A unity gain mixer and a precision buffered multiple in one 1U panel: four inputs summed to one output, and one input copied to four outputs.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "metal",
+      "name": "Metal"
+    }
+  ],
+  "defaultVariant": "black",
+  "power": {
+    "plus12Ma": 14,
+    "minus12Ma": 13,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://store.synthrotek.com/1U-UniBuffer-PCBPanel-Combo_p_563.html",
+    "label": "Maker store page: +12V 14 mA, -12V 13 mA"
+  },
+  "screws": [
+    {
+      "x": 7.3,
+      "y": 2.6
+    },
+    {
+      "x": 94.8,
+      "y": 2.6
+    },
+    {
+      "x": 7.3,
+      "y": 37.0
+    },
+    {
+      "x": 94.8,
+      "y": 37.0
+    }
+  ],
+  "ports": [
+    {
+      "id": "mix1",
+      "label": "Mix In 1",
+      "xMm": 7.22,
+      "yMm": 14.2,
+      "direction": "in",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 5
+    },
+    {
+      "id": "mix2",
+      "label": "Mix In 2",
+      "xMm": 22.08,
+      "yMm": 14.2,
+      "direction": "in",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "mix3",
+      "label": "Mix In 3",
+      "xMm": 37.02,
+      "yMm": 14.2,
+      "direction": "in",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 5
+    },
+    {
+      "id": "mix4",
+      "label": "Mix In 4",
+      "xMm": 52.02,
+      "yMm": 14.2,
+      "direction": "in",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "mixOut",
+      "label": "Mix Out",
+      "xMm": 94.68,
+      "yMm": 13.93,
+      "direction": "out",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "multIn",
+      "label": "Mult In",
+      "xMm": 7.35,
+      "yMm": 26.13,
+      "direction": "in",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "multOut1",
+      "label": "Mult Out 1",
+      "xMm": 50.08,
+      "yMm": 26.0,
+      "direction": "out",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "multOut2",
+      "label": "Mult Out 2",
+      "xMm": 64.95,
+      "yMm": 26.0,
+      "direction": "out",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 5
+    },
+    {
+      "id": "multOut3",
+      "label": "Mult Out 3",
+      "xMm": 79.75,
+      "yMm": 26.0,
+      "direction": "out",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 5
+    },
+    {
+      "id": "multOut4",
+      "label": "Mult Out 4",
+      "xMm": 94.68,
+      "yMm": 26.0,
+      "direction": "out",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 35
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://store.synthrotek.com/1U-UniBuffer-PCBPanel-Combo_p_563.html",
+      "label": "Maker store page: 20 HP, 20 mm deep, current, one panel for Intellijel and Pulp Logic rows, front picture; pictures of the black and the metal panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

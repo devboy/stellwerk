@@ -1,0 +1,182 @@
+{
+  "id": "black-noise/dc-s",
+  "manufacturer": "Black Noise",
+  "model": "DC-S",
+  "aliases": [
+    "DC - S",
+    "Dual Combinator - S"
+  ],
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 39.65,
+  "depthMm": 20,
+  "description": "A dual mixer that combines four signals per side into one output. With the B output taken and nothing in the first B input, the A mix joins it for a single mix of seven.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 3,
+    "minus12Ma": 3,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://blacknoisemodular.com/products/dc-s",
+    "label": "Maker product page: +12V 3 mA, -12V 3 mA"
+  },
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.85
+    },
+    {
+      "x": 53.55,
+      "y": 2.85
+    },
+    {
+      "x": 7.4,
+      "y": 36.8
+    },
+    {
+      "x": 53.55,
+      "y": 36.8
+    }
+  ],
+  "ports": [
+    {
+      "id": "a1",
+      "label": "In A1",
+      "xMm": 6.19,
+      "yMm": 13.94,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 145,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "a2",
+      "label": "In A2",
+      "xMm": 17.38,
+      "yMm": 13.94,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 45,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "a3",
+      "label": "In A3",
+      "xMm": 30.25,
+      "yMm": 13.94,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 110,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "a4",
+      "label": "In A4",
+      "xMm": 41.69,
+      "yMm": 13.94,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 140,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "outA",
+      "label": "Out A",
+      "xMm": 53.94,
+      "yMm": 14.19,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 35,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "b1",
+      "label": "In B1",
+      "xMm": 6.19,
+      "yMm": 25.38,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 130,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "b2",
+      "label": "In B2",
+      "xMm": 17.38,
+      "yMm": 25.38,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 45,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "b3",
+      "label": "In B3",
+      "xMm": 30.25,
+      "yMm": 25.38,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 80,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "b4",
+      "label": "In B4",
+      "xMm": 41.69,
+      "yMm": 25.38,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 0,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "outB",
+      "label": "Out B",
+      "xMm": 53.62,
+      "yMm": 25.5,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 100,
+      "nutColor": "#dcb862"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://blacknoisemodular.com/products/dc-s",
+      "label": "Maker product page: 12 HP, Intellijel 1U, 20 mm deep, current, front picture"
+    },
+    {
+      "url": "https://web.archive.org/web/20260813155537/https://blacknoisemodular.com/products/dc-s",
+      "label": "Archived copy of the maker product page: functions and specifications"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BlackNoiseModular/Eurorack/main/DC-S/BLACK-NOISE_DC-S_User-Manual_V1.pdf",
+      "label": "Maker manual: jacks and normalling"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

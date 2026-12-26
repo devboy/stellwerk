@@ -1,0 +1,117 @@
+{
+  "id": "bela/gliss-1u",
+  "manufacturer": "Bela",
+  "model": "Gliss 1U",
+  "variant": "",
+  "hp": 24,
+  "panelHeightMm": 39.65,
+  "depthMm": 26,
+  "description": "Long touch strip for the 1U row that turns finger position and pressure into control voltages, records gestures as loops or envelopes, can process an incoming signal and can play five tuned notes.",
+  "does": [
+    "connection",
+    "modulation",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 150,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://shop.bela.io/products/gliss-1u",
+    "label": "Maker shop page: +12V 150mA, -12V 20mA"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 21,
+      "yMm": 15,
+      "direction": "in",
+      "diameterMm": 8,
+      "signal": "CV",
+      "nut": "slotted",
+      "nutColor": "#141416",
+      "turnDeg": 35
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 7.4,
+      "yMm": 24.8,
+      "direction": "out",
+      "diameterMm": 8,
+      "signal": "CV",
+      "nut": "slotted",
+      "nutColor": "#141416",
+      "turnDeg": 35
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 21,
+      "yMm": 24.7,
+      "direction": "out",
+      "diameterMm": 8,
+      "signal": "CV",
+      "nut": "slotted",
+      "nutColor": "#141416",
+      "turnDeg": 35
+    }
+  ],
+  "controls": [
+    {
+      "id": "button",
+      "label": "Button",
+      "xMm": 7.9,
+      "yMm": 14.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#d3d6d6",
+      "bezel": "#b9bcbc"
+    },
+    {
+      "id": "touchStrip",
+      "label": "Touch Strip",
+      "xMm": 72.2,
+      "yMm": 19.8,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "keycap": {
+        "widthMm": 86.9,
+        "heightMm": 17.7
+      },
+      "color": "#e7ab78"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://shop.bela.io/products/gliss-1u",
+      "label": "Maker shop page: 24 HP, Intellijel 1U, 26 mm deep, current, front picture"
+    },
+    {
+      "url": "https://github.com/BelaPlatform/Gliss/blob/main/GLISS_user_manual.pdf",
+      "label": "Maker manual (4 HP Gliss): button, touch strip, jacks, modes"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3.1
+    },
+    {
+      "x": 114.2,
+      "y": 3.1
+    },
+    {
+      "x": 7.5,
+      "y": 36.4
+    },
+    {
+      "x": 114.2,
+      "y": 36.4
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

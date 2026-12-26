@@ -1,0 +1,175 @@
+{
+  "variants": {
+    "xodes/asd": {
+      "panel": "#1d1c1b",
+      "ink": "#b5a478",
+      "ring": "#8d825f",
+      "hole": "#08090a",
+      "finish": "powder"
+    }
+  },
+  "name": "",
+  "maker": "",
+  "title": {
+    "at": [
+      15,
+      39
+    ],
+    "cap": 0.6
+  },
+  "sign": {
+    "at": [
+      10,
+      39
+    ],
+    "cap": 0.6
+  },
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  },
+  "screwStyle": "hole",
+  "parts": [
+    {
+      "match": "jack:*",
+      "unnamed": true
+    },
+    {
+      "match": "knob:*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        15.8,
+        0,
+        3.8,
+        2.85
+      ],
+      "fill": "$hole",
+      "radius": 0,
+      "free": true
+    },
+    {
+      "box": [
+        10.6,
+        36.8,
+        3.8,
+        2.85
+      ],
+      "fill": "$hole",
+      "radius": 0,
+      "free": true,
+      "over": true
+    },
+    {
+      "dial": "tone",
+      "r": 4.35,
+      "count": 11,
+      "length": 1.7,
+      "from": -135,
+      "to": 135
+    },
+    {
+      "dial": "snappy",
+      "r": 4.35,
+      "count": 11,
+      "length": 1.7,
+      "from": -135,
+      "to": 135
+    },
+    {
+      "text": "ASD",
+      "at": [
+        6.9,
+        2.1
+      ],
+      "cap": 2.1,
+      "length": 4,
+      "style": "title"
+    },
+    {
+      "text": "TRIG",
+      "at": [
+        8.2,
+        5.8
+      ],
+      "cap": 2,
+      "length": 5
+    },
+    {
+      "text": "OUT",
+      "at": [
+        22.1,
+        5.8
+      ],
+      "cap": 2,
+      "length": 3.7
+    },
+    {
+      "text": "TONE",
+      "at": [
+        7.4,
+        33.3
+      ],
+      "cap": 2,
+      "length": 5
+    },
+    {
+      "text": "SNAPPY",
+      "at": [
+        22.3,
+        33.3
+      ],
+      "cap": 2,
+      "length": 7.7
+    },
+    {
+      "shape": [
+        [
+          4.07,
+          8.94
+        ],
+        [
+          2.37,
+          8.98
+        ],
+        [
+          4.03,
+          7.25
+        ]
+      ],
+      "fill": "$ink",
+      "radius": 0
+    },
+    {
+      "shape": [
+        [
+          26.85,
+          8.12
+        ],
+        [
+          26.86,
+          9.82
+        ],
+        [
+          25.16,
+          8.13
+        ]
+      ],
+      "fill": "$ink",
+      "radius": 0
+    },
+    {
+      "text": "XODES",
+      "at": [
+        23.4,
+        37.8
+      ],
+      "cap": 1.5,
+      "length": 5.2
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "id": "eowave/germaniac",
+  "manufacturer": "Eowave",
+  "model": "Germaniac",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 39.65,
+  "description": "A germanium transistor VCA in a 1U row with a warmth stage in front that adds saturation. Both the amount of distortion and the level can be set by knob and by control voltage.",
+  "does": [
+    "mixer",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.eowave.com/modules/germaniac",
+    "label": "Eowave product page: 25 mA +12V, 10 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 6.87,
+      "yMm": 26.58,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.12,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "warmthCv",
+      "label": "Warmth Mod CV",
+      "xMm": 19.31,
+      "yMm": 26.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.12,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "vcaCv",
+      "label": "VCA Mod CV",
+      "xMm": 31.69,
+      "yMm": 26.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.12,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 44.16,
+      "yMm": 26.58,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.12,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "warmth",
+      "label": "Warmth",
+      "xMm": 7.03,
+      "yMm": 13.97,
+      "kind": "knob",
+      "diameterMm": 13.58,
+      "color": "#dcdddf",
+      "bodyColor": "#0c0c0d",
+      "grip": "smooth",
+      "capFinish": "metal",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.84
+    },
+    {
+      "id": "warmthMod",
+      "label": "Warmth Mod",
+      "xMm": 19.7,
+      "yMm": 14.04,
+      "kind": "knob",
+      "diameterMm": 7.28,
+      "color": "#111112",
+      "bodyColor": "#0b0b0c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.94
+    },
+    {
+      "id": "vca",
+      "label": "VCA",
+      "xMm": 44.32,
+      "yMm": 14.1,
+      "kind": "knob",
+      "diameterMm": 8.47,
+      "color": "#111112",
+      "bodyColor": "#0b0b0c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.94
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.eowave.com/modules/germaniac",
+      "label": "Eowave product page: 10 HP 1U, current, functions, front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 3.01
+    },
+    {
+      "x": 43.25,
+      "y": 3.01
+    },
+    {
+      "x": 7.45,
+      "y": 36.58
+    },
+    {
+      "x": 43.25,
+      "y": 36.58
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

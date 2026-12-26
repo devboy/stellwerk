@@ -1,0 +1,76 @@
+{
+ "variants": {
+  "winterbloom/hydrogen": {
+   "panel": "#060608",
+   "ink": "#f4f4f2",
+   "yellow": "#fbe04a",
+   "finish": "satin"
+  }
+ },
+ "name": "Hydrogen",
+ "maker": "Winterbloom",
+ "title": {
+  "at": [
+   35.2,
+   4.1
+  ],
+  "cap": 2.3,
+  "length": 13.8,
+  "slant": -10
+ },
+ "sign": {
+  "at": [
+   36,
+   35.6
+  ],
+  "cap": 2.4,
+  "length": 19,
+  "weight": 400
+ },
+ "screwStyle": "slot",
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 16.9,
+   "y": 13.15,
+   "d": 4.3,
+   "color": "#1c8cf0"
+  },
+  {
+   "x": 16.9,
+   "y": 26.5,
+   "d": 4.3,
+   "color": "#c40f12"
+  }
+ ],
+ "print": [
+  {
+   "ring": [
+    7.3,
+    13.15
+   ],
+   "r": 4.7,
+   "fill": "$yellow",
+   "color": "$yellow"
+  },
+  {
+   "ring": [
+    7.3,
+    26.5
+   ],
+   "r": 4.7,
+   "fill": "$yellow",
+   "color": "$yellow"
+  }
+ ]
+}

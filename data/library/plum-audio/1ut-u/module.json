@@ -1,0 +1,244 @@
+{
+  "id": "plum-audio/1ut-u",
+  "manufacturer": "Plum Audio",
+  "model": "1uT_u",
+  "aliases": [
+    "1uT_u Pulp Logic"
+  ],
+  "variant": "",
+  "hp": 30,
+  "panelHeightMm": 43.18,
+  "depthMm": 25,
+  "description": "Temps Utile clock generator in the Pulp Logic 1U format: five trigger outputs and one DAC output, four CV inputs and a level lamp for each channel. Plum Audio builds an Intellijel version as the 1uT_u 4ROBOTS.",
+  "does": [
+    "sequencer",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 85,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.plum-audio.com/product-page/1ut-u-1u-temps-utile",
+    "label": "Maker product page: 30 HP Pulp Logic 1U, 25 mm deep, +12 V 85 mA, -12 V 10 mA, black faceplate"
+  },
+  "ports": [
+    {
+      "id": "tr1",
+      "label": "TR1",
+      "xMm": 6.67,
+      "yMm": 12.9,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "cv1",
+      "label": "CV1",
+      "xMm": 16.08,
+      "yMm": 12.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "cv2",
+      "label": "CV2",
+      "xMm": 25.69,
+      "yMm": 12.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 140
+    },
+    {
+      "id": "tr2",
+      "label": "TR2",
+      "xMm": 6.67,
+      "yMm": 29.3,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "cv3",
+      "label": "CV3",
+      "xMm": 16.08,
+      "yMm": 29.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "cv4",
+      "label": "CV4",
+      "xMm": 25.69,
+      "yMm": 29.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "out1",
+      "label": "1",
+      "xMm": 121.88,
+      "yMm": 12.9,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "out2",
+      "label": "2",
+      "xMm": 131.49,
+      "yMm": 12.9,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "out3",
+      "label": "3",
+      "xMm": 141.1,
+      "yMm": 12.9,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "out4",
+      "label": "4 DAC",
+      "xMm": 121.88,
+      "yMm": 29.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "out5",
+      "label": "5",
+      "xMm": 131.49,
+      "yMm": 29.3,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "out6",
+      "label": "6",
+      "xMm": 141.1,
+      "yMm": 29.3,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "up",
+      "label": "Up",
+      "xMm": 47.74,
+      "yMm": 10.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#1b1b1e",
+      "bezel": "#2c2c30"
+    },
+    {
+      "id": "down",
+      "label": "Down",
+      "xMm": 103.47,
+      "yMm": 10.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#1b1b1e",
+      "bezel": "#2c2c30"
+    },
+    {
+      "id": "left",
+      "label": "Left Encoder",
+      "xMm": 47.84,
+      "yMm": 24.3,
+      "kind": "encoder",
+      "diameterMm": 16.4,
+      "color": "#3a393f",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "right",
+      "label": "Right Encoder",
+      "xMm": 104.69,
+      "yMm": 24.3,
+      "kind": "encoder",
+      "diameterMm": 16.4,
+      "color": "#3a393f",
+      "grip": "smooth",
+      "mark": "none"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.plum-audio.com/product-page/1ut-u-1u-temps-utile",
+      "label": "Maker product page: 30 HP Pulp Logic 1U, 25 mm deep, +12 V 85 mA, -12 V 10 mA, black faceplate"
+    },
+    {
+      "url": "https://www.plum-audio.com/1u",
+      "label": "Maker 1U list: this module is for the Pulp Logic 1U row"
+    }
+  ],
+  "screens": [
+    {
+      "x": 59.98,
+      "y": 13.0,
+      "width": 31.96,
+      "height": 17.6,
+      "color": "#07080b"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.0,
+      "y": 2.6
+    },
+    {
+      "x": 146.8,
+      "y": 2.6
+    },
+    {
+      "x": 5.0,
+      "y": 40.6
+    },
+    {
+      "x": 146.8,
+      "y": 40.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
