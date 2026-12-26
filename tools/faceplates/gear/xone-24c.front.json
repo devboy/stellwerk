@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "allen-heath/xone-24c.front": {
+      "panel": "#2f2f2f",
+      "ink": "#f4f4f4",
+      "dark": "#141415",
+      "finish": "powder"
+    }
+  },
+  "title": {
+    "at": [95, 30.4],
+    "cap": 4.4
+  },
+  "sign": false,
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "text": "Phones",
+      "at": [161, 79.5],
+      "cap": 2
+    }
+  ]
+}
