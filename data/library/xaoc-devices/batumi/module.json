@@ -1,0 +1,290 @@
+{
+  "id": "xaoc-devices/batumi",
+  "manufacturer": "Xaoc Devices",
+  "model": "Batumi",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "First version of a four-channel digital LFO with a slider per channel, running free, in quadrature, phase shifted or divided from the first channel, with sine, selectable and square outputs. It gives a patch several related slow modulations from one module.",
+  "does": [
+    "modulation"
+  ],
+  "ports": [
+    {
+      "id": "aCv",
+      "label": "A FRQ",
+      "xMm": 6,
+      "yMm": 55.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "bCv",
+      "label": "B FRQ·PH·DIV",
+      "xMm": 18.85,
+      "yMm": 55.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cCv",
+      "label": "C FRQ·PH·DIV",
+      "xMm": 31.65,
+      "yMm": 55.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "dCv",
+      "label": "D FRQ·PH·DIV",
+      "xMm": 44.5,
+      "yMm": 55.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "aResetSync",
+      "label": "A RESET SYNC",
+      "xMm": 6,
+      "yMm": 69.5,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "bResetSync",
+      "label": "B RESET SYNC",
+      "xMm": 18.85,
+      "yMm": 69.5,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cResetSync",
+      "label": "C RESET SYNC",
+      "xMm": 31.65,
+      "yMm": 69.5,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "dResetSync",
+      "label": "D RESET SYNC",
+      "xMm": 44.5,
+      "yMm": 69.5,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "aSine",
+      "label": "A SINE",
+      "xMm": 6,
+      "yMm": 83.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "bSine",
+      "label": "B SINE",
+      "xMm": 18.85,
+      "yMm": 83.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cSine",
+      "label": "C SINE",
+      "xMm": 31.65,
+      "yMm": 83.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "dSine",
+      "label": "D SINE",
+      "xMm": 44.5,
+      "yMm": 83.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "aAsgn",
+      "label": "A SAW ASGN",
+      "xMm": 6,
+      "yMm": 97.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "bAsgn",
+      "label": "B SAW ASGN",
+      "xMm": 18.85,
+      "yMm": 97.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cAsgn",
+      "label": "C SAW ASGN",
+      "xMm": 31.65,
+      "yMm": 97.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "dAsgn",
+      "label": "D SAW ASGN",
+      "xMm": 44.5,
+      "yMm": 97.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "aSquare",
+      "label": "A SQUARE",
+      "xMm": 6,
+      "yMm": 111.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "bSquare",
+      "label": "B SQUARE",
+      "xMm": 18.85,
+      "yMm": 111.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cSquare",
+      "label": "C SQUARE",
+      "xMm": 31.65,
+      "yMm": 111.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "dSquare",
+      "label": "D SQUARE",
+      "xMm": 44.5,
+      "yMm": 111.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "aSlider",
+      "label": "A",
+      "xMm": 6,
+      "yMm": 26.5,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 3.1,
+      "travelMm": 27,
+      "capWidthMm": 2.4,
+      "capLengthMm": 6,
+      "color": "#1a1920",
+      "grip": "lit",
+      "markColor": "#e8251f"
+    },
+    {
+      "id": "bSlider",
+      "label": "B",
+      "xMm": 18.85,
+      "yMm": 26.5,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 3.1,
+      "travelMm": 27,
+      "capWidthMm": 2.4,
+      "capLengthMm": 6,
+      "color": "#1a1920",
+      "grip": "lit",
+      "markColor": "#e8251f"
+    },
+    {
+      "id": "cSlider",
+      "label": "C",
+      "xMm": 31.65,
+      "yMm": 26.5,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 3.1,
+      "travelMm": 27,
+      "capWidthMm": 2.4,
+      "capLengthMm": 6,
+      "color": "#1a1920",
+      "grip": "lit",
+      "markColor": "#e8251f"
+    },
+    {
+      "id": "dSlider",
+      "label": "D",
+      "xMm": 44.5,
+      "yMm": 26.5,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 3.1,
+      "travelMm": 27,
+      "capWidthMm": 2.4,
+      "capLengthMm": 6,
+      "color": "#1a1920",
+      "grip": "lit",
+      "markColor": "#e8251f"
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 25.3,
+      "yMm": 46.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.5,
+      "color": "#1a1920"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20180708192251/http://xaocdevices.com:80/main/batumi/",
+      "label": "Xaoc Devices Batumi product page, archived copy: HP, depth, total current, outputs, photos"
+    },
+    {
+      "url": "https://web.archive.org/web/20160429070034/http://xaocdevices.com:80/manuals/xaoc_batumi_manual_2016.pdf",
+      "label": "Xaoc Devices Batumi operator's manual with the 10.2015 appendix, archived copy: names, directions, voltages, panel drawing, LEDs, HP, depth, total current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,206 @@
+{
+  "id": "doepfer/a-119",
+  "manufacturer": "Doepfer",
+  "model": "A-119",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Preamp for external signals with an envelope follower and a threshold comparator. Use it to bring a microphone, guitar or line source into the system and to make an envelope and gate from its level.",
+  "does": [
+    "connection",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.doepfer.de/a119.htm",
+    "label": "Maker page, power: Strombedarf/Current: +30mA (+12V) / -20mA (-12V)"
+  },
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "ports": [
+    {
+      "id": "asymIn",
+      "label": "Asym. In",
+      "xMm": 7.3,
+      "yMm": 23.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 5
+    },
+    {
+      "id": "symmIn",
+      "label": "Symm. In",
+      "xMm": 22.3,
+      "yMm": 23.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 17.4,
+      "sleeveColor": "#141416",
+      "nut": "hex",
+      "turnDeg": 30,
+      "nutColor": "#1b1b1e"
+    },
+    {
+      "id": "audioOut1",
+      "label": "Audio Out",
+      "xMm": 6.8,
+      "yMm": 43.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 22
+    },
+    {
+      "id": "audioOut2",
+      "label": "Audio Out 2",
+      "xMm": 6.8,
+      "yMm": 63.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 17
+    },
+    {
+      "id": "envOut",
+      "label": "Envelope Out",
+      "xMm": 6.8,
+      "yMm": 84.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 9
+    },
+    {
+      "id": "gateOut",
+      "label": "Gate Out",
+      "xMm": 6.8,
+      "yMm": 105,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 26
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain",
+      "label": "Gain",
+      "xMm": 27,
+      "yMm": 43.8,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
+    },
+    {
+      "id": "threshold",
+      "label": "Thres.",
+      "xMm": 27,
+      "yMm": 105,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition",
+      "controls": {
+        "gain": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.68,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "threshold": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.68,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "sources": [
+    {
+      "url": "https://www.doepfer.de/a119.htm",
+      "label": "Doepfer A-119 product page (jacks, controls, 8 HP, depth 45 mm, current, pictures)"
+    },
+    {
+      "url": "https://www.doepfer.de/a100_man/A119_man.pdf",
+      "label": "Doepfer A-119 manual (panel layout, jacks, gain ranges, LEDs)"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

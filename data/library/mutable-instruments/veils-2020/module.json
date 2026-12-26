@@ -333,5 +333,19 @@
       "label": "Maker printed quick start: front panel names and power"
     }
   ],
-  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screwHeads": [
+    {
+      "x": 13.03,
+      "y": 24.63,
+      "diameterMm": 5.7,
+      "color": "#aab4b8"
+    },
+    {
+      "x": 37.77,
+      "y": 24.63,
+      "diameterMm": 5.7,
+      "color": "#aab4b8"
+    }
+  ]
 }

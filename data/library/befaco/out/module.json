@@ -1,0 +1,155 @@
+{
+  "id": "befaco/out",
+  "manufacturer": "Befaco",
+  "model": "OUT",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Stereo output stage that turns modular levels into balanced quarter-inch outputs, with its own headphone amplifier and volume knob. A switch lets the headphones pre-listen a separate cue input instead of the main mix.",
+  "does": [
+    "connection",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 24,
+    "minus12Ma": 26,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/out-v3/",
+    "label": "Befaco product page: Current needs: +12V: 24mA, -12V: 26mA"
+  },
+  "ports": [
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 10.6,
+      "yMm": 16.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 12.2,
+      "nutColor": "#151517"
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 10.6,
+      "yMm": 32.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 12.2,
+      "nutColor": "#151517"
+    },
+    {
+      "id": "inL",
+      "label": "L(M) IN",
+      "xMm": 5.8,
+      "yMm": 49.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nutColor": "#151517"
+    },
+    {
+      "id": "inR",
+      "label": "R IN",
+      "xMm": 14.8,
+      "yMm": 49.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nutColor": "#151517"
+    },
+    {
+      "id": "cueIn",
+      "label": "CUE IN",
+      "xMm": 4.8,
+      "yMm": 62.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nutColor": "#151517"
+    },
+    {
+      "id": "headphones",
+      "label": "Headphones",
+      "xMm": 10.6,
+      "yMm": 112.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 12.2,
+      "nutColor": "#151517"
+    }
+  ],
+  "controls": [
+    {
+      "id": "phonesSource",
+      "label": "Headphone source",
+      "xMm": 15.3,
+      "yMm": 62.0,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "CUE IN",
+        "OUT"
+      ],
+      "default": "OUT",
+      "diameterMm": 6.8
+    },
+    {
+      "id": "outLevel",
+      "label": "OUT",
+      "xMm": 10.3,
+      "yMm": 79.0,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 11.6,
+      "color": "#e01b1f",
+      "bodyColor": "#e01b1f",
+      "grip": "scalloped",
+      "flutes": 10,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "phonesLevel",
+      "label": "Headphones level",
+      "xMm": 10.3,
+      "yMm": 97.0,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 7.4,
+      "color": "#8b8e93",
+      "bodyColor": "#6f7076",
+      "mark": "dot",
+      "markColor": "#f4f4f1",
+      "grip": "smooth"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/out-v3/",
+      "label": "Befaco product page: width, depth, current, functions, front picture"
+    },
+    {
+      "url": "https://www.befaco.org/docs/Out/Out_V3_1_Assembly_Manual.pdf",
+      "label": "Befaco assembly guide V3.1: one toggle switch, mini and quarter-inch jacks, pots, three LEDs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

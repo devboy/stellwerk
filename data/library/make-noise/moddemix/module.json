@@ -1,0 +1,156 @@
+{
+  "id": "make-noise/moddemix",
+  "manufacturer": "Make Noise",
+  "model": "modDemix",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "Two direct-coupled balanced modulators that serve as ring modulators, VCAs or voltage multipliers, each with a four-LED quadrant display. Both feed a summing output with an extra input, so it also works as a small mixer.",
+  "does": [
+    "mixer",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoisemusic.com/modules/moddemix/",
+    "label": "Maker product page, specifications: Power: 30mA@ +12V 30mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "ch1In",
+      "label": "In 1",
+      "xMm": 6.54,
+      "yMm": 13.52,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1Cv",
+      "label": "Carrier/CV 1",
+      "xMm": 23.67,
+      "yMm": 13.52,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1Out",
+      "label": "Out 1",
+      "xMm": 6.54,
+      "yMm": 48.35,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "aux",
+      "label": "Aux",
+      "xMm": 23.83,
+      "yMm": 50.48,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2In",
+      "label": "In 2",
+      "xMm": 6.54,
+      "yMm": 65.97,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2Cv",
+      "label": "Carrier/CV 2",
+      "xMm": 23.67,
+      "yMm": 65.81,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2Out",
+      "label": "Out 2",
+      "xMm": 6.54,
+      "yMm": 102.52,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "sum",
+      "label": "Sum",
+      "xMm": 6.54,
+      "yMm": 113.91,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "ch1Strength",
+      "label": "Strength 1",
+      "xMm": 21.21,
+      "yMm": 29.5,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "ch2Strength",
+      "label": "Strength 2",
+      "xMm": 21.29,
+      "yMm": 82.28,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.68,
+      "y": 3
+    },
+    {
+      "x": 7.68,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/moddemix/",
+      "label": "Maker product page: width, depth, power, front picture"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/moddemix/moddemix-manual.pdf",
+      "label": "Maker manual: jacks, controls, ranges, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

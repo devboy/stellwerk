@@ -1,0 +1,171 @@
+{
+  "id": "4ms-company/rotating-clock-divider",
+  "manufacturer": "4ms Company",
+  "model": "Rotating Clock Divider",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Clock divider with eight outputs whose division amounts can be shifted between the jacks by a control voltage, with a reset input to keep it in step. Good for deriving related rhythms from one clock.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 4,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://4mscompany.com/clocker/manual/RCD-manual-1.2.pdf",
+    "label": "Maker manual 1.2: 60mA maximum power draw on +12V or +15V rail"
+  },
+  "ports": [
+    {
+      "id": "rotate",
+      "label": "Rotate",
+      "xMm": 5.0,
+      "yMm": 15.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "reset",
+      "label": "Reset",
+      "xMm": 15.4,
+      "yMm": 15.7,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "clockIn",
+      "label": "in",
+      "xMm": 14.3,
+      "yMm": 26.8,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "div1",
+      "label": "÷1",
+      "xMm": 14.3,
+      "yMm": 37.0,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "div2",
+      "label": "÷2",
+      "xMm": 14.3,
+      "yMm": 47.3,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "div3",
+      "label": "÷3",
+      "xMm": 14.3,
+      "yMm": 57.5,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "div4",
+      "label": "÷4",
+      "xMm": 14.3,
+      "yMm": 67.9,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "div5",
+      "label": "÷5",
+      "xMm": 14.3,
+      "yMm": 78.2,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "div6",
+      "label": "÷6",
+      "xMm": 14.3,
+      "yMm": 88.6,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "div7",
+      "label": "÷7",
+      "xMm": 14.3,
+      "yMm": 98.7,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "div8",
+      "label": "÷8",
+      "xMm": 14.3,
+      "yMm": 108.9,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.9,
+      "y": 2.8
+    },
+    {
+      "x": 6.9,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://4mscompany.com/rcd.php",
+      "label": "4ms product page: jacks, size, depth, current, front photo"
+    },
+    {
+      "url": "https://4mscompany.com/clocker/manual/RCD-manual-1.2.pdf",
+      "label": "4ms user manual 1.2: jacks and signal ranges"
+    },
+    {
+      "url": "https://4mscompany.com/p.php?p=833&c=7",
+      "label": "4ms: black faceplate and its picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "silver"
+}

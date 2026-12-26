@@ -1,0 +1,122 @@
+{
+  "id": "instruo/arbhar-cv-expander",
+  "manufacturer": "Instruō",
+  "model": "arbhar CV expander",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "description": "Passive expander for the arbhar granular processor, joined by a ribbon cable, that adds eight CV inputs. It puts voltage control on spray, layer, grain shape, direction, pitch deviation, dub, dry/wet and the assignable mod input.",
+  "does": [
+    "utility",
+    "effect"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "sprayCv",
+      "label": "SPRAY",
+      "xMm": 5.08,
+      "yMm": 14.92,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "layerCv",
+      "label": "LAYER",
+      "xMm": 5.08,
+      "yMm": 29.09,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "grainDirectionCv",
+      "label": "Grain Direction %",
+      "xMm": 5.08,
+      "yMm": 43.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "grainWindowCv",
+      "label": "Grain Window",
+      "xMm": 5.08,
+      "yMm": 57.17,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "pitchDeviationCv",
+      "label": "Pitch Deviation",
+      "xMm": 5.08,
+      "yMm": 71.33,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "dubCv",
+      "label": "DUB",
+      "xMm": 5.08,
+      "yMm": 85.25,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "modCv",
+      "label": "MOD",
+      "xMm": 5.08,
+      "yMm": 99.67,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "dryWetCv",
+      "label": "D / W",
+      "xMm": 5.08,
+      "yMm": 113.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.instruomodular.com/wp-content/uploads/2024/01/Arbhar-Manual-Firmware-2.0-web.pdf",
+      "label": "Instruō manual: width, the eight CV inputs and their names"
+    },
+    {
+      "url": "https://www.instruomodular.com/wp-content/uploads/2025/03/arbhar-Quickstart-Firmware-2.1.pdf",
+      "label": "Instruō quickstart: front drawing with the current labels"
+    },
+    {
+      "url": "https://www.elevatorsound.com/product/instruo-arbhar-v2-0-eurorack-granular-processor-module",
+      "label": "Elevator Sound (dealer): front photo"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 2.9,
+      "y": 2.8
+    },
+    {
+      "x": 2.9,
+      "y": 125.6
+    }
+  ]
+}

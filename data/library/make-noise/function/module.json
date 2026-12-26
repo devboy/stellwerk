@@ -1,0 +1,200 @@
+{
+  "id": "make-noise/function",
+  "manufacturer": "Make Noise",
+  "model": "Function",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "A single voltage-controlled slope generator from the Maths family, usable as envelope, LFO, lag or slew. It offers both polarities of its output plus end-of-rise and end-of-cycle pulses.",
+  "does": [
+    "modulation",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoisemusic.com/retired/retired-modules/function/",
+    "label": "Maker product page, specifications: Power: 30mA@ +12V 20mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "signal",
+      "label": "Signal In",
+      "xMm": 6.82,
+      "yMm": 15.41,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "trig",
+      "label": "Trig",
+      "xMm": 18.38,
+      "yMm": 15.24,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "riseCv",
+      "label": "Rise CV",
+      "xMm": 7.15,
+      "yMm": 50.56,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "bothCv",
+      "label": "Both CV",
+      "xMm": 9.36,
+      "yMm": 62.04,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "fallCv",
+      "label": "Fall CV",
+      "xMm": 7.15,
+      "yMm": 73.76,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "hang",
+      "label": "Hang",
+      "xMm": 9.53,
+      "yMm": 86.05,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "eor",
+      "label": "EOR",
+      "xMm": 6.99,
+      "yMm": 113.75,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "eoc",
+      "label": "EOC",
+      "xMm": 19.03,
+      "yMm": 113.75,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out",
+      "label": "Out +",
+      "xMm": 30.92,
+      "yMm": 101.46,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "outInv",
+      "label": "Out -",
+      "xMm": 30.92,
+      "yMm": 113.58,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "cycle",
+      "label": "Cycle",
+      "xMm": 9.28,
+      "yMm": 31.72,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#1c1c1f"
+    },
+    {
+      "id": "rise",
+      "label": "Rise",
+      "xMm": 28.95,
+      "yMm": 32.62,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "fall",
+      "label": "Fall",
+      "xMm": 28.95,
+      "yMm": 55.07,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "response",
+      "label": "Vari-Response",
+      "xMm": 29.11,
+      "yMm": 80.31,
+      "kind": "knob",
+      "default": 3,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.23,
+      "y": 3
+    },
+    {
+      "x": 7.23,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/retired/retired-modules/function/",
+      "label": "Maker product page: width, depth, power, front picture"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/function/function-manual.pdf",
+      "label": "Maker manual: jacks, controls, ranges, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

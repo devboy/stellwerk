@@ -204,39 +204,59 @@
       "name": "Vintage Edition",
       "controls": {
         "attack": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
           "color": "#d6d7da",
           "capFinish": "metal",
           "bodyColor": "#17181a",
           "markColor": "#f4f4f2",
           "skirt": {
-            "color": "#141416"
+            "color": "#141416",
+            "dot": "#f4f4f2"
           }
         },
         "decay": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
           "color": "#d6d7da",
           "capFinish": "metal",
           "bodyColor": "#17181a",
           "markColor": "#f4f4f2",
           "skirt": {
-            "color": "#141416"
+            "color": "#141416",
+            "dot": "#f4f4f2"
           }
         },
         "sustain": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
           "color": "#d6d7da",
           "capFinish": "metal",
           "bodyColor": "#17181a",
           "markColor": "#f4f4f2",
           "skirt": {
-            "color": "#141416"
+            "color": "#141416",
+            "dot": "#f4f4f2"
           }
         },
         "release": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
           "color": "#d6d7da",
           "capFinish": "metal",
           "bodyColor": "#17181a",
           "markColor": "#f4f4f2",
           "skirt": {
-            "color": "#141416"
+            "color": "#141416",
+            "dot": "#f4f4f2"
           }
         }
       }

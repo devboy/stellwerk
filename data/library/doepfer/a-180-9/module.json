@@ -1,0 +1,165 @@
+{
+  "id": "doepfer/a-180-9",
+  "manufacturer": "Doepfer",
+  "model": "A-180-9",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Passive multicore panel that wires fourteen patch jacks to two network sockets. A pair of them carries clocks, voltages or audio between cases over ordinary shielded network cables.",
+  "does": [
+    "connection",
+    "utility"
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "passive": true,
+  "ports": [
+    {
+      "id": "jack1",
+      "label": "1",
+      "xMm": 4.6,
+      "yMm": 29.8,
+      "direction": "both",
+      "diameterMm": 9,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "jack2",
+      "label": "2",
+      "xMm": 14.8,
+      "yMm": 33.4,
+      "direction": "both",
+      "diameterMm": 9,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "jack3",
+      "label": "3",
+      "xMm": 4.6,
+      "yMm": 40.6,
+      "direction": "both",
+      "diameterMm": 9,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "jack4",
+      "label": "4",
+      "xMm": 14.8,
+      "yMm": 44.2,
+      "direction": "both",
+      "diameterMm": 9,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "jack5",
+      "label": "5",
+      "xMm": 4.6,
+      "yMm": 51.5,
+      "direction": "both",
+      "diameterMm": 9,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "jack6",
+      "label": "6",
+      "xMm": 14.8,
+      "yMm": 55.1,
+      "direction": "both",
+      "diameterMm": 9,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "jack7",
+      "label": "7",
+      "xMm": 4.6,
+      "yMm": 62.3,
+      "direction": "both",
+      "diameterMm": 9,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "jack8",
+      "label": "8",
+      "xMm": 14.8,
+      "yMm": 65.9,
+      "direction": "both",
+      "diameterMm": 9,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "jackA",
+      "label": "A",
+      "xMm": 4.6,
+      "yMm": 73.2,
+      "direction": "both",
+      "diameterMm": 9,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "jackB",
+      "label": "B",
+      "xMm": 14.8,
+      "yMm": 76.8,
+      "direction": "both",
+      "diameterMm": 9,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "jackC",
+      "label": "C",
+      "xMm": 4.6,
+      "yMm": 84.0,
+      "direction": "both",
+      "diameterMm": 9,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "jackD",
+      "label": "D",
+      "xMm": 14.8,
+      "yMm": 87.6,
+      "direction": "both",
+      "diameterMm": 9,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "jackE",
+      "label": "E",
+      "xMm": 4.6,
+      "yMm": 94.8,
+      "direction": "both",
+      "diameterMm": 9,
+      "sleeveColor": "#1f2023"
+    },
+    {
+      "id": "jackF",
+      "label": "F",
+      "xMm": 14.8,
+      "yMm": 98.4,
+      "direction": "both",
+      "diameterMm": 9,
+      "sleeveColor": "#1f2023"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.doepfer.de/A1809.htm",
+      "label": "Doepfer A-180-9 product page (jacks, network sockets, 4 HP each of a pair, depth 25 mm, passive, picture)"
+    },
+    {
+      "url": "https://www.doepfer.de/a100_man/a180_9_connectors.pdf",
+      "label": "Doepfer A-180-9 connector sheet (internal headers only)"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

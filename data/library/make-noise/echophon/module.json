@@ -1,0 +1,332 @@
+{
+  "id": "make-noise/echophon",
+  "manufacturer": "Make Noise",
+  "model": "Echophon",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "A pitch-shifting echo with voltage control over delay time, pitch and feedback, clock sync and a freeze function. It goes from chorus and flam to stuttering, sampler-like effects.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoisemusic.com/modules/echophon/",
+    "label": "Maker product page, specifications: Power: 70mA@ +12V 40mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 7.5,
+      "yMm": 15.41,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "fbIn",
+      "label": "FB In",
+      "xMm": 7.5,
+      "yMm": 29.34,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "mixCv",
+      "label": "Mix",
+      "xMm": 47.74,
+      "yMm": 16.72,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "mixOut",
+      "label": "Mix Out",
+      "xMm": 93.55,
+      "yMm": 15.41,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "fbOut",
+      "label": "FB Out",
+      "xMm": 93.55,
+      "yMm": 29.26,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "clkOut",
+      "label": "Clk Out",
+      "xMm": 93.55,
+      "yMm": 46.06,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "freezeGate",
+      "label": "Freeze",
+      "xMm": 75.44,
+      "yMm": 97.6,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "echoCv",
+      "label": "Echo",
+      "xMm": 92.97,
+      "yMm": 93.67,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "tempo",
+      "label": "Tempo",
+      "xMm": 92.89,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "depthCv",
+      "label": "Depth",
+      "xMm": 7.66,
+      "yMm": 113.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "pitch1Cv",
+      "label": "Pitch 1",
+      "xMm": 23.15,
+      "yMm": 113.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "pitch2Cv",
+      "label": "Pitch 2",
+      "xMm": 36.84,
+      "yMm": 113.58,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "feedbackCv",
+      "label": "Feedback",
+      "xMm": 55.93,
+      "yMm": 113.75,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "In Level",
+      "xMm": 26.68,
+      "yMm": 18.68,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "mix",
+      "label": "Mix",
+      "xMm": 67.65,
+      "yMm": 18.52,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "pitch",
+      "label": "Pitch",
+      "xMm": 31.92,
+      "yMm": 47.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 19.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "echo",
+      "label": "Echo",
+      "xMm": 71.42,
+      "yMm": 46.96,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 19.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "depth",
+      "label": "Depth",
+      "xMm": 12.33,
+      "yMm": 70.07,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "feedback",
+      "label": "Feedback",
+      "xMm": 58.47,
+      "yMm": 70.07,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "echoAtt",
+      "label": "Echo CV",
+      "xMm": 87.98,
+      "yMm": 69.9,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "depthAtt",
+      "label": "Depth CV",
+      "xMm": 12.33,
+      "yMm": 92.61,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "pitch1Att",
+      "label": "Pitch 1 CV",
+      "xMm": 31.84,
+      "yMm": 83.51,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "feedbackAtt",
+      "label": "Feedback CV",
+      "xMm": 58.39,
+      "yMm": 92.36,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "pitchTrim",
+      "label": "Pitch Trim",
+      "xMm": 20.94,
+      "yMm": 52.61,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 2.8,
+      "color": "#c99a3c",
+      "bodyColor": "#b08530",
+      "capFinish": "metal",
+      "bodyFinish": "metal",
+      "mark": "line",
+      "markColor": "#4a3810"
+    },
+    {
+      "id": "freeze",
+      "label": "Freeze",
+      "xMm": 75.44,
+      "yMm": 112.19,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#1c1c1f"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/echophon/",
+      "label": "Maker product page: width, depth, power, front picture"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/echophon/echophon-manual.pdf",
+      "label": "Maker manual: jacks, controls, ranges, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

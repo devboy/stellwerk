@@ -1,0 +1,653 @@
+{
+  "id": "malekko-heavy-industry/voltage-block",
+  "manufacturer": "Malekko Heavy Industry",
+  "model": "Voltage Block",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "Eight-channel, sixteen-step CV sequencer played from sliders and step keys, with presets, scales and per-step mute and glide. It suits live building and varying of pitch lines or modulation across many destinations at once.",
+  "does": [
+    "sequencer",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 120,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20170711161325/https://malekkoheavyindustry.com/content/uploads/2017/02/Malekko-Voltage-Block-ManualV1.5.pdf",
+    "label": "Maker manual v1.5 (web archive): MAX CURRENT +12V 120mA, -12V 15mA, +5V n/a"
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "1",
+      "xMm": 7.6,
+      "yMm": 16.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out2",
+      "label": "2",
+      "xMm": 19.9,
+      "yMm": 16.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out3",
+      "label": "3",
+      "xMm": 32.2,
+      "yMm": 16.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out4",
+      "label": "4",
+      "xMm": 44.5,
+      "yMm": 16.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out5",
+      "label": "5",
+      "xMm": 56.8,
+      "yMm": 16.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out6",
+      "label": "6",
+      "xMm": 69.1,
+      "yMm": 16.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out7",
+      "label": "7",
+      "xMm": 81.4,
+      "yMm": 16.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "out8",
+      "label": "8",
+      "xMm": 93.7,
+      "yMm": 16.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "clkCv",
+      "label": "CLK/CV",
+      "xMm": 7.6,
+      "yMm": 31.9,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "rstHold",
+      "label": "RST/HOLD",
+      "xMm": 7.6,
+      "yMm": 44.7,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "clockMode",
+      "label": "CLK/CV/SLAVE",
+      "xMm": 17.1,
+      "yMm": 38.4,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "SLAVE",
+        "CV",
+        "CLK"
+      ],
+      "default": "CLK",
+      "diameterMm": 3,
+      "travelMm": 5,
+      "capWidthMm": 3,
+      "capLengthMm": 3,
+      "color": "#151517"
+    },
+    {
+      "id": "offset",
+      "label": "OFFSET",
+      "xMm": 32.2,
+      "yMm": 38.4,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.9,
+      "color": "#17171a",
+      "bodyColor": "#111114",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "atten",
+      "label": "ATTEN",
+      "xMm": 44.5,
+      "yMm": 38.4,
+      "kind": "knob",
+      "default": 10,
+      "diameterMm": 6.9,
+      "color": "#17171a",
+      "bodyColor": "#111114",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "divide",
+      "label": "DIVIDE",
+      "xMm": 56.8,
+      "yMm": 38.4,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.9,
+      "color": "#17171a",
+      "bodyColor": "#111114",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "mute",
+      "label": "MUTE",
+      "xMm": 69.1,
+      "yMm": 31.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.5,
+      "color": "#f1f1ee"
+    },
+    {
+      "id": "length",
+      "label": "LENGTH",
+      "xMm": 81.4,
+      "yMm": 31.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.5,
+      "color": "#f1f1ee"
+    },
+    {
+      "id": "shift",
+      "label": "SHIFT",
+      "xMm": 93.7,
+      "yMm": 31.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.5,
+      "color": "#f1f1ee"
+    },
+    {
+      "id": "scale",
+      "label": "SCALE",
+      "xMm": 69.1,
+      "yMm": 44.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.5,
+      "color": "#f1f1ee"
+    },
+    {
+      "id": "save",
+      "label": "SAVE",
+      "xMm": 81.4,
+      "yMm": 44.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.5,
+      "color": "#f1f1ee"
+    },
+    {
+      "id": "recall",
+      "label": "RECALL",
+      "xMm": 93.7,
+      "yMm": 44.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.5,
+      "color": "#f1f1ee"
+    },
+    {
+      "id": "slider1",
+      "label": "Slider 1",
+      "xMm": 7.6,
+      "yMm": 69,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.6,
+      "travelMm": 22,
+      "capWidthMm": 3.4,
+      "capLengthMm": 5.6,
+      "color": "#26262a",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "step1",
+      "label": "Step 1",
+      "xMm": 7.6,
+      "yMm": 96.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9,
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "step9",
+      "label": "CLEAR",
+      "xMm": 7.6,
+      "yMm": 111.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9,
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "slider2",
+      "label": "Slider 2",
+      "xMm": 19.9,
+      "yMm": 69,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.6,
+      "travelMm": 22,
+      "capWidthMm": 3.4,
+      "capLengthMm": 5.6,
+      "color": "#26262a",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "step2",
+      "label": "Step 2",
+      "xMm": 19.9,
+      "yMm": 96.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9,
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "step10",
+      "label": "SMOOTH",
+      "xMm": 19.9,
+      "yMm": 111.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9,
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "slider3",
+      "label": "Slider 3",
+      "xMm": 32.2,
+      "yMm": 69,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.6,
+      "travelMm": 22,
+      "capWidthMm": 3.4,
+      "capLengthMm": 5.6,
+      "color": "#26262a",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "step3",
+      "label": "Step 3",
+      "xMm": 32.2,
+      "yMm": 96.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9,
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "step11",
+      "label": "RND",
+      "xMm": 32.2,
+      "yMm": 111.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9,
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "slider4",
+      "label": "Slider 4",
+      "xMm": 44.5,
+      "yMm": 69,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.6,
+      "travelMm": 22,
+      "capWidthMm": 3.4,
+      "capLengthMm": 5.6,
+      "color": "#26262a",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "step4",
+      "label": "Step 4",
+      "xMm": 44.5,
+      "yMm": 96.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9,
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "step12",
+      "label": "FREEZE",
+      "xMm": 44.5,
+      "yMm": 111.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9,
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "slider5",
+      "label": "Slider 5",
+      "xMm": 56.8,
+      "yMm": 69,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.6,
+      "travelMm": 22,
+      "capWidthMm": 3.4,
+      "capLengthMm": 5.6,
+      "color": "#26262a",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "step5",
+      "label": "Step 5",
+      "xMm": 56.8,
+      "yMm": 96.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9,
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "step13",
+      "label": "FWD",
+      "xMm": 56.8,
+      "yMm": 111.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9,
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "slider6",
+      "label": "Slider 6",
+      "xMm": 69.1,
+      "yMm": 69,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.6,
+      "travelMm": 22,
+      "capWidthMm": 3.4,
+      "capLengthMm": 5.6,
+      "color": "#26262a",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "step6",
+      "label": "Step 6",
+      "xMm": 69.1,
+      "yMm": 96.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9,
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "step14",
+      "label": "REV",
+      "xMm": 69.1,
+      "yMm": 111.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9,
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "slider7",
+      "label": "Slider 7",
+      "xMm": 81.4,
+      "yMm": 69,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.6,
+      "travelMm": 22,
+      "capWidthMm": 3.4,
+      "capLengthMm": 5.6,
+      "color": "#26262a",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "step7",
+      "label": "Step 7",
+      "xMm": 81.4,
+      "yMm": 96.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9,
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "step15",
+      "label": "PEND",
+      "xMm": 81.4,
+      "yMm": 111.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9,
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "slider8",
+      "label": "Slider 8",
+      "xMm": 93.7,
+      "yMm": 69,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.6,
+      "travelMm": 22,
+      "capWidthMm": 3.4,
+      "capLengthMm": 5.6,
+      "color": "#26262a",
+      "grip": "lit",
+      "markColor": "#e8372c"
+    },
+    {
+      "id": "step8",
+      "label": "Step 8",
+      "xMm": 93.7,
+      "yMm": 96.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9,
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "step16",
+      "label": "RND SEQ",
+      "xMm": 93.7,
+      "yMm": 111.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9,
+      "color": "#1b1b1d"
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver",
+      "controls": {
+        "mute": {
+          "bezel": "#b9bbbe"
+        },
+        "length": {
+          "bezel": "#b9bbbe"
+        },
+        "shift": {
+          "bezel": "#b9bbbe"
+        },
+        "scale": {
+          "bezel": "#b9bbbe"
+        },
+        "save": {
+          "bezel": "#b9bbbe"
+        },
+        "recall": {
+          "bezel": "#b9bbbe"
+        }
+      }
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "controls": {
+        "step1": {
+          "color": "#6b6d71"
+        },
+        "step2": {
+          "color": "#6b6d71"
+        },
+        "step3": {
+          "color": "#6b6d71"
+        },
+        "step4": {
+          "color": "#6b6d71"
+        },
+        "step5": {
+          "color": "#6b6d71"
+        },
+        "step6": {
+          "color": "#6b6d71"
+        },
+        "step7": {
+          "color": "#6b6d71"
+        },
+        "step8": {
+          "color": "#6b6d71"
+        },
+        "step9": {
+          "color": "#6b6d71"
+        },
+        "step10": {
+          "color": "#6b6d71"
+        },
+        "step11": {
+          "color": "#6b6d71"
+        },
+        "step12": {
+          "color": "#6b6d71"
+        },
+        "step13": {
+          "color": "#6b6d71"
+        },
+        "step14": {
+          "color": "#6b6d71"
+        },
+        "step15": {
+          "color": "#6b6d71"
+        },
+        "step16": {
+          "color": "#6b6d71"
+        },
+        "mute": {
+          "color": "#cbced2"
+        },
+        "length": {
+          "color": "#cbced2"
+        },
+        "shift": {
+          "color": "#cbced2"
+        },
+        "scale": {
+          "color": "#cbced2"
+        },
+        "save": {
+          "color": "#cbced2"
+        },
+        "recall": {
+          "color": "#cbced2"
+        }
+      }
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.3,
+      "y": 3.3
+    },
+    {
+      "x": 95.3,
+      "y": 3.3
+    },
+    {
+      "x": 6.3,
+      "y": 125.3
+    },
+    {
+      "x": 95.3,
+      "y": 125.3
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20191017154054/https://malekkoheavyindustry.com/product/voltage-block/",
+      "label": "Malekko product page (web archive): features, width, silver front photo"
+    },
+    {
+      "url": "https://web.archive.org/web/20170711161325/https://malekkoheavyindustry.com/content/uploads/2017/02/Malekko-Voltage-Block-ManualV1.5.pdf",
+      "label": "Malekko manual (web archive): jacks, controls, depth, current"
+    },
+    {
+      "url": "https://schneidersladen.de/en/malekko-heavy-industry-voltage-block",
+      "label": "SchneidersLaden (dealer): black faceplate photo"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "silver"
+}

@@ -1,0 +1,156 @@
+{
+  "id": "behringer/902",
+  "manufacturer": "Behringer",
+  "model": "902 Voltage Controlled Amplifier",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "A voltage-controlled amplifier with differential signal inputs and outputs, linear or exponential response and a knob for a fixed control voltage. It shapes the level of audio or control signals from up to three control inputs.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 45,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.behringer.com/en/products/0720-AAR",
+    "label": "Behringer product page: \"8 HP, 50 mA +12 V, 45 mA -12 V\""
+  },
+  "ports": [
+    {
+      "id": "sigInPlus",
+      "label": "SIG IN +",
+      "xMm": 11.48,
+      "yMm": 77.53,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#141416"
+    },
+    {
+      "id": "sigInMinus",
+      "label": "SIG IN −",
+      "xMm": 11.48,
+      "yMm": 89.66,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#141416"
+    },
+    {
+      "id": "sigOutMinus",
+      "label": "SIG OUT −",
+      "xMm": 29.16,
+      "yMm": 77.53,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#141416"
+    },
+    {
+      "id": "sigOutPlus",
+      "label": "SIG OUT +",
+      "xMm": 29.16,
+      "yMm": 89.66,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#141416"
+    },
+    {
+      "id": "control1",
+      "label": "CONTROL INPUTS 1 (left)",
+      "xMm": 11.48,
+      "yMm": 102.65,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#141416"
+    },
+    {
+      "id": "control2",
+      "label": "CONTROL INPUTS 2 (right)",
+      "xMm": 29.16,
+      "yMm": 102.65,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#141416"
+    },
+    {
+      "id": "control3",
+      "label": "CONTROL INPUTS 3 (bottom)",
+      "xMm": 20.32,
+      "yMm": 113.48,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "controlMode",
+      "label": "CONTROL MODE",
+      "xMm": 20.23,
+      "yMm": 28.15,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LIN",
+        "EXP"
+      ],
+      "default": "LIN",
+      "diameterMm": 7.4,
+      "axis": "horizontal",
+      "color": "#2c2d30",
+      "keycap": {
+        "widthMm": 13,
+        "heightMm": 7.4
+      }
+    },
+    {
+      "id": "fixedControlVoltage",
+      "label": "FIXED CONTROL VOLTAGE",
+      "xMm": 20.32,
+      "yMm": 57.09,
+      "kind": "knob",
+      "min": 0,
+      "max": 6,
+      "default": 0,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.66,
+      "mark": "dot",
+      "markColor": "#f4f4f4"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-AAR",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/84926803bac944d09089afd445976a3b/QSG_BE_0720-AAR_902%20VOLTAGE%20CONTROLLED%20AMPLIFIER_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.67,
+      "y": 2.86
+    },
+    {
+      "x": 7.67,
+      "y": 125.44
+    }
+  ]
+}

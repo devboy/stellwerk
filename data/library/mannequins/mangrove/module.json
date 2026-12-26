@@ -1,0 +1,265 @@
+{
+  "id": "mannequins/mangrove",
+  "manufacturer": "Mannequins",
+  "model": "Mangrove",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Analogue oscillator with a square output and a second, shaped pulse output whose colour is set by formant, barrel and air controls. It is good for reedy, vocal tones, undertone divisions and frequency modulation.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 83,
+    "minus12Ma": 76,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/0714/9931/files/MANGROVE_PPM-Manual-6x17.pdf",
+    "label": "Maker's user guide for the 2023 Mangrove with PPM, power consumption: 83mA @ +12V, 76mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "pitchCv",
+      "label": "V/8 PITCH",
+      "xMm": 7.9,
+      "yMm": 46.3,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 30.7,
+      "yMm": 46.3,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "fmIndexCv",
+      "label": "FM INDEX",
+      "xMm": 19.3,
+      "yMm": 52.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "fmIn",
+      "label": "FM INPUT",
+      "xMm": 7.9,
+      "yMm": 59.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "formantCv",
+      "label": "FORMANT CV",
+      "xMm": 19.3,
+      "yMm": 66.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "airCv",
+      "label": "AIR",
+      "xMm": 7.9,
+      "yMm": 73.0,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "barrelCv",
+      "label": "BARREL",
+      "xMm": 7.9,
+      "yMm": 86.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "squareOut",
+      "label": "SQUARE",
+      "xMm": 30.7,
+      "yMm": 112.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "formantOut",
+      "label": "FORMANT",
+      "xMm": 42.1,
+      "yMm": 112.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "fine",
+      "label": "FINE",
+      "xMm": 42.1,
+      "yMm": 14.8,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13.8,
+      "color": "#f1f1ee",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#8a8b8e",
+      "grip": "smooth",
+      "faceShare": 0.72
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 19.3,
+      "yMm": 26.3,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 20.2,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "notched"
+    },
+    {
+      "id": "formant",
+      "label": "FORMANT",
+      "xMm": 36.5,
+      "yMm": 62.9,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "smooth"
+    },
+    {
+      "id": "airAtt",
+      "label": "AIR attenuverter",
+      "xMm": 22.3,
+      "yMm": 83.0,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 14.0,
+      "color": "#f1f1ee",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#8a8b8e",
+      "grip": "smooth",
+      "faceShare": 0.72
+    },
+    {
+      "id": "air",
+      "label": "AIR",
+      "xMm": 39.3,
+      "yMm": 92.9,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 14.2,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "smooth"
+    },
+    {
+      "id": "barrel",
+      "label": "BARREL",
+      "xMm": 13.6,
+      "yMm": 106.3,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "grip": "smooth"
+    },
+    {
+      "id": "constant",
+      "label": "constant wave/formant",
+      "xMm": 42.1,
+      "yMm": 39.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "constant formant",
+        "constant wave"
+      ],
+      "default": "constant wave",
+      "diameterMm": 5.4
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.2,
+      "y": 3
+    },
+    {
+      "x": 42.8,
+      "y": 3
+    },
+    {
+      "x": 7.2,
+      "y": 125.3
+    },
+    {
+      "x": 42.8,
+      "y": 125.3
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0714/9931/files/MANGROVE_PPM-Manual-6x17.pdf",
+      "label": "Maker's user guide (2023): current, jacks, controls"
+    },
+    {
+      "url": "https://www.whimsicalraps.com/products/mangrove",
+      "label": "Maker product page: 10HP (+2HP for PPM), 30mm depth"
+    },
+    {
+      "url": "https://github.com/whimsicalraps/whimsical-wiki/wiki/Mangrove-PPM-Manual",
+      "label": "Maker wiki: what changed in 2023"
+    },
+    {
+      "url": "https://github.com/whimsicalraps/MannequinsPanels/blob/master/Mangrove.pdf",
+      "label": "Maker's panel drawing: places and printed names"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

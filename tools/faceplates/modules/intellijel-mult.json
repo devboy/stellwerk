@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "intellijel/mult": {"panel":"#dfe0e3","ink":"#1d1e2b","finish":"brushed","well":"#1f2334"}
+  },
+  "maker": "Intellijel",
+  "title": {"text":"","at":[5.1,9]},
+  "sign": {"text":"","at":[5.1,119]},
+  "screwStyle": "hole",
+  "parts": [
+    {"match":"jack:*","unnamed":true}
+  ],
+  "print": [
+    {"line":[[5.08,21.1],[5.08,58.5]],"color":"$well","weight":0.75},
+    {"line":[[5.08,71.1],[5.08,109.1]],"color":"$well","weight":0.75}
+  ]
+}

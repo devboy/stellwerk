@@ -1,0 +1,197 @@
+{
+  "id": "doepfer/a-160-2",
+  "manufacturer": "Doepfer",
+  "model": "A-160-2",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Clock divider with seven outputs, switchable between powers of two, primes and whole-number divisions, with gate or trigger output behaviour. Use it to derive slower and uneven rhythms from one clock.",
+  "does": [
+    "sequencer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.doepfer.de/a1602.htm",
+    "label": "Maker page, power: Strombedarf/Current: +50mA (+12V) / -0mA (-12V)"
+  },
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "ports": [
+    {
+      "id": "clockIn",
+      "label": "Cl",
+      "xMm": 14.3,
+      "yMm": 14.5,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 10.6,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 5
+    },
+    {
+      "id": "resetIn",
+      "label": "Rs",
+      "xMm": 14.3,
+      "yMm": 26.9,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 10.6,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 11
+    },
+    {
+      "id": "out1",
+      "label": "2/2/2",
+      "xMm": 14.3,
+      "yMm": 39.3,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 10.6,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 22
+    },
+    {
+      "id": "out2",
+      "label": "4/3/3",
+      "xMm": 14.3,
+      "yMm": 51.7,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 10.6,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 17
+    },
+    {
+      "id": "out3",
+      "label": "8/5/4",
+      "xMm": 14.3,
+      "yMm": 64.1,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 10.6,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 9
+    },
+    {
+      "id": "out4",
+      "label": "16/7/5",
+      "xMm": 14.3,
+      "yMm": 76.5,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 10.6,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 26
+    },
+    {
+      "id": "out5",
+      "label": "32/11/6",
+      "xMm": 14.3,
+      "yMm": 88.9,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 10.6,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 14
+    },
+    {
+      "id": "out6",
+      "label": "64/13/7",
+      "xMm": 14.3,
+      "yMm": 101.3,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 10.6,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 7
+    },
+    {
+      "id": "out7",
+      "label": "128/17/8",
+      "xMm": 14.3,
+      "yMm": 113.7,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 10.6,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 20
+    }
+  ],
+  "controls": [
+    {
+      "id": "outputMode",
+      "label": "GATE / Cst / TRG",
+      "xMm": 3.9,
+      "yMm": 13.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "TRG",
+        "Cst",
+        "GATE"
+      ],
+      "default": "GATE",
+      "diameterMm": 6.2
+    },
+    {
+      "id": "divisionSet",
+      "label": "2-128 / Prime / 2-8",
+      "xMm": 3.9,
+      "yMm": 27.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "2-8",
+        "Prime",
+        "2-128"
+      ],
+      "default": "2-128",
+      "diameterMm": 6.2
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition"
+    }
+  ],
+  "defaultVariant": "silver",
+  "sources": [
+    {
+      "url": "https://www.doepfer.de/a1602.htm",
+      "label": "Doepfer A-160-2 product page (jacks, switches, 4 HP, depth 35 mm, current, pictures)"
+    },
+    {
+      "url": "https://www.doepfer.de/a100_man/A160_2_jumper.pdf",
+      "label": "Doepfer A-160-2 jumper sheet (internal jumpers only)"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "wmd/voltera",
+  "manufacturer": "WMD",
+  "model": "Voltera",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 43,
+  "description": "A four-track voltage expander for the Metron trigger sequencer, with a knob and a light per track for entering bipolar control voltages step by step. It needs a Metron to work and adds pitch or modulation lanes to its patterns.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://docs.wmdevices.com/voltera",
+    "label": "Maker manual, specifications: typical power consumption +12V: 60mA, -12V: 15mA."
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "1",
+      "xMm": 5.4,
+      "yMm": 15.5,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out2",
+      "label": "2",
+      "xMm": 5.4,
+      "yMm": 26.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out3",
+      "label": "3",
+      "xMm": 15.4,
+      "yMm": 15.5,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out4",
+      "label": "4",
+      "xMm": 15.4,
+      "yMm": 26.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "track1",
+      "label": "1",
+      "xMm": 10.2,
+      "yMm": 45.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#63676b",
+      "bodyColor": "#54585c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "track2",
+      "label": "2",
+      "xMm": 10.2,
+      "yMm": 63.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#63676b",
+      "bodyColor": "#54585c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "track3",
+      "label": "3",
+      "xMm": 10.2,
+      "yMm": 82.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#63676b",
+      "bodyColor": "#54585c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "track4",
+      "label": "4",
+      "xMm": 10.2,
+      "yMm": 100.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#63676b",
+      "bodyColor": "#54585c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "select",
+      "label": "SELECT",
+      "xMm": 9.8,
+      "yMm": 112.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#d9d9d6"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wmdevices.com/voltera",
+      "label": "Maker manual: front picture, outputs, knobs, button, width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.9,
+      "y": 3
+    },
+    {
+      "x": 7.2,
+      "y": 125.3
+    }
+  ]
+}

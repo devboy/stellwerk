@@ -1,0 +1,496 @@
+{
+  "id": "qu-bit-electronix/data-bender",
+  "manufacturer": "Qu-Bit Electronix",
+  "model": "Data Bender",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 28,
+  "description": "Stereo audio buffer that imitates failing equipment such as skipping discs, faulty tape and software bugs. It is useful for stutters, speed and direction changes, dropouts and lo-fi damage, clocked or free.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 58,
+    "minus12Ma": 60,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.qubitelectronix.com/shop/p/data-bender",
+    "label": "Qu-Bit product page: 58 mA +12V, 60 mA -12V, 0 mA 5V"
+  },
+  "screws": [
+    {
+      "x": 7.1,
+      "y": 3.1
+    },
+    {
+      "x": 65.1,
+      "y": 3.1
+    },
+    {
+      "x": 7.1,
+      "y": 125.7
+    },
+    {
+      "x": 65.1,
+      "y": 125.7
+    }
+  ],
+  "ports": [
+    {
+      "id": "clock",
+      "label": "clock",
+      "xMm": 8.85,
+      "yMm": 84.39,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "bendCv",
+      "label": "bend cv",
+      "xMm": 22.78,
+      "yMm": 84.39,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "breakCv",
+      "label": "break cv",
+      "xMm": 36.63,
+      "yMm": 84.39,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "corruptCv",
+      "label": "corrupt cv",
+      "xMm": 50.39,
+      "yMm": 84.39,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "freeze",
+      "label": "freeze",
+      "xMm": 64.57,
+      "yMm": 84.39,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "inLeft",
+      "label": "left in",
+      "xMm": 8.85,
+      "yMm": 97.99,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "bendGate",
+      "label": "bend gate",
+      "xMm": 22.78,
+      "yMm": 97.99,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "breakGate",
+      "label": "break gate",
+      "xMm": 36.63,
+      "yMm": 97.99,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "corruptGate",
+      "label": "corrupt gate",
+      "xMm": 50.39,
+      "yMm": 97.99,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "outLeft",
+      "label": "left out",
+      "xMm": 64.57,
+      "yMm": 97.99,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "inRight",
+      "label": "right in",
+      "xMm": 8.85,
+      "yMm": 111.92,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "mixCv",
+      "label": "mix",
+      "xMm": 22.78,
+      "yMm": 111.92,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "repeatsCv",
+      "label": "repeats",
+      "xMm": 36.63,
+      "yMm": 111.92,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "timeCv",
+      "label": "time",
+      "xMm": 50.39,
+      "yMm": 111.92,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "outRight",
+      "label": "right out",
+      "xMm": 64.57,
+      "yMm": 111.92,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "time",
+      "label": "time",
+      "xMm": 14.67,
+      "yMm": 19.01,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 17.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee",
+      "faceShare": 0.68
+    },
+    {
+      "id": "repeats",
+      "label": "repeats",
+      "xMm": 9.18,
+      "yMm": 46.29,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13.0,
+      "color": "#f1f1ee",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee",
+      "faceShare": 0.68
+    },
+    {
+      "id": "mix",
+      "label": "mix",
+      "xMm": 9.43,
+      "yMm": 68.17,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#f1f1ee",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee",
+      "faceShare": 0.68
+    },
+    {
+      "id": "bend",
+      "label": "bend",
+      "xMm": 27.62,
+      "yMm": 61.45,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee",
+      "faceShare": 0.68
+    },
+    {
+      "id": "break",
+      "label": "break",
+      "xMm": 46.05,
+      "yMm": 61.45,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee",
+      "faceShare": 0.68
+    },
+    {
+      "id": "corrupt",
+      "label": "corrupt",
+      "xMm": 64.57,
+      "yMm": 61.45,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee",
+      "faceShare": 0.68
+    },
+    {
+      "id": "shift",
+      "label": "shift",
+      "xMm": 41.79,
+      "yMm": 21.55,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#e9e9e6",
+      "bezel": "#8d8d90"
+    },
+    {
+      "id": "clockButton",
+      "label": "clock",
+      "xMm": 53.02,
+      "yMm": 21.55,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#e9e9e6",
+      "bezel": "#8d8d90"
+    },
+    {
+      "id": "mode",
+      "label": "mode",
+      "xMm": 64.16,
+      "yMm": 21.55,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#e9e9e6",
+      "bezel": "#8d8d90"
+    },
+    {
+      "id": "bendButton",
+      "label": "bend (stereo)",
+      "xMm": 30.57,
+      "yMm": 40.72,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#e9e9e6",
+      "bezel": "#8d8d90"
+    },
+    {
+      "id": "breakButton",
+      "label": "break (default)",
+      "xMm": 41.79,
+      "yMm": 40.72,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#e9e9e6",
+      "bezel": "#8d8d90"
+    },
+    {
+      "id": "corruptButton",
+      "label": "corrupt (reset)",
+      "xMm": 53.02,
+      "yMm": 40.72,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#e9e9e6",
+      "bezel": "#8d8d90"
+    },
+    {
+      "id": "freezeButton",
+      "label": "freeze (latch)",
+      "xMm": 64.16,
+      "yMm": 40.72,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#e9e9e6",
+      "bezel": "#8d8d90"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.qubitelectronix.com/shop/p/data-bender",
+      "label": "Qu-Bit product page: HP, depth, current, panel pictures, Dark Mode edition"
+    },
+    {
+      "url": "https://www.qubitelectronix.com/s/Data_Bender_v146-2.pdf",
+      "label": "Qu-Bit manual: jack and control functions and directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "dark-mode",
+      "name": "Dark Mode",
+      "ports": {
+        "clock": {
+          "nutColor": "#151517"
+        },
+        "bendCv": {
+          "nutColor": "#151517"
+        },
+        "breakCv": {
+          "nutColor": "#151517"
+        },
+        "corruptCv": {
+          "nutColor": "#151517"
+        },
+        "freeze": {
+          "nutColor": "#151517"
+        },
+        "inLeft": {
+          "nutColor": "#151517"
+        },
+        "bendGate": {
+          "nutColor": "#151517"
+        },
+        "breakGate": {
+          "nutColor": "#151517"
+        },
+        "corruptGate": {
+          "nutColor": "#151517"
+        },
+        "outLeft": {
+          "nutColor": "#151517"
+        },
+        "inRight": {
+          "nutColor": "#151517"
+        },
+        "mixCv": {
+          "nutColor": "#151517"
+        },
+        "repeatsCv": {
+          "nutColor": "#151517"
+        },
+        "timeCv": {
+          "nutColor": "#151517"
+        },
+        "outRight": {
+          "nutColor": "#151517"
+        }
+      },
+      "controls": {
+        "time": {
+          "color": "#232326",
+          "bodyColor": "#141416",
+          "markColor": "#2c2c30"
+        },
+        "repeats": {
+          "color": "#232326",
+          "bodyColor": "#141416",
+          "markColor": "#2c2c30"
+        },
+        "mix": {
+          "color": "#232326",
+          "bodyColor": "#141416",
+          "markColor": "#2c2c30"
+        },
+        "bend": {
+          "color": "#232326",
+          "bodyColor": "#141416",
+          "markColor": "#2c2c30"
+        },
+        "break": {
+          "color": "#232326",
+          "bodyColor": "#141416",
+          "markColor": "#2c2c30"
+        },
+        "corrupt": {
+          "color": "#232326",
+          "bodyColor": "#141416",
+          "markColor": "#2c2c30"
+        },
+        "shift": {
+          "color": "#1c1c1f",
+          "bezel": "#3a3a3e"
+        },
+        "clockButton": {
+          "color": "#1c1c1f",
+          "bezel": "#3a3a3e"
+        },
+        "mode": {
+          "color": "#1c1c1f",
+          "bezel": "#3a3a3e"
+        },
+        "bendButton": {
+          "color": "#1c1c1f",
+          "bezel": "#3a3a3e"
+        },
+        "breakButton": {
+          "color": "#1c1c1f",
+          "bezel": "#3a3a3e"
+        },
+        "corruptButton": {
+          "color": "#1c1c1f",
+          "bezel": "#3a3a3e"
+        },
+        "freezeButton": {
+          "color": "#1c1c1f",
+          "bezel": "#3a3a3e"
+        }
+      }
+    }
+  ],
+  "defaultVariant": "black"
+}

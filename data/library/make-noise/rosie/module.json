@@ -1,0 +1,173 @@
+{
+  "id": "make-noise/rosie",
+  "manufacturer": "Make Noise",
+  "model": "Rosie",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 29,
+  "description": "An output module with a two-channel crossfader, an effects send and return and an automatic headphone cue for the channel the audience is not hearing. It brings the modular down to line or headphone level.",
+  "does": [
+    "mixer",
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 45,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoisemusic.com/retired/retired-modules/rosie/",
+    "label": "Maker product page, specifications: Power: 45mA@ +12V 40mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "chA",
+      "label": "Ch A In",
+      "xMm": 6.55,
+      "yMm": 15.41,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "chB",
+      "label": "Ch B In",
+      "xMm": 33.68,
+      "yMm": 15.41,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "send",
+      "label": "Send",
+      "xMm": 6.55,
+      "yMm": 46.06,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "returnM",
+      "label": "Return M",
+      "xMm": 6.72,
+      "yMm": 59.09,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "returnSt",
+      "label": "Return St",
+      "xMm": 6.72,
+      "yMm": 72.12,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cueOut",
+      "label": "Cue Headphone Out",
+      "xMm": 6.55,
+      "yMm": 113.34,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "lineOut",
+      "label": "Line Out (TRS)",
+      "xMm": 29.17,
+      "yMm": 111.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 12.4,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "xfade",
+      "label": "Crossfader",
+      "xMm": 20.24,
+      "yMm": 27.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "returnLevel",
+      "label": "Return Level",
+      "xMm": 30.24,
+      "yMm": 54.25,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "level",
+      "label": "Level",
+      "xMm": 30.97,
+      "yMm": 77.03,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "cueLevel",
+      "label": "Cue Level",
+      "xMm": 8.52,
+      "yMm": 92.2,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#232326",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "none"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.29,
+      "y": 3
+    },
+    {
+      "x": 7.29,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/retired/retired-modules/rosie/",
+      "label": "Maker product page: width, depth, power, front picture"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/rosie/rosie-manual.pdf",
+      "label": "Maker manual: jacks, controls, ranges, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

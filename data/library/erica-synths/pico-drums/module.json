@@ -1,0 +1,123 @@
+{
+  "id": "erica-synths/pico-drums",
+  "manufacturer": "Erica Synths",
+  "model": "Pico DRUMS",
+  "variant": "",
+  "hp": 3,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Narrow two-voice sample drum module with separate triggers and a mixed output, holding a set of samples that can be replaced with your own. Useful for adding small percussion parts where rack space is tight.",
+  "does": [
+    "drum",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 35,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/pico-drums-18",
+    "label": "Maker product page: consumption +35mA, -15mA"
+  },
+  "ports": [
+    {
+      "id": "cvIn",
+      "label": "CV IN",
+      "xMm": 7.7,
+      "yMm": 64.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "trig1",
+      "label": "TR1",
+      "xMm": 7.7,
+      "yMm": 79.7,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "trig2",
+      "label": "TR2",
+      "xMm": 7.7,
+      "yMm": 94.4,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 7.7,
+      "yMm": 109.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 10.8,
+      "color": "#e9e9e6",
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "ctrl",
+      "label": "CTRL",
+      "xMm": 7.7,
+      "yMm": 22.2,
+      "kind": "encoder",
+      "diameterMm": 7,
+      "color": "#c9cdc9",
+      "bodyColor": "#c9cdc9",
+      "mark": "none",
+      "grip": "fluted"
+    },
+    {
+      "id": "drumSelect",
+      "label": "DRUM1/DRUM2",
+      "xMm": 4.4,
+      "yMm": 49.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "DRUM2",
+        "DRUM1"
+      ],
+      "default": "DRUM1",
+      "diameterMm": 4.4
+    },
+    {
+      "id": "mode",
+      "label": "EXCL/IND",
+      "xMm": 10.45,
+      "yMm": 49.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "IND",
+        "EXCL"
+      ],
+      "default": "IND",
+      "diameterMm": 4.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/pico-drums-18",
+      "label": "Erica Synths product page: width, depth, current"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/1212/file_id/16/",
+      "label": "Erica Synths user manual: jacks, controls, switch positions, current"
+    },
+    {
+      "url": "https://schneidersladen.de/en/erica-synths-pico-drums",
+      "label": "SchneidersLaden (dealer): straight front photo"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

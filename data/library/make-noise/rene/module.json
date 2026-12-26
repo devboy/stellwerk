@@ -433,6 +433,321 @@
       "grip": "smooth",
       "mark": "tab",
       "markColor": "#77727f"
+    },
+    {
+      "id": "navLeft",
+      "label": "Left",
+      "xMm": 81.96,
+      "yMm": 27.78,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 10.65,
+      "keycap": {
+        "widthMm": 14.35,
+        "heightMm": 10.65
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
+    },
+    {
+      "id": "navRight",
+      "label": "Right",
+      "xMm": 99.1,
+      "yMm": 27.78,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 10.65,
+      "keycap": {
+        "widthMm": 14.35,
+        "heightMm": 10.65
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
+    },
+    {
+      "id": "xChannel",
+      "label": "X",
+      "xMm": 119.01,
+      "yMm": 27.78,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 10.19,
+      "keycap": {
+        "widthMm": 12.5,
+        "heightMm": 10.19
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
+    },
+    {
+      "id": "yChannel",
+      "label": "Y",
+      "xMm": 140.08,
+      "yMm": 27.78,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 10.19,
+      "keycap": {
+        "widthMm": 12.5,
+        "heightMm": 10.19
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
+    },
+    {
+      "id": "cChannel",
+      "label": "C",
+      "xMm": 161.15,
+      "yMm": 27.78,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 10.19,
+      "keycap": {
+        "widthMm": 12.5,
+        "heightMm": 10.19
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
+    },
+    {
+      "id": "pad1",
+      "label": "C Z.ON",
+      "xMm": 95.16,
+      "yMm": 111.83,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.35,
+      "keycap": {
+        "widthMm": 14.35,
+        "heightMm": 16.21
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
+    },
+    {
+      "id": "pad2",
+      "label": "D♭ Z RESET",
+      "xMm": 115.3,
+      "yMm": 111.83,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.35,
+      "keycap": {
+        "widthMm": 14.35,
+        "heightMm": 16.21
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
+    },
+    {
+      "id": "pad3",
+      "label": "D BUS",
+      "xMm": 135.45,
+      "yMm": 111.83,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.35,
+      "keycap": {
+        "widthMm": 14.35,
+        "heightMm": 16.21
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
+    },
+    {
+      "id": "pad4",
+      "label": "E♭ STORE",
+      "xMm": 155.82,
+      "yMm": 111.83,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.35,
+      "keycap": {
+        "widthMm": 14.35,
+        "heightMm": 16.21
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
+    },
+    {
+      "id": "pad5",
+      "label": "E ADD",
+      "xMm": 95.16,
+      "yMm": 90.76,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.35,
+      "keycap": {
+        "widthMm": 14.35,
+        "heightMm": 16.21
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
+    },
+    {
+      "id": "pad6",
+      "label": "F LOC",
+      "xMm": 115.3,
+      "yMm": 90.76,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.35,
+      "keycap": {
+        "widthMm": 14.35,
+        "heightMm": 16.21
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
+    },
+    {
+      "id": "pad7",
+      "label": "G♭ SNAKE",
+      "xMm": 135.45,
+      "yMm": 90.76,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.35,
+      "keycap": {
+        "widthMm": 14.35,
+        "heightMm": 16.21
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
+    },
+    {
+      "id": "pad8",
+      "label": "G S+H",
+      "xMm": 155.82,
+      "yMm": 90.76,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.35,
+      "keycap": {
+        "widthMm": 14.35,
+        "heightMm": 16.21
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
+    },
+    {
+      "id": "pad9",
+      "label": "A♭ RESET",
+      "xMm": 95.16,
+      "yMm": 69.69,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.35,
+      "keycap": {
+        "widthMm": 14.35,
+        "heightMm": 16.21
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
+    },
+    {
+      "id": "pad10",
+      "label": "A CLK",
+      "xMm": 115.3,
+      "yMm": 69.69,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.35,
+      "keycap": {
+        "widthMm": 14.35,
+        "heightMm": 16.21
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
+    },
+    {
+      "id": "pad11",
+      "label": "B♭ RUN/STP",
+      "xMm": 135.45,
+      "yMm": 69.69,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.35,
+      "keycap": {
+        "widthMm": 14.35,
+        "heightMm": 16.21
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
+    },
+    {
+      "id": "pad12",
+      "label": "B DIR",
+      "xMm": 155.82,
+      "yMm": 69.69,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.35,
+      "keycap": {
+        "widthMm": 14.35,
+        "heightMm": 16.21
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
+    },
+    {
+      "id": "pad13",
+      "label": "I FUN·OP",
+      "xMm": 95.16,
+      "yMm": 48.62,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.35,
+      "keycap": {
+        "widthMm": 14.35,
+        "heightMm": 16.21
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
+    },
+    {
+      "id": "pad14",
+      "label": "II SLEEP",
+      "xMm": 115.3,
+      "yMm": 48.62,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.35,
+      "keycap": {
+        "widthMm": 14.35,
+        "heightMm": 16.21
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
+    },
+    {
+      "id": "pad15",
+      "label": "III TRIG",
+      "xMm": 135.45,
+      "yMm": 48.62,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.35,
+      "keycap": {
+        "widthMm": 14.35,
+        "heightMm": 16.21
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
+    },
+    {
+      "id": "pad16",
+      "label": "IV SCAN",
+      "xMm": 155.82,
+      "yMm": 48.62,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.35,
+      "keycap": {
+        "widthMm": 14.35,
+        "heightMm": 16.21
+      },
+      "color": "#19191c",
+      "bezel": "#19191c"
     }
   ],
   "sources": [

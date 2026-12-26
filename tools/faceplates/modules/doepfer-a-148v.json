@@ -1,42 +1,43 @@
 {
   "variants": {
-    "doepfer/a-148v/vintage": {"panel":"#1c1b21","ink":"#e9e9ee","lamp":"#ff2a22","dim":"#7c1d1d","finish":"satin"}
+    "doepfer/a-148v/silver": {"panel":"#e2e3e5","ink":"#1a1b1d","lamp":"#e0261f","dim":"#a81c18","finish":"brushed"},
+    "doepfer/a-148v/vintage": {"panel":"#17181a","ink":"#f2f2ef","lamp":"#ff2a22","dim":"#7c1d1d","finish":"brushed"}
   },
   "maker": "Doepfer",
   "name": "A148",
   "screwStyle": "hole",
-  "title": {"at":[14.33,3.07],"cap":2.56,"length":7.25,"weight":500},
-  "sign": {"at":[10.23,119.97],"cap":2.56,"length":14.67},
+  "title": {"at":[15.5,3.3],"cap":2.56,"length":7.25,"weight":500},
+  "sign": {"at":[11.3,120.2],"cap":2.56,"length":14.67},
   "parts": [
     {"match":["jack:*"],"unnamed":true}
   ],
   "leds": [
-    {"x":9.29,"y":56.79,"d":2.81,"color":"$lamp","lit":true},
-    {"x":13.81,"y":56.79,"d":2.81,"color":"$dim"},
-    {"x":9.29,"y":110.59,"d":2.81,"color":"$dim"},
-    {"x":13.81,"y":110.59,"d":2.81,"color":"$lamp","lit":true}
+    {"x":10.8,"y":57.2,"d":2.81,"color":"$lamp","lit":true},
+    {"x":15.8,"y":57.2,"d":2.81,"color":"$dim"},
+    {"x":10.8,"y":111.2,"d":2.81,"color":"$dim"},
+    {"x":15.8,"y":111.2,"d":2.81,"color":"$lamp","lit":true}
   ],
   "print": [
-    {"text":"DUAL S&H","at":[8.95,8.19],"cap":2.56,"length":14.07,"weight":420},
-    {"text":"Trig.","at":[3.33,14.67],"cap":2.22,"weight":420},
-    {"text":"In","at":[3.33,18.25],"cap":2.22,"weight":420},
-    {"text":"Smp.","at":[3.33,28.22],"cap":2.22,"weight":420},
-    {"text":"In","at":[3.33,31.63],"cap":2.22,"weight":420},
-    {"text":"S&H","at":[3.33,41.7],"cap":2.22,"weight":420},
-    {"text":"Out","at":[3.33,45.11],"cap":2.22,"weight":420},
-    {"text":"Trig.","at":[3.33,68.47],"cap":2.22,"weight":420},
-    {"text":"In","at":[3.33,72.05],"cap":2.22,"weight":420},
-    {"text":"Smp.","at":[3.33,82.54],"cap":2.22,"weight":420},
-    {"text":"In","at":[3.33,86.12],"cap":2.22,"weight":420},
-    {"text":"S&H","at":[3.33,95.5],"cap":2.22,"weight":420},
-    {"text":"Out","at":[3.33,98.91],"cap":2.22,"weight":420},
-    {"text":"Ctr.","at":[2.9,56.79],"cap":2.22,"weight":420},
-    {"text":"−","at":[9.38,60.71],"cap":2.05},
-    {"text":"+","at":[13.9,60.71],"cap":2.05},
-    {"text":"Ctr.","at":[2.9,110.59],"cap":2.22,"weight":420},
-    {"text":"−","at":[9.38,114.52],"cap":2.05},
-    {"text":"+","at":[13.9,114.52],"cap":2.05},
-    {"line":[[0.09,63.61],[20.29,63.61]],"weight":0.6}
+    {"text":"DUAL S&H","at":[10.4,8.7],"cap":2.56,"length":14.07,"weight":420},
+    {"text":"Trig.","at":[3.6,14.67],"cap":2.22,"weight":420},
+    {"text":"In","at":[3.6,18.25],"cap":2.22,"weight":420},
+    {"text":"Smp.","at":[3.6,28.22],"cap":2.22,"weight":420},
+    {"text":"In","at":[3.6,31.63],"cap":2.22,"weight":420},
+    {"text":"S&H","at":[3.6,41.7],"cap":2.22,"weight":420},
+    {"text":"Out","at":[3.6,45.11],"cap":2.22,"weight":420},
+    {"text":"Trig.","at":[3.6,68.47],"cap":2.22,"weight":420},
+    {"text":"In","at":[3.6,72.05],"cap":2.22,"weight":420},
+    {"text":"Smp.","at":[3.6,82.54],"cap":2.22,"weight":420},
+    {"text":"In","at":[3.6,86.12],"cap":2.22,"weight":420},
+    {"text":"S&H","at":[3.6,95.5],"cap":2.22,"weight":420},
+    {"text":"Out","at":[3.6,98.91],"cap":2.22,"weight":420},
+    {"text":"Ctr.","at":[3.7,57.2],"cap":2.22,"weight":420},
+    {"text":"−","at":[10.8,61.2],"cap":2.05},
+    {"text":"+","at":[15.8,61.2],"cap":2.05},
+    {"text":"Ctr.","at":[3.7,111.2],"cap":2.22,"weight":420},
+    {"text":"−","at":[10.8,115.2],"cap":2.05},
+    {"text":"+","at":[15.8,115.2],"cap":2.05},
+    {"line":[[0.09,64.3],[20.29,64.3]],"weight":0.6}
   ],
   "type": {"all":{"weight":500}}
 }

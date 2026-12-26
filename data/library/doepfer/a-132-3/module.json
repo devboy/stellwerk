@@ -1,0 +1,302 @@
+{
+  "id": "doepfer/a-132-3",
+  "manufacturer": "Doepfer",
+  "model": "A-132-3",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 50,
+  "description": "Two identical voltage-controlled amplifiers, each with an initial gain knob, a CV attenuator and a switch for linear or exponential response. The DC-coupled paths handle both audio and control voltages.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.doepfer.de/a1323.htm",
+    "label": "Maker page, power: Strombedarf/Current: +30mA (+12V) / -30mA (-12V)"
+  },
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "ports": [
+    {
+      "id": "cv1In",
+      "label": "CV In 1",
+      "xMm": 8.1,
+      "yMm": 22.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 5
+    },
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 8.1,
+      "yMm": 43.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 11
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 8.1,
+      "yMm": 59.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 22
+    },
+    {
+      "id": "cv2In",
+      "label": "CV In 2",
+      "xMm": 8.1,
+      "yMm": 74.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 17
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 8.1,
+      "yMm": 94.4,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 9
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 8.1,
+      "yMm": 109.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11,
+      "nut": "hex",
+      "sleeveColor": "#27272a",
+      "turnDeg": 26
+    }
+  ],
+  "controls": [
+    {
+      "id": "cvAtt1",
+      "label": "CV 1",
+      "xMm": 27.5,
+      "yMm": 23.4,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
+    },
+    {
+      "id": "gain1",
+      "label": "Gain 1",
+      "xMm": 27.5,
+      "yMm": 43.5,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
+    },
+    {
+      "id": "response1",
+      "label": "lin. / exp. 1",
+      "xMm": 21.6,
+      "yMm": 59.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "lin.",
+        "exp."
+      ],
+      "default": "lin.",
+      "diameterMm": 6.2,
+      "angleDeg": 90
+    },
+    {
+      "id": "cvAtt2",
+      "label": "CV 2",
+      "xMm": 27.5,
+      "yMm": 74.4,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
+    },
+    {
+      "id": "gain2",
+      "label": "Gain 2",
+      "xMm": 27.5,
+      "yMm": 94.4,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
+    },
+    {
+      "id": "response2",
+      "label": "lin. / exp. 2",
+      "xMm": 21.6,
+      "yMm": 109.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "lin.",
+        "exp."
+      ],
+      "default": "lin.",
+      "diameterMm": 6.2,
+      "angleDeg": 90
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition",
+      "controls": {
+        "cvAtt1": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.68,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "cvAtt2": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.68,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "gain1": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.68,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "gain2": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.68,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "sources": [
+    {
+      "url": "https://www.doepfer.de/a1323.htm",
+      "label": "Doepfer A-132-3 product page (jacks, controls, 8 HP, depth 50 mm, current, pictures)"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

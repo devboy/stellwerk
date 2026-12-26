@@ -906,7 +906,8 @@
       "bezel": "#0b0b0c",
       "keycap": {
         "widthMm": 9,
-        "heightMm": 9.6
+        "heightMm": 9.6,
+        "point": "left"
       }
     },
     {
@@ -921,7 +922,8 @@
       "bezel": "#0b0b0c",
       "keycap": {
         "widthMm": 9,
-        "heightMm": 9.6
+        "heightMm": 9.6,
+        "point": "right"
       }
     },
     {
@@ -1164,5 +1166,6 @@
       "x": 293.6,
       "y": 125.5
     }
-  ]
+  ],
+  "screwColor": "#17181a"
 }

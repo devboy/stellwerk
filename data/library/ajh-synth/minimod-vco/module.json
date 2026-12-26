@@ -1,0 +1,356 @@
+{
+  "id": "ajh-synth/minimod-vco",
+  "manufacturer": "AJH Synth",
+  "model": "MiniMod VCO",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "An analogue oscillator with a discrete transistor core modelled on a classic American monosynth, with shark-tooth, saw, triangle and variable square outputs, linear and exponential FM and hard sync. It gives thick bass and lead tones and can run slowly as an LFO.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 55,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://ajhsynth.com/pdf/MiniMod%20VCO%20User%20Manual.pdf",
+    "label": "Maker manual: 55mA from the +12V supply rail and 40mA from the -12V supply rail."
+  },
+  "ports": [
+    {
+      "id": "expCvIn",
+      "label": "EXP-CV",
+      "xMm": 23.1,
+      "yMm": 98.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex"
+    },
+    {
+      "id": "pwmCvIn",
+      "label": "PWM-CV",
+      "xMm": 35.9,
+      "yMm": 98.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex"
+    },
+    {
+      "id": "sharkOut",
+      "label": "Shark-tooth",
+      "xMm": 48.3,
+      "yMm": 98.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nut": "hex"
+    },
+    {
+      "id": "sawOut",
+      "label": "Saw",
+      "xMm": 60.8,
+      "yMm": 98.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nut": "hex"
+    },
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 10.5,
+      "yMm": 110.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nut": "hex"
+    },
+    {
+      "id": "vOct",
+      "label": "1 V/OCT",
+      "xMm": 23.1,
+      "yMm": 110.6,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9,
+      "nut": "hex"
+    },
+    {
+      "id": "linCvIn",
+      "label": "LIN-CV",
+      "xMm": 35.9,
+      "yMm": 110.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex"
+    },
+    {
+      "id": "triOut",
+      "label": "Triangle",
+      "xMm": 48.3,
+      "yMm": 110.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nut": "hex"
+    },
+    {
+      "id": "squareOut",
+      "label": "Square",
+      "xMm": 60.8,
+      "yMm": 110.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "expCvLevel",
+      "label": "EXP CV",
+      "xMm": 14,
+      "yMm": 55.6,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#c4c7ca",
+      "capFinish": "metal",
+      "bodyColor": "#121315",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.68
+    },
+    {
+      "id": "linCvLevel",
+      "label": "LIN CV",
+      "xMm": 35.9,
+      "yMm": 55.6,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#c4c7ca",
+      "capFinish": "metal",
+      "bodyColor": "#121315",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.68
+    },
+    {
+      "id": "tune",
+      "label": "TUNE",
+      "xMm": 58.3,
+      "yMm": 55.6,
+      "kind": "knob",
+      "min": -7,
+      "max": 7,
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#c4c7ca",
+      "capFinish": "metal",
+      "bodyColor": "#121315",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.68
+    },
+    {
+      "id": "syncLevel",
+      "label": "SYNC LEVEL",
+      "xMm": 14,
+      "yMm": 79,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#c4c7ca",
+      "capFinish": "metal",
+      "bodyColor": "#121315",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.68
+    },
+    {
+      "id": "pwmCv",
+      "label": "PWM CV",
+      "xMm": 35.9,
+      "yMm": 79,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#c4c7ca",
+      "capFinish": "metal",
+      "bodyColor": "#121315",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.68
+    },
+    {
+      "id": "pwmShape",
+      "label": "PWM SHAPE",
+      "xMm": 58.3,
+      "yMm": 79,
+      "kind": "knob",
+      "min": -5,
+      "max": 5,
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#c4c7ca",
+      "capFinish": "metal",
+      "bodyColor": "#121315",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.68
+    },
+    {
+      "id": "octave",
+      "label": "Octave",
+      "xMm": 35.9,
+      "yMm": 30.2,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 3,
+      "diameterMm": 21.5,
+      "color": "#c4c7ca",
+      "capFinish": "metal",
+      "bodyColor": "#121315",
+      "bodyFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 6,
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.48,
+      "startDeg": -77,
+      "endDeg": 77
+    },
+    {
+      "id": "s1s2",
+      "label": "S1-S2",
+      "xMm": 10.25,
+      "yMm": 97.3,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "on",
+        "off"
+      ],
+      "default": "off",
+      "diameterMm": 7.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://ajhsynth.com/VCO.html",
+      "label": "Maker product page: width, depth, current"
+    },
+    {
+      "url": "https://ajhsynth.com/pdf/MiniMod%20VCO%20User%20Manual.pdf",
+      "label": "Maker manual: jacks, controls, ranges, width, depth, current"
+    },
+    {
+      "url": "https://ajhsynth.com/Minimod.html",
+      "label": "Maker page: Vintage Black and Classic Silver, electrically identical; front pictures"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.8,
+      "y": 3
+    },
+    {
+      "x": 63.4,
+      "y": 3
+    },
+    {
+      "x": 7.8,
+      "y": 125.4
+    },
+    {
+      "x": 63.4,
+      "y": 125.4
+    }
+  ],
+  "variants": [
+    {
+      "id": "black",
+      "name": "Dark Edition"
+    },
+    {
+      "id": "silver",
+      "name": "Classic Silver",
+      "controls": {
+        "expCvLevel": {
+          "color": "#1d1f22",
+          "capFinish": "plastic",
+          "markColor": "#cfe0f4",
+          "faceShare": 0.68
+        },
+        "linCvLevel": {
+          "color": "#1d1f22",
+          "capFinish": "plastic",
+          "markColor": "#cfe0f4",
+          "faceShare": 0.68
+        },
+        "tune": {
+          "color": "#1d1f22",
+          "capFinish": "plastic",
+          "markColor": "#cfe0f4",
+          "faceShare": 0.68
+        },
+        "syncLevel": {
+          "color": "#1d1f22",
+          "capFinish": "plastic",
+          "markColor": "#cfe0f4",
+          "faceShare": 0.68
+        },
+        "pwmCv": {
+          "color": "#1d1f22",
+          "capFinish": "plastic",
+          "markColor": "#cfe0f4",
+          "faceShare": 0.68
+        },
+        "pwmShape": {
+          "color": "#1d1f22",
+          "capFinish": "plastic",
+          "markColor": "#cfe0f4",
+          "faceShare": 0.68
+        }
+      }
+    }
+  ],
+  "defaultVariant": "black"
+}

@@ -1,0 +1,181 @@
+{
+ "variants": {
+  "expert-sleepers/fh-2": {
+   "panel": "#222328",
+   "ink": "#ecedf0",
+   "metal": "#a9adb3",
+   "hole": "#08090a",
+   "white": "#e8e8e2",
+   "screw": "#4a4c52",
+   "finish": "brushed"
+  }
+ },
+ "maker": "",
+ "name": "",
+ "title": {
+  "text": "expert sleepers",
+  "at": [
+   20.32,
+   118.4
+  ],
+  "cap": 3.3,
+  "length": 35,
+  "weight": 500
+ },
+ "sign": {
+  "text": "FH-2",
+  "at": [
+   20.32,
+   122.7
+  ],
+  "cap": 3.4,
+  "length": 11
+ },
+ "screwStyle": "oval",
+ "parts": [
+  {
+   "match": "out1",
+   "label": "1",
+   "at": "left",
+   "gap": 1.5,
+   "labelCap": 3.6
+  },
+  {
+   "match": "out2",
+   "label": "2",
+   "at": "left",
+   "gap": 1.5,
+   "labelCap": 3.6
+  },
+  {
+   "match": "out3",
+   "label": "3",
+   "at": "left",
+   "gap": 1.5,
+   "labelCap": 3.6
+  },
+  {
+   "match": "out4",
+   "label": "4",
+   "at": "left",
+   "gap": 1.5,
+   "labelCap": 3.6
+  },
+  {
+   "match": "out5",
+   "label": "5",
+   "at": "left",
+   "gap": 1.5,
+   "labelCap": 3.6
+  },
+  {
+   "match": "out6",
+   "label": "6",
+   "at": "left",
+   "gap": 1.5,
+   "labelCap": 3.6
+  },
+  {
+   "match": "out7",
+   "label": "7",
+   "at": "left",
+   "gap": 1.5,
+   "labelCap": 3.6
+  },
+  {
+   "match": "out8",
+   "label": "8",
+   "at": "left",
+   "gap": 1.5,
+   "labelCap": 3.6
+  },
+  {
+   "match": "x",
+   "label": "X",
+   "at": "left",
+   "gap": 1.5,
+   "labelCap": 3.6
+  },
+  {
+   "match": "y",
+   "label": "Y",
+   "at": "left",
+   "gap": 1.5,
+   "labelCap": 3.6
+  },
+  {
+   "match": [
+    "encoder",
+    "leftButton"
+   ],
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "box": [
+    5,
+    36.7,
+    6.9,
+    14.8
+   ],
+   "fill": "$metal",
+   "radius": 0.4
+  },
+  {
+   "box": [
+    5.8,
+    37.6,
+    5.2,
+    13
+   ],
+   "fill": "$hole",
+   "radius": 0.3
+  },
+  {
+   "box": [
+    8.2,
+    38.8,
+    2,
+    10.6
+   ],
+   "fill": "$white",
+   "radius": 0.2
+  },
+  {
+   "box": [
+    4,
+    53.3,
+    3.8,
+    9.7
+   ],
+   "fill": "$metal",
+   "radius": 1.8
+  },
+  {
+   "box": [
+    4.7,
+    54.2,
+    2.4,
+    7.9
+   ],
+   "fill": "$hole",
+   "radius": 1.1
+  },
+  {
+   "box": [
+    5.55,
+    55.6,
+    0.7,
+    5.1
+   ],
+   "fill": "$screw",
+   "radius": 0.3
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ }
+}

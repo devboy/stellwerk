@@ -1,0 +1,662 @@
+{
+  "id": "make-noise/rene-classic",
+  "manufacturer": "Make Noise",
+  "model": "René Classic",
+  "variant": "",
+  "hp": 34,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "Cartesian step sequencer whose two clocks walk a four by four grid of tuned knobs, with touch plates to play and program the path. It gives quantized and plain voltages and two gate streams.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 80,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoise-manuals.com/rene-classic/rene-classic-manual.pdf",
+    "label": "Maker manual, power: requiring 80 mA of +12VDC and 0 mA of -12VDC"
+  },
+  "ports": [
+    {
+      "id": "xClk",
+      "label": "X-CLK",
+      "xMm": 9.42,
+      "yMm": 15.1,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "xMod",
+      "label": "X-MOD",
+      "xMm": 21.2,
+      "yMm": 15.1,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "xCvIn",
+      "label": "X-CV In",
+      "xMm": 33.34,
+      "yMm": 15.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "yClk",
+      "label": "Y-CLK",
+      "xMm": 49.83,
+      "yMm": 15.1,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "yMod",
+      "label": "Y-MOD",
+      "xMm": 61.97,
+      "yMm": 15.1,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "yCvIn",
+      "label": "Y-CV In",
+      "xMm": 74.24,
+      "yMm": 15.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "qcvOut",
+      "label": "Q-CV",
+      "xMm": 129.21,
+      "yMm": 15.1,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "cvOut",
+      "label": "CV",
+      "xMm": 141.06,
+      "yMm": 15.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "xGate",
+      "label": "G-X",
+      "xMm": 153.2,
+      "yMm": 15.1,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "yGate",
+      "label": "G-Y",
+      "xMm": 165.05,
+      "yMm": 15.1,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "xCvAtt",
+      "label": "X-CV Att.",
+      "xMm": 27.1,
+      "yMm": 27.2,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.8,
+      "color": "#2c2c30",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#9a9aa0"
+    },
+    {
+      "id": "yCvAtt",
+      "label": "Y-CV Att.",
+      "xMm": 68.1,
+      "yMm": 27.2,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.8,
+      "color": "#2c2c30",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#9a9aa0"
+    },
+    {
+      "id": "sensitivity",
+      "label": "Touch Sensitivity",
+      "xMm": 88.3,
+      "yMm": 27.2,
+      "kind": "knob",
+      "diameterMm": 7.8,
+      "color": "#2c2c30",
+      "bodyColor": "#18181a",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#9a9aa0"
+    },
+    {
+      "id": "loc1",
+      "label": "Location 1",
+      "xMm": 11.7,
+      "yMm": 109.65,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#6f6f72",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#8a8a8e",
+      "faceShare": 0.62
+    },
+    {
+      "id": "loc2",
+      "label": "Location 2",
+      "xMm": 32.1,
+      "yMm": 109.65,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#6f6f72",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#8a8a8e",
+      "faceShare": 0.62
+    },
+    {
+      "id": "loc3",
+      "label": "Location 3",
+      "xMm": 52.25,
+      "yMm": 109.65,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#6f6f72",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#8a8a8e",
+      "faceShare": 0.62
+    },
+    {
+      "id": "loc4",
+      "label": "Location 4",
+      "xMm": 72.25,
+      "yMm": 109.65,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#6f6f72",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#8a8a8e",
+      "faceShare": 0.62
+    },
+    {
+      "id": "loc5",
+      "label": "Location 5",
+      "xMm": 11.7,
+      "yMm": 88.5,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#6f6f72",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#8a8a8e",
+      "faceShare": 0.62
+    },
+    {
+      "id": "loc6",
+      "label": "Location 6",
+      "xMm": 32.1,
+      "yMm": 88.5,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#6f6f72",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#8a8a8e",
+      "faceShare": 0.62
+    },
+    {
+      "id": "loc7",
+      "label": "Location 7",
+      "xMm": 52.25,
+      "yMm": 88.5,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#6f6f72",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#8a8a8e",
+      "faceShare": 0.62
+    },
+    {
+      "id": "loc8",
+      "label": "Location 8",
+      "xMm": 72.25,
+      "yMm": 88.5,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#6f6f72",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#8a8a8e",
+      "faceShare": 0.62
+    },
+    {
+      "id": "loc9",
+      "label": "Location 9",
+      "xMm": 11.7,
+      "yMm": 67.8,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#6f6f72",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#8a8a8e",
+      "faceShare": 0.62
+    },
+    {
+      "id": "loc10",
+      "label": "Location 10",
+      "xMm": 32.1,
+      "yMm": 67.8,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#6f6f72",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#8a8a8e",
+      "faceShare": 0.62
+    },
+    {
+      "id": "loc11",
+      "label": "Location 11",
+      "xMm": 52.25,
+      "yMm": 67.8,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#6f6f72",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#8a8a8e",
+      "faceShare": 0.62
+    },
+    {
+      "id": "loc12",
+      "label": "Location 12",
+      "xMm": 72.25,
+      "yMm": 67.8,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#6f6f72",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#8a8a8e",
+      "faceShare": 0.62
+    },
+    {
+      "id": "loc13",
+      "label": "Location 13",
+      "xMm": 11.7,
+      "yMm": 46.85,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#6f6f72",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#8a8a8e",
+      "faceShare": 0.62
+    },
+    {
+      "id": "loc14",
+      "label": "Location 14",
+      "xMm": 32.1,
+      "yMm": 46.85,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#6f6f72",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#8a8a8e",
+      "faceShare": 0.62
+    },
+    {
+      "id": "loc15",
+      "label": "Location 15",
+      "xMm": 52.25,
+      "yMm": 46.85,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#6f6f72",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#8a8a8e",
+      "faceShare": 0.62
+    },
+    {
+      "id": "loc16",
+      "label": "Location 16",
+      "xMm": 72.25,
+      "yMm": 46.85,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#6f6f72",
+      "bodyColor": "#161618",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#8a8a8e",
+      "faceShare": 0.62
+    },
+    {
+      "id": "pad1",
+      "label": "C SEEK/SLEEP",
+      "xMm": 93.7,
+      "yMm": 111.4,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.6,
+      "keycap": {
+        "widthMm": 14.6,
+        "heightMm": 16.4
+      },
+      "color": "#232326",
+      "bezel": "#232326"
+    },
+    {
+      "id": "pad2",
+      "label": "D♭ G•CLK",
+      "xMm": 113.8,
+      "yMm": 111.4,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.6,
+      "keycap": {
+        "widthMm": 14.6,
+        "heightMm": 16.4
+      },
+      "color": "#232326",
+      "bezel": "#232326"
+    },
+    {
+      "id": "pad3",
+      "label": "D G+CLK",
+      "xMm": 133.9,
+      "yMm": 111.4,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.6,
+      "keycap": {
+        "widthMm": 14.6,
+        "heightMm": 16.4
+      },
+      "color": "#232326",
+      "bezel": "#232326"
+    },
+    {
+      "id": "pad4",
+      "label": "E♭ G⊕CLK",
+      "xMm": 154.1,
+      "yMm": 111.4,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.6,
+      "keycap": {
+        "widthMm": 14.6,
+        "heightMm": 16.4
+      },
+      "color": "#232326",
+      "bezel": "#232326"
+    },
+    {
+      "id": "pad5",
+      "label": "E GLIDE",
+      "xMm": 93.7,
+      "yMm": 90.4,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.6,
+      "keycap": {
+        "widthMm": 14.6,
+        "heightMm": 16.4
+      },
+      "color": "#232326",
+      "bezel": "#232326"
+    },
+    {
+      "id": "pad6",
+      "label": "F G•MOD",
+      "xMm": 113.8,
+      "yMm": 90.4,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.6,
+      "keycap": {
+        "widthMm": 14.6,
+        "heightMm": 16.4
+      },
+      "color": "#232326",
+      "bezel": "#232326"
+    },
+    {
+      "id": "pad7",
+      "label": "G♭ G+MOD",
+      "xMm": 133.9,
+      "yMm": 90.4,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.6,
+      "keycap": {
+        "widthMm": 14.6,
+        "heightMm": 16.4
+      },
+      "color": "#232326",
+      "bezel": "#232326"
+    },
+    {
+      "id": "pad8",
+      "label": "G G⊕MOD",
+      "xMm": 154.1,
+      "yMm": 90.4,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.6,
+      "keycap": {
+        "widthMm": 14.6,
+        "heightMm": 16.4
+      },
+      "color": "#232326",
+      "bezel": "#232326"
+    },
+    {
+      "id": "pad9",
+      "label": "A♭ CLK RST",
+      "xMm": 93.7,
+      "yMm": 69.25,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.6,
+      "keycap": {
+        "widthMm": 14.6,
+        "heightMm": 16.4
+      },
+      "color": "#232326",
+      "bezel": "#232326"
+    },
+    {
+      "id": "pad10",
+      "label": "A CLK•MOD",
+      "xMm": 113.8,
+      "yMm": 69.25,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.6,
+      "keycap": {
+        "widthMm": 14.6,
+        "heightMm": 16.4
+      },
+      "color": "#232326",
+      "bezel": "#232326"
+    },
+    {
+      "id": "pad11",
+      "label": "B♭ CLK+MOD",
+      "xMm": 133.9,
+      "yMm": 69.25,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.6,
+      "keycap": {
+        "widthMm": 14.6,
+        "heightMm": 16.4
+      },
+      "color": "#232326",
+      "bezel": "#232326"
+    },
+    {
+      "id": "pad12",
+      "label": "B CLK⊕MOD",
+      "xMm": 154.1,
+      "yMm": 69.25,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.6,
+      "keycap": {
+        "widthMm": 14.6,
+        "heightMm": 16.4
+      },
+      "color": "#232326",
+      "bezel": "#232326"
+    },
+    {
+      "id": "pad13",
+      "label": "I FWD",
+      "xMm": 93.7,
+      "yMm": 48.0,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.6,
+      "keycap": {
+        "widthMm": 14.6,
+        "heightMm": 16.4
+      },
+      "color": "#232326",
+      "bezel": "#232326"
+    },
+    {
+      "id": "pad14",
+      "label": "II BWD",
+      "xMm": 113.8,
+      "yMm": 48.0,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.6,
+      "keycap": {
+        "widthMm": 14.6,
+        "heightMm": 16.4
+      },
+      "color": "#232326",
+      "bezel": "#232326"
+    },
+    {
+      "id": "pad15",
+      "label": "III PEND",
+      "xMm": 133.9,
+      "yMm": 48.0,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.6,
+      "keycap": {
+        "widthMm": 14.6,
+        "heightMm": 16.4
+      },
+      "color": "#232326",
+      "bezel": "#232326"
+    },
+    {
+      "id": "pad16",
+      "label": "IV SNAKE",
+      "xMm": 154.1,
+      "yMm": 48.0,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 14.6,
+      "keycap": {
+        "widthMm": 14.6,
+        "heightMm": 16.4
+      },
+      "color": "#232326",
+      "bezel": "#232326"
+    },
+    {
+      "id": "pgm1",
+      "label": "PGM 1",
+      "xMm": 110.4,
+      "yMm": 27.4,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 11.6,
+      "keycap": {
+        "widthMm": 24.2,
+        "heightMm": 11.6
+      },
+      "color": "#232326",
+      "bezel": "#232326"
+    },
+    {
+      "id": "pgm2",
+      "label": "PGM 2",
+      "xMm": 137.5,
+      "yMm": 27.4,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 11.6,
+      "keycap": {
+        "widthMm": 24.2,
+        "heightMm": 11.6
+      },
+      "color": "#232326",
+      "bezel": "#232326"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/retired/retired-modules/rene-classic/",
+      "label": "Maker product page (retired): HP, depth, power, panel photo"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/rene-classic/rene-classic-manual.pdf",
+      "label": "Maker manual: jack and control functions and directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
