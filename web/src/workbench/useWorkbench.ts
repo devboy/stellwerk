@@ -97,6 +97,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     change: editing.change,
     changeDesk: editing.changeDesk,
     canChange,
+    in3D: view === '3D',
   });
   // What is only looked at takes the place of one's own desk.
   const desk = lookedAt ? { ...ownDesk, scene: lookedAt } : ownDesk;
