@@ -124,16 +124,17 @@ function coil(way: readonly (readonly [number, number, number])[], material: THR
 function lying(finishes: Finishes): THREE.Group {
   const object = new THREE.Group();
   const held = pair(finishes);
-  held.rotation.x = Math.PI / 2;
+  held.rotation.x = -Math.PI / 2;
   held.position.set(0, CUP.depth / 2 + 8, -CUP.below / 2);
   object.add(
     held,
     coil(
       [
-        [-CUP.apart, 12, CUP.below / 2 + 30],
-        [-CUP.apart - 60, 9, CUP.below / 2 - 10],
-        [-CUP.apart - 75, 9, 0],
-        [-CUP.apart - 45, 9, -40],
+        [-CUP.apart + 30, 12, CUP.below / 2],
+        [0, 9, CUP.below / 2 + 25],
+        [34, 9, 30],
+        [-4, 9, -5],
+        [-30, 9, 30],
       ],
       finishes.velour,
     ),

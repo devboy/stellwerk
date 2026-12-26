@@ -11,7 +11,7 @@ const PLANT = { x: 200, z: 240, width: 200 },
 const ON_FLOOR = { beside: 220, z: 300 };
 /** Small things keep to the right of the middle, where they are seen: from the middle, and from the back of the desk. */
 const CACTUS = { x: 640, z: 120, width: 90 },
-  HEADPHONES = { x: 590, z: 400, width: 260 };
+  HEADPHONES = { x: 520, z: 360, width: 260 };
 /** Under the desk, right of the middle. */
 const SUBWOOFER = { x: 520, z: 190 };
 
