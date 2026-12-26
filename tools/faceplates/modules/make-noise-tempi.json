@@ -84,7 +84,7 @@
     {"line":[[33.34,115.54],[33.34,117.07]],"color":"$steel","weight":0.45}
   ],
   "motifs": [
-    {"motif":"flint","pieces":[{"kind":"hatch","area":[1.19,76.74,10.32,9.38],"color":"$blue","angle":75,"step":2},{"kind":"broken","points":[[38.2,58.84],[45.19,62.25],[40.08,65.66],[47.75,70.77],[41.78,77.59]],"color":"$gold"},{"kind":"sparks","area":[23.02,69.49,11.94,5.97],"color":"$ink","count":7},{"kind":"sparks","area":[37.52,56.28,10.23,2.56],"color":"$ink","count":4},{"kind":"grid","area":[18.76,68.21,3.41,7.67],"color":"$ink"},{"kind":"hatch","area":[37.52,79.3,11.08,6.82],"color":"$ink","angle":45}]}
+    {"motif":"flint","pieces":[{"kind":"hatch","area":[1.19,76.74,10.32,9.38],"color":"$blue","angle":75,"step":2},{"kind":"sparks","area":[23.02,69.49,11.94,5.97],"color":"$ink","count":7},{"kind":"sparks","area":[37.52,56.28,10.23,2.56],"color":"$ink","count":4},{"kind":"grid","area":[18.76,68.21,3.41,7.67],"color":"$ink"},{"kind":"hatch","area":[37.52,79.3,11.08,6.82],"color":"$ink","angle":45}]}
   ],
   "name": "TEMPI",
   "sign": {"at":[26.09,124.49],"cap":2,"length":12.5}

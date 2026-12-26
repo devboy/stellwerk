@@ -138,7 +138,7 @@ Points may also be `{ "x": "partA", "y": "partB" }`. Repeat marks per channel wi
 The files in `tools/faceplates/motifs/` are the ornaments there are, each described at its top. A new one is a new file
 with a default export `(plate, params, keepouts) => svg`, deterministic.
 
-`tools/faceplates/modules/quad-vca.json` is a plain panel to start from; `100-grit.json` one with ornament.
+`tools/faceplates/modules/quad-vca.json` is a plain panel to start from; `archers-rig.json` one with ornament.
 
 ## Keep the set consistent
 
