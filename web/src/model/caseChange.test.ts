@@ -14,14 +14,15 @@ import {
   makersFacts,
   makersWord,
   otherCase,
-  startingCase,
+  newCase,
   recase,
   sizedCase,
   sizeOf,
 } from './caseChange.ts';
 import { DEFAULT_SHALLOW } from './rowFormat.ts';
 import { uprightRows } from './caseSizes.ts';
-import { DOEPFER_CASE, FOLD_CASE, LAKE_BUILT, LAKE_CASE, OWN_CASE, SKIFF_CASE } from './libraryCases.ts';
+import { caseFor } from '../planning/model/rackSheet.ts';
+import { CASES, DOEPFER_CASE, FOLD_CASE, LAKE_BUILT, LAKE_CASE, OWN_CASE, SKIFF_CASE } from './libraryCases.ts';
 import { TRAVEL_LIMITS } from '../generated/contracts.ts';
 import { travelSize, travelSizing } from './travelCase.ts';
 import { cable, patched } from './testProject.ts';
@@ -296,8 +297,14 @@ test('a 1U row added and taken away again leaves a case its owner’s name and f
   assert.equal(caseWithoutRow(unnamed, uprightRows(unnamed)[0]!.id).name, LAKE_BUILT.name);
 });
 
-test('a new rack of another kind starts as its maker builds it, one of the same kind as the open one is', () => {
-  const open = caseWithRow(LAKE_BUILT, 0, DEFAULT_SHALLOW);
-  assert.ok(!startingCase(open, SKIFF_CASE).rows.some(row => row.format));
-  assert.equal(startingCase(open, LAKE_CASE), open);
+test('a kind is never offered under the name of somebody’s own case, and starts in the size asked for', () => {
+  const theirs = { ...LAKE_BUILT, name: 'Ada’s wall' };
+  for (const entry of CASES) {
+    const offered = newCase(entry, { hp: 104, rows: entry.usual.rows });
+    assert.equal(offered.name, entry.name);
+    assert.deepEqual(offered.placements, []);
+    assert.equal(sizeOf(offered)!.hp, 104);
+    assert.equal(sizeOf(newCase(entry))!.rows, entry.usual.rows);
+    assert.equal(caseFor(theirs, entry, entry.usual, []).name, entry.name);
+  }
 });

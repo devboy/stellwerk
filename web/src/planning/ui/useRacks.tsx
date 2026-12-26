@@ -1,4 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import type { Case } from '../../generated/contracts';
+import { shapeOf } from '../../model/caseChange';
 import type { MenuEntry } from '../../design';
 import { counted } from '../../model/counted';
 import type { Action, Feature, Workbench } from '../../workbench/api';
@@ -29,7 +31,8 @@ export function useRacks(
     [renaming, setRenaming] = useState<string | null>(null),
     [doomed, setDoomed] = useState<string | null>(null),
     [here, setHere] = useState<string | null>(null),
-    [showDeleted, setShowDeleted] = useState(false);
+    [showDeleted, setShowDeleted] = useState(false),
+    [coming, setComing] = useState<Case | null>(null);
   const sizes = useRackSizes({ id: planner?.open.id ?? RACK_ID, project: workbench.project });
   const isOpen = workbench.sheet === RACKS,
     wanted = useRested(here),
@@ -44,6 +47,26 @@ export function useRacks(
     cables: isOpen ? allCables(shown?.project ?? workbench.project) : null,
     light: { look: 'choose', instanceIds: [] },
   });
+  // The case of a new rack stands behind the sheet, empty, as it is chosen.
+  const choosingCase = workbench.sheet === NEW_RACK,
+    empty = useMemo(
+      () =>
+        coming && {
+          project: { ...workbench.project, case: coming, instances: [], patch: { connections: [], paths: [] } },
+          marks: [],
+          name: 'New rack',
+        },
+      [coming],
+    );
+  useScenery(workbench, choosingCase, {
+    shown: empty,
+    cables: choosingCase ? [] : null,
+    light: { look: 'choose', instanceIds: [] },
+  });
+  useEffect(() => {
+    if (!choosingCase) setComing(null);
+    else if (coming) workbench.camera({ to: 'rack' });
+  }, [choosingCase, coming && shapeOf(coming)]);
   if (!planner) return { actions: [], sheet: null, question: null, title: undefined };
 
   const { open, families, workspace } = planner,
@@ -224,7 +247,10 @@ export function useRacks(
     ) : workbench.sheet === NEW_RACK ? (
       <NewRackSheet
         open={workbench.project.case}
+        rack={open.name}
         proposal={freeAmong('New rack', versions(workspace))}
+        forDesk={workbench.rackForDesk}
+        onLook={setComing}
         onStart={(name, inCase) =>
           planner.newRack(name, inCase).then(done => {
             if (done) openSheet(null);

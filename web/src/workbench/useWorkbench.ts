@@ -146,6 +146,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
           showing.wantCaseHp(hp);
         },
         wantedCaseHp: showing.wantedCaseHp,
+        rackForDesk: ownDesk.rackForDesk,
         refusesRebuild() {
           if (!canChange) refuse();
           else if (refuseLocked) refuseLocked();

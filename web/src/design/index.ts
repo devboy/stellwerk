@@ -10,6 +10,7 @@ export {
   Choice,
   Field,
   IconButton,
+  CardChoice,
   SelectField,
   Slider,
   Swatch,
