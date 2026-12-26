@@ -59,7 +59,7 @@
     },
     {
       "id": "advanceBack",
-      "label": "Advance back",
+      "label": "Arrow left",
       "xMm": 23.3,
       "yMm": 31,
       "direction": "in",
@@ -68,7 +68,7 @@
     },
     {
       "id": "advanceForward",
-      "label": "Advance forward",
+      "label": "Arrow right",
       "xMm": 38.3,
       "yMm": 31,
       "direction": "in",
@@ -101,7 +101,7 @@
     },
     {
       "id": "rightKnob",
-      "label": "Repeats / tune (right knob)",
+      "label": "Knob right",
       "xMm": 53,
       "yMm": 49.8,
       "kind": "knob",
@@ -120,7 +120,7 @@
     },
     {
       "id": "leftKnob",
-      "label": "Tune / arpeggio speed (left knob)",
+      "label": "Knob left",
       "xMm": 9.6,
       "yMm": 101.1,
       "kind": "knob",
@@ -381,11 +381,11 @@
   "sources": [
     {
       "url": "https://www.cre8audio.com/cellz",
-      "label": "Maker page: width, depth, current, voltage ranges, front pictures"
+      "label": "Maker page: width, depth, current, voltage ranges, two values per pad, front pictures with the printed names"
     },
     {
-      "url": "https://www.youtube.com/watch?v=cHBjHFwkOrU",
-      "label": "Maker video manual: outputs, advance inputs, tune keys, what the two knobs do"
+      "url": "https://www.sweetwater.com/store/detail/Cellz--cre8-audio-cellz-eurorack-programmable-cv-touch-pad-module",
+      "label": "Sweetwater (dealer): the two trigger inputs step in different directions; the knobs set arpeggio rate and repeats, without saying which"
     },
     {
       "url": "https://www.cre8audio.com/frequently-asked-questions",

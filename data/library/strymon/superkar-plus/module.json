@@ -1,0 +1,403 @@
+{
+  "id": "strymon/superkar-plus",
+  "manufacturer": "Strymon",
+  "model": "SuperKar+",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "A polyphonic string voice built on Karplus-Strong synthesis, with a solo voice and a chord voice that play side by side. It gives plucked, bowed, blown and percussive sounds with smart harmonies, without needing separate envelopes or VCAs.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 120,
+    "minus12Ma": 120,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.strymon.net/product/superkarplus/",
+    "label": "Maker product page: +12V rail 120mA, -12V rail 120mA, +5V rail 0mA."
+  },
+  "ports": [
+    {
+      "id": "soloTrig",
+      "label": "Solo trig",
+      "xMm": 6.1,
+      "yMm": 82.8,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 125
+    },
+    {
+      "id": "soloAttackCv",
+      "label": "Solo attack CV",
+      "xMm": 15.9,
+      "yMm": 82.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 80
+    },
+    {
+      "id": "soloVOct",
+      "label": "Solo V/Oct",
+      "xMm": 25.55,
+      "yMm": 82.8,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 55
+    },
+    {
+      "id": "chordVOct",
+      "label": "Chord V/Oct",
+      "xMm": 35.15,
+      "yMm": 82.8,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "chordAttackCv",
+      "label": "Chord attack CV",
+      "xMm": 44.95,
+      "yMm": 82.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "chordTrig",
+      "label": "Chord trig",
+      "xMm": 54.5,
+      "yMm": 82.8,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 95
+    },
+    {
+      "id": "soloDampCv",
+      "label": "Solo damp CV",
+      "xMm": 6.1,
+      "yMm": 97.55,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 125
+    },
+    {
+      "id": "detuneCv",
+      "label": "Detune CV",
+      "xMm": 15.9,
+      "yMm": 97.55,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 80
+    },
+    {
+      "id": "soloDecayCv",
+      "label": "Solo decay CV",
+      "xMm": 25.55,
+      "yMm": 97.55,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "chordDecayCv",
+      "label": "Chord decay CV",
+      "xMm": 35.15,
+      "yMm": 97.55,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "harmonyCv",
+      "label": "Harmony CV",
+      "xMm": 44.95,
+      "yMm": 97.55,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "chordDampCv",
+      "label": "Chord damp CV",
+      "xMm": 54.5,
+      "yMm": 97.55,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 95
+    },
+    {
+      "id": "pitchCv",
+      "label": "Pitch CV",
+      "xMm": 6.1,
+      "yMm": 112.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "midi",
+      "label": "MIDI",
+      "xMm": 15.9,
+      "yMm": 112.15,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 160
+    },
+    {
+      "id": "soloIn",
+      "label": "Solo in",
+      "xMm": 25.55,
+      "yMm": 112.15,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "chordIn",
+      "label": "Chord in",
+      "xMm": 35.15,
+      "yMm": 112.15,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "outL",
+      "label": "Out L",
+      "xMm": 44.95,
+      "yMm": 112.15,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "outR",
+      "label": "Out R",
+      "xMm": 54.5,
+      "yMm": 112.15,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.3,
+      "nut": "slotted",
+      "turnDeg": 132
+    }
+  ],
+  "controls": [
+    {
+      "id": "soloDamp",
+      "label": "Solo damp / level",
+      "xMm": 9.65,
+      "yMm": 14.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#1c1c1f",
+      "bodyColor": "#111113",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.85
+    },
+    {
+      "id": "tune",
+      "label": "Tune / quantize",
+      "xMm": 30.45,
+      "yMm": 14.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#1c1c1f",
+      "bodyColor": "#111113",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.85
+    },
+    {
+      "id": "chordDamp",
+      "label": "Chord damp / level",
+      "xMm": 51.4,
+      "yMm": 14.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#1c1c1f",
+      "bodyColor": "#111113",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.85
+    },
+    {
+      "id": "soloDecay",
+      "label": "Solo decay / glide",
+      "xMm": 9.8,
+      "yMm": 36.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#1c1c1f",
+      "bodyColor": "#111113",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.85
+    },
+    {
+      "id": "harmony",
+      "label": "Harmony / scale",
+      "xMm": 30.3,
+      "yMm": 36.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#1c1c1f",
+      "bodyColor": "#111113",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.85
+    },
+    {
+      "id": "chordDecay",
+      "label": "Chord decay / glide",
+      "xMm": 51.3,
+      "yMm": 36.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#1c1c1f",
+      "bodyColor": "#111113",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.85
+    },
+    {
+      "id": "soloAttack",
+      "label": "Solo attack / polyphony",
+      "xMm": 9.8,
+      "yMm": 57.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#1c1c1f",
+      "bodyColor": "#111113",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.85
+    },
+    {
+      "id": "chordAttack",
+      "label": "Chord attack / out config",
+      "xMm": 51.3,
+      "yMm": 57.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14,
+      "color": "#1c1c1f",
+      "bodyColor": "#111113",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2",
+      "faceShare": 0.85
+    },
+    {
+      "id": "soloTimbre",
+      "label": "Solo timbre",
+      "xMm": 25.3,
+      "yMm": 54.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#b4e61e",
+      "capFinish": "clear"
+    },
+    {
+      "id": "chordTimbre",
+      "label": "Chord timbre (alt)",
+      "xMm": 35.6,
+      "yMm": 54.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#b4e61e",
+      "capFinish": "clear"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.strymon.net/product/superkarplus/",
+      "label": "Maker product page: front picture, width, depth, current"
+    },
+    {
+      "url": "https://www.strymon.net/manuals/SuperKarPlus_QuickStart_Website_RevA.pdf",
+      "label": "Maker manual: controls, secondary functions, jacks and voltage ranges"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.2,
+      "y": 3.1
+    },
+    {
+      "x": 53.5,
+      "y": 3.1
+    },
+    {
+      "x": 7.2,
+      "y": 125.35
+    },
+    {
+      "x": 53.5,
+      "y": 125.35
+    }
+  ]
+}

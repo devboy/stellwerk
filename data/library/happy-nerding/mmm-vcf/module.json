@@ -1,0 +1,204 @@
+{
+  "id": "happy-nerding/mmm-vcf",
+  "manufacturer": "Happy Nerding",
+  "model": "MMM VCF",
+  "aliases": [
+    "MMM"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Twin ladder filter with low, band and high-pass outputs on both sides and one set of frequency, resonance and FM controls for the two. It can run as a stereo filter or be patched in other combinations.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 42,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://happynerding.com/category/mmm-vcf/",
+    "label": "Maker page: 42 mA +12V, 40 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "hpL",
+      "label": "HP left",
+      "xMm": 5.25,
+      "yMm": 85.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 165
+    },
+    {
+      "id": "inTop",
+      "label": "IN left",
+      "xMm": 15.15,
+      "yMm": 85.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "hpR",
+      "label": "HP right",
+      "xMm": 25.25,
+      "yMm": 85.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "bpL",
+      "label": "BP left",
+      "xMm": 5.25,
+      "yMm": 98.05,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "fmIn",
+      "label": "FM",
+      "xMm": 15.15,
+      "yMm": 98.05,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 95
+    },
+    {
+      "id": "bpR",
+      "label": "BP right",
+      "xMm": 25.25,
+      "yMm": 98.05,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "lpL",
+      "label": "LP left",
+      "xMm": 5.25,
+      "yMm": 109.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 80
+    },
+    {
+      "id": "inBottom",
+      "label": "IN right",
+      "xMm": 15.15,
+      "yMm": 109.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "lpR",
+      "label": "LP right",
+      "xMm": 25.25,
+      "yMm": 109.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.4,
+      "nut": "slotted",
+      "turnDeg": 130
+    }
+  ],
+  "controls": [
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 14.95,
+      "yMm": 18.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 17,
+      "color": "#d8d9db",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "grip": "scalloped",
+      "markColor": "#f4f4f2",
+      "mark": "pip",
+      "faceShare": 0.72
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 14.95,
+      "yMm": 42.05,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 17,
+      "color": "#d8d9db",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "grip": "scalloped",
+      "markColor": "#f4f4f2",
+      "mark": "pip",
+      "faceShare": 0.72
+    },
+    {
+      "id": "res",
+      "label": "RES",
+      "xMm": 14.95,
+      "yMm": 64.8,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 17,
+      "color": "#d8d9db",
+      "bodyColor": "#121315",
+      "capFinish": "metal",
+      "grip": "scalloped",
+      "markColor": "#f4f4f2",
+      "mark": "pip",
+      "faceShare": 0.72
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.9,
+      "y": 2.95
+    },
+    {
+      "x": 6.9,
+      "y": 125.3
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://happynerding.com/category/mmm-vcf/",
+      "label": "Happy Nerding product page: function, outputs, width, depth, current, silver and black fronts"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver"
+}

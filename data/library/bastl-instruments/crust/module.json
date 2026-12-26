@@ -1,0 +1,261 @@
+{
+  "id": "bastl-instruments/crust",
+  "manufacturer": "Bastl Instruments",
+  "model": "Crust",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "Digital drum voice that blends a two-oscillator tone layer with a noise layer through one fader, with envelope, timbre and clipping controls. Useful for kicks, snares, hats and other percussive or synth-like hits.",
+  "does": [
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 90,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://bastl-instruments.com/eurorack/modules/crust",
+    "label": "Maker page, power: current consumption: +12 V: 90 mA; -12 V: 20 mA"
+  },
+  "ports": [
+    {
+      "id": "timbreCv",
+      "label": "TIMBRE CV",
+      "xMm": 4.9,
+      "yMm": 69.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "layerCv",
+      "label": "LAYER",
+      "xMm": 4.9,
+      "yMm": 101.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "ctrlCv",
+      "label": "CTRL CV",
+      "xMm": 15.2,
+      "yMm": 101.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "velocity",
+      "label": "VELOCITY",
+      "xMm": 25.2,
+      "yMm": 101.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 35.4,
+      "yMm": 101.1,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "voct",
+      "label": "PITCH V/OCT",
+      "xMm": 4.9,
+      "yMm": 113.4,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "envCv",
+      "label": "ENV CV",
+      "xMm": 15.2,
+      "yMm": 113.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "envOut",
+      "label": "ENV OUT",
+      "xMm": 25.2,
+      "yMm": 113.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "drum",
+      "label": "DRUM",
+      "xMm": 35.4,
+      "yMm": 113.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 20.6,
+      "yMm": 14,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 15.2,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "faceShare": 0.82
+    },
+    {
+      "id": "pitchBtn",
+      "label": "PITCH Button",
+      "xMm": 35.5,
+      "yMm": 20,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#17181a"
+    },
+    {
+      "id": "layer",
+      "label": "LAYER",
+      "xMm": 20.35,
+      "yMm": 33.2,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2,
+      "travelMm": 28.3,
+      "capWidthMm": 4.8,
+      "capLengthMm": 6.6,
+      "axis": "horizontal",
+      "color": "#17181a"
+    },
+    {
+      "id": "tone",
+      "label": "TONE",
+      "xMm": 5,
+      "yMm": 49.75,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#17181a"
+    },
+    {
+      "id": "env",
+      "label": "ENV",
+      "xMm": 20.9,
+      "yMm": 50.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.6,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "faceShare": 0.82
+    },
+    {
+      "id": "noise",
+      "label": "NOISE",
+      "xMm": 35.5,
+      "yMm": 49.65,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#17181a"
+    },
+    {
+      "id": "timbre",
+      "label": "TIMBRE",
+      "xMm": 24.1,
+      "yMm": 69.7,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2,
+      "travelMm": 28,
+      "capWidthMm": 4.2,
+      "capLengthMm": 6.6,
+      "angleDeg": 50,
+      "color": "#17181a"
+    },
+    {
+      "id": "timbreBtn",
+      "label": "TIMBRE Button",
+      "xMm": 5,
+      "yMm": 86.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#17181a"
+    },
+    {
+      "id": "ctrl",
+      "label": "CTRL",
+      "xMm": 31.2,
+      "yMm": 87.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10,
+      "color": "#232427",
+      "bodyColor": "#161618",
+      "capFinish": "plastic",
+      "faceShare": 0.82
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://bastl-instruments.com/eurorack/modules/crust",
+      "label": "Bastl product page: name, functions, width, depth, current"
+    },
+    {
+      "url": "https://bastl-instruments.com/content/files/manual-crust-web.pdf",
+      "label": "Bastl user manual: jacks, controls, directions, ranges"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 2.8
+    },
+    {
+      "x": 33.1,
+      "y": 2.8
+    },
+    {
+      "x": 7.45,
+      "y": 125.4
+    },
+    {
+      "x": 33.1,
+      "y": 125.4
+    }
+  ]
+}

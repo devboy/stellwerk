@@ -1,0 +1,228 @@
+{
+ "variants": {
+  "divkid/path": {
+   "panel": "#313438",
+   "ink": "#f4f4f2",
+   "y": "#ecd999",
+   "dim": "#8b918e",
+   "finish": "powder"
+  }
+ },
+ "maker": "",
+ "name": "",
+ "parts": [
+  {
+   "match": [
+    "jack:*",
+    "routeFader",
+    "polarity",
+    "routeCv"
+   ],
+   "unnamed": true
+  }
+ ],
+ "title": {
+  "text": "Path",
+  "at": [
+   14.1,
+   7.8
+  ],
+  "cap": 2.9,
+  "length": 7.8,
+  "weight": 300
+ },
+ "sign": {
+  "text": "DivKid",
+  "at": [
+   14.9,
+   125.3
+  ],
+  "cap": 1.6,
+  "length": 6.2
+ },
+ "print": [
+  {
+   "text": "IN",
+   "at": [
+    5.15,
+    21.2
+   ],
+   "cap": 1.8,
+   "length": 1.9,
+   "color": "$ink",
+   "weight": 700
+  },
+  {
+   "text": "ROUTE",
+   "at": [
+    14.9,
+    21.2
+   ],
+   "cap": 1.8,
+   "length": 6,
+   "color": "$y",
+   "weight": 700
+  },
+  {
+   "box": [
+    1.6500000000000004,
+    45.800000000000004,
+    7,
+    2.6
+   ],
+   "fill": "$ink",
+   "radius": 0.6
+  },
+  {
+   "text": "OUT 1",
+   "at": [
+    5.15,
+    47.1
+   ],
+   "cap": 1.7,
+   "length": 5.6,
+   "color": "$panel",
+   "weight": 700
+  },
+  {
+   "box": [
+    11.4,
+    45.800000000000004,
+    7,
+    2.6
+   ],
+   "fill": "$ink",
+   "radius": 0.6
+  },
+  {
+   "text": "OUT 2",
+   "at": [
+    14.9,
+    47.1
+   ],
+   "cap": 1.7,
+   "length": 5.6,
+   "color": "$panel",
+   "weight": 700
+  },
+  {
+   "box": [
+    1.6500000000000004,
+    32.75,
+    7,
+    2.6
+   ],
+   "fill": "$ink",
+   "radius": 0.6
+  },
+  {
+   "text": "OUT 3",
+   "at": [
+    5.15,
+    34.05
+   ],
+   "cap": 1.7,
+   "length": 5.6,
+   "color": "$panel",
+   "weight": 700
+  },
+  {
+   "box": [
+    11.4,
+    32.75,
+    7,
+    2.6
+   ],
+   "fill": "$ink",
+   "radius": 0.6
+  },
+  {
+   "text": "OUT 4",
+   "at": [
+    14.9,
+    34.05
+   ],
+   "cap": 1.7,
+   "length": 5.6,
+   "color": "$panel",
+   "weight": 700
+  },
+  {
+   "text": "1",
+   "at": [
+    4.6,
+    85.9
+   ],
+   "cap": 6.6,
+   "length": 3.4,
+   "color": "$dim",
+   "weight": 800
+  },
+  {
+   "text": "2",
+   "at": [
+    15.6,
+    75.9
+   ],
+   "cap": 6.6,
+   "length": 5.4,
+   "color": "$dim",
+   "weight": 800
+  },
+  {
+   "text": "3",
+   "at": [
+    4.5,
+    66.1
+   ],
+   "cap": 6.6,
+   "length": 5.6,
+   "color": "$dim",
+   "weight": 800
+  },
+  {
+   "text": "4",
+   "at": [
+    15.5,
+    55.8
+   ],
+   "cap": 6.6,
+   "length": 5.9,
+   "color": "$dim",
+   "weight": 800
+  },
+  {
+   "text": "ROUTE",
+   "at": [
+    10,
+    92.7
+   ],
+   "cap": 1.8,
+   "length": 6,
+   "color": "$y",
+   "weight": 700
+  },
+  {
+   "text": "+|−",
+   "at": [
+    10,
+    102.6
+   ],
+   "cap": 1.8,
+   "length": 3.6,
+   "color": "$y",
+   "weight": 700
+  },
+  {
+   "text": "ROUTE CV",
+   "at": [
+    10,
+    117.8
+   ],
+   "cap": 1.8,
+   "length": 9.6,
+   "color": "$y",
+   "weight": 700
+  }
+ ]
+}

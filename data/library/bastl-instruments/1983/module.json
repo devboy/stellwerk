@@ -1,0 +1,286 @@
+{
+  "id": "bastl-instruments/1983",
+  "manufacturer": "Bastl Instruments",
+  "model": "1983",
+  "variant": "",
+  "hp": 7,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "Polyphonic MIDI to CV interface with four CV and gate channels, several voice layouts, automatic oscillator tuning and a four-channel quantizer. Useful for playing several oscillators from one keyboard or MIDI sequencer.",
+  "does": [
+    "connection",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://bastl-instruments.com/eurorack/modules/1983",
+    "label": "Maker page, power: power consumption +12: < 60mA, -12: <20 mA"
+  },
+  "ports": [
+    {
+      "id": "listenA",
+      "label": "LISTEN A",
+      "xMm": 5.2,
+      "yMm": 42.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "cvA",
+      "label": "CV A",
+      "xMm": 16.2,
+      "yMm": 42.5,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "gateA",
+      "label": "GATE A",
+      "xMm": 27.25,
+      "yMm": 42.5,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "listenB",
+      "label": "LISTEN B",
+      "xMm": 5.2,
+      "yMm": 55.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "cvB",
+      "label": "CV B",
+      "xMm": 16.2,
+      "yMm": 55.9,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "gateB",
+      "label": "GATE B",
+      "xMm": 27.25,
+      "yMm": 55.9,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "listenC",
+      "label": "LISTEN C",
+      "xMm": 5.2,
+      "yMm": 69.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 50
+    },
+    {
+      "id": "cvC",
+      "label": "CV C",
+      "xMm": 16.2,
+      "yMm": 69.5,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "gateC",
+      "label": "GATE C",
+      "xMm": 27.25,
+      "yMm": 69.5,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "listenD",
+      "label": "LISTEN D",
+      "xMm": 5.2,
+      "yMm": 83.45,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "cvD",
+      "label": "CV D",
+      "xMm": 16.2,
+      "yMm": 83.45,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "gateD",
+      "label": "GATE D",
+      "xMm": 27.25,
+      "yMm": 83.45,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "update",
+      "label": "UPDATE / QB",
+      "xMm": 16.35,
+      "yMm": 96.3,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "window",
+      "label": "WINDOW / QA",
+      "xMm": 27,
+      "yMm": 96.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "transpose",
+      "label": "TRANSPOSE / QC",
+      "xMm": 5.25,
+      "yMm": 102.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "portamento",
+      "label": "PORTAMENTO / QD",
+      "xMm": 5.25,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "midiIn",
+      "label": "MIDI IN",
+      "xMm": 21.9,
+      "yMm": 110.2,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 16.4,
+      "socket": "din-ring",
+      "color": "#111214",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "tune",
+      "label": "TUNE",
+      "xMm": 3.4,
+      "yMm": 14.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4,
+      "color": "#17181a"
+    },
+    {
+      "id": "up",
+      "label": "UP",
+      "xMm": 31.6,
+      "yMm": 14.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4,
+      "color": "#17181a"
+    },
+    {
+      "id": "down",
+      "label": "DOWN",
+      "xMm": 31.6,
+      "yMm": 23.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4,
+      "color": "#17181a"
+    },
+    {
+      "id": "set",
+      "label": "SET",
+      "xMm": 3.45,
+      "yMm": 31.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4,
+      "color": "#17181a",
+      "bezel": "#46534a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://bastl-instruments.com/eurorack/modules/1983",
+      "label": "Bastl product page: name, functions, width, depth, current"
+    },
+    {
+      "url": "https://bastl-instruments.com/files/manual-1983-web.pdf",
+      "label": "Bastl user manual: jacks, controls, directions, ranges"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 27.8,
+      "y": 2.65
+    },
+    {
+      "x": 27.9,
+      "y": 125.8
+    }
+  ],
+  "screens": [
+    {
+      "x": 15.9,
+      "y": 10.7,
+      "width": 11.9,
+      "height": 16,
+      "color": "#141519"
+    }
+  ]
+}
