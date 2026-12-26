@@ -3,6 +3,7 @@ import type { Project } from '../../generated/contracts.ts';
 import type { LentScene, LentSignals } from '../../rack3d/lentScene.ts';
 import { withoutAddedPictures } from '../../model/moduleLook.ts';
 import { createLamps, type Mood } from './moods.ts';
+import { OWN_PICTURES } from '../../rack3d/scenery/wallPictures.ts';
 
 /** How the rack is shown to the camera. */
 export type Arrangement = {
@@ -11,6 +12,8 @@ export type Arrangement = {
   addedPictures: boolean;
   /** The cables that stand out while the others step back; null for all alike. */
   highlighted: ReadonlySet<string> | null;
+  /** Leaves the user's own pictures off the walls, for what they publish. */
+  bareWalls?: boolean;
 };
 
 /**
@@ -52,11 +55,16 @@ export function createPhotoSet(scene: LentScene, project: Project): PhotoSet {
       cable.glow(matters ? mood.cables : 0);
     }
   };
+  const showOwnPictures = (shown: boolean) => {
+    const own = scene.scene.getObjectByName(OWN_PICTURES);
+    if (own) own.visible = shown;
+  };
   const dress = () => {
     if (!current) return;
     lamps.set(current.mood);
     styleCables(current);
     for (const object of hidden) object.visible = false;
+    showOwnPictures(!current.bareWalls);
     scene.castShadows();
   };
   const enter = (): Visit => {
@@ -112,6 +120,7 @@ export function createPhotoSet(scene: LentScene, project: Project): PhotoSet {
       hidden.forEach((object, index) => {
         object.visible = wereVisible[index]!;
       });
+      showOwnPictures(true);
       scene.giveBack();
     },
   };
