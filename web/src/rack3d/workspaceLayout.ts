@@ -3,7 +3,14 @@
  * +Z toward the listener. A rack has its own frame; the desk and the room are laid out in the world, which is the frame of
  * the first thing on the desk.
  */
-import { lampAndPlant, smallThings, speakerPlaces, subwooferPlace, type DecorPlace } from '../model/desk/decor.ts';
+import {
+  lampAndPlant,
+  smallThings,
+  speakerPlaces,
+  speakerSpread,
+  subwooferPlace,
+  type DecorPlace,
+} from '../model/desk/decor.ts';
 import { deskFor, deskUnder } from '../model/desk/deskSize.ts';
 import { caseOutline, cornersOf, type Rect } from '../model/desk/outline.ts';
 
@@ -220,7 +227,7 @@ export function planWorkspace(
   const floorLamp = { x: desk.maxX + 420, z: deskBack - 1780 };
 
   // Beside a wider case the poster moves out twice as far as the case takes the speaker, or that would cover its edge.
-  const clear = speakerPlaces(desk, tall, centerX)[1]!.x,
+  const clear = centerX + speakerSpread(tall, centerX),
     hiding = [...speakers.map(({ x, z }) => ({ x, z, half: IN_FRONT.speaker })), { ...floorLamp, half: IN_FRONT.lamp }],
     wall = { z: roomBack + POSTER.onPanels, ...walls };
   return {
