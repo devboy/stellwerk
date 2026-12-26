@@ -1,0 +1,473 @@
+{
+  "id": "alm-busy-circuits/squid-salmple",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "Squid Salmple",
+  "variant": "",
+  "hp": 21,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "An eight channel sampler that records and plays audio or control voltages, with its own settings for every channel and samples kept on a USB stick. It works well for drums, sliced loops and hands-on reshaping of sounds inside a patch.",
+  "does": [
+    "source",
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 300,
+    "minus12Ma": 35,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://busycircuits.com/pages/alm022",
+    "label": "Maker page, power: +12V 300mA Max / -12v 35mA"
+  },
+  "ports": [
+    {
+      "id": "chanIn",
+      "label": "Chan",
+      "xMm": 7.1,
+      "yMm": 19.7,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "trig1",
+      "label": "Trigger Input 1",
+      "xMm": 18.75,
+      "yMm": 19.7,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "trig2",
+      "label": "Trigger Input 2",
+      "xMm": 30.2,
+      "yMm": 19.7,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "trig3",
+      "label": "Trigger Input 3",
+      "xMm": 41.65,
+      "yMm": 19.7,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "trig4",
+      "label": "Trigger Input 4",
+      "xMm": 53.1,
+      "yMm": 19.7,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "trig5",
+      "label": "Trigger Input 5",
+      "xMm": 64.55,
+      "yMm": 19.7,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "trig6",
+      "label": "Trigger Input 6",
+      "xMm": 76,
+      "yMm": 19.7,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "trig7",
+      "label": "Trigger Input 7",
+      "xMm": 87.5,
+      "yMm": 19.7,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "trig8",
+      "label": "Trigger Input 8",
+      "xMm": 99,
+      "yMm": 19.7,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "vOct6",
+      "label": "V/Oct 6",
+      "xMm": 76,
+      "yMm": 59.1,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "vOct7",
+      "label": "V/Oct 7",
+      "xMm": 87.5,
+      "yMm": 59.1,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "vOct8",
+      "label": "V/Oct 8",
+      "xMm": 99,
+      "yMm": 59.1,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 7.1,
+      "yMm": 108,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 18.75,
+      "yMm": 108,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "xMm": 30.2,
+      "yMm": 108,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "signalIn",
+      "label": "Signal",
+      "xMm": 41.8,
+      "yMm": 108,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "recIn",
+      "label": "Rec",
+      "xMm": 53.1,
+      "yMm": 108,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "triggerOut",
+      "label": "Trigger",
+      "xMm": 64.6,
+      "yMm": 92.3,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "mixOut",
+      "label": "Mix Out",
+      "xMm": 99.2,
+      "yMm": 92.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out12",
+      "label": "1+2 Out",
+      "xMm": 64.6,
+      "yMm": 108,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out34",
+      "label": "3+4 Out",
+      "xMm": 76,
+      "yMm": 108,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out56",
+      "label": "5+6 Out",
+      "xMm": 87.5,
+      "yMm": 108,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out78",
+      "label": "7+8 Out",
+      "xMm": 99.2,
+      "yMm": 108,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "chan",
+      "label": "Chan",
+      "xMm": 7.2,
+      "yMm": 28.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#0b8ec4",
+      "bezel": "#141416"
+    },
+    {
+      "id": "usb",
+      "label": "USB",
+      "xMm": 7.0,
+      "yMm": 62,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#1d1d20",
+      "bezel": "#141416"
+    },
+    {
+      "id": "program",
+      "label": "Program knob (turn and push)",
+      "xMm": 29,
+      "yMm": 65.7,
+      "kind": "encoder",
+      "diameterMm": 15.6,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "grip": "notched",
+      "mark": "none",
+      "faceShare": 0.84,
+      "skirt": {
+        "color": "#19191b",
+        "knob": 0.86
+      }
+    },
+    {
+      "id": "quality",
+      "label": "Quality",
+      "xMm": 46.7,
+      "yMm": 46.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#0b8ec4",
+      "bezel": "#141416"
+    },
+    {
+      "id": "env",
+      "label": "Env",
+      "xMm": 60.7,
+      "yMm": 46.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#0b8ec4",
+      "bezel": "#141416"
+    },
+    {
+      "id": "loop",
+      "label": "Loop",
+      "xMm": 46.7,
+      "yMm": 61.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#0b8ec4",
+      "bezel": "#141416"
+    },
+    {
+      "id": "cues",
+      "label": "Cues",
+      "xMm": 60.7,
+      "yMm": 61.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#0b8ec4",
+      "bezel": "#141416"
+    },
+    {
+      "id": "reverse",
+      "label": "Reverse",
+      "xMm": 46.8,
+      "yMm": 77.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#0b8ec4",
+      "bezel": "#141416"
+    },
+    {
+      "id": "func",
+      "label": "Func",
+      "xMm": 60.8,
+      "yMm": 74.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10,
+      "color": "#0b8ec4",
+      "bezel": "#141416"
+    },
+    {
+      "id": "pitch6",
+      "label": "Channel 6 V/Oct knob",
+      "xMm": 76,
+      "yMm": 39.8,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f4f4f2",
+      "bodyColor": "#262729",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.85,
+      "skirt": {
+        "color": "#262729",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "pitch7",
+      "label": "Channel 7 V/Oct knob (Freq)",
+      "xMm": 87.7,
+      "yMm": 75.5,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f4f4f2",
+      "bodyColor": "#262729",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.85,
+      "skirt": {
+        "color": "#262729",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "pitch8",
+      "label": "Channel 8 V/Oct knob",
+      "xMm": 99.1,
+      "yMm": 39.8,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f4f4f2",
+      "bodyColor": "#262729",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.85,
+      "skirt": {
+        "color": "#262729",
+        "knob": 0.9
+      }
+    },
+    {
+      "id": "assign1",
+      "label": "Assign CV 1",
+      "xMm": 7.2,
+      "yMm": 96.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#0b8ec4",
+      "bezel": "#141416"
+    },
+    {
+      "id": "assign2",
+      "label": "Assign CV 2",
+      "xMm": 18.85,
+      "yMm": 96.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#0b8ec4",
+      "bezel": "#141416"
+    },
+    {
+      "id": "assign3",
+      "label": "Assign CV 3",
+      "xMm": 30.15,
+      "yMm": 96.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#0b8ec4",
+      "bezel": "#141416"
+    },
+    {
+      "id": "level",
+      "label": "Level",
+      "xMm": 42.3,
+      "yMm": 92.4,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "recButton",
+      "label": "Rec",
+      "xMm": 53.1,
+      "yMm": 92.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#d4272e",
+      "bezel": "#141416"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://busycircuits.com/pages/alm022",
+      "label": "Maker product page: size, depth, power, features, front picture"
+    },
+    {
+      "url": "https://assets.busycircuits.com/docs/alm022-manual.pdf",
+      "label": "Maker manual 0.7: panel layout, jack and control names, what they do"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 18.9,
+      "y": 33.7,
+      "width": 14,
+      "height": 18.2
+    }
+  ]
+}

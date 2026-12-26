@@ -1,0 +1,422 @@
+{
+  "id": "xaoc-devices/moskwa-ii",
+  "manufacturer": "Xaoc Devices",
+  "model": "Moskwa II",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 31,
+  "description": "Eight-step sequencer with a knob and a button per step that sends CV and gates, with per-step patterns, quantizing, slew, random variation and presets. It suits playing and reshaping melodic and rhythmic lines by hand during a set.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20261128144122/http://xaocdevices.com/manuals/xaoc_moskwa2_manual.pdf",
+    "label": "Maker manual, specification: 20hp, 31mm deep (including the ribbon cable), current draw +40 mA/-0mA"
+  },
+  "ports": [
+    {
+      "id": "transport",
+      "label": "TRANSPORT",
+      "xMm": 7.5,
+      "yMm": 111.5,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 20,
+      "yMm": 111.5,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "direction",
+      "label": "DIRECTION",
+      "xMm": 32.55,
+      "yMm": 111.5,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "extClock",
+      "label": "EXT CLOCK",
+      "xMm": 68.95,
+      "yMm": 111.5,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "gateOut",
+      "label": "GATE OUT",
+      "xMm": 81.45,
+      "yMm": 111.5,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "cvOut",
+      "label": "CV OUT",
+      "xMm": 93.95,
+      "yMm": 111.5,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0 to 8 V or -5 to +5 V",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "randPlay",
+      "label": "RAND PLAY",
+      "xMm": 7.5,
+      "yMm": 15,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#1a191d",
+      "bodyColor": "#1a191d",
+      "mark": "line"
+    },
+    {
+      "id": "shift",
+      "label": "SHIFT / CUSTOM",
+      "xMm": 20,
+      "yMm": 15,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8,
+      "color": "#1a191d",
+      "bezel": "#1a191d"
+    },
+    {
+      "id": "stepQuant",
+      "label": "STEP / QUANT",
+      "xMm": 32.55,
+      "yMm": 15,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8,
+      "color": "#1a191d",
+      "bezel": "#1a191d"
+    },
+    {
+      "id": "pattPreset",
+      "label": "PATT / PRESET",
+      "xMm": 68.95,
+      "yMm": 15,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8,
+      "color": "#1a191d",
+      "bezel": "#1a191d"
+    },
+    {
+      "id": "slew",
+      "label": "SLEW",
+      "xMm": 81.45,
+      "yMm": 15,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#1a191d",
+      "bodyColor": "#1a191d",
+      "mark": "line"
+    },
+    {
+      "id": "probability",
+      "label": "PROBABILITY",
+      "xMm": 93.95,
+      "yMm": 15,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#1a191d",
+      "bodyColor": "#1a191d",
+      "mark": "line"
+    },
+    {
+      "id": "step1Cv",
+      "label": "Step 1",
+      "xMm": 50.7,
+      "yMm": 24.2,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#1a191d",
+      "bodyColor": "#1a191d",
+      "grip": "scalloped",
+      "mark": "line"
+    },
+    {
+      "id": "step2Cv",
+      "label": "Step 2",
+      "xMm": 79.05,
+      "yMm": 35.85,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#1a191d",
+      "bodyColor": "#1a191d",
+      "grip": "scalloped",
+      "mark": "line"
+    },
+    {
+      "id": "step3Cv",
+      "label": "Step 3",
+      "xMm": 90.7,
+      "yMm": 64.2,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#1a191d",
+      "bodyColor": "#1a191d",
+      "grip": "scalloped",
+      "mark": "line"
+    },
+    {
+      "id": "step4Cv",
+      "label": "Step 4",
+      "xMm": 79.05,
+      "yMm": 92.55,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#1a191d",
+      "bodyColor": "#1a191d",
+      "grip": "scalloped",
+      "mark": "line"
+    },
+    {
+      "id": "step5Cv",
+      "label": "Step 5",
+      "xMm": 50.7,
+      "yMm": 104.2,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#1a191d",
+      "bodyColor": "#1a191d",
+      "grip": "scalloped",
+      "mark": "line"
+    },
+    {
+      "id": "step6Cv",
+      "label": "Step 6",
+      "xMm": 22.35,
+      "yMm": 92.55,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#1a191d",
+      "bodyColor": "#1a191d",
+      "grip": "scalloped",
+      "mark": "line"
+    },
+    {
+      "id": "step7Cv",
+      "label": "Step 7",
+      "xMm": 10.7,
+      "yMm": 64.2,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#1a191d",
+      "bodyColor": "#1a191d",
+      "grip": "scalloped",
+      "mark": "line"
+    },
+    {
+      "id": "step8Cv",
+      "label": "Step 8",
+      "xMm": 22.35,
+      "yMm": 35.85,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#1a191d",
+      "bodyColor": "#1a191d",
+      "grip": "scalloped",
+      "mark": "line"
+    },
+    {
+      "id": "step1",
+      "label": "Step 1 / Slew On",
+      "xMm": 37.1,
+      "yMm": 31.45,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#c6c8ce",
+      "bezel": "#8f9198"
+    },
+    {
+      "id": "step2",
+      "label": "Step 2 / Slew Prob",
+      "xMm": 64.3,
+      "yMm": 31.45,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#c6c8ce",
+      "bezel": "#8f9198"
+    },
+    {
+      "id": "step3",
+      "label": "Step 3 / Step Prob",
+      "xMm": 83.55,
+      "yMm": 50.65,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#c6c8ce",
+      "bezel": "#8f9198"
+    },
+    {
+      "id": "step4",
+      "label": "Step 4 / Patt Prob",
+      "xMm": 83.55,
+      "yMm": 77.75,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#c6c8ce",
+      "bezel": "#8f9198"
+    },
+    {
+      "id": "step5",
+      "label": "Step 5 / Skip",
+      "xMm": 64.3,
+      "yMm": 97,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#c6c8ce",
+      "bezel": "#8f9198"
+    },
+    {
+      "id": "step6",
+      "label": "Step 6 / Trig",
+      "xMm": 37.1,
+      "yMm": 97,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#c6c8ce",
+      "bezel": "#8f9198"
+    },
+    {
+      "id": "step7",
+      "label": "Step 7 / Gate Half",
+      "xMm": 17.85,
+      "yMm": 77.75,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#c6c8ce",
+      "bezel": "#8f9198"
+    },
+    {
+      "id": "step8",
+      "label": "Step 8 / Gate Merge",
+      "xMm": 17.85,
+      "yMm": 50.65,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#c6c8ce",
+      "bezel": "#8f9198"
+    },
+    {
+      "id": "play",
+      "label": "TRANSPORT",
+      "xMm": 50.7,
+      "yMm": 67.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6,
+      "color": "#c6c8ce",
+      "bezel": "#8f9198"
+    },
+    {
+      "id": "rate",
+      "label": "RATE",
+      "xMm": 50.7,
+      "yMm": 46.6,
+      "kind": "knob",
+      "diameterMm": 12,
+      "color": "#d8232b",
+      "bodyColor": "#d8232b",
+      "grip": "scalloped",
+      "mark": "line"
+    },
+    {
+      "id": "length",
+      "label": "RESET",
+      "xMm": 35.5,
+      "yMm": 73.1,
+      "kind": "knob",
+      "diameterMm": 12,
+      "color": "#d8232b",
+      "bodyColor": "#d8232b",
+      "grip": "scalloped",
+      "mark": "line"
+    },
+    {
+      "id": "range",
+      "label": "RANGE",
+      "xMm": 66.05,
+      "yMm": 73.1,
+      "kind": "knob",
+      "diameterMm": 12,
+      "color": "#d8232b",
+      "bodyColor": "#d8232b",
+      "grip": "scalloped",
+      "mark": "line"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20261128144122/http://xaocdevices.com/main/moskwa2/",
+      "label": "Xaoc Devices Moskwa II product page, archived copy (HP, current)"
+    },
+    {
+      "url": "https://web.archive.org/web/20261128144122/http://xaocdevices.com/manuals/xaoc_moskwa2_manual.pdf",
+      "label": "Xaoc Devices Moskwa II operator's manual rev. 1965/2.5, archived copy (names, directions, ranges, controls, panel drawing, HP, depth, current)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
