@@ -87,7 +87,7 @@ export function useRackFile(workbench: Workbench, planner: Planner | null, impor
                 id: 'desk' as const,
                 title: 'This desk',
                 detail: 'Its racks and gear, where they stand and how they are cabled.',
-                name: open.name || rackName,
+                name: rackName,
                 save: (name: string) => planner.saveDeskFile(open.id, name),
               },
             ]

@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"slices"
+	"strings"
 	"unicode/utf8"
 
 	"github.com/devboy/stellwerk/internal/archive"
@@ -66,12 +67,16 @@ func (a App) identifyOwn(data []byte) contract.FileIdentity {
 		if a.ports.Gear != nil && a.knows(file.Table.Desk) != nil {
 			return contract.FileIdentity{Kind: contract.FoundNewer}
 		}
-		found.Name, found.Racks = file.Table.Desk.Name, len(file.Table.Racks)
+		// A desk goes by its racks.
+		names := []string{}
 		for _, thing := range file.Table.Desk.Things {
 			if thing.Gear != "" {
 				found.Devices++
+			} else {
+				names = append(names, file.Table.Racks[thing.Rack].Name)
 			}
 		}
+		found.Name, found.Racks = strings.Join(names, " and "), len(names)
 	case archive.KindEverything:
 		for _, version := range file.Workspace.Versions {
 			if version.DeletedAt == "" {
