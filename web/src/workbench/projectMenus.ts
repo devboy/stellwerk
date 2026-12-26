@@ -6,11 +6,13 @@ import { keyNames } from './keys.ts';
 type MenuPlan = readonly (readonly [heading: string, ids: readonly string[]])[];
 
 /** What belongs to the rack at hand, under its name and size. */
-export const rackMenu = (heading: string, onDesk: boolean): MenuPlan => [
+export const rackMenu = (heading: string, onDesk: boolean, others: readonly string[]): MenuPlan => [
   [heading, ['planning.rename', 'case.mode', 'planning.facts', 'planning.lock']],
   ['Copy and save', ['planning.duplicate', 'planning.compare', 'files.saveRack']],
   // A heading over one entry says nothing.
   [onDesk ? 'Remove' : '', ['desk.rack.takeoff', 'planning.delete']],
+  // At the foot, the way on to the racks that are not here.
+  ...(others.length ? ([['Other racks', [...others, 'planning.racks']]] as const) : []),
 ];
 
 /** Everything else that has no place of its own on the screen. All about files is behind Open and Save. */
