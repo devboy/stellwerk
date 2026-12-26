@@ -18,10 +18,6 @@ import { allCables, useRested, useScenery } from './useScenery';
 export const RACKS = 'planning.racks';
 const NEW_RACK = 'planning.new-rack';
 
-/**
- * Switching between racks and looking after them: the list at the top of the rack menu, the screen with all of them,
- * the screen for a new one, and the question before one is deleted.
- */
 /** How many cables of the desk end in one of these racks. */
 function cablesInto(desk: Workbench['desk'], racks: readonly { id: string }[]) {
   const things = new Set(desk?.things.filter(thing => racks.some(({ id }) => id === thing.rack)).map(({ id }) => id));
@@ -31,6 +27,10 @@ function cablesInto(desk: Workbench['desk'], racks: readonly { id: string }[]) {
 /** So many other racks are named in the menu of the one at hand; the rest are under All racks. */
 const OTHERS_NAMED = 4;
 
+/**
+ * Switching between racks and looking after them: the others at the foot of the rack menu, the screen with all of them,
+ * the screen for a new one, and the question before one is deleted.
+ */
 export function useRacks(
   workbench: Workbench,
   planner: Planner | null,
