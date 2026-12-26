@@ -263,7 +263,13 @@ export function Rack2D(props: Rack2DProps) {
           {/* What lies over the things steps back with the rack while one module is looked at. */}
           <g opacity={looksLike(stage.dusk.rack)}>
             {joined && (
-              <DeskWiring desk={desk!} joined={joined} things={layout.things!} shown={presentation.cables === 'all'} />
+              <DeskWiring
+                desk={desk!}
+                joined={joined}
+                things={layout.things!}
+                shown={presentation.cables === 'all'}
+                lit={cables.lit}
+              />
             )}
             {board && <ThingNames names={namedThings(desk!, board, props.showRulers)} px={scaled(1) / settledScale} />}
           </g>
