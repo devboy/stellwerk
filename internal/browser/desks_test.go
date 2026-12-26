@@ -11,6 +11,7 @@ import (
 	"github.com/devboy/stellwerk/internal/contract"
 	"github.com/devboy/stellwerk/internal/desk"
 	"github.com/devboy/stellwerk/internal/planning"
+	"github.com/devboy/stellwerk/internal/project"
 )
 
 const octatrack = "elektron/octatrack-mkii"
@@ -249,5 +250,72 @@ func TestGearOnlyANewerStellwerkKnowsIsNamedAsThat(t *testing.T) {
 	_, err := do[contract.FileContent](t, core, newKept(), "readRackFile", contract.FileLook{}, map[string][]byte{"file": other})
 	if kindOf(err) != contract.Invalid || !bytes.Contains([]byte(err.Error()), []byte("newer Stellwerk")) {
 		t.Fatal(err)
+	}
+}
+
+// patchWith is a saved patch with these cables to the desk.
+func patchWith(updated string, away []planning.AwayCable) planning.SavedPatch {
+	return planning.SavedPatch{
+		ID: "patch-one", Name: "One", CreatedAt: "2026-01-01T00:00:00Z", UpdatedAt: updated,
+		Patch: project.Patch{Connections: []project.Connection{}, Paths: []project.Path{}}, Modules: []planning.PatchedModule{},
+		Away: away,
+	}
+}
+
+func TestTheDeskCablesOfAPatchAreKeptBesideTheList(t *testing.T) {
+	core, k := withGear(t), newKept()
+	load(t, core, k, "")
+	cables := []planning.AwayCable{{
+		ID: "c", Jack: project.Endpoint{InstanceID: "vco", PortID: "out"},
+		Far: planning.FarEnd{Thing: "ot", Gear: octatrack, Port: "in-a", Name: "Octatrack MKII"},
+	}}
+	save := func(k *kept, patch planning.SavedPatch) {
+		t.Helper()
+		listed := list(t, core, k)
+		listed.Workspace.Patches = []planning.SavedPatch{patch}
+		must[contract.PlanningState](t, core, k, "savePlanning", contract.PlanningSave{Workspace: listed.Workspace, Revision: listed.Revision}, nil)
+	}
+	shown := func(k *kept) []planning.AwayCable { return list(t, core, k).Workspace.Patches[0].Away }
+	everything := func(k *kept) []byte {
+		return must[contract.File](t, core, k, "saveEverything", contract.None{}, nil).Content
+	}
+
+	save(k, patchWith("2026-01-01T00:00:00Z", []planning.AwayCable{}))
+	if got := shown(k); got == nil || len(got) != 0 {
+		t.Errorf("saved with none on the desk, it says %#v", got)
+	}
+	if !bytes.Contains(manifestOf(t, everything(k)), []byte(`"format":1`)) {
+		t.Error("without a cable to the desk the file opens in an older Stellwerk")
+	}
+	save(k, patchWith("2026-01-02T00:00:00Z", cables))
+	if !jsonEqual(t, shown(k), cables) || bytes.Contains(k.records["list"], []byte(`"away"`)) {
+		t.Errorf("shown %+v, listed %s", shown(k), k.records["list"])
+	}
+	file := everything(k)
+	if !bytes.Contains(manifestOf(t, file), []byte(`"format":4`)) {
+		t.Error("an older Stellwerk would leave the cables behind")
+	}
+	other := newKept()
+	must[contract.None](t, core, other, "openEverything", struct{}{}, map[string][]byte{"archive": file})
+	if !jsonEqual(t, shown(other), cables) {
+		t.Errorf("from the file %+v", shown(other))
+	}
+	// An older Stellwerk saves the list as it reads it, without them.
+	rewrite := func(change func(*planning.SavedPatch)) {
+		t.Helper()
+		var stored planning.PlanningWorkspace
+		if err := json.Unmarshal(k.records["list"], &stored); err != nil {
+			t.Fatal(err)
+		}
+		change(&stored.Patches[0])
+		k.records["list"], _ = json.Marshal(stored)
+	}
+	rewrite(func(p *planning.SavedPatch) { p.Name = "Renamed" })
+	if !jsonEqual(t, shown(k), cables) {
+		t.Error("renamed by an older one, they are gone")
+	}
+	rewrite(func(p *planning.SavedPatch) { p.UpdatedAt = "2026-01-03T00:00:00Z" })
+	if got := shown(k); got != nil {
+		t.Errorf("they came back onto other cables: %+v", got)
 	}
 }

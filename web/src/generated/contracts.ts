@@ -486,6 +486,23 @@ export type PatchedModule = {
   values: Record<string, number | string | boolean>;
   settings?: Record<string, number | string | boolean>;
 };
+export type FarEnd = {
+  thing: string;
+  gear?: string;
+  rack?: string;
+  instance?: string;
+  port: string;
+  name: string;
+  was?: string;
+};
+export type AwayCable = {
+  id: string;
+  color?: string;
+  annotation?: string;
+  jack: Endpoint;
+  into?: boolean;
+  far: FarEnd;
+};
 export type SavedPatch = {
   id: string;
   name: string;
@@ -495,6 +512,7 @@ export type SavedPatch = {
   deletedAt?: string;
   patch: Patch;
   modules: PatchedModule[];
+  away?: AwayCable[];
 };
 export type RealRack = {
   versionId: string;

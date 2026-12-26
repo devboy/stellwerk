@@ -23,18 +23,22 @@ export function useGuideSheet(workbench: Workbench, planner: Planner | null) {
     { steps, step, index, subject, shown } = guide;
   /** Of a step elsewhere on the desk, the rack at hand holds nothing or one end. */
   const inRack = step?.instanceIds.filter(id => workbench.project.instances.some(instance => instance.id === id)) ?? [],
-    elsewhere = !!step && inRack.length < step.instanceIds.length;
+    /* A rebuild is of the rack at hand alone. */
+    elsewhere = !pair && !!step?.ends && inRack.length < step.instanceIds.length;
   useScenery(workbench, isOpen, {
     shown,
     cables: step ? (step.cableId ? [step.cableId] : []) : null,
-    light: step ? { look: 'guide', instanceIds: inRack } : null,
+    // Elsewhere on the desk the room keeps its light, which shows the jacks there.
+    light: step && !elsewhere ? { look: 'guide', instanceIds: inRack } : null,
   });
   useEffect(() => setWholeNote(false), [step?.key]);
   useEffect(() => {
     if (!isOpen || !step) return;
     list.current?.querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest' });
     workbench.select(NOTHING);
-    workbench.camera(elsewhere ? { to: 'desk' } : { to: 'modules', instanceIds: inRack });
+    workbench.camera(
+      elsewhere ? { to: 'jacks', jacks: step.ends!.map(end => end.jack) } : { to: 'modules', instanceIds: inRack },
+    );
   }, [isOpen, step?.key, listed]);
   useEffect(() => {
     if (isOpen)

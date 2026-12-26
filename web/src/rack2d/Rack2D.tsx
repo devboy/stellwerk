@@ -89,6 +89,7 @@ export function Rack2D(props: Rack2DProps) {
       animations,
       onStage,
       focusedId,
+      desk?.closeUp ?? null,
       props.cameraRequest,
     ),
     { store, settledScale } = camera;
@@ -119,7 +120,11 @@ export function Rack2D(props: Rack2DProps) {
     handlers: {
       ...handlersOf(props),
       onDoubleClickBeside: at => {
-        if (contains(layout.caseBounds, onRack({ clientX: at.x, clientY: at.y }))) props.onOpenCase();
+        const point = onRack({ clientX: at.x, clientY: at.y }),
+          thing = [...(layout.things ?? [])].find(([id, bounds]) => id !== desk?.atHand && contains(bounds, point));
+        // A device is looked at closely; on a rack that is not a device's, nothing happens.
+        if (thing) desk?.onLookAt(thing[0]);
+        else if (contains(layout.caseBounds, point)) props.onOpenCase();
       },
     },
     pick,
@@ -263,7 +268,13 @@ export function Rack2D(props: Rack2DProps) {
           {/* What lies over the things steps back with the rack while one module is looked at. */}
           <g opacity={looksLike(stage.dusk.rack)}>
             {joined && (
-              <DeskWiring desk={desk!} joined={joined} things={layout.things!} shown={presentation.cables === 'all'} />
+              <DeskWiring
+                desk={desk!}
+                joined={joined}
+                things={layout.things!}
+                shown={presentation.cables === 'all'}
+                lit={cables.lit}
+              />
             )}
             {board && <ThingNames names={namedThings(desk!, board, props.showRulers)} px={scaled(1) / settledScale} />}
           </g>

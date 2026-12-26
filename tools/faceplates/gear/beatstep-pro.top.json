@@ -1,0 +1,1410 @@
+{
+  "variants": {
+    "arturia/beatstep-pro.top": {
+      "panel": "#1c1d1f",
+      "ink": "#eef0f2",
+      "black": "#141517",
+      "grey": "#4c545a",
+      "green": "#17a886",
+      "yellow": "#f5d414",
+      "purple": "#9a77cf",
+      "blue": "#6f9fd8",
+      "plate": "#343c43",
+      "window": "#0c0d0f",
+      "slot": "#050506",
+      "soft": "#8c9096",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 31.2,
+      "y": 22.5,
+      "w": 3.4,
+      "h": 1.9,
+      "color": "#3a3c40",
+      "shape": "square"
+    },
+    {
+      "x": 38.7,
+      "y": 22.5,
+      "w": 3.4,
+      "h": 1.9,
+      "color": "#3a3c40",
+      "shape": "square"
+    },
+    {
+      "x": 45.9,
+      "y": 22.5,
+      "w": 3.4,
+      "h": 1.9,
+      "color": "#3a3c40",
+      "shape": "square"
+    },
+    {
+      "x": 53.4,
+      "y": 22.5,
+      "w": 3.4,
+      "h": 1.9,
+      "color": "#3a3c40",
+      "shape": "square"
+    },
+    {
+      "x": 36.9,
+      "y": 112.4,
+      "w": 3.4,
+      "h": 1.9,
+      "color": "#3a3c40",
+      "shape": "square"
+    },
+    {
+      "x": 44.1,
+      "y": 112.4,
+      "w": 3.4,
+      "h": 1.9,
+      "color": "#3a3c40",
+      "shape": "square"
+    },
+    {
+      "x": 51.3,
+      "y": 112.4,
+      "w": 3.4,
+      "h": 1.9,
+      "color": "#3a3c40",
+      "shape": "square"
+    },
+    {
+      "x": 58.8,
+      "y": 112.4,
+      "w": 3.4,
+      "h": 1.9,
+      "color": "#3a3c40",
+      "shape": "square"
+    },
+    {
+      "x": 132.8,
+      "y": 17.4,
+      "w": 3.4,
+      "h": 1.9,
+      "color": "#3a3c40",
+      "shape": "square"
+    },
+    {
+      "x": 132.8,
+      "y": 22.5,
+      "w": 3.4,
+      "h": 1.9,
+      "color": "#3a3c40",
+      "shape": "square"
+    },
+    {
+      "x": 132.8,
+      "y": 48.3,
+      "w": 3.4,
+      "h": 1.9,
+      "color": "#3a3c40",
+      "shape": "square"
+    },
+    {
+      "x": 132.8,
+      "y": 53.4,
+      "w": 3.4,
+      "h": 1.9,
+      "color": "#3a3c40",
+      "shape": "square"
+    },
+    {
+      "x": 132.8,
+      "y": 58.5,
+      "w": 3.4,
+      "h": 1.9,
+      "color": "#3a3c40",
+      "shape": "square"
+    },
+    {
+      "x": 132.8,
+      "y": 84.0,
+      "w": 3.4,
+      "h": 1.9,
+      "color": "#3a3c40",
+      "shape": "square"
+    },
+    {
+      "x": 132.8,
+      "y": 89.1,
+      "w": 3.4,
+      "h": 1.9,
+      "color": "#3a3c40",
+      "shape": "square"
+    },
+    {
+      "x": 132.8,
+      "y": 94.2,
+      "w": 3.4,
+      "h": 1.9,
+      "color": "#3a3c40",
+      "shape": "square"
+    },
+    {
+      "x": 132.8,
+      "y": 119.9,
+      "w": 3.4,
+      "h": 1.9,
+      "color": "#3a3c40",
+      "shape": "square"
+    },
+    {
+      "x": 132.8,
+      "y": 125.0,
+      "w": 3.4,
+      "h": 1.9,
+      "color": "#3a3c40",
+      "shape": "square"
+    },
+    {
+      "x": 132.8,
+      "y": 130.1,
+      "w": 3.4,
+      "h": 1.9,
+      "color": "#3a3c40",
+      "shape": "square"
+    }
+  ],
+  "print": [
+    {
+      "box": [92.7, 0.3, 53.7, 44.7],
+      "fill": "$grey",
+      "color": "$grey"
+    },
+    {
+      "box": [92.7, 45.0, 53.7, 35.7],
+      "fill": "$green",
+      "color": "$green"
+    },
+    {
+      "box": [92.7, 80.7, 53.7, 35.7],
+      "fill": "$yellow",
+      "color": "$yellow"
+    },
+    {
+      "box": [92.7, 116.3, 53.7, 44.4],
+      "fill": "$purple",
+      "color": "$purple"
+    },
+    {
+      "box": [152.3, 9.9, 253.1, 51.0],
+      "fill": "$plate",
+      "radius": 1.0,
+      "color": "$plate"
+    },
+    {
+      "box": [8.7, 32.4, 78.3, 27.0],
+      "fill": "$window",
+      "radius": 1.0,
+      "color": "$window"
+    },
+    {
+      "box": [7.8, 89.1, 80.1, 17.1],
+      "fill": "$plate",
+      "radius": 1.0,
+      "color": "$plate"
+    },
+    {
+      "box": [7.8, 109.7, 80.1, 17.7],
+      "fill": "$plate",
+      "radius": 1.0,
+      "color": "$plate"
+    },
+    {
+      "ring": [165.2, 21.9],
+      "r": 9.3
+    },
+    {
+      "text": "1",
+      "at": [155.6, 28.5],
+      "cap": 1.6,
+      "length": 1.2
+    },
+    {
+      "ring": [197.6, 21.9],
+      "r": 9.3
+    },
+    {
+      "text": "2",
+      "at": [188.0, 28.5],
+      "cap": 1.6,
+      "length": 1.2
+    },
+    {
+      "ring": [230.0, 21.9],
+      "r": 9.3
+    },
+    {
+      "text": "3",
+      "at": [220.4, 28.5],
+      "cap": 1.6,
+      "length": 1.2
+    },
+    {
+      "ring": [262.4, 21.9],
+      "r": 9.3
+    },
+    {
+      "text": "4",
+      "at": [252.8, 28.5],
+      "cap": 1.6,
+      "length": 1.2
+    },
+    {
+      "ring": [294.8, 21.9],
+      "r": 9.3
+    },
+    {
+      "text": "5",
+      "at": [285.2, 28.5],
+      "cap": 1.6,
+      "length": 1.2
+    },
+    {
+      "ring": [327.1, 21.9],
+      "r": 9.3
+    },
+    {
+      "text": "6",
+      "at": [317.5, 28.5],
+      "cap": 1.6,
+      "length": 1.2
+    },
+    {
+      "ring": [359.8, 21.9],
+      "r": 9.3
+    },
+    {
+      "text": "7",
+      "at": [350.2, 28.5],
+      "cap": 1.6,
+      "length": 1.2
+    },
+    {
+      "ring": [392.2, 21.9],
+      "r": 9.3
+    },
+    {
+      "text": "8",
+      "at": [382.6, 28.5],
+      "cap": 1.6,
+      "length": 1.2
+    },
+    {
+      "ring": [165.2, 48.9],
+      "r": 9.3
+    },
+    {
+      "text": "9",
+      "at": [155.6, 55.5],
+      "cap": 1.6,
+      "length": 1.2
+    },
+    {
+      "ring": [197.6, 48.9],
+      "r": 9.3
+    },
+    {
+      "text": "10",
+      "at": [188.0, 55.5],
+      "cap": 1.6,
+      "length": 2.5
+    },
+    {
+      "ring": [230.0, 48.9],
+      "r": 9.3
+    },
+    {
+      "text": "11",
+      "at": [220.4, 55.5],
+      "cap": 1.6,
+      "length": 2.5
+    },
+    {
+      "ring": [262.4, 48.9],
+      "r": 9.3
+    },
+    {
+      "text": "12",
+      "at": [252.8, 55.5],
+      "cap": 1.6,
+      "length": 2.5
+    },
+    {
+      "ring": [294.8, 48.9],
+      "r": 9.3
+    },
+    {
+      "text": "13",
+      "at": [285.2, 55.5],
+      "cap": 1.6,
+      "length": 2.5
+    },
+    {
+      "ring": [327.1, 48.9],
+      "r": 9.3
+    },
+    {
+      "text": "14",
+      "at": [317.5, 55.5],
+      "cap": 1.6,
+      "length": 2.5
+    },
+    {
+      "ring": [359.8, 48.9],
+      "r": 9.3
+    },
+    {
+      "text": "15",
+      "at": [350.2, 55.5],
+      "cap": 1.6,
+      "length": 2.5
+    },
+    {
+      "ring": [392.2, 48.9],
+      "r": 9.3
+    },
+    {
+      "text": "16",
+      "at": [382.6, 55.5],
+      "cap": 1.6,
+      "length": 2.5
+    },
+    {
+      "line": [
+        [164.3, 35.4],
+        [392.5, 35.4]
+      ],
+      "weight": "rule",
+      "color": "$black"
+    },
+    {
+      "line": [
+        [278.6, 20.4],
+        [278.6, 48.9]
+      ],
+      "weight": "rule",
+      "color": "$black"
+    },
+    {
+      "text": "Set 1",
+      "at": [214.4, 11.4],
+      "cap": 1.8,
+      "length": 7.0
+    },
+    {
+      "text": "Set 2",
+      "at": [343.0, 11.4],
+      "cap": 1.8,
+      "length": 7.0
+    },
+    {
+      "text": "Set 3",
+      "at": [214.4, 59.7],
+      "cap": 1.8,
+      "length": 7.0
+    },
+    {
+      "text": "Set 4",
+      "at": [343.0, 59.7],
+      "cap": 1.8,
+      "length": 7.0
+    },
+    {
+      "text": "1",
+      "at": [158.3, 71.7],
+      "cap": 1.7,
+      "length": 1.2,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "line": [
+        [155.0, 75.6],
+        [161.6, 75.6]
+      ],
+      "weight": "heavy",
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "2",
+      "at": [174.4, 71.7],
+      "cap": 1.7,
+      "length": 1.2,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "3",
+      "at": [190.5, 71.7],
+      "cap": 1.7,
+      "length": 1.2,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "4",
+      "at": [206.6, 71.7],
+      "cap": 1.7,
+      "length": 1.2,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "5",
+      "at": [222.7, 71.7],
+      "cap": 1.7,
+      "length": 1.2,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "line": [
+        [219.4, 75.6],
+        [226.0, 75.6]
+      ],
+      "weight": "heavy",
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "6",
+      "at": [238.8, 71.7],
+      "cap": 1.7,
+      "length": 1.2,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "7",
+      "at": [254.9, 71.7],
+      "cap": 1.7,
+      "length": 1.2,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "8",
+      "at": [271.0, 71.7],
+      "cap": 1.7,
+      "length": 1.2,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "9",
+      "at": [287.1, 71.7],
+      "cap": 1.7,
+      "length": 1.2,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "line": [
+        [283.8, 75.6],
+        [290.4, 75.6]
+      ],
+      "weight": "heavy",
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "10",
+      "at": [303.2, 71.7],
+      "cap": 1.7,
+      "length": 2.4,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "11",
+      "at": [319.3, 71.7],
+      "cap": 1.7,
+      "length": 2.4,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "12",
+      "at": [335.3, 71.7],
+      "cap": 1.7,
+      "length": 2.4,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "13",
+      "at": [351.4, 71.7],
+      "cap": 1.7,
+      "length": 2.4,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "line": [
+        [348.1, 75.6],
+        [354.7, 75.6]
+      ],
+      "weight": "heavy",
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "14",
+      "at": [367.5, 71.7],
+      "cap": 1.7,
+      "length": 2.4,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "15",
+      "at": [383.6, 71.7],
+      "cap": 1.7,
+      "length": 2.4,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "16",
+      "at": [399.7, 71.7],
+      "cap": 1.7,
+      "length": 2.4,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "Clear Ptn",
+      "at": [151.4, 81.9],
+      "cap": 1.7,
+      "length": 11.9,
+      "align": "start"
+    },
+    {
+      "text": "C\u266f",
+      "at": [153.5, 117.5],
+      "cap": 1.8,
+      "length": 2.8,
+      "align": "start"
+    },
+    {
+      "text": "Chromatic",
+      "at": [176.9, 117.5],
+      "cap": 1.6,
+      "length": 10.1,
+      "align": "end"
+    },
+    {
+      "text": "D\u266f",
+      "at": [185.9, 117.5],
+      "cap": 1.8,
+      "length": 2.8,
+      "align": "start"
+    },
+    {
+      "text": "Major",
+      "at": [209.3, 117.5],
+      "cap": 1.6,
+      "length": 5.6,
+      "align": "end"
+    },
+    {
+      "text": "Minor",
+      "at": [241.7, 117.5],
+      "cap": 1.6,
+      "length": 5.6,
+      "align": "end"
+    },
+    {
+      "text": "F\u266f",
+      "at": [250.7, 117.5],
+      "cap": 1.8,
+      "length": 2.8,
+      "align": "start"
+    },
+    {
+      "text": "Dorian",
+      "at": [274.1, 117.5],
+      "cap": 1.6,
+      "length": 6.7,
+      "align": "end"
+    },
+    {
+      "text": "G\u266f",
+      "at": [283.1, 117.5],
+      "cap": 1.8,
+      "length": 2.8,
+      "align": "start"
+    },
+    {
+      "text": "Mixolydian",
+      "at": [306.4, 117.5],
+      "cap": 1.6,
+      "length": 11.2,
+      "align": "end"
+    },
+    {
+      "text": "A\u266f",
+      "at": [315.4, 117.5],
+      "cap": 1.8,
+      "length": 2.8,
+      "align": "start"
+    },
+    {
+      "text": "Harm Minor",
+      "at": [338.8, 117.5],
+      "cap": 1.6,
+      "length": 11.2,
+      "align": "end"
+    },
+    {
+      "text": "OCT -",
+      "at": [348.1, 117.5],
+      "cap": 1.8,
+      "length": 7.0,
+      "align": "start"
+    },
+    {
+      "text": "Blues",
+      "at": [371.5, 117.5],
+      "cap": 1.6,
+      "length": 5.6,
+      "align": "end"
+    },
+    {
+      "text": "OCT +",
+      "at": [380.5, 117.5],
+      "cap": 1.8,
+      "length": 7.0,
+      "align": "start"
+    },
+    {
+      "text": "User",
+      "at": [403.9, 117.5],
+      "cap": 1.6,
+      "length": 4.5,
+      "align": "end"
+    },
+    {
+      "text": "C",
+      "at": [153.5, 153.5],
+      "cap": 1.8,
+      "length": 1.4,
+      "align": "start"
+    },
+    {
+      "text": "Forward",
+      "at": [176.9, 153.5],
+      "cap": 1.6,
+      "length": 7.8,
+      "align": "end"
+    },
+    {
+      "text": "D",
+      "at": [185.9, 153.5],
+      "cap": 1.8,
+      "length": 1.4,
+      "align": "start"
+    },
+    {
+      "text": "Reverse",
+      "at": [209.3, 153.5],
+      "cap": 1.6,
+      "length": 7.8,
+      "align": "end"
+    },
+    {
+      "text": "E",
+      "at": [218.3, 153.5],
+      "cap": 1.8,
+      "length": 1.4,
+      "align": "start"
+    },
+    {
+      "text": "Alternate",
+      "at": [241.7, 153.5],
+      "cap": 1.6,
+      "length": 10.1,
+      "align": "end"
+    },
+    {
+      "text": "F",
+      "at": [250.7, 153.5],
+      "cap": 1.8,
+      "length": 1.4,
+      "align": "start"
+    },
+    {
+      "text": "Triplet",
+      "at": [274.1, 153.5],
+      "cap": 1.6,
+      "length": 7.8,
+      "align": "end"
+    },
+    {
+      "text": "G",
+      "at": [283.1, 153.5],
+      "cap": 1.8,
+      "length": 1.4,
+      "align": "start"
+    },
+    {
+      "text": "1/4",
+      "at": [306.4, 153.5],
+      "cap": 1.6,
+      "length": 3.4,
+      "align": "end"
+    },
+    {
+      "text": "A",
+      "at": [315.4, 153.5],
+      "cap": 1.8,
+      "length": 1.4,
+      "align": "start"
+    },
+    {
+      "text": "1/8",
+      "at": [338.8, 153.5],
+      "cap": 1.6,
+      "length": 3.4,
+      "align": "end"
+    },
+    {
+      "text": "B",
+      "at": [348.1, 153.5],
+      "cap": 1.8,
+      "length": 1.4,
+      "align": "start"
+    },
+    {
+      "text": "1/16",
+      "at": [371.5, 153.5],
+      "cap": 1.6,
+      "length": 4.5,
+      "align": "end"
+    },
+    {
+      "text": "C",
+      "at": [380.5, 153.5],
+      "cap": 1.8,
+      "length": 1.4,
+      "align": "start"
+    },
+    {
+      "text": "1/32",
+      "at": [403.9, 153.5],
+      "cap": 1.6,
+      "length": 4.5,
+      "align": "end"
+    },
+    {
+      "text": "SYNC",
+      "at": [15.9, 24.3],
+      "cap": 1.6,
+      "length": 4.5,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "INT",
+      "at": [31.2, 26.4],
+      "cap": 1.4,
+      "length": 2.9
+    },
+    {
+      "text": "USB",
+      "at": [38.7, 26.4],
+      "cap": 1.4,
+      "length": 2.9
+    },
+    {
+      "text": "MIDI",
+      "at": [45.9, 26.4],
+      "cap": 1.4,
+      "length": 3.9
+    },
+    {
+      "text": "CLK",
+      "at": [53.4, 26.4],
+      "cap": 1.4,
+      "length": 2.9
+    },
+    {
+      "text": "TEMPO / VALUE",
+      "at": [24.6, 56.7],
+      "cap": 1.6,
+      "length": 16.2,
+      "color": "$ink"
+    },
+    {
+      "text": "RATE / FINE",
+      "at": [47.7, 56.7],
+      "cap": 1.6,
+      "length": 13.7
+    },
+    {
+      "text": "TAP / METRO",
+      "at": [72.0, 56.7],
+      "cap": 1.6,
+      "length": 13.7
+    },
+    {
+      "ring": [15.9, 74.7],
+      "r": 9.3
+    },
+    {
+      "text": "SWING",
+      "at": [15.9, 86.1],
+      "cap": 1.6,
+      "length": 6.2
+    },
+    {
+      "ring": [47.7, 74.7],
+      "r": 9.3
+    },
+    {
+      "text": "RANDOMNESS",
+      "at": [47.7, 86.1],
+      "cap": 1.6,
+      "length": 12.5
+    },
+    {
+      "ring": [79.2, 74.7],
+      "r": 9.3
+    },
+    {
+      "text": "PROBABILITY",
+      "at": [79.2, 86.1],
+      "cap": 1.6,
+      "length": 13.7
+    },
+    {
+      "text": "CURRENT",
+      "at": [32.1, 65.7],
+      "cap": 1.4,
+      "length": 7.6
+    },
+    {
+      "text": "TRACK",
+      "at": [32.1, 68.7],
+      "cap": 1.4,
+      "length": 5.5
+    },
+    {
+      "line": [
+        [25.5, 74.7],
+        [27.6, 74.7]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [36.6, 74.7],
+        [38.7, 74.7]
+      ],
+      "weight": "rule"
+    },
+    {
+      "text": "CURRENT",
+      "at": [63.6, 65.7],
+      "cap": 1.4,
+      "length": 7.6
+    },
+    {
+      "text": "TRACK",
+      "at": [63.6, 68.7],
+      "cap": 1.4,
+      "length": 5.5
+    },
+    {
+      "line": [
+        [57.0, 74.7],
+        [59.1, 74.7]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [68.1, 74.7],
+        [70.2, 74.7]
+      ],
+      "weight": "rule"
+    },
+    {
+      "text": "1/4",
+      "at": [18.9, 96.0],
+      "cap": 2.0,
+      "length": 4.7,
+      "over": true
+    },
+    {
+      "text": "1/8",
+      "at": [38.4, 96.0],
+      "cap": 2.0,
+      "length": 4.7,
+      "over": true
+    },
+    {
+      "line": [
+        [28.3, 90.9],
+        [28.3, 101.0]
+      ],
+      "weight": "hair",
+      "over": true
+    },
+    {
+      "text": "1/16",
+      "at": [57.9, 96.0],
+      "cap": 2.0,
+      "length": 6.2,
+      "over": true
+    },
+    {
+      "line": [
+        [47.8, 90.9],
+        [47.8, 101.0]
+      ],
+      "weight": "hair",
+      "over": true
+    },
+    {
+      "text": "1/32",
+      "at": [77.4, 96.0],
+      "cap": 2.0,
+      "length": 6.2,
+      "over": true
+    },
+    {
+      "line": [
+        [67.4, 90.9],
+        [67.4, 101.0]
+      ],
+      "weight": "hair",
+      "over": true
+    },
+    {
+      "text": "SLOWER",
+      "at": [9.9, 104.3],
+      "cap": 1.4,
+      "length": 6.6,
+      "align": "start"
+    },
+    {
+      "text": "ROLLER / LOOPER",
+      "at": [47.7, 104.3],
+      "cap": 1.4,
+      "length": 16.4
+    },
+    {
+      "text": "FASTER",
+      "at": [86.1, 104.3],
+      "cap": 1.4,
+      "length": 6.6,
+      "align": "end"
+    },
+    {
+      "text": "TRNS LNK",
+      "at": [16.2, 114.2],
+      "cap": 1.4,
+      "length": 7.8,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "PRST LNK",
+      "at": [16.2, 123.2],
+      "cap": 1.4,
+      "length": 7.8,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "16",
+      "at": [36.9, 116.0],
+      "cap": 1.4,
+      "length": 2.2
+    },
+    {
+      "text": "32",
+      "at": [44.1, 116.0],
+      "cap": 1.4,
+      "length": 2.2
+    },
+    {
+      "text": "48",
+      "at": [51.3, 116.0],
+      "cap": 1.4,
+      "length": 2.2
+    },
+    {
+      "text": "64",
+      "at": [58.8, 116.0],
+      "cap": 1.4,
+      "length": 2.2
+    },
+    {
+      "text": "<<",
+      "at": [37.5, 123.2],
+      "cap": 1.6,
+      "length": 2.2,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": ">>",
+      "at": [58.5, 123.2],
+      "cap": 1.6,
+      "length": 2.2,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "CHAN",
+      "at": [79.5, 114.2],
+      "cap": 1.4,
+      "length": 3.9,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "LST STEP",
+      "at": [79.5, 123.2],
+      "cap": 1.4,
+      "length": 7.8,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "SHIFT",
+      "at": [16.2, 142.7],
+      "cap": 1.8,
+      "length": 7.0,
+      "over": true
+    },
+    {
+      "ring": [37.5, 142.7],
+      "r": 1.7,
+      "fill": "$black",
+      "color": "$black",
+      "over": true
+    },
+    {
+      "box": [56.9, 141.1, 3.2, 3.2],
+      "fill": "$black",
+      "color": "$black",
+      "over": true
+    },
+    {
+      "shape": [
+        [80.4, 140.7],
+        [83.8, 142.7],
+        [80.4, 144.7]
+      ],
+      "fill": "$black",
+      "color": "$black",
+      "over": true
+    },
+    {
+      "line": [
+        [76.8, 140.7],
+        [76.8, 144.7]
+      ],
+      "weight": "heavy",
+      "color": "$black",
+      "over": true
+    },
+    {
+      "line": [
+        [78.3, 140.7],
+        [78.3, 144.7]
+      ],
+      "weight": "heavy",
+      "color": "$black",
+      "over": true
+    },
+    {
+      "box": [95.1, 11.1, 30.0, 12.6],
+      "fill": "$window",
+      "color": "$window"
+    },
+    {
+      "box": [95.1, 47.1, 30.0, 12.6],
+      "fill": "$window",
+      "color": "$window"
+    },
+    {
+      "box": [95.1, 82.8, 30.0, 12.6],
+      "fill": "$window",
+      "color": "$window"
+    },
+    {
+      "box": [95.1, 118.4, 30.0, 12.6],
+      "fill": "$window",
+      "color": "$window"
+    },
+    {
+      "text": "PROJECT",
+      "at": [109.7, 30.9],
+      "cap": 1.6,
+      "length": 7.8,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "CONTROL MODE",
+      "at": [109.7, 39.9],
+      "cap": 1.4,
+      "length": 11.8,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "KNOBS",
+      "at": [137.6, 30.9],
+      "cap": 1.4,
+      "length": 4.9,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "SAVE",
+      "at": [137.6, 39.9],
+      "cap": 1.4,
+      "length": 3.9,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "CC",
+      "at": [135.2, 17.4],
+      "cap": 1.3,
+      "length": 1.7,
+      "align": "start"
+    },
+    {
+      "text": "MCU/HUI",
+      "at": [135.2, 22.5],
+      "cap": 1.3,
+      "length": 5.9,
+      "align": "start"
+    },
+    {
+      "text": "PITCH",
+      "at": [135.2, 48.3],
+      "cap": 1.3,
+      "length": 4.5,
+      "align": "start",
+      "color": "$ink"
+    },
+    {
+      "text": "VELO",
+      "at": [135.2, 53.4],
+      "cap": 1.3,
+      "length": 3.6,
+      "align": "start",
+      "color": "$ink"
+    },
+    {
+      "text": "GATE",
+      "at": [135.2, 58.5],
+      "cap": 1.3,
+      "length": 3.6,
+      "align": "start",
+      "color": "$ink"
+    },
+    {
+      "text": "<",
+      "at": [101.3, 66.6],
+      "cap": 1.6,
+      "length": 1.1,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": ">",
+      "at": [117.8, 66.6],
+      "cap": 1.6,
+      "length": 1.1,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "KNOBS",
+      "at": [137.6, 66.6],
+      "cap": 1.4,
+      "length": 4.9,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "SEQUENCER 1",
+      "at": [109.7, 75.6],
+      "cap": 1.5,
+      "length": 11.5,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "MUTE",
+      "at": [137.6, 75.6],
+      "cap": 1.4,
+      "length": 3.9,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "PITCH",
+      "at": [135.2, 84.0],
+      "cap": 1.3,
+      "length": 4.5,
+      "align": "start",
+      "color": "$black"
+    },
+    {
+      "text": "VELO",
+      "at": [135.2, 89.1],
+      "cap": 1.3,
+      "length": 3.6,
+      "align": "start",
+      "color": "$black"
+    },
+    {
+      "text": "GATE",
+      "at": [135.2, 94.2],
+      "cap": 1.3,
+      "length": 3.6,
+      "align": "start",
+      "color": "$black"
+    },
+    {
+      "text": "<",
+      "at": [101.3, 102.2],
+      "cap": 1.6,
+      "length": 1.1,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": ">",
+      "at": [117.8, 102.2],
+      "cap": 1.6,
+      "length": 1.1,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "KNOBS",
+      "at": [137.6, 102.2],
+      "cap": 1.4,
+      "length": 4.9,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "SEQUENCER 2",
+      "at": [109.7, 111.2],
+      "cap": 1.5,
+      "length": 11.5,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "MUTE",
+      "at": [137.6, 111.2],
+      "cap": 1.4,
+      "length": 3.9,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "SHIFT",
+      "at": [135.2, 119.9],
+      "cap": 1.3,
+      "length": 4.5,
+      "align": "start",
+      "color": "$ink"
+    },
+    {
+      "text": "VELO",
+      "at": [135.2, 125.0],
+      "cap": 1.3,
+      "length": 3.6,
+      "align": "start",
+      "color": "$ink"
+    },
+    {
+      "text": "GATE",
+      "at": [135.2, 130.1],
+      "cap": 1.3,
+      "length": 3.6,
+      "align": "start",
+      "color": "$ink"
+    },
+    {
+      "text": "<",
+      "at": [101.3, 138.2],
+      "cap": 1.6,
+      "length": 1.1,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": ">",
+      "at": [117.8, 138.2],
+      "cap": 1.6,
+      "length": 1.1,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "KNOBS",
+      "at": [137.6, 138.2],
+      "cap": 1.4,
+      "length": 4.9,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "DRUM",
+      "at": [109.7, 147.2],
+      "cap": 1.5,
+      "length": 4.2,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "MUTE",
+      "at": [137.6, 147.2],
+      "cap": 1.4,
+      "length": 3.9,
+      "color": "$black",
+      "over": true
+    },
+    {
+      "text": "Arturia",
+      "at": [9.3, 9.9],
+      "cap": 3.4,
+      "length": 22,
+      "align": "start"
+    }
+  ]
+}

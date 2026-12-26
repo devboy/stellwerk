@@ -97,6 +97,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     change: editing.change,
     changeDesk: editing.changeDesk,
     canChange,
+    in3D: view === '3D',
   });
   // What is only looked at takes the place of one's own desk.
   const desk = lookedAt ? { ...ownDesk, scene: lookedAt } : ownDesk;
@@ -177,7 +178,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
         },
         undo: () => fromHand(editing.undo),
         redo: () => fromHand(editing.redo),
-        undoWith: store.undoWith,
+        deletedRacks: store.deletedRacks,
         document,
         deskId: ownDesk.scene && !shown ? (store.desk?.desk.id ?? null) : null,
         reload: load,
@@ -190,6 +191,11 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
           openSheet('library:import');
         },
         changeTogether: step => editing.changeDesk(operations => operations.changeTogether(step)),
+        around: desk.around,
+        changeCables: (rack, ops, title) =>
+          editing.changeDesk(operations =>
+            rack ? operations.changeBoth(rack, ops, title) : operations.changeDesk(ops, title),
+          ),
         openDocument(next) {
           hand.putBack();
           select(NOTHING);

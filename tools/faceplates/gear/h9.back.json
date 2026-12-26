@@ -1,0 +1,193 @@
+{
+  "variants": {
+    "eventide/h9.back": {
+      "panel": "#eeeeec",
+      "ink": "#3a3b40",
+      "inset": "#17171a",
+      "pale": "#c9cbce",
+      "off": "#5b2326",
+      "ring": "#2c1b1e",
+      "steel": "#c3c5c8",
+      "nut": "#97999d",
+      "finish": "satin"
+    }
+  },
+  "maker": "Eventide",
+  "name": "H9",
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "print": [
+    {
+      "box": [10.2, 14.6, 97.6, 31.4],
+      "fill": "$inset",
+      "color": "$inset",
+      "radius": 1.5,
+      "free": true
+    },
+    {
+      "text": "Input",
+      "at": [27.8, 19.2],
+      "cap": 2.0,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [19.0, 20.9],
+        [42.3, 20.9]
+      ],
+      "weight": 0.25,
+      "color": "$pale"
+    },
+    {
+      "text": "Output",
+      "at": [61.1, 19.2],
+      "cap": 2.0,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [52.3, 20.9],
+        [75.2, 20.9]
+      ],
+      "weight": 0.25,
+      "color": "$pale"
+    },
+    {
+      "text": "1",
+      "at": [24.9, 23.3],
+      "cap": 2.0,
+      "color": "$pale"
+    },
+    {
+      "text": "2",
+      "at": [41.4, 23.3],
+      "cap": 2.0,
+      "color": "$pale"
+    },
+    {
+      "text": "1",
+      "at": [57.7, 23.3],
+      "cap": 2.0,
+      "color": "$pale"
+    },
+    {
+      "text": "2",
+      "at": [74.3, 23.3],
+      "cap": 2.0,
+      "color": "$pale"
+    },
+    {
+      "text": "EXP",
+      "at": [86.4, 23.3],
+      "cap": 2.0,
+      "color": "$pale"
+    },
+    {
+      "text": "USB",
+      "at": [90.0, 18.2],
+      "cap": 2.0,
+      "color": "$pale"
+    },
+    {
+      "box": [95.0, 29.9, 9.2, 9.6],
+      "fill": "$inset",
+      "color": "$pale",
+      "weight": 0.2,
+      "radius": 0.6
+    },
+    {
+      "ring": [99.6, 34.7],
+      "r": 3.0,
+      "color": "$pale"
+    },
+    {
+      "ring": [99.6, 34.7],
+      "r": 1.0,
+      "fill": "$pale",
+      "color": "$pale"
+    },
+    {
+      "ring": [77.6, 43.6],
+      "r": 1.0,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [78.6, 43.6],
+        [80.2, 43.6]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "ring": [81.2, 43.6],
+      "r": 1.0,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [82.2, 43.6],
+        [83.8, 43.6]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "ring": [84.8, 43.6],
+      "r": 1.0,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [77.1, 43.6],
+        [78.1, 43.6]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [84.3, 43.6],
+        [85.3, 43.6]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [84.8, 43.1],
+        [84.8, 44.1]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "dot": [81.2, 43.6],
+      "r": 0.3,
+      "color": "$pale"
+    },
+    {
+      "text": "9-12 V DC",
+      "at": [92.0, 42.6],
+      "cap": 1.5,
+      "color": "$pale"
+    },
+    {
+      "text": "4.5 W",
+      "at": [92.0, 45.0],
+      "cap": 1.5,
+      "color": "$pale"
+    }
+  ],
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ]
+}

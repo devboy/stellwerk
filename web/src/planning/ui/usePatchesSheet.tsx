@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { IconButton, Swatch } from '../../design';
 import type { Action, Workbench } from '../../workbench/api';
-import { placePatch } from '../model/savedPatch';
+import { cableCount, placePatch } from '../model/savedPatch';
 import { deletedOnes } from '../model/workspace';
 import type { Leftovers, Planner } from '../usePlanner';
 import { PatchesSheet } from './PatchesSheet';
@@ -67,12 +67,12 @@ export function usePatchesSheet(workbench: Workbench, planner: Planner | null) {
     [here, setHere] = useState<string | null>(null),
     [showDeleted, setShowDeleted] = useState(false);
   const isOpen = workbench.sheet === PATCHES,
-    { project } = workbench,
+    { project, around } = workbench,
     wanted = useRested(here),
     seen = isOpen ? planner?.patches.find(patch => patch.id === wanted && patch !== planner.openPatch) : undefined;
   const shown = useMemo(
-    () => (seen ? { project: placePatch(project, seen).project, marks: [], name: seen.name } : null),
-    [project, seen],
+    () => (seen ? { project: placePatch(project, seen, around).project, marks: [], name: seen.name } : null),
+    [project, seen, around],
   );
   useScenery(workbench, isOpen, {
     shown,
@@ -84,7 +84,7 @@ export function usePatchesSheet(workbench: Workbench, planner: Planner | null) {
     { openSheet } = workbench,
     deleted = deletedOnes(planner.workspace).patches;
   const chosen = patches.find(({ id }) => id === here) ?? openPatch ?? patches[0],
-    cables = project.patch.connections.length;
+    cables = cableCount(project, around);
   const show = (next: Asking) => {
     if (!isOpen) {
       setHere(null);

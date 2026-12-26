@@ -1,0 +1,478 @@
+{
+  "id": "faderfox/uc4",
+  "manufacturer": "Faderfox",
+  "model": "UC4",
+  "description": "MIDI controller with 8 push encoders, 9 faders and 8 keys, USB and MIDI",
+  "kind": ["controller"],
+  "size": {
+    "widthMm": 105,
+    "heightMm": 70,
+    "depthMm": 180
+  },
+  "body": {
+    "widthMm": 105,
+    "depthMm": 180,
+    "heightMm": 48,
+    "frontHeightMm": 22,
+    "edgeMm": 3,
+    "color": "#161719"
+  },
+  "top": {
+    "finish": "black",
+    "ports": [],
+    "controls": [
+      {
+        "id": "encoder1",
+        "label": "Encoder 1",
+        "xMm": 13.0,
+        "yMm": 13.3,
+        "kind": "encoder",
+        "diameterMm": 13.5,
+        "color": "#1b1c1e",
+        "bodyColor": "#121315",
+        "grip": "fluted",
+        "mark": "none",
+        "faceShare": 0.75
+      },
+      {
+        "id": "encoder2",
+        "label": "Encoder 2",
+        "xMm": 39.2,
+        "yMm": 13.3,
+        "kind": "encoder",
+        "diameterMm": 13.5,
+        "color": "#1b1c1e",
+        "bodyColor": "#121315",
+        "grip": "fluted",
+        "mark": "none",
+        "faceShare": 0.75
+      },
+      {
+        "id": "encoder3",
+        "label": "Encoder 3",
+        "xMm": 65.4,
+        "yMm": 13.3,
+        "kind": "encoder",
+        "diameterMm": 13.5,
+        "color": "#1b1c1e",
+        "bodyColor": "#121315",
+        "grip": "fluted",
+        "mark": "none",
+        "faceShare": 0.75
+      },
+      {
+        "id": "encoder4",
+        "label": "Encoder 4",
+        "xMm": 91.5,
+        "yMm": 13.3,
+        "kind": "encoder",
+        "diameterMm": 13.5,
+        "color": "#1b1c1e",
+        "bodyColor": "#121315",
+        "grip": "fluted",
+        "mark": "none",
+        "faceShare": 0.75
+      },
+      {
+        "id": "encoder5",
+        "label": "Encoder 5",
+        "xMm": 13.0,
+        "yMm": 52.7,
+        "kind": "encoder",
+        "diameterMm": 13.5,
+        "color": "#1b1c1e",
+        "bodyColor": "#121315",
+        "grip": "fluted",
+        "mark": "none",
+        "faceShare": 0.75
+      },
+      {
+        "id": "encoder6",
+        "label": "Encoder 6",
+        "xMm": 39.2,
+        "yMm": 52.7,
+        "kind": "encoder",
+        "diameterMm": 13.5,
+        "color": "#1b1c1e",
+        "bodyColor": "#121315",
+        "grip": "fluted",
+        "mark": "none",
+        "faceShare": 0.75
+      },
+      {
+        "id": "encoder7",
+        "label": "Encoder 7",
+        "xMm": 65.4,
+        "yMm": 52.7,
+        "kind": "encoder",
+        "diameterMm": 13.5,
+        "color": "#1b1c1e",
+        "bodyColor": "#121315",
+        "grip": "fluted",
+        "mark": "none",
+        "faceShare": 0.75
+      },
+      {
+        "id": "encoder8",
+        "label": "Encoder 8",
+        "xMm": 91.5,
+        "yMm": 52.7,
+        "kind": "encoder",
+        "diameterMm": 13.5,
+        "color": "#1b1c1e",
+        "bodyColor": "#121315",
+        "grip": "fluted",
+        "mark": "none",
+        "faceShare": 0.75
+      },
+      {
+        "id": "fader1",
+        "label": "Fader 1",
+        "xMm": 10.3,
+        "yMm": 94.3,
+        "kind": "fader",
+        "min": 0,
+        "max": 127,
+        "default": 0,
+        "travelMm": 37.4,
+        "diameterMm": 2.2,
+        "capWidthMm": 8,
+        "capLengthMm": 5.5,
+        "color": "#1b1c1e",
+        "markColor": "#e8e8e8"
+      },
+      {
+        "id": "fader2",
+        "label": "Fader 2",
+        "xMm": 22.3,
+        "yMm": 94.3,
+        "kind": "fader",
+        "min": 0,
+        "max": 127,
+        "default": 0,
+        "travelMm": 37.4,
+        "diameterMm": 2.2,
+        "capWidthMm": 8,
+        "capLengthMm": 5.5,
+        "color": "#1b1c1e",
+        "markColor": "#e8e8e8"
+      },
+      {
+        "id": "fader3",
+        "label": "Fader 3",
+        "xMm": 34.5,
+        "yMm": 94.3,
+        "kind": "fader",
+        "min": 0,
+        "max": 127,
+        "default": 0,
+        "travelMm": 37.4,
+        "diameterMm": 2.2,
+        "capWidthMm": 8,
+        "capLengthMm": 5.5,
+        "color": "#1b1c1e",
+        "markColor": "#e8e8e8"
+      },
+      {
+        "id": "fader4",
+        "label": "Fader 4",
+        "xMm": 46.5,
+        "yMm": 94.3,
+        "kind": "fader",
+        "min": 0,
+        "max": 127,
+        "default": 0,
+        "travelMm": 37.4,
+        "diameterMm": 2.2,
+        "capWidthMm": 8,
+        "capLengthMm": 5.5,
+        "color": "#1b1c1e",
+        "markColor": "#e8e8e8"
+      },
+      {
+        "id": "fader5",
+        "label": "Fader 5",
+        "xMm": 58.5,
+        "yMm": 94.3,
+        "kind": "fader",
+        "min": 0,
+        "max": 127,
+        "default": 0,
+        "travelMm": 37.4,
+        "diameterMm": 2.2,
+        "capWidthMm": 8,
+        "capLengthMm": 5.5,
+        "color": "#1b1c1e",
+        "markColor": "#e8e8e8"
+      },
+      {
+        "id": "fader6",
+        "label": "Fader 6",
+        "xMm": 70.6,
+        "yMm": 94.3,
+        "kind": "fader",
+        "min": 0,
+        "max": 127,
+        "default": 0,
+        "travelMm": 37.4,
+        "diameterMm": 2.2,
+        "capWidthMm": 8,
+        "capLengthMm": 5.5,
+        "color": "#1b1c1e",
+        "markColor": "#e8e8e8"
+      },
+      {
+        "id": "fader7",
+        "label": "Fader 7",
+        "xMm": 82.6,
+        "yMm": 94.3,
+        "kind": "fader",
+        "min": 0,
+        "max": 127,
+        "default": 0,
+        "travelMm": 37.4,
+        "diameterMm": 2.2,
+        "capWidthMm": 8,
+        "capLengthMm": 5.5,
+        "color": "#1b1c1e",
+        "markColor": "#e8e8e8"
+      },
+      {
+        "id": "fader8",
+        "label": "Fader 8",
+        "xMm": 94.7,
+        "yMm": 94.3,
+        "kind": "fader",
+        "min": 0,
+        "max": 127,
+        "default": 0,
+        "travelMm": 37.4,
+        "diameterMm": 2.2,
+        "capWidthMm": 8,
+        "capLengthMm": 5.5,
+        "color": "#1b1c1e",
+        "markColor": "#e8e8e8"
+      },
+      {
+        "id": "fader9",
+        "label": "Fader 9",
+        "xMm": 52.9,
+        "yMm": 141.3,
+        "kind": "fader",
+        "axis": "horizontal",
+        "min": 0,
+        "max": 127,
+        "default": 64,
+        "travelMm": 35.0,
+        "diameterMm": 2.2,
+        "capWidthMm": 12,
+        "capLengthMm": 6,
+        "color": "#1b1c1e",
+        "markColor": "#e8e8e8"
+      },
+      {
+        "id": "edit",
+        "label": "Edit / setup",
+        "xMm": 17.0,
+        "yMm": 141.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.0,
+        "color": "#77787b",
+        "bezel": "#0a0b0c"
+      },
+      {
+        "id": "shift",
+        "label": "Shift",
+        "xMm": 88.5,
+        "yMm": 141.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.0,
+        "color": "#1d1e20",
+        "bezel": "#0a0b0c"
+      },
+      {
+        "id": "button1",
+        "label": "Button 1",
+        "xMm": 10.4,
+        "yMm": 161.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.2,
+        "color": "#7fbf9f",
+        "bezel": "#0a0b0c"
+      },
+      {
+        "id": "button2",
+        "label": "Button 2",
+        "xMm": 22.6,
+        "yMm": 161.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.2,
+        "color": "#7fbf9f",
+        "bezel": "#0a0b0c"
+      },
+      {
+        "id": "button3",
+        "label": "Button 3",
+        "xMm": 34.8,
+        "yMm": 161.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.2,
+        "color": "#7fbf9f",
+        "bezel": "#0a0b0c"
+      },
+      {
+        "id": "button4",
+        "label": "Button 4",
+        "xMm": 46.8,
+        "yMm": 161.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.2,
+        "color": "#7fbf9f",
+        "bezel": "#0a0b0c"
+      },
+      {
+        "id": "button5",
+        "label": "Button 5",
+        "xMm": 58.9,
+        "yMm": 161.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.2,
+        "color": "#7fbf9f",
+        "bezel": "#0a0b0c"
+      },
+      {
+        "id": "button6",
+        "label": "Button 6",
+        "xMm": 71.0,
+        "yMm": 161.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.2,
+        "color": "#7fbf9f",
+        "bezel": "#0a0b0c"
+      },
+      {
+        "id": "button7",
+        "label": "Button 7",
+        "xMm": 83.0,
+        "yMm": 161.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.2,
+        "color": "#7fbf9f",
+        "bezel": "#0a0b0c"
+      },
+      {
+        "id": "button8",
+        "label": "Button 8",
+        "xMm": 95.1,
+        "yMm": 161.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.2,
+        "color": "#7fbf9f",
+        "bezel": "#0a0b0c"
+      }
+    ],
+    "screens": [
+      {
+        "x": 37.4,
+        "y": 27.7,
+        "width": 30.8,
+        "height": 10.7,
+        "color": "#2a1214"
+      }
+    ]
+  },
+  "back": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "midiIn",
+        "label": "MIDI in",
+        "xMm": 26.4,
+        "yMm": 10.5,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 5.5,
+        "color": "#141517",
+        "midiType": "B"
+      },
+      {
+        "id": "usb",
+        "label": "USB",
+        "xMm": 52.5,
+        "yMm": 29.5,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB / MIDI",
+        "diameterMm": 12,
+        "socket": "usb-b",
+        "turnDeg": 90
+      },
+      {
+        "id": "midiOut",
+        "label": "MIDI out",
+        "xMm": 78.8,
+        "yMm": 10.5,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 5.5,
+        "color": "#141517",
+        "midiType": "B"
+      }
+    ],
+    "controls": [],
+    "screwHeads": [
+      {
+        "x": 29,
+        "y": 26.5,
+        "diameterMm": 5.5,
+        "color": "#2c2d30",
+        "drive": "hex"
+      },
+      {
+        "x": 76,
+        "y": 26.5,
+        "diameterMm": 5.5,
+        "color": "#2c2d30",
+        "drive": "hex"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://www.faderfox.de/uc4.html",
+      "label": "Maker's product page: 180 x 105 x 70 mm, type B MIDI adapter enclosed"
+    },
+    {
+      "url": "http://www.faderfox.de/PDF/UC4%20Manual%20V03.PDF",
+      "label": "Manual V03: controls, MIDI in and out, 3.5 mm adapter, USB"
+    },
+    {
+      "url": "https://cdm.link/best-little-midi-fader-knob-box-just-got-better",
+      "label": "CDM, UC4: top and angled photos (places and case heights measured)"
+    },
+    {
+      "url": "http://faderfox.de/accessories.html",
+      "label": "Maker's accessories: type B MIDI adapter for this generation"
+    },
+    {
+      "url": "https://web.archive.org/web/20250616154956/https://nightlife-electronics.com/en-us/products/faderfox-uc4-used",
+      "label": "Dealer's photo of the back of a used UC4: USB-B socket turned upright, MIDI jacks, two screws, no lettering (places measured)"
+    },
+    {
+      "url": "https://www.musiker-board.de/threads/review-faderfox-uc4-usb-midi-controller.731596",
+      "label": "Owner's review of the UC4: photos with the USB plug in the middle of the back"
+    }
+  ]
+}

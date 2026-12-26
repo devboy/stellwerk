@@ -18,7 +18,7 @@ import (
 )
 
 // shelf owns the planning folder: workspace.json with the list, workspace.previous.json with the one before,
-// versions/<id>.json with one project each, passports/<id>.json with what recognises a rack in a file, and locked-rack.json with the real rack as it was when it was locked.
+// versions/<id>.json with one project each, passports/<id>.json with what recognises a rack in a file, away/<id>.json with the desk cables of a saved patch, and locked-rack.json with the real rack as it was when it was locked.
 type shelf struct {
 	dir     string
 	seen    durable.Seen
@@ -177,7 +177,7 @@ func (s *shelf) versionFiles() ([]string, error) {
 
 // staysInside refuses folders that lead out of the data folder.
 func (s *shelf) staysInside() error {
-	for _, dir := range []string{s.dir, filepath.Join(s.dir, "versions"), filepath.Join(s.dir, "passports")} {
+	for _, dir := range []string{s.dir, filepath.Join(s.dir, "versions"), filepath.Join(s.dir, "passports"), filepath.Join(s.dir, "away")} {
 		if info, err := os.Lstat(dir); err == nil && info.Mode()&os.ModeSymlink != 0 {
 			return fmt.Errorf("%s is a link to another place", filepath.Base(dir))
 		}
@@ -252,6 +252,32 @@ func (s *shelf) KeepPassport(id string, passport planning.Passport) error {
 		return err
 	}
 	_, err = durable.Replace(s.passportPath(id), data)
+	return err
+}
+
+func (s *shelf) awayPath(patch string) string { return filepath.Join(s.dir, "away", patch+".json") }
+
+func (s *shelf) Away(patch string) *planning.KeptAway {
+	if s.staysInside() != nil {
+		return nil
+	}
+	data, err := os.ReadFile(s.awayPath(patch))
+	var kept planning.KeptAway
+	if err != nil || json.Unmarshal(data, &kept) != nil {
+		return nil
+	}
+	return &kept
+}
+
+func (s *shelf) KeepAway(patch string, kept planning.KeptAway) error {
+	if err := s.staysInside(); err != nil {
+		return err
+	}
+	data, err := json.MarshalIndent(kept, "", "  ")
+	if err != nil {
+		return err
+	}
+	_, err = durable.Replace(s.awayPath(patch), data)
 	return err
 }
 

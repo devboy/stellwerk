@@ -30,6 +30,8 @@ export type LookParts = {
   model: RackModel;
   things: DeskThings;
   overlay: DeskOverlay;
+  /** The back the camera was sent to see, which stands up although nobody points at it. */
+  backShown(): string | null;
   surroundings: Surroundings;
   patching: Patching;
   views: SpecialViews;
@@ -74,6 +76,7 @@ export function createLook({
   lights,
   props,
   landingOnDesk,
+  backShown,
   land,
   onHover,
   onRest,
@@ -117,11 +120,8 @@ export function createLook({
     const { plusAt, plusNear } = props();
     overlay.plus(plusAt ?? null, !!plusNear, animations);
     // While a view has the things elsewhere, no back folds up where a device no longer is.
-    overlay.update(
-      desk && views.takesOver() ? { ...desk, raised: null } : (desk ?? null),
-      surroundings.top(),
-      animations,
-    );
+    const raised = desk && !views.takesOver() ? (desk.raised ?? backShown()) : null;
+    overlay.update(desk ? { ...desk, raised } : null, surroundings.top(), animations);
     const { frames: targets, rims } = highlightsFor(
       props(),
       hovered,

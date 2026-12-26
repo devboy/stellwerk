@@ -56,7 +56,7 @@ export type SignalWorld = {
   path(): THREE.Vector3[];
   graph(): SignalGraph;
   /** Where the name of a module goes now. */
-  nameplate(id: string, into: THREE.Vector3): THREE.Vector3 | null;
+  nameplate(id: string, into: THREE.Vector3, side?: 'below' | 'above'): THREE.Vector3 | null;
   /** One of each new material, to be compiled before it is needed. */
   samples(): THREE.Object3D;
   dispose(): void;
@@ -398,11 +398,13 @@ export function createSignalWorld({
     corners: ids => cornersOf(layout.modules, ids),
     path: () => arrangement?.order.map(id => layout.modules.get(id)!.position.clone()) ?? [],
     graph: () => graph,
-    nameplate(id, into) {
+    nameplate(id, into, side = 'below') {
       const module = layout.modules.has(id) ? rack.object(id) : null,
         panel = rack.size(id);
       return module && panel
-        ? into.set(0, -panel.height / 2 - NAMEPLATE_BELOW_MM, 0).applyMatrix4(rack.middleOf(id))
+        ? into
+            .set(0, (side === 'below' ? -1 : 1) * (panel.height / 2 + NAMEPLATE_BELOW_MM), 0)
+            .applyMatrix4(rack.middleOf(id))
         : null;
     },
     samples() {

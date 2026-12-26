@@ -10,7 +10,6 @@ import {
 import type { DeskParts } from '../model/desk/cables.ts';
 import { deskHolds } from '../model/desk/deskSize.ts';
 import { fits } from '../model/desk/fit.ts';
-import { lampAndPlant, smallThings, STUDIO_SIZE, type StudioDecor, type StudioSet } from '../model/desk/decor.ts';
 import {
   cornersOf,
   outlinesAt,
@@ -78,24 +77,4 @@ export function whyNot(wanted: Standing, standing: readonly Standing[]): string 
     all = known ? standing.map(item => (item.thing.id === wanted.thing.id ? wanted : item)) : [...standing, wanted],
     outlines = all.flatMap(outlinesOf);
   return deskHolds(outlines) ? null : 'The desk does not reach that far';
-}
-
-/** What of the studio lies on the desk, from the middle of the first thing. */
-export function studioOutlines(desk: Rect, outlines: readonly Outline[], studio: readonly StudioThing[]): Outline[] {
-  const standing = outlines.map(rectAround),
-    set: StudioSet = Object.fromEntries(
-      studio.flatMap(({ kind, place, off }) =>
-        kind in STUDIO_SIZE && (off || place) ? [[kind, off ? 'off' : { x: place!.x * STEP, z: place!.z * STEP }]] : [],
-      ),
-    ),
-    decor = lampAndPlant(desk, standing, set),
-    places = { ...decor, ...smallThings(desk, standing, decor, 0, set) };
-  return (Object.keys(places) as StudioDecor[]).flatMap(kind => {
-    const at = places[kind];
-    if (!at?.onDesk) return [];
-    const { width, depth } = STUDIO_SIZE[kind];
-    return [
-      cornersOf({ minX: at.x - width / 2, maxX: at.x + width / 2, minZ: at.z - depth / 2, maxZ: at.z + depth / 2 }),
-    ];
-  });
 }

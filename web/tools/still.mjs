@@ -143,7 +143,7 @@ try {
   await opened(`!document.documentElement.hasAttribute('data-arriving')`);
   // Through the style object model, which the page's content policy leaves alone.
   await evaluate(`{ const bare = new CSSStyleSheet();
-    bare.replaceSync('.studio > :not(.rack-surface) { display: none !important; }');
+    bare.replaceSync('.studio > :not(.rack-surface), .desk-plus { display: none !important; }');
     document.adoptedStyleSheets = [...document.adoptedStyleSheets, bare]; }`);
   await sleep(8000);
   keep(linked, (await send('Page.captureScreenshot', { format: 'jpeg', quality: LINKED_QUALITY })).data);

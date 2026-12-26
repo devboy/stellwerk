@@ -4,11 +4,11 @@ import { BACK_PIERS, type WorkspaceLayout } from '../workspaceLayout.ts';
 import type { StudioAssets, TextureSet } from './studioAssets.ts';
 import { mesh, millimetreUVs, shapedPiece, type SceneryPiece } from './sceneryParts.ts';
 import { standard } from '../surfaceMaterial.ts';
+import { SIDE_WALL } from './sideWall.ts';
 
 type Box = { width: number; height: number; depth: number };
 
 const TRIM = 14;
-const SIDE_PIERS = [1330, 3470, 5530];
 
 type Finishes = Record<
   'floor' | 'wall' | 'ceiling' | 'brick' | 'fabric' | 'hung' | 'timber',
@@ -184,8 +184,8 @@ function roomMeshes(layout: WorkspaceLayout, finishes: Finishes): THREE.Group {
   ] as const) {
     // Positive wall-local x runs toward the back on the left wall and toward the front on the right wall.
     const along = (z: number) => sign * (centerZ - z);
-    for (const z of SIDE_PIERS) pier(group, along(room.minZ + z));
-    for (const z of [2400, 4500]) absorber(group, along(room.minZ + z), 1300, 1500, 1330);
+    for (const z of SIDE_WALL.piers) pier(group, along(room.minZ + z));
+    for (const z of SIDE_WALL.panels) absorber(group, along(room.minZ + z), SIDE_WALL.panel, 1500, 1330);
     for (const z of [980, 1680, 3120, 3820, 5180, 5880]) line(group, along(room.minZ + z));
   }
   const { minX, maxX } = layout.desk;
@@ -208,7 +208,7 @@ export function pierWashPoints(layout: WorkspaceLayout): { base: THREE.Vector3; 
       base: new THREE.Vector3(side * BACK_PIERS.offset, floorY, room.minZ + BACK_PIERS.depth),
       inward: new THREE.Vector3(0, 0, 1),
     },
-    ...SIDE_PIERS.slice(0, 1).map(z => ({
+    ...SIDE_WALL.piers.slice(0, 1).map(z => ({
       base: new THREE.Vector3((side < 0 ? room.minX : room.maxX) - side * BACK_PIERS.depth, floorY, room.minZ + z),
       inward: new THREE.Vector3(-side, 0, 0),
     })),
