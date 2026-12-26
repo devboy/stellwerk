@@ -64,7 +64,6 @@ type Options = {
   /** False also while another rack is being opened. */
   canChange: boolean;
   in3D: boolean;
-  pointsHolder(): boolean;
   changeDesk(
     work: (operations: Pick<Store, 'changeDesk' | 'changeBoth' | 'changeTogether'>) => Promise<boolean>,
   ): Promise<boolean>;
@@ -161,7 +160,7 @@ export function useDesk(options: Options) {
   const otherRack = (than: string) => standing.find(({ thing }) => thing.rack && thing.id !== than)?.thing.id;
   const canTakeAway = (id: string) => {
     const item = handled.find(other => other.thing.id === id);
-    return !!item && id !== studioId('holder') && (!item.thing.rack || !!otherRack(id));
+    return !!item && (!item.thing.rack || !!otherRack(id));
   };
   const takeAway = (id: string) => {
     if (!canTakeAway(id)) return;
@@ -335,7 +334,6 @@ export function useDesk(options: Options) {
       shown,
       quiet,
       lookOnly,
-      pointsHolder: options.pointsHolder,
       closeUp,
       hand: hand.hand.kind,
       held: thingHand.now?.thing.id ?? null,
