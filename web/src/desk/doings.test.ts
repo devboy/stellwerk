@@ -26,7 +26,6 @@ const situation: Situation = {
   atHand: 'rack',
   shown: true,
   lookOnly: false,
-  pointsHolder: () => false,
   closeUp: null,
   hand: 'empty',
   held: null,
@@ -84,9 +83,4 @@ test('a device that stands on the desk is found by name and gone to', () => {
   const found = deskActions(deskDoings(situation, acts)).find(({ title }) => title === 'Go to Octatrack')!;
   found.run();
   assert.deepEqual(gone, [{ on: 'thing', thing: 'octa' }]);
-});
-
-test('G takes the cable holder only while the pointer is on it', () => {
-  assert.equal(keys({ pointsHolder: () => true }).get('g'), 'desk.holder.take');
-  assert.equal(keys({}).get('g'), undefined);
 });
