@@ -128,7 +128,7 @@ export function createFrame(parts: FrameParts, due: Due) {
   return {
     updateShadows,
     prepare(now: number) {
-      pipeline.pump(now, drawnAt, director.flying() || views.travelling());
+      pipeline.pump(now, drawnAt, director.flying() || views.travelling() || look.arrival.running());
       const animated = props().animations;
       if (due.rack) {
         due.hand = false;
@@ -154,7 +154,7 @@ export function createFrame(parts: FrameParts, due: Due) {
         invalidate();
       }
       if (hung || cables.animate(now, { sways: animated, arrives: animated })) changed();
-      if (look.step(seconds, animated)) invalidate();
+      if (look.step(seconds, animated, now)) invalidate();
       if (overlay.animate(now)) {
         // A thing that is taken up or set down takes its cables along. Not one a view has elsewhere.
         if (!views.takesOver() && surroundings.lift(overlay.liftOf)) due.hand = true;
