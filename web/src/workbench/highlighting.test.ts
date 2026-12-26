@@ -20,10 +20,13 @@ const lit = (looking: Partial<Looking>) => {
   return cables && [...cables].sort();
 };
 
-test('at rest, and with something selected, nothing is dimmed', () => {
+test('at rest, and with a module selected, nothing is dimmed', () => {
   assert.equal(lit({}), null);
   assert.equal(lit({ selection: oneModule('a') }), null);
-  assert.equal(lit({ selection: oneCable('1') }), null);
+});
+
+test('chosen cables stay while the others step back', () => {
+  assert.deepEqual(lit({ selection: oneCable('1') }), ['1']);
 });
 
 test('a cable in the hand or a list over the rack lets every plugged cable step back', () => {

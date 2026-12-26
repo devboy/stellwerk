@@ -58,6 +58,7 @@ export function useShownCables(
     props.lit,
     props.marks,
     props.cableInHand,
+    props.desk?.selectedCable,
     hand,
     rested,
     focusStage,
