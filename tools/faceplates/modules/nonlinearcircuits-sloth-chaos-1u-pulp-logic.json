@@ -1,0 +1,114 @@
+{
+  "variants": {
+    "nonlinearcircuits/sloth-chaos-1u-pulp-logic/white": {
+      "panel": "#f3f3f2",
+      "ink": "#96601c",
+      "finish": "satin"
+    },
+    "nonlinearcircuits/sloth-chaos-1u-pulp-logic/black": {
+      "panel": "#14161c",
+      "ink": "#dfe0e2",
+      "finish": "satin"
+    }
+  },
+  "maker": "nonlinearcircuits",
+  "sign": {
+    "at": [
+      15.2,
+      8.69
+    ],
+    "cap": 1.15,
+    "length": 19,
+    "weight": 600
+  },
+  "title": {
+    "text": "SLOTH",
+    "at": [
+      15.2,
+      34.5
+    ],
+    "cap": 2.4,
+    "length": 10
+  },
+  "screwStyle": "hole",
+  "type": {
+    "all": {
+      "weight": 500
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 15.16,
+      "y": 25.86,
+      "d": 3,
+      "color": "#e4e2da"
+    }
+  ],
+  "print": [
+    {
+      "ring": [
+        5.08,
+        2.92
+      ],
+      "r": 2.15,
+      "color": "$ink"
+    },
+    {
+      "ring": [
+        25.4,
+        2.92
+      ],
+      "r": 2.15,
+      "color": "$ink"
+    },
+    {
+      "ring": [
+        5.08,
+        40.26
+      ],
+      "r": 2.15,
+      "color": "$ink"
+    },
+    {
+      "ring": [
+        25.4,
+        40.26
+      ],
+      "r": 2.15,
+      "color": "$ink"
+    },
+    {
+      "text": "OUT",
+      "at": [
+        6.19,
+        20.42
+      ],
+      "cap": 1.45,
+      "length": 4
+    },
+    {
+      "text": "IN",
+      "at": [
+        15.17,
+        20.42
+      ],
+      "cap": 1.45,
+      "length": 2.2
+    },
+    {
+      "text": "OUT",
+      "at": [
+        24.18,
+        20.42
+      ],
+      "cap": 1.45,
+      "length": 4
+    }
+  ]
+}

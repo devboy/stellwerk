@@ -1,0 +1,212 @@
+{
+  "id": "intellijel/switched-mult-1u",
+  "manufacturer": "Intellijel",
+  "model": "Switched Mult 1U",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 18,
+  "description": "Six passive jacks in a 1U row, each with a switch that puts it on bus X, on bus Y or on neither, so the two multiples can be split as the patch needs. Needs no power and can be chained behind the panel.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "j1",
+      "label": "1",
+      "xMm": 6.5,
+      "yMm": 13.8,
+      "direction": "both",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 26
+    },
+    {
+      "id": "j2",
+      "label": "2",
+      "xMm": 18.1,
+      "yMm": 13.8,
+      "direction": "both",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 171
+    },
+    {
+      "id": "j3",
+      "label": "3",
+      "xMm": 29.6,
+      "yMm": 13.8,
+      "direction": "both",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 7
+    },
+    {
+      "id": "j4",
+      "label": "4",
+      "xMm": 41.1,
+      "yMm": 13.8,
+      "direction": "both",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 105
+    },
+    {
+      "id": "j5",
+      "label": "5",
+      "xMm": 52.7,
+      "yMm": 13.8,
+      "direction": "both",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 49
+    },
+    {
+      "id": "j6",
+      "label": "6",
+      "xMm": 64.3,
+      "yMm": 13.8,
+      "direction": "both",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 53
+    }
+  ],
+  "controls": [
+    {
+      "id": "bus1",
+      "label": "1 Bus",
+      "xMm": 6.6,
+      "yMm": 26.3,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4,
+      "collar": "#de9082",
+      "nut": "round",
+      "options": [
+        "Y",
+        "OFF",
+        "X"
+      ],
+      "default": "OFF"
+    },
+    {
+      "id": "bus2",
+      "label": "2 Bus",
+      "xMm": 18.1,
+      "yMm": 26.3,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4,
+      "collar": "#de9082",
+      "nut": "round",
+      "options": [
+        "Y",
+        "OFF",
+        "X"
+      ],
+      "default": "OFF"
+    },
+    {
+      "id": "bus3",
+      "label": "3 Bus",
+      "xMm": 29.6,
+      "yMm": 26.3,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4,
+      "collar": "#de9082",
+      "nut": "round",
+      "options": [
+        "Y",
+        "OFF",
+        "X"
+      ],
+      "default": "OFF"
+    },
+    {
+      "id": "bus4",
+      "label": "4 Bus",
+      "xMm": 41.2,
+      "yMm": 26.3,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4,
+      "collar": "#de9082",
+      "nut": "round",
+      "options": [
+        "Y",
+        "OFF",
+        "X"
+      ],
+      "default": "OFF"
+    },
+    {
+      "id": "bus5",
+      "label": "5 Bus",
+      "xMm": 52.7,
+      "yMm": 26.3,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4,
+      "collar": "#de9082",
+      "nut": "round",
+      "options": [
+        "Y",
+        "OFF",
+        "X"
+      ],
+      "default": "OFF"
+    },
+    {
+      "id": "bus6",
+      "label": "6 Bus",
+      "xMm": 64.3,
+      "yMm": 26.3,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4,
+      "collar": "#de9082",
+      "nut": "round",
+      "options": [
+        "Y",
+        "OFF",
+        "X"
+      ],
+      "default": "OFF"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/switched-mult-1u/",
+      "label": "Maker product page: 14 HP, 1U, 18 mm deep, passive, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/switched-mult-1u_manual_2021.03.21.pdf",
+      "label": "Maker manual: jacks, three-way switches, passive"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 63.4,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 36.65
+    },
+    {
+      "x": 63.4,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Switched Mult"
+  ]
+}

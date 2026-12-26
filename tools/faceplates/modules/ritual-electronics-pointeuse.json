@@ -1,0 +1,247 @@
+{
+  "variants": {
+    "ritual-electronics/pointeuse": {
+      "panel": "#1a1b1c",
+      "ink": "#f1f1ee",
+      "gold": "#e8c96a",
+      "yellow": "#f6e27c",
+      "white": "#e9ebec",
+      "finish": "satin"
+    }
+  },
+  "maker": "Ritual Electronics",
+  "name": "Pointeuse",
+  "title": {
+    "at": [
+      25.4,
+      3.2
+    ],
+    "cap": 2.3,
+    "length": 10.600000000000001,
+    "color": "$gold"
+  },
+  "sign": {
+    "at": [
+      25.6,
+      37.4
+    ],
+    "cap": 1.9
+  },
+  "type": {
+    "title": {
+      "weight": 600
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        18.7,
+        1.2,
+        13.4,
+        4
+      ],
+      "color": "$gold",
+      "weight": "hair",
+      "radius": 0.2
+    },
+    {
+      "text": "Mom",
+      "at": [
+        17.1,
+        9.1
+      ],
+      "cap": 1.6,
+      "length": 5
+    },
+    {
+      "text": "Latch",
+      "at": [
+        25.5,
+        9.1
+      ],
+      "cap": 1.6,
+      "length": 5.6
+    },
+    {
+      "line": [
+        [
+          17.3,
+          10.6
+        ],
+        [
+          17.3,
+          14.2
+        ],
+        [
+          18.4,
+          14.2
+        ]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          25.4,
+          10.6
+        ],
+        [
+          25.4,
+          14.2
+        ],
+        [
+          24.3,
+          14.2
+        ]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          23.8,
+          23
+        ],
+        [
+          30.5,
+          15.6
+        ]
+      ],
+      "weight": "hair",
+      "dash": "dashed"
+    },
+    {
+      "line": [
+        [
+          25.5,
+          25.6
+        ],
+        [
+          30,
+          25.6
+        ]
+      ],
+      "weight": "hair",
+      "dash": "dashed"
+    },
+    {
+      "line": [
+        [
+          33.8,
+          14
+        ],
+        [
+          38.2,
+          14
+        ]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [
+          33.8,
+          25.6
+        ],
+        [
+          38.2,
+          25.6
+        ]
+      ],
+      "weight": "hair"
+    },
+    {
+      "box": [
+        3.3,
+        30.35,
+        10,
+        3.3
+      ],
+      "color": "$ink",
+      "weight": "hair",
+      "radius": 0.2
+    },
+    {
+      "text": "Trig In",
+      "at": [
+        8.3,
+        32
+      ],
+      "cap": 1.7,
+      "length": 7
+    },
+    {
+      "text": "In/Out",
+      "at": [
+        21.3,
+        32
+      ],
+      "cap": 1.7,
+      "length": 7,
+      "color": "$panel",
+      "badge": {
+        "fill": "$white",
+        "shape": "box",
+        "width": 10,
+        "height": 3.3,
+        "radius": 0.2
+      }
+    },
+    {
+      "text": "Out/In I",
+      "at": [
+        42.6,
+        7.9
+      ],
+      "cap": 1.7,
+      "length": 8.2,
+      "color": "$panel",
+      "badge": {
+        "fill": "$white",
+        "shape": "box",
+        "width": 10,
+        "height": 3.3,
+        "radius": 0.2
+      }
+    },
+    {
+      "text": "Out/In II",
+      "at": [
+        42.6,
+        32
+      ],
+      "cap": 1.7,
+      "length": 8.8,
+      "color": "$panel",
+      "badge": {
+        "fill": "$white",
+        "shape": "box",
+        "width": 10,
+        "height": 3.3,
+        "radius": 0.2
+      }
+    }
+  ],
+  "leds": [
+    {
+      "x": 31.9,
+      "y": 14,
+      "d": 2.6,
+      "color": "#f2a25c",
+      "lit": true
+    },
+    {
+      "x": 32,
+      "y": 25.6,
+      "d": 2.6,
+      "color": "#a9c21c",
+      "lit": true
+    }
+  ]
+}

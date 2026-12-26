@@ -1,0 +1,223 @@
+{
+  "id": "endorphin-es/cockpit-1u",
+  "manufacturer": "Endorphin.es",
+  "model": "Cockpit 1U",
+  "aliases": ["Cockpit 1U (black)", "Cockpit 1U (silver)"],
+  "variant": "",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver",
+  "hp": 24,
+  "panelHeightMm": 39.65,
+  "depthMm": 42,
+  "description": "Four-channel stereo performance mixer in a 1U row, with a push encoder per channel that also mutes, a built-in compressor and sidechain ducking. It is discontinued and was followed by Cockpit X.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.endorphin.es/discontinued/p/cockpit-1u",
+    "label": "Endorphin.es product page, power consumption: 40 mA +12V, 25 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "stereo in",
+      "xMm": 18.04,
+      "yMm": 26.33,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "in2L",
+      "label": "CH 2 L in",
+      "xMm": 30.4,
+      "yMm": 26.33,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "in2R",
+      "label": "CH 2 R in",
+      "xMm": 42.45,
+      "yMm": 26.33,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "in3L",
+      "label": "CH 3 L in",
+      "xMm": 54.27,
+      "yMm": 26.33,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "in3R",
+      "label": "CH 3 R in",
+      "xMm": 66.25,
+      "yMm": 26.33,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "in4L",
+      "label": "CH 4 L in",
+      "xMm": 78.14,
+      "yMm": 26.33,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "in4R",
+      "label": "CH 4 R in",
+      "xMm": 90.82,
+      "yMm": 26.33,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "sidechain",
+      "label": "cv/trig in",
+      "xMm": 102.71,
+      "yMm": 26.33,
+      "direction": "in",
+      "diameterMm": 8
+    },
+    {
+      "id": "out",
+      "label": "stereo out",
+      "xMm": 115.62,
+      "yMm": 26.72,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "ch1Level",
+      "label": "CH 1",
+      "xMm": 10.73,
+      "yMm": 14.64,
+      "kind": "encoder",
+      "diameterMm": 10.4,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch2Level",
+      "label": "CH 2",
+      "xMm": 35.53,
+      "yMm": 14.64,
+      "kind": "encoder",
+      "diameterMm": 10.4,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch3Level",
+      "label": "CH 3",
+      "xMm": 60.42,
+      "yMm": 14.64,
+      "kind": "encoder",
+      "diameterMm": 10.4,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch4Level",
+      "label": "CH 4",
+      "xMm": 84.21,
+      "yMm": 14.64,
+      "kind": "encoder",
+      "diameterMm": 10.4,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "sidechain",
+      "label": "SIDECHAIN",
+      "xMm": 101.94,
+      "yMm": 13.87,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.2,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "volume",
+      "label": "VOLUME",
+      "xMm": 116.63,
+      "yMm": 13.71,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.2,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.46,
+      "y": 2.88
+    },
+    {
+      "x": 114.07,
+      "y": 2.88
+    },
+    {
+      "x": 7.46,
+      "y": 36.61
+    },
+    {
+      "x": 114.07,
+      "y": 36.61
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.endorphin.es/discontinued/p/cockpit-1u",
+      "label": "Endorphin.es product page (discontinued): 24 HP, depth, current, front pictures of the silver and black panel"
+    },
+    {
+      "url": "https://endorphines.info/manuals/Cockpit_2_1U_new_manual.pdf",
+      "label": "Endorphin.es manual (Cockpit 2 and 1U): jacks, encoders, lamps, depth, current, rear connections"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

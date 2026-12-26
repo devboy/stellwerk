@@ -1,0 +1,397 @@
+{
+  "variants": {
+    "intellijel/audio-io-1u": {
+      "panel": "#dcdde0",
+      "ink": "#1d1e2b",
+      "paper": "#f4f4f2",
+      "grey": "#747b91",
+      "blue": "#0f72bd",
+      "crimson": "#a3122c",
+      "finish": "brushed"
+    }
+  },
+  "title": {
+    "at": [
+      60.96,
+      1.5
+    ],
+    "cap": 1
+  },
+  "sign": {
+    "at": [
+      60.96,
+      38
+    ],
+    "cap": 1
+  },
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  },
+  "name": "",
+  "maker": "",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 50.5,
+      "y": 13.2,
+      "d": 2.7,
+      "color": "#8c1d22"
+    },
+    {
+      "x": 50.5,
+      "y": 18.1,
+      "d": 2.7,
+      "color": "#8fd9a4"
+    },
+    {
+      "x": 63.5,
+      "y": 13.2,
+      "d": 2.7,
+      "color": "#8c1d22"
+    },
+    {
+      "x": 63.5,
+      "y": 18.1,
+      "d": 2.7,
+      "color": "#8fd9a4"
+    },
+    {
+      "x": 77.2,
+      "y": 13.2,
+      "d": 2.7,
+      "color": "#8c1d22"
+    },
+    {
+      "x": 77.2,
+      "y": 18.1,
+      "d": 2.7,
+      "color": "#8fd9a4"
+    },
+    {
+      "x": 90,
+      "y": 13.2,
+      "d": 2.7,
+      "color": "#8c1d22"
+    },
+    {
+      "x": 90,
+      "y": 18.1,
+      "d": 2.7,
+      "color": "#8fd9a4"
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        29.7,
+        4.7,
+        12.1,
+        4.4
+      ],
+      "fill": "$grey",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "text": "LINE IN",
+      "at": [
+        35.7,
+        6.9
+      ],
+      "cap": 2,
+      "length": 9.9,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        89,
+        4.7,
+        15.2,
+        4.4
+      ],
+      "fill": "$grey",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "text": "LINE OUT",
+      "at": [
+        96.6,
+        6.9
+      ],
+      "cap": 2,
+      "length": 12.8,
+      "color": "$paper"
+    },
+    {
+      "text": "CLIP",
+      "at": [
+        57.3,
+        13.2
+      ],
+      "cap": 1.5,
+      "length": 4.5,
+      "color": "$grey"
+    },
+    {
+      "text": "CLIP",
+      "at": [
+        83.9,
+        13.2
+      ],
+      "cap": 1.5,
+      "length": 4.5,
+      "color": "$grey"
+    },
+    {
+      "line": [
+        [
+          71.4,
+          4.6
+        ],
+        [
+          71.4,
+          35.3
+        ]
+      ],
+      "color": "$grey"
+    },
+    {
+      "box": [
+        45.7,
+        21,
+        10.1,
+        9.9
+      ],
+      "fill": "$blue",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "box": [
+        58.8,
+        21,
+        10.1,
+        9.9
+      ],
+      "fill": "$blue",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "text": "-INF",
+      "at": [
+        4.6,
+        27.6
+      ],
+      "cap": 1.5,
+      "length": 4.2
+    },
+    {
+      "text": "+20dB",
+      "at": [
+        18.5,
+        27.6
+      ],
+      "cap": 1.5,
+      "length": 6.3
+    },
+    {
+      "text": "-INF",
+      "at": [
+        26.8,
+        27.6
+      ],
+      "cap": 1.5,
+      "length": 4.2
+    },
+    {
+      "text": "+20dB",
+      "at": [
+        40.6,
+        27.6
+      ],
+      "cap": 1.5,
+      "length": 6.3
+    },
+    {
+      "text": "-INF",
+      "at": [
+        101.1,
+        27.5
+      ],
+      "cap": 1.5,
+      "length": 4.2
+    },
+    {
+      "text": "+6dB",
+      "at": [
+        114.9,
+        27.5
+      ],
+      "cap": 1.5,
+      "length": 5.2
+    },
+    {
+      "box": [
+        10.1,
+        29,
+        3.3,
+        3.3
+      ],
+      "fill": "$blue",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "text": "L",
+      "at": [
+        11.7,
+        30.6
+      ],
+      "cap": 2,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        32.3,
+        29,
+        3.3,
+        3.3
+      ],
+      "fill": "$blue",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "text": "R",
+      "at": [
+        33.9,
+        30.6
+      ],
+      "cap": 2,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        49.2,
+        31.5,
+        3.3,
+        3.3
+      ],
+      "fill": "$blue",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "text": "L",
+      "at": [
+        50.9,
+        33.2
+      ],
+      "cap": 2,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        62.3,
+        31.5,
+        3.3,
+        3.3
+      ],
+      "fill": "$blue",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "text": "R",
+      "at": [
+        63.9,
+        33.2
+      ],
+      "cap": 2,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        75.8,
+        31.5,
+        3.2,
+        3.3
+      ],
+      "fill": "$crimson",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "text": "L",
+      "at": [
+        77.4,
+        33.2
+      ],
+      "cap": 2,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        88.8,
+        31.5,
+        3.3,
+        3.3
+      ],
+      "fill": "$crimson",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "text": "R",
+      "at": [
+        90.4,
+        33.2
+      ],
+      "cap": 2,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        103.4,
+        29,
+        9,
+        3.3
+      ],
+      "fill": "$crimson",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "text": "L + R",
+      "at": [
+        108,
+        30.6
+      ],
+      "cap": 2,
+      "length": 6.7,
+      "color": "$paper"
+    },
+    {
+      "line": [
+        [
+          81.3,
+          25.8
+        ],
+        [
+          85.8,
+          25.8
+        ]
+      ],
+      "arrow": "end"
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "id": "intellijel/midi-1u",
+  "manufacturer": "Intellijel",
+  "model": "MIDI 1U",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 32,
+  "description": "Turns USB or DIN MIDI into pitch, gate, trigger, velocity, mod, controller, clock and reset signals in a 1U row. The MIDI sockets sit behind the panel, and two keys learn channels and set the clock division.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 34,
+    "minus12Ma": 2,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/shop/eurorack/1u/midi-1u/",
+    "label": "Maker manual and product page: 34 mA @ +12V, 2 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "pitch",
+      "label": "Pitch",
+      "xMm": 7.9,
+      "yMm": 13.8,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 76
+    },
+    {
+      "id": "mod",
+      "label": "Mod",
+      "xMm": 21.5,
+      "yMm": 13.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 104
+    },
+    {
+      "id": "gate",
+      "label": "Gate",
+      "xMm": 35.1,
+      "yMm": 13.8,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "clk",
+      "label": "CLK",
+      "xMm": 53.1,
+      "yMm": 13.8,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "vel",
+      "label": "Vel",
+      "xMm": 7.9,
+      "yMm": 25.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 162
+    },
+    {
+      "id": "cc",
+      "label": "CC",
+      "xMm": 21.5,
+      "yMm": 25.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 74
+    },
+    {
+      "id": "trig",
+      "label": "Trig",
+      "xMm": 35.1,
+      "yMm": 25.7,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 138
+    },
+    {
+      "id": "rst",
+      "label": "RST",
+      "xMm": 53.1,
+      "yMm": 25.7,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 154
+    }
+  ],
+  "controls": [
+    {
+      "id": "clkDivKey",
+      "label": "CLK ÷",
+      "xMm": 64.2,
+      "yMm": 13.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#e6e7ee",
+      "bezel": "#c3c5cc"
+    },
+    {
+      "id": "learn",
+      "label": "Learn",
+      "xMm": 64.2,
+      "yMm": 25.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#e6e7ee",
+      "bezel": "#c3c5cc"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/midi-1u/",
+      "label": "Maker product page: 14 HP, 1U, 32 mm deep, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/midi-1u_manual_v1.2_2026.01.06.pdf",
+      "label": "Maker manual: jacks, keys, functions, current"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 63.3,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 36.65
+    },
+    {
+      "x": 63.3,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "MIDI"
+  ]
+}

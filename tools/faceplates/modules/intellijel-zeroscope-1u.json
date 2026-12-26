@@ -1,0 +1,147 @@
+{
+  "variants": {
+    "intellijel/zeroscope-1u": {
+      "panel": "#dcdde0",
+      "ink": "#1d1e2b",
+      "paper": "#f4f4f2",
+      "grey": "#747b91",
+      "faint": "#6c6e75",
+      "finish": "brushed"
+    }
+  },
+  "title": {
+    "at": [
+      40.64,
+      1.5
+    ],
+    "cap": 1
+  },
+  "sign": {
+    "at": [
+      40.64,
+      38
+    ],
+    "cap": 1
+  },
+  "screwStyle": "slot",
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  },
+  "name": "",
+  "maker": "",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "text": "CH 1",
+      "at": [
+        7.2,
+        7.8
+      ],
+      "cap": 1.9,
+      "length": 5.7
+    },
+    {
+      "text": "CH 2",
+      "at": [
+        19.7,
+        7.8
+      ],
+      "cap": 1.9,
+      "length": 6.3
+    },
+    {
+      "line": [
+        [
+          7.2,
+          17.7
+        ],
+        [
+          7.2,
+          21.1
+        ]
+      ]
+    },
+    {
+      "line": [
+        [
+          19.7,
+          17.7
+        ],
+        [
+          19.7,
+          21.1
+        ]
+      ]
+    },
+    {
+      "box": [
+        2.2,
+        21.1,
+        10.1,
+        9.3
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "box": [
+        14.6,
+        21.1,
+        10.1,
+        9.3
+      ],
+      "fill": "$ink",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "line": [
+        [
+          54.5,
+          17.2
+        ],
+        [
+          60.5,
+          17.2
+        ]
+      ]
+    },
+    {
+      "text": "ZEROSCOPE",
+      "at": [
+        36.8,
+        27.8
+      ],
+      "cap": 1.4,
+      "length": 12.3,
+      "color": "$faint",
+      "weight": 400
+    },
+    {
+      "dot": [
+        44,
+        27.8
+      ],
+      "r": 0.3,
+      "color": "$faint"
+    },
+    {
+      "text": "VPME.DE",
+      "at": [
+        49.3,
+        27.8
+      ],
+      "cap": 1.4,
+      "length": 9.1,
+      "color": "$faint"
+    }
+  ]
+}

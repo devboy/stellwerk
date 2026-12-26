@@ -1,0 +1,85 @@
+{
+  "id": "intellijel/ringmodulator-1u",
+  "manufacturer": "Intellijel",
+  "model": "Ringmod 1U",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 39.65,
+  "depthMm": 32,
+  "description": "A DC-coupled ring modulator that multiplies the X and Y inputs, with a lamp for the output. It works on audio and on slow voltages, and a voltage at X turns it into a simple VCA for Y.",
+  "does": [
+    "effect",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/shop/eurorack/1u/ringmodulator-1u/",
+    "label": "Maker product page: 6 HP, 32 mm deep, +12 V 25 mA, -12 V 20 mA, front picture"
+  },
+  "ports": [
+    {
+      "id": "x",
+      "label": "X",
+      "xMm": 7.0,
+      "yMm": 14.0,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "y",
+      "label": "Y",
+      "xMm": 7.0,
+      "yMm": 26.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "ring",
+      "label": "RING",
+      "xMm": 23.0,
+      "yMm": 26.3,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 40
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/ringmodulator-1u/",
+      "label": "Maker product page: 6 HP, 32 mm deep, +12 V 25 mA, -12 V 20 mA, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/ringmodulator-1u_manual_2022.07.26.pdf",
+      "label": "Manual: jacks, output lamp"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Ringmod",
+    "Ring Mod 1U",
+    "Ringmodulator 1U"
+  ]
+}

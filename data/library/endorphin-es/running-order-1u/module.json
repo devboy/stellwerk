@@ -1,0 +1,223 @@
+{
+  "id": "endorphin-es/running-order-1u",
+  "manufacturer": "Endorphin.es",
+  "model": "Running Order 1U",
+  "aliases": ["Running Order 1U (black)"],
+  "variant": "",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver",
+  "hp": 22,
+  "panelHeightMm": 39.65,
+  "depthMm": 26,
+  "description": "Two-track trigger sequencer and clock in a 1U row, with step entry or Euclidean rhythms, repeats, probability and a clock divider and multiplier. Each track has its own reset, mute and output.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.endorphin.es/modules/p/running-order-1u",
+    "label": "Endorphin.es product page, power consumption: 30 mA +12V, 10 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "clockIn",
+      "label": "clock in",
+      "xMm": 25.3,
+      "yMm": 26.39,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8
+    },
+    {
+      "id": "repeats1Cv",
+      "label": "repeats 1 cv",
+      "xMm": 42.91,
+      "yMm": 26.39,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "repeats2Cv",
+      "label": "repeats 2 cv",
+      "xMm": 61.37,
+      "yMm": 26.39,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "reset2",
+      "label": "reset 2",
+      "xMm": 77.48,
+      "yMm": 13.76,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "reset1",
+      "label": "reset 1",
+      "xMm": 76.98,
+      "yMm": 26.39,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "clockOut",
+      "label": "clock out",
+      "xMm": 90.88,
+      "yMm": 26.39,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8
+    },
+    {
+      "id": "track2Out",
+      "label": "track 2 out",
+      "xMm": 105.56,
+      "yMm": 13.76,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "track1Out",
+      "label": "track 1 out",
+      "xMm": 105.56,
+      "yMm": 26.39,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "rest",
+      "label": "REST / t2 mute",
+      "xMm": 12.05,
+      "yMm": 14.62,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#dcddda",
+      "bezel": "#a7aaae"
+    },
+    {
+      "id": "step",
+      "label": "STEP / t1 mute",
+      "xMm": 6.41,
+      "yMm": 24.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.8,
+      "color": "#dcddda",
+      "bezel": "#a7aaae"
+    },
+    {
+      "id": "rate",
+      "label": "RATE/DIV",
+      "xMm": 24.59,
+      "yMm": 12.98,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.6,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "repeats1",
+      "label": "REPEATS 1",
+      "xMm": 43.26,
+      "yMm": 13.12,
+      "kind": "knob",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "diameterMm": 10.6,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "repeats2",
+      "label": "REPEATS 2",
+      "xMm": 61.37,
+      "yMm": 13.12,
+      "kind": "knob",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "diameterMm": 10.6,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "track",
+      "label": "track rec. sel.",
+      "xMm": 90.88,
+      "yMm": 13.69,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "1",
+        "live",
+        "2"
+      ],
+      "default": "live",
+      "diameterMm": 8.4,
+      "axis": "horizontal"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.34,
+      "y": 2.85
+    },
+    {
+      "x": 104.42,
+      "y": 2.85
+    },
+    {
+      "x": 7.34,
+      "y": 36.73
+    },
+    {
+      "x": 104.42,
+      "y": 36.73
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.endorphin.es/modules/p/running-order-1u",
+      "label": "Endorphin.es product page: 22 HP, depth, current, front pictures of the silver and black panel"
+    },
+    {
+      "url": "https://endorphines.info/manuals/Running_Order_3U_1U_new_manual.pdf",
+      "label": "Endorphin.es manual (3U and 1U): buttons, knobs, switch, jacks, lamp, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

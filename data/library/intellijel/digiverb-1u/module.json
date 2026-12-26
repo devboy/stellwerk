@@ -1,0 +1,102 @@
+{
+  "id": "intellijel/digiverb-1u",
+  "manufacturer": "Intellijel",
+  "model": "Digiverb 1U",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 45,
+  "description": "A digital reverb in a 1U row, built around a Digitank reverb brick, with one knob for the length of the tail and one for the balance of dry and wet signal.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 72,
+    "minus12Ma": 17,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/shop/eurorack/1u/digiverb-1u/",
+    "label": "Maker product page: 72 mA @ +12V, 17 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 7.9,
+      "yMm": 19.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 87
+    },
+    {
+      "id": "mixOut",
+      "label": "Mix Out",
+      "xMm": 63.4,
+      "yMm": 19.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 11
+    }
+  ],
+  "controls": [
+    {
+      "id": "decay",
+      "label": "Decay",
+      "xMm": 25.5,
+      "yMm": 19.8,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    },
+    {
+      "id": "mix",
+      "label": "Mix",
+      "xMm": 45.3,
+      "yMm": 19.7,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/digiverb-1u/",
+      "label": "Maker product page: 14 HP, 1U, 45 mm deep, current, front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 63.4,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 36.65
+    },
+    {
+      "x": 63.6,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Digiverb"
+  ]
+}

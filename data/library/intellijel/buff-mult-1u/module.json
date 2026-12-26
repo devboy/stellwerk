@@ -1,0 +1,154 @@
+{
+  "id": "intellijel/buff-mult-1u",
+  "manufacturer": "Intellijel",
+  "model": "Buff Mult 1U",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 29,
+  "description": "Two buffered multiples in a 1U row, each copying one signal to four outputs without losing pitch accuracy. With the lower input free, the upper one feeds all eight.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 4,
+    "minus12Ma": 17,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/shop/eurorack/1u/buff-mult-1u/",
+    "label": "Maker product page: 4 mA @ +12V, 17 mA @ -12V (the manual of 2018 says 4 mA for -12V)"
+  },
+  "ports": [
+    {
+      "id": "upperIn",
+      "label": "Upper In",
+      "xMm": 7.2,
+      "yMm": 13.8,
+      "direction": "in",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 112
+    },
+    {
+      "id": "upperOut1",
+      "label": "Upper Out 1",
+      "xMm": 21.1,
+      "yMm": 13.8,
+      "direction": "out",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 161
+    },
+    {
+      "id": "upperOut2",
+      "label": "Upper Out 2",
+      "xMm": 35.1,
+      "yMm": 13.8,
+      "direction": "out",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 26
+    },
+    {
+      "id": "upperOut3",
+      "label": "Upper Out 3",
+      "xMm": 49.2,
+      "yMm": 13.8,
+      "direction": "out",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 4
+    },
+    {
+      "id": "upperOut4",
+      "label": "Upper Out 4",
+      "xMm": 63.1,
+      "yMm": 13.8,
+      "direction": "out",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 124
+    },
+    {
+      "id": "lowerIn",
+      "label": "Lower In",
+      "xMm": 7.2,
+      "yMm": 25.8,
+      "direction": "in",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 104
+    },
+    {
+      "id": "lowerOut1",
+      "label": "Lower Out 1",
+      "xMm": 21.1,
+      "yMm": 25.8,
+      "direction": "out",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 10
+    },
+    {
+      "id": "lowerOut2",
+      "label": "Lower Out 2",
+      "xMm": 35.1,
+      "yMm": 25.8,
+      "direction": "out",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 84
+    },
+    {
+      "id": "lowerOut3",
+      "label": "Lower Out 3",
+      "xMm": 49.2,
+      "yMm": 25.8,
+      "direction": "out",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 96
+    },
+    {
+      "id": "lowerOut4",
+      "label": "Lower Out 4",
+      "xMm": 63.1,
+      "yMm": 25.8,
+      "direction": "out",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 74
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/buff-mult-1u/",
+      "label": "Maker product page: 14 HP, 1U, 29 mm deep, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/buff-mult-1u_manual_2018.09.13.pdf",
+      "label": "Maker manual: jacks, normalling"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 63.1,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 36.65
+    },
+    {
+      "x": 63.1,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

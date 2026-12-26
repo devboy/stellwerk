@@ -1,0 +1,23 @@
+{
+  "variants": {"intellijel/stereo-line-in-jacks-1u":{"panel":"#dcdde0","ink":"#1d1e2b","paper":"#f4f4f2","well":"#1d1e2b","red":"#a3122c","grey":"#9598a3","slate":"#747b91","blue":"#0f72bd","finish":"brushed"}},
+  "title": {"at":[2,20.3],"cap":1},
+  "sign": {"at":[38.64,20.3],"cap":1},
+  "screwStyle": "slot",
+  "type": {"all":{"weight":700}},
+  "name": "",
+  "maker": "",
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "print": [
+    {"text":"LINE IN","at":[20.0,7.05],"cap":1.55,"length":7.4},
+    {"text":"TRS BALANCED","at":[19.95,9.15],"cap":1.3,"length":12.9},
+    {"line":[[10.45,9.55],[10.45,7.65],[13.399999999999999,7.65]]},
+    {"line":[[29.45,9.55],[29.45,7.65],[26.5,7.65]]},
+    {"shape":[[19.25,18.95],[21.0,19.9],[19.25,20.85]],"fill":"$ink"},
+    {"box":[9.0,29.1,3.1,3.1],"fill":"$blue","radius":0.3,"free":true},
+    {"box":[28.0,29.1,3.1,3.1],"fill":"$blue","radius":0.3,"free":true},
+    {"text":"L","at":[10.55,30.65],"cap":1.95,"length":1.5,"color":"$paper"},
+    {"text":"R","at":[29.55,30.65],"cap":1.95,"length":1.7,"color":"$paper"}
+  ]
+}

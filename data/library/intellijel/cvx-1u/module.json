@@ -1,0 +1,145 @@
+{
+  "id": "intellijel/cvx-1u",
+  "manufacturer": "Intellijel",
+  "model": "CVx 1U",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 32,
+  "description": "An expander for the MIDI 1U module with eight more outputs, each with a lamp, set up in the maker's app to send pitch, gates, triggers, clocks and other voltages made from MIDI. It needs the MIDI 1U to work.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 55,
+    "minus12Ma": 6,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/shop/eurorack/1u/cvx-1u/",
+    "label": "Maker product page: 14 HP, 32 mm deep, +12 V 55 mA, -12 V 6 mA, front picture"
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "1",
+      "xMm": 12.1,
+      "yMm": 14.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "out2",
+      "label": "2",
+      "xMm": 28.1,
+      "yMm": 14.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "out3",
+      "label": "3",
+      "xMm": 44.15,
+      "yMm": 14.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 10
+    },
+    {
+      "id": "out4",
+      "label": "4",
+      "xMm": 60.25,
+      "yMm": 14.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 144
+    },
+    {
+      "id": "out5",
+      "label": "5",
+      "xMm": 12.1,
+      "yMm": 26.0,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 10
+    },
+    {
+      "id": "out6",
+      "label": "6",
+      "xMm": 28.1,
+      "yMm": 26.0,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "out7",
+      "label": "7",
+      "xMm": 44.15,
+      "yMm": 26.0,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 32
+    },
+    {
+      "id": "out8",
+      "label": "8",
+      "xMm": 60.25,
+      "yMm": 26.0,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 148
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/cvx-1u/",
+      "label": "Maker product page: 14 HP, 32 mm deep, +12 V 55 mA, -12 V 6 mA, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/midi-1u_manual_v1.2_2026.01.06.pdf",
+      "label": "MIDI 1U system manual: CVx outputs, lamps, figures"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 7.6,
+      "y": 36.65
+    },
+    {
+      "x": 63.45,
+      "y": 3
+    },
+    {
+      "x": 63.45,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "CVx"
+  ]
+}

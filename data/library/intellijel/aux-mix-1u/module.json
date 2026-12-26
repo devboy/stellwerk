@@ -1,0 +1,318 @@
+{
+  "id": "intellijel/aux-mix-1u",
+  "manufacturer": "Intellijel",
+  "model": "Aux Mix 1U",
+  "variant": "",
+  "hp": 32,
+  "panelHeightMm": 39.65,
+  "depthMm": 42,
+  "description": "A three channel stereo mixer in a 1U row with a level and mute per channel and a second stereo aux bus, fed before or after the level on channels 1 and 2. It suits effect sends, cue mixes and feedback patches.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 48,
+    "minus12Ma": 42,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/shop/eurorack/1u/aux-mix-1u/",
+    "label": "Maker product page: 32 HP, 42 mm deep, +12 V 48 mA, -12 V 42 mA, front picture"
+  },
+  "ports": [
+    {
+      "id": "in1L",
+      "label": "1L",
+      "xMm": 105.35,
+      "yMm": 13.85,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 65
+    },
+    {
+      "id": "in1R",
+      "label": "1R",
+      "xMm": 105.35,
+      "yMm": 25.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "in2L",
+      "label": "2L",
+      "xMm": 118.05,
+      "yMm": 13.85,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 35
+    },
+    {
+      "id": "in2R",
+      "label": "2R",
+      "xMm": 118.05,
+      "yMm": 25.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 110
+    },
+    {
+      "id": "in3L",
+      "label": "3L",
+      "xMm": 130.6,
+      "yMm": 13.85,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 145
+    },
+    {
+      "id": "in3R",
+      "label": "3R",
+      "xMm": 130.6,
+      "yMm": 25.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 140
+    },
+    {
+      "id": "auxL",
+      "label": "AUX L",
+      "xMm": 143.15,
+      "yMm": 13.85,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "auxR",
+      "label": "AUX R",
+      "xMm": 143.15,
+      "yMm": 25.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 115
+    },
+    {
+      "id": "mixL",
+      "label": "MIX L",
+      "xMm": 155.5,
+      "yMm": 13.85,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "mixR",
+      "label": "MIX R",
+      "xMm": 155.5,
+      "yMm": 25.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 20
+    }
+  ],
+  "controls": [
+    {
+      "id": "mute1",
+      "label": "MUTE 1",
+      "xMm": 9.9,
+      "yMm": 13.25,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "ON",
+        "MUTE"
+      ],
+      "default": "ON",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#de9082",
+      "axis": "horizontal"
+    },
+    {
+      "id": "level1",
+      "label": "LEVEL 1",
+      "xMm": 9.9,
+      "yMm": 23.95,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    },
+    {
+      "id": "pre1",
+      "label": "PRE/POST 1",
+      "xMm": 29.799999999999997,
+      "yMm": 13.25,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "PRE",
+        "POST"
+      ],
+      "default": "PRE",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#de9082",
+      "axis": "horizontal"
+    },
+    {
+      "id": "aux1",
+      "label": "AUX 1",
+      "xMm": 29.85,
+      "yMm": 23.9,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#2a2b2e",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.68
+    },
+    {
+      "id": "mute2",
+      "label": "MUTE 2",
+      "xMm": 49.9,
+      "yMm": 13.25,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "ON",
+        "MUTE"
+      ],
+      "default": "ON",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#de9082",
+      "axis": "horizontal"
+    },
+    {
+      "id": "level2",
+      "label": "LEVEL 2",
+      "xMm": 49.9,
+      "yMm": 23.95,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    },
+    {
+      "id": "pre2",
+      "label": "PRE/POST 2",
+      "xMm": 69.8,
+      "yMm": 13.25,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "PRE",
+        "POST"
+      ],
+      "default": "PRE",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#de9082",
+      "axis": "horizontal"
+    },
+    {
+      "id": "aux2",
+      "label": "AUX 2",
+      "xMm": 69.85,
+      "yMm": 23.9,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#2a2b2e",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.68
+    },
+    {
+      "id": "mute3",
+      "label": "MUTE 3",
+      "xMm": 90.0,
+      "yMm": 13.25,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "ON",
+        "MUTE"
+      ],
+      "default": "ON",
+      "diameterMm": 4,
+      "nut": "round",
+      "collar": "#de9082",
+      "axis": "horizontal"
+    },
+    {
+      "id": "level3",
+      "label": "LEVEL 3",
+      "xMm": 90.0,
+      "yMm": 24.15,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/aux-mix-1u/",
+      "label": "Maker product page: 32 HP, 42 mm deep, +12 V 48 mA, -12 V 42 mA, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/aux-mix-1u_manual_2025.12.22.pdf",
+      "label": "Manual: jacks, knobs, switches, lamps"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 36.65
+    },
+    {
+      "x": 154.6,
+      "y": 3
+    },
+    {
+      "x": 154.6,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Aux Mix"
+  ]
+}

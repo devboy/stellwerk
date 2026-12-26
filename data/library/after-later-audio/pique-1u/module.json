@@ -1,0 +1,192 @@
+{
+  "id": "after-later-audio/pique-1u",
+  "manufacturer": "After Later Audio",
+  "model": "Pique 1U",
+  "aliases": ["uPeaks 1U", "Pique (uPeaks) 1U", "Pique (uPeaks, Black, 1U Intellijel Format)"],
+  "variant": "",
+  "hp": 22,
+  "panelHeightMm": 39.65,
+  "description": "A two channel trigger driven modulator in a 1U row that works as envelope, LFO, tap tempo LFO or drum voice, based on Mutable Instruments Peaks. It ships with the Dead Man's Catch firmware, which adds further envelope and LFO modes.",
+  "does": [
+    "modulation",
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 2,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20250809204536/https://afterlateraudio.com/products/pique-1u-intellijel-format",
+    "label": "Maker product page (archived): 60 mA +12V, 2 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "trig2",
+      "label": "TRIG 2",
+      "xMm": 85.65,
+      "yMm": 14.55,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 120
+    },
+    {
+      "id": "trig1",
+      "label": "TRIG 1",
+      "xMm": 85.65,
+      "yMm": 24.95,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 122
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 97.6,
+      "yMm": 14.55,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 97.6,
+      "yMm": 25.1,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 45
+    }
+  ],
+  "controls": [
+    {
+      "id": "param1",
+      "label": "1",
+      "xMm": 5.6,
+      "yMm": 18.85,
+      "kind": "knob",
+      "diameterMm": 10,
+      "color": "#141518",
+      "bodyColor": "#141518",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f1ec"
+    },
+    {
+      "id": "param2",
+      "label": "2",
+      "xMm": 25.6,
+      "yMm": 18.85,
+      "kind": "knob",
+      "diameterMm": 10,
+      "color": "#141518",
+      "bodyColor": "#141518",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f1ec"
+    },
+    {
+      "id": "param3",
+      "label": "3",
+      "xMm": 45.8,
+      "yMm": 18.85,
+      "kind": "knob",
+      "diameterMm": 10,
+      "color": "#141518",
+      "bodyColor": "#141518",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f1ec"
+    },
+    {
+      "id": "param4",
+      "label": "4",
+      "xMm": 65.75,
+      "yMm": 18.85,
+      "kind": "knob",
+      "diameterMm": 10,
+      "color": "#141518",
+      "bodyColor": "#141518",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f1ec"
+    },
+    {
+      "id": "split",
+      "label": "SPLIT",
+      "xMm": 36.4,
+      "yMm": 12.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4,
+      "color": "#141518"
+    },
+    {
+      "id": "function",
+      "label": "Function",
+      "xMm": 36.4,
+      "yMm": 26.45,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4,
+      "color": "#141518"
+    },
+    {
+      "id": "manual2",
+      "label": "Manual trigger 2",
+      "xMm": 106.75,
+      "yMm": 14.15,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#80838a"
+    },
+    {
+      "id": "manual1",
+      "label": "Manual trigger 1",
+      "xMm": 106.75,
+      "yMm": 25.35,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#80838a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250809204536/https://afterlateraudio.com/products/pique-1u-intellijel-format",
+      "label": "Maker product page (archived): 22 HP, 60 mA +12V / 2 mA -12V, description and front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.85,
+      "y": 2.25
+    },
+    {
+      "x": 104.35,
+      "y": 2.5
+    },
+    {
+      "x": 7.8,
+      "y": 37.05
+    },
+    {
+      "x": 104.7,
+      "y": 36.9
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "uPeaks 1U",
+    "Pique (uPeaks) 1U"
+  ]
+}
