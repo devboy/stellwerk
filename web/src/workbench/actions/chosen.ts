@@ -1,5 +1,6 @@
 import { cableIds, moduleIds } from '../../model/selection.ts';
 import { indexProject } from '../../model/projectIndex.ts';
+import { positioningOf } from '../../model/knobPosition.ts';
 import type { Project } from '../../generated/contracts.ts';
 import type { WorkbenchInside } from '../coreActions.ts';
 
@@ -7,7 +8,11 @@ import type { WorkbenchInside } from '../coreActions.ts';
 export function chosenOf(w: WorkbenchInside) {
   const { project, hand, selection, part } = w,
     ids = moduleIds(selection),
-    { instances, placements } = indexProject(project);
+    { instances, placements, definitionOf } = indexProject(project);
+  const control =
+    w.focusedId && part?.kind === 'control' && part.instanceId === w.focusedId
+      ? definitionOf(part.instanceId)?.controls.find(({ id }) => id === part.id)
+      : undefined;
   const empty = hand.kind === 'empty';
   const primary = selection.kind === 'modules' ? selection.primary : null;
   /** The selected cables while their menu is up. Most that can be done to a cable is done to one only. */
@@ -22,6 +27,8 @@ export function chosenOf(w: WorkbenchInside) {
     carriesCable: hand.kind === 'cable',
     carriesModules: hand.kind === 'modules',
     oneOrMore: empty && ids.length > 0,
+    /** The knob, slider or switch chosen on the module in focus, which the keys turn. */
+    knob: control && positioningOf(control) ? { instanceId: w.focusedId!, controlId: control.id } : null,
     jack: part?.kind === 'port' ? { instanceId: part.instanceId, portId: part.id } : null,
     cable: cables.length === 1 ? project.patch.connections.find(({ id }) => id === cables[0]) : undefined,
     change: (work: (project: Project) => Project) => {

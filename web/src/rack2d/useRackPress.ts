@@ -65,7 +65,7 @@ export function useRackPress(options: Options) {
       ...capturing(() => latest.current.canvas.current),
       changed(phase) {
         latest.current.dropping.current = phase === 'pull' || phase === 'carry';
-        setMoving(phase === 'camera' || phase === 'pan');
+        setMoving(phase === 'camera' || phase === 'pan' || phase === 'turn');
       },
     }),
   );

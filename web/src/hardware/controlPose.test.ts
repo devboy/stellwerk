@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { Control } from '../generated/contracts.ts';
-import { describeRange, detentAngles, leanAt, pointerAt, showsValue, turnAt, wayTo } from './controlPose.ts';
+import { detentAngles, leanAt, pointerAt, showsValue, turnAt, wayTo } from './controlPose.ts';
 
 const control = (more: Partial<Control>): Control => ({ id: 'a', label: 'A', xMm: 1, yMm: 1, kind: 'knob', ...more });
 const degrees = (radians: number | null) => (radians === null ? null : Math.round((radians * 180) / Math.PI));
@@ -12,11 +12,6 @@ test('a knob without a known range is a dial from 0 to 10, and shows nothing it 
     [-150, 0, 150],
   );
   for (const value of [undefined, 440, -1, 'noon']) assert.equal(turnAt(control({}), value), null);
-  assert.deepEqual(
-    [describeRange(control({}), undefined), describeRange(control({}), 440)],
-    ['0 to 10, as drawn', 'Written down only'],
-  );
-  assert.equal(describeRange(control({ min: 1, max: 4 }), 2), '1 to 4');
 });
 
 test('switches stand at the option that is written down, and stay as drawn without known positions', () => {
@@ -27,7 +22,6 @@ test('switches stand at the option that is written down, and stay as drawn witho
     [-1, 0, 1],
   );
   assert.equal(wayTo(unknown, 1), null);
-  assert.equal(describeRange(unknown, undefined), 'Written down only');
 });
 
 const selector = (more: Partial<Control> = {}) =>
@@ -62,8 +56,6 @@ test('a horizontal toggle stands at its noted setting, the first option being it
   assert.equal(showsValue(toggle, 'right'), true);
 });
 
-test('where a joystick stands is only written down', () => {
-  const stick = control({ kind: 'joystick' });
-  assert.equal(showsValue(stick, 'top left'), false);
-  assert.equal(describeRange(stick, 'top left'), 'Written down only');
+test('where a joystick stands is not drawn', () => {
+  assert.equal(showsValue(control({ kind: 'joystick' }), 'top left'), false);
 });

@@ -171,8 +171,10 @@ type Instance struct {
 	ID           string `json:"id" yaml:"id"`
 	DefinitionID string `json:"definitionId" yaml:"definitionId"`
 	// Variant is the faceplate this one has; none, or one the module no longer has, means the default.
-	Variant     string         `json:"variant,omitempty" yaml:"variant,omitempty"`
-	Status      InstanceStatus `json:"status" yaml:"status"`
+	Variant string         `json:"variant,omitempty" yaml:"variant,omitempty"`
+	Status  InstanceStatus `json:"status" yaml:"status"`
+	// Values are the positions of controls: a number on the control's own range (without one, 0 is fully left or down and
+	// 10 fully right or up), one of its options, or true (up) or false (down) for a switch without options.
 	Values      map[string]any `json:"values" yaml:"values"`
 	Settings    map[string]any `json:"settings,omitempty" yaml:"settings,omitempty"`
 	RotationDeg Rotation       `json:"rotationDeg,omitempty" yaml:"rotationDeg,omitempty"`

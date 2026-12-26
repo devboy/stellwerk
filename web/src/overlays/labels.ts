@@ -1,3 +1,4 @@
+import { positionWords } from '../model/knobPosition.ts';
 import type { Definition, Instance, Project } from '../generated/contracts.ts';
 import { jackOf, moduleOf, type RackTarget } from '../views/rackGesture.ts';
 import { createNames } from '../model/names.ts';
@@ -81,10 +82,12 @@ function pointedLabel(
     return { title, detail: warning ? JOINED : undefined, warning };
   }
   const control = target.on === 'control' ? found.definition.controls.find(({ id }) => id === target.id) : undefined;
-  if (control)
+  if (control) {
+    const fact = positionWords(control, found.instance.values[control.id]) ?? control.kind;
     return named
-      ? { title: control.label, detail: control.kind }
-      : { title: fullName(found), detail: `${control.label} · ${control.kind}` };
+      ? { title: control.label, detail: fact }
+      : { title: fullName(found), detail: `${control.label} · ${fact}` };
+  }
   if (named) return null;
   const { instance, definition } = found,
     placed = project.case.placements.some(item => item.instanceId === instance.id);
@@ -111,6 +114,7 @@ type Showing = Pick<
   | 'selectedCableId'
   | 'menuCableId'
   | 'focusedId'
+  | 'part'
   | 'cableInHand'
   | 'modulesInHand'
   | 'marks'
@@ -143,6 +147,8 @@ export function overlayContent(showing: Showing, pointed: RackTarget, writesName
   const silent =
     !!reportCase ||
     (!!focusedId && onCable) ||
+    // The chosen knob or switch of the module in focus carries its own label.
+    (!!focusedId && pointed.on === 'control' && showing.part?.id === pointed.id) ||
     (pointed.on === 'cable' && pointed.cableId === menuCableId) ||
     (pointed.on === 'holder' && !empty);
   const named =

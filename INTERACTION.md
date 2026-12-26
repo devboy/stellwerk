@@ -181,7 +181,7 @@ Every view that has the picture to itself begins its bar with "Esc Back"; sheets
 
 The camera turns by share of the window height, so it feels the same on every screen, and stays in front of the rack and above the desk. When the rack is as good as out of the picture, the hint line begins with "0 Whole rack", and Escape with nothing left to close goes there too.
 
-Knobs, faders and switches stand where their written value says, in 3D and 2D alike. Without a known range a knob or fader counts as a dial from 0 to 10 (7 to 5 o'clock, or bottom to top), and the field says "0 to 10, as drawn". A value that can't be shown is still saved and says "Written down only". Without a written value nothing changes in the picture. The rule is in `hardware/controlPose.ts`.
+A knob position is how the knob stands, never a typed number. On the module in focus, drag a knob or slider (up or right is more) or click a switch; the wheel turns the chosen one, and N, the arrows and Backspace do all of it from the keyboard. The part is labelled in a musician's words: "2 o'clock", "6.5 of 10", "up". Double-click forgets a knob or slider. One turn is one undo. The sheet lists what is noted. Endless encoders, knobs without a pointer, touch pads and buttons without states have no position. What an earlier version saved that names no position is kept in the module's note. The guide and the printed steps are about cables and modules only. The rule is in `model/knobPosition.ts`.
 
 ## Keys
 
@@ -199,6 +199,7 @@ One registry: `Action` in `workbench/api.ts`. Key presses, hint line, search and
 | F, double-click | focus on the selected module, and back |
 | E | go to the other end of the cable |
 | J, Shift+J | next, previous jack of the module |
+| N, then arrows, Backspace | in focus: next knob or switch, turn it, forget it |
 | Enter | plug in at the chosen jack, put modules down; with nothing selected, select the first module |
 | arrows | next module; with modules in hand 1 HP or one row; with nothing selected the camera |
 | Shift+left, right | with modules in hand: next place they fit |

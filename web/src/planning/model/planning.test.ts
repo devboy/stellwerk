@@ -9,7 +9,7 @@ import { historyStates } from './historyStates.ts';
 import { capturePatch, clearPatch, isOpenPatch, placePatch } from './savedPatch.ts';
 import { describeRebuilt } from './describeRebuilt.ts';
 import { isOwnRack, RACK_ID } from './workspace.ts';
-import { rackDuring, unpatched } from './rackDuring.ts';
+import { rackDuring } from './rackDuring.ts';
 import { patchSteps, rebuildSteps } from './steps.ts';
 
 const place = (project: Project, instanceId: string, xHp: number | null): Project => ({
@@ -116,13 +116,21 @@ const clearPatchOf = (project: Project, id: string): Project => ({
   patch: { connections: project.patch.connections.filter(item => item.id !== id), paths: [] },
 });
 
-test('progress in the guide belongs to jacks and values, so a changed cable has to be done again', () => {
-  const project = set(patched(cable('c1', 'a.out1', 'b.in1')), 'a', { level: 3 }),
+test('the guide leads through cables only, and progress belongs to jacks, so a changed cable has to be done again', () => {
+  const patch = patched(cable('c1', 'a.out1', 'b.in1')),
+    project = {
+      ...set(patch, 'a', { level: 3 }),
+      instances: set(patch, 'a', { level: 3 }).instances.map(item => ({ ...item, settings: { mode: 'AD' } })),
+    },
     keys = patchSteps(project).map(({ key }) => key);
+  assert.deepEqual(
+    keys,
+    patchSteps(patch).map(({ key }) => key),
+  );
+  assert.equal(keys.length, 1);
   const repatched = { ...project, patch: { ...project.patch, connections: [cable('c1', 'a.out1', 'b.in2')] } };
-  assert.equal(keys.length, 2);
   assert.notEqual(patchSteps(repatched)[0]!.key, keys[0]);
-  assert.equal(patchSteps(repatched)[1]!.key, keys[1]);
+  assert.deepEqual(rebuildSteps(patch, set(patch, 'a', { level: 7 })), []);
 });
 
 test('the picture of a comparison only shows removed cables whose jacks are still there', () => {
@@ -160,21 +168,6 @@ test('history is told in the order it happened', () => {
   );
 });
 
-test('settings without a control are spelled out for the guide', () => {
-  const project = patched(),
-    settings = { ch1OutputMaximumV: 5, cvAAssignment: 'CH1 LEVEL', channel1DryWet: 'dry', track1Mod1RangeMinimumV: -5 };
-  const titles = patchSteps({
-    ...project,
-    instances: project.instances.map(item => (item.id === 'a' ? { ...item, settings } : item)),
-  }).map(({ title }) => title);
-  assert.deepEqual(titles, [
-    'Set A Ch 1 output maximum to 5 V',
-    'Set A CV A assignment to CH1 LEVEL',
-    'Set A Channel 1 dry wet to dry',
-    'Set A Track 1 mod 1 range minimum to -5 V',
-  ]);
-});
-
 const cableIds = (project: Project) => project.patch.connections.map(({ id }) => id);
 const places = (project: Project) =>
   Object.fromEntries(project.case.placements.map(({ instanceId, xHp }) => [instanceId, xHp]));
@@ -186,14 +179,14 @@ test('the guide shows what is done and the present step, and nothing that comes 
       { level: 3 },
     ),
     steps = patchSteps(project),
-    start = unpatched(project);
+    start = clearPatch(project);
   const at = (index: number, ...done: number[]) =>
     rackDuring(start, project, steps, new Set(done.map(item => steps[item]!.key)), steps[index]!);
   assert.deepEqual(cableIds(at(0)), ['c1']);
   assert.deepEqual(cableIds(at(2, 0)), ['c1', 'c3']);
-  assert.deepEqual(at(2, 0, 1).instances[0]!.values, {});
-  const last = at(3, 0, 1, 2);
-  assert.deepEqual([cableIds(last), last.instances[0]!.values], [['c1', 'c2', 'c3'], { level: 3 }]);
+  // The knobs stand where they were noted all along.
+  assert.deepEqual(at(0).instances[0]!.values, { level: 3 });
+  assert.deepEqual(cableIds(at(2, 0, 1)), ['c1', 'c2', 'c3']);
 });
 
 test('rebuilding goes from the one rack to the other, also for a cable that keeps its id', () => {

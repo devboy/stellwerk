@@ -9,7 +9,7 @@ const DIAL: Range = { low: 0, high: 10, known: false };
 /** A knob turns from 7 to 5 o'clock, and so does a selector whose angles aren't given. Degrees clockwise from 12. */
 const SWEEP = { startDeg: -150, endDeg: 150 };
 
-function rangeOf({ kind, min, max }: Control): Range | null {
+export function rangeOf({ kind, min, max }: Control): Range | null {
   if (min !== undefined && max !== undefined) return max > min ? { low: min, high: max, known: true } : null;
   return min === undefined && max === undefined && (kind === 'knob' || kind === 'fader') ? DIAL : null;
 }
@@ -26,8 +26,12 @@ export function wayTo(control: Control, value: WrittenValue): number | null {
   return range && number >= range.low && number <= range.high ? (number - range.low) / (range.high - range.low) : null;
 }
 
+/** The clock angles of the ends of the turn, in degrees clockwise from 12. */
+export const sweepOf = ({ startDeg = SWEEP.startDeg, endDeg = SWEEP.endDeg }: Control) => ({ startDeg, endDeg });
+
 /** Radians clockwise from straight up, this far from the low (0) to the high (1) end of the turn. */
-function angleAt({ startDeg = SWEEP.startDeg, endDeg = SWEEP.endDeg }: Control, way: number): number {
+function angleAt(control: Control, way: number): number {
+  const { startDeg, endDeg } = sweepOf(control);
   return ((startDeg + way * (endDeg - startDeg)) * Math.PI) / 180;
 }
 
@@ -62,10 +66,11 @@ export const showsValue = (control: Control, value: WrittenValue) =>
   leanAt(control, value) !== null ||
   ((control.kind === 'fader' || control.physicalType === 'slide') && wayTo(control, value) !== null);
 
-/** What to say beside the field: which values the panel can show, or that it can't show this one. */
-export function describeRange(control: Control, value: WrittenValue): string | null {
-  if (value !== undefined && !showsValue(control, value)) return 'Written down only';
-  const range = rangeOf(control);
-  if (range) return `${range.low} to ${range.high}${range.known ? '' : ', as drawn'}`;
-  return control.options?.length ? null : 'Written down only';
-}
+/**
+ * How a drawn faceplate shows a control that stands in it: where the library says it does, and else at its low end.
+ */
+export const asDrawn = (control: Control) => ({
+  turn: turnAt(control, control.default ?? control.options?.[0] ?? control.min ?? 0) ?? 0,
+  lean: leanAt(control, control.default) ?? -1,
+  travel: wayTo(control, control.default) ?? 0,
+});

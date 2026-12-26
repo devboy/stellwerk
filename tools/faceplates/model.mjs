@@ -3,7 +3,7 @@
 import { concentricControlRings } from '../../web/src/hardware/concentricControls.ts';
 import { portRadius, roundControlRadius, slotBody } from '../../web/src/hardware/controlOutline.ts';
 import { resolveControlPhysicalType } from '../../web/src/hardware/controlPhysicalType.ts';
-import { leanAt, turnAt, wayTo } from '../../web/src/hardware/controlPose.ts';
+import { asDrawn } from '../../web/src/hardware/controlPose.ts';
 import { panelScrews } from '../../web/src/hardware/panelScrews.ts';
 import { isIndependentPhysicalControl } from '../../web/src/hardware/physicalControlBinding.ts';
 import { HP_MM } from '../../web/src/generated/contracts.ts';
@@ -129,7 +129,7 @@ function actuator(definition, control, rings) {
       ...part,
       shape: type === 'slide' ? 'slide' : 'fader',
       slot,
-      rest: wayTo(control, control.default) ?? 0,
+      rest: asDrawn(control).travel,
     };
   const d = control.diameterMm ?? roundControlRadius(definition, control) * 2;
   if (control.kind === 'button') {
@@ -137,9 +137,8 @@ function actuator(definition, control, rings) {
     return { ...HARDWARE.button, ...part, ...key, shape: type === 'touchpad' ? 'touchpad' : 'button', d };
   }
   if (control.kind === 'switch' && type !== 'rotary-selector')
-    return { ...part, shape: 'toggle', d, lean: leanAt(control, control.default) ?? -1 };
-  // Where the library says it stands, and else at its lowest.
-  const turn = turnAt(control, control.default ?? control.options?.[0] ?? control.min ?? 0) ?? 0;
+    return { ...part, shape: 'toggle', d, lean: asDrawn(control).lean };
+  const { turn } = asDrawn(control);
   return { ...HARDWARE.knob, ...part, shape: control.kind === 'joystick' ? 'joystick' : 'knob', d, turn };
 }
 

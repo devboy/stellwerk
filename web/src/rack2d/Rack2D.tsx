@@ -154,6 +154,7 @@ export function Rack2D(props: Rack2DProps) {
         ref={canvas}
         className="rack2d-viewport"
         data-testid="rack2d-canvas"
+        data-focus={focusedId ?? undefined}
         data-cursor={moving ? 'moving' : cursorOver(target, hand)}
         role="application"
         tabIndex={0}

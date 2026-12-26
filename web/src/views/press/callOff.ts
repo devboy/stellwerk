@@ -18,7 +18,7 @@ export function callingOff(
         return;
       }
       const held = holder.held();
-      if (held?.pointerId !== pointerId || (buttons && held.phase !== 'carry' && held.phase !== 'pull')) return;
+      if (held?.pointerId !== pointerId || (buttons && !['carry', 'pull', 'turn'].includes(held.phase))) return;
       if (buttons) holder.spend(pointerId);
       holder.abandon();
     },

@@ -1,16 +1,6 @@
 import type { Connection, Instance, Placement, Project } from '../../generated/contracts.ts';
 import { cableKey } from './compareRacks.ts';
-import { clearPatch } from './savedPatch.ts';
 import type { Step } from './steps.ts';
-import { isReal } from '../../model/placement.ts';
-
-/** Where the guide starts for a patch: the rack without cables and without any control set. */
-export const unpatched = (project: Project): Project => ({
-  ...clearPatch(project),
-  instances: project.instances.map(instance =>
-    !isReal(instance) || !Object.keys(instance.values).length ? instance : { ...instance, values: {} },
-  ),
-});
 
 const withMissing = <Item extends { id: string }>(items: readonly Item[], others: readonly Item[]) => {
   const known = new Set(items.map(({ id }) => id));
@@ -61,10 +51,7 @@ export function rackDuring(
   const out = modules('take-out', leaves),
     mounted = modules('put-in'),
     turned = modules('turn'),
-    refaced = modules('reface'),
-    set = new Set(
-      of('set').flatMap(({ controlId, instanceIds }) => (controlId ? [`${instanceIds[0]}.${controlId}`] : [])),
-    );
+    refaced = modules('reface');
   const goal = new Map(after.case.placements.map(placement => [placement.instanceId, placement])),
     start = new Map(before.case.placements.map(placement => [placement.instanceId, placement]));
   const built = new Map(after.instances.map(instance => [instance.id, instance])),
@@ -86,10 +73,7 @@ export function rackDuring(
       })),
     },
     instances: instances.map((instance): Instance => {
-      const goalOf = built.get(instance.id),
-        values = { ...instance.values };
-      for (const [id, value] of Object.entries(goalOf?.values ?? {}))
-        if (set.has(`${instance.id}.${id}`)) values[id] = value;
+      const goalOf = built.get(instance.id);
       const rotationDeg =
         mounted.has(instance.id) || turned.has(instance.id) ? goalOf?.rotationDeg : instance.rotationDeg;
       // A module that is out of its place lies on the desk.
@@ -100,7 +84,7 @@ export function rackDuring(
             ? goalOf.status
             : instance.status;
       const variant = mounted.has(instance.id) || refaced.has(instance.id) ? goalOf?.variant : instance.variant;
-      return { ...instance, values, variant, rotationDeg, status };
+      return { ...instance, variant, rotationDeg, status };
     }),
   };
 }

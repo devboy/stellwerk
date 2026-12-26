@@ -17,6 +17,8 @@ export function handleAnchorKey(
     return;
   }
   if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+  // On the chosen knob of the module in focus the arrows turn it.
+  if (target.on === 'control' && e.currentTarget.matches('[data-focus] .chosen')) return;
   e.stopPropagation();
   const currentX = Number(e.currentTarget.getAttribute('data-anchor-x-mm'));
   const currentY = Number(e.currentTarget.getAttribute('data-anchor-y-mm'));

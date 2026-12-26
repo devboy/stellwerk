@@ -12,9 +12,18 @@ export type RackTarget =
   | { on: 'holder'; color: string }
   | { on: 'nothing' };
 
+/** A knob, slider or switch being turned by a drag that began on it. */
+export type Turn = {
+  /** So far the pointer is from where the drag began. */
+  by(dx: number, dy: number): void;
+  /** Let go: what it stands at now counts. */
+  end(): void;
+  cancel(): void;
+};
+
 /** What the user has in hand decides what a click does. There are no modes besides it. */
 export type HandFull = 'empty' | 'cable' | 'modules';
-export type DragMeaning = 'camera' | 'pan' | 'box' | 'pull';
+export type DragMeaning = 'camera' | 'pan' | 'box' | 'pull' | 'turn';
 export type ClickMeaning =
   | 'select'
   | 'extend'
@@ -38,6 +47,8 @@ export type PressInput = {
   panning?: boolean;
   /** Plugs may be pulled out now, so nothing else is being looked at. */
   pulls?: boolean;
+  /** What is here can be turned, so a drag turns it. */
+  turns?: boolean;
 };
 
 function clickWithEmptyHand(target: RackTarget, shift: boolean): ClickMeaning | null {
@@ -64,9 +75,9 @@ function clickWithCable(target: RackTarget): ClickMeaning {
 }
 
 /**
- * The one rule for what the pointer does, in 2D and in 3D. A drag moves the camera or draws a box, with one exception: a
- * plug, or a cable from the holder, comes along while the button is held, and goes back unless it is let go right on a
- * jack or on a plug in it. With an empty hand a click only selects; what is selected shows a grip, and only that or a key
+ * The one rule for what the pointer does, in 2D and in 3D. A drag moves the camera or draws a box, with two exceptions: a
+ * knob of the module that is looked at closely is turned, and a plug, or a cable from the holder, comes along while the
+ * button is held, and goes back unless it is let go right on a jack or on a plug in it. With an empty hand a click only selects; what is selected shows a grip, and only that or a key
  * picks it up. With a full hand a click puts it down.
  */
 export function meaningOfPress({
@@ -76,12 +87,19 @@ export function meaningOfPress({
   secondary = false,
   panning = false,
   pulls = false,
+  turns = false,
 }: PressInput): PressMeaning {
   if (secondary || panning) return { drag: 'pan', click: null };
   if (hand === 'cable') return { drag: 'camera', click: clickWithCable(target) };
   if (hand === 'modules') return { drag: 'camera', click: 'put-down' };
   return {
-    drag: shift ? 'box' : pulls && (target.on === 'plug' || target.on === 'holder') ? 'pull' : 'camera',
+    drag: shift
+      ? 'box'
+      : turns
+        ? 'turn'
+        : pulls && (target.on === 'plug' || target.on === 'holder')
+          ? 'pull'
+          : 'camera',
     click: clickWithEmptyHand(target, shift),
   };
 }
@@ -127,6 +145,8 @@ export type RackHandlers = {
   /** A plug that was dragged is let go: it goes into this jack, or back, but never stays in the hand. */
   onDropPlug(jack: Endpoint | null): void;
   onMissedJack(): void;
+  /** A drag on this would turn it, or null. Nothing turns until the drag does. */
+  turnOf(target: RackTarget): Turn | null;
   onPutBack(): void;
   onPutDown(): void;
 };

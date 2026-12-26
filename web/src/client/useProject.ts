@@ -3,6 +3,7 @@ import { backend } from '../backend';
 import { onSavedElsewhere } from '../backend/windows';
 import type { ModuleChoice, Project } from '../generated/contracts';
 import { bundleTargetMatches } from '../model/bundleChoices';
+import { withPositionsRead } from '../model/knobPosition';
 import { keepHistory, readHistory } from './historyStore';
 import { createSession } from './session';
 
@@ -15,7 +16,11 @@ export function useProject() {
   const [session] = useState(() =>
     createSession(
       {
-        loadRack: request => backend().loadRack(request),
+        // What earlier versions saved as a setting is read as a position, or else kept in the module's note.
+        loadRack: async request => {
+          const loaded = await backend().loadRack(request);
+          return { ...loaded, project: withPositionsRead(loaded.project) };
+        },
         saveRack: request => backend().saveRack(request),
         importRack: request => backend().importRack(request),
         importModules: request => backend().importModules(request),

@@ -140,6 +140,12 @@ export function buildModuleObject(
   });
   skinModule(kit, group, definition, faceplateOpacity);
 
+  return { group, ...hardwareOf(definition, instance) };
+}
+
+/** What stands on a module's panel, with its controls as they are noted. */
+export function hardwareOf(definition: Definition, instance: Instance): Omit<ModuleObject, 'group'> {
+  const { width, height } = panelSize(definition);
   const { sites, parts, outlines } = describePanelHardware(definition, instance);
-  return { group, parts: [...parts, circuitBoard(width, height)], sites, outlines };
+  return { parts: [...parts, circuitBoard(width, height)], sites, outlines };
 }

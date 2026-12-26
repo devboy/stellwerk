@@ -1,9 +1,8 @@
-import type { Connection, Endpoint, Instance, Project } from '../../generated/contracts.ts';
+import type { Connection, Endpoint, Project } from '../../generated/contracts.ts';
 import { indexProject } from '../../model/projectIndex.ts';
 import { namesOnCable } from '../../model/tags.ts';
 import { cableKey, compareRacks, type ModuleChange } from './compareRacks.ts';
 import { createPlaces, type Places } from './places.ts';
-import { isReal } from '../../model/placement.ts';
 
 export type StepEnd = {
   jack: Endpoint;
@@ -17,16 +16,14 @@ export type StepEnd = {
 export type Step = {
   /** What is true in the real rack once it is done. The same thing keeps its key, so progress survives every other change. */
   key: string;
-  kind: 'unplug' | 'take-out' | 'put-in' | 'turn' | 'reface' | 'plug' | 'set';
+  kind: 'unplug' | 'take-out' | 'put-in' | 'turn' | 'reface' | 'plug';
   title: string;
   detail?: string;
   note?: string;
   color?: string;
   tags?: readonly string[];
   ends?: readonly [StepEnd, StepEnd];
-  setting?: { module: string; name: string; value: string };
   cableId?: string;
-  controlId?: string;
   /** The modules it happens at. */
   instanceIds: readonly string[];
   /** Whether the old or the new state shows where it happens. */
@@ -71,53 +68,10 @@ function byTag({ patch: { connections, paths } }: Project): Connection[] {
   return [...order].flatMap(id => cables.get(id) ?? []);
 }
 
-/** Settings that aren't controls have only a key: `ch1OutputMaximumV: 5` reads "Ch 1 output maximum", "5 V". */
-function spelledOut(key: string, value: string | number | boolean): [name: string, value: string] {
-  const inVolts = typeof value === 'number' && /[a-z]V$/.test(key);
-  const words = (inVolts ? key.slice(0, -1) : key)
-    .replace(/([a-z])([A-Z0-9])/g, '$1 $2')
-    .replace(/([0-9])([A-Za-z])/g, '$1 $2')
-    .replace(/([A-Z])([A-Z][a-z])/g, '$1 $2')
-    .split(' ')
-    .map(word => (word === 'cv' ? 'CV' : /^[A-Z]+$/.test(word) ? word : word.toLowerCase()))
-    .join(' ');
-  return [words.charAt(0).toUpperCase() + words.slice(1), inVolts ? `${value} V` : spoken(value)];
-}
-const spoken = (value: string | number | boolean) =>
-  typeof value === 'boolean' ? (value ? 'on' : 'off') : String(value);
-
-const toSet = (module: string, name: string, value: string) => ({
-  title: `Set ${module} ${name} to ${value}`,
-  setting: { module, name, value },
-});
-
-function settingSteps(project: Project, places: Places): Step[] {
-  const { definitionOf } = indexProject(project);
-  const at = ({ id }: Instance) =>
-    ({ kind: 'set', detail: places.of(id), instanceIds: [id], seenIn: 'after' }) as const;
-  return project.instances.filter(isReal).flatMap(instance => [
-    ...Object.entries(instance.values).map(([controlId, value]): Step => ({
-      ...at(instance),
-      controlId,
-      key: `set:${instance.id}.${controlId}=${value}`,
-      ...toSet(
-        places.module(instance.id),
-        definitionOf(instance.id)?.controls.find(({ id }) => id === controlId)?.label ?? controlId,
-        spoken(value),
-      ),
-    })),
-    ...Object.entries(instance.settings ?? {}).map(([name, value]): Step => ({
-      ...at(instance),
-      key: `set:${instance.id}:${name}=${value}`,
-      ...toSet(places.module(instance.id), ...spelledOut(name, value)),
-    })),
-  ]);
-}
-
-/** Every cable of the patch, then every control with a noted position. */
+/** Every cable of the patch. How knobs stand is noted on the modules and is no step of its own. */
 export function patchSteps(project: Project): Step[] {
   const places = createPlaces(project);
-  return [...byTag(project).map(cable => cableStep('plug', cable, places, project)), ...settingSteps(project, places)];
+  return byTag(project).map(cable => cableStep('plug', cable, places, project));
 }
 
 /**
@@ -125,7 +79,7 @@ export function patchSteps(project: Project): Step[] {
  * to go where another one still is. Cables at a module that moves come off, even if they go back into the same jacks.
  */
 export function rebuildSteps(before: Project, after: Project): Step[] {
-  const { modules, cables, controls } = compareRacks(before, after),
+  const { modules, cables } = compareRacks(before, after),
     was = createPlaces(before),
     is = createPlaces(after);
   const handled = new Set(modules.filter(({ from }) => from).map(({ instanceId }) => instanceId));
@@ -210,16 +164,5 @@ export function rebuildSteps(before: Project, after: Project): Step[] {
         ),
       ),
     ...plug.map(cable => cableStep('plug', cable, is, after)),
-    ...controls
-      .filter(control => control.after !== undefined)
-      .map((control): Step => ({
-        key: `set:${control.instanceId}.${control.controlId}=${control.after}`,
-        kind: 'set',
-        ...toSet(control.module, control.label, spoken(control.after!)),
-        detail: is.of(control.instanceId),
-        controlId: control.controlId,
-        instanceIds: [control.instanceId],
-        seenIn: 'after',
-      })),
   ];
 }

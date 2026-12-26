@@ -56,6 +56,7 @@ const ASKS: Record<Exclude<keyof RackSceneProps, `on${string}`>, Ask | null> = {
   cableFact: null,
   cableMenu: null,
   focusSheet: null,
+  turnOf: null,
 };
 const PROPS = Object.keys(ASKS) as (keyof typeof ASKS)[];
 

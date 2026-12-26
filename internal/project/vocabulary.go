@@ -9,6 +9,8 @@ const (
 	MaxRowHP = 500
 	// MaxTextBytes is the longest text a control or setting can hold.
 	MaxTextBytes = 4096
+	// MaxNoteBytes is the longest note a module can carry.
+	MaxNoteBytes = 4000
 )
 
 // UnsafeQueryKeys name the parts of an address that carry a secret.

@@ -13,7 +13,6 @@ const HEADINGS: Record<Step['kind'], string> = {
   turn: 'Turn',
   reface: 'Panels',
   plug: 'Cables',
-  set: 'Settings',
 };
 
 /** The list on paper, with boxes to tick. Opens the print dialog of the browser and goes away with it. */

@@ -1,4 +1,4 @@
-import type { Press, PressMeaning, RackTarget, HandFull, DragMeaning, PointerAt } from '../rackGesture.ts';
+import type { Press, PressMeaning, RackTarget, HandFull, DragMeaning, PointerAt, Turn } from '../rackGesture.ts';
 import type { PressPhase, PressSurface, ViewDrag } from '../pressMachine.ts';
 
 export type Pressed = {
@@ -12,6 +12,7 @@ export type Pressed = {
   /** Where the drag was last followed to. */
   last: PointerAt;
   view: ViewDrag | null;
+  turn: Turn | null;
 };
 export type Carried = { phase: 'carry'; pointerId: number; press: Press };
 
@@ -34,6 +35,7 @@ export function createPressHolder(surface: PressSurface) {
   const takeBack = (given: Pressed | Carried) => {
     if (given.phase === 'box') surface.handlers().onBox(null);
     if (given.phase === 'pull') surface.handlers().onDropPlug(null);
+    if (given.phase === 'turn') given.turn!.cancel();
   };
   return {
     held: () => held,

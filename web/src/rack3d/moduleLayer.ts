@@ -11,6 +11,7 @@ import type { HardwareBatches } from './hardwareBatches.ts';
 import { PANEL_FRONT_Z } from './hardwareParts.ts';
 import {
   buildModuleObject,
+  hardwareOf,
   isParked,
   MODULE_DEPTH_MM,
   skinModule,
@@ -58,7 +59,10 @@ export type ModuleLayer = {
   dispose(): void;
 };
 
-/** Everything about a module that its hardware is built from. A change here rebuilds it; anything else restyles it. */
+/**
+ * Everything about a module that its hardware is built from. A change here rebuilds it; anything else restyles it, or,
+ * where only the knobs stand elsewhere, turns them.
+ */
 function buildKey(instance: Instance, definition: Definition) {
   return JSON.stringify([
     definition.hp,
@@ -69,7 +73,6 @@ function buildKey(instance: Instance, definition: Definition) {
     definition.screws,
     definition.finish,
     definition.standIn,
-    instance.values,
   ]);
 }
 
@@ -180,6 +183,10 @@ export function createModuleLayer(kit: ModuleKit, batches: HardwareBatches): Mod
             known.key === buildKey(instance, definition));
         let module: PlacedModule;
         if (unchanged) {
+          if (known.source[0].values !== instance.values) {
+            Object.assign(known.object, hardwareOf(definition, instance));
+            batches.pose(instance.id, known.object.parts);
+          }
           module = Object.assign(known, { instance, definition, place, source: [instance, definition] as const });
           skinModule(kit, known.object.group, definition, input.faceplateOpacity);
         } else {

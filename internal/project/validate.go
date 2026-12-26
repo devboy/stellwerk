@@ -108,8 +108,8 @@ func validateInstances(p Project, definitions map[string]Definition, named ids) 
 		if x.Values == nil {
 			return nil, fmt.Errorf("instance %s values must be an object", x.ID)
 		}
-		if len(x.Notes) > 4000 {
-			return nil, fmt.Errorf("instance %s notes exceed 4000 UTF-8 bytes", x.ID)
+		if len(x.Notes) > MaxNoteBytes {
+			return nil, fmt.Errorf("instance %s notes exceed %d UTF-8 bytes", x.ID, MaxNoteBytes)
 		}
 		if err := named.add(x.ID); err != nil {
 			return nil, err

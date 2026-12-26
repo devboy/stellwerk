@@ -3,7 +3,8 @@ import type { Workbench } from '../../workbench/api';
 import type { RackMark, Shown } from '../../model/marks';
 import { indexProject } from '../../model/projectIndex';
 import type { Project } from '../../generated/contracts';
-import { rackDuring, unpatched } from '../model/rackDuring';
+import { rackDuring } from '../model/rackDuring';
+import { clearPatch } from '../model/savedPatch';
 import { patchSteps, rebuildSteps, type Step } from '../model/steps';
 import { useVersionProject } from '../store/useVersionProject';
 import type { Planner } from '../usePlanner';
@@ -16,7 +17,6 @@ const MARKS: Record<Step['kind'], RackMark['kind']> = {
   turn: 'moved',
   reface: 'moved',
   plug: 'added',
-  set: 'moved',
 };
 
 /** The rack as it is at this step. When rebuilding, the place where it happens is marked. */
@@ -70,7 +70,10 @@ export function useGuideSteps(
   const step = steps?.find(({ key }) => key === at) ?? steps?.find(({ key }) => !done.has(key)) ?? steps?.[0],
     index = step ? steps!.indexOf(step) : -1;
 
-  const start = useMemo(() => (pair ? before.project : project && unpatched(project)), [pair, before.project, project]),
+  const start = useMemo(
+      () => (pair ? before.project : project && clearPatch(project)),
+      [pair, before.project, project],
+    ),
     goal = pair ? after.project : project;
   const shown = useMemo(
     () =>

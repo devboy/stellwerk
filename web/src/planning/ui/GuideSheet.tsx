@@ -78,11 +78,11 @@ export function GuideSheet({
         data-testid="planning-guide"
       >
         {problem ? (
-          <Empty title="This version cannot be shown" text={problem} />
+          <Empty title="This rack cannot be shown" text={problem} />
         ) : !steps ? (
           <p role="status">Loading…</p>
         ) : !step ? (
-          <Empty title="Nothing to do" text="Both versions are built the same way." />
+          <Empty title="Nothing to do" text="Both are built the same way." />
         ) : (
           <>
             {!listed.on && (

@@ -17,6 +17,7 @@ import { useHand } from './useHand';
 import { useNotices } from './useNotices';
 import { useTagFilter } from './useTagFilter';
 import { useTagging } from './useTagging';
+import { useTurning } from './useTurning';
 import { stepBack } from './back';
 import { handMoves } from './handSteps';
 import { useLit } from './useLit';
@@ -57,7 +58,8 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     },
     onPlaced: (ids, leader) => select({ kind: 'modules', ids, primary: leader }),
   });
-  const project = shown?.project ?? casing?.project ?? hand.shown;
+  const turning = useTurning(shown?.project ?? casing?.project ?? hand.shown, change);
+  const project = turning.shown;
   const { sheet, openSheet, focusedId, focus, setFocused } = useSheets({
     project,
     carriesModules: hand.hand.kind === 'modules',
@@ -121,6 +123,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
           return editing.open(next);
         },
         hand: hand.hand,
+        turning,
         takeCable,
         pullPlug: hand.pullPlug,
         takeModules: hand.takeModules,
@@ -211,6 +214,8 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
           focusedId,
           menuCableId,
           lookOnly: display.lookOnly,
+          turning,
+          turns: canChange && !shown,
           highlightedCables: highlighted,
           lit,
           found,
