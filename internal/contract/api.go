@@ -64,6 +64,13 @@ type Archives interface {
 	UndoOpening(context.Context, None) (None, error)
 }
 
+// RackFiles hand one rack to somebody else and take theirs in.
+type RackFiles interface {
+	SaveRackFile(context.Context, RackQuery) (File, error)
+	ReadRackFile(context.Context, FileLook) (FileContent, error)
+	OpenRackFile(context.Context, FileOpening) (PlanningState, error)
+}
+
 // API is the whole contract. Every operation fails with an *Error.
 type API interface {
 	Racks
@@ -72,4 +79,5 @@ type API interface {
 	Planning
 	Sharing
 	Archives
+	RackFiles
 }

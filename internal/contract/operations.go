@@ -96,4 +96,7 @@ var Operations = []Operation{
 	operation("saveEverything", get, "everything", 0, API.SaveEverything),
 	operation("openEverything", post, "everything", archive.MaxBytes+1<<20, API.OpenEverything).changes(),
 	operation("undoOpening", post, "everything/undo", MaxPayload, API.UndoOpening).changes(),
+	operation("saveRackFile", post, "rack-file", MaxPayload, API.SaveRackFile),
+	operation("readRackFile", post, "rack-file/read", archive.MaxBytes+1<<20, API.ReadRackFile),
+	operation("openRackFile", post, "rack-file/open", archive.MaxBytes+1<<20, API.OpenRackFile).changes(),
 }

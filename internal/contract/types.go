@@ -198,6 +198,58 @@ type ArchiveUpload struct {
 	Archive []byte `json:"archive" wire:"part,archive"`
 }
 
+// FileLook asks what a file with one rack holds: a .stellwerk file or a project file.
+type FileLook struct {
+	File []byte `json:"file" wire:"part,file"`
+	// Target names the rack to hold the file's against, for one that does not say which it is; "" finds it.
+	Target string `json:"target" wire:"part,target"`
+}
+
+// FileKind is what a file says it is.
+type FileKind string
+
+const (
+	FileRack       FileKind = "rack"
+	FileEverything FileKind = "everything"
+)
+
+func (FileKind) Values() []FileKind { return []FileKind{FileRack, FileEverything} }
+
+// FileContent is what a file holds. A file with everything says only that.
+type FileContent struct {
+	Kind     FileKind          `json:"kind"`
+	Name     string            `json:"name"`
+	SavedAt  string            `json:"savedAt"`
+	Relation planning.Relation `json:"relation,omitempty"`
+	// Target is the rack here that the file's one meets.
+	Target string `json:"target,omitempty"`
+	// Taken is that rack as it would be after taking the file's.
+	Taken *project.Project `json:"taken,omitempty"`
+	// Replaced names the user's own modules that would change with it.
+	Replaced []string `json:"replaced"`
+}
+
+// FileOpen is how the rack of a file comes in.
+type FileOpen string
+
+const (
+	// OpenNew adds it as a rack of its own.
+	OpenNew FileOpen = "new"
+	// OpenVariation adds it as a variation of the target.
+	OpenVariation FileOpen = "variation"
+	// OpenNoted adds nothing: the target has taken it, or has it already.
+	OpenNoted FileOpen = "noted"
+)
+
+func (FileOpen) Values() []FileOpen { return []FileOpen{OpenNew, OpenVariation, OpenNoted} }
+
+type FileOpening struct {
+	Revision string   `json:"revision" wire:"revision"`
+	File     []byte   `json:"file" wire:"part,file"`
+	As       FileOpen `json:"as" wire:"part,as"`
+	Target   string   `json:"target" wire:"part,target"`
+}
+
 // PageOrder is what the user decided about a share page.
 type PageOrder struct {
 	Title   string `json:"title"`

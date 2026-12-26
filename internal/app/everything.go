@@ -25,10 +25,20 @@ func (a App) SaveEverything(context.Context, contract.None) (contract.File, erro
 	if err := a.lighten(&all); err != nil {
 		return contract.File{}, err
 	}
-	pictures := map[string][]byte{}
-	for _, p := range racksOf(&all) {
+	// With passports only a Stellwerk that knows them can open it, and it is named like its other files.
+	now, ending := time.Now(), ".zip"
+	if len(all.Passports) > 0 {
+		ending = fileEnding
+	}
+	return a.packed(archive.Archive{Everything: all}, racksOf(&all), "stellwerk-"+now.Format("2006-01-02")+ending, now)
+}
+
+// packed is a file with these racks and the pictures of their own that they show.
+func (a App) packed(what archive.Archive, racks []project.Project, name string, now time.Time) (contract.File, error) {
+	what.Pictures = map[string][]byte{}
+	for _, p := range racks {
 		for _, path := range picturesOf(p.Definitions) {
-			if _, have := pictures[path]; have {
+			if _, have := what.Pictures[path]; have {
 				continue
 			}
 			data, err := a.ports.Pictures.Read(path)
@@ -39,15 +49,27 @@ func (a App) SaveEverything(context.Context, contract.None) (contract.File, erro
 			if err != nil {
 				return contract.File{}, classify(err)
 			}
-			pictures[path] = data
+			what.Pictures[path] = data
 		}
 	}
-	now := time.Now()
-	data, err := archive.Write(archive.Archive{Everything: all, Pictures: pictures}, now)
+	data, err := archive.Write(what, now)
 	if err != nil {
 		return contract.File{}, classify(err)
 	}
-	return contract.File{Name: "stellwerk-" + now.Format("2006-01-02") + ".zip", MediaType: "application/zip", Content: data}, nil
+	return contract.File{Name: name, MediaType: "application/zip", Content: data}, nil
+}
+
+// restored keeps the pictures of a file and gives the names they are kept by now.
+func (a App) restored(pictures map[string][]byte) map[string]string {
+	moved := map[string]string{}
+	for _, path := range slices.Sorted(maps.Keys(pictures)) {
+		// Pictures that are kept in another form than the uploads stay where the app has them.
+		kept, err := a.ports.Pictures.Restore(pictures[path])
+		if err == nil {
+			moved[path] = kept
+		}
+	}
+	return moved
 }
 
 func (a App) OpenEverything(_ context.Context, q contract.ArchiveUpload) (contract.None, error) {
@@ -58,14 +80,10 @@ func (a App) OpenEverything(_ context.Context, q contract.ArchiveUpload) (contra
 	if err != nil {
 		return contract.None{}, contract.Because(contract.Invalid, err)
 	}
-	moved := map[string]string{}
-	for _, path := range slices.Sorted(maps.Keys(in.Pictures)) {
-		// Pictures that are kept in another form than the uploads stay where the app has them.
-		kept, err := a.ports.Pictures.Restore(in.Pictures[path])
-		if err == nil {
-			moved[path] = kept
-		}
+	if in.Rack != nil {
+		return contract.None{}, contract.Refuse(contract.Invalid, "This file holds one rack, not everything.")
 	}
+	moved := a.restored(in.Pictures)
 	for id, p := range in.Racks {
 		p.Definitions = repictured(p.Definitions, moved)
 		in.Racks[id] = p

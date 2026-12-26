@@ -39,7 +39,7 @@ A phone or small tablet (coarse pointer in a narrow or low window) gets the pict
 ## The bar at the top left
 
 - The logo says who this is and does nothing.
-- The name of the rack in view opens all racks, to switch between them, then "New rack…", "Open a file with everything…" and what belongs to the open one: rename, duplicate as a variation, compare, case, space and power, lock, delete. Before the name stands "Variation" if it is one, and a lock while its modules are locked. A name that is too long is cut off and shows in full on pointing at it.
+- The name of the rack in view opens all racks, to switch between them, then "New rack…", "Open…" and what belongs to the open one: rename, save it to a file, duplicate as a variation, compare, case, space and power, lock, delete. Before the name stands "Variation" if it is one, and a lock while its modules are locked. A name that is too long is cut off and shows in full on pointing at it.
 - Behind the name stands a word only when there is something to say: Saving, Not saved, Unsaved change, Reload needed.
 - The menu sign holds the rest: patch, show and share, studio. What each of the two menus lists is data in `web/src/workbench/projectMenus.ts`.
 - By keyboard: Tab to a button, Enter, Space or the down arrow opens its menu, the arrows move in it, Escape or Tab leaves.
@@ -56,6 +56,9 @@ There are racks, and under a rack its variations: copies of it, to try something
 - "Compare with…" (M) lays two racks over each other. From there: rebuild one like the other step by step, make it like the other (how it was stays as a variation), or go through what changed in the open one (Z).
 - "Lock modules" holds modules and case of one rack in place, the one that is built. Locking another frees it.
 - A rack from a link or from a file is added to the list and opened.
+- "Save this rack to a file" gives one `.stellwerk` file to send to somebody. "Open…", or dropping a file on the page, takes it and every older kind: project file, everything-file, ModularGrid list.
+- A `.stellwerk` file of a rack that is here already changes nothing until asked. The sheet says whether it goes on from yours, is older, or both changed it, shows what differs, and offers "Take it", "Keep as a variation" and "Cancel" ("Keep yours" first for an older one). One Undo takes a taken rack back. While the modules are locked, only a variation can take one that is built differently.
+- A project file does not say which rack it is. It comes in as a new rack, and the line that says so offers "This is a newer …" if a rack has its name.
 - The page opens with the rack used last in this browser, and a reload keeps the window's own. If that one is deleted, the rack it was a variation of opens, or else the first. A link wins.
 
 In a window narrower than 1280 px the logo is its mark alone.
@@ -149,12 +152,12 @@ Nothing in the hand is ever saved by an interruption.
 
 With the server, racks live in its data folder. The page without a server keeps them in the browser: the same racks, saved patches, locked rack, own modules and pictures. A window follows what another window of the same browser saves; if both change the same thing at once, the second one is refused and keeps its copy.
 
-- "Save everything to a file" (menu) gives one file with all racks and variations, saved patches, own modules and pictures. "Open a file with everything…" asks first, offers to save what is there, and then replaces all of it. "Undo" brings back what was there, until something is changed.
+- "Save everything to a file" (menu) gives one file with all racks and variations, saved patches, own modules and pictures. Opening it asks first, offers to save what is there, and then replaces all of it. "Undo" brings back what was there, until something is changed.
 - The page without a server shows how safe the work is under "Save everything to a file" in the menu: how old the latest file is, whether something changed since, and whether the browser keeps its own copy.
 - Where the browser deletes what a page keeps when it is not visited (Safari, after seven days), one sentence says so after the first change, with the button that saves the file. It says it again on coming back while a change is in no file, once a visit. A browser that has promised to keep the data deletes nothing, and nothing is said.
 - Elsewhere it says once, after some real work, that the work is only in this browser, and that the browser has not promised to keep it, if it has not. Every reminder waits for another question to be answered and for the picture to have arrived. It says each time the browser is nearly full. A save that does not fit is refused with the reason and the unsaved copy is kept.
 - The browser is asked by itself to keep the data only where that puts no question to the user. Where it would, the reminder and the menu offer it, and it is asked when that is pressed.
-- Whoever comes back to find the racks gone finds "Open a file with everything…" in the menu of the rack's name too.
+- Whoever comes back to find the racks gone finds "Open…" in the menu of the rack's name too.
 - A module's picture: say whose it is (your own, open licence, the maker's with permission, may not be passed on) and where it is from, on one line, then choose the file. Straightening and cropping are as before.
 
 ## Sharing

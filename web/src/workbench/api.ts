@@ -108,6 +108,8 @@ export type Feature = {
   locked?: Locked | null;
   /** What is open that only the 3D view can show, as in "photo mode". */
   needs3D?: string;
+  /** Takes a file that was chosen or dropped, if it is one of its kind, and says whether it was. */
+  opens?(file: File): boolean | Promise<boolean>;
   /** What more there is to say about a cable that is pointed at. */
   cableFact?: (cableId: string) => string | undefined;
 };
