@@ -566,7 +566,7 @@ function slotted({ x, y, shape, slot, color, markColor, grip: kind, rest = 0 }) 
 }
 
 /** A brass ball head, polished. */
-function contact({ x, y, d }) {
+function touchpoint({ x, y, d }) {
   const r = d / 2;
   return [
     shadow(x, y, r, 1.3),
@@ -602,7 +602,7 @@ function joystick({ x, y, d }) {
 const touchpad = ({ x, y, d }) =>
   circle(x, y, d / 2 - 0.2, { fill: '#8a8d90', 'fill-opacity': 0.22, stroke: '#b9bcbe', 'stroke-width': 0.35 });
 
-const DRAW = { jack, knob, toggle, button, joystick, fader: slotted, slide: slotted, contact, touchpad };
+const DRAW = { jack, knob, toggle, button, joystick, fader: slotted, slide: slotted, touchpoint, touchpad };
 
 /** The glass of a display, dark until the description prints something on it. */
 export const drawScreen = ({ x, y, width, height }) =>

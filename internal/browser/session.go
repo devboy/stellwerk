@@ -81,6 +81,7 @@ func (s *session) content(name string) (project.Project, error) {
 		return project.Project{}, fs.ErrNotExist
 	}
 	p := library.Join(state.Rack, s.core.Shipped, state.Own)
+	project.Upgrade(&p)
 	_, err = project.Validate(p)
 	return p, err
 }

@@ -64,7 +64,7 @@ func TestHardwareFieldsAreAcceptedOnlyWhereTheyMeanSomething(t *testing.T) {
 		"unknown finish":          control(Control{Kind: "knob", BodyFinish: "wood"}),
 		"named colour":            control(Control{Kind: "switch", Color: "blue"}),
 		"short colour":            port(Port{Color: "#fff"}),
-		"coloured contact":        port(Port{PhysicalType: "contact", Color: "#c8232c"}),
+		"contact port":            port(Port{PhysicalType: "contact"}),
 		"one angle":               selector(floatPtr(-60), nil),
 		"angles backwards":        selector(floatPtr(60), floatPtr(-60)),
 		"a full circle":           selector(floatPtr(0), floatPtr(360)),

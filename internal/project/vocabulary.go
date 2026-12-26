@@ -76,11 +76,12 @@ func (PortDirection) Values() []PortDirection {
 type PortType string
 
 const (
-	PortJack    PortType = "jack"
-	PortContact PortType = "contact"
+	PortJack PortType = "jack"
+	// Only read from earlier files, see Upgrade.
+	portContact PortType = "contact"
 )
 
-func (PortType) Values() []PortType { return []PortType{PortJack, PortContact} }
+func (PortType) Values() []PortType { return []PortType{PortJack} }
 
 // ControlKind is what a control does.
 type ControlKind string
@@ -92,10 +93,12 @@ const (
 	KindButton   ControlKind = "button"
 	KindEncoder  ControlKind = "encoder"
 	KindJoystick ControlKind = "joystick"
+	// KindTouchPoint is bare metal to put a finger on: nothing to set, and no jack.
+	KindTouchPoint ControlKind = "touchpoint"
 )
 
 func (ControlKind) Values() []ControlKind {
-	return []ControlKind{KindKnob, KindFader, KindSwitch, KindButton, KindEncoder, KindJoystick}
+	return []ControlKind{KindKnob, KindFader, KindSwitch, KindButton, KindEncoder, KindJoystick, KindTouchPoint}
 }
 
 // ControlType is the hardware a button or switch is built as.

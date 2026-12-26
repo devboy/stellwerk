@@ -57,7 +57,7 @@ func TestDefinitionValidationPhysicalTypesAndLocalConstraints(t *testing.T) {
 	if err := ValidateDefinition(d); err != nil {
 		t.Fatalf("legacy physical type and cross-kind ID reuse should validate: %v", err)
 	}
-	for _, physicalType := range []PortType{PortJack, PortContact} {
+	for _, physicalType := range []PortType{PortJack} {
 		d.Ports[0].PhysicalType = physicalType
 		if err := ValidateDefinition(d); err != nil {
 			t.Fatalf("physical type %q should validate: %v", physicalType, err)

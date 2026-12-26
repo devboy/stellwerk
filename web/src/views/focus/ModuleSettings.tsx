@@ -3,6 +3,7 @@ import { IconButton, Search } from '../../design';
 import type { Control, Definition, Instance } from '../../generated/contracts';
 import { setControlValue } from '../../model/commands';
 import type { ModulePart } from '../scene';
+import { hasSetting } from '../../hardware/controlPhysicalType';
 import { describeRange } from '../../hardware/controlPose';
 import { controlInputState } from '../../model/controlValueEditor';
 import { controlDisplayLabel } from '../../model/libraryDraft';
@@ -102,7 +103,8 @@ function Setting({
 }
 
 /** The positions of controls that have been written down, and the one just picked on the panel. */
-export function ModuleSettings({ workbench, instance, definition: { controls }, part, onPick }: Props) {
+export function ModuleSettings({ workbench, instance, definition, part, onPick }: Props) {
+  const controls = definition.controls.filter(hasSetting);
   const picked = part?.kind === 'control' ? part.id : null;
   const [adding, setAdding] = useState(false),
     shown = controls.filter(({ id }) => instance.values[id] !== undefined || id === picked),

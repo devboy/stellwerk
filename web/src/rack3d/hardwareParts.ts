@@ -50,7 +50,6 @@ export type PanelSite =
       id: string;
       x: number;
       y: number;
-      physicalType: 'jack' | 'contact';
       seat: number;
       volume: SiteVolume | null;
     }
@@ -72,9 +71,10 @@ export const PANEL_FRONT_Z = 3;
 /** The ring that stands for a jack while a cable is in the hand: what is drawn and what the pointer hits. */
 export const JACK_RING_MM = 5.2;
 const NUT_HEIGHT = 1.9;
+/** How high the brass of a touch point stands, as a share of its width. */
+const TOUCH_POINT_RISE = 0.45;
 const SKIRT_HEIGHT = 5;
 const JACK_SEAT = PANEL_FRONT_Z + NUT_HEIGHT;
-const CONTACT_SEAT = PANEL_FRONT_Z + 0.9;
 const CAP_BLACK = colorValue(BLACK_CAP);
 
 const knobHeight = (diameter: number) => Math.min(16, Math.max(5.5, diameter * 0.55 + 3));
@@ -500,23 +500,10 @@ export function describePanelHardware(definition: Definition, instance: Instance
   for (const port of definition.ports) {
     const { xMm: x, yMm } = port,
       y = -yMm;
-    const physicalType = port.physicalType ?? 'jack';
     const diameter = portRadius(definition, port, concentric) * 2;
-    const site = {
-      kind: 'port',
-      id: port.id,
-      x,
-      y,
-      physicalType,
-      seat: physicalType === 'contact' ? CONTACT_SEAT : JACK_SEAT,
-    } as const;
+    const site = { kind: 'port', id: port.id, x, y, seat: JACK_SEAT } as const;
     if (diameter <= 0) {
       sites.push({ ...site, volume: null });
-      continue;
-    }
-    if (physicalType === 'contact') {
-      parts.push({ shape: 'pad', finish: 'brass', position: [x, y, PANEL_FRONT_Z], scale: [diameter, diameter, 0.9] });
-      sites.push({ ...site, volume: { shape: 'round', width: diameter, height: diameter, depth: 0.9 } });
       continue;
     }
     parts.push(...(port.socket === 'din' ? dinParts : jackParts)(x, y, diameter, port));
@@ -602,6 +589,17 @@ export function describePanelHardware(definition: Definition, instance: Instance
         );
         parts.push(...turned(built, x, y, travelDeg(control)));
         volume = round(diameter, 5);
+      }
+    } else if (control.kind === 'touchpoint') {
+      if (diameter > 0) {
+        const height = diameter * TOUCH_POINT_RISE;
+        parts.push({
+          shape: 'ball',
+          finish: 'brass',
+          position: [x, y, PANEL_FRONT_Z],
+          scale: [diameter, diameter, height],
+        });
+        volume = round(diameter, height);
       }
     } else if (control.kind === 'joystick') {
       if (diameter > 0) {

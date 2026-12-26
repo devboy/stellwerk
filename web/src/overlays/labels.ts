@@ -1,4 +1,5 @@
 import type { Definition, Instance, Project } from '../generated/contracts.ts';
+import { controlKindName } from '../hardware/controlPhysicalType.ts';
 import { jackOf, moduleOf, type RackTarget } from '../views/rackGesture.ts';
 import { createNames } from '../model/names.ts';
 import { joinedOutputs, jackStack, stackName } from '../model/stacks.ts';
@@ -83,8 +84,8 @@ function pointedLabel(
   const control = target.on === 'control' ? found.definition.controls.find(({ id }) => id === target.id) : undefined;
   if (control)
     return named
-      ? { title: control.label, detail: control.kind }
-      : { title: fullName(found), detail: `${control.label} · ${control.kind}` };
+      ? { title: control.label, detail: controlKindName(control) }
+      : { title: fullName(found), detail: `${control.label} · ${controlKindName(control)}` };
   if (named) return null;
   const { instance, definition } = found,
     placed = project.case.placements.some(item => item.instanceId === instance.id);

@@ -81,11 +81,10 @@ function ruled(part, rules) {
 }
 
 function jack(definition, port, rings) {
-  const shape = port.physicalType === 'contact' ? 'contact' : 'jack';
   return {
     id: port.id,
     kind: 'port',
-    shape,
+    shape: 'jack',
     x: port.xMm,
     y: port.yMm,
     d: port.diameterMm ?? portRadius(definition, port, rings) * 2,
@@ -136,6 +135,7 @@ function actuator(definition, control, rings) {
     const key = keycap && { key: [keycap.widthMm, keycap.heightMm], oval: keycap.oval, dish: keycap.dish };
     return { ...HARDWARE.button, ...part, ...key, shape: type === 'touchpad' ? 'touchpad' : 'button', d };
   }
+  if (control.kind === 'touchpoint') return { ...part, shape: 'touchpoint', d };
   if (control.kind === 'switch' && type !== 'rotary-selector')
     return { ...part, shape: 'toggle', d, lean: leanAt(control, control.default) ?? -1 };
   // Where the library says it stands, and else at its lowest.

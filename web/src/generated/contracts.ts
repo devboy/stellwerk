@@ -18,7 +18,7 @@ export type Port = {
   xMm: number;
   yMm: number;
   direction: 'in' | 'out' | 'both' | 'unknown';
-  physicalType?: 'jack' | 'contact';
+  physicalType?: 'jack';
   signal?: string;
   voltage?: string;
   diameterMm?: number;
@@ -47,7 +47,7 @@ export type Control = {
   label: string;
   xMm: number;
   yMm: number;
-  kind: 'knob' | 'fader' | 'switch' | 'button' | 'encoder' | 'joystick';
+  kind: 'knob' | 'fader' | 'switch' | 'button' | 'encoder' | 'joystick' | 'touchpoint';
   physicalType?: 'pushbutton' | 'touchpad' | 'toggle' | 'rotary-selector' | 'slide';
   physicalBinding?: PhysicalBinding;
   min?: number;

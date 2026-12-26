@@ -22,6 +22,7 @@ func DecodeYAML(data []byte) (Project, error) {
 	} else if e != io.EOF {
 		return p, e
 	}
+	Upgrade(&p)
 	if _, e := Validate(p); e != nil {
 		return p, e
 	}
@@ -39,6 +40,7 @@ func DecodeJSON(data []byte) (Project, error) {
 	if e := d.Decode(&extra); e != io.EOF {
 		return p, errors.New("trailing JSON data")
 	}
+	Upgrade(&p)
 	if _, e := Validate(p); e != nil {
 		return p, e
 	}

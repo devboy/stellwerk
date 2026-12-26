@@ -190,6 +190,7 @@ func Read(data []byte) (Archive, error) {
 			}
 			p.Definitions[i] = modules[at]
 		}
+		project.Upgrade(&p)
 		return p, nil
 	}
 	a.Workspace, a.Racks = in.List, map[string]project.Project{}

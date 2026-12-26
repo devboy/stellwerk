@@ -11,6 +11,13 @@ export function resolveControlPhysicalType(control: ControlPhysicalDescriptor): 
   return null;
 }
 
+/** It can be turned or pressed to a position, which can be written down. A touch point is only there to be touched. */
+export const hasSetting = (control: Pick<Control, 'kind'>): boolean => control.kind !== 'touchpoint';
+
+/** What it is called in words. */
+export const controlKindName = ({ kind }: Pick<Control, 'kind'>): string =>
+  kind === 'touchpoint' ? 'touch point' : kind;
+
 /** It is built as a knob that turns, with a cap on a body. */
 export const isRound = (control: ControlPhysicalDescriptor): boolean =>
   control.kind === 'knob' || control.kind === 'encoder' || resolveControlPhysicalType(control) === 'rotary-selector';

@@ -1,6 +1,7 @@
 import { SelectField } from '../design';
 import type { Control } from '../generated/contracts';
 import {
+  hasSetting,
   isRound,
   resolveControlPhysicalType,
   takesAxis,
@@ -30,6 +31,7 @@ const KINDS: readonly (readonly [Control['kind'], string])[] = [
   ['button', 'Button'],
   ['encoder', 'Encoder'],
   ['joystick', 'Joystick'],
+  ['touchpoint', 'Touch point'],
 ];
 const TYPE_NAMES: Record<string, string> = {
   pushbutton: 'Push button',
@@ -74,6 +76,7 @@ export function ControlFields({ control, bound, onPatch, onReshape, locked }: Pr
         ))}
       </SelectField>
       {control.kind !== 'joystick' &&
+        hasSetting(control) &&
         RANGE.map(([field, label]) => (
           <NumberField
             key={field}

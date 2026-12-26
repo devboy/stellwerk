@@ -4,7 +4,7 @@ import { slotTravel } from '../hardware/controlFootprint';
 import { isMappedPanelAsset, isPanelDrawing, panelAssetURL } from '../client/assets';
 import { concentricControlRings } from '../hardware/concentricControls';
 import { slotBody, type AnchorOutline } from '../hardware/controlOutline';
-import { resolveControlPhysicalType } from '../hardware/controlPhysicalType';
+import { controlKindName, resolveControlPhysicalType } from '../hardware/controlPhysicalType';
 import { leanAt, pointerAt, showsValue } from '../hardware/controlPose';
 import { isIndependentPhysicalControl, resolveControlPhysicalSite } from '../hardware/physicalControlBinding';
 import { BLANK_PANEL } from '../views/blankFace';
@@ -16,7 +16,6 @@ import { OutlineShape } from './OutlineShape';
 import { outlinesOf } from './outlines';
 import { PanelPhoto } from './panelPhoto';
 import { PlainFace } from './PlainFace';
-import { portVisualKind } from './portVisualKind';
 import { moduleSize } from './rackLayout';
 
 export type PanelLook = {
@@ -176,18 +175,16 @@ function RackPanelImpl({
       )}
       <g className={`rack2d-panel-glyphs${blended ? ' over-photo' : bare ? ' on-drawing' : ''}`}>
         {definition.ports.map(port => {
-          const outline = outlines.ports.get(port.id),
-            kind = portVisualKind(port);
+          const outline = outlines.ports.get(port.id);
           return site(
             'port',
             port,
             outline,
             {
-              'data-visual-kind': kind,
-              'aria-label': `${definition.manufacturer} ${definition.model}, ${kind} ${port.label}`,
+              'aria-label': `${definition.manufacturer} ${definition.model}, jack ${port.label}`,
             },
             pendingPortId === port.id ? ' pending' : chosenPortId === port.id ? ' chosen' : '',
-            () => jackGlyph(outline!.body, kind, port.color),
+            () => jackGlyph(outline!.body, port.color),
           );
         })}
         {controls.map(control => {
@@ -200,7 +197,7 @@ function RackPanelImpl({
             control,
             outline,
             {
-              'aria-label': `${definition.manufacturer} ${definition.model}, ${control.kind} ${control.label}`,
+              'aria-label': `${definition.manufacturer} ${definition.model}, ${controlKindName(control)} ${control.label}`,
               'data-concentric-control': ring ? 'true' : undefined,
               'data-physical-type': physicalType ?? undefined,
               'data-physical-site-focused': focused ? 'true' : undefined,

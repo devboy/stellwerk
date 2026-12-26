@@ -92,6 +92,7 @@ export function controlGlyph(
         <circle r={radius * 0.3} className="rack2d-joystick-stick" style={{ fill: BLACK_CAP }} />
       </g>
     );
+  if (control.kind === 'touchpoint') return <circle r={radius} className="rack2d-touchpoint" />;
   if (control.kind === 'button' && physicalType === 'touchpad') {
     const size = radius * 1.56;
     const corner = radius * 0.2;
@@ -150,10 +151,9 @@ export function controlGlyph(
   );
 }
 
-export function jackGlyph(body: Outline, kind: 'jack' | 'contact', color?: string) {
+export function jackGlyph(body: Outline, color?: string) {
   if (body.shape !== 'circle') return null;
   const radius = body.radiusMm;
-  if (kind === 'contact') return <circle r={radius} className="rack2d-contact" />;
   const nut = color ? radius * JACK_NUT_SHARE : radius;
   return (
     <>

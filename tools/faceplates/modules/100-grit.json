@@ -15,7 +15,7 @@
     {"match":"jack:fm1","label":"FM 1","gap":1.5,"at":"above","labelCap":1.65,"labelLength":4.55},
     {"match":"jack:fm2","label":"FM 2","gap":1.5,"at":"above","labelCap":1.65,"labelLength":4.75},
     {"match":"jack:gainCv","label":"GAIN","gap":1.5,"at":"above","labelCap":1.65,"labelLength":5.2},
-    {"match":["contact:*","frequency","gainSwitch"],"unnamed":true}
+    {"match":["touchpoint:*","frequency","gainSwitch"],"unnamed":true}
   ],
   "leds": [
     {"x":25.7,"y":13.9,"d":6.6,"color":"$lamp","lit":true},

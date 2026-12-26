@@ -117,7 +117,7 @@ function shapesOf(definition: Definition): Shape[] {
     return own?.body.shape === 'circle'
       ? [
           {
-            kind: port.physicalType === 'contact' ? 'button' : 'jack',
+            kind: 'jack',
             x: rounded(own.xMm),
             y: rounded(own.yMm),
             radius: rounded(own.body.radiusMm),
@@ -139,7 +139,11 @@ function shapesOf(definition: Definition): Shape[] {
       return [{ kind: 'slot', ...box, ...(body.angleDeg ? { turn: body.angleDeg } : {}) }];
     }
     const kind =
-      control.kind === 'button' ? 'button' : (rings.get(control.id)?.innerRadiusMm ?? 0) > 0 ? 'ring' : 'knob';
+      control.kind === 'button' || control.kind === 'touchpoint'
+        ? 'button'
+        : (rings.get(control.id)?.innerRadiusMm ?? 0) > 0
+          ? 'ring'
+          : 'knob';
     return [{ kind, x: rounded(xMm), y: rounded(yMm), radius: rounded(body.radiusMm) }];
   });
   // Outer rings first, so the knob in the middle stays on top.
