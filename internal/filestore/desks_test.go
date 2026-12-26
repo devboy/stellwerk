@@ -13,7 +13,7 @@ func TestDesksLieInFilesOfTheirOwnAndTheListDoesNotMissThem(t *testing.T) {
 	dir := t.TempDir()
 	planned := filepath.Join(dir, "planning")
 	anything := func(desk.Desk, desk.Desk) error { return nil }
-	change := desk.DeskChange{ID: "one", Desk: "d", Ops: []desk.DeskOp{{Put: &desk.PutThing{Thing: desk.Thing{ID: "left", Rack: "real"}}}}}
+	change := desk.DeskChange{ID: "one", Desk: "d", Ops: []desk.DeskOp{{Put: &desk.PutThing{Thing: desk.Thing{ID: "ot", Gear: "maker/box"}}}}}
 	made, _, err := filestore.OpenDesks(filepath.Join(planned, "desks")).Change(change, anything)
 	if err != nil {
 		t.Fatal(err)

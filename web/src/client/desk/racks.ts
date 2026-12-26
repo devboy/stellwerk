@@ -19,7 +19,7 @@ import {
 import { createPage, type PageState } from '../session/page.ts';
 import { createDeskDocument, type DeskDocument, type DeskHistories, type DeskStore } from './deskDocument.ts';
 import { createHub } from './hub.ts';
-import type { KeptStacks } from './journal.ts';
+import type { KeptStacks, Way } from './journal.ts';
 
 /** Where desks are, and what is kept beside them in this browser. */
 export type DeskKeeping = { store: DeskStore; histories: DeskHistories; journal(desk: string): KeptStacks };
@@ -72,32 +72,30 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
       wasKept = !!deskDocuments.get(before ?? '')?.revision();
     try {
       const found = (await desks.store.loadDesks()).desks.find(({ desk }) => desk.things.some(t => t.rack === rack)),
-        key = found && DESK + found.desk.id;
+        // One that was left bare is not kept any more, but the steps that led there can still be taken back.
+        left = found ? null : await desks.histories.read(newDeskOf(rack)),
+        key = found ? DESK + found.desk.id : left?.etag === '' ? DESK + newDeskOf(rack) : undefined;
       if (before !== undefined && before !== key && wasKept) leave(before);
       if (!key) return;
-      join(
-        key,
-        rack,
-        found.desk.things.map(thing => thing.rack),
-      );
+      join(key, rack, found?.desk.things.map(thing => thing.rack) ?? []);
       await (await hub.open(key))?.follow();
       tell();
     } catch (cause) {
       page.set({ error: cause instanceof Error ? cause.message : String(cause) });
     }
   }
-  /** The desk of the rack at hand, which comes into being here if it has none. */
-  async function ensureDesk(): Promise<string | null> {
+  /**
+   * The desk of the rack at hand, which comes into being here if it has none, with what has to be done first so that the
+   * rack stands on it.
+   */
+  async function ensureDesk(): Promise<{ key: string; first: DeskOp[] } | null> {
     const rack = rackAtHand(),
       key = onDesk.get(rack) ?? DESK + newDeskOf(rack);
     join(key, rack, []);
     const document = (await hub.open(key)) as DeskDocument | null;
     if (!document) return null;
-    if (!document.state().desk.things.some(thing => thing.rack === rack)) {
-      const thing = { id: crypto.randomUUID(), rack, place: { x: 0, z: 0 } };
-      if (!(await document.begin([{ put: { thing } }]))) return null;
-    }
-    return key;
+    const thing = { id: crypto.randomUUID(), rack, place: { x: 0, z: 0 } };
+    return { key, first: document.state().desk.things.some(other => other.rack === rack) ? [] : [{ put: { thing } }] };
   }
 
   /** The rack that was asked for last, for another try if none could be opened yet. */
@@ -182,22 +180,35 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
     desk: () => deskDocument()?.state() ?? null,
     /** One change of the desk, which is one undo. */
     async changeDesk(ops: DeskOp[], title: string): Promise<boolean> {
-      const key = await ensureDesk();
+      const desk = await ensureDesk();
       return (
-        key !== null && hub.together([{ id: key, make: document => (document as DeskDocument).apply(ops, title) }])
+        desk !== null &&
+        hub.together([
+          { id: desk.key, make: document => (document as DeskDocument).apply([...desk.first, ...ops], title) },
+        ])
       );
     },
     /** One step in the rack at hand and on its desk, as when a cable moves from the one to the other. */
     async changeBoth(change: Change, ops: DeskOp[], title: string): Promise<boolean> {
       const rack = rackAtHand(),
-        key = await ensureDesk();
+        desk = await ensureDesk();
       return (
-        key !== null &&
+        desk !== null &&
         hub.together([
           { id: rack, make: held => (held as Session).commit(change, undefined, { title }) },
-          { id: key, make: document => (document as DeskDocument).apply(ops, title) },
+          { id: desk.key, make: document => (document as DeskDocument).apply([...desk.first, ...ops], title) },
         ])
       );
+    },
+    /** The racks the next step that way would change, each as it is and as it would be. A step of a desk has none. */
+    async upcoming(way: Way): Promise<{ rack: string; now: Project; then: Project }[]> {
+      return (await hub.upcoming(way)).flatMap(id => {
+        if (id.startsWith(DESK)) return [];
+        const held = hub.document(id) as Session | null,
+          state = held?.state(),
+          then = state?.[way === 'undo' ? 'past' : 'future'].at(-1);
+        return state?.snapshot && then ? [{ rack: id, now: state.snapshot.project, then }] : [];
+      });
     },
     undo: () => hub.step('undo'),
     redo: () => hub.step('redo'),
