@@ -16,12 +16,11 @@
     "edgeMm": 1,
     "feetMm": 4.2,
     "color": "#2f2f2f",
-    "recess": {
-      "sides": ["front", "left", "right"],
-      "marginMm": 7,
-      "depthMm": 2.5,
-      "cornerMm": 7
-    }
+    "recesses": [
+      { "side": "front", "marginsMm": { "top": 7, "right": 7, "bottom": 7, "left": 7 }, "depthMm": 2.5, "cornerMm": 7 },
+      { "side": "left", "marginsMm": { "top": 7, "right": 7, "bottom": 7, "left": 7 }, "depthMm": 2.5, "cornerMm": 7 },
+      { "side": "right", "marginsMm": { "top": 7, "right": 7, "bottom": 7, "left": 7 }, "depthMm": 2.5, "cornerMm": 7 }
+    ]
   },
   "top": {
     "finish": "black",

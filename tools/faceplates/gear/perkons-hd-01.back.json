@@ -1,0 +1,203 @@
+{
+  "variants": {
+    "erica-synths/perkons-hd-01.back": {
+      "panel": "#141416",
+      "ink": "#f0f0ec",
+      "white": "#ecece8",
+      "black": "#141416",
+      "dim": "#a2a4a6",
+      "soft": "#a2a4a6",
+      "wood": "#242427",
+      "slot": "#050506",
+      "lamp": "#4a1c1a",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": {
+    "at": [51.82, 17.58],
+    "cap": 4
+  },
+  "type": {
+    "all": {
+      "weight": 640
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "text": "PHONES",
+      "at": [97.78, 13.57],
+      "cap": 2.0
+    },
+    {
+      "text": "OUTPUT",
+      "at": [97.78, 46.88],
+      "cap": 2.0
+    },
+    {
+      "text": "SEND",
+      "at": [121.22, 13.57],
+      "cap": 2.0
+    },
+    {
+      "text": "RETURN",
+      "at": [121.22, 46.88],
+      "cap": 2.0
+    },
+    {
+      "text": "TRIGGER IN",
+      "at": [204.19, 13.57],
+      "cap": 2.0
+    },
+    {
+      "text": "OUTPUT",
+      "at": [204.19, 46.88],
+      "cap": 2.0
+    },
+    {
+      "text": "SEND",
+      "at": [227.95, 13.57],
+      "cap": 2.0
+    },
+    {
+      "text": "RETURN",
+      "at": [227.95, 46.88],
+      "cap": 2.0
+    },
+    {
+      "text": "TRIGGER IN",
+      "at": [256.94, 13.57],
+      "cap": 2.0
+    },
+    {
+      "text": "OUTPUT",
+      "at": [256.94, 46.88],
+      "cap": 2.0
+    },
+    {
+      "text": "SEND",
+      "at": [281.0, 13.57],
+      "cap": 2.0
+    },
+    {
+      "text": "RETURN",
+      "at": [281.0, 46.88],
+      "cap": 2.0
+    },
+    {
+      "text": "TRIGGER IN",
+      "at": [310.61, 13.57],
+      "cap": 2.0
+    },
+    {
+      "text": "OUTPUT",
+      "at": [310.61, 46.88],
+      "cap": 2.0
+    },
+    {
+      "text": "SEND",
+      "at": [334.05, 13.57],
+      "cap": 2.0
+    },
+    {
+      "text": "RETURN",
+      "at": [334.05, 46.88],
+      "cap": 2.0
+    },
+    {
+      "text": "TRIGGER IN",
+      "at": [364.28, 13.57],
+      "cap": 2.0
+    },
+    {
+      "text": "OUTPUT",
+      "at": [364.28, 46.88],
+      "cap": 2.0
+    },
+    {
+      "text": "SEND",
+      "at": [388.03, 13.57],
+      "cap": 2.0
+    },
+    {
+      "text": "RETURN",
+      "at": [388.03, 46.88],
+      "cap": 2.0
+    },
+    {
+      "text": "CLOCK IN",
+      "at": [418.26, 13.57],
+      "cap": 2.0
+    },
+    {
+      "text": "CLOCK OUT",
+      "at": [418.26, 46.88],
+      "cap": 2.0
+    },
+    {
+      "text": "MIDI OUT",
+      "at": [150.83, 24.98],
+      "cap": 2.0
+    },
+    {
+      "text": "MIDI IN",
+      "at": [174.58, 24.98],
+      "cap": 2.0
+    },
+    {
+      "text": "ON/OFF",
+      "at": [38.56, 26.84],
+      "cap": 2.0
+    },
+    {
+      "text": "12 V DC",
+      "at": [68.17, 29.92],
+      "cap": 2.0
+    },
+    {
+      "ring": [68.78, 38.56],
+      "r": 4,
+      "fill": "$slot"
+    },
+    {
+      "ring": [68.78, 38.56],
+      "r": 2.6,
+      "weight": 0.5,
+      "color": "$soft"
+    },
+    {
+      "ring": [68.78, 38.56],
+      "r": 0.9,
+      "fill": "$soft"
+    },
+    {
+      "box": [162.25, 17.27, 25.6, 3.08],
+      "fill": "$slot",
+      "radius": 0.6,
+      "free": true
+    },
+    {
+      "text": "SD",
+      "at": [174.58, 15.73],
+      "cap": 1.8
+    },
+    {
+      "box": [0.0, 0.0, 13.88, 60.76],
+      "fill": "$wood",
+      "radius": 0.8,
+      "free": true
+    },
+    {
+      "box": [439.85, 0.0, 14.19, 60.76],
+      "fill": "$wood",
+      "radius": 0.8,
+      "free": true
+    }
+  ]
+}

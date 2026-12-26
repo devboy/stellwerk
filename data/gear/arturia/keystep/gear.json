@@ -1,0 +1,439 @@
+{
+  "id": "arturia/keystep",
+  "manufacturer": "Arturia",
+  "model": "KeyStep",
+  "description": "32-key controller keyboard and sequencer with CV, gate, mod, sync and MIDI. White edition drawn; also sold in black",
+  "kind": ["controller", "sequencer"],
+  "size": {
+    "widthMm": 485,
+    "heightMm": 36,
+    "depthMm": 145
+  },
+  "body": {
+    "widthMm": 485,
+    "depthMm": 145,
+    "heightMm": 31,
+    "edgeMm": 2,
+    "feetMm": 1.5,
+    "color": "#e8eaed",
+    "recesses": [
+      {
+        "side": "top",
+        "marginsMm": {
+          "top": 48,
+          "left": 71,
+          "right": 17.5
+        },
+        "depthMm": 10
+      }
+    ]
+  },
+  "top": {
+    "finish": "white",
+    "ports": [],
+    "controls": [
+      {
+        "id": "seqArp",
+        "label": "Seq / Arp",
+        "xMm": 26.0,
+        "yMm": 19.0,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": ["Seq", "Arp"],
+        "default": "Seq",
+        "diameterMm": 5.0,
+        "color": "#c5c9ce"
+      },
+      {
+        "id": "seqArpMode",
+        "label": "Seq / Arp mode",
+        "xMm": 46.1,
+        "yMm": 20.1,
+        "kind": "switch",
+        "diameterMm": 16.0,
+        "min": 1,
+        "max": 8,
+        "default": 1,
+        "color": "#242a35",
+        "bodyColor": "#242a35",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f5f6",
+        "faceShare": 0.75,
+        "physicalType": "rotary-selector",
+        "step": 1,
+        "startDeg": -75,
+        "endDeg": 145,
+        "riseMm": 17
+      },
+      {
+        "id": "timeDiv",
+        "label": "Time division",
+        "xMm": 83.4,
+        "yMm": 20.1,
+        "kind": "switch",
+        "diameterMm": 16.0,
+        "min": 1,
+        "max": 8,
+        "default": 3,
+        "color": "#242a35",
+        "bodyColor": "#242a35",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f5f6",
+        "faceShare": 0.75,
+        "physicalType": "rotary-selector",
+        "step": 1,
+        "startDeg": -75,
+        "endDeg": 135,
+        "riseMm": 17
+      },
+      {
+        "id": "rate",
+        "label": "Rate",
+        "xMm": 121.1,
+        "yMm": 20.1,
+        "kind": "knob",
+        "diameterMm": 16.0,
+        "min": 0,
+        "max": 127,
+        "default": 0,
+        "color": "#242a35",
+        "bodyColor": "#242a35",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f4f5f6",
+        "faceShare": 0.75,
+        "riseMm": 17
+      },
+      {
+        "id": "tap",
+        "label": "Tap",
+        "xMm": 152.6,
+        "yMm": 19.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 14.7,
+        "keycap": {
+          "widthMm": 15.1,
+          "heightMm": 14.7
+        },
+        "color": "#a9b6c0",
+        "bezel": "#6d747c"
+      },
+      {
+        "id": "record",
+        "label": "Record",
+        "xMm": 178.1,
+        "yMm": 19.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 14.7,
+        "keycap": {
+          "widthMm": 14.7,
+          "heightMm": 14.7
+        },
+        "color": "#e3bdbd",
+        "bezel": "#6d747c"
+      },
+      {
+        "id": "stop",
+        "label": "Stop",
+        "xMm": 197.1,
+        "yMm": 19.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 14.7,
+        "keycap": {
+          "widthMm": 14.7,
+          "heightMm": 14.7
+        },
+        "color": "#a9b6c0",
+        "bezel": "#6d747c"
+      },
+      {
+        "id": "play",
+        "label": "Play / pause",
+        "xMm": 217.2,
+        "yMm": 19.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 14.7,
+        "keycap": {
+          "widthMm": 16.1,
+          "heightMm": 14.7
+        },
+        "color": "#a9b6c0",
+        "bezel": "#6d747c"
+      },
+      {
+        "id": "hold",
+        "label": "Hold",
+        "xMm": 21.7,
+        "yMm": 51.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.0,
+        "keycap": {
+          "widthMm": 15.1,
+          "heightMm": 9.0
+        },
+        "color": "#a9b6c0",
+        "bezel": "#6d747c"
+      },
+      {
+        "id": "shift",
+        "label": "Shift",
+        "xMm": 48.2,
+        "yMm": 50.9,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.0,
+        "keycap": {
+          "widthMm": 14.3,
+          "heightMm": 9.0
+        },
+        "color": "#1b1d21",
+        "bezel": "#6d747c"
+      },
+      {
+        "id": "octDown",
+        "label": "Octave down / transpose",
+        "xMm": 22.1,
+        "yMm": 67.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.0,
+        "keycap": {
+          "widthMm": 15.1,
+          "heightMm": 9.0
+        },
+        "color": "#a9b6c0",
+        "bezel": "#6d747c"
+      },
+      {
+        "id": "octUp",
+        "label": "Octave up / keyboard play",
+        "xMm": 48.2,
+        "yMm": 67.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.0,
+        "keycap": {
+          "widthMm": 15.1,
+          "heightMm": 9.0
+        },
+        "color": "#a9b6c0",
+        "bezel": "#6d747c"
+      },
+      {
+        "id": "pitchStrip",
+        "label": "Pitch strip",
+        "xMm": 22.8,
+        "yMm": 106.5,
+        "kind": "button",
+        "physicalType": "touchpad",
+        "diameterMm": 16.5,
+        "color": "#f2f3f5",
+        "keycap": {
+          "widthMm": 16.5,
+          "heightMm": 54.9,
+          "flat": true
+        }
+      },
+      {
+        "id": "modStrip",
+        "label": "Mod strip",
+        "xMm": 49.0,
+        "yMm": 106.5,
+        "kind": "button",
+        "physicalType": "touchpad",
+        "diameterMm": 16.5,
+        "color": "#f2f3f5",
+        "keycap": {
+          "widthMm": 16.5,
+          "heightMm": 54.9,
+          "flat": true
+        }
+      }
+    ],
+    "keyboard": {
+      "first": "F",
+      "keys": 32,
+      "x": 71.6,
+      "y": 48.8,
+      "widthMm": 394.6,
+      "whiteMm": 87.2,
+      "blackMm": 54.2,
+      "riseMm": 4,
+      "whiteColor": "#eef0f8",
+      "blackColor": "#101114"
+    }
+  },
+  "back": {
+    "finish": "white",
+    "ports": [
+      {
+        "id": "usb",
+        "label": "USB",
+        "xMm": 30.2,
+        "yMm": 23.4,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB / MIDI",
+        "diameterMm": 8,
+        "socket": "usb-micro"
+      },
+      {
+        "id": "mod",
+        "label": "Mod CV out",
+        "xMm": 89.7,
+        "yMm": 22.5,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 6.0
+      },
+      {
+        "id": "gate",
+        "label": "Gate out",
+        "xMm": 100.7,
+        "yMm": 22.5,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "gate",
+        "diameterMm": 6.0
+      },
+      {
+        "id": "pitch",
+        "label": "Pitch CV out",
+        "xMm": 111.8,
+        "yMm": 22.5,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "pitch CV",
+        "diameterMm": 6.0
+      },
+      {
+        "id": "sustain",
+        "label": "Sustain pedal",
+        "xMm": 132.0,
+        "yMm": 18.5,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "footswitch",
+        "diameterMm": 10.0,
+        "socket": "6.35",
+        "nut": "round"
+      },
+      {
+        "id": "syncOut",
+        "label": "Sync out",
+        "xMm": 152.0,
+        "yMm": 22.7,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "clock",
+        "diameterMm": 6.0
+      },
+      {
+        "id": "syncIn",
+        "label": "Sync in",
+        "xMm": 163.1,
+        "yMm": 22.7,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "clock",
+        "diameterMm": 6.0
+      },
+      {
+        "id": "midiOut",
+        "label": "MIDI out",
+        "xMm": 185.2,
+        "yMm": 15.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 16.4,
+        "socket": "din-ring",
+        "color": "#17181a"
+      },
+      {
+        "id": "midiIn",
+        "label": "MIDI in",
+        "xMm": 208.4,
+        "yMm": 15.2,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 16.4,
+        "socket": "din-ring",
+        "color": "#17181a"
+      }
+    ],
+    "controls": [
+      {
+        "id": "syncSwitch1",
+        "label": "Sync switch 1",
+        "xMm": 245.55,
+        "yMm": 20.1,
+        "kind": "switch",
+        "physicalType": "slide",
+        "options": ["Up", "Down"],
+        "default": "Down",
+        "diameterMm": 1.3,
+        "travelMm": 3.9,
+        "capWidthMm": 1.2,
+        "capLengthMm": 1.9,
+        "color": "#f7f8fa"
+      },
+      {
+        "id": "syncSwitch2",
+        "label": "Sync switch 2",
+        "xMm": 248.45,
+        "yMm": 20.1,
+        "kind": "switch",
+        "physicalType": "slide",
+        "options": ["Up", "Down"],
+        "default": "Down",
+        "diameterMm": 1.3,
+        "travelMm": 3.9,
+        "capWidthMm": 1.2,
+        "capLengthMm": 1.9,
+        "color": "#f7f8fa"
+      }
+    ]
+  },
+  "left": {
+    "finish": "white",
+    "ports": [],
+    "controls": []
+  },
+  "right": {
+    "finish": "white",
+    "ports": [],
+    "controls": []
+  },
+  "sources": [
+    {
+      "url": "https://www.arturia.com/api/download/products/keystep/manual/KeyStep_Manual_1_1_2_EN.pdf",
+      "label": "KeyStep user manual 1.1.2: panel and rear overview, order of the sockets, 9 V DC"
+    },
+    {
+      "url": "https://medias.arturia.net/images/products/keystep/gallery/8.jpeg",
+      "label": "Maker's straight top picture of the KeyStep, its name printed on it: places, colours, keys (measured)"
+    },
+    {
+      "url": "https://medias.arturia.net/images/products/keystep/gallery/9.jpeg",
+      "label": "Maker's straight picture of its back: sockets, switches, height of the case (measured)"
+    },
+    {
+      "url": "https://web.archive.org/web/2019id_/https://www.arturia.com/products/hybrid-synths/keystep/details",
+      "label": "Maker's page for the first KeyStep (archived), which shows these pictures"
+    },
+    {
+      "url": "https://www.recordcase.de/en/arturia-keystep",
+      "label": "Dealer quoting the maker: 485 x 145 x 36 mm"
+    }
+  ]
+}

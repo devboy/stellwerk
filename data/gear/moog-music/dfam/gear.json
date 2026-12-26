@@ -1,0 +1,1130 @@
+{
+  "id": "moog-music/dfam",
+  "manufacturer": "Moog Music",
+  "model": "DFAM",
+  "description": "Semi-modular analogue percussion synthesizer with an eight-step sequencer, in its own sloped case with wooden sides; black. The same instrument can stand in a rack as a 60 HP module",
+  "kind": ["drum-machine", "synth", "sequencer"],
+  "size": {
+    "widthMm": 319.3,
+    "heightMm": 106.9,
+    "depthMm": 133
+  },
+  "body": {
+    "widthMm": 319.3,
+    "depthMm": 127,
+    "heightMm": 95,
+    "frontHeightMm": 48,
+    "edgeMm": 1,
+    "feetMm": 2,
+    "color": "#161618"
+  },
+  "top": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "trigger",
+        "label": "TRIGGER (input)",
+        "xMm": 274.95,
+        "yMm": 20.16,
+        "direction": "in",
+        "signal": "trigger",
+        "diameterMm": 9.6,
+        "nut": "hex",
+        "turnDeg": 30
+      },
+      {
+        "id": "vcaCv",
+        "label": "VCA CV",
+        "xMm": 288.55,
+        "yMm": 20.16,
+        "direction": "in",
+        "signal": "CV",
+        "diameterMm": 9.6,
+        "nut": "hex",
+        "turnDeg": 30
+      },
+      {
+        "id": "vca",
+        "label": "VCA",
+        "xMm": 302.25,
+        "yMm": 20.16,
+        "direction": "out",
+        "signal": "audio",
+        "diameterMm": 9.6,
+        "nut": "hex",
+        "turnDeg": 30
+      },
+      {
+        "id": "velocity",
+        "label": "VELOCITY (input)",
+        "xMm": 274.95,
+        "yMm": 33.66,
+        "direction": "in",
+        "signal": "CV",
+        "diameterMm": 9.6,
+        "nut": "hex",
+        "turnDeg": 30
+      },
+      {
+        "id": "vcaDecayIn",
+        "label": "VCA DECAY",
+        "xMm": 288.55,
+        "yMm": 33.66,
+        "direction": "in",
+        "signal": "CV",
+        "diameterMm": 9.6,
+        "nut": "hex",
+        "turnDeg": 30
+      },
+      {
+        "id": "vcaEg",
+        "label": "VCA EG",
+        "xMm": 302.25,
+        "yMm": 33.66,
+        "direction": "out",
+        "signal": "CV",
+        "diameterMm": 9.6,
+        "nut": "hex",
+        "turnDeg": 30
+      },
+      {
+        "id": "extAudio",
+        "label": "EXT AUDIO",
+        "xMm": 274.95,
+        "yMm": 47.16,
+        "direction": "in",
+        "signal": "audio",
+        "diameterMm": 9.6,
+        "nut": "hex",
+        "turnDeg": 30
+      },
+      {
+        "id": "vcfDecayIn",
+        "label": "VCF DECAY",
+        "xMm": 288.55,
+        "yMm": 47.16,
+        "direction": "in",
+        "signal": "CV",
+        "diameterMm": 9.6,
+        "nut": "hex",
+        "turnDeg": 30
+      },
+      {
+        "id": "vcfEg",
+        "label": "VCF EG",
+        "xMm": 302.25,
+        "yMm": 47.16,
+        "direction": "out",
+        "signal": "CV",
+        "diameterMm": 9.6,
+        "nut": "hex",
+        "turnDeg": 30
+      },
+      {
+        "id": "noiseLevelIn",
+        "label": "NOISE LEVEL",
+        "xMm": 274.95,
+        "yMm": 60.66,
+        "direction": "in",
+        "signal": "CV",
+        "diameterMm": 9.6,
+        "nut": "hex",
+        "turnDeg": 30
+      },
+      {
+        "id": "vcoDecayIn",
+        "label": "VCO DECAY",
+        "xMm": 288.55,
+        "yMm": 60.66,
+        "direction": "in",
+        "signal": "CV",
+        "diameterMm": 9.6,
+        "nut": "hex",
+        "turnDeg": 30
+      },
+      {
+        "id": "vcoEg",
+        "label": "VCO EG",
+        "xMm": 302.25,
+        "yMm": 60.66,
+        "direction": "out",
+        "signal": "CV",
+        "diameterMm": 9.6,
+        "nut": "hex",
+        "turnDeg": 30
+      },
+      {
+        "id": "vcfMod",
+        "label": "VCF MOD",
+        "xMm": 274.95,
+        "yMm": 74.16,
+        "direction": "in",
+        "signal": "audio/CV",
+        "diameterMm": 9.6,
+        "nut": "hex",
+        "turnDeg": 30
+      },
+      {
+        "id": "vco1Cv",
+        "label": "VCO 1 CV",
+        "xMm": 288.55,
+        "yMm": 74.16,
+        "direction": "in",
+        "signal": "pitch CV",
+        "diameterMm": 9.6,
+        "nut": "hex",
+        "turnDeg": 30
+      },
+      {
+        "id": "vco1",
+        "label": "VCO 1",
+        "xMm": 302.25,
+        "yMm": 74.16,
+        "direction": "out",
+        "signal": "audio",
+        "diameterMm": 9.6,
+        "nut": "hex",
+        "turnDeg": 30
+      },
+      {
+        "id": "fmAmt",
+        "label": "1→2 FM AMT",
+        "xMm": 274.95,
+        "yMm": 87.66,
+        "direction": "in",
+        "signal": "CV",
+        "diameterMm": 9.6,
+        "nut": "hex",
+        "turnDeg": 30
+      },
+      {
+        "id": "vco2Cv",
+        "label": "VCO 2 CV",
+        "xMm": 288.55,
+        "yMm": 87.66,
+        "direction": "in",
+        "signal": "pitch CV",
+        "diameterMm": 9.6,
+        "nut": "hex",
+        "turnDeg": 30
+      },
+      {
+        "id": "vco2",
+        "label": "VCO 2",
+        "xMm": 302.25,
+        "yMm": 87.66,
+        "direction": "out",
+        "signal": "audio",
+        "diameterMm": 9.6,
+        "nut": "hex",
+        "turnDeg": 30
+      },
+      {
+        "id": "tempo",
+        "label": "TEMPO",
+        "xMm": 274.95,
+        "yMm": 101.16,
+        "direction": "in",
+        "signal": "CV",
+        "diameterMm": 9.6,
+        "nut": "hex",
+        "turnDeg": 30
+      },
+      {
+        "id": "runStop",
+        "label": "RUN / STOP",
+        "xMm": 288.55,
+        "yMm": 101.16,
+        "direction": "in",
+        "signal": "gate",
+        "diameterMm": 9.6,
+        "nut": "hex",
+        "turnDeg": 30
+      },
+      {
+        "id": "advClock",
+        "label": "ADV / CLOCK",
+        "xMm": 302.25,
+        "yMm": 101.16,
+        "direction": "in",
+        "signal": "clock",
+        "diameterMm": 9.6,
+        "nut": "hex",
+        "turnDeg": 30
+      },
+      {
+        "id": "triggerOut",
+        "label": "TRIGGER (output)",
+        "xMm": 274.95,
+        "yMm": 114.66,
+        "direction": "out",
+        "signal": "trigger",
+        "diameterMm": 9.6,
+        "nut": "hex",
+        "turnDeg": 30
+      },
+      {
+        "id": "velocityOut",
+        "label": "VELOCITY (output)",
+        "xMm": 288.55,
+        "yMm": 114.66,
+        "direction": "out",
+        "signal": "CV",
+        "diameterMm": 9.6,
+        "nut": "hex",
+        "turnDeg": 30
+      },
+      {
+        "id": "pitchOut",
+        "label": "PITCH",
+        "xMm": 302.25,
+        "yMm": 114.66,
+        "direction": "out",
+        "signal": "pitch CV",
+        "diameterMm": 9.6,
+        "nut": "hex",
+        "turnDeg": 30
+      }
+    ],
+    "controls": [
+      {
+        "id": "vcoDecay",
+        "label": "VCO DECAY",
+        "xMm": 25.55,
+        "yMm": 27.16,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 18.8,
+        "color": "#c8cacc",
+        "capFinish": "metal",
+        "bodyColor": "#141416",
+        "bodyFinish": "plastic",
+        "grip": "scalloped",
+        "flutes": 8,
+        "mark": "none",
+        "faceShare": 0.78,
+        "skirt": {
+          "color": "#141416",
+          "knob": 0.84,
+          "dot": "#f4f4f2"
+        }
+      },
+      {
+        "id": "vco1EgAmount",
+        "label": "VCO 1 EG AMOUNT",
+        "xMm": 68.45,
+        "yMm": 27.16,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 18.8,
+        "color": "#c8cacc",
+        "capFinish": "metal",
+        "bodyColor": "#141416",
+        "bodyFinish": "plastic",
+        "grip": "scalloped",
+        "flutes": 8,
+        "mark": "none",
+        "faceShare": 0.78,
+        "skirt": {
+          "color": "#141416",
+          "knob": 0.84,
+          "dot": "#f4f4f2"
+        }
+      },
+      {
+        "id": "vco1Frequency",
+        "label": "VCO 1 FREQUENCY",
+        "xMm": 97.45,
+        "yMm": 27.16,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 18.8,
+        "color": "#c8cacc",
+        "capFinish": "metal",
+        "bodyColor": "#141416",
+        "bodyFinish": "plastic",
+        "grip": "scalloped",
+        "flutes": 8,
+        "mark": "none",
+        "faceShare": 0.78,
+        "skirt": {
+          "color": "#141416",
+          "knob": 0.84,
+          "dot": "#f4f4f2"
+        }
+      },
+      {
+        "id": "cutoff",
+        "label": "CUTOFF",
+        "xMm": 180.55,
+        "yMm": 27.16,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 18.8,
+        "color": "#c8cacc",
+        "capFinish": "metal",
+        "bodyColor": "#141416",
+        "bodyFinish": "plastic",
+        "grip": "scalloped",
+        "flutes": 8,
+        "mark": "none",
+        "faceShare": 0.78,
+        "skirt": {
+          "color": "#141416",
+          "knob": 0.84,
+          "dot": "#f4f4f2"
+        }
+      },
+      {
+        "id": "resonance",
+        "label": "RESONANCE",
+        "xMm": 209.75,
+        "yMm": 27.16,
+        "kind": "knob",
+        "default": 0,
+        "diameterMm": 18.8,
+        "color": "#c8cacc",
+        "capFinish": "metal",
+        "bodyColor": "#141416",
+        "bodyFinish": "plastic",
+        "grip": "scalloped",
+        "flutes": 8,
+        "mark": "none",
+        "faceShare": 0.78,
+        "skirt": {
+          "color": "#141416",
+          "knob": 0.84,
+          "dot": "#f4f4f2"
+        }
+      },
+      {
+        "id": "volume",
+        "label": "VOLUME",
+        "xMm": 254.55,
+        "yMm": 27.16,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 18.8,
+        "color": "#c8cacc",
+        "capFinish": "metal",
+        "bodyColor": "#141416",
+        "bodyFinish": "plastic",
+        "grip": "scalloped",
+        "flutes": 8,
+        "mark": "none",
+        "faceShare": 0.78,
+        "skirt": {
+          "color": "#141416",
+          "knob": 0.84,
+          "dot": "#f4f4f2"
+        }
+      },
+      {
+        "id": "fmAmount",
+        "label": "1→2 FM AMOUNT",
+        "xMm": 25.55,
+        "yMm": 59.46,
+        "kind": "knob",
+        "default": 0,
+        "diameterMm": 18.8,
+        "color": "#c8cacc",
+        "capFinish": "metal",
+        "bodyColor": "#141416",
+        "bodyFinish": "plastic",
+        "grip": "scalloped",
+        "flutes": 8,
+        "mark": "none",
+        "faceShare": 0.78,
+        "skirt": {
+          "color": "#141416",
+          "knob": 0.84,
+          "dot": "#f4f4f2"
+        }
+      },
+      {
+        "id": "vco2EgAmount",
+        "label": "VCO 2 EG AMOUNT",
+        "xMm": 68.45,
+        "yMm": 59.46,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 18.8,
+        "color": "#c8cacc",
+        "capFinish": "metal",
+        "bodyColor": "#141416",
+        "bodyFinish": "plastic",
+        "grip": "scalloped",
+        "flutes": 8,
+        "mark": "none",
+        "faceShare": 0.78,
+        "skirt": {
+          "color": "#141416",
+          "knob": 0.84,
+          "dot": "#f4f4f2"
+        }
+      },
+      {
+        "id": "vco2Frequency",
+        "label": "VCO 2 FREQUENCY",
+        "xMm": 97.45,
+        "yMm": 59.46,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 18.8,
+        "color": "#c8cacc",
+        "capFinish": "metal",
+        "bodyColor": "#141416",
+        "bodyFinish": "plastic",
+        "grip": "scalloped",
+        "flutes": 8,
+        "mark": "none",
+        "faceShare": 0.78,
+        "skirt": {
+          "color": "#141416",
+          "knob": 0.84,
+          "dot": "#f4f4f2"
+        }
+      },
+      {
+        "id": "vcfDecay",
+        "label": "VCF DECAY",
+        "xMm": 164.85,
+        "yMm": 59.46,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 18.8,
+        "color": "#c8cacc",
+        "capFinish": "metal",
+        "bodyColor": "#141416",
+        "bodyFinish": "plastic",
+        "grip": "scalloped",
+        "flutes": 8,
+        "mark": "none",
+        "faceShare": 0.78,
+        "skirt": {
+          "color": "#141416",
+          "knob": 0.84,
+          "dot": "#f4f4f2"
+        }
+      },
+      {
+        "id": "vcfEgAmount",
+        "label": "VCF EG AMOUNT",
+        "xMm": 193.85,
+        "yMm": 59.46,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 18.8,
+        "color": "#c8cacc",
+        "capFinish": "metal",
+        "bodyColor": "#141416",
+        "bodyFinish": "plastic",
+        "grip": "scalloped",
+        "flutes": 8,
+        "mark": "none",
+        "faceShare": 0.78,
+        "skirt": {
+          "color": "#141416",
+          "knob": 0.84,
+          "dot": "#f4f4f2"
+        }
+      },
+      {
+        "id": "noiseVcfMod",
+        "label": "NOISE / VCF MOD",
+        "xMm": 223.15,
+        "yMm": 59.46,
+        "kind": "knob",
+        "default": 0,
+        "diameterMm": 18.8,
+        "color": "#c8cacc",
+        "capFinish": "metal",
+        "bodyColor": "#141416",
+        "bodyFinish": "plastic",
+        "grip": "scalloped",
+        "flutes": 8,
+        "mark": "none",
+        "faceShare": 0.78,
+        "skirt": {
+          "color": "#141416",
+          "knob": 0.84,
+          "dot": "#f4f4f2"
+        }
+      },
+      {
+        "id": "vcaDecay",
+        "label": "VCA DECAY",
+        "xMm": 254.55,
+        "yMm": 59.46,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 18.8,
+        "color": "#c8cacc",
+        "capFinish": "metal",
+        "bodyColor": "#141416",
+        "bodyFinish": "plastic",
+        "grip": "scalloped",
+        "flutes": 8,
+        "mark": "none",
+        "faceShare": 0.78,
+        "skirt": {
+          "color": "#141416",
+          "knob": 0.84,
+          "dot": "#f4f4f2"
+        }
+      },
+      {
+        "id": "tempoKnob",
+        "label": "TEMPO",
+        "xMm": 52.95,
+        "yMm": 90.86,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 18.8,
+        "color": "#c8cacc",
+        "capFinish": "metal",
+        "bodyColor": "#141416",
+        "bodyFinish": "plastic",
+        "grip": "scalloped",
+        "flutes": 8,
+        "mark": "none",
+        "faceShare": 0.78,
+        "skirt": {
+          "color": "#141416",
+          "knob": 0.84,
+          "dot": "#f4f4f2"
+        }
+      },
+      {
+        "id": "vco1Level",
+        "label": "VCO 1 LEVEL",
+        "xMm": 138.15,
+        "yMm": 21.46,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 7.2,
+        "color": "#1b1c1e",
+        "bodyColor": "#101012",
+        "capFinish": "plastic",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f2"
+      },
+      {
+        "id": "noiseExtLevel",
+        "label": "NOISE / EXT LEVEL",
+        "xMm": 138.15,
+        "yMm": 43.46,
+        "kind": "knob",
+        "default": 0,
+        "diameterMm": 7.2,
+        "color": "#1b1c1e",
+        "bodyColor": "#101012",
+        "capFinish": "plastic",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f2"
+      },
+      {
+        "id": "vco2Level",
+        "label": "VCO 2 LEVEL",
+        "xMm": 138.15,
+        "yMm": 65.16,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 7.2,
+        "color": "#1b1c1e",
+        "bodyColor": "#101012",
+        "capFinish": "plastic",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f2"
+      },
+      {
+        "id": "pitch1",
+        "label": "PITCH 1",
+        "xMm": 86.75,
+        "yMm": 87.96,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 7.2,
+        "color": "#1b1c1e",
+        "bodyColor": "#101012",
+        "capFinish": "plastic",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f2"
+      },
+      {
+        "id": "velocity1",
+        "label": "VELOCITY 1",
+        "xMm": 86.75,
+        "yMm": 111.76,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 7.2,
+        "color": "#1b1c1e",
+        "bodyColor": "#101012",
+        "capFinish": "plastic",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f2"
+      },
+      {
+        "id": "pitch2",
+        "label": "PITCH 2",
+        "xMm": 110.75,
+        "yMm": 87.96,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 7.2,
+        "color": "#1b1c1e",
+        "bodyColor": "#101012",
+        "capFinish": "plastic",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f2"
+      },
+      {
+        "id": "velocity2",
+        "label": "VELOCITY 2",
+        "xMm": 110.75,
+        "yMm": 111.76,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 7.2,
+        "color": "#1b1c1e",
+        "bodyColor": "#101012",
+        "capFinish": "plastic",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f2"
+      },
+      {
+        "id": "pitch3",
+        "label": "PITCH 3",
+        "xMm": 134.75,
+        "yMm": 87.96,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 7.2,
+        "color": "#1b1c1e",
+        "bodyColor": "#101012",
+        "capFinish": "plastic",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f2"
+      },
+      {
+        "id": "velocity3",
+        "label": "VELOCITY 3",
+        "xMm": 134.75,
+        "yMm": 111.76,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 7.2,
+        "color": "#1b1c1e",
+        "bodyColor": "#101012",
+        "capFinish": "plastic",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f2"
+      },
+      {
+        "id": "pitch4",
+        "label": "PITCH 4",
+        "xMm": 158.75,
+        "yMm": 87.96,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 7.2,
+        "color": "#1b1c1e",
+        "bodyColor": "#101012",
+        "capFinish": "plastic",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f2"
+      },
+      {
+        "id": "velocity4",
+        "label": "VELOCITY 4",
+        "xMm": 158.75,
+        "yMm": 111.76,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 7.2,
+        "color": "#1b1c1e",
+        "bodyColor": "#101012",
+        "capFinish": "plastic",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f2"
+      },
+      {
+        "id": "pitch5",
+        "label": "PITCH 5",
+        "xMm": 182.75,
+        "yMm": 87.96,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 7.2,
+        "color": "#1b1c1e",
+        "bodyColor": "#101012",
+        "capFinish": "plastic",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f2"
+      },
+      {
+        "id": "velocity5",
+        "label": "VELOCITY 5",
+        "xMm": 182.75,
+        "yMm": 111.76,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 7.2,
+        "color": "#1b1c1e",
+        "bodyColor": "#101012",
+        "capFinish": "plastic",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f2"
+      },
+      {
+        "id": "pitch6",
+        "label": "PITCH 6",
+        "xMm": 206.75,
+        "yMm": 87.96,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 7.2,
+        "color": "#1b1c1e",
+        "bodyColor": "#101012",
+        "capFinish": "plastic",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f2"
+      },
+      {
+        "id": "velocity6",
+        "label": "VELOCITY 6",
+        "xMm": 206.75,
+        "yMm": 111.76,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 7.2,
+        "color": "#1b1c1e",
+        "bodyColor": "#101012",
+        "capFinish": "plastic",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f2"
+      },
+      {
+        "id": "pitch7",
+        "label": "PITCH 7",
+        "xMm": 230.75,
+        "yMm": 87.96,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 7.2,
+        "color": "#1b1c1e",
+        "bodyColor": "#101012",
+        "capFinish": "plastic",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f2"
+      },
+      {
+        "id": "velocity7",
+        "label": "VELOCITY 7",
+        "xMm": 230.75,
+        "yMm": 111.76,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 7.2,
+        "color": "#1b1c1e",
+        "bodyColor": "#101012",
+        "capFinish": "plastic",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f2"
+      },
+      {
+        "id": "pitch8",
+        "label": "PITCH 8",
+        "xMm": 254.75,
+        "yMm": 87.96,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 7.2,
+        "color": "#1b1c1e",
+        "bodyColor": "#101012",
+        "capFinish": "plastic",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f2"
+      },
+      {
+        "id": "velocity8",
+        "label": "VELOCITY 8",
+        "xMm": 254.75,
+        "yMm": 111.76,
+        "kind": "knob",
+        "default": 5,
+        "diameterMm": 7.2,
+        "color": "#1b1c1e",
+        "bodyColor": "#101012",
+        "capFinish": "plastic",
+        "grip": "smooth",
+        "mark": "line",
+        "markColor": "#f4f4f2"
+      },
+      {
+        "id": "seqPitchMod",
+        "label": "SEQ PITCH MOD",
+        "xMm": 46.95,
+        "yMm": 27.16,
+        "turnDeg": 30,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": ["VCO 2", "OFF", "VCO 1&2"],
+        "default": "OFF",
+        "diameterMm": 8
+      },
+      {
+        "id": "hardSync",
+        "label": "HARD SYNC",
+        "xMm": 46.95,
+        "yMm": 59.46,
+        "turnDeg": 30,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": ["OFF", "ON"],
+        "default": "OFF",
+        "diameterMm": 8
+      },
+      {
+        "id": "vco1Wave",
+        "label": "VCO 1 WAVE",
+        "xMm": 119.05,
+        "yMm": 27.16,
+        "turnDeg": 30,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": ["triangle", "square"],
+        "default": "triangle",
+        "diameterMm": 8
+      },
+      {
+        "id": "vco2Wave",
+        "label": "VCO 2 WAVE",
+        "xMm": 119.05,
+        "yMm": 59.46,
+        "turnDeg": 30,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": ["triangle", "square"],
+        "default": "triangle",
+        "diameterMm": 8
+      },
+      {
+        "id": "vcfMode",
+        "label": "VCF",
+        "xMm": 158.65,
+        "yMm": 27.16,
+        "turnDeg": 30,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": ["LP", "HP"],
+        "default": "LP",
+        "diameterMm": 8
+      },
+      {
+        "id": "vcaEgSpeed",
+        "label": "VCA EG",
+        "xMm": 232.45,
+        "yMm": 27.16,
+        "turnDeg": 30,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": ["SLOW", "FAST"],
+        "default": "FAST",
+        "diameterMm": 8
+      },
+      {
+        "id": "triggerButton",
+        "label": "TRIGGER",
+        "xMm": 25.55,
+        "yMm": 90.86,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.6,
+        "color": "#c6c8ca",
+        "bezel": "#232427"
+      },
+      {
+        "id": "runStopButton",
+        "label": "RUN / STOP",
+        "xMm": 43.65,
+        "yMm": 111.76,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.6,
+        "color": "#d0221e",
+        "bezel": "#232427"
+      },
+      {
+        "id": "advance",
+        "label": "ADVANCE",
+        "xMm": 62.65,
+        "yMm": 111.76,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.6,
+        "color": "#17171a",
+        "bezel": "#232427"
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 19.75,
+        "y": 6.46,
+        "diameterMm": 5.6,
+        "color": "#17181a"
+      },
+      {
+        "x": 121.35,
+        "y": 6.46,
+        "diameterMm": 5.6,
+        "color": "#17181a"
+      },
+      {
+        "x": 197.85,
+        "y": 6.46,
+        "diameterMm": 5.6,
+        "color": "#17181a"
+      },
+      {
+        "x": 299.45,
+        "y": 6.46,
+        "diameterMm": 5.6,
+        "color": "#17181a"
+      },
+      {
+        "x": 19.75,
+        "y": 128.96,
+        "diameterMm": 5.6,
+        "color": "#17181a"
+      },
+      {
+        "x": 121.35,
+        "y": 128.96,
+        "diameterMm": 5.6,
+        "color": "#17181a"
+      },
+      {
+        "x": 197.85,
+        "y": 128.96,
+        "diameterMm": 5.6,
+        "color": "#17181a"
+      },
+      {
+        "x": 299.45,
+        "y": 128.96,
+        "diameterMm": 5.6,
+        "color": "#17181a"
+      }
+    ]
+  },
+  "back": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "audioOut",
+        "label": "AUDIO OUT / PHONES",
+        "xMm": 266.9,
+        "yMm": 78.5,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "socket": "6.35",
+        "diameterMm": 17,
+        "nut": "hex"
+      }
+    ],
+    "controls": []
+  },
+  "left": {
+    "finish": "black",
+    "ports": [],
+    "controls": [],
+    "screwHeads": [
+      {
+        "x": 6,
+        "y": 22,
+        "diameterMm": 6,
+        "color": "#1b1b1d"
+      },
+      {
+        "x": 49,
+        "y": 85,
+        "diameterMm": 6,
+        "color": "#1b1b1d"
+      },
+      {
+        "x": 99,
+        "y": 88,
+        "diameterMm": 6,
+        "color": "#1b1b1d"
+      },
+      {
+        "x": 116,
+        "y": 66,
+        "diameterMm": 6,
+        "color": "#1b1b1d"
+      }
+    ]
+  },
+  "right": {
+    "finish": "black",
+    "ports": [],
+    "controls": [],
+    "screwHeads": [
+      {
+        "x": 121,
+        "y": 22,
+        "diameterMm": 6,
+        "color": "#1b1b1d"
+      },
+      {
+        "x": 78,
+        "y": 85,
+        "diameterMm": 6,
+        "color": "#1b1b1d"
+      },
+      {
+        "x": 28,
+        "y": 88,
+        "diameterMm": 6,
+        "color": "#1b1b1d"
+      },
+      {
+        "x": 11,
+        "y": 66,
+        "diameterMm": 6,
+        "color": "#1b1b1d"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://cdn.inmusicbrands.com/Moog/DFAM/DFAM_Manual.pdf",
+      "label": "Maker manual of the DFAM: width, depth, height with knobs, the top and rear panel drawings (places on the back, measured)"
+    },
+    {
+      "url": "https://www.moogmusic.com/synthesizers/dfam",
+      "label": "Maker product page and its pictures of the DFAM: wooden sides, colours, slope and the heights of the case at back and front (measured)"
+    }
+  ]
+}

@@ -4,14 +4,16 @@
  * from the middle of the first thing, x to the right, z towards the listener, y = 0 the top of the desk.
  */
 import * as THREE from 'three';
-import type { Rect } from '../../model/desk/outline.ts';
+import type { Point, Rect } from '../../model/desk/outline.ts';
 import { yawOf } from '../../model/desk/place.ts';
 import type { LitPlace } from '../attention.ts';
 import type { DeskState, DeskTarget } from '../../views/desk.ts';
+import type { CableAnchor } from '../cableRoute.ts';
 import { createFlap } from './flap.ts';
 import { createFootprint } from './footprint.ts';
 import { createGrid } from './grid.ts';
 import type { DeskLibraries } from './libraries.ts';
+import { createPlusMark } from './plusMark.ts';
 import { createLift } from './lift.ts';
 
 /** Over the desk around the devices their light runs out without an edge. */
@@ -37,20 +39,26 @@ export type DeskOverlay = ReturnType<typeof createDeskOverlay>;
 
 export function createDeskOverlay(libraries: DeskLibraries) {
   const object = new THREE.Group(),
+    /** What there only is with a desk; the + there is with a rack alone too. */
+    onDesk = new THREE.Group(),
+    plus = createPlusMark(),
     grid = createGrid(),
     footprint = createFootprint(),
     lift = createLift(),
     flaps = new Map<string, ReturnType<typeof createFlap>>();
   object.name = 'desk-overlay';
-  object.add(grid.object, footprint.object);
+  object.add(onDesk, plus.object);
+  onDesk.add(grid.object, footprint.object);
   let last: number | null = null,
     changed = false,
+    /** How far up each back was when the cables were last told. */
+    hung = '',
     /** Where the devices are, while there is a cable that could go into one of them. */
     patched: THREE.Box3 | null = null;
 
   const drop = (id: string) => {
     const flap = flaps.get(id)!;
-    object.remove(flap.object);
+    onDesk.remove(flap.object);
     flap.dispose();
     flaps.delete(id);
   };
@@ -62,7 +70,7 @@ export function createDeskOverlay(libraries: DeskLibraries) {
       if (thing?.kind === 'gear') {
         const flap = createFlap(libraries, thing.id, thing.gear, thing.values);
         flaps.set(thing.id, flap);
-        object.add(flap.object);
+        onDesk.add(flap.object);
       }
     }
     for (const [id, flap] of flaps) {
@@ -75,7 +83,6 @@ export function createDeskOverlay(libraries: DeskLibraries) {
       flap.mark({
         cables: state.cables,
         skipped: state.cableInHand?.cable ?? null,
-        invites: port => state.invites({ thing: id, port }),
       });
       flap.raise(id === state.raised, moves);
       if (flap.down) drop(id);
@@ -84,8 +91,16 @@ export function createDeskOverlay(libraries: DeskLibraries) {
 
   return {
     object,
+    /** Where the + is printed, if anywhere. */
+    plus(at: Point | null, near: boolean, moves: boolean) {
+      plus.show(at, near, moves);
+      changed = true;
+    },
     /** `desk` is the top, `moves` whether the user lets things move. */
-    update(state: DeskState, desk: Rect, moves: boolean) {
+    update(state: DeskState | null, desk: Rect, moves: boolean) {
+      onDesk.visible = !!state;
+      changed = true;
+      if (!state) return;
       const { inHand } = state,
         held = inHand ? (state.things.find(({ id }) => id === inHand.thing) ?? null) : null;
       grid.show(held ? desk : null, held?.place ?? null, moves);
@@ -108,6 +123,17 @@ export function createDeskOverlay(libraries: DeskLibraries) {
       };
       return [devices, ...[...flaps.values()].map(flap => flap.lit(light))];
     },
+    /** Where the jacks of the folded-up backs are now. They hold for their devices' resting ones. */
+    collectAnchors(anchors: Map<string, CableAnchor>) {
+      for (const flap of flaps.values()) flap.collectAnchors(anchors);
+    },
+    /** Whether a back has come, gone or moved since this was last asked: its cable ends go with it. */
+    backsMoved(): boolean {
+      const now = [...flaps].map(([id, flap]) => `${id}:${flap.up}`).join();
+      if (now === hung) return false;
+      hung = now;
+      return true;
+    },
     /** How far above the desk a thing is just now; what draws the things lifts them by it. */
     liftOf: (thing: string) => lift.of(thing),
     /** Moves what is under way on to `now`. True as long as the picture has to be drawn again. */
@@ -115,6 +141,7 @@ export function createDeskOverlay(libraries: DeskLibraries) {
       // The first frame after standing still is one frame long, however long ago the last one was.
       const ms = last === null ? 16 : Math.min(now - last, 50);
       let moving = lift.step(ms);
+      moving = plus.step(ms) || moving;
       moving = grid.step(ms) || moving;
       for (const [id, flap] of flaps) {
         moving = flap.step(ms) || moving;
@@ -142,6 +169,7 @@ export function createDeskOverlay(libraries: DeskLibraries) {
     dispose() {
       for (const id of [...flaps.keys()]) drop(id);
       grid.dispose();
+      plus.dispose();
       footprint.dispose();
     },
   };

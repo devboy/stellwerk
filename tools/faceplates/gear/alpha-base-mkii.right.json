@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "jomox/alpha-base-mkii.right": {
+      "panel": "#a8673d",
+      "ink": "#2b2624",
+      "finish": "satin"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 640
+    }
+  },
+  "parts": [],
+  "print": []
+}

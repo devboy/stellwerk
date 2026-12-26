@@ -19,7 +19,7 @@ type Gear struct {
 	// Description says in a few words what it is.
 	Description string `json:"description"`
 	// Size is what it takes up with everything that sticks out: knobs, jacks and feet. What it is deeper than the body
-	// sticks out at the back.
+	// sticks out at the back, but for keys that hang over the front.
 	Size project.Dimensions3 `json:"size"`
 	Body GearBody            `json:"body"`
 	Top  GearFace            `json:"top"`
@@ -72,7 +72,7 @@ func validKinds(g Gear) error {
 type GearBody struct {
 	WidthMM float64 `json:"widthMm"`
 	DepthMM float64 `json:"depthMm"`
-	// HeightMM is that of the back, without the feet. FrontHeightMM is given where the top slopes down to the front.
+	// HeightMM is that of the back, without the feet. FrontHeightMM is given where the top slopes, down or up to the front.
 	HeightMM      float64 `json:"heightMm"`
 	FrontHeightMM float64 `json:"frontHeightMm,omitempty"`
 	// EdgeMM rounds every edge.
@@ -80,46 +80,132 @@ type GearBody struct {
 	FeetMM float64 `json:"feetMm,omitempty"`
 	Color  string  `json:"color"`
 	// Finish is what it is made of; without one it is painted.
-	Finish project.Finish `json:"finish,omitempty"`
-	Recess *GearRecess    `json:"recess,omitempty"`
+	Finish   project.Finish `json:"finish,omitempty"`
+	Recesses []GearRecess   `json:"recesses,omitempty"`
 }
 
-// GearRecess is a flat field sunk into sides of the case, the same distance from every edge of each.
+// GearRecess is a flat field sunk into one side of the case. Where a margin is none, the field runs out over that edge:
+// with a left and a right one only, a panel lies between two cheeks.
 type GearRecess struct {
-	Sides    []RecessSide `json:"sides"`
-	MarginMM float64      `json:"marginMm"`
-	DepthMM  float64      `json:"depthMm"`
-	// CornerMM rounds the corners of the field.
+	Side      RecessSide    `json:"side"`
+	MarginsMM RecessMargins `json:"marginsMm"`
+	DepthMM   float64       `json:"depthMm"`
+	// CornerMM rounds the corners, where no field of the device runs out over an edge.
 	CornerMM float64 `json:"cornerMm,omitempty"`
 }
 
-// RecessSide is a side of the case, left and right as seen from the front.
+// RecessMargins are how far the field stays from the edges of its side, as someone looking at that sees them.
+type RecessMargins struct {
+	Top    float64 `json:"top,omitempty"`
+	Right  float64 `json:"right,omitempty"`
+	Bottom float64 `json:"bottom,omitempty"`
+	Left   float64 `json:"left,omitempty"`
+}
+
+// RecessSide is a side of the case that can have a field, left and right as seen from the front.
 type RecessSide string
 
 const (
+	RecessTop   RecessSide = "top"
 	RecessFront RecessSide = "front"
 	RecessLeft  RecessSide = "left"
 	RecessRight RecessSide = "right"
 )
 
-func (RecessSide) Values() []RecessSide { return []RecessSide{RecessFront, RecessLeft, RecessRight} }
+func (RecessSide) Values() []RecessSide {
+	return []RecessSide{RecessTop, RecessFront, RecessLeft, RecessRight}
+}
 
-const maxRecessMM = 10
+// sizeOf gives how wide and high a side is, at the lower end of a sloping top, and how thick the case is behind it.
+func (b GearBody) sizeOf(side RecessSide) (width, height, thick float64) {
+	low := min(b.HeightMM, b.frontMM())
+	switch side {
+	case RecessTop:
+		return b.WidthMM, b.topMM(), low * b.DepthMM / b.topMM()
+	case RecessFront:
+		return b.WidthMM, low, b.DepthMM
+	default:
+		return b.DepthMM, low, b.WidthMM
+	}
+}
 
-// fits reports whether the field leaves a rim and has room on the lowest side of the body.
-func (r GearRecess) fits(b GearBody) bool {
-	for i, side := range r.Sides {
-		if !slices.Contains(side.Values(), side) || slices.Contains(r.Sides[:i], side) {
+// open reports whether the field runs out over an edge.
+func (r GearRecess) open() bool {
+	m := r.MarginsMM
+	return min(m.Top, m.Right, m.Bottom, m.Left) == 0
+}
+
+// fits reports whether the field leaves rims wider than this and a floor below it.
+func (r GearRecess) fits(b GearBody, least float64) bool {
+	if !slices.Contains(r.Side.Values(), r.Side) {
+		return false
+	}
+	width, height, thick := b.sizeOf(r.Side)
+	m, rims := r.MarginsMM, 0
+	for _, margin := range []float64{m.Top, m.Right, m.Bottom, m.Left} {
+		if margin == 0 {
+			continue
+		}
+		if margin <= least {
+			return false
+		}
+		rims++
+	}
+	return rims > 0 && r.DepthMM > 0 && r.DepthMM+2*b.EdgeMM < thick && r.CornerMM >= 0 &&
+		m.Left+m.Right+2*r.CornerMM < width && m.Top+m.Bottom+2*r.CornerMM < height
+}
+
+// toward gives the margin of a field towards another side, or false where that one is across from it.
+func (r GearRecess) toward(side RecessSide) (float64, bool) {
+	m := r.MarginsMM
+	switch [2]RecessSide{r.Side, side} {
+	case [2]RecessSide{RecessTop, RecessLeft}, [2]RecessSide{RecessFront, RecessLeft}, [2]RecessSide{RecessRight, RecessFront}:
+		return m.Left, true
+	case [2]RecessSide{RecessTop, RecessRight}, [2]RecessSide{RecessFront, RecessRight}, [2]RecessSide{RecessLeft, RecessFront}:
+		return m.Right, true
+	case [2]RecessSide{RecessFront, RecessTop}, [2]RecessSide{RecessLeft, RecessTop}, [2]RecessSide{RecessRight, RecessTop}:
+		return m.Top, true
+	case [2]RecessSide{RecessTop, RecessFront}:
+		return m.Bottom, true
+	}
+	return 0, false
+}
+
+// apart reports whether two fields leave a piece of the case between them.
+func (b GearBody) apart(r, other GearRecess) bool {
+	width, height, thick := b.sizeOf(r.Side)
+	between := 2 * b.EdgeMM
+	if r.Side == other.Side {
+		m, o := r.MarginsMM, other.MarginsMM
+		across := max(o.Left-(width-m.Right), m.Left-(width-o.Right))
+		along := max(o.Top-(height-m.Bottom), m.Top-(height-o.Bottom))
+		return max(across, along) > between
+	}
+	if margin, beside := r.toward(other.Side); beside {
+		back, _ := other.toward(r.Side)
+		return margin > other.DepthMM || back > r.DepthMM
+	}
+	return r.DepthMM+other.DepthMM+between < thick
+}
+
+// validRecesses reports whether every field fits and none meets another. Where one runs out over an edge the case is
+// built of blocks: every rim is then rounded on both sides, and no field has round corners.
+func (b GearBody) validRecesses() bool {
+	least, blocks := b.EdgeMM, slices.ContainsFunc(b.Recesses, GearRecess.open)
+	if blocks {
+		least *= 2
+	}
+	for i, r := range b.Recesses {
+		if !r.fits(b, least) || blocks && r.CornerMM != 0 || slices.ContainsFunc(b.Recesses[:i], func(other GearRecess) bool { return !b.apart(r, other) }) {
 			return false
 		}
 	}
-	room := min(b.WidthMM, b.DepthMM, b.frontMM())/2 - r.MarginMM
-	return len(r.Sides) > 0 && r.MarginMM > b.EdgeMM && r.DepthMM > 0 && r.DepthMM <= maxRecessMM && r.CornerMM >= 0 && r.CornerMM < room
+	return true
 }
 
 // GearFace is what a side of the case carries, measured from its top left corner as someone looking at it sees it: the
-// top and the front from the front, the back from behind, a side wall from beside. Where the top slopes down, a side wall
-// is measured from the height of the back.
+// top and the front from the front, the back from behind, a side wall from beside. Where the top slopes, a side wall
+// is measured from the height of its higher end.
 type GearFace struct {
 	Finish     string                `json:"finish"`
 	Ports      []project.Port        `json:"ports"`
@@ -127,6 +213,8 @@ type GearFace struct {
 	Screens    []project.Display     `json:"screens,omitempty"`
 	ScrewHeads []project.ScrewHead   `json:"screwHeads,omitempty"`
 	Sockets    []project.PanelSocket `json:"sockets,omitempty"`
+	// Keyboard is on the top alone. Its white keys may hang over the front edge.
+	Keyboard *project.Keyboard `json:"keyboard,omitempty"`
 }
 
 // Side is a face of a device.
@@ -159,13 +247,13 @@ func (g Gear) Face(side Side) project.Definition {
 	case Front:
 		height = g.Body.frontMM()
 	case Left, Right:
-		width = g.Body.DepthMM
+		width, height = g.Body.DepthMM, max(g.Body.HeightMM, g.Body.frontMM())
 	}
 	screens, screws := face.Screens, []project.PointMm{}
 	return project.Definition{
 		ID: g.ID + "." + string(side), Manufacturer: g.Manufacturer, Model: g.Model,
 		HP: width / project.HPMillimetres, PanelHeightMM: height,
-		Finish: face.Finish, Ports: face.Ports, Controls: face.Controls, Screens: &screens, ScrewHeads: face.ScrewHeads, Sockets: face.Sockets,
+		Finish: face.Finish, Ports: face.Ports, Controls: face.Controls, Screens: &screens, ScrewHeads: face.ScrewHeads, Sockets: face.Sockets, Keyboard: face.Keyboard,
 		Screws: &screws, Sources: g.Sources,
 	}
 }
@@ -189,11 +277,15 @@ func (g Gear) Validate() error {
 	if g.Description == "" || len(g.Sources) == 0 {
 		return fmt.Errorf("%s says what it is and where its figures are from", g.ID)
 	}
-	if !(b.WidthMM > 0 && b.DepthMM > 0 && b.HeightMM > 0 && b.FrontHeightMM >= 0 && b.FrontHeightMM <= b.HeightMM && b.EdgeMM >= 0 && b.FeetMM >= 0) ||
-		2*b.EdgeMM > min(b.WidthMM, b.DepthMM, b.HeightMM) || !project.ValidHexColor(b.Color) || !b.Finish.Valid() || b.Recess != nil && !b.Recess.fits(b) {
+	if !(b.WidthMM > 0 && b.DepthMM > 0 && b.HeightMM > 0 && b.FrontHeightMM >= 0 && b.EdgeMM >= 0 && b.FeetMM >= 0) ||
+		2*b.EdgeMM > min(b.WidthMM, b.DepthMM, b.HeightMM, b.frontMM()) || !project.ValidHexColor(b.Color) || !b.Finish.Valid() || !b.validRecesses() {
 		return fmt.Errorf("%s has an impossible body", g.ID)
 	}
-	if s.WidthMM < b.WidthMM || s.DepthMM < b.DepthMM || s.HeightMM < b.HeightMM+b.FeetMM || s.WidthMM > 1000 || s.DepthMM > 1000 || s.HeightMM > 1000 {
+	hang := 0.0
+	if keyboard := g.Top.Keyboard; keyboard != nil {
+		hang = keyboard.Hang(b.topMM())
+	}
+	if s.WidthMM < b.WidthMM || s.DepthMM < b.DepthMM+hang || s.HeightMM < max(b.HeightMM, b.frontMM())+b.FeetMM || s.WidthMM > 1000 || s.DepthMM > 1000 || s.HeightMM > 1000 {
 		return fmt.Errorf("%s does not fit into its own size", g.ID)
 	}
 	ids := map[string]bool{}
@@ -201,6 +293,9 @@ func (g Gear) Validate() error {
 		face := g.Face(side)
 		if err := project.ValidateDefinition(face); err != nil {
 			return err
+		}
+		if side != Top && face.Keyboard != nil {
+			return fmt.Errorf("%s has a keyboard on its %s", g.ID, side)
 		}
 		// A cable or a value names a jack or a control without its side.
 		for _, x := range face.Ports {

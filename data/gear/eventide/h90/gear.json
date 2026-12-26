@@ -1,0 +1,373 @@
+{
+  "id": "eventide/h90",
+  "manufacturer": "Eventide",
+  "model": "H90",
+  "description": "Dual-engine multi-effects pedal with four inputs and outputs, three footswitches and DIN MIDI",
+  "kind": ["effect"],
+  "size": {
+    "widthMm": 170,
+    "heightMm": 68,
+    "depthMm": 136
+  },
+  "body": {
+    "widthMm": 170,
+    "depthMm": 136,
+    "heightMm": 52.5,
+    "frontHeightMm": 36,
+    "edgeMm": 6,
+    "feetMm": 2.5,
+    "color": "#eeeeec"
+  },
+  "top": {
+    "finish": "white",
+    "ports": [],
+    "controls": [
+      {
+        "id": "select",
+        "label": "Select",
+        "xMm": 19.0,
+        "yMm": 29.1,
+        "kind": "encoder",
+        "diameterMm": 23,
+        "color": "#111114",
+        "bodyColor": "#141417",
+        "grip": "knurled",
+        "mark": "none"
+      },
+      {
+        "id": "perform",
+        "label": "Perform",
+        "xMm": 147.6,
+        "yMm": 29.6,
+        "kind": "encoder",
+        "diameterMm": 23,
+        "color": "#111114",
+        "bodyColor": "#141417",
+        "grip": "knurled",
+        "mark": "none"
+      },
+      {
+        "id": "quick1",
+        "label": "Quick knob 1",
+        "xMm": 55.8,
+        "yMm": 65.2,
+        "kind": "encoder",
+        "diameterMm": 14.4,
+        "color": "#111114",
+        "bodyColor": "#141417",
+        "grip": "knurled",
+        "mark": "none"
+      },
+      {
+        "id": "quick2",
+        "label": "Quick knob 2",
+        "xMm": 84.0,
+        "yMm": 65.2,
+        "kind": "encoder",
+        "diameterMm": 14.4,
+        "color": "#111114",
+        "bodyColor": "#141417",
+        "grip": "knurled",
+        "mark": "none"
+      },
+      {
+        "id": "quick3",
+        "label": "Quick knob 3",
+        "xMm": 112.0,
+        "yMm": 65.2,
+        "kind": "encoder",
+        "diameterMm": 14.4,
+        "color": "#111114",
+        "bodyColor": "#141417",
+        "grip": "knurled",
+        "mark": "none"
+      },
+      {
+        "id": "programs",
+        "label": "Programs",
+        "xMm": 10.5,
+        "yMm": 65.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6.5,
+        "color": "#8d9198",
+        "bezel": "#d9d9d6"
+      },
+      {
+        "id": "routing",
+        "label": "Routing",
+        "xMm": 26.8,
+        "yMm": 65.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6.5,
+        "color": "#8d9198",
+        "bezel": "#d9d9d6"
+      },
+      {
+        "id": "presets",
+        "label": "Presets",
+        "xMm": 139.9,
+        "yMm": 66.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6.5,
+        "color": "#8d9198",
+        "bezel": "#d9d9d6"
+      },
+      {
+        "id": "parameters",
+        "label": "Parameters",
+        "xMm": 155.8,
+        "yMm": 66.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6.5,
+        "color": "#8d9198",
+        "bezel": "#d9d9d6"
+      },
+      {
+        "id": "active",
+        "label": "Active",
+        "xMm": 19.7,
+        "yMm": 122.0,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.5,
+        "riseMm": 14,
+        "color": "#c3c4c6",
+        "capFinish": "metal",
+        "bezel": "#a9abae"
+      },
+      {
+        "id": "a",
+        "label": "A",
+        "xMm": 85.9,
+        "yMm": 122.0,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.5,
+        "riseMm": 14,
+        "color": "#c3c4c6",
+        "capFinish": "metal",
+        "bezel": "#a9abae"
+      },
+      {
+        "id": "b",
+        "label": "B",
+        "xMm": 151.2,
+        "yMm": 122.0,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.5,
+        "riseMm": 14,
+        "color": "#c3c4c6",
+        "capFinish": "metal",
+        "bezel": "#a9abae"
+      }
+    ],
+    "screens": [
+      {
+        "x": 36.8,
+        "y": 7.6,
+        "width": 91.7,
+        "height": 42.8,
+        "color": "#0b0b0d"
+      },
+      {
+        "x": 42.7,
+        "y": 23.0,
+        "width": 79.5,
+        "height": 23.5,
+        "color": "#15161b"
+      }
+    ]
+  },
+  "back": {
+    "finish": "white",
+    "controls": [],
+    "ports": [
+      {
+        "id": "exp1",
+        "label": "Exp / Ctl 1",
+        "xMm": 118.3,
+        "yMm": 22.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#141416"
+      },
+      {
+        "id": "exp2",
+        "label": "Exp / Ctl 2",
+        "xMm": 118.3,
+        "yMm": 38.4,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#141416"
+      },
+      {
+        "id": "input1",
+        "label": "Input 1",
+        "xMm": 49.8,
+        "yMm": 22.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#141416"
+      },
+      {
+        "id": "input2",
+        "label": "Input 2",
+        "xMm": 49.8,
+        "yMm": 38.4,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#141416"
+      },
+      {
+        "id": "input3",
+        "label": "Input 3",
+        "xMm": 66.2,
+        "yMm": 22.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#141416"
+      },
+      {
+        "id": "input4",
+        "label": "Input 4",
+        "xMm": 66.2,
+        "yMm": 38.4,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#141416"
+      },
+      {
+        "id": "output1",
+        "label": "Output 1",
+        "xMm": 85.0,
+        "yMm": 22.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#141416"
+      },
+      {
+        "id": "output2",
+        "label": "Output 2",
+        "xMm": 85.0,
+        "yMm": 38.4,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#141416"
+      },
+      {
+        "id": "output3",
+        "label": "Output 3",
+        "xMm": 102.1,
+        "yMm": 22.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#141416"
+      },
+      {
+        "id": "output4",
+        "label": "Output 4",
+        "xMm": 102.1,
+        "yMm": 38.4,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#141416"
+      },
+      {
+        "id": "usb",
+        "label": "USB",
+        "xMm": 134.0,
+        "yMm": 43.3,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB / MIDI",
+        "diameterMm": 9,
+        "socket": "usb-c"
+      }
+    ]
+  },
+  "left": {
+    "finish": "white",
+    "controls": [],
+    "ports": [
+      {
+        "id": "midiIn",
+        "label": "MIDI in",
+        "xMm": 46,
+        "yMm": 32,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 17,
+        "socket": "din-ring",
+        "color": "#141416"
+      },
+      {
+        "id": "midiOut",
+        "label": "MIDI out / thru",
+        "xMm": 71,
+        "yMm": 33.5,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 17,
+        "socket": "din-ring",
+        "color": "#141416"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://www.eventideaudio.com/pedals/h90/",
+      "label": "Maker's product page: 170 x 136 x 68 mm, connectors, MIDI DIN, USB-C"
+    },
+    {
+      "url": "https://www.sweetwater.com/store/detail/H90--eventide-h90-harmonizer-multi-effects-pedal",
+      "label": "Dealer's photos of the H90: top, back and the side with the MIDI sockets"
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { Gear } from '../../generated/contracts.ts';
 import type { Rect } from '../../model/desk/outline.ts';
 import type { Values } from '../../views/desk.ts';
-import { standOf } from '../gear/body.ts';
+import { profileOf, shellBlocks, solidBlocks, standOf } from '../gear/body.ts';
 import { buildGearObject, type GearObject } from '../gear/object.ts';
 import { createHardwareBatches } from '../hardwareBatches.ts';
 import { panelSize } from '../faceplates.ts';
@@ -50,23 +50,7 @@ export function createGearUnit({ libraries, device }: GearParts): GearUnit {
     const { widthMm, depthMm } = gear().size;
     return { minX: -widthMm / 2, maxX: widthMm / 2, minZ: -depthMm / 2, maxZ: depthMm / 2 };
   };
-  /** The body from its side: the back upright, the top sloping down to the front. */
-  const profile = () => {
-    const { body, size } = gear(),
-      { topY, backZ } = standOf(body, size.depthMm),
-      drop = body.heightMm - (body.frontHeightMm ?? body.heightMm);
-    return {
-      points: [
-        { y: 0, z: backZ },
-        { y: topY, z: backZ },
-        { y: topY - drop, z: backZ + body.depthMm },
-        { y: 0, z: backZ + body.depthMm },
-      ],
-      minX: -body.widthMm / 2,
-      maxX: body.widthMm / 2,
-      topY,
-    };
-  };
+  const stand = () => standOf(gear());
 
   return {
     object,
@@ -98,9 +82,9 @@ export function createGearUnit({ libraries, device }: GearParts): GearUnit {
     adoptPanels() {
       const { id } = device();
       panels = new Map(
-        built!.object.sides.map(({ side, definition, group, sites, outlines }) => [
+        built!.object.sides.map(({ side, definition, group, sites, outlines, bulks, covers }) => [
           side,
-          { instanceId: id, object: group, ...panelSize(definition), sites, outlines, movable: false },
+          { instanceId: id, object: group, ...panelSize(definition), sites, outlines, bulks, covers, movable: false },
         ]),
       );
     },
@@ -135,12 +119,16 @@ export function createGearUnit({ libraries, device }: GearParts): GearUnit {
       }
     },
     solids() {
-      const { points, minX, maxX } = profile();
-      return [solidAt(extrudedSolid(points, minX, maxX, KNOB_CLEARANCE), object.matrixWorld)];
+      return shellBlocks(gear().body, stand()).map(block => {
+        const { points, minX, maxX } = profileOf(block);
+        return solidAt(extrudedSolid(points, minX, maxX, KNOB_CLEARANCE), object.matrixWorld);
+      });
     },
     blockers() {
-      const { points, minX, maxX } = profile();
-      return [blockerAt(extrusionBlocker(points, minX, maxX), object.matrixWorld)];
+      return solidBlocks(gear().body, stand()).map(block => {
+        const { points, minX, maxX } = profileOf(block);
+        return blockerAt(extrusionBlocker(points, minX, maxX), object.matrixWorld);
+      });
     },
     prints: () => built!.object.sides.map(({ side, definition }) => ({ definition, panel: panels.get(side)! })),
     dispose() {

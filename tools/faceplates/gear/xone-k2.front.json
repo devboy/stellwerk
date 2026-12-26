@@ -1,0 +1,45 @@
+{
+  "variants": {
+    "allen-heath/xone-k2.front": {
+      "panel": "#17181a",
+      "ink": "#eeeeec",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "arc": [67.5, 24.4],
+      "r": 3.2,
+      "from": -90,
+      "to": 90
+    },
+    {
+      "line": [
+        [64.6, 23.6],
+        [64.6, 26.6]
+      ],
+      "weight": "heavy"
+    },
+    {
+      "line": [
+        [70.4, 23.6],
+        [70.4, 26.6]
+      ],
+      "weight": "heavy"
+    }
+  ]
+}

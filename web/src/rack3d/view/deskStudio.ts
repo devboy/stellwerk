@@ -8,7 +8,6 @@ import { STUDIO_SIZE, type StudioDecor } from '../../model/desk/decor.ts';
 import type { Point } from '../../model/desk/outline.ts';
 import { yawOf } from '../../model/desk/place.ts';
 import { studioId } from '../../views/desk.ts';
-import type { CableStand } from '../cableStand.ts';
 import type { WorkspaceLayout } from '../workspaceLayout.ts';
 
 /** Where the layout keeps each. */
@@ -28,40 +27,23 @@ export const withStudio = (before: WorkspaceLayout, now: WorkspaceLayout): Works
   ...Object.fromEntries(KINDS.map(kind => [AT[kind], now[AT[kind]]])),
 });
 
-/** Takes the cable holder from the side of its case to where it was put, if it was. */
-export function placeHolder(
-  holder: THREE.Object3D,
-  stand: CableStand,
-  studio: readonly StudioThing[] | undefined,
-  origin: Point,
-) {
-  const place = studio?.find(({ kind }) => kind === 'holder')?.place;
-  if (!place) return;
-  holder.rotation.set(0, yawOf(place.turn), 0);
-  holder.updateMatrixWorld(true);
-  const at = stand.bounds().applyMatrix4(holder.matrixWorld).getCenter(new THREE.Vector3()),
-    wanted = inWorld(place, origin);
-  holder.position.x += wanted.x - at.x;
-  holder.position.z += wanted.z - at.z;
-  holder.updateMatrixWorld(true);
-}
-
-export function studioBodies(layout: WorkspaceLayout, holder: THREE.Box3): StudioBody[] {
-  return [
-    { thing: studioId('holder'), box: holder },
-    ...KINDS.flatMap(kind => {
-      const at = layout[AT[kind]];
-      if (!at) return [];
-      const { width, depth, height } = STUDIO_SIZE[kind];
-      return [
-        {
-          thing: studioId(kind),
-          box: new THREE.Box3(
-            new THREE.Vector3(at.x - width / 2, at.y, at.z - depth / 2),
-            new THREE.Vector3(at.x + width / 2, at.y + height, at.z + depth / 2),
-          ),
-        },
-      ];
-    }),
-  ];
+/**
+ * What the pointer chooses by a click. Only what a click has no other use for: the cable holder gives a cable, so it is
+ * not among them, and stays at its rack.
+ */
+export function studioBodies(layout: WorkspaceLayout): StudioBody[] {
+  return KINDS.flatMap(kind => {
+    const at = layout[AT[kind]];
+    if (!at) return [];
+    const { width, depth, height } = STUDIO_SIZE[kind];
+    return [
+      {
+        thing: studioId(kind),
+        box: new THREE.Box3(
+          new THREE.Vector3(at.x - width / 2, at.y, at.z - depth / 2),
+          new THREE.Vector3(at.x + width / 2, at.y + height, at.z + depth / 2),
+        ),
+      },
+    ];
+  });
 }

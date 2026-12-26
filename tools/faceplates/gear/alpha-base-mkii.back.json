@@ -1,0 +1,192 @@
+{
+  "variants": {
+    "jomox/alpha-base-mkii.back": {
+      "panel": "#eeebe1",
+      "ink": "#2b2624",
+      "red": "#d02e28",
+      "black": "#1b1b1d",
+      "wood": "#a8673d",
+      "slot": "#141416",
+      "soft": "#8c8e90",
+      "lamp": "#8d8468",
+      "finish": "powder"
+    }
+  },
+  "title": {
+    "at": [121, 17],
+    "cap": 4.4,
+    "align": "start"
+  },
+  "sign": {
+    "at": [68, 14],
+    "cap": 4.4
+  },
+  "type": {
+    "all": {
+      "weight": 640
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [241.37, 45, 25.1, 3.5],
+      "fill": "$slot",
+      "radius": 0.6,
+      "free": true
+    },
+    {
+      "ring": [347.28, 47],
+      "r": 4,
+      "fill": "$slot"
+    },
+    {
+      "ring": [347.28, 47],
+      "r": 2.6,
+      "weight": 0.5,
+      "color": "$soft"
+    },
+    {
+      "ring": [347.28, 47],
+      "r": 0.9,
+      "fill": "$soft"
+    },
+    {
+      "box": [236.56, 7.0, 19.43, 1.8],
+      "fill": "$slot",
+      "radius": 0.7,
+      "free": true
+    },
+    {
+      "box": [236.56, 12.0, 19.43, 1.8],
+      "fill": "$slot",
+      "radius": 0.7,
+      "free": true
+    },
+    {
+      "box": [236.56, 17.0, 19.43, 1.8],
+      "fill": "$slot",
+      "radius": 0.7,
+      "free": true
+    },
+    {
+      "box": [236.56, 22.0, 19.43, 1.8],
+      "fill": "$slot",
+      "radius": 0.7,
+      "free": true
+    },
+    {
+      "box": [261.14, 7.0, 19.43, 1.8],
+      "fill": "$slot",
+      "radius": 0.7,
+      "free": true
+    },
+    {
+      "box": [261.14, 12.0, 19.43, 1.8],
+      "fill": "$slot",
+      "radius": 0.7,
+      "free": true
+    },
+    {
+      "box": [261.14, 17.0, 19.43, 1.8],
+      "fill": "$slot",
+      "radius": 0.7,
+      "free": true
+    },
+    {
+      "box": [261.14, 22.0, 19.43, 1.8],
+      "fill": "$slot",
+      "radius": 0.7,
+      "free": true
+    },
+    {
+      "box": [285.71, 7.0, 19.43, 1.8],
+      "fill": "$slot",
+      "radius": 0.7,
+      "free": true
+    },
+    {
+      "box": [285.71, 12.0, 19.43, 1.8],
+      "fill": "$slot",
+      "radius": 0.7,
+      "free": true
+    },
+    {
+      "box": [285.71, 17.0, 19.43, 1.8],
+      "fill": "$slot",
+      "radius": 0.7,
+      "free": true
+    },
+    {
+      "box": [285.71, 22.0, 19.43, 1.8],
+      "fill": "$slot",
+      "radius": 0.7,
+      "free": true
+    },
+    {
+      "box": [310.28, 7.0, 19.43, 1.8],
+      "fill": "$slot",
+      "radius": 0.7,
+      "free": true
+    },
+    {
+      "box": [310.28, 12.0, 19.43, 1.8],
+      "fill": "$slot",
+      "radius": 0.7,
+      "free": true
+    },
+    {
+      "box": [310.28, 17.0, 19.43, 1.8],
+      "fill": "$slot",
+      "radius": 0.7,
+      "free": true
+    },
+    {
+      "box": [310.28, 22.0, 19.43, 1.8],
+      "fill": "$slot",
+      "radius": 0.7,
+      "free": true
+    },
+    {
+      "box": [334.85, 7.0, 19.43, 1.8],
+      "fill": "$slot",
+      "radius": 0.7,
+      "free": true
+    },
+    {
+      "box": [334.85, 12.0, 19.43, 1.8],
+      "fill": "$slot",
+      "radius": 0.7,
+      "free": true
+    },
+    {
+      "box": [334.85, 17.0, 19.43, 1.8],
+      "fill": "$slot",
+      "radius": 0.7,
+      "free": true
+    },
+    {
+      "box": [334.85, 22.0, 19.43, 1.8],
+      "fill": "$slot",
+      "radius": 0.7,
+      "free": true
+    },
+    {
+      "box": [0.0, 0.0, 17.26, 62.0],
+      "fill": "$wood",
+      "radius": 1.5,
+      "free": true
+    },
+    {
+      "box": [392.75, 0.0, 17.26, 62.0],
+      "fill": "$wood",
+      "radius": 1.5,
+      "free": true
+    }
+  ],
+  "name": "Alpha Base"
+}

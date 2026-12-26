@@ -100,7 +100,11 @@ func validShape(c Control, shape string, round bool) bool {
 	if c.Mark == "ridge" && (c.Skirt == nil || c.Skirt.Ink != "") {
 		return false
 	}
-	if k := c.Keycap; k != nil && (c.Kind != KindButton && shape != "toggle" || !(k.WidthMM > 0 && k.WidthMM <= 100 && k.HeightMM > 0 && k.HeightMM <= 100) || !slices.Contains(points, k.Point) || k.Point != "" && (k.Oval || c.Kind != KindButton) || k.Flat && (shape != "touchpad" || k.Point != "" || k.Dish)) {
+	longest := 100.0
+	if shape == "touchpad" {
+		longest = 300 // a touch surface can take a whole side
+	}
+	if k := c.Keycap; k != nil && (c.Kind != KindButton && shape != "toggle" || !(k.WidthMM > 0 && k.WidthMM <= longest && k.HeightMM > 0 && k.HeightMM <= longest) || !slices.Contains(points, k.Point) || k.Point != "" && (k.Oval || c.Kind != KindButton) || k.Flat && (shape != "touchpad" || k.Point != "" || k.Dish)) {
 		return false
 	}
 	nut := shape == "toggle" && c.Keycap == nil

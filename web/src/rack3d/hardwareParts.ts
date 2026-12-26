@@ -1,4 +1,4 @@
-import type { Control, Definition, Instance, Keycap, Port, Skirt } from '../generated/contracts.ts';
+import type { Control, Definition, Instance, Keyboard, Keycap, Port, Skirt } from '../generated/contracts.ts';
 import { concentricControlRings } from '../hardware/concentricControls.ts';
 import { FLAT_SOCKETS, XLR_CONTACTS } from '../hardware/socketShapes.ts';
 import {
@@ -16,6 +16,7 @@ import { isIndependentPhysicalControl } from '../hardware/physicalControlBinding
 import { statedAppearance, DEFAULT_APPEARANCE, type ControlAppearance } from './controlAppearance.ts';
 import { slotTravel, travelDeg, turnedBy, type Slot } from '../hardware/controlFootprint.ts';
 import { panelScrews } from '../hardware/panelScrews.ts';
+import { EBONY, IVORY, keyRises, pianoKeys, pitchOf } from '../hardware/pianoKeys.ts';
 import type { CutShape, Shape } from './hardwareShapes.ts';
 import type { Finish } from './surfaces.ts';
 
@@ -46,12 +47,14 @@ export type SiteVolume =
   /** Its width and height are its own, turned clockwise about its middle. */
   | { shape: 'box'; width: number; height: number; depth: number; angleDeg: number; cornerMm?: number };
 
+/** `base` is the ground it stands on, from which its volume is measured. */
 export type PanelSite =
   | {
       kind: 'port';
       id: string;
       x: number;
       y: number;
+      base: number;
       seat: number;
       volume: SiteVolume | null;
     }
@@ -60,11 +63,15 @@ export type PanelSite =
       id: string;
       x: number;
       y: number;
+      base: number;
       control: Control;
       physicalType: ReturnType<typeof resolveControlPhysicalType>;
       concentric: boolean;
       volume: SiteVolume | null;
     };
+
+/** What stands on a panel and is neither jack nor control, and the room it takes. */
+export type Bulk = { x: number; y: number; base: number; volume: SiteVolume };
 
 export type PanelHardware = {
   sites: PanelSite[];
@@ -72,6 +79,7 @@ export type PanelHardware = {
   outlines: AnchorOutlines;
   /** Those of the parts that are caps with a level top, on which lettering can lie. */
   caps: HardwarePart[];
+  bulks: Bulk[];
 };
 /** The metal surface pointers land on, and the slightly raised plane hardware stands on once prints are laid over it. */
 export const PANEL_SURFACE_Z = 2.8;
@@ -1224,29 +1232,71 @@ function screwHeadParts({ screwHeads = [] }: Definition): HardwarePart[] {
   return screwHeads.flatMap(({ x, y, diameterMm, color, drive }) => headParts(x, -y, diameterMm, color, drive));
 }
 
+/** How far the front of a white key reaches down where it hangs over an edge, in widths of a key. */
+const KEY_LIP = 0.85;
+
+/** Piano keys, all of one shape and finish so that they are drawn as one. */
+function keyboardParts(keyboard: Keyboard, hangs: boolean): HardwarePart[] {
+  const { whiteColor = IVORY, blackColor = EBONY } = keyboard,
+    { white, black } = keyRises(keyboard),
+    colors = { white: colorValue(whiteColor), black: colorValue(blackColor) },
+    foot = hangs ? Math.min(0, white - pitchOf(keyboard) * KEY_LIP) : 0;
+  return pianoKeys(keyboard).map(key => ({
+    shape: 'pianoKey',
+    finish: 'button',
+    color: key.black ? colors.black : colors.white,
+    position: [key.x, -key.y, PANEL_FRONT_Z + (key.black ? 0 : foot)],
+    scale: [key.width, key.length, key.black ? black : white - foot],
+    layer: 'control',
+  }));
+}
+
 /** The room a key takes, upright on the panel. */
 function keyVolume(keycap: Keycap, depth: number): SiteVolume {
   const { widthMm: width, heightMm: height } = keycap;
   return { shape: 'box', width, height, depth, angleDeg: 0, cornerMm: keycapCornerMm(keycap) };
 }
 
-/** Describes every jack and actuator on a module: where it is, what it is made of and how much room it takes. */
-export function describePanelHardware(definition: Definition, instance: Pick<Instance, 'values'>): PanelHardware {
+/** How deep below the panel the ground lies at a place on it. */
+export type Ground = (x: number, y: number) => number;
+const LEVEL: Ground = () => 0;
+
+/**
+ * Describes every jack and actuator on a module: where it is, what it is made of and how much room it takes. What stands
+ * in a field that is sunk into the panel stands on its floor.
+ */
+export function describePanelHardware(
+  definition: Definition,
+  instance: Pick<Instance, 'values'>,
+  ground: Ground = LEVEL,
+): PanelHardware {
   const concentric = concentricControlRings(definition.controls);
   const sites: PanelSite[] = [];
   const parts: HardwarePart[] = [],
     caps: HardwarePart[] = [];
+  /** Puts what was added since `from` that deep. */
+  const sink = (from: number, depthOf: (part: HardwarePart) => number) => {
+    if (ground === LEVEL) return;
+    for (let index = from; index < parts.length; index += 1) {
+      const part = parts[index]!,
+        [x, y, z] = part.position;
+      part.position = [x, y, z - depthOf(part)];
+    }
+  };
 
   for (const port of definition.ports) {
     const { xMm: x, yMm } = port,
       y = -yMm;
     const diameter = portRadius(definition, port, concentric) * 2;
-    const site = { kind: 'port', id: port.id, x, y, seat: JACK_SEAT } as const;
+    const depth = ground(x, y),
+      first = parts.length;
+    const site = { kind: 'port', id: port.id, x, y, base: PANEL_FRONT_Z - depth, seat: JACK_SEAT - depth } as const;
     if (diameter <= 0) {
       sites.push({ ...site, volume: null });
       continue;
     }
     parts.push(...(SOCKET_PARTS[port.socket ?? ''] ?? jackParts)(x, y, diameter, port));
+    sink(first, () => depth);
     sites.push({
       ...site,
       volume: {
@@ -1259,8 +1309,11 @@ export function describePanelHardware(definition: Definition, instance: Pick<Ins
   }
 
   // A socket no cable goes into is no site: it is only seen.
-  for (const socket of definition.sockets ?? [])
+  for (const socket of definition.sockets ?? []) {
+    const first = parts.length;
     parts.push(...(SOCKET_PARTS[socket.socket] ?? jackParts)(socket.x, -socket.y, socket.widthMm, socket));
+    sink(first, () => ground(socket.x, -socket.y));
+  }
   const firstControlPart = parts.length;
   const builtDiameters = new Map<string, number>();
   const controls = definition.controls.filter(isIndependentPhysicalControl);
@@ -1280,7 +1333,10 @@ export function describePanelHardware(definition: Definition, instance: Pick<Ins
       y = -yMm;
     const physicalType = resolveControlPhysicalType(control);
     const ring = concentric.get(control.id);
-    const site = { kind: 'control', id: control.id, x, y, control, physicalType, concentric: !!ring } as const;
+    const depth = ground(x, y),
+      first = parts.length,
+      base = PANEL_FRONT_Z - depth;
+    const site = { kind: 'control', id: control.id, x, y, base, control, physicalType, concentric: !!ring } as const;
     const round = (diameter: number, depth: number) =>
       ({ shape: 'round', width: diameter, height: diameter, depth }) satisfies SiteVolume;
     let volume: SiteVolume | null = null;
@@ -1406,6 +1462,7 @@ export function describePanelHardware(definition: Definition, instance: Pick<Ins
         volume = round(full, lowerTier + height);
       }
     }
+    sink(first, () => depth);
     if (volume?.shape === 'round' && !builtDiameters.has(control.id)) builtDiameters.set(control.id, volume.width);
     sites.push({ ...site, volume });
   }
@@ -1414,6 +1471,23 @@ export function describePanelHardware(definition: Definition, instance: Pick<Ins
     if (index < firstControlPart) part.layer = 'jack';
     else if (part.finish !== 'bore') part.layer = 'control';
   });
+  const bulks: Bulk[] = [],
+    { keyboard } = definition;
+  if (keyboard) {
+    const { y, widthMm: width, whiteMm: height } = keyboard,
+      middle = { x: keyboard.x + width / 2, y: -y - height / 2 },
+      depth = ground(middle.x, middle.y),
+      first = parts.length;
+    parts.push(...keyboardParts(keyboard, y + height > definition.panelHeightMm));
+    sink(first, () => depth);
+    bulks.push({
+      ...middle,
+      base: PANEL_FRONT_Z - depth,
+      volume: { shape: 'box', width, height, depth: keyRises(keyboard).black, angleDeg: 0 },
+    });
+  }
+  const firstFitting = parts.length;
   parts.push(...screwParts(definition), ...screwHeadParts(definition), ...screenParts(definition));
-  return { sites, parts, outlines: anchorOutlines(definition, builtDiameters), caps };
+  sink(firstFitting, ({ position: [x, y] }) => ground(x, y));
+  return { sites, parts, outlines: anchorOutlines(definition, builtDiameters), caps, bulks };
 }

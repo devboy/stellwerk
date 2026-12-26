@@ -1,0 +1,391 @@
+{
+  "variants": {
+    "e-rm/multiclock.top": {
+      "panel": "#1d1d1f",
+      "ink": "#e4e5e7",
+      "dim": "#e4e5e7",
+      "finish": "powder"
+    }
+  },
+  "title": {
+    "at": [27.8, 14.4],
+    "cap": 3.4,
+    "length": 30
+  },
+  "sign": false,
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "name": "multiclock",
+  "leds": [
+    {
+      "x": 16.8,
+      "y": 79.5,
+      "d": 3.2,
+      "color": "#4b4f4d"
+    },
+    {
+      "x": 41.7,
+      "y": 79.5,
+      "d": 3.2,
+      "color": "#4b4f4d"
+    },
+    {
+      "x": 66.7,
+      "y": 79.5,
+      "d": 3.2,
+      "color": "#4b4f4d"
+    },
+    {
+      "x": 91.6,
+      "y": 79.5,
+      "d": 3.2,
+      "color": "#4b4f4d"
+    },
+    {
+      "x": 194.8,
+      "y": 53.4,
+      "d": 3.2,
+      "color": "#4b4f4d"
+    }
+  ],
+  "print": [
+    {
+      "dial": [16.8, 40.0],
+      "r": 9.0,
+      "count": 23,
+      "length": 1.4,
+      "from": -150,
+      "to": 150,
+      "color": "$ink"
+    },
+    {
+      "dial": [16.8, 65.1],
+      "r": 7.4,
+      "count": 17,
+      "length": 1.4,
+      "from": -150,
+      "to": 150,
+      "color": "$ink"
+    },
+    {
+      "text": "0",
+      "at": [16.8, 24.1],
+      "cap": 1.7,
+      "color": "$ink"
+    },
+    {
+      "text": "−",
+      "at": [12.4, 26.4],
+      "cap": 1.8,
+      "color": "$ink"
+    },
+    {
+      "text": "+",
+      "at": [21.2, 26.4],
+      "cap": 1.8,
+      "color": "$ink"
+    },
+    {
+      "text": "shift",
+      "at": [16.8, 52.1],
+      "cap": 1.9,
+      "color": "$ink"
+    },
+    {
+      "text": "shuffle",
+      "at": [16.8, 74.8],
+      "cap": 1.9,
+      "color": "$ink"
+    },
+    {
+      "line": [
+        [16.8, 93.4],
+        [16.8, 96.0]
+      ],
+      "color": "$ink",
+      "weight": 0.3
+    },
+    {
+      "text": "channel 01",
+      "at": [16.8, 98.4],
+      "cap": 1.9,
+      "color": "$ink"
+    },
+    {
+      "dial": [41.7, 40.0],
+      "r": 9.0,
+      "count": 23,
+      "length": 1.4,
+      "from": -150,
+      "to": 150,
+      "color": "$ink"
+    },
+    {
+      "dial": [41.7, 65.1],
+      "r": 7.4,
+      "count": 17,
+      "length": 1.4,
+      "from": -150,
+      "to": 150,
+      "color": "$ink"
+    },
+    {
+      "text": "0",
+      "at": [41.7, 24.1],
+      "cap": 1.7,
+      "color": "$ink"
+    },
+    {
+      "text": "−",
+      "at": [37.3, 26.4],
+      "cap": 1.8,
+      "color": "$ink"
+    },
+    {
+      "text": "+",
+      "at": [46.1, 26.4],
+      "cap": 1.8,
+      "color": "$ink"
+    },
+    {
+      "text": "shift",
+      "at": [41.7, 52.1],
+      "cap": 1.9,
+      "color": "$ink"
+    },
+    {
+      "text": "shuffle",
+      "at": [41.7, 74.8],
+      "cap": 1.9,
+      "color": "$ink"
+    },
+    {
+      "line": [
+        [41.7, 93.4],
+        [41.7, 96.0]
+      ],
+      "color": "$ink",
+      "weight": 0.3
+    },
+    {
+      "text": "channel 02",
+      "at": [41.7, 98.4],
+      "cap": 1.9,
+      "color": "$ink"
+    },
+    {
+      "dial": [66.7, 40.0],
+      "r": 9.0,
+      "count": 23,
+      "length": 1.4,
+      "from": -150,
+      "to": 150,
+      "color": "$ink"
+    },
+    {
+      "dial": [66.7, 65.1],
+      "r": 7.4,
+      "count": 17,
+      "length": 1.4,
+      "from": -150,
+      "to": 150,
+      "color": "$ink"
+    },
+    {
+      "text": "0",
+      "at": [66.7, 24.1],
+      "cap": 1.7,
+      "color": "$ink"
+    },
+    {
+      "text": "−",
+      "at": [62.3, 26.4],
+      "cap": 1.8,
+      "color": "$ink"
+    },
+    {
+      "text": "+",
+      "at": [71.1, 26.4],
+      "cap": 1.8,
+      "color": "$ink"
+    },
+    {
+      "text": "shift",
+      "at": [66.7, 52.1],
+      "cap": 1.9,
+      "color": "$ink"
+    },
+    {
+      "text": "shuffle",
+      "at": [66.7, 74.8],
+      "cap": 1.9,
+      "color": "$ink"
+    },
+    {
+      "line": [
+        [66.7, 93.4],
+        [66.7, 96.0]
+      ],
+      "color": "$ink",
+      "weight": 0.3
+    },
+    {
+      "text": "channel 03",
+      "at": [66.7, 98.4],
+      "cap": 1.9,
+      "color": "$ink"
+    },
+    {
+      "dial": [91.6, 40.0],
+      "r": 9.0,
+      "count": 23,
+      "length": 1.4,
+      "from": -150,
+      "to": 150,
+      "color": "$ink"
+    },
+    {
+      "dial": [91.6, 65.1],
+      "r": 7.4,
+      "count": 17,
+      "length": 1.4,
+      "from": -150,
+      "to": 150,
+      "color": "$ink"
+    },
+    {
+      "text": "0",
+      "at": [91.6, 24.1],
+      "cap": 1.7,
+      "color": "$ink"
+    },
+    {
+      "text": "−",
+      "at": [87.2, 26.4],
+      "cap": 1.8,
+      "color": "$ink"
+    },
+    {
+      "text": "+",
+      "at": [96.0, 26.4],
+      "cap": 1.8,
+      "color": "$ink"
+    },
+    {
+      "text": "shift",
+      "at": [91.6, 52.1],
+      "cap": 1.9,
+      "color": "$ink"
+    },
+    {
+      "text": "shuffle",
+      "at": [91.6, 74.8],
+      "cap": 1.9,
+      "color": "$ink"
+    },
+    {
+      "line": [
+        [91.6, 93.4],
+        [91.6, 96.0]
+      ],
+      "color": "$ink",
+      "weight": 0.3
+    },
+    {
+      "text": "channel 04",
+      "at": [91.6, 98.4],
+      "cap": 1.9,
+      "color": "$ink"
+    },
+    {
+      "text": "navigate",
+      "at": [183.2, 40.0],
+      "cap": 1.9,
+      "color": "$ink",
+      "align": "end"
+    },
+    {
+      "line": [
+        [184.0, 40.0],
+        [186.6, 40.0]
+      ],
+      "color": "$ink",
+      "weight": 0.3
+    },
+    {
+      "text": "BPM",
+      "at": [178.0, 53.6],
+      "cap": 1.9,
+      "color": "$ink",
+      "align": "end"
+    },
+    {
+      "line": [
+        [178.8, 53.6],
+        [192.4, 53.6]
+      ],
+      "color": "$ink",
+      "weight": 0.3
+    },
+    {
+      "text": "select menu",
+      "at": [187.4, 61.7],
+      "cap": 1.9,
+      "color": "$ink",
+      "align": "end"
+    },
+    {
+      "line": [
+        [172.2, 65.1],
+        [189.0, 65.1]
+      ],
+      "color": "$ink",
+      "weight": 0.3
+    },
+    {
+      "text": "set channel",
+      "at": [186.9, 68.0],
+      "cap": 1.9,
+      "color": "$ink",
+      "align": "end"
+    },
+    {
+      "shape": [
+        [185.6, 96.3],
+        [187.4, 97.6],
+        [185.6, 98.9]
+      ],
+      "color": "$ink"
+    },
+    {
+      "shape": [
+        [200.8, 96.5],
+        [202.9, 96.5],
+        [202.9, 98.6],
+        [200.8, 98.6]
+      ],
+      "color": "$ink"
+    },
+    {
+      "line": [
+        [203.7, 96.3],
+        [203.7, 98.9]
+      ],
+      "color": "$ink",
+      "weight": 0.3
+    },
+    {
+      "line": [
+        [203.7, 97.6],
+        [206.3, 97.6]
+      ],
+      "color": "$ink",
+      "weight": 0.3,
+      "arrow": "end"
+    }
+  ]
+}

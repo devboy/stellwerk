@@ -1,11 +1,22 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import type { GearBody, GearRecess } from '../../generated/contracts.ts';
-import type { CaseSide } from '../../hardware/gearFace.ts';
+import type { Gear, GearBody, GearRecess } from '../../generated/contracts.ts';
+import { overhangMm, type CaseSide } from '../../hardware/gearFace.ts';
 import { PANEL_SURFACE_Z } from '../hardwareParts.ts';
-import { fieldOutline, filled, patch, shade, steps, triangle, type Patch } from './field.ts';
-
-type RecessSide = GearRecess['sides'][number];
+import {
+  EDGES,
+  fieldOutline,
+  filled,
+  holds,
+  marginsOf,
+  patch,
+  runsOut,
+  shade,
+  steps,
+  triangle,
+  type Edge,
+  type Patch,
+} from './field.ts';
 
 /** How far the feet stand in from the edges, and how wide they are. */
 const FOOT_INSET_MM = 22,
@@ -16,23 +27,27 @@ export type GearStand = {
   /** From the desk to the top edge of the back. */
   topY: number;
   backZ: number;
-  /** How far the top slopes down to the front, in radians. */
+  /** How far the top slopes down to the front, in radians; below zero where it rises. */
   slope: number;
 };
 
-/** What the size is deeper than the body sticks out behind it. */
-export function standOf(
-  { depthMm, heightMm, frontHeightMm = heightMm, feetMm = 0 }: GearBody,
-  sizeDepthMm: number,
-): GearStand {
+/** What the size is deeper than the body sticks out behind it, but for keys that hang over the front. */
+export function standOf(gear: Pick<Gear, 'body' | 'size' | 'top'>): GearStand {
+  const { depthMm, heightMm, frontHeightMm = heightMm, feetMm = 0 } = gear.body;
   return {
     topY: feetMm + heightMm,
-    backZ: sizeDepthMm / 2 - depthMm,
+    backZ: gear.size.depthMm / 2 - overhangMm(gear) - depthMm,
     slope: Math.atan2(heightMm - frontHeightMm, depthMm),
   };
 }
 
 type Wall = 'left' | 'right' | 'top' | 'bottom' | 'front' | 'back';
+/** A convex piece of the case. */
+export type Block = {
+  walls: Record<Wall, Plane>;
+  /** How deep below the case's own walls its own lie; one that is a cut through the case is not here. */
+  depths: Partial<Record<Wall, number>>;
+};
 type Plane = { normal: THREE.Vector3; at: number };
 /** Pieces of the rounding of an edge. */
 const EDGE_STEPS = 4;
@@ -61,30 +76,136 @@ const CORNERS = (['left', 'right'] as const).flatMap(x =>
   (['top', 'bottom'] as const).flatMap(y => (['front', 'back'] as const).map(z => [x, y, z] as const)),
 );
 
-/** The plane of a wall that can have a field: x to the right as one looks at it, y up, z out of it. */
-export function wallFrame(wall: RecessSide, { widthMm, depthMm }: GearBody, { backZ }: GearStand): THREE.Matrix4 {
-  const right = wall === 'front' ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, wall === 'left' ? 1 : -1);
-  const out = new THREE.Vector3().crossVectors(right, THREE.Object3D.DEFAULT_UP);
-  return new THREE.Matrix4()
-    .makeBasis(right, THREE.Object3D.DEFAULT_UP, out)
-    .setPosition(out.clone().multiplyScalar(wall === 'front' ? backZ + depthMm : widthMm / 2));
+/** What lies beyond each edge of a side, as someone looking at that sees it. */
+const BEYOND: Record<CaseSide, Record<Edge, Wall>> = {
+  top: { bottom: 'front', right: 'right', top: 'back', left: 'left' },
+  front: { bottom: 'bottom', right: 'right', top: 'top', left: 'left' },
+  back: { bottom: 'bottom', right: 'left', top: 'top', left: 'right' },
+  left: { bottom: 'bottom', right: 'front', top: 'top', left: 'back' },
+  right: { bottom: 'bottom', right: 'back', top: 'top', left: 'front' },
+};
+const OPPOSITE: Record<Wall, Wall> = {
+  left: 'right',
+  right: 'left',
+  top: 'bottom',
+  bottom: 'top',
+  front: 'back',
+  back: 'front',
+};
+
+const NOT_SUNK = { left: 0, right: 0, top: 0, bottom: 0, front: 0, back: 0 };
+
+/** What is left of a block once a field is cut out of it: all that lies below its floor, and a bar beyond each of its edges. */
+function cut(block: Block, whole: Record<Wall, Plane>, { side, marginsMm, depthMm }: GearRecess): Block[] {
+  const level = block.depths[side];
+  if (level === undefined || level >= depthMm) return [block];
+  const edges = EDGES.map(edge => {
+    const beyond = BEYOND[side][edge],
+      { normal, at } = whole[beyond];
+    return { beyond, across: OPPOSITE[beyond], normal, at: at - (marginsMm[edge] ?? 0) };
+  });
+  // Only a cut can end a block before the field begins.
+  if (edges.some(({ across, at }) => block.depths[across] === undefined && -block.walls[across].at >= at))
+    return [block];
+  const { normal, at } = whole[side];
+  return [
+    {
+      walls: { ...block.walls, [side]: { normal, at: at - depthMm } },
+      depths: { ...block.depths, [side]: depthMm },
+    },
+    ...edges
+      .filter(({ beyond, at }) => at < whole[beyond].at && block.walls[beyond].at > at)
+      .map(({ across, normal, at }) => ({
+        walls: { ...block.walls, [across]: { normal: normal.clone().negate(), at: -at } },
+        depths: { ...block.depths, [across]: undefined },
+      })),
+  ];
 }
 
-/** A wall in its own plane, counterclockwise, moved in by `inset`. */
-export function wallOutline(wall: RecessSide, body: GearBody, stand: GearStand, inset = 0): THREE.Vector2[] {
-  const walls = wallsOf(body, stand),
-    into = wallFrame(wall, body, stand).invert();
-  const corners = CORNERS.filter(corner => (corner as readonly Wall[]).includes(wall)).map(corner => {
-    const { x, y } = meeting(
-      corner.map(name => walls[name]),
-      inset,
-    ).applyMatrix4(into);
+const wholeBlock = (body: GearBody, stand: GearStand): Block => ({ walls: wallsOf(body, stand), depths: NOT_SUNK });
+
+/** The case with every field cut out of it, in blocks that may reach into each other. */
+export function solidBlocks(body: GearBody, stand: GearStand): Block[] {
+  const whole = wholeBlock(body, stand);
+  return (body.recesses ?? []).reduce(
+    (blocks, recess) => blocks.flatMap(block => cut(block, whole.walls, recess)),
+    [whole],
+  );
+}
+
+/** The fields that are hollows in a case of one piece: all of them, or none where one runs out over an edge and cuts it. */
+export const hollowsOf = ({ recesses = [] }: GearBody) => (recesses.some(runsOut) ? [] : recesses);
+
+/** The case as it is seen from outside: in one piece around its hollows, or in blocks. */
+export const shellBlocks = (body: GearBody, stand: GearStand): Block[] =>
+  hollowsOf(body).length ? [wholeBlock(body, stand)] : solidBlocks(body, stand);
+
+/** The outline of a field in the panel space of its side. */
+export const fieldOf = (recess: GearRecess, body: GearBody, stand: GearStand) =>
+  fieldOutline(wholeSide(recess.side, body, stand), marginsOf(recess), recess.cornerMm ?? 0);
+
+/** Whether a side is there at a place in its panel space: a field that runs out over its edge takes a piece of it away. */
+export function sideCovers(side: CaseSide, body: GearBody, stand: GearStand): (x: number, y: number) => boolean {
+  const pieces = shellBlocks(body, stand)
+    .filter(({ depths }) => depths[side] !== undefined)
+    .map(block => sideOutline(side, block, body, stand));
+  return (x, y) => pieces.some(piece => holds(piece, x, y));
+}
+
+/** A block from its side, standing on the desk, and from where to where it runs across. */
+export function profileOf({ walls, depths }: Block) {
+  const bottom = depths.bottom === undefined ? walls.bottom : { ...walls.bottom, at: 0 };
+  return {
+    points: EDGES.map((edge, index) => {
+      const [one, other] = [edge, EDGES[(index + 1) % EDGES.length]!].map(
+        name => ({ ...walls, bottom })[BEYOND.left[name]],
+      );
+      const { y, z } = meeting([walls.left, one!, other!], 0);
+      return { y, z };
+    }),
+    minX: -walls.left.at,
+    maxX: walls.right.at,
+  };
+}
+
+/** The panel space of a side, with its surface at z = 0: from its top left corner x to the right, y up, z out of it. */
+export function sideFrame(side: CaseSide, body: GearBody, { topY, backZ, slope }: GearStand): THREE.Matrix4 {
+  const { widthMm, depthMm, heightMm, frontHeightMm = heightMm } = body,
+    half = widthMm / 2,
+    frontZ = backZ + depthMm,
+    frontY = topY - heightMm + frontHeightMm,
+    highest = Math.max(topY, frontY);
+  const { turn, at }: { turn: THREE.Matrix4; at: [number, number, number] } = {
+    top: { turn: new THREE.Matrix4().makeRotationX(slope - Math.PI / 2), at: [-half, topY, backZ] },
+    front: { turn: new THREE.Matrix4(), at: [-half, frontY, frontZ] },
+    left: { turn: new THREE.Matrix4().makeRotationY(-Math.PI / 2), at: [-half, highest, backZ] },
+    right: { turn: new THREE.Matrix4().makeRotationY(Math.PI / 2), at: [half, highest, frontZ] },
+    back: { turn: new THREE.Matrix4().makeRotationY(Math.PI), at: [half, topY, backZ] },
+  }[side] as { turn: THREE.Matrix4; at: [number, number, number] };
+  return turn.setPosition(...at);
+}
+
+/** A side of a block in its panel space, moved in by `inset`: counterclockwise from the lower left, its lower edge first. */
+export function sideOutline(
+  side: CaseSide,
+  { walls }: Pick<Block, 'walls'>,
+  body: GearBody,
+  stand: GearStand,
+  inset = 0,
+): THREE.Vector2[] {
+  const into = sideFrame(side, body, stand).invert();
+  return EDGES.map((edge, index) => {
+    const before = EDGES[(index + EDGES.length - 1) % EDGES.length]!;
+    const { x, y } = meeting([walls[side], walls[BEYOND[side][before]], walls[BEYOND[side][edge]]], inset).applyMatrix4(
+      into,
+    );
     return new THREE.Vector2(x, y);
   });
-  const middle = corners.reduce((sum, at) => sum.add(at), new THREE.Vector2()).divideScalar(corners.length),
-    around = ({ x, y }: THREE.Vector2) => Math.atan2(y - middle.y, x - middle.x);
-  return corners.sort((a, b) => around(a) - around(b));
 }
+
+/** The whole side, whatever is sunk into it. */
+export const wholeSide = (side: CaseSide, body: GearBody, stand: GearStand) =>
+  sideOutline(side, wholeBlock(body, stand), body, stand);
 
 /** Directions on the rounding between two or three walls, each piece of it as a triangle. */
 function rounding(into: Patch, normals: readonly THREE.Vector3[], at: THREE.Vector3, edge: number) {
@@ -108,11 +229,31 @@ function rounding(into: Patch, normals: readonly THREE.Vector3[], at: THREE.Vect
     }
 }
 
-/** The case without its feet: every edge rounded, and a field sunk into the walls that have one. */
+/** The case without its feet: every edge rounded, and the fields sunk into it. */
 export function bodyGeometry(body: GearBody, stand: GearStand): THREE.BufferGeometry {
-  const { edgeMm: edge = 0, recess } = body,
-    walls = wallsOf(body, stand),
+  const { edgeMm: edge = 0 } = body,
+    hollows = hollowsOf(body),
+    hollowed = [...new Set(hollows.map(({ side }) => side))],
     all = patch();
+  for (const { walls } of shellBlocks(body, stand)) rounded(all, walls, edge, hollowed);
+  for (const side of hollowed) {
+    const own = patch(),
+      fields = hollows.filter(recess => recess.side === side),
+      rims = fields.map(recess => fieldOf(recess, body, stand));
+    filled(own, sideOutline(side, wholeBlock(body, stand), body, stand, edge), 0, rims);
+    fields.forEach(({ depthMm }, index) => {
+      filled(own, rims[index]!, -depthMm);
+      steps(own, rims[index]!, depthMm);
+    });
+    const placed = geometryOf(own).applyMatrix4(sideFrame(side, body, stand));
+    all.positions.push(...placed.getAttribute('position').array);
+    all.normals.push(...placed.getAttribute('normal').array);
+  }
+  return geometryOf(all);
+}
+
+/** Adds a block with every edge rounded, leaving out the flat of the walls named. */
+function rounded(all: Patch, walls: Record<Wall, Plane>, edge: number, open: readonly Wall[]) {
   const corners = CORNERS.map(names => ({
     names,
     at: meeting(
@@ -121,7 +262,7 @@ export function bodyGeometry(body: GearBody, stand: GearStand): THREE.BufferGeom
     ),
   }));
   for (const name of Object.keys(walls) as Wall[]) {
-    if ((recess?.sides as readonly Wall[] | undefined)?.includes(name)) continue;
+    if (open.includes(name)) continue;
     const { normal } = walls[name],
       flat = [normal, normal, normal],
       [a, b, c, d] = corners
@@ -135,16 +276,6 @@ export function bodyGeometry(body: GearBody, stand: GearStand): THREE.BufferGeom
     // As they are listed, b and c lie across from each other.
     triangle(all, [a, b, c], flat);
     triangle(all, [b, d, c], flat);
-  }
-  for (const side of recess?.sides ?? []) {
-    const own = patch(),
-      rim = fieldOutline(wallOutline(side, body, stand), recess!.marginMm, recess!.cornerMm ?? 0);
-    filled(own, wallOutline(side, body, stand, edge), 0, rim);
-    filled(own, rim, -recess!.depthMm);
-    steps(own, rim, recess!.depthMm);
-    const placed = geometryOf(own).applyMatrix4(wallFrame(side, body, stand));
-    all.positions.push(...placed.getAttribute('position').array);
-    all.normals.push(...placed.getAttribute('normal').array);
   }
   if (edge) {
     for (const { names, at } of corners)
@@ -173,7 +304,6 @@ export function bodyGeometry(body: GearBody, stand: GearStand): THREE.BufferGeom
       }
     });
   }
-  return geometryOf(all);
 }
 
 export function geometryOf({ positions, normals }: Patch): THREE.BufferGeometry {
@@ -182,15 +312,16 @@ export function geometryOf({ positions, normals }: Patch): THREE.BufferGeometry 
     .setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
 }
 
-/** The shade in the fields, which lies just above their floors and above what is printed there. */
-export function shadeGeometry(body: GearBody & { recess: GearRecess }, stand: GearStand): THREE.BufferGeometry {
-  const pieces = body.recess.sides.map(side => {
-    const { positions, colors } = shade(wallOutline(side, body, stand), body.recess);
+/** The shade in the fields, which lies just above their floors and above what is printed there; null without a field. */
+export function shadeGeometry(body: GearBody, stand: GearStand): THREE.BufferGeometry | null {
+  if (!body.recesses?.length) return null;
+  const pieces = body.recesses.map(recess => {
+    const { positions, colors } = shade(wholeSide(recess.side, body, stand), recess);
     return new THREE.BufferGeometry()
       .setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
       .setAttribute('color', new THREE.Float32BufferAttribute(colors, 4))
       .translate(0, 0, 0.12)
-      .applyMatrix4(wallFrame(side, body, stand));
+      .applyMatrix4(sideFrame(recess.side, body, stand));
   });
   const merged = mergeGeometries(pieces);
   pieces.forEach(piece => piece.dispose());
@@ -209,23 +340,8 @@ export function feetGeometry({ widthMm, depthMm, feetMm = 0 }: GearBody, { backZ
 
 /** Puts a side, built like the panel of a module, onto the case: its surface lies in the case's. */
 export function putSide(object: THREE.Object3D, side: CaseSide, body: GearBody, stand: GearStand) {
-  const { topY, backZ, slope } = stand,
-    half = body.widthMm / 2;
-  if (side === 'top') {
-    object.position.set(-half, topY, backZ);
-    object.rotation.set(slope - Math.PI / 2, 0, 0);
-  } else if (side === 'front') {
-    object.position.set(-half, topY - body.heightMm + (body.frontHeightMm ?? body.heightMm), backZ + body.depthMm);
-    object.rotation.set(0, 0, 0);
-  } else if (side === 'left') {
-    object.position.set(-half, topY, backZ);
-    object.rotation.set(0, -Math.PI / 2, 0);
-  } else if (side === 'right') {
-    object.position.set(half, topY, backZ + body.depthMm);
-    object.rotation.set(0, Math.PI / 2, 0);
-  } else {
-    object.position.set(half, topY, backZ);
-    object.rotation.set(0, Math.PI, 0);
-  }
+  const frame = sideFrame(side, body, stand);
+  object.position.setFromMatrixPosition(frame);
+  object.quaternion.setFromRotationMatrix(frame);
   object.translateZ(-PANEL_SURFACE_Z);
 }

@@ -15,6 +15,7 @@ import type { HeldCable } from '../heldCable.ts';
 import type { createHighlightFrames } from '../highlightFrames.ts';
 import { highlightsFor } from '../highlights.ts';
 import { siteShape, type FrameTarget } from '../highlightFrames.ts';
+import { PANEL_FRONT_Z } from '../hardwareParts.ts';
 import type { DeskThings } from './deskThings.ts';
 import type { DeskOverlay } from '../desk/overlay.ts';
 import type { Surroundings } from './surroundings.ts';
@@ -107,22 +108,30 @@ export function createLook({
   const chosenOnDesk = (): FrameTarget[] => {
     const chosen = props().desk?.chosen;
     if (!chosen) return [];
-    for (const { object, outlines } of things.of(chosen.thing)?.unit.panels.values() ?? []) {
-      const outline = outlines[chosen.on === 'jack' ? 'ports' : 'controls'].get(chosen.id);
-      if (outline)
-        return [{ key: `desk:${chosen.thing}:${chosen.id}`, host: object, shape: siteShape(outline), look: 'primary' }];
+    for (const { object, outlines, sites } of things.of(chosen.thing)?.unit.panels.values() ?? []) {
+      const jack = chosen.on === 'jack',
+        outline = outlines[jack ? 'ports' : 'controls'].get(chosen.id),
+        site = sites.find(({ id, kind }) => id === chosen.id && (kind === 'port') === jack);
+      if (outline && site)
+        return [
+          {
+            key: `desk:${chosen.thing}:${chosen.id}`,
+            host: object,
+            shape: { ...siteShape(outline), raised: site.base - PANEL_FRONT_Z },
+            look: 'primary',
+          },
+        ];
     }
     return [];
   };
   /** Frames, rims, lit jacks, the cables that come forward and the light, as the props and the pointer ask. Nothing moves. */
   const show = () => {
     const { project, cableInHand: hand, desk, animations } = props();
-    overlay.object.visible = !!desk;
+    const { plusAt, plusNear } = props();
+    overlay.plus(plusAt ?? null, !!plusNear, animations);
     // While a view has the things elsewhere, no back folds up where a device no longer is.
-    if (desk) {
-      const raised = views.takesOver() ? null : (desk.raised ?? backShown());
-      overlay.update({ ...desk, raised }, surroundings.top(), animations);
-    }
+    const raised = desk && !views.takesOver() ? (desk.raised ?? backShown()) : null;
+    overlay.update(desk ? { ...desk, raised } : null, surroundings.top(), animations);
     const { frames: targets, rims } = highlightsFor(
       props(),
       hovered,

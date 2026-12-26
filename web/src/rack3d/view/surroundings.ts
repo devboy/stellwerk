@@ -10,7 +10,7 @@ import type { Picker } from '../picker.ts';
 import type { Room } from '../room.ts';
 import { planWorkspace, type WorkspaceLayout } from '../workspaceLayout.ts';
 import { studioSet } from '../../model/desk/decor.ts';
-import { placeHolder, studioBodies, withStudio, type StudioBody } from './deskStudio.ts';
+import { studioBodies, withStudio, type StudioBody } from './deskStudio.ts';
 import type { DeskThings, Standing } from './deskThings.ts';
 import type { SpeakerJacks } from './speakerJacks.ts';
 
@@ -108,7 +108,6 @@ export function createSurroundings({
       putInPlace(all);
       const [first, ...others] = all.map(({ unit }) => unit.footprint());
       const shown = desk();
-      placeHolder(holder, stand, shown?.studio, origin);
       const next = planWorkspace(
         first!.case,
         first!.beside,
@@ -132,7 +131,6 @@ export function createSurroundings({
         );
         const rack = all.find(item => item.kind === 'rack')!.unit;
         stand.arrange(rack.cabinet, next.desk.topY);
-        placeHolder(holder, stand, shown?.studio, origin);
         obstacles = [
           ...all.flatMap(({ unit }) => unit.solids()),
           tabletop(next.desk, next.desk.topY),
@@ -180,7 +178,7 @@ export function createSurroundings({
       }
       return moved;
     },
-    studio: () => (desk() && layout ? studioBodies(layout, stand.bounds().applyMatrix4(holder.matrixWorld)) : []),
+    studio: () => (desk() && layout ? studioBodies(layout) : []),
     holderApart: () => stand.apart(),
     holderBounds: () => stand.bounds().applyMatrix4(holder.matrixWorld),
     get obstacles() {

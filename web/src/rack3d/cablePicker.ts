@@ -55,7 +55,7 @@ export function pickCables(
     for (const side of ['from', 'to'] as const) {
       const anchor = plugs[side],
         tail = plugTail(anchor).position;
-      const middle = anchor.exit ? anchor.position.clone().addScaledVector(anchor.normal, STACKABLE.height) : tail;
+      const middle = anchor.exit ? anchor.position.clone().addScaledVector(anchor.normal, STACKABLE.top / 2) : tail;
       for (const [a, b] of anchor.exit
         ? ([
             [anchor.position, anchor.position.clone().addScaledVector(anchor.normal, 10)],

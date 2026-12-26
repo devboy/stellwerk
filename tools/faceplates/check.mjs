@@ -94,7 +94,11 @@ const socketBox = socket => {
   return { x0: socket.x - halfWidth, x1: socket.x + halfWidth, y0: socket.y - halfHeight, y1: socket.y + halfHeight };
 };
 
-/** Whether a text could be set here: clear of the edges, screws, sockets, parts and the other texts. */
+/** All a plate has of a keyboard: the field of its white keys, on which nothing can be printed. */
+const keyBoxes = ({ keyboard: field }) =>
+  field ? [{ x0: field.x, x1: field.x + field.widthMm, y0: field.y, y1: field.y + field.whiteMm }] : [];
+
+/** Whether a text could be set here: clear of the edges, screws, sockets, keyboard, parts and the other texts. */
 export function isFree(plate, box, texts) {
   return (
     box.x0 >= 0.4 &&
@@ -104,6 +108,7 @@ export function isFree(plate, box, texts) {
     !plate.screws.some(screw => meet(box, screwBox(screw))) &&
     !plate.screwHeads.some(head => meet(box, headBox(head))) &&
     !plate.sockets.some(socket => meet(box, socketBox(socket))) &&
+    !keyBoxes(plate).some(keys => meet(box, keys)) &&
     !plate.parts.some(part => hits(box, part)) &&
     !texts.some(text => meet(box, text))
   );
@@ -150,6 +155,7 @@ export function collisions(plate, { texts, lines, frames }) {
       if (meet(text, headBox(head))) found.push(`"${text.text}"${at} runs into a screw head`);
     for (const socket of plate.sockets)
       if (meet(text, socketBox(socket))) found.push(`"${text.text}"${at} runs into a socket`);
+    for (const keys of keyBoxes(plate)) if (meet(text, keys)) found.push(`"${text.text}"${at} runs into the keyboard`);
     for (const screw of plate.screws)
       if (meet(text, screwBox(screw))) found.push(`"${text.text}"${at} runs into a screw`);
     if (!text.badge && frames.some(frame => straddles(text, frame))) found.push(`"${text.text}"${at} touches a frame`);

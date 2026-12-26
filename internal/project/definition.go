@@ -16,7 +16,7 @@ func ValidateDefinition(d Definition) error {
 	if !finite(d.HP) || d.HP <= 0 || d.HP > MaxRowHP || !finite(d.PanelHeightMM) || d.PanelHeightMM <= 0 || d.PanelHeightMM > 1000 || !finite(d.DepthMM) || d.DepthMM < 0 || d.DepthMM > 1000 {
 		return fmt.Errorf("definition %s has invalid dimensions", d.ID)
 	}
-	for _, check := range []func(Definition) error{validPorts, validControls, validBindings, validKinds, validFaces, validPower, validProvenance} {
+	for _, check := range []func(Definition) error{validPorts, validControls, validBindings, validKinds, validFaces, validKeyboard, validPower, validProvenance} {
 		if err := check(d); err != nil {
 			return err
 		}

@@ -4,11 +4,30 @@ import type { AnchorOutlines } from '../../hardware/controlOutline.ts';
 import { caseSides, gearFace, type GearSide } from '../../hardware/gearFace.ts';
 import { DRAW_ORDER } from '../drawOrder.ts';
 import { panelSize } from '../faceplates.ts';
-import { capTop, describePanelHardware, PANEL_SURFACE_Z, type HardwarePart, type PanelSite } from '../hardwareParts.ts';
+import {
+  capTop,
+  describePanelHardware,
+  PANEL_SURFACE_Z,
+  type Bulk,
+  type HardwarePart,
+  type PanelSite,
+} from '../hardwareParts.ts';
 import type { ModuleKit } from '../moduleObject.ts';
 import { standard } from '../surfaceMaterial.ts';
-import { bodyGeometry, feetGeometry, geometryOf, putSide, shadeGeometry, standOf, wallOutline } from './body.ts';
-import { fieldOutline, filled, inField, patch, triangle, type Patch } from './field.ts';
+import {
+  bodyGeometry,
+  feetGeometry,
+  fieldOf,
+  geometryOf,
+  hollowsOf,
+  putSide,
+  shadeGeometry,
+  shellBlocks,
+  sideCovers,
+  sideOutline,
+  standOf,
+} from './body.ts';
+import { filled, holds, patch, triangle, type Patch } from './field.ts';
 
 export type GearValues = Thing['values'];
 
@@ -20,6 +39,8 @@ export type GearSideObject = {
   parts: HardwarePart[];
   sites: PanelSite[];
   outlines: AnchorOutlines;
+  bulks: Bulk[];
+  covers(x: number, y: number): boolean;
   /** Puts the lettering where these settings lean its keys, and gives the hardware as they turn it. */
   pose(values: NonNullable<GearValues>): HardwarePart[];
   dispose(): void;
@@ -44,13 +65,6 @@ function printed(geometry: THREE.BufferGeometry, width: number, height: number) 
   return geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
 }
 
-const rectangle = (left: number, bottom: number, right: number, top: number) => [
-  new THREE.Vector2(left, bottom),
-  new THREE.Vector2(right, bottom),
-  new THREE.Vector2(right, top),
-  new THREE.Vector2(left, top),
-];
-
 /** Adds a level field by its four corners, counterclockwise. */
 function level(into: Patch, corners: ReturnType<typeof capTop>) {
   const [a, b, c, d] = corners.map(at => new THREE.Vector3(...at)) as [
@@ -64,12 +78,48 @@ function level(into: Patch, corners: ReturnType<typeof capTop>) {
   triangle(into, [a, c, d], [normal, normal, normal]);
 }
 
-/** A side in its own panel space, moved in by `inset`. Under a sloping top a side wall is lower at the front. */
-function sideOutline(gear: Gear, side: GearSide, width: number, height: number, inset = 0) {
-  if (side !== 'left' && side !== 'right') return rectangle(inset, inset - height, width - inset, -inset);
-  const stand = standOf(gear.body, gear.size.depthMm),
-    from = new THREE.Vector2(side === 'left' ? stand.backZ : -(stand.backZ + width), stand.topY);
-  return wallOutline(side, gear.body, stand, inset).map(point => point.sub(from));
+type Printed = { outline: THREE.Vector2[]; holes?: THREE.Vector2[][]; depth: number };
+
+/** The flat pieces of a side that carry print, in its panel space, and how deep below it each lies. */
+function printedPieces(gear: Gear, side: GearSide, width: number, height: number): Printed[] {
+  const { body } = gear,
+    { edgeMm: edge = 0 } = body;
+  // The raised back is a plate of its own.
+  if (side === 'raised')
+    return [
+      {
+        outline: [
+          new THREE.Vector2(edge, edge - height),
+          new THREE.Vector2(width - edge, edge - height),
+          new THREE.Vector2(width - edge, -edge),
+          new THREE.Vector2(edge, -edge),
+        ],
+        depth: 0,
+      },
+    ];
+  const stand = standOf(gear),
+    floors = hollowsOf(body)
+      .filter(recess => recess.side === side)
+      .map(recess => ({ outline: fieldOf(recess, body, stand), depth: recess.depthMm })),
+    holes = floors.map(({ outline }) => outline);
+  return [
+    ...shellBlocks(body, stand).flatMap(block => {
+      const depth = block.depths[side];
+      return depth === undefined ? [] : [{ outline: sideOutline(side, block, body, stand, edge), holes, depth }];
+    }),
+    ...floors,
+  ];
+}
+
+/** How deep the ground lies at each place of a side. */
+function groundOf(gear: Gear, side: GearSide) {
+  const { body } = gear,
+    stand = standOf(gear),
+    fields = (body.recesses ?? [])
+      .filter(recess => recess.side === side)
+      .map(recess => ({ outline: fieldOf(recess, body, stand), depth: recess.depthMm }));
+  if (!fields.length) return undefined;
+  return (x: number, y: number) => fields.find(({ outline }) => holds(outline, x, y))?.depth ?? 0;
 }
 
 /** Builds a side by itself, which is also how the back is folded up. */
@@ -81,20 +131,14 @@ export function buildGearSide(
 ): GearSideObject {
   const definition = gearFace(gear, side),
     { width, height } = panelSize(definition),
-    { edgeMm: edge = 0, recess } = gear.body,
-    built = describePanelHardware(definition, { values });
-  const whole = sideOutline(gear, side, width, height),
-    plain = sideOutline(gear, side, width, height, edge),
-    sunk = recess?.sides.some(name => name === side) ? recess : null,
+    ground = groundOf(gear, side),
+    built = describePanelHardware(definition, { values }, ground),
+    pieces = printedPieces(gear, side, width, height),
     at = PANEL_SURFACE_Z + 0.06;
   /** What is printed on the side, and on the caps that stand on it, for all of it lies in one picture. */
   const print = (caps: readonly HardwarePart[]) => {
     const surface = patch();
-    if (sunk) {
-      const rim = fieldOutline(whole, sunk.marginMm, sunk.cornerMm ?? 0);
-      filled(surface, plain, at, rim);
-      filled(surface, rim, at - sunk.depthMm);
-    } else filled(surface, plain, at);
+    for (const { outline, holes, depth } of pieces) filled(surface, outline, at - depth, holes);
     for (const cap of caps) level(surface, capTop(cap));
     return printed(geometryOf(surface), width, height);
   };
@@ -108,32 +152,25 @@ export function buildGearSide(
   const group = new THREE.Group();
   group.name = `gear-${side}`;
   group.add(face);
-  /** What stands in a field stands on its floor. */
-  const lowered = (x: number, y: number) => (sunk && inField(whole, sunk, x, y) ? sunk.depthMm : 0);
-  const onFloor = (parts: readonly HardwarePart[]): HardwarePart[] =>
-    parts.map(part => {
-      const [x, y, z] = part.position;
-      return { ...part, position: [x, y, z - lowered(x, y)] };
-    });
   const leaning = (caps: readonly HardwarePart[]) => caps.map(({ tilt = 0 }) => tilt).join();
   let leans = leaning(built.caps);
   return {
     side,
     definition,
     group,
-    parts: onFloor(built.parts),
-    sites: built.sites.map(site =>
-      site.kind === 'port' ? { ...site, seat: site.seat - lowered(site.x, site.y) } : site,
-    ),
+    parts: built.parts,
+    sites: built.sites,
     outlines: built.outlines,
+    bulks: built.bulks,
+    covers: side === 'raised' ? () => true : sideCovers(side, gear.body, standOf(gear)),
     pose(next) {
-      const { parts, caps } = describePanelHardware(definition, { values: next });
+      const { parts, caps } = describePanelHardware(definition, { values: next }, ground);
       if (leaning(caps) !== leans) {
         leans = leaning(caps);
         face.geometry.dispose();
         face.geometry = print(caps);
       }
-      return onFloor(parts);
+      return parts;
     },
     dispose: () => face.geometry.dispose(),
   };
@@ -142,7 +179,7 @@ export function buildGearSide(
 /** Builds a device from its few figures and its sides. */
 export function buildGearObject(kit: ModuleKit, gear: Gear, values: GearValues = {}): GearObject {
   const { body } = gear,
-    stand = standOf(body, gear.size.depthMm),
+    stand = standOf(gear),
     metal = body.finish === 'metal';
   const object = new THREE.Group();
   object.name = `gear:${gear.id}`;
@@ -156,7 +193,8 @@ export function buildGearObject(kit: ModuleKit, gear: Gear, values: GearValues =
   at.forEach((matrix, index) => feet.setMatrixAt(index, matrix));
   feet.castShadow = feet.receiveShadow = true;
   object.add(shell, feet);
-  const shades = body.recess && new THREE.Mesh(shadeGeometry({ ...body, recess: body.recess }, stand), SHADE);
+  const shade = shadeGeometry(body, stand),
+    shades = shade && new THREE.Mesh(shade, SHADE);
   if (shades) {
     shades.name = 'gear-shade';
     shades.renderOrder = DRAW_ORDER.blank;

@@ -1,0 +1,365 @@
+{
+  "variants": {
+    "eventide/h90.back": {
+      "panel": "#eeeeec",
+      "ink": "#2b2c30",
+      "inset": "#17171a",
+      "pale": "#c9cbce",
+      "off": "#777b80",
+      "green": "#2a4a34",
+      "ring": "#cfd1d3",
+      "steel": "#c3c5c8",
+      "nut": "#97999d",
+      "finish": "satin"
+    }
+  },
+  "maker": "Eventide",
+  "name": "H90",
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "print": [
+    {
+      "box": [16.7, 11.9, 137.0, 40.5],
+      "fill": "$inset",
+      "color": "$inset",
+      "radius": 1.5,
+      "free": true
+    },
+    {
+      "text": "1",
+      "at": [41.1, 16.4],
+      "cap": 2.2,
+      "color": "$pale"
+    },
+    {
+      "text": "3",
+      "at": [58.2, 16.4],
+      "cap": 2.2,
+      "color": "$pale"
+    },
+    {
+      "text": "1",
+      "at": [76.3, 16.4],
+      "cap": 2.2,
+      "color": "$pale"
+    },
+    {
+      "text": "3",
+      "at": [93.5, 16.4],
+      "cap": 2.2,
+      "color": "$pale"
+    },
+    {
+      "text": "1",
+      "at": [110.5, 16.4],
+      "cap": 2.2,
+      "color": "$pale"
+    },
+    {
+      "text": "2",
+      "at": [41.1, 32.8],
+      "cap": 2.2,
+      "color": "$pale"
+    },
+    {
+      "text": "4",
+      "at": [58.2, 32.8],
+      "cap": 2.2,
+      "color": "$pale"
+    },
+    {
+      "text": "2",
+      "at": [76.3, 32.8],
+      "cap": 2.2,
+      "color": "$pale"
+    },
+    {
+      "text": "4",
+      "at": [93.3, 32.8],
+      "cap": 2.2,
+      "color": "$pale"
+    },
+    {
+      "text": "2",
+      "at": [110.2, 32.8],
+      "cap": 2.2,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [41.1, 17.9],
+        [41.1, 30.1]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [41.1, 34.4],
+        [41.1, 49.0]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [76.3, 17.9],
+        [76.3, 30.1]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [76.3, 34.4],
+        [76.3, 49.0]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [110.5, 17.9],
+        [110.5, 30.1]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [110.5, 34.4],
+        [110.5, 49.0]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [41.1, 49.0],
+        [54.6, 49.0]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [60.4, 49.0],
+        [72.7, 49.0]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [76.3, 49.0],
+        [87.6, 49.0]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [97.1, 49.0],
+        [107.6, 49.0]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [110.5, 49.0],
+        [111.8, 49.0]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "text": "IN",
+      "at": [57.6, 49.0],
+      "cap": 2.0,
+      "color": "$pale"
+    },
+    {
+      "text": "OUT",
+      "at": [92.5, 49.0],
+      "cap": 2.0,
+      "color": "$pale"
+    },
+    {
+      "text": "EXP/CTL",
+      "at": [119.1, 48.8],
+      "cap": 2.0,
+      "color": "$pale"
+    },
+    {
+      "text": "Line Lvl",
+      "at": [27.8, 33.2],
+      "cap": 2.1,
+      "color": "$pale"
+    },
+    {
+      "text": "IN",
+      "at": [22.3, 48.3],
+      "cap": 2.0,
+      "color": "$pale"
+    },
+    {
+      "text": "OUT",
+      "at": [33.1, 48.3],
+      "cap": 2.0,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [18.1, 45.9],
+        [26.7, 45.9]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [28.8, 45.9],
+        [37.6, 45.9]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "text": "USB",
+      "at": [134.0, 37.5],
+      "cap": 1.8,
+      "color": "$pale"
+    },
+    {
+      "text": "9-12 V DC",
+      "at": [146.9, 25.1],
+      "cap": 1.7,
+      "color": "$pale"
+    },
+    {
+      "text": "12 W",
+      "at": [146.9, 28.4],
+      "cap": 1.7,
+      "color": "$pale"
+    },
+    {
+      "box": [142.4, 34.1, 9.6, 11],
+      "fill": "$inset",
+      "color": "$pale",
+      "weight": 0.2,
+      "radius": 0.6,
+      "free": true
+    },
+    {
+      "ring": [146.4, 38.4],
+      "r": 3.0,
+      "color": "$pale"
+    },
+    {
+      "ring": [146.4, 38.4],
+      "r": 1.0,
+      "fill": "$pale",
+      "color": "$pale"
+    },
+    {
+      "text": "−",
+      "at": [142.9, 31.6],
+      "cap": 1.6,
+      "color": "$pale"
+    },
+    {
+      "text": "+",
+      "at": [150.6, 31.6],
+      "cap": 1.6,
+      "color": "$pale"
+    },
+    {
+      "ring": [146.8, 31.6],
+      "r": 0.9,
+      "color": "$pale"
+    },
+    {
+      "dot": [146.8, 31.6],
+      "r": 0.3,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [144.0, 31.6],
+        [145.6, 31.6]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    },
+    {
+      "line": [
+        [147.9, 31.6],
+        [149.5, 31.6]
+      ],
+      "weight": 0.2,
+      "color": "$pale"
+    }
+  ],
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 19.7,
+      "y": 37.5,
+      "d": 2.8,
+      "color": "$green"
+    },
+    {
+      "x": 25.2,
+      "y": 37.5,
+      "d": 2.8,
+      "color": "$green"
+    },
+    {
+      "x": 30.6,
+      "y": 37.5,
+      "d": 2.8,
+      "color": "$green"
+    },
+    {
+      "x": 36.0,
+      "y": 37.5,
+      "d": 2.8,
+      "color": "$green"
+    },
+    {
+      "x": 19.7,
+      "y": 42.6,
+      "d": 2.8,
+      "color": "$green"
+    },
+    {
+      "x": 25.2,
+      "y": 42.6,
+      "d": 2.8,
+      "color": "$green"
+    },
+    {
+      "x": 30.6,
+      "y": 42.6,
+      "d": 2.8,
+      "color": "$green"
+    },
+    {
+      "x": 36.0,
+      "y": 42.6,
+      "d": 2.8,
+      "color": "$green"
+    }
+  ]
+}
