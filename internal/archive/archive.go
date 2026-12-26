@@ -1,5 +1,5 @@
-// Package archive is the one file that holds everything of a user: racks, versions, patches and pictures of their own.
-// It is the way out of a browser or a data folder and into another one.
+// Package archive is the file that holds racks with pictures of the user's own: everything there is, with versions and
+// patches, or one rack to hand to somebody. It is the way out of a browser or a data folder and into another one.
 package archive
 
 import (
@@ -20,8 +20,10 @@ import (
 )
 
 const (
-	// Format is the version of the file.
-	Format = 1
+	// A file with everything and no passport has the format every Stellwerk reads. All others say what they are.
+	formatPlain = 1
+	// Format is the newest version of the file.
+	Format = 2
 	// MaxBytes is the largest file.
 	MaxBytes   = 512 << 20
 	maxContent = 128 << 20
@@ -29,15 +31,31 @@ const (
 	manifest   = "stellwerk.json"
 )
 
-// Archive is what the file holds. Pictures are named by the path modules refer to them by.
+const (
+	kindRack       = "rack"
+	kindEverything = "everything"
+)
+
+// Archive is what the file holds: everything, or one rack. Pictures are named by the path modules refer to them by.
 type Archive struct {
 	planning.Everything
+	Rack     *Rack
 	Pictures map[string][]byte
+	// SavedAt is when the file was written.
+	SavedAt string
+}
+
+// Rack is one rack as it is handed to somebody.
+type Rack struct {
+	Name    string
+	Project project.Project
+	// Passport is none if the file has none that can be read.
+	Passport planning.Passport
 }
 
 var (
 	errNewer    = errors.New("This file was saved by a newer Stellwerk. Reload the page and open it again.")
-	errNotOurs  = errors.New("This is not a file with everything, as Stellwerk saves it.")
+	errNotOurs  = errors.New("This is not a file as Stellwerk saves it.")
 	picturePath = regexp.MustCompile(`^panels/[a-z0-9][a-z0-9._-]{0,127}\.(png|jpe?g|webp)$`)
 )
 
@@ -48,17 +66,23 @@ type rack struct {
 }
 
 type contents struct {
-	Format  int                        `json:"format"`
-	SavedAt string                     `json:"savedAt"`
-	List    planning.PlanningWorkspace `json:"list"`
-	Modules []json.RawMessage          `json:"modules"`
-	Racks   map[string]rack            `json:"racks"`
-	Locked  *rack                      `json:"locked,omitempty"`
+	Format  int                         `json:"format"`
+	Kind    string                      `json:"kind,omitempty"`
+	SavedAt string                      `json:"savedAt"`
+	List    *planning.PlanningWorkspace `json:"list,omitempty"`
+	Modules []json.RawMessage           `json:"modules"`
+	Racks   map[string]rack             `json:"racks,omitempty"`
+	Locked  *rack                       `json:"locked,omitempty"`
+	// Passports are read one by one, so that a damaged one is only that rack's loss.
+	Passports map[string]json.RawMessage `json:"passports,omitempty"`
+	Name      string                     `json:"name,omitempty"`
+	Rack      *rack                      `json:"rack,omitempty"`
+	Passport  json.RawMessage            `json:"passport,omitempty"`
 }
 
-// Write puts everything into one file.
+// Write puts everything, or the one rack, into one file.
 func Write(a Archive, now time.Time) ([]byte, error) {
-	out := contents{Format: Format, SavedAt: now.UTC().Format(time.RFC3339), List: a.Workspace, Modules: []json.RawMessage{}, Racks: map[string]rack{}}
+	out := contents{Format: formatPlain, SavedAt: now.UTC().Format(time.RFC3339), Modules: []json.RawMessage{}, Racks: map[string]rack{}}
 	// Versions share almost all of their modules, which are written once.
 	listed := map[string]int{}
 	packed := func(p project.Project) (rack, error) {
@@ -79,19 +103,42 @@ func Write(a Archive, now time.Time) ([]byte, error) {
 		}
 		return r, nil
 	}
-	for _, id := range slices.Sorted(maps.Keys(a.Racks)) {
-		r, err := packed(a.Racks[id])
+	if single := a.Rack; single != nil {
+		out.Format, out.Kind, out.Name = Format, kindRack, single.Name
+		r, err := packed(single.Project)
 		if err != nil {
 			return nil, err
 		}
-		out.Racks[id] = r
-	}
-	if a.Locked != nil {
-		r, err := packed(*a.Locked)
-		if err != nil {
+		out.Rack = &r
+		if out.Passport, err = json.Marshal(single.Passport); err != nil {
 			return nil, err
 		}
-		out.Locked = &r
+	} else {
+		out.List = &a.Workspace
+		for _, id := range slices.Sorted(maps.Keys(a.Racks)) {
+			r, err := packed(a.Racks[id])
+			if err != nil {
+				return nil, err
+			}
+			out.Racks[id] = r
+		}
+		if a.Locked != nil {
+			r, err := packed(*a.Locked)
+			if err != nil {
+				return nil, err
+			}
+			out.Locked = &r
+		}
+		if len(a.Passports) > 0 {
+			out.Format, out.Kind, out.Passports = Format, kindEverything, map[string]json.RawMessage{}
+			for id, passport := range a.Passports {
+				data, err := json.Marshal(passport)
+				if err != nil {
+					return nil, err
+				}
+				out.Passports[id] = data
+			}
+		}
 	}
 	var buffer bytes.Buffer
 	zipped := zip.NewWriter(&buffer)
@@ -193,7 +240,22 @@ func Read(data []byte) (Archive, error) {
 		project.Upgrade(&p)
 		return p, nil
 	}
-	a.Workspace, a.Racks = in.List, map[string]project.Project{}
+	a.SavedAt = in.SavedAt
+	if in.Format >= Format && in.Kind == kindRack {
+		if in.Rack == nil {
+			return a, errNotOurs
+		}
+		p, err := unpacked(*in.Rack)
+		if err != nil {
+			return a, err
+		}
+		a.Rack = &Rack{Name: in.Name, Project: p, Passport: planning.ReadPassport(in.Passport)}
+		return a, nil
+	}
+	if in.List == nil || in.Format >= Format && in.Kind != kindEverything {
+		return a, errNotOurs
+	}
+	a.Workspace, a.Racks = *in.List, map[string]project.Project{}
 	for id, r := range in.Racks {
 		if a.Racks[id], err = unpacked(r); err != nil {
 			return a, err
@@ -205,6 +267,14 @@ func Read(data []byte) (Archive, error) {
 			return a, err
 		}
 		a.Locked = &p
+	}
+	for id, data := range in.Passports {
+		if passport := planning.ReadPassport(data); passport.ID != "" && a.Racks[id].Version != 0 {
+			if a.Passports == nil {
+				a.Passports = map[string]planning.Passport{}
+			}
+			a.Passports[id] = passport
+		}
 	}
 	return a, nil
 }

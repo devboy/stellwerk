@@ -18,7 +18,7 @@ import (
 )
 
 // shelf owns the planning folder: workspace.json with the list, workspace.previous.json with the one before,
-// versions/<id>.json with one project each, and locked-rack.json with the real rack as it was when it was locked.
+// versions/<id>.json with one project each, passports/<id>.json with what recognises a rack in a file, and locked-rack.json with the real rack as it was when it was locked.
 type shelf struct {
 	dir     string
 	seen    durable.Seen
@@ -177,7 +177,7 @@ func (s *shelf) versionFiles() ([]string, error) {
 
 // staysInside refuses folders that lead out of the data folder.
 func (s *shelf) staysInside() error {
-	for _, dir := range []string{s.dir, filepath.Join(s.dir, "versions")} {
+	for _, dir := range []string{s.dir, filepath.Join(s.dir, "versions"), filepath.Join(s.dir, "passports")} {
 		if info, err := os.Lstat(dir); err == nil && info.Mode()&os.ModeSymlink != 0 {
 			return fmt.Errorf("%s is a link to another place", filepath.Base(dir))
 		}
@@ -228,6 +228,31 @@ func (s *shelf) withLostVersions(list planning.PlanningWorkspace) (planning.Plan
 		return err != nil
 	})
 	return list.WithFound(readable), nil
+}
+
+func (s *shelf) passportPath(id string) string { return filepath.Join(s.dir, "passports", id+".json") }
+
+func (s *shelf) Passport(id string) (planning.Passport, error) {
+	if err := s.staysInside(); err != nil {
+		return planning.Passport{}, err
+	}
+	data, err := os.ReadFile(s.passportPath(id))
+	if errors.Is(err, os.ErrNotExist) {
+		return planning.Passport{}, nil
+	}
+	return planning.ReadPassport(data), err
+}
+
+func (s *shelf) KeepPassport(id string, passport planning.Passport) error {
+	if err := s.staysInside(); err != nil {
+		return err
+	}
+	data, err := json.MarshalIndent(passport, "", "  ")
+	if err != nil {
+		return err
+	}
+	_, err = durable.Replace(s.passportPath(id), data)
+	return err
 }
 
 // SetAside writes everything into one file beside the list.

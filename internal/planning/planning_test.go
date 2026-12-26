@@ -771,3 +771,21 @@ func TestAProjectFileIsAddedAsARackNamedLikeIt(t *testing.T) {
 		t.Fatalf("not a rack: %d", response.Code)
 	}
 }
+
+func TestHandingOverMakesNoListAndLeavesTheRackAsItIs(t *testing.T) {
+	f := newFolder(t)
+	s := f.start(t)
+	_, _, passport, err := s.HandOver(RackID, func(p project.Project) (project.Project, string, error) {
+		return p, Fingerprint(p, nil), nil
+	})
+	if err != nil || !passport.Valid() {
+		t.Fatal(err, passport)
+	}
+	all, err := f.start(t).Everything()
+	if err != nil || all.Passports[RackID].ID != passport.ID {
+		t.Fatal(err, all.Passports)
+	}
+	if _, err := os.Stat(filepath.Join(f.dir, "planning", "workspace.json")); !errors.Is(err, os.ErrNotExist) {
+		t.Fatal("a list was written", err)
+	}
+}
