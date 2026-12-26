@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "1010music/blackbox.front": {
+      "panel": "#5d5d5f",
+      "ink": "#f4f6f8",
+      "legend": "#1b1c21",
+      "grey": "#70737c",
+      "slot": "#08080a",
+      "finish": "powder"
+    }
+  },
+  "maker": "1010music",
+  "name": "blackbox",
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "print": [
+    {
+      "text": "MICRO SD",
+      "at": [30, 6.4],
+      "cap": 1.8
+    },
+    {
+      "box": [23.6, 9.2, 12.7, 1.6],
+      "fill": "$slot",
+      "color": "$slot",
+      "radius": 0.5
+    }
+  ]
+}
