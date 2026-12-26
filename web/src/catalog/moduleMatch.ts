@@ -1,14 +1,20 @@
 /** How words are found in what the library knows about a module. The same for every search over modules. */
 
+import { MODULE_KIND_NAMES, type Definition } from '../generated/contracts.ts';
+
+export type ModuleKind = NonNullable<Definition['does']>[number];
+
 export type ModuleText = {
   /** What it is called: the model, its variant, or whatever else it goes by. The first is what it is listed as. */
   names: readonly string[];
   maker: string;
+  /** What the module does, from `does`; a module of the user's own may have none. */
+  kinds: readonly ModuleKind[];
   description?: string;
 };
 
 /** Where a module was found, best first. With several words it is where the weakest of them was found. */
-export const FIELDS = ['name', 'maker', 'description'] as const;
+export const FIELDS = ['name', 'maker', 'kind', 'description'] as const;
 export type Field = (typeof FIELDS)[number];
 
 export type Match = {
@@ -29,6 +35,23 @@ const STANDS_FOR = [
 ] as const;
 /** About how much of a description is shown before and after what was found in it. */
 const EXCERPT = { before: 14, length: 44 };
+
+/** Plural and singular alike: "drums" is "drum", "utilities" is "utility". */
+const stem = (word: string): string => word.replace(/ies$/, 'y').replace(/s$/, '');
+
+/** The words that find each kind: its key and the words of its label, which "and" is not. */
+const KIND_WORDS = Object.fromEntries(
+  (Object.entries(MODULE_KIND_NAMES) as [ModuleKind, string][]).map(([kind, label]) => [
+    kind,
+    [
+      kind,
+      ...label
+        .toLocaleLowerCase()
+        .split(' ')
+        .filter(word => word !== 'and'),
+    ].map(stem),
+  ]),
+) as Record<ModuleKind, string[]>;
 
 /** Where a word begins a word of a text, or -1. In descriptions only that counts: "fil" finds "filter", not "profile". */
 function wordStart(text: string, word: string): number {
@@ -64,7 +87,10 @@ function lower(text: string): string {
 }
 
 /** Null unless every word is found somewhere. Words are in lower case. */
-export function matchModule(words: readonly string[], { names, maker, description = '' }: ModuleText): Match | null {
+export function matchModule(
+  words: readonly string[],
+  { names, maker, kinds, description = '' }: ModuleText,
+): Match | null {
   const own = names.map(lower),
     by = lower(maker);
   const told = IMPORT_NOTE.test(description) ? '' : description,
@@ -77,6 +103,11 @@ export function matchModule(words: readonly string[], { names, maker, descriptio
       field = Math.max(field, FIELDS.indexOf('maker'));
       continue;
     }
+    const wanted = stem(word);
+    if (kinds.some(kind => KIND_WORDS[kind].some(known => known.startsWith(wanted)))) {
+      field = Math.max(field, FIELDS.indexOf('kind'));
+      continue;
+    }
     const at = toldAt(tells, word);
     if (at < 0) return null;
     if (excerptFrom < 0) excerptFrom = at;
@@ -84,7 +115,7 @@ export function matchModule(words: readonly string[], { names, maker, descriptio
   }
   const found = FIELDS[field]!;
   if (found === 'description') return { field: found, rank: 0, excerpt: excerptAt(told, excerptFrom) };
-  const listed = found === 'name' ? own[0]! : by,
+  const listed = found === 'maker' ? by : own[0]!,
     everything = [...own, by];
   const rank =
     !words.length || listed.startsWith(words.join(' '))

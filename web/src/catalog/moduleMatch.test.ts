@@ -2,8 +2,28 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { matchModule, type ModuleText } from './moduleMatch.ts';
 
-const module = (names: string[], maker: string, description = ''): ModuleText => ({ names, maker, description });
+const module = (names: string[], maker: string, description = '', kinds: ModuleText['kinds'] = []): ModuleText => ({
+  names,
+  maker,
+  kinds,
+  description,
+});
 const ripples = module(['Ripples (2020)'], 'Mutable instruments', 'Liquid filter');
+
+test('a word that begins a kind finds the module by it, singular or plural, with no excerpt', () => {
+  const drum = module(['Kick'], 'Maker', 'A kick voice', ['drum']);
+  assert.equal(matchModule(['drum'], drum)!.field, 'kind');
+  assert.equal(matchModule(['drums'], drum)!.field, 'kind');
+  assert.equal(matchModule(['dr'], drum)!.excerpt, null);
+  assert.equal(matchModule(['utilities'], module(['A'], 'B', '', ['utility']))!.field, 'kind');
+  assert.equal(matchModule(['vca'], module(['A'], 'B', '', ['mixer']))!.field, 'kind');
+});
+
+test('a kind is found before a mere mention of the same word in a description', () => {
+  assert.equal(matchModule(['filter'], module(['A'], 'B', 'Low-pass filter', ['filter']))!.field, 'kind');
+  assert.equal(matchModule(['filter'], module(['A'], 'B', 'Low-pass filter'))!.field, 'description');
+  assert.equal(matchModule(['drum'], module(['A'], 'B', '', ['filter'])), null);
+});
 
 test('a word is found in the name, else the maker, else the description', () => {
   assert.equal(matchModule(['rip'], ripples)!.field, 'name');

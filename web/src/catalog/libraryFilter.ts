@@ -24,10 +24,10 @@ export function filterLibrary(
     range = WIDTHS.find(({ id }) => id === width);
   return definitions
     .filter(
-      ({ manufacturer, model, variant, description, id, hp }) =>
+      ({ manufacturer, model, variant, does = [], description, id, hp }) =>
         (!maker || manufacturer === maker) &&
         (!range || (hp >= range.from && hp <= range.to)) &&
-        matchModule(words, { names: [model, variant, id], maker: manufacturer, description }) !== null,
+        matchModule(words, { names: [model, variant, id], maker: manufacturer, kinds: does, description }) !== null,
     )
     .sort((a, b) => byName(a.model, b.model));
 }

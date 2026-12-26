@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import type { Definition } from '../generated/contracts.ts';
 import { patched } from '../model/testProject.ts';
 import { findModules, freeStretches, LOOSE, matchRank, readModuleQuery } from './searchTerms.ts';
 import { jackAfter, neighbour } from './rackWays.ts';
@@ -87,6 +88,31 @@ test('only a module found by its description says why', () => {
   assert.deepEqual(
     findModules(library, 'fil').map(({ excerpt }) => excerpt !== null),
     [false, false, true, true, true],
+  );
+});
+
+test('a module found by its kind comes before one that only mentions the word, and shows no excerpt for it', () => {
+  const kit = (id: string, model: string, description: string, does: Definition['does']): Definition => ({
+    ...project.definitions[0]!,
+    id,
+    model,
+    manufacturer: 'Maker',
+    description,
+    does,
+  });
+  const modules = [
+    kit('mention', 'Abe', 'Patches into any filter', ['effect']),
+    kit('kind', 'Zed', 'Ladder', ['filter']),
+    kit('both', 'Cee', 'Low-pass filter', ['filter']),
+  ];
+  const listed = findModules(project, 'filter', {}, modules);
+  assert.deepEqual(
+    listed.map(({ name }) => name),
+    ['Cee', 'Zed', 'Abe'],
+  );
+  assert.deepEqual(
+    listed.map(({ excerpt }) => excerpt),
+    [null, null, '…into any filter'],
   );
 });
 
