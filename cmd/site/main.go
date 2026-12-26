@@ -1,4 +1,4 @@
-// Command site adds the first rack and the library to a built web app, so that it runs from plain files.
+// Command site adds the examples and the library to a built web app, so that it runs from plain files.
 package main
 
 import (
@@ -11,7 +11,7 @@ import (
 func main() {
 	log.SetFlags(0)
 	out := flag.String("out", "build/site", "built web app to add to")
-	project := flag.String("project", "", "project with the first rack and its modules; without one, the demonstration rack")
+	project := flag.String("project", "", "project with the first rack and its modules; without one, the first example")
 	flag.Parse()
 	modules, err := site.Build(site.Options{Out: *out, Project: *project})
 	if err != nil {

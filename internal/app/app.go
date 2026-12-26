@@ -10,6 +10,7 @@ import (
 
 	"github.com/devboy/stellwerk/internal/contract"
 	"github.com/devboy/stellwerk/internal/desk"
+	"github.com/devboy/stellwerk/internal/example"
 	"github.com/devboy/stellwerk/internal/gear"
 	"github.com/devboy/stellwerk/internal/library"
 	"github.com/devboy/stellwerk/internal/modulebundle"
@@ -74,9 +75,10 @@ type Ports struct {
 	Pages    Pages
 	// Library is the public library. A rack holds only those of its modules it uses or has changed, and a link carries
 	// those the library does not have.
-	Library library.Catalog
-	Desks   Desks
-	Gear    gear.Catalog
+	Library  library.Catalog
+	Desks    Desks
+	Gear     gear.Catalog
+	Examples *example.Shipped
 }
 
 // App implements contract.API.
@@ -92,6 +94,7 @@ const (
 	noPictures = "Module pictures and module files are not available here."
 	noDesks    = "Desks are not available here."
 	noGear     = "Gear is not available here."
+	noExamples = "Examples are not available here."
 	noPages    = "Share pages can't be written to a folder here."
 )
 

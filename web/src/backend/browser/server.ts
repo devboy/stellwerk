@@ -36,7 +36,7 @@ export type Site = {
   /** Names the shipped library; an answer kept with another one is worked out again. */
   library(): Promise<string>;
   /** The answer of someone who has saved nothing, worked out when the site was built. */
-  fresh(key: AnswerKey): Promise<Kept>;
+  fresh(key: AnswerKey | 'desks'): Promise<Kept>;
 };
 
 /** The reads that a first picture needs, and therefore must not wait for the core. */
@@ -110,9 +110,12 @@ export function browserServer({
   };
 
   const run = async (operation: OperationName, request: object): Promise<unknown> => {
-    // Nobody waits for the core to be told that there is no desk.
-    if (operation === 'loadDesks' && !(await storage.names()).some(name => name.startsWith('desk/')))
-      return { desks: [], damaged: [] };
+    // Nobody waits for the core to be told that there is no desk. The first one is kept with the first change.
+    if (operation === 'loadDesks') {
+      const names = await storage.names();
+      if (!names.length) return answerOf(operation, await site.fresh('desks'));
+      if (!names.some(name => name.startsWith('desk/'))) return { desks: [], damaged: [] };
+    }
     const key = keyOf(operation, request);
     const known = key && (await kept(key));
     if (known) return answerOf(operation, known);

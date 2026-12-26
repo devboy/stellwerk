@@ -17,6 +17,7 @@ import (
 	"github.com/devboy/stellwerk/data"
 	"github.com/devboy/stellwerk/internal/browser"
 	"github.com/devboy/stellwerk/internal/contract"
+	"github.com/devboy/stellwerk/internal/example"
 	"github.com/devboy/stellwerk/internal/library"
 	"github.com/devboy/stellwerk/internal/planning"
 	"github.com/devboy/stellwerk/internal/project"
@@ -51,7 +52,8 @@ func shipped() browser.Core {
 	p.Case.Rows = []project.Row{{ID: "row", BankID: "bank", Label: "Row", CapacityHP: 84, PitchMM: 133.35}}
 	p.Case.Placements = []project.Placement{{InstanceID: "one", RowID: "row"}}
 	rack, _ := library.Split(p, nil)
-	return browser.Core{Library: library.Library(p.Definitions), First: rack}
+	one := example.Example{Name: "one", Racks: map[string]library.Rack{planning.RackID: rack}}
+	return browser.Core{Library: library.Library(p.Definitions), Begin: example.Beginning{New: one, Earlier: one}}
 }
 
 func do[Answer any](t *testing.T, core browser.Core, k *kept, operation string, request any, blobs map[string][]byte) (Answer, error) {
@@ -201,8 +203,9 @@ func TestAStepTakenBackAfterAnUpdateDoesNotKeepTheOldModuleAsOwn(t *testing.T) {
 		t.Fatal(err)
 	}
 	core, k := shipped(), newKept()
-	core.Library, core.First.Modules = modules, []library.ModuleRef{}
-	core.First.Instances, core.First.Case.Placements = []project.Instance{}, []project.Placement{}
+	first := core.Begin.New.Racks[planning.RackID]
+	first.Modules, first.Instances, first.Case.Placements = []library.ModuleRef{}, []project.Instance{}, []project.Placement{}
+	core.Library, core.Begin.New.Racks[planning.RackID] = modules, first
 
 	before := load(t, core, k, "")
 	step := before.Project

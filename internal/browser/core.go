@@ -9,6 +9,7 @@ import (
 	"github.com/devboy/stellwerk/internal/app"
 	"github.com/devboy/stellwerk/internal/contract"
 	"github.com/devboy/stellwerk/internal/desk"
+	"github.com/devboy/stellwerk/internal/example"
 	"github.com/devboy/stellwerk/internal/gear"
 	"github.com/devboy/stellwerk/internal/library"
 	"github.com/devboy/stellwerk/internal/planning"
@@ -37,11 +38,11 @@ type State struct {
 	Own  library.Library `json:"own"`
 }
 
-// Core answers operations over what a site ships: its modules, asked for as they are wanted, and the rack of someone
-// who has saved none.
+// Core answers operations over what a site ships: its modules, asked for as they are wanted, and what someone finds who has
+// no rack of their own.
 type Core struct {
 	Library library.Catalog
-	First   library.Rack
+	Begin   example.Beginning
 	Gear    gear.Catalog
 }
 
@@ -78,6 +79,9 @@ func (c Core) run(ctx context.Context, s *session, operation string, params []by
 // Call runs one operation. What it wrote is only given if it worked.
 func (c Core) Call(ctx context.Context, operation string, params []byte, blobs map[string][]byte, store Store) (any, Changes, error) {
 	s := &session{core: c, store: store, written: Changes{Records: map[string][]byte{}, Pictures: map[string][]byte{}}}
+	if err := s.begin(); err != nil {
+		return nil, Changes{}, err
+	}
 	response, err := c.run(ctx, s, operation, params, blobs)
 	if err != nil {
 		return nil, Changes{}, err
@@ -88,6 +92,7 @@ func (c Core) Call(ctx context.Context, operation string, params []byte, blobs m
 			return nil, Changes{}, err
 		}
 	}
+	s.settle()
 	return response, s.written, nil
 }
 

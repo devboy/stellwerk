@@ -1,7 +1,7 @@
 .PHONY: wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page smoke smoke-browser smoke-server smoke-desk
 
 # The app as plain files, without a server: build/site, to be served below BASE.
-#   PROJECT  the first rack with its modules; without one, the demonstration rack
+#   PROJECT  the first rack with its modules; without one, the first example
 BASE ?= /stellwerk/
 PROJECT ?=
 

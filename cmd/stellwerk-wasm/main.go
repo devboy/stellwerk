@@ -129,9 +129,9 @@ func (s shipped) Modules(ids []string) (library.Library, error) {
 // Gear is fetched whole when a desk with gear is first saved.
 func (s shipped) Gear() (devices []gear.Gear, err error) { return devices, s.asked(&devices, "gear") }
 
-// open takes the first rack as JSON, and what the site ships: its index(), modules(ids) and gear() give promises of JSON.
+// open takes what people begin with as JSON, and what the site ships: its index(), modules(ids) and gear() give promises of JSON.
 func open(_ js.Value, args []js.Value) any {
-	if err := json.Unmarshal(bytesOf(args[0]), &core.First); err != nil {
+	if err := json.Unmarshal(bytesOf(args[0]), &core.Begin); err != nil {
 		return failure(err)
 	}
 	core.Library, core.Gear = shipped{args[1]}, shipped{args[1]}

@@ -151,9 +151,13 @@ func endingOf(format int) string {
 	return ".stellwerk"
 }
 
-// Write puts everything, or the one rack or desk, into one file, and gives the ending of its name.
+// Write puts everything, or the one rack or desk, into one file, and gives the ending of its name. Without a time the file
+// does not say when it was saved.
 func Write(a Archive, now time.Time) ([]byte, string, error) {
-	out := contents{Format: formatOf(a), SavedAt: now.UTC().Format(time.RFC3339), Modules: []json.RawMessage{}, Racks: map[string]rack{}}
+	out := contents{Format: formatOf(a), Modules: []json.RawMessage{}, Racks: map[string]rack{}}
+	if !now.IsZero() {
+		out.SavedAt = now.UTC().Format(time.RFC3339)
+	}
 	if out.Format >= formatKinds {
 		out.Kind = a.Kind
 	}
