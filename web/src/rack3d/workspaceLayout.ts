@@ -69,12 +69,13 @@ export const RUG = { width: 3200, depth: 1690, thickness: 10, underDesk: 560, ri
  */
 const ROOM = { width: 5400, depth: 6900, height: 2460, behindDesk: 2250, reach: 1250, step: 620 };
 /** The brick piers of the back wall, at both sides of the middle. */
-export const BACK_PIERS = { offset: 1830, width: 520, depth: 190 };
+export const BACK_PIERS = { offset: 1920, width: 520, depth: 190 };
 /** The poster with its frame, and what it keeps free beside it. */
 export const POSTER = { width: 592, onPanels: 64, gap: 40, usual: 700 };
 /** What can stand between the seat and the wall, as half its width. */
 const IN_FRONT = { speaker: 110, lamp: 200 };
 const TWEETER_HEIGHT = 1200;
+const FRONT_ROOM = 320;
 /** What stands higher than this above the desk hides the wall behind it; devices and skiffs don't. */
 const TALL = 200;
 const LISTENER_DISTANCE = 1500;
@@ -194,12 +195,12 @@ export function planWorkspace(
     deskFront = desk.maxZ;
 
   const listener = { x: centerX, y: floorY + TWEETER_HEIGHT, z: deskFront + LISTENER_DISTANCE };
-  const speakers = speakerPlaces(desk, standing, centerX).map(({ x, z }) => ({
-    x,
-    z,
-    yaw: Math.atan2(listener.x - x, listener.z - z),
-    tweeterY: floorY + TWEETER_HEIGHT,
-  }));
+  const speakers = speakerPlaces(desk, standing, centerX).map((place, side) => {
+    // The right one stands further out, which frees the wall for the pictures beside the rack.
+    const x = place.x + side * FRONT_ROOM,
+      { z } = place;
+    return { x, z, yaw: Math.atan2(listener.x - x, listener.z - z), tweeterY: floorY + TWEETER_HEIGHT };
+  });
 
   const tall = [first, ...others.filter(({ max }) => max.y - topY > TALL)].map(caseOutline);
   const rugBack = deskFront - RUG.underDesk;
@@ -251,7 +252,7 @@ export function planWorkspace(
     floorLamp,
     deskCactus: setDown(cactus),
     headphones: setDown(headphones),
-    subwoofer: subwooferPlace(desk, centerX),
+    subwoofer: subwooferPlace(desk),
     room: {
       ...walls,
       minZ: roomBack,

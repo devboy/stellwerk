@@ -111,7 +111,7 @@ test('under the smallest desk the room is as it was', () => {
   const { room, rug, poster, speakers } = planWorkspace(cabinet.bounds);
   assert.deepEqual([room.minX, room.maxX, rug.minX, rug.maxX], [-2700, 2700, -1600, 1600]);
   // Beside the case as far as it takes the speakers.
-  assert.deepEqual(poster, { wide: speakers[1]!.x * 2 - POSTER.usual, narrow: speakers[0]!.x });
+  assert.deepEqual(poster, { wide: -speakers[0]!.x * 2 - POSTER.usual, narrow: speakers[0]!.x });
 });
 
 test('on every desk the poster hangs whole between the piers and the walls, and the rug shows all around it', () => {
