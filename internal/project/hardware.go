@@ -29,27 +29,32 @@ func shapeOf(c Control) string {
 func validPortLook(p Port) bool {
 	din := p.Socket == "din" || p.Socket == "din-ring"
 	return optionalColor(p.Color) && optionalColor(p.SleeveColor) && optionalColor(p.NutColor) && (p.SleeveColor == "" && p.NutColor == "" || !din) &&
-		slices.Contains(portNuts, p.Nut) && (din || p.Socket == "" || p.Socket == "6.35") &&
+		slices.Contains(portNuts, p.Nut) && slices.Contains(sockets, p.Socket) &&
 		finite(p.TurnDeg) && p.TurnDeg >= -360 && p.TurnDeg <= 360
 }
 
 var (
-	grips    = []string{"", "knurled", "fluted", "scalloped", "notched", "keyed", "lobed", "smooth", "beak", "faceted", "bar", "ball", "lit", "rounded", "stick"}
+	grips    = []string{"", "knurled", "fluted", "scalloped", "notched", "keyed", "lobed", "smooth", "beak", "faceted", "bar", "ball", "lit", "rounded", "crossfader", "stick", "pad"}
 	marks    = []string{"", "line", "dot", "pip", "tab", "bar", "ridge", "lug", "triangle", "none"}
+	sockets  = []string{"", "din", "din-ring", "6.35", "rca", "xlr", "combo", "usb-b", "usb-c"}
 	portNuts = []string{"", "hex", "slotted", "round"}
 	drives   = []string{"", "slot", "hex"}
 )
 
 var points = []string{"", "left", "right"}
 
+// ValidHexColor reports whether hardware can be this colour: six hex digits.
+func ValidHexColor(color string) bool { return hexColor.MatchString(color) }
+
 func optionalColor(color string) bool { return color == "" || hexColor.MatchString(color) }
 
 // validShape checks what only some sorts of control have to their outline.
 func validShape(c Control, shape string, round bool) bool {
 	slotted := shape == "slide" || shape == "fader"
-	capGrip := c.Grip == "ball" || c.Grip == "lit" || c.Grip == "rounded"
+	capGrip := c.Grip == "ball" || c.Grip == "lit" || c.Grip == "rounded" || c.Grip == "crossfader"
+	pad := c.Grip == "pad"
 	stick := c.Grip == "stick"
-	if !slices.Contains(grips, c.Grip) || capGrip && !slotted || stick && shape != "joystick" || c.Grip != "" && !capGrip && !stick && !round || c.Flutes < 0 || c.Flutes > 64 || c.Flutes != 0 && !round {
+	if !slices.Contains(grips, c.Grip) || capGrip && !slotted || stick && shape != "joystick" || pad && (c.Kind != KindButton || c.Keycap == nil) || c.Grip != "" && !capGrip && !stick && !pad && !round || c.Flutes < 0 || c.Flutes > 64 || c.Flutes != 0 && !round {
 		return false
 	}
 	if !slices.Contains(drives, c.Drive) || c.Drive != "" && (!round || c.Grip != "" || c.Mark != "" || c.Skirt != nil) {
@@ -64,7 +69,7 @@ func validShape(c Control, shape string, round bool) bool {
 	if !finite(c.FaceShare) || c.FaceShare < 0 || c.FaceShare > 1 || !optionalColor(c.MarkColor) || !optionalColor(c.Bezel) || !optionalColor(c.Collar) {
 		return false
 	}
-	if s := c.Skirt; s != nil && (!round || !hexColor.MatchString(s.Color) || !optionalColor(s.Ink) || !optionalColor(s.Dot) || !validFinish(s.Finish) || s.Ink != "" && (s.Dot != "" || s.Ribs != 0 || s.Finish != "") || !(s.Knob > 0 && s.Knob < 1) || s.Ribs < 0 || s.Ribs > 64 || s.Sign != "" && (s.Sign != "triangle" || s.Dot == "")) {
+	if s := c.Skirt; s != nil && (!round || !hexColor.MatchString(s.Color) || !optionalColor(s.Ink) || !optionalColor(s.Dot) || !s.Finish.Valid() || s.Ink != "" && (s.Dot != "" || s.Ribs != 0 || s.Finish != "") || !(s.Knob > 0 && s.Knob < 1) || s.Ribs < 0 || s.Ribs > 64 || s.Sign != "" && (s.Sign != "triangle" || s.Dot == "")) {
 		return false
 	}
 	// A ridge is moulded on a skirt that turns.
@@ -97,10 +102,10 @@ func validControlHardware(c Control) error {
 	if c.Color != "" && (!levered && !round && !capped || !hexColor.MatchString(c.Color)) {
 		return fmt.Errorf("invalid control color %s", c.ID)
 	}
-	if c.CapFinish != "" && (!round && !capped || !validFinish(c.CapFinish)) {
+	if c.CapFinish != "" && (!round && !capped || !c.CapFinish.Valid()) {
 		return fmt.Errorf("invalid cap finish %s", c.ID)
 	}
-	if (c.BodyColor != "" || c.BodyFinish != "") && (!round || !validFinish(c.BodyFinish) || c.BodyFinish == FinishClear || c.BodyColor != "" && !hexColor.MatchString(c.BodyColor)) {
+	if (c.BodyColor != "" || c.BodyFinish != "") && (!round || !c.BodyFinish.Valid() || c.BodyFinish == FinishClear || c.BodyColor != "" && !hexColor.MatchString(c.BodyColor)) {
 		return fmt.Errorf("invalid knob look %s", c.ID)
 	}
 	if (c.StartDeg != nil || c.EndDeg != nil) && (shape != "rotary-selector" || !validSweep(c.StartDeg, c.EndDeg)) {
@@ -118,9 +123,8 @@ func validControlHardware(c Control) error {
 	return nil
 }
 
-func validFinish(finish Finish) bool {
-	return finish == "" || slices.Contains(finish.Values(), finish)
-}
+// Valid accepts a known finish, or none.
+func (f Finish) Valid() bool { return f == "" || slices.Contains(f.Values(), f) }
 
 // validDetents reports whether the positions of a rotary selector follow from its range and step; its values are numbers.
 func validDetents(c Control) bool {

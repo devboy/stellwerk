@@ -513,6 +513,150 @@ export type VersionCopy = {
   choices?: Record<string, Choice>;
   link?: string;
 };
+export type DeskSize = {
+  widthMm: number;
+  depthMm: number;
+};
+export type Support = {
+  heightMm: number;
+  tiltDeg: number;
+};
+export type Place = {
+  x: number;
+  z: number;
+  turn?: number;
+  support?: Support;
+};
+export type Thing = {
+  id: string;
+  rack?: string;
+  gear?: string;
+  place: Place;
+  values?: Record<string, number | string | boolean>;
+};
+export type DeskEnd = {
+  thing: string;
+  instance?: string;
+  port: string;
+  was?: string;
+};
+export type DeskCable = {
+  id: string;
+  from: DeskEnd;
+  to: DeskEnd;
+  color?: string;
+  annotation?: string;
+};
+export type Desk = {
+  format: number;
+  id: string;
+  name?: string;
+  size?: DeskSize;
+  things: Thing[];
+  cables: DeskCable[];
+};
+export type DeskState = {
+  desk: Desk;
+  revision: string;
+};
+export type DeskList = {
+  desks: DeskState[];
+  damaged: string[];
+};
+export type ConnectCable = {
+  cable: DeskCable;
+  at?: number;
+};
+export type PutThing = {
+  thing: Thing;
+  at?: number;
+  cables?: ConnectCable[];
+};
+export type PlaceThing = {
+  thing: string;
+  place: Place;
+};
+export type SwapRack = {
+  thing: string;
+  rack: string;
+};
+export type SetValues = {
+  thing: string;
+  values?: Record<string, number | string | boolean>;
+  forget?: string[];
+};
+export type TakeAway = {
+  thing: string;
+};
+export type DisconnectCable = {
+  cable: string;
+};
+export type StyleCable = {
+  cable: string;
+  color?: string;
+  annotation?: string;
+};
+export type RenameDesk = {
+  name: string;
+};
+export type ResizeDesk = {
+  size?: DeskSize;
+};
+export type DeskOp = {
+  put?: PutThing;
+  place?: PlaceThing;
+  swap?: SwapRack;
+  set?: SetValues;
+  takeAway?: TakeAway;
+  connect?: ConnectCable;
+  disconnect?: DisconnectCable;
+  style?: StyleCable;
+  rename?: RenameDesk;
+  resize?: ResizeDesk;
+};
+export type DeskChange = {
+  id: string;
+  desk: string;
+  base: string;
+  ops: DeskOp[];
+};
+export type ChangedDesk = {
+  desk: Desk;
+  revision: string;
+  back: DeskOp[];
+};
+export type GearBody = {
+  widthMm: number;
+  depthMm: number;
+  heightMm: number;
+  frontHeightMm?: number;
+  edgeMm?: number;
+  cornerMm?: number;
+  feetMm?: number;
+  color: string;
+  finish?: 'plastic' | 'metal' | 'clear';
+};
+export type GearFace = {
+  finish: string;
+  ports: Port[];
+  controls: Control[];
+  screens?: Display[];
+  screwHeads?: ScrewHead[];
+};
+export type Gear = {
+  id: string;
+  manufacturer: string;
+  model: string;
+  description: string;
+  size: Dimensions3;
+  body: GearBody;
+  top: GearFace;
+  back: GearFace;
+  sources: Source[];
+};
+export type GearList = {
+  gear: Gear[];
+};
 export type LinkOrder = {
   rack?: string;
   notes: boolean;
@@ -581,6 +725,9 @@ export type Operations = {
   addVersion(request: VersionCopy, signal?: AbortSignal): Promise<PlanningState>;
   restorePlanning(signal?: AbortSignal): Promise<PlanningState>;
   loadLockedRack(signal?: AbortSignal): Promise<RackState>;
+  loadDesks(signal?: AbortSignal): Promise<DeskList>;
+  changeDesk(request: DeskChange, signal?: AbortSignal): Promise<ChangedDesk>;
+  loadGear(signal?: AbortSignal): Promise<GearList>;
   makeLink(request: LinkOrder, signal?: AbortSignal): Promise<Link>;
   readLink(request: LinkCode, signal?: AbortSignal): Promise<LinkedRack>;
   writePage(request: PageRequest, signal?: AbortSignal): Promise<Page>;
@@ -618,6 +765,13 @@ export const TRAVEL_LIMITS = { hp: { min: 42, max: 208 }, rows: { min: 1, max: 6
 export const FOLD_LIMITS = { rows: { min: 1, max: 3 }, tiltDeg: { max: 30 } } as const;
 /** The sizes a skiff is made in. */
 export const SKIFF_LIMITS = { hp: { min: 42, max: 168 }, rows: { min: 1, max: 2 }, depthMm: { min: 40, max: 90 } } as const;
+/** What a desk holds, how large it is, and the steps its things stand and turn in. */
+export const DESK_LIMITS = { racks: 8, things: 24, cables: 512, widthMm: { min: 2000, max: 3200 }, depthMm: { min: 900, max: 1400 } } as const;
+export const DESK_FORMAT = 1;
+export const DESK_GRID = { stepMm: 25, turnDeg: 15 } as const;
+/** The thing every desk has without holding it, and its jacks. */
+export const SPEAKERS = 'speakers';
+export const SPEAKER_PORTS = ['left', 'right'] as const;
 /** Parts of an address that carry a secret. */
 export const UNSAFE_QUERY_KEYS: readonly string[] = ['access_token', 'api_key', 'apikey', 'authorization', 'key', 'password', 'secret', 'signature', 'token'];
 /** The kind of control each type of hardware is for. */
@@ -652,6 +806,9 @@ export const wires: Record<OperationName, Wire> = {
   addVersion: { method: 'POST', path: 'planning/versions', fields: { revision: 'revision' }, blobs: [], reply: 'json', body: 'workspace', revision: true, changes: true },
   restorePlanning: { method: 'POST', path: 'planning/restore', fields: {  }, blobs: [], reply: 'json', body: 'workspace', revision: true, changes: true },
   loadLockedRack: { method: 'GET', path: 'planning/locked/project', fields: {  }, blobs: [], reply: 'json', revision: true },
+  loadDesks: { method: 'GET', path: 'desks', fields: {  }, blobs: [], reply: 'json' },
+  changeDesk: { method: 'POST', path: 'desks/change', fields: {  }, blobs: [], reply: 'json', changes: true },
+  loadGear: { method: 'GET', path: 'gear', fields: {  }, blobs: [], reply: 'json' },
   makeLink: { method: 'POST', path: 'link', fields: { rack: 'rack' }, blobs: [], reply: 'json' },
   readLink: { method: 'POST', path: 'link/read', fields: {  }, blobs: [], reply: 'json' },
   writePage: { method: 'POST', path: 'share/page', fields: { order: 'part,order', files: 'parts' }, blobs: [], reply: 'json' },
@@ -683,6 +840,9 @@ export function operationsOver(invoke: (operation: OperationName, request: objec
     addVersion: (request, signal) => invoke('addVersion', request, signal) as Promise<PlanningState>,
     restorePlanning: (signal) => invoke('restorePlanning', {}, signal) as Promise<PlanningState>,
     loadLockedRack: (signal) => invoke('loadLockedRack', {}, signal) as Promise<RackState>,
+    loadDesks: (signal) => invoke('loadDesks', {}, signal) as Promise<DeskList>,
+    changeDesk: (request, signal) => invoke('changeDesk', request, signal) as Promise<ChangedDesk>,
+    loadGear: (signal) => invoke('loadGear', {}, signal) as Promise<GearList>,
     makeLink: (request, signal) => invoke('makeLink', request, signal) as Promise<Link>,
     readLink: (request, signal) => invoke('readLink', request, signal) as Promise<LinkedRack>,
     writePage: (request, signal) => invoke('writePage', request, signal) as Promise<Page>,

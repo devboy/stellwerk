@@ -123,7 +123,8 @@ export function browserServer({
       await storage.commit({
         records: reply.records,
         pictures: reply.pictures,
-        forget: changes,
+        // The answers kept hold racks and their list, which no desk changes.
+        forget: changes && operation !== 'changeDesk',
         answers: value && answered ? { [answered]: { ...value, library: await site.library() } } : {},
       });
     }

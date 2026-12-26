@@ -1,0 +1,152 @@
+// Package gear is what stands beside racks: devices with a top to play and a back to plug into. Their faces are made of
+// the same jacks, controls and screens as a module, so they are checked, drawn and built by the same rules.
+package gear
+
+import (
+	"fmt"
+	"math"
+
+	"github.com/devboy/stellwerk/internal/project"
+)
+
+// Gear is one device in millimetres.
+type Gear struct {
+	// ID is "maker/model".
+	ID           string `json:"id"`
+	Manufacturer string `json:"manufacturer"`
+	Model        string `json:"model"`
+	// Description says in a few words what it is.
+	Description string `json:"description"`
+	// Size is what it takes up with everything that sticks out: knobs, jacks and feet.
+	Size    project.Dimensions3 `json:"size"`
+	Body    GearBody            `json:"body"`
+	Top     GearFace            `json:"top"`
+	Back    GearFace            `json:"back"`
+	Sources []project.Source    `json:"sources"`
+}
+
+// GearBody is the case alone, in few enough figures to build it from.
+type GearBody struct {
+	WidthMM float64 `json:"widthMm"`
+	DepthMM float64 `json:"depthMm"`
+	// HeightMM is that of the back, without the feet. FrontHeightMM is given where the top slopes down to the front.
+	HeightMM      float64 `json:"heightMm"`
+	FrontHeightMM float64 `json:"frontHeightMm,omitempty"`
+	// EdgeMM rounds the edges, CornerMM the corners seen from above.
+	EdgeMM   float64 `json:"edgeMm,omitempty"`
+	CornerMM float64 `json:"cornerMm,omitempty"`
+	FeetMM   float64 `json:"feetMm,omitempty"`
+	Color    string  `json:"color"`
+	// Finish is what it is made of; without one it is painted.
+	Finish project.Finish `json:"finish,omitempty"`
+}
+
+// GearFace is what a side of the case carries, measured from its top left corner as someone looking at it sees it: the
+// top from the front, the back from behind.
+type GearFace struct {
+	Finish     string              `json:"finish"`
+	Ports      []project.Port      `json:"ports"`
+	Controls   []project.Control   `json:"controls"`
+	Screens    []project.Display   `json:"screens,omitempty"`
+	ScrewHeads []project.ScrewHead `json:"screwHeads,omitempty"`
+}
+
+// Side is a face of a device.
+type Side string
+
+const (
+	Top  Side = "top"
+	Back Side = "back"
+)
+
+var sides = []Side{Top, Back}
+
+// Face is a side as the panel of a module, which is how everything that knows panels takes it.
+func (g Gear) Face(side Side) project.Definition {
+	face, height := g.Back, g.Body.HeightMM
+	if side == Top {
+		face, height = g.Top, g.Body.topMM()
+	}
+	screens, screws := face.Screens, []project.PointMm{}
+	return project.Definition{
+		ID: g.ID + "." + string(side), Manufacturer: g.Manufacturer, Model: g.Model,
+		HP: g.Body.WidthMM / project.HPMillimetres, PanelHeightMM: height,
+		Finish: face.Finish, Ports: face.Ports, Controls: face.Controls, Screens: &screens, ScrewHeads: face.ScrewHeads,
+		Screws: &screws, Sources: g.Sources,
+	}
+}
+
+// topMM is how deep the top is along its slope.
+func (b GearBody) topMM() float64 {
+	if b.FrontHeightMM == 0 {
+		return b.DepthMM
+	}
+	return math.Hypot(b.DepthMM, b.HeightMM-b.FrontHeightMM)
+}
+
+// Validate checks one device.
+func (g Gear) Validate() error {
+	b, s := g.Body, g.Size
+	if g.Description == "" || len(g.Sources) == 0 {
+		return fmt.Errorf("%s says what it is and where its figures are from", g.ID)
+	}
+	if !(b.WidthMM > 0 && b.DepthMM > 0 && b.HeightMM > 0 && b.FrontHeightMM >= 0 && b.FrontHeightMM <= b.HeightMM && b.EdgeMM >= 0 && b.CornerMM >= 0 && b.FeetMM >= 0) ||
+		2*b.EdgeMM > b.HeightMM || 2*b.CornerMM > min(b.WidthMM, b.DepthMM) || !project.ValidHexColor(b.Color) || !b.Finish.Valid() {
+		return fmt.Errorf("%s has an impossible body", g.ID)
+	}
+	if s.WidthMM < b.WidthMM || s.DepthMM < b.DepthMM || s.HeightMM < b.HeightMM+b.FeetMM || s.WidthMM > 1000 || s.DepthMM > 1000 || s.HeightMM > 1000 {
+		return fmt.Errorf("%s does not fit into its own size", g.ID)
+	}
+	ids := map[string]bool{}
+	for _, side := range sides {
+		face := g.Face(side)
+		if err := project.ValidateDefinition(face); err != nil {
+			return err
+		}
+		// A cable or a value names a jack or a control without its side.
+		for _, x := range face.Ports {
+			if ids["port "+x.ID] {
+				return fmt.Errorf("%s has two jacks %s", g.ID, x.ID)
+			}
+			ids["port "+x.ID] = true
+		}
+		for _, x := range face.Controls {
+			if ids["control "+x.ID] {
+				return fmt.Errorf("%s has two controls %s", g.ID, x.ID)
+			}
+			ids["control "+x.ID] = true
+		}
+	}
+	return nil
+}
+
+// ValidateValues checks settings against the controls of the device.
+func (g Gear) ValidateValues(values map[string]any) error {
+	left := len(values)
+	for _, side := range sides {
+		for _, control := range g.Face(side).Controls {
+			value, given := values[control.ID]
+			if !given {
+				continue
+			}
+			left--
+			if err := project.ValidateControlValue(control, value); err != nil {
+				return fmt.Errorf("%s: %w", control.Label, err)
+			}
+		}
+	}
+	if left > 0 {
+		return fmt.Errorf("the %s has no such control", g.Model)
+	}
+	return nil
+}
+
+// Catalog gives the gear there is.
+type Catalog interface {
+	Gear() ([]Gear, error)
+}
+
+// List is a catalog that is there already.
+type List []Gear
+
+func (l List) Gear() ([]Gear, error) { return l, nil }

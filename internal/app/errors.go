@@ -4,6 +4,7 @@ import (
 	"errors"
 
 	"github.com/devboy/stellwerk/internal/contract"
+	"github.com/devboy/stellwerk/internal/desk"
 	"github.com/devboy/stellwerk/internal/planning"
 	"github.com/devboy/stellwerk/internal/project"
 )
@@ -26,18 +27,22 @@ func classified(err error, storage string) error {
 		invalid  *project.InvalidProjectError
 		refused  *planning.InvalidError
 		damaged  *planning.DamagedError
+		misfit   *desk.InvalidError
+		lost     *desk.DamagedError
 	)
 	switch {
 	case errors.As(err, &known):
 		return known
-	case errors.As(err, &outdated), errors.As(err, &changed):
+	case errors.As(err, &outdated), errors.As(err, &changed), errors.Is(err, desk.ErrConflict):
 		return contract.Because(contract.Conflict, err)
 	case errors.Is(err, planning.ErrLocked):
 		return contract.Because(contract.Locked, err)
-	case errors.As(err, &invalid), errors.As(err, &refused):
+	case errors.As(err, &invalid), errors.As(err, &refused), errors.As(err, &misfit):
 		return contract.Because(contract.Invalid, err)
 	case errors.As(err, &damaged):
 		return &contract.Error{Kind: contract.Damaged, Message: err.Error(), Cause: damaged.Err}
+	case errors.As(err, &lost):
+		return &contract.Error{Kind: contract.Damaged, Message: err.Error(), Cause: lost.Err}
 	}
 	return &contract.Error{Kind: contract.Storage, Message: storage, Cause: err}
 }
