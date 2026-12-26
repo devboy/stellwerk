@@ -20,7 +20,8 @@ export type Choices = Record<string, { mode: 'create' | 'update'; targetId?: str
 
 /** A module file on its way in: looked into, decided module by module, then applied. */
 export function useBundleImport(project: Project, onApplyBundle: ApplyBundle) {
-  const listed = useListed(project.definitions);
+  // The sheet it stands on asks for the library when it is opened.
+  const listed = useListed(project.definitions, false);
   const [notice, setNotice] = useState('');
   const [bundle, setBundle] = useState<File | null>(null);
   const [preview, setPreview] = useState<BundlePreview | null>(null);

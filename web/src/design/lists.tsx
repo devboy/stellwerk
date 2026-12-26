@@ -1,4 +1,5 @@
 import {
+  useDeferredValue,
   useEffect,
   useId,
   useLayoutEffect,
@@ -116,7 +117,9 @@ export function Search<Item extends Result>({
     list = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState(''),
     [chosen, setChosen] = useState(0);
-  const items = useMemo(() => find(query), [find, query]),
+  // The letter shows at once; what a long list finds for it follows without holding up the next one.
+  const found = useDeferredValue(query);
+  const items = useMemo(() => find(found), [find, found]),
     index = Math.min(chosen, items.length - 1),
     aimed = items[index]?.key,
     listed = useMemo(() => items.map(({ key, forms }) => `${key} ${forms?.on ?? ''}`).join('\n'), [items]);
@@ -148,10 +151,13 @@ export function Search<Item extends Result>({
         : event.key === 'ArrowUp' || (event.key === 'ArrowLeft' && field?.selectionStart === 0)
           ? -1
           : 0;
-    const forms = event.key === 'Tab' && event.target instanceof HTMLInputElement ? items[index]?.forms : undefined;
-    if (by && items.length) setChosen((index + by + items.length) % items.length);
+    // A key that takes from the list means the list of what is in the field, also if that is not shown yet.
+    const current = found === query ? items : find(query),
+      at = Math.min(chosen, current.length - 1);
+    const forms = event.key === 'Tab' && event.target instanceof HTMLInputElement ? current[at]?.forms : undefined;
+    if (by && current.length) setChosen((at + by + current.length) % current.length);
     else if (forms) forms.choose((forms.on + (event.shiftKey ? -1 : 1) + forms.names.length) % forms.names.length);
-    else if (event.key === 'Enter' && items[index]) onPick(items[index]);
+    else if (event.key === 'Enter' && current[at]) onPick(current[at]);
     else if (event.key === 'Escape') onClose();
     else return;
     event.preventDefault();
@@ -219,7 +225,7 @@ export function Search<Item extends Result>({
           })}
         </div>
         {!items.length && (
-          <p className="k-search__nothing">{nothing?.(query) ?? `Nothing here is called “${query}”.`}</p>
+          <p className="k-search__nothing">{nothing?.(found) ?? `Nothing here is called “${found}”.`}</p>
         )}
       </div>
     </div>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { HintLine, Search, type Result } from '../design';
 import { loadModules, moduleInFull, useArrivals, useLibrary } from '../client/library';
 import type { Definition, Instance } from '../generated/contracts';
@@ -34,6 +34,29 @@ function turnedTo(found: FoundModule, turned: Turned): FoundModule {
     ...found,
     definition: chosen.panel.look,
     panels: found.panels.map(panel => ({ ...panel, on: panel.id === chosen.panel.id })),
+  };
+}
+
+/** What the views may ask of the search, as it is at that moment. */
+type Answers = { take(index: number): void; close(): void };
+
+// What the views get from the search is made out here: a function made while rendering would keep that render, the list
+// it was told before, and so every one before that.
+function foundModules(
+  asked: RefObject<Answers>,
+  found: Pick<FoundModules, 'instances' | 'chosen' | 'choose' | 'drawn'>,
+): FoundModules {
+  return { ...found, take: index => asked.current.take(index), close: () => asked.current.close() };
+}
+
+/** A module as it stands in front of the rack: in full as the rack or the library has it, or else as it is listed. */
+function drawnFrom(
+  held: readonly Definition[],
+  listed: ReadonlyMap<string, Definition>,
+): FoundModules['drawn'] {
+  return ({ definitionId, variant }) => {
+    const definition = moduleInFull(held, definitionId) ?? listed.get(definitionId);
+    return definition && withPanel(definition, variant);
   };
 }
 
@@ -99,6 +122,14 @@ export function ModuleSearch({ workbench }: { workbench: WorkbenchInside }) {
   const listed = useMemo(() => new Map(library.modules.map(module => [module.id, module])), [library.modules]);
   /** What is shown in front of the rack. Until a module is here in full, it stands there as its entry says. */
   const shown = useRef<{ items: readonly Row[]; chosen: number; choose(index: number): void }>(null);
+  const answers = useRef<Answers>({ take() {}, close() {} });
+  answers.current = {
+    take: index => {
+      const item = shown.current?.items[index];
+      if (item) take(item);
+    },
+    close: () => openSheet(null),
+  };
   const tellFound = () => {
     const last = shown.current;
     if (!last) return;
@@ -107,21 +138,14 @@ export function ModuleSearch({ workbench }: { workbench: WorkbenchInside }) {
       .slice(Math.max(0, chosen - AROUND), chosen + AROUND + 1)
       .flatMap(({ found }) => (inFull(found.definition.id) ? [] : [found.definition.id]));
     if (around.length) void loadModules(around);
-    const drawn: FoundModules['drawn'] = ({ definitionId, variant }) => {
-      const definition = inFull(definitionId) ?? listed.get(definitionId);
-      return definition && withPanel(definition, variant);
-    };
-    showFound({
-      instances: items.map(({ found }) => inFront(found)),
-      chosen,
-      drawn,
-      choose,
-      take: index => {
-        const item = items[index];
-        if (item) take(item);
-      },
-      close: () => openSheet(null),
-    });
+    showFound(
+      foundModules(answers, {
+        instances: items.map(({ found }) => inFront(found)),
+        chosen,
+        choose,
+        drawn: drawnFrom(project.definitions, listed),
+      }),
+    );
   };
   useEffect(tellFound, [arrivals]);
   return (

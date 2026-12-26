@@ -49,10 +49,12 @@ export function loadModules(ids: readonly string[]): Promise<unknown> {
   return Promise.all(ids.map(id => asked.get(id)));
 }
 
-/** The list of the library, empty until it is here. */
-export function useLibrary(): { modules: readonly Definition[]; here: boolean } {
+/** The list of the library, empty until it is here. It is only asked for once it is `wanted`, not at the start. */
+export function useLibrary(wanted = true): { modules: readonly Definition[]; here: boolean } {
   const modules = useSyncExternalStore(subscribe, () => listed);
-  useEffect(() => void listLibrary(), []);
+  useEffect(() => {
+    if (wanted) void listLibrary();
+  }, [wanted]);
   return { modules: modules ?? NONE, here: !!modules };
 }
 
@@ -60,7 +62,8 @@ export function useLibrary(): { modules: readonly Definition[]; here: boolean } 
 export const useArrivals = () => useSyncExternalStore(subscribe, () => arrived);
 
 /** Every module there is to see beside a rack that holds these. */
-export const useListed = (held: readonly Definition[]) => listedModules(held, useLibrary().modules);
+export const useListed = (held: readonly Definition[], wanted = true) =>
+  listedModules(held, useLibrary(wanted).modules);
 
 /** A module in full: as the rack holds it, or else as the library has it, once that is here. */
 export const moduleInFull = (held: readonly Definition[], id: string): Definition | undefined =>

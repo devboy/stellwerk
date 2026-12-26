@@ -46,7 +46,7 @@ export function LibraryOverlay({
     if (open) setPage(startOn);
   }, [open, startOn]);
   const [notice, setNotice] = useState('');
-  const listed = useListed(project.definitions);
+  const listed = useListed(project.definitions, open);
   const inLibrary = useMemo(() => listed.filter(({ standIn }) => !standIn), [listed]);
   useArrivals();
   const named = (id: string | null) => (id ? moduleInFull(project.definitions, id) : undefined);
