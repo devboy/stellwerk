@@ -15,7 +15,7 @@ const USUAL_CASE_TOP = 1300;
 /** Where the speakers stand beside a case of the usual width. */
 const USUAL_SPEAKER_X = 700;
 /** A picture narrower than this has no room beside the rack, so the poster hangs above it. */
-const NARROW = 1.25;
+export const NARROW = 1.25;
 
 export type Poster = SceneryPiece & {
   /** Hangs it where a picture of this aspect has it in sight. Returns whether it moved. */
