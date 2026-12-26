@@ -26,6 +26,8 @@ export type Studio = {
   /** Fades what of the room is in the way of a camera at `eye` that looks at `target`; without one, nothing is. */
   /** Returns which speakers are out of the picture. */
   look(view: { eye: THREE.Vector3; target: THREE.Vector3 } | null): boolean[];
+  /** Until the next look, everything that can fade is see-through. */
+  fadeAll(): void;
   dispose(): void;
 };
 
@@ -87,6 +89,7 @@ export function* buildStudio(layout: WorkspaceLayout, assets: StudioAssets): Gen
       else fade.clear(object);
       return speakers.gone();
     },
+    fadeAll: () => fade.half(object),
     inPicture(seen) {
       const layer = seen ? SEEN : UNSEEN;
       if (object.userData.layer === layer) return;

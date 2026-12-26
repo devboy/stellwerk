@@ -61,6 +61,10 @@ export function useDeskState(
     [onDesk, deleted, gear, footprints, racks, own, rack, rackName],
   );
   const parts = useMemo(() => partsOf(onDesk, racks, gear), [onDesk, racks, gear]);
+  /** A device the shipped gear does not know stays away, so only the gear as a whole is waited for. */
+  const coming = present(onDesk, rack, deleted).some(thing =>
+    thing.gear ? !catalog.length : !footprints.has(thing.rack!),
+  );
   /** The racks that could be put on the desk, with what they would take of it. */
   const offers = offered.flatMap(({ id, name }) => {
     const size = footprints.get(id)?.size;
@@ -71,6 +75,7 @@ export function useDeskState(
   });
   return {
     things: onDesk,
+    coming,
     standing,
     parts,
     racks,

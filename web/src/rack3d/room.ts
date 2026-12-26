@@ -38,6 +38,8 @@ export type Room = {
   showRoom(seen: boolean): void;
   /** Fades what of the room stands between the camera and the desk. Belongs before every picture. */
   look(camera: THREE.Camera, target: THREE.Vector3): boolean[];
+  /** Until the next look, everything that can fade is see-through, for a picture that is to meet all of it. */
+  fadeAll(): void;
   lighting(): RackLighting;
   /** Takes stock of what casts shadows after objects may have come, gone or changed shape. Returns whether any did. */
   collectShadowCasters(): boolean;
@@ -162,6 +164,9 @@ export function createRoom(
     // Plants that arrive later have to be seen like everything else, so nothing is left out before all of it is there.
     look(camera, target) {
       return (showStudio && studio?.look({ eye: camera.position, target })) || [];
+    },
+    fadeAll() {
+      if (showStudio) studio?.fadeAll();
     },
     showRoom(seen) {
       if (!showStudio || !studio) return;
