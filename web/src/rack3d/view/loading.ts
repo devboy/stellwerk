@@ -26,6 +26,10 @@ export type Loading = {
   /** What is left out when the room captures its reflections. */
   instruments: THREE.Object3D;
   room: Room;
+  /** Resolves once what stands on the desk can be built, or once it is not worth waiting for. */
+  desk(): Promise<void>;
+  /** Puts the prints that have arrived on all that stands. */
+  print(): Generator<void, void>;
   model: RackModel;
   surroundings: Surroundings;
   cables: CableLayer;
@@ -49,6 +53,8 @@ export async function loadRack({
   camera,
   instruments,
   room,
+  desk,
+  print,
   model,
   surroundings,
   cables,
@@ -85,6 +91,7 @@ export async function loadRack({
     else await new Promise(resolve => setTimeout(resolve, 3));
   };
 
+  await desk();
   await run(surroundings.arrange());
   const total = Math.max(1, outstanding()),
     reportPrints = () => {
@@ -115,7 +122,7 @@ export async function loadRack({
     await catchUp();
     reportPrints();
   }
-  await run(model.sync(false));
+  await run(print());
   if (stopped()) return;
   scene.updateMatrixWorld();
   room.collectShadowCasters();

@@ -119,6 +119,8 @@ export type SceneState = {
   pullsPlugs: boolean;
   /** Null or left out for one rack alone. */
   desk?: DeskScene | null;
+  /** The desk, or something that stands on it, is still being read. */
+  deskComing?: boolean;
   /** Where on the free desk the + stands, while it is offered. */
   plusAt?: DeskPoint | null;
   /** The pointer or the keyboard is at the +. */

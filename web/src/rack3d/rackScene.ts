@@ -11,6 +11,7 @@ import { createSignalDesk } from './view/signalDesk.ts';
 import { createFrameLoop, type FrameObserver } from './frameLoop.ts';
 import { gpuCaughtUp } from './gpuFence.ts';
 import type { LentScene } from './lentScene.ts';
+import { createPatience } from './patience.ts';
 import { createPointerInput, type HoverTarget } from './pointerInput.ts';
 import { rememberShaders } from './shaderMemory.ts';
 import { assembleRack } from './view/assembly.ts';
@@ -60,7 +61,7 @@ export type RackScene = {
   dispose(): void;
 };
 
-/** How long the opening flight waits for the whole room before it starts with what is there. */
+/** How long the opening flight waits for the desk and the whole room before it starts with what is there. */
 const FLIGHT_WAIT_MS = 3000;
 
 /**
@@ -435,9 +436,25 @@ export function createRackScene(
     due,
   );
   let pictured = false;
+  const patience = createPatience(FLIGHT_WAIT_MS),
+    flightAhead = () => active && props().animations && look.arrival.due();
+  let deskHere!: () => void,
+    deskMissed = false;
+  const deskArrival = new Promise<void>(resolve => (deskHere = resolve));
+  const heedDesk = () => {
+    if (!ownProps().deskComing) deskHere();
+  };
+  heedDesk();
   const loading: Loading = {
     breather,
     stopped: () => disposed,
+    async desk() {
+      if (flightAhead()) await patience(deskArrival);
+      deskMissed = !!ownProps().deskComing;
+    },
+    *print() {
+      for (const { unit } of things.standing()) yield* unit.sync(false);
+    },
     renderer,
     picture,
     scene,
@@ -465,7 +482,9 @@ export function createRackScene(
     if (disposed) return;
     loaded = true;
     director.refit();
-    const flies = active && props().animations && look.arrival.due();
+    // One that was not waited for to the end is built as soon as it is here.
+    if (deskMissed) void deskArrival.then(() => !disposed && requestSync());
+    const flies = flightAhead();
     if (!flies) skipArrival();
     let followed: Promise<void> | undefined;
     const follow = () =>
@@ -475,15 +494,16 @@ export function createRackScene(
         changed();
       }));
     // The flight shows all of the room, so it waits for it, though not for ever.
-    if (flies) await Promise.race([follow(), new Promise(resolve => setTimeout(resolve, FLIGHT_WAIT_MS))]);
+    if (flies) await patience(follow());
     if (disposed) return;
     room.updateReflections(instruments);
     do await gpuCaughtUp(renderer.getContext() as WebGL2RenderingContext);
     while (!disposed && frame.updateShadows());
     if (disposed) return;
     look.attention.follow(rig.camera);
-    // What is drawn for the first time costs most: the end of the flight and then its start, before either is seen.
-    if (sized) frame.draw();
+    // What is drawn for the first time costs most: the end of the flight and then its start, before either is seen. What
+    // only passes by on the way is drawn with the end.
+    if (sized) frame.draw(flies);
     if (flies) {
       await gpuCaughtUp(renderer.getContext() as WebGL2RenderingContext);
       if (disposed) return;
@@ -561,7 +581,10 @@ export function createRackScene(
   });
 
   return {
-    update: () => follow(ownProps()),
+    update() {
+      follow(ownProps());
+      heedDesk();
+    },
     followPress: pointer.followPress,
     views,
     watchFrames: loop.observe,

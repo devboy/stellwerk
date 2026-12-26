@@ -73,6 +73,8 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
   });
   /** The desk each rack stands on, by the rack's id. */
   const onDesk = new Map<string, string>();
+  /** The racks whose desk has been looked for. */
+  const sought = new Set<string>();
   const rackAtHand = () => hub.atHandId() ?? RACK_ID;
   const session = () => hub.atHand() as Session | null;
   const deskDocument = () => deskDocuments.get(onDesk.get(rackAtHand()) ?? '') ?? null;
@@ -112,6 +114,11 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
       await gather();
     } catch (cause) {
       page.set({ error: cause instanceof Error ? cause.message : String(cause) });
+    } finally {
+      if (!sought.has(rack)) {
+        sought.add(rack);
+        tell();
+      }
     }
   }
   /** Opens every rack that stands on the desk of the rack at hand, so that it is shown as it is and changes with it. */
@@ -284,6 +291,8 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
     deleted(racks: readonly string[]) {
       keepDeletions({ undo: racks });
     },
+    /** Whether the desk of the rack at hand has been looked for, so that having none means there is none. */
+    deskSought: () => sought.has(rackAtHand()),
     /** The desk of the rack at hand, or null while it has none. */
     desk: () => deskDocument()?.state() ?? null,
     others: beside,
