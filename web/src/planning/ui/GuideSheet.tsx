@@ -87,7 +87,11 @@ export function GuideSheet({
         ) : (
           <>
             {!listed.on && (
-              <GuideWords step={step} project={shown?.project ?? workbench.project} wholeNote={wholeNote.on} />
+              <GuideWords
+                step={step}
+                project={pair ? (shown?.project ?? workbench.project) : workbench.wiring.project}
+                wholeNote={wholeNote.on}
+              />
             )}
             {index === 0 && !listed.on && (
               <p className="guide__what k-small">
