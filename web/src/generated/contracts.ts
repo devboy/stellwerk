@@ -28,6 +28,7 @@ export type Port = {
   turnDeg?: number;
   nutColor?: string;
   socket?: string;
+  midiType?: 'A' | 'B' | 'switchable' | 'both';
   kept?: boolean;
 };
 export type PhysicalBinding = {

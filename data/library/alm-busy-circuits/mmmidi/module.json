@@ -28,6 +28,7 @@
       "yMm": 20,
       "direction": "in",
       "signal": "MIDI",
+      "midiType": "B",
       "diameterMm": 7.9, "nut": "hex", "turnDeg": 47
     },
     {

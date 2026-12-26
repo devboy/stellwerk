@@ -9,4 +9,3 @@
 .desk-offer small { color: var(--light-3); }
 .desk-plus { display: inline-flex; border-radius: 50%; opacity: 0.6; }
 .desk-plus:hover, .desk-plus:focus-within { opacity: 1; }
-.desk-plugs { color: var(--light-3); }

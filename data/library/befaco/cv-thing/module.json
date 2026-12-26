@@ -27,6 +27,7 @@
       "yMm": 14.99,
       "direction": "out",
       "signal": "MIDI",
+      "midiType": "A",
       "diameterMm": 9.4,
       "nutColor": "#c4202c",
       "nut": "slotted"

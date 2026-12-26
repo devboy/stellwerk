@@ -29,8 +29,10 @@ export type ThingView = {
 export type DeskCableView = DeskCable & {
   /** An end whose jack is gone: the cable lies loose beside that thing. */
   loose: Readonly<Record<CableSide, boolean>>;
-  /** As in "3.5 to 6.35 mm" where its two plugs differ, else null. */
-  plugs: string | null;
+  /** As in "MIDI, DIN to 3.5 mm TRS" or "3.5 to 6.35 mm", where there is something to say. */
+  words: string | null;
+  /** What deserves a second look about it, or null. */
+  hint: string | null;
 };
 
 /** A cable in the hand on a desk. While `plugged` is on another thing than the rack at hand, it is drawn from there. */

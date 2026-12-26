@@ -2925,6 +2925,7 @@
         "direction": "in",
         "physicalType": "jack",
         "signal": "MIDI",
+        "midiType": "A",
         "diameterMm": 5.6,
         "nut": "round",
         "nutColor": "#08080a"
@@ -2937,6 +2938,7 @@
         "direction": "out",
         "physicalType": "jack",
         "signal": "MIDI",
+        "midiType": "A",
         "diameterMm": 5.6,
         "nut": "round",
         "nutColor": "#08080a"

@@ -171,6 +171,7 @@
       "yMm": 16.0,
       "direction": "out",
       "signal": "MIDI",
+      "midiType": "B",
       "diameterMm": 8.6,
       "nut": "hex",
       "turnDeg": 45
@@ -182,6 +183,7 @@
       "yMm": 16.0,
       "direction": "out",
       "signal": "MIDI",
+      "midiType": "B",
       "diameterMm": 8.6,
       "nut": "hex",
       "turnDeg": 10

@@ -78,6 +78,7 @@
 .cable-menu__name { display: flex; flex-wrap: wrap; gap: 0 6px; font-weight: 600; }
 .cable-menu__name i { color: var(--light-3); font-style: normal; }
 .cable-menu__warning { color: var(--warn); }
+.cable-menu__plugs { color: var(--light-3); }
 .cable-menu__row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .cable-tags { display: grid; gap: var(--gap-2); }
 .cable-tags .cable-menu__row { gap: 6px 10px; }

@@ -29,6 +29,7 @@
       "yMm": 20.6,
       "direction": "out",
       "signal": "MIDI",
+      "midiType": "switchable",
       "diameterMm": 7.9,
       "nut": "hex",
       "turnDeg": 38

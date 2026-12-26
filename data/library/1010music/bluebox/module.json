@@ -246,6 +246,7 @@
       "yMm": 113.6,
       "direction": "in",
       "signal": "MIDI",
+      "midiType": "both",
       "diameterMm": 7.6
     },
     {

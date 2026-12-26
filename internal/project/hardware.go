@@ -26,6 +26,10 @@ func shapeOf(c Control) string {
 	return string(c.PhysicalType)
 }
 
+func validMidiType(p Port) bool {
+	return p.MidiType == "" || slices.Contains(p.MidiType.Values(), p.MidiType) && p.MIDI() && (p.Socket == "" || p.Socket == "6.35")
+}
+
 func validPortLook(p Port) bool {
 	// A socket with a shell of its own has no nut to colour and no sleeve.
 	own := p.Socket == "din" || p.Socket == "din-ring" || p.Socket == "bnc"

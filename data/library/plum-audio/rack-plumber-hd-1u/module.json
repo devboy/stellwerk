@@ -193,6 +193,7 @@
       "xMm": 105.0,
       "yMm": 26.1,
       "direction": "both",
+      "signal": "audio / MIDI",
       "diameterMm": 8.2,
       "nut": "slotted",
       "turnDeg": 40

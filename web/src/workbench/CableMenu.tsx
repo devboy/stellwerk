@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ColorRow } from './ColorRow';
 import { Button, Keys, TextField } from '../design';
-import { annotateCable, recolorCables, removeCables, unusualCable } from '../model/commands';
+import { annotateCable, recolorCables, removeCables, connectionWords, unusualCable } from '../model/commands';
 import { createNames } from '../model/names';
 import { joinedOutputs } from '../model/stacks';
 import type { Workbench } from './api';
@@ -33,6 +33,7 @@ export function CableMenu({
   const end = (side: 'from' | 'to') => `${names.place(cable[side])}`;
   const warning =
     one && (joinedOutputs(project)(cable.from) ? 'two outputs are joined here' : unusualCable(project, cable));
+  const plugs = one ? connectionWords(project, cable) : null;
   // Several cables have a colour here only if they all have the same one.
   const color = project.patch.connections
     .filter(({ id }) => cableIds.includes(id))
@@ -59,7 +60,9 @@ export function CableMenu({
     <div
       className="cable-menu k-solid k-ui"
       role="group"
-      aria-label={one ? `Cable ${end('from')} to ${end('to')}` : `${cableIds.length} cables`}
+      aria-label={
+        one ? [`Cable ${end('from')} to ${end('to')}`, plugs].filter(Boolean).join(', ') : `${cableIds.length} cables`
+      }
       data-testid="cable-menu"
     >
       {!one ? (
@@ -76,6 +79,7 @@ export function CableMenu({
             <i aria-hidden="true">→</i>
             <span>{end('to')}</span>
           </p>
+          {plugs && <p className="cable-menu__plugs">{plugs}</p>}
           {warning && <p className="cable-menu__warning">{warning[0]!.toUpperCase() + warning.slice(1)}</p>}
           {colors}
           {tags}

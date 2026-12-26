@@ -1,5 +1,10 @@
 package project
 
+import (
+	"slices"
+	"strings"
+)
+
 // The words and limits a project is written in. The TypeScript contract takes them from here.
 
 const (
@@ -180,3 +185,24 @@ type (
 func (Rotation) Values() []Rotation { return []Rotation{0, 180} }
 
 func (Orientation) Values() []Orientation { return []Orientation{0, 90, 180, 270} }
+
+// MidiType is how a MIDI jack that is no DIN socket is wired.
+type MidiType string
+
+const (
+	MidiTypeA          MidiType = "A"
+	MidiTypeB          MidiType = "B"
+	MidiTypeSwitchable MidiType = "switchable"
+	// MidiTypeBoth takes either by itself, without a switch.
+	MidiTypeBoth MidiType = "both"
+)
+
+func (MidiType) Values() []MidiType { return []MidiType{MidiTypeA, MidiTypeB, MidiTypeSwitchable, MidiTypeBoth} }
+
+// SignalMIDI is how a signal names MIDI, alone or beside others, as in "clock / MIDI". A USB socket stays "USB".
+const SignalMIDI = "MIDI"
+
+// MIDI reports whether the jack carries MIDI.
+func (p Port) MIDI() bool {
+	return slices.ContainsFunc(strings.Split(p.Signal, "/"), func(part string) bool { return strings.TrimSpace(part) == SignalMIDI })
+}

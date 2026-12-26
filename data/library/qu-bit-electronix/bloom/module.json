@@ -137,6 +137,7 @@
       "yMm": 99.52,
       "direction": "out",
       "signal": "MIDI",
+      "midiType": "A",
       "diameterMm": 9.4,
       "nut": "hex"
     },

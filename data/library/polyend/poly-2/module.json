@@ -247,6 +247,7 @@
       "yMm": 110.8,
       "direction": "in",
       "signal": "MIDI",
+      "midiType": "B",
       "diameterMm": 7.7,
       "nut": "round",
       "nutColor": "#17171a"
@@ -258,6 +259,7 @@
       "yMm": 110.8,
       "direction": "out",
       "signal": "MIDI",
+      "midiType": "B",
       "diameterMm": 7.7,
       "nut": "round",
       "nutColor": "#17171a"

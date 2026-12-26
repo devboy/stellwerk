@@ -1,6 +1,7 @@
 import type { Connection, Definition, Endpoint, Instance, Project } from '../generated/contracts';
 import { equalEndpoints, indexProject } from './projectIndex.ts';
 import { panelChoices, panelKept, panelOf } from './moduleLook.ts';
+import { cableHint, cableWords } from './cableWords.ts';
 
 export const PALETTE = ['#75e1ba', '#fd985f', '#83bbff', '#e7bb68', '#c6a3fb', '#fa82a2', '#7fd8e8'];
 
@@ -65,30 +66,15 @@ export function endpointInfo(project: Project, endpoint: Endpoint) {
   return { definition, port, text: `${definition?.model ?? endpoint.instanceId} / ${port?.label ?? endpoint.portId}` };
 }
 
-/** What a jack's signal stands for: pitch is a CV, and triggers and clocks are gates. */
-const signalFamilies = (signal: string) =>
-  signal
-    .toLowerCase()
-    .split('/')
-    .map(part =>
-      part
-        .trim()
-        .replace('pitch cv', 'cv')
-        .replace(/^(trigger|clock)$/, 'gate'),
-    );
-
 /** What deserves a second look before patching a cable physically, or null. */
-export function unusualCable(project: Project, { from, to }: Pick<Connection, 'from' | 'to'>): string | null {
-  const source = endpointInfo(project, from).port,
-    target = endpointInfo(project, to).port;
-  if (source?.direction === 'out' && target?.direction === 'out') return 'unusual: both jacks are outputs';
-  if (source?.direction === 'in' && target?.direction === 'in') return 'unusual: both jacks are inputs';
-  if (source?.direction === 'in' || target?.direction === 'out') return 'check the jack directions';
-  if (!source?.signal || !target?.signal) return null;
-  const taken = signalFamilies(target.signal);
-  return signalFamilies(source.signal).some(kind => taken.includes(kind))
-    ? null
-    : `check levels: ${source.signal} → ${target.signal}`;
+export const unusualCable = (project: Project, { from, to }: Pick<Connection, 'from' | 'to'>): string | null =>
+  cableHint(endpointInfo(project, from).port, endpointInfo(project, to).port);
+
+/** What is to be said about the plugs of a cable in a rack, or null. */
+export function connectionWords(project: Project, { from, to }: Pick<Connection, 'from' | 'to'>): string | null {
+  const a = endpointInfo(project, from).port,
+    b = endpointInfo(project, to).port;
+  return a && b ? cableWords(a, b) : null;
 }
 
 /** The colour the next new cable gets. */
