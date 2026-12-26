@@ -67,7 +67,7 @@ export function useDesk(options: Options) {
   const say = (text: string) => notify({ text });
   const change = (ops: DeskOp[], title: string) => changeDesk(operations => operations.changeDesk(ops, title));
 
-  const { chosen, choose } = useChosen(selected, rack);
+  const { chosen, choose, chooseComing } = useChosen(selected, rack);
   const choosing = sheet === DESK_CHOICE || sheet === 'search';
   const state = useDeskState(desk, store.otherRacks, rack, project, rackName, choosing, sheet === DESK_CHOICE);
   const { things, standing, parts, gear, atHand } = state;
@@ -113,11 +113,6 @@ export function useDesk(options: Options) {
     choose({ on: 'thing', thing });
     thingHand.take(thing, grip);
   };
-  const takeAway = (id: string) => {
-    thingHand.putBack();
-    choose(null);
-    void changes.takeAway(id);
-  };
   const removeCable = (id: string) => {
     choose(null);
     void changes.removeCable(id);
@@ -138,7 +133,28 @@ export function useDesk(options: Options) {
   const openRack = (thing: string) => {
     const there = standing.find(item => item.thing.id === thing),
       id = there?.thing.rack;
-    if (id) void store.open(id === RACK_ID ? null : { rack: id, name: there.name });
+    return id ? store.open(id === RACK_ID ? null : { rack: id, name: there.name }) : Promise.resolve(false);
+  };
+  /** Brings a rack to hand and chooses it, so that it can be moved and taken away like any other thing. */
+  const bring = (thing: string) => {
+    chooseComing(thing);
+    void openRack(thing);
+  };
+  /** Another rack than this one on the desk; the last rack stays, as a desk is only found by one of its racks. */
+  const otherRack = (than: string) => standing.find(({ thing }) => thing.rack && thing.id !== than)?.thing.id;
+  const canTakeAway = (id: string) => {
+    const item = standing.find(other => other.thing.id === id);
+    return !!item && (!item.thing.rack || !!otherRack(id));
+  };
+  const takeAway = (id: string) => {
+    if (!canTakeAway(id)) return;
+    thingHand.putBack();
+    choose(null);
+    const next = id === atHand ? otherRack(id) : undefined;
+    // The rack at hand leaves its desk first, and another one of that desk comes to hand.
+    void changes.takeAway(id).then(done => {
+      if (done && next) void openRack(next);
+    });
   };
   const arrived = (made: Promise<string | null>) =>
     void made.then(id => {
@@ -168,7 +184,7 @@ export function useDesk(options: Options) {
       case 'miss':
         return hand.missJack();
       case 'open':
-        return openRack(meaning.thing);
+        return bring(meaning.thing);
       case 'choose':
         return choose(meaning.chosen);
       case 'click-control': {
@@ -271,7 +287,8 @@ export function useDesk(options: Options) {
       },
       take: thing => take(thing, null),
       takeAway,
-      openRack,
+      canTakeAway,
+      openRack: bring,
       nudge: thingHand.nudge,
       turnThing: thingHand.turn,
       put: () => void thingHand.put(),
@@ -310,7 +327,9 @@ export function useDesk(options: Options) {
         <DeskMenus
           cable={lines.find(({ id }) => id === chosenCable?.id)}
           thing={
-            chosen?.on === 'thing' && chosenThing ? { id: chosenThing.thing.id, name: chosenThing.name } : undefined
+            chosen?.on === 'thing' && chosenThing
+              ? { id: chosenThing.thing.id, name: chosenThing.name, leaves: canTakeAway(chosenThing.thing.id) }
+              : undefined
           }
           name={name}
           writing={!!noting && noting === chosenCable?.id}

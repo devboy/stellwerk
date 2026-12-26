@@ -12,6 +12,7 @@ import { scoped, unscoped } from '../../model/desk/ends.ts';
 import { endpointOf } from './deskEnds.ts';
 import type { DeskThings } from './deskThings.ts';
 import type { SpeakerJacks } from './speakerJacks.ts';
+import { createThingBodies } from './thingBodies.ts';
 import type { Surroundings } from './surroundings.ts';
 
 const PICK_SLOP_PX = 7;
@@ -85,7 +86,8 @@ export function createDeskPointer({
   leftRack,
   cameraTaken,
 }: DeskPointerParts): DeskPointer {
-  const others = createPicker();
+  const others = createPicker(),
+    bodies = createThingBodies(things);
   let press: Press | null = null,
     /** A press on nothing at all, which the desk hears of too. */
     beside: { x: number; y: number } | null = null,
@@ -166,7 +168,13 @@ export function createDeskPointer({
       cable = cableTarget(shown, ray, Math.min(own, panel?.distance ?? Infinity, others.blockerDistance(ray))),
       // A jack or a knob is small and wanted; a cable goes before the face it lies on.
       found = panel && panel.target.on !== 'thing' ? panel : (cable ?? panel);
-    return found && found.distance <= own + DEPTH_TOLERANCE_MM ? found : null;
+    if (found && found.target.on !== 'thing') return found.distance <= own + DEPTH_TOLERANCE_MM ? found : null;
+    // Every side of a thing is that thing, also where nothing is printed; the case at hand hides what is behind it.
+    const near = bodies.hit(ray, distance => reach() * distance),
+      body: Hit | null = near && { target: { on: 'thing', thing: near.thing }, distance: near.distance },
+      nearest = body && (!found || body.distance < found.distance) ? body : found,
+      front = Math.min(own, picker.blockerDistance(ray));
+    return nearest && nearest.distance <= front + DEPTH_TOLERANCE_MM ? nearest : null;
   };
   /** Whether the ray meets nothing of the rack at hand either. */
   const free = (ray: THREE.Ray) => !picker.surfaces(ray).length && picker.blockerDistance(ray) === Infinity;
@@ -210,6 +218,7 @@ export function createDeskPointer({
       others.setPanels(panels);
       // What the rack at hand hides of the others is hidden from the pointer too.
       others.setBlockers(shown ? things.standing().flatMap(({ unit }) => unit.blockers()) : []);
+      bodies.refresh();
     },
     carry(ray) {
       const wanted = onTop(ray);
@@ -259,7 +268,9 @@ export function createDeskPointer({
           point(found?.target ?? null);
           if (!found) return false;
           if (cableInHand()) aimHand(ray, jackOf(shown, found.target));
-          canvas.style.cursor = cableInHand() && found.target.on !== 'jack' ? 'default' : 'pointer';
+          // As on the rack: over a body the cursor is the plain one, over what is clicked at a point the hand.
+          const plain = found.target.on === 'thing' || (cableInHand() && found.target.on !== 'jack');
+          canvas.style.cursor = plain ? 'default' : 'pointer';
           return true;
         }
         case 'pointerup': {

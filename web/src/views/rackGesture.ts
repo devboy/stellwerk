@@ -126,7 +126,7 @@ export function cursorOver(target: RackTarget, hand: HandFull): RackCursor {
     return target.on === 'jack' || target.on === 'plug' ? 'crosshair' : target.on === 'holder' ? 'pointer' : 'default';
   return target.on === 'plug' || target.on === 'holder' || deskPlug(target)
     ? 'grab'
-    : target.on === 'panel' || target.on === 'nothing'
+    : target.on === 'panel' || target.on === 'nothing' || (target.on === 'desk' && target.at.on === 'thing')
       ? 'default'
       : 'pointer';
 }

@@ -37,7 +37,7 @@ export function meaningOfClick(target: DeskTarget, now: Situation): ClickMeaning
     case 'thing': {
       const thing = now.thing(target.thing);
       if (thing?.rack && thing.rack !== now.rack) return { do: 'open', thing: thing.id };
-      return { do: 'choose', chosen: thing?.gear ? { on: 'thing', thing: thing.id } : null };
+      return { do: 'choose', chosen: thing ? { on: 'thing', thing: thing.id } : null };
     }
     case 'jack':
       return { do: 'choose', chosen: { on: 'jack', thing: target.thing, id: target.id } };

@@ -86,6 +86,10 @@ const DeskThing = memo(function DeskThing({
         onClick({ on: 'thing', thing: id }, event.shiftKey);
       }}
     >
+      {/* All of its outline is the thing, the gaps between its faces too. */}
+      {id !== SPEAKERS && (
+        <rect {...(other.kind === 'gear' ? other.layout.extent : other.layout.caseBounds)} fill="transparent" />
+      )}
       {other.kind === 'gear' && id === SPEAKERS ? (
         other.layout.parts.map(part => (
           <SpeakerView key={part.side} part={part} chosen={chosen?.id === part.side} activate={activate} />

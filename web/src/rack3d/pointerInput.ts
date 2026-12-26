@@ -52,6 +52,8 @@ export type PointerWorld = {
   onCarry(ray: THREE.Ray): void;
   /** Where the ray holds a module that stands in a row, or null beside it. */
   gripOn(ray: THREE.Ray, instanceId: string): Point | null;
+  /** Whether the ray meets the case of the rack at hand. */
+  hitsCase(ray: THREE.Ray): boolean;
   /** A second click where there is nothing to act on. */
   onDoubleClickBeside(ray: THREE.Ray): void;
   /** The cable in hand was just plugged in here. */
@@ -115,7 +117,12 @@ export function createPointerInput(world: PointerWorld): PointerInput {
         onPlug: desk.target.on === 'plug',
         hover: null,
       };
-    return aimAlong(world, ray, shift && selectedCableIds.size > 0, dragged);
+    const aimed = aimAlong(world, ray, shift && selectedCableIds.size > 0, dragged),
+      atHand = world.props().desk?.atHand;
+    // On a desk the case of the rack at hand is that rack, as the body of a device is that device.
+    return aimed.target.on === 'nothing' && atHand && hand() === 'empty' && world.hitsCase(ray)
+      ? { ...aimed, target: { on: 'desk', at: { on: 'thing', thing: atHand } } }
+      : aimed;
   };
 
   /** Shows what the pointer is on, with a cable in the hand or none. */

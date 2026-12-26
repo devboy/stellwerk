@@ -75,6 +75,9 @@ export function whyNot(wanted: Standing, standing: readonly Standing[]): string 
     hit = others.find(other => outlinesOf(other).some(taken => own.some(part => !fits(part, taken))));
   if (hit) return `Too close to the ${hit.name}`;
   if (!others.length) return null;
-  const [first, ...rest] = [...others.flatMap(outlinesOf), ...own].map(rectAround);
+  // The desk is measured from the first thing, also while that is the one being moved.
+  const known = standing.some(({ thing }) => thing.id === wanted.thing.id),
+    all = known ? standing.map(item => (item.thing.id === wanted.thing.id ? wanted : item)) : [...standing, wanted],
+    [first, ...rest] = all.flatMap(outlinesOf).map(rectAround);
   return fitsDesk(first!, rest, (first!.minX + first!.maxX) / 2) ? null : 'The desk does not reach that far';
 }
