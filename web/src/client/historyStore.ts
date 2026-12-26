@@ -6,7 +6,8 @@ export type KeptHistory = {
   project: Project;
   past: Project[];
   future: Project[];
-  /** By the state undo or redo goes to, what a file brought with that step. Missing in histories of older versions. */
+  /** By the state undo or redo goes to: what that step is called, and what a file brought with it. Older histories lack them. */
+  titles?: Map<Project, string>;
   arrived?: Map<Project, readonly string[]>;
 };
 

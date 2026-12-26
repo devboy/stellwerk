@@ -25,6 +25,8 @@ export type CableStand = {
   /** Lets the holder get to its place and the cables lift and swing out. Returns false once everything is still. */
   step(seconds: number, animated: boolean): boolean;
   bounds(): THREE.Box3;
+  /** It stands on its own post beside the case, so a picture of the case alone would cut it. */
+  apart(): boolean;
   obstacle(): Obstacle;
   dispose(): void;
 };
@@ -442,6 +444,7 @@ export function createCableStand(colors: readonly string[]): CableStand {
       return moving || travels;
     },
     bounds: () => box.clone(),
+    apart: () => post.parent === object,
     obstacle() {
       const { x, y, z } = place;
       return boxSolid(
