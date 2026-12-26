@@ -1,4 +1,5 @@
 import { backend } from '../../backend';
+import { takeOver as stepsOfDesk } from '../../model/desk/takeOver';
 import type { Project, RackVersion } from '../../generated/contracts';
 import { sameContent } from '../../model/preserveProjectReferences';
 import { download } from '../../workbench/fileActions';
@@ -34,6 +35,7 @@ type RackActions = Pick<
   | 'showKnown'
   | 'takeFile'
   | 'keepLinked'
+  | 'keepLinkedDesk'
   | 'rename'
   | 'remove'
   | 'restore'
@@ -158,6 +160,28 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
           id = await store.adopt(link, wanted);
         if (!(await show({ id, name: wanted, createdAt: '' }))) return false;
         say(`${wanted} is in your racks now`);
+        return true;
+      }),
+    keepLinkedDesk: (link, { desk, racks }) =>
+      attempt(async () => {
+        const here = new Map<string, string>(),
+          others = [...versions(workspace)];
+        for (const { rack: member } of desk.things) {
+          if (!member) continue;
+          const name = freeAmong(racks[member]!.name, others);
+          here.set(member, await store.adopt(link, name, member));
+          others.push({ id: here.get(member)!, name, createdAt: '' });
+        }
+        const [first] = here.values();
+        // A desk that arrives keeps no id of its own: the first desk of everybody is called alike.
+        await backend().changeDesk({
+          id: crypto.randomUUID(),
+          desk: `on-${first}`.slice(0, 64),
+          base: '',
+          ops: stepsOfDesk(desk, here),
+        });
+        if (!(await show(others.find(({ id }) => id === first)!))) return false;
+        say('The desk is yours now');
         return true;
       }),
     rename: (id, name) =>

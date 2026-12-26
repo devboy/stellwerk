@@ -49,8 +49,8 @@ export const importedVersion = async (
 ) => revised(await backend().addVersion({ fromId, name, case: inCase, csv, choices, revision: etag }));
 
 /** Saves the rack of a share link as a version of its own. */
-export const linkedVersion = async (link: string, name: string, etag: string) =>
-  revised(await backend().addVersion({ fromId: '', link, name, revision: etag }));
+export const linkedVersion = async (link: string, name: string, etag: string, member = '') =>
+  revised(await backend().addVersion({ fromId: '', link, member, name, revision: etag }));
 
 /** The content of a version with its revision, without opening it. */
 export async function loadVersionState(id: string): Promise<{ project: Project; etag: string }> {

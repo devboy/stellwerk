@@ -36,18 +36,11 @@ func (a App) SaveDeskFile(_ context.Context, q contract.DeskQuery) (contract.Fil
 	if a.ports.Versions == nil || a.ports.Pictures == nil {
 		return contract.File{}, unsupported(noVersions)
 	}
-	if a.ports.Desks == nil {
-		return contract.File{}, unsupported(noDesks)
-	}
-	desks, err := a.ports.Desks.Kept()
+	d, err := a.keptDesk(q.Desk)
 	if err != nil {
-		return contract.File{}, classifyPlanning(err)
+		return contract.File{}, err
 	}
-	at := slices.IndexFunc(desks, func(d desk.Desk) bool { return d.ID == q.Desk })
-	if at < 0 {
-		return contract.File{}, contract.Refuse(contract.Invalid, "There is no such desk.")
-	}
-	table := archive.Table{Desk: desks[at], Racks: map[string]archive.Rack{}}
+	table := archive.Table{Desk: d, Racks: map[string]archive.Rack{}}
 	racks, names := []project.Project{}, []string{}
 	for _, thing := range table.Desk.Things {
 		if thing.Rack == "" {
@@ -65,6 +58,22 @@ func (a App) SaveDeskFile(_ context.Context, q contract.DeskQuery) (contract.Fil
 		name = "Desk " + strings.Join(names, " ")
 	}
 	return a.packed(archive.Archive{Kind: archive.KindDesk, Table: &table}, racks, fileName(name), time.Now())
+}
+
+// keptDesk is a desk worth handing on, by its id.
+func (a App) keptDesk(id string) (desk.Desk, error) {
+	if a.ports.Desks == nil {
+		return desk.Desk{}, unsupported(noDesks)
+	}
+	desks, err := a.ports.Desks.Kept()
+	if err != nil {
+		return desk.Desk{}, classifyPlanning(err)
+	}
+	at := slices.IndexFunc(desks, func(d desk.Desk) bool { return d.ID == id })
+	if at < 0 {
+		return desk.Desk{}, contract.Refuse(contract.Invalid, "There is no such desk.")
+	}
+	return desks[at], nil
 }
 
 // leaving is a rack as it goes into a file, with this state noted on its passport.

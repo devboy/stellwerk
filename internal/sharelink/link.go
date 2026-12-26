@@ -10,8 +10,10 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
 	"math"
 	"slices"
+	"strconv"
 	"strings"
 	"unicode/utf8"
 
@@ -20,9 +22,11 @@ import (
 )
 
 // Format is the newest version of what a link says. A link begins with the oldest one that can say all of it, so that
-// only a rack with 1U rows needs a reader that knows them.
+// only a rack with 1U rows, or a desk, needs a reader that knows them.
 const (
-	Format      = 2
+	Format      = 3
+	deskFormat  = 3
+	rackFormat  = 2
 	plainFormat = 1
 )
 
@@ -127,6 +131,17 @@ func defaultPlain(status string) string {
 // others travel as stand-ins, and are named. Notes on modules, cables and tags only travel if asked for, and sources
 // never do.
 func Encode(p project.Project, published library.Library, notes bool) (code string, standIns []string, err error) {
+	out, standIns := contentOf(p, published, notes, nil)
+	code, err = seal(formatOf(p.Case), out)
+	if err != nil {
+		return "", nil, err
+	}
+	slices.Sort(standIns)
+	return code, standIns, nil
+}
+
+// contentOf is what a link says of a rack. elsewhere are the jacks by instance that cables from outside the rack end in.
+func contentOf(p project.Project, published library.Library, notes bool, elsewhere map[string][]string) (out content, standIns []string) {
 	definitions := map[string]project.Definition{}
 	for _, d := range p.Definitions {
 		definitions[d.ID] = d
@@ -141,7 +156,7 @@ func Encode(p project.Project, published library.Library, notes bool) (code stri
 		}
 		return text
 	}
-	out := content{Name: p.Name, Modules: []module{}, Instances: []instance{}, Case: bare(p.Case)}
+	out = content{Name: p.Name, Modules: []module{}, Instances: []instance{}, Case: bare(p.Case)}
 
 	rows := map[string]int{}
 	for i, r := range p.Case.Rows {
@@ -157,10 +172,19 @@ func Encode(p project.Project, published library.Library, notes bool) (code stri
 	for _, x := range p.Instances {
 		of[x.ID] = x.DefinitionID
 	}
+	ends := maps.Clone(elsewhere)
+	if ends == nil {
+		ends = map[string][]string{}
+	}
 	for _, c := range p.Patch.Connections {
 		for _, e := range []project.Endpoint{c.From, c.To} {
-			plugged[e.InstanceID] = append(plugged[e.InstanceID], e.PortID)
-			used[of[e.InstanceID]+" "+e.PortID] = true
+			ends[e.InstanceID] = append(ends[e.InstanceID], e.PortID)
+		}
+	}
+	for instance, ports := range ends {
+		plugged[instance] = ports
+		for _, port := range ports {
+			used[of[instance]+" "+port] = true
 		}
 	}
 
@@ -221,28 +245,32 @@ func Encode(p project.Project, published library.Library, notes bool) (code stri
 		out.Tags = append(out.Tags, sent)
 	}
 
-	data, err := json.Marshal(out)
+	return out, standIns
+}
+
+// seal packs what a link says behind the number of the format it takes.
+func seal(format int, said any) (string, error) {
+	data, err := json.Marshal(said)
 	if err != nil {
-		return "", nil, err
+		return "", err
 	}
 	var packed bytes.Buffer
 	writer, err := flate.NewWriter(&packed, flate.BestCompression)
 	if err != nil {
-		return "", nil, err
+		return "", err
 	}
 	if _, err := writer.Write(data); err != nil {
-		return "", nil, err
+		return "", err
 	}
 	if err := writer.Close(); err != nil {
-		return "", nil, err
+		return "", err
 	}
-	slices.Sort(standIns)
-	return fmt.Sprintf("%d.%s", formatOf(p.Case), base64.RawURLEncoding.EncodeToString(packed.Bytes())), standIns, nil
+	return fmt.Sprintf("%d.%s", format, base64.RawURLEncoding.EncodeToString(packed.Bytes())), nil
 }
 
 func formatOf(c project.Case) int {
 	if c.NeedsNewerFormat() {
-		return Format
+		return rackFormat
 	}
 	return plainFormat
 }
@@ -267,38 +295,57 @@ func hasPorts(d project.Definition, ids []string) bool {
 	return true
 }
 
-func unpack(code string) (content, error) {
-	var out content
+// open takes the format of a link and what it says out of its code.
+func open(code string) (format int, data []byte, err error) {
 	if len(code) > maxCode {
-		return out, ErrBroken
+		return 0, nil, ErrBroken
 	}
 	version, packed, ok := strings.Cut(code, ".")
-	if !ok || version == "" || len(version) > 6 || strings.TrimLeft(version, "0123456789") != "" {
-		return out, ErrBroken
+	if !ok || version == "" || len(version) > 6 || strings.TrimLeft(version, "0123456789") != "" || version[0] == '0' {
+		return 0, nil, ErrBroken
 	}
-	if version != fmt.Sprint(plainFormat) && version != fmt.Sprint(Format) {
-		if version > fmt.Sprint(Format) || len(version) > 1 {
-			return out, ErrNewer
-		}
-		return out, ErrBroken
+	format, err = strconv.Atoi(version)
+	if err != nil {
+		return 0, nil, ErrBroken
+	}
+	if format > Format {
+		return 0, nil, ErrNewer
 	}
 	compressed, err := base64.RawURLEncoding.Strict().DecodeString(packed)
 	if err != nil {
-		return out, ErrBroken
+		return 0, nil, ErrBroken
 	}
-	data, err := io.ReadAll(io.LimitReader(flate.NewReader(bytes.NewReader(compressed)), maxContent+1))
+	data, err = io.ReadAll(io.LimitReader(flate.NewReader(bytes.NewReader(compressed)), maxContent+1))
 	if err != nil || len(data) > maxContent {
-		return out, ErrBroken
+		return 0, nil, ErrBroken
 	}
+	return format, data, nil
+}
+
+// read fills into with what a link says. A field it does not know is refused.
+func read(data []byte, into any) error {
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
-	if err := decoder.Decode(&out); err != nil {
-		return out, ErrBroken
+	if err := decoder.Decode(into); err != nil {
+		return ErrBroken
 	}
 	if _, err := decoder.Token(); err != io.EOF {
+		return ErrBroken
+	}
+	return nil
+}
+
+// unpack is what the link of one rack says.
+func unpack(code string) (content, error) {
+	var out content
+	format, data, err := open(code)
+	if err != nil {
+		return out, err
+	}
+	if format == deskFormat {
 		return out, ErrBroken
 	}
-	return out, nil
+	return out, read(data, &out)
 }
 
 // bounded reports whether the parts of a link are few and short enough.
@@ -344,12 +391,22 @@ func (c content) bounded() bool {
 
 // Modules names the modules a link speaks of; none for a link that cannot be read.
 func Modules(code string) []string {
-	in, err := unpack(code)
-	if err != nil || !in.bounded() {
-		return nil
+	var listed []module
+	if IsDesk(code) {
+		in, err := unpackTable(code)
+		if err != nil {
+			return nil
+		}
+		listed = in.Modules
+	} else {
+		in, err := unpack(code)
+		if err != nil || !in.bounded() {
+			return nil
+		}
+		listed = in.Modules
 	}
-	ids := make([]string, len(in.Modules))
-	for i, m := range in.Modules {
+	ids := make([]string, len(listed))
+	for i, m := range listed {
 		ids[i] = m.ID
 	}
 	return ids
@@ -362,6 +419,11 @@ func Decode(code string, have library.Library) (project.Project, []string, error
 	if err != nil {
 		return project.Project{}, nil, err
 	}
+	return rackOf(in, have)
+}
+
+// rackOf is the rack a link speaks of, built over the modules at hand.
+func rackOf(in content, have library.Library) (project.Project, []string, error) {
 	if !in.bounded() {
 		return project.Project{}, nil, ErrBroken
 	}

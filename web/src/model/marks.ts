@@ -1,4 +1,4 @@
-import type { Project } from '../generated/contracts.ts';
+import type { LinkedTable, Project } from '../generated/contracts.ts';
 
 // How a project that is only being looked at is said to the views.
 
@@ -7,4 +7,10 @@ export type RackMark = { kind: 'added' | 'removed' | 'moved' } & (
   { rowId: string; xHp: number; hp: number; label: string } | { cableId: string }
 );
 
-export type Shown = { project: Project; marks: readonly RackMark[]; name: string };
+export type Shown = {
+  project: Project;
+  marks: readonly RackMark[];
+  name: string;
+  /** The desk it stands on, if it comes with one; `project` is then the rack of it that is looked at closely. */
+  table?: LinkedTable;
+};

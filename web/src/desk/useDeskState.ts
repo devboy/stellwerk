@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { backend } from '../backend/index.ts';
 import { useGear } from '../client/gear.ts';
-import type { Desk, Gear, Project, Thing } from '../generated/contracts.ts';
-import type { DeskParts } from '../model/desk/cables.ts';
+import type { Desk, Project, Thing } from '../generated/contracts.ts';
 import { RACK_ID } from '../planning/model/workspace.ts';
-import { inMillimetres, type Standing } from './layout.ts';
+import { partsOf, standingOf } from './layout.ts';
 import { OTHER_RACKS } from './switches.ts';
 import { useFootprints } from './useFootprints.ts';
 import { useOwnRacks } from './useOwnRacks.ts';
@@ -51,20 +50,10 @@ export function useDeskState(
     [atHand, things, rack],
   );
   const standing = useMemo(
-    (): readonly Standing[] =>
-      onDesk.flatMap(thing => {
-        const device = thing.gear ? gear.get(thing.gear) : undefined,
-          size = device ? { width: device.size.widthMm, depth: device.size.depthMm } : footprints.get(thing.rack ?? '');
-        if (!size) return [];
-        const name = device?.model ?? (thing.rack === rack ? rackName : (racks.get(thing.rack!)?.name ?? ''));
-        return [{ thing, name, size, place: inMillimetres(thing.place) }];
-      }),
+    () => standingOf(onDesk, gear, footprints, id => (id === rack ? rackName : (racks.get(id)?.name ?? ''))),
     [onDesk, gear, footprints, racks, rack, rackName],
   );
-  const parts = useMemo(
-    (): DeskParts => ({ things: onDesk, project: id => racks.get(id), gear: (id): Gear | undefined => gear.get(id) }),
-    [onDesk, racks, gear],
-  );
+  const parts = useMemo(() => partsOf(onDesk, racks, gear), [onDesk, racks, gear]);
   /** The racks that could be put on the desk, with what they would take of it. */
   const offers = offered.flatMap(({ id, name }) => {
     const size = footprints.get(id);

@@ -158,6 +158,8 @@ export interface Workbench {
 
   /** Null for the live rack. Opening another one empties the hand and the selection. */
   document: Document | null;
+  /** The desk in view if more than the open rack stands on it, else null. */
+  deskId: string | null;
   openDocument(document: Document | null): Promise<boolean>;
   /** Loads the open document again after the server has changed it. */
   reload(): Promise<unknown>;
