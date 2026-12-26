@@ -16,6 +16,10 @@ export const placeAt = (place: Place, { x, z }: Point): Place => ({ ...place, x:
 
 export type Standing = { thing: Thing; name: string; place: Place } & Footprint;
 
+/** The things that are there to see: a deleted rack keeps its place on the desk, unseen, unless it is at hand. */
+export const present = (things: readonly Thing[], atHand: string, deleted: ReadonlySet<string>): readonly Thing[] =>
+  things.filter(({ rack }) => !rack || rack === atHand || !deleted.has(rack));
+
 /** The things with what it takes to draw and measure them; one whose rack or gear is not there is left out. */
 export const standingOf = (
   things: readonly Thing[],

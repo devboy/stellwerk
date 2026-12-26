@@ -53,6 +53,7 @@ function deskShelf(): DeskKeeping {
         return { desk: structuredClone(next), revision: revision(next), back };
       },
     },
+    deletedRacks: async () => new Set(),
     histories: {
       read: async id => (records.get(id) as DeskHistory | undefined) ?? null,
       keep: async (id, history) => void records.set(id, structuredClone(history)),
@@ -374,4 +375,25 @@ test('a step of a rack that was changed elsewhere is past, and what came before 
   assert.equal(await here.racks.undo(), true);
   assert.equal(here.name('b'), 'theirs', 'left as it is');
   assert.deepEqual(here.racks.desk()?.desk.things, []);
+});
+
+test('a rack taken off a desk gets another one, and the desk it left stays as it is', async () => {
+  const { racks, take } = open();
+  const gear = (id: string): DeskOp[] => [{ put: { thing: { id, gear: 'x/y', place: { x: 9, z: 0 } } } }];
+  const onDesk = () => racks.desk()!.desk.things.map(thing => thing.rack ?? thing.id);
+  await take('rack');
+  await racks.changeDesk(gear('one'), 'gear');
+  await racks.changeDesk([{ put: { thing: { id: 't-b', rack: 'b', place: { x: -9, z: 0 } } } }], 'rack b');
+  await take('b');
+  await settled();
+  await racks.changeDesk([{ takeAway: { thing: 'rack' } }], 'took it off');
+  await take('rack');
+  await settled();
+  assert.equal(racks.desk(), null);
+  await racks.changeDesk(gear('two'), 'gear for the rack alone');
+  assert.equal(racks.desk()!.desk.id, 'on-rack-2');
+  assert.deepEqual(onDesk(), ['rack', 'two']);
+  await take('b');
+  await settled();
+  assert.deepEqual(onDesk(), ['one', 'b']);
 });

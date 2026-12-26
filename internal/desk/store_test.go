@@ -24,9 +24,14 @@ func (m memory) Read(id string) (Kept, error) {
 	return kept, nil
 }
 func (m memory) Write(k Kept) error { m[k.Desk.ID] = k; return nil }
-func (m memory) Remove(id string) error {
-	delete(m, id)
-	return nil
+
+// unkept reports whether no desk is kept; the shelf may still remember what did away with one.
+func unkept(t *testing.T, s *Store) bool {
+	desks, damaged, err := s.All()
+	if err != nil {
+		t.Fatal(err)
+	}
+	return len(desks) == 0 && len(damaged) == 0
 }
 
 // box is gear put on a desk, which is enough for it to be kept.
@@ -106,14 +111,35 @@ func TestADeskLeftWithOnlyItsRackIsNotKeptAndCanBeMadeAnew(t *testing.T) {
 		t.Fatal(err)
 	}
 	alone, back, err := store.Change(DeskChange{ID: "two", Desk: "d", Base: made.Revision(), Ops: []DeskOp{{TakeAway: &TakeAway{Thing: "ot"}}}}, anything)
-	if err != nil || len(shelf) != 0 || len(alone.Things) != 0 {
+	if err != nil || !unkept(t, store) || len(alone.Things) != 0 {
 		t.Fatalf("kept %v, gave %+v, %v", shelf, alone, err)
 	}
 	again, forth, err := store.Change(DeskChange{ID: "three", Desk: "d", Ops: back}, anything)
 	if err != nil || again.Revision() != made.Revision() {
 		t.Fatalf("not as it was: %+v, %v", again, err)
 	}
-	if _, _, err := store.Change(DeskChange{ID: "four", Desk: "d", Base: again.Revision(), Ops: forth}, anything); err != nil || len(shelf) != 0 {
+	if _, _, err := store.Change(DeskChange{ID: "four", Desk: "d", Base: again.Revision(), Ops: forth}, anything); err != nil || !unkept(t, store) {
 		t.Errorf("taken away again, it is kept: %v, %v", shelf, err)
+	}
+}
+
+func TestAChangeThatEmptiedADeskCanBeSentAgain(t *testing.T) {
+	store := Open(memory{})
+	made, _, err := store.Change(DeskChange{ID: "one", Desk: "d", Ops: []DeskOp{box("ot")}}, anything)
+	if err != nil {
+		t.Fatal(err)
+	}
+	emptied := DeskChange{ID: "two", Desk: "d", Base: made.Revision(), Ops: []DeskOp{{TakeAway: &TakeAway{Thing: "ot"}}}}
+	_, back, err := store.Change(emptied, anything)
+	if err != nil {
+		t.Fatal(err)
+	}
+	again, backAgain, err := store.Change(emptied, anything)
+	if err != nil || len(again.Things) != 0 {
+		t.Fatalf("sent again: %+v, %v", again, err)
+	}
+	equal(t, "the way back of a change sent twice", backAgain, back)
+	if restored, _, err := store.Change(DeskChange{ID: "three", Desk: "d", Ops: back}, anything); err != nil || restored.Revision() != made.Revision() {
+		t.Errorf("the desk is not made anew: %+v, %v", restored, err)
 	}
 }
