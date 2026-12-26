@@ -1,5 +1,6 @@
-import { newDeskOf, type TogetherStep } from '../client/desk/racks.ts';
+import type { TogetherStep } from '../client/desk/racks.ts';
 import type { Desk, DeskOp, Project } from '../generated/contracts.ts';
+import { deskOfOne } from '../model/desk/ownDesk.ts';
 import { speakerStep } from '../model/desk/speakers.ts';
 import { moduleIds, type Selection } from '../model/selection.ts';
 import type { Action, Workbench } from '../workbench/api.ts';
@@ -29,12 +30,10 @@ export function useSpeakerStep(options: Options): Action[] {
       thing = stands?.id ?? rack;
     const step = speakerStep(project, ids, { thing, cables: desk?.cables ?? [] }, () => crypto.randomUUID());
     if (!step) return null;
-    const ops: DeskOp[] = stands
-      ? step.ops
-      : [{ put: { thing: { id: rack, rack, place: { x: 0, z: 0 } } } }, ...step.ops];
+    const ops: DeskOp[] = stands ? step.ops : [{ put: { thing: deskOfOne(rack).things[0]! } }, ...step.ops];
     return async () => {
       const done = await options.changeTogether({
-        desk: desk?.id ?? newDeskOf(rack),
+        desk: desk?.id ?? { ownOf: rack },
         title: 'Used the speakers instead of the stereo monitor',
         ops,
         members: [rack, ...(desk?.things.flatMap(other => other.rack ?? []) ?? [])],
