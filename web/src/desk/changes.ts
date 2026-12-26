@@ -15,7 +15,11 @@ type Options = {
 export function deskChanges({ change, standing, cables, gear, say }: Options) {
   /** Puts a new thing on the next free place and gives its id; no question is asked. */
   async function put(thing: { gear: string } | { rack: string }, name: string, size: Size): Promise<string | null> {
-    const place = freePlace(size, standing.map(outlineOf));
+    const place = freePlace(
+      size,
+      'rack' in thing,
+      standing.map(item => ({ outline: outlineOf(item), tall: item.thing.rack !== undefined })),
+    );
     if (!place) {
       say('There is no room left on the desk');
       return null;
