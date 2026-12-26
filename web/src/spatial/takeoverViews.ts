@@ -212,11 +212,16 @@ export function createTakeoverViews({
       };
     },
     tellPlaces(camera, width, height) {
-      listener?.(id => {
-        const at = signal.world.nameplate(id, place);
+      const on = (id: string, side: 'below' | 'above') => {
+        const at = signal.world.nameplate(id, place, side);
         if (!at) return null;
         at.project(camera);
         return at.z < 1 ? { x: ((at.x + 1) / 2) * width, y: ((1 - at.y) / 2) * height } : null;
+      };
+      listener?.(id => {
+        const below = on(id, 'below'),
+          above = below && on(id, 'above');
+        return below && above ? { ...below, above: above.y } : null;
       });
     },
     // The signal world may still be taking the camera home after it has closed.
