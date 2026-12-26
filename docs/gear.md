@@ -51,7 +51,7 @@ The top is as deep as its slope is long, so measure along it. The sides take the
 
 `ports` and `controls` are those of a module; [Drawing a faceplate](faceplates.md) lists their fields. An id is used once
 on the whole device, for a cable and a setting name it without its side. Only what a patch cable, a MIDI cable or a USB
-cable goes into is a port. Power sockets, card slots and vents are drawn (see below). Sockets:
+cable or an HDMI link between devices goes into is a port. Power sockets, card slots and vents are drawn (see below). Sockets:
 
 | `socket`                                           | what                                                 | `diameterMm`                     |
 | -------------------------------------------------- | ---------------------------------------------------- | -------------------------------- |

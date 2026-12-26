@@ -136,7 +136,7 @@
       "xMm": 10.2,
       "yMm": 117.15,
       "direction": "both",
-      "signal": "USB",
+      "signal": "USB / MIDI",
       "diameterMm": 12.8,
       "socket": "usb-a",
       "turnDeg": 180,

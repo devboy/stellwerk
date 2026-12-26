@@ -20,7 +20,8 @@
 		"758517c3b5bc7cd1",
 		"8149f011e54dc642",
 		"8d1b8d010f172f69",
-		"bea93000e6220864"
+		"bea93000e6220864",
+		"f5bc2a2214e6bf4d"
 	],
 	"1010music/euroshield-1": [
 		"0ac319b3c1089ba1",
@@ -142,6 +143,7 @@
 		"8f2f4c3812f58d49"
 	],
 	"4ms-company/metamodule": [
+		"0c0a09f087e0fa72",
 		"9f085a69c79b3ba3",
 		"e21e4c625cad7024"
 	],
@@ -373,6 +375,7 @@
 		"16c9c524f508ad20",
 		"1c0c77c9b7d9b2c5",
 		"261b94aec37e6bcb",
+		"c4dacb356aca467f",
 		"c8b5b7f0eb8f00c8",
 		"cdaae0c448116207"
 	],
@@ -527,7 +530,8 @@
 	"befaco/cv-thing": [
 		"3093103bbbb6ac21",
 		"7ea8e6c3ca76f40a",
-		"d8fcd83023f81cbb"
+		"d8fcd83023f81cbb",
+		"de0fff1cf6d03ad3"
 	],
 	"befaco/dual-atenuverter": [
 		"25fedf9d6d9dc316"
@@ -562,6 +566,7 @@
 	],
 	"befaco/midi-thing-v2": [
 		"17f92516bc8dc560",
+		"2c4a4e801705189b",
 		"673965efe47c116c",
 		"9f71e8b78fb0bcba"
 	],
@@ -755,7 +760,8 @@
 	],
 	"behringer/cm1a": [
 		"9357cd23e587fa55",
-		"ae0792db7d07fed6"
+		"ae0792db7d07fed6",
+		"d71ada5abfc0791e"
 	],
 	"behringer/cp35": [
 		"01edd92da35b157f"
@@ -1314,10 +1320,12 @@
 		"3ee5a88b11f0b775"
 	],
 	"doepfer/a-190-3": [
+		"4856810031c1edcb",
 		"6b0f84a3995107fd",
 		"bcbe5b3a63076f56"
 	],
 	"doepfer/a-190-4": [
+		"2118c89deb3789ab",
 		"3e563ab27bc77510",
 		"f8a803d5e1b1f599"
 	],
@@ -1441,6 +1449,7 @@
 	"eowave/portail": [
 		"04d7683863b477b9",
 		"65a2743b70c9712e",
+		"dab37a1f9258dac3",
 		"e84885243c4b0d9b"
 	],
 	"eowave/quadrantid-swarm": [
@@ -1668,7 +1677,8 @@
 	],
 	"expert-sleepers/disting-nt": [
 		"17d6f47e7fd16cc2",
-		"1948cee1e58d9817"
+		"1948cee1e58d9817",
+		"baafdc3502d659ae"
 	],
 	"expert-sleepers/es-10": [
 		"5e4d472416a8bc30"
@@ -1694,10 +1704,12 @@
 		"1840d2a2d1bd86f4",
 		"35c27dec440c4c47",
 		"6d017bb5d6796c90",
-		"bb566b2b033888be"
+		"bb566b2b033888be",
+		"f09b4d97ac3b1b63"
 	],
 	"expert-sleepers/fh-2": [
 		"3356d9ce38f8f746",
+		"5ab24dda988d0144",
 		"793acb36fedcc955",
 		"d255aad4c4504799",
 		"f681802b9cc72022"
@@ -1726,6 +1738,7 @@
 	"five12/vector-sequencer": [
 		"07dadc0e0bcad39b",
 		"2abd39284b718ae3",
+		"7a7bc484a6a11b3a",
 		"9d47085c309b966f",
 		"9eec71c307098269"
 	],
@@ -2223,6 +2236,7 @@
 		"e47ad6feea0449bd"
 	],
 	"intellijel/umidi": [
+		"21d1409cc94ed98c",
 		"416794444227316a",
 		"4b323e54134133d8",
 		"ccd2a934e5ff8fa1"
@@ -2233,12 +2247,14 @@
 	],
 	"intellijel/umidi-jacks-1u": [
 		"b136a6cd69349601",
-		"f8d702dd61694c57"
+		"f8d702dd61694c57",
+		"f9a7dec29dd503bb"
 	],
 	"intellijel/unity-mixer": [
 		"b0f027db18ca46fe"
 	],
 	"intellijel/usb-extender-1u": [
+		"50334aa138b36836",
 		"c90e05cb20904ee6",
 		"df2b74fd8054eb5b",
 		"e14064e84ea190a1"
@@ -2622,6 +2638,7 @@
 	],
 	"monome/ansible": [
 		"399cf5e987b8c413",
+		"7864189718895396",
 		"e268bd22fd6e3be6"
 	],
 	"monome/crow": [
@@ -2630,6 +2647,7 @@
 	],
 	"monome/teletype": [
 		"06e7f7225938563f",
+		"0f0aa8750c1e5bd3",
 		"d7e0bdf8a7e022f4"
 	],
 	"moog-music/dfam": [
@@ -2788,6 +2806,7 @@
 		"594a4751d4abb210"
 	],
 	"music-thing-modular/radio-music": [
+		"294c476c25304711",
 		"3fdc50f7f8803224",
 		"b0d9732f106767e8",
 		"e687a5eecb9d7876"
@@ -2819,6 +2838,7 @@
 		"a31e04d770e3d907"
 	],
 	"mutable-instruments/cvpal": [
+		"a6f215feaae617fb",
 		"cda1cb68c9d84045",
 		"db4ac4850296179b"
 	],
@@ -3052,10 +3072,12 @@
 		"b9e131a928e547c9"
 	],
 	"oxi-instruments/oxi-pipe": [
+		"201be764eeeac0b0",
 		"69a39dc193b3c21a",
 		"b28a17f0d082dd7f"
 	],
 	"oxi-instruments/pipe-mkii": [
+		"1f162535609de1e2",
 		"c19832c9847364d8",
 		"cc64caf6a17e308a"
 	],
@@ -3102,7 +3124,8 @@
 	],
 	"plum-audio/1uo-c": [
 		"32bce333de5ed0ef",
-		"64573df02c3fac33"
+		"64573df02c3fac33",
+		"c193c39f78cb6973"
 	],
 	"plum-audio/1uo-c-4robots": [
 		"334a2cb1cea4505b",
@@ -3144,6 +3167,7 @@
 	],
 	"plum-audio/rack-plumber-hd-1u": [
 		"70d1b3d955f9c94f",
+		"c6720731a05d7267",
 		"cbd8574c939f4037"
 	],
 	"plum-audio/rackplumber-1u": [
@@ -3170,6 +3194,7 @@
 	],
 	"polyend/poly-2": [
 		"119915b3aed7651d",
+		"5de9ba8aa2c42d00",
 		"c4c47c098838c666",
 		"dd4ae5bfbd90fd66"
 	],
@@ -3521,10 +3546,12 @@
 	],
 	"squarp-instruments/hermod": [
 		"3101f1f09822bd1c",
-		"694d3215bff92c77"
+		"694d3215bff92c77",
+		"dd36466f1b42f86d"
 	],
 	"squarp-instruments/hermod-plus": [
 		"03bb471d91f960bd",
+		"06601c573346426e",
 		"58b477d39c889e51",
 		"a5459e3da5876fb4",
 		"cf05a9177b6d80c6"
@@ -4097,6 +4124,7 @@
 	],
 	"xodes/umio": [
 		"1c7f63de5dd48c57",
+		"59c9ac73ed4a6f3f",
 		"a8a2b30bbb10dd80",
 		"fee3e13736db4c3e"
 	],
@@ -4116,6 +4144,7 @@
 		"1c1838507ca148ad",
 		"ce26b17939223684",
 		"d04fdade6f7eb2a1",
+		"e5ac369e414bcadc",
 		"feb8cc81041fad64"
 	],
 	"xor-electronics/nerdseq-trs-a-midi-expander": [

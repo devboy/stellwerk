@@ -173,6 +173,16 @@
       "direction": "in",
       "signal": "clock",
       "diameterMm": 7.9
+    },
+    {
+      "id": "hdmi",
+      "label": "HDMI",
+      "xMm": 15.2,
+      "yMm": 115,
+      "direction": "both",
+      "signal": "CV / gate / clock",
+      "diameterMm": 15.5,
+      "socket": "hdmi"
     }
   ],
   "controls": [],

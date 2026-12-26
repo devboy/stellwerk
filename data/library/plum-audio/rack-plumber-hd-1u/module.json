@@ -10,7 +10,7 @@
   "hp": 26,
   "panelHeightMm": 39.65,
   "depthMm": 13,
-  "description": "Passive patch extender that carries seventeen mono jacks and one stereo jack to a second unit over an HDMI cable, between cases or inside one. It takes at least two units to make a connection; a 3U version pairs with it.",
+  "description": "Passive patch extender that carries seventeen mono jacks and one stereo jack to a second unit over an HDMI cable, between cases or inside one. It takes at least two units to make a connection; a 3U version pairs with it. A second HDMI socket on the back is for links inside a rack.",
   "does": [
     "connection",
     "utility"
@@ -197,6 +197,17 @@
       "diameterMm": 8.2,
       "nut": "slotted",
       "turnDeg": 40
+    },
+    {
+      "id": "hdmi",
+      "label": "HDMI",
+      "xMm": 124.4,
+      "yMm": 19.8,
+      "direction": "both",
+      "signal": "patch link",
+      "diameterMm": 16,
+      "socket": "hdmi",
+      "turnDeg": 270
     }
   ],
   "controls": [],

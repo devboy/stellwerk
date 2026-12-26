@@ -126,7 +126,7 @@
       "xMm": 22.35,
       "yMm": 15.3,
       "direction": "both",
-      "signal": "USB",
+      "signal": "USB / MIDI",
       "diameterMm": 11.8,
       "socket": "usb-b",
       "color": "#3a3d40"

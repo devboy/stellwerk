@@ -270,7 +270,7 @@
       "xMm": 35.1,
       "yMm": 110.4,
       "direction": "both",
-      "signal": "USB",
+      "signal": "USB / MIDI",
       "diameterMm": 13,
       "socket": "usb-a",
       "turnDeg": 90,
@@ -282,7 +282,7 @@
       "xMm": 47.6,
       "yMm": 111,
       "direction": "both",
-      "signal": "USB",
+      "signal": "USB / MIDI",
       "diameterMm": 10.6,
       "socket": "usb-b",
       "color": "#3a3d40"

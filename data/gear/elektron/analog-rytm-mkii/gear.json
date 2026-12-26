@@ -1501,7 +1501,7 @@
         "yMm": 47.9,
         "direction": "both",
         "physicalType": "jack",
-        "signal": "USB",
+        "signal": "USB / MIDI",
         "diameterMm": 12.4,
         "socket": "usb-b"
       }
