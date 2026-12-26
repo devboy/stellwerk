@@ -2,7 +2,9 @@
 
 [![CI](https://github.com/devboy/stellwerk/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/devboy/stellwerk/actions/workflows/ci.yml)
 
-Plan and patch your eurorack case in 2D and 3D.
+Plan and patch your eurorack studio in 2D and 3D.
+
+Several racks and the gear beside them stand on one desk, with cables between all of them. A rack is a travel case, a Case From Lake, a folding case or a skiff, its rows 3U or 1U. A whole desk saves to a file and shares as a link.
 
 **[Open Stellwerk in your browser](https://devboy.github.io/stellwerk/)**: what you do stays in that browser.
 
