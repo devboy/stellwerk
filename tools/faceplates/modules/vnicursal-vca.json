@@ -64,9 +64,6 @@
     {"box":[15.61,108.79,9.39,8.11],"radius":3.2,"weight":"rule"},
     {"text":"SUM","at":[20.39,119.37],"cap":2.22,"weight":850,"length":8.53}
   ],
-  "motifs": [
-    {"motif":"stars","color":"$ink","areas":[[1,6,39,48]],"count":46,"seed":4}
-  ],
   "screwStyle": "hole",
   "type": {"all":{"weight":800,"width":106},"maker":{"weight":800,"width":118}}
 }

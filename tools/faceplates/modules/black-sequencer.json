@@ -117,9 +117,6 @@
     {"box":[61.12,67,1.5,2],"fill":"$lit"},
     {"box":[63.2,63,1.5,6],"fill":"$lit"}
   ],
-  "motifs": [
-    {"motif":"mesh","color":"$net","areas":[[0.5,6,212.36,110]],"seed":15,"cell":8.5}
-  ],
   "type": {"all":{"weight":620}},
   "title": {"text":"BLACK SEQUENCER","at":[161.5,122.4],"cap":4.8,"length":58,"weight":420}
 }
