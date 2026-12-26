@@ -2,6 +2,7 @@
   "id": "bastl-instruments/crust",
   "manufacturer": "Bastl Instruments",
   "model": "Crust",
+  "aliases": ["Pizza Crust"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

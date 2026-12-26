@@ -2,6 +2,7 @@
   "id": "bastl-instruments/basil",
   "manufacturer": "Bastl Instruments",
   "model": "Basil",
+  "aliases": ["Basil Delay"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,
