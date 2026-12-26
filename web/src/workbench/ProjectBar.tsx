@@ -47,6 +47,7 @@ export function ProjectBar({
                 rackMenu(
                   headingOf(title?.text ?? document?.name ?? project.name, project),
                   actions.some(({ id }) => id === 'desk.rack.takeoff'),
+                  actions.flatMap(({ id, inMenu }) => (id.startsWith('planning.open.') && inMenu ? [id] : [])),
                 ),
                 actions,
               )}
