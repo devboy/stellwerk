@@ -121,7 +121,11 @@ export type Locked = {
 };
 
 /** What a change was, as in "Opened patch Night Shift". */
-export type ChangeAbout = { title: string };
+export type ChangeAbout = {
+  title: string;
+  /** The states a file brought to the rack's passport with this change; Undo takes them out again, Redo puts them back. */
+  arrived?: readonly string[];
+};
 
 export type Notice = { text: string; tone?: 'plain' | 'problem'; action?: { label: string; run(): void } };
 

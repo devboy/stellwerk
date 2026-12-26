@@ -34,7 +34,7 @@ export type PlanningStore = {
   adopt(link: string, name: string): Promise<string>;
   /** Saves the rack of a project file and gives it back as listed. */
   addFile(yaml: string): Promise<RackVersion>;
-  /** Adds the rack of a file, or notes that the target has it. Gives back the last rack of the list. */
+  /** Adds the rack of a file, on its own or as a variation of the target, and gives it back as listed. */
   receive(file: File, as: FileOpening['as'], target: string): Promise<RackVersion>;
   refresh(): Promise<void>;
   /** Brings back the last good list. */

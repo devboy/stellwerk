@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { BackendError } from '../../backend/errors';
-import type { RackVersion } from '../../generated/contracts';
+import type { FileContent, RackVersion } from '../../generated/contracts';
 import type { Action, Feature, Workbench } from '../../workbench/api';
 import { versions } from '../model/workspace';
 import { readFile } from '../store/planningClient';
@@ -38,19 +38,24 @@ export function useRackFile(workbench: Workbench, planner: Planner | null, impor
       text: `${added.name} is in your racks`,
       action: {
         label: `This is a newer ${known.name}`,
-        run: () => void readFile(file, known.id).then(found => newer.ask(file, found, added.id), problem),
+        run: () =>
+          void readFile(file, known.id)
+            .then(found => newer.ask(file, found, added.id))
+            .catch(problem),
       },
     });
   };
 
-  const addRack = async (file: File) => {
-    const found = await readFile(file);
-    if (found.kind === 'everything') return false;
-    const { planner } = latest.current;
-    if (found.relation === 'new') await planner!.receiveFile(file, 'new', '');
-    else if (found.relation === 'same') await planner!.showKnown(file, found.target!);
-    else newer.ask(file, found);
-    return true;
+  /** What is done with a zip, by what it says it is. False leaves it to another feature. */
+  const byKind: Record<FileContent['kind'], (file: File, found: FileContent) => Promise<boolean>> = {
+    rack: async (file, found) => {
+      const { planner } = latest.current;
+      if (found.relation === 'new') await planner!.receiveFile(file, 'new', '');
+      else if (found.relation === 'same') await planner!.showKnown(file, found.target!);
+      else await newer.ask(file, found);
+      return true;
+    },
+    everything: async () => false,
   };
 
   const opens: Feature['opens'] = async file => {
@@ -63,7 +68,8 @@ export function useRackFile(workbench: Workbench, planner: Planner | null, impor
       await addProject(file);
     } else if (/\.(stellwerk|zip)$/i.test(file.name)) {
       try {
-        return await addRack(file);
+        const found = await readFile(file);
+        return await byKind[found.kind](file, found);
       } catch (cause) {
         problem(cause);
       }

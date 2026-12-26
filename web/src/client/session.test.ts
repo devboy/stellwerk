@@ -21,6 +21,7 @@ function rackServer() {
   const faults: { save?: 'refuse' | 'lose-answer' | 'offline'; load?: 'offline' } = {};
   let held: Promise<void> | null = null,
     release = () => {};
+  const passport: string[] = [];
   const answer = (): RackState => ({ project: structuredClone(stored), warnings: [], revision: `"${revision}"` });
   const racks: Racks = {
     async loadRack() {
@@ -38,9 +39,13 @@ function rackServer() {
       return answer();
     },
     importModules: async () => answer(),
+    restatePassport: async ({ states, present }) => {
+      passport.push(`${present ? 'in' : 'out'} ${states.join()}`);
+    },
   };
   return {
     racks,
+    passport,
     faults,
     stored: () => stored.name,
     elsewhere(name: string) {
@@ -84,6 +89,20 @@ test('a change and its undo and redo are saved', async () => {
     session.state().past.map(({ name }) => name),
     ['start'],
   );
+});
+
+test('what a file brought goes out of the passport with Undo and back with Redo, also after a reload', async () => {
+  const { server, session } = await opened();
+  await session.commit('rack', rename('theirs'), undefined, { title: 'Took it', arrived: ['b1'] });
+  await session.commit('rack', rename('mine'));
+  await session.reload();
+  await session.undo('rack');
+  assert.deepEqual(server.passport, []);
+  await session.undo('rack');
+  await session.reload();
+  await session.redo('rack');
+  await session.redo('rack');
+  assert.deepEqual(server.passport, ['out b1', 'in b1']);
 });
 
 test('nothing else is saved while a save runs, and undo waits for it', async () => {

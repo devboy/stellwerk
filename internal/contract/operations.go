@@ -99,4 +99,6 @@ var Operations = []Operation{
 	operation("saveRackFile", post, "rack-file", MaxPayload, API.SaveRackFile),
 	operation("readRackFile", post, "rack-file/read", archive.MaxBytes+1<<20, API.ReadRackFile),
 	operation("openRackFile", post, "rack-file/open", archive.MaxBytes+1<<20, API.OpenRackFile).changes(),
+	operation("noteRackFile", post, "rack-file/note", archive.MaxBytes+1<<20, API.NoteRackFile),
+	operation("restatePassport", post, "passport", MaxPayload, API.RestatePassport),
 }

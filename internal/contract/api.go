@@ -69,6 +69,8 @@ type RackFiles interface {
 	SaveRackFile(context.Context, RackQuery) (File, error)
 	ReadRackFile(context.Context, FileLook) (FileContent, error)
 	OpenRackFile(context.Context, FileOpening) (PlanningState, error)
+	NoteRackFile(context.Context, FileNote) (PassportStates, error)
+	RestatePassport(context.Context, PassportChange) (None, error)
 }
 
 // API is the whole contract. Every operation fails with an *Error.

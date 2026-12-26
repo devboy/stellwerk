@@ -41,7 +41,17 @@ func take(t *testing.T, core browser.Core, k *kept, file []byte, found contract.
 	t.Helper()
 	save := contract.RackSave{Rack: found.Target, Revision: load(t, core, k, found.Target).Revision, Project: *found.Taken}
 	must[contract.RackState](t, core, k, "saveRack", save, nil)
-	open(t, core, k, file, contract.OpenNoted, found.Target)
+	note(t, core, k, file, found.Target)
+}
+
+func note(t *testing.T, core browser.Core, k *kept, file []byte, target string) []string {
+	t.Helper()
+	return must[contract.PassportStates](t, core, k, "noteRackFile", contract.FileNote{Target: target}, map[string][]byte{"file": file}).States
+}
+
+func restate(t *testing.T, core browser.Core, k *kept, states []string, present bool) {
+	t.Helper()
+	must[contract.None](t, core, k, "restatePassport", contract.PassportChange{States: states, Present: present}, nil)
 }
 
 // handedOver is one person's rack in the browser of another.
@@ -81,9 +91,51 @@ func TestARackGoesThereAndBackAndIsRecognised(t *testing.T) {
 	relation(t, core, a, back, planning.RelationSame, "rack")
 	relation(t, core, a, first, planning.RelationOlder, "rack")
 
-	// Taken back by Undo, the file is offered as before.
+}
+
+// What was taken and undone is not what one goes on from: the sender's change must not be lost at the next hand-over.
+func TestWhatUndoTookBackNoLongerCounts(t *testing.T) {
+	core := shipped()
+	a, b, theirs := handedOver(t, core)
+	moveTo(t, core, b, theirs, 12)
+	back := saveFile(t, core, b, theirs)
+	save := contract.RackSave{Revision: load(t, core, a, "").Revision, Project: *read(t, core, a, back).Taken}
+	added := note(t, core, a, back, "rack")
+	must[contract.RackState](t, core, a, "saveRack", save, nil)
+	restate(t, core, a, added, false)
 	moveTo(t, core, a, "", 0)
+
 	relation(t, core, a, back, planning.RelationFurther, "rack")
+	moveTo(t, core, a, "", 40)
+	relation(t, core, b, saveFile(t, core, a, ""), planning.RelationBoth, theirs)
+	// Redo brings it back as something one builds on.
+	restate(t, core, a, added, true)
+	relation(t, core, a, back, planning.RelationOlder, "rack")
+}
+
+func TestARackChangedByBothAndUndoneIsNotTakenForOlder(t *testing.T) {
+	core := shipped()
+	a, b, theirs := handedOver(t, core)
+	moveTo(t, core, a, "", 30)
+	moveTo(t, core, b, theirs, 12)
+	back := saveFile(t, core, b, theirs)
+	found := relation(t, core, a, back, planning.RelationBoth, "rack")
+	added := note(t, core, a, back, "rack")
+	must[contract.RackState](t, core, a, "saveRack", contract.RackSave{Revision: load(t, core, a, "").Revision, Project: *found.Taken}, nil)
+	restate(t, core, a, added, false)
+	moveTo(t, core, a, "", 30)
+	relation(t, core, a, back, planning.RelationBoth, "rack")
+}
+
+func TestAPassportLeftOnOtherContentIsNotBelieved(t *testing.T) {
+	core := shipped()
+	a, b, theirs := handedOver(t, core)
+	other := load(t, core, a, "")
+	other.Project.Instances, other.Project.Case.Placements = slices.Clone(other.Project.Instances), slices.Clone(other.Project.Case.Placements)
+	other.Project.Instances[0].ID = "another"
+	other.Project.Case.Placements[0].InstanceID = "another"
+	must[contract.RackState](t, core, a, "saveRack", contract.RackSave{Revision: other.Revision, Project: other.Project}, nil)
+	relation(t, core, b, saveFile(t, core, a, ""), planning.RelationBoth, theirs)
 }
 
 func TestARackChangedByBothIsKeptAsAVariationBesideOnesOwn(t *testing.T) {

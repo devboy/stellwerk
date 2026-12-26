@@ -29,7 +29,11 @@ export const fileVersion = async (yaml: string, etag: string) =>
 
 /** What a file holds, and how its rack stands to those here; `target` names the rack to hold it against. */
 export const readFile = (file: File, target = '') => backend().readRackFile({ file, target });
-/** Adds the rack of a file, or notes that a rack here has it. */
+/** Notes on a rack here that it has what is in the file, and gives the states that are new to it. */
+export const noteFile = async (file: File, target: string) => (await backend().noteRackFile({ file, target })).states;
+export const restateRack = (id: string, states: readonly string[], present: boolean) =>
+  backend().restatePassport({ rack: rackOfVersion(id), states: [...states], present });
+/** Adds the rack of a file. */
 export const openedFile = async (file: File, as: FileOpening['as'], target: string, etag: string) =>
   revised(await backend().openRackFile({ file, as, target, revision: etag }));
 

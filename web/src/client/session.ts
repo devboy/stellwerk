@@ -2,7 +2,15 @@
  * The open rack and everything that changes it: opening, saving, undo and redo, imports, and what to do when a save does
  * not work. It knows no view; `useProject` is how React sees it.
  */
-import type { ImportedModules, ModuleChoice, ModuleImport, Project, RackSave, RackState } from '../generated/contracts';
+import type {
+  ImportedModules,
+  ModuleChoice,
+  ModuleImport,
+  PassportChange,
+  Project,
+  RackSave,
+  RackState,
+} from '../generated/contracts';
 import { RACK_ID } from '../planning/model/workspace.ts';
 import type { KeptHistory } from './historyStore';
 import { preserveProjectReferences, sameContent } from '../model/preserveProjectReferences.ts';
@@ -15,7 +23,7 @@ export type Document = { rack: string; name: string };
 
 export type Change = (project: Project) => Project;
 /** What is known about a change besides its effect. `lead` are the modules it was about. */
-export type About = { title?: string; lead?: ReadonlySet<string> };
+export type About = { title?: string; lead?: ReadonlySet<string>; arrived?: readonly string[] };
 /** The latest thing that was saved: a change, or one taken back or made again. `before` and `after` are always those of the change itself. */
 export type LastChange = About & { serial: number; before: Project; after: Project; how: 'done' | 'undone' | 'redone' };
 export type SaveState = 'unknown' | 'saving' | 'saved' | 'rejected' | 'uncertain';
@@ -26,6 +34,7 @@ export type Racks = {
   loadRack(request: { rack?: string }): Promise<RackState>;
   saveRack(request: RackSave): Promise<RackState>;
   importModules(request: ModuleImport): Promise<ImportedModules>;
+  restatePassport(request: PassportChange): Promise<void>;
 };
 export type Histories = {
   read(rack: string | undefined): Promise<KeptHistory | null>;
@@ -95,7 +104,7 @@ export function createSession(racks: Racks, histories: Histories) {
         needsReload: false,
         saveState: 'saved',
       });
-      if (kept) history.show(kept);
+      if (kept) history.restore(kept);
       else history.forget();
       return true;
     }, true);
@@ -125,7 +134,7 @@ export function createSession(racks: Racks, histories: Histories) {
       )
         return;
       history.adopt(current);
-      history.show(stored?.etag === current.revision ? stored : { past: [], future: [] });
+      history.restore(stored?.etag === current.revision ? stored : { past: [], future: [] });
     } catch (cause) {
       set({ error: messageOf(cause) });
     }
@@ -137,6 +146,13 @@ export function createSession(racks: Racks, histories: Histories) {
         { past, future } = store.state(),
         target = (how === 'undone' ? past : future).at(-1);
       if (!project || !target) return false;
+      const arrived = history.arrivedWith(target),
+        rack = store.state().document?.rack;
+      const restate = async (present: boolean) => {
+        if (arrived?.length) await racks.restatePassport({ rack, states: [...arrived], present });
+      };
+      // Taken out before and put in after: whatever fails, nothing counts as built on that is not.
+      if (how === 'undone') await restate(false);
       if (
         !(await write({
           what: how === 'undone' ? 'undo' : 'redo',
@@ -146,6 +162,7 @@ export function createSession(racks: Racks, histories: Histories) {
         }))
       )
         return false;
+      if (how === 'redone') await restate(true);
       history.stepped(how, past, future, project, target);
       return true;
     });

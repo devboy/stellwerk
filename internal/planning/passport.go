@@ -48,6 +48,12 @@ func (p Passport) Note(fingerprints ...string) Passport {
 	return p
 }
 
+// Without takes states out again, as after an Undo of what had brought them in.
+func (p Passport) Without(fingerprints ...string) Passport {
+	p.HandedOver = slices.DeleteFunc(slices.Clone(p.HandedOver), func(f string) bool { return slices.Contains(fingerprints, f) })
+	return p
+}
+
 // Latest is the state that went out or came in last: in a file, the one it holds.
 func (p Passport) Latest() string {
 	if len(p.HandedOver) == 0 {
@@ -117,23 +123,38 @@ type Kept struct {
 	ID       string
 	Passport Passport
 	State    string
+	// Modules are the ids of its modules.
+	Modules []string
+}
+
+// Modules are the ids of the modules of a rack, which copies and later states of it go on using.
+func Modules(p project.Project) []string {
+	ids := make([]string, len(p.Instances))
+	for i, x := range p.Instances {
+		ids[i] = x.ID
+	}
+	return ids
 }
 
 // Match finds the rack a file meets. state is the file's rack as it reads here; arrived.Latest is what its sender called
-// it, which counts too. Of several racks that fit equally well, the first wins.
-func Match(arrived Passport, state string, racks []Kept) (string, Relation) {
+// it, which counts too. Of several racks that fit equally well, the first wins. One state only follows another if the
+// racks have a module in common: a passport may have been left behind on other content.
+func Match(arrived Passport, state string, modules []string, racks []Kept) (string, Relation) {
 	ours := slices.DeleteFunc(slices.Clone(racks), func(k Kept) bool { return !arrived.Valid() || k.Passport.ID != arrived.ID })
 	if len(ours) == 0 {
 		return "", RelationNew
+	}
+	related := func(k Kept) bool {
+		return slices.ContainsFunc(k.Modules, func(id string) bool { return slices.Contains(modules, id) })
 	}
 	for _, way := range []struct {
 		relation Relation
 		fits     func(Kept) bool
 	}{
 		{RelationSame, func(k Kept) bool { return k.State == state || k.State == arrived.Latest() }},
-		{RelationFurther, func(k Kept) bool { return slices.Contains(arrived.HandedOver, k.State) }},
+		{RelationFurther, func(k Kept) bool { return related(k) && slices.Contains(arrived.HandedOver, k.State) }},
 		{RelationOlder, func(k Kept) bool {
-			return slices.Contains(k.Passport.HandedOver, state) || slices.Contains(k.Passport.HandedOver, arrived.Latest())
+			return related(k) && (slices.Contains(k.Passport.HandedOver, state) || slices.Contains(k.Passport.HandedOver, arrived.Latest()))
 		}},
 	} {
 		if at := slices.IndexFunc(ours, way.fits); at >= 0 {

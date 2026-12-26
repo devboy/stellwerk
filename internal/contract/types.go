@@ -237,17 +237,33 @@ const (
 	OpenNew FileOpen = "new"
 	// OpenVariation adds it as a variation of the target.
 	OpenVariation FileOpen = "variation"
-	// OpenNoted adds nothing: the target has taken it, or has it already.
-	OpenNoted FileOpen = "noted"
 )
 
-func (FileOpen) Values() []FileOpen { return []FileOpen{OpenNew, OpenVariation, OpenNoted} }
+func (FileOpen) Values() []FileOpen { return []FileOpen{OpenNew, OpenVariation} }
 
 type FileOpening struct {
 	Revision string   `json:"revision" wire:"revision"`
 	File     []byte   `json:"file" wire:"part,file"`
 	As       FileOpen `json:"as" wire:"part,as"`
 	Target   string   `json:"target" wire:"part,target"`
+}
+
+// FileNote names the rack here that has what is in a file.
+type FileNote struct {
+	File   []byte `json:"file" wire:"part,file"`
+	Target string `json:"target" wire:"part,target"`
+}
+
+// PassportStates are states of a rack as its passport notes them.
+type PassportStates struct {
+	States []string `json:"states"`
+}
+
+// PassportChange takes states out of a rack's passport, or puts them in again.
+type PassportChange struct {
+	Rack    string   `json:"rack,omitempty" wire:"rack"`
+	States  []string `json:"states"`
+	Present bool     `json:"present"`
 }
 
 // PageOrder is what the user decided about a share page.

@@ -5,6 +5,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"slices"
 	"sync"
 	"time"
 
@@ -492,19 +493,48 @@ func (s *Store) HandOver(versionID string, leaving func(project.Project) (projec
 	return version, content, passport, err
 }
 
-// Arrived notes on a version what came in for it from a file with this passport.
-func (s *Store) Arrived(versionID string, arrived Passport) (PlanningWorkspace, string, error) {
+// Arrived notes on a version what came in for it from a file with this passport, and gives the states that are new to it.
+func (s *Store) Arrived(versionID string, arrived Passport) ([]string, error) {
+	added := []string{}
 	err := s.exclusively(func() error {
 		if _, known := s.workspace.Version(versionID); !known || !arrived.Valid() {
 			return &InvalidError{errors.New("there is nothing to note this on")}
 		}
+		before, err := s.shelf.Passport(versionID)
+		if err != nil {
+			return err
+		}
+		for _, state := range arrived.HandedOver {
+			if !slices.Contains(before.HandedOver, state) {
+				added = append(added, state)
+			}
+		}
 		var noted Passport
 		return s.note(versionID, arrived, &noted)
 	})
-	if err != nil {
-		return PlanningWorkspace{}, "", err
-	}
-	return s.Snapshot()
+	return added, err
+}
+
+// Restate takes states out of the passport of a version or puts them in again, as what had brought them is undone or
+// redone. A version without a passport has nothing to change.
+func (s *Store) Restate(versionID string, states []string, present bool) error {
+	return s.exclusively(func() error {
+		if _, known := s.workspace.Version(versionID); !known {
+			return &InvalidError{fmt.Errorf("there is no rack %q", versionID)}
+		}
+		passport, err := s.shelf.Passport(versionID)
+		if err != nil || passport.ID == "" {
+			return err
+		}
+		next := passport.Without(states...)
+		if present {
+			next = passport.Note(states...)
+		}
+		if !next.Valid() {
+			return &InvalidError{errors.New("these are no states of a rack")}
+		}
+		return s.shelf.KeepPassport(versionID, next)
+	})
 }
 
 // note adds states to the passport of a version, which takes the id of what is added if that has one. The caller holds

@@ -157,9 +157,9 @@ func (a App) ReadRackFile(_ context.Context, q contract.FileLook) (contract.File
 			if err != nil {
 				return none, err
 			}
-			kept = append(kept, planning.Kept{ID: version.ID, Passport: passport, State: state})
+			kept = append(kept, planning.Kept{ID: version.ID, Passport: passport, State: state, Modules: planning.Modules(p)})
 		}
-		found.Target, found.Relation = planning.Match(in.rack.Passport, in.state, kept)
+		found.Target, found.Relation = planning.Match(in.rack.Passport, in.state, planning.Modules(in.rack.Project), kept)
 	}
 	if found.Target == "" {
 		return found, nil
@@ -203,7 +203,7 @@ func (a App) taken(here, theirs project.Project) (project.Project, []string, err
 	return next, replaced, nil
 }
 
-// OpenRackFile adds the rack of a file, or notes on a rack here that the file has arrived at it.
+// OpenRackFile adds the rack of a file.
 func (a App) OpenRackFile(_ context.Context, q contract.FileOpening) (contract.PlanningState, error) {
 	if a.ports.Versions == nil || a.ports.Pictures == nil {
 		return contract.PlanningState{}, unsupported(noVersions)
@@ -220,8 +220,41 @@ func (a App) OpenRackFile(_ context.Context, q contract.FileOpening) (contract.P
 		return planned(a.ports.Versions.Receive(in.rack.Name, "", q.Revision, in.rack.Project, in.passport()))
 	case contract.OpenVariation:
 		return planned(a.ports.Versions.Receive(in.rack.Name, q.Target, q.Revision, in.rack.Project, in.passport()))
-	case contract.OpenNoted:
-		return planned(a.ports.Versions.Arrived(q.Target, in.passport()))
 	}
 	return contract.PlanningState{}, contract.Refuse(contract.Malformed, "There is no such way to open a file.")
+}
+
+// NoteRackFile notes on a rack here that it has what is in a file: it takes it, or had it already.
+func (a App) NoteRackFile(_ context.Context, q contract.FileNote) (contract.PassportStates, error) {
+	none := contract.PassportStates{States: []string{}}
+	if a.ports.Versions == nil || a.ports.Pictures == nil {
+		return none, unsupported(noVersions)
+	}
+	in, err := a.arrived(q.File)
+	if err != nil {
+		return none, err
+	}
+	if in == nil || in.passport().ID == "" {
+		return none, nil
+	}
+	added, err := a.ports.Versions.Arrived(q.Target, in.passport())
+	if err != nil {
+		return none, classifyPlanning(err)
+	}
+	return contract.PassportStates{States: added}, nil
+}
+
+// RestatePassport follows an Undo or Redo of what a file had brought.
+func (a App) RestatePassport(_ context.Context, q contract.PassportChange) (contract.None, error) {
+	if a.ports.Versions == nil {
+		return contract.None{}, unsupported(noVersions)
+	}
+	id := q.Rack
+	if id == "" {
+		id = planning.RackID
+	}
+	if err := a.ports.Versions.Restate(id, q.States, q.Present); err != nil {
+		return contract.None{}, classifyPlanning(err)
+	}
+	return contract.None{}, nil
 }

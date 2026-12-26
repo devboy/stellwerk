@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import type { FileContent } from '../../generated/contracts';
+import type { FileContent, Project } from '../../generated/contracts';
 import { Button, Choice, Empty, Sheet } from '../../design';
 import { describeChange } from '../../model/changeSummary';
 import { counted } from '../../model/counted';
@@ -8,7 +8,7 @@ import { sameBuild } from '../model/build';
 import { compareRacks, isSame } from '../model/compareRacks';
 import { comparisonPicture, type Side } from '../model/comparisonPicture';
 import { isLocked } from '../model/workspace';
-import { useVersionProject } from '../store/useVersionProject';
+import { loadVersion } from '../store/planningClient';
 import type { Planner } from '../usePlanner';
 import { Differences } from './Differences';
 import { when } from './parts';
@@ -17,7 +17,7 @@ import { useScenery } from './useScenery';
 const NEWER = 'planning.newer';
 
 /** A file whose rack is here already, and what was found out about it. `spare` is the rack it had come in as. */
-type Asked = { file: File; found: FileContent; spare?: string };
+type Asked = { file: File; found: FileContent; seen: Project; spare?: string };
 
 const WORDS = {
   further: ['A newer', 'It goes on from the state that stands here; you have changed nothing in it since.'],
@@ -34,17 +34,14 @@ export function useNewerSheet(workbench: Workbench, planner: Planner | null) {
   const { openSheet, camera } = workbench,
     isOpen = workbench.sheet === NEWER && !!asked && !!planner;
   const target = isOpen ? asked.found.target! : null;
-  const here = useVersionProject(target, planner && { id: planner.open.id, project: workbench.project });
-  const taken = asked?.found.taken;
-  const comparison = useMemo(
-    () => (here.project && taken ? compareRacks(here.project, taken) : null),
-    [here.project, taken],
-  );
+  const seen = asked?.seen,
+    taken = asked?.found.taken;
+  const comparison = useMemo(() => (seen && taken ? compareRacks(seen, taken) : null), [seen, taken]);
   const picture = useMemo(
     () =>
-      isOpen && comparison && here.project && taken
+      isOpen && comparison && seen && taken
         ? comparisonPicture(
-            { before: { name: 'Yours', project: here.project }, after: { name: 'From the file', project: taken } },
+            { before: { name: 'Yours', project: seen }, after: { name: 'From the file', project: taken } },
             comparison,
             side,
           )
@@ -60,8 +57,9 @@ export function useNewerSheet(workbench: Workbench, planner: Planner | null) {
     light: { look: 'compare', instanceIds: changed },
   });
 
-  const ask = (file: File, found: FileContent, spare?: string) => {
-    setAsked({ file, found, spare });
+  /** `found` is what was just read of the file; the rack it meets is kept as it stands now. */
+  const ask = async (file: File, found: FileContent, spare?: string) => {
+    setAsked({ file, found, seen: await loadVersion(found.target!), spare });
     setSide('after');
     openSheet(NEWER);
     camera({ to: 'rack' });
@@ -83,10 +81,10 @@ export function useNewerSheet(workbench: Workbench, planner: Planner | null) {
     [kind, sentence] = WORDS[relation],
     name = planner.workspace.versions.find(({ id }) => id === target)!.name,
     close = () => openSheet(null);
-  const locked = isLocked(planner.workspace, target!) && !!here.project && !!taken && !sameBuild(here.project, taken);
+  const locked = isLocked(planner.workspace, target!) && !!seen && !!taken && !sameBuild(seen, taken);
   const take = () => {
     close();
-    void planner.takeFile(file, found, here.project!, spare);
+    void planner.takeFile(file, found, asked.seen, spare);
   };
   const keepBeside = () => {
     close();
@@ -138,20 +136,18 @@ export function useNewerSheet(workbench: Workbench, planner: Planner | null) {
               ]}
             />
           </div>
-          {here.problem ? (
-            <Empty title="This rack cannot be shown" text={here.problem} />
-          ) : !comparison || !here.project || !taken ? (
+          {!comparison || !seen || !taken ? (
             <p className="k-small" role="status">
               Loading…
             </p>
           ) : isSame(comparison) ? (
             <Empty
               title="Modules, cables and case are the same"
-              text={describeChange(here.project, taken) ?? 'Only a detail is different.'}
+              text={describeChange(seen, taken) ?? 'Only a detail is different.'}
             />
           ) : (
             <Differences
-              before={here.project}
+              before={seen}
               after={taken}
               comparison={comparison}
               goTo={(instanceIds, wanted) => {
