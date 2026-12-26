@@ -27,7 +27,7 @@ import type { BarThings } from './DeskBar.tsx';
 import { landing, type Asked } from './landing.ts';
 import { DeskMenus } from './DeskMenus.tsx';
 import { deskDoings } from './doings.ts';
-import { obstaclesOf, outlinesOf } from './layout.ts';
+import { obstaclesOf, outlinesOf, studioOutlines } from './layout.ts';
 import { patchLines } from './patchList.ts';
 import { cableViews, thingViews } from './sceneViews.ts';
 import { spokenDesk } from './spoken.ts';
@@ -281,8 +281,11 @@ export function useDesk(options: Options) {
   const plusAt = useMemo((): Point | null => {
     if (!standing.length || !project) return null;
     const outlines = standing.flatMap(outlinesOf);
-    return plusPlace(outlines, deskUnder(outlines));
-  }, [standing]);
+    const top = deskUnder(outlines);
+    // It is printed beside the plant, lamp, cactus and headphones too, wherever those have stepped to.
+    return plusPlace(outlines, top, studioOutlines(top, outlines, desk?.studio ?? NOTHING_OF_THE_STUDIO));
+  }, [standing, desk?.studio]);
+  const [plusNear, setPlusNear] = useState(false);
   const quiet =
     empty && !chosen && !closeUp && selected.selection.kind === 'nothing' && !focusedId && !sheet && !lookOnly;
   const openChoice = () => {
@@ -368,7 +371,8 @@ export function useDesk(options: Options) {
     scene,
     rackForDesk: asked.current !== null,
     plusAt: quiet ? plusAt : null,
-    plus: quiet ? <DeskPlus onClick={openChoice} /> : null,
+    plusNear,
+    plus: quiet ? <DeskPlus onClick={openChoice} onNear={setPlusNear} /> : null,
     menu:
       !shown || !empty || sheet ? null : (
         <DeskMenus

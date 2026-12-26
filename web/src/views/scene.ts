@@ -119,6 +119,8 @@ export type SceneState = {
   desk?: DeskScene | null;
   /** Where on the free desk the + stands, while it is offered. */
   plusAt?: DeskPoint | null;
+  /** The pointer or the keyboard is at the +. */
+  plusNear?: boolean;
 };
 
 /** What both views ask for. */

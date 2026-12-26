@@ -117,10 +117,19 @@ export function DeskChoice({ gear, racks, onGear, onRack, onNewRack, onRackFile,
   );
 }
 
-/** The small round button on the free desk, which says what it does when one comes near. */
-export function DeskPlus({ onClick }: { onClick(): void }) {
+/**
+ * The small round + on the free desk, quiet until one comes near. The 3D view prints it on the wood itself; there this
+ * is only what can be pointed at and focused.
+ */
+export function DeskPlus({ onClick, onNear }: { onClick(): void; onNear(near: boolean): void }) {
   return (
-    <span className="desk-plus k-ui">
+    <span
+      className="desk-plus k-ui"
+      onPointerEnter={() => onNear(true)}
+      onPointerLeave={() => onNear(false)}
+      onFocus={() => onNear(true)}
+      onBlur={() => onNear(false)}
+    >
       <IconButton icon="plus" label={ADD_TO_DESK} keys={['⇧', 'A']} side="left" onClick={onClick} />
     </span>
   );
