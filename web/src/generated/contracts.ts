@@ -40,6 +40,7 @@ export type Skirt = {
   dot?: string;
   sign?: string;
   ribs?: number;
+  finish?: 'plastic' | 'metal' | 'clear';
 };
 export type Keycap = {
   widthMm: number;
@@ -76,6 +77,8 @@ export type Control = {
   flutes?: number;
   mark?: string;
   markColor?: string;
+  drive?: string;
+  nut?: string;
   faceShare?: number;
   skirt?: Skirt;
   keycap?: Keycap;
@@ -131,6 +134,7 @@ export type ScrewHead = {
   y: number;
   diameterMm: number;
   color?: string;
+  drive?: string;
 };
 export type PointMm = {
   x: number;

@@ -143,7 +143,28 @@ function hexNut(x, y, r, turned) {
   );
 }
 
-/** A five-pin DIN socket: its metal flange with two screws, and the pins on an arc in the black insert. */
+/**
+ * The black insert of a DIN socket: the notch that keys the plug, at the top, and five pins below on a half circle.
+ * Its sizes are shares of the socket's radius `r`, `k` times as large in a ring as on a flange.
+ */
+function dinInsert(x, y, r, turned, k = 1) {
+  return [
+    circle(x, y, r * 0.56 * k, { fill: '#111214' }),
+    rect(x - r * 0.09 * k, y - r * 0.56 * k, r * 0.18 * k, r * 0.16 * k, {
+      fill: '#77797c',
+      transform: turned ? `rotate(${turned} ${x} ${y})` : undefined,
+    }),
+    ...[-90, -135, 180, 135, 90].map(angle =>
+      circle(...around([x, y], r * 0.34 * k, angle + turned), r * 0.075 * k, {
+        fill: BORE,
+        stroke: '#8d8f92',
+        'stroke-width': r * 0.028 * k,
+      }),
+    ),
+  ].join('');
+}
+
+/** A five-pin DIN socket: its metal flange with two screws around the insert. */
 function dinSocket({ x, y, d, color, turn: turned = 0 }) {
   const r = d / 2;
   const screws = [turned - 90, turned + 90].map(angle => {
@@ -161,19 +182,18 @@ function dinSocket({ x, y, d, color, turn: turned = 0 }) {
     circle(x, y, r, { fill: color ?? 'url(#nickel)', stroke: '#3c3f42', 'stroke-width': 0.2 }),
     ...screws,
     circle(x, y, r * 0.66, { fill: 'url(#nickel-inner)', stroke: METAL.edge, 'stroke-width': 0.14 }),
-    circle(x, y, r * 0.56, { fill: '#111214' }),
-    // The notch that keys the plug, at the top, and five pins below on a half circle.
-    rect(x - r * 0.09, y - r * 0.56, r * 0.18, r * 0.16, {
-      fill: '#77797c',
-      transform: turned ? `rotate(${turned} ${x} ${y})` : undefined,
-    }),
-    ...[-90, -135, 180, 135, 90].map(angle =>
-      circle(...around([x, y], r * 0.34, angle + turned), r * 0.075, {
-        fill: BORE,
-        stroke: '#8d8f92',
-        'stroke-width': r * 0.028,
-      }),
-    ),
+    dinInsert(x, y, r, turned),
+  ].join('');
+}
+
+/** A DIN socket without flange or screws: a wide round ring, black or bare metal, around the insert. */
+function dinRing({ x, y, d, color, turn: turned = 0 }) {
+  const r = d / 2;
+  return [
+    shadow(x, y, r, 0.8),
+    circle(x, y, r, { fill: color ?? 'url(#nickel)', stroke: '#3c3f42', 'stroke-width': 0.2 }),
+    circle(x, y, r * 0.9, { fill: 'none', stroke: 'url(#relief)', 'stroke-width': r * 0.16 }),
+    dinInsert(x, y, r, turned, 1.34),
   ].join('');
 }
 
@@ -230,6 +250,7 @@ const sleeve = (x, y, r, color) =>
 
 function jack(part) {
   if (part.socket === 'din') return dinSocket(part);
+  if (part.socket === 'din-ring') return dinRing(part);
   if (part.socket === '6.35') return quarterInch(part);
   const { x, y, d, color, nut: kind, turn: turned = 8, sleeve: collar, nutColor } = part,
     r = d / 2,
@@ -258,7 +279,11 @@ function jack(part) {
         circle(x, y, r * 0.96, { fill: 'none', stroke: 'url(#relief)', 'stroke-width': r * 0.09 })
       : '',
     circle(x, y, nut, { fill: 'url(#nickel)', stroke: '#3c3f42', 'stroke-width': 0.18 }),
-    kind === 'slotted' ? notches(x, y, nut, turned) : knurl(x, y, nut * 0.84, nut * 0.97, Math.round(nut * 9)),
+    kind === 'slotted'
+      ? notches(x, y, nut, turned)
+      : kind === 'round'
+        ? ''
+        : knurl(x, y, nut * 0.84, nut * 0.97, Math.round(nut * 9)),
     circle(x, y, nut * 0.78, { fill: 'url(#nickel)', stroke: METAL.edge, 'stroke-width': 0.14 }),
     collar
       ? finished(disc(x, y, nut), nutColor) + sleeve(x, y, nut, collar)
@@ -291,16 +316,19 @@ const CUTS = {
   notched: { count: 10, depth: 0.09, sharpness: 0.25 },
   // Narrow notches on the diagonals.
   keyed: { count: 4, depth: 0.11, sharpness: 24, from: 45 },
+  // Hollow flanks that meet in points.
+  lobed: { count: 6, depth: 0.2, sharpness: 0.7, pointed: true },
 };
 
 /** The outline of a knob grip with rounded cuts in it. */
-function cutOutline(x, y, r, count, { count: usual, depth: deepest, sharpness, falloff = 1.5, from = 0 }) {
+function cutOutline(x, y, r, count, { count: usual, depth: deepest, sharpness, falloff = 1.5, from = 0, pointed }) {
   // More cuts are shallower ones.
   const points = [],
     depth = deepest * Math.min(1, (usual / count) ** falloff);
   for (let step = 0; step < count * 14; step += 1) {
     const angle = (step / (count * 14)) * 360,
-      groove = Math.max(0, Math.cos(((angle - from) * count * Math.PI) / 180)) ** sharpness;
+      wave = ((angle - from) * count * Math.PI) / 180,
+      groove = (pointed ? Math.abs(Math.sin(wave / 2)) : Math.max(0, Math.cos(wave))) ** sharpness;
     points.push(around([x, y], r * (1 - depth * groove), angle));
   }
   return `M${spots(points)}Z`;
@@ -347,23 +375,46 @@ function skirtSign(x, y, r, angle, { knob: share, dot, sign }) {
   );
 }
 
-/** A round foot, wider than the knob on it, which turns with it: plain or ribbed, and it may carry a sign. */
-function flange(x, y, d, turn, skirt) {
+/** A raised pointer moulded on a skirt, from under the knob to the rim, with a line along its back. */
+function skirtRidge(x, y, r, angle, { color, knob: share }, markColor) {
+  const at = (reach, turned) => around([x, y], r * reach, angle + turned);
+  const ridge = `M${spots([at(share * 0.8, -16), at(0.98, -4), at(0.98, 4), at(share * 0.8, 16)])}Z`;
+  return (
+    path(ridge, { fill: color, stroke: '#000', 'stroke-opacity': 0.55, 'stroke-width': r * 0.025 }) +
+    path(ridge, { fill: '#fff', 'fill-opacity': 0.14 }) +
+    path(`M${spots([at(share, 0), at(0.93, 0)])}`, {
+      stroke: markColor ?? markOn(color),
+      'stroke-width': r * 0.07,
+      'stroke-linecap': 'round',
+    })
+  );
+}
+
+/**
+ * A round foot, wider than the knob on it, which turns with it: plain or ribbed, opaque or clear, and it may carry a
+ * sign or a ridge.
+ */
+function flange({ x, y, d, turn = 0, skirt, mark, markColor }) {
   const r = d / 2,
-    { color, dot, ribs } = skirt,
-    edge = { stroke: '#000', 'stroke-opacity': 0.45, 'stroke-width': r * 0.025 };
+    { color, dot, ribs, finish } = skirt,
+    angle = (turn * 180) / Math.PI,
+    clear = finish === 'clear',
+    fill = { fill: color, 'fill-opacity': clear ? 0.4 : undefined },
+    edge = { stroke: clear ? color : '#000', 'stroke-opacity': clear ? 0.9 : 0.45, 'stroke-width': r * 0.025 };
   return [
-    ribs
-      ? path(cutOutline(x, y, r, ribs, CUTS.notched), { fill: color, ...edge })
-      : circle(x, y, r, { fill: color, ...edge }),
+    ribs ? path(cutOutline(x, y, r, ribs, CUTS.notched), { ...fill, ...edge }) : circle(x, y, r, { ...fill, ...edge }),
+    finish === 'metal' ? conic(x, y, r * 0.98) : '',
     circle(x, y, r * (ribs ? 0.86 : 0.95), { fill: 'none', stroke: 'url(#relief)', 'stroke-width': r * 0.09 }),
-    dot ? skirtSign(x, y, r, (turn * 180) / Math.PI, skirt) : '',
+    clear ? circle(x, y, r * 0.95, { fill: 'url(#gloss)', 'fill-opacity': 0.6 }) : '',
+    dot ? skirtSign(x, y, r, angle, skirt) : '',
+    mark === 'ridge' ? skirtRidge(x, y, r, angle, skirt, markColor) : '',
   ].join('');
 }
 
 /** The line or dot that shows where a knob points. */
 function pointer({ x, y, d, turn = 0, mark = 'line', markColor, body }, face, cap) {
-  if (mark === 'none') return '';
+  // A ridge is part of the skirt the knob stands on.
+  if (mark === 'none' || mark === 'ridge') return '';
   // A tab lies on the grip, from the edge of the face to the rim.
   const angle = (turn * 180) / Math.PI,
     ink = markColor ?? markOn(mark === 'tab' ? body : cap);
@@ -475,7 +526,7 @@ function faceted({ x, y, d, body, color, turn = 0, flutes: count = 8, mark, mark
   return parts.join('');
 }
 
-const FACE_SHARES = { smooth: 0.74, bar: 0.42 };
+const FACE_SHARES = { smooth: 0.74, bar: 0.42, lobed: 0.74 };
 
 /** A raised bar across a knob, narrowing to where it points. */
 function handle({ x, y, d, body, turn = 0 }) {
@@ -499,19 +550,18 @@ function handle({ x, y, d, body, turn = 0 }) {
 
 /**
  * A knob seen from above: its grip in the body colour, and on it the face in the cap colour. `grip` is knurled, fluted,
- * scalloped, notched, smooth, faceted, bar or beak; `metal` turns the face on a lathe. The pointer runs to `rim`, which is wider than
- * the knob where it stands on a turning skirt.
+ * scalloped, notched, keyed, lobed, smooth, faceted, bar or beak; `metal` turns the face on a lathe. The pointer runs to
+ * `rim`, which is wider than the knob where it stands on a turning skirt. With a `drive` it is a trimmer, only a screw.
  */
 function knob(part) {
   const { x, y, d, body, color, turn = 0, grip = 'knurled', metal, clear, skirt, face: faceShare, rim = d } = part;
+  if (part.drive) return drawScrewHead({ ...part, diameterMm: d });
   // A smaller knob standing on a wide skirt: a numbered dial, or a flange that turns with it.
   if (skirt) {
     const inner = { ...part, d: d * skirt.knob, skirt: undefined };
     return (
       shadow(x, y, d / 2, 0.7) +
-      (skirt.ink
-        ? skirtDial(x, y, d / 2, skirt) + knob(inner)
-        : flange(x, y, d, turn, skirt) + knob({ ...inner, rim: d }))
+      (skirt.ink ? skirtDial(x, y, d / 2, skirt) + knob(inner) : flange(part) + knob({ ...inner, rim: d }))
     );
   }
   const r = d / 2,
@@ -562,16 +612,19 @@ function knob(part) {
   }
   // A handle across the knob, the way it points.
   if (grip === 'bar') parts.push(handle(part));
-  // The wall of the face, lit from above, then the face itself.
-  parts.push(circle(x, y + r * 0.035, face * 1.06, { fill: '#000', 'fill-opacity': 0.4 }));
-  parts.push(circle(x, y, face, { fill: cap }));
-  if (metal) parts.push(conic(x, y, face * 0.96));
-  parts.push(
-    circle(x, y, face, { fill: 'url(#face)' }),
-    circle(x, y, face * 0.96, { fill: 'none', stroke: 'url(#relief)', 'stroke-width': face * 0.07 }),
-  );
-  if (clear) parts.push(lamp(x, y, face));
-  parts.push(circle(x, y, r, { fill: 'url(#gloss)', 'fill-opacity': luminance(cap) > 140 ? 0.3 : 0.45 }));
+  // A lobed knob is one glossy piece, unless its cap has a colour of its own.
+  if (grip !== 'lobed' || cap !== body) {
+    // The wall of the face, lit from above, then the face itself.
+    parts.push(circle(x, y + r * 0.035, face * 1.06, { fill: '#000', 'fill-opacity': 0.4 }));
+    parts.push(circle(x, y, face, { fill: cap }));
+    if (metal) parts.push(conic(x, y, face * 0.96));
+    parts.push(
+      circle(x, y, face, { fill: 'url(#face)' }),
+      circle(x, y, face * 0.96, { fill: 'none', stroke: 'url(#relief)', 'stroke-width': face * 0.07 }),
+    );
+    if (clear) parts.push(lamp(x, y, face));
+    parts.push(circle(x, y, r, { fill: 'url(#gloss)', 'fill-opacity': luminance(cap) > 140 ? 0.3 : 0.45 }));
+  } else parts.push(circle(x, y, r * 0.8, { fill: 'url(#gloss)' }));
   // On a handle the line starts where the face ends and runs to the rim.
   const onBar = grip === 'bar' && (part.mark ?? 'line') === 'line';
   parts.push(
@@ -621,20 +674,19 @@ function rocker({ x, y, key: [width, height], lean, color = '#1d1f22', bezel = '
 
 function toggle(part) {
   if (part.key) return rocker(part);
-  const { x, y, d, lean, color, collar, angleDeg = 0 } = part,
+  const { x, y, d, lean, color, collar, angleDeg = 0, nut: kind } = part,
     r = d / 2;
   const hex = (radius, from) =>
     `M${spots(Array.from({ length: 6 }, (_, index) => around([x, y], radius, index * 60 + from)))}Z`;
   const [tipX, tipY] = around([x, y], r * LEVER * Math.abs(lean), angleDeg + (lean < 0 ? 180 : 0));
+  const metal = { fill: 'url(#nickel)', stroke: '#3c3f42', 'stroke-width': 0.18 };
   return [
     shadow(x, y, r),
     collar ? toggleCollar({ x, y, d, collar }) : '',
-    path(hex(r * 0.98, 18), {
-      fill: 'url(#nickel)',
-      stroke: '#3c3f42',
-      'stroke-width': 0.18,
-      'stroke-linejoin': 'round',
-    }),
+    kind === 'round'
+      ? circle(x, y, r * 0.98, metal) +
+        circle(x, y, r * 0.84, { fill: 'none', stroke: 'url(#relief)', 'stroke-width': r * 0.16 })
+      : path(hex(r * 0.98, 18), { ...metal, 'stroke-linejoin': 'round' }),
     circle(x, y, r * 0.66, { fill: 'url(#nickel-inner)', stroke: METAL.edge, 'stroke-width': 0.16 }),
     circle(x, y, r * 0.4, { fill: '#2b2e31' }),
     // The lever's shadow, its shaft and the ball at its end.
@@ -868,9 +920,36 @@ function touchpoint({ x, y, d }) {
   ].join('');
 }
 
+/** A long black stick on a chrome pivot in a round well, seen leaning a little towards the viewer's side. */
+function stickJoystick({ x, y, d }) {
+  const r = d / 2,
+    tip = y + r * 0.42,
+    across = r * 0.4;
+  const stick = (dx, dy, attributes) =>
+    path(`M${x + dx} ${y + dy}L${x + dx} ${tip + dy}`, {
+      'stroke-width': across,
+      'stroke-linecap': 'round',
+      ...attributes,
+    });
+  return [
+    shadow(x, y, r),
+    circle(x, y, r, { fill: '#141517' }),
+    circle(x, y, r * 0.93, { fill: 'none', stroke: 'url(#relief)', 'stroke-width': r * 0.14 }),
+    circle(x, y, r * 0.66, { fill: BORE, stroke: '#fff', 'stroke-opacity': 0.14, 'stroke-width': r * 0.04 }),
+    circle(x, y - r * 0.08, r * 0.22, { fill: 'url(#nickel)' }),
+    circle(x, y - r * 0.08, r * 0.22, { fill: 'url(#gloss)' }),
+    stick(r * 0.12, r * 0.16, { stroke: '#000', 'stroke-opacity': 0.4 }),
+    stick(0, 0, { stroke: '#1b1d1f' }),
+    circle(x, tip, across / 2, { fill: '#232528', stroke: '#000', 'stroke-width': r * 0.025 }),
+    circle(x, tip, across / 2, { fill: 'url(#gloss)', 'fill-opacity': 0.5 }),
+  ].join('');
+}
+
 /** A round base with a boot and a short stick. */
-function joystick({ x, y, d }) {
-  const r = d / 2;
+function joystick(part) {
+  if (part.grip === 'stick') return stickJoystick(part);
+  const { x, y, d } = part,
+    r = d / 2;
   return [
     shadow(x, y, r),
     circle(x, y, r, { fill: '#17181a' }),
@@ -898,19 +977,30 @@ export const drawScreen = ({ x, y, width, height, color }) => {
   );
 };
 
-/** A screw on the panel that holds no rail: a round head with a cross, bright unless a colour is given. */
-export function drawScrewHead({ x, y, diameterMm: d, color }) {
+/** What the tool goes into: a cross, one slot or a hex socket, turned `angle` degrees. */
+function recess(x, y, r, drive, angle) {
+  const dark = { stroke: '#000', 'stroke-opacity': 0.6, 'stroke-width': r * 0.2, 'stroke-linecap': 'round' };
+  if (drive === 'hex')
+    return path(`M${spots(Array.from({ length: 6 }, (_, index) => around([x, y], r * 0.5, index * 60 + angle)))}Z`, {
+      fill: '#000',
+      'fill-opacity': 0.75,
+    });
+  if (drive === 'slot')
+    return path(`M${spots([around([x, y], r * 0.78, angle), around([x, y], r * 0.78, angle + 180)])}`, {
+      ...dark,
+      'stroke-width': r * 0.24,
+    });
+  return path(`M${x - r * 0.5} ${y}h${r}M${x} ${y - r * 0.5}v${r}`, dark);
+}
+
+/** A screw on the panel that holds no rail: a round head, bright unless a colour is given. */
+export function drawScrewHead({ x, y, diameterMm: d, color, drive, turn = 0 }) {
   const r = d / 2;
   return [
     shadow(x, y, r, 0.8),
     circle(x, y, r, { fill: color ?? 'url(#nickel)', stroke: '#2e3134', 'stroke-width': 0.2 }),
     circle(x, y, r * 0.86, { fill: 'none', stroke: 'url(#relief)', 'stroke-width': r * 0.16 }),
-    path(`M${x - r * 0.5} ${y}h${r}M${x} ${y - r * 0.5}v${r}`, {
-      stroke: '#000',
-      'stroke-opacity': 0.6,
-      'stroke-width': r * 0.2,
-      'stroke-linecap': 'round',
-    }),
+    recess(x, y, r, drive, (turn * 180) / Math.PI),
   ].join('');
 }
 

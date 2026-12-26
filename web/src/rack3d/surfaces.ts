@@ -10,6 +10,7 @@ export type Finish =
   | 'metal'
   | 'plastic'
   | 'clear'
+  | 'smoked'
   | 'button'
   | 'rubber'
   | 'brass'
@@ -40,6 +41,8 @@ const FINISHES: Record<Finish, THREE.MeshStandardMaterialParameters> = {
   button: { color: 0xffffff, metalness: 0, roughness: 0.3 },
   // A lamp behind a clear cap: it gives light of its own, in the cap's colour.
   clear: { color: 0xffffff, metalness: 0, roughness: 0.16, emissive: 0xffffff, emissiveIntensity: 0.55 },
+  // Unlit see-through plastic, tinted per part.
+  smoked: { color: 0xffffff, metalness: 0, roughness: 0.1, transparent: true, opacity: 0.38, depthWrite: false },
   rubber: { color: 0x0f1011, metalness: 0, roughness: 0.82 },
   brass: { color: 0xc99a4e, metalness: 1, roughness: 0.28 },
   bore: { color: 0x040404, metalness: 0, roughness: 0.95 },

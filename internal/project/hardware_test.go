@@ -57,6 +57,13 @@ func TestHardwareFieldsAreAcceptedOnlyWhereTheyMeanSomething(t *testing.T) {
 		"flat pad":             control(Control{Kind: "button", PhysicalType: "touchpad", Keycap: &Keycap{WidthMM: 20, HeightMM: 60, Flat: true}}),
 		"signed ribbed skirt":  control(Control{Kind: "knob", Grip: "keyed", Skirt: &Skirt{Color: "#1d4f86", Knob: 0.55, Dot: "#ffffff", Sign: "triangle", Ribs: 12}}),
 		"slotted nut":          port(Port{Nut: "slotted"}),
+		"round nut":            port(Port{Nut: "round"}),
+		"din ring":             port(Port{Socket: "din-ring", Color: "#17181a", DiameterMM: 15}),
+		"lobed on clear skirt": control(Control{Kind: "knob", Grip: "lobed", Skirt: &Skirt{Color: "#9aa0a6", Knob: 0.8, Finish: "clear"}}),
+		"slot trimmer":         control(Control{Kind: "knob", DiameterMM: 4, Drive: "slot"}),
+		"round toggle nut":     control(Control{Kind: "switch", Nut: "round"}),
+		"stick joystick":       control(Control{Kind: "joystick", DiameterMM: 30, Grip: "stick"}),
+		"ridged skirt":         control(Control{Kind: "switch", PhysicalType: "rotary-selector", Mark: "ridge", Skirt: &Skirt{Color: "#141416", Knob: 0.45}}),
 		"rounded fader cap":    control(Control{Kind: "fader", Grip: "rounded"}),
 		"screens":              screens(Display{X: 1, Y: 2, Width: 19.32, Height: 10}),
 		"no screens":           screens(),
@@ -79,7 +86,7 @@ func TestHardwareFieldsAreAcceptedOnlyWhereTheyMeanSomething(t *testing.T) {
 	}
 	valid["recoloured faceplate"] = own
 	headed := hardwareModule()
-	headed.ScrewHeads, headed.ScrewColor = []ScrewHead{{X: 10, Y: 40, DiameterMM: 7}}, "#141416"
+	headed.ScrewHeads, headed.ScrewColor = []ScrewHead{{X: 10, Y: 40, DiameterMM: 7}, {X: 10, Y: 60, DiameterMM: 4, Drive: "hex"}}, "#141416"
 	valid["screw heads"] = headed
 	for name, d := range valid {
 		if err := ValidateDefinition(d); err != nil {
@@ -88,6 +95,11 @@ func TestHardwareFieldsAreAcceptedOnlyWhereTheyMeanSomething(t *testing.T) {
 	}
 	invalid := map[string]Definition{
 		"sideways selector":        control(Control{Kind: "switch", PhysicalType: "rotary-selector", Axis: "horizontal"}),
+		"ridge without a skirt":    control(Control{Kind: "knob", Mark: "ridge"}),
+		"stick on a knob":          control(Control{Kind: "knob", Grip: "stick"}),
+		"grip on a trimmer":        control(Control{Kind: "knob", Drive: "slot", Grip: "smooth"}),
+		"round nut on a rocker":    control(Control{Kind: "switch", Nut: "round", Keycap: &Keycap{WidthMM: 18, HeightMM: 11}}),
+		"screws on a din ring":     port(Port{Socket: "din-ring", NutColor: "#141416"}),
 		"tilted and sideways":      control(Control{Kind: "switch", Axis: "horizontal", AngleDeg: 45}),
 		"tilted knob":              control(Control{Kind: "knob", AngleDeg: 45}),
 		"past half a turn":         control(Control{Kind: "fader", AngleDeg: 270}),

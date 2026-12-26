@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
 /** The shapes that are cut or faceted around; `name/8` is one of them with that many. */
-export type CutShape = 'knobKeyed' | 'knobFluted' | 'knobScalloped' | 'knobNotched' | 'knobFaceted' | 'capFaceted';
+export type CutShape =
+  'knobKeyed' | 'knobFluted' | 'knobScalloped' | 'knobNotched' | 'knobLobed' | 'knobFaceted' | 'capFaceted';
 
 /** Unit hardware shapes: diameter (or side) 1 in X/Y, standing on z = 0 and reaching z = 1. */
 export type Shape =
@@ -12,6 +13,8 @@ export type Shape =
   | 'smoothNut'
   | 'jackCollar'
   | 'disc'
+  | 'hexDisc'
+  | 'hoop'
   | 'ring'
   | 'sleeve'
   | 'knob'
@@ -125,6 +128,15 @@ const KNOB_PROFILE: readonly ProfilePoint[] = [
   [0, 1],
 ];
 
+/** A knob cut all the way up, so that the hollows between its lobes show on top. */
+const LOBE_PROFILE: readonly ProfilePoint[] = [
+  [0.5, 0, true],
+  [0.485, 0.7, true],
+  [0.45, 0.92, true],
+  [0.39, 1, true],
+  [0, 1],
+];
+
 /** A square cap with rounded corners and a softened top edge. */
 function keycap() {
   const half = 0.47,
@@ -203,7 +215,22 @@ const BUILDERS: Record<Exclude<Shape, `${CutShape}/${number}`>, (count?: number)
       ],
       20,
     ),
+  // A wide thin ring, round even where it is large.
+  hoop: () =>
+    turned(
+      [
+        [0.5, 0],
+        [0.5, 0.8],
+        [0.47, 1],
+        [0.42, 1],
+        [0.385, 0.85],
+        [0.385, 0],
+      ],
+      48,
+    ),
   disc: () => new THREE.CircleGeometry(0.5, 24),
+  // A corner on the x axis.
+  hexDisc: () => new THREE.CircleGeometry(0.5, 6),
   ring: () => new THREE.RingGeometry(0.4825, 0.5, 48),
   knob: () => turned(KNOB_PROFILE, 72, { count: 18, depth: 0.075 }),
   knobSmooth: () => turned(KNOB_PROFILE, 40),
@@ -211,6 +238,9 @@ const BUILDERS: Record<Exclude<Shape, `${CutShape}/${number}`>, (count?: number)
   knobScalloped: (count = 6) => cutKnob(count, 0.2 * shallower(6, count)),
   knobKeyed: (count = 4) => cutKnob(count, 0.14, 12),
   knobNotched: (count = 10) => cutKnob(count, 0.1 * shallower(10, count), 0.25),
+  // Below 0.5 the sharpness gives hollow flanks that meet in points.
+  knobLobed: (count = 6) =>
+    turned(LOBE_PROFILE, count * 24, { count, depth: 0.2 * shallower(6, count), sharpness: 0.35 }),
   knobFaceted: (count = 8) => turned(KNOB_PROFILE, count),
   capFaceted: (count = 8) =>
     turned(
