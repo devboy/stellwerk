@@ -6,8 +6,8 @@ import type { Bounds } from './camera';
 const RIM_MM = 6;
 const FOLD_MM = 10;
 
-export type GearPart = { side: GearSide; definition: ReturnType<typeof gearFace>; panel: Bounds; plate: Bounds };
-export type GearLayout = { parts: readonly GearPart[]; extent: Bounds };
+export type GearPart = { side: string; definition: ReturnType<typeof gearFace>; panel: Bounds; plate: Bounds };
+export type GearLayout = { parts: readonly GearPart[]; extent: Bounds; color: string; corner: number };
 
 export function gearLayout(gear: Gear): GearLayout {
   let y = 0;
@@ -25,5 +25,6 @@ export function gearLayout(gear: Gear): GearLayout {
       panel: { x: RIM_MM, y: plate.y + RIM_MM, width: gear.body.widthMm, height: definition.panelHeightMm },
     };
   });
-  return { parts, extent: { x: 0, y: 0, width, height: y - FOLD_MM } };
+  const { color, edgeMm = 3 } = gear.body;
+  return { parts, extent: { x: 0, y: 0, width, height: y - FOLD_MM }, color, corner: edgeMm };
 }

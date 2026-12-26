@@ -1,6 +1,6 @@
 /**
  * Where a new thing goes, so that the desk stays small: beside the first one or in a second row behind what stands
- * there, never where a rack would hide it. Only where that has no room, anywhere else that does.
+ * there, never where a rack would hide it. Once that is full, gear goes in front of the rack, and then anywhere.
  */
 import { DESK_GRID, DESK_LIMITS, type Place } from '../../generated/contracts.ts';
 import { fitsDesk } from './deskSize.ts';
@@ -47,33 +47,43 @@ const overlap = (a: Rect, b: Rect) => a.minX < b.maxX && b.minX < a.maxX;
 const hides = (front: Rect, back: Rect) => overlap(front, back) && back.maxZ <= front.minZ;
 const around = (rects: readonly Rect[]) => rectAround(rects.flatMap(cornersOf));
 
+/** The middles of the rows a thing can stand in: in line with the first and behind what is there, or before the first. */
+function rowsBeside(depth: number, tall: boolean, rects: readonly Rect[]) {
+  const line = snapped(rects[0]!.maxZ - depth / 2, Math.floor);
+  return tall ? [line] : [line, ...rects.map(({ minZ }) => snapped(minZ - BEHIND_MM - depth / 2, Math.floor))];
+}
+const rowInFront = (depth: number, tall: boolean, [first]: readonly Rect[]) =>
+  tall ? [] : [snapped(first!.maxZ + BEHIND_MM + depth / 2, Math.ceil)];
+
 /**
- * The place in line with the first thing or in a row behind another where all of it together takes the least of the desk.
- * Of two that take the same, the one nearer to the hands, then the one nearer to the first thing. Racks stay in line.
+ * The place in one of the rows where all of it together takes the least of the desk. Of two that take the same, the one
+ * nearer to the hands, then the one nearer to the middle of the first thing. Racks stay in line.
  */
 function compactPlace(
   size: Size,
   tall: boolean,
   standing: readonly Standing[],
+  rows: typeof rowsBeside,
   allowed: (outline: Outline) => boolean,
 ) {
   const rects = standing.map(({ outline }) => rectAround(outline)),
     own = rects[0]!,
+    middle = (own.minX + own.maxX) / 2,
     before = around(rects),
     { width, depth } = size;
-  const xs = rects.flatMap(({ minX, maxX }) => [
-    snapped(maxX + BESIDE_MM + width / 2, Math.ceil),
-    snapped(minX - BESIDE_MM - width / 2, Math.floor),
-    snapped(minX + width / 2, Math.ceil),
-    snapped(maxX - width / 2, Math.floor),
-  ]);
-  const zs = [snapped(own.maxZ - depth / 2, Math.floor)];
-  if (!tall) zs.push(...rects.map(({ minZ }) => snapped(minZ - BEHIND_MM - depth / 2, Math.floor)));
-
+  const xs = [
+    snapped(middle),
+    ...rects.flatMap(({ minX, maxX }) => [
+      snapped(maxX + BESIDE_MM + width / 2, Math.ceil),
+      snapped(minX - BESIDE_MM - width / 2, Math.floor),
+      snapped(minX + width / 2, Math.ceil),
+      snapped(maxX - width / 2, Math.floor),
+    ]),
+  ];
   const back = Math.min(own.minZ, own.maxZ - ROWS_MM);
 
   let best: { x: number; z: number; cost: readonly number[] } | null = null;
-  for (const z of new Set(zs))
+  for (const z of new Set(rows(depth, tall, rects)))
     for (const x of new Set(xs)) {
       const outline = outlineAt(size, { x, z }),
         rect = rectAround(outline),
@@ -81,7 +91,7 @@ function compactPlace(
       const cost = [
         after.maxX - after.minX - (before.maxX - before.minX) + (after.maxZ - after.minZ) - (before.maxZ - before.minZ),
         -z - depth / 2,
-        Math.abs(x),
+        Math.abs(x - middle),
       ];
       if (rect.minZ < back || (best && !less(cost, best.cost))) continue;
       const wide = outlineAt({ width: width + 2 * BESIDE_MM, depth: depth + 2 * BEHIND_MM }, { x, z });
@@ -110,8 +120,10 @@ export function freePlace(size: Size, tall: boolean, standing: readonly Standing
     // The desk counts from the middle of the first thing, wherever that is.
     centre = (firstRect.minX + firstRect.maxX) / 2;
   const onDesk = (outline: Outline) => fitsDesk(firstRect, [...otherRects, rectAround(outline)], centre);
-  const compact = compactPlace(size, tall, standing, onDesk);
-  if (compact) return compact;
+  for (const rows of [rowsBeside, rowInFront]) {
+    const place = compactPlace(size, tall, standing, rows, onDesk);
+    if (place) return place;
+  }
   for (const at of anywhere(size, first)) {
     const outline = outlineAt(size, at);
     if (standing.every(other => fits(outline, other.outline)) && onDesk(outline)) return at;

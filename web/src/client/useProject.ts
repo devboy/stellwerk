@@ -84,6 +84,7 @@ export function useProject() {
     desk,
     changeDesk: racks.changeDesk,
     changeBoth: racks.changeBoth,
+    upcoming: racks.upcoming,
     undo: racks.undo,
     redo: racks.redo,
     applyBundle: (bundle: File, choices: ModuleChoice[], target: Project, importedTargetIds: string[]) =>

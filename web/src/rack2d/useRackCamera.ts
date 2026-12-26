@@ -156,7 +156,22 @@ export function useRackCamera(
     };
   }, [store, projectName]);
 
-  useEffect(() => store.setStage({ content: layout.content, view: store.stage.view }), [store, layout]);
+  const whole = useRef(layout.content);
+  useEffect(() => {
+    const before = whole.current;
+    whole.current = layout.content;
+    // A desk that was in the picture as a whole stays so when it grows or shrinks, unless the user has looked elsewhere.
+    const showsAll =
+      !!layout.things &&
+      !!framed.current &&
+      !focusedNow.current &&
+      sameCamera(framed.current.camera, store.destination) &&
+      sameCamera(framed.current.camera, framing.over(before));
+    store.setStage({ content: layout.content, view: store.stage.view });
+    if (!showsAll) return;
+    framed.current = framing.shot([]);
+    store.flyTo(framed.current.camera, animated);
+  }, [store, layout]);
 
   // Before the requests: one that comes together with leaving the focus has the last word.
   useFocusFlight(store, holdFocus, focusedId, animated, beforeFocus, focusedNow);

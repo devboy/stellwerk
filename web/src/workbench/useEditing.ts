@@ -20,7 +20,7 @@ type Options = {
  * when they were made, and are refused, saying why, while that is not possible.
  */
 export function useEditing(store: ReturnType<typeof useProject>, { shown, stopShowing, locked, notify }: Options) {
-  const { busy, needsReload, hasRecovery, load, document, project: saved } = store;
+  const { busy, needsReload, hasRecovery, load, document } = store;
   // The queue takes its next job when these change, so they change only with what they do.
   const queue = useQueue(
     useMemo(
@@ -29,11 +29,12 @@ export function useEditing(store: ReturnType<typeof useProject>, { shown, stopSh
         commit: store.commit,
         changeDesk: store.changeDesk,
         changeBoth: store.changeBoth,
+        upcoming: store.upcoming,
         undo: store.undo,
         redo: store.redo,
         open: store.open,
       }),
-      [document, store.commit, store.changeDesk, store.changeBoth, store.undo, store.redo, store.open],
+      [document, store.commit, store.changeDesk, store.changeBoth, store.upcoming, store.undo, store.redo, store.open],
     ),
     busy,
   );
@@ -57,7 +58,7 @@ export function useEditing(store: ReturnType<typeof useProject>, { shown, stopSh
   const allows = (before: Project | undefined, after: Project | undefined) =>
     !locked || !before || !after || before === after || locked.allows(before, after);
 
-  type Operations = Pick<typeof store, 'commit' | 'changeDesk' | 'changeBoth' | 'undo' | 'redo'>;
+  type Operations = Pick<typeof store, 'commit' | 'changeDesk' | 'changeBoth' | 'upcoming' | 'undo' | 'redo'>;
   /** An edit waits for its turn, and is not made once another project is open. */
   const inThisProject = (edit: (operations: Operations) => Promise<boolean>) => {
     const madeIn = document?.rack ?? RACK_ID;
@@ -88,10 +89,17 @@ export function useEditing(store: ReturnType<typeof useProject>, { shown, stopSh
       ),
     );
   };
+  /** The lock holds the modules of the rack; what the next step would change says whether it may be taken. */
   const step = (how: 'undo' | 'redo') => {
-    if (!allows(saved, (how === 'undo' ? store.past : store.future).at(-1))) refuseLocked();
-    else if (canChange && opens.current === null) void inThisProject(operations => operations[how]());
-    else refuse();
+    if (!canChange || opens.current !== null) return refuse();
+    void inThisProject(async operations => {
+      const here = document?.rack ?? RACK_ID;
+      if ((await operations.upcoming(how)).some(next => next.rack === here && !allows(next.now, next.then))) {
+        refuseLocked();
+        return false;
+      }
+      return operations[how]();
+    });
   };
 
   /** A change of the desk, or of the desk and the rack at once; it waits for its turn like any other. */

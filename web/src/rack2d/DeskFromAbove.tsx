@@ -1,9 +1,12 @@
 import type { PointerEvent } from 'react';
 import { deskUnder } from '../model/desk/deskSize.ts';
-import { middleOf, outlineAt, rectAround, type Outline } from '../model/desk/outline.ts';
+import { middleOf, outlineAt, rectAround, sizeOf, type Outline } from '../model/desk/outline.ts';
 import type { DeskScene } from '../views/desk';
 
 const LINE_MM = 50;
+/** The size of a name, and how wide a letter of it is for that size. */
+const NAME_MM = 22,
+  GLYPH = 0.62;
 /** Room around the desk itself. */
 const EDGE_MM = 40;
 
@@ -78,11 +81,22 @@ export function DeskFromAbove({ desk, inHand }: { desk: DeskScene; inHand: NonNu
               data-testid={`desk-above-${thing.id}`}
             >
               <polygon points={corners(outline)} />
-              <text x={middle.x} y={middle.z}>
+              {/* A small box gets a small name, so that it stays inside. */}
+              <text
+                x={middle.x}
+                y={middle.z}
+                fontSize={Math.min(NAME_MM, sizeOf(rectAround(outline)).width / (thing.name.length * GLYPH))}
+              >
                 {thing.name}
               </text>
               {held && (
-                <text className="rack2d-above-why" x={middle.x} y={rectAround(outline).minZ - 12} role="status">
+                <text
+                  className="rack2d-above-why"
+                  x={middle.x}
+                  y={rectAround(outline).minZ - 12}
+                  fontSize={NAME_MM}
+                  role="status"
+                >
                   {inHand.fits ? 'Fits here' : inHand.why}
                 </text>
               )}

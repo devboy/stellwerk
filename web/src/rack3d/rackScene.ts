@@ -321,6 +321,7 @@ export function createRackScene(
           thing = id ? things.of(id) : undefined,
           { x, z } = surroundings.origin;
         return {
+          cable: shown && !shown.inHand ? shown.selectedCable : null,
           thing: thing?.unit.footprint().case ?? null,
           plus: plusAt ? new THREE.Vector3(x + plusAt.x, surroundings.layout.desk.topY, z + plusAt.z) : null,
         };

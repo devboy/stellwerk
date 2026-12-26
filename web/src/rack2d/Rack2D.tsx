@@ -9,9 +9,9 @@ import type { Activate } from './anchorKeys';
 import { AnnotationLayer } from './AnnotationLayer';
 import type { Case } from '../generated/contracts';
 import { joinedDesk, layBoard } from './board';
-import { floatingOnDesk, handlersOf, namedThings, useStayingPut } from './deskOnBoard';
+import { handlersOf } from '../views/deskHandlers';
+import { deskPlaces, namedThings, useStayingPut } from './deskOnBoard';
 import { DeskFromAbove } from './DeskFromAbove';
-import { DeskOverlays } from './DeskOverlays';
 import { DeskThings } from './DeskThings';
 import { DeskWiring } from './DeskWiring';
 import { ThingNames } from './ThingNames';
@@ -143,6 +143,20 @@ export function Rack2D(props: Rack2DProps) {
     });
   };
   useSceneTransform(scene, canvas, store, layout, props.project.case, props.reportCase);
+
+  const joined = useMemo(
+    () => board && joinedDesk(desk!.atHand, project, modules, board.others),
+    [board, desk?.atHand, project, modules],
+  );
+  /** A cable that hangs from a jack on another thing is drawn from there. */
+  const fromAfar =
+    desk?.cableInHand?.plugged && desk.cableInHand.plugged.thing !== desk.atHand ? desk.cableInHand : null;
+  const pointedAt = target.on === 'desk' && target.at.on === 'jack' ? target.at : null;
+  const deskFloats = useMemo(
+    () => deskPlaces(board, joined, layout, props),
+    [board, joined, layout, desk, props.plusAt],
+  );
+
   const { overlays, focusSheet, titles } = useOverlayPlacing({
     canvas,
     store,
@@ -155,20 +169,8 @@ export function Rack2D(props: Rack2DProps) {
     jacks,
     pointed,
     pointer,
+    desk: deskFloats,
   });
-
-  const joined = useMemo(
-    () => board && joinedDesk(desk!.atHand, project, modules, board.others),
-    [board, desk?.atHand, project, modules],
-  );
-  /** A cable that hangs from a jack on another thing is drawn from there. */
-  const fromAfar =
-    desk?.cableInHand?.plugged && desk.cableInHand.plugged.thing !== desk.atHand ? desk.cableInHand : null;
-  const pointedAt = target.on === 'desk' && target.at.on === 'jack' ? target.at : null;
-  const floating = useMemo(
-    () => floatingOnDesk(board, layout, props),
-    [board, layout, desk, props.plus, props.plusAt, props.deskMenu],
-  );
 
   const onFocus = (event: FocusEvent) => {
     if (!event.target.matches(':focus-visible')) return;
@@ -267,7 +269,6 @@ export function Rack2D(props: Rack2DProps) {
           titles={titles}
         />
       )}
-      {!focusedId && !reportCase && floating.length > 0 && <DeskOverlays store={store} items={floating} />}
       {desk?.inHand && <DeskFromAbove desk={desk} inHand={desk.inHand} />}
       <RackOverlays
         ref={overlays}
@@ -277,6 +278,9 @@ export function Rack2D(props: Rack2DProps) {
         onTake={id => props.onTakeModules(id, null)}
         onPull={props.onPullPlug}
         onCarry={followPress}
+        plus={!focusedId && !reportCase && props.plus}
+        deskMenu={!focusedId && !reportCase && !desk?.inHand && props.deskMenu}
+        onTakeThing={desk ? id => desk.onTakeThing(id, null) : undefined}
       />
       {focusedId && props.focusSheet?.(focusSheet)}
     </section>

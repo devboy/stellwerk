@@ -6,6 +6,8 @@ import type { ScreenBox } from '../overlays/placement';
 import { getSceneModules } from '../model/projectIndex';
 import type { CableSide } from '../model/cableInHand';
 import type { FollowsModule } from '../views/focus/followModule';
+import { scaled } from '../design/scale';
+import type { DeskPlaces } from './deskOnBoard';
 import { boundsOnScreen, toScreen, type Bounds, type Camera, type Point } from './camera';
 import { openBelow } from './cameraFraming';
 import type { CameraStore } from './cameraStore';
@@ -26,6 +28,8 @@ const openView = (store: CameraStore) => ({
   right: store.stage.view.width,
   bottom: store.stage.view.height,
 });
+
+const NAME = { width: 120, height: 20 };
 
 type FocusedModule = ReturnType<typeof getSceneModules>[number];
 
@@ -93,6 +97,7 @@ type Options = {
   jacks: readonly { at: Point }[];
   pointed: Picked;
   pointer: RefObject<Point>;
+  desk: DeskPlaces;
 };
 
 /** Keeps the names and menus over the rack, and the sheet of the focused module, where the camera shows what they belong to. */
@@ -108,6 +113,7 @@ export function useOverlayPlacing({
   jacks,
   pointed: { target, element },
   pointer,
+  desk,
 }: Options) {
   const overlays = useRef<Overlays>(null),
     focusSheet = useRef<FollowsModule>(null),
@@ -130,7 +136,10 @@ export function useOverlayPlacing({
         const at = cable && toScreen(now, cable[side].at);
         return at && inView(at) ? boxOf(at, 3.5 * now.scale) : null;
       };
-      const middle = cable && toScreen(now, middleOfCable(cable.from, cable.to));
+      // The menu belongs to a cable of the rack or to one between things.
+      const menued = cable ?? desk.cable,
+        middle = menued && toScreen(now, middleOfCable(menued.from, menued.to));
+      const thing = desk.thing && boxOnScreen(now, desk.thing);
       const hovered = () => {
         if (!element?.isConnected) return null;
         if (target.on === 'cable') return boxOf(met, 0);
@@ -151,14 +160,16 @@ export function useOverlayPlacing({
               : null,
           plugs: { from: plug('from'), to: plug('to') },
           cable: middle && inView(middle) ? boxOf(middle, 12) : null,
-          jacks: cable && {
-            own: [asPoint(toScreen(now, cable.from.at)), asPoint(toScreen(now, cable.to.at))],
+          jacks: menued && {
+            own: [asPoint(toScreen(now, menued.from.at)), asPoint(toScreen(now, menued.to.at))],
             others: jacks.map(({ at }) => asPoint(toScreen(now, at))),
           },
           hovered: hovered(),
+          thing,
+          plus: desk.plus && asPoint(toScreen(now, desk.plus)),
         },
         view,
-        titles.current,
+        desk.cable ? [...titles.current, ...desk.names.map(bounds => nameBox(now, bounds))] : titles.current,
       );
       if (focusSheet.current) followFocus(focusSheet.current, store, now, focused, modules, neighbours);
     };
@@ -167,3 +178,14 @@ export function useOverlayPlacing({
   });
   return { overlays, focusSheet, titles };
 }
+
+const boxOnScreen = (now: Camera, bounds: Bounds): ScreenBox => {
+  const { x, y, width, height } = boundsOnScreen(now, bounds);
+  return { left: x, top: y, right: x + width, bottom: y + height };
+};
+
+/** About where the name of a thing is written, above its top left corner. */
+const nameBox = (now: Camera, bounds: Bounds): ScreenBox => {
+  const { left, top } = boxOnScreen(now, bounds);
+  return { left, top: top - scaled(NAME.height), right: left + scaled(NAME.width), bottom: top };
+};
