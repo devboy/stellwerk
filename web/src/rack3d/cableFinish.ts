@@ -13,6 +13,9 @@ export type CablePaint = {
   emission: number;
   /** How much of the studio's light it keeps while the rack is in dusk: 0 for as little as the rack. */
   ownLight: number;
+  /** How solid the sheath and the plugs are, from 1 for solid. */
+  sheath: number;
+  plug: number;
 };
 
 /** The materials of a cable: the rubber of its sheath, and the moulding and the metal of its plugs. */
@@ -27,12 +30,19 @@ export type CableFinish = {
 const BARE = new THREE.Color(0xd3d1ca);
 
 /** Cable materials always blend, so dimming one never makes the renderer compile another shader. */
-export function setOpacity(material: THREE.Material, opacity: number) {
+function setOpacity(material: THREE.Material, opacity: number) {
   material.opacity = opacity;
-  material.depthWrite = opacity >= 1;
-  // Nothing shows through a solid one, which spares the graphics card what is hidden behind it.
-  material.blending = opacity >= 1 ? THREE.NoBlending : THREE.NormalBlending;
+  blend(material, opacity < 1);
 }
+
+function blend(material: THREE.Material, seeThrough: boolean) {
+  material.depthWrite = !seeThrough;
+  // Nothing shows through a solid one, which spares the graphics card what is hidden behind it.
+  material.blending = seeThrough ? THREE.NormalBlending : THREE.NoBlending;
+}
+
+/** Lays down the depth of what is see-through first, so only its nearest surface shows and layers don't add up. */
+export const createSilhouette = () => new THREE.MeshBasicMaterial({ transparent: true, colorWrite: false });
 
 export function createCableFinish(): CableFinish {
   const { material: jacket, light: sheen } = createRubber({ transparent: true });
@@ -44,7 +54,10 @@ export function createCableFinish(): CableFinish {
     jacket,
     moulding,
     metal,
-    dye({ color, light, emission, ownLight: own }) {
+    dye({ color, light, emission, ownLight: own, sheath, plug }) {
+      setOpacity(jacket, sheath);
+      setOpacity(moulding, plug);
+      setOpacity(metal, plug);
       for (const material of [jacket, moulding]) {
         material.color.copy(color);
         material.emissive.copy(color).multiplyScalar(emission);
@@ -56,16 +69,22 @@ export function createCableFinish(): CableFinish {
   };
 }
 
-/** Texels that one cable's paint takes: colour and light, then emission and own light. */
+/** Texels that one cable's paint takes: colour and light, then emission, own light and how solid sheath and plugs are. */
 export const PAINT_TEXELS = 2;
 
-export function writePaint({ color, light, emission, ownLight }: CablePaint, into: Float32Array, at: number) {
+export function writePaint(
+  { color, light, emission, ownLight, sheath, plug }: CablePaint,
+  into: Float32Array,
+  at: number,
+) {
   into[at] = color.r;
   into[at + 1] = color.g;
   into[at + 2] = color.b;
   into[at + 3] = light;
   into[at + 4] = emission;
   into[at + 5] = ownLight;
+  into[at + 6] = sheath;
+  into[at + 7] = plug;
 }
 
 const vertex = /* glsl */ `
@@ -77,24 +96,33 @@ const vertex = /* glsl */ `
 #endif
 varying vec4 vCablePaint;
 varying vec4 vCableShine;
+varying float vCableSolid;
 `;
 const vertexMain = /* glsl */ `
 #ifdef USE_INSTANCING
   vCablePaint = cablePaint;
   vCableShine = cableShine;
+  vCableSolid = cableShine.w;
 #else
   int cable = gl_VertexID / CABLE_VERTICES;
   vCablePaint = texelFetch( cablePaints, ivec2( 0, cable ), 0 );
   vCableShine = texelFetch( cablePaints, ivec2( 1, cable ), 0 );
+  vCableSolid = vCableShine.z;
 #endif
 `;
 // What the shaders of a cable take from its own materials otherwise.
 const fragment = /* glsl */ `
 varying vec4 vCablePaint;
 varying vec4 vCableShine;
+varying float vCableSolid;
 #define cableLight vCablePaint.a
 #define ownLight vCableShine.y
 `;
+
+/** Lets materials that draw many cables at once show what is behind them, each cable as much as its paint says. */
+export function drawnSeeThrough({ jacket, moulding, metal }: CableFinish) {
+  for (const material of [jacket, moulding, metal]) blend(material, true);
+}
 
 /**
  * Lets one set of materials draw many cables at once, each in its own paint. Parts that are instanced bring it in
@@ -122,7 +150,8 @@ export function paintedPerPart(finish: CableFinish, paints: { value: THREE.DataT
     diffuseColor.rgb *= vCablePaint.a;
   #else
     diffuseColor.rgb *= vCablePaint.rgb;
-  #endif`,
+  #endif
+  diffuseColor.a *= vCableSolid;`,
         )
         .replace(
           '#include <emissivemap_fragment>',

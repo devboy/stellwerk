@@ -97,7 +97,7 @@ export function createLook({
   });
   /** Frames, rims, lit jacks, the cables that come forward and the light, as the props and the pointer ask. Nothing moves. */
   const show = () => {
-    const { project, highlightedCables, presentation, cableInHand: hand } = props();
+    const { cableInHand: hand } = props();
     const { frames: targets, rims } = highlightsFor(
       props(),
       hovered,
@@ -108,7 +108,7 @@ export function createLook({
     // In focus only what stands in front can be patched; the rack is behind it, in the dark.
     const closeUp = views.closeUp();
     const inviting = held.shows(hand) ? patching.invitingJacks(hand!, closeUp?.modules ?? null) : [];
-    const emphasis = emphasise(project, highlightedCables, hand ? null : restedOn, presentation.cables);
+    const emphasis = emphasise(props(), hand ? null : restedOn);
     views.bringForward(emphasis.lit);
     const shadows = [
       cables.emphasise(

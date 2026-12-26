@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { createSmoothLine } from './smoothLine.ts';
 import type { Point3, RopeEnd } from '../hardware/rope.ts';
-import { createCableFinish, setOpacity, type CablePaint } from './cableFinish.ts';
+import { STEPPED_BACK } from '../design/scene.ts';
+import { createCableFinish, createSilhouette, type CablePaint } from './cableFinish.ts';
 import type { CableAnchor } from './cableRoute.ts';
 import type { CableRims, RimLook } from './cableRim.ts';
 import type { ContactShadows } from './contactShadows.ts';
@@ -15,7 +16,7 @@ export type CableBody = {
   readonly centers: readonly THREE.Vector3[];
   /** Counts the times its shape has changed. */
   readonly revision: number;
-  /** How solid it is, from 1 to 0. */
+  /** How solid its sheath is, from 1 to 0. */
   readonly opacity: number;
   /** Darkens the sides of the jacket that something presses on: per ring, the way to it and how close it is from 0 to 1. */
   press(pressed: Float32Array): void;
@@ -24,7 +25,7 @@ export type CableBody = {
   /** Draws the jacket along the points and puts the plugs onto their anchors. `lifts` hold them off, in millimetres. */
   pose(points: readonly Point3[], ends: readonly [CableAnchor, CableAnchor], lifts?: readonly [number, number]): void;
   style(color: string): void;
-  /** Fades the cable back behind others that matter more right now: 1 stands out, 0 is faint. */
+  /** Lets the cable step back behind others that matter more right now: 1 stands out, 0 is see-through. */
   emphasis(level: number): void;
   /** Keeps it in the light from end to end while the rack around it is in dusk. */
   inLight(kept: boolean): void;
@@ -62,6 +63,7 @@ export type CableLook = {
   paint: CablePaint;
   /** Counts the changes of everything here but the jacket. */
   readonly version: number;
+  readonly seeThrough: boolean;
   /** Whether nothing sets the plugs apart from those of other cables, and likewise the jacket. */
   readonly plugsAlike: boolean;
   readonly jacketAlike: boolean;
@@ -72,8 +74,6 @@ export type CableLook = {
 /** Cameras see layer 0 only. What a cable leaves to be drawn with others goes here, and still casts shadows and is pointed at. */
 export const DRAWN_TOGETHER = 3;
 
-/** How much light is left on a cable that stands back. */
-const DUSK = 0.16;
 /** How much of its colour a cable that is kept in the light shows even in full shadow. */
 const FILL = 0.16;
 export const RINGS = 112;
@@ -115,8 +115,7 @@ export function ropeEnd(anchor: CableAnchor, lift = 0): RopeEnd {
   return { at: position, direction: normal };
 }
 
-/** Lays down a dimmed cable's depth first, so only its nearest surface shows and not every rib inside it. */
-const silhouette = new THREE.MeshBasicMaterial({ transparent: true, colorWrite: false });
+const silhouette = createSilhouette();
 
 export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: ContactShadows): CableBody {
   const object = new THREE.Group(),
@@ -165,7 +164,7 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
       shadowed = new THREE.Mesh(shape, silhouette);
     mesh.castShadow = mesh.receiveShadow = true;
     mesh.renderOrder = DRAW_ORDER.cable;
-    shadowed.renderOrder = DRAW_ORDER.cable - 1;
+    shadowed.renderOrder = DRAW_ORDER.seeThrough - 1;
     shadowed.visible = false;
     parent.add(mesh, shadowed);
     solids.push(mesh);
@@ -313,9 +312,14 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
   let level = 1,
     opacity = 1;
   const own = new THREE.Color(),
-    worn: CablePaint = { color: new THREE.Color(), light: 1, emission: 0, ownLight: 0 };
+    worn: CablePaint = { color: new THREE.Color(), light: 1, emission: 0, ownLight: 0, sheath: 1, plug: 1 };
   let version = 0;
-  /** A cable that matters less right now falls into dusk; it never becomes see-through, which would look washed out. */
+  const seeThrough = () => worn.sheath < 1 || worn.plug < 1;
+  /** Outlines go over their shells; otherwise what is see-through waits until all else is there. */
+  const order = () => {
+    const at = rimMeshes.length ? DRAW_ORDER.outlined : seeThrough() ? DRAW_ORDER.seeThrough : DRAW_ORDER.cable;
+    for (const mesh of solids) mesh.renderOrder = at;
+  };
   let glowing = 0;
   /** What stands in the light alone has shadows of its neighbours on it and nothing around that would brighten them. */
   const shine = () => {
@@ -323,24 +327,26 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
     finish.dye(worn);
     version += 1;
   };
-  /** A plug throws no shadow on a panel while it is out of its jack or faded. */
+  /** A plug throws less of a shadow on its panel the further it is out of its jack, or the less of it there is. */
   const seat = () => {
     for (const { shadow, look, seated } of plugs) {
-      look.shadow = seated * opacity;
+      look.shadow = seated * worn.plug;
       contacts.setStrength(shadow, look.shadow);
     }
   };
   const paint = () => {
-    const light = THREE.MathUtils.lerp(DUSK, 1, level);
+    const light = THREE.MathUtils.lerp(STEPPED_BACK.light, 1, level);
     worn.color.copy(own).multiplyScalar(light);
     worn.light = light;
+    worn.sheath = THREE.MathUtils.lerp(STEPPED_BACK.sheath, 1, level) * opacity;
+    worn.plug = THREE.MathUtils.lerp(STEPPED_BACK.plug, 1, level) * opacity;
     seat();
-    for (const material of [jacket, moulding, metal]) setOpacity(material, opacity);
-    const solid = opacity >= 1;
     // One that has faded away would still hide what is behind it.
     whole.visible = opacity > 0;
-    for (const mesh of solids) mesh.castShadow = solid;
-    for (const mesh of silhouettes) mesh.visible = !solid;
+    // Its shadows would darken what is to be read through it.
+    for (const mesh of solids) mesh.castShadow = level >= 0.5 && opacity >= 1;
+    for (const mesh of silhouettes) mesh.visible = seeThrough();
+    order();
     shine();
   };
 
@@ -352,8 +358,11 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
     get version() {
       return version;
     },
+    get seeThrough() {
+      return seeThrough();
+    },
     get plugsAlike() {
-      return opacity >= 1 && !rimMeshes.length;
+      return opacity > 0 && !rimMeshes.length;
     },
     get jacketAlike() {
       return look.plugsAlike && span.material === jacket;
@@ -374,7 +383,7 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
       return revision;
     },
     get opacity() {
-      return opacity;
+      return worn.sheath;
     },
     press: shade,
     plugMeshes: end =>
@@ -436,7 +445,7 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
             }),
           )
         : [];
-      for (const mesh of solids) mesh.renderOrder = edge ? DRAW_ORDER.outlined : DRAW_ORDER.cable;
+      order();
       version += 1;
     },
     dress(coat) {

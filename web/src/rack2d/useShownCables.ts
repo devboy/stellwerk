@@ -51,11 +51,17 @@ export function useShownCables(
               : null,
         shown: focusStage.cableIds,
       };
-    const emphasis = emphasise(project, props.highlightedCables, hand === 'empty' ? rested : null, presentation.cables);
-    // While something else is shown, cables that have nothing to do with it sink into the dark with the rack.
-    return emphasis.lit || !props.lit || hand !== 'empty'
-      ? emphasis
-      : { ...emphasis, lit: new Set(props.marks.flatMap(mark => ('cableId' in mark ? [mark.cableId] : []))) };
-  }, [project, props.highlightedCables, props.lit, props.marks, hand, rested, focusStage, presentation.cables]);
+    return emphasise(props, hand === 'empty' ? rested : null);
+  }, [
+    project,
+    props.highlightedCables,
+    props.lit,
+    props.marks,
+    props.cableInHand,
+    hand,
+    rested,
+    focusStage,
+    presentation,
+  ]);
   return { stage, cables };
 }
