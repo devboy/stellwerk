@@ -116,6 +116,12 @@ export function useDesk(options: Options) {
     choose(null);
     void changes.removeCable(id);
   };
+  /** Takes the rack that stands there to hand; the first one goes by no document of its own. */
+  const openRack = (thing: string) => {
+    const there = standing.find(item => item.thing.id === thing),
+      id = there?.thing.rack;
+    if (id) void store.open(id === RACK_ID ? null : { rack: id, name: there.name });
+  };
   const arrived = (made: Promise<string | null>) =>
     void made.then(id => {
       if (!id) return;
@@ -146,10 +152,8 @@ export function useDesk(options: Options) {
         return void cable.connect(meaning.end);
       case 'miss':
         return hand.missJack();
-      case 'open': {
-        const there = standing.find(item => item.thing.rack === meaning.rack);
-        return void store.open({ rack: meaning.rack, name: there?.name ?? '' });
-      }
+      case 'open':
+        return openRack(meaning.thing);
       case 'choose':
         return choose(meaning.chosen);
       case 'click-control': {
@@ -244,6 +248,7 @@ export function useDesk(options: Options) {
       },
       take: thing => take(thing, null),
       takeAway,
+      openRack,
       nudge: thingHand.nudge,
       turnThing: thingHand.turn,
       put: () => void thingHand.put(),

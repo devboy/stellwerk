@@ -28,6 +28,8 @@ export type Acts = {
   goTo(next: Chosen): void;
   take(thing: string): void;
   takeAway(thing: string): void;
+  /** Takes the rack that is this thing to hand. */
+  openRack(thing: string): void;
   nudge(x: number, z: number): void;
   turnThing(steps: number): void;
   put(): void;
@@ -52,8 +54,12 @@ export function deskDoings(now: Situation, acts: Acts): DeskDoings {
   const jack: DeskEnd | null = chosen?.on === 'jack' ? { thing: chosen.thing, port: chosen.id } : null;
   const control = chosen?.on === 'control' ? { thing: chosen.thing, control: chosen.id } : null;
   const jacks = device && roams ? now.jacksOf(device) : [];
-  /** What the keys go through: all that stands on the desk, and the speakers. */
-  const order = [...standing.map(other => other.thing.id), SPEAKERS];
+  const racks = standing.filter(other => other.thing.rack && other.thing.id !== now.atHand);
+  /** What the keys go through: all that stands on the desk, and the speakers. A cable stays with its rack. */
+  const order = [
+    ...standing.filter(other => hand === 'empty' || !racks.includes(other)).map(other => other.thing.id),
+    SPEAKERS,
+  ];
   return {
     empty: empty && !now.lookOnly,
     roams,
@@ -92,11 +98,13 @@ export function deskDoings(now: Situation, acts: Acts): DeskDoings {
               now.valueOf(control.thing, control.control) !== undefined ? () => acts.forgetControl(control) : null,
           }
         : null,
+    racks: racks.map(({ thing, name }) => ({ id: thing.id, name, go: () => acts.openRack(thing.id) })),
     nextThing:
       roams && now.shown
         ? () => {
             const next = order[(order.indexOf(device ?? now.atHand) + 1) % order.length]!;
-            acts.goTo(next === now.atHand ? null : { on: 'thing', thing: next });
+            if (racks.some(other => other.thing.id === next)) acts.openRack(next);
+            else acts.goTo(next === now.atHand ? null : { on: 'thing', thing: next });
           }
         : null,
     frame: acts.frame,
