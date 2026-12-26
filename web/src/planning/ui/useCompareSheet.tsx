@@ -2,14 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { PlanningWorkspace, Project, RackVersion } from '../../generated/contracts';
 import { Button, Choice, Empty, ListRow, Sheet, Swatch } from '../../design';
 import { HISTORY, type Action, type Workbench } from '../../workbench/api';
-import {
-  compareRacks,
-  isBuiltAlike,
-  isSame,
-  type ControlChange,
-  type ModuleChange,
-  type RackComparison,
-} from '../model/compareRacks';
+import { compareRacks, isBuiltAlike, isSame, type ModuleChange, type RackComparison } from '../model/compareRacks';
 import { comparisonPicture, type Side } from '../model/comparisonPicture';
 import { createPlaces } from '../model/places';
 import { rackOf } from '../model/racks';
@@ -65,7 +58,6 @@ const CABLE_WORDS = {
   moved: 'Goes elsewhere',
   recoloured: 'Other colour',
 } as const;
-const valueText = (value: ControlChange['before']) => (value === undefined ? 'not noted' : String(value));
 
 function Differences({
   before,
@@ -130,7 +122,7 @@ function Differences({
             <ListRow
               key={`${control.instanceId}.${control.controlId}`}
               title={`${control.module} ${control.label}`}
-              detail={`${valueText(control.before)} → ${valueText(control.after)}`}
+              detail={`${control.before} → ${control.after}`}
               onClick={() => goTo([control.instanceId], 'after')}
             />
           ))}

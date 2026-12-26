@@ -2,7 +2,7 @@ import type { Connection, Endpoint, Project } from '../../generated/contracts.ts
 import { indexProject } from '../../model/projectIndex.ts';
 import { namesOnCable } from '../../model/tags.ts';
 import { cableKey, compareRacks, type ModuleChange } from './compareRacks.ts';
-import { createPlaces, type Places } from './places.ts';
+import { createPlaces, inReadingOrder, type Places } from './places.ts';
 
 export type StepEnd = {
   jack: Endpoint;
@@ -40,13 +40,8 @@ function cableStep(kind: keyof typeof VERBS, cable: Connection, places: Places, 
     place: places.of(jack.instanceId),
     role: places.role(jack),
   });
-  // Signals are read from the output to the input, whichever end was plugged in first.
-  const drawn = [end(cable.from), end(cable.to)] as const,
-    ends =
-      (drawn[0].role === 'input' && drawn[1].role !== 'input') ||
-      (drawn[1].role === 'output' && drawn[0].role !== 'output')
-        ? ([drawn[1], drawn[0]] as const)
-        : drawn;
+  const [first, second] = inReadingOrder(places, cable),
+    ends = [end(first), end(second)] as const;
   return {
     key: `${kind}:${cableKey(cable)}`,
     kind,

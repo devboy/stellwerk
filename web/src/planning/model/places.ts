@@ -1,4 +1,4 @@
-import type { Endpoint, Placement, Project } from '../../generated/contracts.ts';
+import type { Connection, Endpoint, Placement, Project } from '../../generated/contracts.ts';
 import { createNames, type Names } from '../../model/names.ts';
 import { indexProject } from '../../model/projectIndex.ts';
 import { isReal } from '../../model/placement.ts';
@@ -13,6 +13,16 @@ export type Places = Names & {
   jackExists(jack: Endpoint): boolean;
   role(jack: Endpoint): 'output' | 'input' | null;
 };
+
+/** The two ends of a cable as they are read: from the output to the input, whichever end was plugged in first. */
+export function inReadingOrder(
+  { role }: Pick<Places, 'role'>,
+  { from, to }: Connection,
+): readonly [Endpoint, Endpoint] {
+  return (role(from) === 'input' && role(to) !== 'input') || (role(to) === 'output' && role(from) !== 'output')
+    ? [to, from]
+    : [from, to];
+}
 
 const ELSEWHERE = {
   owned: 'on the desk',
