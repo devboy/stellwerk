@@ -317,8 +317,11 @@ export function useDesk(options: Options) {
   const plusAt = useMemo((): Point | null => {
     if (!standing.length || !project) return null;
     const outlines = obstacles.flatMap(outlinesOf);
-    return plusPlace(outlines, deskUnder(outlines));
-  }, [obstacles]);
+    // It is printed beside what of the studio has stepped aside, too, without standing further out for that.
+    const aside = studio.filter(item => !item.placed).flatMap(outlinesOf);
+    return plusPlace(outlines, deskUnder(outlines), aside);
+  }, [obstacles, studio]);
+  const [plusNear, setPlusNear] = useState(false);
   const quiet =
     empty && !chosen && !closeUp && selected.selection.kind === 'nothing' && !focusedId && !sheet && !lookOnly;
   const openChoice = () => {
@@ -405,7 +408,8 @@ export function useDesk(options: Options) {
     scene,
     rackForDesk: asked.current !== null,
     plusAt: quiet ? plusAt : null,
-    plus: quiet ? <DeskPlus onClick={openChoice} /> : null,
+    plusNear,
+    plus: quiet ? <DeskPlus onClick={openChoice} onNear={setPlusNear} /> : null,
     menu:
       !shown || !empty || sheet ? null : (
         <DeskMenus

@@ -1,9 +1,24 @@
 /** Where the things of a desk are, in millimetres, and whether one fits where it is wanted. */
-import { DESK_GRID, type Gear, type Place, type Project, type Thing } from '../generated/contracts.ts';
+import {
+  DESK_GRID,
+  type Gear,
+  type Place,
+  type Project,
+  type StudioThing,
+  type Thing,
+} from '../generated/contracts.ts';
 import type { DeskParts } from '../model/desk/cables.ts';
 import { deskHolds } from '../model/desk/deskSize.ts';
 import { fits } from '../model/desk/fit.ts';
-import { outlinesAt, type Footprint, type Point } from '../model/desk/outline.ts';
+import {
+  cornersOf,
+  outlinesAt,
+  rectAround,
+  type Footprint,
+  type Outline,
+  type Point,
+  type Rect,
+} from '../model/desk/outline.ts';
 import { snapped } from '../model/desk/place.ts';
 
 const STEP = DESK_GRID.stepMm;

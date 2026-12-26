@@ -50,6 +50,7 @@ const ASKS: Record<Exclude<keyof RackSceneProps, `on${string}`>, Ask | null> = {
   reportCase: 'look',
   desk: null,
   plusAt: 'look',
+  plusNear: 'look',
   active: null,
   sharpness: null,
   missedJack: null,

@@ -127,12 +127,11 @@ export function createLook({
   /** Frames, rims, lit jacks, the cables that come forward and the light, as the props and the pointer ask. Nothing moves. */
   const show = () => {
     const { project, cableInHand: hand, desk, animations } = props();
-    overlay.object.visible = !!desk;
+    const { plusAt, plusNear } = props();
+    overlay.plus(plusAt ?? null, !!plusNear, animations);
     // While a view has the things elsewhere, no back folds up where a device no longer is.
-    if (desk) {
-      const raised = views.takesOver() ? null : (desk.raised ?? backShown());
-      overlay.update({ ...desk, raised }, surroundings.top(), animations);
-    }
+    const raised = desk && !views.takesOver() ? (desk.raised ?? backShown()) : null;
+    overlay.update(desk ? { ...desk, raised } : null, surroundings.top(), animations);
     const { frames: targets, rims } = highlightsFor(
       props(),
       hovered,

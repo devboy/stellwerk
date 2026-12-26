@@ -11,6 +11,9 @@
 .desk-offer small { color: var(--light-3); }
 .desk-plus { display: inline-flex; }
 /* Like the handles of the case; it answers from a little further off than it is drawn. */
-.desk-plus button { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--light); box-shadow: 0 0 0 1.5px rgb(0 0 0 / .55), var(--shadow-near); color: var(--ink); }
-.desk-plus button:hover { background: var(--light); color: var(--ink); }
+.desk-plus button { position: relative; width: 34px; height: 34px; border-radius: 50%; background: none; box-shadow: inset 0 0 0 1.5px rgb(242 234 216 / .3); color: rgb(242 234 216 / .35); transition: color .15s, box-shadow .15s; }
+.desk-plus button:hover, .desk-plus button:focus-visible { background: none; box-shadow: inset 0 0 0 1.5px rgb(242 234 216 / .9); color: rgb(242 234 216); }
+/* In 3D the mark lies on the wood; the button only takes the pointer and the focus. */
+.rack3d .desk-plus button, .rack3d .desk-plus button:hover { color: transparent; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .desk-plus button { transition: none; } }
 .desk-plus button::before { content: ''; position: absolute; inset: -14px; border-radius: 50%; }
