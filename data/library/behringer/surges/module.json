@@ -1,0 +1,218 @@
+{
+  "id": "behringer/surges",
+  "manufacturer": "Behringer",
+  "model": "Surges",
+  "aliases": [
+    "SURGES"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 41,
+  "description": "A voltage-controlled filter with low-pass, band-pass and high-pass outputs, two inputs and a choice of two slopes on low and band pass. It can drive its first input into saturation and self-oscillates at high resonance.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 35,
+    "minus12Ma": 35,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.behringer.com/en/products/0720-ADH",
+    "label": "Behringer product page: \"8 HP, 35 mA +12 V, 35 mA -12 V\""
+  },
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ADH",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/d16a02da90fa4881bc1ce7eba8e753c3/QSG_BE_0720-ADH_SURGES_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.52,
+      "y": 2.95
+    },
+    {
+      "x": 7.52,
+      "y": 125.39
+    }
+  ],
+  "screwColor": "#2b2c2f",
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 7.6,
+      "yMm": 79.98,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "freqCv",
+      "label": "FREQ CV IN",
+      "xMm": 20.22,
+      "yMm": 79.98,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "resoCv",
+      "label": "RESO CV IN",
+      "xMm": 32.92,
+      "yMm": 79.98,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 7.6,
+      "yMm": 99.98,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 20.22,
+      "yMm": 99.98,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "levelCv",
+      "label": "LEVEL",
+      "xMm": 32.92,
+      "yMm": 99.98,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "hp",
+      "label": "high pass OUT",
+      "xMm": 7.6,
+      "yMm": 113.58,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "bp",
+      "label": "band pass OUT",
+      "xMm": 20.22,
+      "yMm": 113.58,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "lp",
+      "label": "low pass OUT",
+      "xMm": 32.92,
+      "yMm": 113.58,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 12.19,
+      "yMm": 17.05,
+      "kind": "knob",
+      "diameterMm": 13.2,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78
+    },
+    {
+      "id": "reso",
+      "label": "RESO",
+      "xMm": 28.74,
+      "yMm": 43.11,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 0
+    },
+    {
+      "id": "in1Gain",
+      "label": "IN 1 gain",
+      "xMm": 7.6,
+      "yMm": 59.17,
+      "kind": "knob",
+      "diameterMm": 7.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 0
+    },
+    {
+      "id": "freqCvAmount",
+      "label": "FREQ CV attenuverter",
+      "xMm": 20.22,
+      "yMm": 59.17,
+      "kind": "knob",
+      "diameterMm": 7.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "slope",
+      "label": "slope 24/12 dB",
+      "xMm": 28.74,
+      "yMm": 18.44,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "12 dB",
+        "24 dB"
+      ],
+      "default": "24 dB",
+      "diameterMm": 3.6,
+      "travelMm": 7.6,
+      "capWidthMm": 3,
+      "capLengthMm": 3.4,
+      "color": "#3a3b3e"
+    }
+  ]
+}

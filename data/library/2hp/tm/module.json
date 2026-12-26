@@ -1,0 +1,145 @@
+{
+  "id": "2hp/tm",
+  "manufacturer": "2hp",
+  "model": "TM",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 47,
+  "description": "A random voltage sequencer in the style of a Turing machine: each trigger moves one step on, and a knob sets how likely the steps are to change. Length runs from 1 to 32 steps, and another knob limits the output range.",
+  "does": [
+    "sequencer",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 23,
+    "minus12Ma": 7,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.twohp.com/s/TM_Manual-alws.pdf",
+    "label": "2hp TM manual: +12V = 23mA, -12V = 7mA"
+  },
+  "ports": [
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 5.1,
+      "yMm": 25.5,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 22
+    },
+    {
+      "id": "probCv",
+      "label": "PROB CV",
+      "xMm": 5.1,
+      "yMm": 40,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 32
+    },
+    {
+      "id": "stepsCv",
+      "label": "STEPS CV",
+      "xMm": 5.1,
+      "yMm": 68.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 32
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 5.1,
+      "yMm": 110.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 33
+    }
+  ],
+  "controls": [
+    {
+      "id": "prob",
+      "label": "PROB",
+      "xMm": 5.1,
+      "yMm": 53.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "steps",
+      "label": "STEPS",
+      "xMm": 5.1,
+      "yMm": 82.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "amp",
+      "label": "AMP",
+      "xMm": 5.1,
+      "yMm": 96.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 3,
+      "y": 3
+    },
+    {
+      "x": 3,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.twohp.com/modules/p/tm",
+      "label": "2hp product page: silver and black fronts"
+    },
+    {
+      "url": "https://www.twohp.com/s/TM_Manual-alws.pdf",
+      "label": "2hp TM manual: width, depth 47 mm (page says 45 mm), current, jacks, knobs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

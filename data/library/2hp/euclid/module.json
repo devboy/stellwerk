@@ -1,0 +1,155 @@
+{
+  "id": "2hp/euclid",
+  "manufacturer": "2hp",
+  "model": "Euclid",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "A Euclidean rhythm generator that spreads a number of hits as evenly as possible over a pattern of up to 16 steps. Length and hits are voltage controllable, and a knob rotates the pattern.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 21,
+    "minus12Ma": 2,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.twohp.com/modules/p/euclid",
+    "label": "2hp product page: +12V: 21mA, -12V: 2mA"
+  },
+  "ports": [
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 5.1,
+      "yMm": 15,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 55
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 5.1,
+      "yMm": 28.5,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 14
+    },
+    {
+      "id": "lengthCv",
+      "label": "LENGTH CV",
+      "xMm": 5.1,
+      "yMm": 41.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "stepsCv",
+      "label": "STEPS CV",
+      "xMm": 5.1,
+      "yMm": 54.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 35
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 5.1,
+      "yMm": 113.6,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 15
+    }
+  ],
+  "controls": [
+    {
+      "id": "length",
+      "label": "LENGTH",
+      "xMm": 5.1,
+      "yMm": 67.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "steps",
+      "label": "STEPS",
+      "xMm": 5.1,
+      "yMm": 81.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "offset",
+      "label": "OFFSET",
+      "xMm": 5.1,
+      "yMm": 95.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 3,
+      "y": 3
+    },
+    {
+      "x": 3,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.twohp.com/modules/p/euclid",
+      "label": "2hp product page: depth 45 mm, current, silver and black fronts"
+    },
+    {
+      "url": "https://www.twohp.com/s/2hp_Euclid.pdf",
+      "label": "2hp Euclid manual: width, depth (42 mm), current, jacks, knobs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

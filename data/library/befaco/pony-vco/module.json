@@ -1,0 +1,206 @@
+{
+  "id": "befaco/pony-vco",
+  "manufacturer": "Befaco",
+  "model": "Pony VCO",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Analog through-zero oscillator with a wavefolder, four waveforms and its own VCA in 4 HP. The range switch takes it down to LFO speeds.",
+  "does": [
+    "source",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 32,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/pony-vco/",
+    "label": "Befaco product page: Current Draw: +12v: 32 mA -12v: 25mA"
+  },
+  "ports": [
+    {
+      "id": "tzfm",
+      "label": "TZ-FM",
+      "xMm": 5.4,
+      "yMm": 87.81,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "timbreCv",
+      "label": "TIMBRE CV",
+      "xMm": 15.34,
+      "yMm": 87.81,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 5.22,
+      "yMm": 100.3,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 15.1,
+      "yMm": 100.3,
+      "direction": "in",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "vca",
+      "label": "VCA",
+      "xMm": 5.34,
+      "yMm": 113.75,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 15.1,
+      "yMm": 113.75,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 10.46,
+      "yMm": 14.75,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.2,
+      "color": "#8d9096",
+      "bodyColor": "#8d9096",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "range",
+      "label": "RANGE",
+      "xMm": 10.22,
+      "yMm": 28.79,
+      "kind": "switch",
+      "physicalType": "slide",
+      "axis": "horizontal",
+      "options": [
+        "VCO",
+        "VCO mid",
+        "VCO fine",
+        "LFO"
+      ],
+      "default": "VCO",
+      "color": "#1e1f22",
+      "travelMm": 9.6,
+      "capWidthMm": 2,
+      "capLengthMm": 2.9,
+      "diameterMm": 3.6
+    },
+    {
+      "id": "oct",
+      "label": "OCT",
+      "xMm": 6,
+      "yMm": 51.28,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "-4",
+        "-3",
+        "-2",
+        "-1",
+        "0",
+        "+1",
+        "+2"
+      ],
+      "default": "0",
+      "color": "#1e1f22",
+      "travelMm": 19,
+      "capWidthMm": 4,
+      "capLengthMm": 3.4
+    },
+    {
+      "id": "timbre",
+      "label": "TIMBRE",
+      "xMm": 15.22,
+      "yMm": 50.81,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 24.87,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 3.9,
+      "capLengthMm": 5.1
+    },
+    {
+      "id": "shape",
+      "label": "SHAPE",
+      "xMm": 10.28,
+      "yMm": 76.03,
+      "kind": "switch",
+      "physicalType": "slide",
+      "axis": "horizontal",
+      "options": [
+        "Sine",
+        "Triangle",
+        "Ramp",
+        "Square"
+      ],
+      "default": "Sine",
+      "color": "#1e1f22",
+      "travelMm": 9.6,
+      "capWidthMm": 2,
+      "capLengthMm": 2.9,
+      "diameterMm": 3.6
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.48,
+      "y": 2.97
+    },
+    {
+      "x": 7.72,
+      "y": 125.53
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/pony-vco/",
+      "label": "Befaco product page: 4 HP, depth, current, front picture"
+    },
+    {
+      "url": "https://www.befaco.org/docs/Pony/Pony_User_Manual.pdf",
+      "label": "Befaco user manual: controls, jacks, voltage ranges"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

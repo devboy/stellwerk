@@ -1,0 +1,244 @@
+{
+  "id": "befaco/burst",
+  "manufacturer": "Befaco",
+  "model": "Burst",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Trigger burst generator: each trigger or button press fires up to 32 pulses fitted into a tapped or pinged time window, with voltage control of count, spacing, speed and probability. It also works as a looping clock.",
+  "does": [
+    "modulation",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 56,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/burst-2/",
+    "label": "Befaco product page: Current needs: +12V: 56mA, -12V: 10mA (manual says 50/10)"
+  },
+  "ports": [
+    {
+      "id": "quantityCv",
+      "label": "QUANTITY CV",
+      "xMm": 6.16,
+      "yMm": 46.28,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "distributionCv",
+      "label": "DISTRIBUTION CV",
+      "xMm": 11.63,
+      "yMm": 62.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "ping",
+      "label": "PING",
+      "xMm": 5.92,
+      "yMm": 79.48,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "timeCv",
+      "label": "TIME DIV/MULT CV",
+      "xMm": 17.7,
+      "yMm": 79.48,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "probabilityCv",
+      "label": "PROBABILITY CV",
+      "xMm": 11.99,
+      "yMm": 95.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "trigIn",
+      "label": "TRIGG",
+      "xMm": 5.33,
+      "yMm": 113.98,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "tempo",
+      "label": "TEMPO",
+      "xMm": 15.2,
+      "yMm": 113.98,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 9.2,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "eoc",
+      "label": "EOC",
+      "xMm": 25.08,
+      "yMm": 113.98,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 9.2,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 34.95,
+      "yMm": 113.98,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 9.2,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "quantity",
+      "label": "QUANTITY [TAP=PING]",
+      "xMm": 15.08,
+      "yMm": 22.49,
+      "kind": "encoder",
+      "diameterMm": 12.4,
+      "color": "#8d9096",
+      "bodyColor": "#8d9096",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "none"
+    },
+    {
+      "id": "cycle",
+      "label": "Cycle",
+      "xMm": 33.17,
+      "yMm": 15.71,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Off",
+        "On"
+      ],
+      "default": "Off",
+      "diameterMm": 6.8,
+      "color": "#c4202c",
+      "nut": "round",
+      "collar": "#111113"
+    },
+    {
+      "id": "trigger",
+      "label": "Trigger",
+      "xMm": 33.05,
+      "yMm": 34.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.6,
+      "color": "#e0343c",
+      "bezel": "#b7bac0"
+    },
+    {
+      "id": "quantityAtten",
+      "label": "QUANTITY CV level",
+      "xMm": 21.87,
+      "yMm": 46.28,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8.0,
+      "color": "#f0f0ec",
+      "bodyColor": "#f0f0ec",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141416"
+    },
+    {
+      "id": "distribution",
+      "label": "DISTRIBUTION",
+      "xMm": 27.93,
+      "yMm": 62.47,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 8.0,
+      "color": "#8d9096",
+      "bodyColor": "#8d9096",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "time",
+      "label": "TIME DIV/MULT",
+      "xMm": 32.93,
+      "yMm": 79.48,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 8.0,
+      "color": "#26272b",
+      "bodyColor": "#26272b",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "probability",
+      "label": "PROBABILITY",
+      "xMm": 27.46,
+      "yMm": 95.9,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8.0,
+      "color": "#8d9096",
+      "bodyColor": "#8d9096",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.47,
+      "y": 3.09
+    },
+    {
+      "x": 6.99,
+      "y": 125.53
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/burst-2/",
+      "label": "Befaco product page: 8 HP, depth 25 mm, current 56/10 mA, front picture"
+    },
+    {
+      "url": "https://befaco.org/docs/Burst/Burst_User_Manual.pdf",
+      "label": "Befaco user manual: controls and jacks, depth 30 mm, current 50/10 mA"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

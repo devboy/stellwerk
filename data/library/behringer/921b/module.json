@@ -20,6 +20,7 @@
     "url": "https://cdn-media.empowertribe.com/60d9f21fa8cf446cb84ec13736120e26/QSG_BE_0720-AAW_921B-OSCILLATOR_WW.pdf",
     "label": "Behringer quick start guide, specifications: \"Current draw 45 mA (+12 V), 45 mA (-12 V)\""
   },
+  "screwColor": "#2b2c2f",
   "ports": [
     {
       "id": "linkFreqA",
@@ -148,7 +149,7 @@
       "bodyColor": "#17181a",
       "grip": "scalloped",
       "flutes": 8,
-      "faceShare": 0.66,
+      "faceShare": 0.74, "skirt": {"color": "#1b1c1e", "knob": 0.84, "dot": "#f4f4f4"},
       "mark": "pip",
       "markColor": "#f4f4f4"
     },

@@ -1,0 +1,311 @@
+{
+  "id": "behringer/1006",
+  "manufacturer": "Behringer",
+  "model": "Filtamp Module 1006",
+  "aliases": [
+    "1006 VCF & VCA"
+  ],
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 43,
+  "description": "A resonant low-pass filter and a voltage-controlled amplifier wired one after the other. It takes two audio inputs and several control voltages, enough for the filter and amplifier part of a synth voice.",
+  "does": [
+    "filter",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 22,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.behringer.com/en/products/0720-ABU",
+    "label": "Behringer product page: \"16 HP, 22 mA +12 V, 20 mA -12 V\""
+  },
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ABU",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/7f580bcc2111431283fe25108aba228f/QSG_BE_0720-ABU_FILTAMP-MODULE-1006_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.55,
+      "y": 2.97
+    },
+    {
+      "x": 73.65,
+      "y": 2.97
+    },
+    {
+      "x": 7.55,
+      "y": 125.63
+    },
+    {
+      "x": 73.65,
+      "y": 125.63
+    }
+  ],
+  "screwColor": "#2b2c2f",
+  "ports": [
+    {
+      "id": "inA",
+      "label": "IN A",
+      "xMm": 8.82,
+      "yMm": 113.77,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "inB",
+      "label": "IN B",
+      "xMm": 21.53,
+      "yMm": 113.77,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "kybd",
+      "label": "KYBD",
+      "xMm": 34.24,
+      "yMm": 113.77,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 46.95,
+      "yMm": 113.77,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 59.67,
+      "yMm": 113.77,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 72.38,
+      "yMm": 113.77,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "filter",
+      "label": "FILTER",
+      "xMm": 15.17,
+      "yMm": 23.52,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.8,
+      "color": "#d8dadd",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74,
+      "skirt": {
+        "color": "#1b1c1e",
+        "knob": 0.84,
+        "dot": "#f4f4f4"
+      },
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "resonance",
+      "label": "FILTER RESONANCE",
+      "xMm": 40.6,
+      "yMm": 23.62,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e"
+    },
+    {
+      "id": "gain",
+      "label": "AMPLIFIER GAIN",
+      "xMm": 66.02,
+      "yMm": 23.52,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 18.8,
+      "color": "#d8dadd",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74,
+      "skirt": {
+        "color": "#1b1c1e",
+        "knob": 0.84,
+        "dot": "#f4f4f4"
+      },
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "kybdAmount",
+      "label": "KYBD",
+      "xMm": 15.17,
+      "yMm": 50.32,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.2,
+      "color": "#4fae3c",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "inBLevel",
+      "label": "IN B",
+      "xMm": 15.17,
+      "yMm": 73.09,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.2,
+      "color": "#f5b000",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e"
+    },
+    {
+      "id": "cv2Vcf",
+      "label": "CV 2 to VCF",
+      "xMm": 40.6,
+      "yMm": 73.09,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.2,
+      "color": "#f5b000",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e"
+    },
+    {
+      "id": "cv2Vca",
+      "label": "CV 2 to VCA",
+      "xMm": 66.02,
+      "yMm": 73.09,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.2,
+      "color": "#1597cf",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e"
+    },
+    {
+      "id": "inALevel",
+      "label": "IN A",
+      "xMm": 15.17,
+      "yMm": 95.97,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.2,
+      "color": "#d0293a",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "cv1Vcf",
+      "label": "CV 1 to VCF",
+      "xMm": 40.6,
+      "yMm": 95.97,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.2,
+      "color": "#d0293a",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "cv1Vca",
+      "label": "CV 1 to VCA",
+      "xMm": 66.02,
+      "yMm": 95.97,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.2,
+      "color": "#4fae3c",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "ampMode",
+      "label": "AMPLIFIER CONTROL MODE",
+      "xMm": 66.02,
+      "yMm": 50.32,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "EXP'L",
+        "LINEAR"
+      ],
+      "default": "LINEAR",
+      "diameterMm": 3.5,
+      "travelMm": 8,
+      "capWidthMm": 3,
+      "capLengthMm": 3.6,
+      "color": "#2b2b2e",
+      "axis": "horizontal"
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "id": "befaco/bf-22",
+  "manufacturer": "Befaco",
+  "model": "BF-22 Sallen-Key Filter",
+  "variant": "",
+  "hp": 17,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Two-channel Sallen-Key filter after the early Japanese semi-modular sound, each channel high-pass or low-pass with voltage control of cutoff and resonance. A link switch ties the two together.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/bf-22/",
+    "label": "Befaco product page, current board: +12V: 40mA, -12V: 20mA (the manual, 35 mA, is of an older board)"
+  },
+  "ports": [
+    {
+      "id": "cvResA",
+      "label": "CV RES A",
+      "xMm": 7.78,
+      "yMm": 81.74,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "cvCutA1",
+      "label": "CV CUT OFF A 1",
+      "xMm": 21.94,
+      "yMm": 81.74,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "cvCutA2",
+      "label": "CV CUT OFF A 2",
+      "xMm": 36.34,
+      "yMm": 81.74,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "inA",
+      "label": "IN A",
+      "xMm": 9.45,
+      "yMm": 113.98,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "outA",
+      "label": "OUT A",
+      "xMm": 27.06,
+      "yMm": 113.98,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "cvResB",
+      "label": "CV RES B",
+      "xMm": 50.26,
+      "yMm": 81.74,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "cvCutB1",
+      "label": "CV CUT OFF B 1",
+      "xMm": 64.3,
+      "yMm": 81.74,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "cvCutB2",
+      "label": "CV CUT OFF B 2",
+      "xMm": 78.46,
+      "yMm": 81.74,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "inB",
+      "label": "IN B",
+      "xMm": 59.06,
+      "yMm": 113.98,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "outB",
+      "label": "OUT B",
+      "xMm": 75.84,
+      "yMm": 113.98,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "cutoffA",
+      "label": "CUTOFF A",
+      "xMm": 21.7,
+      "yMm": 20.46,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 19.5,
+      "color": "#5d6066",
+      "bodyColor": "#5d6066",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "resA",
+      "label": "RES A",
+      "xMm": 21.94,
+      "yMm": 46.16,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.6,
+      "color": "#cfd2d6",
+      "bodyColor": "#cfd2d6",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#17171a"
+    },
+    {
+      "id": "modeA",
+      "label": "HP/LP A",
+      "xMm": 11.47,
+      "yMm": 65.56,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LP",
+        "HP"
+      ],
+      "default": "LP",
+      "diameterMm": 6.8,
+      "color": "#c4202c",
+      "nut": "round",
+      "collar": "#111113"
+    },
+    {
+      "id": "cvAttenA",
+      "label": "CV A level",
+      "xMm": 30.98,
+      "yMm": 65.08,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.8,
+      "color": "#5d6066",
+      "bodyColor": "#5d6066",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "volA",
+      "label": "VOL A",
+      "xMm": 18.37,
+      "yMm": 99.11,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#c4202c",
+      "bodyColor": "#c4202c",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "cutoffB",
+      "label": "CUTOFF B",
+      "xMm": 64.42,
+      "yMm": 20.46,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 19.5,
+      "color": "#5d6066",
+      "bodyColor": "#5d6066",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "resB",
+      "label": "RES B",
+      "xMm": 64.18,
+      "yMm": 46.16,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.6,
+      "color": "#cfd2d6",
+      "bodyColor": "#cfd2d6",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#17171a"
+    },
+    {
+      "id": "modeB",
+      "label": "HP/LP B",
+      "xMm": 53.47,
+      "yMm": 65.56,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LP",
+        "HP"
+      ],
+      "default": "LP",
+      "diameterMm": 6.8,
+      "color": "#c4202c",
+      "nut": "round",
+      "collar": "#111113"
+    },
+    {
+      "id": "cvAttenB",
+      "label": "CV B level",
+      "xMm": 73.22,
+      "yMm": 65.08,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.8,
+      "color": "#5d6066",
+      "bodyColor": "#5d6066",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "volB",
+      "label": "VOL B",
+      "xMm": 67.27,
+      "yMm": 99.11,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#c4202c",
+      "bodyColor": "#c4202c",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "link",
+      "label": "LINK",
+      "xMm": 43.12,
+      "yMm": 103.75,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Off",
+        "On"
+      ],
+      "default": "Off",
+      "diameterMm": 7,
+      "color": "#c4202c",
+      "nut": "round",
+      "collar": "#111113"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.43,
+      "y": 2.74
+    },
+    {
+      "x": 78.93,
+      "y": 2.74
+    },
+    {
+      "x": 7.43,
+      "y": 125.53
+    },
+    {
+      "x": 78.93,
+      "y": 125.53
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/bf-22/",
+      "label": "Befaco product page: 17 HP, depth 30 mm, current 40/20 mA of the current board, front picture"
+    },
+    {
+      "url": "https://befaco.org/docs/BF-22/BF_22_User_Manual.pdf",
+      "label": "Befaco user manual: controls and jacks (its 35 mA and 47 mm are of an older board and not used)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

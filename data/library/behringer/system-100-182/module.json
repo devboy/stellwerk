@@ -20,6 +20,7 @@
     "url": "https://www.behringer.com/en/products/0720-AAE",
     "label": "Behringer product page: \"16 HP, 30 mA +12 V, 30 mA -12 V\""
   },
+  "screwColor": "#2b2c2f",
   "ports": [
     {
       "id": "cvOut1",
@@ -28,7 +29,7 @@
       "yMm": 88.29,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -38,7 +39,7 @@
       "yMm": 88.29,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -48,7 +49,7 @@
       "yMm": 101.07,
       "direction": "out",
       "signal": "gate",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -58,7 +59,7 @@
       "yMm": 101.07,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -68,7 +69,7 @@
       "yMm": 113.78,
       "direction": "out",
       "signal": "trigger",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -78,7 +79,7 @@
       "yMm": 113.78,
       "direction": "in",
       "signal": "trigger",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     }
   ],

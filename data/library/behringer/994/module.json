@@ -1,0 +1,114 @@
+{
+  "id": "behringer/994",
+  "manufacturer": "Behringer",
+  "model": "994 Multiples",
+  "aliases": [
+    "994"
+  ],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 23,
+  "description": "Two passive multiples of four jacks each in a narrow panel. Each group copies one voltage or audio signal to several places without power.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ABE",
+      "label": "Behringer product page: width, passive, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/4481faad1f5045d1b0071ef80f2e9257/QSG_BE_0720-ABE_994%20MULTIPLES_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "screws": [
+    {
+      "x": 10.16,
+      "y": 2.87
+    },
+    {
+      "x": 10.16,
+      "y": 125.28
+    }
+  ],
+  "screwColor": "#2b2c2f",
+  "ports": [
+    {
+      "id": "multA1",
+      "label": "MULTIPLE 1 socket 1",
+      "xMm": 7.29,
+      "yMm": 28.17,
+      "direction": "both",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "multA2",
+      "label": "MULTIPLE 1 socket 2",
+      "xMm": 12.94,
+      "yMm": 39.48,
+      "direction": "both",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "multA3",
+      "label": "MULTIPLE 1 socket 3",
+      "xMm": 7.29,
+      "yMm": 50.92,
+      "direction": "both",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "multA4",
+      "label": "MULTIPLE 1 socket 4",
+      "xMm": 12.94,
+      "yMm": 62.36,
+      "direction": "both",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "multB1",
+      "label": "MULTIPLE 2 socket 1",
+      "xMm": 7.29,
+      "yMm": 79.58,
+      "direction": "both",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "multB2",
+      "label": "MULTIPLE 2 socket 2",
+      "xMm": 12.94,
+      "yMm": 90.89,
+      "direction": "both",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "multB3",
+      "label": "MULTIPLE 2 socket 3",
+      "xMm": 7.29,
+      "yMm": 102.33,
+      "direction": "both",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "multB4",
+      "label": "MULTIPLE 2 socket 4",
+      "xMm": 12.94,
+      "yMm": 113.77,
+      "direction": "both",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": []
+}

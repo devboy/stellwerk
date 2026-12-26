@@ -1,0 +1,601 @@
+{
+  "id": "rossum-electro-music/panharmonium",
+  "manufacturer": "Rossum Electro-Music",
+  "model": "Panharmonium",
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Analyses the spectrum of incoming audio and rebuilds it with a bank of up to 33 oscillators, with controls to slow, freeze, transpose and feed back what it hears. Good for pads, drones and clocked spectral patterns.",
+  "does": [
+    "effect",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 140,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20250105205341/https://www.rossum-electro.com/products/panharmonium/",
+    "label": "Rossum product page (web archive), power requirements (max): 140mA +12V, 30mA -12V"
+  },
+  "ports": [
+    {
+      "id": "tapSync",
+      "label": "TAP/SYNC",
+      "xMm": 6.28,
+      "yMm": 26.99,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.8,
+      "nut": "hex"
+    },
+    {
+      "id": "fcCv",
+      "label": "Fc CV",
+      "xMm": 6.28,
+      "yMm": 51.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "hex"
+    },
+    {
+      "id": "bwCv",
+      "label": "BW CV",
+      "xMm": 6.28,
+      "yMm": 75.27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "hex"
+    },
+    {
+      "id": "blurCv",
+      "label": "BLUR",
+      "xMm": 125.81,
+      "yMm": 16.22,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "hex"
+    },
+    {
+      "id": "cv1",
+      "label": "CV1",
+      "xMm": 125.81,
+      "yMm": 30.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "hex"
+    },
+    {
+      "id": "vOct",
+      "label": "1V/OCT",
+      "xMm": 125.81,
+      "yMm": 44.14,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.8,
+      "nut": "hex"
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 125.81,
+      "yMm": 58.11,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "hex"
+    },
+    {
+      "id": "cv2",
+      "label": "CV2",
+      "xMm": 125.81,
+      "yMm": 72.06,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "hex"
+    },
+    {
+      "id": "mixCv",
+      "label": "MIX",
+      "xMm": 125.81,
+      "yMm": 86.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "nut": "hex"
+    },
+    {
+      "id": "inL",
+      "label": "INPUT L",
+      "xMm": 8.92,
+      "yMm": 114.36,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.8,
+      "nut": "hex"
+    },
+    {
+      "id": "inR",
+      "label": "INPUT R",
+      "xMm": 23.19,
+      "yMm": 114.36,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.8,
+      "nut": "hex"
+    },
+    {
+      "id": "clockOut",
+      "label": "SLICE CLOCK OUT",
+      "xMm": 45.83,
+      "yMm": 114.36,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 9.8,
+      "nut": "hex"
+    },
+    {
+      "id": "outL",
+      "label": "OUTPUT L",
+      "xMm": 109.22,
+      "yMm": 114.36,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.8,
+      "nut": "hex"
+    },
+    {
+      "id": "outR",
+      "label": "OUTPUT R",
+      "xMm": 123.03,
+      "yMm": 114.36,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.8,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "slice",
+      "label": "SLICE",
+      "kind": "knob",
+      "xMm": 23.19,
+      "yMm": 26.99,
+      "diameterMm": 12.4,
+      "color": "#dfe0e2",
+      "capFinish": "metal",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "multiplier",
+      "label": "MULTIPLIER",
+      "kind": "knob",
+      "xMm": 45.83,
+      "yMm": 26.99,
+      "diameterMm": 12.4,
+      "color": "#dfe0e2",
+      "capFinish": "metal",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "voices",
+      "label": "VOICES",
+      "kind": "knob",
+      "xMm": 68.03,
+      "yMm": 26.99,
+      "diameterMm": 12.4,
+      "color": "#dfe0e2",
+      "capFinish": "metal",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "blur",
+      "label": "BLUR",
+      "kind": "knob",
+      "xMm": 88.94,
+      "yMm": 26.99,
+      "diameterMm": 12.4,
+      "color": "#dfe0e2",
+      "capFinish": "metal",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "feedback",
+      "label": "FEEDBACK",
+      "kind": "knob",
+      "xMm": 109.22,
+      "yMm": 26.99,
+      "diameterMm": 12.4,
+      "color": "#dfe0e2",
+      "capFinish": "metal",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "fcCvAmount",
+      "label": "Fc CV amount",
+      "kind": "knob",
+      "xMm": 22.86,
+      "yMm": 51.15,
+      "diameterMm": 12.4,
+      "color": "#dfe0e2",
+      "capFinish": "metal",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "centerFreq",
+      "label": "CENTER FREQ",
+      "kind": "knob",
+      "xMm": 45.45,
+      "yMm": 51.15,
+      "diameterMm": 12.4,
+      "color": "#dfe0e2",
+      "capFinish": "metal",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "waveform",
+      "label": "WAVEFORM",
+      "kind": "knob",
+      "xMm": 68.03,
+      "yMm": 51.15,
+      "diameterMm": 12.4,
+      "color": "#dfe0e2",
+      "capFinish": "metal",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "kind": "knob",
+      "xMm": 88.94,
+      "yMm": 51.15,
+      "diameterMm": 12.4,
+      "color": "#dfe0e2",
+      "capFinish": "metal",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "fmAmount",
+      "label": "FM amount",
+      "kind": "knob",
+      "xMm": 109.22,
+      "yMm": 51.15,
+      "diameterMm": 12.4,
+      "color": "#dfe0e2",
+      "capFinish": "metal",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "bwCvAmount",
+      "label": "BW CV amount",
+      "kind": "knob",
+      "xMm": 23.19,
+      "yMm": 75.27,
+      "diameterMm": 12.4,
+      "color": "#dfe0e2",
+      "capFinish": "metal",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "bandwidth",
+      "label": "BANDWIDTH",
+      "kind": "knob",
+      "xMm": 45.45,
+      "yMm": 75.27,
+      "diameterMm": 12.4,
+      "color": "#dfe0e2",
+      "capFinish": "metal",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "octave",
+      "label": "OCTAVE",
+      "kind": "knob",
+      "xMm": 68.03,
+      "yMm": 75.27,
+      "diameterMm": 12.4,
+      "color": "#dfe0e2",
+      "capFinish": "metal",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "glide",
+      "label": "GLIDE",
+      "kind": "knob",
+      "xMm": 88.94,
+      "yMm": 75.27,
+      "diameterMm": 12.4,
+      "color": "#dfe0e2",
+      "capFinish": "metal",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "kind": "knob",
+      "xMm": 109.22,
+      "yMm": 75.27,
+      "diameterMm": 12.4,
+      "color": "#dfe0e2",
+      "capFinish": "metal",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#111113",
+      "faceShare": 0.82,
+      "default": 5
+    },
+    {
+      "id": "tapOpt",
+      "label": "TAP/OPT",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 6.71,
+      "yMm": 14.27,
+      "diameterMm": 8.4,
+      "color": "#19191b"
+    },
+    {
+      "id": "freeze",
+      "label": "FREEZE",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 6.28,
+      "yMm": 97.88,
+      "diameterMm": 8.4,
+      "color": "#19191b"
+    },
+    {
+      "id": "outputMode",
+      "label": "OUTPUT MODE/OPTION",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 79.66,
+      "yMm": 114.36,
+      "diameterMm": 8.4,
+      "color": "#19191b"
+    },
+    {
+      "id": "spectrum1",
+      "label": "SPECTRA 1",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 19.02,
+      "yMm": 93.44,
+      "diameterMm": 5.3,
+      "color": "#19191b"
+    },
+    {
+      "id": "spectrum2",
+      "label": "SPECTRA 2",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 31.73,
+      "yMm": 93.44,
+      "diameterMm": 5.3,
+      "color": "#19191b"
+    },
+    {
+      "id": "spectrum3",
+      "label": "SPECTRA 3",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 44.45,
+      "yMm": 93.44,
+      "diameterMm": 5.3,
+      "color": "#19191b"
+    },
+    {
+      "id": "preset1",
+      "label": "PRESET 1",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 85.06,
+      "yMm": 93.44,
+      "diameterMm": 5.3,
+      "color": "#19191b"
+    },
+    {
+      "id": "preset2",
+      "label": "PRESET 2",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 97.77,
+      "yMm": 93.44,
+      "diameterMm": 5.3,
+      "color": "#19191b"
+    },
+    {
+      "id": "preset3",
+      "label": "PRESET 3",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 110.47,
+      "yMm": 93.44,
+      "diameterMm": 5.3,
+      "color": "#19191b"
+    },
+    {
+      "id": "spectrum4",
+      "label": "SPECTRA 4",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 19.02,
+      "yMm": 102.32,
+      "diameterMm": 5.3,
+      "color": "#19191b"
+    },
+    {
+      "id": "spectrum5",
+      "label": "SPECTRA 5",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 31.73,
+      "yMm": 102.32,
+      "diameterMm": 5.3,
+      "color": "#19191b"
+    },
+    {
+      "id": "spectrum6",
+      "label": "SPECTRA 6",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 44.45,
+      "yMm": 102.32,
+      "diameterMm": 5.3,
+      "color": "#19191b"
+    },
+    {
+      "id": "preset4",
+      "label": "PRESET 4",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 85.06,
+      "yMm": 102.32,
+      "diameterMm": 5.3,
+      "color": "#19191b"
+    },
+    {
+      "id": "preset5",
+      "label": "PRESET 5",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 97.77,
+      "yMm": 102.32,
+      "diameterMm": 5.3,
+      "color": "#19191b"
+    },
+    {
+      "id": "preset6",
+      "label": "PRESET 6",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 110.47,
+      "yMm": 102.32,
+      "diameterMm": 5.3,
+      "color": "#19191b"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.62,
+      "y": 3.13
+    },
+    {
+      "x": 124.6,
+      "y": 3.13
+    },
+    {
+      "x": 7.62,
+      "y": 125.62
+    },
+    {
+      "x": 124.31,
+      "y": 125.62
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250105205341/https://www.rossum-electro.com/products/panharmonium/",
+      "label": "Rossum product page (web archive copy): 26 HP, 25 mm deep, current"
+    },
+    {
+      "url": "https://web.archive.org/web/20221212205304/https://www.rossum-electro.com/fqlzron/wp-content/uploads/2019/07/Panharm_manual_070419.pdf",
+      "label": "Rossum operation manual (web archive copy): panel picture, jacks, controls, LEDs, current"
+    },
+    {
+      "url": "https://www.rossum-electro.com/products/panharmonium",
+      "label": "Rossum product page: black replacement front panel and its bare-panel picture, which gave the positions of the parts"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "silver"
+}

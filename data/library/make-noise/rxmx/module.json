@@ -1,0 +1,390 @@
+{
+  "id": "make-noise/rxmx",
+  "manufacturer": "Make Noise",
+  "model": "RxMx",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "Six low pass gates in which one set of controls picks a channel, spreads the selection to its neighbours and opens them, with three mixed outputs. It plays timbres by scanning and striking across several sources under voltage control.",
+  "does": [
+    "mixer",
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 35,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoisemusic.com/retired/retired-modules/rxmx/",
+    "label": "Maker product page and manual, power: 35mA @ +12V, 30mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "auxA",
+      "label": "Aux A",
+      "xMm": 7.55,
+      "yMm": 15.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 17
+    },
+    {
+      "id": "outA",
+      "label": "Out A",
+      "xMm": 22.7,
+      "yMm": 15.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 28
+    },
+    {
+      "id": "outB",
+      "label": "Out B",
+      "xMm": 50.65,
+      "yMm": 15.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 17
+    },
+    {
+      "id": "outC",
+      "label": "Out C",
+      "xMm": 78.6,
+      "yMm": 15.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 48
+    },
+    {
+      "id": "auxC",
+      "label": "Aux C",
+      "xMm": 94.6,
+      "yMm": 15.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 32
+    },
+    {
+      "id": "in1",
+      "label": "CH 1 In",
+      "xMm": 12.35,
+      "yMm": 29.15,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "in2",
+      "label": "CH 2 In",
+      "xMm": 24.6,
+      "yMm": 29.15,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "in3",
+      "label": "CH 3 In",
+      "xMm": 36.6,
+      "yMm": 29.15,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "in4",
+      "label": "CH 4 In",
+      "xMm": 65.3,
+      "yMm": 29.15,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 2
+    },
+    {
+      "id": "in5",
+      "label": "CH 5 In",
+      "xMm": 77.3,
+      "yMm": 29.15,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 39
+    },
+    {
+      "id": "in6",
+      "label": "CH 6 In",
+      "xMm": 89.4,
+      "yMm": 29.15,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 29
+    },
+    {
+      "id": "chSel1",
+      "label": "CH Select CV In 1",
+      "xMm": 12.35,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 4
+    },
+    {
+      "id": "chSel2",
+      "label": "CH Select CV In 2",
+      "xMm": 22.9,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 55
+    },
+    {
+      "id": "radiateCv",
+      "label": "Radiate CV In",
+      "xMm": 50.7,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 38
+    },
+    {
+      "id": "strike",
+      "label": "Strike",
+      "xMm": 79.3,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 18
+    },
+    {
+      "id": "levelCv",
+      "label": "Level CV In",
+      "xMm": 89.8,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 7
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "CH 1 Input",
+      "xMm": 10.9,
+      "yMm": 46.8,
+      "kind": "knob",
+      "diameterMm": 7,
+      "color": "#1c1c20",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#8a8a90"
+    },
+    {
+      "id": "level2",
+      "label": "CH 2 Input",
+      "xMm": 27.1,
+      "yMm": 46.8,
+      "kind": "knob",
+      "diameterMm": 7,
+      "color": "#1c1c20",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#8a8a90"
+    },
+    {
+      "id": "level3",
+      "label": "CH 3 Input",
+      "xMm": 43,
+      "yMm": 46.8,
+      "kind": "knob",
+      "diameterMm": 7,
+      "color": "#1c1c20",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#8a8a90"
+    },
+    {
+      "id": "level4",
+      "label": "CH 4 Input",
+      "xMm": 59.2,
+      "yMm": 46.8,
+      "kind": "knob",
+      "diameterMm": 7,
+      "color": "#1c1c20",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#8a8a90"
+    },
+    {
+      "id": "level5",
+      "label": "CH 5 Input",
+      "xMm": 75.3,
+      "yMm": 46.8,
+      "kind": "knob",
+      "diameterMm": 7,
+      "color": "#1c1c20",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#8a8a90"
+    },
+    {
+      "id": "level6",
+      "label": "CH 6 Input",
+      "xMm": 91.4,
+      "yMm": 46.8,
+      "kind": "knob",
+      "diameterMm": 7,
+      "color": "#1c1c20",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#8a8a90"
+    },
+    {
+      "id": "channel",
+      "label": "Channel",
+      "xMm": 15.3,
+      "yMm": 71.4,
+      "kind": "knob",
+      "diameterMm": 12,
+      "color": "#2556b4",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#2556b4"
+    },
+    {
+      "id": "radiate",
+      "label": "Radiate",
+      "xMm": 50.7,
+      "yMm": 71.4,
+      "kind": "knob",
+      "diameterMm": 12,
+      "color": "#2556b4",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#2556b4"
+    },
+    {
+      "id": "level",
+      "label": "Level",
+      "xMm": 86.4,
+      "yMm": 71.4,
+      "kind": "knob",
+      "diameterMm": 12,
+      "color": "#2556b4",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#2556b4"
+    },
+    {
+      "id": "chSelAtt",
+      "label": "CH Select CV Att.",
+      "xMm": 15.2,
+      "yMm": 91.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.8,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "radiateAtt",
+      "label": "Radiate CV Att.",
+      "xMm": 50.7,
+      "yMm": 91.8,
+      "kind": "knob",
+      "diameterMm": 10.8,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "levelAtt",
+      "label": "Level CV Att.",
+      "xMm": 86.9,
+      "yMm": 91.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.8,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.8,
+      "y": 3
+    },
+    {
+      "x": 94.3,
+      "y": 3
+    },
+    {
+      "x": 7.8,
+      "y": 125.5
+    },
+    {
+      "x": 94.3,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/retired/retired-modules/rxmx/",
+      "label": "Maker product page: width, depth, power, front picture"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/rxmx/rxmx-manual.pdf",
+      "label": "Maker manual: jacks, controls, directions, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

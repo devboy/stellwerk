@@ -101,7 +101,7 @@
       "bodyColor": "#17181a",
       "grip": "scalloped",
       "flutes": 8,
-      "faceShare": 0.66,
+      "faceShare": 0.74, "skirt": {"color": "#1b1c1e", "knob": 0.84, "dot": "#f4f4f4"},
       "mark": "pip",
       "markColor": "#f4f4f4"
     },
@@ -139,7 +139,7 @@
       "bodyColor": "#17181a",
       "grip": "scalloped",
       "flutes": 8,
-      "faceShare": 0.66,
+      "faceShare": 0.74, "skirt": {"color": "#1b1c1e", "knob": 0.84, "dot": "#f4f4f4"},
       "mark": "pip",
       "markColor": "#f4f4f4"
     }

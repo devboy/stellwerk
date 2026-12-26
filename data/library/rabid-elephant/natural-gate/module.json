@@ -1,0 +1,326 @@
+{
+  "id": "rabid-elephant/natural-gate",
+  "manufacturer": "Rabid Elephant",
+  "model": "Natural Gate",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "Two independent low pass gates that imitate how struck objects ring and die away, with voltage control over decay and opening and three material settings. They work for plucks, percussion and as musical sounding VCAs.",
+  "does": [
+    "filter",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 80,
+    "minus12Ma": 80,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/1092/5480/files/NATURAL_GATE_User_s_Manual.pdf",
+    "label": "Maker manual, power requirements: +/-12 V @ 80 mA (average)"
+  },
+  "ports": [
+    {
+      "id": "decay1",
+      "label": "DECAY 1",
+      "xMm": 23.2,
+      "yMm": 81.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "sleeveColor": "#3a3a3b",
+      "nut": "round"
+    },
+    {
+      "id": "decay2",
+      "label": "DECAY 2",
+      "xMm": 37.4,
+      "yMm": 81.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "sleeveColor": "#3a3a3b",
+      "nut": "round"
+    },
+    {
+      "id": "hit1",
+      "label": "HIT 1",
+      "xMm": 10.4,
+      "yMm": 96.5,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.8,
+      "sleeveColor": "#3a3a3b",
+      "nut": "round"
+    },
+    {
+      "id": "ctrl1",
+      "label": "CTRL 1",
+      "xMm": 22.8,
+      "yMm": 96.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "sleeveColor": "#3a3a3b",
+      "nut": "round"
+    },
+    {
+      "id": "ctrl2",
+      "label": "CTRL 2",
+      "xMm": 37.4,
+      "yMm": 96.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.8,
+      "sleeveColor": "#3a3a3b",
+      "nut": "round"
+    },
+    {
+      "id": "hit2",
+      "label": "HIT 2",
+      "xMm": 50.1,
+      "yMm": 96.5,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.8,
+      "sleeveColor": "#3a3a3b",
+      "nut": "round"
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 10.4,
+      "yMm": 111.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.8,
+      "sleeveColor": "#3a3a3b",
+      "nut": "round"
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 23.2,
+      "yMm": 111.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.8,
+      "sleeveColor": "#3a3a3b",
+      "nut": "round"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 37.4,
+      "yMm": 111.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.8,
+      "sleeveColor": "#3a3a3b",
+      "nut": "round"
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 50.1,
+      "yMm": 111.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.8,
+      "sleeveColor": "#3a3a3b",
+      "nut": "round"
+    }
+  ],
+  "controls": [
+    {
+      "id": "open1",
+      "label": "OPEN 1",
+      "xMm": 10.2,
+      "yMm": 33.5,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.5,
+      "travelMm": 33,
+      "capWidthMm": 5.9,
+      "capLengthMm": 6.4,
+      "color": "#2e2e2f",
+      "grip": "rounded",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "decaySlider1",
+      "label": "DECAY 1",
+      "xMm": 23.0,
+      "yMm": 33.5,
+      "kind": "fader",
+      "default": 2.5,
+      "diameterMm": 2.5,
+      "travelMm": 33,
+      "capWidthMm": 5.9,
+      "capLengthMm": 6.4,
+      "color": "#2e2e2f",
+      "grip": "rounded",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "decaySlider2",
+      "label": "DECAY 2",
+      "xMm": 37.6,
+      "yMm": 33.5,
+      "kind": "fader",
+      "default": 2.5,
+      "diameterMm": 2.5,
+      "travelMm": 33,
+      "capWidthMm": 5.9,
+      "capLengthMm": 6.4,
+      "color": "#2e2e2f",
+      "grip": "rounded",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "open2",
+      "label": "OPEN 2",
+      "xMm": 50.3,
+      "yMm": 33.5,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.5,
+      "travelMm": 33,
+      "capWidthMm": 5.9,
+      "capLengthMm": 6.4,
+      "color": "#2e2e2f",
+      "grip": "rounded",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "material1",
+      "label": "MATERIAL 1",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 9.7,
+      "yMm": 66.2,
+      "diameterMm": 5.2,
+      "nut": "round",
+      "color": "#e4e4e4",
+      "options": [
+        "medium",
+        "soft",
+        "hard"
+      ],
+      "default": "hard"
+    },
+    {
+      "id": "material2",
+      "label": "MATERIAL 2",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 50.8,
+      "yMm": 66.2,
+      "diameterMm": 5.2,
+      "nut": "round",
+      "color": "#e4e4e4",
+      "options": [
+        "medium",
+        "soft",
+        "hard"
+      ],
+      "default": "hard"
+    },
+    {
+      "id": "decayTrim1",
+      "label": "DECAY 1 CV",
+      "kind": "knob",
+      "xMm": 23.1,
+      "yMm": 65.0,
+      "diameterMm": 6.1,
+      "color": "#5c5c5e",
+      "bodyColor": "#4a4a4c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "default": 5
+    },
+    {
+      "id": "decayTrim2",
+      "label": "DECAY 2 CV",
+      "kind": "knob",
+      "xMm": 37.4,
+      "yMm": 65.0,
+      "diameterMm": 6.1,
+      "color": "#5c5c5e",
+      "bodyColor": "#4a4a4c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "default": 5
+    },
+    {
+      "id": "ctrlTrim1",
+      "label": "CTRL 1",
+      "kind": "knob",
+      "xMm": 9.7,
+      "yMm": 81.5,
+      "diameterMm": 6.1,
+      "color": "#5c5c5e",
+      "bodyColor": "#4a4a4c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "default": 5
+    },
+    {
+      "id": "ctrlTrim2",
+      "label": "CTRL 2",
+      "kind": "knob",
+      "xMm": 50.8,
+      "yMm": 81.5,
+      "diameterMm": 6.1,
+      "color": "#5c5c5e",
+      "bodyColor": "#4a4a4c",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#ffffff",
+      "default": 5
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 53.2,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    },
+    {
+      "x": 53.2,
+      "y": 125.5
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 10.2,
+      "y": 13,
+      "diameterMm": 3.2,
+      "color": "#2a2a2c"
+    },
+    {
+      "x": 50.3,
+      "y": 13,
+      "diameterMm": 3.2,
+      "color": "#2a2a2c"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1092/5480/files/NATURAL_GATE_User_s_Manual.pdf",
+      "label": "Rabid Elephant user's manual: panel picture, HP, depth (38 mm with cable bend, 25 mm without), current, jacks, controls, LEDs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

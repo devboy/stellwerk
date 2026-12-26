@@ -1,0 +1,286 @@
+{
+  "id": "make-noise/mysteron",
+  "manufacturer": "Make Noise",
+  "model": "Mysteron",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "A digital dual waveguide voice that is struck or bowed by gate signals, with control over feedback and mutation of the model. It reaches from short percussive hits to long, organic bowed tones.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 95,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/2016/http://www.makenoisemusic.com/manuals/MysteronManual.pdf",
+    "label": "Maker manual, power: 95 mA of +12VDC and 25 mA of -12VDC"
+  },
+  "ports": [
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 63.9,
+      "yMm": 15.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 60
+    },
+    {
+      "id": "impulseCv",
+      "label": "Impulse CV In",
+      "xMm": 64,
+      "yMm": 31.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 44
+    },
+    {
+      "id": "depthCv",
+      "label": "Depth CV In",
+      "xMm": 63.5,
+      "yMm": 49.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 55
+    },
+    {
+      "id": "pitch1",
+      "label": "Pitch 1 CV In",
+      "xMm": 7.2,
+      "yMm": 101.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 38
+    },
+    {
+      "id": "excite1",
+      "label": "Excite In 1",
+      "xMm": 22.4,
+      "yMm": 101.9,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 11
+    },
+    {
+      "id": "pitch2",
+      "label": "Pitch 2 CV In",
+      "xMm": 9.6,
+      "yMm": 113.45,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 3
+    },
+    {
+      "id": "excite2",
+      "label": "Excite In 2",
+      "xMm": 22.5,
+      "yMm": 113.45,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 1
+    },
+    {
+      "id": "typeCv",
+      "label": "Type CV In",
+      "xMm": 37.7,
+      "yMm": 113.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 14
+    },
+    {
+      "id": "bang",
+      "label": "!! In",
+      "xMm": 50.8,
+      "yMm": 113.45,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 59
+    },
+    {
+      "id": "generationCv",
+      "label": "Generation CV In",
+      "xMm": 63.9,
+      "yMm": 113.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 6
+    }
+  ],
+  "controls": [
+    {
+      "id": "pitch",
+      "label": "Pitch",
+      "xMm": 9.2,
+      "yMm": 20.9,
+      "kind": "knob",
+      "diameterMm": 13.2,
+      "color": "#2556b4",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#2556b4"
+    },
+    {
+      "id": "impulse",
+      "label": "Impulse",
+      "xMm": 39.7,
+      "yMm": 28.2,
+      "kind": "knob",
+      "diameterMm": 11,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "fine",
+      "label": "Fine Pitch",
+      "xMm": 10.2,
+      "yMm": 48.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#1c1c20",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#2e2e34"
+    },
+    {
+      "id": "depth",
+      "label": "Depth",
+      "xMm": 40.5,
+      "yMm": 49.4,
+      "kind": "knob",
+      "diameterMm": 12,
+      "color": "#2556b4",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#2556b4"
+    },
+    {
+      "id": "pitch1Att",
+      "label": "Pitch 1 CV Att.",
+      "xMm": 9.4,
+      "yMm": 72,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "type",
+      "label": "Type",
+      "xMm": 39.7,
+      "yMm": 71.9,
+      "kind": "knob",
+      "diameterMm": 12,
+      "color": "#2556b4",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#2556b4"
+    },
+    {
+      "id": "generation",
+      "label": "Generation",
+      "xMm": 60.8,
+      "yMm": 71.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2556b4",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#2556b4"
+    },
+    {
+      "id": "typeAtt",
+      "label": "Type CV Att.",
+      "xMm": 39.7,
+      "yMm": 92.8,
+      "kind": "knob",
+      "diameterMm": 11,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "generationAtt",
+      "label": "Generation CV Att.",
+      "xMm": 60.9,
+      "yMm": 92.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 63.4,
+      "y": 3
+    },
+    {
+      "x": 7.6,
+      "y": 125.5
+    },
+    {
+      "x": 63.4,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20160603010640/http://www.makenoisemusic.com/modules/mysteron",
+      "label": "Maker product page, archived: width, depth, front picture"
+    },
+    {
+      "url": "https://web.archive.org/web/2016/http://www.makenoisemusic.com/manuals/MysteronManual.pdf",
+      "label": "Maker manual, archived: jacks, controls, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

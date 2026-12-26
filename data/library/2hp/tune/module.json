@@ -1,0 +1,119 @@
+{
+  "id": "2hp/tune",
+  "manufacturer": "2hp",
+  "model": "Tune",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "A pitch quantizer that snaps an incoming voltage to one of eleven scales, shown on six lamps. The bias control, also under voltage control, shifts which notes of the scale come first.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 3,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.twohp.com/modules/p/tune",
+    "label": "2hp product page: 40 mA = +12V, 3 mA = -12V"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 5.1,
+      "yMm": 15.4,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 19
+    },
+    {
+      "id": "biasCv",
+      "label": "BIAS CV",
+      "xMm": 5.1,
+      "yMm": 99.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 38
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 5.1,
+      "yMm": 114,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 41
+    }
+  ],
+  "controls": [
+    {
+      "id": "scale",
+      "label": "SCALE",
+      "xMm": 5.1,
+      "yMm": 66.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "bias",
+      "label": "BIAS",
+      "xMm": 5.1,
+      "yMm": 82,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 3,
+      "y": 3
+    },
+    {
+      "x": 3,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.twohp.com/modules/p/tune",
+      "label": "2hp product page: depth, current, silver and black fronts"
+    },
+    {
+      "url": "https://www.twohp.com/s/Tune_Manual_2023.pdf",
+      "label": "2hp Tune manual: jacks, knobs, scales, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

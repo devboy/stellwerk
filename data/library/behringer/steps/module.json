@@ -1,0 +1,498 @@
+{
+  "id": "behringer/steps",
+  "manufacturer": "Behringer",
+  "model": "Steps",
+  "aliases": [
+    "STEPS"
+  ],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 47,
+  "description": "Six stages that each make a ramp, a step or a hold, used alone or chained into longer shapes. It can be an envelope, an LFO or a small sequencer as the patch asks.",
+  "does": [
+    "modulation",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 100,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.behringer.com/en/products/0720-ADI",
+    "label": "Behringer product page: \"14 HP, 100 mA +12 V, 30 mA -12 V\""
+  },
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ADI",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/7ac6285bdda74b9ca591005d299c26fb/QSG_BE_0720-ADI_STEPS_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3.05
+    },
+    {
+      "x": 7.6,
+      "y": 125.38
+    },
+    {
+      "x": 63.47,
+      "y": 3.05
+    },
+    {
+      "x": 63.47,
+      "y": 125.38
+    }
+  ],
+  "screwColor": "#2b2c2f",
+  "ports": [
+    {
+      "id": "step1Cv",
+      "label": "TIME/LEVEL 1",
+      "xMm": 6.97,
+      "yMm": 80.12,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "step1Gate",
+      "label": "GATE 1",
+      "xMm": 6.97,
+      "yMm": 95.03,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "step1Out",
+      "label": "OUT 1",
+      "xMm": 6.97,
+      "yMm": 113.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "step2Cv",
+      "label": "TIME/LEVEL 2",
+      "xMm": 18.42,
+      "yMm": 80.12,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "step2Gate",
+      "label": "GATE 2",
+      "xMm": 18.42,
+      "yMm": 95.03,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "step2Out",
+      "label": "OUT 2",
+      "xMm": 18.42,
+      "yMm": 113.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "step3Cv",
+      "label": "TIME/LEVEL 3",
+      "xMm": 29.87,
+      "yMm": 80.12,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "step3Gate",
+      "label": "GATE 3",
+      "xMm": 29.87,
+      "yMm": 95.03,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "step3Out",
+      "label": "OUT 3",
+      "xMm": 29.87,
+      "yMm": 113.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "step4Cv",
+      "label": "TIME/LEVEL 4",
+      "xMm": 41.31,
+      "yMm": 80.12,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "step4Gate",
+      "label": "GATE 4",
+      "xMm": 41.31,
+      "yMm": 95.03,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "step4Out",
+      "label": "OUT 4",
+      "xMm": 41.31,
+      "yMm": 113.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "step5Cv",
+      "label": "TIME/LEVEL 5",
+      "xMm": 52.76,
+      "yMm": 80.12,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "step5Gate",
+      "label": "GATE 5",
+      "xMm": 52.76,
+      "yMm": 95.03,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "step5Out",
+      "label": "OUT 5",
+      "xMm": 52.76,
+      "yMm": 113.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "step6Cv",
+      "label": "TIME/LEVEL 6",
+      "xMm": 64.2,
+      "yMm": 80.12,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "step6Gate",
+      "label": "GATE 6",
+      "xMm": 64.2,
+      "yMm": 95.03,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "step6Out",
+      "label": "OUT 6",
+      "xMm": 64.2,
+      "yMm": 113.73,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "step1Shape",
+      "label": "SHAPE/TIME 1",
+      "xMm": 6.97,
+      "yMm": 15.33,
+      "kind": "knob",
+      "diameterMm": 7.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "step1Mode",
+      "label": "MODE 1",
+      "xMm": 6.97,
+      "yMm": 29.61,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#ff4a3c",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "step1Level",
+      "label": "LEVEL 1",
+      "xMm": 6.97,
+      "yMm": 56.6,
+      "kind": "fader",
+      "min": 0,
+      "max": 8,
+      "default": 4,
+      "diameterMm": 3.2,
+      "travelMm": 29.4,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#3a2426",
+      "grip": "lit",
+      "markColor": "#ff4a3c"
+    },
+    {
+      "id": "step2Shape",
+      "label": "SHAPE/TIME 2",
+      "xMm": 18.42,
+      "yMm": 15.33,
+      "kind": "knob",
+      "diameterMm": 7.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "step2Mode",
+      "label": "MODE 2",
+      "xMm": 18.42,
+      "yMm": 29.61,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#ffd83a",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "step2Level",
+      "label": "LEVEL 2",
+      "xMm": 18.42,
+      "yMm": 56.6,
+      "kind": "fader",
+      "min": 0,
+      "max": 8,
+      "default": 4,
+      "diameterMm": 3.2,
+      "travelMm": 29.4,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#3a2426",
+      "grip": "lit",
+      "markColor": "#ff4a3c"
+    },
+    {
+      "id": "step3Shape",
+      "label": "SHAPE/TIME 3",
+      "xMm": 29.87,
+      "yMm": 15.33,
+      "kind": "knob",
+      "diameterMm": 7.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "step3Mode",
+      "label": "MODE 3",
+      "xMm": 29.87,
+      "yMm": 29.61,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#9ee83a",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "step3Level",
+      "label": "LEVEL 3",
+      "xMm": 29.87,
+      "yMm": 56.6,
+      "kind": "fader",
+      "min": 0,
+      "max": 8,
+      "default": 4,
+      "diameterMm": 3.2,
+      "travelMm": 29.4,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#3a2426",
+      "grip": "lit",
+      "markColor": "#ff4a3c"
+    },
+    {
+      "id": "step4Shape",
+      "label": "SHAPE/TIME 4",
+      "xMm": 41.31,
+      "yMm": 15.33,
+      "kind": "knob",
+      "diameterMm": 7.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "step4Mode",
+      "label": "MODE 4",
+      "xMm": 41.31,
+      "yMm": 29.61,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#ff4a3c",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "step4Level",
+      "label": "LEVEL 4",
+      "xMm": 41.31,
+      "yMm": 56.6,
+      "kind": "fader",
+      "min": 0,
+      "max": 8,
+      "default": 4,
+      "diameterMm": 3.2,
+      "travelMm": 29.4,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#3a2426",
+      "grip": "lit",
+      "markColor": "#ff4a3c"
+    },
+    {
+      "id": "step5Shape",
+      "label": "SHAPE/TIME 5",
+      "xMm": 52.76,
+      "yMm": 15.33,
+      "kind": "knob",
+      "diameterMm": 7.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "step5Mode",
+      "label": "MODE 5",
+      "xMm": 52.76,
+      "yMm": 29.61,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#ffd83a",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "step5Level",
+      "label": "LEVEL 5",
+      "xMm": 52.76,
+      "yMm": 56.6,
+      "kind": "fader",
+      "min": 0,
+      "max": 8,
+      "default": 4,
+      "diameterMm": 3.2,
+      "travelMm": 29.4,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#3a2426",
+      "grip": "lit",
+      "markColor": "#ff4a3c"
+    },
+    {
+      "id": "step6Shape",
+      "label": "SHAPE/TIME 6",
+      "xMm": 64.2,
+      "yMm": 15.33,
+      "kind": "knob",
+      "diameterMm": 7.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "step6Mode",
+      "label": "MODE 6",
+      "xMm": 64.2,
+      "yMm": 29.61,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.4,
+      "color": "#9ee83a",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "step6Level",
+      "label": "LEVEL 6",
+      "xMm": 64.2,
+      "yMm": 56.6,
+      "kind": "fader",
+      "min": 0,
+      "max": 8,
+      "default": 4,
+      "diameterMm": 3.2,
+      "travelMm": 29.4,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#3a2426",
+      "grip": "lit",
+      "markColor": "#ff4a3c"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+ "variants": {
+  "2hp/tm/silver": {
+   "panel": "#d8d8d5",
+   "ink": "#1d1c1b",
+   "led": "#1fb57f",
+   "finish": "brushed"
+  },
+  "2hp/tm/black": {
+   "panel": "#1c1b1a",
+   "ink": "#f4f4f0",
+   "led": "#1fb57f",
+   "finish": "anodised"
+  }
+ },
+ "maker": "2hp",
+ "name": "TM",
+ "sheen": 0,
+ "screwStyle": "hole",
+ "title": {
+  "text": "TM",
+  "at": [
+   5.1,
+   7.9
+  ],
+  "cap": 3.8,
+  "length": 6.8,
+  "weight": 500
+ },
+ "sign": {
+  "text": "2hp",
+  "at": [
+   5.1,
+   118.9
+  ],
+  "cap": 3.2,
+  "length": 6.9
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "TRIG",
+   "at": [
+    5.1,
+    17.6
+   ],
+   "cap": 2.3,
+   "length": 6.3
+  },
+  {
+   "text": "PROB",
+   "at": [
+    5.1,
+    32.7
+   ],
+   "cap": 2.3,
+   "length": 7.4
+  },
+  {
+   "text": "STEPS",
+   "at": [
+    5.1,
+    61
+   ],
+   "cap": 2.3,
+   "length": 8.2
+  },
+  {
+   "text": "AMP",
+   "at": [
+    5.1,
+    89
+   ],
+   "cap": 2.3,
+   "length": 6.1
+  },
+  {
+   "text": "OUT",
+   "at": [
+    5.1,
+    104.4
+   ],
+   "cap": 2.3,
+   "length": 5.4
+  },
+  {
+   "line": [
+    [
+     5.1,
+     43.5
+    ],
+    [
+     5.1,
+     50.3
+    ]
+   ],
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     5.1,
+     72.3
+    ],
+    [
+     5.1,
+     79
+    ]
+   ],
+   "weight": "frame"
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ },
+ "leds": [
+  {
+   "x": 4.9,
+   "y": 13.6,
+   "d": 2.6,
+   "color": "$led"
+  }
+ ]
+}

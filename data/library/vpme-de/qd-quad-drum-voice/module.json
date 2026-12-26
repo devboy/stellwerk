@@ -1,0 +1,422 @@
+{
+  "id": "vpme-de/qd-quad-drum-voice",
+  "manufacturer": "vpme.de",
+  "model": "QD - Quad Drum Voice",
+  "variant": "",
+  "hp": 22,
+  "panelHeightMm": 128.5,
+  "description": "Four digital drum voices with their own trigger and CV inputs, each a modelled drum, a sample player from a memory card or a wavetable oscillator. A built-in stereo mixer with EQ and compressor makes it a whole percussion section in one module.",
+  "does": [
+    "drum",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 100,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://vpme.de/data/vpme.de%20QD%20-%20Quad%20Drum%20Voice%20-%20User%20Manual%20v1.13.pdf",
+    "label": "vpme.de manual, QD features: 12V: 100mA, -12V: 10mA, 5V: 0mA"
+  },
+  "ports": [
+    {
+      "id": "trig2",
+      "label": "TRIG 2",
+      "xMm": 4.88,
+      "yMm": 99.63,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 14.76,
+      "yMm": 99.63,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "xMm": 96.27,
+      "yMm": 99.63,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "trig3",
+      "label": "TRIG 3",
+      "xMm": 106.14,
+      "yMm": 99.63,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 4.99,
+      "yMm": 112.87,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "trig1",
+      "label": "TRIG 1",
+      "xMm": 14.65,
+      "yMm": 112.87,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 24.74,
+      "yMm": 112.87,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv4",
+      "label": "CV 4",
+      "xMm": 86.28,
+      "yMm": 112.87,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "trig4",
+      "label": "TRIG 4",
+      "xMm": 96.16,
+      "yMm": 112.87,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 106.14,
+      "yMm": 112.87,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "pitch2",
+      "label": "PITCH 2",
+      "kind": "knob",
+      "xMm": 17.91,
+      "yMm": 13.02,
+      "diameterMm": 13.2,
+      "color": "#d94a3c",
+      "bodyColor": "#1d1b19",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f2ee",
+      "faceShare": 0.66,
+      "default": 5
+    },
+    {
+      "id": "mod2",
+      "label": "MOD 2",
+      "kind": "knob",
+      "xMm": 40.92,
+      "yMm": 13.02,
+      "diameterMm": 13.2,
+      "color": "#d94a3c",
+      "bodyColor": "#1d1b19",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f2ee",
+      "faceShare": 0.66,
+      "default": 5
+    },
+    {
+      "id": "mod3",
+      "label": "MOD 3",
+      "kind": "knob",
+      "xMm": 70.22,
+      "yMm": 13.02,
+      "diameterMm": 13.2,
+      "color": "#f2cf4e",
+      "bodyColor": "#1d1b19",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#1d1b19",
+      "faceShare": 0.66,
+      "default": 5
+    },
+    {
+      "id": "pitch3",
+      "label": "PITCH 3",
+      "kind": "knob",
+      "xMm": 93.23,
+      "yMm": 13.02,
+      "diameterMm": 13.2,
+      "color": "#f2cf4e",
+      "bodyColor": "#1d1b19",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#1d1b19",
+      "faceShare": 0.66,
+      "default": 5
+    },
+    {
+      "id": "decay2",
+      "label": "DECAY 2",
+      "kind": "knob",
+      "xMm": 11.94,
+      "yMm": 36.25,
+      "diameterMm": 13.2,
+      "color": "#d94a3c",
+      "bodyColor": "#1d1b19",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f2ee",
+      "faceShare": 0.66,
+      "default": 5
+    },
+    {
+      "id": "decay3",
+      "label": "DECAY 3",
+      "kind": "knob",
+      "xMm": 99.2,
+      "yMm": 36.25,
+      "diameterMm": 13.2,
+      "color": "#f2cf4e",
+      "bodyColor": "#1d1b19",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#1d1b19",
+      "faceShare": 0.66,
+      "default": 5
+    },
+    {
+      "id": "decay1",
+      "label": "DECAY 1",
+      "kind": "knob",
+      "xMm": 20.73,
+      "yMm": 57.3,
+      "diameterMm": 13.2,
+      "color": "#4f8cc4",
+      "bodyColor": "#1d1b19",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f2ee",
+      "faceShare": 0.66,
+      "default": 5
+    },
+    {
+      "id": "decay4",
+      "label": "DECAY 4",
+      "kind": "knob",
+      "xMm": 90.19,
+      "yMm": 57.3,
+      "diameterMm": 13.2,
+      "color": "#2f7d5a",
+      "bodyColor": "#1d1b19",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f2ee",
+      "faceShare": 0.66,
+      "default": 5
+    },
+    {
+      "id": "pitch1",
+      "label": "PITCH 1",
+      "kind": "knob",
+      "xMm": 11.94,
+      "yMm": 78.36,
+      "diameterMm": 13.2,
+      "color": "#4f8cc4",
+      "bodyColor": "#1d1b19",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f2ee",
+      "faceShare": 0.66,
+      "default": 5
+    },
+    {
+      "id": "mod1",
+      "label": "MOD 1",
+      "kind": "knob",
+      "xMm": 35.82,
+      "yMm": 83.24,
+      "diameterMm": 13.2,
+      "color": "#4f8cc4",
+      "bodyColor": "#1d1b19",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f2ee",
+      "faceShare": 0.66,
+      "default": 5
+    },
+    {
+      "id": "mod4",
+      "label": "MOD 4",
+      "kind": "knob",
+      "xMm": 75.21,
+      "yMm": 83.24,
+      "diameterMm": 13.2,
+      "color": "#2f7d5a",
+      "bodyColor": "#1d1b19",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f2ee",
+      "faceShare": 0.66,
+      "default": 5
+    },
+    {
+      "id": "pitch4",
+      "label": "PITCH 4",
+      "kind": "knob",
+      "xMm": 99.09,
+      "yMm": 78.36,
+      "diameterMm": 13.2,
+      "color": "#2f7d5a",
+      "bodyColor": "#1d1b19",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f2ee",
+      "faceShare": 0.66,
+      "default": 5
+    },
+    {
+      "id": "encoder",
+      "label": "Encoder",
+      "kind": "encoder",
+      "xMm": 55.57,
+      "yMm": 48.84,
+      "diameterMm": 15.8,
+      "color": "#2b2926",
+      "bodyColor": "#1d1b19",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "mode",
+      "label": "Mode",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "xMm": 55.35,
+      "yMm": 83.13,
+      "diameterMm": 7,
+      "options": [
+        "CV / LFO",
+        "MIX",
+        "MUTE"
+      ],
+      "default": "MIX"
+    },
+    {
+      "id": "function",
+      "label": "F button",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 55.46,
+      "yMm": 20.4,
+      "diameterMm": 9.4,
+      "color": "#8ea2c0"
+    },
+    {
+      "id": "voice2",
+      "label": "Voice 2 / CV 2",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 38.53,
+      "yMm": 99.74,
+      "diameterMm": 10.4,
+      "color": "#8ea2c0"
+    },
+    {
+      "id": "voice3",
+      "label": "Voice 3 / CV 3",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 72.72,
+      "yMm": 99.74,
+      "diameterMm": 10.4,
+      "color": "#8ea2c0"
+    },
+    {
+      "id": "voice1",
+      "label": "Voice 1 / CV 1",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 48.4,
+      "yMm": 112.87,
+      "diameterMm": 10.4,
+      "color": "#8ea2c0"
+    },
+    {
+      "id": "voice4",
+      "label": "Voice 4 / CV 4",
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "xMm": 62.73,
+      "yMm": 112.87,
+      "diameterMm": 10.4,
+      "color": "#8ea2c0"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.2,
+      "y": 3
+    },
+    {
+      "x": 103.6,
+      "y": 3
+    },
+    {
+      "x": 7.2,
+      "y": 125.5
+    },
+    {
+      "x": 103.6,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://vpme.de/qd/",
+      "label": "vpme.de product page: features and panel picture"
+    },
+    {
+      "url": "https://vpme.de/data/vpme.de%20QD%20-%20Quad%20Drum%20Voice%20-%20User%20Manual%20v1.13.pdf",
+      "label": "vpme.de manual for firmware v1.13: HP, current, jacks, controls, CV range"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

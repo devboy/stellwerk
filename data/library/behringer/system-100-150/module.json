@@ -22,6 +22,7 @@
     "url": "https://www.behringer.com/en/products/0720-AAI",
     "label": "Behringer product page: \"16 HP, 60 mA +12 V, 50 mA -12 V\""
   },
+  "screwColor": "#2b2c2f",
   "ports": [
     {
       "id": "ringX",
@@ -30,7 +31,7 @@
       "yMm": 14.67,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -40,7 +41,7 @@
       "yMm": 14.67,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -50,7 +51,7 @@
       "yMm": 38.77,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -60,7 +61,7 @@
       "yMm": 60.16,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -70,7 +71,7 @@
       "yMm": 70.82,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -80,7 +81,7 @@
       "yMm": 60.16,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -90,7 +91,7 @@
       "yMm": 70.82,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -100,7 +101,7 @@
       "yMm": 14.67,
       "direction": "in",
       "signal": "audio/CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -110,7 +111,7 @@
       "yMm": 14.67,
       "direction": "out",
       "signal": "clock",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -120,7 +121,7 @@
       "yMm": 14.67,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -130,7 +131,7 @@
       "yMm": 70.82,
       "direction": "in",
       "signal": "clock",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -140,7 +141,7 @@
       "yMm": 84.51,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -150,7 +151,7 @@
       "yMm": 95.9,
       "direction": "in",
       "signal": "trigger",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -160,7 +161,7 @@
       "yMm": 89.26,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -170,7 +171,7 @@
       "yMm": 110.9,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     }
   ],

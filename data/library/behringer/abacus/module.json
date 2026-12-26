@@ -22,6 +22,7 @@
     "url": "https://www.behringer.com/en/products/0720-ACO",
     "label": "Behringer product page: \"60 mA at +12 V and 50 mA at -12 V\""
   },
+  "screwColor": "#2b2c2f",
   "ports": [
     {
       "id": "in1",
@@ -30,7 +31,7 @@
       "yMm": 15.35,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -40,7 +41,7 @@
       "yMm": 15.35,
       "direction": "in",
       "signal": "gate/trigger",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -50,7 +51,7 @@
       "yMm": 15.35,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -60,7 +61,7 @@
       "yMm": 15.35,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -70,7 +71,7 @@
       "yMm": 15.35,
       "direction": "in",
       "signal": "gate/trigger",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -80,7 +81,7 @@
       "yMm": 15.35,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -90,7 +91,7 @@
       "yMm": 28.76,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -100,7 +101,7 @@
       "yMm": 40.06,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -110,7 +111,7 @@
       "yMm": 51.35,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -120,7 +121,7 @@
       "yMm": 64.85,
       "direction": "in",
       "signal": "gate/trigger",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -130,7 +131,7 @@
       "yMm": 28.76,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -140,7 +141,7 @@
       "yMm": 40.06,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -150,7 +151,7 @@
       "yMm": 51.35,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -160,7 +161,7 @@
       "yMm": 64.85,
       "direction": "in",
       "signal": "gate/trigger",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -170,7 +171,7 @@
       "yMm": 95.02,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -180,7 +181,7 @@
       "yMm": 95.02,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -190,7 +191,7 @@
       "yMm": 95.02,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -200,7 +201,7 @@
       "yMm": 95.02,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -210,7 +211,7 @@
       "yMm": 113.55,
       "direction": "out",
       "signal": "gate",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -220,7 +221,7 @@
       "yMm": 113.55,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -230,7 +231,7 @@
       "yMm": 113.55,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -240,7 +241,7 @@
       "yMm": 113.55,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -250,7 +251,7 @@
       "yMm": 113.55,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -260,7 +261,7 @@
       "yMm": 113.55,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     },
     {
@@ -270,7 +271,7 @@
       "yMm": 113.55,
       "direction": "out",
       "signal": "gate",
-      "diameterMm": 8.2,
+      "diameterMm": 8.2, "nut": "round",
       "color": "#141416"
     }
   ],

@@ -1,0 +1,157 @@
+{
+  "id": "2hp/lfo",
+  "manufacturer": "2hp",
+  "model": "LFO",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "A voltage-controlled LFO that morphs between eight waveforms and gives two of them at once on separate outputs. A switch picks a slow or a fast range that reaches into audio rate, and a trigger restarts the cycle.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 6,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.twohp.com/modules/p/lfo",
+    "label": "2hp product page: +12V: 40mA, -12V: 6mA"
+  },
+  "ports": [
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 5.1,
+      "yMm": 23.7,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 21
+    },
+    {
+      "id": "rateCv",
+      "label": "RATE CV",
+      "xMm": 5.1,
+      "yMm": 38.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 34
+    },
+    {
+      "id": "waveCv",
+      "label": "WAVE CV",
+      "xMm": 5.1,
+      "yMm": 51.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 5
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 5.1,
+      "yMm": 96.5,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 26
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 5.1,
+      "yMm": 113.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 33
+    }
+  ],
+  "controls": [
+    {
+      "id": "range",
+      "label": "RANGE",
+      "xMm": 5.1,
+      "yMm": 13.3,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Slow",
+        "Fast"
+      ],
+      "default": "Slow",
+      "axis": "horizontal",
+      "nut": "round",
+      "diameterMm": 4.5
+    },
+    {
+      "id": "rate",
+      "label": "RATE",
+      "xMm": 5.1,
+      "yMm": 65.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "wave",
+      "label": "WAVE",
+      "xMm": 5.1,
+      "yMm": 81.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 3,
+      "y": 3
+    },
+    {
+      "x": 3,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.twohp.com/modules/p/lfo",
+      "label": "2hp product page: depth 45 mm, current, silver and black fronts"
+    },
+    {
+      "url": "https://www.twohp.com/s/2hp_LFO-ynwt.pdf",
+      "label": "2hp LFO manual: width, depth (42 mm), current, jacks, knobs, range switch"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

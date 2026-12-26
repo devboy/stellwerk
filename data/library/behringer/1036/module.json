@@ -1,0 +1,405 @@
+{
+  "id": "behringer/1036",
+  "manufacturer": "Behringer",
+  "model": "Sample & Hold / Random Voltage Module 1036",
+  "aliases": [
+    "1036 Sample & Hold / Random Voltage"
+  ],
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 43,
+  "description": "Two sample-and-hold circuits with their own clocks and random sources, which one clock can also drive together. It makes stepped voltages for melodies and modulation from noise or from any signal.",
+  "does": [
+    "modulation",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.behringer.com/en/products/0720-ABY",
+    "label": "Behringer product page: \"16 HP, 40 mA +12 V, 40 mA -12 V\""
+  },
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ABY",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/aa49ea87ee7b4501afcf23f3d5bd134d/QSG_BE_0720-ABY_SAMPLE%20HOLD%20RANDOM%20VOLTAGE%20MODULE%201036_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.51,
+      "y": 2.84
+    },
+    {
+      "x": 7.51,
+      "y": 125.34
+    },
+    {
+      "x": 73.69,
+      "y": 2.84
+    },
+    {
+      "x": 73.69,
+      "y": 125.34
+    }
+  ],
+  "screwColor": "#2b2c2f",
+  "ports": [
+    {
+      "id": "extAIn",
+      "label": "EXT IN A",
+      "xMm": 7.51,
+      "yMm": 100.96,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "sampleAIn",
+      "label": "SAMPLE A",
+      "xMm": 7.51,
+      "yMm": 113.67,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "fmAIn",
+      "label": "FM IN A",
+      "xMm": 20.22,
+      "yMm": 113.67,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "outA",
+      "label": "OUT A",
+      "xMm": 32.93,
+      "yMm": 113.67,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "extBIn",
+      "label": "EXT IN B",
+      "xMm": 48.16,
+      "yMm": 100.96,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "sampleBIn",
+      "label": "SAMPLE B",
+      "xMm": 48.16,
+      "yMm": 113.67,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "fmBIn",
+      "label": "FM IN B",
+      "xMm": 60.88,
+      "yMm": 113.67,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "outB",
+      "label": "OUT B",
+      "xMm": 73.59,
+      "yMm": 113.67,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "clockAFreq",
+      "label": "CLOCK FREQ A",
+      "xMm": 20.22,
+      "yMm": 15.13,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e",
+      "default": 5
+    },
+    {
+      "id": "clockBFreq",
+      "label": "CLOCK FREQ B",
+      "xMm": 60.98,
+      "yMm": 15.13,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e",
+      "default": 5
+    },
+    {
+      "id": "clockARange",
+      "label": "CLOCK A range",
+      "xMm": 20.22,
+      "yMm": 28.05,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "x 1/10",
+        "x 10"
+      ],
+      "default": "x 1/10",
+      "diameterMm": 3.4,
+      "travelMm": 7.9,
+      "capWidthMm": 3,
+      "capLengthMm": 3.6,
+      "color": "#2b2b2e",
+      "axis": "horizontal"
+    },
+    {
+      "id": "clockBRange",
+      "label": "CLOCK B range",
+      "xMm": 60.98,
+      "yMm": 28.05,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "x 1/10",
+        "x 10"
+      ],
+      "default": "x 1/10",
+      "diameterMm": 3.4,
+      "travelMm": 7.9,
+      "capWidthMm": 3,
+      "capLengthMm": 3.6,
+      "color": "#2b2b2e",
+      "axis": "horizontal"
+    },
+    {
+      "id": "sampleA",
+      "label": "SAMPLE A button",
+      "xMm": 13.91,
+      "yMm": 38.77,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#e0282c",
+      "bezel": "#1b1c1e"
+    },
+    {
+      "id": "sampleB",
+      "label": "SAMPLE B button",
+      "xMm": 67.28,
+      "yMm": 38.77,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#e0282c",
+      "bezel": "#1b1c1e"
+    },
+    {
+      "id": "clockAOn",
+      "label": "CLOCK A ON/OFF",
+      "xMm": 27.26,
+      "yMm": 38.77,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "ON",
+      "diameterMm": 6.4, "nut": "round",
+      "color": "#d5d7d9"
+    },
+    {
+      "id": "clockAToB",
+      "label": "CLOCK A to section B ON/OFF",
+      "xMm": 40.6,
+      "yMm": 38.77,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "ON",
+      "diameterMm": 6.4, "nut": "round",
+      "color": "#d5d7d9"
+    },
+    {
+      "id": "clockBOn",
+      "label": "CLOCK B ON/OFF",
+      "xMm": 53.94,
+      "yMm": 38.77,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "ON",
+      "diameterMm": 6.4, "nut": "round",
+      "color": "#d5d7d9"
+    },
+    {
+      "id": "gateModeA",
+      "label": "TRIG/GATE A",
+      "xMm": 10.66,
+      "yMm": 60.72,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "TRIG",
+        "GATE"
+      ],
+      "default": "TRIG",
+      "diameterMm": 6.4, "nut": "round",
+      "color": "#d5d7d9",
+      "axis": "horizontal"
+    },
+    {
+      "id": "gateModeB",
+      "label": "TRIG/GATE B",
+      "xMm": 51.32,
+      "yMm": 60.72,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "TRIG",
+        "GATE"
+      ],
+      "default": "TRIG",
+      "diameterMm": 6.4, "nut": "round",
+      "color": "#d5d7d9",
+      "axis": "horizontal"
+    },
+    {
+      "id": "intALevel",
+      "label": "INT RANDOM SIG A",
+      "xMm": 29.78,
+      "yMm": 65.45,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e",
+      "default": 0
+    },
+    {
+      "id": "extALevel",
+      "label": "EXT SIG A",
+      "xMm": 10.66,
+      "yMm": 78.16,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f5b000",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e",
+      "default": 0
+    },
+    {
+      "id": "modALevel",
+      "label": "CLOCK FREQ MOD A",
+      "xMm": 29.78,
+      "yMm": 90.88,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#4fae3c",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#f4f4f4",
+      "default": 0
+    },
+    {
+      "id": "intBLevel",
+      "label": "INT RANDOM SIG B",
+      "xMm": 70.44,
+      "yMm": 65.45,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e",
+      "default": 0
+    },
+    {
+      "id": "extBLevel",
+      "label": "EXT SIG B",
+      "xMm": 51.32,
+      "yMm": 78.16,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f5b000",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e",
+      "default": 0
+    },
+    {
+      "id": "modBLevel",
+      "label": "CLOCK FREQ MOD B",
+      "xMm": 70.44,
+      "yMm": 90.88,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#4fae3c",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#f4f4f4",
+      "default": 0
+    }
+  ]
+}

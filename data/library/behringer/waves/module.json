@@ -1,0 +1,363 @@
+{
+  "id": "behringer/waves",
+  "manufacturer": "Behringer",
+  "model": "Waves",
+  "aliases": [
+    "WAVES"
+  ],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 41,
+  "description": "A ramp generator with four related outputs that runs as envelope, LFO or oscillator. The outputs can differ in shape, time, level or phase, so one unit moves several things in step.",
+  "does": [
+    "modulation",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.behringer.com/en/products/0720-ADE",
+    "label": "Behringer product page: \"14 HP, 50 mA +12 V, 20 mA -12 V\""
+  },
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ADE",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/6f862a65ba524287b9492cf8cf95c0a3/QSG_BE_0720-ADE_WAVES_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.58,
+      "y": 3.04
+    },
+    {
+      "x": 7.58,
+      "y": 125.38
+    },
+    {
+      "x": 63.5,
+      "y": 3.04
+    },
+    {
+      "x": 63.5,
+      "y": 125.38
+    }
+  ],
+  "screwColor": "#2b2c2f",
+  "ports": [
+    {
+      "id": "slopeCv",
+      "label": "SLOPE CV",
+      "xMm": 6.95,
+      "yMm": 94.95,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "freqCv",
+      "label": "FREQUENCY CV",
+      "xMm": 18.38,
+      "yMm": 94.95,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 29.82,
+      "yMm": 94.95,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "smoothCv",
+      "label": "SMOOTHNESS CV",
+      "xMm": 41.26,
+      "yMm": 94.95,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "shapeCv",
+      "label": "SHAPE CV",
+      "xMm": 52.69,
+      "yMm": 94.95,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "shiftCv",
+      "label": "SHIFT/LEVEL CV",
+      "xMm": 64.13,
+      "yMm": 94.95,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 6.95,
+      "yMm": 113.63,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 18.38,
+      "yMm": 113.63,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 29.82,
+      "yMm": 113.63,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 41.26,
+      "yMm": 113.63,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 52.69,
+      "yMm": 113.63,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "clock",
+      "label": "CLOCK",
+      "xMm": 64.13,
+      "yMm": 113.63,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "range",
+      "label": "range",
+      "xMm": 13.87,
+      "yMm": 17.31,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#3a2a2a",
+      "bezel": "#f4443a"
+    },
+    {
+      "id": "outputMode",
+      "label": "output mode",
+      "xMm": 57.1,
+      "yMm": 17.31,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#3a352a",
+      "bezel": "#f7b02c"
+    },
+    {
+      "id": "rampMode",
+      "label": "ramp mode",
+      "xMm": 35.49,
+      "yMm": 37.04,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#2a3a2a",
+      "bezel": "#7fe02c"
+    },
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "xMm": 11.98,
+      "yMm": 37.04,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "shape",
+      "label": "SHAPE",
+      "xMm": 59.09,
+      "yMm": 37.04,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "slope",
+      "label": "SLOPE",
+      "xMm": 11.98,
+      "yMm": 59.17,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "smoothness",
+      "label": "SMOOTHNESS",
+      "xMm": 35.49,
+      "yMm": 59.17,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "shiftLevel",
+      "label": "SHIFT/LEVEL",
+      "xMm": 59.09,
+      "yMm": 59.17,
+      "kind": "knob",
+      "diameterMm": 13.0,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "slopeAmount",
+      "label": "SLOPE CV attenuverter",
+      "xMm": 6.95,
+      "yMm": 80.05,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "freqAmount",
+      "label": "FREQUENCY CV attenuverter",
+      "xMm": 21.22,
+      "yMm": 80.05,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "smoothAmount",
+      "label": "SMOOTHNESS CV attenuverter",
+      "xMm": 35.49,
+      "yMm": 80.05,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "shapeAmount",
+      "label": "SHAPE CV attenuverter",
+      "xMm": 49.86,
+      "yMm": 80.05,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    },
+    {
+      "id": "shiftAmount",
+      "label": "SHIFT/LEVEL CV attenuverter",
+      "xMm": 64.13,
+      "yMm": 80.05,
+      "kind": "knob",
+      "diameterMm": 6.8,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78,
+      "default": 5
+    }
+  ]
+}

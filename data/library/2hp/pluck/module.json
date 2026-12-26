@@ -1,0 +1,155 @@
+{
+  "id": "2hp/pluck",
+  "manufacturer": "2hp",
+  "model": "Pluck",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "A plucked-string voice built on the Karplus-Strong method, with four notes of polyphony and 1V/octave tracking. Knobs and voltage inputs shape the string size and how long each note rings.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 84,
+    "minus12Ma": 6,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.twohp.com/modules/p/pluck",
+    "label": "2hp product page: page: +12V: 78mA, -12V: 6mA; manual: +12V: 83.45mA, -12V: 4.5mA (larger of each taken)"
+  },
+  "ports": [
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 5.1,
+      "yMm": 15,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 14
+    },
+    {
+      "id": "dampCv",
+      "label": "DAMP CV",
+      "xMm": 5.1,
+      "yMm": 43,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 43
+    },
+    {
+      "id": "decayCv",
+      "label": "DECAY CV",
+      "xMm": 5.1,
+      "yMm": 71.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 17
+    },
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 5.1,
+      "yMm": 84.5,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 23
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 5.1,
+      "yMm": 114.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 25
+    }
+  ],
+  "controls": [
+    {
+      "id": "damp",
+      "label": "DAMP",
+      "xMm": 5.1,
+      "yMm": 28.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 5.1,
+      "yMm": 57.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 5.1,
+      "yMm": 96.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 3,
+      "y": 3
+    },
+    {
+      "x": 3,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.twohp.com/modules/p/pluck",
+      "label": "2hp product page: depth 45 mm, current, silver and black fronts"
+    },
+    {
+      "url": "https://www.twohp.com/s/2hp_Pluck.pdf",
+      "label": "2hp Pluck manual: width, depth (42 mm), current, jacks, knobs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

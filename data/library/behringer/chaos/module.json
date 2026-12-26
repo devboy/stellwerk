@@ -28,7 +28,7 @@
       "yMm": 37.13,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.3,
+      "diameterMm": 8.3, "nut": "round",
       "color": "#141416"
     },
     {
@@ -38,7 +38,7 @@
       "yMm": 37.13,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.3,
+      "diameterMm": 8.3, "nut": "round",
       "color": "#141416"
     },
     {
@@ -48,7 +48,7 @@
       "yMm": 95.15,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.3,
+      "diameterMm": 8.3, "nut": "round",
       "color": "#141416"
     },
     {
@@ -58,7 +58,7 @@
       "yMm": 95.15,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.3,
+      "diameterMm": 8.3, "nut": "round",
       "color": "#141416"
     },
     {
@@ -68,7 +68,7 @@
       "yMm": 95.15,
       "direction": "in",
       "signal": "clock",
-      "diameterMm": 8.3,
+      "diameterMm": 8.3, "nut": "round",
       "color": "#141416"
     },
     {
@@ -78,7 +78,7 @@
       "yMm": 95.15,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.3,
+      "diameterMm": 8.3, "nut": "round",
       "color": "#141416"
     },
     {
@@ -88,7 +88,7 @@
       "yMm": 95.15,
       "direction": "in",
       "signal": "clock",
-      "diameterMm": 8.3,
+      "diameterMm": 8.3, "nut": "round",
       "color": "#141416"
     },
     {
@@ -98,7 +98,7 @@
       "yMm": 95.15,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.3,
+      "diameterMm": 8.3, "nut": "round",
       "color": "#141416"
     },
     {
@@ -108,7 +108,7 @@
       "yMm": 95.15,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.3,
+      "diameterMm": 8.3, "nut": "round",
       "color": "#141416"
     },
     {
@@ -118,7 +118,7 @@
       "yMm": 113.81,
       "direction": "out",
       "signal": "gate",
-      "diameterMm": 8.3,
+      "diameterMm": 8.3, "nut": "round",
       "color": "#141416"
     },
     {
@@ -128,7 +128,7 @@
       "yMm": 113.81,
       "direction": "out",
       "signal": "gate",
-      "diameterMm": 8.3,
+      "diameterMm": 8.3, "nut": "round",
       "color": "#141416"
     },
     {
@@ -138,7 +138,7 @@
       "yMm": 113.81,
       "direction": "out",
       "signal": "gate",
-      "diameterMm": 8.3,
+      "diameterMm": 8.3, "nut": "round",
       "color": "#141416"
     },
     {
@@ -148,7 +148,7 @@
       "yMm": 113.81,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.3,
+      "diameterMm": 8.3, "nut": "round",
       "color": "#141416"
     },
     {
@@ -158,7 +158,7 @@
       "yMm": 113.81,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.3,
+      "diameterMm": 8.3, "nut": "round",
       "color": "#141416"
     },
     {
@@ -168,7 +168,7 @@
       "yMm": 113.81,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.3,
+      "diameterMm": 8.3, "nut": "round",
       "color": "#141416"
     },
     {
@@ -178,7 +178,7 @@
       "yMm": 113.81,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.3,
+      "diameterMm": 8.3, "nut": "round",
       "color": "#141416"
     }
   ],

@@ -1,0 +1,140 @@
+{
+ "variants": {
+  "2hp/pluck/silver": {
+   "panel": "#d8d8d5",
+   "ink": "#1d1c1b",
+   "led": "#1fb57f",
+   "finish": "brushed"
+  },
+  "2hp/pluck/black": {
+   "panel": "#1c1b1a",
+   "ink": "#f4f4f0",
+   "led": "#1fb57f",
+   "finish": "anodised"
+  }
+ },
+ "maker": "2hp",
+ "name": "Pluck",
+ "sheen": 0,
+ "screwStyle": "hole",
+ "title": {
+  "text": "Pluck",
+  "at": [
+   5.1,
+   8.2
+  ],
+  "cap": 3,
+  "length": 8.9,
+  "weight": 500
+ },
+ "sign": {
+  "text": "2hp",
+  "at": [
+   7.1,
+   122.5
+  ],
+  "cap": 2.1,
+  "length": 4.6
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "TRIG",
+   "at": [
+    5.1,
+    21.6
+   ],
+   "cap": 2.3,
+   "length": 5.3
+  },
+  {
+   "text": "DAMP",
+   "at": [
+    5.1,
+    50.4
+   ],
+   "cap": 2.3,
+   "length": 7.2
+  },
+  {
+   "text": "DECAY",
+   "at": [
+    5.1,
+    77.9
+   ],
+   "cap": 2.3,
+   "length": 7.9
+  },
+  {
+   "text": "V/OCT",
+   "at": [
+    5.1,
+    90.4
+   ],
+   "cap": 2.3,
+   "length": 7.6
+  },
+  {
+   "text": "PITCH",
+   "at": [
+    5.1,
+    102.9
+   ],
+   "cap": 2.3,
+   "length": 7
+  },
+  {
+   "text": "OUT",
+   "at": [
+    5.1,
+    120
+   ],
+   "cap": 2.2,
+   "length": 5.1
+  },
+  {
+   "line": [
+    [
+     5.1,
+     32
+    ],
+    [
+     5.1,
+     39.7
+    ]
+   ],
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     5.1,
+     60.5
+    ],
+    [
+     5.1,
+     68.3
+    ]
+   ],
+   "weight": "frame"
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ },
+ "leds": [
+  {
+   "x": 5.1,
+   "y": 106.2,
+   "d": 2.6,
+   "color": "$led"
+  }
+ ]
+}

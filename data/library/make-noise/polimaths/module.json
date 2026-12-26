@@ -1,0 +1,521 @@
+{
+  "id": "make-noise/polimaths",
+  "manufacturer": "Make Noise",
+  "model": "PoliMATHS",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 43,
+  "description": "An eight-channel generator of envelopes and oscillations set by one shared group of controls, with channels activated in turn, in groups or by index. Spread and span turn it into a source of related modulations or voices across eight outputs.",
+  "does": [
+    "modulation",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 230,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoisemusic.com/modules/polimaths/",
+    "label": "Maker product page and manual, power: 230mA @+12V, 5mA @-12V"
+  },
+  "ports": [
+    {
+      "id": "activate",
+      "label": "Activate In",
+      "xMm": 36.45,
+      "yMm": 14.7,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 3
+    },
+    {
+      "id": "accumulate",
+      "label": "Accumulate In",
+      "xMm": 64.8,
+      "yMm": 14.7,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 3
+    },
+    {
+      "id": "index",
+      "label": "Channel Index Out",
+      "xMm": 95,
+      "yMm": 14.55,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 14
+    },
+    {
+      "id": "spanCv",
+      "label": "Span CV In",
+      "xMm": 6.5,
+      "yMm": 29.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 6
+    },
+    {
+      "id": "spreadCv",
+      "label": "Spread CV In",
+      "xMm": 94.95,
+      "yMm": 29.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 29
+    },
+    {
+      "id": "curveCv",
+      "label": "Curve CV In",
+      "xMm": 6.5,
+      "yMm": 45.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 27
+    },
+    {
+      "id": "shapeCv",
+      "label": "Shape CV In",
+      "xMm": 95.3,
+      "yMm": 45.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 22
+    },
+    {
+      "id": "strengthCv",
+      "label": "Strength CV In",
+      "xMm": 51,
+      "yMm": 88.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 39
+    },
+    {
+      "id": "riseCv",
+      "label": "Rise CV In",
+      "xMm": 6.35,
+      "yMm": 101.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 53
+    },
+    {
+      "id": "fallCv",
+      "label": "Fall CV In",
+      "xMm": 24,
+      "yMm": 101.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "cycle",
+      "label": "Cycle In",
+      "xMm": 40.85,
+      "yMm": 101.1,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 36
+    },
+    {
+      "id": "reset",
+      "label": "Reset In",
+      "xMm": 61,
+      "yMm": 101.1,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 32
+    },
+    {
+      "id": "rateCv",
+      "label": "Rate CV In",
+      "xMm": 77.3,
+      "yMm": 101.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 39
+    },
+    {
+      "id": "oscCv",
+      "label": "Osc CV In",
+      "xMm": 95.3,
+      "yMm": 101.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 27
+    },
+    {
+      "id": "out1",
+      "label": "Channel Out 1",
+      "xMm": 6.35,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 21
+    },
+    {
+      "id": "out2",
+      "label": "Channel Out 2",
+      "xMm": 19.2,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 5
+    },
+    {
+      "id": "out3",
+      "label": "Channel Out 3",
+      "xMm": 31.2,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 35
+    },
+    {
+      "id": "out4",
+      "label": "Channel Out 4",
+      "xMm": 44.05,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 37
+    },
+    {
+      "id": "out5",
+      "label": "Channel Out 5",
+      "xMm": 57.85,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 18
+    },
+    {
+      "id": "out6",
+      "label": "Channel Out 6",
+      "xMm": 70.4,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 41
+    },
+    {
+      "id": "out7",
+      "label": "Channel Out 7",
+      "xMm": 82.9,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 1
+    },
+    {
+      "id": "out8",
+      "label": "Channel Out 8",
+      "xMm": 95.2,
+      "yMm": 113.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 46
+    }
+  ],
+  "controls": [
+    {
+      "id": "spanAtt",
+      "label": "Span CV Att.",
+      "xMm": 21.6,
+      "yMm": 24.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "span",
+      "label": "Span",
+      "xMm": 50.5,
+      "yMm": 28.9,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "spread",
+      "label": "Spread",
+      "xMm": 79.6,
+      "yMm": 24.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "curve",
+      "label": "Curve",
+      "xMm": 21.6,
+      "yMm": 45.4,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "cycleButton",
+      "label": "Cycle",
+      "xMm": 36.6,
+      "yMm": 45.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#16161a"
+    },
+    {
+      "id": "strength",
+      "label": "Strength",
+      "xMm": 50.5,
+      "yMm": 51.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "mode",
+      "label": "Mode",
+      "xMm": 65.3,
+      "yMm": 45.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.6,
+      "color": "#16161a"
+    },
+    {
+      "id": "shape",
+      "label": "Shape",
+      "xMm": 79.6,
+      "yMm": 45.4,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "rise",
+      "label": "Rise",
+      "xMm": 9.2,
+      "yMm": 66.4,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "riseAtt",
+      "label": "Rise CV Att.",
+      "xMm": 9.2,
+      "yMm": 86.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "strengthAtt",
+      "label": "Strength CV Att.",
+      "xMm": 50.4,
+      "yMm": 72.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "fall",
+      "label": "Fall",
+      "xMm": 29.75,
+      "yMm": 66.4,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "fallAtt",
+      "label": "Fall CV Att.",
+      "xMm": 29.75,
+      "yMm": 86.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "rate",
+      "label": "Rate",
+      "xMm": 71,
+      "yMm": 66.4,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "rateAtt",
+      "label": "Rate CV Att.",
+      "xMm": 71,
+      "yMm": 86.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "osc",
+      "label": "Osc",
+      "xMm": 91.55,
+      "yMm": 66.4,
+      "kind": "knob",
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "oscAtt",
+      "label": "Osc CV Att.",
+      "xMm": 91.55,
+      "yMm": 86.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 93.5,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 125.5
+    },
+    {
+      "x": 93.5,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/polimaths/",
+      "label": "Maker product page: width, depth, power, front picture"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/polimaths/polimaths-manual.pdf",
+      "label": "Maker manual: jacks, controls, directions, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

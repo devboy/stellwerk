@@ -1,0 +1,155 @@
+{
+  "id": "2hp/arp",
+  "manufacturer": "2hp",
+  "model": "Arp",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "An arpeggiator that steps one note further with each trigger, with voltage control of root note and chord type. It offers triads and seventh chords and several up, down, pendulum and random orders.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 7,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.twohp.com/modules/p/arp",
+    "label": "2hp product page: page: +12V: 40mA, -12V: 7mA; manual: -12V=3mA (larger taken)"
+  },
+  "ports": [
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 5.1,
+      "yMm": 15,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 16
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 5.1,
+      "yMm": 26.4,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 43
+    },
+    {
+      "id": "rootCv",
+      "label": "ROOT CV",
+      "xMm": 5.1,
+      "yMm": 38.2,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 19
+    },
+    {
+      "id": "chordCv",
+      "label": "CHORD CV",
+      "xMm": 5.1,
+      "yMm": 50.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 5.1,
+      "yMm": 113.3,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 2
+    }
+  ],
+  "controls": [
+    {
+      "id": "chord",
+      "label": "CHORD",
+      "xMm": 5.1,
+      "yMm": 71.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 5.1,
+      "yMm": 85.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "root",
+      "label": "ROOT",
+      "xMm": 5.1,
+      "yMm": 99.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 3,
+      "y": 3
+    },
+    {
+      "x": 3,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.twohp.com/modules/p/arp",
+      "label": "2hp product page: depth, current, silver and black fronts"
+    },
+    {
+      "url": "https://www.twohp.com/s/2hp_Arp_Manual_2023.pdf",
+      "label": "2hp Arp manual: width, depth, current, jacks, knobs, lamps"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

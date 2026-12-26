@@ -1,129 +1,129 @@
 {
- "variants": {
-  "2hp/mult/silver": {
-   "panel": "#d8d8d5",
-   "ink": "#1d1c1b",
-   "led": "#4fae7c",
-   "finish": "brushed"
+  "variants": {
+    "2hp/mult/silver": {
+      "panel": "#d8d8d5",
+      "ink": "#1d1c1b",
+      "led": "#1fb57f",
+      "finish": "brushed"
+    },
+    "2hp/mult/black": {
+      "panel": "#1c1b1a",
+      "ink": "#f4f4f0",
+      "led": "#1fb57f",
+      "finish": "anodised"
+    }
   },
-  "2hp/mult/black": {
-   "panel": "#1c1b1a",
-   "ink": "#f4f4f0",
-   "led": "#4fae7c",
-   "finish": "anodised"
-  }
- },
- "maker": "2hp",
- "name": "Mult",
- "sheen": 0,
- "screwStyle": "hole",
- "title": {
-  "text": "Mult",
-  "at": [
-   5.25,
-   8.2
+  "maker": "2hp",
+  "name": "Mult",
+  "sheen": 0,
+  "screwStyle": "hole",
+  "title": {
+    "text": "Mult",
+    "at": [
+      5.25,
+      8.2
+    ],
+    "cap": 3.07,
+    "length": 7.6
+  },
+  "sign": {
+    "text": "2hp",
+    "at": [
+      5.98,
+      121.35
+    ],
+    "cap": 2.39,
+    "length": 5.64
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
   ],
-  "cap": 3.07,
-  "length": 7.6
- },
- "sign": {
-  "text": "2hp",
-  "at": [
-   5.98,
-   121.35
+  "print": [
+    {
+      "line": [
+        [
+          5.3,
+          14.7
+        ],
+        [
+          5.3,
+          28.5
+        ]
+      ],
+      "weight": "frame"
+    },
+    {
+      "line": [
+        [
+          5.3,
+          28.5
+        ],
+        [
+          5.3,
+          42.2
+        ]
+      ],
+      "weight": "frame"
+    },
+    {
+      "line": [
+        [
+          5.3,
+          42.2
+        ],
+        [
+          5.3,
+          55.9
+        ]
+      ],
+      "weight": "frame"
+    },
+    {
+      "line": [
+        [
+          5.3,
+          72.1
+        ],
+        [
+          5.3,
+          85.6
+        ]
+      ],
+      "weight": "frame"
+    },
+    {
+      "line": [
+        [
+          5.3,
+          85.6
+        ],
+        [
+          5.3,
+          99.1
+        ]
+      ],
+      "weight": "frame"
+    },
+    {
+      "line": [
+        [
+          5.3,
+          99.1
+        ],
+        [
+          5.3,
+          112.8
+        ]
+      ],
+      "weight": "frame"
+    }
   ],
-  "cap": 2.39,
-  "length": 5.64
- },
- "parts": [
-  {
-   "match": "*",
-   "unnamed": true
+  "type": {
+    "all": {
+      "weight": 700
+    }
   }
- ],
- "print": [
-  {
-   "line": [
-    [
-     5.3,
-     14.7
-    ],
-    [
-     5.3,
-     28.5
-    ]
-   ],
-   "weight": "frame"
-  },
-  {
-   "line": [
-    [
-     5.3,
-     28.5
-    ],
-    [
-     5.3,
-     42.2
-    ]
-   ],
-   "weight": "frame"
-  },
-  {
-   "line": [
-    [
-     5.3,
-     42.2
-    ],
-    [
-     5.3,
-     55.9
-    ]
-   ],
-   "weight": "frame"
-  },
-  {
-   "line": [
-    [
-     5.3,
-     72.1
-    ],
-    [
-     5.3,
-     85.6
-    ]
-   ],
-   "weight": "frame"
-  },
-  {
-   "line": [
-    [
-     5.3,
-     85.6
-    ],
-    [
-     5.3,
-     99.1
-    ]
-   ],
-   "weight": "frame"
-  },
-  {
-   "line": [
-    [
-     5.3,
-     99.1
-    ],
-    [
-     5.3,
-     112.8
-    ]
-   ],
-   "weight": "frame"
-  }
- ],
- "type": {
-  "all": {
-   "weight": 700
-  }
- }
 }

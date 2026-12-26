@@ -25,6 +25,7 @@
     "url": "https://cdn-media.empowertribe.com/145ad9c7635c4cd389ca458b3122b682/QSG_BE_0720-AAK_172%20PHASE%20SHIFTER-DELAY-LFO_WW.pdf",
     "label": "Behringer quick start guide, specifications: \"Current draw 60 mA (+12 V), 60 mA (-12 V)\""
   },
+  "screwColor": "#2b2c2f",
   "ports": [
     {
       "id": "phaseCvIn",
@@ -33,7 +34,7 @@
       "yMm": 14.77,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -43,7 +44,7 @@
       "yMm": 14.77,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -53,7 +54,7 @@
       "yMm": 14.77,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -63,7 +64,7 @@
       "yMm": 50.32,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -73,7 +74,7 @@
       "yMm": 50.32,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -83,7 +84,7 @@
       "yMm": 50.32,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -93,7 +94,7 @@
       "yMm": 92.79,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -103,7 +104,7 @@
       "yMm": 92.79,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -113,7 +114,7 @@
       "yMm": 92.79,
       "direction": "in",
       "signal": "gate",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     },
     {
@@ -123,7 +124,7 @@
       "yMm": 92.79,
       "direction": "out",
       "signal": "gate",
-      "diameterMm": 8.7,
+      "diameterMm": 8.7, "nut": "round",
       "color": "#121314"
     }
   ],

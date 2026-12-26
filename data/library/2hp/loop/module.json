@@ -1,0 +1,164 @@
+{
+  "id": "2hp/loop",
+  "manufacturer": "2hp",
+  "model": "Loop",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 46,
+  "description": "A looper with up to five minutes of recording and four ways of layering new material onto the loop. Recording can be gated from the patch, and playback can run reversed or at half speed.",
+  "does": [
+    "effect",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 83,
+    "minus12Ma": 8,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.twohp.com/modules/p/loop",
+    "label": "2hp product page: +12V=83mA, -12V=8mA, +5V=0mA"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 5.1,
+      "yMm": 14.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 22
+    },
+    {
+      "id": "recordGate",
+      "label": "REC GATE",
+      "xMm": 5.1,
+      "yMm": 29.5,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 31
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 5.1,
+      "yMm": 113.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 22
+    }
+  ],
+  "controls": [
+    {
+      "id": "record",
+      "label": "RECORD",
+      "xMm": 5.1,
+      "yMm": 45.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#141416"
+    },
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 5.1,
+      "yMm": 62.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#141416"
+    },
+    {
+      "id": "shift",
+      "label": "SHIFT",
+      "xMm": 5.1,
+      "yMm": 72.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#141416"
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "xMm": 5.1,
+      "yMm": 84.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "inLevel",
+      "label": "IN LVL",
+      "xMm": 5.1,
+      "yMm": 99.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 3,
+      "y": 3
+    },
+    {
+      "x": 3,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.twohp.com/modules/p/loop",
+      "label": "2hp product page: width, depth, current, silver and black fronts"
+    },
+    {
+      "url": "https://www.twohp.com/s/Loop_gettingstarted.pdf",
+      "label": "2hp Loop manual: jacks, buttons, knobs, lamps"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "controls": {
+        "record": {
+          "color": "#f2f2ee",
+          "bezel": "#f2f2ee"
+        },
+        "mode": {
+          "color": "#f2f2ee",
+          "bezel": "#f2f2ee"
+        },
+        "shift": {
+          "color": "#f2f2ee",
+          "bezel": "#f2f2ee"
+        }
+      }
+    }
+  ],
+  "defaultVariant": "black"
+}

@@ -1,0 +1,151 @@
+{
+  "id": "2hp/adsr",
+  "manufacturer": "2hp",
+  "model": "ADSR",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "A four-stage linear envelope generator with a switch for a fast or a slow time range. A gate starts it, and each of attack, decay, sustain and release has its own knob.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 24,
+    "minus12Ma": 7,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.twohp.com/s/ADSR_Manual_2024.pdf",
+    "label": "2hp ADSR manual: +12V=24mA, -12V=7mA, +5V=0mA"
+  },
+  "ports": [
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 5.1,
+      "yMm": 15.2,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 31
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 5.1,
+      "yMm": 106.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 42
+    }
+  ],
+  "controls": [
+    {
+      "id": "range",
+      "label": "RANGE",
+      "xMm": 5.1,
+      "yMm": 29.5,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Fast",
+        "Slow"
+      ],
+      "default": "Fast",
+      "nut": "round",
+      "diameterMm": 4.5
+    },
+    {
+      "id": "attack",
+      "label": "A",
+      "xMm": 5.1,
+      "yMm": 48.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "decay",
+      "label": "D",
+      "xMm": 5.1,
+      "yMm": 62.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "sustain",
+      "label": "S",
+      "xMm": 5.1,
+      "yMm": 76.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "release",
+      "label": "R",
+      "xMm": 5.1,
+      "yMm": 90.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 3,
+      "y": 3
+    },
+    {
+      "x": 3,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.twohp.com/modules/p/adsr",
+      "label": "2hp product page: depth, silver and black fronts"
+    },
+    {
+      "url": "https://www.twohp.com/s/ADSR_Manual_2024.pdf",
+      "label": "2hp ADSR manual: width, depth, current, jack, switch, knobs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

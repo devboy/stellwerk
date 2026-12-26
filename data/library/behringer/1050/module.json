@@ -1,0 +1,599 @@
+{
+  "id": "behringer/1050",
+  "manufacturer": "Behringer",
+  "model": "Mix-Sequencer Module 1050",
+  "aliases": [
+    "1050 Mix-Sequencer"
+  ],
+  "variant": "",
+  "hp": 24,
+  "panelHeightMm": 128.5,
+  "depthMm": 42,
+  "description": "An eight-channel mixer whose channels can be switched by hand or stepped through by its own sequencer. It works as one mixer of eight or two of four, and can rotate through sounds in time.",
+  "does": [
+    "mixer",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.behringer.com/en/products/0720-ACA",
+    "label": "Behringer product page: \"24 HP, 30 mA +12 V, 30 mA -12 V\""
+  },
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ACA",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/a60b9d1f353441448b8a0ccd2013a9fa/QSG_BE_0720-ACA_MIX-SEQUENCER%20MODULE%201050_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.63,
+      "y": 2.95
+    },
+    {
+      "x": 7.63,
+      "y": 125.42
+    },
+    {
+      "x": 114.29,
+      "y": 2.95
+    },
+    {
+      "x": 114.29,
+      "y": 125.42
+    }
+  ],
+  "screwColor": "#2b2c2f",
+  "ports": [
+    {
+      "id": "outA",
+      "label": "OUT A",
+      "xMm": 99.06,
+      "yMm": 101.01,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "outB",
+      "label": "OUT B",
+      "xMm": 111.76,
+      "yMm": 101.01,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "extAdv",
+      "label": "EXT ADV",
+      "xMm": 10.09,
+      "yMm": 113.7,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 22.87,
+      "yMm": 113.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 35.57,
+      "yMm": 113.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 48.27,
+      "yMm": 113.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 60.96,
+      "yMm": 113.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "in5",
+      "label": "IN 5",
+      "xMm": 73.66,
+      "yMm": 113.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "in6",
+      "label": "IN 6",
+      "xMm": 86.36,
+      "yMm": 113.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "in7",
+      "label": "IN 7",
+      "xMm": 99.06,
+      "yMm": 113.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "in8",
+      "label": "IN 8",
+      "xMm": 111.76,
+      "yMm": 113.7,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "ch1Level",
+      "label": "channel 1 level",
+      "xMm": 10.09,
+      "yMm": 16.55,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f5b000",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e",
+      "default": 0
+    },
+    {
+      "id": "ch1On",
+      "label": "channel 1 ON/OFF",
+      "xMm": 46.96,
+      "yMm": 16.55,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f8f8f6",
+      "bezel": "#1b1c1e",
+      "keycap": {"widthMm": 9.2, "heightMm": 9.2}
+    },
+    {
+      "id": "ch1Solo",
+      "label": "channel 1 EXCLUSIVE ON",
+      "xMm": 77.43,
+      "yMm": 16.55,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#e0282c",
+      "bezel": "#1b1c1e"
+    },
+    {
+      "id": "ch2Level",
+      "label": "channel 2 level",
+      "xMm": 27.87,
+      "yMm": 27.93,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f5b000",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e",
+      "default": 0
+    },
+    {
+      "id": "ch2On",
+      "label": "channel 2 ON/OFF",
+      "xMm": 62.19,
+      "yMm": 27.93,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3d0de",
+      "bezel": "#1b1c1e",
+      "keycap": {"widthMm": 9.2, "heightMm": 9.2}
+    },
+    {
+      "id": "ch2Solo",
+      "label": "channel 2 EXCLUSIVE ON",
+      "xMm": 77.43,
+      "yMm": 27.93,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#e0282c",
+      "bezel": "#1b1c1e"
+    },
+    {
+      "id": "ch3Level",
+      "label": "channel 3 level",
+      "xMm": 10.09,
+      "yMm": 39.4,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f5b000",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e",
+      "default": 0
+    },
+    {
+      "id": "ch3On",
+      "label": "channel 3 ON/OFF",
+      "xMm": 46.96,
+      "yMm": 39.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f8f8f6",
+      "bezel": "#1b1c1e",
+      "keycap": {"widthMm": 9.2, "heightMm": 9.2}
+    },
+    {
+      "id": "ch3Solo",
+      "label": "channel 3 EXCLUSIVE ON",
+      "xMm": 77.43,
+      "yMm": 39.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#e0282c",
+      "bezel": "#1b1c1e"
+    },
+    {
+      "id": "ch4Level",
+      "label": "channel 4 level",
+      "xMm": 27.87,
+      "yMm": 50.87,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f5b000",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e",
+      "default": 0
+    },
+    {
+      "id": "ch4On",
+      "label": "channel 4 ON/OFF",
+      "xMm": 62.19,
+      "yMm": 50.87,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f8f8f6",
+      "bezel": "#1b1c1e",
+      "keycap": {"widthMm": 9.2, "heightMm": 9.2}
+    },
+    {
+      "id": "ch4Solo",
+      "label": "channel 4 EXCLUSIVE ON",
+      "xMm": 77.43,
+      "yMm": 50.87,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#e0282c",
+      "bezel": "#1b1c1e"
+    },
+    {
+      "id": "ch5Level",
+      "label": "channel 5 level",
+      "xMm": 10.09,
+      "yMm": 62.26,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#4fae3c",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#f4f4f4",
+      "default": 0
+    },
+    {
+      "id": "ch5On",
+      "label": "channel 5 ON/OFF",
+      "xMm": 46.96,
+      "yMm": 62.26,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f8f8f6",
+      "bezel": "#1b1c1e",
+      "keycap": {"widthMm": 9.2, "heightMm": 9.2}
+    },
+    {
+      "id": "ch5Solo",
+      "label": "channel 5 EXCLUSIVE ON",
+      "xMm": 77.43,
+      "yMm": 62.26,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#e0282c",
+      "bezel": "#1b1c1e"
+    },
+    {
+      "id": "ch6Level",
+      "label": "channel 6 level",
+      "xMm": 27.87,
+      "yMm": 73.73,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#4fae3c",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#f4f4f4",
+      "default": 0
+    },
+    {
+      "id": "ch6On",
+      "label": "channel 6 ON/OFF",
+      "xMm": 62.19,
+      "yMm": 73.73,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3d0de",
+      "bezel": "#1b1c1e",
+      "keycap": {"widthMm": 9.2, "heightMm": 9.2}
+    },
+    {
+      "id": "ch6Solo",
+      "label": "channel 6 EXCLUSIVE ON",
+      "xMm": 77.43,
+      "yMm": 73.73,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#e0282c",
+      "bezel": "#1b1c1e"
+    },
+    {
+      "id": "ch7Level",
+      "label": "channel 7 level",
+      "xMm": 10.09,
+      "yMm": 85.11,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#4fae3c",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#f4f4f4",
+      "default": 0
+    },
+    {
+      "id": "ch7On",
+      "label": "channel 7 ON/OFF",
+      "xMm": 46.96,
+      "yMm": 85.11,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3d0de",
+      "bezel": "#1b1c1e",
+      "keycap": {"widthMm": 9.2, "heightMm": 9.2}
+    },
+    {
+      "id": "ch7Solo",
+      "label": "channel 7 EXCLUSIVE ON",
+      "xMm": 77.43,
+      "yMm": 85.11,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#e0282c",
+      "bezel": "#1b1c1e"
+    },
+    {
+      "id": "ch8Level",
+      "label": "channel 8 level",
+      "xMm": 27.87,
+      "yMm": 96.58,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#4fae3c",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#f4f4f4",
+      "default": 0
+    },
+    {
+      "id": "ch8On",
+      "label": "channel 8 ON/OFF",
+      "xMm": 62.19,
+      "yMm": 96.58,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f8f8f6",
+      "bezel": "#1b1c1e",
+      "keycap": {"widthMm": 9.2, "heightMm": 9.2}
+    },
+    {
+      "id": "ch8Solo",
+      "label": "channel 8 EXCLUSIVE ON",
+      "xMm": 77.43,
+      "yMm": 96.58,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.2,
+      "color": "#e0282c",
+      "bezel": "#1b1c1e"
+    },
+    {
+      "id": "levelA",
+      "label": "LEVEL A",
+      "xMm": 93.98,
+      "yMm": 16.55,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f5b000",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e",
+      "default": 5
+    },
+    {
+      "id": "levelB",
+      "label": "LEVEL B",
+      "xMm": 93.98,
+      "yMm": 56.61,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#4fae3c",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#f4f4f4",
+      "default": 5
+    },
+    {
+      "id": "pulseRate",
+      "label": "PULSE RATE",
+      "xMm": 111.76,
+      "yMm": 36.62,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e",
+      "default": 5
+    },
+    {
+      "id": "extGate",
+      "label": "EXT GATE",
+      "xMm": 111.76,
+      "yMm": 16.55,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "DISABLE",
+        "ENABLE"
+      ],
+      "default": "DISABLE",
+      "diameterMm": 6.4, "nut": "round",
+      "color": "#d5d7d9"
+    },
+    {
+      "id": "pulseGen",
+      "label": "PULSE GEN",
+      "xMm": 93.98,
+      "yMm": 36.62,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "MANUAL ADVANCE",
+        "OFF",
+        "PULSE GEN"
+      ],
+      "default": "OFF",
+      "diameterMm": 6.4, "nut": "round",
+      "color": "#d5d7d9"
+    },
+    {
+      "id": "mode",
+      "label": "COUNTER / MIXER 4/2 8/1",
+      "xMm": 111.76,
+      "yMm": 56.61,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "4/2",
+        "8/1"
+      ],
+      "default": "8/1",
+      "diameterMm": 6.4, "nut": "round",
+      "color": "#d5d7d9",
+      "axis": "horizontal"
+    },
+    {
+      "id": "counter",
+      "label": "COUNTER",
+      "xMm": 105.37,
+      "yMm": 79.38,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 1,
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e",
+      "startDeg": -105,
+      "endDeg": 105
+    }
+  ]
+}

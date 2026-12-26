@@ -1,0 +1,421 @@
+{
+  "id": "befaco/hexmix-vca",
+  "manufacturer": "Befaco",
+  "model": "Hexmix VCA",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Six VCAs with a level knob each and a response knob that goes from exponential through linear to logarithmic. The outputs are chained into the sixth one, so it also works as a six-channel mixer.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/hexmix-vca/",
+    "label": "Befaco product page: Current needs: +12V: 50mA, -12V: 50mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 6.77,
+      "yMm": 15.35,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 52.1,
+      "yMm": 15.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 64.65,
+      "yMm": 15.35,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 6.77,
+      "yMm": 34.03,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 52.1,
+      "yMm": 34.03,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 64.65,
+      "yMm": 34.03,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 6.77,
+      "yMm": 52.71,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "xMm": 52.1,
+      "yMm": 52.71,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 64.65,
+      "yMm": 52.71,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 6.77,
+      "yMm": 71.39,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "cv4",
+      "label": "CV 4",
+      "xMm": 52.1,
+      "yMm": 71.39,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 64.65,
+      "yMm": 71.39,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "in5",
+      "label": "IN 5",
+      "xMm": 6.77,
+      "yMm": 90.07,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "cv5",
+      "label": "CV 5",
+      "xMm": 52.1,
+      "yMm": 90.07,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "out5",
+      "label": "OUT 5",
+      "xMm": 64.65,
+      "yMm": 90.07,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "in6",
+      "label": "IN 6",
+      "xMm": 6.77,
+      "yMm": 108.87,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "cv6",
+      "label": "CV 6",
+      "xMm": 52.1,
+      "yMm": 108.87,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "out6",
+      "label": "OUT 6",
+      "xMm": 64.65,
+      "yMm": 108.87,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "response1",
+      "label": "RESPONSE 1",
+      "xMm": 20.75,
+      "yMm": 15.35,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 8,
+      "color": "#8d9096",
+      "bodyColor": "#8d9096",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "level1",
+      "label": "LEVEL 1",
+      "xMm": 35.74,
+      "yMm": 15.35,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#c4202c",
+      "bodyColor": "#c4202c",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "response2",
+      "label": "RESPONSE 2",
+      "xMm": 20.75,
+      "yMm": 34.03,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 8,
+      "color": "#8d9096",
+      "bodyColor": "#8d9096",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "level2",
+      "label": "LEVEL 2",
+      "xMm": 35.74,
+      "yMm": 34.03,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#c4202c",
+      "bodyColor": "#c4202c",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "response3",
+      "label": "RESPONSE 3",
+      "xMm": 20.75,
+      "yMm": 52.71,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 8,
+      "color": "#8d9096",
+      "bodyColor": "#8d9096",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "level3",
+      "label": "LEVEL 3",
+      "xMm": 35.74,
+      "yMm": 52.71,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#c4202c",
+      "bodyColor": "#c4202c",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "response4",
+      "label": "RESPONSE 4",
+      "xMm": 20.75,
+      "yMm": 71.39,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 8,
+      "color": "#8d9096",
+      "bodyColor": "#8d9096",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "level4",
+      "label": "LEVEL 4",
+      "xMm": 35.74,
+      "yMm": 71.39,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#c4202c",
+      "bodyColor": "#c4202c",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "response5",
+      "label": "RESPONSE 5",
+      "xMm": 20.75,
+      "yMm": 90.07,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 8,
+      "color": "#8d9096",
+      "bodyColor": "#8d9096",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "level5",
+      "label": "LEVEL 5",
+      "xMm": 35.74,
+      "yMm": 90.07,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#c4202c",
+      "bodyColor": "#c4202c",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "response6",
+      "label": "RESPONSE 6",
+      "xMm": 20.75,
+      "yMm": 108.87,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 8,
+      "color": "#8d9096",
+      "bodyColor": "#8d9096",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "level6",
+      "label": "LEVEL 6",
+      "xMm": 35.74,
+      "yMm": 108.87,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 8,
+      "color": "#c4202c",
+      "bodyColor": "#c4202c",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.42,
+      "y": 2.97
+    },
+    {
+      "x": 63.58,
+      "y": 2.97
+    },
+    {
+      "x": 7.42,
+      "y": 125.76
+    },
+    {
+      "x": 63.58,
+      "y": 125.76
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/hexmix-vca/",
+      "label": "Befaco product page: 14 HP, current, depth 20 mm (28 mm DIY), front picture"
+    },
+    {
+      "url": "https://befaco.org/docs/Hex_VCA/Hex_Mix_VCA_V4_User_Manual.pdf",
+      "label": "Befaco V4 user manual: jacks, knobs, current, depth 30 mm"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,157 @@
+{
+ "variants": {
+  "2hp/loop/silver": {
+   "panel": "#d8d8d5",
+   "ink": "#1d1c1b",
+   "led": "#1fb57f",
+   "finish": "brushed",
+   "red": "#e0432f"
+  },
+  "2hp/loop/black": {
+   "panel": "#1c1b1a",
+   "ink": "#f4f4f0",
+   "led": "#1fb57f",
+   "finish": "anodised",
+   "red": "#e0432f"
+  }
+ },
+ "maker": "2hp",
+ "name": "Loop",
+ "sheen": 0,
+ "screwStyle": "hole",
+ "title": {
+  "text": "Loop",
+  "at": [
+   5.1,
+   7.7
+  ],
+  "cap": 3.1,
+  "length": 7.6,
+  "weight": 500
+ },
+ "sign": {
+  "text": "2hp",
+  "at": [
+   7.1,
+   122.5
+  ],
+  "cap": 2.2,
+  "length": 4.7
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "IN",
+   "at": [
+    5.1,
+    22.1
+   ],
+   "cap": 2.3,
+   "length": 2.3
+  },
+  {
+   "text": "RECORD",
+   "at": [
+    5.1,
+    50.6
+   ],
+   "cap": 2.3,
+   "length": 9.2
+  },
+  {
+   "text": "MODE",
+   "at": [
+    5.1,
+    66.6
+   ],
+   "cap": 2.3,
+   "length": 6.8
+  },
+  {
+   "text": "SHIFT",
+   "at": [
+    5.1,
+    78.4
+   ],
+   "cap": 2.3,
+   "length": 6.1
+  },
+  {
+   "text": "MIX",
+   "at": [
+    5.1,
+    91.6
+   ],
+   "cap": 2.3,
+   "length": 4.3
+  },
+  {
+   "text": "IN LVL",
+   "at": [
+    5.1,
+    105.7
+   ],
+   "cap": 2.3,
+   "length": 6.6
+  },
+  {
+   "text": "OUT",
+   "at": [
+    5.1,
+    119.5
+   ],
+   "cap": 2.2,
+   "length": 4.7
+  },
+  {
+   "line": [
+    [
+     5.1,
+     33
+    ],
+    [
+     5.1,
+     43.2
+    ]
+   ],
+   "weight": "frame"
+  },
+  {
+   "line": [
+    [
+     5.1,
+     56.9
+    ],
+    [
+     5.1,
+     60
+    ]
+   ],
+   "weight": "frame"
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ },
+ "leds": [
+  {
+   "x": 5.1,
+   "y": 38.2,
+   "d": 2.6,
+   "color": "$red"
+  },
+  {
+   "x": 5.1,
+   "y": 55.3,
+   "d": 2.6,
+   "color": "$led"
+  }
+ ]
+}

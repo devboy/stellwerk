@@ -1,0 +1,152 @@
+{
+  "id": "2hp/mmf",
+  "manufacturer": "2hp",
+  "model": "MMF",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 42,
+  "description": "An analog multimode filter with a 12 dB per octave slope and low-pass, high-pass and band-pass outputs at the same time. Cutoff and resonance each have a knob and a voltage input.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 55,
+    "minus12Ma": 55,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.twohp.com/modules/p/mmf",
+    "label": "2hp product page: +12V: +55mA, -12V: -55mA"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "INPUT",
+      "xMm": 5.1,
+      "yMm": 15,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 32
+    },
+    {
+      "id": "freqCv",
+      "label": "FREQ CV",
+      "xMm": 5.1,
+      "yMm": 43.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 32
+    },
+    {
+      "id": "resoCv",
+      "label": "RESO CV",
+      "xMm": 5.1,
+      "yMm": 71.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 22
+    },
+    {
+      "id": "lp",
+      "label": "LP",
+      "xMm": 5.1,
+      "yMm": 84.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 40
+    },
+    {
+      "id": "hp",
+      "label": "HP",
+      "xMm": 5.1,
+      "yMm": 99.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "bp",
+      "label": "BP",
+      "xMm": 5.1,
+      "yMm": 113.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 28
+    }
+  ],
+  "controls": [
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 5.1,
+      "yMm": 28.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "reso",
+      "label": "RESO",
+      "xMm": 5.1,
+      "yMm": 57.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 3,
+      "y": 3
+    },
+    {
+      "x": 3,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.twohp.com/modules/p/mmf",
+      "label": "2hp product page: depth, current, silver and black fronts"
+    },
+    {
+      "url": "https://www.twohp.com/s/2hp_MMF.pdf",
+      "label": "2hp MMF manual: width, depth, current, jacks, knobs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

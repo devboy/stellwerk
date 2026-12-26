@@ -21,6 +21,7 @@
     "url": "https://www.behringer.com/en/products/0720-ABS",
     "label": "Behringer product page: \"16 HP, 60 mA+12 V, 50 mA -12 V\""
   },
+  "screwColor": "#2b2c2f",
   "ports": [
     {
       "id": "kybd",
@@ -29,7 +30,7 @@
       "yMm": 114.08,
       "direction": "in",
       "signal": "pitch CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -39,7 +40,7 @@
       "yMm": 114.08,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -49,7 +50,7 @@
       "yMm": 114.08,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -59,7 +60,7 @@
       "yMm": 114.08,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -69,7 +70,7 @@
       "yMm": 114.08,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -79,7 +80,7 @@
       "yMm": 114.08,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     }
   ],
@@ -96,8 +97,8 @@
       "bodyColor": "#1b1c1e",
       "grip": "scalloped",
       "flutes": 8,
-      "faceShare": 0.64,
-      "mark": "dot",
+      "faceShare": 0.74, "skirt": {"color": "#1b1c1e", "knob": 0.84, "dot": "#f4f4f4"},
+      "mark": "pip",
       "markColor": "#f4f4f4"
     },
     {
@@ -113,8 +114,8 @@
       "bodyColor": "#1b1c1e",
       "grip": "scalloped",
       "flutes": 8,
-      "faceShare": 0.64,
-      "mark": "dot",
+      "faceShare": 0.74, "skirt": {"color": "#1b1c1e", "knob": 0.84, "dot": "#f4f4f4"},
+      "mark": "pip",
       "markColor": "#f4f4f4"
     },
     {
@@ -168,7 +169,7 @@
         "inverted"
       ],
       "default": "off",
-      "diameterMm": 6.4,
+      "diameterMm": 6.4, "nut": "round",
       "axis": "horizontal",
       "color": "#d5d7d9"
     },
@@ -185,7 +186,7 @@
         "inverted"
       ],
       "default": "off",
-      "diameterMm": 6.4,
+      "diameterMm": 6.4, "nut": "round",
       "axis": "horizontal",
       "color": "#d5d7d9"
     },
@@ -202,7 +203,7 @@
         "inverted"
       ],
       "default": "off",
-      "diameterMm": 6.4,
+      "diameterMm": 6.4, "nut": "round",
       "axis": "horizontal",
       "color": "#d5d7d9"
     },
@@ -219,7 +220,7 @@
         "inverted"
       ],
       "default": "off",
-      "diameterMm": 6.4,
+      "diameterMm": 6.4, "nut": "round",
       "axis": "horizontal",
       "color": "#d5d7d9"
     },
@@ -236,7 +237,7 @@
         "inverted"
       ],
       "default": "off",
-      "diameterMm": 6.4,
+      "diameterMm": 6.4, "nut": "round",
       "axis": "horizontal",
       "color": "#d5d7d9"
     },

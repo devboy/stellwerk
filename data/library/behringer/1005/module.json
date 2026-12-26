@@ -1,0 +1,290 @@
+{
+  "id": "behringer/1005",
+  "manufacturer": "Behringer",
+  "model": "Modamp Module 1005",
+  "aliases": [
+    "1005 Modamp"
+  ],
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 43,
+  "description": "A balanced modulator and a voltage-controlled amplifier in one, switching between ring modulation and plain amplification by button or gate. Preset control voltages help to set two oscillators to clangorous ratios.",
+  "does": [
+    "effect",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 45,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.behringer.com/en/products/0720-ABT",
+    "label": "Behringer product page: \"16 HP, 60 mA +12 V, 45 mA -12 V\""
+  },
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ABT",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/efbb1ddf37004b9993eafd22722083a6/QSG_BE_0720-ABT_MODAMP%20MODULE%201005_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.55,
+      "y": 2.84
+    },
+    {
+      "x": 7.55,
+      "y": 125.34
+    },
+    {
+      "x": 73.64,
+      "y": 2.84
+    },
+    {
+      "x": 73.64,
+      "y": 125.34
+    }
+  ],
+  "screwColor": "#2b2c2f",
+  "ports": [
+    {
+      "id": "inB",
+      "label": "IN B",
+      "xMm": 8.81,
+      "yMm": 100.96,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "cvIn",
+      "label": "CV IN",
+      "xMm": 46.95,
+      "yMm": 100.96,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "modGate",
+      "label": "MOD",
+      "xMm": 59.66,
+      "yMm": 100.96,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "inA",
+      "label": "IN A",
+      "xMm": 8.81,
+      "yMm": 113.67,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "cvA",
+      "label": "CV A",
+      "xMm": 21.53,
+      "yMm": 113.67,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "cvB",
+      "label": "CV B",
+      "xMm": 34.24,
+      "yMm": 113.67,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 46.95,
+      "yMm": 113.67,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "unmodGate",
+      "label": "UNMOD",
+      "xMm": 59.66,
+      "yMm": 113.67,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 72.38,
+      "yMm": 113.67,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain",
+      "label": "AMPLIFIER GAIN",
+      "xMm": 40.54,
+      "yMm": 23.43,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 18.8,
+      "color": "#d8dadd",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.74, "skirt": {"color": "#1b1c1e", "knob": 0.84, "dot": "#f4f4f4"},
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "unmodGain",
+      "label": "UNMOD GAIN",
+      "xMm": 15.12,
+      "yMm": 38.77,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e",
+      "default": 0
+    },
+    {
+      "id": "ampMode",
+      "label": "AMPLIFIER CONTROL MODE",
+      "xMm": 65.97,
+      "yMm": 38.87,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "EXP'L",
+        "LINEAR"
+      ],
+      "default": "LINEAR",
+      "diameterMm": 3.4,
+      "travelMm": 7.9,
+      "capWidthMm": 3,
+      "capLengthMm": 3.6,
+      "color": "#2b2b2e",
+      "axis": "horizontal"
+    },
+    {
+      "id": "unmod",
+      "label": "UNMOD",
+      "xMm": 27.83,
+      "yMm": 59.15,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#f8f8f6",
+      "bezel": "#1b1c1e",
+      "keycap": {"widthMm": 9.2, "heightMm": 9.2}
+    },
+    {
+      "id": "mod",
+      "label": "MOD",
+      "xMm": 53.26,
+      "yMm": 59.15,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#c3d0de",
+      "bezel": "#1b1c1e",
+      "keycap": {"widthMm": 9.2, "heightMm": 9.2}
+    },
+    {
+      "id": "inBLevel",
+      "label": "IN B level",
+      "xMm": 72.27,
+      "yMm": 65.35,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#d0293a",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#f4f4f4",
+      "default": 0
+    },
+    {
+      "id": "inALevel",
+      "label": "IN A level",
+      "xMm": 72.27,
+      "yMm": 90.77,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f5b000",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e",
+      "default": 0
+    },
+    {
+      "id": "ratio",
+      "label": "RATIO",
+      "xMm": 15.12,
+      "yMm": 78.16,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e",
+      "default": 5
+    },
+    {
+      "id": "tune",
+      "label": "TUNE",
+      "xMm": 40.54,
+      "yMm": 78.16,
+      "kind": "knob",
+      "diameterMm": 12.2,
+      "color": "#f1f2f3",
+      "capFinish": "metal",
+      "bodyColor": "#1b1c1e",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "dot",
+      "markColor": "#1b1c1e",
+      "default": 5
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "2hp/freez",
+  "manufacturer": "2hp",
+  "model": "Freez",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 47,
+  "description": "A voltage-controlled looper that catches a moment of incoming audio and holds it in a buffer. Changing the buffer size and sample rate then turns it into stutters, grain textures and crushed tones.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 95,
+    "minus12Ma": 27,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.twohp.com/s/Freez_Manual.pdf",
+    "label": "2hp Freez manual: +12V = 95mA, -12V = 27mA"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 5.1,
+      "yMm": 15.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 25
+    },
+    {
+      "id": "sizeCv",
+      "label": "SIZE CV",
+      "xMm": 5.1,
+      "yMm": 27.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 5.1,
+      "yMm": 72,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 52
+    },
+    {
+      "id": "rateCv",
+      "label": "S. RATE CV",
+      "xMm": 5.1,
+      "yMm": 84.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 48
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 5.1,
+      "yMm": 111.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 15
+    }
+  ],
+  "controls": [
+    {
+      "id": "size",
+      "label": "SIZE",
+      "xMm": 5.1,
+      "yMm": 39.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "freezMode",
+      "label": "Mode",
+      "xMm": 5.1,
+      "yMm": 54.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Latching",
+        "Momentary"
+      ],
+      "default": "Latching",
+      "nut": "round",
+      "diameterMm": 4.5
+    },
+    {
+      "id": "freez",
+      "label": "Freez",
+      "xMm": 5.1,
+      "yMm": 62.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#141416"
+    },
+    {
+      "id": "rate",
+      "label": "S. RATE",
+      "xMm": 5.1,
+      "yMm": 96.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 3,
+      "y": 3
+    },
+    {
+      "x": 3,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.twohp.com/legacy",
+      "label": "2hp legacy page: front picture and manual link"
+    },
+    {
+      "url": "https://www.twohp.com/s/Freez_Manual.pdf",
+      "label": "2hp Freez manual: width, depth, current, jacks, knobs, switch, button"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

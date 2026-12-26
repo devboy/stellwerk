@@ -1,0 +1,494 @@
+{
+  "id": "behringer/system-100-297",
+  "manufacturer": "Behringer",
+  "model": "System 100 297 Dual Portamento/CV Utilities",
+  "aliases": [
+    "297 Dual Portamento/CV Utilities"
+  ],
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "Two four-input mixers with inverted and straight outputs, two voltage-controlled glide circuits and adjustable positive and negative offset voltages. It is a toolbox for combining, shifting and slewing control signals.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 60,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.behringer.com/en/products/0720-AAJ",
+    "label": "Behringer product page: \"16 HP, 70 mA +12 V, 60 mA -12 V\""
+  },
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-AAJ",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/59ca98fead714a3a91026265154e7772/QSG_BE_0720-AAJ_297-DUAL-PORTAMENTO-CV-UTILITIES_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.62,
+      "y": 3.07
+    },
+    {
+      "x": 73.58,
+      "y": 3.07
+    },
+    {
+      "x": 7.62,
+      "y": 125.46
+    },
+    {
+      "x": 73.58,
+      "y": 125.46
+    }
+  ],
+  "screwColor": "#2b2c2f",
+  "ports": [
+    {
+      "id": "mix1In1",
+      "label": "MIXER 1 SIG IN 1",
+      "xMm": 7.57,
+      "yMm": 14.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.7, "nut": "round",
+      "color": "#121314"
+    },
+    {
+      "id": "mix1In2",
+      "label": "MIXER 1 SIG IN 2",
+      "xMm": 20.26,
+      "yMm": 14.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.7, "nut": "round",
+      "color": "#121314"
+    },
+    {
+      "id": "mix1In3",
+      "label": "MIXER 1 SIG IN 3",
+      "xMm": 32.99,
+      "yMm": 14.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.7, "nut": "round",
+      "color": "#121314"
+    },
+    {
+      "id": "mix1In4",
+      "label": "MIXER 1 SIG IN 4",
+      "xMm": 45.68,
+      "yMm": 14.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.7, "nut": "round",
+      "color": "#121314"
+    },
+    {
+      "id": "mix1InvOut1",
+      "label": "MIXER 1 INV OUT 1",
+      "xMm": 20.26,
+      "yMm": 42.7,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.7, "nut": "round",
+      "color": "#121314"
+    },
+    {
+      "id": "mix1Out1",
+      "label": "MIXER 1 NON INV OUT 1",
+      "xMm": 20.26,
+      "yMm": 56.76,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.7, "nut": "round",
+      "color": "#121314"
+    },
+    {
+      "id": "mix1InvOut2",
+      "label": "MIXER 1 INV OUT 2",
+      "xMm": 32.99,
+      "yMm": 42.7,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.7, "nut": "round",
+      "color": "#121314"
+    },
+    {
+      "id": "mix1Out2",
+      "label": "MIXER 1 NON INV OUT 2",
+      "xMm": 32.99,
+      "yMm": 56.76,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.7, "nut": "round",
+      "color": "#121314"
+    },
+    {
+      "id": "plusOut",
+      "label": "+10V OUT",
+      "xMm": 45.68,
+      "yMm": 56.76,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.7, "nut": "round",
+      "color": "#121314"
+    },
+    {
+      "id": "porta1In",
+      "label": "PORTA 1 SIG IN",
+      "xMm": 60.9,
+      "yMm": 14.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7, "nut": "round",
+      "color": "#121314"
+    },
+    {
+      "id": "porta1Out",
+      "label": "PORTA 1 SIG OUT",
+      "xMm": 60.9,
+      "yMm": 28.75,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.7, "nut": "round",
+      "color": "#121314"
+    },
+    {
+      "id": "porta1Cv",
+      "label": "PORTA 1 CV IN",
+      "xMm": 60.9,
+      "yMm": 42.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7, "nut": "round",
+      "color": "#121314"
+    },
+    {
+      "id": "mix2In1",
+      "label": "MIXER 2 SIG IN 1",
+      "xMm": 7.57,
+      "yMm": 71.88,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.7, "nut": "round",
+      "color": "#121314"
+    },
+    {
+      "id": "mix2In2",
+      "label": "MIXER 2 SIG IN 2",
+      "xMm": 20.26,
+      "yMm": 71.88,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.7, "nut": "round",
+      "color": "#121314"
+    },
+    {
+      "id": "mix2In3",
+      "label": "MIXER 2 SIG IN 3",
+      "xMm": 32.99,
+      "yMm": 71.88,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.7, "nut": "round",
+      "color": "#121314"
+    },
+    {
+      "id": "mix2In4",
+      "label": "MIXER 2 SIG IN 4",
+      "xMm": 45.68,
+      "yMm": 71.88,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.7, "nut": "round",
+      "color": "#121314"
+    },
+    {
+      "id": "mix2InvOut1",
+      "label": "MIXER 2 INV OUT 1",
+      "xMm": 20.26,
+      "yMm": 99.89,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.7, "nut": "round",
+      "color": "#121314"
+    },
+    {
+      "id": "mix2Out1",
+      "label": "MIXER 2 NON INV OUT 1",
+      "xMm": 20.26,
+      "yMm": 113.94,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.7, "nut": "round",
+      "color": "#121314"
+    },
+    {
+      "id": "mix2InvOut2",
+      "label": "MIXER 2 INV OUT 2",
+      "xMm": 32.99,
+      "yMm": 99.89,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.7, "nut": "round",
+      "color": "#121314"
+    },
+    {
+      "id": "mix2Out2",
+      "label": "MIXER 2 NON INV OUT 2",
+      "xMm": 32.99,
+      "yMm": 113.94,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.7, "nut": "round",
+      "color": "#121314"
+    },
+    {
+      "id": "minusOut",
+      "label": "-10V OUT",
+      "xMm": 45.68,
+      "yMm": 113.94,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.7, "nut": "round",
+      "color": "#121314"
+    },
+    {
+      "id": "porta2In",
+      "label": "PORTA 2 SIG IN",
+      "xMm": 60.9,
+      "yMm": 71.88,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7, "nut": "round",
+      "color": "#121314"
+    },
+    {
+      "id": "porta2Out",
+      "label": "PORTA 2 SIG OUT",
+      "xMm": 60.9,
+      "yMm": 85.93,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.7, "nut": "round",
+      "color": "#121314"
+    },
+    {
+      "id": "porta2Cv",
+      "label": "PORTA 2 CV IN",
+      "xMm": 60.9,
+      "yMm": 99.89,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7, "nut": "round",
+      "color": "#121314"
+    }
+  ],
+  "controls": [
+    {
+      "id": "mix1Level1",
+      "label": "MIXER 1 SIG 1 level",
+      "xMm": 7.57,
+      "yMm": 28.64,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#2a2b2e",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f59a4a",
+      "faceShare": 0.82
+    },
+    {
+      "id": "mix1Level2",
+      "label": "MIXER 1 SIG 2 level",
+      "xMm": 20.26,
+      "yMm": 28.64,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#2a2b2e",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f59a4a",
+      "faceShare": 0.82
+    },
+    {
+      "id": "mix1Level3",
+      "label": "MIXER 1 SIG 3 level",
+      "xMm": 32.99,
+      "yMm": 28.64,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#2a2b2e",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f59a4a",
+      "faceShare": 0.82
+    },
+    {
+      "id": "mix1Level4",
+      "label": "MIXER 1 SIG 4 level",
+      "xMm": 45.68,
+      "yMm": 28.64,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#2a2b2e",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f59a4a",
+      "faceShare": 0.82
+    },
+    {
+      "id": "plusLevel",
+      "label": "+10V level",
+      "xMm": 45.68,
+      "yMm": 42.7,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#2a2b2e",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f59a4a",
+      "faceShare": 0.82
+    },
+    {
+      "id": "porta1Time",
+      "label": "PORTA 1 TIME",
+      "xMm": 72.37,
+      "yMm": 35.73,
+      "kind": "fader",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 3.2,
+      "travelMm": 39.6,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#3a2426",
+      "grip": "lit",
+      "markColor": "#ff4a3c"
+    },
+    {
+      "id": "mix2Level1",
+      "label": "MIXER 2 SIG 1 level",
+      "xMm": 7.57,
+      "yMm": 85.83,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#2a2b2e",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f59a4a",
+      "faceShare": 0.82
+    },
+    {
+      "id": "mix2Level2",
+      "label": "MIXER 2 SIG 2 level",
+      "xMm": 20.26,
+      "yMm": 85.83,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#2a2b2e",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f59a4a",
+      "faceShare": 0.82
+    },
+    {
+      "id": "mix2Level3",
+      "label": "MIXER 2 SIG 3 level",
+      "xMm": 32.99,
+      "yMm": 85.83,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#2a2b2e",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f59a4a",
+      "faceShare": 0.82
+    },
+    {
+      "id": "mix2Level4",
+      "label": "MIXER 2 SIG 4 level",
+      "xMm": 45.68,
+      "yMm": 85.83,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#2a2b2e",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f59a4a",
+      "faceShare": 0.82
+    },
+    {
+      "id": "minusLevel",
+      "label": "-10V level",
+      "xMm": 45.68,
+      "yMm": 99.89,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#2a2b2e",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f59a4a",
+      "faceShare": 0.82
+    },
+    {
+      "id": "porta2Time",
+      "label": "PORTA 2 TIME",
+      "xMm": 72.37,
+      "yMm": 92.91,
+      "kind": "fader",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 3.2,
+      "travelMm": 39.6,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#3a2426",
+      "grip": "lit",
+      "markColor": "#ff4a3c"
+    }
+  ]
+}

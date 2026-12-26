@@ -39,7 +39,7 @@
       "yMm": 14.98,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.0,
+      "diameterMm": 8.0, "nut": "round",
       "color": "#141416"
     },
     {
@@ -49,7 +49,7 @@
       "yMm": 14.98,
       "direction": "in",
       "signal": "pitch CV",
-      "diameterMm": 8.0,
+      "diameterMm": 8.0, "nut": "round",
       "color": "#141416"
     },
     {
@@ -59,7 +59,7 @@
       "yMm": 14.98,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.0,
+      "diameterMm": 8.0, "nut": "round",
       "color": "#141416"
     },
     {
@@ -69,7 +69,7 @@
       "yMm": 14.98,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.0,
+      "diameterMm": 8.0, "nut": "round",
       "color": "#141416"
     },
     {
@@ -79,7 +79,7 @@
       "yMm": 14.98,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.0,
+      "diameterMm": 8.0, "nut": "round",
       "color": "#141416"
     },
     {
@@ -89,7 +89,7 @@
       "yMm": 14.98,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 8.0,
+      "diameterMm": 8.0, "nut": "round",
       "color": "#141416"
     },
     {
@@ -99,7 +99,7 @@
       "yMm": 14.98,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.0,
+      "diameterMm": 8.0, "nut": "round",
       "color": "#141416"
     },
     {
@@ -109,7 +109,7 @@
       "yMm": 14.98,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.0,
+      "diameterMm": 8.0, "nut": "round",
       "color": "#141416"
     },
     {
@@ -119,7 +119,7 @@
       "yMm": 14.98,
       "direction": "in",
       "signal": "gate",
-      "diameterMm": 8.0,
+      "diameterMm": 8.0, "nut": "round",
       "color": "#141416"
     },
     {
@@ -129,7 +129,7 @@
       "yMm": 14.98,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.0,
+      "diameterMm": 8.0, "nut": "round",
       "color": "#141416"
     },
     {
@@ -139,7 +139,7 @@
       "yMm": 14.98,
       "direction": "in",
       "signal": "gate",
-      "diameterMm": 8.0,
+      "diameterMm": 8.0, "nut": "round",
       "color": "#141416"
     },
     {
@@ -149,7 +149,7 @@
       "yMm": 14.98,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.0,
+      "diameterMm": 8.0, "nut": "round",
       "color": "#141416"
     },
     {
@@ -159,7 +159,7 @@
       "yMm": 14.98,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.0,
+      "diameterMm": 8.0, "nut": "round",
       "color": "#141416"
     },
     {
@@ -169,7 +169,7 @@
       "yMm": 14.98,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.0,
+      "diameterMm": 8.0, "nut": "round",
       "color": "#141416"
     },
     {
@@ -179,7 +179,7 @@
       "yMm": 99.52,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.0,
+      "diameterMm": 8.0, "nut": "round",
       "color": "#141416"
     }
   ],

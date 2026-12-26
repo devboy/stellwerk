@@ -1,0 +1,222 @@
+{
+  "id": "befaco/midi-thing-v2",
+  "manufacturer": "Befaco",
+  "model": "MIDI Thing V2",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "MIDI to CV interface with twelve assignable outputs, TRS MIDI in and out, a USB host socket and a small screen for setup. It turns notes, controllers and clock into pitch, gates, envelopes and LFOs.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 5,
+    "plus5Ma": 120
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/midi-thing-v2/",
+    "label": "Befaco product page: +12V: 30mA, -12V: 5mA, +5v: 120mA (depends on the USB devices connected)"
+  },
+  "ports": [
+    {
+      "id": "midiIn",
+      "label": "MIDI IN",
+      "xMm": 5.19,
+      "yMm": 16.78,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted"
+    },
+    {
+      "id": "midiOut",
+      "label": "MIDI OUT",
+      "xMm": 15.24,
+      "yMm": 16.66,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 9.2,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "port1",
+      "label": "1",
+      "xMm": 5.54,
+      "yMm": 74.24,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.1,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "port2",
+      "label": "2",
+      "xMm": 15.18,
+      "yMm": 74.24,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.1,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "port3",
+      "label": "3",
+      "xMm": 25.17,
+      "yMm": 74.24,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.1,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "port4",
+      "label": "4",
+      "xMm": 5.54,
+      "yMm": 87.45,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.1,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "port5",
+      "label": "5",
+      "xMm": 15.18,
+      "yMm": 87.45,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.1,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "port6",
+      "label": "6",
+      "xMm": 25.17,
+      "yMm": 87.45,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.1,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "port7",
+      "label": "7",
+      "xMm": 5.54,
+      "yMm": 100.66,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.1,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "port8",
+      "label": "8",
+      "xMm": 15.18,
+      "yMm": 100.66,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.1,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "port9",
+      "label": "9",
+      "xMm": 25.17,
+      "yMm": 100.66,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.1,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "port10",
+      "label": "10",
+      "xMm": 5.54,
+      "yMm": 113.87,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.1,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "port11",
+      "label": "11",
+      "xMm": 15.18,
+      "yMm": 113.87,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.1,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    },
+    {
+      "id": "port12",
+      "label": "12",
+      "xMm": 25.17,
+      "yMm": 113.87,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.1,
+      "nutColor": "#c4202c",
+      "nut": "slotted"
+    }
+  ],
+  "controls": [
+    {
+      "id": "encoder",
+      "label": "Encoder",
+      "xMm": 15.18,
+      "yMm": 58.18,
+      "kind": "encoder",
+      "diameterMm": 11.8,
+      "color": "#8d9096",
+      "bodyColor": "#8d9096",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "none"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.8,
+      "y": 2.86
+    },
+    {
+      "x": 7.8,
+      "y": 125.53
+    }
+  ],
+  "screens": [
+    {
+      "x": 4.0,
+      "y": 30.46,
+      "width": 22.61,
+      "height": 13.68
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/midi-thing-v2/",
+      "label": "Befaco product page: 6 HP, depth, current including +5 V, front picture"
+    },
+    {
+      "url": "https://befaco.org/docs/Midi_thing_V2/Midi%20Thing%20V2_User_Manual_v1.2.pdf",
+      "label": "Befaco user manual v1.2: ports, TRS, USB host, encoder"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

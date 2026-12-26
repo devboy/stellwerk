@@ -1,0 +1,242 @@
+{
+  "id": "behringer/victor",
+  "manufacturer": "Behringer",
+  "model": "Victor",
+  "aliases": [
+    "VICTOR"
+  ],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 27,
+  "description": "A digital voice with four oscillators whose mix is steered by a joystick or by a looping envelope. It suits evolving pads and textures that shift between waveforms.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 130,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.behringer.com/en/products/0720-ADA",
+    "label": "Behringer product page: \"14 HP, 130 mA +12 V, 10 mA -12 V\""
+  },
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ADA",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/ad7f4ecfc76147ad97387993cc7efb0c/QSG_BE_0720-ADA_VICTOR_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.55,
+      "y": 2.95
+    },
+    {
+      "x": 7.55,
+      "y": 125.39
+    },
+    {
+      "x": 63.44,
+      "y": 2.95
+    },
+    {
+      "x": 63.44,
+      "y": 125.39
+    }
+  ],
+  "screens": [
+    {
+      "x": 23.61,
+      "y": 10.65,
+      "width": 23.85,
+      "height": 13.36,
+      "color": "#0f2230"
+    }
+  ],
+  "screwColor": "#2b2c2f",
+  "ports": [
+    {
+      "id": "xIn",
+      "label": "X IN",
+      "xMm": 9.76,
+      "yMm": 85.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "yIn",
+      "label": "Y IN",
+      "xMm": 9.76,
+      "yMm": 99.16,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "gateIn",
+      "label": "GATE IN",
+      "xMm": 9.76,
+      "yMm": 112.52,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 26.89,
+      "yMm": 112.52,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "fmIn",
+      "label": "FM IN",
+      "xMm": 44.1,
+      "yMm": 112.52,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "xOut",
+      "label": "X OUT",
+      "xMm": 61.14,
+      "yMm": 85.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "yOut",
+      "label": "Y OUT",
+      "xMm": 61.14,
+      "yMm": 99.16,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "mixOut",
+      "label": "MIX OUT",
+      "xMm": 61.14,
+      "yMm": 112.52,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "xmod",
+      "label": "XMOD",
+      "xMm": 9.76,
+      "yMm": 36.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.4,
+      "color": "#e8383c",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "ymod",
+      "label": "YMOD",
+      "xMm": 9.76,
+      "yMm": 48.11,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.4,
+      "color": "#e8383c",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "save",
+      "label": "SAVE",
+      "xMm": 61.14,
+      "yMm": 36.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.4,
+      "color": "#e8383c",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "freqButton",
+      "label": "FREQ button",
+      "xMm": 61.14,
+      "yMm": 48.11,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.4,
+      "color": "#e8383c",
+      "bezel": "#17181a"
+    },
+    {
+      "id": "data",
+      "label": "DATA",
+      "xMm": 61.14,
+      "yMm": 17.21,
+      "kind": "encoder",
+      "diameterMm": 13.2,
+      "color": "#3c3d40",
+      "bodyColor": "#333437",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "joystick",
+      "label": "JOYSTICK",
+      "xMm": 35.49,
+      "yMm": 61.05,
+      "kind": "joystick",
+      "diameterMm": 27.5
+    },
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 26.89,
+      "yMm": 92.44,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 44.1,
+      "yMm": 92.44,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#3a3b3e",
+      "bodyColor": "#26272a",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "faceShare": 0.78
+    }
+  ]
+}

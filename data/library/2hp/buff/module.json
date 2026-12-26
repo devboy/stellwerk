@@ -1,0 +1,145 @@
+{
+  "id": "2hp/buff",
+  "manufacturer": "2hp",
+  "model": "Buff",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 42,
+  "description": "A buffered multiple that copies one input to six outputs, or two inputs to three outputs each. The buffers keep the level exact, which matters for pitch voltages sent to several places.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 16,
+    "minus12Ma": 16,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.twohp.com/s/Buff_Manual_2023.pdf",
+    "label": "2hp Buff manual: +12V=16mA, -12V=16mA, +5V=0mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 5.1,
+      "yMm": 15,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 21
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 5.1,
+      "yMm": 28.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 31
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 5.1,
+      "yMm": 42.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 25
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 5.1,
+      "yMm": 55.7,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 5.1,
+      "yMm": 72.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 21
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 5.1,
+      "yMm": 86.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "out5",
+      "label": "OUT 5",
+      "xMm": 5.1,
+      "yMm": 99.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 31
+    },
+    {
+      "id": "out6",
+      "label": "OUT 6",
+      "xMm": 5.1,
+      "yMm": 113.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 18
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 3,
+      "y": 3
+    },
+    {
+      "x": 3,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.twohp.com/modules/p/buff",
+      "label": "2hp product page: depth 42 mm (manual says 10 mm), silver and black fronts"
+    },
+    {
+      "url": "https://www.twohp.com/s/Buff_Manual_2023.pdf",
+      "label": "2hp Buff manual: width, current, jacks"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}
