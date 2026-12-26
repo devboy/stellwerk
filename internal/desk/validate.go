@@ -1,0 +1,167 @@
+package desk
+
+import (
+	"bytes"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"regexp"
+	"slices"
+	"strings"
+	"unicode"
+	"unicode/utf8"
+
+	"github.com/devboy/stellwerk/internal/project"
+)
+
+const maxName = 80
+
+var idPattern = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,63}$`)
+
+// ValidID reports whether a desk, a thing, a cable or a change may be called this.
+func ValidID(id string) bool { return idPattern.MatchString(id) }
+
+// decodeStrictly refuses a field it does not know: a newer Stellwerk wrote it.
+func decodeStrictly(data []byte, into any) error {
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(into); err != nil {
+		return err
+	}
+	if err := decoder.Decode(&struct{}{}); err != io.EOF {
+		return errors.New("trailing JSON data")
+	}
+	return nil
+}
+
+// Validate checks what holds without knowing the racks and the gear. Whether things fit beside each other is for the
+// views to say; a desk where they overlap is still kept.
+func (d Desk) Validate() error {
+	if d.Format != Format {
+		return fmt.Errorf("desk format %d is not known here", d.Format)
+	}
+	if !ValidID(d.ID) {
+		return fmt.Errorf("invalid desk id %q", d.ID)
+	}
+	if !utf8.ValidString(d.Name) || strings.TrimSpace(d.Name) != d.Name || utf8.RuneCountInString(d.Name) > maxName || strings.IndexFunc(d.Name, unicode.IsControl) >= 0 {
+		return fmt.Errorf("a name can have up to %d characters on one line", maxName)
+	}
+	if s := d.Size; s != nil && !(within(s.WidthMM, MinWidthMM, MaxWidthMM) && within(s.DepthMM, MinDepthMM, MaxDepthMM)) {
+		return fmt.Errorf("a desk is %d to %d mm wide and %d to %d mm deep", MinWidthMM, MaxWidthMM, MinDepthMM, MaxDepthMM)
+	}
+	if d.Things == nil || d.Cables == nil {
+		return errors.New("a desk has things and cables, if only none")
+	}
+	if err := d.validateThings(); err != nil {
+		return err
+	}
+	return d.validateCables()
+}
+
+func within(value, low, high float64) bool { return value >= low && value <= high }
+
+func (d Desk) validateThings() error {
+	if len(d.Things) > MaxThings {
+		return fmt.Errorf("a desk holds up to %d things", MaxThings)
+	}
+	ids, racks := map[string]bool{}, map[string]bool{}
+	for _, t := range d.Things {
+		if !ValidID(t.ID) || t.ID == Speakers || ids[t.ID] {
+			return fmt.Errorf("invalid or repeated thing %q", t.ID)
+		}
+		ids[t.ID] = true
+		if err := t.validate(); err != nil {
+			return err
+		}
+		if t.Rack == "" {
+			continue
+		}
+		if racks[t.Rack] {
+			return errors.New("a rack stands on a desk once")
+		}
+		racks[t.Rack] = true
+	}
+	if len(racks) > MaxRacks {
+		return fmt.Errorf("a desk holds up to %d racks", MaxRacks)
+	}
+	return nil
+}
+
+func (t Thing) validate() error {
+	if (t.Rack == "") == (t.Gear == "") {
+		return fmt.Errorf("%s is either a rack or gear", t.ID)
+	}
+	if t.Rack != "" && (!ValidID(t.Rack) || t.Values != nil) {
+		return fmt.Errorf("invalid rack at %s", t.ID)
+	}
+	if t.Gear != "" && !project.ValidModuleID(t.Gear) {
+		return fmt.Errorf("invalid gear at %s", t.ID)
+	}
+	p := t.Place
+	if p.X < -maxSteps || p.X > maxSteps || p.Z < -maxSteps || p.Z > maxSteps || p.Turn < 0 || p.Turn >= turnSteps {
+		return fmt.Errorf("invalid place of %s", t.ID)
+	}
+	if s := p.Support; s != nil && !(within(s.HeightMM, 0, MaxSupportMM) && within(s.TiltDeg, 0, MaxSupportTiltDeg)) {
+		return fmt.Errorf("invalid support of %s", t.ID)
+	}
+	return project.ValidateStored("value", t.ID, t.Values)
+}
+
+func (d Desk) validateCables() error {
+	if len(d.Cables) > MaxCables {
+		return fmt.Errorf("a desk holds up to %d cables", MaxCables)
+	}
+	ids := map[string]bool{}
+	for i, c := range d.Cables {
+		if !ValidID(c.ID) || ids[c.ID] {
+			return fmt.Errorf("invalid or repeated cable %q", c.ID)
+		}
+		ids[c.ID] = true
+		if !project.ValidColor(c.Color) || len(c.Annotation) > project.MaxTextBytes || !utf8.ValidString(c.Annotation) {
+			return fmt.Errorf("invalid colour or note of cable %s", c.ID)
+		}
+		for _, end := range []DeskEnd{c.From, c.To} {
+			if err := d.validateEnd(end); err != nil {
+				return fmt.Errorf("cable %s: %w", c.ID, err)
+			}
+		}
+		if same(c.From, c.To) {
+			return fmt.Errorf("cable %s ends where it begins", c.ID)
+		}
+		if c.From.Thing == c.To.Thing && (c.From.Instance != "" || c.From.Thing == Speakers) {
+			return fmt.Errorf("cable %s stays within %s", c.ID, c.From.Thing)
+		}
+		if slices.ContainsFunc(d.Cables[:i], func(other DeskCable) bool {
+			return same(c.From, other.From) && same(c.To, other.To) || same(c.From, other.To) && same(c.To, other.From)
+		}) {
+			return fmt.Errorf("cable %s is there twice", c.ID)
+		}
+	}
+	return nil
+}
+
+func same(a, b DeskEnd) bool {
+	return a.Thing == b.Thing && a.Instance == b.Instance && a.Port == b.Port
+}
+
+func (d Desk) validateEnd(end DeskEnd) error {
+	if len(end.Was) > project.MaxTextBytes || !utf8.ValidString(end.Was) {
+		return errors.New("the name of a jack is too long")
+	}
+	if end.Thing == Speakers {
+		if end.Instance != "" || !slices.Contains(SpeakerPorts, end.Port) {
+			return fmt.Errorf("the speakers have no jack %q", end.Port)
+		}
+		return nil
+	}
+	at := d.thing(end.Thing)
+	if at < 0 {
+		return missing("thing", end.Thing)
+	}
+	inRack := d.Things[at].Rack != ""
+	if !project.ValidPartID(end.Port) || inRack != (end.Instance != "") || inRack && !project.ValidPartID(end.Instance) {
+		return fmt.Errorf("invalid jack at %s", end.Thing)
+	}
+	return nil
+}
