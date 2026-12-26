@@ -50,6 +50,8 @@ type Options = {
   camera: Workbench['camera'];
   notify: Workbench['notify'];
   change: Workbench['change'];
+  /** False also while another rack is being opened. */
+  canChange: boolean;
   changeDesk(
     work: (operations: Pick<Store, 'changeDesk' | 'changeBoth' | 'changeTogether'>) => Promise<boolean>,
   ): Promise<boolean>;
@@ -124,13 +126,13 @@ export function useDesk(options: Options) {
   const landed = standing.find(item => item.thing.rack === rack);
   useEffect(() => {
     const from = asked.current;
-    if (!from || rack === from.rack || !landed) return;
+    if (!from || rack === from.rack || !landed || !options.canChange) return;
     asked.current = null;
     if (from.known.has(rack)) return;
     const step = landing(from, rack, landed.name, landed.size, () => crypto.randomUUID());
     if (!step) return say('There is no room left on the desk');
     void changeDesk(operations => operations.changeTogether(step)).then(done => done && camera({ to: 'desk' }));
-  }, [rack, !!landed]);
+  }, [rack, !!landed, options.canChange]);
   /** Takes the rack that stands there to hand; the first one goes by no document of its own. */
   const openRack = (thing: string) => {
     const there = standing.find(item => item.thing.id === thing),

@@ -88,6 +88,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
     notify,
     change: editing.change,
     changeDesk: editing.changeDesk,
+    canChange,
   });
   /** A sheet waits under the focus, and what it shows with it. */
   const aside = sheet !== frontSheet;
