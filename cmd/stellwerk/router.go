@@ -8,9 +8,10 @@ import (
 
 	"github.com/devboy/stellwerk/internal/panelasset"
 	"github.com/devboy/stellwerk/internal/share"
+	"github.com/devboy/stellwerk/internal/wallpictures"
 )
 
-func newRouter(api http.Handler, store *panelasset.Store, displays *panelasset.Displays, webRoot string) http.Handler {
+func newRouter(api http.Handler, store *panelasset.Store, displays *panelasset.Displays, posters http.Handler, webRoot string) http.Handler {
 	assets := panelasset.NewAssetHandler(store)
 	display := panelasset.NewDisplayHandler(displays)
 	files := newWebFiles(webRoot)
@@ -27,6 +28,10 @@ func newRouter(api http.Handler, store *panelasset.Store, displays *panelasset.D
 				return
 			}
 			http.NotFound(w, r)
+			return
+		}
+		if strings.HasPrefix(r.URL.Path, wallpictures.Path) {
+			posters.ServeHTTP(w, r)
 			return
 		}
 		if r.URL.Path == "/api" || strings.HasPrefix(r.URL.Path, "/api/") {

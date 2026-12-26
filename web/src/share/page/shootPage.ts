@@ -42,7 +42,7 @@ const hero = ({ set }: PhotoStudio, size: Size) => heroShot(set.scene, set.proje
 /** Everything on a page that has to be rendered. The rack is shown in one light, with the panels that were chosen. */
 export function createPageCamera(studio: PhotoStudio, addedPictures: boolean, signal: AbortSignal) {
   const { set, darkroom } = studio;
-  const arrange = () => set.arrange({ mood: MOOD, addedPictures, highlighted: null });
+  const arrange = () => set.arrange({ mood: MOOD, addedPictures, highlighted: null, bareWalls: true });
   const picture = async (view: View, size: Size, quality: number, samples = STILL_SAMPLES) => {
     const shot = { ...view, look: MOOD.look },
       scout = new PerspectiveCamera();

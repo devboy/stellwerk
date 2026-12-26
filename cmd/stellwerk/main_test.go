@@ -35,7 +35,7 @@ func TestRouterPanelAssetUploadAndRead(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	h := newRouter(httpapi.New(app.New(app.Ports{Pictures: store})), store, nil, "")
+	h := newRouter(httpapi.New(app.New(app.Ports{Pictures: store})), store, nil, nil, "")
 	var body bytes.Buffer
 	mw := multipartWriter(t, &body, testPNG(t))
 	if err := mw.Close(); err != nil {
@@ -73,7 +73,7 @@ func TestRouterRejectsCrossOriginUploadAndPanelFallback(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	h := guard(newRouter(http.NotFoundHandler(), store, nil, ""))
+	h := guard(newRouter(http.NotFoundHandler(), store, nil, nil, ""))
 	var body bytes.Buffer
 	mw := multipartWriter(t, &body, testPNG(t))
 	if err := mw.Close(); err != nil {
@@ -123,7 +123,7 @@ func TestRouterMutationOriginAndIntentGate(t *testing.T) {
 	api := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusNoContent)
 	})
-	h := guard(newRouter(api, store, nil, ""))
+	h := guard(newRouter(api, store, nil, nil, ""))
 	routes := []struct {
 		name   string
 		method string
