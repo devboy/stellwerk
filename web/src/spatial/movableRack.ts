@@ -9,6 +9,8 @@ import { copyPose, createPose, poseOf, type PanelSize, type Pose } from './motio
  * the rack's own, so that the views don't care where it stands; matrices are of the world, as the objects are.
  */
 export type MovableRack = DirectedRack & {
+  /** Where the rack stands in the world; poses and frames are measured from there. */
+  stands(): THREE.Matrix4;
   /** Takes note of where everything belongs. Everything has to be there, with current world matrices. */
   settle(): void;
   /** The rack at hand; visitors from the desk are not among them. */
@@ -47,6 +49,7 @@ export function createMovableRack(
 ): MovableRack {
   const parts = new Map<string, Part>();
   return {
+    stands,
     settle() {
       parts.clear();
       toRack.copy(stands()).invert();

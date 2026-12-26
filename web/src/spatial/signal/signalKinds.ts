@@ -40,6 +40,15 @@ export function lightOf(color: string): THREE.Color {
   return l < DIMMEST_LIGHTNESS ? light.setHSL(h, s, DIMMEST_LIGHTNESS, THREE.SRGBColorSpace) : light;
 }
 
+const DARK_JACKET_LIGHTNESS = 0.3;
+
+/** The colour of the jacket itself: a black cable would be lost on the black around it, so it is a grey one. */
+export function jacketOf(color: string): THREE.Color {
+  const jacket = new THREE.Color(color),
+    { l } = jacket.getHSL({ h: 0, s: 0, l: 0 }, THREE.SRGBColorSpace);
+  return l < DARK_JACKET_LIGHTNESS ? lightOf(color) : jacket;
+}
+
 /** One tempo for the whole patch: a clock ticks once a second, and its sparks are one step apart. */
 export const TEMPO = { stepMm: 70, speedMm: 70 };
 
