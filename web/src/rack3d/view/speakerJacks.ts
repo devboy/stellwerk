@@ -22,6 +22,8 @@ export type SpeakerJacks = {
   object: THREE.Group;
   batches: HardwareBatches;
   arrange(layout: WorkspaceLayout): void;
+  /** Takes the jacks of speakers that are out of the picture along. Returns whether that changed any. */
+  hide(gone: readonly boolean[]): boolean;
   panels(): PickPanel[];
   collectAnchors(anchors: Map<string, CableAnchor>): void;
   dispose(): void;
@@ -80,6 +82,16 @@ export function createSpeakerJacks(libraries: HardwareLibraries): SpeakerJacks {
         group.rotation.y = turn;
         group.updateMatrixWorld(true);
       });
+    },
+    hide(gone) {
+      let changed = false;
+      jacks.forEach(({ group }, index) => {
+        const visible = !gone[index];
+        changed ||= group.visible !== visible;
+        group.visible = visible;
+      });
+      if (changed) batches.sync();
+      return changed;
     },
     panels: () =>
       jacks.map(({ group, sites, outlines }) => ({

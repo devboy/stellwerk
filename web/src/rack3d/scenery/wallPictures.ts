@@ -4,6 +4,7 @@ import type { StudioAssets } from './studioAssets.ts';
 import { baked, disposeMeshes, type SceneryPiece } from './sceneryParts.ts';
 import { createFrameFinishes, framed, printPaper } from './wallFrame.ts';
 import { frameSize, type PrintSize } from './frameSizes.ts';
+import { fades } from './roomFade.ts';
 import { likeness, samePicture, type Likeness } from './pictureLikeness.ts';
 import { ALONE, FRONT_GROUP, PAIR_HEIGHT, wallRow, type Hung } from './wallRow.ts';
 import { listedInGroup } from '../../backend/wallPictures.ts';
@@ -32,23 +33,6 @@ const ofHeight = ({ width, height }: PrintSize, wanted: number): PrintSize => ({
   width: (width / height) * wanted,
   height: wanted,
 });
-
-/**
- * A wall is not seen from behind, and neither is what hangs on it: it would float before the room once the camera is
- * past the wall. The frame stands on the wall and faces +Z.
- */
-function hiddenFromBehind(frame: THREE.Group) {
-  const out = new THREE.Vector3(),
-    from = new THREE.Vector3();
-  frame.traverse(child => {
-    if (!(child instanceof THREE.Mesh)) return;
-    child.onBeforeRender = (_renderer, _scene, camera) => {
-      out.set(0, 0, 1).applyQuaternion(frame.quaternion);
-      const behind = from.copy(camera.position).sub(frame.position).dot(out) < 0;
-      child.geometry.setDrawRange(0, behind ? 0 : Infinity);
-    };
-  });
-}
 
 /** The poster of the first show, and the pictures of a list and of the user's folder, framed on the walls. */
 export function buildWallPictures(layout: WorkspaceLayout, assets: StudioAssets): WallPictures {
@@ -82,6 +66,7 @@ export function buildWallPictures(layout: WorkspaceLayout, assets: StudioAssets)
       if (!spot) continue;
       picture.frame.position.set(spot.x, spot.y, spot.z);
       picture.frame.rotation.y = spot.turn;
+      fades(picture.frame, { wall: spot.turn > 0 ? 'left' : spot.turn < 0 ? 'right' : 'back' });
     }
     // Said once all have arrived, as what comes later may move what is there.
     if (arrived.length === total)
@@ -102,7 +87,6 @@ export function buildWallPictures(layout: WorkspaceLayout, assets: StudioAssets)
     frame.add(framed(printPaper(map, true), size, finishes, true));
     baked(frame);
     litAtTheWalls(frame);
-    hiddenFromBehind(frame);
     hung[index] = { ...picture, frame, width: frameSize(size).width };
     (picture.own ? own : object).add(frame);
     place();
@@ -119,7 +103,9 @@ export function buildWallPictures(layout: WorkspaceLayout, assets: StudioAssets)
     hang(
       index + 1,
       map,
-      picture.group === FRONT_GROUP ? ofHeight(pixels, PAIR_HEIGHT) : printSize(pixels, picture.width),
+      picture.group === FRONT_GROUP || picture.wall === 'back'
+        ? ofHeight(pixels, PAIR_HEIGHT)
+        : printSize(pixels, picture.width),
       {
         name: picture.name,
         own: picture.own,

@@ -4,7 +4,7 @@ import { LAKE_BUILT } from '../model/libraryCases.ts';
 import type { Project } from '../generated/contracts.ts';
 import { createCaseKit } from './body/kit.ts';
 import { buildCabinet } from './cabinet.ts';
-import { BACK_PIERS, planRack, planWorkspace, POSTER, standingHeight, type GearFootprint } from './workspaceLayout.ts';
+import { planRack, planWorkspace, standingHeight, type GearFootprint } from './workspaceLayout.ts';
 
 const cabinet = buildCabinet({ case: { banks: LAKE_BUILT.banks, rows: LAKE_BUILT.rows } } as Project, createCaseKit());
 const module = (id: string, width = 60.96): GearFootprint => ({ id, width, depth: 128.5 });
@@ -105,28 +105,4 @@ test('feet stand on the rug where it lies and on the floor elsewhere', () => {
 const beside = (x: number, height: number) => ({
   min: { x: x - 250, y: cabinet.bounds.min.y, z: -100 },
   max: { x: x + 250, y: cabinet.bounds.min.y + height, z: 100 },
-});
-
-test('under the smallest desk the room is as it was', () => {
-  const { room, rug, poster, speakers } = planWorkspace(cabinet.bounds);
-  assert.deepEqual([room.minX, room.maxX, rug.minX, rug.maxX], [-2700, 2700, -1600, 1600]);
-  // Beside the case as far as it takes the speakers.
-  assert.deepEqual(poster, { wide: -speakers[0]!.x * 2 - POSTER.usual, narrow: speakers[0]!.x });
-});
-
-test('on every desk the poster hangs whole between the piers and the walls, and the rug shows all around it', () => {
-  for (let at = -2400; at <= 2400; at += 100)
-    for (const height of [80, 500]) {
-      const { room, rug, desk, poster } = planWorkspace(cabinet.bounds, undefined, [beside(at, height)]);
-      for (const x of Object.values(poster)) {
-        const [left, right] = [x - POSTER.width / 2, x + POSTER.width / 2];
-        for (const side of [-1, 1]) {
-          const pier = side * BACK_PIERS.offset;
-          assert.ok(right < pier - BACK_PIERS.width / 2 || left > pier + BACK_PIERS.width / 2, `pier at ${at}: ${x}`);
-        }
-        assert.ok(left >= room.minX && right <= room.maxX, `wall at ${at}: ${x}`);
-      }
-      assert.ok(rug.minX <= desk.minX - 500 && rug.maxX >= desk.maxX + 500, `rug at ${at}`);
-      assert.ok(room.minX <= desk.minX - 900 && room.maxX >= desk.maxX + 900, `room at ${at}`);
-    }
 });

@@ -31,6 +31,10 @@ export type Surroundings = {
   /** The things of the studio on the desk that can be moved, while there is a desk. */
   studio(): StudioBody[];
   holderApart(): boolean;
+  /** Takes the jacks of the speakers along while the room glides. */
+  follow(): void;
+  /** Takes the jacks of faded speakers out of the picture with them. */
+  hideSpeakers(gone: readonly boolean[]): void;
   /** What cables must not go through: the things, the desk and the cable holder. */
   readonly obstacles: readonly Obstacle[];
   /** What cables hang over while nothing moves: all obstacles and the knobs. */
@@ -51,6 +55,8 @@ export type SurroundingParts = {
   picker: Picker;
   desk(): DeskScene | null;
   studioVisible(): boolean;
+  /** Names what is open, so that the room glides only while that stays the same. */
+  opened(): string;
 };
 
 /** The light is made for the first thing; everything else is added to it. */
@@ -70,6 +76,7 @@ export function createSurroundings({
   picker,
   desk,
   studioVisible,
+  opened,
 }: SurroundingParts): Surroundings {
   let layout: WorkspaceLayout | undefined,
     key = '',
@@ -135,7 +142,7 @@ export function createSurroundings({
       layout = layout && shown?.inHand ? withStudio(layout, next) : next;
       overlay.position.set(origin.x, next.desk.topY, origin.z);
       overlay.updateMatrixWorld(true);
-      yield* room.arrange(layout, lit, studioVisible());
+      yield* room.arrange(layout, lit, studioVisible(), opened());
       // The speakers can be patched once there is a desk.
       speakers.object.visible = !!shown;
       speakers.arrange(layout);
@@ -143,6 +150,10 @@ export function createSurroundings({
         ...all.flatMap(({ unit }) => unit.blockers()),
         ...(studioVisible() ? furnitureBlockers(layout) : []),
       ]);
+    },
+    hideSpeakers: gone => void speakers.hide(gone),
+    follow() {
+      speakers.arrange(room.shown());
     },
     get layout() {
       return layout!;

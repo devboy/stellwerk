@@ -6,8 +6,11 @@
 import { groupByName } from '../model/wallGroups.ts';
 import { versioned } from './versioned.ts';
 
+const WALLS = ['right', 'left', 'back'] as const;
+type Wall = (typeof WALLS)[number];
+
 /** `width` is that of the print in millimetres; without it, it is as large as a picture may be. */
-export type ListedPicture = { file: string; width?: number; wall?: 'right' | 'left'; group?: string };
+export type ListedPicture = { file: string; width?: number; wall?: Wall; group?: string };
 export type WallPicture = Omit<ListedPicture, 'file'> & { name: string; url: string; own: boolean };
 
 /** Set at build time from public/studio/wall/list.json, which a build without that branch does not have. */
@@ -25,10 +28,18 @@ async function ownFolder(): Promise<WallPicture[]> {
 /** Whether the list hangs any picture in this group. */
 export const listedInGroup = (group: string) => __WALL_PICTURES__.some(picture => picture.group === group);
 
+/** A list may name a wall this build has none of; the picture then hangs like one that names none. */
+function known(file: string, wall: Wall | undefined): Wall | undefined {
+  if (!wall || WALLS.includes(wall)) return wall;
+  console.info(`No wall called ${wall} for ${file}.`);
+  return undefined;
+}
+
 /** In the order they are hung: the listed ones, then the user's own. */
 export async function wallPictures(): Promise<WallPicture[]> {
-  const listed = __WALL_PICTURES__.map(({ file, ...hung }) => ({
+  const listed = __WALL_PICTURES__.map(({ file, wall, ...hung }) => ({
     ...hung,
+    wall: known(file, wall),
     name: file,
     url: versioned(`${import.meta.env.BASE_URL}studio/wall/${file}`),
     own: false,

@@ -6,6 +6,7 @@ import type { StudioAssets } from './studioAssets.ts';
 import { baked, disposeMeshes, mesh, type SceneryPiece } from './sceneryParts.ts';
 import { shared, standard } from '../surfaceMaterial.ts';
 import { litAtTheWalls } from './wallLamps.ts';
+import { fades } from './roomFade.ts';
 
 const METRES = 1000;
 const LEAF_TINT = { moneyTree: 0xffffff, calathea: 0xc6d3b2 };
@@ -113,6 +114,7 @@ export function buildPlants(layout: WorkspaceLayout, assets: StudioAssets): Scen
   const floorSpot = new THREE.Group(),
     deskSpot = new THREE.Group();
   object.add(floorSpot, deskSpot);
+  fades(floorSpot, { sight: true });
   const floorBase = new THREE.Group();
   floorBase.rotation.y = 0.5;
   for (const [x, z] of [

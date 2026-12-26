@@ -169,17 +169,16 @@ test('lamp and plant leave a corner that is taken, and the desk if both are', ()
   for (const place of [gone.lamp, gone.plant]) assert.ok(!place.onDesk && (place.x < desk.minX || place.x > desk.maxX));
 });
 
-test('speakers move out with what stands on the desk', () => {
-  const desk = deskFor(case104, []);
+test('speakers stand by the size of the desk alone', () => {
+  const desk = { minX: -1000, maxX: 1000, minZ: -223, maxZ: 677 };
   assert.deepEqual(
-    speakerPlaces(desk, [case104]).map(({ x }) => x),
-    [-700, 700],
+    speakerPlaces(desk).map(({ x }) => x),
+    [-700, 1020],
   );
-  const gear = rect(340, 184, 900),
-    grown = deskFor(case104, [gear]),
-    [left, right] = speakerPlaces(grown, [case104, gear]);
-  assert.ok(right!.x > rectAround(cornersOf(gear)).maxX);
-  assert.equal(left!.x, -700);
+  assert.deepEqual(
+    speakerPlaces({ ...desk, maxX: 1400 }).map(({ x }) => x),
+    [-700, 1420],
+  );
 });
 
 test('the cactus and the headphones are on top of nothing, and leave the desk only when it is full', () => {
