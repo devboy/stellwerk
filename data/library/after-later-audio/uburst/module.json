@@ -322,11 +322,23 @@
     },
     {
       "id": "white",
-      "name": "White and gold"
+      "name": "White and gold",
+      "controls": {
+        "pitch": {
+          "diameterMm": 11.4,
+          "grip": "fluted"
+        }
+      }
     },
     {
       "id": "magpie",
       "name": "Magpie (µBursts)",
+      "controls": {
+        "pitch": {
+          "diameterMm": 11.4,
+          "grip": "fluted"
+        }
+      },
       "screws": [
         {
           "x": 7.5,

@@ -1,0 +1,161 @@
+{
+  "variants": {
+    "xodes/ahh": {
+      "panel": "#1d1c1b",
+      "ink": "#b5a478",
+      "ring": "#8d825f",
+      "finish": "powder"
+    }
+  },
+  "name": "",
+  "maker": "",
+  "title": {
+    "at": [
+      15,
+      39
+    ],
+    "cap": 0.6
+  },
+  "sign": {
+    "at": [
+      10,
+      39
+    ],
+    "cap": 0.6
+  },
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  },
+  "screwStyle": "notch",
+  "parts": [
+    {
+      "match": "jack:*",
+      "unnamed": true
+    },
+    {
+      "match": "knob:*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "dial": "decay",
+      "r": 4.35,
+      "count": 11,
+      "length": 1.7,
+      "from": -135,
+      "to": 135
+    },
+    {
+      "text": "AHH",
+      "at": [
+        6.9,
+        2.1
+      ],
+      "cap": 2.1,
+      "length": 4,
+      "style": "title"
+    },
+    {
+      "text": "CH",
+      "at": [
+        8.2,
+        5.8
+      ],
+      "cap": 2,
+      "length": 2.4
+    },
+    {
+      "text": "OUT",
+      "at": [
+        22.1,
+        5.8
+      ],
+      "cap": 2,
+      "length": 3.7
+    },
+    {
+      "text": "OH",
+      "at": [
+        8.2,
+        33.9
+      ],
+      "cap": 2,
+      "length": 2.4
+    },
+    {
+      "text": "DECAY",
+      "at": [
+        22.2,
+        33.3
+      ],
+      "cap": 2,
+      "length": 6.4
+    },
+    {
+      "shape": [
+        [
+          4.24,
+          8.86
+        ],
+        [
+          2.54,
+          8.84
+        ],
+        [
+          4.26,
+          7.16
+        ]
+      ],
+      "fill": "$ink",
+      "radius": 0
+    },
+    {
+      "shape": [
+        [
+          26.81,
+          7.99
+        ],
+        [
+          26.85,
+          9.69
+        ],
+        [
+          25.12,
+          8.03
+        ]
+      ],
+      "fill": "$ink",
+      "radius": 0
+    },
+    {
+      "shape": [
+        [
+          4.15,
+          22.92
+        ],
+        [
+          2.45,
+          22.96
+        ],
+        [
+          4.11,
+          21.23
+        ]
+      ],
+      "fill": "$ink",
+      "radius": 0
+    },
+    {
+      "text": "XODES",
+      "at": [
+        23.4,
+        37.8
+      ],
+      "cap": 1.5,
+      "length": 5.2
+    }
+  ]
+}

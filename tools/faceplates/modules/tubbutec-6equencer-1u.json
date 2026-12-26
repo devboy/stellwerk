@@ -1,0 +1,1089 @@
+{
+  "variants": {
+    "tubbutec/6equencer-1u": {
+      "panel": "#d9d9dc",
+      "ink": "#19191c",
+      "field": "#242427",
+      "paper": "#f4f4f4",
+      "finish": "brushed"
+    }
+  },
+  "name": "6EQUENCER",
+  "maker": "TUBBUTEC",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "title": {
+    "at": [
+      75.27,
+      3.11
+    ],
+    "cap": 2.64,
+    "weight": 800,
+    "length": 19.05
+  },
+  "sign": {
+    "at": [
+      48.21,
+      3.11
+    ],
+    "cap": 2.33,
+    "weight": 800,
+    "length": 20.61
+  },
+  "screwStyle": "oval",
+  "leds": [
+    {
+      "x": 9.18,
+      "y": 20.37,
+      "d": 1.87,
+      "shape": "square",
+      "color": "#8b807c"
+    },
+    {
+      "x": 16.1,
+      "y": 20.37,
+      "d": 1.87,
+      "shape": "square",
+      "color": "#8b807c"
+    },
+    {
+      "x": 22.94,
+      "y": 20.37,
+      "d": 1.87,
+      "shape": "square",
+      "color": "#8b807c"
+    },
+    {
+      "x": 29.78,
+      "y": 20.37,
+      "d": 1.87,
+      "shape": "square",
+      "color": "#8b807c"
+    },
+    {
+      "x": 36.7,
+      "y": 20.37,
+      "d": 1.87,
+      "shape": "square",
+      "color": "#8b807c"
+    },
+    {
+      "x": 43.54,
+      "y": 20.37,
+      "d": 1.87,
+      "shape": "square",
+      "color": "#8b807c"
+    },
+    {
+      "x": 50.46,
+      "y": 20.37,
+      "d": 1.87,
+      "shape": "square",
+      "color": "#8b807c"
+    },
+    {
+      "x": 57.31,
+      "y": 20.37,
+      "d": 1.87,
+      "shape": "square",
+      "color": "#8b807c"
+    },
+    {
+      "x": 64.23,
+      "y": 20.37,
+      "d": 1.87,
+      "shape": "square",
+      "color": "#8b807c"
+    },
+    {
+      "x": 71.07,
+      "y": 20.37,
+      "d": 1.87,
+      "shape": "square",
+      "color": "#8b807c"
+    },
+    {
+      "x": 77.99,
+      "y": 20.37,
+      "d": 1.87,
+      "shape": "square",
+      "color": "#8b807c"
+    },
+    {
+      "x": 84.83,
+      "y": 20.37,
+      "d": 1.87,
+      "shape": "square",
+      "color": "#8b807c"
+    },
+    {
+      "x": 91.75,
+      "y": 20.37,
+      "d": 1.87,
+      "shape": "square",
+      "color": "#8b807c"
+    },
+    {
+      "x": 98.59,
+      "y": 20.37,
+      "d": 1.87,
+      "shape": "square",
+      "color": "#8b807c"
+    },
+    {
+      "x": 105.44,
+      "y": 20.37,
+      "d": 1.87,
+      "shape": "square",
+      "color": "#8b807c"
+    },
+    {
+      "x": 112.28,
+      "y": 20.37,
+      "d": 1.87,
+      "shape": "square",
+      "color": "#8b807c"
+    }
+  ],
+  "print": [
+    {
+      "text": "AC",
+      "at": [
+        9.56,
+        7.85
+      ],
+      "cap": 1.71
+    },
+    {
+      "text": "BD",
+      "at": [
+        19.13,
+        7.85
+      ],
+      "cap": 1.71
+    },
+    {
+      "text": "SD",
+      "at": [
+        28.69,
+        7.85
+      ],
+      "cap": 1.71
+    },
+    {
+      "text": "LT",
+      "at": [
+        38.26,
+        7.85
+      ],
+      "cap": 1.71
+    },
+    {
+      "text": "HT",
+      "at": [
+        47.82,
+        7.85
+      ],
+      "cap": 1.71
+    },
+    {
+      "text": "CY",
+      "at": [
+        57.38,
+        7.85
+      ],
+      "cap": 1.71
+    },
+    {
+      "text": "OH",
+      "at": [
+        66.95,
+        7.85
+      ],
+      "cap": 1.71
+    },
+    {
+      "text": "CH",
+      "at": [
+        76.51,
+        7.85
+      ],
+      "cap": 1.71
+    },
+    {
+      "text": "CLK /",
+      "at": [
+        90.51,
+        6.3
+      ],
+      "cap": 1.48,
+      "length": 4.82
+    },
+    {
+      "text": "MIDI IN",
+      "at": [
+        90.51,
+        8.09
+      ],
+      "cap": 1.48,
+      "length": 7.15
+    },
+    {
+      "text": "RES / RS",
+      "at": [
+        100.07,
+        6.3
+      ],
+      "cap": 1.48,
+      "length": 7.93
+    },
+    {
+      "text": "MIDI OUT",
+      "at": [
+        100.07,
+        8.09
+      ],
+      "cap": 1.48,
+      "length": 9.49
+    },
+    {
+      "text": "FUNC",
+      "at": [
+        112.59,
+        8.32
+      ],
+      "cap": 1.48,
+      "length": 5.75
+    },
+    {
+      "box": [
+        6.06,
+        23.95,
+        6.23,
+        8.7
+      ],
+      "radius": 0.16,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "box": [
+        7.08,
+        19.13,
+        4.19,
+        2.48
+      ],
+      "radius": 0.39,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "text": "AC",
+      "at": [
+        9.18,
+        31.49
+      ],
+      "cap": 1.48,
+      "length": 2.8,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        12.99,
+        23.95,
+        6.22,
+        8.7
+      ],
+      "radius": 0.16,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "box": [
+        14.0,
+        19.13,
+        4.19,
+        2.48
+      ],
+      "radius": 0.39,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "text": "BD",
+      "at": [
+        16.1,
+        31.49
+      ],
+      "cap": 1.48,
+      "length": 2.8,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        19.83,
+        23.95,
+        6.22,
+        8.7
+      ],
+      "radius": 0.16,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "box": [
+        20.84,
+        19.13,
+        4.2,
+        2.48
+      ],
+      "radius": 0.39,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "text": "SD",
+      "at": [
+        22.94,
+        31.49
+      ],
+      "cap": 1.48,
+      "length": 2.8,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        26.67,
+        23.95,
+        6.22,
+        8.7
+      ],
+      "radius": 0.16,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "box": [
+        27.68,
+        19.13,
+        4.2,
+        2.48
+      ],
+      "radius": 0.39,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "text": "LT",
+      "at": [
+        29.78,
+        31.49
+      ],
+      "cap": 1.48,
+      "length": 2.8,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        33.59,
+        23.95,
+        6.22,
+        8.7
+      ],
+      "radius": 0.16,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "box": [
+        34.6,
+        19.13,
+        4.2,
+        2.48
+      ],
+      "radius": 0.39,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "text": "HT",
+      "at": [
+        36.7,
+        31.49
+      ],
+      "cap": 1.48,
+      "length": 2.8,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        40.43,
+        23.95,
+        6.22,
+        8.7
+      ],
+      "radius": 0.16,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "box": [
+        41.44,
+        19.13,
+        4.2,
+        2.48
+      ],
+      "radius": 0.39,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "text": "CY",
+      "at": [
+        43.54,
+        31.49
+      ],
+      "cap": 1.48,
+      "length": 2.8,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        47.35,
+        23.95,
+        6.22,
+        8.7
+      ],
+      "radius": 0.16,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "box": [
+        48.36,
+        19.13,
+        4.2,
+        2.48
+      ],
+      "radius": 0.39,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "text": "OH",
+      "at": [
+        50.46,
+        31.49
+      ],
+      "cap": 1.48,
+      "length": 2.8,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        47.35,
+        32.65,
+        6.22,
+        2.18
+      ],
+      "radius": 0.23,
+      "free": true,
+      "color": "$ink",
+      "weight": "hair"
+    },
+    {
+      "text": "COPY",
+      "at": [
+        50.46,
+        33.74
+      ],
+      "cap": 1.4,
+      "length": 4.98
+    },
+    {
+      "box": [
+        54.2,
+        23.95,
+        6.22,
+        8.7
+      ],
+      "radius": 0.16,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "box": [
+        55.21,
+        19.13,
+        4.19,
+        2.48
+      ],
+      "radius": 0.39,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "text": "CH",
+      "at": [
+        57.31,
+        31.49
+      ],
+      "cap": 1.48,
+      "length": 2.8,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        54.2,
+        32.65,
+        6.22,
+        2.18
+      ],
+      "radius": 0.23,
+      "free": true,
+      "color": "$ink",
+      "weight": "hair"
+    },
+    {
+      "text": "PASTE",
+      "at": [
+        57.31,
+        33.74
+      ],
+      "cap": 1.4,
+      "length": 4.98
+    },
+    {
+      "box": [
+        61.12,
+        23.95,
+        6.22,
+        8.7
+      ],
+      "radius": 0.16,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "box": [
+        62.13,
+        19.13,
+        4.2,
+        2.48
+      ],
+      "radius": 0.39,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "text": "BACK",
+      "at": [
+        64.23,
+        31.49
+      ],
+      "cap": 1.48,
+      "length": 5.44,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        61.12,
+        32.65,
+        6.22,
+        2.18
+      ],
+      "radius": 0.23,
+      "free": true,
+      "color": "$ink",
+      "weight": "hair"
+    },
+    {
+      "text": "RAND",
+      "at": [
+        64.23,
+        33.74
+      ],
+      "cap": 1.4,
+      "length": 4.98
+    },
+    {
+      "box": [
+        67.96,
+        23.95,
+        6.22,
+        8.7
+      ],
+      "radius": 0.16,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "box": [
+        68.97,
+        19.13,
+        4.2,
+        2.48
+      ],
+      "radius": 0.39,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "text": "FWD",
+      "at": [
+        71.07,
+        31.49
+      ],
+      "cap": 1.48,
+      "length": 4.2,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        67.96,
+        32.65,
+        6.22,
+        2.18
+      ],
+      "radius": 0.23,
+      "free": true,
+      "color": "$ink",
+      "weight": "hair"
+    },
+    {
+      "text": "P/P",
+      "at": [
+        71.07,
+        33.74
+      ],
+      "cap": 1.4,
+      "length": 3.97
+    },
+    {
+      "box": [
+        74.88,
+        23.95,
+        6.22,
+        8.7
+      ],
+      "radius": 0.16,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "box": [
+        75.89,
+        19.13,
+        4.2,
+        2.48
+      ],
+      "radius": 0.39,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "text": "SONG",
+      "at": [
+        77.99,
+        31.49
+      ],
+      "cap": 1.48,
+      "length": 5.44,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        81.72,
+        23.95,
+        6.22,
+        8.7
+      ],
+      "radius": 0.16,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "box": [
+        82.73,
+        19.13,
+        4.2,
+        2.48
+      ],
+      "radius": 0.39,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "text": "PAT",
+      "at": [
+        84.83,
+        31.49
+      ],
+      "cap": 1.48,
+      "length": 4.2,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        88.64,
+        23.95,
+        6.22,
+        8.7
+      ],
+      "radius": 0.16,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "box": [
+        89.65,
+        19.13,
+        4.2,
+        2.48
+      ],
+      "radius": 0.39,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "text": "TAP",
+      "at": [
+        91.75,
+        31.49
+      ],
+      "cap": 1.48,
+      "length": 4.2,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        88.64,
+        32.65,
+        6.22,
+        2.18
+      ],
+      "radius": 0.23,
+      "free": true,
+      "color": "$ink",
+      "weight": "hair"
+    },
+    {
+      "text": "SAVE",
+      "at": [
+        91.75,
+        33.74
+      ],
+      "cap": 1.4,
+      "length": 4.98
+    },
+    {
+      "box": [
+        95.48,
+        23.95,
+        6.22,
+        8.7
+      ],
+      "radius": 0.16,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "box": [
+        96.49,
+        19.13,
+        4.2,
+        2.48
+      ],
+      "radius": 0.39,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "text": "MUTE",
+      "at": [
+        98.59,
+        31.49
+      ],
+      "cap": 1.48,
+      "length": 5.44,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        95.48,
+        32.65,
+        6.22,
+        2.18
+      ],
+      "radius": 0.23,
+      "free": true,
+      "color": "$ink",
+      "weight": "hair"
+    },
+    {
+      "text": "CONF",
+      "at": [
+        98.59,
+        33.74
+      ],
+      "cap": 1.4,
+      "length": 4.98
+    },
+    {
+      "box": [
+        102.33,
+        23.95,
+        6.22,
+        8.7
+      ],
+      "radius": 0.16,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "box": [
+        103.34,
+        19.13,
+        4.2,
+        2.48
+      ],
+      "radius": 0.39,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "text": "CLEAR",
+      "at": [
+        105.44,
+        31.49
+      ],
+      "cap": 1.48,
+      "length": 5.44,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        109.17,
+        23.95,
+        6.22,
+        8.7
+      ],
+      "radius": 0.16,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "box": [
+        110.18,
+        19.13,
+        4.2,
+        2.48
+      ],
+      "radius": 0.39,
+      "free": true,
+      "fill": "$field",
+      "color": "$field"
+    },
+    {
+      "text": "L.STEP",
+      "at": [
+        112.28,
+        31.49
+      ],
+      "cap": 1.48,
+      "length": 5.44,
+      "color": "$paper"
+    },
+    {
+      "line": [
+        [
+          64.23,
+          34.91
+        ],
+        [
+          64.23,
+          35.84
+        ],
+        [
+          65.63,
+          35.84
+        ]
+      ],
+      "dash": "dotted",
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          71.07,
+          34.91
+        ],
+        [
+          71.07,
+          35.84
+        ],
+        [
+          69.67,
+          35.84
+        ]
+      ],
+      "dash": "dotted",
+      "weight": "rule"
+    },
+    {
+      "text": "DIR",
+      "at": [
+        67.65,
+        35.84
+      ],
+      "cap": 1.4,
+      "length": 3.11
+    },
+    {
+      "line": [
+        [
+          77.99,
+          32.65
+        ],
+        [
+          77.99,
+          35.84
+        ],
+        [
+          78.61,
+          35.84
+        ]
+      ],
+      "dash": "dotted",
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          84.83,
+          32.65
+        ],
+        [
+          84.83,
+          35.84
+        ],
+        [
+          84.21,
+          35.84
+        ]
+      ],
+      "dash": "dotted",
+      "weight": "rule"
+    },
+    {
+      "text": "MODE",
+      "at": [
+        81.41,
+        35.84
+      ],
+      "cap": 1.4,
+      "length": 4.67
+    },
+    {
+      "line": [
+        [
+          6.22,
+          23.95
+        ],
+        [
+          6.22,
+          20.37
+        ],
+        [
+          115.54,
+          20.37
+        ],
+        [
+          115.54,
+          23.95
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          9.18,
+          23.79
+        ],
+        [
+          9.18,
+          22.93
+        ],
+        [
+          25.04,
+          22.93
+        ]
+      ],
+      "dash": "dotted",
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          41.99,
+          22.93
+        ],
+        [
+          57.31,
+          22.93
+        ],
+        [
+          57.31,
+          23.79
+        ]
+      ],
+      "dash": "dotted",
+      "weight": "rule"
+    },
+    {
+      "text": "INSTRUMENT SELECT",
+      "at": [
+        33.43,
+        22.86
+      ],
+      "cap": 1.4,
+      "length": 15.94
+    }
+  ]
+}

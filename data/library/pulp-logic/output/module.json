@@ -1,0 +1,92 @@
+{
+  "id": "pulp-logic/output",
+  "manufacturer": "Pulp Logic",
+  "model": "Output",
+  "aliases": ["Output (control)", "Output (control) black", "Output Control Tile"],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 43.18,
+  "description": "Level control tile of the output set, with inputs for left and right. It only sounds together with the jack tile it is cabled to.",
+  "does": [
+    "connection"
+  ],
+  "ports": [
+    {
+      "id": "left",
+      "label": "Left In",
+      "xMm": 7.8,
+      "yMm": 13.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "right",
+      "label": "Right In",
+      "xMm": 21.8,
+      "yMm": 13.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "Level",
+      "xMm": 15.2,
+      "yMm": 30.3,
+      "kind": "knob",
+      "startDeg": 30,
+      "endDeg": 330,
+      "diameterMm": 11.6,
+      "color": "#161618",
+      "grip": "scalloped",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pulplogic.com/product/outputs/",
+      "label": "Maker product page: 6 HP, the 6 HP Output control tile of the Outputs set, joined to the 12 HP jack tile by a 24 inch cable; the set as a whole states 50 mm and 25 mA per rail, nothing for this tile alone, front pictures"
+    },
+    {
+      "url": "https://pulplogic.com/1u_tiles/",
+      "label": "Maker page: 1U tiles are 43.18 mm high, their power plug, rails and mounting holes"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.08,
+      "y": 2.6
+    },
+    {
+      "x": 25.4,
+      "y": 2.6
+    },
+    {
+      "x": 5.08,
+      "y": 40.6
+    },
+    {
+      "x": 25.4,
+      "y": 40.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black"
+}

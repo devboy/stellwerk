@@ -214,6 +214,7 @@
       "label": "Mode",
       "xMm": 42.27,
       "yMm": 56.11,
+      "turnDeg": 53,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -230,6 +231,7 @@
       "label": "Range",
       "xMm": 42.27,
       "yMm": 65.27,
+      "turnDeg": 53,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

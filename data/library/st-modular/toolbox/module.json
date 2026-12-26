@@ -1,0 +1,219 @@
+{
+  "id": "st-modular/toolbox",
+  "manufacturer": "ST Modular",
+  "model": "Toolbox",
+  "variant": "",
+  "hp": 22,
+  "panelHeightMm": 39.65,
+  "depthMm": 25,
+  "description": "A multi-function utility for a 1U row with a signal swap switch, a buffered multiple with attenuverter and inverter, and a two channel fader. Normalled inputs chain the sections for volume, mixing and on/off duties. ST Modular builds this module in Pulp Logic format as well.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 42,
+    "minus12Ma": 38,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.st-modular.de/modules/toolbox",
+    "label": "ST Modular product page: 42 mA +12V, 38 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "swapIn1",
+      "label": "Swap In 1",
+      "xMm": 6.27,
+      "yMm": 13.64,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.01,
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "swapOut1",
+      "label": "Swap Out 1",
+      "xMm": 18.32,
+      "yMm": 13.64,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.01,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "swapIn2",
+      "label": "Swap In 2",
+      "xMm": 6.27,
+      "yMm": 23.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.01,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "swapOut2",
+      "label": "Swap Out 2",
+      "xMm": 18.32,
+      "yMm": 23.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.01,
+      "nut": "slotted",
+      "turnDeg": 110
+    },
+    {
+      "id": "multOut1",
+      "label": "Mult Out 1",
+      "xMm": 30.72,
+      "yMm": 13.64,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.01,
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "multOut2",
+      "label": "Mult Out 2",
+      "xMm": 43.05,
+      "yMm": 13.64,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.01,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "multIn",
+      "label": "Mult In",
+      "xMm": 30.72,
+      "yMm": 23.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.01,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "invOut",
+      "label": "Inv Out",
+      "xMm": 43.05,
+      "yMm": 23.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.01,
+      "nut": "slotted",
+      "turnDeg": 110
+    },
+    {
+      "id": "fadeIn1",
+      "label": "Fade In 1",
+      "xMm": 54.95,
+      "yMm": 13.64,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.01,
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "fadeOut",
+      "label": "Fade Out",
+      "xMm": 66.86,
+      "yMm": 13.64,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.01,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "fadeIn2",
+      "label": "Fade In 2",
+      "xMm": 54.95,
+      "yMm": 23.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.01,
+      "nut": "slotted",
+      "turnDeg": 60
+    }
+  ],
+  "controls": [
+    {
+      "id": "swap",
+      "label": "Swap",
+      "xMm": 66.86,
+      "yMm": 23.97,
+      "kind": "button",
+      "diameterMm": 5.62,
+      "physicalType": "pushbutton",
+      "color": "#141416",
+      "bezel": "#050506",
+      "keycap": {
+        "widthMm": 5.62,
+        "heightMm": 5.62
+      }
+    },
+    {
+      "id": "mult",
+      "label": "Mult",
+      "xMm": 83.04,
+      "yMm": 18.98,
+      "kind": "knob",
+      "diameterMm": 9.42,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "fade",
+      "label": "Fade",
+      "xMm": 101.21,
+      "yMm": 18.84,
+      "kind": "knob",
+      "diameterMm": 15.61,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "grip": "fluted",
+      "flutes": 9,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.st-modular.de/modules/toolbox",
+      "label": "ST Modular product page: 22 HP 1U, 25 mm deep, current, functions"
+    },
+    {
+      "url": "https://www.3u-shop.de/storage/images/image?remote=https%3A%2F%2Fwww.3u-shop.de%2FWebRoot%2FStore31%2FShops%2F61471354%2F6001%2F8B5A%2FFC2D%2FA34B%2FE47B%2F0A0C%2F6D12%2FD59B%2FST_Modular_Toolbox_1U-02.jpg&shop=61471354&width=600&height=2560",
+      "label": "Dealer (3u-shop): straight front picture, Intellijel format"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.56,
+      "y": 3.02
+    },
+    {
+      "x": 101.21,
+      "y": 3.02
+    },
+    {
+      "x": 7.56,
+      "y": 34.87
+    },
+    {
+      "x": 101.07,
+      "y": 34.87
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

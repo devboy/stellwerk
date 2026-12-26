@@ -1,0 +1,177 @@
+{
+  "id": "crey-emporium/bib",
+  "manufacturer": "Crey Emporium",
+  "model": "Bib",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 39.65,
+  "description": "A stereo effect for a 1U row with drive, a tape-like delay, reverb and a wet/dry mix, edited page by page with two knobs and a touch strip. A touch pad taps the delay tempo, and the extra jack takes a clock or a control voltage.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 107,
+    "minus12Ma": 4,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://crey.space/products/bib",
+    "label": "Crey Emporium product page: 107 mA +12V, 4 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "inL",
+      "label": "In L",
+      "xMm": 4.86,
+      "yMm": 14.79,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.98,
+      "nut": "slotted",
+      "turnDeg": 0,
+      "nutColor": "#d2a50c",
+      "sleeveColor": "#f4f4f2"
+    },
+    {
+      "id": "inR",
+      "label": "In R",
+      "xMm": 4.86,
+      "yMm": 25.25,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.98,
+      "nut": "slotted",
+      "turnDeg": 0,
+      "nutColor": "#d2a50c",
+      "sleeveColor": "#f4f4f2"
+    },
+    {
+      "id": "cv",
+      "label": "X CV / Clock",
+      "xMm": 45.21,
+      "yMm": 26.81,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.98,
+      "nut": "slotted",
+      "turnDeg": 0,
+      "nutColor": "#d2a50c",
+      "sleeveColor": "#f4f4f2"
+    },
+    {
+      "id": "outL",
+      "label": "Out L",
+      "xMm": 55.98,
+      "yMm": 14.82,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.98,
+      "nut": "slotted",
+      "turnDeg": 0,
+      "nutColor": "#d2a50c",
+      "sleeveColor": "#f4f4f2"
+    },
+    {
+      "id": "outR",
+      "label": "Out R",
+      "xMm": 55.98,
+      "yMm": 25.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.98,
+      "nut": "slotted",
+      "turnDeg": 0,
+      "nutColor": "#d2a50c",
+      "sleeveColor": "#f4f4f2"
+    }
+  ],
+  "controls": [
+    {
+      "id": "amount",
+      "label": "Knob 1",
+      "xMm": 18.74,
+      "yMm": 23.19,
+      "kind": "knob",
+      "diameterMm": 9.73,
+      "color": "#f4f4f0",
+      "bodyColor": "#f4f4f0",
+      "grip": "smooth",
+      "capFinish": "clear",
+      "mark": "none"
+    },
+    {
+      "id": "value",
+      "label": "Knob 2",
+      "xMm": 37.17,
+      "yMm": 14.12,
+      "kind": "knob",
+      "diameterMm": 9.53,
+      "color": "#626262",
+      "bodyColor": "#5a5a5a",
+      "faceShare": 0.92,
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#d8d8d8"
+    },
+    {
+      "id": "tap",
+      "label": "Spider pad",
+      "xMm": 22.74,
+      "yMm": 8.95,
+      "kind": "button",
+      "diameterMm": 9.34,
+      "physicalType": "touchpad",
+      "color": "#f7f58e",
+      "keycap": {
+        "widthMm": 11.67,
+        "heightMm": 9.34,
+        "oval": true,
+        "flat": true
+      }
+    },
+    {
+      "id": "strip",
+      "label": "Touch strip",
+      "xMm": 30.56,
+      "yMm": 36.11,
+      "kind": "button",
+      "diameterMm": 5.06,
+      "physicalType": "touchpad",
+      "color": "#f2f2ee",
+      "keycap": {
+        "widthMm": 34.52,
+        "heightMm": 4.86,
+        "flat": true
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://crey.space/products/bib",
+      "label": "Crey Emporium product page: 12 HP, 1U Intellijel, current, front picture"
+    },
+    {
+      "url": "https://plinkysynth.com/docs/bib-manual/",
+      "label": "Plinky manual (co-developer): knobs, spider pad, touch strip, CV/clock input, stereo in and out"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 2.96
+    },
+    {
+      "x": 53.53,
+      "y": 2.96
+    },
+    {
+      "x": 7.5,
+      "y": 36.89
+    },
+    {
+      "x": 53.53,
+      "y": 36.89
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

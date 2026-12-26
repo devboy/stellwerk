@@ -1,0 +1,177 @@
+{
+  "id": "mosaic/adsr",
+  "manufacturer": "Mosaic",
+  "model": "ADSR",
+  "aliases": ["ADSR Envelope", "ADSR (Black Panel)", "ADSR Envelope (White Panel)"],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 38,
+  "description": "A four-stage envelope with a knob per stage, a button to fire it by hand and a switch between a fast and a slow time range. It shapes filters, VCAs and effects from a gate. Mosaic also sells a Pulp Logic format panel for it.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 24,
+    "minus12Ma": 7,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.mosaic1u.com/s/ADSR_Envelope-ea6m.pdf",
+    "label": "Maker manual and product page: +12V = 24mA, -12V = 7mA"
+  },
+  "ports": [
+    {
+      "id": "gate",
+      "label": "Gate",
+      "xMm": 6.9,
+      "yMm": 13.1,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 42
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 64,
+      "yMm": 13.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    }
+  ],
+  "controls": [
+    {
+      "id": "attack",
+      "label": "Attack",
+      "xMm": 17.2,
+      "yMm": 23.8,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "decay",
+      "label": "Decay",
+      "xMm": 30.3,
+      "yMm": 16.3,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "sustain",
+      "label": "Sustain",
+      "xMm": 43.6,
+      "yMm": 16.3,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "release",
+      "label": "Release",
+      "xMm": 55.1,
+      "yMm": 23.8,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "speed",
+      "label": "Slow/Fast",
+      "xMm": 36.6,
+      "yMm": 27.1,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 4.8,
+      "nut": "round",
+      "nutColor": "#26251f",
+      "options": [
+        "Slow",
+        "Fast"
+      ],
+      "default": "Fast",
+      "axis": "horizontal"
+    },
+    {
+      "id": "gateButton",
+      "label": "Gate",
+      "xMm": 6.9,
+      "yMm": 27.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#f4f4f5",
+      "bezel": "#b4b4b7"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mosaic1u.com/shop/p/adsr",
+      "label": "Maker product page: 14 HP, 1U, 38 mm deep, current, pictures of the black and white panels"
+    },
+    {
+      "url": "https://www.mosaic1u.com/s/ADSR_Envelope-ea6m.pdf",
+      "label": "Maker manual: jacks, controls, ranges, depth, current, ships with an Intellijel format panel"
+    },
+    {
+      "url": "https://www.mosaic1u.com/faqs",
+      "label": "Maker FAQ: tiles ship in the Intellijel 1U format, Pulp Logic panels are sold apart"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.8,
+      "y": 2.85
+    },
+    {
+      "x": 65.3,
+      "y": 2.85
+    },
+    {
+      "x": 5.8,
+      "y": 36.85
+    },
+    {
+      "x": 65.3,
+      "y": 36.85
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "black",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "white",
+      "name": "White"
+    }
+  ]
+}

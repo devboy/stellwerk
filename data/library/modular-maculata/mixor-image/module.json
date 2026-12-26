@@ -1,0 +1,133 @@
+{
+  "id": "modular-maculata/mixor-image",
+  "manufacturer": "Modular Maculata",
+  "model": "Mixor Image",
+  "aliases": ["Mixor Image (Black)"],
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 39.65,
+  "description": "Mixer for the 1U row that places six inputs at fixed points of the stereo field, from hard left and right to two in the centre, one of them high-passed. It has no controls.",
+  "does": [
+    "mixer"
+  ],
+  "ports": [
+    {
+      "id": "farLeft",
+      "label": "LL",
+      "xMm": 7,
+      "yMm": 13.9,
+      "direction": "in",
+      "diameterMm": 8.8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "centreHp",
+      "label": "CNTR HPF",
+      "xMm": 22.4,
+      "yMm": 13.9,
+      "direction": "in",
+      "diameterMm": 8.8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 126
+    },
+    {
+      "id": "farRight",
+      "label": "RR",
+      "xMm": 37.4,
+      "yMm": 13.9,
+      "direction": "in",
+      "diameterMm": 8.8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 5
+    },
+    {
+      "id": "outL",
+      "label": "L Out",
+      "xMm": 53.5,
+      "yMm": 13.9,
+      "direction": "out",
+      "diameterMm": 8.8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 5
+    },
+    {
+      "id": "left",
+      "label": "L",
+      "xMm": 7,
+      "yMm": 25.2,
+      "direction": "in",
+      "diameterMm": 8.8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 62
+    },
+    {
+      "id": "centre",
+      "label": "CNTR",
+      "xMm": 22.4,
+      "yMm": 25.2,
+      "direction": "in",
+      "diameterMm": 8.8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 66
+    },
+    {
+      "id": "right",
+      "label": "R",
+      "xMm": 37.4,
+      "yMm": 25.2,
+      "direction": "in",
+      "diameterMm": 8.8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 95
+    },
+    {
+      "id": "outR",
+      "label": "R Out",
+      "xMm": 53.5,
+      "yMm": 25.2,
+      "direction": "out",
+      "diameterMm": 8.8,
+      "signal": "audio",
+      "nut": "slotted",
+      "turnDeg": 130
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://github.com/modular-maculata/mixor-image",
+      "label": "Maker repository: 12 HP, Intellijel 1U, inputs and panning, front picture"
+    },
+    {
+      "url": "https://synthcube.com/modular-maculata-mixor-image-black/",
+      "label": "Dealer page: 12 HP, fixed panning positions, high-pass input"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 3
+    },
+    {
+      "x": 53.17,
+      "y": 3
+    },
+    {
+      "x": 7.45,
+      "y": 36.65
+    },
+    {
+      "x": 53.17,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

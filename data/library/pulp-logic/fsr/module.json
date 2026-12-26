@@ -2,7 +2,7 @@
   "id": "pulp-logic/fsr",
   "manufacturer": "Pulp Logic",
   "model": "FSR",
-  "aliases": ["FSR Tile", "Force Sensor", "FSR black", "FSR silver", "DPO", "A-138a"],
+  "aliases": ["FSR Tile", "Force Sensor", "FSR black", "FSR silver"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 43.18,

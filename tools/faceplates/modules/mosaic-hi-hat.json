@@ -1,0 +1,440 @@
+{
+ "variants": {
+  "mosaic/hi-hat": {
+   "panel": "#1b1a1c",
+   "ink": "#f2f2f2",
+   "paper": "#ffffff",
+   "grey": "#97979a",
+   "teal": "#2ea394",
+   "blue": "#74b8e8",
+   "purple": "#9c95c6",
+   "green": "#3fdc45",
+   "finish": "satin"
+  },
+  "mosaic/hi-hat/white": {
+   "panel": "#fdfdfd",
+   "ink": "#3a3a3c",
+   "paper": "#ffffff",
+   "grey": "#97979a",
+   "teal": "#2ea394",
+   "blue": "#74b8e8",
+   "purple": "#9c95c6",
+   "green": "#3fdc45",
+   "finish": "satin"
+  }
+ },
+ "name": "",
+ "maker": "",
+ "title": {
+  "at": [
+   0.6,
+   20
+  ],
+  "cap": 0.6
+ },
+ "sign": {
+  "at": [
+   0.6,
+   22
+  ],
+  "cap": 0.6
+ },
+ "screwStyle": "slot",
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 67.4,
+   "y": 15.4,
+   "d": 2.8,
+   "color": "#45e04a",
+   "lit": true
+  }
+ ],
+ "print": [
+  {
+   "line": [
+    [
+     5.82,
+     10.81
+    ],
+    [
+     5.82,
+     21.88
+    ]
+   ],
+   "weight": 1,
+   "color": "$purple"
+  },
+  {
+   "curve": [
+    [
+     5.82,
+     21.88
+    ],
+    [
+     5.82,
+     23.13
+    ],
+    [
+     6.13,
+     23.75
+    ],
+    [
+     6.88,
+     24.5
+    ]
+   ],
+   "weight": 1,
+   "color": "$purple"
+  },
+  {
+   "line": [
+    [
+     21.89,
+     12.87
+    ],
+    [
+     31.9,
+     12.87
+    ]
+   ],
+   "weight": 0.36,
+   "color": "$blue"
+  },
+  {
+   "line": [
+    [
+     21.89,
+     13.51
+    ],
+    [
+     31.9,
+     13.51
+    ]
+   ],
+   "weight": 0.22,
+   "color": "$teal"
+  },
+  {
+   "line": [
+    [
+     21.89,
+     14.15
+    ],
+    [
+     31.9,
+     14.15
+    ]
+   ],
+   "weight": 0.22,
+   "color": "$teal"
+  },
+  {
+   "line": [
+    [
+     21.89,
+     14.79
+    ],
+    [
+     31.9,
+     14.79
+    ]
+   ],
+   "weight": 0.36,
+   "color": "$blue"
+  },
+  {
+   "line": [
+    [
+     42.54,
+     12.87
+    ],
+    [
+     52.04,
+     12.87
+    ]
+   ],
+   "weight": 0.36,
+   "color": "$blue"
+  },
+  {
+   "line": [
+    [
+     42.54,
+     13.51
+    ],
+    [
+     52.04,
+     13.51
+    ]
+   ],
+   "weight": 0.22,
+   "color": "$teal"
+  },
+  {
+   "line": [
+    [
+     42.54,
+     14.15
+    ],
+    [
+     52.04,
+     14.15
+    ]
+   ],
+   "weight": 0.22,
+   "color": "$teal"
+  },
+  {
+   "line": [
+    [
+     42.54,
+     14.79
+    ],
+    [
+     52.04,
+     14.79
+    ]
+   ],
+   "weight": 0.36,
+   "color": "$blue"
+  },
+  {
+   "curve": [
+    [
+     19.89,
+     18.75
+    ],
+    [
+     21.14,
+     20.31
+    ],
+    [
+     21.58,
+     21.56
+    ],
+    [
+     21.64,
+     23.75
+    ]
+   ],
+   "weight": 1.0625,
+   "color": "$blue"
+  },
+  {
+   "line": [
+    [
+     36.03,
+     19.38
+    ],
+    [
+     35.53,
+     23.75
+    ]
+   ],
+   "weight": 1.0625,
+   "color": "$blue"
+  },
+  {
+   "curve": [
+    [
+     52.23,
+     17.81
+    ],
+    [
+     50.04,
+     19.69
+    ],
+    [
+     49.1,
+     21.56
+    ],
+    [
+     48.98,
+     23.75
+    ]
+   ],
+   "weight": 1.0625,
+   "color": "$blue"
+  },
+  {
+   "line": [
+    [
+     67.43,
+     10.81
+    ],
+    [
+     67.43,
+     23.13
+    ],
+    [
+     66.3,
+     24.69
+    ]
+   ],
+   "weight": 1,
+   "color": "$teal"
+  },
+  {
+   "ring": [
+    63.37,
+    27
+   ],
+   "r": 5.3,
+   "weight": 0.75,
+   "color": "$teal"
+  },
+  {
+   "box": [
+    2.5,
+    7.63,
+    7.3,
+    3.3
+   ],
+   "fill": "$purple",
+   "color": "$purple",
+   "radius": 1.1,
+   "free": true
+  },
+  {
+   "text": "TRIG",
+   "at": [
+    6.16,
+    9.28
+   ],
+   "cap": 1.8,
+   "length": 4.5,
+   "color": "$paper"
+  },
+  {
+   "box": [
+    14.51,
+    4.56,
+    9.4,
+    3.4
+   ],
+   "fill": "$blue",
+   "color": "$blue",
+   "radius": 1.1,
+   "free": true
+  },
+  {
+   "text": "TIMBRE",
+   "at": [
+    19.2,
+    6.25
+   ],
+   "cap": 1.8,
+   "length": 7.1,
+   "color": "$paper"
+  },
+  {
+   "box": [
+    32.53,
+    4.56,
+    9.4,
+    3.4
+   ],
+   "fill": "$blue",
+   "color": "$blue",
+   "radius": 1.1,
+   "free": true
+  },
+  {
+   "text": "DECAY",
+   "at": [
+    37.22,
+    6.25
+   ],
+   "cap": 1.8,
+   "length": 6.4,
+   "color": "$paper"
+  },
+  {
+   "box": [
+    50.29,
+    4.56,
+    9.4,
+    3.4
+   ],
+   "fill": "$blue",
+   "color": "$blue",
+   "radius": 1.1,
+   "free": true
+  },
+  {
+   "text": "NOISE",
+   "at": [
+    54.98,
+    6.25
+   ],
+   "cap": 1.8,
+   "length": 6.3,
+   "color": "$paper"
+  },
+  {
+   "box": [
+    63.11,
+    7.63,
+    7.3,
+    3.3
+   ],
+   "fill": "$teal",
+   "color": "$teal",
+   "radius": 1.1,
+   "free": true
+  },
+  {
+   "text": "OUT",
+   "at": [
+    66.74,
+    9.28
+   ],
+   "cap": 1.8,
+   "length": 4.3,
+   "color": "$paper"
+  },
+  {
+   "box": [
+    28.6,
+    0.95,
+    14.3,
+    3.35
+   ],
+   "fill": "$teal",
+   "color": "$teal",
+   "radius": 1.1,
+   "free": true
+  },
+  {
+   "text": "HI-HAT",
+   "at": [
+    35.7,
+    2.65
+   ],
+   "cap": 2.3,
+   "length": 11.6,
+   "color": "$paper"
+  },
+  {
+   "text": "MOSAIC",
+   "at": [
+    35.6,
+    37.3
+   ],
+   "cap": 2.9,
+   "length": 15.8,
+   "color": "$grey"
+  }
+ ]
+}

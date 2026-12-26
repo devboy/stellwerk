@@ -1,0 +1,151 @@
+{
+  "id": "black-noise/pipe-s",
+  "manufacturer": "Black Noise",
+  "model": "PIPE-S",
+  "aliases": [
+    "PIPE - S",
+    "Pipe-S"
+  ],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 20,
+  "description": "Carries eight patch points over a shielded network cable to a second PIPE, so two cases or two far rows are linked by one lead. Three passive multiples behind it can be switched off with jumpers.",
+  "does": [
+    "connection",
+    "utility"
+  ],
+  "passive": true,
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.85
+    },
+    {
+      "x": 63.95,
+      "y": 2.85
+    },
+    {
+      "x": 7.4,
+      "y": 36.8
+    },
+    {
+      "x": 63.95,
+      "y": 36.8
+    }
+  ],
+  "ports": [
+    {
+      "id": "io1",
+      "label": "Jack 1",
+      "xMm": 27.07,
+      "yMm": 14.12,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 45,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "io2",
+      "label": "Jack 2",
+      "xMm": 39.14,
+      "yMm": 14.12,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 130,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "io3",
+      "label": "Jack 3",
+      "xMm": 51.14,
+      "yMm": 14.12,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 150,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "io4",
+      "label": "Jack 4",
+      "xMm": 63.33,
+      "yMm": 14.12,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 45,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "io5",
+      "label": "Jack 5",
+      "xMm": 27.07,
+      "yMm": 25.62,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 45,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "io6",
+      "label": "Jack 6",
+      "xMm": 39.14,
+      "yMm": 25.62,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 10,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "io7",
+      "label": "Jack 7",
+      "xMm": 51.14,
+      "yMm": 25.62,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 130,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "io8",
+      "label": "Jack 8",
+      "xMm": 63.33,
+      "yMm": 25.62,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 135,
+      "nutColor": "#dcb862"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://blacknoisemodular.com/products/pipe-s",
+      "label": "Maker product page: 14 HP, Intellijel 1U, 20 mm deep, current, front picture"
+    },
+    {
+      "url": "https://web.archive.org/web/20251015075010/https://blacknoisemodular.com/products/pipe-s",
+      "label": "Archived copy of the maker product page: functions and specifications"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BlackNoiseModular/Eurorack/main/PIPE-S/BLACK-NOISE_PIPE-S_User-Manual_V1.0.pdf",
+      "label": "Maker manual: passive, the multiples and their jumpers"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -276,6 +276,7 @@
       "label": "RETURN 1 H/L",
       "xMm": 6.75,
       "yMm": 35.69,
+      "turnDeg": 8,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -290,6 +291,7 @@
       "label": "RETURN 2 H/L",
       "xMm": 6.75,
       "yMm": 73.41,
+      "turnDeg": 42,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

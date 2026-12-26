@@ -1,0 +1,253 @@
+{
+  "variants": {
+    "synthrotek/unibuffer-1u/black": {
+      "panel": "#18181a",
+      "ink": "#f0f0ee",
+      "finish": "powder"
+    },
+    "synthrotek/unibuffer-1u/metal": {
+      "panel": "#c9cacc",
+      "ink": "#141414",
+      "finish": "brushed"
+    }
+  },
+  "title": {
+    "at": [
+      0.7,
+      19
+    ],
+    "cap": 1
+  },
+  "sign": {
+    "at": [
+      0.7,
+      21
+    ],
+    "cap": 1
+  },
+  "screwStyle": "notch",
+  "type": {
+    "all": {
+      "weight": 800
+    }
+  },
+  "name": "",
+  "maker": "",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        89.88,
+        9.0,
+        9.54,
+        9.53
+      ],
+      "fill": "$ink",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "box": [
+        45.35,
+        21.2,
+        9.53,
+        9.53
+      ],
+      "fill": "$ink",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "box": [
+        60.22,
+        21.2,
+        9.53,
+        9.53
+      ],
+      "fill": "$ink",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "box": [
+        75.02,
+        21.2,
+        9.53,
+        9.53
+      ],
+      "fill": "$ink",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "box": [
+        89.95,
+        21.2,
+        9.53,
+        9.53
+      ],
+      "fill": "$ink",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "line": [
+        [
+          50.08,
+          25.93
+        ],
+        [
+          94.68,
+          25.93
+        ]
+      ],
+      "weight": "rule"
+    },
+    {
+      "line": [
+        [
+          13.62,
+          14.0
+        ],
+        [
+          15.88,
+          14.0
+        ]
+      ],
+      "weight": "heavy"
+    },
+    {
+      "line": [
+        [
+          14.75,
+          12.87
+        ],
+        [
+          14.75,
+          15.13
+        ]
+      ],
+      "weight": "heavy"
+    },
+    {
+      "line": [
+        [
+          28.55,
+          14.0
+        ],
+        [
+          30.82,
+          14.0
+        ]
+      ],
+      "weight": "heavy"
+    },
+    {
+      "line": [
+        [
+          29.68,
+          12.87
+        ],
+        [
+          29.68,
+          15.13
+        ]
+      ],
+      "weight": "heavy"
+    },
+    {
+      "line": [
+        [
+          43.48,
+          14.0
+        ],
+        [
+          45.75,
+          14.0
+        ]
+      ],
+      "weight": "heavy"
+    },
+    {
+      "line": [
+        [
+          44.62,
+          12.87
+        ],
+        [
+          44.62,
+          15.13
+        ]
+      ],
+      "weight": "heavy"
+    },
+    {
+      "text": "Synthrotek",
+      "at": [
+        51.15,
+        4.4
+      ],
+      "cap": 2.3,
+      "length": 16
+    },
+    {
+      "text": "UNITY",
+      "at": [
+        72.48,
+        10.8
+      ],
+      "cap": 2.6,
+      "length": 11.8
+    },
+    {
+      "text": "GAIN",
+      "at": [
+        72.48,
+        13.8
+      ],
+      "cap": 2.6,
+      "length": 9.2
+    },
+    {
+      "text": "MIXER",
+      "at": [
+        72.48,
+        16.87
+      ],
+      "cap": 2.6,
+      "length": 11.8
+    },
+    {
+      "text": "BUFF",
+      "at": [
+        27.95,
+        24.47
+      ],
+      "cap": 2.6,
+      "length": 9.6
+    },
+    {
+      "text": "MULT",
+      "at": [
+        27.95,
+        27.47
+      ],
+      "cap": 2.6,
+      "length": 10.2
+    },
+    {
+      "text": "IN",
+      "at": [
+        7.62,
+        32.13
+      ],
+      "cap": 1.8,
+      "length": 2.8
+    }
+  ]
+}

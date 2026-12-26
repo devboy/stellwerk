@@ -229,6 +229,7 @@
       "label": "Stage 1 slide / off / on",
       "xMm": 5.76,
       "yMm": 27.03,
+      "turnDeg": 5,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -245,6 +246,7 @@
       "label": "Stage 2 slide / off / on",
       "xMm": 17.43,
       "yMm": 27.03,
+      "turnDeg": 52,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -261,6 +263,7 @@
       "label": "Stage 3 slide / off / on",
       "xMm": 29.29,
       "yMm": 27.03,
+      "turnDeg": 45,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -277,6 +280,7 @@
       "label": "Stage 4 slide / off / on",
       "xMm": 41.53,
       "yMm": 27.03,
+      "turnDeg": 45,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -293,6 +297,7 @@
       "label": "Stage 5 slide / off / on",
       "xMm": 53.48,
       "yMm": 27.03,
+      "turnDeg": 28,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -309,6 +314,7 @@
       "label": "Stage 6 slide / off / on",
       "xMm": 65.63,
       "yMm": 27.03,
+      "turnDeg": 28,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -325,6 +331,7 @@
       "label": "Stage 7 slide / off / on",
       "xMm": 77.68,
       "yMm": 27.03,
+      "turnDeg": 5,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -341,6 +348,7 @@
       "label": "Stage 8 slide / off / on",
       "xMm": 89.73,
       "yMm": 27.03,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

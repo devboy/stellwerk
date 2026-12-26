@@ -1,0 +1,62 @@
+{
+  "variants": {
+    "koma-elektronik/fm-radius": {
+      "panel": "#101013",
+      "ink": "#f4f4f2",
+      "finish": "satin",
+      "hole": "#000000"
+    }
+  },
+  "name": "FM RADIUS",
+  "maker": "",
+  "title": {
+    "at": [
+      20.35,
+      3.2
+    ],
+    "cap": 3,
+    "length": 17.8
+  },
+  "screwStyle": "slot",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        1.15,
+        29.35,
+        12.75,
+        3.2
+      ],
+      "radius": 1.6,
+      "fill": "$ink",
+      "color": "$ink",
+      "free": true
+    },
+    {
+      "text": "CHAOS",
+      "at": [
+        7.5,
+        30.95
+      ],
+      "cap": 2.2,
+      "length": 8.6,
+      "color": "$panel"
+    },
+    {
+      "box": [
+        18.75,
+        27.3,
+        3.2,
+        3.2
+      ],
+      "fill": "$hole",
+      "color": "$hole",
+      "free": true
+    }
+  ]
+}

@@ -950,6 +950,7 @@
       "label": "ORDER",
       "xMm": 147.53,
       "yMm": 42.76,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

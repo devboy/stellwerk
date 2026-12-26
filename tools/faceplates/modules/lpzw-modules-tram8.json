@@ -1,0 +1,418 @@
+{
+  "variants": {
+    "lpzw-modules/tram8": {
+      "panel": "#d6d8da",
+      "ink": "#1b1b1d",
+      "green": "#17993a",
+      "blue": "#2b9ad3",
+      "red": "#d8121e",
+      "leaf": "#5ca83c",
+      "sky": "#4fb4da",
+      "finish": "brushed"
+    }
+  },
+  "name": "",
+  "maker": "",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "title": {
+    "at": [
+      50.8,
+      38.25
+    ],
+    "cap": 0.5
+  },
+  "sign": {
+    "at": [
+      52.4,
+      38.25
+    ],
+    "cap": 0.5
+  },
+  "screwStyle": "slot",
+  "leds": [
+    {
+      "x": 17.43,
+      "y": 20.08,
+      "d": 2.97,
+      "color": "#f4f4f2"
+    },
+    {
+      "x": 28.51,
+      "y": 20.08,
+      "d": 2.97,
+      "color": "#f4f4f2"
+    },
+    {
+      "x": 39.53,
+      "y": 20.08,
+      "d": 2.97,
+      "color": "#f4f4f2"
+    },
+    {
+      "x": 50.61,
+      "y": 20.08,
+      "d": 2.97,
+      "color": "#f4f4f2"
+    },
+    {
+      "x": 61.62,
+      "y": 20.08,
+      "d": 2.97,
+      "color": "#f4f4f2"
+    },
+    {
+      "x": 72.7,
+      "y": 20.08,
+      "d": 2.97,
+      "color": "#f4f4f2"
+    },
+    {
+      "x": 83.72,
+      "y": 20.08,
+      "d": 2.97,
+      "color": "#f4f4f2"
+    },
+    {
+      "x": 94.8,
+      "y": 20.08,
+      "d": 2.97,
+      "color": "#f4f4f2"
+    },
+    {
+      "x": 2.98,
+      "y": 20.08,
+      "d": 2.97,
+      "color": "#f4f4f2"
+    }
+  ],
+  "print": [
+    {
+      "ring": [
+        5.44,
+        13.37
+      ],
+      "r": 4.58,
+      "fill": "$red",
+      "color": "$red"
+    },
+    {
+      "box": [
+        12.7,
+        8.65,
+        9.46,
+        9.43
+      ],
+      "radius": 0.13,
+      "free": true,
+      "fill": "$green",
+      "color": "$green"
+    },
+    {
+      "box": [
+        12.7,
+        22.15,
+        9.46,
+        9.49
+      ],
+      "radius": 0.13,
+      "free": true,
+      "fill": "$blue",
+      "color": "$blue"
+    },
+    {
+      "text": "1",
+      "at": [
+        20.15,
+        20.08
+      ],
+      "cap": 1.94,
+      "weight": 800
+    },
+    {
+      "box": [
+        23.78,
+        8.65,
+        9.46,
+        9.43
+      ],
+      "radius": 0.13,
+      "free": true,
+      "fill": "$green",
+      "color": "$green"
+    },
+    {
+      "box": [
+        23.78,
+        22.15,
+        9.46,
+        9.49
+      ],
+      "radius": 0.13,
+      "free": true,
+      "fill": "$blue",
+      "color": "$blue"
+    },
+    {
+      "text": "2",
+      "at": [
+        31.23,
+        20.08
+      ],
+      "cap": 1.94,
+      "weight": 800
+    },
+    {
+      "box": [
+        34.8,
+        8.65,
+        9.46,
+        9.43
+      ],
+      "radius": 0.13,
+      "free": true,
+      "fill": "$green",
+      "color": "$green"
+    },
+    {
+      "box": [
+        34.8,
+        22.15,
+        9.46,
+        9.49
+      ],
+      "radius": 0.13,
+      "free": true,
+      "fill": "$blue",
+      "color": "$blue"
+    },
+    {
+      "text": "3",
+      "at": [
+        42.25,
+        20.08
+      ],
+      "cap": 1.94,
+      "weight": 800
+    },
+    {
+      "box": [
+        45.88,
+        8.65,
+        9.46,
+        9.43
+      ],
+      "radius": 0.13,
+      "free": true,
+      "fill": "$green",
+      "color": "$green"
+    },
+    {
+      "box": [
+        45.88,
+        22.15,
+        9.46,
+        9.49
+      ],
+      "radius": 0.13,
+      "free": true,
+      "fill": "$blue",
+      "color": "$blue"
+    },
+    {
+      "text": "4",
+      "at": [
+        53.33,
+        20.08
+      ],
+      "cap": 1.94,
+      "weight": 800
+    },
+    {
+      "box": [
+        56.89,
+        8.65,
+        9.46,
+        9.43
+      ],
+      "radius": 0.13,
+      "free": true,
+      "fill": "$green",
+      "color": "$green"
+    },
+    {
+      "box": [
+        56.89,
+        22.15,
+        9.46,
+        9.49
+      ],
+      "radius": 0.13,
+      "free": true,
+      "fill": "$blue",
+      "color": "$blue"
+    },
+    {
+      "text": "5",
+      "at": [
+        64.34,
+        20.08
+      ],
+      "cap": 1.94,
+      "weight": 800
+    },
+    {
+      "box": [
+        67.97,
+        8.65,
+        9.46,
+        9.43
+      ],
+      "radius": 0.13,
+      "free": true,
+      "fill": "$green",
+      "color": "$green"
+    },
+    {
+      "box": [
+        67.97,
+        22.15,
+        9.46,
+        9.49
+      ],
+      "radius": 0.13,
+      "free": true,
+      "fill": "$blue",
+      "color": "$blue"
+    },
+    {
+      "text": "6",
+      "at": [
+        75.42,
+        20.08
+      ],
+      "cap": 1.94,
+      "weight": 800
+    },
+    {
+      "box": [
+        78.99,
+        8.65,
+        9.46,
+        9.43
+      ],
+      "radius": 0.13,
+      "free": true,
+      "fill": "$green",
+      "color": "$green"
+    },
+    {
+      "box": [
+        78.99,
+        22.15,
+        9.46,
+        9.49
+      ],
+      "radius": 0.13,
+      "free": true,
+      "fill": "$blue",
+      "color": "$blue"
+    },
+    {
+      "text": "7",
+      "at": [
+        86.44,
+        20.08
+      ],
+      "cap": 1.94,
+      "weight": 800
+    },
+    {
+      "box": [
+        90.07,
+        8.65,
+        9.46,
+        9.43
+      ],
+      "radius": 0.13,
+      "free": true,
+      "fill": "$green",
+      "color": "$green"
+    },
+    {
+      "box": [
+        90.07,
+        22.15,
+        9.46,
+        9.49
+      ],
+      "radius": 0.13,
+      "free": true,
+      "fill": "$blue",
+      "color": "$blue"
+    },
+    {
+      "text": "8",
+      "at": [
+        97.52,
+        20.08
+      ],
+      "cap": 1.94,
+      "weight": 800
+    },
+    {
+      "text": "MIDI IN",
+      "at": [
+        5.38,
+        7.3
+      ],
+      "cap": 1.87,
+      "length": 5.44,
+      "weight": 800
+    },
+    {
+      "text": "GATE OUT",
+      "at": [
+        17.43,
+        7.43
+      ],
+      "cap": 1.87,
+      "length": 7.0,
+      "weight": 800
+    },
+    {
+      "text": "CV OUT",
+      "at": [
+        17.3,
+        33.0
+      ],
+      "cap": 1.87,
+      "length": 5.31,
+      "weight": 800
+    },
+    {
+      "text": "LEARN",
+      "at": [
+        4.6,
+        31.0
+      ],
+      "cap": 1.87,
+      "length": 4.92,
+      "weight": 800
+    },
+    {
+      "text": "LPZW.TRAM8",
+      "at": [
+        52.74,
+        3.04
+      ],
+      "cap": 1.74,
+      "length": 8.1,
+      "weight": 800
+    }
+  ]
+}

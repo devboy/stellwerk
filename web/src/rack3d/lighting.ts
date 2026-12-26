@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { areaLight, FIRST_LAYER, LAYER_COUNT, LAYERS, type AreaSource } from './areaLighting.ts';
 import { stripLines, type StripLine } from './scenery/fixtures.ts';
 import type { ShadowLayers } from './shadowLayers.ts';
-import type { Point3, WorkspaceLayout } from './workspaceLayout.ts';
+import type { Bounds3, Point3, WorkspaceLayout } from './workspaceLayout.ts';
 
 /** Somewhere else for the key light and what it is to light there; `part` is how far it has got, from 0 to 1. */
 export type KeyPlace = {
@@ -13,8 +13,11 @@ export type KeyPlace = {
   size?: number;
 };
 
-/** What the sources are aimed at: the middle of all that stands, and by how much it is larger than one rack. */
-export type Lit = { middle: Point3; beyond: number };
+/**
+ * What the sources are aimed at. The lamps are made for one thing, at `own`, and stay on it however much comes to stand
+ * beside it; `added` is what else takes part of the desk, and `middle` the middle of all of it, which shadows cover.
+ */
+export type Lit = { own: Bounds3; added: Bounds3 | null; middle: Point3 };
 
 /**
  * The three broad sources that light the rack, and the shadows they cast. Nothing here knows the camera: shadows are
@@ -43,8 +46,8 @@ const AMBIENT = {
   bias: -0.0002,
 };
 const LAYERS_PER_FRAME = 4;
-/** At this much more than one rack, the key light falls on all of it alike. */
-const EVEN_BEYOND = 700;
+/** How far beside and behind what was added the key light still lights alike. */
+const AROUND_ADDED = 250;
 /** One full rack casts fewer shadows than this. With more, half as many layers a frame keep movements smooth, and shadows trail a little longer. */
 const MORE_THAN_A_RACK = 900;
 
@@ -68,6 +71,7 @@ const ORDER = (Object.keys(LAYERS) as AreaSource[])
 
 export function createRackLighting(layout: WorkspaceLayout, lit: Lit, shadows: ShadowLayers): RackLighting {
   const focus = new THREE.Vector3(),
+    middle = new THREE.Vector3(),
     keyHome = new THREE.Vector3(),
     overheadTarget = new THREE.Vector3();
   let lines: StripLine[] = [];
@@ -102,12 +106,21 @@ export function createRackLighting(layout: WorkspaceLayout, lit: Lit, shadows: S
   };
   let next = 0,
     stale = LAYER_COUNT;
-  const arrange = (layout: WorkspaceLayout, { middle, beyond }: Lit) => {
+  const arrange = (layout: WorkspaceLayout, { own, added, middle: of }: Lit) => {
     const { floorY, room } = layout;
     stale = LAYER_COUNT;
-    focus.set(middle.x, middle.y, middle.z);
+    focus.set((own.min.x + own.max.x) / 2, (own.min.y + own.max.y) / 2, (own.min.z + own.max.z) / 2);
+    middle.set(of.x, of.y, of.z);
     lines = stripLines(layout);
-    even = THREE.MathUtils.clamp(beyond / EVEN_BEYOND, 0, 1);
+    even = added ? 1 : 0;
+    areaLight.keyOwn[0]!.set(own.min.x, own.min.z, own.max.x, own.max.z);
+    if (added)
+      areaLight.keyAdded[0]!.set(
+        added.min.x - AROUND_ADDED,
+        added.min.z - AROUND_ADDED,
+        added.max.x + AROUND_ADDED,
+        added.max.z + AROUND_ADDED,
+      );
     keyHome.set(focus.x - 1650, room.ceilingY - 200, focus.z + 1000);
     overheadTarget.set(focus.x, floorY, focus.z + 350);
     lightKey();
@@ -123,7 +136,7 @@ export function createRackLighting(layout: WorkspaceLayout, lit: Lit, shadows: S
         .set((u - 0.5) * 2, v - 0.5, v - 0.5)
         .multiplyScalar(KEY.spread * size)
         .add(keyAt);
-      camera.lookAt(keyOnto);
+      camera.lookAt(led ? keyOnto : middle);
     },
     overhead(index, camera, sample) {
       const [u] = sequence(index),
@@ -142,8 +155,8 @@ export function createRackLighting(layout: WorkspaceLayout, lit: Lit, shadows: S
         Math.sqrt(1 - radius * radius),
         Math.sin(angle) * radius,
       );
-      camera.position.copy(direction).multiplyScalar(AMBIENT.distance).add(focus);
-      camera.lookAt(focus);
+      camera.position.copy(direction).multiplyScalar(AMBIENT.distance).add(middle);
+      camera.lookAt(middle);
       sample.set(...direction.toArray(), 0);
     },
   };

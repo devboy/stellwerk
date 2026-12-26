@@ -60,7 +60,7 @@ export function openStage(host: HTMLElement, gear: Gear, values: GearValues, onR
     );
   for (const _ of room.arrange(
     planWorkspace(bounds),
-    { middle: bounds.getCenter(new THREE.Vector3()), beyond: 0 },
+    { own: bounds, added: null, middle: bounds.getCenter(new THREE.Vector3()) },
     true,
   ));
   room.follow();

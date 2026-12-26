@@ -1,0 +1,159 @@
+{
+  "id": "black-noise/dual-rectifier-ii-s",
+  "manufacturer": "Black Noise",
+  "model": "Dual Rectifier II - S",
+  "aliases": [
+    "Dual Rectifier II-S",
+    "DRII - S",
+    "DRII-S"
+  ],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 39.65,
+  "depthMm": 20,
+  "description": "A positive and a negative rectifier, each giving an inverted, a half-wave and a full-wave version of its input. The first inverted signal feeds the second input until it is patched.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 5,
+    "minus12Ma": 3,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://blacknoisemodular.com/products/dual-rectifier-ii-s",
+    "label": "Maker product page: +12V 5 mA, -12V 3 mA"
+  },
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.85
+    },
+    {
+      "x": 43.3,
+      "y": 2.85
+    },
+    {
+      "x": 7.4,
+      "y": 36.8
+    },
+    {
+      "x": 43.3,
+      "y": 36.8
+    }
+  ],
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 7.51,
+      "yMm": 14.06,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 180,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "inv1",
+      "label": "Inv 1",
+      "xMm": 19.07,
+      "yMm": 14.06,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 45,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "half1",
+      "label": "H-R 1",
+      "xMm": 31.45,
+      "yMm": 14.06,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 145,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "full1",
+      "label": "F-R 1",
+      "xMm": 43.14,
+      "yMm": 14.06,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 45,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 7.51,
+      "yMm": 25.5,
+      "direction": "in",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 50,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "inv2",
+      "label": "Inv 2",
+      "xMm": 19.07,
+      "yMm": 25.5,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 0,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "half2",
+      "label": "H-R 2",
+      "xMm": 31.45,
+      "yMm": 25.5,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 40,
+      "nutColor": "#dcb862"
+    },
+    {
+      "id": "full2",
+      "label": "F-R 2",
+      "xMm": 43.14,
+      "yMm": 25.5,
+      "direction": "out",
+      "diameterMm": 7.8,
+      "signal": "audio/CV",
+      "nut": "slotted",
+      "turnDeg": 40,
+      "nutColor": "#dcb862"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://blacknoisemodular.com/products/dual-rectifier-ii-s",
+      "label": "Maker product page: 10 HP, Intellijel 1U, 20 mm deep, current, front picture"
+    },
+    {
+      "url": "https://web.archive.org/web/20251015085901/https://blacknoisemodular.com/products/dual-rectifier-ii-s",
+      "label": "Archived copy of the maker product page: functions and specifications"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BlackNoiseModular/Eurorack/main/DRII-S/BLACK-NOISE_DRII-S_User-Manual_V1.pdf",
+      "label": "Maker manual: jacks and normalling"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "oxi-instruments/oxi-one-mkii.front": {
+      "panel": "#1d1e21",
+      "ink": "#e9ebed",
+      "key": "#111215",
+      "blue": "#aec2d8",
+      "turq": "#31aac6",
+      "rim": "#525d6c",
+      "finish": "anodised"
+    }
+  },
+  "title": false,
+  "sign": { "at": [27.2, 9.6], "cap": 3.4 },
+  "type": { "all": { "weight": 650 } },
+  "parts": [],
+  "print": [{ "text": "ONE", "at": [363.1, 9.6], "cap": 3.4 }]
+}

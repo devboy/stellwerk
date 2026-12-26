@@ -1,0 +1,386 @@
+{
+ "variants": {
+  "mosaic/four-channel-mixer": {
+   "panel": "#1b1a1c",
+   "ink": "#f2f2f2",
+   "paper": "#ffffff",
+   "grey": "#97979a",
+   "teal": "#2ea394",
+   "blue": "#74b8e8",
+   "purple": "#9c95c6",
+   "green": "#3fdc45",
+   "finish": "satin"
+  },
+  "mosaic/four-channel-mixer/white": {
+   "panel": "#fdfdfd",
+   "ink": "#3a3a3c",
+   "paper": "#ffffff",
+   "grey": "#97979a",
+   "teal": "#2ea394",
+   "blue": "#74b8e8",
+   "purple": "#9c95c6",
+   "green": "#3fdc45",
+   "finish": "satin"
+  }
+ },
+ "name": "",
+ "maker": "",
+ "title": {
+  "at": [
+   0.6,
+   20
+  ],
+  "cap": 0.6
+ },
+ "sign": {
+  "at": [
+   0.6,
+   22
+  ],
+  "cap": 0.6
+ },
+ "screwStyle": "slot",
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "line": [
+    [
+     8.44,
+     13.88
+    ],
+    [
+     61.61,
+     13.88
+    ]
+   ],
+   "weight": 1.75,
+   "color": "$teal"
+  },
+  {
+   "line": [
+    [
+     8.44,
+     13.88
+    ],
+    [
+     61.61,
+     13.88
+    ]
+   ],
+   "weight": 0.625,
+   "color": "$blue"
+  },
+  {
+   "line": [
+    [
+     9.38,
+     18.75
+    ],
+    [
+     9.2,
+     23.75
+    ]
+   ],
+   "weight": 1.0625,
+   "color": "$teal"
+  },
+  {
+   "line": [
+    [
+     22.77,
+     18.75
+    ],
+    [
+     22.21,
+     23.75
+    ]
+   ],
+   "weight": 1.0625,
+   "color": "$teal"
+  },
+  {
+   "curve": [
+    [
+     38.28,
+     17.5
+    ],
+    [
+     35.97,
+     19.06
+    ],
+    [
+     35.47,
+     20.94
+    ],
+    [
+     35.47,
+     23.75
+    ]
+   ],
+   "weight": 1.0625,
+   "color": "$teal"
+  },
+  {
+   "curve": [
+    [
+     55.98,
+     16.38
+    ],
+    [
+     52.86,
+     17.81
+    ],
+    [
+     50.67,
+     20.63
+    ],
+    [
+     48.48,
+     23.13
+    ]
+   ],
+   "weight": 1.0625,
+   "color": "$teal"
+  },
+  {
+   "line": [
+    [
+     59.24,
+     18.13
+    ],
+    [
+     59.24,
+     21.88
+    ]
+   ],
+   "weight": 0.625,
+   "color": "$teal"
+  },
+  {
+   "line": [
+    [
+     60.86,
+     18.13
+    ],
+    [
+     60.86,
+     21.88
+    ]
+   ],
+   "weight": 0.625,
+   "color": "$teal"
+  },
+  {
+   "line": [
+    [
+     62.55,
+     18.13
+    ],
+    [
+     62.55,
+     21.88
+    ]
+   ],
+   "weight": 0.625,
+   "color": "$teal"
+  },
+  {
+   "line": [
+    [
+     64.18,
+     18.13
+    ],
+    [
+     64.18,
+     21.88
+    ]
+   ],
+   "weight": 0.625,
+   "color": "$teal"
+  },
+  {
+   "ring": [
+    61.74,
+    26.81
+   ],
+   "r": 5.2,
+   "weight": 0.75,
+   "color": "$teal"
+  },
+  {
+   "box": [
+    1.25,
+    21.56,
+    3.7,
+    3.7
+   ],
+   "fill": "$teal",
+   "color": "$teal",
+   "radius": 1.85,
+   "free": true
+  },
+  {
+   "text": "1",
+   "at": [
+    3.1,
+    23.41
+   ],
+   "cap": 2,
+   "length": 0.6,
+   "color": "$paper"
+  },
+  {
+   "box": [
+    14.39,
+    21.56,
+    3.7,
+    3.7
+   ],
+   "fill": "$teal",
+   "color": "$teal",
+   "radius": 1.85,
+   "free": true
+  },
+  {
+   "text": "2",
+   "at": [
+    16.23,
+    23.41
+   ],
+   "cap": 2,
+   "length": 1.1,
+   "color": "$paper"
+  },
+  {
+   "box": [
+    27.46,
+    21.56,
+    3.7,
+    3.7
+   ],
+   "fill": "$teal",
+   "color": "$teal",
+   "radius": 1.85,
+   "free": true
+  },
+  {
+   "text": "3",
+   "at": [
+    29.31,
+    23.41
+   ],
+   "cap": 2,
+   "length": 1.1,
+   "color": "$paper"
+  },
+  {
+   "box": [
+    40.6,
+    21.56,
+    3.7,
+    3.7
+   ],
+   "fill": "$teal",
+   "color": "$teal",
+   "radius": 1.85,
+   "free": true
+  },
+  {
+   "text": "4",
+   "at": [
+    42.44,
+    23.41
+   ],
+   "cap": 2,
+   "length": 1.3,
+   "color": "$paper"
+  },
+  {
+   "box": [
+    66.12,
+    21.56,
+    3.7,
+    3.7
+   ],
+   "fill": "$teal",
+   "color": "$teal",
+   "radius": 1.85,
+   "free": true
+  },
+  {
+   "box": [
+    16.5,
+    0.95,
+    37.9,
+    3.35
+   ],
+   "fill": "$teal",
+   "color": "$teal",
+   "radius": 1.1,
+   "free": true
+  },
+  {
+   "text": "FOUR CHANNEL MIXER",
+   "at": [
+    35.4,
+    2.65
+   ],
+   "cap": 2.3,
+   "length": 35.3,
+   "color": "$paper"
+  },
+  {
+   "text": "MOSAIC",
+   "at": [
+    35.6,
+    37.3
+   ],
+   "cap": 2.9,
+   "length": 15.8,
+   "color": "$grey"
+  },
+  {
+   "line": [
+    [
+     67.12,
+     24.25
+    ],
+    [
+     68.68,
+     22.69
+    ]
+   ],
+   "weight": 0.5,
+   "color": "$paper"
+  },
+  {
+   "line": [
+    [
+     67.62,
+     22.63
+    ],
+    [
+     68.74,
+     22.63
+    ],
+    [
+     68.74,
+     23.75
+    ]
+   ],
+   "weight": 0.5,
+   "color": "$paper"
+  }
+ ]
+}

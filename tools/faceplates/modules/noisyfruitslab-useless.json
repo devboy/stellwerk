@@ -1,0 +1,76 @@
+{
+ "variants": {
+  "noisyfruitslab/useless": {
+   "panel": "#0c0c0e",
+   "ink": "#f0f0ee",
+   "blue": "#2f6fc4",
+   "finish": "satin"
+  }
+ },
+ "name": "",
+ "maker": "",
+ "title": {
+  "at": [
+   5,
+   33
+  ],
+  "cap": 1
+ },
+ "sign": {
+  "at": [
+   5,
+   9
+  ],
+  "cap": 1
+ },
+ "screwStyle": "slot",
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "line": [
+    [
+     4.3,
+     19
+    ],
+    [
+     5,
+     19.65
+    ],
+    [
+     5.7,
+     19
+    ]
+   ],
+   "weight": "frame",
+   "color": "$blue"
+  },
+  {
+   "line": [
+    [
+     4.3,
+     20.6
+    ],
+    [
+     5,
+     21.25
+    ],
+    [
+     5.7,
+     20.6
+    ]
+   ],
+   "weight": "frame",
+   "color": "$blue"
+  }
+ ]
+}

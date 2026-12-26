@@ -772,6 +772,7 @@
       "physicalType": "toggle",
       "xMm": 88.1,
       "yMm": 26.0,
+      "turnDeg": 30,
       "diameterMm": 8,
       "options": [
         "saw",
@@ -787,6 +788,7 @@
       "physicalType": "toggle",
       "xMm": 181.8,
       "yMm": 26.0,
+      "turnDeg": 30,
       "diameterMm": 8,
       "options": [
         "saw",

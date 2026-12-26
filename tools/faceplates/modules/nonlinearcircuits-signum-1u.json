@@ -1,0 +1,150 @@
+{
+  "variants": {
+    "nonlinearcircuits/signum-1u/white": {
+      "panel": "#f3f3f2",
+      "ink": "#96601c",
+      "finish": "satin",
+      "lampRed": "#e8a9a4",
+      "lampGreen": "#8fdc84"
+    },
+    "nonlinearcircuits/signum-1u/black": {
+      "panel": "#14161c",
+      "ink": "#c9a25a",
+      "finish": "satin",
+      "lampRed": "#e8a9a4",
+      "lampGreen": "#8fdc84"
+    }
+  },
+  "title": {
+    "at": [
+      0.7,
+      19
+    ],
+    "cap": 1
+  },
+  "sign": {
+    "at": [
+      0.7,
+      21
+    ],
+    "cap": 1
+  },
+  "screwStyle": "hole",
+  "type": {
+    "all": {
+      "weight": 500
+    }
+  },
+  "name": "",
+  "maker": "",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "ring": [
+        7.61,
+        3.01
+      ],
+      "r": 2.15
+    },
+    {
+      "ring": [
+        7.61,
+        36.61
+      ],
+      "r": 2.15
+    },
+    {
+      "ring": [
+        22.82,
+        3.01
+      ],
+      "r": 2.15
+    },
+    {
+      "ring": [
+        22.82,
+        36.61
+      ],
+      "r": 2.15
+    },
+    {
+      "box": [
+        14.27,
+        17.51,
+        1.98,
+        4.76
+      ],
+      "fill": "$ink",
+      "radius": 0,
+      "free": true
+    },
+    {
+      "box": [
+        21.71,
+        21.87,
+        6.98,
+        6.98
+      ],
+      "fill": "$ink",
+      "radius": 0,
+      "free": true
+    },
+    {
+      "text": "SIGNUM",
+      "at": [
+        15.22,
+        7.77
+      ],
+      "cap": 2.5,
+      "length": 14.3,
+      "weight": 500
+    },
+    {
+      "text": "SWITCH",
+      "at": [
+        5.23,
+        19.97
+      ],
+      "cap": 1.45,
+      "length": 7.6
+    },
+    {
+      "text": "OUT",
+      "at": [
+        25.2,
+        19.97
+      ],
+      "cap": 1.45,
+      "length": 3.7
+    },
+    {
+      "box": [
+        5.28,
+        11.6,
+        1.8,
+        6.7
+      ],
+      "fill": "$lampRed",
+      "color": "$lampRed",
+      "radius": 0.9,
+      "free": true
+    },
+    {
+      "box": [
+        23.27,
+        11.6,
+        1.8,
+        6.7
+      ],
+      "fill": "$lampGreen",
+      "color": "$lampGreen",
+      "radius": 0.9,
+      "free": true
+    }
+  ]
+}

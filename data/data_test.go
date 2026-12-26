@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/devboy/stellwerk/internal/modulargridcsv"
 	"github.com/devboy/stellwerk/internal/project"
 )
 
@@ -133,6 +134,20 @@ func TestEveryLibraryModuleSaysWhatItDoes(t *testing.T) {
 		if err := project.ValidateDefinition(module); err != nil {
 			t.Error(err)
 		}
+	}
+}
+
+func TestOtherNamesLeadToOneModule(t *testing.T) {
+	modules, err := Library()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var shared []modulargridcsv.Sharing
+	if err := read("library/shared-names.json", &shared); err != nil {
+		t.Fatal(err)
+	}
+	for _, problem := range modulargridcsv.CheckAliases(modulargridcsv.KnownModules(modules), shared) {
+		t.Errorf("data/library/shared-names.json: %s", problem)
 	}
 }
 

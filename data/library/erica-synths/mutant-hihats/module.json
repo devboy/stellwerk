@@ -200,6 +200,7 @@
       "label": "Exclusive mode",
       "xMm": 32.93,
       "yMm": 69.17,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -215,6 +216,7 @@
       "label": "FILTER",
       "xMm": 32.93,
       "yMm": 89.33,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

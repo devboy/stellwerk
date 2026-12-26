@@ -34,12 +34,14 @@ type PortLook struct {
 	YMM         *float64 `json:"yMm,omitempty" yaml:"yMm,omitempty"`
 }
 
-// SkirtLook is how a skirt differs on a faceplate: its colours, and how ribbed its rim is.
+// SkirtLook is how a skirt differs on a faceplate. One with a colour and the share of the knob gives a skirt to a
+// control that has none.
 type SkirtLook struct {
-	Color string `json:"color,omitempty" yaml:"color,omitempty"`
-	Ink   string `json:"ink,omitempty" yaml:"ink,omitempty"`
-	Dot   string `json:"dot,omitempty" yaml:"dot,omitempty"`
-	Ribs  int    `json:"ribs,omitempty" yaml:"ribs,omitempty"`
+	Color string  `json:"color,omitempty" yaml:"color,omitempty"`
+	Knob  float64 `json:"knob,omitempty" yaml:"knob,omitempty"`
+	Ink   string  `json:"ink,omitempty" yaml:"ink,omitempty"`
+	Dot   string  `json:"dot,omitempty" yaml:"dot,omitempty"`
+	Ribs  int     `json:"ribs,omitempty" yaml:"ribs,omitempty"`
 }
 
 // ControlLook is how a control differs on a faceplate.
@@ -51,15 +53,17 @@ type ControlLook struct {
 	MarkColor  string `json:"markColor,omitempty" yaml:"markColor,omitempty"`
 	Bezel      string `json:"bezel,omitempty" yaml:"bezel,omitempty"`
 	Collar     string `json:"collar,omitempty" yaml:"collar,omitempty"`
-	// Skirt recolours the skirt the control has; it gives none to a control without one.
+	NutColor   string `json:"nutColor,omitempty" yaml:"nutColor,omitempty"`
+	// Skirt changes the skirt the control has, or gives it one.
 	Skirt *SkirtLook `json:"skirt,omitempty" yaml:"skirt,omitempty"`
-	// Other knobs come with some faceplates; where and how large they are stays the module's.
-	Grip      string   `json:"grip,omitempty" yaml:"grip,omitempty"`
-	Flutes    int      `json:"flutes,omitempty" yaml:"flutes,omitempty"`
-	Mark      string   `json:"mark,omitempty" yaml:"mark,omitempty"`
-	FaceShare float64  `json:"faceShare,omitempty" yaml:"faceShare,omitempty"`
-	XMM       *float64 `json:"xMm,omitempty" yaml:"xMm,omitempty"`
-	YMM       *float64 `json:"yMm,omitempty" yaml:"yMm,omitempty"`
+	// Other knobs come with some faceplates; where they are stays the module's.
+	DiameterMM float64  `json:"diameterMm,omitempty" yaml:"diameterMm,omitempty"`
+	Grip       string   `json:"grip,omitempty" yaml:"grip,omitempty"`
+	Flutes     int      `json:"flutes,omitempty" yaml:"flutes,omitempty"`
+	Mark       string   `json:"mark,omitempty" yaml:"mark,omitempty"`
+	FaceShare  float64  `json:"faceShare,omitempty" yaml:"faceShare,omitempty"`
+	XMM        *float64 `json:"xMm,omitempty" yaml:"xMm,omitempty"`
+	YMM        *float64 `json:"yMm,omitempty" yaml:"yMm,omitempty"`
 }
 
 func moved(x, y *float64, fromX, fromY float64) (float64, float64) {
@@ -72,11 +76,15 @@ func moved(x, y *float64, fromX, fromY float64) (float64, float64) {
 	return fromX, fromY
 }
 
-func recoloured(skirt *Skirt, look *SkirtLook) *Skirt {
-	if skirt == nil || look == nil {
+func changedSkirt(skirt *Skirt, look *SkirtLook) *Skirt {
+	if look == nil {
 		return skirt
 	}
-	shown := *skirt
+	var shown Skirt
+	if skirt != nil {
+		shown = *skirt
+	}
+	shown.Knob = cmp.Or(look.Knob, shown.Knob)
 	shown.Color, shown.Ink, shown.Dot = cmp.Or(look.Color, shown.Color), cmp.Or(look.Ink, shown.Ink), cmp.Or(look.Dot, shown.Dot)
 	shown.Ribs = cmp.Or(look.Ribs, shown.Ribs)
 	return &shown
@@ -123,7 +131,9 @@ func (d Definition) Shown(variant string) Definition {
 		controls[i].MarkColor, controls[i].Bezel, controls[i].Collar = cmp.Or(look.MarkColor, c.MarkColor), cmp.Or(look.Bezel, c.Bezel), cmp.Or(look.Collar, c.Collar)
 		controls[i].Grip, controls[i].Flutes = cmp.Or(look.Grip, c.Grip), cmp.Or(look.Flutes, c.Flutes)
 		controls[i].Mark, controls[i].FaceShare = cmp.Or(look.Mark, c.Mark), cmp.Or(look.FaceShare, c.FaceShare)
-		controls[i].Skirt = recoloured(c.Skirt, look.Skirt)
+		controls[i].NutColor = cmp.Or(look.NutColor, c.NutColor)
+		controls[i].Skirt = changedSkirt(c.Skirt, look.Skirt)
+		controls[i].DiameterMM = cmp.Or(look.DiameterMM, c.DiameterMM)
 		controls[i].XMM, controls[i].YMM = moved(look.XMM, look.YMM, c.XMM, c.YMM)
 	}
 	d.Ports, d.Controls = ports, controls
@@ -141,12 +151,12 @@ func validVariants(d Definition) error {
 	if len(d.Variants) > maxVariants {
 		return fmt.Errorf("definition %s has too many variants", d.ID)
 	}
-	ports, controls := map[string]bool{}, map[string]Control{}
+	ports, controls := map[string]bool{}, map[string]bool{}
 	for _, p := range d.Ports {
 		ports[p.ID] = true
 	}
 	for _, c := range d.Controls {
-		controls[c.ID] = c
+		controls[c.ID] = true
 	}
 	seen := map[string]bool{}
 	for _, v := range d.Variants {
@@ -159,12 +169,8 @@ func validVariants(d Definition) error {
 				return fmt.Errorf("variant %s of %s names a jack the module does not have: %s", v.ID, d.ID, port)
 			}
 		}
-		for control, look := range v.Controls {
-			own, found := controls[control]
-			if look.Skirt != nil && own.Skirt == nil && found {
-				return fmt.Errorf("variant %s of %s recolours a skirt the control does not have: %s", v.ID, d.ID, control)
-			}
-			if !found {
+		for control := range v.Controls {
+			if !controls[control] {
 				return fmt.Errorf("variant %s of %s names a control the module does not have: %s", v.ID, d.ID, control)
 			}
 		}

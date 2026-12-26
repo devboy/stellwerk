@@ -1,0 +1,179 @@
+{
+  "id": "mosaic/plucked-string",
+  "manufacturer": "Mosaic",
+  "model": "Plucked String",
+  "aliases": ["Plucked String (Black Panel)"],
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 28,
+  "description": "A six-voice Karplus-Strong voice for plucked string sounds, with knobs and CV inputs for strike, decay and pitch. A button plays it and, held down, chokes the decay. Mosaic also sells a Pulp Logic format panel for it.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 82,
+    "minus12Ma": 8,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.mosaic1u.com/s/Plucked_String-x38g.pdf",
+    "label": "Maker manual and product page: +12V = 82mA, -12V = 8mA"
+  },
+  "ports": [
+    {
+      "id": "trig",
+      "label": "Trig",
+      "xMm": 8.3,
+      "yMm": 27,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "strikeCv",
+      "label": "Strike CV",
+      "xMm": 22.2,
+      "yMm": 27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "decayCv",
+      "label": "Decay CV",
+      "xMm": 35.8,
+      "yMm": 27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 44
+    },
+    {
+      "id": "pitchCv",
+      "label": "Pitch CV",
+      "xMm": 49.7,
+      "yMm": 27,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 63.4,
+      "yMm": 27,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 56
+    }
+  ],
+  "controls": [
+    {
+      "id": "strike",
+      "label": "Strike",
+      "xMm": 16.7,
+      "yMm": 14.3,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "decay",
+      "label": "Decay",
+      "xMm": 37.2,
+      "yMm": 14.3,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "pitch",
+      "label": "Pitch",
+      "xMm": 57.6,
+      "yMm": 14.3,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#fdfdfd",
+      "bodyColor": "#222224",
+      "grip": "keyed",
+      "mark": "tab",
+      "markColor": "#e9e9ea",
+      "faceShare": 0.66
+    },
+    {
+      "id": "trigButton",
+      "label": "Trig",
+      "xMm": 5.8,
+      "yMm": 15,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.8,
+      "color": "#f4f4f5",
+      "bezel": "#b4b4b7"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mosaic1u.com/shop/p/plucked-string",
+      "label": "Maker product page: 14 HP, 1U, 28 mm deep, current, pictures of the black and white panels"
+    },
+    {
+      "url": "https://www.mosaic1u.com/s/Plucked_String-x38g.pdf",
+      "label": "Maker manual: jacks, controls, ranges, depth, current, ships with an Intellijel format panel"
+    },
+    {
+      "url": "https://www.mosaic1u.com/faqs",
+      "label": "Maker FAQ: tiles ship in the Intellijel 1U format, Pulp Logic panels are sold apart"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.8,
+      "y": 2.85
+    },
+    {
+      "x": 65.3,
+      "y": 2.85
+    },
+    {
+      "x": 5.8,
+      "y": 36.85
+    },
+    {
+      "x": 65.3,
+      "y": 36.85
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "black",
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "white",
+      "name": "White"
+    }
+  ]
+}

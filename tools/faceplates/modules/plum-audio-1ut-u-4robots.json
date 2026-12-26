@@ -1,0 +1,332 @@
+{
+  "variants": {
+    "plum-audio/1ut-u-4robots": {
+      "panel": "#d5d6d8",
+      "ink": "#4a4b55",
+      "block": "#56575f",
+      "lamp": "#6d6e72",
+      "lcd": "#d9dbe0",
+      "finish": "brushed",
+      "metal": "#9a9c9f",
+      "hole": "#111114"
+    },
+    "plum-audio/1ut-u-4robots/black": {
+      "panel": "#1f1f21",
+      "ink": "#f1f1ee",
+      "block": "#cfd2d8",
+      "lamp": "#6d6e72",
+      "lcd": "#d9dbe0",
+      "finish": "powder",
+      "metal": "#8b8d90",
+      "hole": "#050506"
+    }
+  },
+  "screwStyle": "slot",
+  "maker": "",
+  "sign": {
+    "at": [
+      12,
+      39
+    ],
+    "cap": 0.6
+  },
+  "name": "",
+  "title": {
+    "at": [
+      18,
+      39
+    ],
+    "cap": 0.6
+  },
+  "parts": [
+    {
+      "match": "jack:*",
+      "unnamed": true
+    },
+    {
+      "match": "button:*",
+      "unnamed": true
+    },
+    {
+      "match": "knob:*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        86.9,
+        8.0,
+        10,
+        10
+      ],
+      "fill": "$block",
+      "radius": 1.2,
+      "free": true
+    },
+    {
+      "box": [
+        99.2,
+        8.0,
+        10,
+        10
+      ],
+      "fill": "$block",
+      "radius": 1.2,
+      "free": true
+    },
+    {
+      "box": [
+        111.3,
+        8.0,
+        10,
+        10
+      ],
+      "fill": "$block",
+      "radius": 1.2,
+      "free": true
+    },
+    {
+      "box": [
+        86.9,
+        21.8,
+        10,
+        10
+      ],
+      "fill": "$block",
+      "radius": 1.2,
+      "free": true
+    },
+    {
+      "box": [
+        99.2,
+        21.8,
+        10,
+        10
+      ],
+      "fill": "$block",
+      "radius": 1.2,
+      "free": true
+    },
+    {
+      "box": [
+        111.3,
+        21.8,
+        10,
+        10
+      ],
+      "fill": "$block",
+      "radius": 1.2,
+      "free": true
+    },
+    {
+      "text": "TR1",
+      "at": [
+        6.1,
+        19.2
+      ],
+      "cap": 2.2,
+      "length": 4.8
+    },
+    {
+      "text": "TR2",
+      "at": [
+        6.1,
+        32.5
+      ],
+      "cap": 2.2,
+      "length": 4.8
+    },
+    {
+      "text": "1uT_u",
+      "at": [
+        48.8,
+        4.0
+      ],
+      "cap": 3.8,
+      "length": 12.6,
+      "style": "title"
+    },
+    {
+      "text": "4ROBOTS",
+      "at": [
+        49.6,
+        29.5
+      ],
+      "cap": 3.4,
+      "length": 19.0,
+      "style": "title"
+    },
+    {
+      "text": "mxmxmx",
+      "at": [
+        19.1,
+        36.7
+      ],
+      "cap": 2.0,
+      "length": 11.6
+    },
+    {
+      "line": [
+        [
+          27.0,
+          34.2
+        ],
+        [
+          27.0,
+          37.8
+        ]
+      ]
+    },
+    {
+      "text": "PlumAudio",
+      "at": [
+        36.2,
+        36.7
+      ],
+      "cap": 2.0,
+      "length": 13.8
+    },
+    {
+      "shape": [
+        [
+          24.799999999999997,
+          7.4
+        ],
+        [
+          26.9,
+          4.6
+        ],
+        [
+          29.0,
+          7.4
+        ]
+      ],
+      "radius": 0
+    },
+    {
+      "shape": [
+        [
+          73.2,
+          4.1
+        ],
+        [
+          75.3,
+          6.9
+        ],
+        [
+          77.39999999999999,
+          4.1
+        ]
+      ],
+      "radius": 0
+    },
+    {
+      "shape": [
+        [
+          14.8,
+          4.7
+        ],
+        [
+          17.3,
+          6.0
+        ],
+        [
+          14.8,
+          7.3
+        ]
+      ],
+      "radius": 0
+    },
+    {
+      "line": [
+        [
+          18.0,
+          4.8
+        ],
+        [
+          18.0,
+          7.2
+        ]
+      ],
+      "weight": "heavy"
+    },
+    {
+      "line": [
+        [
+          19.3,
+          4.8
+        ],
+        [
+          19.3,
+          7.2
+        ]
+      ],
+      "weight": "heavy"
+    },
+    {
+      "text": "1",
+      "at": [
+        87.0,
+        6.8
+      ],
+      "cap": 2.2,
+      "length": 0.9
+    },
+    {
+      "text": "2",
+      "at": [
+        100.1,
+        6.8
+      ],
+      "cap": 2.2,
+      "length": 1.4
+    },
+    {
+      "text": "3",
+      "at": [
+        112.3,
+        6.8
+      ],
+      "cap": 2.2,
+      "length": 1.4
+    },
+    {
+      "text": "4",
+      "at": [
+        87.0,
+        32.9
+      ],
+      "cap": 2.2,
+      "length": 1.4
+    },
+    {
+      "text": "5",
+      "at": [
+        100.3,
+        32.9
+      ],
+      "cap": 2.2,
+      "length": 1.4
+    },
+    {
+      "text": "6",
+      "at": [
+        112.5,
+        32.9
+      ],
+      "cap": 2.2,
+      "length": 1.4
+    },
+    {
+      "text": "DAC",
+      "at": [
+        84.6,
+        26.6
+      ],
+      "cap": 1.9,
+      "length": 5.0,
+      "rotate": -90
+    }
+  ]
+}

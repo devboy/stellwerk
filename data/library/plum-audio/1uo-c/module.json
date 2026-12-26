@@ -1,0 +1,257 @@
+{
+  "id": "plum-audio/1uo-c",
+  "manufacturer": "Plum Audio",
+  "model": "1uO_c",
+  "aliases": [
+    "1uO_c mk2",
+    "Ornament and Crime 1U Pulp Logic"
+  ],
+  "variant": "",
+  "hp": 30,
+  "panelHeightMm": 43.18,
+  "depthMm": 25,
+  "description": "Screen module running Ornament and Crime firmware in the Pulp Logic 1U format, with output ranges that set themselves per app and a front USB socket. Plum Audio builds an Intellijel version as the 1uO_c 4ROBOTS.",
+  "does": [
+    "modulation",
+    "sequencer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.plum-audio.com/product-page/1uo-c",
+    "label": "Maker product page: 30 HP Pulp Logic 1U, 25 mm deep, +12 V 70 mA, -12 V 10 mA, black faceplate"
+  },
+  "ports": [
+    {
+      "id": "tr1",
+      "label": "TR1",
+      "xMm": 4.3,
+      "yMm": 13.0,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "tr2",
+      "label": "TR2",
+      "xMm": 14.1,
+      "yMm": 13.0,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "tr3",
+      "label": "TR3",
+      "xMm": 23.4,
+      "yMm": 13.0,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "tr4",
+      "label": "TR4",
+      "xMm": 32.8,
+      "yMm": 13.0,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "cv1",
+      "label": "CV1",
+      "xMm": 4.3,
+      "yMm": 29.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "cv2",
+      "label": "CV2",
+      "xMm": 14.1,
+      "yMm": 29.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "cv3",
+      "label": "CV3",
+      "xMm": 23.4,
+      "yMm": 29.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "cv4",
+      "label": "CV4",
+      "xMm": 32.8,
+      "yMm": 29.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    },
+    {
+      "id": "outA",
+      "label": "A",
+      "xMm": 136.4,
+      "yMm": 13.0,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "outB",
+      "label": "B",
+      "xMm": 146.1,
+      "yMm": 13.0,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "outC",
+      "label": "C",
+      "xMm": 136.4,
+      "yMm": 29.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 80
+    },
+    {
+      "id": "outD",
+      "label": "D",
+      "xMm": 146.1,
+      "yMm": 29.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 80
+    }
+  ],
+  "controls": [
+    {
+      "id": "up",
+      "label": "Up",
+      "xMm": 57.4,
+      "yMm": 10.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#1b1b1e",
+      "bezel": "#2c2c30"
+    },
+    {
+      "id": "down",
+      "label": "Down",
+      "xMm": 108.9,
+      "yMm": 10.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#1b1b1e",
+      "bezel": "#2c2c30"
+    },
+    {
+      "id": "vor",
+      "label": "VOR",
+      "xMm": 118.7,
+      "yMm": 10.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.0,
+      "color": "#1b1b1e",
+      "bezel": "#2c2c30"
+    },
+    {
+      "id": "left",
+      "label": "Left Encoder",
+      "xMm": 57.6,
+      "yMm": 23.3,
+      "kind": "encoder",
+      "diameterMm": 15.4,
+      "color": "#3a393f",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "right",
+      "label": "Right Encoder",
+      "xMm": 112.0,
+      "yMm": 23.3,
+      "kind": "encoder",
+      "diameterMm": 15.4,
+      "color": "#3a393f",
+      "grip": "smooth",
+      "mark": "none"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.plum-audio.com/product-page/1uo-c",
+      "label": "Maker product page: 30 HP Pulp Logic 1U, 25 mm deep, +12 V 70 mA, -12 V 10 mA, black faceplate"
+    },
+    {
+      "url": "https://www.plum-audio.com/1u",
+      "label": "Maker 1U list: this module is for the Pulp Logic 1U row"
+    }
+  ],
+  "screens": [
+    {
+      "x": 69.6,
+      "y": 13.0,
+      "width": 31.6,
+      "height": 17.4,
+      "color": "#07080b"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.0,
+      "y": 2.6
+    },
+    {
+      "x": 146.8,
+      "y": 2.6
+    },
+    {
+      "x": 5.0,
+      "y": 40.4
+    },
+    {
+      "x": 146.8,
+      "y": 40.4
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -107,7 +107,7 @@
         "color": "#131416",
         "knob": 0.8
       },
-      "mark": "ridge",
+      "mark": "stripe",
       "markColor": "#f4f4f0"
     },
     {
@@ -128,7 +128,7 @@
         "color": "#131416",
         "knob": 0.8
       },
-      "mark": "ridge",
+      "mark": "stripe",
       "markColor": "#f4f4f0"
     }
   ],

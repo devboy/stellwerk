@@ -173,8 +173,9 @@ export function useRackCamera(
     store.flyTo(framed.current.camera, animated);
   }, [store, layout]);
 
-  useCameraRequests(store, framing, latest, framed, animated, request);
+  // Before the requests: one that comes together with leaving the focus has the last word.
   useFocusFlight(store, holdFocus, focusedId, animated, beforeFocus, focusedNow);
+  useCameraRequests(store, framing, latest, framed, animated, request);
   return {
     store,
     settledScale,

@@ -233,6 +233,7 @@
       "label": "LONG/SHORT",
       "xMm": 72.2,
       "yMm": 36,
+      "turnDeg": 51,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

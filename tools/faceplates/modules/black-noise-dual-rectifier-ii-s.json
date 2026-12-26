@@ -1,0 +1,223 @@
+{
+  "variants": {
+    "black-noise/dual-rectifier-ii-s": {
+      "panel": "#1d1c1d",
+      "ink": "#c9a95f",
+      "disc": "#9c8040",
+      "metal": "#cfcabb",
+      "hole": "#0c0c0d",
+      "finish": "powder"
+    }
+  },
+  "title": {
+    "at": [
+      0.7,
+      19
+    ],
+    "cap": 1
+  },
+  "sign": {
+    "at": [
+      0.7,
+      21
+    ],
+    "cap": 1
+  },
+  "screwStyle": "slot",
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  },
+  "name": "",
+  "maker": "",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "ring": [
+        7.51,
+        14.06
+      ],
+      "r": 4.75,
+      "weight": "rule"
+    },
+    {
+      "text": "IN 1",
+      "at": [
+        7.51,
+        7.62
+      ],
+      "cap": 2.0,
+      "length": 4.2
+    },
+    {
+      "ring": [
+        19.07,
+        14.06
+      ],
+      "r": 4.7,
+      "fill": "$disc",
+      "color": "$disc"
+    },
+    {
+      "text": "INV",
+      "at": [
+        19.07,
+        7.62
+      ],
+      "cap": 2.0,
+      "length": 4.2
+    },
+    {
+      "ring": [
+        31.45,
+        14.06
+      ],
+      "r": 4.7,
+      "fill": "$disc",
+      "color": "$disc"
+    },
+    {
+      "text": "H-R",
+      "at": [
+        31.45,
+        7.62
+      ],
+      "cap": 2.0,
+      "length": 4.5
+    },
+    {
+      "ring": [
+        43.14,
+        14.06
+      ],
+      "r": 4.7,
+      "fill": "$disc",
+      "color": "$disc"
+    },
+    {
+      "text": "F-R",
+      "at": [
+        43.14,
+        7.62
+      ],
+      "cap": 2.0,
+      "length": 4.2
+    },
+    {
+      "ring": [
+        7.51,
+        25.5
+      ],
+      "r": 4.75,
+      "weight": "rule"
+    },
+    {
+      "text": "IN 2",
+      "at": [
+        7.51,
+        32.25
+      ],
+      "cap": 2.0,
+      "length": 4.2
+    },
+    {
+      "ring": [
+        19.07,
+        25.5
+      ],
+      "r": 4.7,
+      "fill": "$disc",
+      "color": "$disc"
+    },
+    {
+      "text": "INV",
+      "at": [
+        19.07,
+        32.25
+      ],
+      "cap": 2.0,
+      "length": 4.2
+    },
+    {
+      "ring": [
+        31.45,
+        25.5
+      ],
+      "r": 4.7,
+      "fill": "$disc",
+      "color": "$disc"
+    },
+    {
+      "text": "H-R",
+      "at": [
+        31.45,
+        32.25
+      ],
+      "cap": 2.0,
+      "length": 4.5
+    },
+    {
+      "ring": [
+        43.14,
+        25.5
+      ],
+      "r": 4.7,
+      "fill": "$disc",
+      "color": "$disc"
+    },
+    {
+      "text": "F-R",
+      "at": [
+        43.14,
+        32.25
+      ],
+      "cap": 2.0,
+      "length": 4.2
+    },
+    {
+      "line": [
+        [
+          15.51,
+          17.75
+        ],
+        [
+          12.45,
+          20.5
+        ]
+      ],
+      "dash": "dotted"
+    },
+    {
+      "shape": [
+        [
+          11.2,
+          21.75
+        ],
+        [
+          11.57,
+          20.31
+        ],
+        [
+          12.64,
+          21.31
+        ]
+      ],
+      "fill": "$ink"
+    },
+    {
+      "text": "DRII - S",
+      "at": [
+        25.39,
+        36.62
+      ],
+      "cap": 2.2,
+      "length": 9
+    }
+  ]
+}
