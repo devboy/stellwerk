@@ -142,5 +142,7 @@
 .other-colour { box-sizing: border-box; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: conic-gradient(#fa82a2, #e7bb68, #75e1ba, #83bbff, #c6a3fb, #fa82a2); cursor: pointer; appearance: none; }
 .other-colour::-webkit-color-swatch-wrapper { padding: 0; }
 .other-colour::-webkit-color-swatch { border: 0; border-radius: 50%; opacity: 0; }
+.other-colour::-moz-color-swatch { border: 0; border-radius: 50%; opacity: 0; }
 .other-colour[data-chosen]::-webkit-color-swatch { opacity: 1; }
+.other-colour[data-chosen]::-moz-color-swatch { opacity: 1; }
 .other-colour:is([data-chosen], :focus-visible) { box-shadow: 0 0 0 3px var(--ink), 0 0 0 5px var(--light); outline: none; }
