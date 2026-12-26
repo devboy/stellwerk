@@ -1,35 +1,58 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import type { DeskOp, StudioThing } from '../generated/contracts.ts';
 import { inMillimetres, type Standing } from './layout.ts';
-import { inTheWay, studioStanding } from './studio.ts';
+import { arrangement, givingWay, studioStanding } from './studio.ts';
 
-const rack: Standing = {
-  thing: { id: 'rack', rack: 'rack', place: { x: 0, z: 0 } },
+const rackAt = (x: number, z: number, id = 'rack'): Standing => ({
+  thing: { id, rack: id, place: { x, z } },
   name: 'Night Shift',
   size: { width: 500, depth: 300 },
   beside: null,
-  place: inMillimetres({ x: 0, z: 0 }),
-};
-
-test('a desk nothing was said about has all of the studio where it steps aside, in nobody’s way', () => {
-  const studio = studioStanding([rack], []);
-  assert.deepEqual(
-    studio.map(item => item.thing.id),
-    ['studio:plant', 'studio:lamp', 'studio:cactus', 'studio:headphones'],
-  );
-  assert.deepEqual(inTheWay([rack], studio), [rack]);
+  place: inMillimetres({ x, z }),
 });
 
-test('what was put somewhere stands there and takes its room, what was taken off is not there', () => {
-  const studio = studioStanding(
-    [rack],
-    [
-      { kind: 'plant', place: { x: -20, z: 4 } },
-      { kind: 'lamp', off: true },
-    ],
+const placesOf = (ops: readonly DeskOp[]): StudioThing[] => ops.map(op => op.studio!);
+
+test('a desk that says nothing has each at its starting place, and the first change writes that down', () => {
+  const rack = rackAt(0, 0),
+    studio = studioStanding([rack], []);
+  assert.deepEqual(
+    studio.map(item => item.studio),
+    ['plant', 'lamp', 'cactus', 'headphones'],
   );
-  const plant = studio.find(item => item.studio === 'plant')!;
-  assert.deepEqual([plant.place.x, plant.place.z, plant.placed], [-500, 100, true]);
+  const written = placesOf(givingWay(studio, [rack]));
+  assert.deepEqual(
+    studioStanding([rack], written).map(item => item.place),
+    studio.map(item => item.place),
+  );
+});
+
+test('moving the rack moves nothing that it is not put on', () => {
+  const rack = rackAt(0, 0),
+    kept = placesOf(givingWay(studioStanding([rack], []), [rack])),
+    moved = rackAt(2, 1);
+  assert.deepEqual(givingWay(studioStanding([rack], kept), [moved]), []);
+  assert.deepEqual(arrangement(studioStanding([moved], kept), kept), kept);
+});
+
+test('a thing that a rack is put on steps aside, in the same step', () => {
+  const rack = rackAt(0, 0),
+    kept = placesOf(givingWay(studioStanding([rack], []), [rack])),
+    cactus = kept.find(item => item.kind === 'cactus')!.place!,
+    onIt = rackAt(cactus.x, cactus.z),
+    ops = givingWay(studioStanding([rack], kept), [onIt]);
+  const aside = ops.find(op => op.studio!.kind === 'cactus')!.studio!.place!;
+  assert.notDeepEqual(aside, cactus);
+  const after = studioStanding(
+    [onIt],
+    placesOf(ops).concat(kept.filter(k => !ops.some(o => o.studio!.kind === k.kind))),
+  );
+  assert.deepEqual(givingWay(after, [onIt]), []);
+});
+
+test('what was taken off stays off', () => {
+  const studio = studioStanding([rackAt(0, 0)], [{ kind: 'lamp', off: true }]);
   assert.ok(!studio.some(item => item.studio === 'lamp'));
-  assert.deepEqual(inTheWay([rack], studio), [rack, plant]);
+  assert.deepEqual(arrangement(studio, [{ kind: 'lamp', off: true }])[0], { kind: 'lamp', off: true });
 });

@@ -41,9 +41,9 @@ func TestStudioThingsThatCannotBe(t *testing.T) {
 	d := Empty("on-rack")
 	for name, ops := range map[string][]DeskOp{
 		"the holder, which is fixed": studio("holder", &Place{}, false),
-		"an unknown one":          studio("piano", nil, true),
-		"off and somewhere":       studio(Lamp, &Place{}, true),
-		"beyond the desk":         studio(Lamp, &Place{X: maxSteps + 1}, false),
+		"an unknown one":             studio("piano", nil, true),
+		"off and somewhere":          studio(Lamp, &Place{}, true),
+		"beyond the desk":            studio(Lamp, &Place{X: maxSteps + 1}, false),
 	} {
 		if _, _, err := d.Apply(ops); err == nil {
 			t.Errorf("%s: no error", name)

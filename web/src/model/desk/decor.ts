@@ -149,6 +149,12 @@ export function studioSet(studio: readonly StudioThing[] | undefined, origin: Po
   return set;
 }
 
+/** A desk too full for one of them on its top reaches out to where that one stands. */
+export function deskReaching(desk: Rect, set: StudioSet): Rect {
+  const kept = taken(set).flatMap(cornersOf);
+  return kept.length ? rectAround([...cornersOf(desk), ...kept]) : desk;
+}
+
 /** Those that stand on the desk itself, each with what it takes of it. */
 export function studioOnDesk(desk: Rect, standing: readonly Rect[], set: StudioSet) {
   const decor = lampAndPlant(desk, standing, set),
