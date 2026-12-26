@@ -23,16 +23,24 @@ const flat: RisingDesk = {
   chosen: null,
 };
 
-test('with an empty hand, pointing at a device or choosing one of its jacks leaves all backs flat', () => {
-  assert.deepEqual(risenBacks({ ...flat, pointedBack: 'seq', chosen: { thing: 'seq', on: 'jack' } }, []), []);
+const jack = (thing: string, id: string) => ({ thing, on: 'jack' as const, id });
+
+test('with an empty hand, pointing at a device or choosing one of its controls or top jacks leaves all backs flat', () => {
+  assert.deepEqual(risenBacks({ ...flat, pointedBack: 'seq' }, []), []);
+  assert.deepEqual(risenBacks({ ...flat, chosen: { thing: 'seq', on: 'control', id: 'midi' } }, []), []);
+  assert.deepEqual(risenBacks({ ...flat, chosen: jack('synth', 'top') }, []), []);
+});
+
+test('a chosen jack on a back raises it, so that it can be seen', () => {
+  assert.deepEqual(risenBacks({ ...flat, chosen: jack('seq', 'midi') }, []), ['seq']);
 });
 
 test('a cable in the hand raises the back of the device it is taken to', () => {
   const holding = { ...flat, cableInHand: {} };
   assert.deepEqual(risenBacks(holding, []), []);
   assert.deepEqual(risenBacks({ ...holding, pointedBack: 'seq' }, []), ['seq']);
-  assert.deepEqual(risenBacks({ ...holding, chosen: { thing: 'synth', on: 'jack' } }, []), ['synth']);
-  assert.deepEqual(risenBacks({ ...holding, chosen: { thing: 'synth', on: 'control' } }, []), []);
+  assert.deepEqual(risenBacks({ ...holding, chosen: jack('synth', 'top') }, []), ['synth']);
+  assert.deepEqual(risenBacks({ ...holding, chosen: { thing: 'synth', on: 'control', id: 'top' } }, []), []);
 });
 
 test('the chosen cable raises the back it is plugged into, not for a jack on top or a plug that lies loose', () => {

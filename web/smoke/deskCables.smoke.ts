@@ -119,8 +119,11 @@ scenario('cables between rack and desk', startServer, async (server, newProfile)
     }
     await until(page, async () => !(await report(page)).holding, `${order}: still in the hand`);
     await until(page, () => plugged(rack.world), `${order}: not plugged into the rack`);
-    // The cable just plugged in is the chosen one, which holds its back up.
+    // The cable just plugged in becomes the chosen one once it is saved, and holds its back up until it is not.
+    const unplug = page.getByRole('button', { name: 'at the end' });
+    await unplug.waitFor();
     await page.keyboard.press('Escape');
+    await unplug.waitFor({ state: 'hidden' });
     await fold();
     await until(page, () => plugged(resting.world), `${order}: the end did not fold with its jack`);
     await app.undo();
