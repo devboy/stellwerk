@@ -248,6 +248,7 @@ export function createCameraDirector({
       if (views.travelling()) postponed = wanted;
       return;
     }
+    if (wanted.to === 'refit') return frame(framing ?? { kind: 'home' });
     views.release();
     switch (wanted.to) {
       case 'rack':

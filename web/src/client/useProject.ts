@@ -4,6 +4,7 @@ import { onSavedElsewhere } from '../backend/windows';
 import type { ModuleChoice, Project } from '../generated/contracts';
 import { bundleTargetMatches } from '../model/bundleChoices';
 import { keepHistory, readHistory } from './historyStore';
+import { lastRack, rememberRack } from './lastRack';
 import { createSession } from './session';
 
 export type { LastChange } from './session';
@@ -24,8 +25,18 @@ export function useProject() {
   );
   const state = useSyncExternalStore(session.subscribe, session.state);
   useEffect(() => {
-    void session.open(null);
+    // The one used last may be gone, as after other data was opened.
+    void session.open(lastRack()).then(opened => opened || session.open(null));
   }, [session]);
+  const isThere = !!state.snapshot;
+  useEffect(() => {
+    if (!isThere) return;
+    // Switching to a rack uses it, and so does coming back to its window.
+    const remember = () => rememberRack(state.document);
+    remember();
+    window.addEventListener('focus', remember);
+    return () => window.removeEventListener('focus', remember);
+  }, [isThere, state.document]);
   useEffect(() => onSavedElsewhere(() => void session.follow()), [session]);
   const { snapshot, past, future, recoveryDraft, recoveryImportFile } = state;
 

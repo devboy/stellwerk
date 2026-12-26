@@ -8,15 +8,13 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/devboy/stellwerk/internal/contract"
 	"github.com/devboy/stellwerk/internal/project"
 )
 
 type fake struct {
-	p         project.Project
-	warnings  []string
-	saveErr   error
-	importErr error
+	p        project.Project
+	warnings []string
+	saveErr  error
 }
 
 func (f *fake) Snapshot() (project.Project, []string, string, error) {
@@ -32,12 +30,6 @@ func (f *fake) SaveIfMatch(p project.Project, etag string) ([]string, string, er
 	f.p = p
 	return f.warnings, `"test-result"`, nil
 }
-func (f *fake) ImportYAMLIfMatch(b []byte, etag string) ([]string, project.Project, string, error) {
-	if etag != `"test-revision"` {
-		return nil, project.Project{}, "", &project.RevisionConflictError{}
-	}
-	return nil, f.p, `"test-result"`, f.importErr
-}
 func (f *fake) Load() (project.Project, []string, error) { return f.p, f.warnings, nil }
 func (f *fake) Save(p project.Project) ([]string, error) {
 	if f.saveErr != nil {
@@ -46,8 +38,7 @@ func (f *fake) Save(p project.Project) ([]string, error) {
 	f.p = p
 	return f.warnings, nil
 }
-func (f *fake) ImportYAML(b []byte) ([]string, error) { return nil, f.importErr }
-func (f *fake) ExportYAML() ([]byte, error)           { return []byte("version: 1\n"), nil }
+func (f *fake) ExportYAML() ([]byte, error) { return []byte("version: 1\n"), nil }
 func TestConditionalWritePreconditions(t *testing.T) {
 	f := &fake{p: project.Project{Version: 1, Name: "x"}}
 	h := newHandler(t, f)
@@ -121,15 +112,6 @@ func TestPersistenceFailureIsSanitizedAndActionable(t *testing.T) {
 	if bytes.Contains(w.Body.Bytes(), []byte("/private")) || !bytes.Contains(w.Body.Bytes(), []byte("permissions")) || !bytes.Contains(w.Body.Bytes(), []byte("available disk space")) || !bytes.Contains(w.Body.Bytes(), []byte("could not be confirmed")) {
 		t.Fatalf("unexpected persistence error response: %s", w.Body.String())
 	}
-	f.importErr = &project.StorageError{Err: errors.New("rename /private/.project-456.tmp: permission denied")}
-	r = httptest.NewRequest(http.MethodPost, "/api/import", bytes.NewReader([]byte("version: 1")))
-	r.Header.Set("Content-Type", "application/yaml")
-	r.Header.Set("If-Match", `"test-revision"`)
-	w = httptest.NewRecorder()
-	h.ServeHTTP(w, r)
-	if w.Code != http.StatusInternalServerError || bytes.Contains(w.Body.Bytes(), []byte("/private")) {
-		t.Fatalf("import storage failure was not sanitized: %d %s", w.Code, w.Body.String())
-	}
 }
 
 func TestInvalidSnapshotErrorRemainsUseful(t *testing.T) {
@@ -144,59 +126,10 @@ func TestInvalidSnapshotErrorRemainsUseful(t *testing.T) {
 	}
 }
 
-func TestImportReturnsCommittedProjectAndETag(t *testing.T) {
-	f := &fake{p: project.Project{Version: 1, Name: "imported"}}
-	r := httptest.NewRequest(http.MethodPost, "/api/import", bytes.NewReader([]byte("version: 1\n")))
-	r.Header.Set("Content-Type", "application/yaml")
-	r.Header.Set("If-Match", `"test-revision"`)
+func TestExportNamesItsType(t *testing.T) {
 	w := httptest.NewRecorder()
-	newHandler(t, f).ServeHTTP(w, r)
-	if w.Code != http.StatusOK {
-		t.Fatalf("import status %d: %s", w.Code, w.Body.String())
-	}
-	if w.Header().Get("ETag") != `"test-result"` {
-		t.Fatalf("import ETag %q", w.Header().Get("ETag"))
-	}
-	var body project.ProjectResponse
-	if err := json.Unmarshal(w.Body.Bytes(), &body); err != nil {
-		t.Fatal(err)
-	}
-	if body.Project.Name != "imported" {
-		t.Fatalf("response project %q", body.Project.Name)
-	}
-}
-
-func TestImportRequiresIfMatch(t *testing.T) {
-	r := httptest.NewRequest(http.MethodPost, "/api/import", bytes.NewReader([]byte("version: 1")))
-	r.Header.Set("Content-Type", "application/yaml")
-	w := httptest.NewRecorder()
-	newHandler(t, &fake{}).ServeHTTP(w, r)
-	if w.Code != http.StatusPreconditionRequired {
-		t.Fatalf("missing If-Match status %d, want %d", w.Code, http.StatusPreconditionRequired)
-	}
-}
-
-func TestImportPayloadAndExport(t *testing.T) {
-	h := newHandler(t, &fake{})
-	r := httptest.NewRequest(http.MethodGet, "/api/export", nil)
-	w := httptest.NewRecorder()
-	h.ServeHTTP(w, r)
+	newHandler(t, &fake{}).ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/api/export", nil))
 	if w.Code != http.StatusOK || w.Header().Get("Content-Type") == "" {
 		t.Fatalf("bad export: %d", w.Code)
-	}
-	r = httptest.NewRequest(http.MethodPost, "/api/import", bytes.NewReader([]byte("version: 1")))
-	r.Header.Set("If-Match", `"test-revision"`)
-	w = httptest.NewRecorder()
-	h.ServeHTTP(w, r)
-	if w.Code != http.StatusUnsupportedMediaType {
-		t.Fatalf("form-like import without YAML type status %d", w.Code)
-	}
-	r = httptest.NewRequest(http.MethodPost, "/api/import", bytes.NewReader(bytes.Repeat([]byte("x"), contract.MaxPayload+1)))
-	r.Header.Set("Content-Type", "application/yaml")
-	r.Header.Set("If-Match", `"test-revision"`)
-	w = httptest.NewRecorder()
-	h.ServeHTTP(w, r)
-	if w.Code != http.StatusRequestEntityTooLarge {
-		t.Fatalf("oversized payload status %d", w.Code)
 	}
 }

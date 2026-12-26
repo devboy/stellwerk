@@ -241,20 +241,25 @@ func TestAFileWithModulesTheLibraryDoesNotKnowOpensAndAnotherFormatDoesNot(t *te
 	unknown.Definitions[0].ID = "old-1"
 	unknown.Instances = []project.Instance{{ID: "one", DefinitionID: "old-1", Status: "owned", Values: map[string]any{}}}
 	unknown.Case.Placements, unknown.Patch = []project.Placement{}, project.Patch{Connections: []project.Connection{}, Paths: []project.Path{}}
-	open := func(p project.Project, revision string) (contract.RackState, error) {
+	add := func(p project.Project) (contract.PlanningState, error) {
 		yaml, err := project.EncodeYAML(p)
 		if err != nil {
 			t.Fatal(err)
 		}
-		return do[contract.RackState](t, core, k, "importRack", contract.RackImport{Revision: revision}, map[string][]byte{"yaml": yaml})
+		revision := list(t, core, k).Revision
+		return do[contract.PlanningState](t, core, k, "addVersion", contract.VersionCopy{Revision: revision, YAML: string(yaml)}, nil)
 	}
-	opened, err := open(unknown, state.Revision)
-	if err != nil || opened.Project.Instances[0].DefinitionID != "old-1" {
+	added, err := add(unknown)
+	if err != nil {
 		t.Fatal(err)
+	}
+	versions := added.Workspace.Versions
+	if opened := load(t, core, k, versions[len(versions)-1].ID); opened.Project.Instances[0].DefinitionID != "old-1" {
+		t.Fatalf("%+v", opened.Project.Instances)
 	}
 	other := unknown
 	other.Version = 0
-	_, err = open(other, opened.Revision)
+	_, err = add(other)
 	if kindOf(err) != contract.Invalid || err.Error() != "this file is in a format that this version of Stellwerk cannot read" {
 		t.Fatal(err)
 	}

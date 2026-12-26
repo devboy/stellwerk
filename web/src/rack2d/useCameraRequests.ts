@@ -21,13 +21,23 @@ export function useCameraRequests(
 ) {
   // What was asked for while another view was shown was meant for that one.
   const requested = useRef(request?.serial ?? 0);
+  /** What was asked to be in the picture last: these modules, or with none the whole rack. */
+  const framed = useRef<readonly string[]>([]);
   useEffect(() => {
     if (!request || request.serial === requested.current) return;
     requested.current = request.serial;
     const whole = () => {
       const { focus } = store.stage;
+      framed.current = [];
       if (focus) store.flyTo(focus.camera, animated);
       else framing.fly((fitted.current = framing.whole()));
+    };
+    const around = (instanceIds: readonly string[]) => {
+      const found = instanceIds.flatMap(id => layout.current.modules.get(id) ?? []);
+      if (!found.length) return false;
+      framed.current = instanceIds;
+      framing.fly(framing.around(found.reduce(union)));
+      return true;
     };
     switch (request.to) {
       case 'closer':
@@ -42,11 +52,12 @@ export function useCameraRequests(
         store.flyTo(panBy(store.destination, by[0]! * PAN_STEP_PX, by[1]! * PAN_STEP_PX, store.limits), animated);
         return;
       }
-      case 'modules': {
-        const found = request.instanceIds.flatMap(id => layout.current.modules.get(id) ?? []);
-        if (found.length) framing.fly(framing.around(found.reduce(union)));
+      case 'modules':
+        around(request.instanceIds);
         return;
-      }
+      case 'refit':
+        if (store.stage.focus || !around(framed.current)) whole();
+        return;
       case 'actual':
         if (store.stage.focus) return whole();
         framing.zoomBy(1 / store.destination.scale);

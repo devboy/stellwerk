@@ -194,24 +194,6 @@ func (s *Service) SaveIfAllowed(p Project, etag string, allowed Allowed) ([]stri
 	}, s.adopt)
 }
 
-// ImportYAMLIfMatch checks the revision and replaces the project under the same lock.
-func (s *Service) ImportYAMLIfMatch(data []byte, etag string) ([]string, Project, string, error) {
-	return s.ImportYAMLIfAllowed(data, etag, nil)
-}
-
-// ImportYAMLIfAllowed is ImportYAMLIfMatch with one more condition. An opened file may bring defects of its own.
-func (s *Service) ImportYAMLIfAllowed(data []byte, etag string, allowed Allowed) ([]string, Project, string, error) {
-	p, err := DecodeYAML(data)
-	if err != nil {
-		return nil, Project{}, "", &InvalidProjectError{Err: err}
-	}
-	warnings, revision, err := s.change(p, func() ([]string, error) { return s.judged(p, etag, allowed) }, s.takeOver)
-	if err != nil {
-		return nil, Project{}, "", err
-	}
-	return warnings, p, revision, nil
-}
-
 // Replace puts another project in the place of this one, whatever it was, as when everything is opened from a file.
 func (s *Service) Replace(p Project) error {
 	_, _, err := s.change(p, func() ([]string, error) { return valid(p) }, s.takeOver)

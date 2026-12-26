@@ -72,7 +72,6 @@ const MaxPageBytes = 96 << 20
 var Operations = []Operation{
 	operation("loadRack", get, "project", 0, API.LoadRack),
 	operation("saveRack", put, "project", MaxPayload, API.SaveRack).changes(),
-	operation("importRack", post, "import", MaxPayload, API.ImportRack).changes(),
 	operation("exportRack", get, "export", 0, API.ExportRack),
 	operation("previewModuleCSV", post, "modulargrid/csv/preview", MaxPayload, API.PreviewModuleCSV),
 	operation("exportModules", post, "module-bundle/export", MaxPayload, API.ExportModules),

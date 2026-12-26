@@ -20,7 +20,6 @@ import (
 type Rack interface {
 	Snapshot() (project.Project, []string, string, error)
 	SaveIfMatch(project.Project, string) ([]string, string, error)
-	ImportYAMLIfMatch([]byte, string) ([]string, project.Project, string, error)
 	ExportYAML() ([]byte, error)
 }
 
@@ -125,18 +124,6 @@ func (a App) SaveRack(_ context.Context, q contract.RackSave) (contract.RackStat
 		return contract.RackState{}, classify(err)
 	}
 	return contract.RackState{Project: q.Project, Warnings: warnings, Revision: revision}, nil
-}
-
-func (a App) ImportRack(_ context.Context, q contract.RackImport) (contract.RackState, error) {
-	rack, err := a.edited(q.Rack, q.MadeIn, q.Revision)
-	if err != nil {
-		return contract.RackState{}, err
-	}
-	warnings, p, revision, err := rack.ImportYAMLIfMatch(q.YAML, q.Revision)
-	if err != nil {
-		return contract.RackState{}, classify(err)
-	}
-	return contract.RackState{Project: p, Warnings: warnings, Revision: revision}, nil
 }
 
 func (a App) ExportRack(_ context.Context, q contract.RackQuery) (contract.File, error) {
