@@ -7,6 +7,7 @@ import { cableFloors } from '../deskGear.ts';
 import type { DeskScene } from '../../views/desk.ts';
 import { scoped, unscoped } from '../../model/desk/ends.ts';
 import { deskConnections, LOOSE } from '../../model/desk/wiring.ts';
+import type { DeskOverlay } from '../desk/overlay.ts';
 import type { DeskThings } from './deskThings.ts';
 import type { SpeakerJacks } from './speakerJacks.ts';
 import { plugTail } from '../cableBody.ts';
@@ -35,6 +36,8 @@ export type PatchingParts = {
   model: RackModel;
   things: DeskThings;
   speakers: SpeakerJacks;
+  /** Of the desk, whose folded-up backs take their jacks with them. */
+  overlay: DeskOverlay;
   surroundings: Surroundings;
   props(): Scene3DProps;
   /** Modules that are on their way, whose cables hang loosely. */
@@ -43,7 +46,7 @@ export type PatchingParts = {
 
 /** The cables: seated on the jacks wherever those are now, in the hand, or about to be plugged in. */
 export type Patching = {
-  /** Where every jack is now. */
+  /** Where every jack is now: what every cable end, plugged or in the hand, is placed by. */
   anchors: ReadonlyMap<string, CableAnchor>;
   seats(): CableSeats;
   /** Seats and hangs all cables. `atHome` says that no special view has modules elsewhere. World matrices must be current. */
@@ -71,6 +74,7 @@ export function createPatching({
   model,
   things,
   speakers,
+  overlay,
   surroundings,
   props,
   moving,
@@ -109,6 +113,7 @@ export function createPatching({
       for (const [key, anchor] of own) anchors.set(scoped(id!, key), anchor);
     }
     speakers.collectAnchors(anchors);
+    overlay.collectAnchors(anchors);
     const beside = new Map<string, number>();
     for (const cable of desk.cables)
       for (const side of ['from', 'to'] as const) {
@@ -234,21 +239,12 @@ export function createPatching({
       const jacks = jackPanels()
         .filter(({ instanceId }) => !within || within.has(instanceId))
         .flatMap(({ instanceId, object, sites }) => {
-          const scale = object.matrixWorld.getMaxScaleOnAxis(),
-            normal = new THREE.Vector3(0, 0, 1).transformDirection(object.matrixWorld);
-          return sites.flatMap(site =>
-            site.kind === 'port' && takes(instanceId, site.id)
-              ? [
-                  {
-                    seat: {
-                      position: new THREE.Vector3(site.x, site.y, site.seat).applyMatrix4(object.matrixWorld),
-                      normal,
-                    },
-                    scale,
-                  },
-                ]
-              : [],
-          );
+          const scale = object.matrixWorld.getMaxScaleOnAxis();
+          return sites.flatMap(site => {
+            if (site.kind !== 'port' || !takes(instanceId, site.id)) return [];
+            const seat = anchors.get(endpointKey({ instanceId, portId: site.id }));
+            return seat ? [{ seat, scale }] : [];
+          });
         });
       known = { hand, project, seats, among, jacks };
       return jacks;

@@ -1,0 +1,126 @@
+// Patching between the rack and a device on the desk, in 3D, with the built program: `make build VITE_TEST_HOOKS=1`.
+import assert from 'node:assert/strict';
+import type { Page } from 'playwright-core';
+import { studio } from './app.ts';
+import { startServer } from './builtServer.ts';
+import { scenario } from './scenario.ts';
+
+/** A cable leaves its jack through a plug, so its line starts this close to it at most. */
+const PLUG_MM = 40;
+
+type World = readonly number[];
+/** What the test build of the app answers, as far as this asks. */
+type Studio = {
+  hand: { kind: string };
+  jacks(): { key: string; at: { x: number; y: number } | null; world: World }[];
+  lines(): { id: string | null; ends: [World, World] }[];
+};
+const apart = (a: World, b: World) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
+
+const report = (page: Page) =>
+  page.evaluate(() => {
+    const { jacks, lines, hand } = (
+      window as unknown as { __stellwerkTest: { studio(): Studio } }
+    ).__stellwerkTest.studio();
+    return { jacks: jacks(), lines: lines(), holding: hand.kind === 'cable' };
+  });
+
+async function until<Result>(page: Page, read: () => Promise<Result | null | undefined | false>, what: string) {
+  const end = Date.now() + 90_000;
+  for (;;) {
+    const found = await read();
+    if (found) return found;
+    assert.ok(Date.now() < end, what);
+    await page.waitForTimeout(200);
+  }
+}
+
+scenario('cables between rack and desk', startServer, async (server, newProfile) => {
+  const { page } = await newProfile({ view: '2D' }),
+    app = studio(page);
+  await page.goto(server.url);
+  await app.see2D();
+  await app.putOnDesk('BeatStep Pro');
+  await page.keyboard.press('v');
+  await app.seeIn3D();
+
+  /** A free jack of the rack or of the device, as it is now. */
+  const jacks = async () => {
+    const { jacks: all } = await report(page);
+    const named = all.map(jack => {
+      const [thing, port] = jack.key.split('\u0000') as [string, string];
+      return { ...jack, thing, port };
+    });
+    return named.length ? named : null;
+  };
+  const first = await until(page, jacks, 'no jacks'),
+    rackThings = new Set(['pam', 'metro', 'maths']);
+  const rackJacks = first.filter(jack => rackThings.has(jack.thing) && jack.at);
+  // The device's own jacks: not of a module of the rack, and not the speakers'.
+  const device = await until(
+    page,
+    async () => {
+      const found = (await jacks())?.filter(jack => /^(cv|gate|clock|drum)/i.test(jack.port) && jack.thing.length > 20);
+      return found?.length ? found : null;
+    },
+    'no device jacks',
+  );
+  const resting = device[0]!,
+    thing = resting.thing;
+  const jackNow = async (owner: string, port: string) =>
+    (await jacks())?.find(j => j.thing === owner && j.port === port);
+  const inHand = async () => (await report(page)).lines.find(line => line.id === null);
+  const plugged = async (end: World) =>
+    (await report(page)).lines.find(line => line.id !== null && line.ends.some(at => apart(at, end) < PLUG_MM));
+
+  /** Points at the device until its back stands, and says where the jack is then. */
+  const raise = async () => {
+    const at = resting.at!;
+    await page.mouse.move(at.x, at.y + 24, { steps: 6 });
+    return until(
+      page,
+      async () => {
+        const now = await jackNow(thing, resting.port);
+        return now && apart(now.world, resting.world) > 10 ? now : null;
+      },
+      'the back did not rise',
+    );
+  };
+  /** Looks away, so that the back folds down again. */
+  const fold = async () => {
+    await page.mouse.move(20, 300, { steps: 6 });
+    await until(
+      page,
+      async () => apart((await jackNow(thing, resting.port))!.world, resting.world) < 1,
+      'the back did not fold',
+    );
+  };
+
+  for (const order of ['device first', 'rack first'] as const) {
+    const rack = rackJacks[order === 'device first' ? 0 : 1]!;
+    await page.keyboard.press('c');
+    if (order === 'rack first') await page.mouse.click(rack.at!.x, rack.at!.y);
+    const risen = await raise();
+    await page.mouse.click(risen.at!.x, risen.at!.y);
+    if (order === 'device first') {
+      // The cable runs from the jack one clicked to the pointer.
+      await page.mouse.move(rack.at!.x, rack.at!.y, { steps: 8 });
+      const carried = await until(
+        page,
+        async () => {
+          const line = await inHand(),
+            back = await jackNow(thing, resting.port);
+          return line && line.ends.some(at => apart(at, back!.world) < PLUG_MM) ? line : null;
+        },
+        `${order}: no cable from the jack to the pointer`,
+      );
+      assert.ok(apart(carried.ends[0], carried.ends[1]) > PLUG_MM, `${order}: the cable has no length`);
+      await page.mouse.click(rack.at!.x, rack.at!.y);
+    }
+    await until(page, async () => !(await report(page)).holding, `${order}: still in the hand`);
+    await until(page, () => plugged(rack.world), `${order}: not plugged into the rack`);
+    await fold();
+    await until(page, () => plugged(resting.world), `${order}: the end did not fold with its jack`);
+    await app.undo();
+  }
+});

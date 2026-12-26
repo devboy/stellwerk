@@ -8,6 +8,7 @@ import type { Rect } from '../../model/desk/outline.ts';
 import { yawOf } from '../../model/desk/place.ts';
 import type { LitPlace } from '../attention.ts';
 import type { DeskState, DeskTarget } from '../../views/desk.ts';
+import type { CableAnchor } from '../cableRoute.ts';
 import { createFlap } from './flap.ts';
 import { createFootprint } from './footprint.ts';
 import { createGrid } from './grid.ts';
@@ -45,6 +46,8 @@ export function createDeskOverlay(libraries: DeskLibraries) {
   object.add(grid.object, footprint.object);
   let last: number | null = null,
     changed = false,
+    /** How far up each back was when the cables were last told. */
+    hung = '',
     /** Where the devices are, while there is a cable that could go into one of them. */
     patched: THREE.Box3 | null = null;
 
@@ -75,7 +78,6 @@ export function createDeskOverlay(libraries: DeskLibraries) {
       flap.mark({
         cables: state.cables,
         skipped: state.cableInHand?.cable ?? null,
-        invites: port => state.invites({ thing: id, port }),
       });
       flap.raise(id === state.raised, moves);
       if (flap.down) drop(id);
@@ -107,6 +109,17 @@ export function createDeskOverlay(libraries: DeskLibraries) {
         light,
       };
       return [devices, ...[...flaps.values()].map(flap => flap.lit(light))];
+    },
+    /** Where the jacks of the folded-up backs are now. They hold for their devices' resting ones. */
+    collectAnchors(anchors: Map<string, CableAnchor>) {
+      for (const flap of flaps.values()) flap.collectAnchors(anchors);
+    },
+    /** Whether a back has come, gone or moved since this was last asked: its cable ends go with it. */
+    backsMoved(): boolean {
+      const now = [...flaps].map(([id, flap]) => `${id}:${flap.up}`).join();
+      if (now === hung) return false;
+      hung = now;
+      return true;
     },
     /** How far above the desk a thing is just now; what draws the things lifts them by it. */
     liftOf: (thing: string) => lift.of(thing),
