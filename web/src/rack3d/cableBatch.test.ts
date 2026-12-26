@@ -3,10 +3,11 @@ import test from 'node:test';
 import * as THREE from 'three';
 import { RINGS, SIDES } from './cableBody.ts';
 import { createCableFactory } from './cables.ts';
+import { DRAW_ORDER } from './drawOrder.ts';
 
 const jack = (x: number) => ({ position: new THREE.Vector3(x, 0, 0), normal: new THREE.Vector3(0, 0, 1) });
 
-test('each cable is drawn once: with the others, or by itself while something sets it apart', () => {
+test('each cable is drawn once: with the solid or the see-through ones, or by itself while outlined', () => {
   const factory = createCableFactory(),
     scene = new THREE.Group();
   scene.add(factory.together);
@@ -16,30 +17,34 @@ test('each cable is drawn once: with the others, or by itself while something se
     scene.add(cable.object);
     return cable;
   });
-  /** Which cables, by the thousands they hang at, are drawn with the others and which draw themselves. */
+  /** Which cables, by the thousands they hang at, are drawn in which way. */
   const drawn = () => {
     scene.updateMatrixWorld();
-    const sheaths = factory.together
-      .getObjectsByProperty('isMesh', true)
-      .find(mesh => !(mesh instanceof THREE.InstancedMesh)) as THREE.Mesh;
-    const points = sheaths.geometry.getAttribute('position');
+    const ways = { solid: [] as number[], through: [] as number[] };
+    for (const object of factory.together.getObjectsByProperty('isMesh', true)) {
+      const mesh = object as THREE.Mesh;
+      if (mesh instanceof THREE.InstancedMesh || (mesh.material as THREE.Material).colorWrite === false) continue;
+      const points = mesh.geometry.getAttribute('position'),
+        into = mesh.renderOrder === DRAW_ORDER.seeThrough ? ways.through : ways.solid;
+      for (let slot = 0; slot < mesh.geometry.drawRange.count / (RINGS * SIDES * 6); slot += 1)
+        into.push(Math.floor(points.getX(slot * (RINGS + 1) * (SIDES + 1)) / 1000));
+    }
     return {
-      together: Array.from({ length: sheaths.geometry.drawRange.count / (RINGS * SIDES * 6) }, (_, slot) =>
-        Math.floor(points.getX(slot * (RINGS + 1) * (SIDES + 1)) / 1000),
-      ).sort(),
+      solid: ways.solid.sort(),
+      through: ways.through.sort(),
       alone: cables.flatMap((cable, index) =>
         cable.object.parent && cable.object.getObjectByName('cable-span')!.layers.isEnabled(0) ? [index] : [],
       ),
     };
   };
-  assert.deepEqual(drawn(), { together: [0, 1, 2], alone: [] });
-  cables[1]!.fade(0.5);
-  assert.deepEqual(drawn(), { together: [0, 2], alone: [1] });
+  assert.deepEqual(drawn(), { solid: [0, 1, 2], through: [], alone: [] });
+  cables[1]!.emphasis(0);
+  assert.deepEqual(drawn(), { solid: [0, 2], through: [1], alone: [] });
   cables[0]!.object.removeFromParent();
   cables[0]!.dispose();
-  assert.deepEqual(drawn(), { together: [2], alone: [1] });
-  cables[1]!.fade(1);
+  assert.deepEqual(drawn(), { solid: [2], through: [1], alone: [] });
+  cables[1]!.emphasis(1);
   cables[2]!.rim('selected');
-  assert.deepEqual(drawn(), { together: [1], alone: [2] });
+  assert.deepEqual(drawn(), { solid: [1], through: [], alone: [2] });
   factory.dispose();
 });

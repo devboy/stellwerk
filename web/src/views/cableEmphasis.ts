@@ -1,6 +1,7 @@
 import type { Endpoint, Project } from '../generated/contracts.ts';
+import { LIGHT } from '../design/scene.ts';
 import { equalEndpoints } from '../model/projectIndex.ts';
-import { type CablesShown } from './scene.ts';
+import type { SceneProps } from './scene.ts';
 
 /** What the pointer rests on, as far as cables are concerned. */
 export type PointedAt = { cableId: string } | { jack: Endpoint } | { instanceId: string } | null;
@@ -26,17 +27,26 @@ export function cablesAt(project: Project, pointed: PointedAt): ReadonlySet<stri
   return ids.length ? new Set(ids) : null;
 }
 
-/** Where not all cables are drawn, those of the selection stay; without one, pointing at something shows its cables. */
+type Looked = Pick<SceneProps, 'project' | 'highlightedCables' | 'lit' | 'marks' | 'presentation' | 'cableInHand'>;
+
+/**
+ * Which cables stand out and which are drawn at all, the same in 2D and 3D. `pointed` is what the pointer rests on while
+ * the hand is empty. Where not all cables are drawn, those of the selection stay; without one, pointing shows its cables.
+ */
 export function emphasise(
-  project: Project,
-  selected: ReadonlySet<string> | null,
+  { project, highlightedCables, lit: asked, marks, presentation, cableInHand }: Looked,
   pointed: PointedAt,
-  shown: CablesShown,
 ): CableEmphasis {
-  // Pointing at something dims nothing.
-  const lit = selected ?? (shown === 'all' ? null : cablesAt(project, pointed));
-  return {
-    lit: shown === 'all' ? lit : null,
-    shown: shown === 'all' ? null : shown === 'none' ? new Set() : (lit ?? new Set()),
-  };
+  const shown = presentation.cables;
+  if (shown !== 'all') {
+    const lit = highlightedCables ?? cablesAt(project, pointed);
+    return { lit: null, shown: shown === 'none' ? new Set() : (lit ?? new Set()) };
+  }
+  let lit = highlightedCables;
+  // While something else is shown and the rack sinks into dusk, cables that have nothing to do with it step back too.
+  if (!lit && !cableInHand && asked && LIGHT[asked.look].rack < 1)
+    lit = new Set(marks.flatMap(mark => ('cableId' in mark ? [mark.cableId] : [])));
+  // Pointing at something dims nothing; a cable that has stepped back comes forward.
+  if (lit && pointed && 'cableId' in pointed) lit = new Set([...lit, pointed.cableId]);
+  return { lit, shown: null };
 }
