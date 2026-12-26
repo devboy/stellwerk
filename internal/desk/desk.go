@@ -49,16 +49,35 @@ type Desk struct {
 	Studio []StudioThing `json:"studio,omitempty"`
 }
 
-// The things of the studio that stand on a desk. The holder of the cables can be moved and not taken off.
+// UnmarshalJSON passes over what format 2 once also said, where the holder of the cables was moved to: it is gone with
+// the next save, and a desk that said nothing else is of the first format again.
+func (d *Desk) UnmarshalJSON(data []byte) error {
+	type written Desk
+	read := written(*d)
+	if err := decodeStrictly(data, &read); err != nil {
+		return err
+	}
+	*d = Desk(read)
+	held := len(d.Studio)
+	if d.Studio = slices.DeleteFunc(d.Studio, func(t StudioThing) bool { return t.Kind == "holder" }); len(d.Studio) == held {
+		return nil
+	}
+	if len(d.Studio) == 0 {
+		d.Studio = nil
+	}
+	d.Format = min(d.Format, d.format())
+	return nil
+}
+
+// The things of the studio that stand on a desk.
 const (
 	Cactus     = "cactus"
 	Headphones = "headphones"
-	Holder     = "holder"
 	Lamp       = "lamp"
 	Plant      = "plant"
 )
 
-var StudioKinds = []string{Cactus, Headphones, Holder, Lamp, Plant}
+var StudioKinds = []string{Cactus, Headphones, Lamp, Plant}
 
 // StudioThing is where one of them was put, or that it was taken off.
 type StudioThing struct {

@@ -40,10 +40,10 @@ func TestStudioThingsAreMovedTakenOffAndTakenBackInOrder(t *testing.T) {
 func TestStudioThingsThatCannotBe(t *testing.T) {
 	d := Empty("on-rack")
 	for name, ops := range map[string][]DeskOp{
-		"the holder is taken off": studio(Holder, nil, true),
-		"an unknown one":          studio("piano", nil, true),
-		"off and somewhere":       studio(Lamp, &Place{}, true),
-		"beyond the desk":         studio(Lamp, &Place{X: maxSteps + 1}, false),
+		"the holder, which is fixed": studio("holder", &Place{}, false),
+		"an unknown one":             studio("piano", nil, true),
+		"off and somewhere":          studio(Lamp, &Place{}, true),
+		"beyond the desk":            studio(Lamp, &Place{X: maxSteps + 1}, false),
 	} {
 		if _, _, err := d.Apply(ops); err == nil {
 			t.Errorf("%s: no error", name)
@@ -58,5 +58,12 @@ func TestADeskFromBeforeReadsAndANewerOneSaysSo(t *testing.T) {
 	}
 	if _, err := Decode([]byte(`{"format":3,"id":"d","things":[],"cables":[]}`)); !errors.Is(err, ErrNewer) {
 		t.Fatalf("%v", err)
+	}
+}
+
+func TestAMovedHolderIsPassedOver(t *testing.T) {
+	d, err := Decode([]byte(`{"format":2,"id":"d","things":[],"cables":[],"studio":[{"kind":"holder","place":{"x":1,"z":2}}]}`))
+	if err != nil || d.Studio != nil {
+		t.Fatalf("%+v %v", d.Studio, err)
 	}
 }
