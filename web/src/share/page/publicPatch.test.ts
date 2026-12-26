@@ -23,7 +23,7 @@ const definition = (id: string, model: string) => ({
   controls: [{ id: 'level', label: 'secret control', xMm: 20, yMm: 40, kind: 'knob' as const }],
   sources: [{ url: 'https://secret.example/source', label: 'secret source' }],
   panelAsset: {
-    path: 'panels/local-secret.png',
+    path: `panels/local-${'5ec'.repeat(21)}a.png`,
     source: { url: 'https://secret.example/photo', label: 'secret photo' },
   },
 });
@@ -81,7 +81,7 @@ const project = {
     ],
   },
 } as unknown as Project;
-const choice = { title: 'Title', text: '', faceplates: false, notes: false };
+const choice = { title: 'Title', text: '', addedPictures: false, notes: false };
 
 test('a page knows nothing that was not chosen', () => {
   const { patch, faceplates } = publicPatch(project, choice),
@@ -101,7 +101,7 @@ test('a page knows nothing that was not chosen', () => {
 });
 
 test('notes and faceplates only go out when asked for', () => {
-  const { patch, faceplates } = publicPatch(project, { ...choice, notes: true, faceplates: true });
+  const { patch, faceplates } = publicPatch(project, { ...choice, notes: true, addedPictures: true });
   assert.equal(patch.cables[0]!.note, 'my cable note');
   assert.equal(patch.groups[0]!.note, 'my group note');
   assert.equal(faceplates.length, 3);

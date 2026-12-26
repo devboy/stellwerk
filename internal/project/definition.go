@@ -117,9 +117,6 @@ func validBindings(d Definition) error {
 
 // validFaces checks what the face of a module is drawn from.
 func validFaces(d Definition) error {
-	if d.Drawing != nil && (!validAsset(d.Drawing, true) || d.Drawing.OriginalFrame != nil) {
-		return fmt.Errorf("unsafe drawing on %s", d.ID)
-	}
 	if err := validVariants(d); err != nil {
 		return err
 	}

@@ -8,30 +8,28 @@ import { SHADERS_KEY } from '../src/rack3d/shaderMemory.ts';
 const PICTURE = join(import.meta.dirname, 'opening.webp');
 
 /**
- * Puts that picture behind the start screen, for a first visit of the public page only: it shows the demonstration rack,
- * and only the first visit is kept waiting while the driver builds shaders.
+ * Puts that picture behind the start screen of the page without a server, on a first visit only: that shows the
+ * demonstration rack, and only the first visit is kept waiting while the driver builds shaders.
  */
-export function openingStill(published: boolean): Plugin {
-  const source = published ? readFileSync(PICTURE) : null;
-  const name = source && `assets/opening-${createHash('sha256').update(source).digest('hex').slice(0, 8)}.webp`;
+export function openingStill(): Plugin {
+  const source = readFileSync(PICTURE);
+  const name = `assets/opening-${createHash('sha256').update(source).digest('hex').slice(0, 8)}.webp`;
   let base = '/';
   return {
     name: 'opening-still',
-    apply: 'build',
+    apply: (_, { command, mode }) => command === 'build' && mode === 'static',
     configResolved(config) {
       base = config.base;
     },
     buildStart() {
-      if (source) this.emitFile({ type: 'asset', fileName: name!, source });
+      this.emitFile({ type: 'asset', fileName: name, source });
     },
     transformIndexHtml: html =>
-      source
-        ? html.replace(
-            '<div id="start">',
-            opening => `${opening}
+      html.replace(
+        '<div id="start">',
+        opening => `${opening}
       <style>#start img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; animation: start-still .4s; } @keyframes start-still { from { opacity: 0; } }</style>
       <script>try { if (!localStorage.getItem('${SHADERS_KEY}')) document.currentScript.insertAdjacentHTML('beforebegin', '<img src="${base}${name}" alt="" fetchpriority="high">'); } catch {}</script>`,
-          )
-        : html,
+      ),
   };
 }

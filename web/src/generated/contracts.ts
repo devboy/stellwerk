@@ -138,7 +138,6 @@ export type Variant = {
   panelMaker?: string;
   finish?: string;
   panelAsset?: Asset;
-  drawing?: Asset;
   ports?: Record<string, PortLook>;
   controls?: Record<string, ControlLook>;
   screws?: PointMm[];
@@ -165,7 +164,6 @@ export type Definition = {
   screens?: RectMm[];
   screws?: PointMm[];
   standIn?: boolean;
-  drawing?: Asset;
   variants?: Variant[];
   defaultVariant?: string;
 };
@@ -490,7 +488,7 @@ export type ComputerOperation = 'writePage' | 'revealPage';
 
 /** Everything the app needs from outside. */
 export type Backend = Omit<Operations, ComputerOperation> & {
-  /** Where the picture of a module is, its photograph or else its drawn face; undefined when it has to be drawn. */
+  /** Where the picture of a module is, the one its user added or else its drawn face; undefined when it has to be drawn. */
   picture(module: Definition): PictureAddress | undefined;
   /** Only a server on the user's own computer has these; a page without one can't write folders there. */
   computer?: Pick<Operations, ComputerOperation>;

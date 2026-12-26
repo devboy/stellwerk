@@ -1,4 +1,4 @@
-// The published page, as anyone first meets it: `make site PUBLIC=1` below /stellwerk/.
+// The published page, as anyone first meets it: `make site` below /stellwerk/.
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import demo from '../../data/demo.json' with { type: 'json' };

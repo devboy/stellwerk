@@ -58,14 +58,13 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	builtin := func(name string) ([]byte, error) { return readBuiltinPanelAsset(webRoot, name) }
-	displays := newDisplays(*cacheDir, store, builtin)
+	displays := newDisplays(*cacheDir, store)
 	pages := share.NewPages(filepath.Join(filepath.Dir(dataPath), "shared"))
 	published, err := shipped.Library()
 	if err != nil {
 		log.Fatal(err)
 	}
-	api := newAPI(filepath.Dir(dataPath), rack, app.Ports{Pictures: pictures{store, builtin}, Pages: pages, Published: published})
+	api := newAPI(filepath.Dir(dataPath), rack, app.Ports{Pictures: store, Pages: pages, Published: published})
 	handler := guard(withSharing(newRouter(api, store, displays, webRoot), pages.Viewer()))
 	log.Printf("Stellwerk listening on http://%s", *addr)
 	// Only a slow header is cut off: a film or a page of many megabytes may take its time.
@@ -93,7 +92,7 @@ func webDirectory(path string) (string, error) {
 }
 
 // newDisplays makes the small panel pictures and begins with those of the uploads.
-func newDisplays(cacheDir string, store *panelasset.Store, builtin func(string) ([]byte, error)) *panelasset.Displays {
+func newDisplays(cacheDir string, store *panelasset.Store) *panelasset.Displays {
 	if cacheDir == "" {
 		userCache, err := os.UserCacheDir()
 		if err != nil {
@@ -105,7 +104,7 @@ func newDisplays(cacheDir string, store *panelasset.Store, builtin func(string) 
 	if encode == nil {
 		log.Print("cwebp is not installed: small panel pictures stay PNG and are several times larger")
 	}
-	displays := panelasset.NewDisplays(filepath.Join(cacheDir, "panel-display"), encode, pictures{store, builtin}.Read)
+	displays := panelasset.NewDisplays(filepath.Join(cacheDir, "panel-display"), encode, store.Read)
 	if paths, err := store.Paths(); err == nil {
 		go displays.Prepare(paths)
 	}

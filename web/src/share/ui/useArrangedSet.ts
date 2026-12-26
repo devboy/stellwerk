@@ -8,14 +8,14 @@ import type { ViewfinderHandle } from './Viewfinder.tsx';
 export function useArrangedSet(
   studio: ReturnType<typeof usePhotoStudio>,
   mood: MoodId,
-  faceplates: boolean,
+  addedPictures: boolean,
   among: ReadonlySet<string> | null,
   viewfinder: RefObject<ViewfinderHandle | null>,
 ) {
   const [arranged, setArranged] = useState<object | null>(null);
   const arrangement = useMemo(
-    () => ({ mood: moodOf(mood), faceplates, highlighted: among }),
-    [mood, faceplates, among],
+    () => ({ mood: moodOf(mood), addedPictures, highlighted: among }),
+    [mood, addedPictures, among],
   );
   useEffect(() => {
     if (!studio) return;

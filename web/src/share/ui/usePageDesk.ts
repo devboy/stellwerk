@@ -12,7 +12,7 @@ export type PageSettings = {
   title: string;
   text: string;
   address: string;
-  faceplates: boolean;
+  addedPictures: boolean;
   notes: boolean;
   film: boolean;
   turn: boolean;
@@ -31,7 +31,7 @@ export function usePageDesk(workbench: Workbench) {
     title: workbench.patchName,
     text: '',
     address: '',
-    faceplates: false,
+    addedPictures: false,
     notes: false,
     film: false,
     turn: true,
@@ -49,7 +49,7 @@ export function usePageDesk(workbench: Workbench) {
     const outdated = new AbortController();
     setFresh(false);
     studio
-      .work(signal => createPageCamera(studio, settings.faceplates, signal).preview(), outdated.signal)
+      .work(signal => createPageCamera(studio, settings.addedPictures, signal).preview(), outdated.signal)
       .then(blob => {
         setPreview({ blob, url: URL.createObjectURL(blob) });
         setFresh(true);
@@ -60,7 +60,7 @@ export function usePageDesk(workbench: Workbench) {
         notify({ text: 'The preview picture could not be taken.', tone: 'problem' });
       });
     return () => outdated.abort();
-  }, [studio, settings.faceplates]);
+  }, [studio, settings.addedPictures]);
   useEffect(() => () => leaving.current.abort(), []);
   useEffect(
     () => () => {
@@ -86,7 +86,7 @@ export function usePageDesk(workbench: Workbench) {
           writePage(
             { ...settings, address: address.url },
             project,
-            createPageCamera(studio, settings.faceplates, signal),
+            createPageCamera(studio, settings.addedPictures, signal),
             preview.blob,
             (label, part) => {
               if (!gone.aborted) setWork({ label, part });

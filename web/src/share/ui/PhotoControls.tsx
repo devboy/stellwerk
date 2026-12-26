@@ -150,8 +150,8 @@ function Part({
 
 /** Everything else, for those who want to set it, as words in the dark beside the picture. */
 export function PhotoSettings({ mode }: { mode: PhotoMode }) {
-  const { settings, change, lens, tags, size, photographs } = mode,
-    { kind, mood, highlight, faceplates, captioned, title, detail, times, film, seconds, soft } = settings;
+  const { settings, change, lens, tags, size, hasAddedPictures } = mode,
+    { kind, mood, highlight, addedPictures, captioned, title, detail, times, film, seconds, soft } = settings;
   const target = enlarged(size, times),
     photo = kind === 'photo',
     opening = OPENINGS.indexOf(nearestOpening(lens.stop));
@@ -221,12 +221,12 @@ export function PhotoSettings({ mode }: { mode: PhotoMode }) {
         />
       </Part>
       <section>
-        {photographs && (
+        {hasAddedPictures && (
           <Toggle
-            label="Makers' faceplates"
-            detail={faceplates ? 'These photos may belong to their makers' : 'Drawn by this app'}
-            on={faceplates}
-            onChange={on => change({ faceplates: on })}
+            label="Your pictures"
+            detail={addedPictures ? 'Pictures you added to modules may belong to others' : 'All faces as drawn'}
+            on={addedPictures}
+            onChange={on => change({ addedPictures: on })}
           />
         )}
         {!(kind === 'film' && film === 'signal') && (

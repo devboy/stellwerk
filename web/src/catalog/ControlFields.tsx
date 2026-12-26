@@ -159,11 +159,7 @@ export function ControlFields({ control, bound, onPatch, onReshape, locked }: Pr
             <ColorInput
               label={resolveControlPhysicalType(control) === 'toggle' ? 'Lever colour' : 'Cap colour'}
               plain={
-                isRound(control)
-                  ? 'as photographed'
-                  : resolveControlPhysicalType(control) === 'toggle'
-                    ? 'metal'
-                    : 'black'
+                isRound(control) ? 'as pictured' : resolveControlPhysicalType(control) === 'toggle' ? 'metal' : 'black'
               }
               value={control.color}
               onValue={color => onPatch({ color })}

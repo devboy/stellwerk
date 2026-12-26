@@ -14,7 +14,7 @@ export type Settings = {
   format: FormatId;
   mood: MoodId;
   highlight: Highlight;
-  faceplates: boolean;
+  addedPictures: boolean;
   captioned: boolean;
   title: string;
   detail: string;
@@ -29,7 +29,7 @@ export const START: Omit<Settings, 'title' | 'detail'> = {
   format: '4:5',
   mood: 'studio',
   highlight: 'all',
-  faceplates: true,
+  addedPictures: true,
   captioned: false,
   times: 1,
   film: 'around',

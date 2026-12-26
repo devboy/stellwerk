@@ -12,25 +12,22 @@ import (
 // gives 8 pixels per millimetre, sharp until the panel fills half a large screen.
 const DisplayHeight = 1024
 
-// DisplayCopy reduces an image to the display height.
-func DisplayCopy(original []byte) ([]byte, error) { return Reduced(original, DisplayHeight) }
-
-// Reduced is a PNG of an image at most this high. One that is not higher is given back as it is.
-func Reduced(original []byte, height int) ([]byte, error) {
+// DisplayCopy is a PNG of an image at most DisplayHeight high. One that is not higher is given back as it is.
+func DisplayCopy(original []byte) ([]byte, error) {
 	config, _, err := image.DecodeConfig(bytes.NewReader(original))
 	if err != nil {
 		return nil, err
 	}
-	if config.Height <= height {
+	if config.Height <= DisplayHeight {
 		return original, nil
 	}
 	decoded, _, err := image.Decode(bytes.NewReader(original))
 	if err != nil {
 		return nil, err
 	}
-	width := max(1, int(math.Round(float64(config.Width)*float64(height)/float64(config.Height))))
+	width := max(1, int(math.Round(float64(config.Width)*float64(DisplayHeight)/float64(config.Height))))
 	var out bytes.Buffer
-	if err := png.Encode(&out, reduce(straightAlpha(decoded), width, height)); err != nil {
+	if err := png.Encode(&out, reduce(straightAlpha(decoded), width, DisplayHeight)); err != nil {
 		return nil, err
 	}
 	return out.Bytes(), nil

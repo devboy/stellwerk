@@ -5,7 +5,7 @@ import { ColorInput } from './ColorInput';
 type Look = Pick<Control, 'capFinish' | 'bodyColor' | 'bodyFinish'>;
 type Props = { control: Control; onChange(fields: Look): void; disabled: boolean };
 
-/** What a knob is made of, where the photograph misleads. Left alone it is read from the photograph. */
+/** What a knob is made of, where the picture misleads. Left alone it is read from the picture. */
 export function KnobLookFields({ control, onChange, disabled }: Props) {
   const finish = (field: 'capFinish' | 'bodyFinish', label: string) => (
     <SelectField
@@ -14,7 +14,7 @@ export function KnobLookFields({ control, onChange, disabled }: Props) {
       onChange={value => onChange({ [field]: value || undefined })}
       disabled={disabled}
     >
-      <option value="">As photographed</option>
+      <option value="">As pictured</option>
       <option value="plastic">Plastic</option>
       <option value="metal">Metal</option>
     </SelectField>
@@ -24,7 +24,7 @@ export function KnobLookFields({ control, onChange, disabled }: Props) {
       {finish('capFinish', 'Cap finish')}
       <ColorInput
         label="Body colour"
-        plain="as photographed"
+        plain="as pictured"
         value={control.bodyColor}
         onValue={bodyColor => onChange({ bodyColor })}
         disabled={disabled}

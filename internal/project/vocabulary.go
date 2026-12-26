@@ -14,7 +14,7 @@ const (
 // UnsafeQueryKeys name the parts of an address that carry a secret.
 var UnsafeQueryKeys = []string{"access_token", "api_key", "apikey", "authorization", "key", "password", "secret", "signature", "token"}
 
-// Permission says what may be done with a picture. Only a cleared one can go into a public build.
+// Permission says what may be done with a picture.
 type Permission string
 
 const (
@@ -26,11 +26,6 @@ const (
 
 func (Permission) Values() []Permission {
 	return []Permission{PermissionUnclear, PermissionOwn, PermissionOpen, PermissionMaker}
-}
-
-// Cleared reports whether a picture may be published. Saying nothing is the same as unclear.
-func (p Permission) Cleared() bool {
-	return p == PermissionOwn || p == PermissionOpen || p == PermissionMaker
 }
 
 type AssetRegistration string

@@ -2,8 +2,6 @@
 
 # The app as plain files, without a server: build/site, to be served below BASE.
 #   PROJECT  the first rack with its modules; without one, the demonstration rack
-#   LIBRARY  a folder of module folders outside the repository, for photographs
-#   PUBLIC=1 only drawn faces and photographs that are cleared
 BASE ?= /stellwerk/
 PROJECT ?=
 
@@ -50,17 +48,17 @@ site: web/node_modules
 	npm --prefix web run build -- --mode static --base=$(BASE) --outDir ../build/site --emptyOutDir
 	GOOS=js GOARCH=wasm go build -trimpath -ldflags='-s -w' -o build/site/core.wasm ./cmd/stellwerk-wasm
 	cp "$$(go env GOROOT)/lib/wasm/wasm_exec.js" build/site/
-	node tools/faceplates/build.mjs build/site/faces data/library $(LIBRARY)
-	go run ./cmd/site build -project "$(PROJECT)" -library "$(LIBRARY)" $(if $(PUBLIC),-public)
+	node tools/faceplates/build.mjs build/site/faces data/library
+	go run ./cmd/site -project "$(PROJECT)"
 
 # The picture the public page shows while it loads. Render it anew after the look has changed.
 still: web/node_modules
-	$(MAKE) site PUBLIC=1 BASE=/
+	$(MAKE) site BASE=/
 	node web/tools/still.mjs build/site web/tools/opening.webp
 
 # One run of each mode in the installed Chrome, not part of `check`. CHROME names another one.
 smoke:
-	$(MAKE) site PUBLIC=1 BASE=/stellwerk/
+	$(MAKE) site BASE=/stellwerk/
 	$(MAKE) build
 	$(MAKE) smoke-browser smoke-server
 

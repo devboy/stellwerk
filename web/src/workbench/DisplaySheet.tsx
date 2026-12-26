@@ -2,9 +2,9 @@ import { Choice, Sheet, Slider, Toggle } from '../design';
 import type { Display } from './useDisplay';
 
 const PANELS = [
-  [0, 'Drawn'],
+  [0, 'Diagram'],
   [0.48, 'Both'],
-  [1, 'Photo'],
+  [1, 'Faceplates'],
 ] as const;
 
 /** How the rack is shown. Nothing here changes the project. */
@@ -21,7 +21,7 @@ export function DisplaySheet({ display, onClose }: { display: Display; onClose()
           onChange={label => display.setFaceplateOpacity(PANELS.find(item => item[1] === label)![0])}
         />
         <Slider
-          label="Photo over drawing"
+          label="Faceplates over diagram"
           min={0}
           max={1}
           step={0.01}

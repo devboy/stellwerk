@@ -1,5 +1,5 @@
 name: For makers
-description: You make a module shown here and want it changed, removed or shown with your picture
+description: You make a module shown here and want it changed or removed
 labels: [maker]
 body:
   - type: input
@@ -9,12 +9,11 @@ body:
   - type: dropdown
     attributes:
       label: Request
-      options: [Use our own picture, Correct something, Remove something]
+      options: [Correct something, Remove something]
     validations: { required: true }
   - type: textarea
     attributes:
       label: Details
-      description: For a picture, say where it can be downloaded and that it may be shown and redistributed with Stellwerk, or under which licence.
     validations: { required: true }
   - type: input
     attributes:

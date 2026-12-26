@@ -162,8 +162,6 @@ type Definition struct {
 	Screws *[]PointMm `json:"screws,omitempty" yaml:"screws,omitempty"`
 	// StandIn marks a module that is not in the library. It has only what the rack knows about it.
 	StandIn bool `json:"standIn,omitempty" yaml:"standIn,omitempty"`
-	// Drawing is the face drawn as vectors. It is shown where there is no photograph.
-	Drawing *Asset `json:"drawing,omitempty" yaml:"drawing,omitempty"`
 	// Variants are the faceplates the module comes with, if there is more than one look to tell apart.
 	Variants       []Variant `json:"variants,omitempty" yaml:"variants,omitempty"`
 	DefaultVariant string    `json:"defaultVariant,omitempty" yaml:"defaultVariant,omitempty"`

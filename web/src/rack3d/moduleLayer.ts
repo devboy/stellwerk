@@ -66,7 +66,6 @@ function buildKey(instance: Instance, definition: Definition) {
     definition.ports,
     definition.controls,
     definition.panelAsset,
-    definition.drawing,
     definition.screws,
     definition.finish,
     definition.standIn,

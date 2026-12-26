@@ -5,15 +5,24 @@ import {
   type Backend,
   type ContractError,
   type OperationName,
+  type PictureAddress,
 } from '../generated/contracts.ts';
 import { versioned } from './versioned.ts';
-import { drawnFaces } from './drawnFaces.ts';
+import { modulePictures } from './pictures.ts';
 import { BackendError } from './errors.ts';
 
-const PANEL_PATH = /^panels\/[a-z0-9]+(?:-[a-z0-9]+)*\.(?:png|webp|jpg|jpeg|avif)$/;
+/** An uploaded picture, as the server's store names it. */
+const UPLOAD = /^panels\/local-[0-9a-f]{64}\.png$/;
 
-/** Set at build time: the pictures in public/panels that this build ships. */
-declare const __SHIPPED_PANELS__: readonly string[];
+function uploaded(path: string): PictureAddress | undefined {
+  if (!UPLOAD.test(path)) return undefined;
+  return {
+    full: `/${path}`,
+    get display() {
+      return versioned(`/${path.replace(/^panels\//, 'panels/display/')}`);
+    },
+  };
+}
 
 async function failure(response: Response): Promise<BackendError> {
   const text = await response.text();
@@ -83,10 +92,10 @@ async function answerOf(name: OperationName, response: Response): Promise<unknow
 
 /** The server mode: every operation is a request to the Go server this app came from. */
 export function httpBackend(fetcher: typeof fetch = (input, init) => fetch(input, init)): Backend {
-  const drawn = drawnFaces('/');
+  const pictures = modulePictures('/', uploaded);
   const operations = operationsOver(async (name, request, signal) => {
     // The views ask for pictures at once, so the faces are known before the first rack is handed out.
-    if (name === 'loadRack') await drawn.ready(fetcher);
+    if (name === 'loadRack') await pictures.ready(fetcher);
     const { url, init } = requestFor(name, request),
       response = await fetcher(url, { ...init, signal });
     if (!response.ok) throw await failure(response);
@@ -96,16 +105,6 @@ export function httpBackend(fetcher: typeof fetch = (input, init) => fetch(input
   return {
     ...everywhere,
     computer: { writePage, revealPage },
-    picture(module) {
-      const path = module.panelAsset?.path;
-      if (!path || !PANEL_PATH.test(path) || (!path.startsWith('panels/local-') && !__SHIPPED_PANELS__.includes(path)))
-        return drawn.of(module);
-      return {
-        full: `/${path}`,
-        get display() {
-          return versioned(`/${path.replace(/^panels\//, 'panels/display/')}`);
-        },
-      };
-    },
+    picture: pictures.of,
   };
 }

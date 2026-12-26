@@ -21,7 +21,7 @@ export function PanelsSection({ definition, onChange, upload, disabled }: Props)
   const picture = (id: string) => async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     event.target.value = '';
-    if (file && upload) onChange(changePanel(definition, id, { panelAsset: await upload(file), drawing: undefined }));
+    if (file && upload) onChange(changePanel(definition, id, { panelAsset: await upload(file) }));
   };
   return (
     <FormSection

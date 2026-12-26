@@ -26,13 +26,6 @@ func newRouter(api http.Handler, store *panelasset.Store, displays *panelasset.D
 				assets.ServeHTTP(w, r)
 				return
 			}
-			if webRoot != "" && builtinPanelName.MatchString(name) && !strings.Contains(r.URL.RawPath, "%") {
-				path := filepath.Join(webRoot, "panels", name)
-				if info, err := os.Stat(path); err == nil && !info.IsDir() {
-					files.serve(w, r, "panels/"+name)
-					return
-				}
-			}
 			http.NotFound(w, r)
 			return
 		}

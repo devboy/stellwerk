@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { defineConfig } from 'vite';
 import { contentSecurityPolicy } from './tools/csp.ts';
@@ -34,10 +34,6 @@ function commit() {
   }
 }
 
-// None is committed; a build may put drawn faces there.
-const shippedPanels = existsSync(join(root, 'panels'))
-  ? readdirSync(join(root, 'panels')).map(name => `panels/${name}`)
-  : [];
 const { homepage, version } = JSON.parse(readFileSync(join(import.meta.dirname, 'package.json'), 'utf8')) as {
   homepage: string;
   version: string;
@@ -47,12 +43,10 @@ export default defineConfig({
   css: { postcss: { plugins: [interfacePixels()] } },
   define: {
     __ASSET_VERSION__: JSON.stringify(publicVersion()),
-    __SHIPPED_PANELS__: JSON.stringify(shippedPanels),
     __PUBLIC_PAGE__: JSON.stringify(homepage),
     __APP_VERSION__: JSON.stringify(version),
     __APP_COMMIT__: JSON.stringify(commit()),
   },
   worker: { format: 'es' },
-  // `make site PUBLIC=1` sets PUBLIC for the page that shows the demonstration rack to anyone.
-  plugins: [licences(), openingStill(process.env.PUBLIC === '1'), contentSecurityPolicy()],
+  plugins: [licences(), openingStill(), contentSecurityPolicy()],
 });

@@ -6,7 +6,7 @@ Pull requests are closed for now, as it is early days. Bugs, missing modules and
 
 You need Go 1.24 or newer, Node 22.12 or newer and `make`: `npm --prefix web ci`, then `make run`.
 
-While it loads for the first time, the public page shows a soft picture of the room. After the look has changed, `make still` renders it anew (it needs Chrome).
+While it loads for the first time, the page without a server shows a soft picture of the room. After the look has changed, `make still` renders it anew (it needs Chrome).
 
 ## The code
 
@@ -50,8 +50,8 @@ To have one added for everybody, open a "Module" issue.
 
 - Facts come from the maker's page or manual, and each entry names its source.
 - ModularGrid is not a source: no addresses of it, and no pictures from it.
-- Pictures are our own drawings, or ones whose owner lets us redistribute them: CC0, a compatible licence, or written permission. No product photographs without that.
-- Every picture has an entry: a face in a module's folder in its `module.json`, with source and permission; everything else in a `CREDITS.md` beside or above it.
+- Modules are shown with our own drawings; no product photographs.
+- Every other picture is our own or one whose owner lets us redistribute it (CC0, a compatible licence, or written permission), with an entry in a `CREDITS.md` beside or above it.
 - Pictures carry no camera or editor data.
 - No file holds an absolute path of your computer, a mail address or a key.
 

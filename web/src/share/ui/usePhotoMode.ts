@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { hasAddedPicture } from '../../model/moduleLook.ts';
 import { createTransport } from '../film/timeline.ts';
 import { photoCamera } from './photoCamera.ts';
 import { useFilmPreview } from './useFilmPreview.ts';
@@ -40,7 +41,7 @@ export function usePhotoMode(workbench: Workbench) {
     [bare, setBare] = useState(false),
     [more, setMore] = useState(false);
   const transport = useMemo(() => createTransport(), []);
-  const { kind, format, mood, highlight, faceplates, captioned, title, detail, film, seconds, soft } = settings;
+  const { kind, format, mood, highlight, addedPictures, captioned, title, detail, film, seconds, soft } = settings;
   const size = formatOf(format).size,
     aspect = aspectOf(size),
     tags = project.patch.paths;
@@ -64,7 +65,7 @@ export function usePhotoMode(workbench: Workbench) {
   const change = (next: Partial<Settings>) => {
     if (!work) setSettings(now => ({ ...now, ...next }));
   };
-  const set = useArrangedSet(studio, mood, faceplates, among, viewfinder);
+  const set = useArrangedSet(studio, mood, addedPictures, among, viewfinder);
 
   const moved = () => {
     lensMoved();
@@ -148,8 +149,8 @@ export function usePhotoMode(workbench: Workbench) {
   };
 
   return {
-    /** Whether any module has a picture of its maker's panel, which may then be left out. */
-    photographs: project.definitions.some(definition => definition.panelAsset),
+    /** Whether any module has a picture its user added, which may then be left out. */
+    hasAddedPictures: project.definitions.some(hasAddedPicture),
     studio,
     viewfinder,
     ready: set.ready,

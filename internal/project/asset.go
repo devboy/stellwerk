@@ -2,6 +2,7 @@ package project
 
 import (
 	"math"
+	"slices"
 )
 
 func validOriginalFrame(frame *PanelAssetOriginalFrame) bool {
@@ -45,5 +46,5 @@ func validAsset(a *Asset, allowUnknownSource bool) bool {
 }
 
 func validPermission(p Permission) bool {
-	return p == "" || p == PermissionUnclear || p.Cleared()
+	return p == "" || slices.Contains(p.Values(), p)
 }

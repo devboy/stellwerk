@@ -237,32 +237,6 @@ func TestGuardStandsInFrontOfEveryRoute(t *testing.T) {
 	}
 }
 
-func TestRouterServesOnlyExistingBuiltinPanelImage(t *testing.T) {
-	root := t.TempDir()
-	panels := filepath.Join(root, "panels")
-	if err := os.MkdirAll(panels, 0o755); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.WriteFile(filepath.Join(panels, "known-panel.png"), testPNG(t), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	store, err := panelasset.NewStore(filepath.Join(t.TempDir(), "assets"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	h := newRouter(http.NotFoundHandler(), store, nil, root)
-	w := httptest.NewRecorder()
-	h.ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/panels/known-panel.png", nil))
-	if w.Code != http.StatusOK || w.Header().Get("Content-Type") != "image/png" {
-		t.Fatalf("builtin status/content-type: %d %q", w.Code, w.Header().Get("Content-Type"))
-	}
-	w = httptest.NewRecorder()
-	h.ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/panels/missing-panel.png", nil))
-	if w.Code != http.StatusNotFound {
-		t.Fatalf("missing panel fell through: status %d", w.Code)
-	}
-}
-
 func multipartWriter(t *testing.T, body *bytes.Buffer, data []byte) *multipart.Writer {
 	t.Helper()
 	writer := multipart.NewWriter(body)

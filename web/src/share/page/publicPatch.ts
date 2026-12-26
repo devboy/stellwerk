@@ -10,6 +10,7 @@ import { blankFace, type BlankFace } from '../../views/blankFace.ts';
 import { panelScrews } from '../../hardware/panelScrews.ts';
 import { jackName } from '../../model/jackName.ts';
 import { panelAssetURL } from '../../client/assets.ts';
+import { withoutAddedPictures } from '../../model/moduleLook.ts';
 
 /**
  * Everything a share page may say about a patch. The page is made from this and from nothing else, so what has no field
@@ -47,7 +48,7 @@ export type PublicPanel = Box & {
   shapes: Shape[];
   /** The model, if the module is part of the patch. */
   name: string | null;
-  /** Which faceplate picture belongs here, counted from 0; null for the app's own drawing. */
+  /** Which faceplate picture belongs here, counted from 0; null where there is none and the shapes are drawn. */
   picture: number | null;
   /** What a missing module says about itself, if it is part of the patch. */
   blank: BlankFace | null;
@@ -58,12 +59,12 @@ export type Shape =
 export type Box = { x: number; y: number; width: number; height: number };
 export type Dot = { x: number; y: number; radius: number };
 
-export type PublicChoice = { title: string; text: string; faceplates: boolean; notes: boolean };
+export type PublicChoice = { title: string; text: string; addedPictures: boolean; notes: boolean };
 
 /** What the person is told before exporting, field by field. Kept beside the type it describes. */
 export const EXPORTED_FIELDS: readonly {
   what: string;
-  when: 'always' | 'faceplates' | 'notes';
+  when: 'always' | 'addedPictures' | 'notes';
   /** The very words, where they come from the project. */ words?(patch: PublicPatch): string[];
 }[] = [
   { what: 'Title and description, as you type them', when: 'always' },
@@ -79,7 +80,8 @@ export const EXPORTED_FIELDS: readonly {
     when: 'always',
   },
   { what: 'The pictures or the film you choose', when: 'always' },
-  { what: "Photos of the makers' faceplates for all modules, including ones without a cable", when: 'faceplates' },
+  { what: 'The faceplates of all modules, including ones without a cable', when: 'always' },
+  { what: 'The pictures you added to modules', when: 'addedPictures' },
   {
     what: 'Your notes on cables and tags',
     when: 'notes',
@@ -173,9 +175,10 @@ export function publicPatch(project: Project, choice: PublicChoice): PublicExpor
   });
   const noteOf = (note: string | undefined) => (choice.notes && note?.trim() ? note.trim() : null);
   const pictureOf = (definition: Definition) => {
-    if (!choice.faceplates || !panelAssetURL(definition)) return null;
-    const known = faceplates.indexOf(definition);
-    return known >= 0 ? known : faceplates.push(definition) - 1;
+    const shown = choice.addedPictures ? definition : withoutAddedPictures(definition);
+    if (!panelAssetURL(shown)) return null;
+    const known = faceplates.indexOf(shown);
+    return known >= 0 ? known : faceplates.push(shown) - 1;
   };
   const panels = [...layout.modules].flatMap(([instanceId, bounds]): PublicPanel[] => {
     const definition = definitionOf(instanceId);

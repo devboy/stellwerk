@@ -1,4 +1,5 @@
 import { backend } from '../../backend';
+import { hasAddedPicture } from '../../model/moduleLook.ts';
 import { Button, IconButton, TextArea, TextField, Toggle } from '../../design';
 import { EXPORTED_FIELDS, NEVER_EXPORTED } from '../page/publicPatch.ts';
 import { LinkCard } from './LinkCard.tsx';
@@ -95,12 +96,12 @@ export default function PageDesk({ workbench, live }: { workbench: Workbench; li
           on={settings.turn}
           onChange={turn => change({ turn })}
         />
-        {workbench.project.definitions.some(definition => definition.panelAsset) && (
+        {workbench.project.definitions.some(hasAddedPicture) && (
           <Toggle
-            label="Makers' faceplates"
-            detail="These photos may belong to their makers. Without them the page shows panels drawn by this app"
-            on={settings.faceplates}
-            onChange={faceplates => change({ faceplates })}
+            label="Your pictures"
+            detail="Pictures you added to modules may belong to others. Without them the page shows the drawn faces"
+            on={settings.addedPictures}
+            onChange={addedPictures => change({ addedPictures })}
           />
         )}
         <Toggle

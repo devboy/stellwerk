@@ -74,7 +74,7 @@ jobs:
           path: build/faces
           key: faces-${{ hashFiles('tools/faceplates/**', 'data/library/**', 'web/src/design/fonts/**', 'web/src/hardware/**', 'web/src/model/moduleLook.ts', 'web/src/rack3d/panelTexture.ts', 'web/package-lock.json') }}
           restore-keys: faces-
-      - run: make site PUBLIC=1
+      - run: make site
       # Before the page is kept for publishing, so that what is published has been used once in a browser.
       - run: xvfb-run -a make smoke-browser
       - if: failure()

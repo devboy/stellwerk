@@ -138,7 +138,7 @@ export async function testSet() {
     giveBack() {},
   };
   const set = createPhotoSet(lent, project);
-  await set.arrange({ mood: moodOf('studio'), faceplates: false, highlighted: null });
+  await set.arrange({ mood: moodOf('studio'), addedPictures: false, highlighted: null });
   return { set, scene, panels };
 }
 

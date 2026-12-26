@@ -18,7 +18,6 @@ type Variant struct {
 	PanelMaker string                 `json:"panelMaker,omitempty" yaml:"panelMaker,omitempty"`
 	Finish     string                 `json:"finish,omitempty" yaml:"finish,omitempty"`
 	PanelAsset *Asset                 `json:"panelAsset,omitempty" yaml:"panelAsset,omitempty"`
-	Drawing    *Asset                 `json:"drawing,omitempty" yaml:"drawing,omitempty"`
 	Ports      map[string]PortLook    `json:"ports,omitempty" yaml:"ports,omitempty"`
 	Controls   map[string]ControlLook `json:"controls,omitempty" yaml:"controls,omitempty"`
 	Screws     *[]PointMm             `json:"screws,omitempty" yaml:"screws,omitempty"`
@@ -70,8 +69,8 @@ func (d Definition) Shown(variant string) Definition {
 		return d
 	}
 	d.Finish = cmp.Or(chosen.Finish, d.Finish)
-	if chosen.PanelAsset != nil || chosen.Drawing != nil {
-		d.PanelAsset, d.Drawing = chosen.PanelAsset, chosen.Drawing
+	if chosen.PanelAsset != nil {
+		d.PanelAsset = chosen.PanelAsset
 	}
 	if chosen.Screws != nil {
 		d.Screws = chosen.Screws

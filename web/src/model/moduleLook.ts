@@ -39,6 +39,23 @@ export function panelKept(definition: Definition, variant: string | undefined): 
 }
 
 const looks = new WeakMap<Definition, Map<Variant, Definition>>();
+const drawn = new WeakMap<Definition, Definition>();
+
+/** Whether its user gave the module a picture, on any of its faceplates. */
+export const hasAddedPicture = ({ panelAsset, variants }: Definition): boolean =>
+  !!panelAsset || !!variants?.some(variant => variant.panelAsset);
+
+/** The module as the library shows it, without the pictures its user added. The same module gives the same object. */
+export function withoutAddedPictures(definition: Definition): Definition {
+  if (!hasAddedPicture(definition)) return definition;
+  let plain = drawn.get(definition);
+  if (!plain) {
+    const { panelAsset: _, variants, ...rest } = definition;
+    plain = { ...rest, ...(variants ? { variants: variants.map(({ panelAsset: __, ...variant }) => variant) } : {}) };
+    drawn.set(definition, plain);
+  }
+  return plain;
+}
 
 function lookAnchor<Anchor extends Port | Control>(anchor: Anchor, look: Partial<Anchor> | undefined): Anchor {
   return look
@@ -60,13 +77,12 @@ export function withPanel(definition: Definition, variant: string | undefined): 
   if (!known) looks.set(definition, (known = new Map()));
   let look = known.get(chosen);
   if (!look) {
-    const artwork = chosen.panelAsset || chosen.drawing;
     look = {
       ...definition,
       variant: chosen.name,
       defaultVariant: chosen.id,
       finish: chosen.finish || definition.finish,
-      ...(artwork ? { panelAsset: chosen.panelAsset, drawing: chosen.drawing } : {}),
+      ...(chosen.panelAsset ? { panelAsset: chosen.panelAsset } : {}),
       screws: chosen.screws ?? definition.screws,
       ports: chosen.ports ? definition.ports.map(port => lookAnchor(port, chosen.ports![port.id])) : definition.ports,
       controls: chosen.controls

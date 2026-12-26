@@ -1,7 +1,7 @@
 import type { Definition, PictureAddress } from '../generated/contracts.ts';
 
 /**
- * The faces the build drew from the library, for modules without a photograph. Their index names them by module, or by
+ * The faces the build drew from the library. Their index names them by module, or by
  * module and faceplate; `base` is the path or address the app is served below.
  */
 export function drawnFaces(base: string) {

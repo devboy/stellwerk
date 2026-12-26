@@ -15,25 +15,11 @@ const site = ['modulargrid', 'net'].join('.');
 const mail = ['ann', 'mail.invalid'].join('@');
 const token = `ghp_${'a1'.repeat(18)}`;
 
-test('a picture needs an entry with origin and permission', () => {
-  const face = (permission, source = { url: 'https://maker.example', label: 'Press picture' }) => ({
-    path: 'panels/x.png',
-    permission,
-    source,
-  });
+test('a picture needs an entry with origin and licence', () => {
   const checked = checkContent(
     repository({
-      'data/library/maker/one/module.json': JSON.stringify({
-        panelAsset: face('maker'),
-        variants: [
-          { id: 'black', panelAsset: face('unclear') },
-          { id: 'red', drawing: face('own', {}) },
-        ],
-      }),
+      'data/library/maker/one/module.json': '{}',
       'data/library/maker/one/photo.webp': '',
-      'data/library/maker/one/black/photo.png': '',
-      'data/library/maker/one/red/drawing.svg': '',
-      'data/library/maker/two/photo.png': '',
       'studio/CREDITS.md':
         '## desk\n- Source: https://a.example\n- Licence: CC0 1.0\n\n- `color.jpg`\n\n## logo.svg\n- Source: ours\n',
       'studio/desk/color.jpg': '',
@@ -42,12 +28,7 @@ test('a picture needs an entry with origin and permission', () => {
   );
   assert.deepEqual(
     checked.map(line => line.split(': ')[1]),
-    [
-      'data/library/maker/one/black/photo.png',
-      'data/library/maker/one/red/drawing.svg',
-      'data/library/maker/two/photo.png',
-      'studio/logo.svg',
-    ],
+    ['data/library/maker/one/photo.webp', 'studio/logo.svg'],
   );
 });
 

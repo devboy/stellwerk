@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { Project } from '../generated/contracts.ts';
 import type { ScenePresentation } from '../views/scene.ts';
 import type { CableLayer, CablePuppet } from './cableLayer.ts';
 import type { CameraPose } from './cameraRig.ts';
@@ -7,7 +8,12 @@ import type { PickPanel } from './picker.ts';
 import type { WorkspaceLayout } from './workspaceLayout.ts';
 
 /** How the rack is shown to whoever borrowed it, whatever the user has selected or in hand. */
-export type Costume = { presentation: ScenePresentation; studioEnvironment: boolean };
+export type Costume = {
+  presentation: ScenePresentation;
+  studioEnvironment: boolean;
+  /** Another state of the rack to show than the user's own. */
+  project?: Project;
+};
 
 /** The signal world at any moment of the way there; see `spatial/signal/signalWorld.ts`. */
 export type LentSignals = {

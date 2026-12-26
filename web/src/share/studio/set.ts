@@ -1,13 +1,14 @@
 import * as THREE from 'three';
 import type { Project } from '../../generated/contracts.ts';
 import type { LentScene, LentSignals } from '../../rack3d/lentScene.ts';
+import { withoutAddedPictures } from '../../model/moduleLook.ts';
 import { createLamps, type Mood } from './moods.ts';
 
 /** How the rack is shown to the camera. */
 export type Arrangement = {
   mood: Mood;
-  /** The makers' faceplates, or the panels this app draws itself. */
-  faceplates: boolean;
+  /** Whether modules wear the pictures their user added, or all show their drawn faces. */
+  addedPictures: boolean;
   /** The cables that stand out while the others step back; null for all alike. */
   highlighted: ReadonlySet<string> | null;
 };
@@ -41,6 +42,7 @@ export function createPhotoSet(scene: LentScene, project: Project): PhotoSet {
   const lamps = createLamps(scene),
     hidden = BEHIND_THE_SCENES.flatMap(name => scene.scene.getObjectByName(name) ?? []),
     wereVisible = hidden.map(({ visible }) => visible);
+  const drawnOnly = { ...project, definitions: project.definitions.map(withoutAddedPictures) };
   let current: Arrangement | undefined,
     visit: Visit | null = null;
   const styleCables = ({ mood, highlighted }: Arrangement) => {
@@ -91,10 +93,11 @@ export function createPhotoSet(scene: LentScene, project: Project): PhotoSet {
     async arrange(next) {
       const before = current;
       current = next;
-      if (before?.faceplates !== next.faceplates || before.mood.room !== next.mood.room) {
+      if (before?.addedPictures !== next.addedPictures || before.mood.room !== next.mood.room) {
         lamps.restore();
         await scene.dress({
-          presentation: { faceplateOpacity: next.faceplates ? 1 : 0, cables: 'all' },
+          presentation: { faceplateOpacity: 1, cables: 'all' },
+          project: next.addedPictures ? project : drawnOnly,
           studioEnvironment: next.mood.room,
         });
         // Another arrangement may have been asked for meanwhile, and it does the rest.

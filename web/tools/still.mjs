@@ -1,4 +1,4 @@
-// node web/tools/still.mjs <built site> <out.webp>: the first moment of the arrival, as the public page shows it while it loads.
+// node web/tools/still.mjs <built site> <out.webp>: the first moment of the arrival, as the page without a server shows it while it loads.
 // The site has to be built for the root path. `make still` does all of it. CHROME names another Chrome than the usual one.
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
