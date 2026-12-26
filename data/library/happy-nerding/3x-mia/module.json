@@ -2,6 +2,7 @@
   "id": "happy-nerding/3x-mia",
   "manufacturer": "Happy Nerding",
   "model": "3x MIA",
+  "aliases": ["3xMIA"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,

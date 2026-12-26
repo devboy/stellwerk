@@ -9,19 +9,38 @@ export function useKeeping(workbench: Workbench): Feature {
   const [file, setFile] = useState<File | null>(null),
     input = useRef<HTMLInputElement>(null);
   const storage = useStorageAdvice();
-  const files = useEverythingFile(workbench, storage.savedToFile);
-  const { sheet, openSheet } = workbench;
+  const files = useEverythingFile(workbench, storage);
+  const { sheet, openSheet, notify } = workbench;
+  const { ask } = storage,
+    keep =
+      ask &&
+      (async () => {
+        const granted = await ask();
+        notify({ text: `The browser ${granted ? 'keeps your work now' : 'has not promised to keep your work'}` });
+      });
 
   return {
     actions: [
       {
         id: 'files.saveAll',
         title: 'Save everything to a file',
+        detail: storage.line,
         words: 'backup export all racks download',
         group: 'Studio',
         when: () => !files.busy,
         run: () => void files.save(),
       },
+      ...(keep
+        ? [
+            {
+              id: 'files.keep',
+              title: 'Ask the browser to keep your work',
+              words: 'persistent storage safe delete',
+              group: 'Studio' as const,
+              run: () => void keep(),
+            },
+          ]
+        : []),
       {
         id: 'files.openAll',
         title: 'Open a file with everything…',
@@ -48,7 +67,14 @@ export function useKeeping(workbench: Workbench): Feature {
             if (chosen) openSheet(OPENING);
           }}
         />
-        <KeepingQuestion sheet={sheet} file={file} files={files} storage={storage} onCancel={() => openSheet(null)} />
+        <KeepingQuestion
+          sheet={sheet}
+          file={file}
+          files={files}
+          storage={storage}
+          onKeep={keep && (() => void keep())}
+          onCancel={() => openSheet(null)}
+        />
       </>
     ),
   };

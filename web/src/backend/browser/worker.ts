@@ -62,7 +62,7 @@ self.onmessage = async ({ data }: MessageEvent<ToWorker>) => {
   try {
     self.postMessage({ id, answer: await serve(operation, request) } satisfies FromWorker);
   } catch (cause) {
-    const { kind, message, conflicts } = cause as BackendError;
-    self.postMessage({ id, error: { kind, error: message, conflicts: [...conflicts] } } satisfies FromWorker);
+    const { kind, message } = cause as BackendError;
+    self.postMessage({ id, error: { kind, error: message } } satisfies FromWorker);
   }
 };

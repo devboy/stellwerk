@@ -2,6 +2,7 @@
   "id": "addac-system/addac507-random-bezier-waves",
   "manufacturer": "ADDAC System",
   "model": "ADDAC507 Random Bezier Waves",
+  "aliases": ["ADDAC507", "507 Random Bezier Waves"],
   "variant": "",
   "hp": 10,
   "panelHeightMm": 128.5,

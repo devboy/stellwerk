@@ -6,7 +6,6 @@ import {
   type Port,
   type Project,
   type Source,
-  type ModuleDraft,
 } from '../generated/contracts.ts';
 import { resolveControlPhysicalSite } from '../hardware/physicalControlBinding.ts';
 import { hasSetting, isRound, takesAxis, takesColor, takesSlot, takesSweep } from '../hardware/controlPhysicalType.ts';
@@ -145,59 +144,6 @@ export function removalImpact(
       ? [`cable ${connection.id} (instance ${from ? connection.from.instanceId : connection.to.instanceId})`]
       : [];
   });
-}
-
-export function csvPowerSummary(module: Pick<ModuleDraft, 'current5v' | 'currentPlus' | 'currentMin'>): string {
-  const value = (current: number | null) => (current === null ? 'not supplied' : String(current));
-  return `+5 V: ${value(module.current5v)} · +12 V: ${value(module.currentPlus)} · −12 V: ${value(module.currentMin)}`;
-}
-
-const csvMetadataSource = (module: ModuleDraft) => ({
-  url: 'https://modulargrid.net/',
-  label: `Imported ModularGrid CSV metadata · module ID ${module.moduleId} · CSV record rows ${module.sourceRows.join(', ')} · vendor ID ${module.vendorId ?? 'not supplied'} · Power draw ${csvPowerSummary(module)} · ${module.occurrences} rack occurrence(s)`,
-});
-
-export function csvMetadataDraft(module: ModuleDraft): Definition {
-  return {
-    id: '',
-    manufacturer: module.manufacturer ?? '',
-    model: module.model,
-    variant: '',
-    hp: module.hp,
-    panelHeightMm: 128.5,
-    ...(module.depthMm === null ? {} : { depthMm: module.depthMm }),
-    ...(module.isPassive === null ? {} : { passive: module.isPassive }),
-    ports: [],
-    controls: [],
-    sources: [csvMetadataSource(module)],
-    description: `ModularGrid CSV metadata · module ID ${module.moduleId} · CSV record rows ${module.sourceRows.join(', ')} · vendor ID ${module.vendorId ?? 'not supplied'} · Power draw ${csvPowerSummary(module)}. Requires manual review; CSV does not provide physical height, panel revision, layout, or artwork.`,
-    annotationStatus:
-      'ModularGrid CSV metadata draft · manual review required; physical height, panel revision, layout, and artwork absent',
-  };
-}
-
-export function mergeCSVMetadata(
-  target: Definition,
-  module: ModuleDraft,
-  edited: Pick<Definition, 'manufacturer' | 'model' | 'hp' | 'depthMm' | 'passive'>,
-): Definition {
-  const metadataSource = csvMetadataSource(module);
-  return {
-    ...target,
-    manufacturer: edited.manufacturer,
-    model: edited.model,
-    hp: edited.hp,
-    ...(edited.depthMm === undefined ? {} : { depthMm: edited.depthMm }),
-    ...(edited.passive === undefined ? {} : { passive: edited.passive }),
-    sources: [
-      ...target.sources.filter(
-        source =>
-          source.url !== metadataSource.url ||
-          !source.label.startsWith(`Imported ModularGrid CSV metadata · module ID ${module.moduleId} ·`),
-      ),
-      metadataSource,
-    ],
-  };
 }
 
 /** One part of a module's id: what a name is in lower-case letters, digits and hyphens. */

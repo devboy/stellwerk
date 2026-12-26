@@ -2,6 +2,7 @@
   "id": "1010music/bluebox",
   "manufacturer": "1010music",
   "model": "bluebox Eurorack Edition",
+  "aliases": ["bluebox"],
   "variant": "",
   "hp": 30,
   "panelHeightMm": 128.5,

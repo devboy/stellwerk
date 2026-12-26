@@ -25,10 +25,6 @@
 .library-preview { display: grid; gap: var(--gap-3); justify-items: start; justify-self: stretch; }
 .library-preview > :not(button) { justify-self: stretch; }
 .library-preview :is(span, small) { overflow-wrap: anywhere; }
-.library-record { display: grid; gap: var(--gap-1); padding: var(--gap-2) var(--gap-3) !important; text-align: left; }
-.library-record em { color: var(--warn); font-style: normal; }
-.library-record :is(span, small) { font-size: var(--text-s); color: var(--light-3); }
-.library-record[aria-pressed='true'] :is(span, small, em) { color: var(--dusk-3); }
 .library-blocker { color: var(--refuse); overflow-wrap: anywhere; }
 
 .catalog-summary { padding-bottom: var(--gap-3); }

@@ -2,6 +2,7 @@
   "id": "sylph-modular/uo-c",
   "manufacturer": "Sylph Modular",
   "model": "uO_c (micro Ornament & Crime)",
+  "aliases": ["uO_c", "micro Ornament & Crime", "uOrnament & Crime"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

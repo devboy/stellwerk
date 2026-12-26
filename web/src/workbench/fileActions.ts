@@ -29,7 +29,7 @@ export function fileActions({ project, document, openSheet, notify }: Workbench)
     {
       id: 'library',
       title: 'Module library',
-      words: 'edit definition import bundle csv',
+      words: 'edit definition import bundle',
       group: 'Studio',
       run: () => openSheet('library'),
     },

@@ -36,6 +36,11 @@ type ModuleRef struct {
 	HP            float64 `json:"hp" yaml:"hp"`
 	PanelHeightMM float64 `json:"panelHeightMm" yaml:"panelHeightMm"`
 	Jacks         []Jack  `json:"jacks" yaml:"jacks"`
+	// An imported stand-in also keeps what counts in space and power.
+	DepthMM  float64        `json:"depthMm,omitempty" yaml:"depthMm,omitempty"`
+	Passive  bool           `json:"passive,omitempty" yaml:"passive,omitempty"`
+	Power    *project.Rails `json:"power,omitempty" yaml:"power,omitempty"`
+	Imported bool           `json:"imported,omitempty" yaml:"imported,omitempty"`
 }
 
 // Jack keeps a cable plugged in where it was.
@@ -48,7 +53,8 @@ type Jack struct {
 }
 
 func reference(d project.Definition) ModuleRef {
-	ref := ModuleRef{ID: d.ID, Manufacturer: d.Manufacturer, Model: d.Model, HP: d.HP, PanelHeightMM: d.PanelHeightMM, Jacks: []Jack{}}
+	ref := ModuleRef{ID: d.ID, Manufacturer: d.Manufacturer, Model: d.Model, HP: d.HP, PanelHeightMM: d.PanelHeightMM, Jacks: []Jack{},
+		DepthMM: d.DepthMM, Passive: d.Passive, Power: d.Power, Imported: d.Imported}
 	for _, p := range d.Ports {
 		ref.Jacks = append(ref.Jacks, Jack{ID: p.ID, Label: p.Label, XMM: p.XMM, YMM: p.YMM, Direction: p.Direction})
 	}
@@ -61,6 +67,10 @@ func StandIn(ref ModuleRef) project.Definition {
 		ID: ref.ID, Manufacturer: ref.Manufacturer, Model: ref.Model, HP: ref.HP, PanelHeightMM: ref.PanelHeightMM,
 		Description: "This module is not in the library. Its cables and settings are kept until it is.",
 		Ports:       []project.Port{}, Controls: []project.Control{}, Sources: []project.Source{}, StandIn: true,
+		DepthMM: ref.DepthMM, Passive: ref.Passive, Power: ref.Power, Imported: ref.Imported,
+	}
+	if ref.Imported {
+		d.Description = "A plain panel from your ModularGrid file, as the module is not in the library yet."
 	}
 	for _, j := range ref.Jacks {
 		d.Ports = append(d.Ports, project.Port{ID: j.ID, Label: j.Label, XMM: j.XMM, YMM: j.YMM, Direction: j.Direction})

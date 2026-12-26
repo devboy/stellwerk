@@ -194,6 +194,10 @@ type Definition struct {
 	Screws *[]PointMm `json:"screws,omitempty" yaml:"screws,omitempty"`
 	// StandIn marks a module that is not in the library. It has only what the rack knows about it.
 	StandIn bool `json:"standIn,omitempty" yaml:"standIn,omitempty"`
+	// Imported marks a stand-in that came with a ModularGrid rack; it turns into the module once the library has it.
+	Imported bool `json:"imported,omitempty" yaml:"imported,omitempty"`
+	// Aliases are other names the module is known by.
+	Aliases []string `json:"aliases,omitempty" yaml:"aliases,omitempty"`
 	// Variants are the faceplates the module comes with, if there is more than one look to tell apart.
 	Variants       []Variant `json:"variants,omitempty" yaml:"variants,omitempty"`
 	DefaultVariant string    `json:"defaultVariant,omitempty" yaml:"defaultVariant,omitempty"`

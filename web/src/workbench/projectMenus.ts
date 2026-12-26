@@ -7,7 +7,8 @@ type MenuPlan = readonly (readonly [heading: string, ids: readonly string[]])[];
 
 /** What follows the list of racks in the rack menu: a new one, and what belongs to the rack that is open. */
 export const RACK_MENU: MenuPlan = [
-  ['', ['planning.new']],
+  // Whoever comes back to nothing looks here for the racks, so the way to a saved file is here too.
+  ['', ['planning.new', 'planning.import', 'files.openAll']],
   [
     'This rack',
     [
@@ -28,7 +29,18 @@ export const STUDIO_MENU: MenuPlan = [
   ['Show and share', ['share.photo', 'share.page']],
   [
     'Studio',
-    ['planning.racks', 'library', 'import', 'export', 'files.saveAll', 'files.openAll', 'recall', 'display', 'about'],
+    [
+      'planning.racks',
+      'library',
+      'import',
+      'export',
+      'files.saveAll',
+      'files.openAll',
+      'files.keep',
+      'recall',
+      'display',
+      'about',
+    ],
   ],
 ];
 
@@ -37,11 +49,12 @@ export function menuEntries(plan: MenuPlan, actions: readonly Action[]): MenuEnt
     ids.flatMap(id => {
       const action = actions.find(candidate => candidate.id === id);
       if (!action) return [];
-      const { title, inMenu, keys, when, run, checked, look } = action;
+      const { title, inMenu, detail, keys, when, run, checked, look } = action;
       return {
         id,
         group,
         label: inMenu ?? title,
+        detail,
         keys: keys?.[0] ? keyNames(keys[0]) : undefined,
         disabled: when ? !when() : false,
         checked,

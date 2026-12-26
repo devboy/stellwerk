@@ -13,6 +13,16 @@ export function MissingModule({
   instance: Instance;
   definition: Definition;
 }) {
+  if (definition.imported)
+    return (
+      <section className="missing-module" aria-label="Not in the library yet">
+        <p>
+          <strong>Not in the library yet.</strong> A plain panel with the size and power from your ModularGrid file. It
+          gets its real look by itself once the library has it.
+        </p>
+        <Button onClick={() => openSheet('library')}>Look in the library</Button>
+      </section>
+    );
   const others = standsInFor(project, definition);
   return (
     <section className="missing-module" aria-label="Not in your library">

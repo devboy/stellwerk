@@ -2,6 +2,7 @@
   "id": "mylar-melodies/random8",
   "manufacturer": "mylar melodies",
   "model": "RANDOM8",
+  "aliases": ["Random 8"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

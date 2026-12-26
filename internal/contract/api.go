@@ -4,6 +4,7 @@ package contract
 
 import (
 	"context"
+	"github.com/devboy/stellwerk/internal/modulargridcsv"
 
 	"github.com/devboy/stellwerk/internal/modulebundle"
 )
@@ -17,7 +18,11 @@ type Racks interface {
 
 // Modules brings modules and their pictures into the library and out of it.
 type Modules interface {
-	PreviewModuleCSV(context.Context, CSVUpload) (ModuleDrafts, error)
+	// PreviewRackSheet reads a rack as ModularGrid exports it, without saving anything.
+	PreviewRackSheet(context.Context, RackSheetUpload) (modulargridcsv.Sheet, error)
+	// BuildRackSheet gives the rack that an import of the sheet would start, without saving it.
+	BuildRackSheet(context.Context, RackSheetBuild) (RackPreview, error)
+	StandInUpgrades(context.Context, RackQuery) (Upgrades, error)
 	ExportModules(context.Context, ModuleExport) (File, error)
 	PreviewModules(context.Context, BundleUpload) (modulebundle.BundlePreview, error)
 	ImportModules(context.Context, ModuleImport) (ImportedModules, error)

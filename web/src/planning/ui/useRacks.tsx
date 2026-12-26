@@ -19,7 +19,12 @@ const NEW_RACK = 'planning.new-rack';
  * Switching between racks and looking after them: the list at the top of the rack menu, the screen with all of them,
  * the screen for a new one, and the question before one is deleted.
  */
-export function useRacks(workbench: Workbench, planner: Planner | null, compareOutside: () => void) {
+export function useRacks(
+  workbench: Workbench,
+  planner: Planner | null,
+  compareOutside: () => void,
+  onImport: () => void,
+) {
   const [naming, setNaming] = useState<string | null>(null),
     [renaming, setRenaming] = useState<string | null>(null),
     [doomed, setDoomed] = useState<string | null>(null),
@@ -226,6 +231,7 @@ export function useRacks(workbench: Workbench, planner: Planner | null, compareO
             if (done) openSheet(null);
           })
         }
+        onImport={onImport}
         onClose={() => openSheet(null)}
       />
     ) : null,

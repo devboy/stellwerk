@@ -368,6 +368,24 @@ func (s *Store) Import(name, revision string, content project.Project) (Planning
 	return s.create(name, "", revision, func() (project.Project, error) { return content, nil })
 }
 
+// Build adds a rack that is put together from what another one holds.
+func (s *Store) Build(fromID, name, revision string, build func(base project.Project) (project.Project, error)) (PlanningWorkspace, string, error) {
+	return s.create(name, "", revision, func() (project.Project, error) {
+		base, err := s.content(fromID)
+		if err != nil {
+			return base, err
+		}
+		p, err := build(base)
+		if err == nil {
+			_, err = project.Validate(p)
+		}
+		if err != nil {
+			return p, &InvalidError{err}
+		}
+		return p, nil
+	})
+}
+
 // create saves a new version. origin names the one it is a copy of; none if it stands for itself.
 func (s *Store) create(name, origin, revision string, content func() (project.Project, error)) (PlanningWorkspace, string, error) {
 	return s.update(revision, func(current PlanningWorkspace) error {

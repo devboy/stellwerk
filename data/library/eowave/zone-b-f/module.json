@@ -2,6 +2,7 @@
   "id": "eowave/zone-b-f",
   "manufacturer": "Eowave",
   "model": "Zone B.F.",
+  "aliases": ["Zone B.F. Black Edition"],
   "variant": "",
   "hp": 5,
   "panelHeightMm": 128.5,
