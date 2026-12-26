@@ -1,12 +1,83 @@
 import lake from '../../../data/library/cases/case-from-lake/15u-portable/case.json' with { type: 'json' };
-import travel from '../../../data/library/cases/generic/travel/case.json' with { type: 'json' };
+import builds from '../../../data/library/cases/doepfer/a-100-suitcase/builds.json' with { type: 'json' };
+import doepfer from '../../../data/library/cases/doepfer/a-100-suitcase/case.json' with { type: 'json' };
 import type { Case } from '../generated/contracts.ts';
+import { newRowId, sameSize, type CaseSize, type CaseSizing } from './caseSizes.ts';
+import { lakeSizing } from './lakeCase.ts';
+import { travelCase, travelSizing, type TravelSize } from './travelCase.ts';
 
-/** A case as the library has it. A travel case comes in many sizes, so its entry has none. */
-export type CaseEntry = Pick<Case, 'name' | 'body' | 'geometryConfidence'> &
-  Partial<Pick<Case, 'banks' | 'rows' | 'specification' | 'limits' | 'sourceNotes'>>;
-export const TRAVEL_CASE: CaseEntry = travel as CaseEntry;
-/** A case with a size of its own, as its maker builds it. */
-export const LAKE_CASE: Case = lake;
+export type CaseBody = NonNullable<Case['body']>;
+export const bodyOf = (value: Case): CaseBody => value.body ?? 'lake';
+
+/** What the maker says about one size: its name for it, and what the case then takes. */
+export type MakersFacts = Partial<Pick<Case, 'limits'>> & { model?: string };
+
+export type LibraryCase = {
+  name: string;
+  body: CaseBody;
+  geometryConfidence: string;
+  sizing: CaseSizing;
+  /** Whether a rack's case is this one, at whatever size. */
+  holds(value: Case): boolean;
+  /** This case for a rack that has another one, of a size that holds the same. */
+  taking(value: Case): Case;
+  makes(size: CaseSize): MakersFacts;
+};
+
+export const DOEPFER_CASE: LibraryCase = {
+  name: doepfer.name,
+  body: 'travel',
+  geometryConfidence: doepfer.geometryConfidence,
+  sizing: travelSizing,
+  holds: value => bodyOf(value) === 'travel',
+  taking: value => ({
+    body: 'travel',
+    name: doepfer.name,
+    placements: value.placements,
+    sourceNotes: value.sourceNotes,
+    geometryConfidence: doepfer.geometryConfidence,
+    ...travelCase(travelSizing.like(value) as TravelSize, value),
+  }),
+  makes(size) {
+    const build = builds.find(candidate => sameSize(candidate, size));
+    return build ? { model: build.model, limits: build.limits } : {};
+  },
+};
+
+/** The case as its maker builds it: its own width and rows. */
+export const LAKE_BUILT: Case = { ...(lake as Case), body: 'lake' };
+const sizing = lakeSizing(LAKE_BUILT);
+/** The room behind the panels is the same in every size the maker builds; the supplies are not. */
+const { supplyMa: _, supplySource: __, ...anySize } = LAKE_BUILT.limits!;
+
+export const LAKE_CASE: LibraryCase = {
+  name: LAKE_BUILT.name,
+  body: 'lake',
+  geometryConfidence: LAKE_BUILT.geometryConfidence,
+  sizing,
+  // Racks saved before the entry said `body` name its maker.
+  holds: value => value.body === 'lake' || value.specification?.manufacturer === LAKE_BUILT.specification!.manufacturer,
+  taking(value) {
+    const shaped = sizing.resized(LAKE_BUILT, sizing.like(value)),
+      taken = new Set(value.rows.slice(0, shaped.rows.length).map(row => row.id));
+    return {
+      ...shaped,
+      // Each row goes on in the row of the same number, counted from the top.
+      rows: shaped.rows.map((row, index) => ({
+        ...row,
+        id: value.rows[index]?.id ?? (taken.has(row.id) ? newRowId() : row.id),
+      })),
+      placements: value.placements,
+      specification: LAKE_BUILT.specification!,
+      sourceNotes: value.sourceNotes.length ? value.sourceNotes : LAKE_BUILT.sourceNotes,
+    };
+  },
+  makes(size) {
+    return sameSize(size, sizing.sizeOf(LAKE_BUILT))
+      ? { model: LAKE_BUILT.specification!.model, limits: LAKE_BUILT.limits }
+      : { limits: anySize };
+  },
+};
+
 /** The cases to choose from, in the order they are offered. */
-export const CASES: readonly CaseEntry[] = [TRAVEL_CASE, LAKE_CASE];
+export const CASES: readonly LibraryCase[] = [DOEPFER_CASE, LAKE_CASE];

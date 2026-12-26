@@ -7,6 +7,7 @@ import { cursorOver, jackOf, meaningOfPress, moduleOf, performClick, type HandFu
 import { type SceneProps } from '../views/scene';
 import type { Activate } from './anchorKeys';
 import { AnnotationLayer } from './AnnotationLayer';
+import type { Case } from '../generated/contracts';
 import type { Bounds, Camera, Size } from './camera';
 import type { CameraStore } from './cameraStore';
 import { CableHandling } from './CableHandling';
@@ -123,7 +124,7 @@ export function Rack2D(props: Rack2DProps) {
       },
     });
   };
-  useSceneTransform(scene, canvas, store, layout, props.reportCase);
+  useSceneTransform(scene, canvas, store, layout, props.project.case, props.reportCase);
   const { overlays, focusSheet, titles } = useOverlayPlacing({
     canvas,
     store,
@@ -251,6 +252,7 @@ function useSceneTransform(
   canvas: RefObject<HTMLElement | null>,
   store: CameraStore,
   layout: RackLayout,
+  of: Case,
   reportCase: SceneProps['reportCase'],
 ) {
   useLayoutEffect(() => {
@@ -262,8 +264,8 @@ function useSceneTransform(
   }, [store]);
   useLayoutEffect(() => {
     if (!reportCase) return;
-    const report = (now: Camera) => reportCase(rowsOnScreen(layout, now, canvas.current!.getBoundingClientRect()));
+    const report = (now: Camera) => reportCase(rowsOnScreen(of, layout, now, canvas.current!.getBoundingClientRect()));
     report(store.camera);
     return store.onFrame(report);
-  }, [store, layout, reportCase]);
+  }, [store, layout, of, reportCase]);
 }

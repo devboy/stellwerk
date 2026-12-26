@@ -7,7 +7,9 @@ import type { PickPanel } from './picker.ts';
 /** From the panel to the top of its knobs. The case behind and in front of it stays as it is. */
 const DEPTH = { behind: 1, before: 30 };
 const AROUND_CASE_MM = 20,
-  CLOSE_UP_SOFT_MM = 40;
+  CLOSE_UP_SOFT_MM = 40,
+  /** The case stands in a pool of light: over the desk around it the light runs out without an edge. */
+  POOL_MM = 260;
 
 export const panelPlace = ({ instanceId, object, width, height }: PickPanel, light: number): LitPlace => ({
   key: instanceId,
@@ -48,7 +50,7 @@ export function attentionFor(
   { rack, closeUp, panelOf }: Places,
 ): LitScene {
   const wide = [
-    boxPlace('rack', rack, dusk.rack, AROUND_CASE_MM),
+    boxPlace('rack', rack, dusk.rack, AROUND_CASE_MM, POOL_MM),
     ...(closeUp ? [boxPlace('close-up', closeUp, LIT.cables, 0, CLOSE_UP_SOFT_MM)] : []),
   ];
   return {

@@ -1,11 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Project } from '../../generated/contracts';
 import { compareRacks, comparisonPicture, historyStates, type RackComparison } from '../../planning';
-import type { Action, Feature, Workbench } from '../../workbench/api';
+import { HISTORY, type Action, type Feature, type Workbench } from '../../workbench/api';
 import { keyNames } from '../../workbench/keys';
 import { Timeline } from './Timeline';
-
-const HISTORY_SHEET = 'history';
 
 /** The modules a change is about: moved ones, and those at either end of a cable that came, went or was moved. */
 const touched = ({ modules, cables, controls }: RackComparison) => [
@@ -34,7 +32,7 @@ export function useTimeline(workbench: Workbench): Feature {
       canChange,
       shown,
     } = workbench,
-    open = sheet === HISTORY_SHEET;
+    open = sheet === HISTORY;
   const states = useMemo(() => (open ? historyStates(past, project, future) : []), [open, past, project, future]),
     now = states.findIndex(({ current }) => current);
   const [chosen, setChosen] = useState<number | null>(null),
@@ -94,7 +92,7 @@ export function useTimeline(workbench: Workbench): Feature {
     setWanted(state.project);
     openSheet(null);
   };
-  const inside = { group: 'Plan', during: HISTORY_SHEET } as const;
+  const inside = { group: 'Plan', during: HISTORY } as const;
   const actions: Action[] = [
     {
       id: 'history.open',
@@ -103,7 +101,7 @@ export function useTimeline(workbench: Workbench): Feature {
       group: 'Plan',
       keys: ['z'],
       when: () => past.length + future.length > 0 && !shown,
-      run: () => openSheet(HISTORY_SHEET),
+      run: () => openSheet(HISTORY),
     },
     {
       ...inside,

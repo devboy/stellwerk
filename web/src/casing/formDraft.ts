@@ -1,4 +1,5 @@
 import type { Bank, Case, Row } from '../generated/contracts';
+import { equalValue } from '../model/equalValue.ts';
 
 type Shape = Pick<Case, 'name' | 'banks' | 'rows' | 'sourceNotes' | 'geometryConfidence' | 'specification' | 'limits'>;
 /** A value changed both in the form and in the case meanwhile. */
@@ -25,30 +26,6 @@ function entityFields<T extends { id: string }>(
     const result = merge(b, l, i, `${kind}.${id}`);
     return result ? [result] : [];
   });
-}
-
-function equalValue(left: unknown, right: unknown): boolean {
-  if (Object.is(left, right)) return true;
-  if (Array.isArray(left) || Array.isArray(right))
-    return (
-      Array.isArray(left) &&
-      Array.isArray(right) &&
-      left.length === right.length &&
-      left.every((item, index) => equalValue(item, right[index]))
-    );
-  if (left && right && typeof left === 'object' && typeof right === 'object') {
-    const leftKeys = Object.keys(left),
-      rightKeys = Object.keys(right);
-    return (
-      leftKeys.length === rightKeys.length &&
-      leftKeys.every(
-        key =>
-          Object.hasOwn(right, key) &&
-          equalValue((left as Record<string, unknown>)[key], (right as Record<string, unknown>)[key]),
-      )
-    );
-  }
-  return false;
 }
 
 function reconcileValue(

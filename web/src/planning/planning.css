@@ -6,6 +6,7 @@
 .planning-row { min-width: 0; border-radius: var(--round); }
 .planning-row__line { display: flex; align-items: center; }
 .planning-row__line > .k-row { flex: 1; min-width: 0; }
+.planning-row[data-inset] > .planning-row__line > .k-row { padding-left: 40px; }
 .planning-row__tools { display: none; flex: none; }
 .planning-row:is(:hover, :focus-within) > .planning-row__line > .planning-row__tools { display: flex; }
 .planning-row__note { padding: 0 12px 10px 44px !important; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -15,9 +16,8 @@
 .planning-name:not(form) { display: block; }
 .planning-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-2); padding: var(--gap-4) 0 var(--gap-2); }
 .planning-actions--first { padding-top: 0; }
-.planning-choices { display: grid; gap: var(--gap-3); padding: var(--gap-4) 0 var(--gap-2); }
-.planning-choices > div { display: grid; justify-items: start; gap: 6px; }
-.planning-choices small { font-size: var(--text-s); color: var(--light-2); }
+.planning-new { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-4); }
+.planning-new > .k-button { justify-self: start; }
 .planning-warning, .planning-question { display: grid; justify-items: start; gap: var(--gap-3); margin-bottom: var(--gap-4) !important; }
 .planning-warning > span, .planning-question > p { font-weight: 560; color: var(--warn); }
 .planning-question > form { width: 100%; }

@@ -13,15 +13,13 @@ import {
   type FlightFinishes,
 } from './flightParts.ts';
 import { standard } from '../surfaceMaterial.ts';
-import type { CaseKit } from './kit.ts';
+import { CAVITY_CLEAR_MM, type CaseKit } from './kit.ts';
 import { laminateGrain } from './laminate.ts';
 import { BACK_MM, EDGE_MM, FOOT_HEIGHT_MM, FRONT_MM, travelShape, type Base, type Upright } from './travelShape.ts';
 
 /** The travel case: black laminate on plywood, held by aluminium edges and steel corners. */
 
 const BOARD_MM = 9;
-/** Between the rows and the sides, so that the dark room behind them shows no seam. */
-const GAP_MM = 0.5;
 const BALL_REACH_MM = 7,
   HANDLE_MM = 34;
 /** Feet stand this far in from the corners, near enough to be seen under the edges. */
@@ -29,20 +27,26 @@ const FOOT_INSET = { x: 30, z: 23 };
 /** The upright latches sit in the middle of the sides, but above the cable holder, as far as a low case allows. */
 const LATCH = { aboveDesk: 300, belowTop: 84 };
 
-type Finishes = FlightFinishes & { laminate: THREE.Material; strip: THREE.Material };
+type Finishes = FlightFinishes & { laminate: THREE.Material; side: THREE.Material; strip: THREE.Material };
 
 function finishesOf(kit: CaseKit): Finishes {
-  return {
-    ...flightFinishes(kit),
-    laminate: kit.material('travel-laminate', () =>
+  /** Black laminate; `glow` stands for the light the walls throw back at the ends of the case, which face no lamp. */
+  const laminate = (name: string, glow: number) =>
+    kit.material(name, () =>
       standard({
         color: 0x151617,
+        emissive: 0x151617,
+        emissiveIntensity: glow,
         metalness: 0,
         roughness: 0.47,
         normalMap: laminateGrain(),
         normalScale: new THREE.Vector2(0.55, 0.55),
       }),
-    ),
+    );
+  return {
+    ...flightFinishes(kit),
+    laminate: laminate('travel-laminate', 0),
+    side: laminate('travel-side', 0.5),
     strip: kit.material('travel-strip', () => standard({ color: 0x08090a, metalness: 0.1, roughness: 0.3 })),
   };
 }
@@ -50,7 +54,12 @@ function finishesOf(kit: CaseKit): Finishes {
 type Span = readonly [number, number];
 type Build = { object: THREE.Group; fittings: Fittings; finishes: Finishes };
 
-function add({ object }: Build, geometry: THREE.BufferGeometry, material: THREE.Material, name: string) {
+function add(
+  { object }: Build,
+  geometry: THREE.BufferGeometry,
+  material: THREE.Material | THREE.Material[],
+  name: string,
+) {
   const part = new THREE.Mesh(geometry, material);
   part.name = name;
   part.userData = { kind: 'cabinet-structure' };
@@ -59,7 +68,14 @@ function add({ object }: Build, geometry: THREE.BufferGeometry, material: THREE.
 }
 
 /** A board between two bounds on every axis. */
-function board(build: Build, x: Span, y: Span, z: Span, name: string, material = build.finishes.laminate) {
+function board(
+  build: Build,
+  x: Span,
+  y: Span,
+  z: Span,
+  name: string,
+  material: THREE.Material | THREE.Material[] = build.finishes.laminate,
+) {
   const geometry = new THREE.BoxGeometry(x[1] - x[0], y[1] - y[0], z[1] - z[0]).translate(
     (x[0] + x[1]) / 2,
     (y[0] + y[1]) / 2,
@@ -102,10 +118,13 @@ function faceFrame(
 function upright(build: Build, shape: Upright, standing: boolean) {
   const { halfWidth: hx, rowsWidth, top, bottom, rowsTop, panelsBottom } = shape,
     { object, fittings, finishes } = build;
-  const inside = rowsWidth / 2 + GAP_MM,
+  const inside = rowsWidth / 2 + CAVITY_CLEAR_MM,
     depth: Span = [BACK_MM, FRONT_MM];
+  const { side: end, laminate } = finishes;
+  // A box lists its faces right, left, top, bottom, front, back.
+  const ends = [end, end, laminate, laminate, laminate, laminate];
   for (const side of [-1, 1] as const)
-    board(build, side < 0 ? [-hx, -inside] : [inside, hx], [bottom, top], depth, 'travel-side');
+    board(build, side < 0 ? [-hx, -inside] : [inside, hx], [bottom, top], depth, 'travel-side', ends);
   board(build, [-inside, inside], [rowsTop, top], depth, 'travel-top');
   board(build, [-inside, inside], [bottom, panelsBottom], depth, 'travel-bottom');
   board(build, [-inside, inside], [panelsBottom, rowsTop], [BACK_MM, BACK_MM + BOARD_MM], 'travel-back');
@@ -160,7 +179,7 @@ function base(
   angledTop: number,
 ) {
   const { object, fittings, finishes } = build,
-    inside = rowsWidth / 2 + GAP_MM,
+    inside = rowsWidth / 2 + CAVITY_CLEAR_MM,
     bottom = FOOT_HEIGHT_MM,
     lip = Math.max(...profile.filter(({ z }) => z === front).map(({ y }) => y));
   for (const side of [-1, 1] as const) {
@@ -171,7 +190,7 @@ function base(
     })
       .rotateY(Math.PI / 2)
       .translate(side < 0 ? -hx : inside, 0, 0);
-    add(build, millimetreUVs(wall), finishes.laminate, 'travel-base-side');
+    add(build, millimetreUVs(wall), [finishes.side, finishes.laminate], 'travel-base-side');
   }
   board(build, [-inside, inside], [bottom, lip], [front - BOARD_MM, front], 'travel-base-front');
   board(

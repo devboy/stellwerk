@@ -37,16 +37,18 @@ export function Rows({ label, children }: { label: string; children: ReactNode }
   );
 }
 
-/** One row and what else can be done with it. `onHere` tells that the keyboard or a click has come to it. */
+/** One row and what else can be done with it. `onHere` tells that the keyboard or a click has come to it. `inset` sets it under the one before. */
 export function RowWithTools({
   children,
   tools,
   below,
+  inset,
   onHere,
 }: {
   children: ReactNode;
   tools?: ReactNode;
   below?: ReactNode;
+  inset?: boolean;
   onHere?(): void;
 }) {
   const root = useRef<HTMLDivElement>(null);
@@ -63,7 +65,7 @@ export function RowWithTools({
     [],
   );
   return (
-    <div ref={root} className="planning-row" onFocus={onHere}>
+    <div ref={root} className="planning-row" data-inset={inset || undefined} onFocus={onHere}>
       <div className="planning-row__line">
         {children}
         {tools && <span className="planning-row__tools">{tools}</span>}

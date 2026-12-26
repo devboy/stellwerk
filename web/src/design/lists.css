@@ -13,9 +13,9 @@
 .k-row__fact { font-size: var(--text-s); color: var(--light-3); white-space: nowrap; }
 .k-row__picture { flex: none; display: grid; place-items: center; width: 34px; height: 44px; }
 .k-row__picture > * { max-width: 100%; max-height: 100%; }
-.k-row:is(:hover, [aria-pressed='true'], [role='menuitem']:focus-visible):not(:disabled) { background: var(--lit); }
+.k-row:is(:hover, [aria-pressed='true'], [role^='menuitem']:focus-visible):not(:disabled) { background: var(--lit); }
 .k-row[aria-selected='true'] { background: var(--lit-more); }
-.k-row:is([aria-selected='true'], [aria-pressed='true'], [role='menuitem']:focus-visible) :is(small, em, .k-row__fact, .k-icon) { color: var(--light); }
+.k-row:is([aria-selected='true'], [aria-pressed='true'], [role^='menuitem']:focus-visible) :is(small, em, .k-row__fact, .k-icon) { color: var(--light); }
 .k-row[data-look='remove'] { color: var(--refuse); }
 .k-row[data-look='remove'] > .k-icon { color: inherit; }
 
@@ -35,6 +35,16 @@
 .k-menu .k-row { min-height: 36px; }
 .k-menu__group + .k-menu__group { margin-top: 5px; padding-top: 5px; box-shadow: inset 0 1px var(--hairline-faint); }
 .k-menu__group > p { margin: 0; padding: 6px 12px 3px; color: var(--light-3); font-size: var(--text-s); }
+/* Many things to choose from scroll by themselves, so that what can be done stays in sight below them. */
+.k-menu__group[data-choices] { max-height: max(160px, calc(100dvh - 500px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--hairline) transparent; }
+.k-menu .k-row__picture { width: 18px; height: 20px; }
+.k-menu .k-row__text { max-width: 340px; }
+.k-menu .k-row__fact { margin-left: var(--gap-3); }
+.k-menu .k-row[data-inset] { padding-left: 34px; }
+.k-menu__tick { display: inline-flex; width: 16px; }
+/* It keeps its width while typing narrows it down. */
+.k-menu:has(.k-menu__find) { min-width: 300px; }
+.k-menu__find { box-sizing: border-box; width: 100%; height: 36px; margin-bottom: 5px; padding: 0 12px; border: 0; border-radius: var(--round); background: var(--dusk-2); color: var(--light); font: inherit; }
 /* Its right end stays where the button is, so that it doesn't leave the window at a right edge. */
 .k-menu-button { position: relative; display: inline-flex; }
 .k-menu-button > .k-menu { position: absolute; z-index: 6; top: calc(100% + 6px); right: 0; width: max-content; max-height: calc(100dvh - 90px); overflow-y: auto; overscroll-behavior: contain; }

@@ -274,12 +274,6 @@ export type RackSave = {
   madeIn?: string;
   project: Project;
 };
-export type RackImport = {
-  rack?: string;
-  revision: string;
-  madeIn?: string;
-  yaml: Blob;
-};
 export type SavedFile = {
   name: string;
   mediaType: string;
@@ -400,6 +394,8 @@ export type VersionCopy = {
   fromId: string;
   name: string;
   empty?: boolean;
+  case?: Case;
+  yaml?: string;
   link?: string;
 };
 export type LinkOrder = {
@@ -459,7 +455,6 @@ export type ContractError = {
 export type Operations = {
   loadRack(request: RackQuery, signal?: AbortSignal): Promise<RackState>;
   saveRack(request: RackSave, signal?: AbortSignal): Promise<RackState>;
-  importRack(request: RackImport, signal?: AbortSignal): Promise<RackState>;
   exportRack(request: RackQuery, signal?: AbortSignal): Promise<SavedFile>;
   previewModuleCSV(request: CSVUpload, signal?: AbortSignal): Promise<ModuleDrafts>;
   exportModules(request: ModuleExport, signal?: AbortSignal): Promise<SavedFile>;
@@ -512,7 +507,6 @@ export const KIND_OF_CONTROL_TYPE = { 'pushbutton': 'button', 'touchpad': 'butto
 export const wires: Record<OperationName, Wire> = {
   loadRack: { method: 'GET', path: 'project', fields: { rack: 'rack' }, blobs: [], reply: 'json', revision: true },
   saveRack: { method: 'PUT', path: 'project', fields: { rack: 'rack', revision: 'revision', madeIn: 'made-in', project: 'body' }, blobs: [], reply: 'json', revision: true, changes: true },
-  importRack: { method: 'POST', path: 'import', fields: { rack: 'rack', revision: 'revision', madeIn: 'made-in', yaml: 'raw,application/yaml' }, blobs: ['yaml'], reply: 'json', revision: true, changes: true },
   exportRack: { method: 'GET', path: 'export', fields: { rack: 'rack' }, blobs: [], reply: 'file' },
   previewModuleCSV: { method: 'POST', path: 'modulargrid/csv/preview', fields: { csv: 'part,file' }, blobs: ['csv'], reply: 'json' },
   exportModules: { method: 'POST', path: 'module-bundle/export', fields: { rack: 'rack' }, blobs: [], reply: 'file' },
@@ -540,7 +534,6 @@ export function operationsOver(invoke: (operation: OperationName, request: objec
   return {
     loadRack: (request, signal) => invoke('loadRack', request, signal) as Promise<RackState>,
     saveRack: (request, signal) => invoke('saveRack', request, signal) as Promise<RackState>,
-    importRack: (request, signal) => invoke('importRack', request, signal) as Promise<RackState>,
     exportRack: (request, signal) => invoke('exportRack', request, signal) as Promise<SavedFile>,
     previewModuleCSV: (request, signal) => invoke('previewModuleCSV', request, signal) as Promise<ModuleDrafts>,
     exportModules: (request, signal) => invoke('exportModules', request, signal) as Promise<SavedFile>,

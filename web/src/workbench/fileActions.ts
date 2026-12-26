@@ -15,7 +15,7 @@ const recall = (project: Project) =>
   download('stellwerk-patch-recall.txt', new Blob([formatPatchRecall(project)], { type: 'text/plain;charset=utf-8' }));
 
 /** Everything about files and the longer jobs that have their own sheet. */
-export function fileActions({ project, document, openSheet, notify }: Workbench, chooseFile: () => void): Action[] {
+export function fileActions({ project, document, openSheet, notify }: Workbench): Action[] {
   const exportYAML = async () => {
     try {
       const { name, content } = await backend().exportRack({ rack: document?.rack });
@@ -34,10 +34,9 @@ export function fileActions({ project, document, openSheet, notify }: Workbench,
       run: () => openSheet('library'),
     },
     { id: 'case', title: 'Case settings', words: 'rows geometry hp', group: 'Studio', run: () => openSheet('case') },
-    { id: 'import', title: 'Import a project from YAML', words: 'open file', group: 'Studio', run: chooseFile },
     {
       id: 'export',
-      title: 'Export the project as YAML',
+      title: 'Export this rack as YAML',
       words: 'save file download',
       group: 'Studio',
       run: () => void exportYAML(),

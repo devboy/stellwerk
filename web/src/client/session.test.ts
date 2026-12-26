@@ -37,7 +37,6 @@ function rackServer() {
       if (faults.save === 'lose-answer') throw new TypeError('connection lost');
       return answer();
     },
-    importRack: async () => answer(),
     importModules: async () => answer(),
   };
   return {

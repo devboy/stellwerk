@@ -1,67 +1,80 @@
-import type { Case, Project, Row } from '../generated/contracts.ts';
+import type { Case, CaseSpecification, Project, Row } from '../generated/contracts.ts';
+import { equalValue } from './equalValue.ts';
 import { indexProject } from './projectIndex.ts';
-import { CASES, TRAVEL_CASE, type CaseEntry } from './libraryCases.ts';
-import { newRowId, travelCase, travelSize, UPRIGHT_BANK, type TravelSize } from './travelCase.ts';
+import { uprightRows, type CaseSize } from './caseSizes.ts';
+import { bodyOf, CASES, DOEPFER_CASE, type LibraryCase } from './libraryCases.ts';
 
-export type CaseBody = NonNullable<Case['body']>;
 /** A project in another case, and the modules that went to the desk for it. */
 export type Recased = { project: Project; toDesk: readonly string[] };
 
-export const bodyOf = (value: Case): CaseBody => value.body ?? 'lake';
+/** Which case of the library this is, in whatever size. */
+export const entryOf = (value: Case): LibraryCase | undefined => CASES.find(entry => entry.holds(value));
 
-/** The travel case that holds the same as this one: as wide as its widest row and with as many rows. */
-export const travelSizeLike = (value: Case): TravelSize =>
-  travelSize(value) ?? {
-    hp: Math.max(...value.rows.map(row => row.capacityHp)),
-    rows: value.rows.length - 2,
-    base: true,
-  };
+/** The size the case has, where it can be chosen. */
+export const sizeOf = (value: Case): CaseSize | undefined => entryOf(value)?.sizing.sizeOf(value);
 
-/**
- * The case at another size. Only a travel case has other sizes. A row that comes back at the height, or in the bank,
- * where `earlier` had one that is gone since, is that row again, so that trying a size and going back costs nothing.
- */
-export function sizedCase(value: Case, size: TravelSize, earlier: Case = value): Case {
-  const { banks, rows } = travelCase(size, value),
-    used = new Set(rows.map(row => row.id)),
-    known = new Set(value.rows.map(row => row.id));
-  const before = travelCase(travelSizeLike(earlier), earlier).rows;
-  const slot = (row: Row, all: readonly Row[]) =>
-    row.bankId === UPRIGHT_BANK
-      ? all.filter(item => item.bankId === UPRIGHT_BANK && item.offsetMm > row.offsetMm).length
-      : row.bankId;
-  const was = new Map(before.map(row => [slot(row, before), row.id]));
-  return {
-    ...value,
-    banks,
-    rows: rows.map(row => {
-      const old = known.has(row.id) ? undefined : was.get(slot(row, rows));
-      return old === undefined || used.has(old) ? row : { ...row, id: old };
-    }),
-  };
+/** What a maker says about a case: its name and finish at any size, its figures only at a size the maker builds. */
+export type MakersWord = { manufacturer: string; finish?: string; build?: CaseSpecification };
+
+/** The rack keeps all of this, whatever its size; what holds at the size it has is read from it. */
+export function makersWord(value: Case): MakersWord | undefined {
+  const { specification } = value;
+  if (!specification) return undefined;
+  const entry = entryOf(value),
+    size = entry?.sizing.sizeOf(value);
+  const { manufacturer, finish } = specification;
+  return { manufacturer, finish, ...((!entry || !size || entry.makes(size).model) && { build: specification }) };
 }
 
-/** The travel case that is this wide and otherwise holds what this case does. */
+/** The maker's limits follow the size; figures the user has given stay. */
+function withMakersLimits(entry: LibraryCase, value: Case, resized: Case): Case {
+  const limitsOf = (of: Case) => entry.makes(entry.sizing.sizeOf(of)!).limits;
+  if (!equalValue(value.limits, limitsOf(value))) return resized;
+  const { limits: _, ...rest } = resized,
+    limits = limitsOf(resized);
+  return { ...rest, ...(limits && { limits }) };
+}
+
+/**
+ * The case at another size. Only a case of the library has other sizes. A row that comes back at the height, or in the
+ * bank, where `earlier` had one that is gone since, is that row again, so that trying a size and going back costs nothing.
+ */
+export function sizedCase(value: Case, size: CaseSize, earlier: Case = value): Case {
+  const entry = entryOf(value);
+  if (!entry) return value;
+  const shaped = entry.sizing.resized(value, size),
+    used = new Set(shaped.rows.map(row => row.id)),
+    known = new Set(value.rows.map(row => row.id));
+  const before = (entryOf(earlier) === entry ? earlier : entry.taking(earlier)).rows;
+  const slot = (row: Row, all: readonly Row[]) =>
+    all.filter(item => item.bankId === row.bankId && item.offsetMm > row.offsetMm).length + ` ${row.bankId}`;
+  const was = new Map(before.map(row => [slot(row, before), row.id]));
+  const rows = shaped.rows.map(row => {
+    const old = known.has(row.id) ? undefined : was.get(slot(row, shaped.rows));
+    return old === undefined || used.has(old) ? row : { ...row, id: old };
+  });
+  return withMakersLimits(entry, value, { ...shaped, rows });
+}
+
+/** The case that is this wide and otherwise holds what this one does: itself where its maker builds that wide. */
 export function widened(value: Case, hp: number): Case {
-  const travel = otherCase(value, TRAVEL_CASE);
-  return sizedCase(travel, { ...travelSizeLike(travel), hp }, value);
+  const own = entryOf(value),
+    entry = own && hp <= own.sizing.range.hp.max ? own : DOEPFER_CASE,
+    other = otherCase(value, entry);
+  return sizedCase(other, { ...entry.sizing.sizeOf(other)!, hp }, value);
 }
 
 /** The case without this upright row. The rows above move down; the last one stays. */
 export function caseWithoutRow(value: Case, rowId: string): Case {
-  const size = travelSize(value);
-  if (!size || size.rows < 2 || !value.rows.some(row => row.id === rowId && row.bankId === UPRIGHT_BANK)) return value;
-  return sizedCase({ ...value, rows: value.rows.filter(row => row.id !== rowId) }, { ...size, rows: size.rows - 1 });
-}
-
-/** Which case of the library this is: the travel case in any size, another one by its maker and model. */
-export function entryOf(value: Case): CaseEntry | undefined {
-  if (bodyOf(value) === 'travel') return TRAVEL_CASE;
-  const own = value.specification;
-  return CASES.find(
-    ({ specification }) =>
-      specification && specification.manufacturer === own?.manufacturer && specification.model === own?.model,
-  );
+  const entry = entryOf(value),
+    size = entry?.sizing.sizeOf(value);
+  const upright = uprightRows(value),
+    stay = upright.filter(row => row.id !== rowId);
+  if (!entry || !size || size.rows <= entry.sizing.range.rows.min || stay.length === upright.length || !stay.length)
+    return value;
+  const shorter = sizedCase(value, { ...size, rows: size.rows - 1 }),
+    ids = new Map(uprightRows(shorter).map((row, index) => [row.id, stay[index]!.id]));
+  return { ...shorter, rows: shorter.rows.map(row => ({ ...row, id: ids.get(row.id) ?? row.id })) };
 }
 
 /** Each kind of case has its own limits. Those of the one that is left are kept for the way back. */
@@ -70,39 +83,11 @@ function swappedLimits({ limits, otherLimits }: Case, stated?: Case['limits']): 
   return { ...(next && { limits: next }), ...(limits && { otherLimits: limits }) };
 }
 
-/** Another case of the library. Each row goes on in the row of the same number, counted from the top. */
-export function otherCase(value: Case, entry: CaseEntry): Case {
+/** Another case of the library, holding what this one does as far as it can. */
+export function otherCase(value: Case, entry: LibraryCase): Case {
   if (entryOf(value) === entry) return value;
-  if (entry.body === 'travel') {
-    return {
-      body: 'travel',
-      name: entry.name,
-      placements: value.placements,
-      sourceNotes: value.sourceNotes,
-      geometryConfidence: entry.geometryConfidence,
-      ...travelCase(travelSizeLike(value), value),
-      ...swappedLimits(value),
-    };
-  }
-  const ofEntry = entry as Case,
-    taken = new Set(value.rows.slice(0, ofEntry.rows.length).map(row => row.id));
-  const rows: Row[] = ofEntry.rows.map((row, index) => ({
-    ...row,
-    id: value.rows[index]?.id ?? (taken.has(row.id) ? newRowId() : row.id),
-  }));
-  // Own notes are only here: a travel case carries them along, and the library's stand in where there are none, as do
-  // its limits.
-  const limits =
-    bodyOf(value) === 'travel'
-      ? swappedLimits(value, ofEntry.limits)
-      : { limits: ofEntry.limits, ...(value.otherLimits && { otherLimits: value.otherLimits }) };
-  return {
-    ...ofEntry,
-    rows,
-    placements: value.placements,
-    sourceNotes: value.sourceNotes.length ? value.sourceNotes : ofEntry.sourceNotes,
-    ...limits,
-  };
+  const next = entry.taking(value);
+  return { ...next, ...swappedLimits(value, entry.makes(entry.sizing.sizeOf(next)!).limits) };
 }
 
 /** Puts these modules on the desk. They keep settings and cables, and lie behind what is there already. */
@@ -155,10 +140,11 @@ export function recase(project: Project, next: Case): Recased {
 
 /** A case in a few words, as a change to it is named. */
 export function caseWords(value: Case): string {
-  const size = travelSize(value);
-  return size
-    ? `${TRAVEL_CASE.name}, ${size.hp} HP, ${size.rows} row${size.rows === 1 ? '' : 's'}${size.base ? ' with base' : ''}`
-    : (entryOf(value)?.name ?? value.name);
+  const entry = entryOf(value),
+    size = entry?.sizing.sizeOf(value);
+  return entry && size
+    ? `${entry.name}, ${size.hp} HP, ${size.rows} row${size.rows === 1 ? '' : 's'}${size.base ? ' with base' : ''}`
+    : value.name;
 }
 
 /** The same kind of case, banks and rows. */

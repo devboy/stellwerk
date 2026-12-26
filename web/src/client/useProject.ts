@@ -5,6 +5,7 @@ import type { ModuleChoice, Project } from '../generated/contracts';
 import { bundleTargetMatches } from '../model/bundleChoices';
 import { withPositionsRead } from '../model/knobPosition';
 import { keepHistory, readHistory } from './historyStore';
+import { lastRack, rememberRack } from './lastRack';
 import { createSession } from './session';
 
 export type { LastChange } from './session';
@@ -22,7 +23,6 @@ export function useProject() {
           return { ...loaded, project: withPositionsRead(loaded.project) };
         },
         saveRack: request => backend().saveRack(request),
-        importRack: request => backend().importRack(request),
         importModules: request => backend().importModules(request),
       },
       HISTORIES,
@@ -30,8 +30,18 @@ export function useProject() {
   );
   const state = useSyncExternalStore(session.subscribe, session.state);
   useEffect(() => {
-    void session.open(null);
+    // The one used last may be gone, as after other data was opened.
+    void session.open(lastRack()).then(opened => opened || session.open(null));
   }, [session]);
+  const isThere = !!state.snapshot;
+  useEffect(() => {
+    if (!isThere) return;
+    // Switching to a rack uses it, and so does coming back to its window.
+    const remember = () => rememberRack(state.document);
+    remember();
+    window.addEventListener('focus', remember);
+    return () => window.removeEventListener('focus', remember);
+  }, [isThere, state.document]);
   useEffect(() => onSavedElsewhere(() => void session.follow()), [session]);
   const { snapshot, past, future, recoveryDraft, recoveryImportFile } = state;
 
@@ -57,7 +67,6 @@ export function useProject() {
     commit: session.commit,
     undo: session.undo,
     redo: session.redo,
-    importFile: session.importFile,
     applyBundle: (bundle: File, choices: ModuleChoice[], target: Project, importedTargetIds: string[]) =>
       session.applyBundle(bundle, choices, target, stored => bundleTargetMatches(stored, target, importedTargetIds)),
     discardRecoveryDraft: session.discardRecovery,

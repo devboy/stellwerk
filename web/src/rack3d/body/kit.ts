@@ -1,5 +1,8 @@
 import type * as THREE from 'three';
 
+/** A body keeps the inner faces of its walls this far outside the dark room, where they would otherwise share a plane. */
+export const CAVITY_CLEAR_MM = 0.5;
+
 /** Finishes and fixed parts shared by every size, so that a case built anew compiles no shader and uploads no texture twice. */
 export type CaseKit = {
   material<Made extends THREE.Material>(name: string, create: () => Made): Made;

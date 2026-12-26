@@ -1,8 +1,7 @@
 import { useEffect, useRef, type KeyboardEvent, type PointerEvent } from 'react';
 import { scaled } from '../design/scale';
 import { Icon } from '../design';
-import type { TravelSize } from '../model/travelCase';
-import { TRAVEL_LIMITS } from '../generated/contracts.ts';
+import type { CaseSize, SizeRange } from '../model/caseSizes';
 import { commonHpBeyond, snapHp } from './draft';
 import { handlePlaces, onRow, type CaseFollower, type ScreenPoint } from './places';
 import './casing.css';
@@ -13,7 +12,8 @@ const OUT_PX = 26,
 
 type Props = {
   follower: CaseFollower;
-  size: TravelSize;
+  size: CaseSize;
+  range: SizeRange;
   /** The upright rows, top to bottom. */
   rows: readonly { id: string; label: string }[];
   /** What the label at the width handle says while it is dragged. */
@@ -31,7 +31,18 @@ const place = (element: HTMLElement | null | undefined, { x, y }: ScreenPoint) =
 };
 
 /** The handles on the case itself. The views say where the case is; everything that pointer and keys do is here. */
-export function CaseHandles({ follower, size, rows, says, dragging, onDrag, onDrop, onAddRow, onRemoveRow }: Props) {
+export function CaseHandles({
+  follower,
+  size,
+  range,
+  rows,
+  says,
+  dragging,
+  onDrag,
+  onDrop,
+  onAddRow,
+  onRemoveRow,
+}: Props) {
   const root = useRef<HTMLDivElement>(null),
     side = useRef<HTMLDivElement>(null),
     above = useRef<HTMLDivElement>(null),
@@ -92,7 +103,10 @@ export function CaseHandles({ follower, size, rows, says, dragging, onDrag, onDr
     if (!held || held.id !== event.pointerId) return;
     const { x, y } = held.perHp;
     onDrag(
-      snapHp(held.hp + ((event.clientX - held.from.x) * x + (event.clientY - held.from.y) * y) / (x * x + y * y || 1)),
+      snapHp(
+        held.hp + ((event.clientX - held.from.x) * x + (event.clientY - held.from.y) * y) / (x * x + y * y || 1),
+        range,
+      ),
     );
   };
   const letGo = (event: PointerEvent<HTMLButtonElement>) => {
@@ -110,7 +124,7 @@ export function CaseHandles({ follower, size, rows, says, dragging, onDrag, onDr
     if (!direction) return;
     event.preventDefault();
     event.stopPropagation();
-    onDrag(event.shiftKey ? commonHpBeyond(size.hp, direction) : size.hp + direction);
+    onDrag(event.shiftKey ? commonHpBeyond(size.hp, direction, range) : size.hp + direction);
   };
   const release = () => {
     if (!drag.current) onDrop();
@@ -123,8 +137,8 @@ export function CaseHandles({ follower, size, rows, says, dragging, onDrag, onDr
           type="button"
           role="slider"
           aria-label="Width"
-          aria-valuemin={TRAVEL_LIMITS.hp.min}
-          aria-valuemax={TRAVEL_LIMITS.hp.max}
+          aria-valuemin={range.hp.min}
+          aria-valuemax={range.hp.max}
           aria-valuenow={size.hp}
           aria-valuetext={says}
           onPointerDown={take}
@@ -141,13 +155,13 @@ export function CaseHandles({ follower, size, rows, says, dragging, onDrag, onDr
         <output className="case-handle__says">{says}</output>
       </div>
       <div ref={above} className="case-handle case-handle--add">
-        {size.rows < TRAVEL_LIMITS.rows.max && !dragging && (
+        {size.rows < range.rows.max && !dragging && (
           <button type="button" aria-label="Add a row on top" title="Add a row on top" onClick={onAddRow}>
             <Icon name="plus" size={18} />
           </button>
         )}
       </div>
-      {size.rows > TRAVEL_LIMITS.rows.min &&
+      {size.rows > range.rows.min &&
         !dragging &&
         rows.map(row => (
           <div

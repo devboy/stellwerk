@@ -8,7 +8,7 @@
  */
 import type { Turning } from './useTurning.ts';
 import type { ReactNode } from 'react';
-import type { IconName } from '../design';
+import type { IconName, MenuEntry } from '../design';
 import type { StageLight } from '../design/scene.ts';
 import type { Endpoint, Project } from '../generated/contracts.ts';
 import type { CableInHand, CableSide } from '../model/cableInHand.ts';
@@ -26,6 +26,8 @@ export type View = '2D' | '3D';
 
 /** The sheet of case mode. Who opens it gets the case on the desk to work on. */
 export const CASE_MODE = 'casing';
+/** The sheet that goes through what changed in the open rack. */
+export const HISTORY = 'history';
 
 const DEFINITION = 'definition:';
 /** The library opened at one module type. */
@@ -53,6 +55,12 @@ export type Action = {
   id: string;
   /** What it does, as in "Take a cable". Shown in search, in the overview of keys and on labels. */
   title: string;
+  /** What it is called in a menu whose heading already says what it is about. */
+  inMenu?: string;
+  /** For something that is on or off. */
+  checked?: boolean;
+  /** It takes something away. */
+  look?: 'remove';
   group: ActionGroup;
   /** Chords such as `c`, `shift+e`, `mod+k`, `arrowleft` or `delete`; `mod` is Cmd on a Mac and Ctrl elsewhere. */
   keys?: readonly string[];
@@ -80,9 +88,13 @@ export type Feature = {
   exclusive?: boolean;
   /** What the rack in view is called, in place of the project's name. */
   title?: {
-    /** Says in one word that this is not the rack itself, such as "Idea". */ mark?: string;
+    /** Says in one word what kind of rack this is, such as "Variation". */ mark?: string;
     text: string;
     locked?: boolean;
+    /** The racks to switch to, at the top of the rack menu. */ racks?: readonly MenuEntry[];
+    /** The rack menu has been opened. */ onMenu?(): void;
+    /** Set while the rack is given a new name, right where its name stands. */
+    naming?: { onName(name: string): void; onClose(): void };
   };
   /** Offered in the sheet of the patch, beside its cables. */
   forPatch?: { label: string; icon?: IconName; run(): void };
@@ -122,7 +134,7 @@ export interface Workbench {
   history: { past: readonly Project[]; future: readonly Project[] };
   /** Draws the case that is being made, until it is given up with null. The rack can't be worked on meanwhile. */
   reshape(preview: CasePreview | null): void;
-  /** Opens case mode with the case made this wide, as a travel case if need be. */
+  /** Opens case mode with the case made this wide, as a Doepfer case if need be. */
   widenCase(hp: number): void;
   /** The width asked for with `widenCase`, as long as case mode is open. */
   wantedCaseHp: number | null;

@@ -5,7 +5,7 @@ import type { SessionHistory } from './history.ts';
 import { messageOf, type SessionStore } from './store.ts';
 
 export type Write = {
-  what: 'change' | 'undo' | 'redo' | 'import';
+  what: 'change' | 'undo' | 'redo';
   target?: Project;
   operation(revision: string, rack: string | undefined): Promise<RackState>;
   matches?(stored: Project): boolean;

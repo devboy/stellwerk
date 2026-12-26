@@ -1,0 +1,245 @@
+import { useMemo, useState } from 'react';
+import type { MenuEntry } from '../../design';
+import { counted } from '../../model/counted';
+import type { Action, Feature, Workbench } from '../../workbench/api';
+import { canDelete, deletedGroups, goesWith } from '../model/racks';
+import { freeAmong, RACK_ID, versions } from '../model/workspace';
+import { useRackSizes } from '../store/useRackSizes';
+import { useVersionProject } from '../store/useVersionProject';
+import type { Planner } from '../usePlanner';
+import { DeleteQuestion } from './DeleteQuestion';
+import { NewRackSheet } from './NewRackSheet';
+import { RacksSheet } from './RacksSheet';
+import { allCables, useRested, useScenery } from './useScenery';
+
+export const RACKS = 'planning.racks';
+const NEW_RACK = 'planning.new-rack';
+
+/**
+ * Switching between racks and looking after them: the list at the top of the rack menu, the screen with all of them,
+ * the screen for a new one, and the question before one is deleted.
+ */
+export function useRacks(workbench: Workbench, planner: Planner | null, compareOutside: () => void) {
+  const [naming, setNaming] = useState<string | null>(null),
+    [renaming, setRenaming] = useState<string | null>(null),
+    [doomed, setDoomed] = useState<string | null>(null),
+    [here, setHere] = useState<string | null>(null),
+    [showDeleted, setShowDeleted] = useState(false);
+  const sizes = useRackSizes({ id: planner?.open.id ?? RACK_ID, project: workbench.project });
+  const isOpen = workbench.sheet === RACKS,
+    wanted = useRested(here),
+    seen = planner?.versions.find(({ id }) => id === wanted && id !== planner.open.id);
+  const { project } = useVersionProject(isOpen && seen ? seen.id : null, null);
+  const shown = useMemo(
+    () => (project && seen ? { project, marks: [], name: seen.name } : null),
+    [project, seen?.name],
+  );
+  useScenery(workbench, isOpen, {
+    shown,
+    whole: true,
+    cables: isOpen ? allCables(shown?.project ?? workbench.project) : null,
+    light: { look: 'choose', instanceIds: [] },
+  });
+  if (!planner) return { actions: [], sheet: null, question: null, title: undefined };
+
+  const { open, families, workspace } = planner,
+    { openSheet } = workbench;
+  const chosen = planner.versions.find(({ id }) => id === here) ?? open;
+  const readSizes = () => sizes.read(planner.versions.filter(({ id }) => id !== open.id).map(({ id }) => id));
+
+  const showScreen = (deletedToo = false) => {
+    setHere(null);
+    setRenaming(null);
+    setShowDeleted(deletedToo);
+    readSizes();
+    openSheet(RACKS);
+  };
+  const switchTo = (id: string) => {
+    openSheet(null);
+    setNaming(null);
+    void planner.openRack(id);
+  };
+  const duplicate = (id: string) => {
+    openSheet(null);
+    void planner.duplicate(id).then(setNaming);
+  };
+  const askToDelete = (id: string) => {
+    const locked = goesWith(workspace, id).find(version => version.id === workspace.realRack?.versionId);
+    if (locked) {
+      workbench.notify({ text: `The modules of ${locked.name} are locked. Unlock them before you delete it.` });
+      return;
+    }
+    sizes.read([id]);
+    setDoomed(id);
+  };
+
+  const during = { during: RACKS, group: 'Plan', when: () => !renaming && !doomed } as const;
+  const actions: Action[] = [
+    {
+      id: 'planning.racks',
+      title: 'All racks',
+      words: 'variations switch open manage rename delete versions',
+      group: 'Plan',
+      keys: ['b'],
+      run: () => showScreen(),
+    },
+    {
+      id: 'planning.new',
+      title: 'New rack…',
+      words: 'empty case start',
+      group: 'Plan',
+      run: () => openSheet(NEW_RACK),
+    },
+    {
+      id: 'planning.rename',
+      title: 'Rename this rack',
+      inMenu: 'Rename',
+      group: 'Plan',
+      run: () => setNaming(open.id),
+    },
+    {
+      id: 'planning.duplicate',
+      title: 'Duplicate this rack as a variation',
+      inMenu: 'Duplicate as variation',
+      words: 'copy version idea try',
+      group: 'Plan',
+      keys: ['i'],
+      run: () => duplicate(open.id),
+    },
+    {
+      id: 'planning.lock',
+      title: planner.locked ? 'Unlock the modules' : 'Lock the modules in place',
+      inMenu: 'Lock modules',
+      checked: planner.locked,
+      words: 'protect real rack',
+      group: 'Plan',
+      run: () => void planner.setLocked(!planner.locked),
+    },
+    {
+      id: 'planning.delete',
+      title: 'Delete this rack…',
+      inMenu: 'Delete…',
+      look: 'remove',
+      words: 'remove trash',
+      group: 'Plan',
+      when: () => canDelete(workspace, open.id),
+      run: () => askToDelete(open.id),
+    },
+    {
+      id: 'planning.deleted',
+      title: 'Bring back a deleted rack',
+      words: 'restore undelete trash',
+      group: 'Plan',
+      when: () => deletedGroups(workspace).length > 0,
+      run: () => showScreen(true),
+    },
+    {
+      id: 'planning.racks.rename',
+      title: 'Rename this rack',
+      keys: ['r'],
+      run: () => setRenaming(chosen.id),
+      ...during,
+    },
+    {
+      id: 'planning.racks.duplicate',
+      title: 'Duplicate this rack as a variation',
+      keys: ['i'],
+      run: () => duplicate(chosen.id),
+      ...during,
+    },
+    {
+      id: 'planning.racks.delete',
+      title: 'Delete this rack…',
+      keys: ['delete', 'backspace'],
+      run: () => askToDelete(chosen.id),
+      ...during,
+      when: () => !renaming && !doomed && canDelete(workspace, chosen.id),
+    },
+    ...versions(workspace)
+      .filter(({ id }) => id !== open.id)
+      .map((version): Action => ({
+        id: `planning.open.${version.id}`,
+        title: `Open ${version.name}`,
+        words: 'rack variation switch',
+        group: 'Plan',
+        run: () => switchTo(version.id),
+      })),
+  ];
+
+  /** The list at the top of the rack menu. */
+  const racks: MenuEntry[] = families.flatMap(({ rack, variations }) =>
+    [rack, ...variations].map(version => {
+      const size = sizes.of(version.id);
+      return {
+        id: version.id,
+        group: 'Racks',
+        label: version.name,
+        fact: size && counted(size.modules, 'module'),
+        checked: version.id === open.id,
+        inset: version !== rack,
+        find: true,
+        run: () => switchTo(version.id),
+      };
+    }),
+  );
+
+  return {
+    actions,
+    title: {
+      mark: families.some(({ variations }) => variations.some(({ id }) => id === open.id)) ? 'Variation' : undefined,
+      text: open.name,
+      locked: planner.locked,
+      racks,
+      onMenu: readSizes,
+      naming:
+        naming === open.id
+          ? {
+              onName: (name: string) => void planner.rename(open.id, name),
+              onClose: () => setNaming(null),
+            }
+          : undefined,
+    } satisfies Feature['title'],
+    sheet: isOpen ? (
+      <RacksSheet
+        planner={planner}
+        sizes={sizes}
+        shown={shown?.name ?? null}
+        renaming={renaming}
+        showDeleted={showDeleted}
+        onShowDeleted={setShowDeleted}
+        onHere={setHere}
+        onOpen={switchTo}
+        onRename={setRenaming}
+        onRenamed={() => setRenaming(null)}
+        onDuplicate={duplicate}
+        onDelete={askToDelete}
+        onNew={() => openSheet(NEW_RACK)}
+        onCompareOutside={compareOutside}
+        onClose={() => openSheet(null)}
+      />
+    ) : workbench.sheet === NEW_RACK ? (
+      <NewRackSheet
+        open={workbench.project.case}
+        proposal={freeAmong('New rack', versions(workspace))}
+        onStart={(name, inCase) =>
+          planner.newRack(name, inCase).then(done => {
+            if (done) openSheet(null);
+          })
+        }
+        onClose={() => openSheet(null)}
+      />
+    ) : null,
+    question: doomed ? (
+      <DeleteQuestion
+        planner={planner}
+        sizes={sizes}
+        id={doomed}
+        onDelete={() => {
+          setDoomed(null);
+          void planner.remove(doomed);
+        }}
+        onCancel={() => setDoomed(null)}
+      />
+    ) : null,
+  };
+}

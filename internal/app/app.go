@@ -20,7 +20,6 @@ import (
 type Rack interface {
 	Snapshot() (project.Project, []string, string, error)
 	SaveIfMatch(project.Project, string) ([]string, string, error)
-	ImportYAMLIfMatch([]byte, string) ([]string, project.Project, string, error)
 	ExportYAML() ([]byte, error)
 }
 
@@ -29,7 +28,7 @@ type Versions interface {
 	Snapshot() (planning.PlanningWorkspace, string, error)
 	Replace(planning.PlanningWorkspace, string) (planning.PlanningWorkspace, string, error)
 	Copy(fromID, name, revision string) (planning.PlanningWorkspace, string, error)
-	Empty(fromID, name, revision string) (planning.PlanningWorkspace, string, error)
+	Empty(fromID, name, revision string, in *project.Case) (planning.PlanningWorkspace, string, error)
 	Restore() (planning.PlanningWorkspace, string, error)
 	AsLocked() (project.Project, error)
 	Import(name, revision string, content project.Project) (planning.PlanningWorkspace, string, error)
@@ -70,7 +69,7 @@ var _ contract.API = App{}
 func New(ports Ports) App { return App{ports} }
 
 const (
-	noVersions = "Versions and saved patches are not available here."
+	noVersions = "Racks and saved patches are not available here."
 	noPictures = "Module pictures and module files are not available here."
 	noPages    = "Share pages can't be written to a folder here."
 )
@@ -98,7 +97,7 @@ func (a App) edited(id, madeIn, revision string) (Rack, error) {
 		written = planning.RackID
 	}
 	if madeIn != "" && madeIn != written {
-		return nil, contract.Refuse(contract.Elsewhere, "This change was made in another version of the rack.")
+		return nil, contract.Refuse(contract.Elsewhere, "This change was made in another rack.")
 	}
 	return a.rack(id)
 }
@@ -125,18 +124,6 @@ func (a App) SaveRack(_ context.Context, q contract.RackSave) (contract.RackStat
 		return contract.RackState{}, classify(err)
 	}
 	return contract.RackState{Project: q.Project, Warnings: warnings, Revision: revision}, nil
-}
-
-func (a App) ImportRack(_ context.Context, q contract.RackImport) (contract.RackState, error) {
-	rack, err := a.edited(q.Rack, q.MadeIn, q.Revision)
-	if err != nil {
-		return contract.RackState{}, err
-	}
-	warnings, p, revision, err := rack.ImportYAMLIfMatch(q.YAML, q.Revision)
-	if err != nil {
-		return contract.RackState{}, classify(err)
-	}
-	return contract.RackState{Project: p, Warnings: warnings, Revision: revision}, nil
 }
 
 func (a App) ExportRack(_ context.Context, q contract.RackQuery) (contract.File, error) {
@@ -335,8 +322,14 @@ func (a App) AddVersion(_ context.Context, q contract.VersionCopy) (contract.Pla
 			return contract.PlanningState{}, err
 		}
 		return planned(a.ports.Versions.Import(q.Name, q.Revision, linked))
+	case q.YAML != "":
+		opened, err := project.DecodeYAML([]byte(q.YAML))
+		if err != nil {
+			return contract.PlanningState{}, contract.Because(contract.Invalid, err)
+		}
+		return planned(a.ports.Versions.Import(q.Name, q.Revision, opened))
 	case q.Empty:
-		return planned(a.ports.Versions.Empty(q.FromID, q.Name, q.Revision))
+		return planned(a.ports.Versions.Empty(q.FromID, q.Name, q.Revision, q.Case))
 	}
 	return planned(a.ports.Versions.Copy(q.FromID, q.Name, q.Revision))
 }

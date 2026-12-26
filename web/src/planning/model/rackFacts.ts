@@ -1,4 +1,5 @@
 import type { Instance, Project } from '../../generated/contracts.ts';
+import { makersWord } from '../../model/caseChange.ts';
 import { rowFills } from '../../model/rows.ts';
 import { indexProject } from '../../model/projectIndex.ts';
 import { createPlaces } from './places.ts';
@@ -43,7 +44,7 @@ export function rackFacts(project: Project): RackFacts {
   const rows = rowFills(project),
     places = createPlaces(project),
     { placements } = indexProject(project),
-    { specification } = project.case;
+    specification = makersWord(project.case)?.build;
   const waiting = ({ id, status }: Instance): WaitingModule => {
     const hp = places.hp(id);
     return {

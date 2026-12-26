@@ -1,5 +1,5 @@
 import { backend } from '../../backend';
-import type { PlanningState, PlanningWorkspace, Project } from '../../generated/contracts';
+import type { Case, PlanningState, PlanningWorkspace, Project } from '../../generated/contracts';
 import { RACK_ID } from '../model/workspace';
 
 export type Revised = { workspace: PlanningWorkspace; etag: string };
@@ -20,9 +20,12 @@ export const restoreWorkspace = async () => revised(await backend().restorePlann
 /** Saves an exact copy of a version under a new name. It becomes the last in the list. */
 export const copyVersion = async (fromId: string, name: string, etag: string) =>
   revised(await backend().addVersion({ fromId, name, revision: etag }));
-/** Saves a new rack without modules and cables, in the case and with the module library of a version. */
-export const emptyVersion = async (fromId: string, name: string, etag: string) =>
-  revised(await backend().addVersion({ fromId, name, empty: true, revision: etag }));
+/** Saves a new rack without modules and cables, with the module library of a version, in its case or in another one. */
+export const emptyVersion = async (fromId: string, name: string, inCase: Case, etag: string) =>
+  revised(await backend().addVersion({ fromId, name, empty: true, case: inCase, revision: etag }));
+/** Saves the rack of a project file as a rack of its own, named like the project in it. */
+export const fileVersion = async (yaml: string, etag: string) =>
+  revised(await backend().addVersion({ fromId: '', name: '', yaml, revision: etag }));
 
 /** Saves the rack of a share link as a version of its own. */
 export const linkedVersion = async (link: string, name: string, etag: string) =>

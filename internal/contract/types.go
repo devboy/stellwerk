@@ -47,13 +47,6 @@ type RackSave struct {
 	Project project.Project `json:"project" wire:"body"`
 }
 
-type RackImport struct {
-	Rack     string `json:"rack,omitempty" wire:"rack"`
-	Revision string `json:"revision" wire:"revision"`
-	MadeIn   string `json:"madeIn,omitempty" wire:"made-in"`
-	YAML     []byte `json:"yaml" wire:"raw,application/yaml"`
-}
-
 type CSVUpload struct {
 	CSV []byte `json:"csv" wire:"part,file"`
 }
@@ -133,6 +126,10 @@ type VersionCopy struct {
 	Name     string `json:"name"`
 	// Empty leaves out all modules and cables: a new rack.
 	Empty bool `json:"empty,omitempty"`
+	// Case is what a new rack stands in; without one, the case of the rack it starts from.
+	Case *project.Case `json:"case,omitempty"`
+	// YAML is the text of a project file; the new rack then holds its project. Without a name it is called like that.
+	YAML string `json:"yaml,omitempty"`
 	// Link is the code of a share link; the new version then holds its rack, and FromID is not used.
 	Link string `json:"link,omitempty"`
 }

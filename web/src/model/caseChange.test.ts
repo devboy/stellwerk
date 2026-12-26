@@ -5,10 +5,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import type { Project } from '../generated/contracts.ts';
-import { caseWithoutRow, lockedOut, otherCase, recase, sizedCase, travelSizeLike } from './caseChange.ts';
-import { LAKE_CASE, TRAVEL_CASE } from './libraryCases.ts';
+import { caseWithoutRow, entryOf, lockedOut, makersWord, otherCase, recase, sizedCase } from './caseChange.ts';
+import { uprightRows } from './caseSizes.ts';
+import { DOEPFER_CASE, LAKE_BUILT, LAKE_CASE } from './libraryCases.ts';
 import { TRAVEL_LIMITS } from '../generated/contracts.ts';
-import { travelSize } from './travelCase.ts';
+import { travelSize, travelSizing } from './travelCase.ts';
 import { cable, patched } from './testProject.ts';
 
 /** The fixed case full of modules of several widths, patched and set. */
@@ -20,7 +21,7 @@ function rack(): Project {
     ...base.instances.map(item => ({ ...item, definitionId: 'hp-8', values: { level: 3 } })),
   ];
   const placements: Project['case']['placements'] = [];
-  LAKE_CASE.rows.forEach((row, index) => {
+  LAKE_BUILT.rows.forEach((row, index) => {
     let xHp = 0;
     for (let n = index; xHp + widths[n % widths.length]! <= row.capacityHp; n += 1) {
       const id = placements.length < 4 ? ['a', 'b', 'c', 'd'][placements.length]! : `m-${placements.length}`;
@@ -36,7 +37,7 @@ function rack(): Project {
       xHp += placements.length <= 4 ? 8 : widths[n % widths.length]!;
     }
   });
-  return { ...base, definitions, instances, case: { ...LAKE_CASE, placements } };
+  return { ...base, definitions, instances, case: { ...LAKE_BUILT, placements } };
 }
 
 /** Nothing of the modules and cables is gone or altered; each one is either where it was or on the desk. */
@@ -78,7 +79,7 @@ function validInGo(projects: readonly Project[]) {
 
 test('a fixed case becomes a travel case of the same size without losing a module', () => {
   const own = rack(),
-    travel = recase(own, otherCase(own.case, TRAVEL_CASE));
+    travel = recase(own, otherCase(own.case, DOEPFER_CASE));
   assert.deepEqual(travelSize(travel.project.case), { hp: 126, rows: 3, base: true });
   assert.deepEqual(travel.toDesk, []);
   assert.deepEqual(travel.project.case.placements, own.case.placements);
@@ -87,12 +88,12 @@ test('a fixed case becomes a travel case of the same size without losing a modul
 
 test('the notes about a case come back from a travel case', () => {
   const own = { ...rack().case, sourceNotes: ['what was ordered'] };
-  assert.deepEqual(otherCase(otherCase(own, TRAVEL_CASE), LAKE_CASE).sourceNotes, own.sourceNotes);
+  assert.deepEqual(otherCase(otherCase(own, DOEPFER_CASE), LAKE_CASE).sourceNotes, own.sourceNotes);
 });
 
 test('a removed row takes its modules to the desk and leaves the others in theirs', () => {
   const own = rack(),
-    travel = recase(own, otherCase(own.case, TRAVEL_CASE)).project,
+    travel = recase(own, otherCase(own.case, DOEPFER_CASE)).project,
     middle = travel.case.rows[1]!;
   const { project, toDesk } = recase(travel, caseWithoutRow(travel.case, middle.id));
   assert.deepEqual(
@@ -108,13 +109,13 @@ test('a removed row takes its modules to the desk and leaves the others in their
 
 test('the last upright row and rows of the base stay', () => {
   const own = rack(),
-    one = sizedCase(otherCase(own.case, TRAVEL_CASE), { hp: 84, rows: 1, base: true });
+    one = sizedCase(otherCase(own.case, DOEPFER_CASE), { hp: 84, rows: 1, base: true });
   for (const row of one.rows) assert.equal(caseWithoutRow(one, row.id), one);
 });
 
 test('every size of the table takes the rack and keeps all of it', () => {
   const own = rack(),
-    travel = recase(own, otherCase(own.case, TRAVEL_CASE)).project,
+    travel = recase(own, otherCase(own.case, DOEPFER_CASE)).project,
     results: Project[] = [travel];
   for (const hp of [TRAVEL_LIMITS.hp.min, 43, 84, 104, 126, 168, TRAVEL_LIMITS.hp.max])
     for (let rows = 1; rows <= TRAVEL_LIMITS.rows.max; rows += 1)
@@ -134,9 +135,9 @@ test('random series of changes lose nothing and keep the ids of the rows that st
     let project = rack();
     for (let step = 0; step < 25; step += 1) {
       const current = project.case,
-        size = travelSizeLike(current);
+        size = travelSizing.like(current);
       const next = [
-        () => otherCase(current, current.body === 'travel' ? LAKE_CASE : TRAVEL_CASE),
+        () => otherCase(current, current.body === 'travel' ? LAKE_CASE : DOEPFER_CASE),
         () => (current.body === 'travel' ? sizedCase(current, { ...size, hp: 42 + random(167) }) : current),
         () => (current.body === 'travel' ? sizedCase(current, { ...size, rows: 1 + random(6) }) : current),
         () => (current.body === 'travel' ? sizedCase(current, { ...size, base: !size.base }) : current),
@@ -159,7 +160,7 @@ test('random series of changes lose nothing and keep the ids of the rows that st
 test('a module that is locked in place is named before it would have to leave', () => {
   const own = rack(),
     locked = { ...own, instances: own.instances.map(item => (item.id === 'd' ? { ...item, locked: true } : item)) };
-  const travel = otherCase(locked.case, TRAVEL_CASE);
+  const travel = otherCase(locked.case, DOEPFER_CASE);
   assert.deepEqual(lockedOut(locked, travel), []);
   assert.deepEqual(lockedOut(locked, sizedCase(travel, { hp: 42, rows: 3, base: true })), []);
   assert.deepEqual(lockedOut(locked, caseWithoutRow(travel, travel.rows[0]!.id)), ['A']);
@@ -167,25 +168,67 @@ test('a module that is locked in place is named before it would have to leave', 
 
 test('a size that is tried and taken back leaves every module where it was', () => {
   const own = rack(),
-    travel = recase(own, otherCase(own.case, TRAVEL_CASE)).project.case;
+    travel = recase(own, otherCase(own.case, DOEPFER_CASE)).project.case;
   for (const size of [
     { hp: 126, rows: 3, base: false },
     { hp: 126, rows: 1, base: true },
   ]) {
-    const back = sizedCase(sizedCase(travel, size, travel), travelSizeLike(travel), travel);
+    const back = sizedCase(sizedCase(travel, size, travel), travelSizing.like(travel), travel);
     assert.deepEqual(back.rows, travel.rows);
   }
   const [, middle] = travel.rows,
     without = caseWithoutRow(travel, middle!.id);
-  const added = sizedCase(without, travelSizeLike(travel), travel);
+  const added = sizedCase(without, travelSizing.like(travel), travel);
   assert.ok(!added.rows.some(row => row.id === middle!.id), 'a removed row does not come back as a new one');
 });
 
 test('each kind of case keeps its own supplies and depths on the way there and back', () => {
   const own = { ...rack().case, limits: { supplyMa: { plus12Ma: 6000 }, moduleDepthMm: 70 } };
-  const travel = otherCase(own, TRAVEL_CASE);
+  const travel = otherCase(own, DOEPFER_CASE);
   assert.equal(travel.limits, undefined);
   const back = otherCase({ ...travel, limits: { moduleDepthMm: 50 } }, LAKE_CASE);
   assert.deepEqual(back.limits, own.limits);
-  assert.deepEqual(otherCase(back, TRAVEL_CASE).limits, { moduleDepthMm: 50 });
+  assert.deepEqual(otherCase(back, DOEPFER_CASE).limits, { moduleDepthMm: 50 });
+});
+
+test('the Case From Lake keeps the user’s name and finish at any size, and shows 126 HP figures only there', () => {
+  // A rack saved before the entry said which body it has, named and coloured by its owner.
+  const { body: _, ...built } = LAKE_BUILT;
+  const own = { ...built, name: 'Mine', specification: { ...built.specification!, finish: 'grey' } };
+  const narrow = sizedCase(own, { hp: 84, rows: 5 });
+  assert.equal(entryOf(narrow), LAKE_CASE);
+  assert.ok(narrow.rows.every(row => row.capacityHp === 84));
+  assert.equal(narrow.name, 'Mine');
+  assert.deepEqual(makersWord(narrow), { manufacturer: 'Case From Lake', finish: 'grey' });
+  assert.deepEqual(narrow.limits, { moduleDepthMm: 80, depthAboveSupplyMm: 40 });
+  // Also once the narrow one has been saved.
+  const back = sizedCase(narrow, { hp: 126, rows: 5 });
+  assert.deepEqual([back.name, back.limits, makersWord(back)?.build], [own.name, own.limits, own.specification]);
+});
+
+test('rows of the Case From Lake come and go in its upright part, which grows from its lower edge', () => {
+  const taller = sizedCase(LAKE_BUILT, { hp: 126, rows: 6 });
+  assert.deepEqual(
+    uprightRows(taller).map(({ offsetMm }) => offsetMm),
+    [0, 133.35, 266.7],
+  );
+  assert.equal(taller.banks[0]!.yMm, 533.4);
+  assert.deepEqual(sizedCase(taller, { hp: 126, rows: 5 }, LAKE_BUILT).rows, LAKE_BUILT.rows);
+  const [top, lower] = uprightRows(LAKE_BUILT),
+    without = caseWithoutRow(LAKE_BUILT, lower!.id);
+  assert.deepEqual(
+    uprightRows(without).map(({ id }) => id),
+    [top!.id],
+  );
+  assert.equal(without.rows.length, 4);
+});
+
+test('a Doepfer case has the maker’s figures at a size Doepfer builds, and keeps those the user gave', () => {
+  const free = otherCase(LAKE_BUILT, DOEPFER_CASE);
+  assert.equal(free.limits, undefined);
+  const monster = sizedCase(free, { hp: 168, rows: 4, base: false });
+  assert.equal(monster.limits?.supplyMa?.plus12Ma, 8000);
+  assert.equal(sizedCase(monster, { hp: 104, rows: 4, base: false }).limits, undefined);
+  const own = { ...free, limits: { moduleDepthMm: 50 } };
+  assert.deepEqual(sizedCase(own, { hp: 168, rows: 4, base: false }).limits, own.limits);
 });

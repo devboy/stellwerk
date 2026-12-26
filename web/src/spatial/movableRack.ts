@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import type { ExternalGear } from '../rack3d/externalGear.ts';
+import { EXTERNAL_BOX, type ExternalGear } from '../rack3d/externalGear.ts';
 import { panelSize } from '../rack3d/faceplates.ts';
 import type { ModuleLayer } from '../rack3d/moduleLayer.ts';
 import type { DirectedRack } from './motion/director.ts';
@@ -13,6 +13,8 @@ export type MovableRack = DirectedRack & {
   /** Where a module is seen now, whether it belongs there or not. */
   seenAt(id: string, into: Pose): void;
   size(id: string): PanelSize | null;
+  /** How much room it takes to look at: its panel, or for gear the box around that, which has the same middle. */
+  outline(id: string): PanelSize | null;
   /** The object a module's jacks are fixed to. */
   object(id: string): THREE.Object3D | null;
   /** Its world matrix when the module is where it belongs. */
@@ -26,6 +28,7 @@ export type MovableRack = DirectedRack & {
 type Part = {
   object: THREE.Object3D;
   size: PanelSize;
+  outline: PanelSize;
   pose: Pose;
   matrix: THREE.Matrix4;
   turned: boolean;
@@ -56,6 +59,7 @@ export function createMovableRack(modules: ModuleLayer, external: ExternalGear):
         parts.set(id, {
           object: group,
           size,
+          outline: size,
           turned: rotationDeg === 180,
           pose: poseOf(createPose(), frame, size),
           matrix: group.matrixWorld.clone(),
@@ -70,11 +74,13 @@ export function createMovableRack(modules: ModuleLayer, external: ExternalGear):
       }
       for (const { instanceId, object, width, height } of external.panels()) {
         const size = { width, height },
+          outline = { width: width + EXTERNAL_BOX.rim * 2, height: height + EXTERNAL_BOX.rim * 2 },
           matrix = object.matrixWorld.clone(),
           local = object.matrix.clone();
         parts.set(instanceId, {
           object,
           size,
+          outline,
           matrix,
           turned: false,
           pose: poseOf(createPose(), matrix, size),
@@ -95,6 +101,7 @@ export function createMovableRack(modules: ModuleLayer, external: ExternalGear):
       into.scale = extent.x;
     },
     size: id => parts.get(id)?.size ?? null,
+    outline: id => parts.get(id)?.outline ?? null,
     object: id => parts.get(id)?.object ?? null,
     homeMatrix: id => parts.get(id)?.matrix ?? null,
     asSeen(id, seen) {

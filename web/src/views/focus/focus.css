@@ -5,6 +5,10 @@
 .focus-sheet__words > header h2 { margin-bottom: var(--gap-2); font-size: clamp(28px, 2.5vw, 42px); font-weight: 560; font-stretch: 110%; line-height: 1; letter-spacing: -.028em; overflow-wrap: anywhere; text-wrap: balance; }
 .focus-sheet__words > header p { color: var(--light-2); font-size: var(--text-s); line-height: 1.45; }
 .focus-sheet__words > header .focus-sheet__about { display: -webkit-box; margin-top: var(--gap-2); overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+/* Under them lies the module, looked at closely: the words step back. The keyboard brings them out, on ground of their own. */
+.focus-sheet__words { transition: opacity var(--move) ease-out; }
+.focus-sheet[data-under] .focus-sheet__words:not(:has(:focus-visible)), .focus-sheet[data-under] .focus-sheet__words:not(:has(:focus-visible)) * { opacity: 0; pointer-events: none; }
+.focus-sheet[data-under] .focus-sheet__words:has(:focus-visible) { border-radius: var(--round); background: var(--dusk); box-shadow: 0 0 0 var(--gap-3) var(--dusk); }
 
 /* The modules beside it, named where they stand. */
 /* They move with the picture. In a layer of their own they are moved as they are, instead of being drawn again in every frame. */

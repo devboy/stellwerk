@@ -66,7 +66,7 @@ export function LinkShare({ workbench }: { workbench: Workbench }) {
         A link to this rack
       </h3>
       <p className="k-small">
-        Whoever opens it sees the rack and can keep a copy. The rack travels in the address itself; nothing is uploaded.
+        Whoever opens it sees the rack and can keep it. The rack travels in the address itself; nothing is uploaded.
         {backend().computer && ` It opens at ${new URL(__PUBLIC_PAGE__).host}.`}
       </p>
       <div className="link-share__row">

@@ -1,14 +1,13 @@
 import { useCallback, useEffect, useRef, type RefObject } from 'react';
 import type { PlanningWorkspace, RackVersion } from '../../generated/contracts';
 import type { Workbench } from '../../workbench/api';
-import { RACK_ID, versions } from '../model/workspace';
+import { instead } from '../model/racks';
+import { RACK_ID } from '../model/workspace';
 import { rackOfVersion } from '../store/planningClient';
 
-const OPEN_KEY = 'stellwerk.openVersion';
-
 /**
- * Which version is on the workbench, and the waiting it takes to get there and to change it. The version that was open
- * is opened again when the page is loaded anew.
+ * Which rack is on the workbench, and the waiting it takes to get there and to change it. The page loads with the rack
+ * used last; if that one has been deleted meanwhile, another one is opened.
  */
 export function useShownVersion(latest: RefObject<Workbench>, workspace: PlanningWorkspace | undefined | null) {
   const attempt = useCallback(async (work: () => Promise<unknown>): Promise<boolean> => {
@@ -48,19 +47,25 @@ export function useShownVersion(latest: RefObject<Workbench>, workspace: Plannin
     },
     [changeable],
   );
+  /** Puts a rack on the workbench. Another one than before arrives as a whole. */
   const show = useCallback(async (version: RackVersion) => {
     const rack = rackOfVersion(version.id),
+      isOther = latest.current.document?.rack !== rack,
       opened = await latest.current.openDocument(rack ? { rack, name: version.name } : null);
-    if (opened) window.sessionStorage.setItem(OPEN_KEY, version.id);
-    return opened;
+    if (!opened) return false;
+    if (isOther) latest.current.camera({ to: 'rack' });
+    return true;
   }, []);
 
-  const restored = useRef(false);
+  const checked = useRef(false);
   useEffect(() => {
-    if (!workspace || restored.current) return;
-    restored.current = true;
-    const last = versions(workspace).find(({ id }) => id === window.sessionStorage.getItem(OPEN_KEY));
-    if (last && last.id !== RACK_ID) void show(last);
+    if (!workspace || checked.current) return;
+    checked.current = true;
+    const { document } = latest.current,
+      open = workspace.versions.find(({ id }) => id === (document?.rack ?? RACK_ID))!;
+    // Also a rack that was renamed since is opened again, under its new name.
+    const wanted = open.deletedAt ? instead(workspace, open) : open;
+    if (wanted !== open || (document && document.name !== open.name)) void show(wanted);
   }, [workspace, show]);
 
   return { attempt, lockShown, changeable, settle, show };

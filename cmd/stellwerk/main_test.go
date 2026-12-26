@@ -130,7 +130,6 @@ func TestRouterMutationOriginAndIntentGate(t *testing.T) {
 		path   string
 	}{
 		{name: "project save", method: http.MethodPut, path: "/api/project"},
-		{name: "project import", method: http.MethodPost, path: "/api/import"},
 		{name: "panel upload", method: http.MethodPost, path: "/api/panel-assets"},
 		{name: "canonical panel PNG upload", method: http.MethodPost, path: "/api/panel-assets/canonical-png"},
 		{name: "module bundle export", method: http.MethodPost, path: "/api/module-bundle/export"},
@@ -191,7 +190,7 @@ func TestGuardStandsInFrontOfEveryRoute(t *testing.T) {
 	h := guard(withSharing(spy, spy))
 	paths := []string{
 		"/", "/assets/app.js", "/panels/a.png", "/panels/display/a.png", "/panels/local-a.png",
-		"/api/project", "/api/import", "/api/export", "/api/panel-assets", "/api/panel-assets/canonical-png",
+		"/api/project", "/api/export", "/api/panel-assets", "/api/panel-assets/canonical-png",
 		"/api/modulargrid/csv/preview", "/api/module-bundle/export", "/api/module-bundle/import/preview", "/api/module-bundle/import/apply",
 		"/api/planning", "/api/planning/versions", "/api/planning/restore", "/api/planning/locked/project", "/api/planning/versions/v1/project",
 		"/api/share/page", "/api/share/reveal", "/shared/page/", "/api/added-tomorrow",

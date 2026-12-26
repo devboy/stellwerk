@@ -28,10 +28,21 @@ export type NamesInPlace = { follow(module: ModuleInPicture, width: number): voi
 
 const EDGE_PX = 28;
 
+/** The panels on the stage, each as its corners. */
+type StagePanels = readonly ModuleInPicture['corners'][];
+
 /** The words stand right beside everything on the stage. On a large screen they would be lost at its edge. */
-function besideStage({ corners, neighbours }: ModuleInPicture, column: number): number {
-  const lefts = [corners, ...(neighbours?.values() ?? [])].flatMap(panel => panel.map(({ left }) => left));
+function besideStage(panels: StagePanels, column: number): number {
+  const lefts = panels.flatMap(panel => panel.map(({ left }) => left));
   return Math.max(scaled(EDGE_PX), Math.min(...lefts) - column - scaled(EDGE_PX));
+}
+
+/** Looked at closer than it was framed, the stage comes to lie where the words are. */
+function liesUnder(panels: StagePanels, left: number, width: number): boolean {
+  return panels.some(panel => {
+    const across = panel.map(point => point.left);
+    return Math.min(...across) < left + width && Math.max(...across) > left;
+  });
 }
 
 /** What is known about a module, written beside it: what is plugged in where, how it is set, and notes. The rack behind it steps back. */
@@ -65,7 +76,11 @@ export function FocusSheet({
     last.current = [module, view];
     root.current!.style.visibility = module ? 'visible' : 'hidden';
     if (!module) return;
-    column.current!.style.left = `${Math.round(besideStage(module, column.current!.offsetWidth))}px`;
+    const panels = [module.corners, ...(module.neighbours?.values() ?? [])],
+      width = column.current!.offsetWidth,
+      left = Math.round(besideStage(panels, width));
+    column.current!.style.left = `${left}px`;
+    root.current!.toggleAttribute('data-under', liesUnder(panels, left, width));
     neighbours.current?.follow(module, view.right - view.left);
     label.current?.follow(module);
   };

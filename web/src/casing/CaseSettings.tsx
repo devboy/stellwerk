@@ -1,4 +1,5 @@
 import type { Case, Project } from '../generated/contracts';
+import { makersWord, type MakersWord } from '../model/caseChange';
 import { counted } from '../model/counted';
 import { FormSection } from '../views/ui/FormSection';
 import { WorkspaceOverlay } from '../views/WorkspaceOverlay';
@@ -7,26 +8,29 @@ import { CaseForm } from './CaseForm';
 const size = ({ widthMm, heightMm, depthMm }: { widthMm: number; heightMm: number; depthMm: number }) =>
   `${widthMm} × ${heightMm} × ${depthMm} mm`;
 
-/** What the maker says about a case that has its real size. */
-function Specification({ specification }: { specification: NonNullable<Case['specification']> }) {
+/** What the maker says about the case, at the size it has. */
+function Specification({ manufacturer, finish, build }: MakersWord) {
   return (
-    <FormSection title="From the maker" hint={`${specification.manufacturer} ${specification.model}`}>
+    <FormSection title="From the maker" hint={[manufacturer, build?.model].filter(Boolean).join(' ')}>
       <dl className="case-specification">
-        {specification.finish && (
+        {finish && (
           <>
             <dt>Finish</dt>
-            <dd>{specification.finish}</dd>
+            <dd>{finish}</dd>
           </>
         )}
-        <dt>Open, W × H × D</dt>
-        <dd>{size(specification.openMm)}</dd>
-        <dt>Closed, W × H × D</dt>
-        <dd>{size(specification.closedMm)}</dd>
-        <dt>Power</dt>
-        <dd>
-          {specification.powerSupplyCount} × {specification.powerSupplyLabel},{' '}
-          {counted(specification.busBoardCount, 'bus board')}
-        </dd>
+        {build && (
+          <>
+            <dt>Open, W × H × D</dt>
+            <dd>{size(build.openMm)}</dd>
+            <dt>Closed, W × H × D</dt>
+            <dd>{size(build.closedMm)}</dd>
+            <dt>Power</dt>
+            <dd>
+              {build.powerSupplyCount} × {build.powerSupplyLabel}, {counted(build.busBoardCount, 'bus board')}
+            </dd>
+          </>
+        )}
       </dl>
     </FormSection>
   );
@@ -51,7 +55,7 @@ export function CaseSettings({
   onResize(): void;
   onClose(): void;
 }) {
-  const { specification } = project.case,
+  const word = makersWord(project.case),
     sourceOnly = project.instances.filter(({ status }) => status === 'source-only').length;
   return (
     <WorkspaceOverlay title="Case settings" open={open} onClose={onClose}>
@@ -82,7 +86,7 @@ export function CaseSettings({
           onResize={onResize}
           disabled={disabled}
         />
-        {specification && <Specification specification={specification} />}
+        {word && (word.build || word.finish) && <Specification {...word} />}
       </div>
     </WorkspaceOverlay>
   );

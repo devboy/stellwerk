@@ -89,7 +89,7 @@ export const EXPORTED_FIELDS: readonly {
   },
 ];
 export const NEVER_EXPORTED =
-  'Notes on modules, saved versions, sources, file paths and internal ids are never part of it.';
+  'Notes on modules, your other racks, sources, file paths and internal ids are never part of it.';
 
 const DEFAULT_COLOR = '#e3a85c';
 const EDGE_MM = 12;

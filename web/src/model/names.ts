@@ -20,7 +20,7 @@ export const cableWords = (
   { from, to }: Pick<Connection, 'from' | 'to'>,
 ) => `${module(from.instanceId)} ${jack(from)} to ${module(to.instanceId)} ${jack(to)}`;
 
-/** A name not taken yet: "Idea", "Idea 2", "Idea 3". */
+/** A name not taken yet: "New rack", "New rack 2", "New rack 3". */
 export function freeName(wanted: string, taken: (name: string) => boolean): string {
   let name = wanted;
   for (let number = 2; taken(name); number++) name = `${wanted} ${number}`;

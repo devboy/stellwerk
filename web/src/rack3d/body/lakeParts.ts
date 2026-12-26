@@ -18,7 +18,7 @@ const RIDGE = { at: [-7, 0, 7], width: 2.6, height: 1, inset: 3 };
 const rounded = (size: Record<Axis, number>, radius: number) => () =>
   new RoundedBoxGeometry(size.x, size.y, size.z, 2, radius);
 
-function screw(fittings: Fittings, finishes: LakeFinishes, at: THREE.Vector3, normal: THREE.Vector3) {
+export function screw(fittings: Fittings, finishes: LakeFinishes, at: THREE.Vector3, normal: THREE.Vector3) {
   fittings.put(
     'brass-screw',
     () => new THREE.CylinderGeometry(1.5, 1.7, 0.9, 12),

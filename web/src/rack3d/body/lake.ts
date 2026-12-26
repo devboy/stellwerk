@@ -1,13 +1,14 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { HP_MM, type Bank, type Case } from '../../generated/contracts.ts';
 import type { BankMount, CabinetOutline, CaseBody } from '../cabinet.ts';
 import type { ProfilePoint } from '../cabinetProfile.ts';
 import { millimetreUVs } from '../scenery/sceneryParts.ts';
 import { standard } from '../surfaceMaterial.ts';
 import { createFittings, type Fittings } from './fittings.ts';
-import type { CaseKit } from './kit.ts';
+import { CAVITY_CLEAR_MM, type CaseKit } from './kit.ts';
+import { BEVEL_MM, boardGeometry, CHEEK_MM, cheekGeometry } from './lakeCheek.ts';
+import { addFoot, backCurve, footShape, waistReach } from './lakeFoot.ts';
 import { cornerGuard, mainsSocket, toggleLatch, type LakeFinishes } from './lakeParts.ts';
 import { laminateGrain } from './laminate.ts';
 
@@ -18,28 +19,32 @@ import { laminateGrain } from './laminate.ts';
 
 export const MOUNTING_RAIL_HEIGHT_MM = 5;
 
-const CHEEK_MM = 14,
-  SKIN_MM = 2;
-/** How round the edges of the cheeks are. */
-const BEVEL_MM = 1.8;
+const SKIN_MM = 1.5;
 const SEAM = { width: 1.3, depth: 0.5 };
 const LATCH_BELOW_RIM_MM = 11;
 
-type Finishes = LakeFinishes & Record<'shell' | 'edge' | 'groove' | 'handle', THREE.Material>;
+type Finishes = LakeFinishes &
+  Record<'shell' | 'edge' | 'groove' | 'handle', THREE.Material> & { cheek: THREE.Material[] };
 
 function finishesOf(kit: CaseKit): Finishes {
   const finish = (name: string, parameters: THREE.MeshStandardMaterialParameters) =>
     kit.material(`lake-${name}`, () => standard(parameters));
-  return {
-    shell: kit.material('lake-shell', () =>
+  /** Grey laminate; `glow` stands for the light the walls throw back at the ends of the case, which face no lamp. */
+  const laminate = (name: string, color: number, glow: number) =>
+    kit.material(`lake-${name}`, () =>
       standard({
-        color: 0x5d6163,
+        color,
+        emissive: color,
+        emissiveIntensity: glow,
         metalness: 0.05,
         roughness: 0.52,
         normalMap: laminateGrain(),
         normalScale: new THREE.Vector2(0.45, 0.45),
       }),
-    ),
+    );
+  return {
+    shell: laminate('shell', 0x5d6163, 0),
+    cheek: [laminate('cheek', 0x5d6163, 0.36), laminate('cheek-edge', 0x8b9195, 0.45)],
     edge: finish('edge', { color: 0x43474a, metalness: 0.35, roughness: 0.46 }),
     groove: finish('groove', { color: 0x121314, metalness: 0.2, roughness: 0.75 }),
     black: finish('black', { color: 0x111213, metalness: 0.25, roughness: 0.42 }),
@@ -74,12 +79,19 @@ function panel(
   return mesh;
 }
 
-type SideProfile = { bankId: string; bankY: number; x: number; front: ProfilePoint[]; rear: ProfilePoint[] };
+export type SideProfile = {
+  bankId: string;
+  bankY: number;
+  tiltDeg: number;
+  x: number;
+  front: ProfilePoint[];
+  rear: ProfilePoint[];
+};
 
 /** The two side silhouettes of one bank in world Y/Z. */
 function sideProfilesOf({ bank, group, left, height, depth }: BankMount): SideProfile[] {
   group.updateMatrix();
-  const sideLocalX = left - CHEEK_MM / 2;
+  const sideLocalX = left - CAVITY_CLEAR_MM - CHEEK_MM / 2;
   return [1, -1].map(side => {
     const transformed = [
       new THREE.Vector3(sideLocalX * side, 0, 1),
@@ -90,6 +102,7 @@ function sideProfilesOf({ bank, group, left, height, depth }: BankMount): SidePr
     return {
       bankId: bank.id,
       bankY: bank.yMm,
+      tiltDeg: bank.tiltDeg,
       x: bank.xMm + sideLocalX * side,
       front: transformed.slice(0, 2).map(point => ({ y: point.y, z: point.z })),
       rear: transformed.slice(2).map(point => ({ y: point.y, z: point.z })),
@@ -97,8 +110,11 @@ function sideProfilesOf({ bank, group, left, height, depth }: BankMount): SidePr
   });
 }
 
-/** The skin of one bank behind its panels, its lid's seam, and the screws that hold it to the cheeks. */
-function furnishBank(mount: BankMount, fittings: Fittings, finishes: Finishes) {
+/**
+ * The skin of one bank behind its panels, its lid's seam, and the screws that hold it to the cheeks. `cut` is how far
+ * down the skin begins where the cheeks curve away from the corner behind it.
+ */
+function furnishBank(mount: BankMount, cut: number, fittings: Fittings, finishes: Finishes) {
   const { bank, rows, group, width, left, height, depth } = mount;
   const skin = (name: string, size: [number, number, number], position: [number, number, number]) => {
     const part = panel(size, position, finishes.shell, 0.9);
@@ -106,10 +122,12 @@ function furnishBank(mount: BankMount, fittings: Fittings, finishes: Finishes) {
     part.userData = { kind: 'cabinet-structure', role: 'rear', bankId: bank.id };
     group.add(part);
   };
-  const middle = -depth / 2 - 7;
-  skin('back', [width + CHEEK_MM, height, SKIN_MM], [0, -height / 2, -depth - 7 + SKIN_MM / 2]);
-  skin('back', [width + CHEEK_MM, SKIN_MM, depth], [0, -SKIN_MM / 2, middle]);
-  skin('back', [width + CHEEK_MM, SKIN_MM, depth], [0, -height + SKIN_MM / 2, middle]);
+  const middle = -depth / 2 - 7,
+    // From one cheek to the other, ending on their inner faces.
+    across = width + CAVITY_CLEAR_MM * 2;
+  skin('back', [across, height - cut, SKIN_MM], [0, -(height + cut) / 2, -depth - 7 + SKIN_MM / 2]);
+  skin('back', [across, SKIN_MM, depth - cut], [0, -SKIN_MM / 2, middle + cut / 2]);
+  skin('back', [across, SKIN_MM, depth], [0, -height + SKIN_MM / 2, middle]);
 
   for (const x of [left - CHEEK_MM, -left + CHEEK_MM]) {
     for (const y of [-12, -height + 12]) {
@@ -149,6 +167,13 @@ function furnishBank(mount: BankMount, fittings: Fittings, finishes: Finishes) {
   }
 }
 
+/** Where the skin of a bank has its lower or upper end, in world Y/Z. */
+function skinEnd({ group, depth }: BankMount, y: number): ProfilePoint {
+  group.updateMatrix();
+  const at = new THREE.Vector3(0, y, -depth - 7).applyMatrix4(group.matrix);
+  return { y: at.y, z: at.z };
+}
+
 /** A latch on the end of a bank, just below the open rim where the other half of the case will close onto it. */
 function rimLatch({ left, height }: BankMount, side: 1 | -1, fittings: Fittings, finishes: Finishes) {
   toggleLatch(
@@ -158,6 +183,23 @@ function rimLatch({ left, height }: BankMount, side: 1 | -1, fittings: Fittings,
     new THREE.Vector3(side, 0, 0),
     new THREE.Vector3(0, side, 0),
   );
+}
+
+/** The wedges between the backs of adjoining banks, closed by boards that follow the outline of the cheeks. */
+function closeBack(mounts: readonly BankMount[], object: THREE.Group, finishes: Finishes) {
+  const down = [...mounts].sort((a, b) => b.bank.yMm - a.bank.yMm);
+  down.slice(1).forEach((below, index) => {
+    const above = down[index]!,
+      waist = below.bank.tiltDeg > 0 && below.bank.tiltDeg < 90 && above.bank.tiltDeg === 0;
+    const from = skinEnd(above, -above.height),
+      to = skinEnd(below, waist ? -waistReach(below.height) : 0);
+    const path = waist ? backCurve(from, to, below.bank.tiltDeg) : [from, to];
+    const width = Math.max(above.width, below.width) + CAVITY_CLEAR_MM * 2;
+    const board = new THREE.Mesh(boardGeometry(path, SKIN_MM, width), finishes.shell);
+    board.name = `cabinet-back:${below.bank.id}`;
+    board.userData = { kind: 'cabinet-structure', role: 'rear', bankId: below.bank.id };
+    object.add(board);
+  });
 }
 
 /** Side profiles whose ends meet belong to one cheek. */
@@ -216,28 +258,6 @@ function chained(members: readonly SideProfile[]): SideProfile[] {
   return ordered;
 }
 
-/** A cheek of this outline around `x`, its edges rounded inwards so that it stays as large. */
-function cheekGeometry(outline: readonly ProfilePoint[], x: number): THREE.BufferGeometry {
-  // Points closer together than the rounding is wide would fold it over itself.
-  const points = outline.filter((point, index) => {
-    const next = outline[(index + 1) % outline.length]!;
-    return Math.hypot(point.y - next.y, point.z - next.z) > BEVEL_MM;
-  });
-  // Drawn as seen from the right, where z runs to the left, and turned to lie across the case.
-  const solid = new THREE.ExtrudeGeometry(new THREE.Shape(points.map(({ y, z }) => new THREE.Vector2(-z, y))), {
-    depth: CHEEK_MM - BEVEL_MM * 2,
-    bevelThickness: BEVEL_MM,
-    bevelSize: BEVEL_MM,
-    bevelOffset: -BEVEL_MM,
-    bevelSegments: 3,
-  })
-    .rotateY(Math.PI / 2)
-    .translate(x - CHEEK_MM / 2 + BEVEL_MM, 0, 0);
-  const creased = toCreasedNormals(solid, THREE.MathUtils.degToRad(35));
-  solid.dispose();
-  return millimetreUVs(creased);
-}
-
 /**
  * The cheeks, swept after all bank planes are known so that each mounting surface stays intact, with the seams where one
  * bank closes against the next and guards over the corners.
@@ -262,18 +282,25 @@ function addCheeks(
         .flatMap(item => [...item.rear].reverse());
       const toe = front[front.length - 1]!;
       const undersideY = Math.min(...rear.map(point => point.y));
+      const foot = footShape(ordered, rear, undersideY);
       // Where the underside is the toe itself, or two banks meet exactly, a point would come twice.
-      const outline = [...front, { y: undersideY, z: toe.z }, ...rear].filter((point, index, all) => {
-        const before = all[(index + all.length - 1) % all.length]!;
-        return Math.hypot(point.y - before.y, point.z - before.z) > 1e-3;
-      });
-      const cheek = new THREE.Mesh(cheekGeometry(outline, x), finishes.shell);
+      const outline = [...front, { y: undersideY, z: toe.z }, ...(foot?.cheekRear ?? rear)].filter(
+        (point, index, all) => {
+          const before = all[(index + all.length - 1) % all.length]!;
+          return Math.hypot(point.y - before.y, point.z - before.z) > 1e-3;
+        },
+      );
+      const cheek = new THREE.Mesh(cheekGeometry(outline, x), finishes.cheek);
       cheek.name = `cabinet-cheek:${members.map(item => item.bankId).join('+')}`;
       cheek.userData = { kind: 'cabinet-structure', role: 'side', bankId: members[0]!.bankId };
       object.add(cheek);
       if (side === 1) outlines.push({ points: outline, minX: -x - CHEEK_MM / 2, maxX: x + CHEEK_MM / 2 });
 
       const outer = x + (side * CHEEK_MM) / 2;
+      if (foot) {
+        addFoot(object, fittings, finishes, foot, { x, side, bankId: members[0]!.bankId });
+        if (side === 1) outlines.push({ points: foot.outline, minX: -x - CHEEK_MM / 2, maxX: x + CHEEK_MM / 2 });
+      }
       // Each bank but the lowest closes against the one below along its lower edge.
       for (const bank of ordered.slice(0, -1)) {
         const from = bank.front[1]!,
@@ -335,9 +362,11 @@ export const lakeBody: CaseBody = {
       (top, bank) => (!top || bank.yMm > top.yMm ? bank : top),
       undefined,
     );
+    const footed = banks.some(bank => bank.tiltDeg === 0);
     for (const mount of mounts) {
-      const own = createFittings(kit);
-      furnishBank(mount, own, finishes);
+      const own = createFittings(kit),
+        { tiltDeg } = mount.bank;
+      furnishBank(mount, footed && tiltDeg > 0 && tiltDeg < 90 ? waistReach(mount.height) : 0, own, finishes);
       // The flat part closes onto the upright one: latches on both ends of the one, and on the free end of the other.
       if (mount.bank.tiltDeg === 90) {
         for (const side of [-1, 1] as const) rimLatch(mount, side, own, finishes);
@@ -361,6 +390,7 @@ export const lakeBody: CaseBody = {
       });
       mount.group.add(handle);
     }
+    closeBack(mounts, object, finishes);
     const outlines = addCheeks(object, mounts.flatMap(sideProfilesOf), fittings, finishes);
     if (fittings.meshes().length) object.add(...fittings.meshes());
     return outlines;

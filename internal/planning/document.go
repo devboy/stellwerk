@@ -10,7 +10,7 @@ import (
 var (
 	// ErrLocked and ErrDeleted refuse a change of a version.
 	ErrLocked  = errors.New("The modules are locked. Unlock them to change modules or case.")
-	ErrDeleted = errors.New("This version was deleted in another window. Bring it back under Versions to go on with it.")
+	ErrDeleted = errors.New("This rack was deleted in another window. Bring it back under Racks to go on with it.")
 )
 
 // Document is the project of one version. It behaves like the project service, but refuses to change the locked real rack.
@@ -76,11 +76,4 @@ func (d Document) SaveIfMatch(p project.Project, etag string) ([]string, string,
 	defer d.store.mu.Unlock()
 	warnings, revision, err := d.Service.SaveIfAllowed(p, d.untag(etag), d.allows)
 	return warnings, d.tag(revision), err
-}
-
-func (d Document) ImportYAMLIfMatch(data []byte, etag string) ([]string, project.Project, string, error) {
-	d.store.mu.Lock()
-	defer d.store.mu.Unlock()
-	warnings, p, revision, err := d.Service.ImportYAMLIfAllowed(data, d.untag(etag), d.allows)
-	return warnings, p, d.tag(revision), err
 }

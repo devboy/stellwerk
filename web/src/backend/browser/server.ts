@@ -50,7 +50,7 @@ const answerFor = (operation: OperationName, request: { rack?: string }): Answer
   keyOf(operation, request) ??
   (wires[operation].body === 'workspace'
     ? 'planning'
-    : (operation === 'saveRack' || operation === 'importRack' || operation === 'importModules') && !request.rack
+    : (operation === 'saveRack' || operation === 'importModules') && !request.rack
       ? 'rack'
       : null);
 

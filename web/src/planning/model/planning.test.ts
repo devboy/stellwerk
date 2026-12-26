@@ -3,12 +3,11 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import type { Project } from '../../generated/contracts.ts';
 import { cable, patched } from '../../model/testProject.ts';
-import { compareRacks, isSame } from './compareRacks.ts';
+import { compareRacks, isBuiltAlike, isSame } from './compareRacks.ts';
 import { comparisonPicture } from './comparisonPicture.ts';
 import { historyStates } from './historyStates.ts';
 import { capturePatch, clearPatch, isOpenPatch, placePatch } from './savedPatch.ts';
 import { describeRebuilt } from './describeRebuilt.ts';
-import { isOwnRack, RACK_ID } from './workspace.ts';
 import { rackDuring } from './rackDuring.ts';
 import { patchSteps, rebuildSteps } from './steps.ts';
 
@@ -90,6 +89,35 @@ test('a comparison goes by jacks, not by cable ids', () => {
     ],
   );
   assert.ok(isSame(compareRacks(before, structuredClone(before))));
+});
+
+test('a comparison says how knobs stand, and leaves out what has no position', () => {
+  const patch = patched();
+  const buttoned = {
+    ...patch,
+    definitions: patch.definitions.map(item => ({
+      ...item,
+      controls: [...item.controls, { id: 'push', label: 'Push', kind: 'button' as const, xMm: 0, yMm: 0 }],
+    })),
+  };
+  const comparison = compareRacks(
+    set(buttoned, 'a', { level: 5, push: 1 }),
+    set(buttoned, 'a', { level: 7.5, push: 2 }),
+  );
+  assert.deepEqual(
+    comparison.controls.map(({ label, before, after }) => [label, before, after]),
+    [['Level', "12 o'clock", 'half past 2']],
+  );
+  // Nothing has to be handled, so there are no steps to lead through, as the guide has it.
+  assert.ok(isBuiltAlike(comparison) && !isSame(comparison));
+  assert.deepEqual(compareRacks(patch, set(patch, 'a', { level: 5 })).controls[0]!.before, 'not noted');
+});
+
+test('a comparison reads a cable as the guide does, from the output', () => {
+  const after = patched(cable('c1', 'b.in1', 'a.out1'));
+  const [change] = compareRacks(patched(), after).cables,
+    [step] = rebuildSteps(patched(), after);
+  assert.equal(step!.title, `Plug in ${change!.name}`);
 });
 
 test('rebuilding clears the way before anything goes in', () => {
@@ -237,14 +265,6 @@ test('a comparison tells what is different about the case', () => {
     [`${row.label}, width`],
   );
   assert.ok(!isSame(compareRacks(before, after)));
-});
-
-test('only copies are marked as tries: the rack and a rack started empty stand for themselves', () => {
-  const version = (id: string, fromId?: string) => ({ id, name: id, createdAt: '', fromId });
-  assert.deepEqual(
-    [version(RACK_ID), version('empty'), version('copy', RACK_ID), version('copy-of-empty', 'empty')].map(isOwnRack),
-    [true, true, false, false],
-  );
 });
 
 test('a saved control value that does not fit any more is left out and named', () => {
