@@ -27,9 +27,7 @@ func shapeOf(c Control) string {
 }
 
 func validPortLook(p Port) bool {
-	shaped := p.Nut != "" || p.Socket != "" || p.TurnDeg != 0
-	return (p.Color == "" || p.PhysicalType != PortContact && hexColor.MatchString(p.Color)) &&
-		(!shaped || p.PhysicalType != PortContact) && (p.Nut == "" || p.Nut == "hex") && (p.Socket == "" || p.Socket == "din") &&
+	return (p.Color == "" || hexColor.MatchString(p.Color)) && (p.Nut == "" || p.Nut == "hex") && (p.Socket == "" || p.Socket == "din") &&
 		finite(p.TurnDeg) && p.TurnDeg >= -360 && p.TurnDeg <= 360
 }
 
@@ -92,6 +90,9 @@ func validControlHardware(c Control) error {
 	}
 	if c.Kind == KindJoystick && (c.Min != nil || c.Max != nil || c.Step != nil || len(c.Options) != 0) {
 		return fmt.Errorf("a joystick has no range or options: %s", c.ID)
+	}
+	if c.Kind == KindTouchPoint && (c.Min != nil || c.Max != nil || c.Step != nil || len(c.Options) != 0 || c.Default != nil || c.Keycap != nil) {
+		return fmt.Errorf("a touch point has nothing to set: %s", c.ID)
 	}
 	return nil
 }

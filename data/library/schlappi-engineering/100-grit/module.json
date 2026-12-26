@@ -6,7 +6,7 @@
   "hp": 14,
   "panelHeightMm": 128.5,
   "depthMm": 25,
-  "description": "Distortion unit with a VCA, a low-pass filter, touchable brass contacts and feedback paths, ranging from warm saturation to noisy self-oscillating chaos.",
+  "description": "Distortion unit with a VCA, a low-pass filter, eight brass touch points and feedback paths, ranging from warm saturation to noisy self-oscillating chaos.",
   "power": {
     "plus12Ma": 55,
     "minus12Ma": 70,
@@ -84,78 +84,6 @@
       "direction": "out",
       "signal": "audio",
       "diameterMm": 8
-    },
-    {
-      "id": "touchDist2AmpPin",
-      "label": "DIST 2 AMP PIN",
-      "xMm": 15.9,
-      "yMm": 23.5,
-      "direction": "both",
-      "physicalType": "contact",
-      "diameterMm": 6.3
-    },
-    {
-      "id": "touchGainCvLeft",
-      "label": "GAIN CV",
-      "xMm": 15.916,
-      "yMm": 13.337,
-      "direction": "in",
-      "physicalType": "contact",
-      "diameterMm": 6.3
-    },
-    {
-      "id": "touchResCv",
-      "label": "RES CV IN",
-      "xMm": 5.75,
-      "yMm": 23.336,
-      "direction": "in",
-      "physicalType": "contact",
-      "diameterMm": 6.3
-    },
-    {
-      "id": "touchDist1AmpPin",
-      "label": "DIST 1 AMP PIN",
-      "xMm": 55.829,
-      "yMm": 13.337,
-      "direction": "both",
-      "physicalType": "contact",
-      "diameterMm": 6.3
-    },
-    {
-      "id": "touchFreqCv",
-      "label": "FREQ CV",
-      "xMm": 66.662,
-      "yMm": 13.337,
-      "direction": "in",
-      "physicalType": "contact",
-      "diameterMm": 6.3
-    },
-    {
-      "id": "touchDistOut",
-      "label": "DIST OUT",
-      "xMm": 66.4,
-      "yMm": 23.5,
-      "direction": "out",
-      "physicalType": "contact",
-      "diameterMm": 6.3
-    },
-    {
-      "id": "touchGainCvRight",
-      "label": "GAIN CV",
-      "xMm": 55.913,
-      "yMm": 23.336,
-      "direction": "in",
-      "physicalType": "contact",
-      "diameterMm": 6.3
-    },
-    {
-      "id": "touchDist2Out",
-      "label": "DIST 2 OUT",
-      "xMm": 5.416,
-      "yMm": 13.337,
-      "direction": "out",
-      "physicalType": "contact",
-      "diameterMm": 6.3
     }
   ],
   "controls": [
@@ -259,6 +187,70 @@
       "color": "#24262a",
       "bodyColor": "#0b0c0e",
       "capFinish": "metal"
+    },
+    {
+      "id": "touchDist2AmpPin",
+      "label": "DIST 2 AMP PIN",
+      "xMm": 15.9,
+      "yMm": 23.5,
+      "kind": "touchpoint",
+      "diameterMm": 6.3
+    },
+    {
+      "id": "touchGainCvLeft",
+      "label": "GAIN CV",
+      "xMm": 15.916,
+      "yMm": 13.337,
+      "kind": "touchpoint",
+      "diameterMm": 6.3
+    },
+    {
+      "id": "touchResCv",
+      "label": "RES CV IN",
+      "xMm": 5.75,
+      "yMm": 23.336,
+      "kind": "touchpoint",
+      "diameterMm": 6.3
+    },
+    {
+      "id": "touchDist1AmpPin",
+      "label": "DIST 1 AMP PIN",
+      "xMm": 55.829,
+      "yMm": 13.337,
+      "kind": "touchpoint",
+      "diameterMm": 6.3
+    },
+    {
+      "id": "touchFreqCv",
+      "label": "FREQ CV",
+      "xMm": 66.662,
+      "yMm": 13.337,
+      "kind": "touchpoint",
+      "diameterMm": 6.3
+    },
+    {
+      "id": "touchDistOut",
+      "label": "DIST OUT",
+      "xMm": 66.4,
+      "yMm": 23.5,
+      "kind": "touchpoint",
+      "diameterMm": 6.3
+    },
+    {
+      "id": "touchGainCvRight",
+      "label": "GAIN CV",
+      "xMm": 55.913,
+      "yMm": 23.336,
+      "kind": "touchpoint",
+      "diameterMm": 6.3
+    },
+    {
+      "id": "touchDist2Out",
+      "label": "DIST 2 OUT",
+      "xMm": 5.416,
+      "yMm": 13.337,
+      "kind": "touchpoint",
+      "diameterMm": 6.3
     }
   ],
   "sources": [

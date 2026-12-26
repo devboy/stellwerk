@@ -1,4 +1,5 @@
 import type { Project } from '../generated/contracts.ts';
+import { controlKindName } from '../hardware/controlPhysicalType.ts';
 import { heldCable } from '../model/cableInHand.ts';
 import { describeDrop } from '../model/dropDescription.ts';
 import { createNames } from '../model/names.ts';
@@ -49,7 +50,7 @@ export function spokenState(
     return `Jack ${names.jack(jack)} of ${names.module(instance.id)}, ${port?.direction === 'out' ? 'output' : port?.direction === 'in' ? 'input' : 'input or output'}, ${plugged ? counted(plugged, 'cable') : 'free'}.`;
   }
   const control = part && definition.controls.find(({ id }) => id === part.id);
-  if (control) return `${control.label}, ${control.kind} of ${names.module(instance.id)}.`;
+  if (control) return `${control.label}, ${controlKindName(control)} of ${names.module(instance.id)}.`;
   const where = `${definition.manufacturer} ${definition.model}, ${definition.hp} HP, ${placeName(instance, placeOf(project, instance.id))}`;
   return focusedId === instance.id ? `Looking closely at ${where}.` : `${where}, selected.`;
 }

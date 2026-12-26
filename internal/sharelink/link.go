@@ -249,7 +249,7 @@ func bare(c project.Case) project.Case {
 
 func hasPorts(d project.Definition, ids []string) bool {
 	for _, id := range ids {
-		if !slices.ContainsFunc(d.Ports, func(p project.Port) bool { return p.ID == id }) {
+		if !slices.ContainsFunc(d.Ports, func(p project.Port) bool { return p.ID == id }) && !d.TouchPoint(id) {
 			return false
 		}
 	}
@@ -435,6 +435,7 @@ func Decode(code string, have library.Library) (project.Project, []string, error
 		}
 		p.Patch.Paths = append(p.Patch.Paths, path)
 	}
+	project.Upgrade(&p)
 	if _, err := project.Validate(p); err != nil {
 		return project.Project{}, nil, fmt.Errorf("%w (%w)", ErrBroken, err)
 	}

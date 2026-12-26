@@ -58,7 +58,7 @@
 .rack2d-anchor-label { fill: #eef5f4; font-weight: 600; paint-order: stroke; stroke: #17272c; stroke-linejoin: round; pointer-events: none; }
 .rack2d-jack { fill: #bdcbd0; stroke: #f2f5f5; stroke-width: .8; }
 .rack2d-jack-hole { fill: #1c2b30; stroke: #839a9f; stroke-width: .6; }
-.rack2d-contact { fill: #b77a34; stroke: #f4d59c; stroke-width: .6; }
+.rack2d-touchpoint { fill: #b77a34; stroke: #f4d59c; stroke-width: .6; }
 .rack2d-jack-collar { stroke: #7d898c; stroke-width: .35; }
 .rack2d-knob { fill: #405c61; stroke: #a8c3c4; stroke-width: .8; }
 .rack2d-concentric-ring { fill: none; }

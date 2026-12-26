@@ -1,5 +1,6 @@
 import { positionWords } from '../model/knobPosition.ts';
 import type { Definition, Instance, Project } from '../generated/contracts.ts';
+import { controlKindName } from '../hardware/controlPhysicalType.ts';
 import { jackOf, moduleOf, type RackTarget } from '../views/rackGesture.ts';
 import { createNames } from '../model/names.ts';
 import { joinedOutputs, jackStack, stackName } from '../model/stacks.ts';
@@ -83,7 +84,7 @@ function pointedLabel(
   }
   const control = target.on === 'control' ? found.definition.controls.find(({ id }) => id === target.id) : undefined;
   if (control) {
-    const fact = positionWords(control, found.instance.values[control.id]) ?? control.kind;
+    const fact = positionWords(control, found.instance.values[control.id]) ?? controlKindName(control);
     return named
       ? { title: control.label, detail: fact }
       : { title: fullName(found), detail: `${control.label} · ${fact}` };

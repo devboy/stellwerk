@@ -11,7 +11,6 @@ import {
   hasPanelAssetProvenance,
   mergeCSVMetadata,
   panelAssetSourceIsValid,
-  physicalType,
   removalImpact,
 } from './libraryDraft.ts';
 
@@ -113,12 +112,6 @@ test('port and control identifiers are validated in separate namespaces', () => 
   );
   assert.equal(anchorIdsAreUnique([{ id: 'same' }, { id: 'same' }] as Definition['ports'], []), false);
   assert.equal(anchorIdsAreUnique([], [{ id: 'same' }, { id: 'same' }] as Definition['controls']), false);
-});
-
-test('absent physical type remains legacy jack and explicit contact is retained', () => {
-  const port = definition().ports[0];
-  assert.equal(physicalType(port), 'jack');
-  assert.equal(physicalType({ ...port, physicalType: 'contact' } as Definition['ports'][number]), 'contact');
 });
 
 test('control descriptors survive compatible edits and clear only on incompatible explicit kind change', () => {

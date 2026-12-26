@@ -278,6 +278,7 @@ func Decode(data []byte) (*Decoded, error) {
 	if m.Version != Version || m.Definitions == nil || len(m.Definitions) == 0 {
 		return nil, errors.New("unsupported or invalid bundle manifest")
 	}
+	project.UpgradeDefinitions(m.Definitions)
 	validEntries := map[string]bool{manifestPath: true}
 	out := &Decoded{Images: map[string][]byte{}, SourceSHA256: map[string]string{}, Definitions: append([]project.Definition(nil), m.Definitions...)}
 	seenDefs := map[string]bool{}

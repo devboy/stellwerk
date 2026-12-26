@@ -19,7 +19,7 @@ export type FocusScene = {
  * How much of the picture's height, and of its part beside the words, the module in focus takes at most: nearly all of it
  * by itself, less with modules beside it. And how much is kept free around everything.
  */
-const FILLS = { height: 0.75, width: { alone: 0.9, among: 0.64 } },
+const FILLS = { height: 0.75, width: { alone: 0.9, among: 0.56 } },
   FREE = { side: 0.04, top: 0.1, bottom: 0.15 };
 /** Neighbours are clearly smaller than the module in focus, but no smaller than they have to be beside a very wide one. */
 const LARGEST = { scale: 0.66, height: 0.46 };
@@ -30,13 +30,14 @@ const BEHIND_MM = 34,
   TURN = 0.24;
 /** A wide panel turns less, or its outer edge would come too near. */
 const OUTER_EDGE_MM = 13;
-/** Neither side takes more than the rest of the room from the other. */
-const LEAST_SHARE = 0.3;
 
 type Side = { places: ReadonlyMap<string, Place>; width: number };
 type Place = { x: number; y: number; scale: number; halfWidth: number };
 
-/** The module in the middle, what feeds it on its left and what it feeds on its right, so that signals run as they are read. */
+/**
+ * The module in the middle of the picture beside the words, what feeds it on its left and what it feeds on its right, so
+ * that signals run as they are read. However many stand beside it, the module is framed the same.
+ */
 export function focusLayout({ id, size, sources, destinations, center, aspect, words = 0 }: FocusScene): Arrangement {
   const left = [...sources],
     right = destinations.filter(({ id: other }) => !sources.some(source => source.id === other));
@@ -49,25 +50,22 @@ export function focusLayout({ id, size, sources, destinations, center, aspect, w
     middle = center.y + (visible * (FREE.bottom - FREE.top)) / 2;
   const room = seenWidth * (1 - words - 2 * FREE.side),
     least = seenWidth * GAP.least;
-  const beside = room - size.width - sides * least,
-    share = shareOfLeft(left, right),
+  const beside = (room - size.width) / 2 - least,
     largest = Math.max(LARGEST.scale, Math.min(1, (LARGEST.height * visible) / size.height));
-  const onLeft = fill(left, beside * share, height, largest),
-    onRight = fill(right, beside * (1 - share), height, largest);
+  const onLeft = fill(left, beside, height, largest),
+    onRight = fill(right, beside, height, largest);
 
-  // What is left over widens the gaps first; the whole group stands in the middle of its part of the picture.
-  const spare = beside - onLeft.width - onRight.width,
-    gap = sides ? least + Math.min(spare / sides, seenWidth * (GAP.most - GAP.least)) : 0;
-  const group = onLeft.width + onRight.width + size.width + sides * gap,
-    start = center.x - group / 2;
-  const x = start + (left.length ? onLeft.width + gap : 0) + size.width / 2;
+  // What a side leaves over widens its gap.
+  const gapFor = ({ width }: Side) => least + Math.max(0, Math.min(beside - width, seenWidth * (GAP.most - GAP.least))),
+    gaps = { left: gapFor(onLeft), right: gapFor(onRight) };
+  const x = center.x;
   const standings = new Map<string, Standing>([[id, stand(x, middle, center.z)]]),
     target = new THREE.Vector3(center.x - (seenWidth * words) / 2, center.y, center.z);
   /** Farther away everything seems smaller and nearer to the middle, so it is as much larger and farther out. */
   const further = (distance + BEHIND_MM) / distance;
-  for (const [side, { places }] of [
-    [-1, onLeft],
-    [1, onRight],
+  for (const [side, { places }, gap] of [
+    [-1, onLeft, gaps.left],
+    [1, onRight, gaps.right],
   ] as const)
     for (const [other, place] of places) {
       const seenX = x + side * (size.width / 2 + gap + place.x),
@@ -85,17 +83,6 @@ export function focusLayout({ id, size, sources, destinations, center, aspect, w
       );
     }
   return { standings, shot: { target, yaw: 0, pitch: 0, distance, fov: FOV } };
-}
-
-/** How much of the room beside the module its left side gets: as much as its panels need, compared with the right. */
-function shareOfLeft(left: readonly Neighbour[], right: readonly Neighbour[]): number {
-  if (!left.length || !right.length) return left.length ? 1 : 0;
-  const need = (neighbours: readonly Neighbour[]) =>
-    Math.max(
-      ...neighbours.map(({ size }) => size.width),
-      Math.sqrt(neighbours.reduce((sum, { size }) => sum + size.width * size.height, 0)),
-    );
-  return Math.max(LEAST_SHARE, Math.min(1 - LEAST_SHARE, need(left) / (need(left) + need(right))));
 }
 
 /** Puts panels into columns, as few and as large as they fit. X runs away from the middle, Y up from its height. */

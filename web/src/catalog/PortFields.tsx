@@ -1,6 +1,5 @@
 import { SelectField, TextField } from '../design';
 import type { Port } from '../generated/contracts';
-import { physicalType } from '../model/libraryDraft';
 import { ColorInput } from './ColorInput';
 
 const DIRECTIONS: readonly (readonly [Port['direction'], string])[] = [
@@ -10,7 +9,7 @@ const DIRECTIONS: readonly (readonly [Port['direction'], string])[] = [
   ['unknown', 'Not known'],
 ];
 
-/** What a jack or touch contact does. */
+/** What a jack does. */
 export function PortFields({
   port,
   onPatch,
@@ -22,17 +21,6 @@ export function PortFields({
 }) {
   return (
     <>
-      <SelectField
-        label="Connection"
-        value={physicalType(port)}
-        onChange={type =>
-          onPatch(type === 'contact' ? { physicalType: 'contact', color: undefined } : { physicalType: 'jack' })
-        }
-        disabled={locked}
-      >
-        <option value="jack">Socket</option>
-        <option value="contact">Touch contact</option>
-      </SelectField>
       <SelectField
         label="Signal goes"
         value={port.direction}
@@ -58,15 +46,13 @@ export function PortFields({
         onChange={voltage => onPatch({ voltage: voltage || undefined })}
         disabled={locked}
       />
-      {physicalType(port) === 'jack' && (
-        <ColorInput
-          label="Ring colour"
-          plain="metal"
-          value={port.color}
-          onValue={color => onPatch({ color })}
-          disabled={locked}
-        />
-      )}
+      <ColorInput
+        label="Ring colour"
+        plain="metal"
+        value={port.color}
+        onValue={color => onPatch({ color })}
+        disabled={locked}
+      />
     </>
   );
 }

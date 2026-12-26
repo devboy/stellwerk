@@ -20,7 +20,7 @@ export type Shape =
   | 'faderCap'
   | 'slideCap'
   | 'screw'
-  | 'pad'
+  | 'ball'
   | 'hexNut'
   | 'knobFluted'
   | 'knobScalloped'
@@ -292,12 +292,16 @@ const BUILDERS: Record<Shape, () => THREE.BufferGeometry> = {
       ],
       24,
     ),
-  pad: () =>
+  // A polished ball on the panel, seen as its upper half.
+  ball: () =>
     turned(
       [
         [0.5, 0],
-        [0.5, 0.6],
-        [0.45, 1],
+        [0.48, 0.3],
+        [0.41, 0.57],
+        [0.32, 0.77],
+        [0.2, 0.92],
+        [0.1, 0.98],
         [0, 1],
       ],
       28,

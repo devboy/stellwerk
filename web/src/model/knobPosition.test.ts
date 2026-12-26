@@ -42,7 +42,7 @@ test('a slider says how far it is, a switch which way or which mark', () => {
 });
 
 test('encoders, knobs without a pointer, pads, buttons without states and sticks have no position', () => {
-  for (const kind of ['encoder', 'button', 'joystick'] as const)
+  for (const kind of ['encoder', 'button', 'joystick', 'touchpoint'] as const)
     assert.deepEqual([positioningOf(control({ kind })), positionWords(control({ kind }), 5)], [null, null]);
   assert.equal(positioningOf(control({ mark: 'none' })), null);
 });

@@ -60,11 +60,11 @@ type Placed = Omit<AnchorOutline, 'highlight'>;
 
 const circle = (radiusMm: number, innerRadiusMm = 0): Outline => ({ shape: 'circle', radiusMm, innerRadiusMm });
 
-/** The jack's nut or the contact pad. A jack without a measured size gets a real nut's, as far as there is room. */
+/** The jack's nut. A jack without a measured size gets a real nut's, as far as there is room. */
 export function portRadius(definition: Definition, port: Port, rings: Rings): number {
   const { xMm: x, yMm: y, diameterMm } = port;
   const radius = hardwareRadius(definition, x, y, (diameterMm ?? DEFAULT_PORT_DIAMETER_MM) / 2);
-  if (radius <= 0 || diameterMm !== undefined || port.physicalType === 'contact') return radius;
+  if (radius <= 0 || diameterMm !== undefined) return radius;
   return Math.max(radius, separatedRadius(definition, x, y, NUT_DIAMETER_MM / 2, { kind: 'port', id: port.id }, rings));
 }
 
@@ -73,7 +73,7 @@ export function roundControlRadius(definition: Definition, control: Control): nu
   const type = resolveControlPhysicalType(control),
     { xMm: x, yMm: y, diameterMm } = control;
   const fallback =
-    control.kind === 'button'
+    control.kind === 'button' || control.kind === 'touchpoint'
       ? 8
       : control.kind === 'joystick'
         ? DEFAULT_JOYSTICK_DIAMETER_MM

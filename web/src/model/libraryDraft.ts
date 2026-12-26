@@ -9,7 +9,7 @@ import {
   type ModuleDraft,
 } from '../generated/contracts.ts';
 import { resolveControlPhysicalSite } from '../hardware/physicalControlBinding.ts';
-import { isRound, takesAxis, takesColor, takesSlot, takesSweep } from '../hardware/controlPhysicalType.ts';
+import { hasSetting, isRound, takesAxis, takesColor, takesSlot, takesSweep } from '../hardware/controlPhysicalType.ts';
 
 export type AnchorKind = 'port' | 'control';
 
@@ -70,10 +70,6 @@ export function anchorIdsAreUnique(ports: Port[], controls: Definition['controls
   );
 }
 
-export function physicalType(port: Port): 'jack' | 'contact' {
-  return port.physicalType ?? 'jack';
-}
-
 export function controlWithKind(control: Control, kind: Control['kind']): Control {
   const next = { ...control, kind };
   if (control.physicalType !== undefined && KIND_OF_CONTROL_TYPE[control.physicalType] !== kind)
@@ -97,11 +93,15 @@ export function controlWithKind(control: Control, kind: Control['kind']): Contro
     delete next.startDeg;
     delete next.endDeg;
   }
-  if (next.kind === 'joystick') {
+  if (next.kind === 'joystick' || !hasSetting(next)) {
     delete next.min;
     delete next.max;
     delete next.step;
     delete next.options;
+  }
+  if (!hasSetting(next)) {
+    delete next.default;
+    delete next.keycap;
   }
   return next;
 }
