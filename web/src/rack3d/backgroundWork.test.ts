@@ -81,6 +81,26 @@ test('jobs go on whichever way the urgency changes while they pause', async cont
   assert.equal(log.length, 12);
 });
 
+test('a job goes on only once what it yielded has come', async () => {
+  const built = Promise.withResolvers<void>(),
+    atOnce: Breather = { pause: () => Promise.resolve(), stop() {} },
+    log: string[] = [];
+  const job = runInPieces(
+    (function* () {
+      yield built.promise;
+      log.push('next shader');
+    })(),
+    atOnce,
+    () => false,
+  );
+  // Every step that could run without it has run by now.
+  await new Promise(setImmediate);
+  assert.deepEqual(log, []);
+  built.resolve();
+  await job;
+  assert.deepEqual(log, ['next shader']);
+});
+
 test('stopping ends every pause, waiting or yet to come', async context => {
   page(context, 60_000);
   for (const urgent of [false, true]) {

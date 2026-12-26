@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { shaderBuilt } from './gpuFence.ts';
 import { createShadowCasters } from './shadowCasters.ts';
 
 /** A stack of equally sized shadow maps in one texture, each drawn from its own camera. */
@@ -67,7 +68,7 @@ export function createShadowLayers(renderer: THREE.WebGLRenderer, size: number, 
       renderer.setRenderTarget(targets[0]!.target);
       const compiled = renderer.compileAsync(casters.scene, new THREE.PerspectiveCamera());
       renderer.setRenderTarget(null);
-      return compiled;
+      return compiled.then(() => shaderBuilt(gl));
     },
     dispose() {
       casters.dispose();
