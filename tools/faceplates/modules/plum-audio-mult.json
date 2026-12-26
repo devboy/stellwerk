@@ -1,0 +1,159 @@
+{
+  "variants": {
+    "plum-audio/mult": {
+      "panel": "#d5d6d8",
+      "ink": "#4a4b55",
+      "block": "#56575f",
+      "lamp": "#6d6e72",
+      "finish": "brushed",
+      "metal": "#9a9c9f",
+      "hole": "#111114"
+    },
+    "plum-audio/mult/black": {
+      "panel": "#1f1f21",
+      "ink": "#f1f1ee",
+      "block": "#cfd2d8",
+      "lamp": "#6d6e72",
+      "finish": "powder",
+      "metal": "#8b8d90",
+      "hole": "#050506"
+    }
+  },
+  "screwStyle": "oval",
+  "maker": "",
+  "sign": {
+    "at": [
+      12,
+      39
+    ],
+    "cap": 0.6
+  },
+  "name": "",
+  "title": {
+    "at": [
+      18,
+      39
+    ],
+    "cap": 0.6
+  },
+  "parts": [
+    {
+      "match": "jack:*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 12.0,
+      "y": 20.0,
+      "d": 3.0,
+      "color": "$lamp"
+    },
+    {
+      "x": 38.7,
+      "y": 20.0,
+      "d": 3.0,
+      "color": "$lamp"
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        13.4,
+        8.7,
+        9.4,
+        9.6
+      ],
+      "fill": "$block",
+      "radius": 1.2,
+      "free": true
+    },
+    {
+      "box": [
+        39.9,
+        8.7,
+        9.4,
+        9.6
+      ],
+      "fill": "$block",
+      "radius": 1.2,
+      "free": true
+    },
+    {
+      "box": [
+        2.0,
+        21.8,
+        9.4,
+        9.6
+      ],
+      "fill": "$block",
+      "radius": 1.2,
+      "free": true
+    },
+    {
+      "box": [
+        13.4,
+        21.8,
+        9.4,
+        9.6
+      ],
+      "fill": "$block",
+      "radius": 1.2,
+      "free": true
+    },
+    {
+      "box": [
+        28.3,
+        21.8,
+        9.4,
+        9.6
+      ],
+      "fill": "$block",
+      "radius": 1.2,
+      "free": true
+    },
+    {
+      "box": [
+        39.9,
+        21.8,
+        9.4,
+        9.6
+      ],
+      "fill": "$block",
+      "radius": 1.2,
+      "free": true
+    },
+    {
+      "line": [
+        [
+          23.0,
+          13.4
+        ],
+        [
+          28.2,
+          13.4
+        ]
+      ],
+      "dash": "dotted"
+    },
+    {
+      "text": "MULT",
+      "at": [
+        25.5,
+        2.9
+      ],
+      "cap": 2.5,
+      "length": 7.6,
+      "style": "title"
+    },
+    {
+      "text": "PLUM",
+      "at": [
+        28.6,
+        36.7
+      ],
+      "cap": 2.0,
+      "length": 6.0
+    }
+  ]
+}

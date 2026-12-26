@@ -1,0 +1,193 @@
+{
+  "id": "after-later-audio/flip",
+  "manufacturer": "After Later Audio",
+  "model": "Flip",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 25,
+  "description": "Two coin tossing gate routers in a 1U row, each sending an incoming gate or trigger to one of two outputs with a chance set by knob and CV. A button changes to a latching mode that holds one output high; it is based on Mutable Instruments Branches.",
+  "does": [
+    "utility",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 1,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20250809215133/https://afterlateraudio.com/products/flip",
+    "label": "Maker product page (archived): 10 mA +12V, 1 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 18,
+      "yMm": 13,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 134
+    },
+    {
+      "id": "a1",
+      "label": "A 1",
+      "xMm": 29.8,
+      "yMm": 12.75,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 18.1,
+      "yMm": 26.25,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "b1",
+      "label": "B 1",
+      "xMm": 29.9,
+      "yMm": 26.35,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 53.7,
+      "yMm": 12.65,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 8
+    },
+    {
+      "id": "a2",
+      "label": "A 2",
+      "xMm": 41.75,
+      "yMm": 12.75,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 53.9,
+      "yMm": 26.1,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 170
+    },
+    {
+      "id": "b2",
+      "label": "B 2",
+      "xMm": 42,
+      "yMm": 26.25,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 90
+    }
+  ],
+  "controls": [
+    {
+      "id": "probability1",
+      "label": "Probability 1",
+      "xMm": 6.5,
+      "yMm": 15.7,
+      "kind": "knob",
+      "diameterMm": 12,
+      "color": "#141518",
+      "bodyColor": "#141518",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#f2f1ec"
+    },
+    {
+      "id": "mode1",
+      "label": "Mode 1",
+      "xMm": 6.55,
+      "yMm": 27.05,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.4,
+      "color": "#141518"
+    },
+    {
+      "id": "probability2",
+      "label": "Probability 2",
+      "xMm": 65.5,
+      "yMm": 15.1,
+      "kind": "knob",
+      "diameterMm": 12,
+      "color": "#141518",
+      "bodyColor": "#141518",
+      "grip": "scalloped",
+      "mark": "line",
+      "markColor": "#f2f1ec"
+    },
+    {
+      "id": "mode2",
+      "label": "Mode 2",
+      "xMm": 65.25,
+      "yMm": 26.65,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.4,
+      "color": "#141518"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250809215133/https://afterlateraudio.com/products/flip",
+      "label": "Maker product page (archived): 14 HP, 10 mA +12V / 1 mA -12V, description and front picture"
+    },
+    {
+      "url": "https://eu.elevatorsound.com/product/after-later-audio-flip-1u-dual-probability-switch-module-intellijel/",
+      "label": "Dealer's figure (Elevator Sound specification table): 25 mm deep"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 64,
+      "y": 2.55
+    },
+    {
+      "x": 7.8,
+      "y": 36.65
+    },
+    {
+      "x": 64.15,
+      "y": 36.15
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Flip 1U"
+  ]
+}

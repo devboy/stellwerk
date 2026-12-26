@@ -1,0 +1,27 @@
+{
+  "variants": {"intellijel/audio-io-jacks-1u":{"panel":"#dcdde0","ink":"#1d1e2b","paper":"#f4f4f2","well":"#1d1e2b","red":"#a3122c","grey":"#9598a3","slate":"#747b91","blue":"#0f72bd","finish":"brushed"}},
+  "title": {"at":[2,20.3],"cap":1},
+  "sign": {"at":[79.28,20.3],"cap":1},
+  "screwStyle": "slot",
+  "type": {"all":{"weight":700}},
+  "name": "",
+  "maker": "",
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "print": [
+    {"box":[42.85,11.5,16.15,17.1],"fill":"$red","radius":0.4,"free":true},
+    {"box":[62.9,11.5,16.2,17.1],"fill":"$red","radius":0.4,"free":true},
+    {"line":[[40.9,4.8],[40.9,35.3]],"color":"$grey","weight":"frame"},
+    {"box":[9.05,29.25,3.1,3.1],"fill":"$blue","radius":0.4,"free":true},
+    {"box":[29.25,29.25,3.1,3.1],"fill":"$blue","radius":0.4,"free":true},
+    {"box":[49.4,29.25,3.1,3.1],"fill":"$red","radius":0.4,"free":true},
+    {"box":[69.5,29.25,3.1,3.1],"fill":"$red","radius":0.4,"free":true},
+    {"text":"L","at":[10.6,30.8],"cap":1.9,"length":1.5,"color":"$paper"},
+    {"text":"R","at":[30.85,30.8],"cap":1.9,"length":1.7,"color":"$paper"},
+    {"text":"L","at":[50.95,30.8],"cap":1.9,"length":1.5,"color":"$paper"},
+    {"text":"R","at":[71.1,30.8],"cap":1.9,"length":1.7,"color":"$paper"},
+    {"text":"LINE IN","at":[20.6,30.9],"cap":1.9,"length":9.8,"color":"$grey"},
+    {"text":"LINE OUT","at":[61.15,30.9],"cap":1.9,"length":12.8,"color":"$grey"}
+  ]
+}

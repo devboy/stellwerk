@@ -1,0 +1,146 @@
+{
+  "id": "after-later-audio/mult-1u",
+  "manufacturer": "After Later Audio",
+  "model": "Mult 1U",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 39.65,
+  "depthMm": 25,
+  "description": "A buffered multiple in a 1U row with two sections that each copy one signal to three outputs, with a lamp per section. The first input feeds the second when it is left empty, giving six copies of one signal.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20250809205610/https://afterlateraudio.com/products/mult-1u-intellijel-format",
+    "label": "Maker product page (archived): 20 mA +12V, 20 mA -12V"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 7.9,
+      "yMm": 12.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 13
+    },
+    {
+      "id": "out11",
+      "label": "OUT 1.1",
+      "xMm": 19.8,
+      "yMm": 12.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 66
+    },
+    {
+      "id": "out12",
+      "label": "OUT 1.2",
+      "xMm": 32.05,
+      "yMm": 12.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 18
+    },
+    {
+      "id": "out13",
+      "label": "OUT 1.3",
+      "xMm": 43.7,
+      "yMm": 12.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 75
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 7.9,
+      "yMm": 25.55,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 64
+    },
+    {
+      "id": "out21",
+      "label": "OUT 2.1",
+      "xMm": 19.8,
+      "yMm": 25.55,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 19
+    },
+    {
+      "id": "out22",
+      "label": "OUT 2.2",
+      "xMm": 32.05,
+      "yMm": 25.55,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 65
+    },
+    {
+      "id": "out23",
+      "label": "OUT 2.3",
+      "xMm": 43.7,
+      "yMm": 25.55,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.6,
+      "nut": "slotted",
+      "turnDeg": 105
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250809205610/https://afterlateraudio.com/products/mult-1u-intellijel-format",
+      "label": "Maker product page (archived): 10 HP, 20 mA +12V / 20 mA -12V, description and front picture"
+    },
+    {
+      "url": "https://eu.elevatorsound.com/product/after-later-audio-mult-1u-eurorack-buffered-multiple-module/",
+      "label": "Dealer's figure (Elevator Sound specification table): 25 mm deep"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 2.85
+    },
+    {
+      "x": 43.85,
+      "y": 2.85
+    },
+    {
+      "x": 7.45,
+      "y": 37
+    },
+    {
+      "x": 43.85,
+      "y": 37
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Mults 1U",
+    "1U Mult"
+  ]
+}

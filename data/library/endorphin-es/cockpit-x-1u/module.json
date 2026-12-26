@@ -1,0 +1,233 @@
+{
+  "id": "endorphin-es/cockpit-x-1u",
+  "manufacturer": "Endorphin.es",
+  "model": "Cockpit X 1U",
+  "variant": "",
+  "hp": 24,
+  "panelHeightMm": 39.65,
+  "depthMm": 30,
+  "description": "Stereo mixer in a 1U row with four channels on the front and two more stereo inputs at the back, a push encoder per channel for level and mute, and sidechain ducking from a trigger.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 55,
+    "minus12Ma": 35,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.endorphin.es/modules/p/cockpit-x-1u",
+    "label": "Endorphin.es product page, power consumption: 55 mA +12V, 35 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "in1L",
+      "label": "CH 1 L in",
+      "xMm": 6.06,
+      "yMm": 13.01,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "in1R",
+      "label": "CH 1 R in",
+      "xMm": 6.06,
+      "yMm": 26.25,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "in2L",
+      "label": "CH 2 L in",
+      "xMm": 27.21,
+      "yMm": 13.01,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "in2R",
+      "label": "CH 2 R in",
+      "xMm": 27.21,
+      "yMm": 26.25,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "in3L",
+      "label": "CH 3 L in",
+      "xMm": 49.53,
+      "yMm": 13.01,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "in3R",
+      "label": "CH 3 R in",
+      "xMm": 49.53,
+      "yMm": 26.25,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "in4L",
+      "label": "CH 4 L in",
+      "xMm": 70.6,
+      "yMm": 13.01,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "in4R",
+      "label": "CH 4 R in",
+      "xMm": 70.6,
+      "yMm": 26.25,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "trig",
+      "label": "trig in",
+      "xMm": 93.46,
+      "yMm": 26.25,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "outL",
+      "label": "L out",
+      "xMm": 117.25,
+      "yMm": 13.01,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "outR",
+      "label": "R out",
+      "xMm": 117.25,
+      "yMm": 26.25,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "ch1Level",
+      "label": "CH 1",
+      "xMm": 15.78,
+      "yMm": 20.64,
+      "kind": "encoder",
+      "diameterMm": 10.4,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch2Level",
+      "label": "CH 2",
+      "xMm": 37.48,
+      "yMm": 20.64,
+      "kind": "encoder",
+      "diameterMm": 10.4,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch3Level",
+      "label": "CH 3",
+      "xMm": 60.03,
+      "yMm": 20.64,
+      "kind": "encoder",
+      "diameterMm": 10.4,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "ch4Level",
+      "label": "CH 4",
+      "xMm": 82.03,
+      "yMm": 20.64,
+      "kind": "encoder",
+      "diameterMm": 10.4,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "decay",
+      "label": "SIDECHAIN DECAY",
+      "xMm": 93.46,
+      "yMm": 13.24,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 5.4,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "volume",
+      "label": "VOLUME",
+      "xMm": 104.89,
+      "yMm": 20.41,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.4,
+      "color": "#2a2d31",
+      "bodyColor": "#2a2d31",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.46,
+      "y": 2.88
+    },
+    {
+      "x": 114.46,
+      "y": 2.88
+    },
+    {
+      "x": 7.46,
+      "y": 36.85
+    },
+    {
+      "x": 114.46,
+      "y": 36.85
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.endorphin.es/modules/p/cockpit-x-1u",
+      "label": "Endorphin.es product page: 24 HP, depth, current, black panel only, front picture"
+    },
+    {
+      "url": "https://endorphines.info/manuals/Cockpit_X_manual.pdf",
+      "label": "Endorphin.es manual: jacks, encoders, lamps, decay and volume knobs, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Cockpit X"
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "id": "intellijel/mult-1u",
+  "manufacturer": "Intellijel",
+  "model": "Mult 1U",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 27,
+  "description": "Two passive multiples in a 1U row, each joining five jacks so that one signal can go to four places. It needs no power.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "upper1",
+      "label": "Upper 1",
+      "xMm": 7.7,
+      "yMm": 13.8,
+      "direction": "both",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 107
+    },
+    {
+      "id": "upper2",
+      "label": "Upper 2",
+      "xMm": 21.5,
+      "yMm": 13.8,
+      "direction": "both",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 166
+    },
+    {
+      "id": "upper3",
+      "label": "Upper 3",
+      "xMm": 35.6,
+      "yMm": 13.8,
+      "direction": "both",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 6
+    },
+    {
+      "id": "upper4",
+      "label": "Upper 4",
+      "xMm": 49.6,
+      "yMm": 13.8,
+      "direction": "both",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 128
+    },
+    {
+      "id": "upper5",
+      "label": "Upper 5",
+      "xMm": 63.9,
+      "yMm": 13.8,
+      "direction": "both",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 86
+    },
+    {
+      "id": "lower1",
+      "label": "Lower 1",
+      "xMm": 7.7,
+      "yMm": 25.9,
+      "direction": "both",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "lower2",
+      "label": "Lower 2",
+      "xMm": 21.5,
+      "yMm": 25.9,
+      "direction": "both",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 178
+    },
+    {
+      "id": "lower3",
+      "label": "Lower 3",
+      "xMm": 35.6,
+      "yMm": 25.9,
+      "direction": "both",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 10
+    },
+    {
+      "id": "lower4",
+      "label": "Lower 4",
+      "xMm": 49.6,
+      "yMm": 25.9,
+      "direction": "both",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "lower5",
+      "label": "Lower 5",
+      "xMm": 63.9,
+      "yMm": 25.9,
+      "direction": "both",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 150
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/mult-1u/",
+      "label": "Maker product page: 14 HP, 1U, passive, front picture (it says 18 mm deep)"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/mult-1u_manual_2018.03.26.pdf",
+      "label": "Maker manual: 27 mm maximum depth, the two groups of five, passive"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 63.4,
+      "y": 3
+    },
+    {
+      "x": 7.6,
+      "y": 36.65
+    },
+    {
+      "x": 63.4,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

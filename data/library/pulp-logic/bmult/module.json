@@ -2,6 +2,7 @@
   "id": "pulp-logic/bmult",
   "manufacturer": "Pulp Logic",
   "model": "BMULT",
+  "aliases": ["Buffered Mult", "BMULT Tile", "B-Mult black", "B-Mult silver", "arbhar expander", "Steppy", "A-130-8"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 43.18,
@@ -24,33 +25,41 @@
       "id": "in",
       "label": "In",
       "xMm": 7.9,
-      "yMm": 12.8,
+      "yMm": 13.3,
       "direction": "in",
-      "diameterMm": 8.8
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
     },
     {
       "id": "out1",
       "label": "Out 1",
-      "xMm": 23.0,
-      "yMm": 13.0,
+      "xMm": 22.3,
+      "yMm": 13.3,
       "direction": "out",
-      "diameterMm": 8.8
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
     },
     {
       "id": "out2",
       "label": "Out 2",
-      "xMm": 8.2,
-      "yMm": 30.4,
+      "xMm": 8.1,
+      "yMm": 30.3,
       "direction": "out",
-      "diameterMm": 8.8
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
     },
     {
       "id": "out3",
       "label": "Out 3",
-      "xMm": 23.2,
-      "yMm": 30.4,
+      "xMm": 22.4,
+      "yMm": 30.3,
       "direction": "out",
-      "diameterMm": 8.8
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
     }
   ],
   "controls": [],
@@ -83,8 +92,15 @@
     }
   ],
   "annotationStatus": "Places and sizes of jacks and controls are approximate.",
-  "aliases": [
-    "Buffered Mult",
-    "BMULT Tile"
-  ]
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "silver",
+      "name": "Silver"
+    }
+  ],
+  "defaultVariant": "black"
 }

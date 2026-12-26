@@ -1,0 +1,74 @@
+{
+  "variants": {
+    "pulp-logic/slew": {
+      "panel": "#19191b",
+      "ink": "#f2f2ee",
+      "lamp": "#c9cbcc",
+      "field": "#1e1e21",
+      "edge": "#5d5e62",
+      "track": "#c9c596",
+      "finish": "satin"
+    },
+    "pulp-logic/slew/silver": {
+      "panel": "#c3c6c7",
+      "ink": "#151517",
+      "lamp": "#55575a",
+      "field": "#d3d5d6",
+      "edge": "#7f8285",
+      "track": "#c9c596",
+      "finish": "brushed"
+    }
+  },
+  "screwStyle": "hole",
+  "maker": "",
+  "sign": {
+    "at": [
+      15.24,
+      42.4
+    ],
+    "cap": 0.8
+  },
+  "name": "Slew",
+  "title": {
+    "at": [
+      15.2,
+      3.0
+    ],
+    "cap": 2.7,
+    "length": 8
+  },
+  "parts": [
+    {
+      "match": "jack:in",
+      "label": "IN",
+      "gap": 0.7,
+      "labelCap": 2.2,
+      "labelLength": 3.2
+    },
+    {
+      "match": "jack:out",
+      "label": "OUT",
+      "gap": 0.7,
+      "labelCap": 2.2,
+      "labelLength": 5.6
+    },
+    {
+      "match": "knob:*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "dial": [
+        15.3,
+        30.3
+      ],
+      "r": 7.0,
+      "count": 11,
+      "length": 1.7,
+      "every": 1,
+      "from": 30,
+      "to": 330
+    }
+  ]
+}

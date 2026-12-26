@@ -1,0 +1,238 @@
+{
+  "id": "befaco/stmix-1u",
+  "manufacturer": "Befaco",
+  "model": "STMix 1U",
+  "variant": "",
+  "hp": 28,
+  "panelHeightMm": 39.65,
+  "depthMm": 20,
+  "description": "Four-channel stereo mixer in a 1U Intellijel row, with a level knob per channel and clip lamps on the stereo output. It can feed a Befaco Hexmix from the back. Befaco also builds it for Pulp Logic rows on request.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/1u-stmix/",
+    "label": "Befaco product page: Current needs: +12V: 30mA, -12V: 30mA"
+  },
+  "ports": [
+    {
+      "id": "ch1L",
+      "label": "IN 1 L(M)",
+      "xMm": 5.8,
+      "yMm": 12.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 25
+    },
+    {
+      "id": "ch1R",
+      "label": "IN 1 R",
+      "xMm": 5.8,
+      "yMm": 27.0,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 74
+    },
+    {
+      "id": "ch2L",
+      "label": "IN 2 L(M)",
+      "xMm": 18.3,
+      "yMm": 12.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 144
+    },
+    {
+      "id": "ch2R",
+      "label": "IN 2 R",
+      "xMm": 18.3,
+      "yMm": 27.0,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 116
+    },
+    {
+      "id": "ch3L",
+      "label": "IN 3 L(M)",
+      "xMm": 30.5,
+      "yMm": 12.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 112
+    },
+    {
+      "id": "ch3R",
+      "label": "IN 3 R",
+      "xMm": 30.5,
+      "yMm": 27.0,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 73
+    },
+    {
+      "id": "ch4L",
+      "label": "IN 4 L(M)",
+      "xMm": 42.8,
+      "yMm": 12.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 133
+    },
+    {
+      "id": "ch4R",
+      "label": "IN 4 R",
+      "xMm": 42.8,
+      "yMm": 27.0,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 172
+    },
+    {
+      "id": "outL",
+      "label": "MIX OUT L",
+      "xMm": 135.8,
+      "yMm": 13.0,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 43
+    },
+    {
+      "id": "outR",
+      "label": "MIX OUT R",
+      "xMm": 135.8,
+      "yMm": 27.0,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 96
+    }
+  ],
+  "controls": [
+    {
+      "id": "ch1Level",
+      "label": "1 level",
+      "xMm": 61.7,
+      "yMm": 19.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#f4f4f1",
+      "bodyColor": "#f4f4f1",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#111112"
+    },
+    {
+      "id": "ch2Level",
+      "label": "2 level",
+      "xMm": 80.5,
+      "yMm": 19.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#d7d9da",
+      "bodyColor": "#d7d9da",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#111112"
+    },
+    {
+      "id": "ch3Level",
+      "label": "3 level",
+      "xMm": 99.3,
+      "yMm": 19.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#5a5b60",
+      "bodyColor": "#5a5b60",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "ch4Level",
+      "label": "4 level",
+      "xMm": 118.1,
+      "yMm": 19.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#0f0f11",
+      "bodyColor": "#0f0f11",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 134.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 36.65
+    },
+    {
+      "x": 134.5,
+      "y": 36.65
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/1u-stmix/",
+      "label": "Befaco product page: 28 HP, depth, current, 1U Intellijel format, front picture"
+    },
+    {
+      "url": "https://befaco.org/docs/StMix/1U_STMix_User_Manual.pdf",
+      "label": "Befaco user manual: jacks, knobs, mono signals copied to the right output, AC coupled inputs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "1U STMix"
+  ]
+}

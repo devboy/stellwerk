@@ -1,0 +1,78 @@
+{
+  "id": "intellijel/stereo-line-in-jacks-1u",
+  "manufacturer": "Intellijel",
+  "model": "Stereo Line In Jacks 1U",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 39.65,
+  "depthMm": 39,
+  "description": "A 1U panel with two balanced quarter inch input jacks for the Stereo Line In 1U module, which it is wired to behind the panel. It is meant for cases without such jacks of their own.",
+  "does": [
+    "connection"
+  ],
+  "ports": [
+    {
+      "id": "inL",
+      "label": "LINE IN L",
+      "xMm": 10.45,
+      "yMm": 19.75,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 14.2,
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 30,
+      "color": "#1d1e21",
+      "nutColor": "#34353a",
+      "sleeveColor": "#26272b"
+    },
+    {
+      "id": "inR",
+      "label": "LINE IN R",
+      "xMm": 29.5,
+      "yMm": 19.75,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 14.2,
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 30,
+      "color": "#1d1e21",
+      "nutColor": "#34353a",
+      "sleeveColor": "#26272b"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/stereo-line-in-jacks-1u/",
+      "label": "Maker product page: 8 HP, 39 mm deep, jacks for Stereo Line In 1U, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/stereo-line-in-1u_manual_2021.08.15.pdf",
+      "label": "Manual of Stereo Line In 1U: how the jack panel is used"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 36.65
+    },
+    {
+      "x": 32.75,
+      "y": 3
+    },
+    {
+      "x": 32.75,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Stereo Line In Jacks"
+  ]
+}

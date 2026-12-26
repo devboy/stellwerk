@@ -1,0 +1,317 @@
+{
+  "id": "intellijel/steppy-1u",
+  "manufacturer": "Intellijel",
+  "model": "Steppy 1U",
+  "variant": "",
+  "hp": 28,
+  "panelHeightMm": 39.65,
+  "depthMm": 29,
+  "description": "A four-track gate sequencer in a 1U row, with up to 64 steps per track on four pages, swing, step probability, ratchets and saved patterns. It follows an external clock or runs from tapped tempo.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 15,
+    "minus12Ma": 1,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/shop/eurorack/1u/steppy-1u/",
+    "label": "Maker manual and product page: 15 mA @ +12V, less than 1 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "clk",
+      "label": "CLK",
+      "xMm": 8,
+      "yMm": 13.3,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 58
+    },
+    {
+      "id": "rst",
+      "label": "RST",
+      "xMm": 8,
+      "yMm": 25.6,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 16
+    },
+    {
+      "id": "outA",
+      "label": "Out A",
+      "xMm": 118.8,
+      "yMm": 13.8,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "outB",
+      "label": "Out B",
+      "xMm": 135.1,
+      "yMm": 13.8,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 138
+    },
+    {
+      "id": "outC",
+      "label": "Out C",
+      "xMm": 118.8,
+      "yMm": 25.6,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 48
+    },
+    {
+      "id": "outD",
+      "label": "Out D",
+      "xMm": 135.1,
+      "yMm": 25.6,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 162
+    }
+  ],
+  "controls": [
+    {
+      "id": "select",
+      "label": "Select",
+      "xMm": 23.2,
+      "yMm": 13.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#1a1b1f"
+    },
+    {
+      "id": "edit",
+      "label": "Edit",
+      "xMm": 23.2,
+      "yMm": 25.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#e0262f"
+    },
+    {
+      "id": "trackA",
+      "label": "Track A",
+      "xMm": 33,
+      "yMm": 13.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#e6e7ee",
+      "bezel": "#c3c5cc"
+    },
+    {
+      "id": "trackB",
+      "label": "Track B",
+      "xMm": 43,
+      "yMm": 13.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#e6e7ee",
+      "bezel": "#c3c5cc"
+    },
+    {
+      "id": "trackC",
+      "label": "Track C",
+      "xMm": 53.1,
+      "yMm": 13.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#e6e7ee",
+      "bezel": "#c3c5cc"
+    },
+    {
+      "id": "trackD",
+      "label": "Track D",
+      "xMm": 63.4,
+      "yMm": 13.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#e6e7ee",
+      "bezel": "#c3c5cc"
+    },
+    {
+      "id": "page1",
+      "label": "Page 1:4",
+      "xMm": 73.3,
+      "yMm": 13.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#e6e7ee",
+      "bezel": "#c3c5cc"
+    },
+    {
+      "id": "page2",
+      "label": "Page 2:4",
+      "xMm": 83.3,
+      "yMm": 13.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#e6e7ee",
+      "bezel": "#c3c5cc"
+    },
+    {
+      "id": "page3",
+      "label": "Page 3:4",
+      "xMm": 93.4,
+      "yMm": 13.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#e6e7ee",
+      "bezel": "#c3c5cc"
+    },
+    {
+      "id": "page4",
+      "label": "Page 4:4",
+      "xMm": 103.7,
+      "yMm": 13.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#e6e7ee",
+      "bezel": "#c3c5cc"
+    },
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 33,
+      "yMm": 25.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#e6e7ee",
+      "bezel": "#c3c5cc"
+    },
+    {
+      "id": "clkDiv",
+      "label": "CLK÷",
+      "xMm": 43,
+      "yMm": 25.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#e6e7ee",
+      "bezel": "#c3c5cc"
+    },
+    {
+      "id": "swing",
+      "label": "SWING",
+      "xMm": 53.1,
+      "yMm": 25.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#e6e7ee",
+      "bezel": "#c3c5cc"
+    },
+    {
+      "id": "delay",
+      "label": "DELAY",
+      "xMm": 63.4,
+      "yMm": 25.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#e6e7ee",
+      "bezel": "#c3c5cc"
+    },
+    {
+      "id": "prob",
+      "label": "PROB",
+      "xMm": 73.3,
+      "yMm": 25.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#e6e7ee",
+      "bezel": "#c3c5cc"
+    },
+    {
+      "id": "shift",
+      "label": "SHIFT",
+      "xMm": 83.3,
+      "yMm": 25.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#e6e7ee",
+      "bezel": "#c3c5cc"
+    },
+    {
+      "id": "save",
+      "label": "SAVE",
+      "xMm": 93.4,
+      "yMm": 25.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#e6e7ee",
+      "bezel": "#c3c5cc"
+    },
+    {
+      "id": "load",
+      "label": "LOAD",
+      "xMm": 103.7,
+      "yMm": 25.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#e6e7ee",
+      "bezel": "#c3c5cc"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/steppy-1u/",
+      "label": "Maker product page: 28 HP, 1U, 29 mm deep, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/steppy-1u_manual_1.2_2020.10.26.pdf",
+      "label": "Maker manual: jacks, keys, functions, current"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 135.1,
+      "y": 3
+    },
+    {
+      "x": 7.6,
+      "y": 36.65
+    },
+    {
+      "x": 135.1,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,130 @@
+{
+  "id": "ritual-electronics/pointeuse",
+  "manufacturer": "Ritual Electronics",
+  "model": "Pointeuse",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 39.65,
+  "depthMm": 35,
+  "description": "A two-way switch in a 1U row that joins one jack to either of two others, worked by a lit button, a gate or a footswitch on its included 4 HP expander. Useful for muting, swapping two sources or sending one signal to two places. This is the Intellijel height; the maker builds it for Pulp Logic rows too.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 11,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ritualelectronics.com/web/content/2747",
+    "label": "Maker manual: +12 V 20 mA, -12 V 11 mA, +5 V 0 mA"
+  },
+  "ports": [
+    {
+      "id": "trigIn",
+      "label": "Trig In",
+      "xMm": 8.5,
+      "yMm": 25.6,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 105
+    },
+    {
+      "id": "inOut",
+      "label": "In/Out",
+      "xMm": 21.2,
+      "yMm": 25.6,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 105
+    },
+    {
+      "id": "outIn1",
+      "label": "Out/In I",
+      "xMm": 42.4,
+      "yMm": 14,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 68
+    },
+    {
+      "id": "outIn2",
+      "label": "Out/In II",
+      "xMm": 42.4,
+      "yMm": 25.6,
+      "direction": "both",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 65
+    }
+  ],
+  "controls": [
+    {
+      "id": "switch",
+      "label": "Switch",
+      "xMm": 8.2,
+      "yMm": 14,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.2,
+      "color": "#cbccd6"
+    },
+    {
+      "id": "mode",
+      "label": "Mom/Latch",
+      "xMm": 21.3,
+      "yMm": 14,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "axis": "horizontal",
+      "nut": "round",
+      "options": [
+        "Mom",
+        "Latch"
+      ],
+      "default": "Mom",
+      "diameterMm": 5.2
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ritualelectronics.com/web/content/2747",
+      "label": "Maker manual: 10 HP, 35 mm deep, +12 V 20 mA, -12 V 11 mA, parts and panel drawing"
+    },
+    {
+      "url": "https://www.ritualelectronics.com/shop/re1u003-pointeuse-13",
+      "label": "Maker product page: front picture and description"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 43.3,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 36.65
+    },
+    {
+      "x": 43.3,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Pointeuse 1U",
+    "RE1U003 Pointeuse"
+  ],
+  "screwColor": "#c9a64b"
+}

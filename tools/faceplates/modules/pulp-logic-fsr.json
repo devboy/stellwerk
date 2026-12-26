@@ -1,0 +1,193 @@
+{
+  "variants": {
+    "pulp-logic/fsr": {
+      "panel": "#19191b",
+      "ink": "#f2f2ee",
+      "lamp": "#c9cbcc",
+      "field": "#1e1e21",
+      "edge": "#5d5e62",
+      "track": "#c9c596",
+      "finish": "satin"
+    },
+    "pulp-logic/fsr/silver": {
+      "panel": "#c3c6c7",
+      "ink": "#151517",
+      "lamp": "#55575a",
+      "field": "#d3d5d6",
+      "edge": "#7f8285",
+      "track": "#c9c596",
+      "finish": "brushed"
+    }
+  },
+  "screwStyle": "hole",
+  "maker": "",
+  "sign": {
+    "at": [
+      15.24,
+      42.4
+    ],
+    "cap": 0.8
+  },
+  "name": "FSR",
+  "title": {
+    "at": [
+      15.2,
+      3.0
+    ],
+    "cap": 2.7,
+    "length": 5.6
+  },
+  "parts": [
+    {
+      "match": "jack:cv",
+      "label": "CV",
+      "gap": 0.4,
+      "labelCap": 2.2,
+      "labelLength": 3.6
+    },
+    {
+      "match": "jack:gate",
+      "label": "GATE",
+      "gap": 0.4,
+      "labelCap": 2.2,
+      "labelLength": 6.4
+    },
+    {
+      "match": "touchpad:*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        10.8,
+        17.8,
+        8.4,
+        5.0
+      ],
+      "fill": "#8d917d",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "line": [
+        [
+          10.4,
+          24.2
+        ],
+        [
+          19.4,
+          24.2
+        ]
+      ],
+      "color": "$track",
+      "weight": "rule",
+      "over": true
+    },
+    {
+      "line": [
+        [
+          8.5,
+          26.0
+        ],
+        [
+          21.3,
+          26.0
+        ]
+      ],
+      "color": "$track",
+      "weight": "rule",
+      "over": true
+    },
+    {
+      "line": [
+        [
+          7.5,
+          27.8
+        ],
+        [
+          22.3,
+          27.8
+        ]
+      ],
+      "color": "$track",
+      "weight": "rule",
+      "over": true
+    },
+    {
+      "line": [
+        [
+          7.0,
+          29.6
+        ],
+        [
+          22.8,
+          29.6
+        ]
+      ],
+      "color": "$track",
+      "weight": "rule",
+      "over": true
+    },
+    {
+      "line": [
+        [
+          6.9,
+          31.4
+        ],
+        [
+          22.9,
+          31.4
+        ]
+      ],
+      "color": "$track",
+      "weight": "rule",
+      "over": true
+    },
+    {
+      "line": [
+        [
+          7.3,
+          33.2
+        ],
+        [
+          22.5,
+          33.2
+        ]
+      ],
+      "color": "$track",
+      "weight": "rule",
+      "over": true
+    },
+    {
+      "line": [
+        [
+          8.1,
+          35.0
+        ],
+        [
+          21.7,
+          35.0
+        ]
+      ],
+      "color": "$track",
+      "weight": "rule",
+      "over": true
+    },
+    {
+      "line": [
+        [
+          9.6,
+          36.8
+        ],
+        [
+          20.2,
+          36.8
+        ]
+      ],
+      "color": "$track",
+      "weight": "rule",
+      "over": true
+    }
+  ]
+}

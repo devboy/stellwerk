@@ -1,0 +1,171 @@
+{
+  "variants": {
+    "intellijel/stereo-line-in-1u": {
+      "panel": "#dcdde0",
+      "ink": "#1d1e2b",
+      "paper": "#f4f4f2",
+      "grey": "#747b91",
+      "blue": "#0f72bd",
+      "finish": "brushed"
+    }
+  },
+  "title": {
+    "at": [
+      30.48,
+      1.5
+    ],
+    "cap": 1
+  },
+  "sign": {
+    "at": [
+      30.48,
+      38
+    ],
+    "cap": 1
+  },
+  "screwStyle": "slot",
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  },
+  "name": "",
+  "maker": "",
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 21.4,
+      "y": 18,
+      "d": 2.7,
+      "color": "#8c1d22"
+    },
+    {
+      "x": 26.4,
+      "y": 18,
+      "d": 2.7,
+      "color": "#8c1d22"
+    },
+    {
+      "x": 21.4,
+      "y": 21.9,
+      "d": 2.7,
+      "color": "#8fd9a4"
+    },
+    {
+      "x": 26.4,
+      "y": 21.9,
+      "d": 2.7,
+      "color": "#8fd9a4"
+    }
+  ],
+  "print": [
+    {
+      "box": [
+        26.2,
+        4.6,
+        8.6,
+        4.4
+      ],
+      "fill": "$grey",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "IN",
+      "at": [
+        30.5,
+        6.9
+      ],
+      "cap": 2,
+      "length": 2.7,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        9.9,
+        29,
+        3.1,
+        3.2
+      ],
+      "fill": "$blue",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "text": "L",
+      "at": [
+        11.4,
+        30.6
+      ],
+      "cap": 1.9,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        34.9,
+        29,
+        3.1,
+        3.2
+      ],
+      "fill": "$blue",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "text": "R",
+      "at": [
+        36.5,
+        30.6
+      ],
+      "cap": 1.9,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        48.6,
+        6.4,
+        9.9,
+        11.8
+      ],
+      "fill": "$blue",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "OUT L",
+      "at": [
+        53.5,
+        7.8
+      ],
+      "cap": 2,
+      "length": 8.2,
+      "color": "$paper"
+    },
+    {
+      "box": [
+        48.6,
+        21.5,
+        9.9,
+        11.8
+      ],
+      "fill": "$blue",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "text": "OUT R",
+      "at": [
+        53.5,
+        31.9
+      ],
+      "cap": 2,
+      "length": 8.3,
+      "color": "$paper"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "id": "ritual-electronics/repression",
+  "manufacturer": "Ritual Electronics",
+  "model": "Répression",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 39.65,
+  "depthMm": 35,
+  "description": "A comparator in a 1U row with a voltage controlled threshold and outputs for above, below, equal and a bipolar copy. Turns any wave or envelope into gates, or audio into hard square tones.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 53,
+    "minus12Ma": 26,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ritualelectronics.com/web/content/2556",
+    "label": "Maker manual (its power block names another module): +12 V 53 mA, -12 V 26 mA, +5 V 0 mA"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 6.8,
+      "yMm": 14,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 145
+    },
+    {
+      "id": "thrshCv",
+      "label": "Thrsh CV",
+      "xMm": 6.8,
+      "yMm": 25.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "above",
+      "label": "Above",
+      "xMm": 41.7,
+      "yMm": 14,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 5
+    },
+    {
+      "id": "bipolar",
+      "label": "Bipolar",
+      "xMm": 54.5,
+      "yMm": 14,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "below",
+      "label": "Below",
+      "xMm": 41.7,
+      "yMm": 25.6,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 80
+    },
+    {
+      "id": "equal",
+      "label": "Equal",
+      "xMm": 54.5,
+      "yMm": 25.6,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    }
+  ],
+  "controls": [
+    {
+      "id": "threshold",
+      "label": "Threshold",
+      "xMm": 24.3,
+      "yMm": 19.4,
+      "kind": "knob",
+      "min": -8.2,
+      "max": 8.2,
+      "default": 0,
+      "diameterMm": 11.4,
+      "color": "#d9dbde",
+      "capFinish": "metal",
+      "bodyColor": "#141416",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ritualelectronics.com/web/content/2556",
+      "label": "Maker manual: 12 HP, 35 mm deep, +12 V 53 mA, -12 V 26 mA, parts and panel drawing"
+    },
+    {
+      "url": "https://www.ritualelectronics.com/shop/re1u006-repression-16",
+      "label": "Maker product page: front picture and description"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 53.46,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 36.65
+    },
+    {
+      "x": 53.46,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Répression 1U",
+    "RE1U006 Répression"
+  ],
+  "screwColor": "#c9a64b"
+}

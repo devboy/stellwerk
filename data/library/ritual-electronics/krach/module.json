@@ -1,0 +1,95 @@
+{
+  "id": "ritual-electronics/krach",
+  "manufacturer": "Ritual Electronics",
+  "model": "Krach",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 39.65,
+  "depthMm": 35,
+  "description": "An analogue noise source in a 1U row with white, pink, a bright hiss and a low rumble, each on its own output. Good for percussion, wind and water textures or as something random to modulate with.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 26,
+    "minus12Ma": 26,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ritualelectronics.com/web/content/2749",
+    "label": "Maker product page and manual: 26 mA @ +12V, 26 mA @ -12V, 0 mA @ +5V"
+  },
+  "ports": [
+    {
+      "id": "white",
+      "label": "White",
+      "xMm": 7.6,
+      "yMm": 14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "hiss",
+      "label": "Hiss",
+      "xMm": 22.1,
+      "yMm": 14,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "pink",
+      "label": "Pink",
+      "xMm": 7.6,
+      "yMm": 25.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "rumble",
+      "label": "Rumble",
+      "xMm": 22.1,
+      "yMm": 25.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 45
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.ritualelectronics.com/web/content/2749",
+      "label": "Maker manual: 6 HP, 35 mm deep, +12 V 26 mA, -12 V 26 mA, parts and panel drawing"
+    },
+    {
+      "url": "https://www.ritualelectronics.com/shop/re1u005-krach-15",
+      "label": "Maker product page: front picture and description"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 22.3,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Krach 1U",
+    "RE1U005 Krach"
+  ],
+  "screwColor": "#c9a64b"
+}

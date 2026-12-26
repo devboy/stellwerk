@@ -1,0 +1,34 @@
+{
+  "variants": {"intellijel/vco-1u":{"panel":"#dcdde0","ink":"#1d1e2b","paper":"#f4f4f2","well":"#1d1e2b","red":"#a3122c","grey":"#9598a3","slate":"#747b91","blue":"#0f72bd","finish":"brushed"}},
+  "title": {"at":[2,20.3],"cap":1},
+  "sign": {"at":[69.12,20.3],"cap":1},
+  "screwStyle": "slot",
+  "type": {"all":{"weight":700}},
+  "name": "",
+  "maker": "",
+  "parts": [
+    {"match":"*","unnamed":true}
+  ],
+  "leds": [
+    {"x":30.45,"y":19.85,"d":2.7,"color":"#d3d5d6"}
+  ],
+  "print": [
+    {"box":[45.9,6.4,9.95,11.8],"fill":"$well","radius":0.4,"free":true},
+    {"box":[58.9,6.4,9.95,11.8],"fill":"$well","radius":0.4,"free":true},
+    {"box":[45.9,21.4,9.95,11.75],"fill":"$well","radius":0.4,"free":true},
+    {"box":[58.9,21.4,9.95,11.75],"fill":"$well","radius":0.4,"free":true},
+    {"text":"VCO","at":[6.4,9.15],"cap":1.55,"length":4.4},
+    {"text":"LFO","at":[6.4,17.35],"cap":1.55,"length":3.9},
+    {"text":"+2 OCT","at":[6.25,22.2],"cap":1.55,"length":7.2},
+    {"text":"-2 OCT","at":[6.45,30.5],"cap":1.55,"length":6.6},
+    {"text":"PITCH","at":[19.85,29.35],"cap":1.95,"length":8.1},
+    {"text":"PITCH","at":[37.85,7.7],"cap":1.95,"length":8.0},
+    {"text":"SYNC","at":[37.85,31.75],"cap":1.95,"length":7.3},
+    {"line":[[8.9,13.3],[11.7,13.3],[13.9,15.0]],"dash":"dotted","radius":1.5},
+    {"line":[[8.9,26.3],[11.7,26.3],[13.9,24.6]],"dash":"dotted","radius":1.5},
+    {"icon":"sine","at":[50.9,7.85],"size":2.4,"color":"$paper"},
+    {"line":[[62.7,8.75],[64.05,6.95],[65.4,8.75]],"color":"$paper"},
+    {"line":[[49.6,32.65],[49.6,30.95],[52.15,32.65]],"color":"$paper"},
+    {"line":[[62.6,32.65],[62.6,30.9],[63.85,30.9],[63.85,32.35],[65.05,32.35],[65.05,30.9]],"color":"$paper"}
+  ]
+}

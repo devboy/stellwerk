@@ -1,0 +1,94 @@
+{
+  "id": "intellijel/line-in-1u",
+  "manufacturer": "Intellijel",
+  "model": "Line In 1U",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 39.65,
+  "depthMm": 27,
+  "description": "Brings a line-level instrument or interface into a modular from a 1U row: a quarter-inch socket, a gain knob and an output at modular level.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 9,
+    "minus12Ma": 9,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/shop/eurorack/1u/line-in-1u/",
+    "label": "Maker product page: 9 mA @ +12V, 9 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 25.6,
+      "yMm": 19.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8,
+      "nut": "slotted",
+      "turnDeg": 132
+    },
+    {
+      "id": "lineIn",
+      "label": "Line In",
+      "xMm": 40.5,
+      "yMm": 19.9,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 14.2,
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 0,
+      "color": "#1d1e21",
+      "nutColor": "#34353a",
+      "sleeveColor": "#26272b"
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain",
+      "label": "Gain",
+      "xMm": 10.4,
+      "yMm": 19.8,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#29292b",
+      "grip": "smooth",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.68
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/1u/line-in-1u/",
+      "label": "Maker product page: 10 HP, 1U, 27 mm deep, current, front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 43.4,
+      "y": 3
+    },
+    {
+      "x": 7.7,
+      "y": 36.65
+    },
+    {
+      "x": 43.4,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Line-In 1U",
+    "Line In"
+  ]
+}
