@@ -1,7 +1,6 @@
 import type { RefObject } from 'react';
 import { Button, Empty, HintLine, ListRow, Sheet, Swatch } from '../../design';
 import type { Workbench } from '../../workbench/api';
-import { RACK_ID } from '../model/workspace';
 import type { Planner } from '../usePlanner';
 import { GuideWords, isLongNote } from './GuideWords';
 import { PrintedSteps } from './PrintedSteps';
@@ -100,9 +99,9 @@ export function GuideSheet({
                     ? 'This one is done'
                     : `${finished} done`}
               </span>
-              {finished === steps.length && pair && pair.after !== RACK_ID && (
-                <Button icon="rack" onClick={() => void planner.makeCurrent(pair.after)}>
-                  Use it as {planner.versions.find(({ id }) => id === RACK_ID)!.name}
+              {finished === steps.length && pair && (
+                <Button icon="rack" onClick={() => void planner.makeLike(pair.before, pair.after)}>
+                  Make {nameOf(pair.before)} like {nameOf(pair.after)}
                 </Button>
               )}
               {finished > 0 && <Button onClick={onRestart}>Start over</Button>}
