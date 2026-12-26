@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 40,
   "description": "Four fixed high-pass filters, a pair at 30 Hz and a pair at 100 Hz, for removing DC offset, rumble and excess bass from audio.",
+  "does": [
+    "filter",
+    "utility"
+  ],
   "power": {
     "plus12Ma": 15,
     "minus12Ma": 15,

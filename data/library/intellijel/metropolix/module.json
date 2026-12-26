@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Stage-based sequencer with two tracks of pitch and gate plus modulation lanes, with sliders for notes, a quantizer and many performance controls.",
+  "does": [
+    "sequencer"
+  ],
   "power": {
     "plus12Ma": 95,
     "minus12Ma": 10,

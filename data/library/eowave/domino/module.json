@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 37,
   "description": "Self-contained analog mono voice: a saw and pulse VCO feeds a ladder filter and an amplifier, shaped by a decay envelope; plays without patch cables.",
+  "does": [
+    "source"
+  ],
   "power": {
     "plus12Ma": 50,
     "minus12Ma": 26,

@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 36,
   "description": "Small rack power unit with flexible busboard cables, feeding a system with +12 V, -12 V and +5 V from an external adapter.",
+  "does": [
+    "connection"
+  ],
   "ports": [],
   "controls": [
     {

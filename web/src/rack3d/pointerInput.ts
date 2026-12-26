@@ -10,6 +10,7 @@ import type { SceneProps } from '../views/scene.ts';
 import type { Point } from '../model/moduleInHand.ts';
 import type { ScreenBox } from '../overlays/placement.ts';
 import { aimAlong, type Aimed } from './aim.ts';
+import { createPinch } from './pinch.ts';
 import type { PickCable } from './cablePicker.ts';
 import type { CameraRig } from './cameraRig.ts';
 import type { Picker } from './picker.ts';
@@ -197,8 +198,24 @@ export function createPointerInput(world: PointerWorld): PointerInput {
     point(at);
   };
 
+  const pinch = createPinch({
+    began(firstPointerId) {
+      press.cancel(firstPointerId);
+      pending = null;
+      world.onHover(null);
+    },
+    moved({ spread, dx, dy }) {
+      world.onCameraGesture();
+      rig.pan(dx, dy, canvas.clientHeight);
+      // As far as the fingers spread, so much closer: the rig takes wheel travel, a thousand of which is a factor of e.
+      rig.zoom(-1000 * Math.log(spread));
+      zoomed = true;
+    },
+  });
+
   const listeners: { [Type in keyof HTMLElementEventMap]?: (event: HTMLElementEventMap[Type]) => void } = {
     pointerdown(event) {
+      if (pinch.take(event)) return;
       if (press.phase() !== 'idle') return;
       const at = sampleOf(event);
       pending = at;
@@ -207,12 +224,14 @@ export function createPointerInput(world: PointerWorld): PointerInput {
       press.down(at);
     },
     pointermove(event) {
+      if (pinch.take(event)) return;
       const at = sampleOf(event);
       if (!press.move(at)) return;
       pending = at;
       world.schedule();
     },
     pointerup(event) {
+      if (pinch.take(event)) return;
       const at = sampleOf(event);
       if (!press.up(at)) return;
       pending = at;
@@ -226,6 +245,7 @@ export function createPointerInput(world: PointerWorld): PointerInput {
       world.props().onPoint(null);
     },
     pointercancel(event) {
+      if (pinch.take(event)) return;
       press.cancel(event.pointerId);
     },
     lostpointercapture(event) {

@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Analog resonant filter with two-pole band-pass, two-pole and four-pole low-pass outputs, voltage control of cutoff and resonance, and a built-in VCA.",
+  "does": [
+    "filter",
+    "mixer"
+  ],
   "power": {
     "plus12Ma": 35,
     "minus12Ma": 35,

@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 26,
   "description": "Small analog VCO made from discrete transistors, with saw and pulse outputs, coarse and fine tuning and voltage control, from bass drones up to high pitches.",
+  "does": [
+    "source"
+  ],
   "power": {
     "plus12Ma": 8,
     "minus12Ma": 6,

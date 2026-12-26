@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 20.32,
   "description": "Distortion combined with a resonant low-pass filter, with built-in envelope follower, self-modulating cutoff and feedback FM.",
+  "does": [
+    "effect",
+    "filter"
+  ],
   "power": {
     "plus12Ma": 40,
     "minus12Ma": 35,

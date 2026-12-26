@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 30,
   "description": "Twelve fixed band filters spaced on the Bark scale, each with its own output and envelope follower, feeding a voltage-controlled mixer; useful for spectral shaping and vocoder patches.",
+  "does": [
+    "filter",
+    "effect"
+  ],
   "power": {
     "plus12Ma": 210,
     "minus12Ma": 185,

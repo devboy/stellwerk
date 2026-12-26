@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 26,
   "description": "Five-step analog sequencer with voltage-controlled stage selection and transposing, plus two five-to-one switches for routing or picking between other signals.",
+  "does": [
+    "sequencer",
+    "utility"
+  ],
   "power": {
     "plus12Ma": 50,
     "minus12Ma": 30,

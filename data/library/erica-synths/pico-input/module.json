@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 35,
   "description": "Narrow stereo input module that amplifies line level signals to modular level, with separate gain controls for the left and right channels.",
+  "does": [
+    "connection"
+  ],
   "power": {
     "plus12Ma": 18,
     "minus12Ma": 8,

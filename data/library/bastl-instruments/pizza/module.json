@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 24,
   "description": "Digital oscillator (VCO) combining FM through phase modulation, wavefolding and wave shaping, with a second oscillator at octave intervals and pulse output.",
+  "does": [
+    "source"
+  ],
   "power": {
     "plus12Ma": 90,
     "minus12Ma": 20,

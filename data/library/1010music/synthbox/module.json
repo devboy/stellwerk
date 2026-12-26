@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Four-voice polyphonic wavetable synthesizer voice with filters, envelopes, LFOs and effects, edited on a touch screen and played by CV/gate or MIDI. Discontinued.",
+  "does": [
+    "source"
+  ],
   "power": {
     "plus12Ma": 350,
     "minus12Ma": 0,

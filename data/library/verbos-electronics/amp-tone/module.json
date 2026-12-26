@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 26,
   "description": "Discrete transistor Sallen-Key low-pass filter feeding a VCA that takes exponential and linear CV, able to add distortion at the input or filter stage.",
+  "does": [
+    "filter",
+    "mixer"
+  ],
   "power": {
     "plus12Ma": 85,
     "minus12Ma": 83,

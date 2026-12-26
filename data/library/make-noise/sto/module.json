@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 45,
   "description": "Compact analog VCO with sine, a shapeable waveform and a sub-octave square output, offering linear and exponential FM and oscillator sync.",
+  "does": [
+    "source"
+  ],
   "power": {
     "plus12Ma": 40,
     "minus12Ma": 30,

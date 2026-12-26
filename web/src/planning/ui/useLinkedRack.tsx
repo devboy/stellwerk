@@ -75,10 +75,11 @@ export function useLinkedRack(
       : blanks
         ? ` ${blanks} modules of it are not here and show as blank stand-ins.`
         : '';
+  const about = `A rack from a link, to look at.${missing}`;
   return {
-    title: { mark: 'Link', text: linked.project.name },
+    title: { mark: 'Link', text: linked.project.name, about },
     card: (
-      <Ask title={linked.project.name} text={`A rack from a link, to look at.${missing}`}>
+      <Ask title={linked.project.name} text={about}>
         <Button look="main" disabled={keeping} onClick={keep}>
           Make it mine
         </Button>

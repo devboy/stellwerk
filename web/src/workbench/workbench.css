@@ -32,11 +32,15 @@
 .about-sheet a { color: var(--light); text-underline-offset: 3px; }
 .about-sheet .k-small { color: var(--light-3); }
 .look-card { position: absolute; z-index: var(--over-notice); left: 50%; bottom: 24px; display: grid; justify-items: start; gap: var(--gap-3); width: min(360px, calc(100% - 32px)); padding: var(--gap-4); border-radius: var(--round-2); transform: translateX(-50%); }
-.look-card p { margin: 0; line-height: 1.45; }
+.look-card :is(h2, p) { margin: 0; line-height: 1.45; }
 /* Here the card says who this is, so the name stays beside the mark. */
 .look-card .k-wordmark { display: block; }
-/* A phone has the picture and nothing on it. */
-.studio[data-look-only] .floating { display: none; }
+/* A phone on its side has no height to spare: the card steps out of the rack's way, to the left. */
+@media (pointer: coarse) and (max-height: 500px) {
+  .look-card { left: max(12px, env(safe-area-inset-left)); bottom: 12px; width: min(260px, 42%); padding: var(--gap-3); gap: var(--gap-2); transform: none; font-size: var(--text-s); }
+}
+/* A phone has the picture and nothing on it, and no keys to name. */
+.studio[data-look-only] :is(.floating, .k-keys) { display: none; }
 .notice-place { pointer-events: none; position: absolute; z-index: var(--over-notice); left: 50%; bottom: 78px; transform: translateX(-50%); }
 .notice-place > :not(.k-notice--passing) { pointer-events: auto; }
 .search-place { position: absolute; z-index: var(--over-search); inset: 0; display: grid; grid-template-rows: minmax(0, 1fr); justify-items: start; align-items: start; padding: min(15vh, 150px) 0 96px var(--list-left); background: linear-gradient(90deg, rgb(6 6 7 / .9) 0 38%, rgb(6 6 7 / .62) 62%); animation: dusk-falls var(--move) ease-out; }

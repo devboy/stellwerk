@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 45,
   "description": "Stereo sampler and looper that records to memory card, cuts recordings into splices and replays tiny grains with variable speed, direction and time stretch.",
+  "does": [
+    "source",
+    "effect"
+  ],
   "power": {
     "plus12Ma": 165,
     "minus12Ma": 20,

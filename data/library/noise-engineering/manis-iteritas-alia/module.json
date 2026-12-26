@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 38.1,
   "description": "Digital synth voice with sawtooth oscillators, modulation and distortion for gritty bass, lead, drum and drone sounds; firmware is swappable.",
+  "does": [
+    "source",
+    "drum"
+  ],
   "power": {
     "plus12Ma": 105,
     "minus12Ma": 10,

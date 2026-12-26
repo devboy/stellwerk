@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Voltage-controlled amplifier built around germanium transistors that adds warmth and grit, usable as a VCA or for saturation and distortion.",
+  "does": [
+    "mixer",
+    "effect"
+  ],
   "power": {
     "plus12Ma": 6,
     "minus12Ma": 6,

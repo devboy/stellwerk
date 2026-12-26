@@ -1,4 +1,5 @@
-// node web/tools/still.mjs <built site> <out.webp>: the first moment of the arrival, as the page without a server shows it while it loads.
+// node web/tools/still.mjs <built site> <opening.webp> <preview.jpg>: the first moment of the arrival, as the page without a
+// server shows it while it loads, and the rack without the interface, as a link to the page shows it.
 // The site has to be built for the root path. `make still` does all of it. CHROME names another Chrome than the usual one.
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -27,8 +28,13 @@ const TYPES = {
   '.woff2': 'font/woff2',
 };
 
-const [site, out] = process.argv.slice(2);
-if (!site || !out) throw new Error('usage: node web/tools/still.mjs <built site> <out.webp>');
+/** What link previews expect, and light enough for the ones that skip heavy pictures. */
+const LINKED = { width: 1200, height: 630 },
+  LINKED_QUALITY = 84;
+
+const [site, out, linked] = process.argv.slice(2);
+if (!site || !out || !linked)
+  throw new Error('usage: node web/tools/still.mjs <built site> <opening.webp> <preview.jpg>');
 
 /** Holds the app's clock at the moment the arrival begins, while all of the room still comes in. */
 const HOLD = `{ const frame = window.requestAnimationFrame.bind(window); let held;
@@ -91,17 +97,23 @@ try {
   const evaluate = async expression =>
     (await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result.value;
 
+  const opened = async also => {
+    const until = Date.now() + 90_000;
+    while (!(await evaluate(`${also} && !!document.querySelector('.rack3d-layer--shown')`))) {
+      if (Date.now() > until) throw new Error('the 3D view did not open');
+      await sleep(100);
+    }
+  };
+  const keep = (file, base64) => {
+    writeFileSync(file, Buffer.from(base64, 'base64'));
+    console.log(`${file}: ${(Buffer.byteLength(base64, 'base64') / 1000).toFixed(1)} KB`);
+  };
+
   await send('Page.enable');
   await send('Emulation.setDeviceMetricsOverride', { ...SEEN, deviceScaleFactor: 1, mobile: false });
   const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: HOLD });
   await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/` });
-  const until = Date.now() + 90_000;
-  while (
-    !(await evaluate(`document.documentElement.hasAttribute('data-arriving') && !document.getElementById('start')`))
-  ) {
-    if (Date.now() > until) throw new Error('the 3D view did not open');
-    await sleep(100);
-  }
+  await opened(`document.documentElement.hasAttribute('data-arriving')`);
   // The floor, the rug and the plants follow the first picture.
   await sleep(8000);
   const { data } = await send('Page.captureScreenshot', { format: 'png' });
@@ -124,8 +136,17 @@ try {
     };
     image.src = 'data:image/png;base64,${data}';
   })`);
-  writeFileSync(out, Buffer.from(picture, 'base64'));
-  console.log(`${out}: ${(Buffer.byteLength(picture, 'base64') / 1000).toFixed(1)} KB`);
+  keep(out, picture);
+
+  await send('Emulation.setDeviceMetricsOverride', { ...LINKED, deviceScaleFactor: 1, mobile: false });
+  await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/` });
+  await opened(`!document.documentElement.hasAttribute('data-arriving')`);
+  // Through the style object model, which the page's content policy leaves alone.
+  await evaluate(`{ const bare = new CSSStyleSheet();
+    bare.replaceSync('.studio > :not(.rack-surface) { display: none !important; }');
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, bare]; }`);
+  await sleep(8000);
+  keep(linked, (await send('Page.captureScreenshot', { format: 'jpeg', quality: LINKED_QUALITY })).data);
   socket.close();
 } finally {
   chrome.kill();

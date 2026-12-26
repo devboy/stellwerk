@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Synth voice for bass lines and kicks with a 1 V/octave VCO, sub sine, two AD or AR envelopes, VCA and multimode filter.",
+  "does": [
+    "source",
+    "drum"
+  ],
   "power": {
     "plus12Ma": 110,
     "minus12Ma": 85,

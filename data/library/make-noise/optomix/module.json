@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 34,
   "description": "Two low pass gates based on vactrols that shape loudness and brightness together, pinged by triggers or voltage-controlled, with a mixed output.",
+  "does": [
+    "filter",
+    "mixer"
+  ],
   "power": {
     "plus12Ma": 25,
     "minus12Ma": 25,

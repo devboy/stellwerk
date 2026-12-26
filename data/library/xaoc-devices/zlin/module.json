@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 32,
   "description": "Voltage-controlled crossfader that blends two signals, audio or CV, by knob or control voltage, with an additional input and output.",
+  "does": [
+    "mixer"
+  ],
   "power": {
     "plus12Ma": 25,
     "minus12Ma": 25,

@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 30,
   "description": "Two-channel sampler that records, slices and plays sounds from an SD card, with 1V/octave pitch tracking, envelopes, effects, CV inputs and a screen.",
+  "does": [
+    "source",
+    "drum"
+  ],
   "power": {
     "plus12Ma": 65,
     "minus12Ma": 2,

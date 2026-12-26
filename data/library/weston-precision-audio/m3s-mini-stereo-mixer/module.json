@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Three-channel mixer for stereo signals that can also work as two mono mixers; a signal at a left input feeds the right one.",
+  "does": [
+    "mixer"
+  ],
   "power": {
     "plus12Ma": 26,
     "minus12Ma": 26,

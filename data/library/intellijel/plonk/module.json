@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 44,
   "description": "Digital percussion voice using physical modelling: an exciter drives a modelled resonating object to make drums, mallets, chimes and bass, with stored presets.",
+  "does": [
+    "drum",
+    "source"
+  ],
   "power": {
     "plus12Ma": 170,
     "minus12Ma": 6,

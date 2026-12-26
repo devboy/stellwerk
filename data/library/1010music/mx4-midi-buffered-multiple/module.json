@@ -6,6 +6,10 @@
   "hp": 3,
   "panelHeightMm": 128.5,
   "description": "Powered MIDI splitter with 3.5 mm minijacks: one incoming MIDI signal is buffered and copied to four outputs. Discontinued.",
+  "does": [
+    "connection",
+    "utility"
+  ],
   "power": {
     "plus12Ma": 4,
     "minus12Ma": 0,

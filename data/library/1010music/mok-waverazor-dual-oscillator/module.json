@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Dual digital oscillator that slices waveforms into segments for complex timbres, with touch screen editing, CV inputs and MIDI. Discontinued.",
+  "does": [
+    "source"
+  ],
   "power": {
     "plus12Ma": 350,
     "minus12Ma": 0,

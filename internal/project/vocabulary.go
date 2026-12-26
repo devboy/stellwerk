@@ -16,6 +16,35 @@ const (
 // UnsafeQueryKeys name the parts of an address that carry a secret.
 var UnsafeQueryKeys = []string{"access_token", "api_key", "apikey", "authorization", "key", "password", "secret", "signature", "token"}
 
+// ModuleKind is what a module does, the way a musician looks for it.
+type ModuleKind string
+
+const (
+	ModuleSource     ModuleKind = "source"
+	ModuleDrum       ModuleKind = "drum"
+	ModuleFilter     ModuleKind = "filter"
+	ModuleEffect     ModuleKind = "effect"
+	ModuleModulation ModuleKind = "modulation"
+	ModuleSequencer  ModuleKind = "sequencer"
+	ModuleMixer      ModuleKind = "mixer"
+	ModuleUtility    ModuleKind = "utility"
+	ModuleConnection ModuleKind = "connection"
+)
+
+func (ModuleKind) Values() []ModuleKind {
+	return []ModuleKind{ModuleSource, ModuleDrum, ModuleFilter, ModuleEffect, ModuleModulation, ModuleSequencer, ModuleMixer, ModuleUtility, ModuleConnection}
+}
+
+// ModuleKindNames are the words the user reads for each kind.
+var ModuleKindNames = map[ModuleKind]string{
+	ModuleSource: "Sound source", ModuleDrum: "Drums", ModuleFilter: "Filter", ModuleEffect: "Effect",
+	ModuleModulation: "Modulation", ModuleSequencer: "Sequencer and clock", ModuleMixer: "Mixer and VCA",
+	ModuleUtility: "Utility", ModuleConnection: "In and out",
+}
+
+// MaxModuleKinds is how many kinds one module can be.
+const MaxModuleKinds = 3
+
 // Permission says what may be done with a picture.
 type Permission string
 

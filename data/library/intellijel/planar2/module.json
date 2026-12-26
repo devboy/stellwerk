@@ -7,6 +7,11 @@
   "panelHeightMm": 128.5,
   "depthMm": 40,
   "description": "Joystick controller that records and plays back gestures, sends X and Y voltages, and mixes or pans four signals in vector fashion.",
+  "does": [
+    "connection",
+    "modulation",
+    "mixer"
+  ],
   "power": {
     "plus12Ma": 85,
     "minus12Ma": 32,

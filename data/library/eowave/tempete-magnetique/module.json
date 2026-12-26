@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 20,
   "description": "Four analog multimode filters in one module with several routing options and voltage control, for low-pass, band-pass and high-pass filtering of one or more signals.",
+  "does": [
+    "filter"
+  ],
   "power": {
     "plus12Ma": 250,
     "minus12Ma": 85,
