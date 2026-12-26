@@ -10,7 +10,7 @@ import type {
   SavedPatch,
 } from '../generated/contracts';
 import type { Workbench } from '../workbench/api';
-import { isOpenPatch, type PlacedPatch } from './model/savedPatch';
+import { cableCount, isOpenPatch, type PlacedPatch } from './model/savedPatch';
 import { isLocked, RACK_ID, savedPatches } from './model/workspace';
 import { sameBuild } from './model/build';
 import { rackFamilies, type RackFamily } from './model/racks';
@@ -27,7 +27,7 @@ import { useOutsideChange } from './store/useOutsideChange';
 import { usePlanningWorkspace } from './store/usePlanningWorkspace';
 
 /** What could not be placed when a patch was opened. */
-export type Leftovers = Omit<PlacedPatch, 'project'> & { patchName: string };
+export type Leftovers = Omit<PlacedPatch, 'project' | 'ops'> & { patchName: string };
 
 /** Everything that can be done with racks and saved patches, in words the sheets and keys share. */
 export type Planner = {
@@ -117,7 +117,7 @@ function heldRack(workspace: PlanningWorkspace) {
 export function usePlanner(workbench: Workbench): PlannerState {
   const store = usePlanningWorkspace(),
     { workspace } = store,
-    { document, project } = workbench;
+    { document, project, around } = workbench;
   const latest = useRef(workbench);
   latest.current = workbench;
   const openId = workspace?.versions.find(({ id }) => rackOfVersion(id) === document?.rack)?.id ?? RACK_ID;
@@ -138,8 +138,8 @@ export function usePlanner(workbench: Workbench): PlannerState {
   useDeletedElsewhere(latest, store, workspace, openId, shown.attempt);
   const changedOutside = useOutsideChange(workspace?.realRack);
   const openPatch = useMemo(
-    () => workspace && (savedPatches(workspace).findLast(saved => isOpenPatch(project, saved)) ?? null),
-    [workspace, project],
+    () => workspace && (savedPatches(workspace).findLast(saved => isOpenPatch(project, saved, around)) ?? null),
+    [workspace, project, around],
   );
 
   const createPlanner = (): Planner | null => {
@@ -158,7 +158,7 @@ export function usePlanner(workbench: Workbench): PlannerState {
       allowsWhileLocked,
       changedOutside,
       openPatch: openPatch ?? null,
-      unsavedCables: project.patch.connections.length > 0 && !openPatch,
+      unsavedCables: cableCount(project, around) > 0 && !openPatch,
       leftovers: leftovers.found,
       forgetLeftovers: leftovers.forget,
       ...rackActions(context, setTakenOver),

@@ -23,10 +23,11 @@ import (
 const (
 	// Format is the newest version of the file. A file says the oldest one that can say all of it, and from formatKinds on
 	// also what it holds.
-	Format      = 3
+	Format      = 4
 	formatPlain = 1
 	formatKinds = 2
 	formatDesks = 3
+	formatAway  = 4
 	// MaxBytes is the largest file.
 	MaxBytes   = 512 << 20
 	maxContent = 128 << 20
@@ -105,6 +106,9 @@ type contents struct {
 // formatOf is the oldest format that can say what the file holds, so that an older Stellwerk opens what it can and calls
 // the rest newer.
 func formatOf(a Archive) int {
+	if a.Kind == KindEverything && a.Workspace.HasAway() {
+		return formatAway
+	}
 	if a.Kind == KindDesk || len(a.Desks) > 0 {
 		return formatDesks
 	}

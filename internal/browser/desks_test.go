@@ -11,6 +11,7 @@ import (
 	"github.com/devboy/stellwerk/internal/contract"
 	"github.com/devboy/stellwerk/internal/desk"
 	"github.com/devboy/stellwerk/internal/planning"
+	"github.com/devboy/stellwerk/internal/project"
 )
 
 const octatrack = "elektron/octatrack-mkii"
@@ -250,4 +251,28 @@ func TestGearOnlyANewerStellwerkKnowsIsNamedAsThat(t *testing.T) {
 	if kindOf(err) != contract.Invalid || !bytes.Contains([]byte(err.Error()), []byte("newer Stellwerk")) {
 		t.Fatal(err)
 	}
+}
+
+func TestASavedPatchWithCablesToTheDeskAsksForANewerStellwerk(t *testing.T) {
+	core, k := withGear(t), newKept()
+	load(t, core, k, "")
+	listed := list(t, core, k)
+	patch := planning.SavedPatch{
+		ID: "patch-one", Name: "One", CreatedAt: "2026-01-01T00:00:00Z", UpdatedAt: "2026-01-01T00:00:00Z",
+		Patch: project.Patch{Connections: []project.Connection{}, Paths: []project.Path{}}, Modules: []planning.PatchedModule{},
+		Away: []planning.AwayCable{{
+			ID: "c", Jack: project.Endpoint{InstanceID: "vco", PortID: "out"},
+			Far: planning.FarEnd{Thing: "ot", Gear: octatrack, Port: "in-a", Name: "Octatrack MKII"},
+		}},
+	}
+	listed.Workspace.Patches = append(listed.Workspace.Patches, patch)
+	saved := must[contract.PlanningState](t, core, k, "savePlanning", contract.PlanningSave{Workspace: listed.Workspace, Revision: listed.Revision}, nil)
+	if got := list(t, core, k).Workspace.Patches[0].Away; !jsonEqual(t, got, patch.Away) || saved.Revision == listed.Revision {
+		t.Errorf("kept %+v", got)
+	}
+	file := must[contract.File](t, core, k, "saveEverything", contract.None{}, nil).Content
+	if !bytes.Contains(manifestOf(t, file), []byte(`"format":4`)) {
+		t.Error("an older Stellwerk would call the list damaged")
+	}
+	must[contract.None](t, core, newKept(), "openEverything", struct{}{}, map[string][]byte{"archive": file})
 }

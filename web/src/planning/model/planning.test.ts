@@ -32,12 +32,12 @@ const set = (project: Project, id: string, values: Record<string, number>): Proj
 
 test('a saved patch comes back exactly as it was', () => {
   const project = set(patched(cable('c1', 'a.out1', 'b.in1'), cable('c2', 'b.out1', 'c.in1')), 'a', { level: 3 });
-  const saved = JSON.parse(JSON.stringify(capturePatch(project)));
+  const saved = JSON.parse(JSON.stringify(capturePatch(project, null)));
   const other = clearPatch(set(project, 'b', { level: 1 }));
   assert.equal(other.patch.connections.length, 0);
-  assert.deepEqual(placePatch(other, saved), { project, missing: [], lostControls: [] });
-  assert.equal(placePatch(project, saved).project, project);
-  assert.ok(isOpenPatch(project, saved) && !isOpenPatch(other, saved));
+  assert.deepEqual(placePatch(other, saved, null), { project, ops: [], missing: [], lostControls: [] });
+  assert.equal(placePatch(project, saved, null).project, project);
+  assert.ok(isOpenPatch(project, saved, null) && !isOpenPatch(other, saved, null));
 });
 
 test('cables of a missing module or jack are named and left out', () => {
@@ -46,7 +46,7 @@ test('cables of a missing module or jack are named and left out', () => {
     cable('c2', 'b.out1', 'c.in1'),
     cable('c3', 'c.out1', 'd.in2'),
   );
-  const saved = capturePatch(project),
+  const saved = capturePatch(project, null),
     without = removeInstance(clearPatch(project), 'b');
   const fewerJacks = {
     ...without,
@@ -54,7 +54,7 @@ test('cables of a missing module or jack are named and left out', () => {
       item.id === 'def-d' ? { ...item, ports: item.ports.filter(({ id }) => id !== 'in2') } : item,
     ),
   };
-  const { project: next, missing } = placePatch(fewerJacks, saved);
+  const { project: next, missing } = placePatch(fewerJacks, saved, null);
   assert.deepEqual(next.patch.connections, []);
   assert.deepEqual(next.patch.paths[0]!.connectionIds, []);
   assert.deepEqual(
@@ -269,7 +269,7 @@ test('a comparison tells what is different about the case', () => {
 
 test('a saved control value that does not fit any more is left out and named', () => {
   const project = set(patched(cable('c1', 'a.out1', 'b.in1')), 'a', { level: 8 });
-  const saved = capturePatch(project);
+  const saved = capturePatch(project, null);
   const narrowed = {
     ...clearPatch(set(project, 'a', {})),
     definitions: project.definitions.map(item => ({
@@ -277,7 +277,7 @@ test('a saved control value that does not fit any more is left out and named', (
       controls: item.controls.map(control => (control.id === 'level' ? { ...control, min: 0, max: 5 } : control)),
     })),
   };
-  const { project: next, lostControls } = placePatch(narrowed, saved);
+  const { project: next, lostControls } = placePatch(narrowed, saved, null);
   assert.deepEqual(next.instances.find(item => item.id === 'a')!.values, {});
   assert.deepEqual(next.patch, project.patch);
   assert.equal(lostControls.length, 1);
