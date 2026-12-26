@@ -156,8 +156,9 @@ export function createHeldCable(createBody: () => CableBody): HeldCable {
     };
   };
   const take = (input: HeldCableInput & { hand: CableInHand }, before: Held | null): Held | null => {
-    const { project, hand, seats, animated } = input,
-      cable = heldCable(project, hand);
+    const { project, hand, seats, animated } = input;
+    // A new cable's first jack may be on another thing of the desk, which the project knows nothing of; its seat does.
+    const cable = hand.kind === 'new' ? { plugged: hand.from, color: hand.color } : heldCable(project, hand);
     if (!cable) return null;
     const anchor = pluggedSeat(hand, seats);
     if (cable.plugged && !anchor) return null;

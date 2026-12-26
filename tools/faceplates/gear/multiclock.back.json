@@ -1,0 +1,152 @@
+{
+  "variants": {
+    "e-rm/multiclock.back": {
+      "panel": "#1a1a1c",
+      "ink": "#d9dadd",
+      "dim": "#8a8c90",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "text": "channel 04",
+      "at": [27.2, 12.5],
+      "cap": 1.8,
+      "color": "$ink"
+    },
+    {
+      "line": [
+        [27.2, 14.2],
+        [27.2, 15.5]
+      ],
+      "color": "$ink",
+      "weight": 0.3
+    },
+    {
+      "text": "channel 03",
+      "at": [47.6, 12.5],
+      "cap": 1.8,
+      "color": "$ink"
+    },
+    {
+      "line": [
+        [47.6, 14.2],
+        [47.6, 15.5]
+      ],
+      "color": "$ink",
+      "weight": 0.3
+    },
+    {
+      "text": "channel 02",
+      "at": [67.9, 12.5],
+      "cap": 1.8,
+      "color": "$ink"
+    },
+    {
+      "line": [
+        [67.9, 14.2],
+        [67.9, 15.5]
+      ],
+      "color": "$ink",
+      "weight": 0.3
+    },
+    {
+      "text": "channel 01",
+      "at": [97.2, 12.5],
+      "cap": 1.8,
+      "color": "$ink"
+    },
+    {
+      "line": [
+        [88.3, 15.5],
+        [88.3, 12.5],
+        [89.2, 12.5]
+      ],
+      "color": "$ink",
+      "weight": 0.3
+    },
+    {
+      "line": [
+        [105.2, 12.5],
+        [106.1, 12.5],
+        [106.1, 15.5]
+      ],
+      "color": "$ink",
+      "weight": 0.3
+    },
+    {
+      "text": "INPUT",
+      "at": [146.5, 12.5],
+      "cap": 1.8,
+      "color": "$ink"
+    },
+    {
+      "line": [
+        [137.7, 15.5],
+        [137.7, 12.5],
+        [141.5, 12.5]
+      ],
+      "color": "$ink",
+      "weight": 0.3
+    },
+    {
+      "line": [
+        [151.5, 12.5],
+        [155.2, 12.5],
+        [155.2, 15.5]
+      ],
+      "color": "$ink",
+      "weight": 0.3
+    },
+    {
+      "text": "9V  DC",
+      "at": [198.8, 12.5],
+      "cap": 1.8,
+      "color": "$ink"
+    },
+    {
+      "box": [194.3, 14.8, 9, 10.4],
+      "fill": "#050506",
+      "color": "#050506",
+      "radius": 0.6
+    },
+    {
+      "ring": [198.8, 20.0],
+      "r": 2.8,
+      "color": "$dim",
+      "weight": 0.6
+    },
+    {
+      "ring": [198.8, 20.0],
+      "r": 1.0,
+      "color": "$dim",
+      "weight": 0.6
+    },
+    {
+      "box": [195.2, 26.2, 7.2, 4],
+      "fill": "#030304",
+      "color": "$dim",
+      "radius": 0.5
+    },
+    {
+      "text": "I",
+      "at": [193.9, 28.5],
+      "cap": 1.8,
+      "color": "$ink"
+    },
+    {
+      "text": "O",
+      "at": [204.1, 28.5],
+      "cap": 1.8,
+      "color": "$ink"
+    }
+  ]
+}

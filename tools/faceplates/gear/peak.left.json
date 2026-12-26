@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "novation/peak.left": {
+      "panel": "#2b2d31",
+      "ink": "#eef0f2",
+      "field": "#0c0d0f",
+      "blue": "#38b5e4",
+      "base": "#1f6fae",
+      "wood": "#62402d",
+      "inlay": "#141518",
+      "hole": "#0b0b0d",
+      "metal": "#9a9da2",
+      "finish": "powder"
+    }
+  },
+  "maker": "NOVATION",
+  "name": "PEAK",
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "print": [
+    {
+      "box": [0, 0, 233, 45],
+      "fill": "$wood",
+      "color": "$wood"
+    },
+    {
+      "box": [30, 14, 173, 15],
+      "fill": "$inlay",
+      "radius": 1.5,
+      "color": "$inlay"
+    },
+    {
+      "box": [14, 45, 205, 3.5],
+      "fill": "$base",
+      "color": "$base"
+    },
+    {
+      "text": "NOVATION",
+      "at": [116.5, 23.7],
+      "cap": 4,
+      "length": 28
+    }
+  ]
+}

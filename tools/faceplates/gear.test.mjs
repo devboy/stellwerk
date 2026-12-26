@@ -40,3 +40,31 @@ test('what is printed upside down on a back is upright once that is folded up', 
   const [upright] = mirrored({ print: [{ text: 'IN', at: [30, 8], align: 'start' }] }, 100).print;
   assert.deepEqual([upright.at, upright.rotate, upright.align], [[70, 8], undefined, 'end']);
 });
+
+test('a keyboard is drawn with every key, and lettering that runs into it is told', () => {
+  const definition = {
+    id: 'a/b.top',
+    manufacturer: 'A',
+    model: 'B',
+    hp: 80,
+    panelHeightMm: 200,
+    ports: [],
+    controls: [],
+    screws: [],
+    keyboard: { first: 'C', keys: 25, x: 30, y: 60, widthMm: 330, whiteMm: 145, blackMm: 90, whiteColor: '#fffff1' },
+  };
+  const { svg, bare, issues } = compose(definition, {
+    title: false,
+    sign: false,
+    print: [
+      { text: 'ON THE KEYS', at: [100, 100], cap: 3, length: 20 },
+      { text: 'ABOVE', at: [100, 40], cap: 3, length: 12 },
+    ],
+  });
+  assert.equal(svg.split('#fffff1').length - 1, 15);
+  assert.ok(!bare.includes('#fffff1'));
+  assert.deepEqual(
+    issues.map(issue => issue.replace(/ at [\d. ]+/, ' ')),
+    ['"ON THE KEYS" runs into the keyboard'],
+  );
+});

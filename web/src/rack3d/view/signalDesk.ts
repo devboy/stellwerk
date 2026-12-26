@@ -65,7 +65,7 @@ export function createSignalDesk({
   /** Its top as one looks down on it, with the back folded out flat behind it, so that every jack is in one picture. */
   const device = (id: string, unit: GearUnit, gear: Gear, values: Values): MovablePart => {
     const { body } = gear,
-      { topY, backZ } = standOf(body, gear.size.depthMm),
+      { topY, backZ } = standOf(gear),
       size = { width: body.widthMm, height: topDepthMm(body) + body.heightMm };
     const panel = new THREE.Matrix4()
       .makeBasis(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 1, 0))

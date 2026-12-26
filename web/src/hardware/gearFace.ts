@@ -31,6 +31,10 @@ export const gearControls = (gear: Gear): readonly Control[] => caseSides(gear).
 export const topDepthMm = ({ depthMm, heightMm, frontHeightMm = heightMm }: GearBody) =>
   Math.hypot(depthMm, heightMm - frontHeightMm);
 
+/** How far the keys of a device hang over its front edge. */
+export const overhangMm = ({ body, top: { keyboard } }: Pick<Gear, 'body' | 'top'>) =>
+  keyboard ? Math.max(0, keyboard.y + keyboard.whiteMm - topDepthMm(body)) : 0;
+
 /** The back in a mirror. What travels to the left travels to the right in it. */
 function mirrored(
   { ports, controls, screens = [], screwHeads = [], sockets = [], ...face }: GearFace,
@@ -60,7 +64,8 @@ function sizeOf(side: GearSide, body: GearBody): { width: number; height: number
   const { widthMm: width, depthMm, heightMm: height, frontHeightMm = height } = body;
   if (side === 'top') return { width, height: topDepthMm(body) };
   if (side === 'front') return { width, height: frontHeightMm };
-  return { width: side === 'left' || side === 'right' ? depthMm : width, height };
+  if (side === 'left' || side === 'right') return { width: depthMm, height: Math.max(height, frontHeightMm) };
+  return { width, height };
 }
 
 /** A side as the panel of a module, which is how everything that draws, builds and finds panels takes it. */
@@ -71,6 +76,7 @@ export function gearFace(gear: Gear, side: GearSide): Definition {
     screens = [],
     screwHeads = [],
     sockets = [],
+    keyboard,
     finish,
   } = side === 'raised' ? mirrored(gear.back, gear.body.widthMm) : gear[side]!;
   const { width, height } = sizeOf(side, gear.body);
@@ -87,6 +93,7 @@ export function gearFace(gear: Gear, side: GearSide): Definition {
     screens,
     screwHeads,
     sockets,
+    ...(keyboard && { keyboard }),
     // It is held by nothing one sees; a module would get the screws of its width.
     screws: [],
     sources: gear.sources,

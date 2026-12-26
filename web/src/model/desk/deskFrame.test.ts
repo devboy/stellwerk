@@ -32,7 +32,7 @@ test('the subwoofer meets no part of the smallest, a middle and the largest desk
       );
       assert.ok(Math.max(...apart) >= 30, `${width} x ${depth}: ${part.middle.join()} is in it`);
     }
-    assert.ok(x - SUBWOOFER.width / 2 > 250, 'right of the feet');
+    assert.equal(x, 0, 'in the middle');
     assert.ok(z < desk.minZ + depth / 2, 'in the back half, behind the knees');
   }
 });

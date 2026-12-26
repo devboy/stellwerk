@@ -79,6 +79,24 @@ test('depth warns only where both numbers are known', () => {
   project.case.limits = { moduleDepthMm: 80, depthAboveSupplyMm: 40 };
   const { tooDeep, notAboveSupply, unknown } = rackDepth(project);
   assert.deepEqual([tooDeep.map(({ depthMm }) => depthMm), notAboveSupply.length, unknown.length], [[90], 1, 1]);
+  // A shallow part of the case takes less than the case does as a whole.
+  project.case.banks = [...new Set(project.case.rows.map(row => row.bankId))].map(id => ({
+    id,
+    label: 'Upright',
+    tiltDeg: 0,
+    xMm: 0,
+    yMm: 0,
+    zMm: 0,
+    wallDepthMm: 45,
+  }));
+  const shallow = rackDepth(project);
+  assert.deepEqual(
+    shallow.tooDeep.map(({ depthMm, limitMm }) => [depthMm, limitMm]),
+    [
+      [90, 45],
+      [50, 45],
+    ],
+  );
 });
 
 test('current is said in whole mA, rounded up', () => {

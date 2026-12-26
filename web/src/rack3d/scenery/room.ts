@@ -172,10 +172,10 @@ function roomMeshes(layout: WorkspaceLayout, finishes: Finishes): THREE.Group {
       ]),
     );
   // The back wall is symmetrical about the rack: absorbers, a timber line, a brick pier, a timber line.
-  absorber(back, 0, 2480, 1300, 1420);
+  // One panel from pier to pier: the pictures on it have no edge or seam behind them.
+  absorber(back, 0, BACK_PIERS.offset * 2 - BACK_PIERS.width + 12, 1500, 1330, 1);
   for (const side of [-1, 1]) {
     pier(back, side * BACK_PIERS.offset);
-    line(back, side * 1370);
     line(back, side * (BACK_PIERS.offset + 420));
   }
   for (const [group, sign] of [

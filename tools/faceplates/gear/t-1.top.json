@@ -1,0 +1,577 @@
+{
+  "variants": {
+    "torso-electronics/t-1.top": {
+      "panel": "#1b1b1c",
+      "ink": "#c9cacc",
+      "dim": "#77787b",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "text": "steps",
+      "at": [14.0, 32.3],
+      "cap": 2.0,
+      "color": "$ink",
+      "align": "start"
+    },
+    {
+      "text": "pulses",
+      "at": [47.0, 32.3],
+      "cap": 2.0,
+      "color": "$ink",
+      "align": "start"
+    },
+    {
+      "text": "rotate",
+      "at": [47.0, 36.3],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "cycles",
+      "at": [80.1, 32.3],
+      "cap": 2.0,
+      "color": "$ink",
+      "align": "start"
+    },
+    {
+      "text": "division",
+      "at": [113.1, 32.3],
+      "cap": 2.0,
+      "color": "$ink",
+      "align": "start"
+    },
+    {
+      "text": "velocity",
+      "at": [146.1, 32.3],
+      "cap": 2.0,
+      "color": "$ink",
+      "align": "start"
+    },
+    {
+      "text": "probability",
+      "at": [146.1, 36.3],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "sustain",
+      "at": [179.1, 32.3],
+      "cap": 2.0,
+      "color": "$ink",
+      "align": "start"
+    },
+    {
+      "text": "pitch",
+      "at": [212.1, 32.3],
+      "cap": 2.0,
+      "color": "$ink",
+      "align": "start"
+    },
+    {
+      "text": "harmony",
+      "at": [212.1, 36.3],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "length",
+      "at": [245.2, 32.3],
+      "cap": 2.0,
+      "color": "$ink",
+      "align": "start"
+    },
+    {
+      "text": "quantize",
+      "at": [245.2, 36.3],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "tempo",
+      "at": [278.2, 32.3],
+      "cap": 2.0,
+      "color": "$ink",
+      "align": "start"
+    },
+    {
+      "text": "repeats",
+      "at": [14.0, 59.3],
+      "cap": 2.0,
+      "color": "$ink",
+      "align": "start"
+    },
+    {
+      "text": "ramp",
+      "at": [14.0, 63.3],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "time",
+      "at": [47.0, 59.3],
+      "cap": 2.0,
+      "color": "$ink",
+      "align": "start"
+    },
+    {
+      "text": "pace",
+      "at": [47.0, 63.3],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "voicing",
+      "at": [80.1, 59.3],
+      "cap": 2.0,
+      "color": "$ink",
+      "align": "start"
+    },
+    {
+      "text": "style",
+      "at": [80.1, 63.3],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "range",
+      "at": [113.1, 59.3],
+      "cap": 2.0,
+      "color": "$ink",
+      "align": "start"
+    },
+    {
+      "text": "phrase",
+      "at": [113.1, 63.3],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "accent",
+      "at": [146.1, 59.3],
+      "cap": 2.0,
+      "color": "$ink",
+      "align": "start"
+    },
+    {
+      "text": "groove",
+      "at": [146.1, 63.3],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "timing",
+      "at": [179.1, 59.3],
+      "cap": 2.0,
+      "color": "$ink",
+      "align": "start"
+    },
+    {
+      "text": "delay",
+      "at": [179.1, 63.3],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "scale",
+      "at": [212.1, 59.3],
+      "cap": 2.0,
+      "color": "$ink",
+      "align": "start"
+    },
+    {
+      "text": "root",
+      "at": [212.1, 63.3],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "channel",
+      "at": [245.2, 59.3],
+      "cap": 2.0,
+      "color": "$ink",
+      "align": "start"
+    },
+    {
+      "text": "output",
+      "at": [245.2, 63.3],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "random",
+      "at": [278.2, 59.3],
+      "cap": 2.0,
+      "color": "$ink",
+      "align": "start"
+    },
+    {
+      "text": "rate",
+      "at": [278.2, 63.3],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "line": [
+        [13, 12],
+        [135.8, 12]
+      ],
+      "color": "$dim",
+      "weight": 0.3
+    },
+    {
+      "text": "shape",
+      "at": [13, 14.6],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "line": [
+        [145, 12],
+        [201.8, 12]
+      ],
+      "color": "$dim",
+      "weight": 0.3
+    },
+    {
+      "text": "groove",
+      "at": [145, 14.6],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "line": [
+        [211, 12],
+        [233, 12]
+      ],
+      "color": "$dim",
+      "weight": 0.3
+    },
+    {
+      "text": "tonal",
+      "at": [211, 14.6],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "line": [
+        [244, 12],
+        [291.3, 12]
+      ],
+      "color": "$dim",
+      "weight": 0.3
+    },
+    {
+      "text": "setup",
+      "at": [244, 14.6],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "/1",
+      "at": [28.6, 82.9],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "/2",
+      "at": [50.6, 82.9],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "/4",
+      "at": [72.7, 82.9],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "/8",
+      "at": [94.6, 82.9],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "/16",
+      "at": [116.8, 82.9],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "/32",
+      "at": [138.7, 82.9],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "/64",
+      "at": [160.8, 82.9],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "/3",
+      "at": [72.7, 102.9],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "/6",
+      "at": [94.6, 102.9],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "/12",
+      "at": [116.8, 102.9],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "/24",
+      "at": [138.7, 102.9],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "/48",
+      "at": [160.8, 102.9],
+      "cap": 2.0,
+      "color": "$dim",
+      "align": "start"
+    },
+    {
+      "text": "chrom",
+      "at": [30.6, 93.9],
+      "cap": 2.0,
+      "color": "$dim",
+      "rotate": -90
+    },
+    {
+      "text": "major",
+      "at": [52.6, 93.9],
+      "cap": 2.0,
+      "color": "$dim",
+      "rotate": -90
+    },
+    {
+      "text": "minor",
+      "at": [74.7, 93.9],
+      "cap": 2.0,
+      "color": "$dim",
+      "rotate": -90
+    },
+    {
+      "text": "penta",
+      "at": [96.6, 93.9],
+      "cap": 2.0,
+      "color": "$dim",
+      "rotate": -90
+    },
+    {
+      "text": "hira",
+      "at": [118.8, 93.9],
+      "cap": 2.0,
+      "color": "$dim",
+      "rotate": -90
+    },
+    {
+      "text": "iwato",
+      "at": [140.7, 93.9],
+      "cap": 2.0,
+      "color": "$dim",
+      "rotate": -90
+    },
+    {
+      "text": "tetra",
+      "at": [162.8, 93.9],
+      "cap": 2.0,
+      "color": "$dim",
+      "rotate": -90
+    },
+    {
+      "text": "user",
+      "at": [184.8, 93.9],
+      "cap": 2.0,
+      "color": "$dim",
+      "rotate": -90
+    },
+    {
+      "line": [
+        [13.0, 85.9],
+        [20.0, 85.9]
+      ],
+      "color": "$dim",
+      "weight": 0.3
+    },
+    {
+      "line": [
+        [13.0, 105.9],
+        [20.0, 105.9]
+      ],
+      "color": "$dim",
+      "weight": 0.3
+    },
+    {
+      "line": [
+        [101.2, 85.9],
+        [108.2, 85.9]
+      ],
+      "color": "$dim",
+      "weight": 0.3
+    },
+    {
+      "line": [
+        [101.2, 105.9],
+        [108.2, 105.9]
+      ],
+      "color": "$dim",
+      "weight": 0.3
+    },
+    {
+      "text": "copy",
+      "at": [272.8, 73.9],
+      "cap": 2.0,
+      "color": "$dim",
+      "rotate": -90
+    },
+    {
+      "line": [
+        [271.8, 78.4],
+        [271.8, 83.9]
+      ],
+      "color": "$dim",
+      "weight": 0.3
+    },
+    {
+      "text": "ctrl",
+      "at": [294.7, 73.9],
+      "cap": 2.0,
+      "color": "$ink",
+      "rotate": -90
+    },
+    {
+      "line": [
+        [293.7, 78.4],
+        [293.7, 83.9]
+      ],
+      "color": "$dim",
+      "weight": 0.3
+    },
+    {
+      "text": "save",
+      "at": [228.7, 93.9],
+      "cap": 2.0,
+      "color": "$dim",
+      "rotate": -90
+    },
+    {
+      "line": [
+        [227.7, 98.4],
+        [227.7, 103.9]
+      ],
+      "color": "$dim",
+      "weight": 0.3
+    },
+    {
+      "text": "select",
+      "at": [250.7, 93.9],
+      "cap": 2.0,
+      "color": "$dim",
+      "rotate": -90
+    },
+    {
+      "line": [
+        [249.7, 98.4],
+        [249.7, 103.9]
+      ],
+      "color": "$dim",
+      "weight": 0.3
+    },
+    {
+      "text": "clear",
+      "at": [255.0, 86.5],
+      "cap": 2.0,
+      "color": "$ink",
+      "align": "start"
+    },
+    {
+      "text": "bank",
+      "at": [210.9, 106.8],
+      "cap": 2.0,
+      "color": "$ink",
+      "align": "start"
+    },
+    {
+      "text": "pattern",
+      "at": [232.9, 106.8],
+      "cap": 2.0,
+      "color": "$ink",
+      "align": "start"
+    },
+    {
+      "text": "temp",
+      "at": [255.0, 106.8],
+      "cap": 2.0,
+      "color": "$ink",
+      "align": "start"
+    },
+    {
+      "text": "mute",
+      "at": [276.9, 106.8],
+      "cap": 2.0,
+      "color": "$ink",
+      "align": "start"
+    },
+    {
+      "shape": [
+        [227, 70.4],
+        [229.6, 72],
+        [227, 73.6]
+      ],
+      "color": "$ink"
+    },
+    {
+      "box": [227, 75.2, 2.8, 2.8],
+      "color": "$ink",
+      "weight": 0.4
+    }
+  ]
+}

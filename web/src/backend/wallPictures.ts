@@ -22,6 +22,9 @@ async function ownFolder(): Promise<WallPicture[]> {
   return names.map(name => ({ name, url: folder + encodeURIComponent(name), group: groupByName(name), own: true }));
 }
 
+/** Whether the list hangs any picture in this group. */
+export const listedInGroup = (group: string) => __WALL_PICTURES__.some(picture => picture.group === group);
+
 /** In the order they are hung: the listed ones, then the user's own. */
 export async function wallPictures(): Promise<WallPicture[]> {
   const listed = __WALL_PICTURES__.map(({ file, ...hung }) => ({

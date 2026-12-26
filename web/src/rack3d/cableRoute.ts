@@ -4,15 +4,16 @@ import type { Obstacle } from './obstacles.ts';
 
 /**
  * What a plug sits on and which way that faces. With an `exit` it carries another plug on its back, so its own cable
- * leaves sideways in that direction. `onPlug` says that it sits on such a back itself, not in a jack of a panel.
+ * comes out of its top beside that one, on the side of the `exit`. `onPlug` says that it sits on such a back itself, not
+ * in a jack of a panel.
  */
 export type CableAnchor = {
   position: THREE.Vector3;
   normal: THREE.Vector3;
   exit?: THREE.Vector3;
   onPlug?: boolean;
-  /** Of a plug's tail that leaves sideways: the way out of the panel, towards which its cable rises later. */
-  rise?: THREE.Vector3;
+  /** Of a plug's tail: how far its cable has to go straight on before it may bend. */
+  lead?: number;
   /** What the jack takes, as a port says it; a 3.5 mm jack says nothing. */
   socket?: Port['socket'];
 };
@@ -45,17 +46,13 @@ function archBetween(start: CableAnchor, end: CableAnchor, span: number, rise: n
   ).getSpacedPoints(POINTS - 1);
 }
 
-/** How far a cable that leaves a plug sideways stays flat, in the direction of its relief. */
-export const FLAT_MM = 20;
-
-/** Where a tail that leaves sideways begins to rise, and the flat way there. */
-function flatStart(tail: CableAnchor) {
-  if (!tail.rise) return { flat: [], from: tail };
-  const at = (out: number) => tail.position.clone().addScaledVector(tail.normal, out);
+/** Where a cable may begin to bend, and the straight way there. */
+function straightStart(tail: CableAnchor) {
+  if (!tail.lead) return { straight: [], from: tail };
+  const at = (along: number) => tail.position.clone().addScaledVector(tail.normal, along);
   return {
-    flat: [tail.position, at(FLAT_MM / 2)],
-    // It goes on the way it came, so that nothing kinks, and its weight bends it from there.
-    from: { position: at(FLAT_MM), normal: tail.normal, rise: tail.rise },
+    straight: [tail.position, at(tail.lead / 2)],
+    from: { position: at(tail.lead), normal: tail.normal },
   };
 }
 
@@ -71,9 +68,13 @@ export function routeCable(
   obstacles: readonly Obstacle[],
   looseness = 0,
 ): THREE.Vector3[] {
-  const first = flatStart(start),
-    last = flatStart(end);
-  return [...first.flat, ...hang(first.from, last.from, routeIndex, obstacles, looseness), ...last.flat.reverse()];
+  const first = straightStart(start),
+    last = straightStart(end);
+  return [
+    ...first.straight,
+    ...hang(first.from, last.from, routeIndex, obstacles, looseness),
+    ...last.straight.reverse(),
+  ];
 }
 
 function hang(
@@ -86,11 +87,10 @@ function hang(
   const span = start.position.distanceTo(end.position);
   const clearance = CABLE_CLEARANCE + (routeIndex % STACKING.layers) * STACKING.step;
   const slack = 20 + Math.min(60, span * 0.1) + (routeIndex % 5) * 6 + span * looseness;
-  // A short cable arches from jack to jack; one that left sideways would loop over the knobs, so it sags instead.
-  if (span < ARCH_SPAN && !start.rise && !end.rise) return archBetween(start, end, span, clearance);
+  if (span < ARCH_SPAN) return archBetween(start, end, span, clearance);
   const length = span + slack;
   const segment = length / (POINTS - 1);
-  const handle = start.rise || end.rise ? 14 : Math.max(14, Math.min(130, span * 0.36 + 18));
+  const handle = Math.max(14, Math.min(130, span * 0.36 + 18));
   const curve = new THREE.CubicBezierCurve3(
     start.position,
     start.position.clone().addScaledVector(start.normal, handle),

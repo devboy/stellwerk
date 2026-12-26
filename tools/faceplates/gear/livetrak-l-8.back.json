@@ -1,0 +1,105 @@
+{
+  "variants": {
+    "zoom/livetrak-l-8.back": {
+      "panel": "#2a2b2e",
+      "ink": "#d9dadd",
+      "plate": "#47494e",
+      "groove": "#1e1f22",
+      "bar": "#9a9ca1",
+      "blue": "#39409f",
+      "dark": "#222326",
+      "black": "#101113",
+      "grey": "#b4b6ba",
+      "dim": "#85878d",
+      "orange": "#f08a24",
+      "green": "#63b53a",
+      "red": "#d3232f",
+      "amber": "#8d7430",
+      "edge": "#55575b",
+      "finish": "satin"
+    }
+  },
+  "maker": "ZOOM",
+  "name": "LiveTrak L-8",
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 600
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [32.0, 20.6, 204.7, 32.7],
+      "radius": 8,
+      "color": "$edge"
+    },
+    {
+      "text": "POWER",
+      "at": [103.1, 34.1],
+      "cap": 1.8,
+      "length": 6.7
+    },
+    {
+      "text": "ON",
+      "at": [96.7, 48.3],
+      "cap": 1.5,
+      "length": 2.2
+    },
+    {
+      "text": "OFF",
+      "at": [110.2, 48.3],
+      "cap": 1.5,
+      "length": 3.3
+    },
+    {
+      "box": [132.2, 32.0, 36.3, 24.2],
+      "fill": "$dark",
+      "radius": 2,
+      "color": "$dark"
+    },
+    {
+      "box": [140.0, 37.0, 17.8, 4.2],
+      "fill": "$black",
+      "radius": 1,
+      "color": "$black"
+    },
+    {
+      "text": "SD CARD",
+      "at": [150.0, 49.8],
+      "cap": 2.0,
+      "length": 10.4
+    },
+    {
+      "box": [179.1, 42.3, 7.2, 3.6],
+      "fill": "$black",
+      "radius": 1.6,
+      "color": "$black"
+    },
+    {
+      "text": "LOCK",
+      "at": [182.7, 39.8],
+      "cap": 1.5,
+      "length": 4.4
+    },
+    {
+      "text": "ZOOM",
+      "at": [135.1, 14.9],
+      "cap": 4.0,
+      "length": 17,
+      "weight": 700
+    },
+    {
+      "box": [67.5, 56.2, 13.5, 7.8],
+      "fill": "$black",
+      "radius": 2,
+      "color": "$black"
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "variants": {
+    "oto/bim.top": {
+      "panel": "#2f3c30",
+      "ink": "#3cc7ff",
+      "accent": "#3cc7ff",
+      "black": "#1c1b19",
+      "slot": "#0e110d",
+      "soft": "#9a9c96",
+      "finish": "powder"
+    }
+  },
+  "title": {
+    "at": [104, 7],
+    "cap": 2.6,
+    "color": "$accent"
+  },
+  "sign": {
+    "at": [127, 7],
+    "cap": 2.2,
+    "length": 24
+  },
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 40.8,
+      "y": 100.5,
+      "d": 1.7,
+      "color": "#34363c"
+    },
+    {
+      "x": 49.9,
+      "y": 100.5,
+      "d": 1.7,
+      "color": "#34363c"
+    },
+    {
+      "x": 59.0,
+      "y": 100.5,
+      "d": 1.7,
+      "color": "#34363c"
+    },
+    {
+      "x": 68.2,
+      "y": 100.5,
+      "d": 1.7,
+      "color": "#34363c"
+    },
+    {
+      "x": 77.3,
+      "y": 100.5,
+      "d": 1.7,
+      "color": "#34363c"
+    },
+    {
+      "x": 86.5,
+      "y": 100.5,
+      "d": 1.7,
+      "color": "#34363c"
+    },
+    {
+      "x": 95.6,
+      "y": 100.5,
+      "d": 1.7,
+      "color": "#34363c"
+    },
+    {
+      "x": 104.7,
+      "y": 100.5,
+      "d": 1.7,
+      "color": "#34363c"
+    },
+    {
+      "x": 40.8,
+      "y": 106.1,
+      "d": 1.7,
+      "color": "#34363c"
+    },
+    {
+      "x": 49.9,
+      "y": 106.1,
+      "d": 1.7,
+      "color": "#34363c"
+    },
+    {
+      "x": 59.0,
+      "y": 106.1,
+      "d": 1.7,
+      "color": "#34363c"
+    },
+    {
+      "x": 68.2,
+      "y": 106.1,
+      "d": 1.7,
+      "color": "#34363c"
+    },
+    {
+      "x": 77.3,
+      "y": 106.1,
+      "d": 1.7,
+      "color": "#34363c"
+    },
+    {
+      "x": 86.5,
+      "y": 106.1,
+      "d": 1.7,
+      "color": "#34363c"
+    },
+    {
+      "x": 95.6,
+      "y": 106.1,
+      "d": 1.7,
+      "color": "#34363c"
+    },
+    {
+      "x": 104.7,
+      "y": 106.1,
+      "d": 1.7,
+      "color": "#34363c"
+    }
+  ],
+  "print": [
+    {
+      "box": [15.35, 15.05, 33.1, 33.1],
+      "fill": "$accent",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "box": [55.85, 15.05, 33.1, 33.1],
+      "fill": "$accent",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "box": [55.85, 55.85, 33.1, 33.1],
+      "fill": "$accent",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "box": [96.45, 55.85, 33.1, 33.1],
+      "fill": "$accent",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "text": "DELAY",
+      "at": [17.15, 45.2],
+      "cap": 2.2,
+      "align": "start",
+      "color": "$black"
+    },
+    {
+      "text": "F-BACK",
+      "at": [57.65, 45.2],
+      "cap": 2.2,
+      "align": "start",
+      "color": "$black"
+    },
+    {
+      "text": "MIX",
+      "at": [98.25, 45.4],
+      "cap": 2.2,
+      "align": "start",
+      "color": "$accent"
+    },
+    {
+      "text": "DATA",
+      "at": [17.15, 85.9],
+      "cap": 2.2,
+      "align": "start",
+      "color": "$accent"
+    },
+    {
+      "text": "RATE",
+      "at": [57.65, 85.7],
+      "cap": 2.2,
+      "align": "start",
+      "color": "$black"
+    },
+    {
+      "text": "DEPTH",
+      "at": [98.25, 85.7],
+      "cap": 2.2,
+      "align": "start",
+      "color": "$black"
+    },
+    {
+      "text": "ACTIVE",
+      "at": [21.8, 113.1],
+      "cap": 2.2,
+      "color": "$accent"
+    },
+    {
+      "text": "PRESET",
+      "at": [123.0, 113.1],
+      "cap": 2.2,
+      "color": "$accent"
+    },
+    {
+      "text": "TAP",
+      "at": [21.8, 133.4],
+      "cap": 2.2,
+      "color": "$accent"
+    },
+    {
+      "text": "DIVISION",
+      "at": [42.0, 133.4],
+      "cap": 2.2,
+      "color": "$accent"
+    },
+    {
+      "text": "RANGE",
+      "at": [42.0, 136.8],
+      "cap": 2.2,
+      "color": "$accent"
+    },
+    {
+      "text": "FX TYPE",
+      "at": [62.3, 133.4],
+      "cap": 2.2,
+      "color": "$accent"
+    },
+    {
+      "text": "IN GAIN",
+      "at": [62.3, 136.8],
+      "cap": 2.2,
+      "color": "$accent"
+    },
+    {
+      "text": "FILTERS",
+      "at": [82.5, 133.4],
+      "cap": 2.2,
+      "color": "$accent"
+    },
+    {
+      "text": "F-BACK",
+      "at": [82.5, 136.8],
+      "cap": 2.2,
+      "color": "$accent"
+    },
+    {
+      "text": "OFFSET",
+      "at": [102.7, 133.4],
+      "cap": 2.2,
+      "color": "$accent"
+    },
+    {
+      "text": "LFO",
+      "at": [102.7, 136.8],
+      "cap": 2.2,
+      "color": "$accent"
+    },
+    {
+      "text": "FREEZE",
+      "at": [123.0, 133.4],
+      "cap": 2.2,
+      "color": "$accent"
+    }
+  ]
+}
