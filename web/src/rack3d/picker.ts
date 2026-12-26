@@ -27,9 +27,11 @@ const BEATS_A_KNOB = 0.4;
 
 type LocalRay = { origin: THREE.Vector3; direction: THREE.Vector3 };
 
-function roundVolumeDistance({ origin: o, direction: d }: LocalRay, x: number, y: number, volume: SiteVolume): number {
+type Place = Pick<PanelSite, 'x' | 'y' | 'base'>;
+
+function roundVolumeDistance({ origin: o, direction: d }: LocalRay, { x, y, base }: Place, volume: SiteVolume): number {
   const radius = volume.width / 2,
-    top = PANEL_FRONT_Z + volume.depth;
+    top = base + volume.depth;
   const ox = o.x - x,
     oy = o.y - y;
   const toTop = (top - o.z) / d.z;
@@ -41,10 +43,10 @@ function roundVolumeDistance({ origin: o, direction: d }: LocalRay, x: number, y
   if (discriminant < 0) return Infinity;
   const t = (-b - Math.sqrt(discriminant)) / a,
     z = o.z + d.z * t;
-  return t > 0 && z >= PANEL_FRONT_Z && z <= top ? t : Infinity;
+  return t > 0 && z >= base && z <= top ? t : Infinity;
 }
 
-function boxVolumeDistance({ origin: o, direction: d }: LocalRay, x: number, y: number, volume: SiteVolume): number {
+function boxVolumeDistance({ origin: o, direction: d }: LocalRay, { x, y, base }: Place, volume: SiteVolume): number {
   let near = 0,
     far = Infinity;
   // The ray as the box sees it. Panel space has Y up, so the turn goes the other way round.
@@ -54,7 +56,7 @@ function boxVolumeDistance({ origin: o, direction: d }: LocalRay, x: number, y: 
   for (const [origin, direction, low, high] of [
     [ox, dx, -volume.width / 2, volume.width / 2],
     [oy, dy, -volume.height / 2, volume.height / 2],
-    [o.z, d.z, PANEL_FRONT_Z, PANEL_FRONT_Z + volume.depth],
+    [o.z, d.z, base, base + volume.depth],
   ] as const) {
     if (Math.abs(direction) < 1e-12) {
       if (origin < low || origin > high) return Infinity;
@@ -80,11 +82,14 @@ function boxVolumeDistance({ origin: o, direction: d }: LocalRay, x: number, y: 
   return near;
 }
 
-/** Whether the ray meets the panel inside the outline drawn around a part. */
-function takes({ outlines }: PickPanel, { kind, id }: PanelSite, { origin: o, direction: d }: LocalRay): boolean {
+const volumeDistance = (ray: LocalRay, place: Place, volume: SiteVolume) =>
+  (volume.shape === 'round' ? roundVolumeDistance : boxVolumeDistance)(ray, place, volume);
+
+/** Whether the ray meets the ground inside the outline drawn around a part. */
+function takes({ outlines }: PickPanel, { kind, id, base }: PanelSite, { origin: o, direction: d }: LocalRay): boolean {
   const own = outlines[kind === 'port' ? 'ports' : 'controls'].get(id);
   if (!own) return false;
-  const t = (PANEL_FRONT_Z - o.z) / d.z,
+  const t = (base - o.z) / d.z,
     x = o.x + d.x * t - own.xMm,
     y = o.y + d.y * t + own.yMm;
   // Panel space has Y up, outlines measure downwards.
@@ -171,7 +176,7 @@ export function createPicker(): Picker {
       entries = panels.map(panel => ({
         panel,
         inverse: new THREE.Matrix4(),
-        tallest: Math.max(0, ...panel.sites.map(({ volume }) => volume?.depth ?? 0)),
+        tallest: Math.max(0, ...panel.sites.map(({ base, volume }) => base - PANEL_FRONT_Z + (volume?.depth ?? 0))),
       }));
       picker.refreshTransforms();
     },
@@ -211,7 +216,8 @@ export function createPicker(): Picker {
           x = o.x + d.x * t,
           y = o.y + d.y * t;
         if (t > 0 && x >= 0 && x <= panel.width && y <= 0 && y >= -panel.height) meet(panel, t * unit);
-        for (const { x: siteX, y: siteY, volume } of panel.sites) {
+        for (const site of panel.sites) {
+          const { volume } = site;
           if (!volume) continue;
           const around = {
             ...volume,
@@ -219,10 +225,7 @@ export function createPicker(): Picker {
             height: volume.height + gap.part * 2,
             depth: volume.depth + gap.part,
           };
-          meet(
-            panel,
-            (volume.shape === 'round' ? roundVolumeDistance : boxVolumeDistance)(local, siteX, siteY, around) * unit,
-          );
+          meet(panel, volumeDistance(local, site, around) * unit);
         }
       }
       return first;
@@ -259,19 +262,13 @@ export function createPicker(): Picker {
         if (!comesNear(entry, margin)) continue;
         for (const site of panel.sites) {
           if (site.volume) {
-            const distance =
-              (site.volume.shape === 'round' ? roundVolumeDistance : boxVolumeDistance)(
-                local,
-                site.x,
-                site.y,
-                site.volume,
-              ) * unit;
+            const distance = volumeDistance(local, site, site.volume) * unit;
             if (distance < (direct?.distance ?? Infinity) && !hidden(panel, distance))
               direct = { panel, site, distance, exact: true };
           }
           if (wanted === 'jacks' ? site.kind !== 'port' || direct?.site.kind === 'port' : direct) continue;
           if (!outlined && takes(panel, site, local)) {
-            const distance = ((PANEL_FRONT_Z - local.origin.z) / local.direction.z) * unit;
+            const distance = ((site.base - local.origin.z) / local.direction.z) * unit;
             if (!hidden(panel, distance)) {
               outlined = { panel, site, distance, exact: true };
               continue;
@@ -279,7 +276,7 @@ export function createPicker(): Picker {
           }
           const dx = site.x - local.origin.x,
             dy = site.y - local.origin.y,
-            dz = PANEL_FRONT_Z - local.origin.z;
+            dz = site.base - local.origin.z;
           const along = dx * local.direction.x + dy * local.direction.y + dz * local.direction.z;
           if (along <= 0) continue;
           const offset = Math.sqrt(Math.max(0, dx * dx + dy * dy + dz * dz - along * along)) * unit,

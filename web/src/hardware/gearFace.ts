@@ -60,7 +60,8 @@ function sizeOf(side: GearSide, body: GearBody): { width: number; height: number
   const { widthMm: width, depthMm, heightMm: height, frontHeightMm = height } = body;
   if (side === 'top') return { width, height: topDepthMm(body) };
   if (side === 'front') return { width, height: frontHeightMm };
-  return { width: side === 'left' || side === 'right' ? depthMm : width, height };
+  if (side === 'left' || side === 'right') return { width: depthMm, height: Math.max(height, frontHeightMm) };
+  return { width, height };
 }
 
 /** A side as the panel of a module, which is how everything that draws, builds and finds panels takes it. */

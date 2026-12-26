@@ -12,7 +12,7 @@ const CABLE_GAP = 2.4;
 /** Beside one part there may be the next, such as the ring around a double knob. */
 const PASSES = 4;
 
-type Part = { x: number; y: number; volume: SiteVolume };
+type Part = { x: number; y: number; base: number; volume: SiteVolume };
 /** `around` is the box in the world that nothing outside of can be in a part, which most points are. */
 type Panel = {
   around: THREE.Box3;
@@ -20,13 +20,14 @@ type Panel = {
   inverse: THREE.Matrix4;
   width: number;
   height: number;
-  tallest: number;
+  lowest: number;
+  highest: number;
   parts: readonly Part[];
 };
 
 /** Moves a point in panel space out of a part, over its top or past its side, whichever is nearer. */
-function pushOutOfPart(point: THREE.Vector3, { x, y, volume }: Part): boolean {
-  const top = PANEL_FRONT_Z + volume.depth + CABLE_GAP - point.z,
+function pushOutOfPart(point: THREE.Vector3, { x, y, base, volume }: Part): boolean {
+  const top = base + volume.depth + CABLE_GAP - point.z,
     dx = point.x - x,
     dy = point.y - y;
   if (top <= 0) return false;
@@ -62,11 +63,11 @@ function pushOutOfPart(point: THREE.Vector3, { x, y, volume }: Part): boolean {
 /** The knobs, faders and switches that stand out, each as a round pin, for whatever has to keep clear of them. */
 export function knobSolids(panels: Iterable<PickPanel>): Solid[] {
   return [...panels].flatMap(({ object, sites }) =>
-    sites.flatMap(({ kind, x, y, volume }) => {
+    sites.flatMap(({ kind, x, y, base, volume }) => {
       if (kind !== 'control' || !volume || volume.depth <= STANDS_OUT_MM) return [];
       return {
-        from: object.localToWorld(new THREE.Vector3(x, y, PANEL_FRONT_Z)),
-        to: object.localToWorld(new THREE.Vector3(x, y, PANEL_FRONT_Z + volume.depth)),
+        from: object.localToWorld(new THREE.Vector3(x, y, base)),
+        to: object.localToWorld(new THREE.Vector3(x, y, base + volume.depth)),
         radius: Math.min(volume.width, volume.height) / 2,
       };
     }),
@@ -77,14 +78,16 @@ export function knobSolids(panels: Iterable<PickPanel>): Solid[] {
 export function partSolids(panels: Iterable<PickPanel>): Obstacle {
   const solid: Panel[] = [];
   for (const { object, width, height, sites } of panels) {
-    const parts = sites.flatMap(({ kind, x, y, volume }) =>
-      kind === 'control' && volume && volume.depth > STANDS_OUT_MM ? [{ x, y, volume }] : [],
+    const parts = sites.flatMap(({ kind, x, y, base, volume }) =>
+      kind === 'control' && volume && volume.depth > STANDS_OUT_MM ? [{ x, y, base, volume }] : [],
     );
     if (!parts.length) continue;
-    const tallest = Math.max(...parts.map(({ volume }) => volume.depth));
+    // From the back of the panel, or as deep below it as the ground of a part.
+    const lowest = Math.min(...parts.map(({ base }) => base)) - PANEL_FRONT_Z,
+      highest = Math.max(...parts.map(({ base, volume }) => base + volume.depth)) + CABLE_GAP;
     const around = new THREE.Box3(
-      new THREE.Vector3(0, -height, 0),
-      new THREE.Vector3(width, 0, PANEL_FRONT_Z + tallest + CABLE_GAP),
+      new THREE.Vector3(0, -height, lowest),
+      new THREE.Vector3(width, 0, highest),
     ).applyMatrix4(object.matrixWorld);
     solid.push({
       around,
@@ -92,7 +95,8 @@ export function partSolids(panels: Iterable<PickPanel>): Obstacle {
       inverse: object.matrixWorld.clone().invert(),
       width,
       height,
-      tallest,
+      lowest,
+      highest,
       parts,
     });
   }
@@ -105,7 +109,8 @@ export function partSolids(panels: Iterable<PickPanel>): Obstacle {
         inverse,
         width,
         height,
-        tallest,
+        lowest,
+        highest,
         parts,
       } of solid) {
         if (
@@ -118,14 +123,7 @@ export function partSolids(panels: Iterable<PickPanel>): Obstacle {
         )
           continue;
         local.set(point.x, point.y, point.z).applyMatrix4(inverse);
-        if (
-          local.z < 0 ||
-          local.z > PANEL_FRONT_Z + tallest + CABLE_GAP ||
-          local.x < 0 ||
-          local.x > width ||
-          local.y > 0 ||
-          local.y < -height
-        )
+        if (local.z < lowest || local.z > highest || local.x < 0 || local.x > width || local.y > 0 || local.y < -height)
           continue;
         let moved = false,
           inside = true;

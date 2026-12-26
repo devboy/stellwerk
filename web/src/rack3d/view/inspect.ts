@@ -39,7 +39,7 @@ export function inspectRack({ host, camera, cables, stand, panels, seats }: Insp
         site = panel?.sites.find(({ id }) => id === siteId);
       return panel && site
         ? at(
-            new THREE.Vector3(site.x, site.y, site.kind === 'port' ? site.seat : 3).applyMatrix4(
+            new THREE.Vector3(site.x, site.y, site.kind === 'port' ? site.seat : site.base).applyMatrix4(
               panel.object.matrixWorld,
             ),
           )

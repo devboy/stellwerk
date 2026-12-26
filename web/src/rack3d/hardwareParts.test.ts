@@ -420,3 +420,20 @@ test('the inner knob of a double one stands on the outer, however high that is',
   assert.equal(high, 9);
   assert.ok(Math.abs(onIt! - 9 - (inner! - outer!)) < 1e-9);
 });
+
+test('what stands in a sunk field stands on its floor, down to the pointer of a knob at its edge', () => {
+  const definition = {
+    ...definitionWith([{ diameterMm: 12 }, { kind: 'button', keycap: { widthMm: 11, heightMm: 11 } }]),
+    ports: [{ id: 'p', label: '', xMm: 20, yMm: 100, direction: 'in' }] as Port[],
+    screws: [],
+  };
+  const level = describePanelHardware(definition, instance),
+    sunk = describePanelHardware(definition, instance, x => (x < 21 ? 7 : 0));
+  const fall = (at: number) => level.parts[at]!.position[2] - sunk.parts[at]!.position[2];
+  level.parts.forEach(({ position: [x] }, index) =>
+    assert.ok(Math.abs(fall(index) - (x < 40 ? 7 : 0)) < 1e-9, `${index}`),
+  );
+  const [jack, knob, key] = sunk.sites;
+  assert.deepEqual([jack!.base, knob!.base, key!.base], [-4, -4, 3]);
+  assert.ok(jack!.kind === 'port' && jack.seat < 0);
+});

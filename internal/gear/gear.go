@@ -72,7 +72,7 @@ func validKinds(g Gear) error {
 type GearBody struct {
 	WidthMM float64 `json:"widthMm"`
 	DepthMM float64 `json:"depthMm"`
-	// HeightMM is that of the back, without the feet. FrontHeightMM is given where the top slopes down to the front.
+	// HeightMM is that of the back, without the feet. FrontHeightMM is given where the top slopes, down or up to the front.
 	HeightMM      float64 `json:"heightMm"`
 	FrontHeightMM float64 `json:"frontHeightMm,omitempty"`
 	// EdgeMM rounds every edge.
@@ -80,46 +80,95 @@ type GearBody struct {
 	FeetMM float64 `json:"feetMm,omitempty"`
 	Color  string  `json:"color"`
 	// Finish is what it is made of; without one it is painted.
-	Finish project.Finish `json:"finish,omitempty"`
-	Recess *GearRecess    `json:"recess,omitempty"`
+	Finish   project.Finish `json:"finish,omitempty"`
+	Recesses []GearRecess   `json:"recesses,omitempty"`
 }
 
-// GearRecess is a flat field sunk into sides of the case, the same distance from every edge of each.
+// GearRecess is a flat field sunk into one side of the case. Where a margin is none, the field runs out over that edge:
+// with a left and a right one only, a panel lies between two cheeks.
 type GearRecess struct {
-	Sides    []RecessSide `json:"sides"`
-	MarginMM float64      `json:"marginMm"`
-	DepthMM  float64      `json:"depthMm"`
-	// CornerMM rounds the corners of the field.
+	Side      RecessSide    `json:"side"`
+	MarginsMM RecessMargins `json:"marginsMm"`
+	DepthMM   float64       `json:"depthMm"`
+	// CornerMM rounds the corners of a field with a rim all round.
 	CornerMM float64 `json:"cornerMm,omitempty"`
 }
 
-// RecessSide is a side of the case, left and right as seen from the front.
+// RecessMargins are how far the field stays from the edges of its side, as someone looking at that sees them.
+type RecessMargins struct {
+	Top    float64 `json:"top,omitempty"`
+	Right  float64 `json:"right,omitempty"`
+	Bottom float64 `json:"bottom,omitempty"`
+	Left   float64 `json:"left,omitempty"`
+}
+
+// RecessSide is a side of the case that can have a field, left and right as seen from the front.
 type RecessSide string
 
 const (
+	RecessTop   RecessSide = "top"
 	RecessFront RecessSide = "front"
 	RecessLeft  RecessSide = "left"
 	RecessRight RecessSide = "right"
 )
 
-func (RecessSide) Values() []RecessSide { return []RecessSide{RecessFront, RecessLeft, RecessRight} }
+func (RecessSide) Values() []RecessSide {
+	return []RecessSide{RecessTop, RecessFront, RecessLeft, RecessRight}
+}
 
 const maxRecessMM = 10
 
-// fits reports whether the field leaves a rim and has room on the lowest side of the body.
+// open reports whether the field runs out over an edge.
+func (r GearRecess) open() bool {
+	m := r.MarginsMM
+	return min(m.Top, m.Right, m.Bottom, m.Left) == 0
+}
+
+// fits reports whether the field leaves its rims and has room on its side of the body, at the lowest end of that.
 func (r GearRecess) fits(b GearBody) bool {
-	for i, side := range r.Sides {
-		if !slices.Contains(side.Values(), side) || slices.Contains(r.Sides[:i], side) {
+	if !slices.Contains(r.Side.Values(), r.Side) {
+		return false
+	}
+	width, height := b.WidthMM, min(b.HeightMM, b.frontMM())
+	switch r.Side {
+	case RecessTop:
+		height = b.topMM()
+	case RecessLeft, RecessRight:
+		width = b.DepthMM
+	}
+	// A rim is wider than its rounding; one that stands alone is rounded on both sides.
+	least := b.EdgeMM
+	if r.open() {
+		least *= 2
+	}
+	m, rims := r.MarginsMM, 0
+	for _, margin := range []float64{m.Top, m.Right, m.Bottom, m.Left} {
+		if margin == 0 {
+			continue
+		}
+		if margin <= least {
+			return false
+		}
+		rims++
+	}
+	return rims > 0 && r.DepthMM > 0 && r.DepthMM <= maxRecessMM && r.CornerMM >= 0 && (r.CornerMM == 0 || !r.open()) &&
+		m.Left+m.Right+2*r.CornerMM < width && m.Top+m.Bottom+2*r.CornerMM < height
+}
+
+// validRecesses reports whether every field fits. One that runs out over an edge takes a piece of the sides beside it
+// away, so it is the only one.
+func (b GearBody) validRecesses() bool {
+	for i, r := range b.Recesses {
+		if !r.fits(b) || r.open() && len(b.Recesses) > 1 || slices.ContainsFunc(b.Recesses[:i], func(other GearRecess) bool { return other.Side == r.Side }) {
 			return false
 		}
 	}
-	room := min(b.WidthMM, b.DepthMM, b.frontMM())/2 - r.MarginMM
-	return len(r.Sides) > 0 && r.MarginMM > b.EdgeMM && r.DepthMM > 0 && r.DepthMM <= maxRecessMM && r.CornerMM >= 0 && r.CornerMM < room
+	return true
 }
 
 // GearFace is what a side of the case carries, measured from its top left corner as someone looking at it sees it: the
-// top and the front from the front, the back from behind, a side wall from beside. Where the top slopes down, a side wall
-// is measured from the height of the back.
+// top and the front from the front, the back from behind, a side wall from beside. Where the top slopes, a side wall
+// is measured from the height of its higher end.
 type GearFace struct {
 	Finish     string                `json:"finish"`
 	Ports      []project.Port        `json:"ports"`
@@ -159,7 +208,7 @@ func (g Gear) Face(side Side) project.Definition {
 	case Front:
 		height = g.Body.frontMM()
 	case Left, Right:
-		width = g.Body.DepthMM
+		width, height = g.Body.DepthMM, max(g.Body.HeightMM, g.Body.frontMM())
 	}
 	screens, screws := face.Screens, []project.PointMm{}
 	return project.Definition{
@@ -189,11 +238,11 @@ func (g Gear) Validate() error {
 	if g.Description == "" || len(g.Sources) == 0 {
 		return fmt.Errorf("%s says what it is and where its figures are from", g.ID)
 	}
-	if !(b.WidthMM > 0 && b.DepthMM > 0 && b.HeightMM > 0 && b.FrontHeightMM >= 0 && b.FrontHeightMM <= b.HeightMM && b.EdgeMM >= 0 && b.FeetMM >= 0) ||
-		2*b.EdgeMM > min(b.WidthMM, b.DepthMM, b.HeightMM) || !project.ValidHexColor(b.Color) || !b.Finish.Valid() || b.Recess != nil && !b.Recess.fits(b) {
+	if !(b.WidthMM > 0 && b.DepthMM > 0 && b.HeightMM > 0 && b.FrontHeightMM >= 0 && b.EdgeMM >= 0 && b.FeetMM >= 0) ||
+		2*b.EdgeMM > min(b.WidthMM, b.DepthMM, b.HeightMM, b.frontMM()) || !project.ValidHexColor(b.Color) || !b.Finish.Valid() || !b.validRecesses() {
 		return fmt.Errorf("%s has an impossible body", g.ID)
 	}
-	if s.WidthMM < b.WidthMM || s.DepthMM < b.DepthMM || s.HeightMM < b.HeightMM+b.FeetMM || s.WidthMM > 1000 || s.DepthMM > 1000 || s.HeightMM > 1000 {
+	if s.WidthMM < b.WidthMM || s.DepthMM < b.DepthMM || s.HeightMM < max(b.HeightMM, b.frontMM())+b.FeetMM || s.WidthMM > 1000 || s.DepthMM > 1000 || s.HeightMM > 1000 {
 		return fmt.Errorf("%s does not fit into its own size", g.ID)
 	}
 	ids := map[string]bool{}

@@ -4,7 +4,18 @@ import * as THREE from 'three';
 import type { GearBody } from '../../generated/contracts.ts';
 import type { CaseSide } from '../../hardware/gearFace.ts';
 import { PANEL_SURFACE_Z } from '../hardwareParts.ts';
-import { bodyGeometry, putSide, shadeGeometry, standOf, wallFrame, wallOutline } from './body.ts';
+import { extrusionBlocker } from '../rayBlockers.ts';
+import {
+  bodyGeometry,
+  profileOf,
+  putSide,
+  shadeGeometry,
+  shellBlocks,
+  sideFrame,
+  solidBlocks,
+  standOf,
+  wholeSide,
+} from './body.ts';
 
 const sloped: GearBody = {
   widthMm: 380,
@@ -65,36 +76,106 @@ test('each side faces outwards with its first corner where someone looking at it
   }
 });
 
-const inside = { ...sloped, recess: { sides: ['front', 'left'], marginMm: 6, depthMm: 2, cornerMm: 3 } } as GearBody & {
-  recess: NonNullable<GearBody['recess']>;
+const around = { top: 6, right: 6, bottom: 6, left: 6 },
+  field = { depthMm: 2, cornerMm: 3 };
+const inside: GearBody = {
+  ...sloped,
+  recesses: [
+    { ...field, side: 'front', marginsMm: around },
+    { ...field, side: 'left', marginsMm: { ...around, top: 9 } },
+  ],
 };
 
-/** How deep below the wall each point of a geometry lies that is over or in it, and where on it. */
-function below(geometry: THREE.BufferGeometry, wall: 'front' | 'left' | 'right') {
-  const into = wallFrame(wall, inside, stand).invert(),
+/** The points of a geometry as someone looking at this side has them: z is how far one lies out of it. */
+function seenFrom(side: CaseSide, geometry: THREE.BufferGeometry, body: GearBody) {
+  const into = sideFrame(side, body, standOf(body, size)).invert(),
     position = geometry.getAttribute('position');
   return Array.from({ length: position.count }, (_, index) =>
     new THREE.Vector3().fromBufferAttribute(position, index).applyMatrix4(into),
   );
 }
 
-test('a field is sunk into the walls that have one, with a rim as wide as said along the slope too', () => {
+test('a field is sunk into the sides that have one, as far from each edge as said, along the slope too', () => {
   const body = bodyGeometry(inside, stand);
-  for (const wall of ['front', 'left'] as const) {
-    const outline = wallOutline(wall, inside, stand),
-      floor = below(body, wall).filter(({ z }) => Math.abs(z + 2) < 1e-6);
-    assert.ok(floor.length > 3, wall);
-    const nearest = Math.min(
-      ...floor.flatMap(({ x, y }) =>
-        outline.map((from, index) => {
-          const to = outline[(index + 1) % outline.length]!;
-          return ((to.x - from.x) * (y - from.y) - (to.y - from.y) * (x - from.x)) / to.distanceTo(from);
-        }),
-      ),
+  for (const [side, top] of [
+    ['front', 6],
+    ['left', 9],
+  ] as const) {
+    const outline = wholeSide(side, inside, stand),
+      floor = seenFrom(side, body, inside).filter(({ z }) => Math.abs(z + 2) < 1e-6);
+    assert.ok(floor.length > 3, side);
+    const nearest = outline.map((from, index) => {
+      const to = outline[(index + 1) % outline.length]!;
+      return Math.min(
+        ...floor.map(
+          ({ x, y }) => ((to.x - from.x) * (y - from.y) - (to.y - from.y) * (x - from.x)) / to.distanceTo(from),
+        ),
+      );
+    });
+    nearest.forEach((margin, edge) =>
+      assert.ok(Math.abs(margin - (edge === 2 ? top : 6)) < 1e-4, `${side}: ${margin}`),
     );
-    assert.ok(Math.abs(nearest - 6) < 1e-4, `${wall}: ${nearest}`);
   }
-  assert.ok(!below(body, 'right').some(({ z }) => Math.abs(z + 2) < 1e-6));
+  assert.ok(!seenFrom('right', body, inside).some(({ z }) => Math.abs(z + 2) < 1e-6));
+});
+
+test('a panel between cheeks runs from edge to edge below them, and leaves nothing above it at the front and the back', () => {
+  const cheeks: GearBody = {
+    ...sloped,
+    recesses: [{ side: 'top', marginsMm: { left: 20, right: 20 }, depthMm: 7 }],
+  };
+  const out = sideFrame('top', cheeks, stand),
+    mesh = new THREE.Mesh(bodyGeometry(cheeks, stand));
+  /** How far below the top one meets the case, straight down at this place. */
+  const deep = (x: number, y: number) => {
+    const from = new THREE.Vector3(x, -y, 50).applyMatrix4(out),
+      down = new THREE.Vector3(0, 0, -1).transformDirection(out);
+    return new THREE.Raycaster(from, down).intersectObject(mesh)[0]!.distance - 50;
+  };
+  const length = Math.hypot(220, 39);
+  for (const y of [6, length / 2, length - 6]) {
+    for (const x of [21, 190, 359]) assert.ok(Math.abs(deep(x, y) - 7) < 1e-3, `${x} ${y}: ${deep(x, y)}`);
+    for (const x of [10, 370]) assert.ok(Math.abs(deep(x, y)) < 1e-3, `${x} ${y}: ${deep(x, y)}`);
+  }
+  const across = shellBlocks(cheeks, stand).map(block => profileOf(block));
+  assert.deepEqual(
+    across.map(({ minX, maxX }) => [minX, maxX]),
+    [
+      [-190, 190],
+      [170, 190],
+      [-190, -170],
+    ],
+  );
+  const high = across.map(({ points }) => Math.max(...points.map(({ y }) => y)));
+  assert.ok(high[0]! < high[1]! - 6 && across.every(({ points }) => Math.min(...points.map(({ y }) => y)) === 0));
+});
+
+test('one can point at what stands low in a field, for the case hides only what lies below its floor', () => {
+  const level: GearBody = {
+    widthMm: 200,
+    depthMm: 100,
+    heightMm: 30,
+    color: '#111111',
+    recesses: [{ ...field, side: 'top', marginsMm: { top: 40, right: 10, bottom: 10, left: 10 } }],
+  };
+  const blockers = solidBlocks(level, standOf(level, 100)).map(block => {
+    const { points, minX, maxX } = profileOf(block);
+    return extrusionBlocker(points, minX, maxX);
+  });
+  const down = (x: number, z: number) =>
+    Math.min(
+      ...blockers.map(blocker => blocker(new THREE.Ray(new THREE.Vector3(x, 50, z), new THREE.Vector3(0, -1, 0)))),
+    );
+  assert.ok(Math.abs(down(0, 20) - 22) < 1e-9);
+  assert.ok([down(0, -20), down(0, 45), down(95, 20), down(-95, 20)].every(far => Math.abs(far - 20) < 1e-9));
+});
+
+test('a top may rise to the front, and side walls are measured from there', () => {
+  const rising: GearBody = { ...sloped, heightMm: 30, frontHeightMm: 50 },
+    high = new THREE.Box3().setFromPoints(seenFrom('left', bodyGeometry(rising, standOf(rising, size)), rising)).max;
+  assert.ok(Math.abs(high.y) < 0.6);
+  const top = seenFrom('top', bodyGeometry(rising, standOf(rising, size)), rising);
+  assert.ok(Math.abs(Math.max(...top.map(({ z }) => z))) < 1e-3);
 });
 
 test('the case is closed: every edge of its triangles is shared by two', () => {
@@ -120,9 +201,9 @@ test('the case is closed: every edge of its triangles is shared by two', () => {
 });
 
 test('the shade of a field lies between its floor and its rim and fades away from the wall', () => {
-  const shaded = shadeGeometry(inside, stand),
+  const shaded = shadeGeometry(inside, stand)!,
     color = shaded.getAttribute('color'),
-    depths = below(shaded, 'front').filter(({ z }) => Math.abs(z) < 3);
+    depths = seenFrom('front', shaded, inside).filter(({ z }) => Math.abs(z) < 3);
   assert.ok(depths.length && depths.every(({ z }) => z > -2 && z < -1.5));
   const dark = Array.from({ length: color.count }, (_, index) => color.getW(index));
   assert.ok(Math.min(...dark) === 0 && Math.max(...dark) > 0.4);

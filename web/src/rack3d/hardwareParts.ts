@@ -46,12 +46,14 @@ export type SiteVolume =
   /** Its width and height are its own, turned clockwise about its middle. */
   | { shape: 'box'; width: number; height: number; depth: number; angleDeg: number; cornerMm?: number };
 
+/** `base` is the ground it stands on, from which its volume is measured. */
 export type PanelSite =
   | {
       kind: 'port';
       id: string;
       x: number;
       y: number;
+      base: number;
       seat: number;
       volume: SiteVolume | null;
     }
@@ -60,6 +62,7 @@ export type PanelSite =
       id: string;
       x: number;
       y: number;
+      base: number;
       control: Control;
       physicalType: ReturnType<typeof resolveControlPhysicalType>;
       concentric: boolean;
@@ -1230,23 +1233,46 @@ function keyVolume(keycap: Keycap, depth: number): SiteVolume {
   return { shape: 'box', width, height, depth, angleDeg: 0, cornerMm: keycapCornerMm(keycap) };
 }
 
-/** Describes every jack and actuator on a module: where it is, what it is made of and how much room it takes. */
-export function describePanelHardware(definition: Definition, instance: Pick<Instance, 'values'>): PanelHardware {
+/** How deep below the panel the ground lies at a place on it. */
+export type Ground = (x: number, y: number) => number;
+const LEVEL: Ground = () => 0;
+
+/**
+ * Describes every jack and actuator on a module: where it is, what it is made of and how much room it takes. What stands
+ * in a field that is sunk into the panel stands on its floor.
+ */
+export function describePanelHardware(
+  definition: Definition,
+  instance: Pick<Instance, 'values'>,
+  ground: Ground = LEVEL,
+): PanelHardware {
   const concentric = concentricControlRings(definition.controls);
   const sites: PanelSite[] = [];
   const parts: HardwarePart[] = [],
     caps: HardwarePart[] = [];
+  /** Puts what was added since `from` that deep. */
+  const sink = (from: number, depthOf: (part: HardwarePart) => number) => {
+    if (ground === LEVEL) return;
+    for (let index = from; index < parts.length; index += 1) {
+      const part = parts[index]!,
+        [x, y, z] = part.position;
+      part.position = [x, y, z - depthOf(part)];
+    }
+  };
 
   for (const port of definition.ports) {
     const { xMm: x, yMm } = port,
       y = -yMm;
     const diameter = portRadius(definition, port, concentric) * 2;
-    const site = { kind: 'port', id: port.id, x, y, seat: JACK_SEAT } as const;
+    const depth = ground(x, y),
+      first = parts.length;
+    const site = { kind: 'port', id: port.id, x, y, base: PANEL_FRONT_Z - depth, seat: JACK_SEAT - depth } as const;
     if (diameter <= 0) {
       sites.push({ ...site, volume: null });
       continue;
     }
     parts.push(...(SOCKET_PARTS[port.socket ?? ''] ?? jackParts)(x, y, diameter, port));
+    sink(first, () => depth);
     sites.push({
       ...site,
       volume: {
@@ -1259,8 +1285,11 @@ export function describePanelHardware(definition: Definition, instance: Pick<Ins
   }
 
   // A socket no cable goes into is no site: it is only seen.
-  for (const socket of definition.sockets ?? [])
+  for (const socket of definition.sockets ?? []) {
+    const first = parts.length;
     parts.push(...(SOCKET_PARTS[socket.socket] ?? jackParts)(socket.x, -socket.y, socket.widthMm, socket));
+    sink(first, () => ground(socket.x, -socket.y));
+  }
   const firstControlPart = parts.length;
   const builtDiameters = new Map<string, number>();
   const controls = definition.controls.filter(isIndependentPhysicalControl);
@@ -1280,7 +1309,10 @@ export function describePanelHardware(definition: Definition, instance: Pick<Ins
       y = -yMm;
     const physicalType = resolveControlPhysicalType(control);
     const ring = concentric.get(control.id);
-    const site = { kind: 'control', id: control.id, x, y, control, physicalType, concentric: !!ring } as const;
+    const depth = ground(x, y),
+      first = parts.length,
+      base = PANEL_FRONT_Z - depth;
+    const site = { kind: 'control', id: control.id, x, y, base, control, physicalType, concentric: !!ring } as const;
     const round = (diameter: number, depth: number) =>
       ({ shape: 'round', width: diameter, height: diameter, depth }) satisfies SiteVolume;
     let volume: SiteVolume | null = null;
@@ -1406,6 +1438,7 @@ export function describePanelHardware(definition: Definition, instance: Pick<Ins
         volume = round(full, lowerTier + height);
       }
     }
+    sink(first, () => depth);
     if (volume?.shape === 'round' && !builtDiameters.has(control.id)) builtDiameters.set(control.id, volume.width);
     sites.push({ ...site, volume });
   }
@@ -1414,6 +1447,8 @@ export function describePanelHardware(definition: Definition, instance: Pick<Ins
     if (index < firstControlPart) part.layer = 'jack';
     else if (part.finish !== 'bore') part.layer = 'control';
   });
+  const firstFitting = parts.length;
   parts.push(...screwParts(definition), ...screwHeadParts(definition), ...screenParts(definition));
+  sink(firstFitting, ({ position: [x, y] }) => ground(x, y));
   return { sites, parts, outlines: anchorOutlines(definition, builtDiameters), caps };
 }
