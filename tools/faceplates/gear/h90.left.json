@@ -1,0 +1,62 @@
+{
+  "variants": {
+    "eventide/h90.left": {
+      "panel": "#eeeeec",
+      "ink": "#2b2c30",
+      "inset": "#17171a",
+      "pale": "#c9cbce",
+      "off": "#777b80",
+      "green": "#2a4a34",
+      "ring": "#cfd1d3",
+      "steel": "#c3c5c8",
+      "nut": "#97999d",
+      "finish": "satin"
+    }
+  },
+  "maker": "Eventide",
+  "name": "H90",
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "print": [
+    {
+      "shape": [
+        [10, 49],
+        [12, 11],
+        [124, 25],
+        [124, 49]
+      ],
+      "fill": "$inset",
+      "color": "$inset",
+      "radius": 1.5
+    },
+    {
+      "text": "In",
+      "at": [33, 32],
+      "cap": 2.0,
+      "color": "$pale"
+    },
+    {
+      "text": "Out / Thru",
+      "at": [90.5, 36],
+      "cap": 2.0,
+      "color": "$pale"
+    },
+    {
+      "text": "MIDI",
+      "at": [58.5, 45],
+      "cap": 2.0,
+      "color": "$pale"
+    }
+  ],
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ]
+}

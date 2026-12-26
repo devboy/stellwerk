@@ -15,7 +15,10 @@
     "heightMm": 23.5,
     "edgeMm": 2,
     "feetMm": 2.5,
-    "color": "#d6d6d3"
+    "color": "#d6d6d3",
+    "recesses": [
+      { "side": "top", "marginsMm": { "top": 37.7, "right": 10.8, "bottom": 10.8, "left": 10.9 }, "depthMm": 1.5, "cornerMm": 8 }
+    ]
   },
   "top": {
     "finish": "powder",

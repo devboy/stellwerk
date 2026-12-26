@@ -55,29 +55,32 @@ function full(
   return { connections, jacks, seats, columns, covered };
 }
 
-/** How far a relief or the start of a cable reaches into the columns of other jacks. */
+/** How far a flare or the start of a cable reaches into the columns of other jacks. */
 function into(plug: { seat: { seat: THREE.Vector3; normal: THREE.Vector3 }; exit: THREE.Vector3 }, columns: Solid[]) {
   const others = columns.filter(({ from }) => Math.hypot(from.x - plug.seat.seat.x, from.y - plug.seat.seat.y) > 1);
-  const { relief, root } = exitSolids(plug.seat, plug.exit);
+  const { flare, root } = exitSolids(plug.seat, plug.exit);
   return {
-    relief: overlap(relief.from, relief.to, relief.radius, others),
+    flare: overlap(flare.from, flare.to, flare.radius, others),
     root: overlap(root.from, root.to, root.radius, others),
   };
 }
 
-test('in five dense switches, three high, no plug or relief goes through another plug', () => {
+test('in five dense switches, three high, no plug or flare goes through another', () => {
   const { jacks, covered, columns } = full(['1', '2', '3', '4', '5'], a1824.ports, a1824.hp * 5.08, 3);
   assert.equal(covered.length, 5 * a1824.ports.length * 2);
   const places = [...jacks].filter(([key]) => !key.startsWith('far')).map(([, jack]) => jack.position);
   for (const [index, at] of places.entries())
     for (const other of places.slice(index + 1)) assert.ok(at.distanceTo(other) > 2 * STACKABLE.radius);
-  for (const plug of covered) assert.ok(into(plug, columns).relief < 0.01, `relief of ${plug.id}`);
+  for (const plug of covered) assert.ok(into(plug, columns).flare < 0.01, `flare of ${plug.id}`);
+  const flares = covered.map(({ seat, exit }) => exitSolids(seat, exit).flare);
+  for (const [index, flare] of flares.entries())
+    assert.ok(overlap(flare.from, flare.to, flare.radius, flares.slice(index + 1)) < 0.01, `${covered[index]!.id}`);
 });
 
 test('where there is room, every cable leaves its stack free and in a direction of its own', () => {
   const ports = [1, 2, 3, 4].map(n => ({ id: `m${n}`, xMm: 5, yMm: 20 + n * 30 }));
   const { covered, columns } = full(['1'], ports, 10, 3);
-  for (const plug of covered) assert.deepEqual(into(plug, columns), { relief: 0, root: 0 }, plug.id);
+  for (const plug of covered) assert.deepEqual(into(plug, columns), { flare: 0, root: 0 }, plug.id);
   for (const { id } of ports) {
     const [first, second] = covered.filter(plug => plug.id.startsWith(`1.${id}.`));
     assert.ok(first!.exit.angleTo(second!.exit) > 0.8);

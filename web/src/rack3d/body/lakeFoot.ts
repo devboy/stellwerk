@@ -46,12 +46,23 @@ const curve = (from: ProfilePoint, corner: ProfilePoint, to: ProfilePoint): Prof
     };
   });
 
-/** The back between an upright part and the angled one below it, rounded as the edges of the cheeks are. */
-export function backCurve(from: ProfilePoint, to: ProfilePoint, tiltDeg: number): ProfilePoint[] {
-  // The corner is where the line straight down from `from` meets the line of the angled back through `to`.
-  const slope = 1 / Math.tan((tiltDeg * Math.PI) / 180),
-    corner = { y: to.y + (to.z - from.z) * slope, z: from.z };
-  return curve(from, corner, to);
+/**
+ * Where the back steps out below an upright part, to the depth of the deeper part under it: the foot of a slope of 45°
+ * from `above`, the lower end of the upright back. An upright part as deep as the rest has no step.
+ */
+function shoulderOf(above: ProfilePoint, behind: number): ProfilePoint {
+  const z = Math.min(above.z, -behind);
+  return { y: above.y - (above.z - z), z };
+}
+
+/**
+ * The back between an upright part and the angled one below it: the step out, then round to `to` on the angled back,
+ * which has its upper corner at `corner`. `behind` is how far back the lower part reaches.
+ */
+export function backCurve(from: ProfilePoint, corner: ProfilePoint, to: ProfilePoint, behind: number): ProfilePoint[] {
+  const shoulder = shoulderOf(from, behind),
+    round = curve(shoulder, { y: corner.y, z: shoulder.z }, to);
+  return shoulder.z < from.z ? [from, ...round] : round;
 }
 
 /**
@@ -69,19 +80,26 @@ export function footShape(
   const corner = angled[0]!.rear[0]!,
     end = angled.at(-1)!.rear[1]!,
     above = upright.at(-1)!.rear[1]!,
-    back = Math.min(above.z, corner.z);
+    shoulder = shoulderOf(above, angled[0]!.behind),
+    back = Math.min(shoulder.z, corner.z),
+    step = back < above.z;
   const length = Math.hypot(end.y - corner.y, end.z - corner.z),
     reach = waistReach(length),
     waist = towards(corner, end, reach);
   const below = { y: Math.max(ground + reach / 2, corner.y - reach), z: back };
-  // The back of the cheek runs from below the parting line up past its corner; the corner becomes the curved edge.
+  // The back of the cheek runs from below the parting line up past its corner; the corner becomes the curved edge, which
+  // bulges out to the depth of the lower part and steps in to the upright one.
   const at = rear.indexOf(corner),
     under = rear[rear.indexOf(end) - 1];
   return {
-    cheekRear: [...rear.slice(0, at), ...curve(waist, corner, above), ...rear.slice(at + 1)],
+    cheekRear: [
+      ...rear.slice(0, at),
+      ...curve(waist, { y: corner.y, z: back }, step ? { y: shoulder.y, z: back } : above),
+      ...rear.slice(at + 1),
+    ],
     outline: [
       end,
-      ...curve(waist, corner, below),
+      ...curve(waist, { y: corner.y, z: back }, below),
       { y: ground, z: back },
       // Where the parting line ends above the desk, the foot reaches on under it to where the flat part begins.
       ...(end.y > ground + 1 && under ? [under] : []),

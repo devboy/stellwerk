@@ -72,6 +72,8 @@ The module itself also says what else is on the panel:
 
 The top, back and front of a device beside the racks are drawn the same way; [Entering a device](gear.md) says how.
 
+A `keyboard`, a row of piano keys, is on the panel too; [Entering a device](gear.md) lists its fields.
+
 Positions, ids, jack names and settings are the library's too. Never move a part in a description.
 
 A socket is a port only if a cable of the patch goes into it, with `socket` and the `signal` it carries (`USB` for data or power from or to other gear). An HDMI socket that links one device to another is a port, a video output is not. That one, and one for a memory stick, firmware or loading files, or for a signal the library has no word for yet (optical), is none: it is one of the module's `sockets`.

@@ -41,6 +41,8 @@ async function codeKey() {
     'web/src/hardware/panelPoint.ts',
     'web/src/hardware/panelScrews.ts',
     'web/src/hardware/physicalControlBinding.ts',
+    'web/src/hardware/pianoKeys.ts',
+    'web/src/hardware/socketShapes.ts',
   ];
   // The lock file stands for the versions of resvg, sharp and fontkit.
   for (const file of [

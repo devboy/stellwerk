@@ -1,0 +1,340 @@
+{
+  "id": "strymon/bigsky",
+  "manufacturer": "Strymon",
+  "model": "BigSky",
+  "description": "Stereo reverb pedal with twelve reverb machines, 300 presets, three footswitches and DIN MIDI",
+  "kind": ["effect"],
+  "size": {
+    "widthMm": 171.5,
+    "heightMm": 68.6,
+    "depthMm": 129.5
+  },
+  "body": {
+    "widthMm": 171.5,
+    "depthMm": 127,
+    "heightMm": 45,
+    "edgeMm": 4,
+    "feetMm": 2.5,
+    "color": "#2585a8"
+  },
+  "top": {
+    "finish": "blue",
+    "ports": [],
+    "controls": [
+      {
+        "id": "value",
+        "label": "Value",
+        "xMm": 72.1,
+        "yMm": 18.8,
+        "kind": "encoder",
+        "diameterMm": 13.6,
+        "color": "#2a2b2e",
+        "capFinish": "metal",
+        "bodyColor": "#141416",
+        "grip": "knurled",
+        "mark": "none"
+      },
+      {
+        "id": "decay",
+        "label": "Decay",
+        "xMm": 100.2,
+        "yMm": 19.1,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.6,
+        "color": "#2a2b2e",
+        "capFinish": "metal",
+        "bodyColor": "#141416",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f0f0f0"
+      },
+      {
+        "id": "preDelay",
+        "label": "Pre-delay",
+        "xMm": 123.8,
+        "yMm": 19.1,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.6,
+        "color": "#2a2b2e",
+        "capFinish": "metal",
+        "bodyColor": "#141416",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f0f0f0"
+      },
+      {
+        "id": "mix",
+        "label": "Mix",
+        "xMm": 147.4,
+        "yMm": 19.1,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.6,
+        "color": "#2a2b2e",
+        "capFinish": "metal",
+        "bodyColor": "#141416",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f0f0f0"
+      },
+      {
+        "id": "type",
+        "label": "Type",
+        "xMm": 29.8,
+        "yMm": 49.7,
+        "kind": "encoder",
+        "diameterMm": 14.4,
+        "color": "#2a2b2e",
+        "capFinish": "metal",
+        "bodyColor": "#141416",
+        "grip": "knurled",
+        "mark": "none"
+      },
+      {
+        "id": "tone",
+        "label": "Tone",
+        "xMm": 88.3,
+        "yMm": 50.1,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.6,
+        "color": "#2a2b2e",
+        "capFinish": "metal",
+        "bodyColor": "#141416",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f0f0f0"
+      },
+      {
+        "id": "param1",
+        "label": "Param 1",
+        "xMm": 111.8,
+        "yMm": 50.1,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.6,
+        "color": "#2a2b2e",
+        "capFinish": "metal",
+        "bodyColor": "#141416",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f0f0f0"
+      },
+      {
+        "id": "param2",
+        "label": "Param 2",
+        "xMm": 135.8,
+        "yMm": 50.3,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.6,
+        "color": "#2a2b2e",
+        "capFinish": "metal",
+        "bodyColor": "#141416",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f0f0f0"
+      },
+      {
+        "id": "mod",
+        "label": "Mod",
+        "xMm": 159.0,
+        "yMm": 50.3,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 13.6,
+        "color": "#2a2b2e",
+        "capFinish": "metal",
+        "bodyColor": "#141416",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f0f0f0"
+      },
+      {
+        "id": "a",
+        "label": "A",
+        "xMm": 18.7,
+        "yMm": 101.1,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.5,
+        "riseMm": 15,
+        "color": "#c3c4c6",
+        "capFinish": "metal",
+        "bezel": "#a9abae"
+      },
+      {
+        "id": "b",
+        "label": "B",
+        "xMm": 85.6,
+        "yMm": 101.1,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.5,
+        "riseMm": 15,
+        "color": "#c3c4c6",
+        "capFinish": "metal",
+        "bezel": "#a9abae"
+      },
+      {
+        "id": "c",
+        "label": "C",
+        "xMm": 152.4,
+        "yMm": 101.1,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.5,
+        "riseMm": 15,
+        "color": "#c3c4c6",
+        "capFinish": "metal",
+        "bezel": "#a9abae"
+      }
+    ],
+    "screens": [
+      {
+        "x": 5.4,
+        "y": 11.5,
+        "width": 51.9,
+        "height": 13.4,
+        "color": "#0c0d0b"
+      }
+    ]
+  },
+  "back": {
+    "finish": "blue",
+    "ports": [
+      {
+        "id": "leftIn",
+        "label": "Left in",
+        "xMm": 16.1,
+        "yMm": 27.3,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 11.5,
+        "socket": "6.35",
+        "nut": "hex",
+        "sleeveColor": "#141416"
+      },
+      {
+        "id": "rightIn",
+        "label": "Right in",
+        "xMm": 36.1,
+        "yMm": 27.3,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 11.5,
+        "socket": "6.35",
+        "nut": "hex",
+        "sleeveColor": "#141416"
+      },
+      {
+        "id": "leftOut",
+        "label": "Left out",
+        "xMm": 56.0,
+        "yMm": 27.3,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 11.5,
+        "socket": "6.35",
+        "nut": "hex",
+        "sleeveColor": "#141416"
+      },
+      {
+        "id": "rightOut",
+        "label": "Right out",
+        "xMm": 76.1,
+        "yMm": 27.3,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 11.5,
+        "socket": "6.35",
+        "nut": "hex",
+        "sleeveColor": "#141416"
+      },
+      {
+        "id": "exp",
+        "label": "EXP",
+        "xMm": 96.4,
+        "yMm": 27.3,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 11.5,
+        "socket": "6.35",
+        "nut": "hex",
+        "sleeveColor": "#141416"
+      },
+      {
+        "id": "midiIn",
+        "label": "MIDI in",
+        "xMm": 123.3,
+        "yMm": 27.3,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 17.0,
+        "socket": "din-ring",
+        "turnDeg": 180,
+        "color": "#141416"
+      },
+      {
+        "id": "midiOut",
+        "label": "MIDI out",
+        "xMm": 142.4,
+        "yMm": 27.3,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 17.0,
+        "socket": "din-ring",
+        "turnDeg": 180,
+        "color": "#141416"
+      }
+    ],
+    "controls": [
+      {
+        "id": "cabFilter",
+        "label": "Cab filter",
+        "xMm": 109.8,
+        "yMm": 24.4,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": ["off", "on"],
+        "default": "off",
+        "angleDeg": 180,
+        "diameterMm": 4.5,
+        "color": "#c3c4c6"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://www.strymon.net/product/bigsky",
+      "label": "Maker's product page of the BigSky (not the MX): size 6.75 x 5.1 x 2.7 in, chassis, top and rear photos"
+    },
+    {
+      "url": "https://www.strymon.net/manuals/BigSky_UserManual_RevD.pdf",
+      "label": "Maker's manual, rev. D: controls, rear panel, Cab Filter switch, 5 x 6.75 x 1.87 in"
+    }
+  ]
+}

@@ -8,7 +8,7 @@ import type { CableAnchor } from './cableRoute.ts';
 import type { CableRims, RimLook } from './cableRim.ts';
 import type { ContactShadows } from './contactShadows.ts';
 import { DRAW_ORDER } from './drawOrder.ts';
-import { plugKind, PLUG_TAIL, type PlugKind, type PlugShapes } from './plugShapes.ts';
+import { plugKind, PLUG_TAIL, STACK_LEAD_MM, type PlugKind, type PlugShapes } from './plugShapes.ts';
 
 /** A cable as it is drawn: a jacket along any line, with a plug at either end. It knows nothing about how it hangs. */
 export type CableBody = {
@@ -108,11 +108,10 @@ export function plugTail(
   if (normal.lengthSq() > 1e-12) into.normal.copy(normal).normalize();
   else into.normal.copy(axisY);
   into.position.copy(position).addScaledVector(into.normal, height - PLUG_INSERTION + lift);
-  into.rise = undefined;
+  into.lead = undefined;
   if (exit && !kind) {
-    into.rise = into.normal.clone();
+    into.lead = STACK_LEAD_MM;
     into.position.addScaledVector(exit, out);
-    into.normal.copy(exit);
   }
   return into;
 }

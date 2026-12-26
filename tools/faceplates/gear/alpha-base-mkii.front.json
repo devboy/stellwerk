@@ -1,0 +1,42 @@
+{
+  "variants": {
+    "jomox/alpha-base-mkii.front": {
+      "panel": "#eeebe1",
+      "ink": "#2b2624",
+      "red": "#d02e28",
+      "black": "#1b1b1d",
+      "wood": "#a8673d",
+      "slot": "#141416",
+      "soft": "#8c8e90",
+      "lamp": "#8d8468",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 640
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [0.0, 0.0, 13.0, 38.0],
+      "fill": "$wood",
+      "radius": 1.5,
+      "free": true
+    },
+    {
+      "box": [397.0, 0.0, 13.0, 38.0],
+      "fill": "$wood",
+      "radius": 1.5,
+      "free": true
+    }
+  ]
+}

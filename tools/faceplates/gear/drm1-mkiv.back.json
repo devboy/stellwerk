@@ -1,0 +1,222 @@
+{
+  "variants": {
+    "vermona/drm1-mkiv.back": {
+      "panel": "#222325",
+      "ink": "#eeeeea",
+      "soft": "#85878a",
+      "slot": "#08080a",
+      "finish": "powder"
+    }
+  },
+  "title": {
+    "at": [159.12, 19.64],
+    "cap": 6
+  },
+  "sign": {
+    "at": [52.33, 26.07],
+    "cap": 5
+  },
+  "type": {
+    "all": {
+      "weight": 640
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "text": "KICK",
+      "at": [81.33, 47.86],
+      "cap": 1.6,
+      "lead": "up"
+    },
+    {
+      "text": "OPEN 1",
+      "at": [81.33, 52.14],
+      "cap": 1.6,
+      "lead": "down"
+    },
+    {
+      "text": "DRUM 1",
+      "at": [99.72, 47.86],
+      "cap": 1.6,
+      "lead": "up"
+    },
+    {
+      "text": "CLOSED 1",
+      "at": [99.72, 52.14],
+      "cap": 1.6,
+      "lead": "down"
+    },
+    {
+      "text": "DRUM 2",
+      "at": [118.1, 47.86],
+      "cap": 1.6,
+      "lead": "up"
+    },
+    {
+      "text": "OPEN 2",
+      "at": [118.1, 52.14],
+      "cap": 1.6,
+      "lead": "down"
+    },
+    {
+      "text": "MULTI",
+      "at": [136.49, 47.86],
+      "cap": 1.6,
+      "lead": "up"
+    },
+    {
+      "text": "CLOSED 2",
+      "at": [136.49, 52.14],
+      "cap": 1.6,
+      "lead": "down"
+    },
+    {
+      "text": "SNARE",
+      "at": [154.88, 47.86],
+      "cap": 1.6,
+      "lead": "up"
+    },
+    {
+      "text": "CLAP",
+      "at": [154.88, 52.14],
+      "cap": 1.6,
+      "lead": "down"
+    },
+    {
+      "box": [72.84, 53.57, 90.52, 3.57],
+      "fill": "$ink",
+      "radius": 0,
+      "free": true
+    },
+    {
+      "text": "TRIGGER INPUTS",
+      "at": [118.1, 55.36],
+      "cap": 1.7,
+      "color": "$panel"
+    },
+    {
+      "text": "LEFT",
+      "at": [229.14, 19.29],
+      "cap": 1.8,
+      "lead": "up"
+    },
+    {
+      "text": "RIGHT",
+      "at": [229.14, 23.21],
+      "cap": 1.8,
+      "lead": "down"
+    },
+    {
+      "text": "OUT",
+      "at": [276.17, 23.57],
+      "cap": 1.8
+    },
+    {
+      "text": "THRU",
+      "at": [295.62, 23.57],
+      "cap": 1.8
+    },
+    {
+      "text": "IN",
+      "at": [314.71, 23.57],
+      "cap": 1.8
+    },
+    {
+      "box": [222.07, 25.71, 14.5, 3.57],
+      "fill": "$ink",
+      "radius": 0,
+      "free": true
+    },
+    {
+      "text": "OUTPUT",
+      "at": [229.31, 27.5],
+      "cap": 1.7,
+      "color": "$panel"
+    },
+    {
+      "box": [244.7, 25.71, 12.73, 3.57],
+      "fill": "$ink",
+      "radius": 0,
+      "free": true
+    },
+    {
+      "text": "USB",
+      "at": [251.06, 27.5],
+      "cap": 1.7,
+      "color": "$panel"
+    },
+    {
+      "box": [267.68, 25.71, 59.41, 3.57],
+      "fill": "$ink",
+      "radius": 0,
+      "free": true
+    },
+    {
+      "text": "MIDI",
+      "at": [297.38, 27.5],
+      "cap": 1.7,
+      "color": "$panel"
+    },
+    {
+      "box": [340.17, 25.71, 32.18, 3.57],
+      "fill": "$ink",
+      "radius": 0,
+      "free": true
+    },
+    {
+      "text": "MAINS IN",
+      "at": [356.26, 27.5],
+      "cap": 1.7,
+      "color": "$panel"
+    },
+    {
+      "box": [390.38, 25.71, 16.62, 3.57],
+      "fill": "$ink",
+      "radius": 0,
+      "free": true
+    },
+    {
+      "text": "POWER",
+      "at": [398.69, 27.5],
+      "cap": 1.7,
+      "color": "$panel"
+    },
+    {
+      "text": "100-240 V~ / 50-60 Hz",
+      "at": [354.31, 23.57],
+      "cap": 1.6
+    },
+    {
+      "box": [334.51, 70.36, 30.06, 22.14],
+      "fill": "$slot",
+      "radius": 3,
+      "free": true,
+      "color": "$soft",
+      "weight": 0.4
+    },
+    {
+      "box": [343.0, 79.64, 1.41, 5.71],
+      "fill": "$soft",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "box": [349.01, 75.0, 1.41, 5.71],
+      "fill": "$soft",
+      "radius": 0.3,
+      "free": true
+    },
+    {
+      "box": [355.02, 79.64, 1.41, 5.71],
+      "fill": "$soft",
+      "radius": 0.3,
+      "free": true
+    }
+  ]
+}

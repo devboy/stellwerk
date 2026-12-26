@@ -1,0 +1,389 @@
+{
+  "id": "e-rm/multiclock",
+  "manufacturer": "E-RM",
+  "model": "multiclock",
+  "description": "Clock box with four outputs for MIDI, DIN sync or analogue clock; last version, with USB",
+  "kind": ["clock"],
+  "size": {
+    "widthMm": 220,
+    "heightMm": 55,
+    "depthMm": 117
+  },
+  "body": {
+    "widthMm": 220,
+    "depthMm": 107,
+    "heightMm": 36,
+    "edgeMm": 2,
+    "feetMm": 2,
+    "color": "#1b1b1d"
+  },
+  "top": {
+    "finish": "black",
+    "ports": [],
+    "controls": [
+      {
+        "id": "shift1",
+        "label": "Shift channel 1",
+        "xMm": 16.8,
+        "yMm": 40.0,
+        "kind": "knob",
+        "diameterMm": 16.0,
+        "color": "#141416",
+        "bodyColor": "#141416",
+        "capFinish": "plastic",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f1f2f4",
+        "min": 0,
+        "max": 1,
+        "default": 0.5
+      },
+      {
+        "id": "shuffle1",
+        "label": "Shuffle channel 1",
+        "xMm": 16.8,
+        "yMm": 65.1,
+        "kind": "knob",
+        "diameterMm": 13.0,
+        "color": "#141416",
+        "bodyColor": "#141416",
+        "capFinish": "plastic",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f1f2f4",
+        "min": 0,
+        "max": 1,
+        "default": 0
+      },
+      {
+        "id": "channel1",
+        "label": "Channel 1 start / stop",
+        "xMm": 16.8,
+        "yMm": 88.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.5,
+        "color": "#18181a"
+      },
+      {
+        "id": "shift2",
+        "label": "Shift channel 2",
+        "xMm": 41.7,
+        "yMm": 40.0,
+        "kind": "knob",
+        "diameterMm": 16.0,
+        "color": "#141416",
+        "bodyColor": "#141416",
+        "capFinish": "plastic",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f1f2f4",
+        "min": 0,
+        "max": 1,
+        "default": 0.5
+      },
+      {
+        "id": "shuffle2",
+        "label": "Shuffle channel 2",
+        "xMm": 41.7,
+        "yMm": 65.1,
+        "kind": "knob",
+        "diameterMm": 13.0,
+        "color": "#141416",
+        "bodyColor": "#141416",
+        "capFinish": "plastic",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f1f2f4",
+        "min": 0,
+        "max": 1,
+        "default": 0
+      },
+      {
+        "id": "channel2",
+        "label": "Channel 2 start / stop",
+        "xMm": 41.7,
+        "yMm": 88.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.5,
+        "color": "#18181a"
+      },
+      {
+        "id": "shift3",
+        "label": "Shift channel 3",
+        "xMm": 66.7,
+        "yMm": 40.0,
+        "kind": "knob",
+        "diameterMm": 16.0,
+        "color": "#141416",
+        "bodyColor": "#141416",
+        "capFinish": "plastic",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f1f2f4",
+        "min": 0,
+        "max": 1,
+        "default": 0.5
+      },
+      {
+        "id": "shuffle3",
+        "label": "Shuffle channel 3",
+        "xMm": 66.7,
+        "yMm": 65.1,
+        "kind": "knob",
+        "diameterMm": 13.0,
+        "color": "#141416",
+        "bodyColor": "#141416",
+        "capFinish": "plastic",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f1f2f4",
+        "min": 0,
+        "max": 1,
+        "default": 0
+      },
+      {
+        "id": "channel3",
+        "label": "Channel 3 start / stop",
+        "xMm": 66.7,
+        "yMm": 88.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.5,
+        "color": "#18181a"
+      },
+      {
+        "id": "shift4",
+        "label": "Shift channel 4",
+        "xMm": 91.6,
+        "yMm": 40.0,
+        "kind": "knob",
+        "diameterMm": 16.0,
+        "color": "#141416",
+        "bodyColor": "#141416",
+        "capFinish": "plastic",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f1f2f4",
+        "min": 0,
+        "max": 1,
+        "default": 0.5
+      },
+      {
+        "id": "shuffle4",
+        "label": "Shuffle channel 4",
+        "xMm": 91.6,
+        "yMm": 65.1,
+        "kind": "knob",
+        "diameterMm": 13.0,
+        "color": "#141416",
+        "bodyColor": "#141416",
+        "capFinish": "plastic",
+        "grip": "knurled",
+        "mark": "line",
+        "markColor": "#f1f2f4",
+        "min": 0,
+        "max": 1,
+        "default": 0
+      },
+      {
+        "id": "channel4",
+        "label": "Channel 4 start / stop",
+        "xMm": 91.6,
+        "yMm": 88.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.5,
+        "color": "#18181a"
+      },
+      {
+        "id": "navigate",
+        "label": "Navigate",
+        "xMm": 194.8,
+        "yMm": 40.3,
+        "kind": "encoder",
+        "diameterMm": 14.5,
+        "color": "#141416",
+        "bodyColor": "#141416",
+        "capFinish": "plastic",
+        "grip": "knurled",
+        "mark": "none"
+      },
+      {
+        "id": "menu",
+        "label": "Select menu / set channel",
+        "xMm": 194.8,
+        "yMm": 65.1,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.5,
+        "color": "#18181a"
+      },
+      {
+        "id": "play",
+        "label": "Start",
+        "xMm": 186.1,
+        "yMm": 88.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.5,
+        "color": "#18181a"
+      },
+      {
+        "id": "stop",
+        "label": "Stop",
+        "xMm": 203.2,
+        "yMm": 88.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.5,
+        "color": "#18181a"
+      }
+    ],
+    "screens": [
+      {
+        "x": 116.6,
+        "y": 37.1,
+        "width": 53.3,
+        "height": 31.9,
+        "color": "#77807a"
+      }
+    ]
+  },
+  "back": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "channel4",
+        "label": "Channel 4 out",
+        "xMm": 27.2,
+        "yMm": 23.8,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "clock / MIDI",
+        "diameterMm": 17.0,
+        "socket": "din-ring",
+        "color": "#141517"
+      },
+      {
+        "id": "channel3",
+        "label": "Channel 3 out",
+        "xMm": 47.6,
+        "yMm": 23.8,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "clock / MIDI",
+        "diameterMm": 17.0,
+        "socket": "din-ring",
+        "color": "#141517"
+      },
+      {
+        "id": "channel2",
+        "label": "Channel 2 out",
+        "xMm": 67.9,
+        "yMm": 23.8,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "clock / MIDI",
+        "diameterMm": 17.0,
+        "socket": "din-ring",
+        "color": "#141517"
+      },
+      {
+        "id": "channel1",
+        "label": "Channel 1 out",
+        "xMm": 88.3,
+        "yMm": 23.8,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "clock / MIDI",
+        "diameterMm": 17.0,
+        "socket": "din-ring",
+        "color": "#141517"
+      },
+      {
+        "id": "channel1Analog",
+        "label": "Channel 1 clock / LFO out",
+        "xMm": 106.1,
+        "yMm": 20.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "clock",
+        "diameterMm": 10.5,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#1c1d1f"
+      },
+      {
+        "id": "audioIn",
+        "label": "Audio sync in",
+        "xMm": 137.7,
+        "yMm": 20.2,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "clock",
+        "diameterMm": 10.5,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#1c1d1f"
+      },
+      {
+        "id": "dinIn",
+        "label": "MIDI / DIN sync in",
+        "xMm": 155.2,
+        "yMm": 23.8,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "clock / MIDI",
+        "diameterMm": 17.0,
+        "socket": "din-ring",
+        "color": "#141517"
+      },
+      {
+        "id": "usb",
+        "label": "USB",
+        "xMm": 178.7,
+        "yMm": 21.2,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB / MIDI",
+        "diameterMm": 12.0,
+        "socket": "usb-b"
+      }
+    ],
+    "controls": [
+      {
+        "id": "power",
+        "label": "Power",
+        "xMm": 198.3,
+        "yMm": 28.5,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": ["on", "off"],
+        "default": "off",
+        "diameterMm": 3.2,
+        "keycap": {
+          "widthMm": 3.2,
+          "heightMm": 3.2
+        },
+        "color": "#202023",
+        "axis": "horizontal"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://www.e-rm.de/multiclock/",
+      "label": "Maker: size, weight, steel housing, inputs and outputs with USB, pictures"
+    },
+    {
+      "url": "https://www.e-rm.de/data/E-RM_multiclock_manual_EN.pdf",
+      "label": "Manual 1.2: drawings of front and back, what each socket is (heights and places measured)"
+    },
+    {
+      "url": "https://www.e-rm.de/2022/11/29/this-was-erm/",
+      "label": "Maker: the company closed; this is the last version"
+    }
+  ]
+}

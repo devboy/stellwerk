@@ -1,0 +1,226 @@
+{
+  "variants": {
+    "allen-heath/xone-k2.back": {
+      "panel": "#17181a",
+      "ink": "#eeeeec",
+      "finish": "powder",
+      "hole": "#050506",
+      "metal": "#aeb1b5"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 700
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [],
+  "print": [
+    {
+      "text": ["AUDIO", "OUT"],
+      "at": [32.3, 5.4],
+      "cap": 1.7
+    },
+    {
+      "text": "R",
+      "at": [24.6, 24.4],
+      "cap": 1.7
+    },
+    {
+      "text": "L",
+      "at": [40.0, 24.4],
+      "cap": 1.7
+    },
+    {
+      "text": "X:LINK",
+      "at": [74.3, 3.6],
+      "cap": 2.4
+    },
+    {
+      "text": "USB",
+      "at": [107.8, 5.4],
+      "cap": 1.7
+    },
+    {
+      "box": [55.3, 8.6, 17.0, 12.6],
+      "fill": "$metal",
+      "radius": 0.6,
+      "free": true
+    },
+    {
+      "box": [57.4, 10.6, 12.8, 8.6],
+      "fill": "$hole",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "box": [60.6, 17.4, 6.4, 1.8],
+      "fill": "$panel",
+      "radius": 0.2,
+      "free": true
+    },
+    {
+      "line": [
+        [59.32, 11.4],
+        [59.32, 13.6]
+      ],
+      "weight": "hair",
+      "color": "$metal"
+    },
+    {
+      "line": [
+        [60.6, 11.4],
+        [60.6, 13.6]
+      ],
+      "weight": "hair",
+      "color": "$metal"
+    },
+    {
+      "line": [
+        [61.88, 11.4],
+        [61.88, 13.6]
+      ],
+      "weight": "hair",
+      "color": "$metal"
+    },
+    {
+      "line": [
+        [63.16, 11.4],
+        [63.16, 13.6]
+      ],
+      "weight": "hair",
+      "color": "$metal"
+    },
+    {
+      "line": [
+        [64.44, 11.4],
+        [64.44, 13.6]
+      ],
+      "weight": "hair",
+      "color": "$metal"
+    },
+    {
+      "line": [
+        [65.72, 11.4],
+        [65.72, 13.6]
+      ],
+      "weight": "hair",
+      "color": "$metal"
+    },
+    {
+      "line": [
+        [67.0, 11.4],
+        [67.0, 13.6]
+      ],
+      "weight": "hair",
+      "color": "$metal"
+    },
+    {
+      "line": [
+        [68.28, 11.4],
+        [68.28, 13.6]
+      ],
+      "weight": "hair",
+      "color": "$metal"
+    },
+    {
+      "text": "IN",
+      "at": [63.8, 24.4],
+      "cap": 1.7
+    },
+    {
+      "box": [76.5, 8.6, 17.0, 12.6],
+      "fill": "$metal",
+      "radius": 0.6,
+      "free": true
+    },
+    {
+      "box": [78.6, 10.6, 12.8, 8.6],
+      "fill": "$hole",
+      "radius": 0.4,
+      "free": true
+    },
+    {
+      "box": [81.8, 17.4, 6.4, 1.8],
+      "fill": "$panel",
+      "radius": 0.2,
+      "free": true
+    },
+    {
+      "line": [
+        [80.52, 11.4],
+        [80.52, 13.6]
+      ],
+      "weight": "hair",
+      "color": "$metal"
+    },
+    {
+      "line": [
+        [81.8, 11.4],
+        [81.8, 13.6]
+      ],
+      "weight": "hair",
+      "color": "$metal"
+    },
+    {
+      "line": [
+        [83.08, 11.4],
+        [83.08, 13.6]
+      ],
+      "weight": "hair",
+      "color": "$metal"
+    },
+    {
+      "line": [
+        [84.36, 11.4],
+        [84.36, 13.6]
+      ],
+      "weight": "hair",
+      "color": "$metal"
+    },
+    {
+      "line": [
+        [85.64, 11.4],
+        [85.64, 13.6]
+      ],
+      "weight": "hair",
+      "color": "$metal"
+    },
+    {
+      "line": [
+        [86.92, 11.4],
+        [86.92, 13.6]
+      ],
+      "weight": "hair",
+      "color": "$metal"
+    },
+    {
+      "line": [
+        [88.2, 11.4],
+        [88.2, 13.6]
+      ],
+      "weight": "hair",
+      "color": "$metal"
+    },
+    {
+      "line": [
+        [89.48, 11.4],
+        [89.48, 13.6]
+      ],
+      "weight": "hair",
+      "color": "$metal"
+    },
+    {
+      "text": "OUT",
+      "at": [85.0, 24.4],
+      "cap": 1.7
+    }
+  ]
+}

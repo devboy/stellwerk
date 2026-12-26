@@ -1,6 +1,7 @@
 import type { Definition, Instance } from '../generated/contracts';
 import { HP_MM } from '../generated/contracts';
 import { panelAssetURL } from '../client/assets';
+import { pianoKeys } from '../hardware/pianoKeys';
 import { outlinesOf } from '../rack2d/outlines';
 import { OutlineShape } from '../rack2d/OutlineShape';
 import { RackPanel } from '../rack2d/panel';
@@ -80,6 +81,9 @@ export function MeasuredSide({ definition }: { definition: Definition }) {
       <rect width={width} height={height} />
       {(definition.screens ?? []).map(({ x, y, width: across, height: down }) => (
         <rect key={`${x} ${y}`} x={x} y={y} width={across} height={down} />
+      ))}
+      {(definition.keyboard ? pianoKeys(definition.keyboard) : []).map(({ x, y, width: across, length }) => (
+        <rect key={x} x={x - across / 2} y={y} width={across} height={length} />
       ))}
       {[...ports, ...controls].map(([id, { xMm, yMm, body }]) => (
         <g key={id} transform={`translate(${xMm} ${yMm})`}>

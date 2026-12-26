@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "playdifferently/model-1.right": {
+      "panel": "#161719",
+      "ink": "#eef0ee",
+      "finish": "powder",
+      "dark": "#030304"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "parts": [],
+  "leds": [],
+  "print": []
+}

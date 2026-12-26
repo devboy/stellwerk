@@ -20,8 +20,23 @@ import { laminateGrain } from './laminate.ts';
 export const MOUNTING_RAIL_HEIGHT_MM = 5;
 
 const SKIN_MM = 1.5;
+/** How far the back of the skin, and the end of a cheek, stand behind the room a bank has for its modules. */
+const SKIN_BEHIND_MM = 7,
+  CHEEK_BEHIND_MM = 11;
 const SEAM = { width: 1.3, depth: 0.5 };
 const LATCH_BELOW_RIM_MM = 11;
+/** The boards the outer rails are fixed to, at the top of the case and along its front, and how far they reach forward. */
+const WALL_MM = 12,
+  RIM_MM = 1;
+
+/** How much board closes a bank above its first row and below its last one: only where the case ends there. */
+type Walls = { above: number; below: number };
+const wallsOf = (bank: Bank, top: Bank | undefined): Walls => ({
+  above: bank.id === top?.id ? WALL_MM : 0,
+  below: bank.tiltDeg === 90 ? WALL_MM : 0,
+});
+const topBank = (banks: readonly Bank[]) =>
+  banks.reduce<Bank | undefined>((top, bank) => (!top || bank.yMm > top.yMm ? bank : top), undefined);
 
 type Finishes = LakeFinishes &
   Record<'shell' | 'edge' | 'groove' | 'handle', THREE.Material> & { cheek: THREE.Material[] };
@@ -84,26 +99,31 @@ export type SideProfile = {
   bankY: number;
   tiltDeg: number;
   x: number;
+  /** How far behind its panels the end of this bank reaches. */
+  behind: number;
   front: ProfilePoint[];
   rear: ProfilePoint[];
 };
 
 /** The two side silhouettes of one bank in world Y/Z. */
-function sideProfilesOf({ bank, group, left, height, depth }: BankMount): SideProfile[] {
+function sideProfilesOf({ bank, group, left, height, depth }: BankMount, walls: Walls): SideProfile[] {
   group.updateMatrix();
+  const top = walls.above,
+    bottom = -height - walls.below;
   const sideLocalX = left - CAVITY_CLEAR_MM - CHEEK_MM / 2;
   return [1, -1].map(side => {
     const transformed = [
-      new THREE.Vector3(sideLocalX * side, 0, 1),
-      new THREE.Vector3(sideLocalX * side, -height, 1),
-      new THREE.Vector3(sideLocalX * side, 0, -depth - 11),
-      new THREE.Vector3(sideLocalX * side, -height, -depth - 11),
+      new THREE.Vector3(sideLocalX * side, top, RIM_MM),
+      new THREE.Vector3(sideLocalX * side, bottom, RIM_MM),
+      new THREE.Vector3(sideLocalX * side, top, -depth - CHEEK_BEHIND_MM),
+      new THREE.Vector3(sideLocalX * side, bottom, -depth - CHEEK_BEHIND_MM),
     ].map(point => point.applyMatrix4(group.matrix));
     return {
       bankId: bank.id,
       bankY: bank.yMm,
       tiltDeg: bank.tiltDeg,
       x: bank.xMm + sideLocalX * side,
+      behind: depth + CHEEK_BEHIND_MM,
       front: transformed.slice(0, 2).map(point => ({ y: point.y, z: point.z })),
       rear: transformed.slice(2).map(point => ({ y: point.y, z: point.z })),
     };
@@ -114,7 +134,7 @@ function sideProfilesOf({ bank, group, left, height, depth }: BankMount): SidePr
  * The skin of one bank behind its panels, its lid's seam, and the screws that hold it to the cheeks. `cut` is how far
  * down the skin begins where the cheeks curve away from the corner behind it.
  */
-function furnishBank(mount: BankMount, cut: number, fittings: Fittings, finishes: Finishes) {
+function furnishBank(mount: BankMount, cut: number, walls: Walls, fittings: Fittings, finishes: Finishes) {
   const { bank, rows, group, width, left, height, depth } = mount;
   const skin = (name: string, size: [number, number, number], position: [number, number, number]) => {
     const part = panel(size, position, finishes.shell, 0.9);
@@ -125,9 +145,14 @@ function furnishBank(mount: BankMount, cut: number, fittings: Fittings, finishes
   const middle = -depth / 2 - 7,
     // From one cheek to the other, ending on their inner faces.
     across = width + CAVITY_CLEAR_MM * 2;
-  skin('back', [across, height - cut, SKIN_MM], [0, -(height + cut) / 2, -depth - 7 + SKIN_MM / 2]);
-  skin('back', [across, SKIN_MM, depth - cut], [0, -SKIN_MM / 2, middle + cut / 2]);
-  skin('back', [across, SKIN_MM, depth], [0, -height + SKIN_MM / 2, middle]);
+  skin('back', [across, height - cut, SKIN_MM], [0, -(height + cut) / 2, -depth - SKIN_BEHIND_MM + SKIN_MM / 2]);
+  // Where the case ends at a rail, a board carries it, up to the rim; elsewhere only the skin parts two banks.
+  const reach = depth + SKIN_BEHIND_MM + RIM_MM,
+    centre = RIM_MM - reach / 2;
+  if (walls.above) skin('wall', [across, walls.above, reach], [0, walls.above / 2, centre]);
+  else skin('back', [across, SKIN_MM, depth - cut], [0, -SKIN_MM / 2, middle + cut / 2]);
+  if (walls.below) skin('wall', [across, walls.below, reach], [0, -height - walls.below / 2, centre]);
+  else skin('back', [across, SKIN_MM, depth], [0, -height + SKIN_MM / 2, middle]);
 
   for (const x of [left - CHEEK_MM, -left + CHEEK_MM]) {
     for (const y of [-12, -height + 12]) {
@@ -170,7 +195,7 @@ function furnishBank(mount: BankMount, cut: number, fittings: Fittings, finishes
 /** Where the skin of a bank has its lower or upper end, in world Y/Z. */
 function skinEnd({ group, depth }: BankMount, y: number): ProfilePoint {
   group.updateMatrix();
-  const at = new THREE.Vector3(0, y, -depth - 7).applyMatrix4(group.matrix);
+  const at = new THREE.Vector3(0, y, -depth - SKIN_BEHIND_MM).applyMatrix4(group.matrix);
   return { y: at.y, z: at.z };
 }
 
@@ -193,7 +218,8 @@ function closeBack(mounts: readonly BankMount[], object: THREE.Group, finishes: 
       waist = below.bank.tiltDeg > 0 && below.bank.tiltDeg < 90 && above.bank.tiltDeg === 0;
     const from = skinEnd(above, -above.height),
       to = skinEnd(below, waist ? -waistReach(below.height) : 0);
-    const path = waist ? backCurve(from, to, below.bank.tiltDeg) : [from, to];
+    // The angled part is the deeper one: the back steps out to its depth, and comes down to it in a curve.
+    const path = waist ? backCurve(from, skinEnd(below, 0), to, below.depth + SKIN_BEHIND_MM) : [from, to];
     const width = Math.max(above.width, below.width) + CAVITY_CLEAR_MM * 2;
     const board = new THREE.Mesh(boardGeometry(path, SKIN_MM, width), finishes.shell);
     board.name = `cabinet-back:${below.bank.id}`;
@@ -344,8 +370,9 @@ function mountingBounds({ banks, rows }: Case): THREE.Box3 {
     const rotation = new THREE.Euler(-THREE.MathUtils.degToRad(bank.tiltDeg), 0, 0);
     const offset = new THREE.Vector3(bank.xMm, bank.yMm, bank.zMm);
     const width = Math.max(...rows.filter(item => item.bankId === bank.id).map(item => item.capacityHp)) * HP_MM;
+    const walls = wallsOf(bank, topBank(banks));
     for (const x of [-width / 2, -width / 2 + row.capacityHp * HP_MM])
-      for (const y of [-row.offsetMm, -row.offsetMm - row.pitchMm])
+      for (const y of [-row.offsetMm + (row.offsetMm ? 0 : walls.above), -row.offsetMm - row.pitchMm - walls.below])
         for (const z of [-bank.wallDepthMm - 10, 8]) {
           bounds.expandByPoint(new THREE.Vector3(x, y, z).applyEuler(rotation).add(offset));
         }
@@ -358,15 +385,13 @@ export const lakeBody: CaseBody = {
   build({ case: { banks }, mounts, object, kit }) {
     const finishes = finishesOf(kit),
       fittings = createFittings(kit);
-    const handleBank = banks.reduce<Bank | undefined>(
-      (top, bank) => (!top || bank.yMm > top.yMm ? bank : top),
-      undefined,
-    );
+    const handleBank = topBank(banks);
     const footed = banks.some(bank => bank.tiltDeg === 0);
     for (const mount of mounts) {
       const own = createFittings(kit),
         { tiltDeg } = mount.bank;
-      furnishBank(mount, footed && tiltDeg > 0 && tiltDeg < 90 ? waistReach(mount.height) : 0, own, finishes);
+      const cut = footed && tiltDeg > 0 && tiltDeg < 90 ? waistReach(mount.height) : 0;
+      furnishBank(mount, cut, wallsOf(mount.bank, handleBank), own, finishes);
       // The flat part closes onto the upright one: latches on both ends of the one, and on the free end of the other.
       if (mount.bank.tiltDeg === 90) {
         for (const side of [-1, 1] as const) rimLatch(mount, side, own, finishes);
@@ -382,7 +407,7 @@ export const lakeBody: CaseBody = {
       // The photo shows a carry handle on the upper lid; this decorative detail is not a measurement.
       if (mount.bank.id !== handleBank?.id) continue;
       const handle = buildHandle(finishes.handle);
-      handle.position.set(0, -36, -mount.depth - 7);
+      handle.position.set(0, -36, -mount.depth - SKIN_BEHIND_MM);
       handle.rotation.x = -Math.PI / 2;
       handle.name = `case-handle-detail:${mount.bank.id}`;
       handle.traverse(part => {
@@ -391,7 +416,8 @@ export const lakeBody: CaseBody = {
       mount.group.add(handle);
     }
     closeBack(mounts, object, finishes);
-    const outlines = addCheeks(object, mounts.flatMap(sideProfilesOf), fittings, finishes);
+    const profiles = mounts.flatMap(mount => sideProfilesOf(mount, wallsOf(mount.bank, handleBank)));
+    const outlines = addCheeks(object, profiles, fittings, finishes);
     if (fittings.meshes().length) object.add(...fittings.meshes());
     return outlines;
   },
