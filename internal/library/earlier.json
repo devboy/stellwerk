@@ -415,6 +415,7 @@
 		"fd0cbe6508b5b586"
 	],
 	"alm-busy-circuits/squid-salmple": [
+		"0c5464edc826bd35",
 		"1c7f4b6c368ca75d",
 		"631457246dc8e1df",
 		"f4435497074f78c9"
@@ -733,6 +734,7 @@
 	],
 	"behringer/brains": [
 		"235e1326ad3cf1a3",
+		"7c11a602ffb93ef5",
 		"a662fb297fdfddc6"
 	],
 	"behringer/chaos": [
@@ -840,7 +842,8 @@
 		"6cb023670f58d358"
 	],
 	"behringer/victor": [
-		"6d59cbf52d43b145"
+		"6d59cbf52d43b145",
+		"9eaf579498922583"
 	],
 	"behringer/waves": [
 		"728cd9aaf163fcae"
@@ -1311,6 +1314,7 @@
 		"b52c86e88eb4d449"
 	],
 	"doepfer/a-198": [
+		"a6b535656d31906b",
 		"b228273d8d31c77f",
 		"b84156192386a8d4"
 	],
@@ -1654,10 +1658,12 @@
 		"1948cee1e58d9817"
 	],
 	"expert-sleepers/es-10": [
-		"5e4d472416a8bc30"
+		"5e4d472416a8bc30",
+		"d80b5f8477f78c40"
 	],
 	"expert-sleepers/es-3-mk4": [
 		"36513603aa1ceb41",
+		"8dad10011906c809",
 		"d440821fb298952d"
 	],
 	"expert-sleepers/es-5": [
@@ -1666,16 +1672,19 @@
 	],
 	"expert-sleepers/es-6": [
 		"14c785b39d7cb514",
+		"33096492ec851623",
 		"c751cf6e21c9c829"
 	],
 	"expert-sleepers/es-8": [
 		"6d838968c0e74480",
+		"99ffaac52c7abd6c",
 		"9bef0d865c846bef",
 		"ca9ffa21f9d33747"
 	],
 	"expert-sleepers/es-9": [
 		"1840d2a2d1bd86f4",
 		"35c27dec440c4c47",
+		"4fd415b8d23c856d",
 		"6d017bb5d6796c90",
 		"bb566b2b033888be"
 	],
@@ -1870,7 +1879,8 @@
 		"693fd685176485ce"
 	],
 	"instruo/arbhar-usb-expander": [
-		"00ac286a72b1ace9"
+		"00ac286a72b1ace9",
+		"d40361b525f9644a"
 	],
 	"instruo/ceis": [
 		"4d5d1b9e4f29ab15",
@@ -3027,9 +3037,11 @@
 	],
 	"oxi-instruments/oxi-pipe": [
 		"69a39dc193b3c21a",
-		"b28a17f0d082dd7f"
+		"b28a17f0d082dd7f",
+		"f20e63163bf9cea6"
 	],
 	"oxi-instruments/pipe-mkii": [
+		"7a35c71af33de9dd",
 		"c19832c9847364d8",
 		"cc64caf6a17e308a"
 	],
@@ -3116,6 +3128,7 @@
 		"d3b4e083687d2168"
 	],
 	"plum-audio/rack-plumber-hd-1u": [
+		"2fe985b7ce1797bc",
 		"70d1b3d955f9c94f"
 	],
 	"plum-audio/rackplumber-1u": [
@@ -3836,6 +3849,7 @@
 		"dbbcbb5cc3a30b37"
 	],
 	"waldorf/nw1": [
+		"2868626f30e53e3f",
 		"d099ac94027a5689"
 	],
 	"weston-precision-audio/2v2-dual-analog-oscillator": [

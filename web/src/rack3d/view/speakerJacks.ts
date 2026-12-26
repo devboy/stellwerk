@@ -46,6 +46,7 @@ export function createSpeakerJacks(libraries: HardwareLibraries): SpeakerJacks {
       controls: [],
       screens: [],
       screwHeads: [],
+      sockets: [],
       screws: [],
       sources: [],
     };

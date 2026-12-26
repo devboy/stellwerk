@@ -10,6 +10,14 @@
   "does": [
     "source"
   ],
+  "sockets": [
+    {
+      "socket": "usb-b",
+      "x": 145.4,
+      "y": 76.1,
+      "widthMm": 13.5
+    }
+  ],
   "ports": [
     {
       "id": "gate",

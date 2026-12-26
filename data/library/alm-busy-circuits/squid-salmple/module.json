@@ -20,6 +20,15 @@
     "url": "https://busycircuits.com/pages/alm022",
     "label": "Maker page, power: +12V 300mA Max / -12v 35mA"
   },
+  "sockets": [
+    {
+      "socket": "usb-a",
+      "x": 7.9,
+      "y": 42.9,
+      "widthMm": 14.6,
+      "turnDeg": 90
+    }
+  ],
   "ports": [
     {
       "id": "chanIn",

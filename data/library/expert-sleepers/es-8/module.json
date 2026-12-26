@@ -19,6 +19,23 @@
     "url": "https://expert-sleepers.co.uk/es8.html",
     "label": "Maker product page: current draw 198mA on the +12V rail, 52mA on the -12V rail (at 96kHz)."
   },
+  "sockets": [
+    {
+      "socket": "toslink",
+      "x": 11,
+      "y": 42.9,
+      "widthMm": 10.2,
+      "turnDeg": 90
+    },
+    {
+      "socket": "toslink",
+      "x": 11,
+      "y": 57.6,
+      "widthMm": 10.2,
+      "turnDeg": 90,
+      "color": "#efefea"
+    }
+  ],
   "ports": [
     {
       "id": "out1",

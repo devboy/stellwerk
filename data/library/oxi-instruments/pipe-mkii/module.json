@@ -12,6 +12,14 @@
     "sequencer"
   ],
   "passive": true,
+  "sockets": [
+    {
+      "socket": "hdmi",
+      "x": 15.2,
+      "y": 114.7,
+      "widthMm": 15.4
+    }
+  ],
   "ports": [
     {
       "id": "cv1",

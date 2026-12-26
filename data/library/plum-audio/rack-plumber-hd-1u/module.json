@@ -16,6 +16,15 @@
     "utility"
   ],
   "passive": true,
+  "sockets": [
+    {
+      "socket": "hdmi",
+      "x": 124.4,
+      "y": 19.8,
+      "widthMm": 16,
+      "turnDeg": 270
+    }
+  ],
   "ports": [
     {
       "id": "hollow1",

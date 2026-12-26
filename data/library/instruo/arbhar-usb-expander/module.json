@@ -11,6 +11,15 @@
     "utility"
   ],
   "passive": true,
+  "sockets": [
+    {
+      "socket": "usb-a",
+      "x": 5.2,
+      "y": 63,
+      "widthMm": 15,
+      "turnDeg": 90
+    }
+  ],
   "ports": [],
   "controls": [],
   "sources": [

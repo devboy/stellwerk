@@ -19,6 +19,23 @@
     "url": "https://expert-sleepers.co.uk/downloads/manuals/es9_user_manual_1.3.pdf",
     "label": "Maker manual, power requirements: draws up to 451mA on the +12V rail and 133mA on the -12V rail (at 96kHz), does not use the 5V rail."
   },
+  "sockets": [
+    {
+      "socket": "toslink",
+      "x": 69,
+      "y": 53.8,
+      "widthMm": 10,
+      "turnDeg": 90
+    },
+    {
+      "socket": "toslink",
+      "x": 68.9,
+      "y": 69.2,
+      "widthMm": 10,
+      "turnDeg": 90,
+      "color": "#f4f4f4"
+    }
+  ],
   "ports": [
     {
       "id": "out1",

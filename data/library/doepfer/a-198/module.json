@@ -24,6 +24,16 @@
     "url": "https://doepfer.de/a198.htm",
     "label": "Maker page: Strombedarf/Current +40mA (+12V) / -20mA (-12V) (module and manual together)"
   },
+  "sockets": [
+    {
+      "socket": "usb-a",
+      "x": 18.2,
+      "y": 105,
+      "widthMm": 14.5,
+      "turnDeg": 270,
+      "color": "#3a3d40"
+    }
+  ],
   "ports": [
     {
       "id": "positionGate",

@@ -90,6 +90,7 @@ type GearFace struct {
 	Controls   []project.Control   `json:"controls"`
 	Screens    []project.Display   `json:"screens,omitempty"`
 	ScrewHeads []project.ScrewHead `json:"screwHeads,omitempty"`
+	Sockets    []project.Socket    `json:"sockets,omitempty"`
 }
 
 // Side is a face of a device.
@@ -128,7 +129,7 @@ func (g Gear) Face(side Side) project.Definition {
 	return project.Definition{
 		ID: g.ID + "." + string(side), Manufacturer: g.Manufacturer, Model: g.Model,
 		HP: width / project.HPMillimetres, PanelHeightMM: height,
-		Finish: face.Finish, Ports: face.Ports, Controls: face.Controls, Screens: &screens, ScrewHeads: face.ScrewHeads,
+		Finish: face.Finish, Ports: face.Ports, Controls: face.Controls, Screens: &screens, ScrewHeads: face.ScrewHeads, Sockets: face.Sockets,
 		Screws: &screws, Sources: g.Sources,
 	}
 }

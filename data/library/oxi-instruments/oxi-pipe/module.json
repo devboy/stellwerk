@@ -11,6 +11,14 @@
     "connection"
   ],
   "passive": true,
+  "sockets": [
+    {
+      "socket": "hdmi",
+      "x": 15.2,
+      "y": 115,
+      "widthMm": 15.5
+    }
+  ],
   "ports": [
     {
       "id": "cv1",

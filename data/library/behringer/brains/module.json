@@ -21,6 +21,15 @@
     "label": "Behringer product page: \"draws 130 mA at +12 V and 10 mA at -12 V\""
   },
   "screwColor": "#2b2c2f",
+  "sockets": [
+    {
+      "socket": "usb-b",
+      "x": 10.23,
+      "y": 16.73,
+      "widthMm": 11.9,
+      "color": "#3a3d40"
+    }
+  ],
   "ports": [
     {
       "id": "timbreCv",

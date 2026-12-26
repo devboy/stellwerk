@@ -139,6 +139,14 @@ export type ScrewHead = {
   color?: string;
   drive?: string;
 };
+export type Socket = {
+  socket: string;
+  x: number;
+  y: number;
+  widthMm: number;
+  turnDeg?: number;
+  color?: string;
+};
 export type PointMm = {
   x: number;
   y: number;
@@ -209,6 +217,7 @@ export type Definition = {
   annotationStatus?: string;
   screens?: Display[];
   screwHeads?: ScrewHead[];
+  sockets?: Socket[];
   screwColor?: string;
   screws?: PointMm[];
   standIn?: boolean;
@@ -654,6 +663,7 @@ export type GearFace = {
   controls: Control[];
   screens?: Display[];
   screwHeads?: ScrewHead[];
+  sockets?: Socket[];
 };
 export type Gear = {
   id: string;

@@ -11,6 +11,7 @@ import (
 const (
 	maxScreens = 32
 	maxScrews  = 32
+	maxSockets = 32
 )
 
 var hexColor = regexp.MustCompile(`^#[0-9a-fA-F]{6}$`)
@@ -30,16 +31,18 @@ func validPortLook(p Port) bool {
 	// A socket with a shell of its own has no nut to colour and no sleeve.
 	own := p.Socket == "din" || p.Socket == "din-ring" || p.Socket == "bnc"
 	return optionalColor(p.Color) && optionalColor(p.SleeveColor) && optionalColor(p.NutColor) && (p.SleeveColor == "" && p.NutColor == "" || !own) &&
-		slices.Contains(portNuts, p.Nut) && slices.Contains(sockets, p.Socket) &&
-		finite(p.TurnDeg) && p.TurnDeg >= -360 && p.TurnDeg <= 360
+		slices.Contains(portNuts, p.Nut) && (p.Socket == "" || slices.Contains(socketKinds, p.Socket)) && validTurn(p.TurnDeg)
 }
 
+func validTurn(degrees float64) bool { return finite(degrees) && degrees >= -360 && degrees <= 360 }
+
 var (
-	grips    = []string{"", "knurled", "fluted", "scalloped", "notched", "keyed", "lobed", "smooth", "beak", "faceted", "bar", "ball", "lit", "rounded", "crossfader", "stick", "pad"}
-	marks    = []string{"", "line", "dot", "pip", "tab", "stripe", "bar", "ridge", "lug", "triangle", "none"}
-	sockets  = []string{"", "din", "din-ring", "6.35", "rca", "xlr", "combo", "bnc", "usb-a", "usb-b", "usb-c", "usb-mini", "usb-micro", "hdmi", "toslink"}
-	portNuts = []string{"", "hex", "slotted", "round"}
-	drives   = []string{"", "slot", "hex"}
+	grips = []string{"", "knurled", "fluted", "scalloped", "notched", "keyed", "lobed", "smooth", "beak", "faceted", "bar", "ball", "lit", "rounded", "crossfader", "stick", "pad"}
+	marks = []string{"", "line", "dot", "pip", "tab", "stripe", "bar", "ridge", "lug", "triangle", "none"}
+	// socketKinds are what a socket can be other than the small jack, which a port is without one.
+	socketKinds = []string{"din", "din-ring", "6.35", "rca", "xlr", "combo", "bnc", "usb-a", "usb-b", "usb-c", "usb-mini", "usb-micro", "hdmi", "toslink"}
+	portNuts    = []string{"", "hex", "slotted", "round"}
+	drives      = []string{"", "slot", "hex"}
 )
 
 var points = []string{"", "left", "right"}
@@ -164,6 +167,15 @@ func validScrewHeads(d Definition) bool {
 		}
 	}
 	return len(d.ScrewHeads) <= maxScrews
+}
+
+func validSockets(d Definition) bool {
+	for _, s := range d.Sockets {
+		if !slices.Contains(socketKinds, s.Socket) || !finite(s.X) || !finite(s.Y) || s.X < 0 || s.Y < 0 || s.X > d.HP*HPMillimetres || s.Y > d.PanelHeightMM || !(s.WidthMM > 0 && s.WidthMM <= 40) || !validTurn(s.TurnDeg) || !optionalColor(s.Color) {
+			return false
+		}
+	}
+	return len(d.Sockets) <= maxSockets
 }
 
 func validScrews(d Definition) bool {

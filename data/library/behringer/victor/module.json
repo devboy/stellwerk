@@ -61,6 +61,15 @@
     }
   ],
   "screwColor": "#2b2c2f",
+  "sockets": [
+    {
+      "socket": "usb-c",
+      "x": 9.8,
+      "y": 17.3,
+      "widthMm": 9,
+      "turnDeg": 90
+    }
+  ],
   "ports": [
     {
       "id": "xIn",

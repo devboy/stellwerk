@@ -19,6 +19,23 @@
     "url": "https://expert-sleepers.co.uk/downloads/manuals/es10_manual.pdf",
     "label": "Maker manual: up to 132 mA on +12 V and 90 mA on -12 V, no 5 V."
   },
+  "sockets": [
+    {
+      "socket": "toslink",
+      "x": 10.7,
+      "y": 63.2,
+      "widthMm": 10,
+      "turnDeg": 90
+    },
+    {
+      "socket": "toslink",
+      "x": 10.7,
+      "y": 85.2,
+      "widthMm": 10,
+      "turnDeg": 90,
+      "color": "#c9c9cc"
+    }
+  ],
   "ports": [
     {
       "id": "in1",

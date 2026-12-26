@@ -2688,6 +2688,14 @@
   },
   "back": {
     "finish": "black",
+    "sockets": [
+      {
+        "socket": "hdmi",
+        "x": 277,
+        "y": 11.2,
+        "widthMm": 11.6
+      }
+    ],
     "ports": [
       {
         "id": "gate8",
