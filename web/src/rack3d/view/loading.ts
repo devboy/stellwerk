@@ -95,7 +95,7 @@ export async function loadRack({
   for (let unread = Infinity; unread > 0 && !stopped();) {
     reportPrints();
     const next = faceplates.pending().unread;
-    if (next < unread) await run(model.syncModules(true));
+    if (next < unread) await run(model.sync(true));
     else await catchUp();
     unread = next;
   }
@@ -113,7 +113,7 @@ export async function loadRack({
     await catchUp();
     reportPrints();
   }
-  await run(model.syncModules(false));
+  await run(model.sync(false));
   if (stopped()) return;
   scene.updateMatrixWorld();
   room.collectShadowCasters();

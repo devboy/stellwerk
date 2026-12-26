@@ -6,6 +6,7 @@ import type { CarriedModules } from '../carriedModules.ts';
 import type { Picker } from '../picker.ts';
 import type { PointerWorld } from '../pointerInput.ts';
 import type { CameraDirector } from './cameraDirector.ts';
+import type { DeskPointer } from './deskPointer.ts';
 import type { Look } from './look.ts';
 import type { Patching } from './patching.ts';
 import type { RackModel } from './rackModel.ts';
@@ -25,6 +26,7 @@ export type PointerParts = {
   look: Look;
   views: SpecialViews;
   director: CameraDirector;
+  desk: DeskPointer;
   props(): SceneProps;
   /** Whether the pointer may act on the rack now. */
   active(): boolean;
@@ -47,6 +49,7 @@ export function createPointerWorld({
   look,
   views,
   director,
+  desk,
   props,
   active,
   handChanged,
@@ -61,6 +64,7 @@ export function createPointerWorld({
     unseen: views.inDark,
     schedule,
     onCameraGesture: () => director.userTakes(),
+    desk,
     onCarry(ray) {
       if (carried.aim(ray)) handChanged();
     },

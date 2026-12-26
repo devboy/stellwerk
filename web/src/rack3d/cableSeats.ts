@@ -70,6 +70,7 @@ export function seatCables(
     const at = (level: number): CableAnchor => ({
       position: jack.position.clone().addScaledVector(jack.normal, Math.min(level, MOST_LEVELS - 1) * STACK_HEIGHT),
       normal: jack.normal,
+      ...(jack.socket && { socket: jack.socket }),
       ...(level > 0 && { onPlug: true }),
     });
     const free = stack.indexOf(FREE_PLACE),

@@ -1,3 +1,4 @@
+import type { DeskScene } from '../../views/desk.ts';
 import type { CameraRequest, SceneProps } from '../../views/scene.ts';
 import type { RackScene } from '../rackScene.ts';
 import type { Sharpness } from '../sharpness.ts';
@@ -47,7 +48,7 @@ const ASKS: Record<Exclude<keyof RackSceneProps, `on${string}`>, Ask | null> = {
   marks: 'look',
   fitting: 'look',
   reportCase: 'look',
-  desk: 'look',
+  desk: null,
   plusAt: 'look',
   active: null,
   sharpness: null,
@@ -73,6 +74,17 @@ export type Updates = Record<Ask, () => void> & {
   request(wanted: CameraRequest): void;
 };
 
+/** The desk is made anew with every render; what of it changed decides what is asked. */
+function askedByDesk(before: DeskScene | null | undefined, next: DeskScene | null | undefined): Ask {
+  if (!before || !next || before.things !== next.things || before.cables !== next.cables) return 'rack';
+  if (before.atHand !== next.atHand || before.size !== next.size || before.inHand?.thing !== next.inHand?.thing)
+    return 'rack';
+  const [was, is] = [before.cableInHand, next.cableInHand];
+  return was?.cable !== is?.cable || was?.color !== is?.color || was?.plugged?.port !== is?.plugged?.port
+    ? 'hand'
+    : 'look';
+}
+
 /** Compares each new set of props with the one before and asks the picture for what that calls for. */
 export function createUpdates(todo: Updates): (next: RackSceneProps) => void {
   let last: RackSceneProps | null = null;
@@ -82,6 +94,7 @@ export function createUpdates(todo: Updates): (next: RackSceneProps) => void {
     last = next;
     const differs = (key: keyof RackSceneProps) => !before || before[key] !== next[key];
     for (const key of PROPS) if (ASKS[key] && differs(key)) asked.add(ASKS[key]);
+    if (differs('desk') && (next.desk || before?.desk)) asked.add(askedByDesk(before?.desk, next.desk));
     for (const ask of ['rack', 'search', 'hand', 'look'] as const) if (asked.has(ask)) todo[ask]();
     if (differs('active')) todo.setActive(next.active);
     if (differs('sharpness')) todo.resize();

@@ -4,7 +4,7 @@ import { REST_MS } from '../../views/cableEmphasis.ts';
 import type { ModuleInPicture } from '../../views/focus/followModule.ts';
 import { HP_MM } from '../../generated/contracts.ts';
 import type { SceneProps } from '../../views/scene.ts';
-import type { JacksToKeepClear, ScreenBox } from '../../overlays/placement.ts';
+import type { JacksToKeepClear, ScreenBox, ScreenPoint } from '../../overlays/placement.ts';
 import { uprightRows } from '../../model/caseSizes.ts';
 import type { RowOnScreen } from '../../casing/places.ts';
 import type { Cabinet } from '../cabinet.ts';
@@ -15,7 +15,7 @@ import { cornersInPicture, moduleInPicture, panelBox, pointBox, type RowSurface 
 import type { PickPanel, Picker } from '../picker.ts';
 import type { HoverTarget } from '../pointerInput.ts';
 import { createRackSight } from '../rackSight.ts';
-import { jacksInView, rowInPicture, viewportOf, widthInPicture, type Viewport } from './screenSpace.ts';
+import { boxInPicture, jacksInView, rowInPicture, viewportOf, widthInPicture, type Viewport } from './screenSpace.ts';
 
 /** The selected module, the selected cable, and what the pointer is over. */
 export type ScreenPlaces = {
@@ -25,6 +25,9 @@ export type ScreenPlaces = {
   jacks?: JacksToKeepClear;
   plugs: Record<CableSide, ScreenBox | null>;
   focused: ModuleInPicture | null;
+  /** The thing of the desk that is in hand or chosen, and where the + stands. */
+  thing: ScreenBox | null;
+  plus: ScreenPoint | null;
 };
 
 /** What the picture tells the page about itself. */
@@ -55,6 +58,8 @@ export type Seen = {
   besideFocus(): readonly string[] | 'travelling' | null;
   /** Whether a special view has the rack, which is then not lost however little of it is in the picture. */
   elsewhere(): boolean;
+  /** The space of the thing on the desk that is in hand or chosen, and where the + stands, both in the world. */
+  desk(): { thing: THREE.Box3 | null; plus: THREE.Vector3 | null };
 };
 
 /** Smaller than this the holder is hard to hit, and the one at the edge takes over. */
@@ -134,9 +139,13 @@ export function createReporting(seen: Seen, reports: Reports): { report(): void;
     };
     const panel = seen.panel(selectedInstanceId ?? ''),
       hoveredAt = hoveredPlace(),
-      cableAt = menuCableId ? placeOnCable(menuCableId) : null;
+      cableAt = menuCableId ? placeOnCable(menuCableId) : null,
+      { thing, plus } = seen.desk(),
+      at = plus && pointBox(plus, camera, view, 0);
     reports.onPlacesMoved(
       {
+        thing: thing && boxInPicture(thing, camera, view),
+        plus: at && { left: at.left, top: at.top },
         module: panel ? panelBox(panel, camera, view) : null,
         cable: cableAt && pointBox(cableAt, camera, view, 10),
         jacks: cableAt ? cableJacks(menuCableId!, view) : undefined,
