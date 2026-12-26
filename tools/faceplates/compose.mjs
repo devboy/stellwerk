@@ -122,7 +122,7 @@ export function compose(definition, description, look = definition.id) {
       ornament(plate, own.motifs ?? [], keepouts),
       ...plate.screens.map(drawScreen),
       ...print.svg,
-      ...plate.screws.map(screw => drawScrewHole(screw, own.screwStyle)),
+      ...plate.screws.map(screw => drawScrewHole(screw, own.screwStyle, plate.height)),
       // A view that builds the parts itself builds these too.
       ...(hardware === drawPart ? [...coloured(plate), ...plate.screwHeads].map(drawScrewHead) : []),
       ...inOrder.map(hardware),

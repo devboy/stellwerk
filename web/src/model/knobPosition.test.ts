@@ -72,6 +72,13 @@ test('a drag that trembles between two notches stays at one', () => {
   assert.deepEqual(seen, [0, 0, 0, 0, 1, 1, 1, 0]);
 });
 
+test('a knob that rests at the bottom is said and read over its own turn', () => {
+  const under = control({ startDeg: 30, endDeg: 330 });
+  assert.equal(positionWords(under, 5), "6 o'clock");
+  assert.equal(readPosition(under, "9 o'clock"), 8);
+  assert.equal(readPosition(under, "12 o'clock"), undefined);
+});
+
 test('what was saved as a setting is read as the position it names', () => {
   assert.equal(readPosition(knob, '6.5'), 6.5);
   assert.equal(readPosition(knob, "2 o'clock"), 7);

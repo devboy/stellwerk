@@ -674,7 +674,7 @@ function rocker({ x, y, key: [width, height], lean, color = '#1d1f22', bezel = '
 
 function toggle(part) {
   if (part.key) return rocker(part);
-  const { x, y, d, lean, color, collar, angleDeg = 0, nut: kind } = part,
+  const { x, y, d, lean, color, collar, angleDeg = 0, nut: kind, nutColor } = part,
     r = d / 2;
   const hex = (radius, from) =>
     `M${spots(Array.from({ length: 6 }, (_, index) => around([x, y], radius, index * 60 + from)))}Z`;
@@ -685,8 +685,9 @@ function toggle(part) {
     collar ? toggleCollar({ x, y, d, collar }) : '',
     kind === 'round'
       ? circle(x, y, r * 0.98, metal) +
+        finished(disc(x, y, r * 0.98), nutColor) +
         circle(x, y, r * 0.84, { fill: 'none', stroke: 'url(#relief)', 'stroke-width': r * 0.16 })
-      : path(hex(r * 0.98, 18), { ...metal, 'stroke-linejoin': 'round' }),
+      : path(hex(r * 0.98, 18), { ...metal, 'stroke-linejoin': 'round' }) + finished(hex(r * 0.98, 18), nutColor),
     circle(x, y, r * 0.66, { fill: 'url(#nickel-inner)', stroke: METAL.edge, 'stroke-width': 0.16 }),
     circle(x, y, r * 0.4, { fill: '#2b2e31' }),
     // The lever's shadow, its shaft and the ball at its end.

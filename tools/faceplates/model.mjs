@@ -125,6 +125,7 @@ function actuator(definition, control, rings) {
       collar: control.collar,
       drive: control.drive,
       nut: control.nut,
+      nutColor: control.nutColor,
       metal: control.capFinish && control.capFinish === 'metal',
       clear: control.capFinish && control.capFinish === 'clear',
       angleDeg: control.axis === 'horizontal' ? 90 : control.angleDeg,

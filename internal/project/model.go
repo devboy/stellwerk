@@ -170,13 +170,16 @@ type Control struct {
 	Drive string `json:"drive,omitempty" yaml:"drive,omitempty"`
 	// Nut is "round" for a toggle on a round nut; a hex one without it.
 	Nut string `json:"nut,omitempty" yaml:"nut,omitempty"`
+	// NutColor is the finish of a toggle's nut that is not bare metal.
+	NutColor string `json:"nutColor,omitempty" yaml:"nutColor,omitempty"`
 	// FaceShare is the part of a knob's radius its face takes.
 	FaceShare float64 `json:"faceShare,omitempty" yaml:"faceShare,omitempty"`
 	Skirt     *Skirt  `json:"skirt,omitempty" yaml:"skirt,omitempty"`
 	Keycap    *Keycap `json:"keycap,omitempty" yaml:"keycap,omitempty"`
 	// Bezel is the rim around a button or key, Collar the ring under a toggle.
-	Bezel    string   `json:"bezel,omitempty" yaml:"bezel,omitempty"`
-	Collar   string   `json:"collar,omitempty" yaml:"collar,omitempty"`
+	Bezel  string `json:"bezel,omitempty" yaml:"bezel,omitempty"`
+	Collar string `json:"collar,omitempty" yaml:"collar,omitempty"`
+	// StartDeg and EndDeg are the clock angles of the ends of a knob's or rotary selector's turn, clockwise from 12.
 	StartDeg *float64 `json:"startDeg,omitempty" yaml:"startDeg,omitempty"`
 	EndDeg   *float64 `json:"endDeg,omitempty" yaml:"endDeg,omitempty"`
 }

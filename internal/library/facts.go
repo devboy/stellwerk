@@ -64,6 +64,7 @@ func informedOne(d, facts project.Definition) project.Definition {
 			c.Drive, c.Nut = cmp.Or(fact.Drive, c.Drive), cmp.Or(fact.Nut, c.Nut)
 			c.Skirt, c.Keycap = cmp.Or(fact.Skirt, c.Skirt), cmp.Or(fact.Keycap, c.Keycap)
 			c.Bezel, c.Collar = cmp.Or(fact.Bezel, c.Bezel), cmp.Or(fact.Collar, c.Collar)
+			c.NutColor = cmp.Or(fact.NutColor, c.NutColor)
 		}
 	}
 	d.Variants = append([]project.Variant(nil), d.Variants...)

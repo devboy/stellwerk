@@ -497,12 +497,11 @@ function toggleParts(
   y: number,
   radius: number,
   lean: number,
-  color?: string,
-  collar?: string,
-  round?: boolean,
+  { color, collar, nut: kind, nutColor }: Control,
 ): HardwarePart[] {
   const nut = radius * 2,
-    reach = Math.min(8.5, radius * 2.6);
+    reach = Math.min(8.5, radius * 2.6),
+    finished = nutColor ? ({ finish: 'metal', color: colorValue(nutColor) } as const) : ({ finish: 'nickel' } as const);
   return [
     ...(collar
       ? [
@@ -515,12 +514,12 @@ function toggleParts(
           } satisfies HardwarePart,
         ]
       : []),
-    ...(round
+    ...(kind === 'round'
       ? ([
-          { shape: 'smoothNut', finish: 'nickel', position: [x, y, PANEL_FRONT_Z], scale: [nut, nut, 2.4] },
+          { shape: 'smoothNut', ...finished, position: [x, y, PANEL_FRONT_Z], scale: [nut, nut, 2.4] },
           { shape: 'disc', finish: 'steel', position: [x, y, PANEL_FRONT_Z + 1.6], scale: [nut * 0.64, nut * 0.64, 1] },
         ] satisfies HardwarePart[])
-      : [{ shape: 'toggleNut', finish: 'nickel', position: [x, y, PANEL_FRONT_Z], scale: [nut, nut, 3] } as const]),
+      : [{ shape: 'toggleNut', ...finished, position: [x, y, PANEL_FRONT_Z], scale: [nut, nut, 3] } as const]),
     {
       shape: 'bat',
       ...(color ? ({ finish: 'plastic', color: colorValue(color) } as const) : ({ finish: 'nickel' } as const)),
@@ -995,7 +994,7 @@ export function describePanelHardware(definition: Definition, instance: Instance
         parts.push(...turned(built, x, y, angle));
         volume = keyVolume(control.keycap, 4);
       } else if (diameter > 0) {
-        const built = toggleParts(x, y, diameter / 2, lean, control.color, control.collar, control.nut === 'round');
+        const built = toggleParts(x, y, diameter / 2, lean, control);
         parts.push(...turned(built, x, y, travelDeg(control)));
         volume = round(diameter, 5);
       }

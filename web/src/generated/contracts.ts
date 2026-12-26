@@ -80,6 +80,7 @@ export type Control = {
   markColor?: string;
   drive?: string;
   nut?: string;
+  nutColor?: string;
   faceShare?: number;
   skirt?: Skirt;
   keycap?: Keycap;
@@ -162,6 +163,7 @@ export type ControlLook = {
   markColor?: string;
   bezel?: string;
   collar?: string;
+  nutColor?: string;
   skirt?: SkirtLook;
   grip?: string;
   flutes?: number;

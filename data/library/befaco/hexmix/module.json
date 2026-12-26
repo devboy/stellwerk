@@ -181,6 +181,8 @@
       "yMm": 95.3,
       "kind": "switch",
       "physicalType": "toggle",
+      "nut": "round",
+      "nutColor": "#151517",
       "options": [
         "Mute (momentary)",
         "Mute",
@@ -266,6 +268,8 @@
       "yMm": 95.3,
       "kind": "switch",
       "physicalType": "toggle",
+      "nut": "round",
+      "nutColor": "#151517",
       "options": [
         "Mute (momentary)",
         "Mute",
@@ -351,6 +355,8 @@
       "yMm": 95.3,
       "kind": "switch",
       "physicalType": "toggle",
+      "nut": "round",
+      "nutColor": "#151517",
       "options": [
         "Mute (momentary)",
         "Mute",
@@ -436,6 +442,8 @@
       "yMm": 95.3,
       "kind": "switch",
       "physicalType": "toggle",
+      "nut": "round",
+      "nutColor": "#151517",
       "options": [
         "Mute (momentary)",
         "Mute",
@@ -521,6 +529,8 @@
       "yMm": 95.3,
       "kind": "switch",
       "physicalType": "toggle",
+      "nut": "round",
+      "nutColor": "#151517",
       "options": [
         "Mute (momentary)",
         "Mute",
@@ -606,6 +616,8 @@
       "yMm": 95.3,
       "kind": "switch",
       "physicalType": "toggle",
+      "nut": "round",
+      "nutColor": "#151517",
       "options": [
         "Mute (momentary)",
         "Mute",

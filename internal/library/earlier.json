@@ -511,6 +511,7 @@
 		"eb444feb8d4240c4"
 	],
 	"befaco/hexmix": [
+		"17d85259f70e48a4",
 		"7f89fcbf899ebf28"
 	],
 	"befaco/hexmix-vca": [
@@ -949,7 +950,8 @@
 		"6951f4f6ac187d10"
 	],
 	"divkid/stereo-strip": [
-		"566d7a8263c4ea6c"
+		"566d7a8263c4ea6c",
+		"98119f68b7f0614c"
 	],
 	"divkid/trace": [
 		"55d7257d09cd0334",
@@ -2548,9 +2550,11 @@
 	"mosaic/adsr": [
 		"0f35c3763382ba61",
 		"5a39ab06dbd6faf3",
+		"d0f903e86c6eca50",
 		"dfa7d794b9dfa1ef"
 	],
 	"mosaic/analog-vco": [
+		"525fafa4ce57a456",
 		"811ac834b024836f",
 		"b292c8fbe18e9a46"
 	],
@@ -2565,6 +2569,7 @@
 	],
 	"mosaic/clock": [
 		"082610e0473ab00d",
+		"0ed8d25f5806ab3c",
 		"422a61e62ae80634"
 	],
 	"mosaic/dual-linear-vca": [
@@ -2597,7 +2602,8 @@
 	"mosaic/low-freq-osc": [
 		"1e02b3efa175a172",
 		"598da57ea2b78d08",
-		"8b89514cde40b78f"
+		"8b89514cde40b78f",
+		"8e4a3aa4df66354c"
 	],
 	"mosaic/low-pass-filter": [
 		"0a99f7cf43327dfa",
@@ -2623,7 +2629,8 @@
 	],
 	"mosaic/random": [
 		"7fa43905069c0f21",
-		"9a8c495e2926edd7"
+		"9a8c495e2926edd7",
+		"c3364f1804481698"
 	],
 	"mosaic/sample-hold": [
 		"172a0a3eff929d76",
@@ -3017,15 +3024,18 @@
 		"69612e2d8ae07422"
 	],
 	"pulp-logic/att-off": [
+		"10c3eca34ad2768f",
 		"3cd36a0138facfce",
 		"9b93577a817ad001",
 		"cb04121da2cd1e6d"
 	],
 	"pulp-logic/att-vert": [
 		"29666220d01e4f07",
+		"8dd6dca0720ec1b6",
 		"e30ae0ff2498bd07"
 	],
 	"pulp-logic/atten-a": [
+		"0f9cea73de131182",
 		"3f216a84b1f61a45",
 		"415e0f7452cca0fb",
 		"4af80049ee25177b",
@@ -3033,7 +3043,8 @@
 		"e71078323250d5aa"
 	],
 	"pulp-logic/atten-b": [
-		"885714f193864893"
+		"885714f193864893",
+		"f72015f3c7fbbd29"
 	],
 	"pulp-logic/bmult": [
 		"10c13fd61480ffdf",
@@ -3042,16 +3053,19 @@
 		"c49d6e0e82effe5c"
 	],
 	"pulp-logic/compare": [
+		"4d5660cfda585860",
 		"a7a9a9c288c5ff74",
 		"b3e4d8cb6450fbfa"
 	],
 	"pulp-logic/ctact": [
+		"1898fd6fdbcd70f4",
 		"1d3e9cabfbde006a"
 	],
 	"pulp-logic/cyclic-skew": [
 		"6dec2ac1e90aa8d2",
 		"9fc42f62d11a2c57",
-		"b66986464317122b"
+		"b66986464317122b",
+		"cde359fb99debb77"
 	],
 	"pulp-logic/express": [
 		"493e6d66ceafb520",
@@ -3063,6 +3077,7 @@
 		"b1fbb50699f8d4d7"
 	],
 	"pulp-logic/gain": [
+		"4a91bffb19c0569a",
 		"6c2be7356b3a9512",
 		"ccee4e9734f2bbe9"
 	],
@@ -3097,15 +3112,18 @@
 		"6cf36adff76202e5"
 	],
 	"pulp-logic/output": [
+		"ac75c4bd61a4e0a1",
 		"aefcf094a40dc9e9",
 		"d74728639d78a640"
 	],
 	"pulp-logic/outputs": [
 		"44d2c31e8517578f",
-		"638b3bb6569b60af"
+		"638b3bb6569b60af",
+		"f0077374ffadab63"
 	],
 	"pulp-logic/slew": [
 		"144edcb7cc9948d9",
+		"244009e3c0a12b39",
 		"bf6f525c1bc91aab",
 		"d38d2e3103327c03"
 	],
@@ -3121,6 +3139,7 @@
 		"2cfc3062ee813db2"
 	],
 	"pulp-logic/v-noise": [
+		"6e7443cecbf98024",
 		"b16d5e67ed3a06ab"
 	],
 	"pulp-logic/x-fade": [

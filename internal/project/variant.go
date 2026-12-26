@@ -51,6 +51,7 @@ type ControlLook struct {
 	MarkColor  string `json:"markColor,omitempty" yaml:"markColor,omitempty"`
 	Bezel      string `json:"bezel,omitempty" yaml:"bezel,omitempty"`
 	Collar     string `json:"collar,omitempty" yaml:"collar,omitempty"`
+	NutColor   string `json:"nutColor,omitempty" yaml:"nutColor,omitempty"`
 	// Skirt recolours the skirt the control has; it gives none to a control without one.
 	Skirt *SkirtLook `json:"skirt,omitempty" yaml:"skirt,omitempty"`
 	// Other knobs come with some faceplates; where and how large they are stays the module's.
@@ -123,6 +124,7 @@ func (d Definition) Shown(variant string) Definition {
 		controls[i].MarkColor, controls[i].Bezel, controls[i].Collar = cmp.Or(look.MarkColor, c.MarkColor), cmp.Or(look.Bezel, c.Bezel), cmp.Or(look.Collar, c.Collar)
 		controls[i].Grip, controls[i].Flutes = cmp.Or(look.Grip, c.Grip), cmp.Or(look.Flutes, c.Flutes)
 		controls[i].Mark, controls[i].FaceShare = cmp.Or(look.Mark, c.Mark), cmp.Or(look.FaceShare, c.FaceShare)
+		controls[i].NutColor = cmp.Or(look.NutColor, c.NutColor)
 		controls[i].Skirt = recoloured(c.Skirt, look.Skirt)
 		controls[i].XMM, controls[i].YMM = moved(look.XMM, look.YMM, c.XMM, c.YMM)
 	}

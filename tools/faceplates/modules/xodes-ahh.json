@@ -4,7 +4,6 @@
       "panel": "#1d1c1b",
       "ink": "#b5a478",
       "ring": "#8d825f",
-      "hole": "#08090a",
       "finish": "powder"
     }
   },
@@ -29,7 +28,7 @@
       "weight": 700
     }
   },
-  "screwStyle": "hole",
+  "screwStyle": "notch",
   "parts": [
     {
       "match": "jack:*",
@@ -41,29 +40,6 @@
     }
   ],
   "print": [
-    {
-      "box": [
-        15.8,
-        0,
-        3.8,
-        2.85
-      ],
-      "fill": "$hole",
-      "radius": 0,
-      "free": true
-    },
-    {
-      "box": [
-        10.6,
-        36.8,
-        3.8,
-        2.85
-      ],
-      "fill": "$hole",
-      "radius": 0,
-      "free": true,
-      "over": true
-    },
     {
       "dial": "decay",
       "r": 4.35,
