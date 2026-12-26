@@ -19,7 +19,8 @@ const project = (name: string): Project => ({
 function open() {
   const stored = new Map<string, { project: Project; revision: number }>(),
     kept = new Map<string | undefined, KeptHistory>();
-  let loads = 0;
+  let loads = 0,
+    offline = false;
   const at = (rack: string | undefined) => {
     const id = rack ?? 'rack';
     if (!stored.has(id)) stored.set(id, { project: project(`${id} 0`), revision: 0 });
@@ -32,6 +33,7 @@ function open() {
   });
   const store: Racks = {
     async loadRack({ rack }) {
+      if (offline) throw new TypeError('offline');
       loads++;
       return answer(rack);
     },
@@ -51,6 +53,7 @@ function open() {
   return {
     racks,
     loads: () => loads,
+    cutOff: () => (offline = true),
     name: (rack: string) => at(rack).project.name,
     rename: (name: string) => () => project(name),
     take: (id: string) => racks.take(id === 'rack' ? null : { rack: id, name: id }),
@@ -110,4 +113,15 @@ test('a rack that was let go is read again with its history', async () => {
   assert.ok(loads() > before);
   assert.equal(await racks.undo(), true);
   assert.equal(name('rack'), 'rack 0');
+});
+
+test('a warm rack that cannot be read gives way to the one before, and says why', async () => {
+  const { racks, take, shown, cutOff } = open();
+  await take('rack');
+  await take('b');
+  cutOff();
+  await take('rack');
+  await settled();
+  assert.equal(shown(), 'b 0');
+  assert.equal(racks.state().error, 'offline');
 });

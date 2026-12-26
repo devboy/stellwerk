@@ -116,7 +116,14 @@ export function createHub<D extends HeldDocument>({ create, warm, refuse }: Opti
       const document = hold(id);
       call(document);
       if (document.ready()) {
-        void document.load();
+        const before = atHand;
+        void document.load().then(loaded => {
+          // One that cannot be read is not held on to: the one before comes back, with the reason.
+          if (loaded || document.busy() || atHand !== id || before === null || !held.has(before)) return;
+          atHand = before;
+          drop(id);
+          tell();
+        });
         atHand = id;
         letGo();
         tell();
