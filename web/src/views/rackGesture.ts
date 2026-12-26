@@ -1,6 +1,7 @@
 import type { Endpoint } from '../generated/contracts.ts';
 import type { CableSide } from '../model/cableInHand.ts';
 import type { CableTarget, PlugTarget } from '../model/patchTarget.ts';
+import type { DeskTarget } from './desk.ts';
 
 type OnModule = { instanceId: string };
 /** What lies under the pointer. A part of a module is on that module. */
@@ -10,6 +11,8 @@ export type RackTarget =
   | PlugTarget
   | CableTarget
   | { on: 'holder'; color: string }
+  /** Something of the desk beside the rack at hand. */
+  | { on: 'desk'; at: DeskTarget }
   | { on: 'nothing' };
 
 /** A knob, slider or switch being turned by a drag that began on it. */
@@ -35,7 +38,8 @@ export type ClickMeaning =
   | 'plug-in'
   | 'miss-jack'
   | 'put-back'
-  | 'put-down';
+  | 'put-down'
+  | 'desk';
 export type PressMeaning = { drag: DragMeaning; click: ClickMeaning | null };
 
 export type PressInput = {
@@ -53,6 +57,7 @@ export type PressInput = {
 
 function clickWithEmptyHand(target: RackTarget, shift: boolean): ClickMeaning | null {
   if (target.on === 'holder') return 'take-loose';
+  if (target.on === 'desk') return 'desk';
   if (shift) return target.on === 'plug' || target.on === 'cable' ? 'extend-cable' : moduleOf(target) ? 'extend' : null;
   switch (target.on) {
     case 'nothing':
@@ -70,6 +75,7 @@ function clickWithEmptyHand(target: RackTarget, shift: boolean): ClickMeaning | 
 
 function clickWithCable(target: RackTarget): ClickMeaning {
   if (target.on === 'holder') return 'put-back';
+  if (target.on === 'desk') return 'desk';
   // A click that just misses a jack must not cost the user the cable in hand.
   return target.on === 'jack' || target.on === 'plug' ? 'plug-in' : 'miss-jack';
 }
@@ -149,6 +155,8 @@ export type RackHandlers = {
   turnOf(target: RackTarget): Turn | null;
   onPutBack(): void;
   onPutDown(): void;
+  /** A click on the desk beside the rack at hand; only a view that shows a desk finds one. */
+  onDeskClick?(at: DeskTarget, shift: boolean): void;
 };
 
 export function performClick(handlers: RackHandlers, click: ClickMeaning | null, target: RackTarget, shift = false) {
@@ -165,6 +173,9 @@ export function performClick(handlers: RackHandlers, click: ClickMeaning | null,
       return handlers.onPutBack();
     case 'put-down':
       return handlers.onPutDown();
+    case 'desk':
+      if (target.on === 'desk') handlers.onDeskClick?.(target.at, shift);
+      return;
     case 'select':
     case 'extend':
       if (module) handlers.onSelect(module, click === 'extend');

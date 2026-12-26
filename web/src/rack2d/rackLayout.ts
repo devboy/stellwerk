@@ -26,6 +26,10 @@ export type RackLayout = {
   deskBounds: Bounds;
   /** Case and desk together: everything there is to see. */
   content: Bounds;
+  /** The rack itself with its desk: what the camera is put around first, also where there is more to see. */
+  home: Bounds;
+  /** On a desk, where each thing is. */
+  things?: ReadonlyMap<string, Bounds>;
   /** Where every shown module's panel is. */
   modules: ReadonlyMap<string, Bounds>;
 };
@@ -114,13 +118,15 @@ export function layoutRack(project: Project): RackLayout {
     rows,
   );
   deskItems.forEach((instance, index) => modules.set(instance.id, desk.items[index]));
+  const content = union(caseBounds, desk.bounds);
   return {
     caseBounds,
     rows,
     rowById,
     deskItems,
     deskBounds: desk.bounds,
-    content: union(caseBounds, desk.bounds),
+    content,
+    home: content,
     modules,
   };
 }

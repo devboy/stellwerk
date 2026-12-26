@@ -48,8 +48,11 @@ export function cameraFraming(
         ? { instanceIds, camera: keepInView(framing.around(found.reduce(union)), store.limits) }
         : { instanceIds: [], camera: framing.whole() };
     },
+    /** The camera that shows the rack at hand, which without a desk is all there is. */
+    home: () => framing.over(layout.current.home),
     /** The camera that shows the whole rack. */
-    whole(): Camera {
+    whole: (): Camera => framing.over(layout.current.content),
+    over(bounds: Bounds): Camera {
       const { view } = store.stage,
         covered = coveredStage(canvas.current!);
       const insets: Insets = {
@@ -58,7 +61,7 @@ export function cameraFraming(
         top: Math.max(scaled(RULER_PX + MARGIN_PX), covered.top),
         bottom: scaled(MARGIN_PX) + covered.bottom,
       };
-      return frame(layout.current.content, view, insets);
+      return frame(bounds, view, insets);
     },
     around(bounds: Bounds): Camera {
       const covered = coveredStage(canvas.current!),
