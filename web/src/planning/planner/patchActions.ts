@@ -1,4 +1,5 @@
 import type { Project } from '../../generated/contracts';
+import { cablesAt } from '../../model/desk/around.ts';
 import { counted } from '../../model/counted.ts';
 import { capturePatch, clearPatch, countChangedSettings, placePatch, type PlacedPatch } from '../model/savedPatch';
 import { addPatch, deletePatch, notePatch, renamePatch, replacePatch, restorePatch } from '../model/workspace';
@@ -28,16 +29,18 @@ export function patchActions(
   return {
     savePatch: name =>
       attempt(async () => {
-        await store.change(current => addPatch(current, `patch-${crypto.randomUUID()}`, name, capturePatch(project)));
+        await store.change(current =>
+          addPatch(current, `patch-${crypto.randomUUID()}`, name, capturePatch(project, latest.current.around)),
+        );
         say(`Saved ${name}`);
       }),
     updatePatch: id =>
       attempt(async () => {
-        const { name, patch: cables, modules } = patch(id);
-        await store.change(current => replacePatch(current, id, capturePatch(project)));
+        const { name, patch: cables, modules, away } = patch(id);
+        await store.change(current => replacePatch(current, id, capturePatch(project, latest.current.around)));
         say(
           `${name} now has the cables of this rack`,
-          () => void list(current => replacePatch(current, id, { patch: cables, modules })),
+          () => void list(current => replacePatch(current, id, { patch: cables, modules, away })),
         );
       }),
     renamePatch: (id, name) => list(current => renamePatch(current, id, name)),
@@ -52,10 +55,17 @@ export function patchActions(
       attempt(async () => {
         const saved = patch(id);
         if (!(await changeable(openId))) return false;
+        const title = `Opened patch ${saved.name}`,
+          around = latest.current.around;
         const seen: { placed?: PlacedPatch } = {};
-        await latest.current.change(current => (seen.placed = placePatch(current, saved)).project, undefined, {
-          title: `Opened patch ${saved.name}`,
-        });
+        const rack = (current: Project) => (seen.placed = placePatch(current, saved, around)).project;
+        // What the desk has to change is one step with the rack's part.
+        const desk = placePatch(latest.current.project, saved, around);
+        if (desk.ops.length) {
+          seen.placed = desk;
+          const changesRack = desk.project !== latest.current.project;
+          if (!(await latest.current.changeCables(changesRack ? rack : null, desk.ops, title))) return false;
+        } else await latest.current.change(rack, undefined, { title });
         const { placed } = seen;
         if (!placed) return false;
         const { missing } = placed,
@@ -68,15 +78,25 @@ export function patchActions(
         ]
           .filter(Boolean)
           .join(', ');
-        say(facts, placed.project === project ? undefined : undoTo(openId, project));
+        say(
+          facts,
+          placed.ops.length
+            ? () => latest.current.undo()
+            : placed.project === project
+              ? undefined
+              : undoTo(openId, project),
+        );
         return true;
       }),
     clearCables: () =>
       attempt(async () => {
         leftovers.forget();
-        return (
-          (await changeable(openId)) && latest.current.change(clearPatch, undefined, { title: 'Took all cables out' })
-        );
+        if (!(await changeable(openId))) return false;
+        const title = 'Took all cables out',
+          ops = cablesAt(latest.current.around).map(({ id }) => ({ disconnect: { cable: id } }));
+        if (!ops.length) return latest.current.change(clearPatch, undefined, { title });
+        const hasRackCables = clearPatch(latest.current.project) !== latest.current.project;
+        return latest.current.changeCables(hasRackCables ? clearPatch : null, ops, title);
       }),
   };
 }
