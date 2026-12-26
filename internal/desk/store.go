@@ -29,6 +29,9 @@ type Kept struct {
 	Desk   Desk     `json:"desk"`
 	Change string   `json:"change"`
 	Back   []DeskOp `json:"back"`
+	// Gone means that the desk is not kept: the change left it Bare. It is remembered, so that sent again it is not
+	// refused as one on an older state.
+	Gone bool `json:"gone,omitempty"`
 }
 
 // DecodeKept reads what a shelf holds, or gives a DamagedError.
@@ -52,7 +55,6 @@ type Shelf interface {
 	// Read gives fs.ErrNotExist for a desk that is not kept, and a DamagedError for one that makes no sense.
 	Read(id string) (Kept, error)
 	Write(Kept) error
-	Remove(id string) error
 }
 
 // Store applies the rules of desks to what a shelf holds.
@@ -83,7 +85,7 @@ func (s *Store) All() (desks []Desk, damaged []string, err error) {
 			damaged = append(damaged, id)
 		case err != nil:
 			return nil, nil, err
-		default:
+		case !kept.Gone:
 			desks = append(desks, kept.Desk)
 		}
 	}
@@ -171,6 +173,7 @@ func (s *Store) Change(c DeskChange, judge Judge) (next Desk, back []DeskOp, err
 		return next, nil, err
 	case kept.Change == c.ID:
 		return kept.Desk, kept.Back, nil
+	case kept.Gone:
 	default:
 		revision = kept.Desk.Revision()
 	}
@@ -190,5 +193,6 @@ func (s *Store) Change(c DeskChange, judge Judge) (next Desk, back []DeskOp, err
 	if revision == "" {
 		return next, back, nil
 	}
-	return Empty(c.Desk), kept.Desk.build(), s.shelf.Remove(c.Desk)
+	gone := Kept{Desk: Empty(c.Desk), Change: c.ID, Back: kept.Desk.build(), Gone: true}
+	return gone.Desk, gone.Back, s.shelf.Write(gone)
 }

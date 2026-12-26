@@ -3,6 +3,7 @@
  * them.
  */
 import type { DeskOp, ModuleChoice, Project } from '../../generated/contracts';
+import { deskOfOne, ownDeskId } from '../../model/desk/ownDesk.ts';
 import { RACK_ID } from '../../planning/model/workspace.ts';
 import {
   createSession,
@@ -22,11 +23,18 @@ import { createHub } from './hub.ts';
 import type { KeptStacks, Way } from './journal.ts';
 
 /** Where desks are, and what is kept beside them in this browser. */
-export type DeskKeeping = { store: DeskStore; histories: DeskHistories; journal(desk: string): KeptStacks };
+export type DeskKeeping = {
+  store: DeskStore;
+  histories: DeskHistories;
+  journal(desk: string): KeptStacks;
+  /** The racks the list has as deleted: they are kept, but nothing of them can be saved. */
+  deletedRacks(): Promise<ReadonlySet<string>>;
+};
 
 /** One step over a desk and several of its racks, which need not be at hand: the desk may not be kept yet. */
 export type TogetherStep = {
-  desk: string;
+  /** The desk by its id, or the own one of a rack, where the step was made up without knowing it. */
+  desk: string | { ownOf: string };
   title: string;
   ops: DeskOp[];
   /** The racks that stand on the desk after the step; from now on they share one order of undo. */
@@ -39,8 +47,6 @@ export type TogetherStep = {
 const WARM = 4;
 
 const DESK = 'desk/';
-/** A desk that comes into being is named after its first rack, so that two windows make the same one. */
-export const newDeskOf = (rack: string) => `on-${rack}`.slice(0, 64);
 
 export function createRacks(racks: Racks, histories: Histories, desks: DeskKeeping) {
   const page = createPage();
@@ -57,6 +63,7 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
     refuse: error => page.set({ error }),
     trouble: () => page.state().error,
     journal: desk => desks.journal(desk.slice(DESK.length)),
+    gone: () => desks.deletedRacks(),
   });
   /** The desk each rack stands on, by the rack's id. */
   const onDesk = new Map<string, string>();
@@ -75,6 +82,10 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
     hub.share(key, []);
     tell();
   }
+  const keptDesks = async () => (await desks.store.loadDesks()).desks.map(({ desk }) => desk);
+  /** The desk a rack stands on or is to stand on: the one it is known on, or else its own. */
+  const deskIdOf = async (rack: string) => onDesk.get(rack)?.slice(DESK.length) ?? ownDeskId(rack, await keptDesks());
+
   /** Looks for the desk of the rack at hand, and reads it if there is one. */
   async function findDesk() {
     const rack = rackAtHand(),
@@ -82,13 +93,15 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
       // One that is only now coming into being is not one that was taken away.
       wasKept = !!deskDocuments.get(before ?? '')?.revision();
     try {
-      const found = (await desks.store.loadDesks()).desks.find(({ desk }) => desk.things.some(t => t.rack === rack)),
+      const kept = await keptDesks(),
+        id = ownDeskId(rack, kept),
+        found = kept.find(desk => desk.id === id && desk.things.some(thing => thing.rack === rack)),
         // One that was left bare is not kept any more, but the steps that led there can still be taken back.
-        left = found ? null : await desks.histories.read(newDeskOf(rack)),
-        key = found ? DESK + found.desk.id : left?.etag === '' ? DESK + newDeskOf(rack) : undefined;
+        left = found ? null : await desks.histories.read(id),
+        key = found || left?.etag === '' ? DESK + id : undefined;
       if (before !== undefined && before !== key && wasKept) leave(before);
       if (!key) return;
-      join(key, rack, found?.desk.things.map(thing => thing.rack) ?? []);
+      join(key, rack, found?.things.map(thing => thing.rack) ?? []);
       await (await hub.open(key))?.follow();
       await gather();
     } catch (cause) {
@@ -120,12 +133,15 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
    */
   async function ensureDesk(): Promise<{ key: string; first: DeskOp[] } | null> {
     const rack = rackAtHand(),
-      key = onDesk.get(rack) ?? DESK + newDeskOf(rack);
+      key = DESK + (await deskIdOf(rack));
     join(key, rack, []);
     const document = (await hub.open(key)) as DeskDocument | null;
     if (!document) return null;
-    const thing = { id: crypto.randomUUID(), rack, place: { x: 0, z: 0 } };
-    return { key, first: document.state().desk.things.some(other => other.rack === rack) ? [] : [{ put: { thing } }] };
+    const { things } = document.state().desk;
+    if (things.some(thing => thing.rack === rack)) return { key, first: [] };
+    // Only the first thing is called like its rack: a later one may find that name taken by a swapped rack.
+    const thing = deskOfOne(rack).things[0]!;
+    return { key, first: [{ put: { thing: things.length ? { ...thing, id: crypto.randomUUID() } : thing } }] };
   }
 
   /** The rack that was asked for last, for another try if none could be opened yet. */
@@ -248,7 +264,7 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
       );
     },
     async changeTogether({ desk, title, ops, members, racks: changed }: TogetherStep): Promise<boolean> {
-      const key = DESK + desk;
+      const key = DESK + (typeof desk === 'string' ? desk : await deskIdOf(desk.ownOf));
       for (const rack of members) join(key, rack, members);
       const parts = changed.map(({ id, name, change, arrived }) => ({
         id,

@@ -3,7 +3,6 @@
  * one's own the same. It knows nothing of files or views.
  */
 import {
-  DESK_FORMAT,
   type Desk,
   type DeskCable,
   type DeskEnd,
@@ -12,9 +11,6 @@ import {
   type Thing,
 } from '../../generated/contracts.ts';
 import { portAt, sameEnd, type DeskParts } from './cables.ts';
-
-/** A desk before anything is put on it. */
-export const emptyDesk = (id: string): Desk => ({ format: DESK_FORMAT, id, things: [], cables: [] });
 
 /** Of one's desks the one that holds most of the racks theirs are here; theirs meets none if none holds any. */
 export function meetingDesk(desks: readonly Desk[], racks: ReadonlySet<string>): Desk | null {
