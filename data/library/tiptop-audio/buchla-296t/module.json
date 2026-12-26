@@ -2,6 +2,7 @@
   "id": "tiptop-audio/buchla-296t",
   "manufacturer": "Tiptop Audio",
   "model": "Buchla 296t",
+  "aliases": ["296t Programmable Spectral Processor"],
   "variant": "",
   "hp": 52,
   "panelHeightMm": 128.5,

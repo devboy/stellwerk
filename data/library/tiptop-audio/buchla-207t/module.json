@@ -2,6 +2,7 @@
   "id": "tiptop-audio/buchla-207t",
   "manufacturer": "Tiptop Audio",
   "model": "Buchla 207t",
+  "aliases": ["207t Mixer/Preamplifier"],
   "variant": "",
   "hp": 28,
   "panelHeightMm": 128.5,

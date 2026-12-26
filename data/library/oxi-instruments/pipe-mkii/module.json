@@ -2,6 +2,7 @@
   "id": "oxi-instruments/pipe-mkii",
   "manufacturer": "OXI Instruments",
   "model": "Pipe MKII",
+  "aliases": ["OXI Pipe MKII", "Pipe II"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,

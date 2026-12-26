@@ -2,9 +2,7 @@
   "id": "oxi-instruments/meta",
   "manufacturer": "OXI Instruments",
   "model": "Meta",
-  "aliases": [
-    "Meta-FX"
-  ],
+  "aliases": ["Meta-FX", "OXI Meta"],
   "variant": "",
   "variants": [
     {

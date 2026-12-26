@@ -2,6 +2,7 @@
   "id": "industrial-music-electronics/stillson-hammer-mkii",
   "manufacturer": "Industrial Music Electronics",
   "model": "Stillson Hammer Mk II",
+  "aliases": ["Stillson Hammer MK2", "HM1974-2"],
   "variant": "",
   "hp": 32,
   "panelHeightMm": 128.5,

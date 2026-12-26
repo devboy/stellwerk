@@ -2,6 +2,7 @@
   "id": "dave-smith-modular/dsm01",
   "manufacturer": "Dave Smith Modular",
   "model": "DSM01 Curtis Filter",
+  "aliases": ["DSM01", "Curtis Filter"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

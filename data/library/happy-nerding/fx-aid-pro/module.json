@@ -2,9 +2,7 @@
   "id": "happy-nerding/fx-aid-pro",
   "manufacturer": "Happy Nerding",
   "model": "FX AID Pro",
-  "aliases": [
-    "FX AID Pro_black"
-  ],
+  "aliases": ["FX AID Pro_black", "FX Aid Pro Silver"],
   "variant": "",
   "hp": 14,
   "panelHeightMm": 128.5,

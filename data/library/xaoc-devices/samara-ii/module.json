@@ -2,6 +2,7 @@
   "id": "xaoc-devices/samara-ii",
   "manufacturer": "Xaoc Devices",
   "model": "Samara II",
+  "aliases": ["Samara 2", "Samara II 1962"],
   "variant": "",
   "hp": 10,
   "panelHeightMm": 128.5,

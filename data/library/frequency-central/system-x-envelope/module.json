@@ -2,6 +2,7 @@
   "id": "frequency-central/system-x-envelope",
   "manufacturer": "Frequency Central",
   "model": "System X Envelope",
+  "aliases": ["System X Env", "SysX Envelope"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

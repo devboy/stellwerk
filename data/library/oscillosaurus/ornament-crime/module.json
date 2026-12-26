@@ -2,6 +2,7 @@
   "id": "oscillosaurus/ornament-crime",
   "manufacturer": "Oscillosaurus",
   "model": "Ornament+Crime",
+  "aliases": ["O_C"],
   "variant": "",
   "hp": 14,
   "panelHeightMm": 128.5,

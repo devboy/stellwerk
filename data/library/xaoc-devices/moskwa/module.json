@@ -2,6 +2,7 @@
   "id": "xaoc-devices/moskwa",
   "manufacturer": "Xaoc Devices",
   "model": "Moskwa",
+  "aliases": ["Moskwa 1965"],
   "variant": "",
   "hp": 20,
   "panelHeightMm": 128.5,

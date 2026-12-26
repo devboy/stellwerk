@@ -2,6 +2,7 @@
   "id": "industrial-music-electronics/bionic-lester-mark-iii",
   "manufacturer": "Industrial Music Electronics",
   "model": "Bionic Lester Mark III",
+  "aliases": ["Bionic Lester MK3", "IME1873-3", "Bionic Lester MK III"],
   "variant": "",
   "hp": 15,
   "panelHeightMm": 128.5,

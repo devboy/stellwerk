@@ -2,6 +2,7 @@
   "id": "after-later-audio/alan",
   "manufacturer": "After Later Audio",
   "model": "Alan",
+  "aliases": ["Micro Turing Machine", "Alan 3U"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,

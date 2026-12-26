@@ -2,6 +2,7 @@
   "id": "xaoc-devices/katowice",
   "manufacturer": "Xaoc Devices",
   "model": "Katowice",
+  "aliases": ["Katowice 1978"],
   "variant": "",
   "hp": 10,
   "panelHeightMm": 128.5,

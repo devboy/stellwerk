@@ -2,6 +2,7 @@
   "id": "koma-elektronik/svf-201",
   "manufacturer": "KOMA Elektronik",
   "model": "SVF-201",
+  "aliases": ["Vactrol SVF-201"],
   "variant": "",
   "hp": 12,
   "panelHeightMm": 128.5,

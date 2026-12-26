@@ -2,6 +2,7 @@
   "id": "antumbra/knit",
   "manufacturer": "Antumbra",
   "model": "KNIT",
+  "aliases": ["Knit (uPlaits)", "Mini Plaits"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,

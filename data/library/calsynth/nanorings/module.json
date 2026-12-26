@@ -2,6 +2,7 @@
   "id": "calsynth/nanorings",
   "manufacturer": "CalSynth",
   "model": "nanoRings",
+  "aliases": ["nRings"],
   "variants": [
     {
       "id": "black",

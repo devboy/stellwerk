@@ -2,6 +2,7 @@
   "id": "xaoc-devices/koszalin",
   "manufacturer": "Xaoc Devices",
   "model": "Koszalin",
+  "aliases": ["Koszalin 1964"],
   "variant": "",
   "hp": 10,
   "panelHeightMm": 128.5,

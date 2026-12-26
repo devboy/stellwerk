@@ -2,6 +2,7 @@
   "id": "xaoc-devices/poti-ii",
   "manufacturer": "Xaoc Devices",
   "model": "Poti II",
+  "aliases": ["Poti 2", "Poti II 1974"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

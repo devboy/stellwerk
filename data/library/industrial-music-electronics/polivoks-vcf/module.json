@@ -2,6 +2,7 @@
   "id": "industrial-music-electronics/polivoks-vcf",
   "manufacturer": "Industrial Music Electronics",
   "model": "Polivoks VCF",
+  "aliases": ["Iron Curtain Electronics VCF", "IME1982", "R-1982", "Polivoks VCF (2013)"],
   "variant": "",
   "hp": 10,
   "panelHeightMm": 128.5,

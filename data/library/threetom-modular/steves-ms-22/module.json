@@ -2,6 +2,7 @@
   "id": "threetom-modular/steves-ms-22",
   "manufacturer": "ThreeTom Modular",
   "model": "Steve's MS-22",
+  "aliases": ["MS-22", "MS22 Dual VCF"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

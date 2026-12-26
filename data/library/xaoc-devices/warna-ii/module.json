@@ -2,6 +2,7 @@
   "id": "xaoc-devices/warna-ii",
   "manufacturer": "Xaoc Devices",
   "model": "Warna II",
+  "aliases": ["Warna 2", "Warna II 1983"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,

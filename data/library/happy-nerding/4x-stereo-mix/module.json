@@ -2,10 +2,7 @@
   "id": "happy-nerding/4x-stereo-mix",
   "manufacturer": "Happy Nerding",
   "model": "4x Stereo Mix",
-  "aliases": [
-    "4x St. Mixer",
-    "4xMIX"
-  ],
+  "aliases": ["4x St. Mixer", "4xMIX", "4x Stereo Mixer", "4xSt.Mix", "4x Stereo Mix_black"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

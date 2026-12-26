@@ -2,6 +2,7 @@
   "id": "sonic-potions/penrose",
   "manufacturer": "Sonic Potions",
   "model": "Penrose",
+  "aliases": ["Penrose Quantizer"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,

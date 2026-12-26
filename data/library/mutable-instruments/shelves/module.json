@@ -2,6 +2,7 @@
   "id": "mutable-instruments/shelves",
   "manufacturer": "Mutable Instruments",
   "model": "Shelves",
+  "aliases": ["Shelves (2015)"],
   "variant": "",
   "hp": 18,
   "panelHeightMm": 128.5,

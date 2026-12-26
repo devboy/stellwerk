@@ -2,6 +2,7 @@
   "id": "squarp-instruments/hermod-plus",
   "manufacturer": "Squarp Instruments",
   "model": "Hermod+",
+  "aliases": ["Hermod Plus", "Hermod+ (5V mode)"],
   "variant": "",
   "hp": 26,
   "panelHeightMm": 128.5,
