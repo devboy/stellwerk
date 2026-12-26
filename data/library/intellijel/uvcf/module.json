@@ -1,0 +1,172 @@
+{
+  "id": "intellijel/uvcf",
+  "manufacturer": "Intellijel",
+  "model": "µVCF",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 21,
+  "description": "Small state variable filter with low, band and high pass outputs at once and two cutoff modulation inputs, one of them bipolar. At high resonance it turns into a clean sine oscillator that follows one volt per octave.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 24,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/uvcf_manual_2021.08.15.pdf",
+    "label": "Maker manual, specifications: 25 mA @ +12V, 24 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 8.45,
+      "yMm": 87.33,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fm1",
+      "label": "FM1",
+      "xMm": 22.49,
+      "yMm": 87.33,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "lpf",
+      "label": "LPF",
+      "xMm": 8.45,
+      "yMm": 100.55,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fm2",
+      "label": "FM2",
+      "xMm": 22.49,
+      "yMm": 100.55,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "bpf",
+      "label": "BPF",
+      "xMm": 8.45,
+      "yMm": 113.65,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "hpf",
+      "label": "HPF",
+      "xMm": 22.49,
+      "yMm": 113.65,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "freq",
+      "label": "FREQ",
+      "xMm": 15.41,
+      "yMm": 15.58,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "q",
+      "label": "Q",
+      "xMm": 15.41,
+      "yMm": 36.47,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "fm2Amount",
+      "label": "FM2 amount",
+      "xMm": 15.18,
+      "yMm": 57.59,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "default": 5
+    },
+    {
+      "id": "inLevel",
+      "label": "Input level",
+      "xMm": 7.62,
+      "yMm": 72.46,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "fm1Amount",
+      "label": "FM1 amount",
+      "xMm": 23.67,
+      "yMm": 72.46,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/wp-content/uploads/2018/07/uVCF-2018.jpg",
+      "label": "Maker front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/uvcf_manual_2021.08.15.pdf",
+      "label": "Maker manual: names, directions, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.74,
+      "y": 2.95
+    },
+    {
+      "x": 7.74,
+      "y": 125.45
+    }
+  ]
+}

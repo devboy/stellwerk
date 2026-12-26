@@ -1,0 +1,129 @@
+{
+  "id": "doepfer/a-183-1",
+  "manufacturer": "Doepfer",
+  "model": "A-183-1",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "Two passive attenuators, each a socket in, a knob and a socket out, needing no power. They turn down audio or control voltages for modules without an input level control.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "powerSource": {
+    "url": "https://doepfer.de/a1831.htm",
+    "label": "Maker page, power: Strombedarf/Current: +0mA (+12V) / -0mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 10.2,
+      "yMm": 41.25,
+      "diameterMm": 10.8,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 10.2,
+      "yMm": 53.75,
+      "diameterMm": 10.8,
+      "nut": "hex",
+      "turnDeg": 25,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 10.2,
+      "yMm": 91.6,
+      "diameterMm": 10.8,
+      "nut": "hex",
+      "turnDeg": 15,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 10.2,
+      "yMm": 104.4,
+      "diameterMm": 10.8,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "att1",
+      "label": "Att. 1",
+      "xMm": 10.2,
+      "yMm": 23.6,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "att2",
+      "label": "Att. 2",
+      "xMm": 10.2,
+      "yMm": 73.8,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.82
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1831.htm",
+      "label": "Doepfer product page: width, depth, current, jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3.3
+    },
+    {
+      "x": 7.4,
+      "y": 125.6
+    }
+  ]
+}

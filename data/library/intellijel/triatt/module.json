@@ -1,0 +1,204 @@
+{
+  "id": "intellijel/triatt",
+  "manufacturer": "Intellijel",
+  "model": "Triatt",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "Three attenuators that can also invert, with a mix of the three channels on the third output. With nothing patched in, each knob sets a fixed voltage, which makes it a handy helper for scaling and offsetting signals.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 16,
+    "minus12Ma": 14,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/triatt_manual_2018.09.13.pdf",
+    "label": "Maker manual, specifications: 16 mA @ +12V, 14 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "ina",
+      "label": "IN A",
+      "xMm": 8.07,
+      "yMm": 86.86,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inb",
+      "label": "IN B",
+      "xMm": 8.07,
+      "yMm": 100.08,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inc",
+      "label": "IN C",
+      "xMm": 8.07,
+      "yMm": 113.41,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outa",
+      "label": "OUT A",
+      "xMm": 22.23,
+      "yMm": 86.86,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outb",
+      "label": "OUT B",
+      "xMm": 22.23,
+      "yMm": 100.08,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "sum",
+      "label": "C/SUM",
+      "xMm": 22.23,
+      "yMm": 113.41,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "levelA",
+      "label": "Channel A level",
+      "xMm": 15.27,
+      "yMm": 14.99,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "polarityA",
+      "label": "Polarity A",
+      "xMm": 15.15,
+      "yMm": 27.03,
+      "kind": "switch",
+      "physicalType": "slide",
+      "axis": "horizontal",
+      "options": [
+        "−",
+        "±",
+        "+"
+      ],
+      "default": "±",
+      "diameterMm": 3.8,
+      "travelMm": 7.55,
+      "capWidthMm": 3.6,
+      "capLengthMm": 2.8,
+      "color": "#2b2c31"
+    },
+    {
+      "id": "levelB",
+      "label": "Channel B level",
+      "xMm": 15.27,
+      "yMm": 40.24,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "polarityB",
+      "label": "Polarity B",
+      "xMm": 15.15,
+      "yMm": 51.93,
+      "kind": "switch",
+      "physicalType": "slide",
+      "axis": "horizontal",
+      "options": [
+        "−",
+        "±",
+        "+"
+      ],
+      "default": "±",
+      "diameterMm": 3.8,
+      "travelMm": 7.55,
+      "capWidthMm": 3.6,
+      "capLengthMm": 2.8,
+      "color": "#2b2c31"
+    },
+    {
+      "id": "levelC",
+      "label": "Channel C level",
+      "xMm": 15.27,
+      "yMm": 65.26,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "polarityC",
+      "label": "Polarity C",
+      "xMm": 15.15,
+      "yMm": 77.06,
+      "kind": "switch",
+      "physicalType": "slide",
+      "axis": "horizontal",
+      "options": [
+        "−",
+        "±",
+        "+"
+      ],
+      "default": "±",
+      "diameterMm": 3.8,
+      "travelMm": 7.55,
+      "capWidthMm": 3.6,
+      "capLengthMm": 2.8,
+      "color": "#2b2c31"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/wp-content/uploads/2018/07/Triatt-2018.jpg",
+      "label": "Maker front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/triatt_manual_2018.09.13.pdf",
+      "label": "Maker manual: names, directions, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 2.95
+    },
+    {
+      "x": 7.6,
+      "y": 125.45
+    }
+  ]
+}

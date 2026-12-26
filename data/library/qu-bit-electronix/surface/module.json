@@ -1,0 +1,284 @@
+{
+  "id": "qu-bit-electronix/surface",
+  "manufacturer": "Qu-Bit Electronix",
+  "model": "Surface",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 28,
+  "description": "Physical modelling voice with plucked string, bell, electric piano, drum and prepared piano models, up to eight voices and stereo outputs. It is useful for struck and plucked sounds from triggers and pitch CV.",
+  "does": [
+    "source",
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 60,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.qubitelectronix.com/shop/p/surface",
+    "label": "Qu-Bit product page: 60 mA +12V, 60 mA -12V, 0 mA +5V"
+  },
+  "ports": [
+    {
+      "id": "trig",
+      "label": "trig",
+      "xMm": 25.65,
+      "yMm": 83.83,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 46
+    },
+    {
+      "id": "choke",
+      "label": "choke",
+      "xMm": 6.96,
+      "yMm": 97.59,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 19
+    },
+    {
+      "id": "strikeCv",
+      "label": "strike",
+      "xMm": 19.17,
+      "yMm": 97.59,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 38
+    },
+    {
+      "id": "modelCv",
+      "label": "model",
+      "xMm": 31.3,
+      "yMm": 97.59,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 41
+    },
+    {
+      "id": "outLeft",
+      "label": "left",
+      "xMm": 43.43,
+      "yMm": 97.59,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 24
+    },
+    {
+      "id": "vOct",
+      "label": "v/oct",
+      "xMm": 6.96,
+      "yMm": 111.11,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 21
+    },
+    {
+      "id": "decayCv",
+      "label": "decay",
+      "xMm": 19.17,
+      "yMm": 111.11,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 9
+    },
+    {
+      "id": "toneCv",
+      "label": "tone",
+      "xMm": 31.3,
+      "yMm": 111.11,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outRight",
+      "label": "right",
+      "xMm": 43.43,
+      "yMm": 111.11,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 43
+    }
+  ],
+  "controls": [
+    {
+      "id": "coarse",
+      "label": "coarse frequency",
+      "xMm": 37.53,
+      "yMm": 20.81,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 16.4,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "fine",
+      "label": "frequency (fine)",
+      "xMm": 10.49,
+      "yMm": 40.15,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "tone",
+      "label": "tone",
+      "xMm": 40.89,
+      "yMm": 48.43,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "strike",
+      "label": "strike",
+      "xMm": 10.49,
+      "yMm": 60.06,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "decay",
+      "label": "decay",
+      "xMm": 40.89,
+      "yMm": 73.26,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "model",
+      "label": "model",
+      "xMm": 10.49,
+      "yMm": 80.14,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "trigButton",
+      "label": "trig",
+      "xMm": 7.45,
+      "yMm": 13.27,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "chokeButton",
+      "label": "choke",
+      "xMm": 7.45,
+      "yMm": 21.47,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "voicesButton",
+      "label": "voices",
+      "xMm": 7.45,
+      "yMm": 29.75,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.qubitelectronix.com/shop/p/surface",
+      "label": "Qu-Bit product page: HP, depth, current, panel picture"
+    },
+    {
+      "url": "https://www.qubitelectronix.com/s/QB_Surface-j8mz.pdf",
+      "label": "Qu-Bit manual: jack and control functions, models"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 8.36,
+      "y": 2.54
+    },
+    {
+      "x": 42.12,
+      "y": 2.54
+    },
+    {
+      "x": 8.36,
+      "y": 125.78
+    },
+    {
+      "x": 42.12,
+      "y": 125.78
+    }
+  ]
+}

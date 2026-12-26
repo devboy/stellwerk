@@ -1,0 +1,332 @@
+{
+  "id": "qu-bit-electronix/chord-v2",
+  "manufacturer": "Qu-Bit Electronix",
+  "model": "Chord v2",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 23,
+  "description": "Polyphonic wavetable oscillator that plays four-note chords from one pitch input, with an output per voice and a mix. It is useful for pads, harmonised lines and drones, or as four tuned oscillators.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 122,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.qubitelectronix.com/shop/p/chord-v2",
+    "label": "Qu-Bit product page: 122 mA +12V, 25 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "linearFm",
+      "label": "linear fm in",
+      "xMm": 8.36,
+      "yMm": 82.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 14
+    },
+    {
+      "id": "vOct",
+      "label": "v/oct",
+      "xMm": 63.0,
+      "yMm": 82.9,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 22
+    },
+    {
+      "id": "bankCv",
+      "label": "bank",
+      "xMm": 8.36,
+      "yMm": 94.94,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 27
+    },
+    {
+      "id": "waveCv",
+      "label": "wave",
+      "xMm": 21.88,
+      "yMm": 94.94,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 49
+    },
+    {
+      "id": "voicingCv",
+      "label": "voicing",
+      "xMm": 35.56,
+      "yMm": 94.94,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 52
+    },
+    {
+      "id": "qualityCv",
+      "label": "quality",
+      "xMm": 49.57,
+      "yMm": 94.94,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 6
+    },
+    {
+      "id": "lead",
+      "label": "lead",
+      "xMm": 63.0,
+      "yMm": 94.94,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 46
+    },
+    {
+      "id": "root",
+      "label": "root",
+      "xMm": 8.36,
+      "yMm": 111.08,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 33
+    },
+    {
+      "id": "third",
+      "label": "third",
+      "xMm": 21.88,
+      "yMm": 111.08,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 17
+    },
+    {
+      "id": "fifth",
+      "label": "fifth",
+      "xMm": 35.56,
+      "yMm": 111.08,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 36
+    },
+    {
+      "id": "seventh",
+      "label": "seventh",
+      "xMm": 49.57,
+      "yMm": 111.08,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 5
+    },
+    {
+      "id": "mix",
+      "label": "mix",
+      "xMm": 63.0,
+      "yMm": 111.08,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 37
+    }
+  ],
+  "controls": [
+    {
+      "id": "coarse",
+      "label": "coarse frequency",
+      "xMm": 35.48,
+      "yMm": 32.03,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 16.6,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "fine",
+      "label": "frequency (fine)",
+      "xMm": 35.4,
+      "yMm": 55.54,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "bank",
+      "label": "bank",
+      "xMm": 11.89,
+      "yMm": 33.59,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "waveform",
+      "label": "waveform",
+      "xMm": 11.89,
+      "yMm": 56.11,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "linearFmAtt",
+      "label": "linear fm",
+      "xMm": 24.26,
+      "yMm": 75.28,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "voicing",
+      "label": "voicing",
+      "xMm": 47.11,
+      "yMm": 75.28,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "quality",
+      "label": "quality",
+      "xMm": 59.24,
+      "yMm": 59.23,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "mode",
+      "label": "mode",
+      "xMm": 63.0,
+      "yMm": 27.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "harm",
+      "label": "harm",
+      "xMm": 63.0,
+      "yMm": 36.86,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "triad",
+      "label": "triad",
+      "xMm": 63.0,
+      "yMm": 46.53,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.qubitelectronix.com/shop/p/chord-v2",
+      "label": "Qu-Bit product page: HP, depth, current, panel picture"
+    },
+    {
+      "url": "https://www.qubitelectronix.com/s/QB_Chord-3fd7.pdf",
+      "label": "Qu-Bit manual: jack and control functions, lamps"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.54,
+      "y": 2.95
+    },
+    {
+      "x": 63.41,
+      "y": 2.95
+    },
+    {
+      "x": 7.54,
+      "y": 125.42
+    },
+    {
+      "x": 63.41,
+      "y": 125.42
+    }
+  ]
+}

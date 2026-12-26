@@ -1,0 +1,293 @@
+{
+  "id": "doepfer/a-101-2",
+  "manufacturer": "Doepfer",
+  "model": "A-101-2",
+  "aliases": [
+    "A-101-2 LPG",
+    "A-101-2 Vactrol Low Pass Gate"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 50,
+  "description": "Vactrol low pass gate that works as a low pass filter, as an amplifier or as both together, chosen by a switch or two gate inputs. Its resonance goes up to self-oscillation.",
+  "does": [
+    "filter",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1012.htm",
+    "label": "Maker page, power: Strombedarf/Current: +20mA (+12V) / -20mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV In 1",
+      "xMm": 7,
+      "yMm": 23.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv2",
+      "label": "CV In 2",
+      "xMm": 7,
+      "yMm": 44,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "audioIn",
+      "label": "Audio In",
+      "xMm": 7,
+      "yMm": 64.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "audioOut",
+      "label": "Audio Out",
+      "xMm": 7.1,
+      "yMm": 84.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "g1",
+      "label": "G1",
+      "xMm": 7.5,
+      "yMm": 98,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "g2",
+      "label": "G2",
+      "xMm": 7.2,
+      "yMm": 111.7,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "freqAmp",
+      "label": "F/A",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.2,
+      "yMm": 23.3
+    },
+    {
+      "id": "cv2Amount",
+      "label": "CV2",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.2,
+      "yMm": 43.8
+    },
+    {
+      "id": "level",
+      "label": "Lev.",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.2,
+      "yMm": 64
+    },
+    {
+      "id": "res",
+      "label": "Res.",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.2,
+      "yMm": 84.6
+    },
+    {
+      "id": "function",
+      "label": "Function",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LP",
+        "L+V / Ext.",
+        "VCA"
+      ],
+      "default": "L+V / Ext.",
+      "xMm": 21.2,
+      "yMm": 105,
+      "diameterMm": 6.6,
+      "axis": "horizontal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1012.htm",
+      "label": "Maker product page: functions, width, depth, current, front pictures"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/a1012_man.pdf",
+      "label": "Maker's manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition",
+      "controls": {
+        "freqAmp": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "cv2Amount": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "level": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "res": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

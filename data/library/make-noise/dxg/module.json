@@ -1,0 +1,231 @@
+{
+  "id": "make-noise/dxg",
+  "manufacturer": "Make Noise",
+  "model": "DXG",
+  "aliases": [
+    "Dual Stereo Gate"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 43,
+  "description": "Two stereo low pass gates without vactrols, mixed with a stereo auxiliary input to a stereo sum. It plucks and gates stereo sounds and works as a small end-of-chain mixer.",
+  "does": [
+    "mixer",
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 74,
+    "minus12Ma": 86,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoisemusic.com/modules/dxg/",
+    "label": "Maker product page and manual, power: 74mA +12V, 86mA -12V"
+  },
+  "ports": [
+    {
+      "id": "l1",
+      "label": "L In 1",
+      "xMm": 7.3,
+      "yMm": 14.65,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 8
+    },
+    {
+      "id": "r1",
+      "label": "R In 1",
+      "xMm": 20.35,
+      "yMm": 14.65,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 14
+    },
+    {
+      "id": "strike1",
+      "label": "Strike 1",
+      "xMm": 33.3,
+      "yMm": 14.65,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 19
+    },
+    {
+      "id": "ctrl1",
+      "label": "CTRL In 1",
+      "xMm": 7.3,
+      "yMm": 32.65,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 26
+    },
+    {
+      "id": "l2",
+      "label": "L In 2",
+      "xMm": 7.3,
+      "yMm": 49.95,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 25
+    },
+    {
+      "id": "r2",
+      "label": "R In 2",
+      "xMm": 20.35,
+      "yMm": 49.95,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 33
+    },
+    {
+      "id": "strike2",
+      "label": "Strike 2",
+      "xMm": 33.3,
+      "yMm": 49.95,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 22
+    },
+    {
+      "id": "ctrl2",
+      "label": "CTRL In 2",
+      "xMm": 7.3,
+      "yMm": 70.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 27
+    },
+    {
+      "id": "out2L",
+      "label": "Ch 2 Out L",
+      "xMm": 20.3,
+      "yMm": 83.85,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 33
+    },
+    {
+      "id": "out2R",
+      "label": "Ch 2 Out R",
+      "xMm": 33.4,
+      "yMm": 83.85,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 35
+    },
+    {
+      "id": "auxL",
+      "label": "Aux In L",
+      "xMm": 7.3,
+      "yMm": 98.45,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 37
+    },
+    {
+      "id": "auxR",
+      "label": "Aux In R",
+      "xMm": 20.3,
+      "yMm": 98.45,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 24
+    },
+    {
+      "id": "sumL",
+      "label": "Sum Out L",
+      "xMm": 20.3,
+      "yMm": 113.05,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 36
+    },
+    {
+      "id": "sumR",
+      "label": "Sum Out R",
+      "xMm": 33.4,
+      "yMm": 113.05,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 26
+    }
+  ],
+  "controls": [
+    {
+      "id": "ctrlKnob1",
+      "label": "CTRL 1",
+      "xMm": 30.15,
+      "yMm": 30.6,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "ctrlKnob2",
+      "label": "CTRL 2",
+      "xMm": 30.15,
+      "yMm": 66.2,
+      "kind": "knob",
+      "diameterMm": 11.4,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.8,
+      "y": 3
+    },
+    {
+      "x": 7.8,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/dxg/",
+      "label": "Maker product page: width, depth, power, front picture"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/dxg/dxg-manual.pdf",
+      "label": "Maker manual: jacks, controls, directions, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

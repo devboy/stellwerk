@@ -1,0 +1,234 @@
+{
+  "id": "doepfer/a-170",
+  "manufacturer": "Doepfer",
+  "model": "A-170",
+  "aliases": [
+    "A-170 SL",
+    "A-170 Dual Slew Limiter"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Two slew limiters for portamento and smoothing, one with a single time control and one with separate rise and fall times and three time ranges. The second can serve as a simple attack and release envelope.",
+  "does": [
+    "utility",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a170.htm",
+    "label": "Maker page, power: Strombedarf/Current: +20mA (+12V) / -20mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 6.6,
+      "yMm": 23.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 12,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "xMm": 6.7,
+      "yMm": 44.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 12,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 6.7,
+      "yMm": 64.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 12,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "xMm": 7.2,
+      "yMm": 105.5,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 12,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "time1",
+      "label": "Time",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27,
+      "yMm": 23.2
+    },
+    {
+      "id": "rise2",
+      "label": "Rise time",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.1,
+      "yMm": 64.5
+    },
+    {
+      "id": "fall2",
+      "label": "Fall time",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 27.1,
+      "yMm": 84.9
+    },
+    {
+      "id": "range",
+      "label": "Time Range",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "H",
+        "L",
+        "M"
+      ],
+      "default": "L",
+      "xMm": 7.6,
+      "yMm": 85.3,
+      "diameterMm": 6.6,
+      "axis": "horizontal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a170.htm",
+      "label": "Maker product page: functions, width, depth, current, front pictures"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A170_man.pdf",
+      "label": "Maker's manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition",
+      "controls": {
+        "time1": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "rise2": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "fall2": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

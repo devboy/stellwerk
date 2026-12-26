@@ -1,0 +1,139 @@
+{
+  "id": "intellijel/outs",
+  "manufacturer": "Intellijel",
+  "model": "Outs",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 34.5,
+  "description": "Output module with balanced stereo line outputs and a headphone amplifier, each with its own level knob. It is the last stop between a patch and speakers, a mixer or headphones.",
+  "does": [
+    "connection",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 37,
+    "minus12Ma": 29,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/outs_manual_2021.08.04.pdf",
+    "label": "Maker manual, specifications: 37 mA @ +12V, 29 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "lineOutL",
+      "label": "LINE OUT L",
+      "xMm": 15.21,
+      "yMm": 16.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 14.6,
+      "color": "#1d1e21",
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 0,
+      "nutColor": "#34353a",
+      "sleeveColor": "#26272b"
+    },
+    {
+      "id": "lineOutR",
+      "label": "LINE OUT R",
+      "xMm": 15.21,
+      "yMm": 33.27,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 14.6,
+      "color": "#1d1e21",
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 0,
+      "nutColor": "#34353a",
+      "sleeveColor": "#26272b"
+    },
+    {
+      "id": "phones",
+      "label": "Headphones",
+      "xMm": 15.21,
+      "yMm": 49.66,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 14.6,
+      "color": "#1d1e21",
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 0,
+      "nutColor": "#34353a",
+      "sleeveColor": "#26272b"
+    },
+    {
+      "id": "inL",
+      "label": "L",
+      "xMm": 8.41,
+      "yMm": 64.25,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inR",
+      "label": "R",
+      "xMm": 22.17,
+      "yMm": 64.25,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "lineLevel",
+      "label": "L+R line level",
+      "xMm": 15.21,
+      "yMm": 82.36,
+      "kind": "knob",
+      "diameterMm": 14.1,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "phonesLevel",
+      "label": "Headphone level",
+      "xMm": 14.88,
+      "yMm": 107.19,
+      "kind": "knob",
+      "diameterMm": 18.7,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/outs/",
+      "label": "Maker product page: width, depth, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/outs_manual_2021.08.04.pdf",
+      "label": "Maker manual: names, directions, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.09,
+      "y": 2.95
+    },
+    {
+      "x": 7.09,
+      "y": 125.47
+    }
+  ]
+}

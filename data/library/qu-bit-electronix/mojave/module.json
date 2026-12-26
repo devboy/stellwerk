@@ -1,0 +1,522 @@
+{
+  "id": "qu-bit-electronix/mojave",
+  "manufacturer": "Qu-Bit Electronix",
+  "model": "Mojave",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 22,
+  "description": "Stereo live granular processor that cuts grains from a running audio buffer and places them by rate, size, position, pitch and panning, with lock and freeze. It is useful for clouds, stutters and textures from any input.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 167,
+    "minus12Ma": 13,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.qubitelectronix.com/shop/p/mojave",
+    "label": "Qu-Bit product page: 167 mA +12V, 13 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "gustCv",
+      "label": "gust",
+      "xMm": 7.78,
+      "yMm": 14.83,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 14
+    },
+    {
+      "id": "genGate",
+      "label": "gen",
+      "xMm": 29.74,
+      "yMm": 14.83,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 57
+    },
+    {
+      "id": "clockIn",
+      "label": "clock",
+      "xMm": 40.64,
+      "yMm": 14.83,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 18
+    },
+    {
+      "id": "sizeCv",
+      "label": "size",
+      "xMm": 62.2,
+      "yMm": 14.83,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 34
+    },
+    {
+      "id": "lockGate",
+      "label": "lock",
+      "xMm": 7.78,
+      "yMm": 85.24,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 49
+    },
+    {
+      "id": "mixCv",
+      "label": "mix",
+      "xMm": 18.92,
+      "yMm": 85.24,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 33
+    },
+    {
+      "id": "zoneCv",
+      "label": "zone",
+      "xMm": 29.99,
+      "yMm": 85.24,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 0
+    },
+    {
+      "id": "speedCv",
+      "label": "speed",
+      "xMm": 40.97,
+      "yMm": 85.24,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 39
+    },
+    {
+      "id": "windowCv",
+      "label": "window",
+      "xMm": 52.03,
+      "yMm": 85.24,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 27
+    },
+    {
+      "id": "freezeGate",
+      "label": "freeze",
+      "xMm": 63.18,
+      "yMm": 85.24,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 44
+    },
+    {
+      "id": "inLeft",
+      "label": "left in",
+      "xMm": 7.78,
+      "yMm": 98.19,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 58
+    },
+    {
+      "id": "driftCv",
+      "label": "drift",
+      "xMm": 18.92,
+      "yMm": 98.19,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 14
+    },
+    {
+      "id": "distributeCv",
+      "label": "dist",
+      "xMm": 29.99,
+      "yMm": 98.19,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 27
+    },
+    {
+      "id": "structureCv",
+      "label": "struct",
+      "xMm": 40.97,
+      "yMm": 98.19,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "whirlCv",
+      "label": "whirl",
+      "xMm": 52.03,
+      "yMm": 98.19,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 25
+    },
+    {
+      "id": "outLeft",
+      "label": "left out",
+      "xMm": 63.18,
+      "yMm": 98.03,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 52
+    },
+    {
+      "id": "inRight",
+      "label": "right in",
+      "xMm": 7.78,
+      "yMm": 112.29,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 18
+    },
+    {
+      "id": "rateCv",
+      "label": "rate",
+      "xMm": 18.92,
+      "yMm": 112.29,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "dune",
+      "label": "dune",
+      "xMm": 52.03,
+      "yMm": 112.12,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 34
+    },
+    {
+      "id": "outRight",
+      "label": "right out",
+      "xMm": 63.18,
+      "yMm": 112.12,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 26
+    }
+  ],
+  "controls": [
+    {
+      "id": "gust",
+      "label": "gust",
+      "xMm": 8.02,
+      "yMm": 25.82,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#1d1d20",
+      "bodyColor": "#1d1d20",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "size",
+      "label": "size",
+      "xMm": 62.36,
+      "yMm": 25.82,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#1d1d20",
+      "bodyColor": "#1d1d20",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "distribute",
+      "label": "distribute",
+      "xMm": 21.63,
+      "yMm": 30.33,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "structure",
+      "label": "structure",
+      "xMm": 49.25,
+      "yMm": 30.33,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "drift",
+      "label": "drift",
+      "xMm": 10.23,
+      "yMm": 47.05,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "rate",
+      "label": "rate",
+      "xMm": 35.56,
+      "yMm": 49.34,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "whirl",
+      "label": "whirl",
+      "xMm": 60.39,
+      "yMm": 47.05,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "zone",
+      "label": "zone",
+      "xMm": 29.99,
+      "yMm": 63.68,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.6,
+      "color": "#1d1d20",
+      "bodyColor": "#1d1d20",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "speed",
+      "label": "speed",
+      "xMm": 41.05,
+      "yMm": 63.68,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#1d1d20",
+      "bodyColor": "#1d1d20",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "mix",
+      "label": "mix",
+      "xMm": 18.92,
+      "yMm": 71.22,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#1d1d20",
+      "bodyColor": "#1d1d20",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "window",
+      "label": "window",
+      "xMm": 52.28,
+      "yMm": 71.22,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#1d1d20",
+      "bodyColor": "#1d1d20",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "genModeButton",
+      "label": "gen mode",
+      "xMm": 18.92,
+      "yMm": 14.51,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "clockModeButton",
+      "label": "clock mode",
+      "xMm": 51.3,
+      "yMm": 14.51,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "skyModeButton",
+      "label": "sky mode",
+      "xMm": 35.56,
+      "yMm": 27.78,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "lockButton",
+      "label": "lock",
+      "xMm": 7.78,
+      "yMm": 73.11,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "genButton",
+      "label": "gen",
+      "xMm": 29.99,
+      "yMm": 75.32,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "tapButton",
+      "label": "tap",
+      "xMm": 41.05,
+      "yMm": 75.32,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "freezeButton",
+      "label": "freeze",
+      "xMm": 63.26,
+      "yMm": 73.11,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.qubitelectronix.com/shop/p/mojave",
+      "label": "Qu-Bit product page: HP, depth, current, panel picture"
+    },
+    {
+      "url": "https://www.qubitelectronix.com/s/mojave_manual-1-0-1.pdf",
+      "label": "Qu-Bit manual 1.0.1: jack and control functions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 6.3,
+      "y": 3.2
+    },
+    {
+      "x": 63.84,
+      "y": 3.2
+    },
+    {
+      "x": 6.3,
+      "y": 125.15
+    },
+    {
+      "x": 63.84,
+      "y": 125.15
+    }
+  ]
+}

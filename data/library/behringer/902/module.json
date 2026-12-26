@@ -28,7 +28,7 @@
       "yMm": 77.53,
       "direction": "in",
       "signal": "audio/CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -38,7 +38,7 @@
       "yMm": 89.66,
       "direction": "in",
       "signal": "audio/CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -48,7 +48,7 @@
       "yMm": 77.53,
       "direction": "out",
       "signal": "audio/CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -58,7 +58,7 @@
       "yMm": 89.66,
       "direction": "out",
       "signal": "audio/CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -68,7 +68,7 @@
       "yMm": 102.65,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -78,7 +78,7 @@
       "yMm": 102.65,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -88,7 +88,7 @@
       "yMm": 113.48,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     }
   ],
@@ -129,7 +129,7 @@
       "grip": "scalloped",
       "flutes": 8,
       "faceShare": 0.66,
-      "mark": "dot",
+      "mark": "pip",
       "markColor": "#f4f4f4"
     }
   ],

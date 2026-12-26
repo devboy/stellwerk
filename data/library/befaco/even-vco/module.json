@@ -1,0 +1,233 @@
+{
+  "id": "befaco/even-vco",
+  "manufacturer": "Befaco",
+  "model": "Even VCO",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 22,
+  "description": "Analogue voltage-controlled oscillator with a ten-step octave selector and five waveform outputs, among them one made of the even harmonics. It has two volt-per-octave inputs, linear FM, hard sync and pulse width control.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 36,
+    "minus12Ma": 26,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/even-vco/",
+    "label": "Befaco product page: Current needs: +12V: 36mA, -12V: 26mA"
+  },
+  "ports": [
+    {
+      "id": "vOct1",
+      "label": "V/OCT 1",
+      "xMm": 7.7,
+      "yMm": 44.91,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "vOct2",
+      "label": "V/OCT 2",
+      "xMm": 10.24,
+      "yMm": 56.79,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 20.07,
+      "yMm": 66.05,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "sync",
+      "label": "H.SYNC",
+      "xMm": 33.19,
+      "yMm": 67.77,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "pwmCv",
+      "label": "PWM CV",
+      "xMm": 29.09,
+      "yMm": 83.67,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "tri",
+      "label": "TRIANGLE",
+      "xMm": 7.7,
+      "yMm": 99.16,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 40
+    },
+    {
+      "id": "sine",
+      "label": "SINE",
+      "xMm": 33.19,
+      "yMm": 99.16,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 120
+    },
+    {
+      "id": "even",
+      "label": "EVEN",
+      "xMm": 20.07,
+      "yMm": 107.19,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "saw",
+      "label": "RAMP",
+      "xMm": 7.62,
+      "yMm": 114.16,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 150
+    },
+    {
+      "id": "pulse",
+      "label": "PWM OUT",
+      "xMm": 33.19,
+      "yMm": 114.16,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 20
+    }
+  ],
+  "controls": [
+    {
+      "id": "octave",
+      "label": "OCTAVE",
+      "xMm": 20.07,
+      "yMm": 23.36,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 3,
+      "startDeg": -135,
+      "endDeg": 135,
+      "diameterMm": 24.6,
+      "color": "#5c5e62",
+      "bodyColor": "#5c5e62",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1",
+      "skirt": {
+        "color": "#4a4c50",
+        "knob": 0.81,
+        "dot": "#f4f4f1",
+        "finish": "clear"
+      }
+    },
+    {
+      "id": "tune",
+      "label": "TUNE",
+      "xMm": 28.76,
+      "yMm": 48.35,
+      "kind": "knob",
+      "default": 5,
+      "min": -7,
+      "max": 7,
+      "diameterMm": 8.2,
+      "color": "#66696e",
+      "bodyColor": "#66696e",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "pwm",
+      "label": "PWM",
+      "xMm": 11.14,
+      "yMm": 84.25,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.8,
+      "color": "#c4202c",
+      "bodyColor": "#c4202c",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.62,
+      "y": 3.03
+    },
+    {
+      "x": 33.02,
+      "y": 3.03
+    },
+    {
+      "x": 7.62,
+      "y": 125.47
+    },
+    {
+      "x": 33.02,
+      "y": 125.47
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/even-vco/",
+      "label": "Befaco product page: 8 HP, depth 22 mm, current, functions, front picture"
+    },
+    {
+      "url": "https://befaco.org/docs/Even_VCO/Even_VCO_V0_3_3_Assemby_Manual.pdf",
+      "label": "Befaco assembly manual: octave selector, tune control, jacks"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

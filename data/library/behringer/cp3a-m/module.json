@@ -28,7 +28,7 @@
       "yMm": 28.03,
       "direction": "in",
       "signal": "audio/CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -38,7 +38,7 @@
       "yMm": 54.74,
       "direction": "in",
       "signal": "audio/CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -48,7 +48,7 @@
       "yMm": 81.38,
       "direction": "in",
       "signal": "audio/CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -58,7 +58,7 @@
       "yMm": 108.1,
       "direction": "in",
       "signal": "audio/CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -67,7 +67,7 @@
       "xMm": 48.26,
       "yMm": 48.93,
       "direction": "both",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -76,7 +76,7 @@
       "xMm": 60.97,
       "yMm": 48.93,
       "direction": "both",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -85,7 +85,7 @@
       "xMm": 48.26,
       "yMm": 60.4,
       "direction": "both",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -94,7 +94,7 @@
       "xMm": 60.97,
       "yMm": 60.4,
       "direction": "both",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -103,7 +103,7 @@
       "xMm": 48.26,
       "yMm": 75.64,
       "direction": "both",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -112,7 +112,7 @@
       "xMm": 60.97,
       "yMm": 75.64,
       "direction": "both",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -121,7 +121,7 @@
       "xMm": 48.26,
       "yMm": 87.03,
       "direction": "both",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -130,7 +130,7 @@
       "xMm": 60.97,
       "yMm": 87.03,
       "direction": "both",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -140,7 +140,7 @@
       "yMm": 102.28,
       "direction": "out",
       "signal": "audio/CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -150,7 +150,7 @@
       "yMm": 102.28,
       "direction": "out",
       "signal": "audio/CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -160,7 +160,7 @@
       "yMm": 113.75,
       "direction": "out",
       "signal": "audio/CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -170,7 +170,7 @@
       "yMm": 113.75,
       "direction": "out",
       "signal": "audio/CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     }
   ],

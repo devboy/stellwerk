@@ -1,0 +1,332 @@
+{
+  "id": "doepfer/a-171-2",
+  "manufacturer": "Doepfer",
+  "model": "A-171-2",
+  "aliases": [
+    "A-171-2 VCS",
+    "A-171-2 Voltage Controlled Slew Processor/Generator"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 60,
+  "description": "Voltage-controlled slew limiter with separate rise and fall times, each switchable between linear and exponential. It can smooth a signal, make an envelope from a trigger or cycle as an oscillator.",
+  "does": [
+    "utility",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1712.htm",
+    "label": "Maker page, power: Strombedarf/Current: +30mA (+12V) / -30mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 6.9,
+      "yMm": 16.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 14,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cvUp",
+      "label": "CV Up",
+      "xMm": 6.9,
+      "yMm": 29.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 14,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cvDown",
+      "label": "CV Down",
+      "xMm": 6.7,
+      "yMm": 43.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 14,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "expCv",
+      "label": "exp.CV",
+      "xMm": 6.7,
+      "yMm": 57.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 14,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "trig",
+      "label": "Trig",
+      "xMm": 6.7,
+      "yMm": 70.5,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 14,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "end",
+      "label": "End",
+      "xMm": 6.4,
+      "yMm": 98,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 14,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 6.6,
+      "yMm": 111.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 14,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "up",
+      "label": "Up time",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 30.5,
+      "yMm": 23.3
+    },
+    {
+      "id": "cvUpAmount",
+      "label": "CV Up amount",
+      "kind": "knob",
+      "min": -4,
+      "max": 4,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 30.4,
+      "yMm": 43.9,
+      "default": 0
+    },
+    {
+      "id": "down",
+      "label": "Down time",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 30,
+      "yMm": 74.3
+    },
+    {
+      "id": "cvDownAmount",
+      "label": "CV Down amount",
+      "kind": "knob",
+      "min": -4,
+      "max": 4,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 30.3,
+      "yMm": 94.8,
+      "default": 0
+    },
+    {
+      "id": "upShape",
+      "label": "Up shape",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "exp.",
+        "lin."
+      ],
+      "default": "exp.",
+      "xMm": 24.3,
+      "yMm": 59.2,
+      "diameterMm": 6.6,
+      "axis": "horizontal"
+    },
+    {
+      "id": "downShape",
+      "label": "Down shape",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "exp.",
+        "lin."
+      ],
+      "default": "exp.",
+      "xMm": 24.1,
+      "yMm": 110,
+      "diameterMm": 6.6,
+      "axis": "horizontal"
+    },
+    {
+      "id": "cycle",
+      "label": "Cycle",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "xMm": 7.2,
+      "yMm": 84.6,
+      "diameterMm": 6.6,
+      "axis": "horizontal"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1712.htm",
+      "label": "Maker product page: functions, width, depth, current, front pictures"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition",
+      "controls": {
+        "up": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "cvUpAmount": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "down": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "cvDownAmount": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

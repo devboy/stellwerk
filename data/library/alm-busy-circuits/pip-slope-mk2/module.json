@@ -2,7 +2,7 @@
   "id": "alm-busy-circuits/pip-slope-mk2",
   "manufacturer": "ALM Busy Circuits",
   "model": "Pip Slope mk II",
-  "aliases": ["Pip Slope", "Pip Slope Rev II", "ALM028"],
+  "aliases": ["Pip Slope Rev II", "ALM028"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,
@@ -28,7 +28,7 @@
       "yMm": 19.5,
       "direction": "in",
       "signal": "trigger",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 27
     },
     {
       "id": "gate",
@@ -37,7 +37,7 @@
       "yMm": 19.5,
       "direction": "in",
       "signal": "gate",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 52
     },
     {
       "id": "attackCv",
@@ -46,7 +46,7 @@
       "yMm": 45.6,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 32
     },
     {
       "id": "decayCv",
@@ -55,7 +55,7 @@
       "yMm": 71.1,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 27
     },
     {
       "id": "eos",
@@ -64,7 +64,7 @@
       "yMm": 108,
       "direction": "out",
       "signal": "trigger",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 38
     },
     {
       "id": "out",
@@ -73,7 +73,7 @@
       "yMm": 108,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 23
     }
   ],
   "controls": [

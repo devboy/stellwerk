@@ -1,0 +1,499 @@
+{
+  "id": "instruo/harmonaig",
+  "manufacturer": "Instruō",
+  "model": "harmonàig",
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 27,
+  "description": "Four-voice voltage quantiser that turns one pitch CV into the notes of a chord, with chord type, inversion, voicing, transposition and slew, and a small keyboard for choosing notes. It is useful for chord progressions on separate oscillators.",
+  "does": [
+    "utility",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 120,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.instruomodular.com/wp-content/uploads/2023/12/Harmoniag-Manual-A5.pdf",
+    "label": "Instruō manual: +12V 120mA, -12V 20mA (product page: 100mA, 10mA)"
+  },
+  "ports": [
+    {
+      "id": "cvIn",
+      "label": "CV",
+      "xMm": 7.15,
+      "yMm": 13.96,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "outR",
+      "label": "R",
+      "xMm": 45.87,
+      "yMm": 14.39,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "out3",
+      "label": "3",
+      "xMm": 58.89,
+      "yMm": 14.39,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "out5",
+      "label": "5",
+      "xMm": 71.4,
+      "yMm": 14.39,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "out7",
+      "label": "7",
+      "xMm": 84.16,
+      "yMm": 14.39,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 83.99,
+      "yMm": 42.23,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "inversionCv",
+      "label": "INVERSION CV",
+      "xMm": 6.89,
+      "yMm": 60.99,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "voicingCv",
+      "label": "VOICING CV",
+      "xMm": 6.89,
+      "yMm": 85.07,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "qualityCv",
+      "label": "CV (chord quality)",
+      "xMm": 83.99,
+      "yMm": 88.24,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "cvAtt",
+      "label": "CV amount",
+      "xMm": 26.6,
+      "yMm": 14.39,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "slewR",
+      "label": "SLEW R",
+      "xMm": 45.7,
+      "yMm": 29.73,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "slew3",
+      "label": "SLEW 3",
+      "xMm": 58.46,
+      "yMm": 29.73,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "slew5",
+      "label": "SLEW 5",
+      "xMm": 71.23,
+      "yMm": 29.73,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "slew7",
+      "label": "SLEW 7",
+      "xMm": 83.99,
+      "yMm": 29.73,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "inversion",
+      "label": "INVERSION",
+      "xMm": 19.57,
+      "yMm": 53.28,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.8,
+      "color": "#ecede9",
+      "bodyColor": "#1a1a1c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "voicing",
+      "label": "VOICING",
+      "xMm": 19.57,
+      "yMm": 77.36,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.8,
+      "color": "#ecede9",
+      "bodyColor": "#1a1a1c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#141416",
+      "faceShare": 0.68
+    },
+    {
+      "id": "quality",
+      "label": "Chord quality",
+      "xMm": 64.72,
+      "yMm": 65.36,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 28.6,
+      "color": "#ecede9",
+      "bodyColor": "#1a1a1c",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none",
+      "markColor": "#ecede9",
+      "faceShare": 0.86,
+      "skirt": {
+        "color": "#19191b",
+        "knob": 0.52
+      }
+    },
+    {
+      "id": "trimmer",
+      "label": "Trimmer",
+      "xMm": 35.16,
+      "yMm": 18.42,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 3.3,
+      "color": "#c6a96a",
+      "bodyColor": "#24406e",
+      "capFinish": "metal",
+      "mark": "line",
+      "markColor": "#4a3a1a"
+    },
+    {
+      "id": "calR",
+      "label": "Calibration trimmer R",
+      "xMm": 50.16,
+      "yMm": 22.96,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 3.3,
+      "color": "#c6a96a",
+      "bodyColor": "#24406e",
+      "capFinish": "metal",
+      "mark": "line",
+      "markColor": "#4a3a1a"
+    },
+    {
+      "id": "cal3",
+      "label": "Calibration trimmer 3",
+      "xMm": 63.43,
+      "yMm": 22.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 3.3,
+      "color": "#c6a96a",
+      "bodyColor": "#24406e",
+      "capFinish": "metal",
+      "mark": "line",
+      "markColor": "#4a3a1a"
+    },
+    {
+      "id": "cal5",
+      "label": "Calibration trimmer 5",
+      "xMm": 76.11,
+      "yMm": 22.96,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 3.3,
+      "color": "#c6a96a",
+      "bodyColor": "#24406e",
+      "capFinish": "metal",
+      "mark": "line",
+      "markColor": "#4a3a1a"
+    },
+    {
+      "id": "cal7",
+      "label": "Calibration trimmer 7",
+      "xMm": 89.13,
+      "yMm": 22.96,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 3.3,
+      "color": "#c6a96a",
+      "bodyColor": "#24406e",
+      "capFinish": "metal",
+      "mark": "line",
+      "markColor": "#4a3a1a"
+    },
+    {
+      "id": "transpose",
+      "label": "TRANSPOSE",
+      "xMm": 19.06,
+      "yMm": 27.84,
+      "kind": "fader",
+      "default": 5,
+      "axis": "horizontal",
+      "diameterMm": 2.6,
+      "travelMm": 25,
+      "capWidthMm": 4.4,
+      "capLengthMm": 3.0,
+      "color": "#d9dad8",
+      "grip": "lit",
+      "markColor": "#f4f6c8"
+    },
+    {
+      "id": "transposeButton",
+      "label": "Transpose",
+      "xMm": 7.49,
+      "yMm": 38.38,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#c9cac8"
+    },
+    {
+      "id": "diatonicButton",
+      "label": "DIATONIC",
+      "xMm": 45.61,
+      "yMm": 88.24,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#c9cac8"
+    },
+    {
+      "id": "keyCSharp",
+      "label": "C# key",
+      "xMm": 13.75,
+      "yMm": 102.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#f0a04a"
+    },
+    {
+      "id": "keyDSharp",
+      "label": "D# key",
+      "xMm": 26.43,
+      "yMm": 102.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#f0a04a"
+    },
+    {
+      "id": "keyFSharp",
+      "label": "F# key",
+      "xMm": 51.95,
+      "yMm": 102.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#f0a04a"
+    },
+    {
+      "id": "keyGSharp",
+      "label": "G# key",
+      "xMm": 64.72,
+      "yMm": 102.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#f0a04a"
+    },
+    {
+      "id": "keyASharp",
+      "label": "A# key",
+      "xMm": 77.57,
+      "yMm": 102.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#f0a04a"
+    },
+    {
+      "id": "keyC",
+      "label": "C key",
+      "xMm": 7.15,
+      "yMm": 114.37,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#e9edf6"
+    },
+    {
+      "id": "keyD",
+      "label": "D key",
+      "xMm": 19.91,
+      "yMm": 114.37,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#f0a04a"
+    },
+    {
+      "id": "keyE",
+      "label": "E key",
+      "xMm": 32.76,
+      "yMm": 114.37,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#f0a04a"
+    },
+    {
+      "id": "keyF",
+      "label": "F key",
+      "xMm": 45.44,
+      "yMm": 114.37,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#f0a04a"
+    },
+    {
+      "id": "keyG",
+      "label": "G key",
+      "xMm": 58.29,
+      "yMm": 114.37,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#f0a04a"
+    },
+    {
+      "id": "keyA",
+      "label": "A key",
+      "xMm": 70.97,
+      "yMm": 114.37,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#f0a04a"
+    },
+    {
+      "id": "keyB",
+      "label": "B key",
+      "xMm": 83.82,
+      "yMm": 114.37,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#f0a04a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.instruomodular.com/product/harmonaig/",
+      "label": "Instruō product page: HP, depth, panel photo (100 mA +12V, 10 mA -12V)"
+    },
+    {
+      "url": "https://www.instruomodular.com/wp-content/uploads/2023/12/Harmoniag-Manual-A5.pdf",
+      "label": "Instruō manual: depth, current, jack and control names, directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.15,
+      "y": 2.57
+    },
+    {
+      "x": 84.42,
+      "y": 2.57
+    },
+    {
+      "x": 7.15,
+      "y": 125.93
+    },
+    {
+      "x": 84.16,
+      "y": 125.93
+    }
+  ]
+}

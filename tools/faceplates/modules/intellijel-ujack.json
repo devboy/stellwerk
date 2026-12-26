@@ -1,0 +1,37 @@
+{
+  "variants": {"intellijel/ujack": {"panel": "#dfe0e3", "ink": "#1d1e2b", "finish": "brushed", "well": "#1f2233", "white": "#f6f6f2", "red": "#d0233c", "red2": "#c92d55", "wine": "#7c1d27", "grey": "#9a9da8", "dgrey": "#44475a", "teal": "#1d1e2b", "light": "#8c8f9b"}},
+  "maker": "Intellijel",
+  "title": {"text": "µJack", "at": [20.89, 2.83], "cap": 3.42, "length": 12.04, "weight": 730},
+  "sign": {"at": [20.89, 125.45], "cap": 3.1, "length": 16},
+  "type": {"all": {"weight": 700}},
+  "parts": [
+    {"match": "*", "unnamed": true}
+  ],
+  "print": [
+    {"line": [[12.16, 32.1], [6.84, 32.1], [6.84, 33.87]], "weight": 0.45},
+    {"line": [[18.17, 32.1], [24.19, 32.1], [24.19, 33.87]], "weight": 0.45},
+    {"box": [2.24, 33.75, 9.32, 3.66], "fill": "$dgrey", "radius": 0.4},
+    {"box": [19.47, 33.75, 9.44, 3.66], "fill": "$dgrey", "radius": 0.4},
+    {"text": "MONO", "at": [6.84, 35.64], "cap": 2.01, "length": 6.61, "color": "$white"},
+    {"text": "STEREO", "at": [24.19, 35.64], "cap": 2.01, "length": 8.26, "color": "$white"},
+    {"line": [[7.43, 46.03], [7.43, 56.41]], "weight": 0.45},
+    {"line": [[23.6, 46.03], [23.6, 56.41]], "weight": 0.45},
+    {"line": [[11.45, 60.31], [18.41, 60.31]], "weight": 0.35},
+    {"shape": [[17.52, 59.72], [19.06, 60.31], [17.52, 60.9]], "fill": "$ink"},
+    {"box": [5.9, 65.14, 3.07, 3.19], "fill": "$red", "radius": 0.4},
+    {"box": [22.07, 65.14, 3.07, 3.19], "fill": "$red", "radius": 0.4},
+    {"text": "L", "at": [7.43, 66.8], "cap": 2.12, "length": 1.3, "color": "$white"},
+    {"text": "R", "at": [23.6, 66.8], "cap": 2.12, "length": 1.53, "color": "$white"},
+    {"box": [2.95, 69.27, 25.26, 16.05], "fill": "$red2", "radius": 0.6},
+    {"box": [2.95, 86.27, 25.26, 16.05], "fill": "$red2", "radius": 0.6},
+    {"box": [2.95, 103.26, 25.02, 15.93], "fill": "$dgrey", "radius": 0.6},
+    {"text": "L", "at": [5.55, 77.3], "cap": 2.12, "length": 1.42, "color": "$white"},
+    {"text": "R", "at": [5.66, 94.41], "cap": 2.12, "length": 1.65, "color": "$white"},
+    {"arc": [15.34, 27.73], "r": 1.18, "from": -90, "to": 90, "weight": "frame", "color": "$ink"},
+    {"shape": [[13.81, 27.73], [14.63, 27.62], [14.63, 29.15], [13.81, 28.91]], "fill": "$ink", "color": "$ink"},
+    {"shape": [[16.05, 27.73], [16.88, 27.62], [16.88, 29.15], [16.05, 28.91]], "fill": "$ink", "color": "$ink"},
+    {"arc": [5.66, 110.7], "r": 1.18, "from": -90, "to": 90, "weight": "frame", "color": "$white"},
+    {"shape": [[4.13, 110.7], [4.96, 110.58], [4.96, 112.11], [4.13, 111.88]], "fill": "$white", "color": "$white"},
+    {"shape": [[6.37, 110.7], [7.2, 110.58], [7.2, 112.11], [6.37, 111.88]], "fill": "$white", "color": "$white"}
+  ]
+}

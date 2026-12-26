@@ -1,0 +1,270 @@
+{
+  "id": "intellijel/tete",
+  "manufacturer": "Intellijel",
+  "model": "Tête",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 39,
+  "description": "Expander for the Tetrapad with a screen, an encoder and extra inputs and outputs. It adds sequencing, looping, clocking and control voltage command over what the touch pads do.",
+  "does": [
+    "sequencer",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 120,
+    "minus12Ma": 6,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/tete_manual_v1.2_2021.07.01.pdf",
+    "label": "Maker manual, specifications: 120 mA @ +12V, 6 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "sync",
+      "label": "SYNC OUT",
+      "xMm": 7.32,
+      "yMm": 14.75,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "aOut",
+      "label": "A OUT",
+      "xMm": 20.3,
+      "yMm": 14.75,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "bOut",
+      "label": "B OUT",
+      "xMm": 33.28,
+      "yMm": 14.75,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "clk",
+      "label": "CLK IN",
+      "xMm": 7.32,
+      "yMm": 31.98,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trig",
+      "label": "TRIG IN",
+      "xMm": 20.3,
+      "yMm": 31.98,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "reset",
+      "label": "RESET IN",
+      "xMm": 33.28,
+      "yMm": 31.98,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "xIn",
+      "label": "X IN",
+      "xMm": 7.32,
+      "yMm": 44.37,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "yIn",
+      "label": "Y IN",
+      "xMm": 20.3,
+      "yMm": 44.37,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "zIn",
+      "label": "Z IN",
+      "xMm": 33.28,
+      "yMm": 44.37,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "xAtt",
+      "label": "X attenuverter",
+      "xMm": 7.32,
+      "yMm": 59.95,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "default": 5
+    },
+    {
+      "id": "yAtt",
+      "label": "Y attenuverter",
+      "xMm": 20.3,
+      "yMm": 59.95,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "default": 5
+    },
+    {
+      "id": "zAtt",
+      "label": "Z attenuverter",
+      "xMm": 33.28,
+      "yMm": 59.95,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff",
+      "default": 5
+    },
+    {
+      "id": "setup",
+      "label": "SETUP (MODE)",
+      "xMm": 5.31,
+      "yMm": 102.79,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.19,
+      "color": "#2b2c30",
+      "bezel": "#1c1d20"
+    },
+    {
+      "id": "cvFile",
+      "label": "CV (FILE)",
+      "xMm": 35.29,
+      "yMm": 102.79,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.19,
+      "color": "#2b2c30",
+      "bezel": "#1c1d20"
+    },
+    {
+      "id": "encoder",
+      "label": "SCREEN encoder",
+      "xMm": 20.3,
+      "yMm": 102.79,
+      "kind": "encoder",
+      "diameterMm": 14.16,
+      "color": "#4c4c4e",
+      "bodyColor": "#414143",
+      "grip": "smooth",
+      "mark": "none",
+      "faceShare": 0.69
+    },
+    {
+      "id": "tempo",
+      "label": "TEMPO",
+      "xMm": 5.31,
+      "yMm": 114.71,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.19,
+      "color": "#8d9bb4",
+      "bezel": "#6a7283"
+    },
+    {
+      "id": "loopy",
+      "label": "LOOPY",
+      "xMm": 15.22,
+      "yMm": 114.71,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.19,
+      "color": "#8d9bb4",
+      "bezel": "#6a7283"
+    },
+    {
+      "id": "play",
+      "label": "PLAY/PAUSE",
+      "xMm": 25.25,
+      "yMm": 114.71,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.19,
+      "color": "#8d9bb4",
+      "bezel": "#6a7283"
+    },
+    {
+      "id": "record",
+      "label": "RECORD",
+      "xMm": 35.4,
+      "yMm": 114.71,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.19,
+      "color": "#8d9bb4",
+      "bezel": "#6a7283"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/wp-content/uploads/2019/12/Tete-1.png",
+      "label": "Maker front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/tete_manual_v1.2_2021.07.01.pdf",
+      "label": "Maker manual: names, directions, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 8.61,
+      "y": 74.11,
+      "width": 23.37,
+      "height": 12.63,
+      "color": "#0d1a33"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.55,
+      "y": 2.95
+    },
+    {
+      "x": 33.04,
+      "y": 2.95
+    },
+    {
+      "x": 7.55,
+      "y": 125.45
+    },
+    {
+      "x": 33.04,
+      "y": 125.45
+    }
+  ]
+}

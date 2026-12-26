@@ -121,9 +121,6 @@
     {"line":[[46.99,19.72],[46.63,22.78]],"weight":0.9,"color":"$red"},
     {"line":[[46.45,24.22],[46.09,27.28]],"weight":0.9,"color":"$red"}
   ],
-  "motifs": [
-    {"motif":"mesh","color":"$net","areas":[[0.5,9,80.28,110]],"seed":15,"cell":8.5}
-  ],
   "type": {"all":{"weight":620}},
   "title": {"text":"BLACK HOLE DSP2","at":[40.6,119.9],"cap":2.9,"length":30,"weight":480}
 }

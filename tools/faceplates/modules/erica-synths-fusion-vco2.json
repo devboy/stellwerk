@@ -1,0 +1,375 @@
+{
+ "variants": {
+  "erica-synths/fusion-vco2": {
+   "panel": "#111113",
+   "ink": "#eeeeea",
+   "finish": "satin",
+   "tube": "#5d7066"
+  }
+ },
+ "screwStyle": "oval",
+ "title": {
+  "text": "VCO2",
+  "at": [
+   35.4,
+   3.9
+  ],
+  "cap": 2.8,
+  "length": 9.6,
+  "weight": 700
+ },
+ "sign": {
+  "at": [
+   36,
+   120.3
+  ],
+  "cap": 3
+ },
+ "parts": [
+  {
+   "match": "jack:*",
+   "unnamed": true
+  },
+  {
+   "match": "knob:*",
+   "unnamed": true
+  },
+  {
+   "match": "toggle:*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "dial": "tune",
+   "r": 9.3,
+   "count": 11,
+   "length": 0.9,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "detune",
+   "r": 9.3,
+   "count": 11,
+   "length": 0.9,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "pulseWidth",
+   "r": 9.3,
+   "count": 11,
+   "length": 0.9,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "subLevel",
+   "r": 9.3,
+   "count": 11,
+   "length": 0.9,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "fmLevel",
+   "r": 9.3,
+   "count": 11,
+   "length": 0.9,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "tubeCrunch",
+   "r": 9.3,
+   "count": 11,
+   "length": 0.9,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "TUNE",
+   "at": [
+    10.8,
+    11.7
+   ],
+   "cap": 1.8,
+   "length": 6.8
+  },
+  {
+   "text": "DETUNE",
+   "at": [
+    59.9,
+    11.7
+   ],
+   "cap": 1.8,
+   "length": 10
+  },
+  {
+   "text": "PULSE",
+   "at": [
+    4.9,
+    38.4
+   ],
+   "cap": 1.7,
+   "length": 7.6
+  },
+  {
+   "text": "WIDTH",
+   "at": [
+    17,
+    38.4
+   ],
+   "cap": 1.7,
+   "length": 7.8
+  },
+  {
+   "text": "SUB LEVEL",
+   "at": [
+    59.9,
+    37.2
+   ],
+   "cap": 1.8,
+   "length": 12.8
+  },
+  {
+   "text": "FM LEVEL",
+   "at": [
+    11,
+    62
+   ],
+   "cap": 1.8,
+   "length": 11.6
+  },
+  {
+   "text": "TUBE CRUNCH",
+   "at": [
+    59.9,
+    62.3
+   ],
+   "cap": 1.7,
+   "length": 17.6
+  },
+  {
+   "text": "AUDIO IN",
+   "at": [
+    8.15,
+    89.6
+   ],
+   "cap": 1.7,
+   "length": 10.6
+  },
+  {
+   "text": "FM IN",
+   "at": [
+    19.2,
+    89.6
+   ],
+   "cap": 1.7,
+   "length": 6.6
+  },
+  {
+   "text": "+1 OCT",
+   "at": [
+    30.25,
+    89.6
+   ],
+   "cap": 1.7,
+   "length": 8
+  },
+  {
+   "text": "COLOUR",
+   "at": [
+    41.15,
+    89.6
+   ],
+   "cap": 1.7,
+   "length": 10
+  },
+  {
+   "text": "WAVE",
+   "at": [
+    52.2,
+    89.6
+   ],
+   "cap": 1.7,
+   "length": 7.2
+  },
+  {
+   "text": "PLS OUT",
+   "at": [
+    63.2,
+    89.6
+   ],
+   "cap": 1.7,
+   "length": 9.6
+  },
+  {
+   "text": "-1 OCT",
+   "at": [
+    30.25,
+    102.5
+   ],
+   "cap": 1.7,
+   "length": 7.8
+  },
+  {
+   "text": "1V/OCT",
+   "at": [
+    8.15,
+    105.4
+   ],
+   "cap": 1.7,
+   "length": 8.6
+  },
+  {
+   "text": "PWM IN",
+   "at": [
+    19.2,
+    105.4
+   ],
+   "cap": 1.7,
+   "length": 8.8
+  },
+  {
+   "text": "SYNC IN",
+   "at": [
+    30.25,
+    105.4
+   ],
+   "cap": 1.7,
+   "length": 9.6
+  },
+  {
+   "text": "TRI OUT",
+   "at": [
+    41.15,
+    105.4
+   ],
+   "cap": 1.7,
+   "length": 9.2
+  },
+  {
+   "text": "SUB OUT",
+   "at": [
+    52.2,
+    105.4
+   ],
+   "cap": 1.7,
+   "length": 9.8
+  },
+  {
+   "text": "OUT",
+   "at": [
+    63.2,
+    105.4
+   ],
+   "cap": 1.7,
+   "length": 5
+  },
+  {
+   "dot": [
+    46.5,
+    92.7
+   ],
+   "r": 1.25
+  },
+  {
+   "ring": [
+    46.5,
+    96
+   ],
+   "r": 1.1
+  },
+  {
+   "shape": [
+    [
+     46.5,
+     94.9
+    ],
+    [
+     47.05,
+     95.05
+    ],
+    [
+     47.45,
+     95.45
+    ],
+    [
+     47.6,
+     96
+    ],
+    [
+     47.45,
+     96.55
+    ],
+    [
+     47.05,
+     96.95
+    ],
+    [
+     46.5,
+     97.1
+    ]
+   ],
+   "fill": "$ink",
+   "color": "$ink"
+  },
+  {
+   "ring": [
+    46.5,
+    99.3
+   ],
+   "r": 1.1
+  },
+  {
+   "icon": "pulse",
+   "at": [
+    57.6,
+    92.4
+   ],
+   "size": 2.6
+  },
+  {
+   "icon": "saw",
+   "at": [
+    57.6,
+    95.8
+   ],
+   "size": 2.6
+  },
+  {
+   "icon": "tri",
+   "at": [
+    57.6,
+    99
+   ],
+   "size": 2.6
+  },
+  {
+   "text": "FUSION",
+   "at": [
+    40,
+    124.8
+   ],
+   "cap": 2.2,
+   "length": 11
+  },
+  {
+   "box": [
+    28.9,
+    27,
+    13.2,
+    37
+   ],
+   "fill": "$tube",
+   "radius": 6.6
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 600
+  }
+ }
+}

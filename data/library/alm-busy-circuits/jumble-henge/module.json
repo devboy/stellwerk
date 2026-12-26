@@ -1,0 +1,266 @@
+{
+  "id": "alm-busy-circuits/jumble-henge",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "Jumble Henge",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "Sixteen input stereo mixer in which the jack a sound goes into gives it a fixed place in the stereo field and a resonant filter band. A Mix knob sets how strong the filtering is, and a stereo input takes another mixer.",
+  "does": [
+    "mixer",
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 70,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://busycircuits.com/pages/alm029",
+    "label": "Maker page, power: Supply: +12V 70mA / -12V 70mA"
+  },
+  "ports": [
+    {
+      "id": "high1",
+      "label": "High 1",
+      "xMm": 5.1,
+      "yMm": 20.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 48
+    },
+    {
+      "id": "high2",
+      "label": "High 2",
+      "xMm": 15.1,
+      "yMm": 20.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 6
+    },
+    {
+      "id": "high3",
+      "label": "High 3",
+      "xMm": 25.1,
+      "yMm": 20.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "high4",
+      "label": "High 4",
+      "xMm": 35.1,
+      "yMm": 20.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 4
+    },
+    {
+      "id": "highMid1",
+      "label": "High Mid 1",
+      "xMm": 5.1,
+      "yMm": 35,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 55
+    },
+    {
+      "id": "highMid2",
+      "label": "High Mid 2",
+      "xMm": 15.1,
+      "yMm": 35,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 51
+    },
+    {
+      "id": "highMid3",
+      "label": "High Mid 3",
+      "xMm": 25.1,
+      "yMm": 35,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "highMid4",
+      "label": "High Mid 4",
+      "xMm": 35.1,
+      "yMm": 35,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 33
+    },
+    {
+      "id": "lowMid1",
+      "label": "Low Mid 1",
+      "xMm": 10.1,
+      "yMm": 50,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 41
+    },
+    {
+      "id": "lowMid2",
+      "label": "Low Mid 2",
+      "xMm": 20.2,
+      "yMm": 50,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 11
+    },
+    {
+      "id": "lowMid3",
+      "label": "Low Mid 3",
+      "xMm": 30.1,
+      "yMm": 50,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 53
+    },
+    {
+      "id": "low1",
+      "label": "Low 1",
+      "xMm": 10.1,
+      "yMm": 65.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 1
+    },
+    {
+      "id": "low2",
+      "label": "Low 2",
+      "xMm": 20.2,
+      "yMm": 65.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 39
+    },
+    {
+      "id": "low3",
+      "label": "Low 3",
+      "xMm": 30.1,
+      "yMm": 65.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 4
+    },
+    {
+      "id": "extL",
+      "label": "Ext In L",
+      "xMm": 25,
+      "yMm": 91.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 36
+    },
+    {
+      "id": "extR",
+      "label": "Ext In R",
+      "xMm": 35,
+      "yMm": 91.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 44
+    },
+    {
+      "id": "outL",
+      "label": "Out L",
+      "xMm": 25,
+      "yMm": 108.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 54
+    },
+    {
+      "id": "outR",
+      "label": "Out R",
+      "xMm": 35,
+      "yMm": 108.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 51
+    }
+  ],
+  "controls": [
+    {
+      "id": "mix",
+      "label": "Mix",
+      "xMm": 10.3,
+      "yMm": 96.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 15.8,
+      "color": "#f2f3f4",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.81,
+      "skirt": {
+        "color": "#19191b",
+        "knob": 0.82
+      }
+    }
+  ],
+  "screws": [
+    {
+      "x": 8,
+      "y": 2.9
+    },
+    {
+      "x": 8,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://busycircuits.com/pages/alm029",
+      "label": "ALM product page: features, size, depth, current, front photo"
+    },
+    {
+      "url": "https://assets.busycircuits.com/docs/alm029-manual.pdf",
+      "label": "ALM manual: inputs, panning, normalling, size, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

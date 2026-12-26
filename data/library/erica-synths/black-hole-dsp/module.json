@@ -1,0 +1,230 @@
+{
+  "id": "erica-synths/black-hole-dsp",
+  "manufacturer": "Erica Synths",
+  "model": "Black Hole DSP",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Stereo effects processor around the FV-1 chip with sixteen programs, a number display and voltage control of the program, parameters, mix and clock rate. Lowering the clock turns it into a noisy bit crusher.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 135,
+    "minus12Ma": 32,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/296/file_id/74/",
+    "label": "Larger of the maker's figures: manual +135mA, -31mA; product page 112mA@+12V, 32mA@-12V"
+  },
+  "screens": [
+    {
+      "x": 29.4,
+      "y": 24.2,
+      "width": 12.5,
+      "height": 18.8,
+      "color": "#2a0508"
+    }
+  ],
+  "ports": [
+    {
+      "id": "patchCv",
+      "label": "PATCH CV",
+      "xMm": 12.05,
+      "yMm": 96.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "rateCv",
+      "label": "RATE CV",
+      "xMm": 23.75,
+      "yMm": 96.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "dryWetCv",
+      "label": "DRY/WET CV",
+      "xMm": 35.5,
+      "yMm": 96.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "param1Cv",
+      "label": "PARAM1 CV",
+      "xMm": 47.2,
+      "yMm": 96.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "param2Cv",
+      "label": "PARAM2 CV",
+      "xMm": 59.3,
+      "yMm": 96.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "inL",
+      "label": "L/MONO IN",
+      "xMm": 12.05,
+      "yMm": 109.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "inR",
+      "label": "R IN",
+      "xMm": 23.75,
+      "yMm": 109.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outL",
+      "label": "L OUT",
+      "xMm": 47.2,
+      "yMm": 109.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "outR",
+      "label": "R OUT",
+      "xMm": 59.3,
+      "yMm": 109.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "patch",
+      "label": "PATCH",
+      "xMm": 12.9,
+      "yMm": 22.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.8,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
+    },
+    {
+      "id": "param1",
+      "label": "PRAM1",
+      "xMm": 57.9,
+      "yMm": 22.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.8,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
+    },
+    {
+      "id": "rate",
+      "label": "RATE",
+      "xMm": 12.9,
+      "yMm": 49.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.8,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
+    },
+    {
+      "id": "param2",
+      "label": "PRAM2",
+      "xMm": 57.9,
+      "yMm": 49.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.8,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
+    },
+    {
+      "id": "dryWet",
+      "label": "DRY/WET",
+      "xMm": 35.5,
+      "yMm": 73.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 23.6,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
+    },
+    {
+      "id": "bank",
+      "label": "Bank",
+      "xMm": 46.4,
+      "yMm": 36.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 3.6,
+      "color": "#1a1a1c"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/black-hole-dsp-45/",
+      "label": "Erica Synths product page: name, width, depth, current, front photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/296/file_id/74/",
+      "label": "Erica Synths user manual (Japanese): jacks, controls, signals, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

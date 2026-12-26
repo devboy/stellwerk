@@ -1,0 +1,228 @@
+{
+  "id": "erica-synths/black-octasource",
+  "manufacturer": "Erica Synths",
+  "model": "Black Octasource",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Low-frequency oscillator with eight outputs, either one morphable wave spread in phase steps or eight different waves at once. Rate, wave and phase take voltage control and it can follow an external clock.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 82,
+    "minus12Ma": 44,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/371/file_id/76/",
+    "label": "Maker manual, specs: Power consumption +82mA, -44mA"
+  },
+  "ports": [
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 7.1,
+      "yMm": 31.5,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out1",
+      "label": "OUTPUT 1",
+      "xMm": 30.4,
+      "yMm": 68.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out2",
+      "label": "OUTPUT 2",
+      "xMm": 43.8,
+      "yMm": 74.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out3",
+      "label": "OUTPUT 3",
+      "xMm": 50,
+      "yMm": 87.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out4",
+      "label": "OUTPUT 4",
+      "xMm": 43.8,
+      "yMm": 101.55,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out5",
+      "label": "OUTPUT 5",
+      "xMm": 30.4,
+      "yMm": 106.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out6",
+      "label": "OUTPUT 6",
+      "xMm": 16.8,
+      "yMm": 101.55,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out7",
+      "label": "OUTPUT 7",
+      "xMm": 11,
+      "yMm": 87.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out8",
+      "label": "OUTPUT 8",
+      "xMm": 16.8,
+      "yMm": 74.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "fmIn",
+      "label": "FM IN",
+      "xMm": 53.7,
+      "yMm": 66.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "waveCv",
+      "label": "WAVE CV",
+      "xMm": 7.1,
+      "yMm": 109.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "phaseCv",
+      "label": "PHASE CV",
+      "xMm": 53.7,
+      "yMm": 109.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "rate",
+      "label": "RATE",
+      "xMm": 30.4,
+      "yMm": 23.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 27.5,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
+    },
+    {
+      "id": "mode",
+      "label": "MULTI/SINGLE",
+      "xMm": 53.6,
+      "yMm": 30.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SINGLE",
+        "MULTI"
+      ],
+      "default": "SINGLE",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "wave",
+      "label": "WAVE",
+      "xMm": 13.2,
+      "yMm": 49.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 19,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
+    },
+    {
+      "id": "fmLevel",
+      "label": "FM LEVEL",
+      "xMm": 47.6,
+      "yMm": 49.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 19,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/black-octasource-47/",
+      "label": "Erica Synths product page: name, width, depth, current, front photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/371/file_id/76/",
+      "label": "Erica Synths user manual: jacks, controls, signals, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

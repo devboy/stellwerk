@@ -28,7 +28,7 @@
       "yMm": 19,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 51
     },
     {
       "id": "inR",
@@ -37,7 +37,7 @@
       "yMm": 35.1,
       "direction": "in",
       "signal": "audio",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 58
     },
     {
       "id": "phones",
@@ -46,7 +46,7 @@
       "yMm": 108.2,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 5
     }
   ],
   "controls": [

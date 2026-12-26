@@ -1,0 +1,420 @@
+{
+  "id": "behringer/chaos",
+  "manufacturer": "Behringer",
+  "model": "CHAOS",
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 41.2,
+  "description": "A random source that generates three related trigger streams and three related voltages, with loops that can lock a pattern of up to 16 steps. It suits evolving rhythms and melodies, with a choice of scales for the voltages.",
+  "does": [
+    "modulation",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn-media.empowertribe.com/53f4493bb57449368df361d2a0bc99a4/QSG_BE_0720-ACM_CHAOS_WW.pdf",
+    "label": "Behringer quick start guide, specifications: 70 mA (+12 V), 40 mA (-12 V)"
+  },
+  "ports": [
+    {
+      "id": "tBiasCv",
+      "label": "t BIAS CV",
+      "xMm": 7.52,
+      "yMm": 37.13,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "color": "#141416"
+    },
+    {
+      "id": "xBiasCv",
+      "label": "X BIAS CV",
+      "xMm": 83.75,
+      "yMm": 37.13,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "color": "#141416"
+    },
+    {
+      "id": "jitterCv",
+      "label": "JITTER CV",
+      "xMm": 7.52,
+      "yMm": 95.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "color": "#141416"
+    },
+    {
+      "id": "rateCv",
+      "label": "RATE CV",
+      "xMm": 20.16,
+      "yMm": 95.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "color": "#141416"
+    },
+    {
+      "id": "tClock",
+      "label": "t CLOCK",
+      "xMm": 32.9,
+      "yMm": 95.15,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.3,
+      "color": "#141416"
+    },
+    {
+      "id": "feedbackCv",
+      "label": "FEEDBACK CV",
+      "xMm": 45.64,
+      "yMm": 95.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "color": "#141416"
+    },
+    {
+      "id": "xClock",
+      "label": "X CLOCK",
+      "xMm": 58.37,
+      "yMm": 95.15,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.3,
+      "color": "#141416"
+    },
+    {
+      "id": "spreadCv",
+      "label": "SPREAD CV",
+      "xMm": 71.11,
+      "yMm": 95.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "color": "#141416"
+    },
+    {
+      "id": "stepsCv",
+      "label": "STEPS CV",
+      "xMm": 83.75,
+      "yMm": 95.15,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "color": "#141416"
+    },
+    {
+      "id": "t1Out",
+      "label": "t1",
+      "xMm": 7.52,
+      "yMm": 113.81,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.3,
+      "color": "#141416"
+    },
+    {
+      "id": "t2Out",
+      "label": "t2",
+      "xMm": 20.16,
+      "yMm": 113.81,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.3,
+      "color": "#141416"
+    },
+    {
+      "id": "t3Out",
+      "label": "t3",
+      "xMm": 32.9,
+      "yMm": 113.81,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.3,
+      "color": "#141416"
+    },
+    {
+      "id": "yOut",
+      "label": "Y",
+      "xMm": 45.64,
+      "yMm": 113.81,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "color": "#141416"
+    },
+    {
+      "id": "x1Out",
+      "label": "X1",
+      "xMm": 58.37,
+      "yMm": 113.81,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "color": "#141416"
+    },
+    {
+      "id": "x2Out",
+      "label": "X2",
+      "xMm": 71.11,
+      "yMm": 113.81,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "color": "#141416"
+    },
+    {
+      "id": "x3Out",
+      "label": "X3",
+      "xMm": 83.75,
+      "yMm": 113.81,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.3,
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "tBias",
+      "label": "t BIAS",
+      "xMm": 12.56,
+      "yMm": 18.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#242426",
+      "bodyColor": "#202022",
+      "grip": "smooth",
+      "faceShare": 0.9,
+      "mark": "line",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "feedback",
+      "label": "FEEDBACK",
+      "xMm": 45.64,
+      "yMm": 18.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#242426",
+      "bodyColor": "#202022",
+      "grip": "smooth",
+      "faceShare": 0.9,
+      "mark": "line",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "xBias",
+      "label": "X BIAS",
+      "xMm": 78.71,
+      "yMm": 18.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#242426",
+      "bodyColor": "#202022",
+      "grip": "smooth",
+      "faceShare": 0.9,
+      "mark": "line",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "rate",
+      "label": "RATE",
+      "xMm": 29.1,
+      "yMm": 47.22,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#242426",
+      "bodyColor": "#202022",
+      "grip": "smooth",
+      "faceShare": 0.9,
+      "mark": "line",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "spread",
+      "label": "SPREAD",
+      "xMm": 62.17,
+      "yMm": 47.22,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#242426",
+      "bodyColor": "#202022",
+      "grip": "smooth",
+      "faceShare": 0.9,
+      "mark": "line",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "jitter",
+      "label": "JITTER",
+      "xMm": 12.56,
+      "yMm": 76.14,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#242426",
+      "bodyColor": "#202022",
+      "grip": "smooth",
+      "faceShare": 0.9,
+      "mark": "line",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "steps",
+      "label": "STEPS",
+      "xMm": 78.71,
+      "yMm": 76.14,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#242426",
+      "bodyColor": "#202022",
+      "grip": "smooth",
+      "faceShare": 0.9,
+      "mark": "line",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "length",
+      "label": "LENGTH (1, 2, 3, 4, 6, 8, 12, 16)",
+      "xMm": 45.64,
+      "yMm": 76.14,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#242426",
+      "bodyColor": "#202022",
+      "grip": "smooth",
+      "faceShare": 0.9,
+      "mark": "line",
+      "markColor": "#f4f4f4",
+      "startDeg": -150,
+      "endDeg": 150
+    },
+    {
+      "id": "tFeedback",
+      "label": "t FEEDBACK",
+      "xMm": 29.1,
+      "yMm": 24.75,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.2,
+      "color": "#4a4c50",
+      "bezel": "#f0342c"
+    },
+    {
+      "id": "xFeedback",
+      "label": "X FEEDBACK",
+      "xMm": 62.17,
+      "yMm": 24.75,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.2,
+      "color": "#4a4c50",
+      "bezel": "#6d6f72"
+    },
+    {
+      "id": "biasType",
+      "label": "t BIAS TYPE",
+      "xMm": 12.56,
+      "yMm": 53.76,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.2,
+      "color": "#4a4c50",
+      "bezel": "#63e23a"
+    },
+    {
+      "id": "sample",
+      "label": "SAMPLE",
+      "xMm": 45.64,
+      "yMm": 53.76,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.2,
+      "color": "#4a4c50",
+      "bezel": "#6d6f72"
+    },
+    {
+      "id": "controlReaction",
+      "label": "X CONTROL REACTION",
+      "xMm": 78.71,
+      "yMm": 53.76,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.2,
+      "color": "#4a4c50",
+      "bezel": "#63e23a"
+    },
+    {
+      "id": "rateRange",
+      "label": "RATE RANGE",
+      "xMm": 29.1,
+      "yMm": 69.94,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.2,
+      "color": "#4a4c50",
+      "bezel": "#f7a21e"
+    },
+    {
+      "id": "range",
+      "label": "voltage RANGE",
+      "xMm": 62.17,
+      "yMm": 69.94,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.2,
+      "color": "#4a4c50",
+      "bezel": "#f7a21e"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-ACM",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/53f4493bb57449368df361d2a0bc99a4/QSG_BE_0720-ACM_CHAOS_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, depth"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.52,
+      "y": 3.0
+    },
+    {
+      "x": 83.75,
+      "y": 3.0
+    },
+    {
+      "x": 7.52,
+      "y": 125.45
+    },
+    {
+      "x": 83.75,
+      "y": 125.45
+    }
+  ],
+  "screwColor": "#2b2c2f"
+}

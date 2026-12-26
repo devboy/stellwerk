@@ -1,0 +1,118 @@
+{
+  "id": "erica-synths/pico-a-mix",
+  "manufacturer": "Erica Synths",
+  "model": "Pico A MIX",
+  "variant": "",
+  "hp": 3,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Three-channel AC-coupled audio mixer with a level knob per input and one output. Use it to sum sound sources before a filter or an output stage.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 7,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/pico-a-mix-26/",
+    "label": "Larger of the maker's figures: product page +20mA, -7mA; manual +4mA, -4mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN1",
+      "xMm": 7.6,
+      "yMm": 64.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in2",
+      "label": "IN2",
+      "xMm": 7.6,
+      "yMm": 79.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in3",
+      "label": "IN3",
+      "xMm": 7.6,
+      "yMm": 94.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 7.6,
+      "yMm": 109.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 10.8,
+      "nut": "hex",
+      "turnDeg": 30,
+      "color": "#e9e9e6"
+    }
+  ],
+  "controls": [
+    {
+      "id": "in1Level",
+      "label": "IN1 LVL",
+      "xMm": 7.6,
+      "yMm": 19.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#3c3c40",
+      "bodyColor": "#232326",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "in2Level",
+      "label": "IN2 LVL",
+      "xMm": 7.6,
+      "yMm": 34.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#3c3c40",
+      "bodyColor": "#232326",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "in3Level",
+      "label": "IN3 LVL",
+      "xMm": 7.6,
+      "yMm": 49.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#3c3c40",
+      "bodyColor": "#232326",
+      "capFinish": "plastic"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/pico-a-mix-26/",
+      "label": "Erica Synths product page: name, width, depth, current, front photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/1184/file_id/23/",
+      "label": "Erica Synths user manual: jacks, controls, signals"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

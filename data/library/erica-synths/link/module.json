@@ -1,0 +1,138 @@
+{
+  "id": "erica-synths/link",
+  "manufacturer": "Erica Synths",
+  "model": "LINK",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "description": "Five attenuators that bring eurorack signals down to line level and pass them to 6.3 mm sockets. It connects a rack to a desktop mixer with sturdy cables.",
+  "does": [
+    "connection",
+    "utility"
+  ],
+  "ports": [
+    {
+      "id": "in1",
+      "label": "Input 1",
+      "xMm": 31,
+      "yMm": 23.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in2",
+      "label": "Input 2",
+      "xMm": 31,
+      "yMm": 45,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in3",
+      "label": "Input 3",
+      "xMm": 31,
+      "yMm": 66.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in4",
+      "label": "Input 4",
+      "xMm": 31,
+      "yMm": 88,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "in5",
+      "label": "Input 5",
+      "xMm": 31,
+      "yMm": 109.5,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out1",
+      "label": "Output 1",
+      "xMm": 10.3,
+      "yMm": 23.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 14.4,
+      "nut": "hex",
+      "turnDeg": 12,
+      "socket": "6.35"
+    },
+    {
+      "id": "out2",
+      "label": "Output 2",
+      "xMm": 10.3,
+      "yMm": 45,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 14.4,
+      "nut": "hex",
+      "turnDeg": 25,
+      "socket": "6.35"
+    },
+    {
+      "id": "out3",
+      "label": "Output 3",
+      "xMm": 10.3,
+      "yMm": 66.3,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 14.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "socket": "6.35"
+    },
+    {
+      "id": "out4",
+      "label": "Output 4",
+      "xMm": 10.3,
+      "yMm": 88,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 14.4,
+      "nut": "hex",
+      "turnDeg": 16,
+      "socket": "6.35"
+    },
+    {
+      "id": "out5",
+      "label": "Output 5",
+      "xMm": 10.3,
+      "yMm": 109.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 14.4,
+      "nut": "hex",
+      "turnDeg": 2,
+      "socket": "6.35"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/link-369/",
+      "label": "Erica Synths product page: name, width, function, front photo"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

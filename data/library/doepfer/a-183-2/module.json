@@ -1,0 +1,136 @@
+{
+  "id": "doepfer/a-183-2",
+  "manufacturer": "Doepfer",
+  "model": "A-183-2",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "Makes an adjustable offset voltage and adds an incoming signal to it, attenuated or polarised so it can also be subtracted. It gives offset and level control to modules that lack them.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1832.htm",
+    "label": "Maker page, power: Strombedarf/Current: +10mA (+12V) / -10mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 10.2,
+      "yMm": 74.6,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 40,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 10.2,
+      "yMm": 87.5,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 52,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 10.2,
+      "yMm": 100,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 37,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "offset",
+      "label": "Offset",
+      "xMm": 10.2,
+      "yMm": 23.4,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "att",
+      "label": "Att.",
+      "xMm": 10.2,
+      "yMm": 43.8,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "mode",
+      "label": "Att./Pol.",
+      "xMm": 10.3,
+      "yMm": 61.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "default": "Pol.",
+      "options": [
+        "Att.",
+        "Pol."
+      ],
+      "axis": "horizontal",
+      "diameterMm": 8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1832.htm",
+      "label": "Doepfer product page: width, depth, current, jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3.2
+    },
+    {
+      "x": 7.5,
+      "y": 125.4
+    }
+  ]
+}

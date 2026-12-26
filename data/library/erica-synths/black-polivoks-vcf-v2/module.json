@@ -1,0 +1,170 @@
+{
+  "id": "erica-synths/black-polivoks-vcf-v2",
+  "manufacturer": "Erica Synths",
+  "model": "Black Polivoks VCF V2",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Lowpass and bandpass filter after the Soviet Polivoks synthesiser, with input level, resonance into self-oscillation and two attenuated CV inputs. Good for aggressive sweeps and growling basses.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 11,
+    "minus12Ma": 11,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/397/file_id/93/",
+    "label": "Maker manual and product page: Power consumption +11mA, -11mA"
+  },
+  "ports": [
+    {
+      "id": "input",
+      "label": "INPUT",
+      "xMm": 7.35,
+      "yMm": 110,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 19.25,
+      "yMm": 110,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 31.45,
+      "yMm": 110,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 43.35,
+      "yMm": 110,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "cutoff",
+      "label": "CUTOFF",
+      "xMm": 25.5,
+      "yMm": 23.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 28,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
+    },
+    {
+      "id": "mode",
+      "label": "BP/LP",
+      "xMm": 7.4,
+      "yMm": 40.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LP",
+        "BP"
+      ],
+      "default": "LP",
+      "diameterMm": 7.4
+    },
+    {
+      "id": "inLevel",
+      "label": "IN LEVEL",
+      "xMm": 13.3,
+      "yMm": 61.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.8,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
+    },
+    {
+      "id": "resonance",
+      "label": "RESONANCE",
+      "xMm": 37.6,
+      "yMm": 61.3,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 18.8,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
+    },
+    {
+      "id": "cv1Level",
+      "label": "CV1 LEVEL",
+      "xMm": 13.3,
+      "yMm": 87.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.8,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
+    },
+    {
+      "id": "cv2Level",
+      "label": "CV2 LEVEL",
+      "xMm": 37.6,
+      "yMm": 87.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.8,
+      "color": "#111113",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/black-polivoks-vcf-v2-58/",
+      "label": "Erica Synths product page: name, width, depth, current, front photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/397/file_id/93/",
+      "label": "Erica Synths user manual: jacks, controls, signals, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

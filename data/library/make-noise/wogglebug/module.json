@@ -29,7 +29,9 @@
       "yMm": 15.18,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 56
     },
     {
       "id": "ringMod",
@@ -38,7 +40,9 @@
       "yMm": 15.23,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 57
     },
     {
       "id": "woggleVco",
@@ -47,7 +51,9 @@
       "yMm": 14.88,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 38
     },
     {
       "id": "egoIn",
@@ -56,7 +62,9 @@
       "yMm": 33.67,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 17
     },
     {
       "id": "stepped",
@@ -65,7 +73,9 @@
       "yMm": 33.28,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 29
     },
     {
       "id": "influence",
@@ -74,7 +84,9 @@
       "yMm": 45.72,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 11
     },
     {
       "id": "smoothCv",
@@ -83,7 +95,9 @@
       "yMm": 48.33,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 48
     },
     {
       "id": "woggleCv",
@@ -92,7 +106,9 @@
       "yMm": 62.88,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 56
     },
     {
       "id": "speedCv",
@@ -101,7 +117,9 @@
       "yMm": 80.07,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 25
     },
     {
       "id": "burst",
@@ -110,7 +128,9 @@
       "yMm": 76.97,
       "direction": "out",
       "signal": "gate",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 25
     },
     {
       "id": "extClk",
@@ -119,7 +139,9 @@
       "yMm": 92.12,
       "direction": "in",
       "signal": "clock",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 24
     },
     {
       "id": "intClk",
@@ -128,7 +150,9 @@
       "yMm": 90.03,
       "direction": "out",
       "signal": "clock",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 4
     }
   ],
   "controls": [

@@ -1,0 +1,202 @@
+{
+  "id": "befaco/kickall",
+  "manufacturer": "Befaco",
+  "model": "Kickall",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "Analogue bass drum voice with tuning, a shape control from sine to square, a pitch envelope and a decay slider. It also does other percussion and simple bass lines, and its tune input tracks one volt per octave.",
+  "does": [
+    "drum",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://befaco.org/docs/Kickall/Kickall_User_Manual.pdf",
+    "label": "Befaco user manual: +12v: 30mA, -12v: 30mA"
+  },
+  "ports": [
+    {
+      "id": "trig",
+      "label": "TRIGG",
+      "xMm": 5.32,
+      "yMm": 14.1,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "volumeCv",
+      "label": "VOLUME",
+      "xMm": 15.32,
+      "yMm": 14.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 120
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 25.48,
+      "yMm": 14.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 80
+    },
+    {
+      "id": "tuneCv",
+      "label": "TUNE CV",
+      "xMm": 5.49,
+      "yMm": 113.91,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "shapeCv",
+      "label": "SHAPE CV",
+      "xMm": 15.49,
+      "yMm": 113.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 50
+    },
+    {
+      "id": "decayCv",
+      "label": "DECAY CV",
+      "xMm": 25.48,
+      "yMm": 113.91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 150
+    }
+  ],
+  "controls": [
+    {
+      "id": "tune",
+      "label": "TUNE",
+      "xMm": 8.19,
+      "yMm": 28.68,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.9,
+      "color": "#777a7f",
+      "bodyColor": "#777a7f",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "time",
+      "label": "TIME",
+      "xMm": 8.27,
+      "yMm": 71.54,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.9,
+      "color": "#f0f0ec",
+      "bodyColor": "#f0f0ec",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141416"
+    },
+    {
+      "id": "bend",
+      "label": "BEND",
+      "xMm": 8.27,
+      "yMm": 93.83,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.9,
+      "color": "#f0f0ec",
+      "bodyColor": "#f0f0ec",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141416"
+    },
+    {
+      "id": "shape",
+      "label": "SHAPE",
+      "xMm": 15.32,
+      "yMm": 48.35,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.4,
+      "color": "#77797e",
+      "bodyColor": "#77797e",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "trigButton",
+      "label": "TRIGG button",
+      "xMm": 22.04,
+      "yMm": 28.68,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.8,
+      "color": "#e8343c",
+      "bezel": "#b7bac0"
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 22.04,
+      "yMm": 83.26,
+      "kind": "fader",
+      "default": 5,
+      "diameterMm": 2.2,
+      "travelMm": 35.4,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 4.0,
+      "capLengthMm": 5.2
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 3.03
+    },
+    {
+      "x": 7.7,
+      "y": 125.71
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/kickall-2/",
+      "label": "Befaco product page: 6 HP, depth 20 mm, front picture"
+    },
+    {
+      "url": "https://befaco.org/docs/Kickall/Kickall_User_Manual.pdf",
+      "label": "Befaco user manual: jacks, controls, voltage ranges, current +30/-30 mA (larger than the page's)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

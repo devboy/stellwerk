@@ -27,7 +27,9 @@
       "yMm": 20.381,
       "direction": "in",
       "signal": "pitch CV",
-      "diameterMm": 7.8
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 40
     },
     {
       "id": "osc-b-pitch",
@@ -36,7 +38,9 @@
       "yMm": 20.152,
       "direction": "in",
       "signal": "pitch CV",
-      "diameterMm": 7.8
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 24
     },
     {
       "id": "chord-cv",
@@ -45,7 +49,9 @@
       "yMm": 20.34,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.8
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 25
     },
     {
       "id": "inversion-cv",
@@ -54,7 +60,9 @@
       "yMm": 20.215,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.8
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 51
     },
     {
       "id": "b-mode-trigger",
@@ -63,7 +71,9 @@
       "yMm": 48.898,
       "direction": "in",
       "signal": "gate/trigger",
-      "diameterMm": 7.8
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 38
     },
     {
       "id": "osc-a-shape-cv",
@@ -72,7 +82,9 @@
       "yMm": 106.911,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.8
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 28
     },
     {
       "id": "osc-a-pd-algo-cv",
@@ -81,7 +93,9 @@
       "yMm": 106.869,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.8
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 52
     },
     {
       "id": "osc-a-level-cv",
@@ -90,7 +104,9 @@
       "yMm": 107.015,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.8
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 57
     },
     {
       "id": "osc-b-shape-cv",
@@ -99,7 +115,9 @@
       "yMm": 107.077,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.8
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 14
     },
     {
       "id": "osc-b-level-cv",
@@ -108,7 +126,9 @@
       "yMm": 107.077,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.8
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 45
     },
     {
       "id": "out-a",
@@ -117,7 +137,9 @@
       "yMm": 107.077,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 7.8
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 2
     },
     {
       "id": "out-b",
@@ -126,7 +148,9 @@
       "yMm": 107.119,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 7.8
+      "diameterMm": 7.8,
+      "nut": "hex",
+      "turnDeg": 30
     }
   ],
   "controls": [

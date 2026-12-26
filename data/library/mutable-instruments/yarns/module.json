@@ -29,8 +29,8 @@
       "direction": "in",
       "signal": "MIDI",
       "diameterMm": 17,
-      "socket": "din",
-      "color": "#b9bcc0"
+      "socket": "din-ring",
+      "turnDeg": 180
     },
     {
       "id": "midiOut",
@@ -40,8 +40,8 @@
       "direction": "out",
       "signal": "MIDI",
       "diameterMm": 17,
-      "socket": "din",
-      "color": "#b9bcc0"
+      "socket": "din-ring",
+      "turnDeg": 180
     },
     {
       "id": "cv1",

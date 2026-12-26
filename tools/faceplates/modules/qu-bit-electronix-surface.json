@@ -1,0 +1,295 @@
+{
+ "variants": {
+  "qu-bit-electronix/surface": {
+   "panel": "#2f2f31",
+   "ink": "#eeeeeb",
+   "patch": "#e4e5e2",
+   "patchInk": "#323235",
+   "finish": "satin"
+  }
+ },
+ "maker": "Qu-Bit",
+ "screwStyle": "hole",
+ "title": {
+  "at": [
+   25.4,
+   4.1
+  ],
+  "cap": 4,
+  "length": 19.4,
+  "weight": 500
+ },
+ "sign": {
+  "at": [
+   25.4,
+   123.57
+  ],
+  "cap": 4.8,
+  "length": 19,
+  "weight": 700
+ },
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ },
+ "parts": [
+  {
+   "match": [
+    "jack:*",
+    "button:*",
+    "knob:*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 13.68,
+   "y": 13.27,
+   "d": 3.1,
+   "color": "#3b6cff",
+   "lit": true
+  },
+  {
+   "x": 13.68,
+   "y": 21.47,
+   "d": 3.1,
+   "color": "#2c2c31"
+  },
+  {
+   "x": 13.68,
+   "y": 29.75,
+   "d": 3.1,
+   "color": "#b43bf0",
+   "lit": true
+  }
+ ],
+ "print": [
+  {
+   "box": [
+    37.36,
+    91.86,
+    12.21,
+    27.94
+   ],
+   "fill": "$patch",
+   "color": "$patch",
+   "radius": 1.8,
+   "free": true
+  },
+  {
+   "line": [
+    [
+     37.04,
+     30.15
+    ],
+    [
+     37.04,
+     40.56
+    ],
+    [
+     15.81,
+     40.56
+    ]
+   ],
+   "weight": 0.6
+  },
+  {
+   "line": [
+    [
+     9.83,
+     13.27
+    ],
+    [
+     12.29,
+     13.27
+    ]
+   ],
+   "weight": 0.6
+  },
+  {
+   "line": [
+    [
+     9.83,
+     21.47
+    ],
+    [
+     12.29,
+     21.47
+    ]
+   ],
+   "weight": 0.6
+  },
+  {
+   "line": [
+    [
+     9.83,
+     29.75
+    ],
+    [
+     12.29,
+     29.75
+    ]
+   ],
+   "weight": 0.6
+  },
+  {
+   "text": "trig",
+   "at": [
+    18.6,
+    13.19
+   ],
+   "cap": 2.5,
+   "length": 4.5
+  },
+  {
+   "text": "choke",
+   "at": [
+    20.48,
+    21.47
+   ],
+   "cap": 2.5,
+   "length": 8.4
+  },
+  {
+   "text": "voices",
+   "at": [
+    20.73,
+    29.75
+   ],
+   "cap": 2.5,
+   "length": 8.7
+  },
+  {
+   "text": "frequency",
+   "at": [
+    10.57,
+    49.9
+   ],
+   "cap": 2.5,
+   "length": 14
+  },
+  {
+   "text": "tone",
+   "at": [
+    40.72,
+    59.0
+   ],
+   "cap": 2.5,
+   "length": 6
+  },
+  {
+   "text": "strike",
+   "at": [
+    10.57,
+    69.41
+   ],
+   "cap": 2.5,
+   "length": 7.7
+  },
+  {
+   "text": "decay",
+   "at": [
+    40.72,
+    83.5
+   ],
+   "cap": 2.5,
+   "length": 8.4
+  },
+  {
+   "text": "model",
+   "at": [
+    10.57,
+    89.24
+   ],
+   "cap": 2.5,
+   "length": 8.4
+  },
+  {
+   "text": "trig",
+   "at": [
+    25.24,
+    91.04
+   ],
+   "cap": 2.5,
+   "length": 4.5
+  },
+  {
+   "text": "choke",
+   "at": [
+    7.05,
+    104.23
+   ],
+   "cap": 2.5,
+   "length": 8.4
+  },
+  {
+   "text": "strike",
+   "at": [
+    19.17,
+    104.23
+   ],
+   "cap": 2.5,
+   "length": 7.7
+  },
+  {
+   "text": "model",
+   "at": [
+    31.3,
+    104.23
+   ],
+   "cap": 2.5,
+   "length": 8.4
+  },
+  {
+   "text": "v/oct",
+   "at": [
+    7.05,
+    117.42
+   ],
+   "cap": 2.5,
+   "length": 6.4
+  },
+  {
+   "text": "decay",
+   "at": [
+    19.17,
+    117.42
+   ],
+   "cap": 2.5,
+   "length": 8.4
+  },
+  {
+   "text": "tone",
+   "at": [
+    31.3,
+    117.42
+   ],
+   "cap": 2.5,
+   "length": 6
+  },
+  {
+   "text": "left",
+   "at": [
+    43.43,
+    104.23
+   ],
+   "cap": 2.5,
+   "length": 4.1,
+   "color": "$patchInk",
+   "weight": 400
+  },
+  {
+   "text": "right",
+   "at": [
+    43.43,
+    117.42
+   ],
+   "cap": 2.5,
+   "length": 6.4,
+   "color": "$patchInk",
+   "weight": 400
+  }
+ ]
+}

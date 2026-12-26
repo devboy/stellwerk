@@ -180,7 +180,7 @@
       "default": "L",
       "xMm": 20.9,
       "yMm": 105,
-      "diameterMm": 7,
+      "diameterMm": 7, "nut": "round",
       "axis": "horizontal"
     }
   ],

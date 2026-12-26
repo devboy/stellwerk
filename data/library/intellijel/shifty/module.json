@@ -1,0 +1,227 @@
+{
+  "id": "intellijel/shifty",
+  "manufacturer": "Intellijel",
+  "model": "Shifty",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 44,
+  "description": "Hands one gate and control voltage source out to up to four destinations in turn, for pseudo polyphony, analog style shift register tricks or manual switching. Buttons and a track or sample switch let you play it by hand.",
+  "does": [
+    "utility",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 52,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/shifty_manual_1.11_2019.01.02.pdf",
+    "label": "Maker manual, specifications: 52 mA @ +12V, 5 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 23.5,
+      "yMm": 48.74,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gateIn",
+      "label": "GATE",
+      "xMm": 6.98,
+      "yMm": 61.6,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cvIn",
+      "label": "CV",
+      "xMm": 23.15,
+      "yMm": 61.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate1",
+      "label": "GATE 1",
+      "xMm": 7.1,
+      "yMm": 74.7,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 23.15,
+      "yMm": 74.7,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate2",
+      "label": "GATE 2",
+      "xMm": 7.1,
+      "yMm": 87.8,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 23.15,
+      "yMm": 87.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate3",
+      "label": "GATE 3",
+      "xMm": 7.1,
+      "yMm": 100.9,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "xMm": 23.15,
+      "yMm": 100.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate4",
+      "label": "GATE 4",
+      "xMm": 7.1,
+      "yMm": 113.77,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv4",
+      "label": "CV 4",
+      "xMm": 23.15,
+      "yMm": 113.77,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "voices",
+      "label": "VOICES",
+      "xMm": 15.12,
+      "yMm": 14.87,
+      "kind": "switch",
+      "physicalType": "slide",
+      "axis": "horizontal",
+      "options": [
+        "SR",
+        "2",
+        "3",
+        "4"
+      ],
+      "default": "SR",
+      "diameterMm": 3.8,
+      "travelMm": 13.57,
+      "capWidthMm": 3.6,
+      "capLengthMm": 3.2,
+      "color": "#2b2c31"
+    },
+    {
+      "id": "order",
+      "label": "ORDER",
+      "xMm": 15.12,
+      "yMm": 29.39,
+      "kind": "switch",
+      "physicalType": "slide",
+      "axis": "horizontal",
+      "options": [
+        "down",
+        "up",
+        "up and down",
+        "random"
+      ],
+      "default": "down",
+      "diameterMm": 3.8,
+      "travelMm": 13.57,
+      "capWidthMm": 3.6,
+      "capLengthMm": 3.2,
+      "color": "#2b2c31"
+    },
+    {
+      "id": "gateButton",
+      "label": "GATE button",
+      "xMm": 7.1,
+      "yMm": 38.0,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.96,
+      "color": "#e0313c",
+      "bezel": "#a8252e"
+    },
+    {
+      "id": "resetButton",
+      "label": "RESET button",
+      "xMm": 23.15,
+      "yMm": 38.0,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.96,
+      "color": "#6c6d70",
+      "bezel": "#46474b"
+    },
+    {
+      "id": "trackSample",
+      "label": "TRK / SMP",
+      "xMm": 7.1,
+      "yMm": 48.62,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "TRK",
+        "SMP"
+      ],
+      "default": "TRK",
+      "axis": "horizontal",
+      "diameterMm": 4,
+      "collar": "#dd8a6c"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/shifty/",
+      "label": "Maker product page: front picture (gives 40 mm, 49 mA on +12V, 4 mA on -12V; the larger manual figures are used)"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/shifty_manual_1.11_2019.01.02.pdf",
+      "label": "Maker manual: names, directions, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.45,
+      "y": 2.95
+    },
+    {
+      "x": 7.45,
+      "y": 125.45
+    }
+  ]
+}

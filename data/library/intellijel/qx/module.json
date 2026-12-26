@@ -1,0 +1,119 @@
+{
+  "id": "intellijel/qx",
+  "manufacturer": "Intellijel",
+  "model": "Qx",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 22,
+  "description": "Expander for the Quadrax function generator that adds end of rise and end of fall gates for each of its four channels. These let the envelopes, cycles and bursts trigger other modules.",
+  "does": [
+    "modulation",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 8,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/quadrax_manual_1.4.5_2026.09.11.pdf",
+    "label": "Maker manual, specifications: 8 mA @ +12V, 0 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "eor1",
+      "label": "EOR 1",
+      "xMm": 7.17,
+      "yMm": 14.4,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "eof1",
+      "label": "EOF 1",
+      "xMm": 7.17,
+      "yMm": 27.38,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "eor2",
+      "label": "EOR 2",
+      "xMm": 7.17,
+      "yMm": 42.01,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "eof2",
+      "label": "EOF 2",
+      "xMm": 7.17,
+      "yMm": 55.7,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "eor3",
+      "label": "EOR 3",
+      "xMm": 7.17,
+      "yMm": 71.4,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "eof3",
+      "label": "EOF 3",
+      "xMm": 7.17,
+      "yMm": 84.5,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "eor4",
+      "label": "EOR 4",
+      "xMm": 7.17,
+      "yMm": 99.96,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "eof4",
+      "label": "EOF 4",
+      "xMm": 7.17,
+      "yMm": 112.94,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://intellijel.com/wp-content/uploads/2019/11/Qx-4.png",
+      "label": "Maker front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/quadrax_manual_1.4.5_2026.09.11.pdf",
+      "label": "Maker manual of Quadrax and its expander: names, directions, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.41,
+      "y": 2.95
+    },
+    {
+      "x": 7.41,
+      "y": 125.45
+    }
+  ]
+}

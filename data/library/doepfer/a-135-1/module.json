@@ -1,0 +1,468 @@
+{
+  "id": "doepfer/a-135-1",
+  "manufacturer": "Doepfer",
+  "model": "A-135-1",
+  "aliases": [
+    "A-135-1 QVCA / VCMIX",
+    "A-135-1 Voltage Controlled Mixer / Quad VCA",
+    "A-135"
+  ],
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 50,
+  "description": "Four linear voltage-controlled amplifiers with a level, an initial gain and a control voltage amount each. They give four separate outputs and a mix, so it serves as a quad VCA or a VC mixer.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a135.htm",
+    "label": "Maker page, power: Strombedarf/Current: +60mA (+12V) / -50mA (-12V) (version 2 and 3)"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "Signal In 1",
+      "xMm": 10.1,
+      "yMm": 23.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv1",
+      "label": "CV In 1",
+      "xMm": 80.8,
+      "yMm": 23.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in2",
+      "label": "Signal In 2",
+      "xMm": 10.1,
+      "yMm": 43.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv2",
+      "label": "CV In 2",
+      "xMm": 80.8,
+      "yMm": 43.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in3",
+      "label": "Signal In 3",
+      "xMm": 10.1,
+      "yMm": 64.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv3",
+      "label": "CV In 3",
+      "xMm": 80.8,
+      "yMm": 64.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "in4",
+      "label": "Signal In 4",
+      "xMm": 10.1,
+      "yMm": 84.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv4",
+      "label": "CV In 4",
+      "xMm": 80.8,
+      "yMm": 84.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out1",
+      "label": "Single Out 1",
+      "xMm": 19.8,
+      "yMm": 104.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out2",
+      "label": "Single Out 2",
+      "xMm": 32.6,
+      "yMm": 104.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out3",
+      "label": "Single Out 3",
+      "xMm": 45.5,
+      "yMm": 104.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out4",
+      "label": "Single Out 4",
+      "xMm": 58.3,
+      "yMm": 104.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "sum",
+      "label": "Sum Output",
+      "xMm": 70.6,
+      "yMm": 104.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "Level 1",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 14.4,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 24.6,
+      "yMm": 23.8
+    },
+    {
+      "id": "gain1",
+      "label": "Gain 1",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 14.4,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 44.9,
+      "yMm": 23.8
+    },
+    {
+      "id": "cvAmount1",
+      "label": "CV amount 1",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 14.4,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 65.3,
+      "yMm": 23.8
+    },
+    {
+      "id": "level2",
+      "label": "Level 2",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 14.4,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 24.6,
+      "yMm": 43.7
+    },
+    {
+      "id": "gain2",
+      "label": "Gain 2",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 14.4,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 44.9,
+      "yMm": 43.7
+    },
+    {
+      "id": "cvAmount2",
+      "label": "CV amount 2",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 14.4,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 65.3,
+      "yMm": 43.7
+    },
+    {
+      "id": "level3",
+      "label": "Level 3",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 14.4,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 24.6,
+      "yMm": 64.3
+    },
+    {
+      "id": "gain3",
+      "label": "Gain 3",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 14.4,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 44.9,
+      "yMm": 64.3
+    },
+    {
+      "id": "cvAmount3",
+      "label": "CV amount 3",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 14.4,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 65.3,
+      "yMm": 64.3
+    },
+    {
+      "id": "level4",
+      "label": "Level 4",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 14.4,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 24.6,
+      "yMm": 84.2
+    },
+    {
+      "id": "gain4",
+      "label": "Gain 4",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 14.4,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 44.9,
+      "yMm": 84.2
+    },
+    {
+      "id": "cvAmount4",
+      "label": "CV amount 4",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 14.4,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      },
+      "xMm": 65.3,
+      "yMm": 84.2
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a135.htm",
+      "label": "Maker product page: functions, width, depth, current, front pictures"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A135_man.pdf",
+      "label": "Maker's manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 83.7,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    },
+    {
+      "x": 83.7,
+      "y": 125.5
+    }
+  ]
+}

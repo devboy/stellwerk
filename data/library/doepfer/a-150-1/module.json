@@ -1,0 +1,151 @@
+{
+  "id": "doepfer/a-150-1",
+  "manufacturer": "Doepfer",
+  "model": "A-150-1",
+  "aliases": [
+    "A-150",
+    "A-150 Dual VCS"
+  ],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Two voltage controlled switches that each connect a common socket to one of two others, working in either direction. They route or select audio and control voltages under voltage control.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a150.htm",
+    "label": "Maker page, power: Strombedarf/Current: +30mA (+12V) / -10mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 13.8,
+      "yMm": 15.6,
+      "diameterMm": 12,
+      "nut": "hex",
+      "turnDeg": 17,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "io1_1",
+      "label": "I/O1 1",
+      "direction": "both",
+      "xMm": 13.8,
+      "yMm": 29.4,
+      "diameterMm": 12,
+      "nut": "hex",
+      "turnDeg": 26,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "io2_1",
+      "label": "I/O2 1",
+      "direction": "both",
+      "xMm": 13.8,
+      "yMm": 43.4,
+      "diameterMm": 12,
+      "nut": "hex",
+      "turnDeg": 38,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "oi1",
+      "label": "O/I 1",
+      "direction": "both",
+      "xMm": 13.8,
+      "yMm": 57.4,
+      "diameterMm": 12,
+      "nut": "hex",
+      "turnDeg": 6,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 13.8,
+      "yMm": 70.8,
+      "diameterMm": 12,
+      "nut": "hex",
+      "turnDeg": 28,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "io1_2",
+      "label": "I/O1 2",
+      "direction": "both",
+      "xMm": 13.8,
+      "yMm": 84.6,
+      "diameterMm": 12,
+      "nut": "hex",
+      "turnDeg": 31,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "io2_2",
+      "label": "I/O2 2",
+      "direction": "both",
+      "xMm": 13.8,
+      "yMm": 98,
+      "diameterMm": 12,
+      "nut": "hex",
+      "turnDeg": 2,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "oi2",
+      "label": "O/I 2",
+      "direction": "both",
+      "xMm": 13.8,
+      "yMm": 112,
+      "diameterMm": 12,
+      "nut": "hex",
+      "turnDeg": 23,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a150.htm",
+      "label": "Doepfer product page: width, depth, current, jacks and controls"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/a150_man.pdf",
+      "label": "Doepfer manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition"
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 2.7
+    },
+    {
+      "x": 7.5,
+      "y": 125.8
+    }
+  ]
+}

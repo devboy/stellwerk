@@ -1,0 +1,326 @@
+{
+  "id": "doepfer/a-110-2",
+  "manufacturer": "Doepfer",
+  "model": "A-110-2",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 50,
+  "description": "Analog voltage controlled oscillator with sawtooth, rectangle and triangle outputs, pulse width modulation, exponential and linear FM and hard and soft sync. A compact basic sound source.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 150,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1102.htm",
+    "label": "Maker page, power: +12V 150 mA is the warm-up current (about 30 seconds), 60 mA long-term; -12V 30 mA"
+  },
+  "ports": [
+    {
+      "id": "linFm",
+      "label": "Lin. FM",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 7.4,
+      "yMm": 17.8,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 45,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "vOct",
+      "label": "1V/Oct.",
+      "direction": "in",
+      "signal": "pitch CV",
+      "xMm": 7.4,
+      "yMm": 33.1,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 0,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "expFm",
+      "label": "Exp.FM",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 7.4,
+      "yMm": 53.6,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "softSync",
+      "label": "Soft Sync",
+      "direction": "in",
+      "xMm": 7.4,
+      "yMm": 67,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 3,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "hardSync",
+      "label": "Hard Sync",
+      "direction": "in",
+      "xMm": 7.4,
+      "yMm": 80.4,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 32,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "pwmIn",
+      "label": "PWM",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 7.4,
+      "yMm": 94.1,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 7,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "saw",
+      "label": "Sawtooth",
+      "direction": "out",
+      "signal": "audio",
+      "xMm": 7.6,
+      "yMm": 110.7,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 52,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "square",
+      "label": "Square",
+      "direction": "out",
+      "signal": "audio",
+      "xMm": 20.8,
+      "yMm": 110.7,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 48,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "triangle",
+      "label": "Triangle",
+      "direction": "out",
+      "signal": "audio",
+      "xMm": 33.4,
+      "yMm": 110.7,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "octave",
+      "label": "Oct.",
+      "xMm": 21.3,
+      "yMm": 17.8,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "default": "0",
+      "options": [
+        "-1",
+        "0",
+        "+1"
+      ],
+      "axis": "horizontal",
+      "diameterMm": 7.2
+    },
+    {
+      "id": "tune",
+      "label": "Tune",
+      "xMm": 27.3,
+      "yMm": 33.3,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "default": 5,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "xfm",
+      "label": "XFM",
+      "xMm": 27.3,
+      "yMm": 53.6,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "default": 0,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "pw",
+      "label": "PW",
+      "xMm": 27.3,
+      "yMm": 73.8,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "default": 5,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "pwm",
+      "label": "PWM",
+      "xMm": 27.3,
+      "yMm": 94.1,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15,
+      "default": 0,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.82
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1102.htm",
+      "label": "Doepfer product page: width, depth, current, jacks and controls"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A110_2_trimming_potentiometers_and_jumpers.pdf",
+      "label": "Doepfer manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition",
+      "controls": {
+        "tune": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "xfm": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "pw": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        },
+        "pwm": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.7,
+      "y": 3.2
+    },
+    {
+      "x": 7.7,
+      "y": 125.6
+    }
+  ]
+}

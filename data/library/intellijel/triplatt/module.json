@@ -1,0 +1,237 @@
+{
+  "id": "intellijel/triplatt",
+  "manufacturer": "Intellijel",
+  "model": "Triplatt",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 21,
+  "description": "Three attenuators that can also invert, each usable as a voltage source, with their outputs able to mix into the third. It adds doubling, a fixed offset and muting for quick shaping of control signals and audio.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 49,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/triplatt_manual_2021.07.27.pdf",
+    "label": "Maker manual, specifications: 49 mA @ +12V, 25 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "ina",
+      "label": "IN A",
+      "xMm": 7.27,
+      "yMm": 87.69,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outa",
+      "label": "OUT A",
+      "xMm": 23.25,
+      "yMm": 87.69,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inb",
+      "label": "IN B",
+      "xMm": 7.27,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outb",
+      "label": "OUT B",
+      "xMm": 23.25,
+      "yMm": 100.14,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inc",
+      "label": "IN C",
+      "xMm": 7.27,
+      "yMm": 112.77,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "mix",
+      "label": "MIX (OUT C)",
+      "xMm": 23.25,
+      "yMm": 112.77,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "levelA",
+      "label": "Channel A level",
+      "xMm": 17.67,
+      "yMm": 14.26,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "double",
+      "label": "A x2",
+      "xMm": 4.64,
+      "yMm": 15.0,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "diameterMm": 4,
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "polarityA",
+      "label": "UNI -/+ A",
+      "xMm": 17.59,
+      "yMm": 26.88,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "UNI",
+        "-/+"
+      ],
+      "default": "UNI",
+      "axis": "horizontal",
+      "diameterMm": 4,
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "levelB",
+      "label": "Channel B level",
+      "xMm": 17.67,
+      "yMm": 40.32,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "offset",
+      "label": "B+5",
+      "xMm": 4.64,
+      "yMm": 39.58,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "diameterMm": 4,
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "polarityB",
+      "label": "UNI -/+ B",
+      "xMm": 17.59,
+      "yMm": 52.12,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "UNI",
+        "-/+"
+      ],
+      "default": "UNI",
+      "axis": "horizontal",
+      "diameterMm": 4,
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "levelC",
+      "label": "Channel C level",
+      "xMm": 17.67,
+      "yMm": 64.74,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "mute",
+      "label": "C=0",
+      "xMm": 4.64,
+      "yMm": 64.66,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "diameterMm": 4,
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "polarityC",
+      "label": "UNI -/+ C",
+      "xMm": 17.59,
+      "yMm": 77.12,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "UNI",
+        "-/+"
+      ],
+      "default": "UNI",
+      "axis": "horizontal",
+      "diameterMm": 4,
+      "collar": "#dd8a6c"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/triplatt/",
+      "label": "Maker product page: width, depth, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/triplatt_manual_2021.07.27.pdf",
+      "label": "Maker manual: names, directions, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.68,
+      "y": 2.95
+    },
+    {
+      "x": 7.68,
+      "y": 125.47
+    }
+  ]
+}

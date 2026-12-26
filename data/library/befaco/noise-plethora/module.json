@@ -1,0 +1,539 @@
+{
+  "id": "befaco/noise-plethora",
+  "manufacturer": "Befaco",
+  "model": "Noise Plethora",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Noise workstation with two digital generators that offer banks of programs and a third source for white and gritty noise, each followed by its own analogue multimode filter. It covers drones, textures, metallic clusters and percussion material.",
+  "does": [
+    "source",
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 110,
+    "minus12Ma": 67,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/noise-plethora/",
+    "label": "Befaco product page: Current needs: +12V: 110mA, -12V: 67mA"
+  },
+  "ports": [
+    {
+      "id": "xaCv",
+      "label": "X A CV",
+      "xMm": 6.71,
+      "yMm": 15.73,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "yaCv",
+      "label": "Y A CV",
+      "xMm": 6.71,
+      "yMm": 30.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "progA",
+      "label": "PROG A",
+      "xMm": 6.71,
+      "yMm": 43.43,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "progB",
+      "label": "PROG B",
+      "xMm": 6.71,
+      "yMm": 55.97,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "xbCv",
+      "label": "X B CV",
+      "xMm": 6.71,
+      "yMm": 68.51,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "ybCv",
+      "label": "Y B CV",
+      "xMm": 6.71,
+      "yMm": 82.61,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 120
+    },
+    {
+      "id": "cutoffCvA",
+      "label": "CUTOFF CV A",
+      "xMm": 53.1,
+      "yMm": 42.61,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 70
+    },
+    {
+      "id": "cutoffCvB",
+      "label": "CUTOFF CV B",
+      "xMm": 53.1,
+      "yMm": 56.63,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 140
+    },
+    {
+      "id": "outA",
+      "label": "OUT A",
+      "xMm": 65.39,
+      "yMm": 44.83,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "outB",
+      "label": "OUT B",
+      "xMm": 65.39,
+      "yMm": 54.74,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "gritCv",
+      "label": "GRIT QTY CV",
+      "xMm": 7.61,
+      "yMm": 115.39,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 30
+    },
+    {
+      "id": "gritty",
+      "label": "GRITTY",
+      "xMm": 22.37,
+      "yMm": 115.39,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 20
+    },
+    {
+      "id": "filtered",
+      "label": "FILTERED",
+      "xMm": 34.9,
+      "yMm": 115.39,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 110
+    },
+    {
+      "id": "white",
+      "label": "WHITE",
+      "xMm": 47.52,
+      "yMm": 115.39,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 80
+    },
+    {
+      "id": "cutoffCvC",
+      "label": "CUT OFF CV",
+      "xMm": 63.75,
+      "yMm": 115.39,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#151517",
+      "nut": "slotted",
+      "turnDeg": 130
+    }
+  ],
+  "controls": [
+    {
+      "id": "xa",
+      "label": "X A",
+      "xMm": 22.53,
+      "yMm": 15.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.9,
+      "color": "#777a7f",
+      "bodyColor": "#777a7f",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "ya",
+      "label": "Y A",
+      "xMm": 22.53,
+      "yMm": 30.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.9,
+      "color": "#777a7f",
+      "bodyColor": "#777a7f",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "resA",
+      "label": "RES A",
+      "xMm": 63.59,
+      "yMm": 16.14,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.9,
+      "color": "#777a7f",
+      "bodyColor": "#777a7f",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "cvA",
+      "label": "CUTOFF CV A level",
+      "xMm": 63.67,
+      "yMm": 31.06,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.9,
+      "color": "#777a7f",
+      "bodyColor": "#777a7f",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "xb",
+      "label": "X B",
+      "xMm": 22.53,
+      "yMm": 68.92,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.9,
+      "color": "#f0f0ec",
+      "bodyColor": "#f0f0ec",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141416"
+    },
+    {
+      "id": "yb",
+      "label": "Y B",
+      "xMm": 22.53,
+      "yMm": 83.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.9,
+      "color": "#f0f0ec",
+      "bodyColor": "#f0f0ec",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141416"
+    },
+    {
+      "id": "cvB",
+      "label": "CUTOFF CV B level",
+      "xMm": 63.67,
+      "yMm": 69.0,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.9,
+      "color": "#f0f0ec",
+      "bodyColor": "#f0f0ec",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141416"
+    },
+    {
+      "id": "resB",
+      "label": "RES B",
+      "xMm": 63.67,
+      "yMm": 83.1,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.9,
+      "color": "#f0f0ec",
+      "bodyColor": "#f0f0ec",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141416"
+    },
+    {
+      "id": "grit",
+      "label": "GRIT QTY",
+      "xMm": 7.53,
+      "yMm": 99.82,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.9,
+      "color": "#1d1d20",
+      "bodyColor": "#1d1d20",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "resC",
+      "label": "RES C",
+      "xMm": 22.37,
+      "yMm": 99.82,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.9,
+      "color": "#777a7f",
+      "bodyColor": "#777a7f",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "cvC",
+      "label": "CUT OFF CV level",
+      "xMm": 63.75,
+      "yMm": 99.82,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.9,
+      "color": "#777a7f",
+      "bodyColor": "#777a7f",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "cutoffA",
+      "label": "CUTOFF A",
+      "xMm": 43.35,
+      "yMm": 23.19,
+      "kind": "knob",
+      "default": 10,
+      "diameterMm": 18.6,
+      "color": "#6f7277",
+      "bodyColor": "#6f7277",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "cutoffB",
+      "label": "CUTOFF B",
+      "xMm": 43.35,
+      "yMm": 75.81,
+      "kind": "knob",
+      "default": 10,
+      "diameterMm": 18.6,
+      "color": "#f0f0ec",
+      "bodyColor": "#f0f0ec",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#141416"
+    },
+    {
+      "id": "cutoffC",
+      "label": "CUTOFF C",
+      "xMm": 47.61,
+      "yMm": 99.0,
+      "kind": "knob",
+      "default": 10,
+      "diameterMm": 12.8,
+      "color": "#6f7277",
+      "bodyColor": "#6f7277",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "program",
+      "label": "PROGRAM",
+      "xMm": 30.97,
+      "yMm": 49.58,
+      "kind": "encoder",
+      "diameterMm": 8.4,
+      "color": "#202023",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "modeA",
+      "label": "FILTER MODE A",
+      "xMm": 43.43,
+      "yMm": 42.37,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "LP",
+        "BP",
+        "HP"
+      ],
+      "default": "LP",
+      "diameterMm": 2.4,
+      "travelMm": 5.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "modeB",
+      "label": "FILTER MODE B",
+      "xMm": 43.43,
+      "yMm": 57.12,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "LP",
+        "BP",
+        "HP"
+      ],
+      "default": "LP",
+      "diameterMm": 2.4,
+      "travelMm": 5.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "modeC",
+      "label": "FILTER MODE C",
+      "xMm": 35.07,
+      "yMm": 96.29,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "LP",
+        "BP",
+        "HP"
+      ],
+      "default": "HP",
+      "diameterMm": 2.4,
+      "travelMm": 5.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "source",
+      "label": "SOURCE",
+      "xMm": 34.99,
+      "yMm": 106.13,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "GRITTY",
+        "WHITE"
+      ],
+      "default": "WHITE",
+      "diameterMm": 2.4,
+      "travelMm": 5.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2.4,
+      "color": "#1b1b1d",
+      "axis": "horizontal"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.53,
+      "y": 3.03
+    },
+    {
+      "x": 63.51,
+      "y": 3.03
+    },
+    {
+      "x": 7.53,
+      "y": 125.8
+    },
+    {
+      "x": 63.42,
+      "y": 125.8
+    }
+  ],
+  "screens": [
+    {
+      "x": 12.86,
+      "y": 39.75,
+      "width": 8.03,
+      "height": 7.87,
+      "color": "#2a0d10"
+    },
+    {
+      "x": 12.86,
+      "y": 51.96,
+      "width": 8.03,
+      "height": 7.87,
+      "color": "#2a0d10"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/noise-plethora/",
+      "label": "Befaco product page: 14 HP, current +110/-67 mA (larger than the manual's), front picture"
+    },
+    {
+      "url": "https://www.befaco.org/docs/Noise_Plethora/Noise_Plethora.pdf",
+      "label": "Befaco user manual: jacks, controls, filter and source switches, depth 30 mm"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,151 @@
+{
+ "variants": {
+  "instruo/lubadh-cv-expander": {
+   "panel": "#232224",
+   "ink": "#cdb477",
+   "finish": "satin"
+  }
+ },
+ "screwStyle": "hole",
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ },
+ "maker": "",
+ "name": "",
+ "title": {
+  "at": [
+   5.08,
+   8
+  ],
+  "cap": 0.5
+ },
+ "sign": {
+  "at": [
+   5.08,
+   122
+  ],
+  "cap": 0.5
+ },
+ "parts": [
+  {
+   "match": "jack:*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "L",
+   "at": [
+    0.97,
+    10.45
+   ],
+   "cap": 1.6
+  },
+  {
+   "text": "R",
+   "at": [
+    0.97,
+    66.99
+   ],
+   "cap": 1.6
+  },
+  {
+   "text": "LENGTH",
+   "at": [
+    5.08,
+    21.59
+   ],
+   "cap": 1.9,
+   "length": 8.6
+  },
+  {
+   "text": "LENGTH",
+   "at": [
+    5.08,
+    77.79
+   ],
+   "cap": 1.9,
+   "length": 8.6
+  },
+  {
+   "text": "START",
+   "at": [
+    5.08,
+    35.72
+   ],
+   "cap": 1.9,
+   "length": 6.4
+  },
+  {
+   "text": "START",
+   "at": [
+    5.08,
+    91.83
+   ],
+   "cap": 1.9,
+   "length": 6.4
+  },
+  {
+   "text": "CLK DIV",
+   "at": [
+    5.08,
+    49.77
+   ],
+   "cap": 1.9,
+   "length": 8.4
+  },
+  {
+   "text": "CLK DIV",
+   "at": [
+    5.08,
+    105.88
+   ],
+   "cap": 1.9,
+   "length": 8.4
+  },
+  {
+   "text": "ERASE",
+   "at": [
+    5.08,
+    63.82
+   ],
+   "cap": 1.9,
+   "length": 6.6
+  },
+  {
+   "text": "ERASE",
+   "at": [
+    5.08,
+    119.93
+   ],
+   "cap": 1.9,
+   "length": 6.6
+  },
+  {
+   "line": [
+    [
+     0.37,
+     9.42
+    ],
+    [
+     9.79,
+     9.42
+    ]
+   ]
+  },
+  {
+   "line": [
+    [
+     0.37,
+     65.45
+    ],
+    [
+     9.79,
+     65.45
+    ]
+   ]
+  }
+ ]
+}

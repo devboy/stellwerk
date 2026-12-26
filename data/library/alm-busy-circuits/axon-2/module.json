@@ -1,0 +1,221 @@
+{
+  "id": "alm-busy-circuits/axon-2",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "Axon-2",
+  "aliases": [
+    "AXON-2"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "Expander that gives several ALM modules four more assignable CV inputs, each with a hand offset knob, plus two performance buttons. What the inputs and buttons do is set on the host module.",
+  "does": [
+    "connection",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://busycircuits.com/pages/alm040",
+    "label": "Maker page, power: Supply: +12V 10mA / -12V 0mA"
+  },
+  "ports": [
+    {
+      "id": "cv7",
+      "label": "CV 7",
+      "xMm": 21,
+      "yMm": 20.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 34
+    },
+    {
+      "id": "cv6",
+      "label": "CV 6",
+      "xMm": 21,
+      "yMm": 40.35,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 22
+    },
+    {
+      "id": "cv5",
+      "label": "CV 5",
+      "xMm": 21,
+      "yMm": 60.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 53
+    },
+    {
+      "id": "cv4",
+      "label": "CV 4",
+      "xMm": 21,
+      "yMm": 80.45,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 23
+    }
+  ],
+  "controls": [
+    {
+      "id": "assign7",
+      "label": "Assign 7",
+      "xMm": 11.6,
+      "yMm": 20.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#0b78d0",
+      "bezel": "#141416"
+    },
+    {
+      "id": "offset7",
+      "label": "Offset 7",
+      "xMm": 32.8,
+      "yMm": 20.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#f2f3f4",
+      "bodyColor": "#222224",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.82
+    },
+    {
+      "id": "assign6",
+      "label": "Assign 6",
+      "xMm": 11.6,
+      "yMm": 40.35,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#0b78d0",
+      "bezel": "#141416"
+    },
+    {
+      "id": "offset6",
+      "label": "Offset 6",
+      "xMm": 32.8,
+      "yMm": 40.35,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#f2f3f4",
+      "bodyColor": "#222224",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.82
+    },
+    {
+      "id": "assign5",
+      "label": "Assign 5",
+      "xMm": 11.6,
+      "yMm": 60.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#0b78d0",
+      "bezel": "#141416"
+    },
+    {
+      "id": "offset5",
+      "label": "Offset 5",
+      "xMm": 32.8,
+      "yMm": 60.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#f2f3f4",
+      "bodyColor": "#222224",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.82
+    },
+    {
+      "id": "assign4",
+      "label": "Assign 4",
+      "xMm": 11.6,
+      "yMm": 80.45,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#0b78d0",
+      "bezel": "#141416"
+    },
+    {
+      "id": "offset4",
+      "label": "Offset 4",
+      "xMm": 32.8,
+      "yMm": 80.45,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#f2f3f4",
+      "bodyColor": "#222224",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.82
+    },
+    {
+      "id": "a",
+      "label": "A",
+      "xMm": 10.2,
+      "yMm": 104.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.1,
+      "color": "#0b86e4",
+      "bezel": "#141416"
+    },
+    {
+      "id": "b",
+      "label": "B",
+      "xMm": 30.4,
+      "yMm": 104.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.1,
+      "color": "#0b86e4",
+      "bezel": "#141416"
+    }
+  ],
+  "screws": [
+    {
+      "x": 8,
+      "y": 3
+    },
+    {
+      "x": 8,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://busycircuits.com/pages/alm040",
+      "label": "ALM product page: features, host modules, size, depth, current, front photo"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

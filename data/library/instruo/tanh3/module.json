@@ -1,0 +1,153 @@
+{
+  "id": "instruo/tanh3",
+  "manufacturer": "Instruō",
+  "model": "tanh[3]",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 27,
+  "description": "Three waveshaping soft clippers, each with a level knob, for audio or control voltages, with the inputs passed down from channel to channel. It is useful for warm overdrive, limiting and rounding off sharp waveforms.",
+  "does": [
+    "effect",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 15,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.instruomodular.com/wp-content/uploads/2021/03/tanh3-Manual.pdf",
+    "label": "Instruō manual: +12V 15mA, -12V 10mA"
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "O 1",
+      "xMm": 13.03,
+      "yMm": 13.28,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "in1",
+      "label": "I 1",
+      "xMm": 7.37,
+      "yMm": 38.98,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "out2",
+      "label": "O 2",
+      "xMm": 13.03,
+      "yMm": 51.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "in2",
+      "label": "I 2",
+      "xMm": 7.37,
+      "yMm": 76.24,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "out3",
+      "label": "O 3",
+      "xMm": 13.03,
+      "yMm": 89.09,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    },
+    {
+      "id": "in3",
+      "label": "I 3",
+      "xMm": 7.37,
+      "yMm": 114.37,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#c6a96a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "Level 1",
+      "xMm": 10.2,
+      "yMm": 26.39,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2",
+      "xMm": 10.2,
+      "yMm": 64.08,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "level3",
+      "label": "Level 3",
+      "xMm": 10.2,
+      "yMm": 101.77,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#19191b",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.instruomodular.com/product/tanh/",
+      "label": "Instruō product page: HP, depth, current, panel photo"
+    },
+    {
+      "url": "https://www.instruomodular.com/wp-content/uploads/2021/03/tanh3-Manual.pdf",
+      "label": "Instruō manual: HP, depth, current, inputs, outputs, level, normalling"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.46,
+      "y": 2.57
+    },
+    {
+      "x": 7.46,
+      "y": 125.5
+    }
+  ]
+}

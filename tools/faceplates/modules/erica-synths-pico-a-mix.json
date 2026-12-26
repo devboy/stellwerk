@@ -1,0 +1,264 @@
+{
+ "variants": {
+  "erica-synths/pico-a-mix": {
+   "panel": "#111113",
+   "ink": "#eeeeea",
+   "finish": "satin"
+  }
+ },
+ "screwStyle": "oval",
+ "title": {
+  "text": "A MIX",
+  "at": [
+   7.6,
+   8.0
+  ],
+  "cap": 2.7,
+  "length": 10,
+  "weight": 700
+ },
+ "sign": {
+  "at": [
+   7.6,
+   12.3
+  ],
+  "cap": 1.15
+ },
+ "parts": [
+  {
+   "match": "jack:*",
+   "unnamed": true
+  },
+  {
+   "match": "knob:*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "arc": "in1Level",
+   "r": 4.4,
+   "from": -145.0,
+   "to": -119.0,
+   "weight": 0.8
+  },
+  {
+   "arc": "in1Level",
+   "r": 4.4,
+   "from": -101.0,
+   "to": -75.0,
+   "weight": 0.8
+  },
+  {
+   "arc": "in1Level",
+   "r": 4.4,
+   "from": -57.0,
+   "to": -31.0,
+   "weight": 0.8
+  },
+  {
+   "arc": "in1Level",
+   "r": 4.4,
+   "from": -13.0,
+   "to": 13.0,
+   "weight": 0.8
+  },
+  {
+   "arc": "in1Level",
+   "r": 4.4,
+   "from": 31.0,
+   "to": 57.0,
+   "weight": 0.8
+  },
+  {
+   "arc": "in1Level",
+   "r": 4.4,
+   "from": 75.0,
+   "to": 101.0,
+   "weight": 0.8
+  },
+  {
+   "arc": "in1Level",
+   "r": 4.4,
+   "from": 119.0,
+   "to": 145.0,
+   "weight": 0.8
+  },
+  {
+   "text": "IN1 LVL",
+   "at": [
+    7.6,
+    25.049999999999997
+   ],
+   "cap": 1.8,
+   "length": 9.4
+  },
+  {
+   "arc": "in2Level",
+   "r": 4.4,
+   "from": -145.0,
+   "to": -119.0,
+   "weight": 0.8
+  },
+  {
+   "arc": "in2Level",
+   "r": 4.4,
+   "from": -101.0,
+   "to": -75.0,
+   "weight": 0.8
+  },
+  {
+   "arc": "in2Level",
+   "r": 4.4,
+   "from": -57.0,
+   "to": -31.0,
+   "weight": 0.8
+  },
+  {
+   "arc": "in2Level",
+   "r": 4.4,
+   "from": -13.0,
+   "to": 13.0,
+   "weight": 0.8
+  },
+  {
+   "arc": "in2Level",
+   "r": 4.4,
+   "from": 31.0,
+   "to": 57.0,
+   "weight": 0.8
+  },
+  {
+   "arc": "in2Level",
+   "r": 4.4,
+   "from": 75.0,
+   "to": 101.0,
+   "weight": 0.8
+  },
+  {
+   "arc": "in2Level",
+   "r": 4.4,
+   "from": 119.0,
+   "to": 145.0,
+   "weight": 0.8
+  },
+  {
+   "text": "IN2 LVL",
+   "at": [
+    7.6,
+    40.15
+   ],
+   "cap": 1.8,
+   "length": 9.4
+  },
+  {
+   "arc": "in3Level",
+   "r": 4.4,
+   "from": -145.0,
+   "to": -119.0,
+   "weight": 0.8
+  },
+  {
+   "arc": "in3Level",
+   "r": 4.4,
+   "from": -101.0,
+   "to": -75.0,
+   "weight": 0.8
+  },
+  {
+   "arc": "in3Level",
+   "r": 4.4,
+   "from": -57.0,
+   "to": -31.0,
+   "weight": 0.8
+  },
+  {
+   "arc": "in3Level",
+   "r": 4.4,
+   "from": -13.0,
+   "to": 13.0,
+   "weight": 0.8
+  },
+  {
+   "arc": "in3Level",
+   "r": 4.4,
+   "from": 31.0,
+   "to": 57.0,
+   "weight": 0.8
+  },
+  {
+   "arc": "in3Level",
+   "r": 4.4,
+   "from": 75.0,
+   "to": 101.0,
+   "weight": 0.8
+  },
+  {
+   "arc": "in3Level",
+   "r": 4.4,
+   "from": 119.0,
+   "to": 145.0,
+   "weight": 0.8
+  },
+  {
+   "text": "IN3 LVL",
+   "at": [
+    7.6,
+    55.25
+   ],
+   "cap": 1.8,
+   "length": 9.4
+  },
+  {
+   "text": "IN1",
+   "at": [
+    7.6,
+    71
+   ],
+   "cap": 1.8,
+   "length": 4.4
+  },
+  {
+   "text": "IN2",
+   "at": [
+    7.6,
+    86.1
+   ],
+   "cap": 1.8,
+   "length": 4.6
+  },
+  {
+   "text": "IN3",
+   "at": [
+    7.6,
+    101.2
+   ],
+   "cap": 1.8,
+   "length": 4.6
+  },
+  {
+   "text": "OUT",
+   "at": [
+    7.6,
+    116.7
+   ],
+   "cap": 1.8,
+   "length": 5.6
+  },
+  {
+   "text": "pico",
+   "at": [
+    7.6,
+    121
+   ],
+   "cap": 3,
+   "length": 9.6,
+   "weight": 800
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ }
+}

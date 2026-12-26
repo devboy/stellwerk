@@ -1,0 +1,245 @@
+{
+  "id": "befaco/instrument-interface",
+  "manufacturer": "Befaco",
+  "model": "Instrument Interface",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "Preamp that brings microphones (with 48 V phantom power), instruments and line signals up to modular level. It also follows the loudness of the input as an envelope, upright and inverted, and derives gate and trigger from it.",
+  "does": [
+    "connection",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 90,
+    "minus12Ma": 41,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/i4-instrument-interface/",
+    "label": "Befaco product page: Current needs: +12V: 90mA, -12V: 41mA"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "INPUT",
+      "xMm": 12.71,
+      "yMm": 23.2,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 18.4,
+      "nutColor": "#111113"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 33.29,
+      "yMm": 48.78,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 5.21,
+      "yMm": 114.46,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 60
+    },
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 15.2,
+      "yMm": 114.46,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "envNeg",
+      "label": "ENV −",
+      "xMm": 25.08,
+      "yMm": 114.46,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 90
+    },
+    {
+      "id": "envPos",
+      "label": "ENV +",
+      "xMm": 35.67,
+      "yMm": 114.46,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.0,
+      "nutColor": "#c4202c",
+      "nut": "slotted",
+      "turnDeg": 0
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain",
+      "label": "GAIN",
+      "xMm": 13.18,
+      "yMm": 48.43,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 18.2,
+      "color": "#c4202c",
+      "bodyColor": "#c4202c",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "envLevel",
+      "label": "ENV LEVEL",
+      "xMm": 10.33,
+      "yMm": 73.41,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.6,
+      "color": "#77797e",
+      "bodyColor": "#77797e",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "threshold",
+      "label": "TRIG/GATE THRESHOLD",
+      "xMm": 10.09,
+      "yMm": 91.73,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.6,
+      "color": "#f4f4f1",
+      "bodyColor": "#f4f4f1",
+      "grip": "smooth",
+      "mark": "dot",
+      "markColor": "#141416"
+    },
+    {
+      "id": "attack",
+      "label": "RESPONSE ▲",
+      "xMm": 25.38,
+      "yMm": 82.57,
+      "kind": "fader",
+      "default": 3,
+      "diameterMm": 2.2,
+      "travelMm": 35.81,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 3.9,
+      "capLengthMm": 5.1
+    },
+    {
+      "id": "decay",
+      "label": "RESPONSE ▼",
+      "xMm": 35.61,
+      "yMm": 82.57,
+      "kind": "fader",
+      "default": 7,
+      "diameterMm": 2.2,
+      "travelMm": 35.81,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 3.9,
+      "capLengthMm": 5.1
+    },
+    {
+      "id": "phantom",
+      "label": "48V",
+      "xMm": 35.67,
+      "yMm": 18.56,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "Off",
+        "On"
+      ],
+      "default": "Off",
+      "diameterMm": 2.6,
+      "travelMm": 5.2,
+      "capWidthMm": 2.4,
+      "capLengthMm": 2.6,
+      "color": "#1b1b1d"
+    },
+    {
+      "id": "mode",
+      "label": "LINE / SYNTH / HI Z",
+      "xMm": 35.55,
+      "yMm": 31.29,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "HI Z",
+        "SYNTH",
+        "LINE"
+      ],
+      "default": "SYNTH",
+      "diameterMm": 6.8
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.35,
+      "y": 2.97
+    },
+    {
+      "x": 33.17,
+      "y": 2.97
+    },
+    {
+      "x": 7.35,
+      "y": 125.76
+    },
+    {
+      "x": 33.17,
+      "y": 125.76
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 3.07,
+      "y": 11.78,
+      "diameterMm": 3.6,
+      "color": "#2a2b2e"
+    },
+    {
+      "x": 22.7,
+      "y": 32.36,
+      "diameterMm": 3.6,
+      "color": "#2a2b2e"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/i4-instrument-interface/",
+      "label": "Befaco product page: 8 HP, current, functions, front picture"
+    },
+    {
+      "url": "https://befaco.org/docs/Instrument_Interface/I4_User_Manual.pdf",
+      "label": "Befaco user manual: jacks, controls, switch positions, voltages, depth 32 mm"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

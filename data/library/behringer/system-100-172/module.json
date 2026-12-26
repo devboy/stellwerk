@@ -1,0 +1,351 @@
+{
+  "id": "behringer/system-100-172",
+  "manufacturer": "Behringer",
+  "model": "System 100 172 Phase Shifter/Delay/LFO",
+  "aliases": [
+    "System 100 172",
+    "172 Phase Shifter/Delay/LFO",
+    "System 100 172 Phase Shifter/Audio Delay/Gate Delay/LFO"
+  ],
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 44,
+  "description": "A phase shifter and a short audio delay, each with voltage control, share this module with an LFO and a gate delay. It adds movement, flanging or chorus to a voice and can postpone and reshape gates.",
+  "does": [
+    "effect",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 60,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn-media.empowertribe.com/145ad9c7635c4cd389ca458b3122b682/QSG_BE_0720-AAK_172%20PHASE%20SHIFTER-DELAY-LFO_WW.pdf",
+    "label": "Behringer quick start guide, specifications: \"Current draw 60 mA (+12 V), 60 mA (-12 V)\""
+  },
+  "ports": [
+    {
+      "id": "phaseCvIn",
+      "label": "PHASE SHIFTER CV IN",
+      "xMm": 14.06,
+      "yMm": 14.77,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    },
+    {
+      "id": "phaseSigIn",
+      "label": "PHASE SHIFTER SIG IN",
+      "xMm": 60.93,
+      "yMm": 14.77,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    },
+    {
+      "id": "phaseSigOut",
+      "label": "PHASE SHIFTER SIG OUT",
+      "xMm": 73.5,
+      "yMm": 14.77,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    },
+    {
+      "id": "delayCvIn",
+      "label": "AUDIO DELAY CV IN",
+      "xMm": 14.06,
+      "yMm": 50.32,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    },
+    {
+      "id": "delaySigIn",
+      "label": "AUDIO DELAY SIG IN",
+      "xMm": 60.93,
+      "yMm": 50.32,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    },
+    {
+      "id": "delaySigOut",
+      "label": "AUDIO DELAY SIG OUT",
+      "xMm": 73.5,
+      "yMm": 50.32,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    },
+    {
+      "id": "lfoOut",
+      "label": "LFO OUT",
+      "xMm": 34.26,
+      "yMm": 92.79,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    },
+    {
+      "id": "lfoOutInverted",
+      "label": "LFO OUT inverted",
+      "xMm": 46.92,
+      "yMm": 92.79,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    },
+    {
+      "id": "gateIn",
+      "label": "GATE IN",
+      "xMm": 60.93,
+      "yMm": 92.79,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    },
+    {
+      "id": "gateOut",
+      "label": "GATE OUT",
+      "xMm": 73.5,
+      "yMm": 92.79,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    }
+  ],
+  "controls": [
+    {
+      "id": "phaseEffect",
+      "label": "PHASE SHIFTER EFFECT",
+      "xMm": 40.64,
+      "yMm": 14.77,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "diameterMm": 3.5,
+      "travelMm": 7.8,
+      "capWidthMm": 3,
+      "capLengthMm": 3.6,
+      "axis": "horizontal",
+      "color": "#2b2b2e"
+    },
+    {
+      "id": "phaseModIntensity",
+      "label": "PHASE SHIFTER MOD INTENSITY",
+      "xMm": 14.06,
+      "yMm": 28.77,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 13.2,
+      "color": "#5c5d60",
+      "bodyColor": "#2a2b2e",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f5a22a",
+      "faceShare": 0.8
+    },
+    {
+      "id": "shiftFreq",
+      "label": "SHIFT FREQ",
+      "xMm": 40.64,
+      "yMm": 28.77,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#5c5d60",
+      "bodyColor": "#2a2b2e",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f5a22a",
+      "faceShare": 0.8
+    },
+    {
+      "id": "phaseResonance",
+      "label": "PHASE SHIFTER RESONANCE",
+      "xMm": 67.21,
+      "yMm": 28.77,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 13.2,
+      "color": "#5c5d60",
+      "bodyColor": "#2a2b2e",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f5a22a",
+      "faceShare": 0.8
+    },
+    {
+      "id": "delayEffect",
+      "label": "AUDIO DELAY EFFECT",
+      "xMm": 40.64,
+      "yMm": 50.32,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "diameterMm": 3.5,
+      "travelMm": 7.8,
+      "capWidthMm": 3,
+      "capLengthMm": 3.6,
+      "axis": "horizontal",
+      "color": "#2b2b2e"
+    },
+    {
+      "id": "delayModIntensity",
+      "label": "AUDIO DELAY MOD INTENSITY",
+      "xMm": 14.06,
+      "yMm": 64.24,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 13.2,
+      "color": "#5c5d60",
+      "bodyColor": "#2a2b2e",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f5a22a",
+      "faceShare": 0.8
+    },
+    {
+      "id": "delayTime",
+      "label": "AUDIO DELAY TIME",
+      "xMm": 40.64,
+      "yMm": 64.24,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#5c5d60",
+      "bodyColor": "#2a2b2e",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f5a22a",
+      "faceShare": 0.8
+    },
+    {
+      "id": "delayResonance",
+      "label": "AUDIO DELAY RESONANCE",
+      "xMm": 67.21,
+      "yMm": 64.24,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 13.2,
+      "color": "#5c5d60",
+      "bodyColor": "#2a2b2e",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f5a22a",
+      "faceShare": 0.8
+    },
+    {
+      "id": "lfoFrequency",
+      "label": "LFO FREQUENCY",
+      "xMm": 14.06,
+      "yMm": 86.15,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#5c5d60",
+      "bodyColor": "#2a2b2e",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f5a22a",
+      "faceShare": 0.8
+    },
+    {
+      "id": "gateThreshold",
+      "label": "GATE DELAY THRESHOLD",
+      "xMm": 14.06,
+      "yMm": 107.7,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#5c5d60",
+      "bodyColor": "#2a2b2e",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f5a22a",
+      "faceShare": 0.8
+    },
+    {
+      "id": "gateDelayTime",
+      "label": "GATE DELAY TIME",
+      "xMm": 40.64,
+      "yMm": 107.7,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#5c5d60",
+      "bodyColor": "#2a2b2e",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f5a22a",
+      "faceShare": 0.8
+    },
+    {
+      "id": "gateTime",
+      "label": "GATE TIME",
+      "xMm": 67.21,
+      "yMm": 107.7,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13.2,
+      "color": "#5c5d60",
+      "bodyColor": "#2a2b2e",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f5a22a",
+      "faceShare": 0.8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-AAK",
+      "label": "Behringer product page: width, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/145ad9c7635c4cd389ca458b3122b682/QSG_BE_0720-AAK_172%20PHASE%20SHIFTER-DELAY-LFO_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, depth"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

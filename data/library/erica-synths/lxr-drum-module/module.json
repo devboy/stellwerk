@@ -1,0 +1,482 @@
+{
+  "id": "erica-synths/lxr-drum-module",
+  "manufacturer": "Erica Synths",
+  "model": "LXR Drum Module",
+  "variant": "",
+  "hp": 28,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Six-voice digital drum synthesiser with its own display and menu, built on the LXR-02 sound engine with Sonic Potions. Triggers, accents and assignable CV play it from a patch, with four outputs to split the voices.",
+  "does": [
+    "drum",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 160,
+    "minus12Ma": 12,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/1099/file_id/465/",
+    "label": "Owner's manual, electrical specification, peak: +12V 88mA, peak 160mA; -12V 10mA, peak 12mA"
+  },
+  "screens": [
+    {
+      "x": 38.2,
+      "y": 51.9,
+      "width": 66,
+      "height": 16.1,
+      "color": "#0b0405"
+    }
+  ],
+  "ports": [
+    {
+      "id": "tr1",
+      "label": "TR1",
+      "xMm": 13.2,
+      "yMm": 20.4,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "tr2",
+      "label": "TR2",
+      "xMm": 24.72,
+      "yMm": 20.4,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "tr3",
+      "label": "TR3",
+      "xMm": 36.24,
+      "yMm": 20.4,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "tr4",
+      "label": "TR4",
+      "xMm": 47.76,
+      "yMm": 20.4,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "tr5",
+      "label": "TR5",
+      "xMm": 59.28,
+      "yMm": 20.4,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "tr6",
+      "label": "TR6",
+      "xMm": 70.8,
+      "yMm": 20.4,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "tr7",
+      "label": "TR7",
+      "xMm": 82.32,
+      "yMm": 20.4,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out1",
+      "label": "OUT1",
+      "xMm": 93.84,
+      "yMm": 20.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out2",
+      "label": "OUT2",
+      "xMm": 105.36,
+      "yMm": 20.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out3",
+      "label": "OUT3",
+      "xMm": 116.88,
+      "yMm": 20.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out4",
+      "label": "OUT4",
+      "xMm": 128.4,
+      "yMm": 20.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "acc1",
+      "label": "ACC1",
+      "xMm": 13.2,
+      "yMm": 32.1,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "acc2",
+      "label": "ACC2",
+      "xMm": 24.72,
+      "yMm": 32.1,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "acc3",
+      "label": "ACC3",
+      "xMm": 36.24,
+      "yMm": 32.1,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "acc4",
+      "label": "ACC4",
+      "xMm": 47.76,
+      "yMm": 32.1,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "acc5",
+      "label": "ACC5",
+      "xMm": 59.28,
+      "yMm": 32.1,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "acc6",
+      "label": "ACC6",
+      "xMm": 70.8,
+      "yMm": 32.1,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cv1",
+      "label": "CV1",
+      "xMm": 82.32,
+      "yMm": 32.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cv2",
+      "label": "CV2",
+      "xMm": 93.84,
+      "yMm": 32.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cv3",
+      "label": "CV3",
+      "xMm": 105.36,
+      "yMm": 32.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cv4",
+      "label": "CV4",
+      "xMm": 116.88,
+      "yMm": 32.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cv5",
+      "label": "CV5",
+      "xMm": 128.4,
+      "yMm": 32.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "voice",
+      "label": "VOICE",
+      "xMm": 13.3,
+      "yMm": 51.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.6,
+      "color": "#d9dadc",
+      "capFinish": "clear"
+    },
+    {
+      "id": "drum",
+      "label": "DRUM",
+      "xMm": 25,
+      "yMm": 51.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.6,
+      "color": "#d9dadc",
+      "capFinish": "clear"
+    },
+    {
+      "id": "manual",
+      "label": "MANUAL",
+      "xMm": 13.3,
+      "yMm": 67.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.6,
+      "color": "#d9dadc",
+      "capFinish": "clear"
+    },
+    {
+      "id": "saveLoad",
+      "label": "SAVE/LOAD",
+      "xMm": 25,
+      "yMm": 67.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.6,
+      "color": "#d9dadc",
+      "capFinish": "clear"
+    },
+    {
+      "id": "data",
+      "label": "DATA",
+      "xMm": 123.4,
+      "yMm": 59.5,
+      "kind": "encoder",
+      "diameterMm": 19,
+      "color": "#141416",
+      "bodyColor": "#141416",
+      "mark": "none",
+      "grip": "scalloped",
+      "flutes": 6
+    },
+    {
+      "id": "param1",
+      "label": "Parameter 1",
+      "xMm": 36.8,
+      "yMm": 85.3,
+      "kind": "encoder",
+      "diameterMm": 13,
+      "color": "#d9dadc",
+      "bodyColor": "#19191b",
+      "mark": "none",
+      "grip": "smooth"
+    },
+    {
+      "id": "param2",
+      "label": "Parameter 2",
+      "xMm": 59.1,
+      "yMm": 85.3,
+      "kind": "encoder",
+      "diameterMm": 13,
+      "color": "#d9dadc",
+      "bodyColor": "#19191b",
+      "mark": "none",
+      "grip": "smooth"
+    },
+    {
+      "id": "param3",
+      "label": "Parameter 3",
+      "xMm": 81.5,
+      "yMm": 85.3,
+      "kind": "encoder",
+      "diameterMm": 13,
+      "color": "#d9dadc",
+      "bodyColor": "#19191b",
+      "mark": "none",
+      "grip": "smooth"
+    },
+    {
+      "id": "param4",
+      "label": "Parameter 4",
+      "xMm": 104,
+      "yMm": 85.3,
+      "kind": "encoder",
+      "diameterMm": 13,
+      "color": "#d9dadc",
+      "bodyColor": "#19191b",
+      "mark": "none",
+      "grip": "smooth"
+    },
+    {
+      "id": "osc",
+      "label": "OSC DRUM1",
+      "xMm": 14.9,
+      "yMm": 109,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.4,
+      "color": "#d9dadc",
+      "capFinish": "clear"
+    },
+    {
+      "id": "aeg",
+      "label": "AEG DRUM2",
+      "xMm": 30.96,
+      "yMm": 109,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.4,
+      "color": "#d9dadc",
+      "capFinish": "clear"
+    },
+    {
+      "id": "mod",
+      "label": "MOD DRUM3",
+      "xMm": 47.02,
+      "yMm": 109,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.4,
+      "color": "#d9dadc",
+      "capFinish": "clear"
+    },
+    {
+      "id": "fm",
+      "label": "FM SNARE",
+      "xMm": 63.08,
+      "yMm": 109,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.4,
+      "color": "#d9dadc",
+      "capFinish": "clear"
+    },
+    {
+      "id": "click",
+      "label": "CLICK CLP/CYM",
+      "xMm": 79.14,
+      "yMm": 109,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.4,
+      "color": "#d9dadc",
+      "capFinish": "clear"
+    },
+    {
+      "id": "filter",
+      "label": "FILTER CL HH",
+      "xMm": 95.2,
+      "yMm": 109,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.4,
+      "color": "#d9dadc",
+      "capFinish": "clear"
+    },
+    {
+      "id": "lfo",
+      "label": "LFO OP HH",
+      "xMm": 111.26,
+      "yMm": 109,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.4,
+      "color": "#d9dadc",
+      "capFinish": "clear"
+    },
+    {
+      "id": "mix",
+      "label": "MIX FX",
+      "xMm": 127.32,
+      "yMm": 109,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.4,
+      "color": "#d9dadc",
+      "capFinish": "clear"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/lxr-drum-module-2388/",
+      "label": "Erica Synths product page: name, features, front photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/1099/file_id/465/",
+      "label": "Erica Synths and Sonic Potions owner's manual: jacks, controls, width, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

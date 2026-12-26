@@ -1,0 +1,161 @@
+{
+  "id": "intellijel/ufold-2",
+  "manufacturer": "Intellijel",
+  "model": "uFold II",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 29,
+  "description": "Voltage controlled wavefolder with a selectable number of folding stages and a symmetry control. It turns plain waveforms into bright, shifting harmonics.",
+  "does": [
+    "effect",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 28,
+    "minus12Ma": 27,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/ufold-2_manual_2018.09.13.pdf",
+    "label": "Maker manual, specifications: 28 mA @ +12V, 27 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "foldsCv",
+      "label": "FOLDS",
+      "xMm": 8.0,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "symCv",
+      "label": "SYM",
+      "xMm": 22.01,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 8.08,
+      "yMm": 113.09,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 22.01,
+      "yMm": 113.09,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "stages",
+      "label": "STAGES",
+      "xMm": 15.13,
+      "yMm": 13.36,
+      "kind": "switch",
+      "physicalType": "slide",
+      "axis": "horizontal",
+      "options": [
+        "II",
+        "IV",
+        "VI"
+      ],
+      "default": "II",
+      "diameterMm": 3.8,
+      "travelMm": 6.8,
+      "capWidthMm": 3.6,
+      "capLengthMm": 2.8,
+      "color": "#2b2c31"
+    },
+    {
+      "id": "folds",
+      "label": "FOLDS",
+      "xMm": 14.88,
+      "yMm": 28.27,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "foldsAtt",
+      "label": "FOLDS CV amount",
+      "xMm": 15.13,
+      "yMm": 48.43,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "symmetry",
+      "label": "SYMMETRY",
+      "xMm": 15.21,
+      "yMm": 68.35,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20",
+      "default": 5
+    },
+    {
+      "id": "symAtt",
+      "label": "SYM CV amount",
+      "xMm": 15.13,
+      "yMm": 88.84,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/ufold-2/",
+      "label": "Maker legacy listing: product is discontinued; picture from the maker site"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/ufold-2_manual_2018.09.13.pdf",
+      "label": "Maker manual: names, directions, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3.2
+    },
+    {
+      "x": 7.5,
+      "y": 125.39
+    }
+  ]
+}

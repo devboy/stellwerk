@@ -28,7 +28,7 @@
       "yMm": 113.33,
       "direction": "in",
       "signal": "trigger",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     },
     {
@@ -38,7 +38,7 @@
       "yMm": 113.33,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.6,
+      "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
     }
   ],

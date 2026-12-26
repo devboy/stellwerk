@@ -1,0 +1,316 @@
+{
+  "id": "qu-bit-electronix/aurora",
+  "manufacturer": "Qu-Bit Electronix",
+  "model": "Aurora",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 22,
+  "description": "Stereo spectral reverb built on a phase vocoder, with pitch shifting, separate blurring of level and frequency, freeze and reverse. It is useful for long smeared tails, shimmer and alien textures.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 215,
+    "minus12Ma": 6,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.qubitelectronix.com/s/Aurora_v17-1.pdf",
+    "label": "Qu-Bit manual: 215 mA +12V, 6 mA -12V, 0 mA 5V (product page: 5 mA -12V)"
+  },
+  "ports": [
+    {
+      "id": "reverse",
+      "label": "reverse",
+      "xMm": 7.6,
+      "yMm": 57.31,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 33
+    },
+    {
+      "id": "freeze",
+      "label": "freeze",
+      "xMm": 7.44,
+      "yMm": 70.51,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 50
+    },
+    {
+      "id": "timeCv",
+      "label": "time",
+      "xMm": 7.77,
+      "yMm": 83.63,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 1
+    },
+    {
+      "id": "mixCv",
+      "label": "mix",
+      "xMm": 22.36,
+      "yMm": 83.63,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 42
+    },
+    {
+      "id": "inLeft",
+      "label": "left in",
+      "xMm": 7.6,
+      "yMm": 97.81,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 11
+    },
+    {
+      "id": "warpCv",
+      "label": "warp",
+      "xMm": 22.36,
+      "yMm": 97.81,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 54
+    },
+    {
+      "id": "reflectCv",
+      "label": "reflect",
+      "xMm": 37.2,
+      "yMm": 97.81,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "outLeft",
+      "label": "left out",
+      "xMm": 51.96,
+      "yMm": 97.65,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 27
+    },
+    {
+      "id": "inRight",
+      "label": "right in",
+      "xMm": 7.6,
+      "yMm": 111.26,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 33
+    },
+    {
+      "id": "blurCv",
+      "label": "blur",
+      "xMm": 22.36,
+      "yMm": 111.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 39
+    },
+    {
+      "id": "atmosCv",
+      "label": "atmos",
+      "xMm": 37.2,
+      "yMm": 111.26,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 56
+    },
+    {
+      "id": "outRight",
+      "label": "right out",
+      "xMm": 51.96,
+      "yMm": 111.18,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex",
+      "turnDeg": 43
+    }
+  ],
+  "controls": [
+    {
+      "id": "warp",
+      "label": "warp",
+      "xMm": 30.4,
+      "yMm": 19.35,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "time",
+      "label": "time",
+      "xMm": 49.91,
+      "yMm": 30.42,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "blur",
+      "label": "blur",
+      "xMm": 30.4,
+      "yMm": 43.95,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "reflect",
+      "label": "reflect",
+      "xMm": 49.91,
+      "yMm": 54.03,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "mix",
+      "label": "mix",
+      "xMm": 30.4,
+      "yMm": 68.38,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "atmosphere",
+      "label": "atmosphere",
+      "xMm": 49.91,
+      "yMm": 77.48,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "reverseButton",
+      "label": "reverse",
+      "xMm": 7.77,
+      "yMm": 39.11,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "freezeButton",
+      "label": "freeze",
+      "xMm": 15.56,
+      "yMm": 39.11,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "shift",
+      "label": "shift",
+      "xMm": 37.2,
+      "yMm": 83.63,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.qubitelectronix.com/shop/p/aurora",
+      "label": "Qu-Bit product page: HP, depth, current, panel picture"
+    },
+    {
+      "url": "https://www.qubitelectronix.com/s/Aurora_v17-1.pdf",
+      "label": "Qu-Bit manual: -12V 6 mA (product page says 5 mA), jack and control functions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.44,
+      "y": 2.87
+    },
+    {
+      "x": 53.19,
+      "y": 2.87
+    },
+    {
+      "x": 7.44,
+      "y": 125.52
+    },
+    {
+      "x": 53.19,
+      "y": 125.52
+    }
+  ]
+}

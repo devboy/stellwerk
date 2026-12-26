@@ -28,7 +28,7 @@
       "yMm": 20.7,
       "direction": "in",
       "signal": "pitch CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 40
     },
     {
       "id": "vOctEnd",
@@ -37,7 +37,7 @@
       "yMm": 20.7,
       "direction": "in",
       "signal": "pitch CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 54
     },
     {
       "id": "speedCv",
@@ -46,7 +46,7 @@
       "yMm": 91,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 1
     },
     {
       "id": "algoCv",
@@ -55,7 +55,7 @@
       "yMm": 91,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 52
     },
     {
       "id": "release1Cv",
@@ -64,7 +64,7 @@
       "yMm": 91,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 56
     },
     {
       "id": "fbCv",
@@ -73,7 +73,7 @@
       "yMm": 91,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 55
     },
     {
       "id": "trigger",
@@ -82,7 +82,7 @@
       "yMm": 108.9,
       "direction": "in",
       "signal": "trigger",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 5
     },
     {
       "id": "accent",
@@ -91,7 +91,7 @@
       "yMm": 108.9,
       "direction": "in",
       "signal": "trigger",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 54
     },
     {
       "id": "choke",
@@ -100,7 +100,7 @@
       "yMm": 108.9,
       "direction": "in",
       "signal": "trigger",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 53
     },
     {
       "id": "release2Cv",
@@ -109,7 +109,7 @@
       "yMm": 108.9,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 49
     },
     {
       "id": "wavesCv",
@@ -118,7 +118,7 @@
       "yMm": 108.9,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 55
     },
     {
       "id": "ratioCv",
@@ -127,7 +127,7 @@
       "yMm": 108.9,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 52
     },
     {
       "id": "out",
@@ -136,7 +136,7 @@
       "yMm": 108.9,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 7.9
+      "diameterMm": 7.9, "nut": "hex", "turnDeg": 50
     }
   ],
   "controls": [

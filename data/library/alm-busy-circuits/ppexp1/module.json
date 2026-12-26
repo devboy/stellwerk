@@ -1,0 +1,146 @@
+{
+  "id": "alm-busy-circuits/ppexp1",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "PPEXP1",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "Expander for Pamela's PRO Workout with MIDI clock, DIN sync and fixed clock gates, plus a pulse when the clock stops. It clocks outside gear and resets sequencers without using the main outputs.",
+  "does": [
+    "sequencer",
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://busycircuits.com/pages/alm034-ex1",
+    "label": "Maker page, power: Supply: +12V 40mA / -12V 20mA"
+  },
+  "ports": [
+    {
+      "id": "midiOut",
+      "label": "MIDI Out",
+      "xMm": 5.2,
+      "yMm": 20.6,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 38
+    },
+    {
+      "id": "dinClock",
+      "label": "DIN Sync Clock",
+      "xMm": 5.1,
+      "yMm": 57.6,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 3
+    },
+    {
+      "id": "dinRun",
+      "label": "DIN Sync Run",
+      "xMm": 15.6,
+      "yMm": 57.6,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 38
+    },
+    {
+      "id": "stop",
+      "label": "Stop",
+      "xMm": 5,
+      "yMm": 74.6,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 29
+    },
+    {
+      "id": "x1",
+      "label": "x1",
+      "xMm": 15.6,
+      "yMm": 74.6,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 44
+    },
+    {
+      "id": "div4",
+      "label": "/4",
+      "xMm": 5,
+      "yMm": 91.7,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 29
+    },
+    {
+      "id": "x2",
+      "label": "x2",
+      "xMm": 15.6,
+      "yMm": 91.7,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 1
+    },
+    {
+      "id": "div16",
+      "label": "/16",
+      "xMm": 5,
+      "yMm": 108.7,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 28
+    },
+    {
+      "id": "x4",
+      "label": "x4",
+      "xMm": 15.6,
+      "yMm": 108.7,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.9,
+      "nut": "hex",
+      "turnDeg": 35
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://busycircuits.com/pages/alm034-ex1",
+      "label": "ALM product page: features, size, depth, current, front photo"
+    },
+    {
+      "url": "https://assets.busycircuits.com/docs/alm034-manual.pdf",
+      "label": "ALM Pamela's PRO Workout manual, expander section: outputs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

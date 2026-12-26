@@ -1,0 +1,207 @@
+{
+  "id": "intellijel/audio-io",
+  "manufacturer": "Intellijel",
+  "model": "Audio I/O",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 44,
+  "description": "Stereo interface between balanced line level gear and the rack, with level controls and LED meters in both directions. It brings instruments and recorders in and sends the patch out to a mixer or interface.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 120,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/audio-io_manual_2021.08.16.pdf",
+    "label": "Maker manual, specifications: nominal 50 mA @ +12V, 120 mA with all 24 lamps lit (taken), 50 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "outL",
+      "label": "OUT L",
+      "xMm": 6.76,
+      "yMm": 78.76,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outR",
+      "label": "OUT R",
+      "xMm": 18.23,
+      "yMm": 78.76,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inL",
+      "label": "IN L",
+      "xMm": 32.16,
+      "yMm": 78.76,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inR",
+      "label": "IN R",
+      "xMm": 43.72,
+      "yMm": 78.76,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "lineInL",
+      "label": "LINE IN L",
+      "xMm": 12.41,
+      "yMm": 93.34,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 14.6,
+      "color": "#1d1e21",
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 0,
+      "nutColor": "#34353a",
+      "sleeveColor": "#26272b"
+    },
+    {
+      "id": "lineInR",
+      "label": "LINE IN R",
+      "xMm": 12.41,
+      "yMm": 110.88,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 14.6,
+      "color": "#1d1e21",
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 0,
+      "nutColor": "#34353a",
+      "sleeveColor": "#26272b"
+    },
+    {
+      "id": "lineOutL",
+      "label": "LINE OUT L",
+      "xMm": 37.9,
+      "yMm": 93.34,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 14.6,
+      "color": "#1d1e21",
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 0,
+      "nutColor": "#34353a",
+      "sleeveColor": "#26272b"
+    },
+    {
+      "id": "lineOutR",
+      "label": "LINE OUT R",
+      "xMm": 37.9,
+      "yMm": 110.88,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 14.6,
+      "color": "#1d1e21",
+      "socket": "6.35",
+      "nut": "hex",
+      "turnDeg": 0,
+      "nutColor": "#34353a",
+      "sleeveColor": "#26272b"
+    }
+  ],
+  "controls": [
+    {
+      "id": "inputGainL",
+      "label": "INPUT GAIN L",
+      "xMm": 12.41,
+      "yMm": 14.67,
+      "kind": "knob",
+      "diameterMm": 14.4,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "outputGainL",
+      "label": "OUTPUT GAIN L",
+      "xMm": 38.06,
+      "yMm": 14.67,
+      "kind": "knob",
+      "diameterMm": 14.4,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "inputGainR",
+      "label": "INPUT GAIN R",
+      "xMm": 12.25,
+      "yMm": 35.73,
+      "kind": "knob",
+      "diameterMm": 14.4,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "outputGainR",
+      "label": "OUTPUT GAIN R",
+      "xMm": 38.06,
+      "yMm": 35.73,
+      "kind": "knob",
+      "diameterMm": 14.4,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20170611000030/https://intellijel.com/eurorack-modules/audio-interface-ii/",
+      "label": "Archived maker page of the earlier name: 10 HP, depth, current"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/audio-io_manual_2021.08.16.pdf",
+      "label": "Maker manual: names, directions, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.41,
+      "y": 3.03
+    },
+    {
+      "x": 42.81,
+      "y": 3.03
+    },
+    {
+      "x": 7.41,
+      "y": 125.47
+    },
+    {
+      "x": 42.81,
+      "y": 125.47
+    }
+  ]
+}

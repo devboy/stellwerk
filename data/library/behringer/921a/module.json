@@ -1,0 +1,169 @@
+{
+  "id": "behringer/921a",
+  "manufacturer": "Behringer",
+  "model": "921A Oscillator Driver",
+  "aliases": [
+    "921A"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "A shared controller for 921B oscillators that sets their frequency in semitone or octave steps and the width of their rectangle wave. Control inputs add modulation, and two outputs carry both settings to a row of oscillators.",
+  "does": [
+    "utility",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn-media.empowertribe.com/946410e297774349aaa706b79f0e59f6/QSG_BE_0720-AAV_921A%20OSCILLATOR%20DRIVER_WW.pdf",
+    "label": "Behringer quick start guide, specifications: \"Current draw 25 mA (+12 V), 25 mA (-12 V)\"; the product page says 15 mA"
+  },
+  "ports": [
+    {
+      "id": "freqIn1",
+      "label": "CONTROL INPUT FREQUENCY (upper)",
+      "xMm": 11.46,
+      "yMm": 91.71,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "freqIn2",
+      "label": "CONTROL INPUT FREQUENCY (lower)",
+      "xMm": 11.46,
+      "yMm": 102.72,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "widthIn1",
+      "label": "CONTROL INPUT WIDTH (upper)",
+      "xMm": 29.14,
+      "yMm": 91.71,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "widthIn2",
+      "label": "CONTROL INPUT WIDTH (lower)",
+      "xMm": 29.14,
+      "yMm": 102.72,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "freqOut",
+      "label": "CONTROL OUTPUT TO 921B (frequency)",
+      "xMm": 11.46,
+      "yMm": 113.72,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    },
+    {
+      "id": "widthOut",
+      "label": "CONTROL OUTPUT TO 921B (width)",
+      "xMm": 29.14,
+      "yMm": 113.72,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6, "nut": "round",
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "xMm": 20.3,
+      "yMm": 27.91,
+      "kind": "knob",
+      "min": -6,
+      "max": 6,
+      "default": 0,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.66,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "scale",
+      "label": "SEMITONE / OCTAVE",
+      "xMm": 20.3,
+      "yMm": 48.97,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SEMITONE",
+        "OCTAVE"
+      ],
+      "default": "OCTAVE",
+      "axis": "horizontal",
+      "keycap": {
+        "widthMm": 14.2,
+        "heightMm": 7.8
+      },
+      "color": "#e4e5e6"
+    },
+    {
+      "id": "width",
+      "label": "WIDTH OF RECTANGULAR WAVE",
+      "xMm": 20.3,
+      "yMm": 69.86,
+      "kind": "knob",
+      "min": 10,
+      "max": 90,
+      "default": 50,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.66,
+      "mark": "pip",
+      "markColor": "#f4f4f4"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-AAV",
+      "label": "Behringer product page: width, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/946410e297774349aaa706b79f0e59f6/QSG_BE_0720-AAV_921A%20OSCILLATOR%20DRIVER_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, depth"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.64,
+      "y": 3.0
+    },
+    {
+      "x": 7.64,
+      "y": 125.45
+    }
+  ],
+  "screwColor": "#2b2c2f"
+}

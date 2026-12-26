@@ -1,0 +1,140 @@
+{
+  "id": "alm-busy-circuits/pip-slope",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "Pip Slope",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "First version of the small envelope generator, with attack and decay or gated sustain, voltage control of both times and a loop button. Serves as an envelope or a simple looping modulator.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20181125231514/http://busycircuits.com/docs/alm008-manual.pdf",
+    "label": "Maker manual: Current Draw ~50ma on +/-12V"
+  },
+  "ports": [
+    {
+      "id": "trig",
+      "label": "Trig",
+      "xMm": 4.4,
+      "yMm": 19.2,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.9,
+      "nut": "hex"
+    },
+    {
+      "id": "gate",
+      "label": "Gate",
+      "xMm": 15.2,
+      "yMm": 19.2,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.9,
+      "nut": "hex"
+    },
+    {
+      "id": "attackCv",
+      "label": "Attack CV",
+      "xMm": 15.3,
+      "yMm": 47.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "hex"
+    },
+    {
+      "id": "decayCv",
+      "label": "Decay CV",
+      "xMm": 15.3,
+      "yMm": 77.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "hex"
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 15.3,
+      "yMm": 107.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.9,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "attack",
+      "label": "Attack",
+      "xMm": 9.9,
+      "yMm": 33.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#c3c6ca",
+      "bodyColor": "#3a3d42",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#55585d",
+      "faceShare": 0.8
+    },
+    {
+      "id": "decay",
+      "label": "Decay",
+      "xMm": 9.9,
+      "yMm": 63.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#c3c6ca",
+      "bodyColor": "#3a3d42",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#55585d",
+      "faceShare": 0.8
+    },
+    {
+      "id": "loop",
+      "label": "Loop",
+      "xMm": 4.6,
+      "yMm": 90.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#0a5a9c",
+      "bezel": "#141416"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.8,
+      "y": 2.9
+    },
+    {
+      "x": 6.8,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20181230020035/http://busycircuits.com/alm008/",
+      "label": "ALM product page, archived: features, size, depth, current, front photo"
+    },
+    {
+      "url": "https://web.archive.org/web/20181125231514/http://busycircuits.com/docs/alm008-manual.pdf",
+      "label": "ALM manual, archived: jacks, knobs, loop button, lamps, size, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

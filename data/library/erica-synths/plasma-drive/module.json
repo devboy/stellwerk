@@ -108,12 +108,12 @@
       "kind": "knob",
       "default": 5,
       "diameterMm": 18.6,
-      "color": "#141416",
-      "bodyColor": "#0f0f11",
+      "color": "#111113",
+      "bodyColor": "#111113",
       "capFinish": "plastic",
-      "grip": "scalloped",
-      "flutes": 6,
-      "faceShare": 0.75
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
     },
     {
       "id": "voltage",
@@ -123,12 +123,12 @@
       "kind": "knob",
       "default": 5,
       "diameterMm": 18.6,
-      "color": "#141416",
-      "bodyColor": "#0f0f11",
+      "color": "#111113",
+      "bodyColor": "#111113",
       "capFinish": "plastic",
-      "grip": "scalloped",
-      "flutes": 6,
-      "faceShare": 0.75
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
     },
     {
       "id": "inLevel",
@@ -138,12 +138,12 @@
       "kind": "knob",
       "default": 5,
       "diameterMm": 18.6,
-      "color": "#141416",
-      "bodyColor": "#0f0f11",
+      "color": "#111113",
+      "bodyColor": "#111113",
       "capFinish": "plastic",
-      "grip": "scalloped",
-      "flutes": 6,
-      "faceShare": 0.75
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
     },
     {
       "id": "treble",
@@ -153,12 +153,12 @@
       "kind": "knob",
       "default": 5,
       "diameterMm": 18.6,
-      "color": "#141416",
-      "bodyColor": "#0f0f11",
+      "color": "#111113",
+      "bodyColor": "#111113",
       "capFinish": "plastic",
-      "grip": "scalloped",
-      "flutes": 6,
-      "faceShare": 0.75
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
     },
     {
       "id": "dryWet",
@@ -168,12 +168,12 @@
       "kind": "knob",
       "default": 5,
       "diameterMm": 18.6,
-      "color": "#141416",
-      "bodyColor": "#0f0f11",
+      "color": "#111113",
+      "bodyColor": "#111113",
       "capFinish": "plastic",
-      "grip": "scalloped",
-      "flutes": 6,
-      "faceShare": 0.75
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
     },
     {
       "id": "bass",
@@ -183,12 +183,12 @@
       "kind": "knob",
       "default": 5,
       "diameterMm": 18.6,
-      "color": "#141416",
-      "bodyColor": "#0f0f11",
+      "color": "#111113",
+      "bodyColor": "#111113",
       "capFinish": "plastic",
-      "grip": "scalloped",
-      "flutes": 6,
-      "faceShare": 0.75
+      "grip": "lobed",
+      "flutes": 7,
+      "skirt": {"color": "#aeb4ba", "knob": 0.78, "finish": "clear"}
     },
     {
       "id": "eq",

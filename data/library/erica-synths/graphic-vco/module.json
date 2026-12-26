@@ -1,0 +1,198 @@
+{
+  "id": "erica-synths/graphic-vco",
+  "manufacturer": "Erica Synths",
+  "model": "Graphic VCO",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Wavetable oscillator on which you draw your own waves on the screen, then morph between them and bend them with FM, phase distortion, wavefolding or bit crushing. The second output can serve as a sub oscillator.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 152,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/1005/file_id/1/",
+    "label": "Maker manual and product page: Power consumption +152mA, -20mA"
+  },
+  "screens": [
+    {
+      "x": 19.5,
+      "y": 15.5,
+      "width": 42.1,
+      "height": 25.5,
+      "color": "#d6ebff"
+    }
+  ],
+  "ports": [
+    {
+      "id": "vOct",
+      "label": "1V/OCT",
+      "xMm": 8,
+      "yMm": 110.5,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "fxAmtCv",
+      "label": "FX AMT CV",
+      "xMm": 20.6,
+      "yMm": 110.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "fxCv",
+      "label": "FX CV",
+      "xMm": 34,
+      "yMm": 110.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "morphCv",
+      "label": "MORPH CV",
+      "xMm": 47.2,
+      "yMm": 110.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 60.2,
+      "yMm": 110.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 73.4,
+      "yMm": 110.5,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.8,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "leftEncoder",
+      "label": "Left encoder",
+      "xMm": 19.6,
+      "yMm": 62,
+      "kind": "encoder",
+      "diameterMm": 13.4,
+      "color": "#d4d5d7",
+      "bodyColor": "#141416",
+      "mark": "none",
+      "grip": "smooth"
+    },
+    {
+      "id": "back",
+      "label": "<<",
+      "xMm": 40.4,
+      "yMm": 62.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.8,
+      "color": "#77797d"
+    },
+    {
+      "id": "rightEncoder",
+      "label": "Right encoder",
+      "xMm": 59.6,
+      "yMm": 62,
+      "kind": "encoder",
+      "diameterMm": 13.4,
+      "color": "#d4d5d7",
+      "bodyColor": "#141416",
+      "mark": "none",
+      "grip": "smooth"
+    },
+    {
+      "id": "tune",
+      "label": "TUNE",
+      "xMm": 10,
+      "yMm": 84.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#1c1c1f",
+      "bodyColor": "#141416",
+      "capFinish": "plastic",
+      "grip": "smooth"
+    },
+    {
+      "id": "fxAmount",
+      "label": "FX AMOUNT",
+      "xMm": 29.9,
+      "yMm": 84.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#1c1c1f",
+      "bodyColor": "#141416",
+      "capFinish": "plastic",
+      "grip": "smooth"
+    },
+    {
+      "id": "fx",
+      "label": "FX",
+      "xMm": 50.4,
+      "yMm": 84.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#1c1c1f",
+      "bodyColor": "#141416",
+      "capFinish": "plastic",
+      "grip": "smooth"
+    },
+    {
+      "id": "morph",
+      "label": "MORPH",
+      "xMm": 70.5,
+      "yMm": 84.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#1c1c1f",
+      "bodyColor": "#141416",
+      "capFinish": "plastic",
+      "grip": "smooth"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/graphic-vco-2/",
+      "label": "Erica Synths product page: name, width, depth, current, front photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/1005/file_id/1/",
+      "label": "Erica Synths user manual: jacks, controls, signals, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

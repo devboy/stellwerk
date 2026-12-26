@@ -1,0 +1,244 @@
+{
+ "variants": {
+  "doepfer/a-190-3/silver": {
+   "panel": "#e2e3e5",
+   "ink": "#1a1b1d",
+   "finish": "brushed",
+   "led": "#c4201a"
+  },
+  "doepfer/a-190-3/vintage": {
+   "panel": "#17181a",
+   "ink": "#f2f2ef",
+   "finish": "brushed",
+   "led": "#c4201a"
+  }
+ },
+ "maker": "Doepfer",
+ "screwStyle": "hole",
+ "name": "A-190-3",
+ "title": {
+  "at": [
+   20.6,
+   3.3
+  ],
+  "cap": 3.4,
+  "length": 17,
+  "weight": 500
+ },
+ "sign": {
+  "at": [
+   20.3,
+   126.2
+  ],
+  "cap": 2.6,
+  "length": 15
+ },
+ "parts": [
+  {
+   "match": [
+    "jack:*",
+    "button:*",
+    "knob:*"
+   ],
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "USB/Midi CV/G Int.",
+   "at": [
+    15.7,
+    8.6
+   ],
+   "cap": 2.5,
+   "weight": 450,
+   "length": 27.6
+  },
+  {
+   "box": [
+    1.8,
+    11,
+    11,
+    11.7
+   ],
+   "radius": 0.6,
+   "fill": "#b4b6ba",
+   "color": "#8d9096"
+  },
+  {
+   "box": [
+    3.6,
+    13,
+    7.4,
+    7.7
+   ],
+   "radius": 0.3,
+   "fill": "#e4e4e2",
+   "color": "#1a1a1c"
+  },
+  {
+   "box": [
+    5.9,
+    15,
+    3,
+    3.8
+   ],
+   "radius": 0.2,
+   "fill": "#1a1a1c",
+   "color": "#1a1a1c"
+  },
+  {
+   "text": "USB",
+   "at": [
+    17.8,
+    17
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "Midi",
+   "at": [
+    25.9,
+    32.4
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "In",
+   "at": [
+    25.9,
+    35.4
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "Learn",
+   "at": [
+    6.9,
+    44.3
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "text": "Gate",
+   "at": [
+    22,
+    56.4
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "line": [
+    [
+     15.2,
+     60
+    ],
+    [
+     20.2,
+     60
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "text": "Glide",
+   "at": [
+    22,
+    64.7
+   ],
+   "cap": 2.3,
+   "weight": 450
+  },
+  {
+   "arc": "glide",
+   "r": 6.4,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "glide",
+   "r": 6.4,
+   "count": 11,
+   "length": 0.6,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "MIN",
+   "at": [
+    16.6,
+    79.1
+   ],
+   "cap": 1.3,
+   "weight": 450
+  },
+  {
+   "text": "MAX",
+   "at": [
+    27.6,
+    79.1
+   ],
+   "cap": 1.3,
+   "weight": 450
+  },
+  {
+   "text": "CV Note",
+   "at": [
+    22.8,
+    81.5
+   ],
+   "cap": 2.3,
+   "weight": 450,
+   "length": 11
+  },
+  {
+   "text": "CV Pitch",
+   "at": [
+    22.8,
+    87
+   ],
+   "cap": 2.3,
+   "weight": 450,
+   "length": 10.6
+  },
+  {
+   "text": "CV V/V",
+   "at": [
+    21.6,
+    100.4
+   ],
+   "cap": 2.3,
+   "weight": 450,
+   "length": 8.8
+  },
+  {
+   "text": "CV Ctr.",
+   "at": [
+    21.6,
+    113.8
+   ],
+   "cap": 2.3,
+   "weight": 450,
+   "length": 8.4
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ },
+ "leds": [
+  {
+   "x": 22,
+   "y": 59.8,
+   "d": 3,
+   "color": "$led",
+   "lit": false
+  }
+ ]
+}
