@@ -120,6 +120,7 @@ export function usePatchesSheet(workbench: Workbench, planner: Planner | null) {
     {
       id: 'planning.patches',
       title: 'Saved patches',
+      detail: 'Other cablings for this rack',
       words: 'open load library presets',
       group: 'Plan',
       keys: ['o'],

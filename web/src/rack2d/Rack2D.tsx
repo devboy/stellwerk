@@ -148,7 +148,6 @@ export function Rack2D(props: Rack2DProps) {
     }
     const picked = pick(event),
       at = onRack(event);
-    desk?.onDeskPoint(picked.target.on === 'desk' ? picked.target.at : null);
     props.onPoint({
       target: picked.target.on === 'desk' ? { on: 'nothing' } : picked.target,
       gripOn(id) {

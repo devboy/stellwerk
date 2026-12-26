@@ -3,6 +3,7 @@ import { emphasise, REST_MS, type PointedAt } from '../../views/cableEmphasis.ts
 import type { SceneProps } from '../../views/scene.ts';
 import { stageLight, type StageSituation } from '../../views/stageLight.ts';
 import { UNREADY_ROOM } from '../../design/arrival.ts';
+import { LIT } from '../../design/scene.ts';
 import { createArrival } from '../arrival.ts';
 import { createAttention } from '../attention.ts';
 import { attentionFor } from '../attentionFor.ts';
@@ -93,7 +94,7 @@ export function createLook({
       closeUp: staged ? { object: model.object, bounds: staged } : null,
       panelOf: id => model.panels.get(id),
     });
-    return attention.show(views.relight({ ...lit, places: [...lit.places, ...overlay.lit()] }));
+    return attention.show(views.relight({ ...lit, places: [...lit.places, ...overlay.lit(LIT.plain)] }));
   };
   const atRest = ({ dusk, ...situation }: StageSituation): StageSituation => ({
     ...situation,

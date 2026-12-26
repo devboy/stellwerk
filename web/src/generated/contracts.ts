@@ -27,7 +27,7 @@ export type Port = {
   sleeveColor?: string;
   turnDeg?: number;
   nutColor?: string;
-  socket?: string;
+  socket?: 'din' | 'din-ring' | '6.35' | 'rca' | 'xlr' | 'combo' | 'bnc' | 'usb-a' | 'usb-b' | 'usb-c' | 'usb-mini' | 'usb-micro' | 'hdmi' | 'toslink';
   kept?: boolean;
 };
 export type PhysicalBinding = {
@@ -519,19 +519,10 @@ export type VersionCopy = {
   link?: string;
   member?: string;
 };
-export type DeskSize = {
-  widthMm: number;
-  depthMm: number;
-};
-export type Support = {
-  heightMm: number;
-  tiltDeg: number;
-};
 export type Place = {
   x: number;
   z: number;
   turn?: number;
-  support?: Support;
 };
 export type Thing = {
   id: string;
@@ -556,8 +547,6 @@ export type DeskCable = {
 export type Desk = {
   format: number;
   id: string;
-  name?: string;
-  size?: DeskSize;
   things: Thing[];
   cables: DeskCable[];
 };
@@ -602,12 +591,6 @@ export type StyleCable = {
   color?: string;
   annotation?: string;
 };
-export type RenameDesk = {
-  name: string;
-};
-export type ResizeDesk = {
-  size?: DeskSize;
-};
 export type DeskOp = {
   put?: PutThing;
   place?: PlaceThing;
@@ -617,8 +600,6 @@ export type DeskOp = {
   connect?: ConnectCable;
   disconnect?: DisconnectCable;
   style?: StyleCable;
-  rename?: RenameDesk;
-  resize?: ResizeDesk;
 };
 export type DeskChange = {
   id: string;
@@ -715,6 +696,17 @@ export type PageFolder = {
 export type ArchiveUpload = {
   archive: Blob;
 };
+export type FileUpload = {
+  file: Blob;
+};
+export type FileIdentity = {
+  kind: 'rack' | 'desk' | 'everything' | 'project' | 'modulargrid' | 'modules' | 'picture' | 'newer' | 'broken' | 'unknown';
+  name?: string;
+  savedAt?: string;
+  racks?: number;
+  devices?: number;
+  modules?: number;
+};
 export type FileLook = {
   file: Blob;
   target: string;
@@ -800,6 +792,7 @@ export type Operations = {
   saveEverything(signal?: AbortSignal): Promise<SavedFile>;
   openEverything(request: ArchiveUpload, signal?: AbortSignal): Promise<void>;
   undoOpening(signal?: AbortSignal): Promise<void>;
+  identifyFile(request: FileUpload, signal?: AbortSignal): Promise<FileIdentity>;
   saveRackFile(request: RackQuery, signal?: AbortSignal): Promise<SavedFile>;
   readRackFile(request: FileLook, signal?: AbortSignal): Promise<FileContent>;
   openRackFile(request: FileOpening, signal?: AbortSignal): Promise<PlanningState>;
@@ -887,6 +880,7 @@ export const wires: Record<OperationName, Wire> = {
   saveEverything: { method: 'GET', path: 'everything', fields: {  }, blobs: [], reply: 'file' },
   openEverything: { method: 'POST', path: 'everything', fields: { archive: 'part,archive' }, blobs: ['archive'], reply: 'none', changes: true },
   undoOpening: { method: 'POST', path: 'everything/undo', fields: {  }, blobs: [], reply: 'none', changes: true },
+  identifyFile: { method: 'POST', path: 'file', fields: { file: 'part,file' }, blobs: ['file'], reply: 'json' },
   saveRackFile: { method: 'POST', path: 'rack-file', fields: { rack: 'rack' }, blobs: [], reply: 'file' },
   readRackFile: { method: 'POST', path: 'rack-file/read', fields: { file: 'part,file', target: 'part,target', member: 'part,member' }, blobs: ['file'], reply: 'json' },
   openRackFile: { method: 'POST', path: 'rack-file/open', fields: { revision: 'revision', file: 'part,file', as: 'part,as', target: 'part,target', member: 'part,member' }, blobs: ['file'], reply: 'json', body: 'workspace', revision: true, changes: true },
@@ -927,6 +921,7 @@ export function operationsOver(invoke: (operation: OperationName, request: objec
     saveEverything: (signal) => invoke('saveEverything', {}, signal) as Promise<SavedFile>,
     openEverything: (request, signal) => invoke('openEverything', request, signal) as Promise<void>,
     undoOpening: (signal) => invoke('undoOpening', {}, signal) as Promise<void>,
+    identifyFile: (request, signal) => invoke('identifyFile', request, signal) as Promise<FileIdentity>,
     saveRackFile: (request, signal) => invoke('saveRackFile', request, signal) as Promise<SavedFile>,
     readRackFile: (request, signal) => invoke('readRackFile', request, signal) as Promise<FileContent>,
     openRackFile: (request, signal) => invoke('openRackFile', request, signal) as Promise<PlanningState>,

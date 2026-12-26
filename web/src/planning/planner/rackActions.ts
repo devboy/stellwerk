@@ -1,5 +1,6 @@
 import { backend } from '../../backend';
-import { asHere, deskOps, emptyDesk } from '../../model/desk/arrival';
+import { asHere, deskOps } from '../../model/desk/arrival';
+import { emptyDesk, ownDeskId } from '../../model/desk/ownDesk';
 import type { Project, RackVersion } from '../../generated/contracts';
 import { sameContent } from '../../model/preserveProjectReferences';
 import { download } from '../../workbench/fileActions';
@@ -106,11 +107,10 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
       });
       return made;
     },
-    saveRackFile: () =>
+    saveRackFile: called =>
       attempt(async () => {
         await settle(openId);
-        const { name, content } = await backend().saveRackFile({ rack: rackOfVersion(openId) });
-        download(name, content);
+        const name = download(await backend().saveRackFile({ rack: rackOfVersion(openId) }), called);
         say(`${version(openId).name} is in ${name}`);
       }),
     receiveFile: (file, as, target) =>
@@ -174,7 +174,7 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
         }
         const [first] = here.values();
         // A desk that arrives keeps no id of its own: the first desk of everybody is called alike.
-        const own = `on-${first}`.slice(0, 64);
+        const own = ownDeskId(first!, []);
         await backend().changeDesk({
           id: crypto.randomUUID(),
           desk: own,

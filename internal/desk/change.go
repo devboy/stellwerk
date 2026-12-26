@@ -25,8 +25,6 @@ type DeskOp struct {
 	Connect    *ConnectCable    `json:"connect,omitempty"`
 	Disconnect *DisconnectCable `json:"disconnect,omitempty"`
 	Style      *StyleCable      `json:"style,omitempty"`
-	Rename     *RenameDesk      `json:"rename,omitempty"`
-	Resize     *ResizeDesk      `json:"resize,omitempty"`
 }
 
 // PutThing puts a thing on the desk, with the cables it had if it comes back. At is its index among the things; without
@@ -76,15 +74,6 @@ type StyleCable struct {
 	Annotation string `json:"annotation,omitempty"`
 }
 
-type RenameDesk struct {
-	Name string `json:"name"`
-}
-
-// ResizeDesk without a size lets the desk be as large as its things need.
-type ResizeDesk struct {
-	Size *DeskSize `json:"size,omitempty"`
-}
-
 // step is one operation. It changes the desk it is given and says what takes that back.
 type step interface {
 	apply(*Desk) (DeskOp, error)
@@ -105,8 +94,6 @@ func (o DeskOp) step() (step, error) {
 	add(o.Connect != nil, o.Connect)
 	add(o.Disconnect != nil, o.Disconnect)
 	add(o.Style != nil, o.Style)
-	add(o.Rename != nil, o.Rename)
-	add(o.Resize != nil, o.Resize)
 	if len(found) != 1 {
 		return nil, fmt.Errorf("an operation does one thing, not %d", len(found))
 	}
@@ -121,12 +108,6 @@ func (d Desk) build() []DeskOp {
 	}
 	for _, cable := range d.Cables {
 		ops = append(ops, DeskOp{Connect: &ConnectCable{Cable: cable}})
-	}
-	if d.Name != "" {
-		ops = append(ops, DeskOp{Rename: &RenameDesk{d.Name}})
-	}
-	if d.Size != nil {
-		ops = append(ops, DeskOp{Resize: &ResizeDesk{d.Size}})
 	}
 	return ops
 }
@@ -286,16 +267,4 @@ func (o StyleCable) apply(d *Desk) (DeskOp, error) {
 	back := StyleCable{o.Cable, cable.Color, cable.Annotation}
 	cable.Color, cable.Annotation = o.Color, o.Annotation
 	return DeskOp{Style: &back}, nil
-}
-
-func (o RenameDesk) apply(d *Desk) (DeskOp, error) {
-	before := d.Name
-	d.Name = o.Name
-	return DeskOp{Rename: &RenameDesk{before}}, nil
-}
-
-func (o ResizeDesk) apply(d *Desk) (DeskOp, error) {
-	before := d.Size
-	d.Size = o.Size
-	return DeskOp{Resize: &ResizeDesk{before}}, nil
 }

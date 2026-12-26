@@ -56,7 +56,7 @@ export function LinkShare({ workbench }: { workbench: Workbench }) {
   const saveFile = async () => {
     try {
       const { name, content } = desk ? await backend().saveDeskFile({ desk }) : await backend().exportRack({ rack });
-      download(name, content);
+      download({ name, content });
     } catch (cause) {
       setProblem(cause instanceof Error ? cause.message : String(cause));
     }

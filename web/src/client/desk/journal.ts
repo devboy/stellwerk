@@ -28,42 +28,64 @@ export type KeptStacks = { read(): Promise<Stacks | null>; keep(stacks: Stacks):
 const NOTHING: Outcome = { done: false };
 const other = (way: Way): Way => (way === 'undo' ? 'redo' : 'undo');
 
-export function createJournal(document: (id: string) => Promise<Undoable | null>, kept?: KeptStacks) {
+type Refusal = { why: string; forGood: boolean };
+
+/** The documents that are gone for now, such as a deleted rack: nothing of them can be saved. */
+export type Gone = () => Promise<ReadonlySet<string>>;
+
+export function createJournal(
+  document: (id: string) => Promise<Undoable | null>,
+  kept?: KeptStacks,
+  gone: Gone = async () => new Set(),
+) {
   let stacks: Stacks = { undo: [], redo: [], recorded: false };
   const read = async () => {
     stacks = (await kept?.read()) ?? stacks;
   };
   const keep = () => kept?.keep(stacks);
 
-  /** Why a step of several parts cannot be taken as a whole, or null. */
-  async function whyNot(way: Way, parts: readonly Part[], documents: readonly (Undoable | null)[]) {
+  /** Why a step of several parts cannot be taken as a whole, or null. For good, if waiting does not help. */
+  async function whyNot(
+    way: Way,
+    parts: readonly Part[],
+    documents: readonly (Undoable | null)[],
+    away: ReadonlySet<string>,
+  ): Promise<Refusal | null> {
+    if (parts.some(({ id }) => away.has(id)))
+      return { why: 'A rack of this step was deleted, so nothing was changed', forGood: true };
     for (const [index, part] of parts.entries()) {
       const held = documents[index];
-      if (!held) return 'A part of this step is gone, so nothing was changed';
+      if (!held) return { why: 'A part of this step is gone, so nothing was changed', forGood: false };
       const why = await held.obstacle();
-      if (why) return why;
+      if (why) return { why, forGood: false };
       if (!held.has(way) || held.revision() !== (way === 'undo' ? part.to : part.from))
-        return `${held.name()} was changed elsewhere since, so nothing was changed`;
+        return { why: `${held.name()} was changed elsewhere since, so nothing was changed`, forGood: true };
     }
     return null;
   }
 
   /**
-   * The step that is next that way. Without one on record, the document at hand takes one of its own: from before the
-   * page was loaded, or before it came to the desk. `alone` is a document that shares no desk.
+   * The step that is next that way, and where it is listed. Without one on record, the document at hand takes one of its
+   * own: from before the page was loaded, or before it came to the desk. `alone` is a document that shares no desk. A
+   * step of one document that is gone for now is passed over, and is next again once that is back.
    */
   async function next(way: Way, atHand: string, alone: boolean) {
     await read();
-    for (;;) {
-      const listed = stacks[way].at(-1);
+    const away = await gone();
+    for (let at = stacks[way].length - 1; ; at--) {
+      const listed = stacks[way][at];
       // After something new nothing of the desk can be made again, whatever a document still holds.
       if (!listed && way === 'redo' && stacks.recorded && !alone) return null;
       const parts = listed ?? [{ id: atHand, from: undefined, to: undefined }];
-      const documents = await Promise.all(parts.map(({ id }) => document(id)));
+      if (parts.length === 1 && away.has(parts[0]!.id)) {
+        if (!listed) return null;
+        continue;
+      }
+      const documents = await Promise.all(parts.map(({ id }) => (away.has(id) ? null : document(id))));
       // A step of one part whose history is gone, as after a change elsewhere, is past.
-      if (parts.length > 1 || documents[0]?.has(way)) return { parts, documents, listed: !!listed };
+      if (parts.length > 1 || documents[0]?.has(way)) return { parts, documents, away, at: listed ? at : null };
       if (!listed) return null;
-      stacks[way].pop();
+      stacks[way].splice(at, 1);
     }
   }
 
@@ -85,10 +107,17 @@ export function createJournal(document: (id: string) => Promise<Undoable | null>
     async step(way: Way, atHand: string, alone: boolean): Promise<Outcome> {
       const found = await next(way, atHand, alone);
       if (!found) return NOTHING;
-      const { parts, documents, listed } = found;
+      const { parts, documents, away, at } = found;
       if (parts.length > 1) {
-        const refused = await whyNot(way, parts, documents);
-        if (refused) return { ...NOTHING, refused };
+        const refusal = await whyNot(way, parts, documents, away);
+        if (refusal) {
+          // It can never be taken: the next time goes further back.
+          if (refusal.forGood && at !== null) {
+            stacks[way].splice(at, 1);
+            await keep();
+          }
+          return { ...NOTHING, refused: refusal.why };
+        }
       }
       const order = way === 'undo' ? [...parts.keys()].reverse() : [...parts.keys()];
       const marks = [...parts],
@@ -109,7 +138,7 @@ export function createJournal(document: (id: string) => Promise<Undoable | null>
           ...(way === 'undo' ? { from: after, to: before } : { from: before, to: after }),
         };
       }
-      if (listed) stacks[way].pop();
+      if (at !== null) stacks[way].splice(at, 1);
       stacks[other(way)].push(marks);
       await keep();
       return { done: true };

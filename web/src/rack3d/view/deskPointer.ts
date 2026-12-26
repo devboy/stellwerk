@@ -1,11 +1,13 @@
 import * as THREE from 'three';
 import { SPEAKERS, type Endpoint } from '../../generated/contracts.ts';
+import { BACK_HOLD, holdBack, NO_BACK, outsideOf, type BackHold, type BackPointer } from '../../model/desk/backHold.ts';
 import { scaled } from '../../design/scale.ts';
 import type { DeskScene, DeskTarget } from '../../views/desk.ts';
 import type { Turn } from '../../views/rackGesture.ts';
 import { pickCables, type PickCable } from '../cablePicker.ts';
 import type { CableLayer } from '../cableLayer.ts';
 import type { CameraRig } from '../cameraRig.ts';
+import { backReach } from '../desk/backReach.ts';
 import type { DeskOverlay } from '../desk/overlay.ts';
 import { createPicker, type Picker, type PickPanel } from '../picker.ts';
 import { scoped, unscoped } from '../../model/desk/ends.ts';
@@ -48,6 +50,10 @@ export type DeskPointerParts = {
 export type DeskPointer = {
   /** Things stand elsewhere or are others now. World matrices must be current. */
   refresh(): void;
+  /**
+   * The pointer moved, or a finger came down: folds up the back it asks for. Returns whether one came up just now.
+   */
+  follow(at: { x: number; y: number }, ray: THREE.Ray): boolean;
   /**
    * A jack or plug of the desk for the press the rack is following: a plug to drag out with an empty hand, or where a
    * dragged cable could go. `snap` is the jack the cable in hand is drawn to.
@@ -183,8 +189,69 @@ export function createDeskPointer({
     if (!target && !pointing) return;
     pointing = !!target;
     if (target) leftRack();
-    desk()?.onDeskPoint(target);
   };
+  let back: BackHold = NO_BACK,
+    held = false,
+    wait: number | undefined,
+    /** A finger that only raised a back has not clicked anything. */
+    onlyRaised = false;
+  const projected = new THREE.Vector3();
+  const tell = (next: BackHold) => {
+    const came = next.up !== back.up;
+    back = next;
+    if (came) desk()?.onRaiseBack(next.up);
+    return came && next.up !== null;
+  };
+  const lower = () => {
+    window.clearTimeout(wait);
+    tell(NO_BACK);
+  };
+  const follow = (at: { x: number; y: number }, ray: THREE.Ray): boolean => {
+    const shown = desk();
+    if (!shown || shown.inHand) return false;
+    const holds = cableInHand();
+    // A cable that is plugged in or put back lets the back down.
+    if (held && !holds) lower();
+    held = holds;
+    const bounds = canvas.getBoundingClientRect(),
+      toScreen = (point: THREE.Vector3) => {
+        projected.copy(point).applyMatrix4(overlay.object.matrixWorld).project(rig.camera);
+        return {
+          x: bounds.left + ((projected.x + 1) / 2) * bounds.width,
+          y: bounds.top + ((1 - projected.y) / 2) * bounds.height,
+        };
+      };
+    const reaches = shown.things.flatMap(thing => (thing.kind === 'gear' ? [backReach(thing, toScreen)] : []));
+    const found = hit(ray)?.target,
+      up = reaches.find(({ thing }) => thing === back.up);
+    const over = (): BackPointer['over'] => {
+      // The back stands in front of all that is behind it.
+      if (up && !outsideOf(up.plate, at)) return { thing: up.thing };
+      if (found && 'thing' in found && found.thing !== SPEAKERS) return { thing: found.thing };
+      const rack = picker.pick(ray, reach(), 'jacks');
+      return rack.site ? 'jack' : rack.surface ? 'rack' : null;
+    };
+    const cable =
+      found && (found.on === 'cable' || found.on === 'plug')
+        ? shown.cables.find(({ id }) => id === found.cable)
+        : undefined;
+    const came = tell(
+      holdBack(
+        back,
+        reaches,
+        { at, over: over(), cableTo: cable ? [cable.from.thing, cable.to.thing] : [], holds },
+        performance.now(),
+      ),
+    );
+    window.clearTimeout(wait);
+    if (back.outside !== null) {
+      // The pointer may rest from here on.
+      const resting = ray.clone();
+      wait = window.setTimeout(() => follow(at, resting), back.outside + BACK_HOLD.outsideMs - performance.now() + 1);
+    }
+    return came;
+  };
+
   const jackOf = (shown: DeskScene, target: DeskTarget) =>
     target.on === 'jack' ? endpointOf({ ...target, port: target.id }, shown.atHand) : null;
 
@@ -194,11 +261,17 @@ export function createDeskPointer({
   };
 
   return {
+    follow(at, ray) {
+      // While the view is turned, what the pointer is on changes without it having gone anywhere.
+      if (press?.dragged) return false;
+      const came = follow(at, ray);
+      onlyRaised = came;
+      return came;
+    },
     under(ray, dragged) {
       const shown = desk();
       if (!shown) return null;
       const found = hit(ray);
-      // Over a device its back folds up, as when the pointer is only there.
       if (dragged) point(found?.target ?? null);
       if (!found) return null;
       const { target } = found;
@@ -206,6 +279,10 @@ export function createDeskPointer({
       return { target, snap: jackOf(shown, target) };
     },
     refresh() {
+      if (held && !cableInHand()) {
+        held = false;
+        lower();
+      }
       const shown = desk(),
         hand = things.hand(),
         panels: PickPanel[] = [];
@@ -281,7 +358,8 @@ export function createDeskPointer({
             return false;
           }
           if (event.pointerId !== press.pointerId) return true;
-          if (!press.dragged) shown.onDeskClick(press.target, event.shiftKey);
+          const raising = event.pointerType === 'touch' && onlyRaised && press.target.on === 'thing';
+          if (!press.dragged && !raising) shown.onDeskClick(press.target, event.shiftKey);
           press.turn?.[press.dragged ? 'end' : 'cancel']();
           release();
           return true;
@@ -292,6 +370,7 @@ export function createDeskPointer({
           release();
           return true;
         case 'pointerleave':
+          // Over what lies on the picture the pointer is still where it was; a back that is up stays.
           if (!press) point(null);
           return false;
         default:

@@ -44,13 +44,20 @@ async function desk() {
   const documents = new Map<string, ReturnType<typeof fake>>(),
     refusals: string[] = [];
   const at = (id: string) => documents.get(id) ?? documents.set(id, fake(id)).get(id)!;
-  const trouble = { last: '' };
-  const hub = createHub({ create: at, warm: 4, refuse: why => refusals.push(why), trouble: () => trouble.last });
+  const trouble = { last: '' },
+    deleted = new Set<string>();
+  const hub = createHub({
+    create: at,
+    warm: 4,
+    refuse: why => refusals.push(why),
+    trouble: () => trouble.last,
+    gone: async () => deleted,
+  });
   hub.share('desk/1', ['desk/1', 'low', 'high']);
   await hub.take('low');
   const set = (id: string, value: string) => ({ id, make: (document: ReturnType<typeof fake>) => document.set(value) });
   const values = () => ['desk/1', 'low', 'high'].map(id => at(id).value());
-  return { hub, at, set, values, refusals, trouble };
+  return { hub, at, set, values, refusals, trouble, deleted };
 }
 
 test('on a desk steps are taken back in the order they were made, whichever document is at hand', async () => {
@@ -89,23 +96,54 @@ test('a step of two parts is one step', async () => {
   assert.deepEqual(values(), ['replugged', '', 'newer']);
 });
 
-test('nothing is taken back if one part was changed elsewhere or cannot be saved, and it says why', async () => {
+test('nothing is taken back if one part cannot be saved, and it says why', async () => {
   const { hub, at, set, values, refusals } = await desk();
   await hub.together([set('high', 'newer'), set('desk/1', 'replugged')]);
-  at('high').elsewhere('theirs');
-  assert.equal(await hub.step('undo'), false);
-  assert.deepEqual(values(), ['replugged', '', 'theirs']);
-  at('high').elsewhere('newer');
   // The rack is taken back after the desk; its failure brings the desk's part back.
   at('high').broken = true;
   assert.equal(await hub.step('undo'), false);
   assert.deepEqual(values(), ['replugged', '', 'newer']);
-  assert.deepEqual(refusals, [
-    'high was changed elsewhere since, so nothing was changed',
-    'high could not be saved, so nothing was changed',
-  ]);
+  assert.deepEqual(refusals, ['high could not be saved, so nothing was changed']);
   at('high').broken = false;
   assert.equal(await hub.step('undo'), true);
+});
+
+test('a step of which one part was changed elsewhere is said once, and the next one goes further back', async () => {
+  const { hub, at, set, values, refusals } = await desk();
+  await hub.together([set('low', 'a')]);
+  await hub.together([set('high', 'newer'), set('desk/1', 'replugged')]);
+  at('high').elsewhere('theirs');
+  assert.equal(await hub.step('undo'), false);
+  assert.deepEqual(values(), ['replugged', 'a', 'theirs']);
+  assert.deepEqual(refusals, ['high was changed elsewhere since, so nothing was changed']);
+  assert.equal(await hub.step('undo'), true);
+  assert.deepEqual(values(), ['replugged', '', 'theirs']);
+});
+
+test('a deleted rack is passed over without being saved, and is next again once it is back', async () => {
+  const { hub, at, set, values, deleted } = await desk();
+  await hub.together([set('low', 'a')]);
+  await hub.together([set('high', 'b')]);
+  deleted.add('high');
+  at('high').broken = true;
+  assert.equal(await hub.step('undo'), true);
+  assert.deepEqual(values(), ['', '', 'b']);
+  assert.equal(await hub.step('undo'), false);
+  deleted.clear();
+  at('high').broken = false;
+  assert.equal(await hub.step('undo'), true);
+  assert.deepEqual(values(), ['', '', '']);
+});
+
+test('a step of two parts with a deleted rack is refused once and leaves the older ones reachable', async () => {
+  const { hub, set, values, refusals, deleted } = await desk();
+  await hub.together([set('low', 'a')]);
+  await hub.together([set('high', 'newer'), set('desk/1', 'replugged')]);
+  deleted.add('high');
+  assert.equal(await hub.step('undo'), false);
+  assert.deepEqual(refusals, ['A rack of this step was deleted, so nothing was changed']);
+  assert.equal(await hub.step('undo'), true);
+  assert.deepEqual(values(), ['replugged', '', 'newer']);
 });
 
 test('a step whose second part cannot be made leaves nothing behind', async () => {

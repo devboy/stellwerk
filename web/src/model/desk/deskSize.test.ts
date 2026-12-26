@@ -1,15 +1,25 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { deskFor, deskUnder } from './deskSize.ts';
+import { deskHolds, deskUnder } from './deskSize.ts';
+import { cornersOf, outlinesAt, rectAround } from './outline.ts';
 
-test('a set size keeps the first thing in the middle with the room behind it that a grown desk gives', () => {
-  const first = { minX: 100, maxX: 700, minZ: -200, maxZ: 200 },
-    grown = deskFor(first, [], 400);
-  assert.deepEqual(deskUnder(first, [], null), grown);
-  assert.deepEqual(deskUnder(first, [], { widthMm: 2400, depthMm: 1000 }), {
-    minX: -800,
-    maxX: 1600,
-    minZ: grown.minZ,
-    maxZ: grown.minZ + 1000,
-  });
+const rack = { size: { width: 600, depth: 400 }, beside: { minX: 320, maxX: 520, minZ: 0, maxZ: 150 } };
+
+test('the desk has its middle at the first thing, wherever that is', () => {
+  const at = (x: number) => deskUnder(outlinesAt({ ...rack, beside: null }, { x, z: 0 }));
+  assert.equal(at(400).minX - at(0).minX, 400);
+  assert.equal(at(400).maxX - at(0).maxX, 400);
+});
+
+test('what lies beside a rack turns with it and takes its part of the desk', () => {
+  const [, strip] = outlinesAt(rack, { x: 100, z: 0, turn: 12 }),
+    { minX, maxX } = rectAround(strip!);
+  assert.deepEqual([Math.round(minX), Math.round(maxX)], [100 - 520, 100 - 320]);
+  const first = outlinesAt({ ...rack, beside: null }, { x: 0, z: 0 }),
+    far = { x: 1100, z: 0 };
+  assert.ok(
+    deskUnder([...first, ...outlinesAt(rack, far)]).maxX >
+      deskUnder([...first, ...outlinesAt({ ...rack, beside: null }, far)]).maxX,
+  );
+  assert.ok(deskHolds(first) && !deskHolds([...first, cornersOf({ minX: 3000, maxX: 3400, minZ: 0, maxZ: 100 })]));
 });

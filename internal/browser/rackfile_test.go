@@ -256,3 +256,39 @@ func TestEverythingKeepsTheOldFormatUntilThereIsAPassport(t *testing.T) {
 		t.Fatalf("%+v", found)
 	}
 }
+
+// What a file is, is told by what is in it: nothing here goes by a name.
+func TestAFileIsKnownByWhatIsInIt(t *testing.T) {
+	core, k := withGear(t), newKept()
+	laidOut(t, core, k)
+	saved := func(operation string, request any) []byte {
+		return must[contract.File](t, core, k, operation, request, nil).Content
+	}
+	rack := saveFile(t, core, k, "")
+	said := func(file []byte) contract.FileIdentity {
+		found := must[contract.FileIdentity](t, core, k, "identifyFile", contract.FileUpload{}, map[string][]byte{"file": file})
+		found.SavedAt, found.Name = "", ""
+		return found
+	}
+	for what, is := range map[string]struct {
+		file []byte
+		want contract.FileIdentity
+	}{
+		"a rack":     {rack, contract.FileIdentity{Kind: contract.FoundRack, Modules: 1}},
+		"a desk":     {saved("saveDeskFile", contract.DeskQuery{Desk: "d"}), contract.FileIdentity{Kind: contract.FoundDesk, Racks: 2, Devices: 1}},
+		"everything": {saved("saveEverything", contract.None{}), contract.FileIdentity{Kind: contract.FoundEverything, Racks: 2}},
+		"a project":  {saved("exportRack", contract.RackQuery{}), contract.FileIdentity{Kind: contract.FoundProject, Modules: 1}},
+		"modules":    {saved("exportModules", contract.ModuleExport{DefinitionIDs: []string{"maker/module"}}), contract.FileIdentity{Kind: contract.FoundModules, Modules: 1}},
+		"newer": {rewritten(t, rack, func(manifest []byte) []byte {
+			return bytes.Replace(manifest, []byte(`"format":2`), []byte(`"format":99`), 1)
+		}), contract.FileIdentity{Kind: contract.FoundNewer}},
+		"cut short":    {rack[:len(rack)/2], contract.FileIdentity{Kind: contract.FoundBroken}},
+		"a data sheet": {[]byte("ModulesRack.row,ModulesRack.col,Module.name,Module.te,Module.current5v,Module.current_plus,Module.current_min,Module.depth,Module.is_passive,Module.vendor_id,Module.id,Module.Vendor.name\n1,1,Module,8,0,0,0,20,0,1,2,Maker\n"), contract.FileIdentity{Kind: contract.FoundModularGrid, Modules: 1}},
+		"a picture":    {uploaded(t), contract.FileIdentity{Kind: contract.FoundPicture}},
+		"a letter":     {[]byte("Dear friend, here is my rack."), contract.FileIdentity{Kind: contract.FoundUnknown}},
+	} {
+		if found := said(is.file); found != is.want {
+			t.Errorf("%s: %+v", what, found)
+		}
+	}
+}

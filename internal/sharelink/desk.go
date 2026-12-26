@@ -34,7 +34,7 @@ func IsDesk(code string) bool { return strings.HasPrefix(code, fmt.Sprintf("%d."
 // EncodeDesk writes a desk as the code of a link. racks are those it names, by these names. Gear goes by its name only:
 // whoever opens the link has it from the page.
 func EncodeDesk(d desk.Desk, racks map[string]project.Project, published library.Library, notes bool) (code string, standIns []string, err error) {
-	out := table{Desk: desk.Desk{Format: d.Format, ID: linkedDesk, Name: d.Name, Size: d.Size, Things: []desk.Thing{}, Cables: []desk.DeskCable{}}, Modules: []module{}, Racks: map[string]content{}}
+	out := table{Desk: desk.Desk{Format: d.Format, ID: linkedDesk, Things: []desk.Thing{}, Cables: []desk.DeskCable{}}, Modules: []module{}, Racks: map[string]content{}}
 	// Ids are made short: the ones here say nothing to anybody else.
 	things, names := map[string]string{desk.Speakers: desk.Speakers}, map[string]string{}
 	for i, thing := range d.Things {

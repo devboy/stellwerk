@@ -1,19 +1,10 @@
 /** Where the things of a desk are, in millimetres, and whether one fits where it is wanted. */
 import { DESK_GRID, type Gear, type Place, type Project, type Thing } from '../generated/contracts.ts';
 import type { DeskParts } from '../model/desk/cables.ts';
-import { fitsDesk } from '../model/desk/deskSize.ts';
+import { deskHolds } from '../model/desk/deskSize.ts';
 import { fits } from '../model/desk/fit.ts';
-import {
-  cornersOf,
-  outlineAt,
-  rectAround,
-  turnedPoint,
-  type Outline,
-  type Point,
-  type Rect,
-  type Size,
-} from '../model/desk/outline.ts';
-import { snapped, yawOf } from '../model/desk/place.ts';
+import { outlinesAt, type Footprint, type Point } from '../model/desk/outline.ts';
+import { snapped } from '../model/desk/place.ts';
 
 const STEP = DESK_GRID.stepMm;
 
@@ -23,10 +14,11 @@ export const inSteps = (place: Place): Place => ({ ...place, x: place.x / STEP, 
 
 export const placeAt = (place: Place, { x, z }: Point): Place => ({ ...place, x: snapped(x), z: snapped(z) });
 
-/** What a thing takes: itself about its middle, and for a rack the strip beside it, counted from that middle. */
-export type Footprint = { size: Size; beside: Rect | null };
-
 export type Standing = { thing: Thing; name: string; place: Place } & Footprint;
+
+/** The things that are there to see: a deleted rack keeps its place on the desk, unseen, unless it is at hand. */
+export const present = (things: readonly Thing[], atHand: string, deleted: ReadonlySet<string>): readonly Thing[] =>
+  things.filter(({ rack }) => !rack || rack === atHand || !deleted.has(rack));
 
 /** The things with what it takes to draw and measure them; one whose rack or gear is not there is left out. */
 export const standingOf = (
@@ -50,17 +42,7 @@ export const partsOf = (
   gear: ReadonlyMap<string, Gear>,
 ): DeskParts => ({ things, project: id => racks.get(id), gear: id => gear.get(id) });
 
-/** The thing itself first, then what lies beside it; both turn with it. */
-export function outlinesOf({ size, beside, place }: Pick<Standing, 'size' | 'beside' | 'place'>): Outline[] {
-  const own = outlineAt(size, place);
-  if (!beside) return [own];
-  const yaw = yawOf(place.turn);
-  const strip = cornersOf(beside).map(corner => {
-    const { x, z } = turnedPoint(corner, yaw);
-    return { x: x + place.x, z: z + place.z };
-  });
-  return [own, strip];
-}
+export const outlinesOf = ({ size, beside, place }: Standing) => outlinesAt({ size, beside }, place);
 
 /** What a new thing has to keep clear of: all of it, of which only a case hides what is behind. */
 export const obstaclesOf = (standing: readonly Standing[]) =>
@@ -78,6 +60,6 @@ export function whyNot(wanted: Standing, standing: readonly Standing[]): string 
   // The desk is measured from the first thing, also while that is the one being moved.
   const known = standing.some(({ thing }) => thing.id === wanted.thing.id),
     all = known ? standing.map(item => (item.thing.id === wanted.thing.id ? wanted : item)) : [...standing, wanted],
-    [first, ...rest] = all.flatMap(outlinesOf).map(rectAround);
-  return fitsDesk(first!, rest, (first!.minX + first!.maxX) / 2) ? null : 'The desk does not reach that far';
+    outlines = all.flatMap(outlinesOf);
+    return deskHolds(outlines) ? null : 'The desk does not reach that far';
 }

@@ -1,5 +1,5 @@
 /** A rack that was asked for from a desk, new or from a file, comes to stand on that desk. */
-import { newDeskOf, type TogetherStep } from '../client/desk/racks.ts';
+import type { TogetherStep } from '../client/desk/racks.ts';
 import type { Desk, DeskOp, Thing } from '../generated/contracts.ts';
 import { freePlace } from '../model/desk/freePlace.ts';
 import type { Size } from '../model/desk/outline.ts';
@@ -22,10 +22,13 @@ export function landing(from: Asked, rack: string, name: string, size: Size, id:
   const things: readonly Thing[] = from.desk?.things ?? [],
     alone = things.some(thing => thing.rack === from.rack)
       ? []
-      : from.standing.filter(item => item.thing.rack === from.rack).map(({ thing }) => ({ ...thing, id: id() }));
+      : // On a new desk it keeps the name it was shown under.
+        from.standing
+          .filter(item => item.thing.rack === from.rack)
+          .map(({ thing }) => (things.length ? { ...thing, id: id() } : thing));
   const put: Thing[] = [...alone, { id: id(), rack, place: inSteps(place) }];
   return {
-    desk: from.desk?.id ?? newDeskOf(from.rack),
+    desk: from.desk?.id ?? { ownOf: from.rack },
     title: `Added ${name}`,
     ops: put.map((thing): DeskOp => ({ put: { thing } })),
     members: [...things, ...put].flatMap(thing => thing.rack ?? []),

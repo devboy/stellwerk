@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import type { Feature, Workbench } from './api';
 import { FEATURES } from './features';
-import { useOpening } from './useOpening';
+import { useFiles } from '../files/useFiles';
 import type { useWorkbench } from './useWorkbench';
 
 /** What extends the workbench, and what of it the workbench has to know: what is locked and which patch is plugged in. */
@@ -14,6 +14,6 @@ export function useFeatures(
   useEffect(() => view.setLocked(locked), [locked]);
   const pluggedIn = features.find(feature => feature.patchName)?.patchName ?? null;
   useEffect(() => view.setPluggedIn(pluggedIn), [pluggedIn]);
-  const opening = useOpening(workbench, features);
-  return [...features, opening];
+  const files = useFiles(workbench, features);
+  return [...features, files];
 }

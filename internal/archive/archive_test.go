@@ -34,7 +34,7 @@ func TestOnlyAFileWithWhatOldVersionsCannotReadNeedsANewerReader(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		file, err := zipped.Open(manifest)
+		file, err := zipped.Open(Manifest)
 		if err != nil {
 			t.Fatal(err)
 		}

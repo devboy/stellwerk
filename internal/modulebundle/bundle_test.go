@@ -54,7 +54,7 @@ func TestRoundTripImagesAndCanonicalRegistration(t *testing.T) {
 	}
 	var manifestBytes []byte
 	for _, entry := range zr.File {
-		if entry.Name == manifestPath {
+		if entry.Name == ManifestPath {
 			f, e := entry.Open()
 			if e != nil {
 				t.Fatal(e)
@@ -262,7 +262,7 @@ func TestControlPhysicalTypeRoundTripsAndInvalidCombinationsReject(t *testing.T)
 			}
 			var archive bytes.Buffer
 			zw := zip.NewWriter(&archive)
-			if err := writeEntry(zw, manifestPath, manifestBytes); err != nil {
+			if err := writeEntry(zw, ManifestPath, manifestBytes); err != nil {
 				t.Fatal(err)
 			}
 			if err := zw.Close(); err != nil {
@@ -367,7 +367,7 @@ func TestDecodeRejectsAssetDigestMismatch(t *testing.T) {
 	}
 	var b bytes.Buffer
 	zw := zip.NewWriter(&b)
-	if err = writeEntry(zw, manifestPath, mb); err != nil {
+	if err = writeEntry(zw, ManifestPath, mb); err != nil {
 		t.Fatal(err)
 	}
 	if err = writeEntry(zw, "assets/"+sumGood, bad); err != nil {

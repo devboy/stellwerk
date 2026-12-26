@@ -1,6 +1,6 @@
 import { useImperativeHandle, useRef, type Ref } from 'react';
 import { deskUnder } from '../model/desk/deskSize.ts';
-import { middleOf, outlineAt, rectAround, sizeOf, type Outline } from '../model/desk/outline.ts';
+import { middleOf, outlinesAt, rectAround, sizeOf, type Outline } from '../model/desk/outline.ts';
 import type { DeskScene } from '../views/desk';
 
 const LINE_MM = 50;
@@ -22,12 +22,9 @@ type Props = { ref: Ref<Above>; desk: DeskScene; inHand: NonNullable<DeskScene['
  * It takes no pointer: presses and moves are those of the view below, which carries a thing as it carries modules.
  */
 export function DeskFromAbove({ ref, desk, inHand }: Props) {
-  const shapes = desk.things.map(thing => ({ thing, outline: outlineAt(thing.footprint, thing.place) }));
-  const [first, ...rest] = shapes.map(({ outline }) => rectAround(outline));
+  const shapes = desk.things.map(thing => ({ thing, outlines: outlinesAt(thing.footprint, thing.place) }));
   const surface = deskUnder(
-    first!,
-    rest.filter((_, index) => shapes[index + 1]!.thing.id !== inHand.thing),
-    desk.size,
+    shapes.filter(({ thing }) => thing.id !== inHand.thing).flatMap(({ outlines }) => outlines),
   );
   const view = {
     x: surface.minX - EDGE_MM,
@@ -75,8 +72,9 @@ export function DeskFromAbove({ ref, desk, inHand }: Props) {
       {/* The thing in hand lies over the others, with what is said about it. */}
       {[...shapes]
         .sort((a, b) => Number(a.thing.id === inHand.thing) - Number(b.thing.id === inHand.thing))
-        .map(({ thing, outline }) => {
-          const held = thing.id === inHand.thing,
+        .map(({ thing, outlines }) => {
+          const [outline] = outlines as [Outline],
+            held = thing.id === inHand.thing,
             middle = middleOf(rectAround(outline));
           return (
             <g
@@ -86,7 +84,9 @@ export function DeskFromAbove({ ref, desk, inHand }: Props) {
               data-fits={held ? inHand.fits : undefined}
               data-testid={`desk-above-${thing.id}`}
             >
-              <polygon points={corners(outline)} />
+              {outlines.map((taken, part) => (
+                <polygon key={part} points={corners(taken)} />
+              ))}
               {/* A small box gets a small name, so that it stays inside. */}
               <text
                 x={middle.x}

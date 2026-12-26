@@ -27,7 +27,7 @@ type Line struct {
 }
 
 var errNotARack = errors.New("This is not a rack as ModularGrid exports it to CSV.")
-var errDamaged = errors.New("This file is damaged: a line of it cannot be read.")
+var ErrDamaged = errors.New("This file is damaged: a line of it cannot be read.")
 
 // maxLines keeps a file that is no rack from filling the memory.
 const maxLines = 3000
@@ -63,7 +63,7 @@ func Read(data []byte) ([]Line, error) {
 			return lines, nil
 		}
 		if err != nil || len(record) != len(header) || len(lines) == maxLines {
-			return nil, errDamaged
+			return nil, ErrDamaged
 		}
 		line, err := readLine(func(name string) string {
 			if i, found := at[name]; found {
@@ -103,7 +103,7 @@ func readLine(field func(string) string) (Line, error) {
 		line.IsPassive = true
 	}
 	if !ok || line.Row < 1 || line.Row > 1000 || line.Row != math.Trunc(line.Row) || line.Col < 1 || line.HP <= 0 || line.HP > project.MaxRowHP || line.DepthMM > 1000 {
-		return line, errDamaged
+		return line, ErrDamaged
 	}
 	rail := func(value float64, has bool) *float64 {
 		if !has {

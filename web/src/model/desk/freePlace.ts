@@ -3,7 +3,7 @@
  * there, never where a rack would hide it. Once that is full, gear goes in front of the rack, and then anywhere.
  */
 import { DESK_GRID, DESK_LIMITS, type Place } from '../../generated/contracts.ts';
-import { fitsDesk } from './deskSize.ts';
+import { deskHolds } from './deskSize.ts';
 import { fits, GAP_MM } from './fit.ts';
 import { cornersOf, outlineAt, rectAround, type Outline, type Rect, type Size } from './outline.ts';
 import { snapped } from './place.ts';
@@ -113,13 +113,10 @@ const less = (a: readonly number[], b: readonly number[]) => {
 
 /** `standing` is all that is on the desk, the first thing first. Null when the largest desk has no room left. */
 export function freePlace(size: Size, tall: boolean, standing: readonly Standing[]): Place | null {
-  const [first, ...others] = standing.map(({ outline }) => outline);
+  const outlines = standing.map(({ outline }) => outline),
+    [first] = outlines;
   if (!first) return { x: 0, z: 0 };
-  const firstRect = rectAround(first),
-    otherRects = others.map(rectAround),
-    // The desk counts from the middle of the first thing, wherever that is.
-    centre = (firstRect.minX + firstRect.maxX) / 2;
-  const onDesk = (outline: Outline) => fitsDesk(firstRect, [...otherRects, rectAround(outline)], centre);
+  const onDesk = (outline: Outline) => deskHolds([...outlines, outline]);
   for (const rows of [rowsBeside, rowInFront]) {
     const place = compactPlace(size, tall, standing, rows, onDesk);
     if (place) return place;
