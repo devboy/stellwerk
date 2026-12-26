@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
+import { unscoped } from '../model/desk/ends.ts';
 import type { DeskCableView, DeskScene } from '../views/desk';
 import type { Bounds } from './camera';
-import { onThing, type JoinedDesk } from './board';
+import type { JoinedDesk } from './board';
 import { RackCables } from './cables';
 import { jackFinder } from './plugs';
 
@@ -101,17 +102,15 @@ function LooseCable({
 
 function DeskRings({ desk, joined: { project, modules } }: { desk: DeskScene; joined: JoinedDesk }) {
   const find = jackFinder(project, modules),
-    atHand = onThing(desk.atHand, '');
-  const rings = project.instances.flatMap(instance => {
-    const id = instance.id,
-      cut = id.indexOf('/'),
-      thing = desk.things.find(thing => thing.id === id.slice(0, cut));
-    if (!thing) return [];
-    const definition = project.definitions.find(definition => definition.id === id);
+    // The rack at hand rings its own while its own hand holds the cable.
+    ownRings = desk.cableInHand!.plugged?.thing === desk.atHand;
+  const rings = project.instances.flatMap(({ id, definitionId }) => {
+    const { thing: other, own } = unscoped(id),
+      thing = desk.things.find(thing => thing.id === (other ?? desk.atHand));
+    if (!thing || (!other && ownRings)) return [];
+    const definition = project.definitions.find(definition => definition.id === definitionId);
     return (definition?.ports ?? []).flatMap(({ id: port }) => {
-      const end = { thing: thing.id, instance: thing.kind === 'rack' ? id.slice(cut + 1) : undefined, port };
-      // The rack at hand rings its own while its own hand holds the cable.
-      if (id.startsWith(atHand) && desk.cableInHand!.plugged?.thing === desk.atHand) return [];
+      const end = { thing: thing.id, instance: thing.kind === 'rack' ? own : undefined, port };
       const place = desk.invites(end) && find({ instanceId: id, portId: port });
       if (!place) return [];
       const { at, scale } = place,

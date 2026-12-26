@@ -1,4 +1,5 @@
 import type { DeskEnd, Project } from '../generated/contracts';
+import { scoped } from '../model/desk/ends.ts';
 import { yawOf } from '../model/desk/place.ts';
 import { indexProject } from '../model/projectIndex.ts';
 import type { DeskScene, ThingView } from '../views/desk';
@@ -67,12 +68,9 @@ const movedGear = ({ parts, extent }: GearLayout, by: Point): GearLayout => ({
   parts: parts.map(part => ({ ...part, panel: moved(part.panel, by), plate: moved(part.plate, by) })),
 });
 
-/** A jack or module of a thing, as one id among all of the desk's. */
-export const onThing = (thing: string, id: string) => `${thing}/${id}`;
-
 /**
- * Every thing's modules under its name, so that what runs between things is drawn by the rules of the rack: cables,
- * plugs, rings and the cable in hand. A device's sides are two of its modules.
+ * The modules of every thing in one project, so that what runs between things is drawn by the rules of the rack: cables,
+ * plugs, rings and the cable in hand. A device's sides are modules of it.
  */
 export function joinedDesk(
   atHand: string,
@@ -83,24 +81,24 @@ export function joinedDesk(
   const definitions: Project['definitions'] = [],
     instances: Project['instances'] = [],
     modules = new Map<string, Bounds>();
-  const addRack = (thing: string, rack: Project, at: ReadonlyMap<string, Bounds>) => {
+  const addRack = (idOf: (instance: string) => string, rack: Project, at: ReadonlyMap<string, Bounds>) => {
     const { drawn } = indexProject(rack);
     for (const instance of rack.instances) {
       const definition = drawn(instance),
         bounds = at.get(instance.id);
       if (!definition || !bounds) continue;
-      const id = onThing(thing, instance.id);
+      const id = idOf(instance.id);
       definitions.push({ ...definition, id });
       instances.push({ ...instance, id, definitionId: id });
       modules.set(id, bounds);
     }
   };
-  addRack(atHand, project, places);
+  addRack(id => id, project, places);
   for (const other of others) {
-    if (other.kind === 'rack') addRack(other.thing.id, other.thing.project, other.layout.modules);
+    if (other.kind === 'rack') addRack(id => scoped(other.thing.id, id), other.thing.project, other.layout.modules);
     else
       for (const { definition, panel, side } of other.layout.parts) {
-        const id = onThing(other.thing.id, side);
+        const id = scoped(other.thing.id, side);
         definitions.push({ ...definition, id });
         instances.push({ id, definitionId: id, status: 'owned', values: { ...other.thing.values } });
         modules.set(id, panel);
@@ -113,7 +111,8 @@ export function joinedDesk(
       gear?.kind === 'gear'
         ? gear.layout.parts.find(({ definition }) => definition.ports.some(({ id }) => id === port))?.side
         : undefined;
-    return { instanceId: onThing(thing, instance ?? side ?? ''), portId: port };
+    const own = instance ?? side ?? '';
+    return { instanceId: thing === atHand ? own : scoped(thing, own), portId: port };
   };
   return {
     project: { ...project, definitions, instances, patch: { connections: [], paths: [] } } as Project,
