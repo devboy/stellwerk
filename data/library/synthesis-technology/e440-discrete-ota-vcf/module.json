@@ -126,7 +126,7 @@
       "bodyColor": "#151517",
       "grip": "scalloped",
       "flutes": 6,
-      "mark": "pip",
+      "mark": "stripe",
       "markColor": "#f2f2f0",
       "faceShare": 0.68
     },
@@ -142,7 +142,7 @@
       "bodyColor": "#151517",
       "grip": "scalloped",
       "flutes": 6,
-      "mark": "pip",
+      "mark": "stripe",
       "markColor": "#f2f2f0",
       "faceShare": 0.68
     },
@@ -158,7 +158,7 @@
       "bodyColor": "#151517",
       "grip": "scalloped",
       "flutes": 6,
-      "mark": "pip",
+      "mark": "stripe",
       "markColor": "#f2f2f0",
       "faceShare": 0.68
     },
@@ -174,7 +174,7 @@
       "bodyColor": "#151517",
       "grip": "scalloped",
       "flutes": 6,
-      "mark": "pip",
+      "mark": "stripe",
       "markColor": "#f2f2f0",
       "faceShare": 0.68,
       "min": -5,
@@ -193,7 +193,7 @@
       "bodyColor": "#151517",
       "grip": "scalloped",
       "flutes": 6,
-      "mark": "pip",
+      "mark": "stripe",
       "markColor": "#f2f2f0",
       "faceShare": 0.68
     }

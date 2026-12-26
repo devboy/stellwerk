@@ -73,6 +73,7 @@
       "label": "POLARITY",
       "xMm": 10.9,
       "yMm": 16.96,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -88,6 +89,7 @@
       "label": "PLAY MODE",
       "xMm": 90.8,
       "yMm": 16.96,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

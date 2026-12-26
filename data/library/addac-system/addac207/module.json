@@ -221,6 +221,7 @@
       "physicalType": "toggle",
       "xMm": 31.87,
       "yMm": 14.75,
+      "turnDeg": 31,
       "diameterMm": 7.6,
       "options": [
         "b",
@@ -237,6 +238,7 @@
       "physicalType": "toggle",
       "xMm": 45.07,
       "yMm": 14.75,
+      "turnDeg": 31,
       "diameterMm": 7.6,
       "options": [
         "MINOR",

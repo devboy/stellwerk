@@ -110,6 +110,7 @@
       "physicalType": "toggle",
       "diameterMm": 4.8,
       "nut": "round",
+      "nutColor": "#26251f",
       "options": [
         "Slow",
         "Fast"

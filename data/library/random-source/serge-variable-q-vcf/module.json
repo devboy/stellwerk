@@ -195,6 +195,7 @@
       "label": "HI / LO",
       "xMm": 15.3,
       "yMm": 109.9,
+      "turnDeg": 44,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

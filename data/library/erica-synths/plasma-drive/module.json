@@ -195,6 +195,7 @@
       "label": "EQ",
       "xMm": 8.1,
       "yMm": 93.6,
+      "turnDeg": 29,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -209,6 +210,7 @@
       "label": "OCT",
       "xMm": 21.3,
       "yMm": 93.6,
+      "turnDeg": 32,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

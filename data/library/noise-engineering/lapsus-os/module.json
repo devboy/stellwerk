@@ -164,6 +164,7 @@
       "label": "CH 1 Uni/Bi switch",
       "xMm": 6.038,
       "yMm": 71.245,
+      "turnDeg": 52,
       "kind": "switch",
       "options": [
         "Unipolar",
@@ -185,6 +186,7 @@
       "label": "CH 2 Uni/Bi switch",
       "xMm": 18.863,
       "yMm": 68.331,
+      "turnDeg": 4,
       "kind": "switch",
       "options": [
         "Unipolar",
@@ -206,6 +208,7 @@
       "label": "CH 3 Uni/Bi switch",
       "xMm": 31.646,
       "yMm": 71.245,
+      "turnDeg": 57,
       "kind": "switch",
       "options": [
         "Unipolar",
@@ -227,6 +230,7 @@
       "label": "CH 4 Uni/Bi switch",
       "xMm": 44.388,
       "yMm": 68.331,
+      "turnDeg": 4,
       "kind": "switch",
       "options": [
         "Unipolar",

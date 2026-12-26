@@ -1,6 +1,6 @@
 import { MAX_TEXT_BYTES, type Control } from '../generated/contracts.ts';
 
-/** Both angles of a selector or neither, clockwise and less than a full circle apart. */
+/** Both angles of a knob or selector or neither, clockwise and less than a full circle apart. */
 export function validSweep({ startDeg, endDeg }: Control): boolean {
   if (startDeg === undefined && endDeg === undefined) return true;
   return (

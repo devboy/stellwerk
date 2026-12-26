@@ -18,8 +18,8 @@
     {"match":["touchpoint:*","frequency","gainSwitch"],"unnamed":true}
   ],
   "leds": [
-    {"x":25.7,"y":13.9,"d":6.6,"color":"$lamp","lit":true},
-    {"x":45.5,"y":13.9,"d":6.6,"color":"$lamp","lit":true}
+    {"x":25.7,"y":13.9,"d":6.6,"shape":"lens","color":"$lamp","lit":true},
+    {"x":45.5,"y":13.9,"d":6.6,"shape":"lens","color":"$lamp","lit":true}
   ],
   "print": [
     {"ring":"touchDist2Out","r":4,"fill":"$socket"},

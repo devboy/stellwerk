@@ -198,6 +198,7 @@
       "label": "IN1 MODE",
       "xMm": 7.25,
       "yMm": 109.6,
+      "turnDeg": 31,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -213,6 +214,7 @@
       "label": "IN2 MODE",
       "xMm": 19.3,
       "yMm": 109.6,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
