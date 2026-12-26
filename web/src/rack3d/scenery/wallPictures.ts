@@ -5,8 +5,8 @@ import { baked, disposeMeshes, type SceneryPiece } from './sceneryParts.ts';
 import { createFrameFinishes, framed, printPaper } from './wallFrame.ts';
 import { frameSize, type PrintSize } from './frameSizes.ts';
 import { likeness, samePicture, type Likeness } from './pictureLikeness.ts';
-import { wallRow, type Hung } from './wallRow.ts';
-import { ABOVE_THE_CASE, NARROW } from './poster.ts';
+import { ALONE, FRONT_GROUP, PAIR_HEIGHT, wallRow, type Hung } from './wallRow.ts';
+import { listedInGroup } from '../../backend/wallPictures.ts';
 import { litAtTheWalls } from './wallLamps.ts';
 
 /** The group that holds the user's own pictures, so that what they publish can leave them out. */
@@ -20,12 +20,18 @@ const printSize = ({ width, height }: PrintSize, wanted?: number): PrintSize => 
   return { width: width * scale, height: height * scale };
 };
 
-type Picture = Hung & { frame: THREE.Group; name: string; own: boolean; seen: Likeness };
+type Picture = Hung & { frame: THREE.Group; name: string; own: boolean; seen?: Likeness };
 
 export type WallPictures = SceneryPiece & {
-  /** Keeps them on the line of the poster beside the rack in a picture of this aspect. Returns whether any moved. */
+  /** Hangs them for a picture of this aspect. Returns whether any moved. */
   shape(aspect: number): boolean;
 };
+
+/** A print of this height, its width by its proportions. */
+const ofHeight = ({ width, height }: PrintSize, wanted: number): PrintSize => ({
+  width: (width / height) * wanted,
+  height: wanted,
+});
 
 /**
  * A wall is not seen from behind, and neither is what hangs on it: it would float before the room once the camera is
@@ -44,7 +50,7 @@ function hiddenFromBehind(frame: THREE.Group) {
   });
 }
 
-/** The pictures of a list and of the user's folder, framed on the side walls, each under its picture light. */
+/** The poster of the first show, and the pictures of a list and of the user's folder, framed on the walls. */
 export function buildWallPictures(layout: WorkspaceLayout, assets: StudioAssets): WallPictures {
   const object = new THREE.Group();
   object.name = 'studio-wall-pictures';
@@ -52,19 +58,24 @@ export function buildWallPictures(layout: WorkspaceLayout, assets: StudioAssets)
   own.name = OWN_PICTURES;
   object.add(own);
   const finishes = createFrameFinishes();
-  /** By their place in the order. */
+  /** By their place in the order; the poster of the first show is the first. */
   const hung: Picture[] = [],
     leftOff = new Set<string>();
   let current = layout,
-    narrow = false;
+    narrow = false,
+    total = 1;
+  // With others of its group beside it, it and they are smaller.
+  const paired = listedInGroup(FRONT_GROUP);
 
   const place = () => {
     const arrived = hung.filter(Boolean);
     // A picture the user keeps that the list shows already hangs only once.
     const shown = arrived.filter(
-      (picture, index) => !picture.own || !arrived.slice(0, index).some(other => samePicture(other.seen, picture.seen)),
+      (picture, index) =>
+        !picture.own ||
+        !arrived.slice(0, index).some(other => other.seen && picture.seen && samePicture(other.seen, picture.seen)),
     );
-    const spots = wallRow(current, shown, narrow ? ABOVE_THE_CASE : undefined);
+    const spots = wallRow(current, shown, narrow);
     for (const picture of arrived) {
       const spot = spots[shown.indexOf(picture)];
       picture.frame.visible = !!spot;
@@ -73,34 +84,50 @@ export function buildWallPictures(layout: WorkspaceLayout, assets: StudioAssets)
       picture.frame.rotation.y = spot.turn;
     }
     // Said once all have arrived, as what comes later may move what is there.
-    if (hung.length && arrived.length === total)
+    if (arrived.length === total)
       shown.forEach(({ name }, index) => {
         if (spots[index] || leftOff.has(name)) return;
         leftOff.add(name);
         console.info(`No room on the walls for ${name}.`);
       });
   };
-  let total = 0;
 
-  assets.wallPictures((map, pixels, picture, index, count) => {
-    total = count;
-    const size = printSize(pixels, picture.width);
+  const hang = (
+    index: number,
+    map: THREE.Texture,
+    size: PrintSize,
+    picture: Pick<Picture, 'name' | 'own' | 'seen' | 'wall' | 'group'>,
+  ) => {
     const frame = new THREE.Group();
     frame.add(framed(printPaper(map, true), size, finishes, true));
     baked(frame);
     litAtTheWalls(frame);
     hiddenFromBehind(frame);
-    hung[index] = {
-      frame,
-      own: picture.own,
-      name: picture.name,
-      seen: likeness(pixels),
-      width: frameSize(size).width,
-      wall: picture.wall ?? 'right',
-      group: picture.group,
-    };
+    hung[index] = { ...picture, frame, width: frameSize(size).width };
     (picture.own ? own : object).add(frame);
     place();
+  };
+
+  hang(0, assets.texture('poster', 'color', { width: 1 }), paired ? ofHeight(ALONE, PAIR_HEIGHT) : ALONE, {
+    name: 'the poster of the first show',
+    own: false,
+    wall: 'right',
+    group: FRONT_GROUP,
+  });
+  assets.wallPictures((map, pixels, picture, index, count) => {
+    total = count + 1;
+    hang(
+      index + 1,
+      map,
+      picture.group === FRONT_GROUP ? ofHeight(pixels, PAIR_HEIGHT) : printSize(pixels, picture.width),
+      {
+        name: picture.name,
+        own: picture.own,
+        seen: likeness(pixels),
+        wall: picture.wall ?? 'right',
+        group: picture.group,
+      },
+    );
   });
 
   return {
@@ -113,8 +140,11 @@ export function buildWallPictures(layout: WorkspaceLayout, assets: StudioAssets)
       if (narrow === aspect < NARROW) return false;
       narrow = aspect < NARROW;
       place();
-      return hung.length > 0;
+      return true;
     },
     dispose: () => disposeMeshes(object),
   };
 }
+
+/** A picture narrower than this has no room beside the rack, so the line runs above it. */
+const NARROW = 1.25;
