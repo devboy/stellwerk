@@ -21,17 +21,20 @@ export function useGuideSheet(workbench: Workbench, planner: Planner | null) {
   const isOpen = workbench.sheet === GUIDE;
   const guide = useGuideSteps(workbench, planner, isOpen, pair, at),
     { steps, step, index, subject, shown } = guide;
+  /** Of a step elsewhere on the desk, the rack at hand holds nothing or one end. */
+  const inRack = step?.instanceIds.filter(id => workbench.project.instances.some(instance => instance.id === id)) ?? [],
+    elsewhere = !!step && inRack.length < step.instanceIds.length;
   useScenery(workbench, isOpen, {
     shown,
     cables: step ? (step.cableId ? [step.cableId] : []) : null,
-    light: step ? { look: 'guide', instanceIds: step.instanceIds } : null,
+    light: step ? { look: 'guide', instanceIds: inRack } : null,
   });
   useEffect(() => setWholeNote(false), [step?.key]);
   useEffect(() => {
     if (!isOpen || !step) return;
     list.current?.querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest' });
     workbench.select(NOTHING);
-    workbench.camera({ to: 'modules', instanceIds: [...step.instanceIds] });
+    workbench.camera(elsewhere ? { to: 'desk' } : { to: 'modules', instanceIds: inRack });
   }, [isOpen, step?.key, listed]);
   useEffect(() => {
     if (isOpen)
@@ -72,7 +75,7 @@ export function useGuideSheet(workbench: Workbench, planner: Planner | null) {
       words: 'step by step walkthrough walk through plug in tutorial checklist',
       group: 'Plan',
       keys: ['t'],
-      when: () => workbench.project.patch.connections.length > 0,
+      when: () => workbench.wiring.project.patch.connections.length > 0,
       run: () => begin(null),
     },
     {
@@ -81,7 +84,7 @@ export function useGuideSheet(workbench: Workbench, planner: Planner | null) {
       detail: 'All cables as a list on paper',
       words: 'paper pdf a4',
       group: 'Plan',
-      when: () => workbench.project.patch.connections.length > 0,
+      when: () => workbench.wiring.project.patch.connections.length > 0,
       run: () => {
         begin(null);
         setPrinting(true);

@@ -117,3 +117,33 @@ export function buildSpeakers(layout: WorkspaceLayout): SceneryPiece {
   arrange(layout);
   return { object, arrange, dispose: () => disposeMeshes(object) };
 }
+
+/** How small the pair is that stands for the speakers where signals end, and how far apart its two are. */
+const PAIR = { scale: 0.5, apart: 30 };
+
+/** The two speakers once more, small and close together, each with its jack where `jack` says on a speaker's own front. */
+export function buildSpeakerPair(jack: { x: number; y: number }) {
+  const object = new THREE.Group();
+  object.name = 'speaker-pair';
+  const finishes = createMonitorFinishes();
+  const offset = ((WIDTH + PAIR.apart / PAIR.scale) / 2) * PAIR.scale;
+  const front = speakerFront(jack.x).z * PAIR.scale;
+  const jacks = [-1, 1].map(side => {
+    const speaker = buildSpeaker(finishes);
+    speaker.scale.setScalar(PAIR.scale);
+    speaker.position.x = side * offset;
+    const at = new THREE.Vector3(side * offset + jack.x * PAIR.scale, jack.y * PAIR.scale, front + 2);
+    const socket = mesh(new THREE.TorusGeometry(4, 1.6, 10, 24), finishes.rubber, { position: at.toArray() });
+    object.add(speaker, socket);
+    return at;
+  });
+  return {
+    object,
+    width: offset * 2 + WIDTH * PAIR.scale,
+    height: HEIGHT * PAIR.scale,
+    front,
+    /** Where the jacks are, left first, in the space of the object. */
+    jacks,
+    dispose: () => disposeMeshes(object),
+  };
+}

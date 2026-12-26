@@ -1,15 +1,13 @@
 import * as THREE from 'three';
 import { KEEP_SEPARATE } from '../staticMerge.ts';
-import type { WorkspaceLayout } from '../workspaceLayout.ts';
+import { BACK_PIERS, type WorkspaceLayout } from '../workspaceLayout.ts';
 import type { StudioAssets, TextureSet } from './studioAssets.ts';
 import { mesh, millimetreUVs, shapedPiece, type SceneryPiece } from './sceneryParts.ts';
 import { standard } from '../surfaceMaterial.ts';
 
 type Box = { width: number; height: number; depth: number };
 
-const PIER = { width: 520, depth: 190 };
 const TRIM = 14;
-const BACK_PIER_OFFSET = 1830;
 const SIDE_PIERS = [1330, 3470, 5530];
 
 type Finishes = Record<
@@ -62,6 +60,10 @@ function surface(width: number, height: number, material: THREE.Material, name: 
   return mesh(millimetreUVs(new THREE.PlaneGeometry(width, height)), material, { name, castShadow: false });
 }
 
+/** The diffuser over a desk no wider than `desk`; over a wider one it grows with it. */
+const CLOUD = { width: 1180, desk: 2250 };
+const cloudWidth = ({ desk }: WorkspaceLayout) => CLOUD.width + Math.max(0, desk.maxX - desk.minX - CLOUD.desk);
+
 /** So far below what hangs over the desk the camera begins to see through it. */
 const FADE_MM = 250;
 
@@ -95,7 +97,7 @@ function wallBox(
 export function buildRoom(layout: WorkspaceLayout, assets: StudioAssets): SceneryPiece {
   const finishes = createFinishes(assets);
   return shapedPiece('studio-room', layout, {
-    form: roomForm,
+    form: next => [...roomForm(next), cloudWidth(next), next.desk.minX + next.desk.maxX],
     anchor: roomAnchor,
     build: next => roomMeshes(next, finishes),
   });
@@ -103,12 +105,12 @@ export function buildRoom(layout: WorkspaceLayout, assets: StudioAssets): Scener
 
 /** What the room and everything fixed to it depends on, and the place it all moves with. */
 export const roomForm = ({ room, floorY }: WorkspaceLayout) => [
-  room.maxX - room.minX,
+  room.minX,
+  room.maxX,
   room.maxZ - room.minZ,
   room.ceilingY - floorY,
 ];
-export const roomAnchor = ({ room, floorY }: WorkspaceLayout) =>
-  [(room.minX + room.maxX) / 2, floorY, room.minZ] as const;
+export const roomAnchor = ({ room, floorY }: WorkspaceLayout) => [0, floorY, room.minZ] as const;
 
 function roomMeshes(layout: WorkspaceLayout, finishes: Finishes): THREE.Group {
   const { room, floorY } = layout;
@@ -128,18 +130,19 @@ function roomMeshes(layout: WorkspaceLayout, finishes: Finishes): THREE.Group {
   object.add(floor, ceiling);
 
   /** A wall group whose local origin is the wall's floor centre and whose +Z faces the room. */
-  const wall = (length: number, x: number, z: number, turn: number, name: string) => {
+  const wall = (length: number, x: number, z: number, turn: number, name: string, faceAt = 0) => {
     const group = new THREE.Group();
     group.name = name;
     group.position.set(x, floorY, z);
     group.rotation.y = turn;
     const face = surface(length, height, finishes.wall, `${name}-face`);
-    face.position.y = height / 2;
-    group.add(face, wallBox({ width: length, height: 70, depth: 14 }, finishes.fabric, 'skirting', [0, 35, 0]));
+    face.position.set(faceAt, height / 2, 0);
+    group.add(face, wallBox({ width: length, height: 70, depth: 14 }, finishes.fabric, 'skirting', [faceAt, 35, 0]));
     object.add(group);
     return group;
   };
-  const back = wall(width, centerX, room.minZ, 0, 'back-wall');
+  // Its piers and panels are about the middle of the world, however far it reaches to either side.
+  const back = wall(width, 0, room.minZ, 0, 'back-wall', centerX);
   const left = wall(depth, room.minX, centerZ, Math.PI / 2, 'left-wall');
   const right = wall(depth, room.maxX, centerZ, -Math.PI / 2, 'right-wall');
   wall(width, centerX, room.maxZ, Math.PI, 'front-wall');
@@ -162,14 +165,18 @@ function roomMeshes(layout: WorkspaceLayout, finishes: Finishes): THREE.Group {
 
   const pier = (group: THREE.Group, x: number) =>
     group.add(
-      wallBox({ width: PIER.width, height, depth: PIER.depth }, finishes.brick, 'brick-pier', [x, height / 2, 0]),
+      wallBox({ width: BACK_PIERS.width, height, depth: BACK_PIERS.depth }, finishes.brick, 'brick-pier', [
+        x,
+        height / 2,
+        0,
+      ]),
     );
   // The back wall is symmetrical about the rack: absorbers, a timber line, a brick pier, a timber line.
   absorber(back, 0, 2480, 1300, 1420);
   for (const side of [-1, 1]) {
-    pier(back, side * BACK_PIER_OFFSET);
+    pier(back, side * BACK_PIERS.offset);
     line(back, side * 1370);
-    line(back, side * (BACK_PIER_OFFSET + 420));
+    line(back, side * (BACK_PIERS.offset + 420));
   }
   for (const [group, sign] of [
     [left, 1],
@@ -181,8 +188,9 @@ function roomMeshes(layout: WorkspaceLayout, finishes: Finishes): THREE.Group {
     for (const z of [2400, 4500]) absorber(group, along(room.minZ + z), 1300, 1500, 1330);
     for (const z of [980, 1680, 3120, 3820, 5180, 5880]) line(group, along(room.minZ + z));
   }
-  const cloud = wallBox({ width: 1180, height: 2700, depth: 60 }, finishes.hung, 'ceiling-cloud', [
-    centerX,
+  const { minX, maxX } = layout.desk;
+  const cloud = wallBox({ width: cloudWidth(layout), height: 2700, depth: 60 }, finishes.hung, 'ceiling-cloud', [
+    maxX - minX > CLOUD.desk ? (minX + maxX) / 2 : 0,
     room.ceilingY,
     room.minZ + 2700,
   ]);
@@ -195,14 +203,13 @@ function roomMeshes(layout: WorkspaceLayout, finishes: Finishes): THREE.Group {
 /** The faces of the brick piers behind the desk, for lights that graze them. */
 export function pierWashPoints(layout: WorkspaceLayout): { base: THREE.Vector3; inward: THREE.Vector3 }[] {
   const { room, floorY } = layout;
-  const centerX = (room.minX + room.maxX) / 2;
   return [-1, 1].flatMap(side => [
     {
-      base: new THREE.Vector3(centerX + side * BACK_PIER_OFFSET, floorY, room.minZ + PIER.depth),
+      base: new THREE.Vector3(side * BACK_PIERS.offset, floorY, room.minZ + BACK_PIERS.depth),
       inward: new THREE.Vector3(0, 0, 1),
     },
     ...SIDE_PIERS.slice(0, 1).map(z => ({
-      base: new THREE.Vector3((side < 0 ? room.minX : room.maxX) - side * PIER.depth, floorY, room.minZ + z),
+      base: new THREE.Vector3((side < 0 ? room.minX : room.maxX) - side * BACK_PIERS.depth, floorY, room.minZ + z),
       inward: new THREE.Vector3(-side, 0, 0),
     })),
   ]);

@@ -35,7 +35,7 @@ func TestWebFilesAreCompressedAndCachedByContentHash(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	router := newRouter(api, store, nil, root)
+	router := newRouter(api, store, nil, nil, root)
 	get := func(path, encoding string) *httptest.ResponseRecorder {
 		request := httptest.NewRequest(http.MethodGet, path, nil)
 		request.Header.Set("Accept-Encoding", encoding)

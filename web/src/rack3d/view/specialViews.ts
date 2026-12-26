@@ -9,6 +9,7 @@ import type { LitScene } from '../attention.ts';
 import type { CableLayer } from '../cableLayer.ts';
 import type { CloseShot } from '../cameraLimits.ts';
 import type { CameraPose, CameraRig } from '../cameraRig.ts';
+import type { SignalDesk } from './signalDesk.ts';
 import type { HardwareBatches } from '../hardwareBatches.ts';
 import type { ShapeLibrary } from '../hardwareShapes.ts';
 import type { LentSignals } from '../lentScene.ts';
@@ -93,6 +94,8 @@ export type SpecialViews = {
 
   /** Whether a view has taken the rack over, with its own camera, light and places for the modules. */
   takesOver(): boolean;
+  /** Whether the open view shows everything on the desk, not the rack at hand alone. */
+  showsDesk(): boolean;
   /** Whether any module of the rack is, or is about to be, away from its place. */
   away(): boolean;
   /** Whether a module has stayed behind in the dark while the signal world is open. */
@@ -131,6 +134,8 @@ export type SpecialViews = {
 export type ViewsHost = {
   /** Where the rack at hand stands in the world. What the views lay out is in its frame. */
   stands(): THREE.Matrix4;
+  /** What of the desk takes part in the signal flow beside the rack at hand. */
+  signalDesk: Pick<SignalDesk, 'parts' | 'wired'>;
   modules: ModuleLayer;
   cables: CableLayer;
   rig: CameraRig;

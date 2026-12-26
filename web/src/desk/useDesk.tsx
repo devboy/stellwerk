@@ -171,6 +171,21 @@ export function useDesk(options: Options) {
     arrived(changes.putGear(id));
   };
 
+  const [lookedAtId, setLookedAt] = useState<string | null>(null);
+  const isDevice = (id: string) => standing.some(item => item.thing.id === id && !!item.thing.gear);
+  /** A module in focus, a sheet or the thing in hand comes before looking at a device. */
+  const closeUp = lookedAtId && !focusedId && !sheet && !thingHand.now && isDevice(lookedAtId) ? lookedAtId : null;
+  useEffect(() => {
+    if (lookedAtId && !closeUp) setLookedAt(null);
+  }, [lookedAtId, closeUp]);
+  /** Its knobs turn while it is looked at, so it is chosen. The same one again, or none, steps back. */
+  const lookAt = (id: string | null) => {
+    if (id && id !== closeUp && isDevice(id)) {
+      choose({ on: 'thing', thing: id });
+      setLookedAt(id);
+    } else setLookedAt(null);
+  };
+
   function click(target: DeskTarget) {
     const meaning = meaningOfClick(target, {
       hand: hand.hand.kind,
@@ -225,6 +240,7 @@ export function useDesk(options: Options) {
                 ? pointed
                 : null,
           revealRaised: !pointed,
+          closeUp,
           inHand: thingHand.now ? { thing: thingHand.now.thing.id, fits: !thingHand.why, why: thingHand.why } : null,
           cableInHand:
             hand.hand.kind === 'cable'
@@ -235,6 +251,7 @@ export function useDesk(options: Options) {
           onRaiseBack: setPointed,
           pointedThing: empty ? hovered : null,
           onPointThing: setHovered,
+          onLookAt: lookAt,
           deskTurnOf(target) {
             // A drag over a device that is not chosen moves the picture, so that nothing is turned in passing.
             if (!empty || target.on !== 'control' || chosenDevice !== target.thing) return null;
@@ -263,7 +280,8 @@ export function useDesk(options: Options) {
     const outlines = standing.flatMap(outlinesOf);
     return plusPlace(outlines, deskUnder(outlines));
   }, [standing]);
-  const quiet = empty && !chosen && selected.selection.kind === 'nothing' && !focusedId && !sheet && !lookOnly;
+  const quiet =
+    empty && !chosen && !closeUp && selected.selection.kind === 'nothing' && !focusedId && !sheet && !lookOnly;
   const openChoice = () => {
     asked.current = null;
     openSheet(DESK_CHOICE);
@@ -277,6 +295,7 @@ export function useDesk(options: Options) {
       shown,
       quiet,
       lookOnly,
+      closeUp,
       hand: hand.hand.kind,
       held: thingHand.now?.thing.id ?? null,
       moving: cable.moving,
@@ -290,6 +309,7 @@ export function useDesk(options: Options) {
     {
       choose: { open: openChoice, gear: [...gear.values()], put: putGear },
       choosing: choose,
+      lookAt,
       goTo(next) {
         choose(next);
         camera({ to: 'desk' });
@@ -387,6 +407,7 @@ export function useDesk(options: Options) {
     /** One step back on the desk; false if there was nothing of its own. */
     back() {
       if (thingHand.now) thingHand.putBack();
+      else if (closeUp) setLookedAt(null);
       else if (chosen && !sheet && hand.hand.kind === 'empty') choose(null);
       else return false;
       return true;

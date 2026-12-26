@@ -12,6 +12,7 @@ import { buildSpeakers } from './speakers.ts';
 import type { SceneryPiece } from './sceneryParts.ts';
 import type { StudioAssets } from './studioAssets.ts';
 import { litAtTheWalls } from './wallLamps.ts';
+import { buildWallPictures } from './wallPictures.ts';
 
 export type Studio = {
   object: THREE.Group;
@@ -30,7 +31,14 @@ const SEEN = 0,
   UNSEEN = 1;
 
 /** What stands close enough to the walls to be lit by their lamps. */
-const AT_THE_WALLS = ['studio-room', 'studio-rug', 'studio-plants', 'studio-fixtures', 'studio-poster'];
+const AT_THE_WALLS = [
+  'studio-room',
+  'studio-rug',
+  'studio-plants',
+  'studio-fixtures',
+  'studio-poster',
+  'studio-wall-pictures',
+];
 
 /** The whole set around the rack, piece by piece. It is decoration only: nothing here sits on the picking layer. */
 export function* buildStudio(layout: WorkspaceLayout, assets: StudioAssets): Generator<void, Studio> {
@@ -47,6 +55,7 @@ export function* buildStudio(layout: WorkspaceLayout, assets: StudioAssets): Gen
     yield;
   }
   const poster = add(buildPoster(layout, assets));
+  const pictures = add(buildWallPictures(layout, assets));
   const fixtures = add(buildFixtures(layout));
   const lightWalls = () => {
     for (const item of pieces) if (AT_THE_WALLS.includes(item.object.name)) litAtTheWalls(item.object);
@@ -61,7 +70,10 @@ export function* buildStudio(layout: WorkspaceLayout, assets: StudioAssets): Gen
       object.userData.layer = undefined;
     },
     prepareCapture: fixtures.prepareCapture,
-    shape: poster.shape,
+    shape(aspect) {
+      const moved = [poster.shape(aspect), pictures.shape(aspect)];
+      return moved.includes(true);
+    },
     inPicture(seen) {
       const layer = seen ? SEEN : UNSEEN;
       if (object.userData.layer === layer) return;

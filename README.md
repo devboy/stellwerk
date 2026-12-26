@@ -19,6 +19,8 @@ make run
 
 Then open http://127.0.0.1:8123. What you change is saved in `.studio/`.
 
+To hang posters of your own in the studio, put up to four pictures (JPG, PNG or WebP, up to 12 MB each) into `.studio/posters/` and reload. They hang in the order of their names and stay on your computer.
+
 ## Add a module
 
 In the app, the library adds and edits modules of your own. The one for everybody grows by the week; [CONTRIBUTING](CONTRIBUTING.md) says what an entry holds. What comes next is in the [issues](https://github.com/devboy/stellwerk/issues). For now only the people working on it open issues and pull requests, as it is early days.
