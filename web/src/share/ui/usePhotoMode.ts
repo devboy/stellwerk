@@ -13,6 +13,7 @@ import { moodOf } from '../studio/moods.ts';
 import { createOperator, type Operator } from '../studio/operator.ts';
 import type { ShotId } from '../studio/shotList.ts';
 import { heroShot, setUp } from '../studio/shots.ts';
+import type { Of } from '../studio/subjects.ts';
 import {
   after,
   formatsOf,
@@ -41,7 +42,7 @@ export function usePhotoMode(workbench: Workbench) {
     [bare, setBare] = useState(false),
     [more, setMore] = useState(false);
   const transport = useMemo(() => createTransport(), []);
-  const { kind, format, mood, highlight, addedPictures, captioned, title, detail, film, seconds, soft } = settings;
+  const { kind, of, format, mood, highlight, addedPictures, captioned, title, detail, film, seconds, soft } = settings;
   const size = formatOf(format).size,
     aspect = aspectOf(size),
     tags = project.patch.paths;
@@ -50,7 +51,8 @@ export function usePhotoMode(workbench: Workbench) {
     () => (captioned && title.trim() ? { title, detail } : null),
     [captioned, title, detail],
   );
-  const selectedId = selection.kind === 'modules' ? selection.primary : null;
+  /** The chosen module, else the chosen device of the desk. */
+  const selectedId = selection.kind === 'modules' ? selection.primary : (studio?.set.scene.table()?.chosen ?? null);
 
   const operator = useMemo<Operator | null>(
     () => studio && createOperator(heroShot(studio.set.scene, project, aspect)),
@@ -72,7 +74,7 @@ export function usePhotoMode(workbench: Workbench) {
     viewfinder.current?.refresh();
   };
   const shoot = (id: ShotId) => {
-    const view = studio && operator && !work && setUp(id, studio.set.scene, project, aspect, selectedId);
+    const view = studio && operator && !work && setUp(id, studio.set.scene, project, aspect, selectedId, of);
     if (!view) {
       if (studio && !work) notify({ text: 'There is no cable to photograph.' });
       return;
@@ -95,6 +97,15 @@ export function usePhotoMode(workbench: Workbench) {
     if (work) return;
     operator?.dolly(amount);
     moved();
+  };
+  const setOf = (next: Of) => {
+    if (work || next === of) return;
+    change({ of: next });
+    const view = !filming && studio && setUp('hero', studio.set.scene, project, aspect, null, next);
+    if (!view) return;
+    operator!.go(view, animations);
+    setLens(view.lens);
+    viewfinder.current?.refresh();
   };
   const roll = (next: FilmId) => transport.load(filmOf(next).seconds, animations);
   const setKind = (next: Kind) => {
@@ -123,7 +134,7 @@ export function usePhotoMode(workbench: Workbench) {
   };
   const filming = kind === 'film';
   const preview = useFilmPreview(studio, {
-    choice: filming && !work && set.current ? { film, size, seconds, among, soft } : null,
+    choice: filming && !work && set.current ? { film, size, seconds, among, soft, of } : null,
     look: moodOf(mood).look,
     caption,
     transport,
@@ -168,6 +179,9 @@ export function usePhotoMode(workbench: Workbench) {
     transport,
     secondsRange: FILM_SECONDS,
     change,
+    /** Whether there is a desk to show as a whole. */
+    hasDesk: !!studio?.set.scene.table(),
+    setOf,
     shoot,
     turnLens,
     orbit,

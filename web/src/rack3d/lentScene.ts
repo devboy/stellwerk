@@ -29,6 +29,24 @@ export type LentSignals = {
   end(): void;
 };
 
+/** One thing on the desk: what it is called and the corners of what it takes. */
+export type LentThing = { id: string; name: string; atHand: boolean; points: readonly THREE.Vector3[] };
+/** A cable from one thing of the desk to another, or to the speakers, under the id its puppet has. */
+export type LentDeskCable = {
+  id: string;
+  from: string;
+  to: string;
+  color?: string;
+  /** What its two ends are plugged into. */
+  names: readonly [string, string];
+};
+/** The desk with all on it, as it is when the scene is lent. */
+export type LentTable = {
+  things: readonly LentThing[];
+  cables: readonly LentDeskCable[];
+  chosen: string | null;
+};
+
 /**
  * The scene in the hands of someone who takes pictures of it. Meanwhile the view draws nothing, moves nothing and hears
  * no pointer, and its own camera, size and quality stay as they are.
@@ -48,6 +66,8 @@ export type LentScene = {
   sharpen(cameras: readonly THREE.PerspectiveCamera[], heightPx: number): Promise<void>;
   /** Has to know the camera before every picture. */
   follow(camera: THREE.PerspectiveCamera): void;
+  /** Null while there is one rack alone. */
+  table(): LentTable | null;
   /** Null while nothing is patched. */
   signals(): LentSignals | null;
   /** Draws all shadows anew, after something in the scene has moved. */
@@ -66,6 +86,7 @@ export type Lender = {
   pose(): CameraPose;
   layout(): WorkspaceLayout;
   panels(): ReadonlyMap<string, PickPanel>;
+  table(): LentTable | null;
   lighting(): RackLighting;
   collectShadowCasters(): void;
   follow(camera: THREE.PerspectiveCamera): void;
@@ -110,6 +131,7 @@ export function lendScene(lender: Lender): LentScene {
     pose: lender.pose(),
     layout: lender.layout(),
     panels: lender.panels,
+    table: lender.table,
     cables: cables.puppets,
     async dress(costume) {
       lender.wear(costume);

@@ -43,7 +43,7 @@ export function useFilmPreview(
       next.leave();
       setScreening(null);
     };
-  }, [studio, !choice, choice?.film, choice?.size, choice?.seconds, choice?.among, choice?.soft]);
+  }, [studio, !choice, choice?.film, choice?.size, choice?.seconds, choice?.among, choice?.soft, choice?.of]);
   // Playing, pausing and seeking all want a new picture; while it runs, one is on its way already.
   useEffect(() => transport.subscribe(() => viewfinder.current?.refresh()), [transport]);
 

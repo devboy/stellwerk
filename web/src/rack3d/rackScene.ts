@@ -342,6 +342,7 @@ export function createRackScene(
     cables,
     stand,
     model,
+    things,
     surroundings,
     look,
     views,

@@ -3,6 +3,7 @@ import { focusFor, rangeSeen, steadyRange } from '../darkroom/depthOfField.ts';
 import { mount, type Lens, type Stand } from '../darkroom/lens.ts';
 import { aspectOf, type Size } from '../studio/formats.ts';
 import type { PhotoSet } from '../studio/set.ts';
+import type { Of } from '../studio/subjects.ts';
 import { filmOf, type FilmId, type Words } from './films.ts';
 
 /** Everything that decides what a film shows. */
@@ -12,6 +13,8 @@ export type FilmChoice = {
   seconds: number;
   /** Only these cables matter; null for all. */
   among: ReadonlySet<string> | null;
+  /** Films of the whole show the desk or the rack at hand. */
+  of: Of;
   /** Lets what lies behind and in front of the subject blur. */
   soft: boolean;
 };
@@ -35,10 +38,10 @@ export type Screening = {
 const SCOUTS_PER_SECOND = 3;
 
 /** Null if there is nothing to film. */
-export function screenFilm(set: PhotoSet, { film, size, seconds, among, soft }: FilmChoice): Screening | null {
+export function screenFilm(set: PhotoSet, { film, size, seconds, among, soft, of }: FilmChoice): Screening | null {
   const visit = set.enter(),
     aspect = aspectOf(size),
-    plan = filmOf(film).plan(visit, { aspect, seconds, among });
+    plan = filmOf(film).plan(visit, { aspect, seconds, among, of });
   if (!plan) {
     visit.leave();
     return null;

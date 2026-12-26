@@ -92,6 +92,17 @@ export function PhotoBar({ mode }: { mode: PhotoMode }) {
         ]}
         onChange={mode.setKind}
       />
+      {mode.hasDesk && (
+        <Choice
+          label="What to show"
+          value={mode.settings.of}
+          options={[
+            { value: 'desk', label: 'Desk' },
+            { value: 'rack', label: 'Rack' },
+          ]}
+          onChange={mode.setOf}
+        />
+      )}
       {photo ? (
         <Words
           label="Shot"
