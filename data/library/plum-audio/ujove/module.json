@@ -6,6 +6,9 @@
   "hp": 8,
   "panelHeightMm": 128.5,
   "description": "Multimode filter after the Roland Jupiter 6 design, with 24 and 12 dB low-pass, band-pass and high-pass modes, offered as a DIY build.",
+  "does": [
+    "filter"
+  ],
   "ports": [
     {
       "id": "resCv",

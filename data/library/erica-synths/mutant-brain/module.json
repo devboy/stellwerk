@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 30,
   "description": "MIDI to CV interface with four control voltage and twelve gate or trigger outputs, configurable for keyboard playing, drum triggers, clock divisions, LFOs and transport signals.",
+  "does": [
+    "connection"
+  ],
   "power": {
     "plus12Ma": 50,
     "minus12Ma": 4,

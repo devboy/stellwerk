@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Buffered multiple with four channels, each copying one input to three outputs with little noise or distortion, for audio and control voltages.",
+  "does": [
+    "utility"
+  ],
   "power": {
     "plus12Ma": 10,
     "minus12Ma": 10,

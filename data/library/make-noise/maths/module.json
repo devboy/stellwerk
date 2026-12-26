@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 32,
   "description": "Two voltage-controlled slope generators usable as envelope, LFO or slew limiter, plus a mixer with attenuverters and sum, OR and inverted outputs.",
+  "does": [
+    "modulation",
+    "utility"
+  ],
   "power": {
     "plus12Ma": 60,
     "minus12Ma": 50,

@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 24,
   "description": "Eight digital delays connected in series with individual taps, preset and manual mixes, a follower and voltage-controlled delay time, for echo, reverb and shimmer sounds.",
+  "does": [
+    "effect"
+  ],
   "power": {
     "plus12Ma": 290,
     "minus12Ma": 90,

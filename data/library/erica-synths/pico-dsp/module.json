@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 35,
   "description": "Small digital effects module with eight programs such as delay and reverb, a mono input, stereo outputs and voltage control, taking very little rack space.",
+  "does": [
+    "effect"
+  ],
   "power": {
     "plus12Ma": 30,
     "minus12Ma": 20,

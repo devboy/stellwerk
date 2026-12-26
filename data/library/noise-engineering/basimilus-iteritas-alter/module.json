@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 20.32,
   "description": "Digital drum synthesizer voice: a small bank of oscillators plus noise, with wavefolding and decay control for kicks, percussion, metallic hits and bass.",
+  "does": [
+    "drum",
+    "source"
+  ],
   "power": {
     "plus12Ma": 150,
     "minus12Ma": 5,

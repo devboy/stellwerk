@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Hybrid VCO with an analog triangle core, digital phase shifting and wavetables from an SD card, shown on an OLED display.",
+  "does": [
+    "source"
+  ],
   "power": {
     "plus12Ma": 125,
     "minus12Ma": 45,

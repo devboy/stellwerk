@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 30,
   "description": "Digital synth voice combining additive and wavetable synthesis, with spectral filter, effects, envelopes, LFOs and a modulation matrix.",
+  "does": [
+    "source"
+  ],
   "power": {
     "plus12Ma": 225,
     "minus12Ma": 25,

@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 31,
   "description": "Analog state-variable filter with two resonant peaks and several filter modes, with voltage control over cutoff, resonance and the balance between the peaks.",
+  "does": [
+    "filter"
+  ],
   "power": {
     "plus12Ma": 45,
     "minus12Ma": 42,

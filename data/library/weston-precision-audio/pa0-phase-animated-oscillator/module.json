@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Analog VCO with a phase animator for chorus-like movement, through-zero phase and linear FM, exponential FM, sub output and sync.",
+  "does": [
+    "source"
+  ],
   "power": {
     "plus12Ma": 110,
     "minus12Ma": 95,

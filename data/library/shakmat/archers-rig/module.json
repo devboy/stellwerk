@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 21,
   "description": "Hi-hat and metallic percussion voice: digital noise algorithms and effects feeding an analog filter, VCA and distortion, with randomizer and presets.",
+  "does": [
+    "drum"
+  ],
   "power": {
     "plus12Ma": 105,
     "minus12Ma": 45,

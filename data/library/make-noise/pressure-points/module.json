@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 32,
   "description": "Touch-plate controller with four stages of three adjustable voltages each, plus gate and finger-pressure outputs; works as a manually played sequencer.",
+  "does": [
+    "connection",
+    "sequencer"
+  ],
   "power": {
     "plus12Ma": 20,
     "minus12Ma": 0,

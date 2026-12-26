@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 27,
   "description": "Chainable stereo mixer with four mono and two stereo channels, mutes, aux send and a two-band stereo drive for enhancement or distortion.",
+  "does": [
+    "mixer",
+    "effect"
+  ],
   "power": {
     "plus12Ma": 60,
     "minus12Ma": 60,

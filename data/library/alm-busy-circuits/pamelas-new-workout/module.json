@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 22,
   "description": "Clock source and modulator with eight outputs, each with its own clock divider or multiplier, waveform, LFO or envelope shape, Euclidean rhythm and swing.",
+  "does": [
+    "sequencer",
+    "modulation"
+  ],
   "power": {
     "plus12Ma": 50,
     "minus12Ma": 0.5,

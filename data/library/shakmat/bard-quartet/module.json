@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 29,
   "description": "Four-channel quantizer with a built-in keyboard, editable scales and microtuning, eight selectable chord progressions, arpeggiator and memory slots.",
+  "does": [
+    "utility",
+    "sequencer"
+  ],
   "power": {
     "plus12Ma": 60,
     "minus12Ma": 10,

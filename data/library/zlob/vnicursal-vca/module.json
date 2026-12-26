@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 35,
   "description": "Six linear DC-coupled VCAs for audio or CV, summed to one output so the module also works as a voltage controlled mixer.",
+  "does": [
+    "mixer"
+  ],
   "power": {
     "plus12Ma": 30,
     "minus12Ma": 20,

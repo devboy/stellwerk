@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 31.75,
   "description": "Sampler with sixteen pads on a touch screen for recording, looping, slicing and granular playback, triggered by gates, CV or MIDI.",
+  "does": [
+    "source"
+  ],
   "power": {
     "plus12Ma": 350,
     "minus12Ma": 0,

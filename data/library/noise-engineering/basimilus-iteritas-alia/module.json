@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 38.1,
   "description": "Digital drum voice using additive and FM synthesis with noise and a wavefolder, for kicks, percussion and bass; firmware is swappable.",
+  "does": [
+    "drum",
+    "source"
+  ],
   "power": {
     "plus12Ma": 105,
     "minus12Ma": 10,

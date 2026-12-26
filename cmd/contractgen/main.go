@@ -185,6 +185,13 @@ func limits(out *strings.Builder) {
 		pairs = append(pairs, fmt.Sprintf("'%s': '%s'", hardware, project.KindOfType[hardware]))
 	}
 	fmt.Fprintf(out, "/** The kind of control each type of hardware is for. */\nexport const KIND_OF_CONTROL_TYPE = { %s } as const;\n", strings.Join(pairs, ", "))
+	kinds := project.ModuleKind("").Values()
+	names := make([]string, len(kinds))
+	for i, kind := range kinds {
+		names[i] = fmt.Sprintf("'%s': '%s'", kind, project.ModuleKindNames[kind])
+	}
+	fmt.Fprintf(out, "export const MAX_MODULE_KINDS = %d;\n", project.MaxModuleKinds)
+	fmt.Fprintf(out, "/** What a module can do, in the order and the words the user reads. */\nexport const MODULE_KIND_NAMES = { %s } as const;\n", strings.Join(names, ", "))
 }
 
 func generate() string {

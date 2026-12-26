@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 20.32,
   "description": "Four-channel attenuverter, attenuator and offset utility with faders for scaling, inverting and shifting CV or other signals.",
+  "does": [
+    "utility"
+  ],
   "power": {
     "plus12Ma": 60,
     "minus12Ma": 50,

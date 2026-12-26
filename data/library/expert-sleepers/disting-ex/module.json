@@ -7,6 +7,11 @@
   "panelHeightMm": 128.5,
   "depthMm": 50,
   "description": "Multi-function digital module with many selectable algorithms such as delay, reverb, sample playback, oscillators, filters and quantizer, with screen, presets and microSD card.",
+  "does": [
+    "effect",
+    "source",
+    "utility"
+  ],
   "power": {
     "plus12Ma": 229,
     "minus12Ma": 50,

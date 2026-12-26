@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 35,
   "description": "Dual slew limiter (lag, portamento) with selectable rising, falling or both edges and CV inputs for smoothing control voltages.",
+  "does": [
+    "utility"
+  ],
   "ports": [
     {
       "id": "upperInput",

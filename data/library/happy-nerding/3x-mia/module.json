@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 35,
   "description": "Six-channel DC-coupled mixer and attenuverter in three linkable pairs; unpatched inputs provide voltage offsets for scaling and shifting CV.",
+  "does": [
+    "mixer",
+    "utility"
+  ],
   "power": {
     "plus12Ma": 80,
     "minus12Ma": 80,

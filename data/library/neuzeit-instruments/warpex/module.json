@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 20,
   "description": "Expander for the Warp voice adding MIDI and MPE input with thru, and four-voice polyphony with separate trigger and pitch voltage inputs per voice.",
+  "does": [
+    "connection"
+  ],
   "power": {
     "plus12Ma": 60,
     "minus12Ma": 10,

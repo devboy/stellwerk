@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Touch screen sequencer for rhythms and notes that also generates LFOs, envelopes and other control voltages, with MIDI and clock sync. Discontinued.",
+  "does": [
+    "sequencer",
+    "modulation"
+  ],
   "power": {
     "plus12Ma": 350,
     "minus12Ma": 0,

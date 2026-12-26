@@ -42,7 +42,11 @@ One change, a module moved, goes through `views/pressMachine.ts`, `workbench/use
 
 ## A module or a case
 
-In the app, the library adds and edits modules, imports a ModularGrid CSV that you exported yourself, and takes module bundles; the rack's own menu changes its case. Both are saved on your computer. In the repository, a module is `data/library/<maker>/<model>/module.json`; colours and editions of its faceplate are its `variants`. A case is `data/library/cases/<maker>/<model>/case.json`, and `web/src/model/libraryCases.ts` lists it; `builds.json` beside it holds what its maker says about the other sizes it builds. How a faceplate is drawn is in [docs/faceplates.md](docs/faceplates.md).
+In the app, the library adds and edits modules, imports a ModularGrid CSV that you exported yourself, and takes module bundles; the rack's own menu changes its case. Both are saved on your computer. In the repository, a module is `data/library/<maker>/<model>/module.json`; colours and editions of its faceplate are its `variants`. A case is `data/library/cases/<maker>/<model>/case.json`, and `web/src/model/libraryCases.ts` lists it;
+
+`does` in `module.json` says what a module does, one to three kinds with the main one first, the way a musician would look for it: `source` (oscillators, voices, samplers, noise), `drum`, `filter`, `effect` (delay, reverb, distortion, wavefolder used as one), `modulation` (envelopes, LFOs, function generators, random), `sequencer` (and clock), `mixer` (and VCA), `utility` (mults, attenuators, logic, switches, quantizers, slew) or `connection` (MIDI, audio interfaces, output, controllers, power). Every module of the library has it; your own may leave it out.
+
+`builds.json` beside it holds what its maker says about the other sizes it builds. How a faceplate is drawn is in [docs/faceplates.md](docs/faceplates.md).
 
 To have one added for everybody, open a "Module" issue.
 

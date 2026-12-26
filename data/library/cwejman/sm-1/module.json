@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 29,
   "description": "Semi-modular synthesizer voice with two oscillators, ring modulator, noise, two LFOs, multimode filter, two envelopes and a VCA, for leads and basses.",
+  "does": [
+    "source"
+  ],
   "power": {
     "plus12Ma": 150,
     "minus12Ma": 120

@@ -7,6 +7,9 @@
   "panelHeightMm": 128.5,
   "depthMm": 31,
   "description": "Digital four-channel envelope generator with many stored shapes that can be stretched, warped, looped and chained, also usable as LFO or transient source.",
+  "does": [
+    "modulation"
+  ],
   "power": {
     "plus12Ma": 50,
     "minus12Ma": 15,

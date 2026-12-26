@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 24,
   "description": "Four VCAs and mixer with switchable submixes and a pair of envelope followers for ducking, sidechain and dynamics patches.",
+  "does": [
+    "mixer",
+    "modulation"
+  ],
   "power": {
     "plus12Ma": 120,
     "minus12Ma": 120,

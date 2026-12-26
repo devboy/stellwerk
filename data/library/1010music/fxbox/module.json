@@ -7,6 +7,10 @@
   "panelHeightMm": 128.5,
   "depthMm": 25,
   "description": "Stereo multi-effects processor with delay, reverb and filter effects, a touch screen XY pad, a step sequencer and CV control. Discontinued.",
+  "does": [
+    "effect",
+    "sequencer"
+  ],
   "power": {
     "plus12Ma": 350,
     "minus12Ma": 0,
