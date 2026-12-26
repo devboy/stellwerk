@@ -141,7 +141,11 @@ function createScene(animations: boolean): Scene {
   const cables = { puppets: () => puppets, emphasise: () => false, hang: () => false, animate: () => false };
   const rig = createCameraRig(() => {});
   rig.setAspect(WIDTH / HEIGHT);
-  const host = { clientWidth: WIDTH, clientHeight: HEIGHT, getBoundingClientRect: () => ({ left: 0, top: 0, width: WIDTH, height: HEIGHT }) };
+  const host = {
+    clientWidth: WIDTH,
+    clientHeight: HEIGHT,
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: WIDTH, height: HEIGHT }),
+  };
 
   let project = PROJECT,
     props = {
