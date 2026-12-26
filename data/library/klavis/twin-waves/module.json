@@ -2,6 +2,7 @@
   "id": "klavis/twin-waves",
   "manufacturer": "Klavis",
   "model": "Twin Waves",
+  "aliases": ["Twin Waves MK1"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

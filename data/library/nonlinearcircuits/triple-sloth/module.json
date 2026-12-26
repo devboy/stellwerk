@@ -2,6 +2,7 @@
   "id": "nonlinearcircuits/triple-sloth",
   "manufacturer": "Nonlinearcircuits",
   "model": "Triple Sloth",
+  "aliases": ["Triple Sloths V2", "Triple Sloths", "Sloths", "NLC1058"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

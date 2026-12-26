@@ -2,6 +2,7 @@
   "id": "synthrotek/mst-07-buffered-multiple",
   "manufacturer": "Synthrotek",
   "model": "MST '07 Buffered Multiple",
+  "aliases": ["'07 Buff Mult", "MST 07 Buffered Mult", "MST '07 Buffered Multiple (4HP)"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

@@ -2,6 +2,7 @@
   "id": "synthrotek/passive-mult",
   "manufacturer": "Synthrotek",
   "model": "Passive Mult",
+  "aliases": ["2HP Passive Mult"],
   "variant": "",
   "hp": 2,
   "panelHeightMm": 128.5,

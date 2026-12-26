@@ -2,6 +2,7 @@
   "id": "malekko-heavy-industry/richter-dual-borg",
   "manufacturer": "Malekko Heavy Industry",
   "model": "Richter Dual Borg",
+  "aliases": ["Dual Borg", "Richter Dual Borg Filter", "Borg Filter"],
   "variant": "",
   "hp": 16,
   "panelHeightMm": 128.5,

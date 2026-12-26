@@ -2,6 +2,7 @@
   "id": "roland/system-500-531",
   "manufacturer": "Roland",
   "model": "SYSTEM-500 531",
+  "aliases": ["SYS-531", "531"],
   "variant": "",
   "hp": 20,
   "panelHeightMm": 128.5,

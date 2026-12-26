@@ -2,6 +2,7 @@
   "id": "verbos-electronics/voltage-multistage",
   "manufacturer": "Verbos Electronics",
   "model": "Voltage Multistage",
+  "aliases": ["Voltage Multistage 8"],
   "variant": "",
   "hp": 30,
   "panelHeightMm": 128.5,

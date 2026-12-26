@@ -2,6 +2,7 @@
   "id": "mannequins/w",
   "manufacturer": "Mannequins",
   "model": "W/",
+  "aliases": ["W Slash"],
   "variant": "",
   "hp": 2,
   "panelHeightMm": 128.5,

@@ -2,6 +2,7 @@
   "id": "empress-effects/zoia-euroburo",
   "manufacturer": "Empress Effects",
   "model": "ZOIA Euroburo",
+  "aliases": ["ZOIA", "Euroburo", "ZEBU"],
   "variant": "",
   "hp": 34,
   "panelHeightMm": 128.5,

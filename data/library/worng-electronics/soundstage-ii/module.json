@@ -2,6 +2,7 @@
   "id": "worng-electronics/soundstage-ii",
   "manufacturer": "WORNG Electronics",
   "model": "SoundStage II",
+  "aliases": ["SoundStage 2", "SoundStage"],
   "variant": "",
   "hp": 14,
   "panelHeightMm": 128.5,

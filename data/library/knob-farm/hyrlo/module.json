@@ -2,6 +2,7 @@
   "id": "knob-farm/hyrlo",
   "manufacturer": "knob.farm",
   "model": "Hyrlo",
+  "aliases": ["Hyrlo mk II", "Hyrlo (inverted)"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

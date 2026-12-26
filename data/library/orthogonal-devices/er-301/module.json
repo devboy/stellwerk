@@ -2,6 +2,7 @@
   "id": "orthogonal-devices/er-301",
   "manufacturer": "Orthogonal Devices",
   "model": "ER-301",
+  "aliases": ["ER-301 Sound Computer"],
   "variant": "",
   "hp": 30,
   "panelHeightMm": 128.5,

@@ -2,9 +2,7 @@
   "id": "1010music/bitbox",
   "manufacturer": "1010music",
   "model": "Bitbox",
-  "aliases": [
-    "Bitbox 2.0"
-  ],
+  "aliases": ["Bitbox 2.0", "bitbox mk1", "original bitbox"],
   "variant": "",
   "hp": 26,
   "panelHeightMm": 128.5,

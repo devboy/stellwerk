@@ -2,6 +2,7 @@
   "id": "five12/vector-sequencer",
   "manufacturer": "Five12",
   "model": "Vector Sequencer",
+  "aliases": ["Vector", "Vector Sequencer MkII", "Vector Sequencer II"],
   "variant": "",
   "hp": 42,
   "panelHeightMm": 128.5,

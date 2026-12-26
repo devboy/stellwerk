@@ -2,6 +2,7 @@
   "id": "vult/freak",
   "manufacturer": "Vult",
   "model": "Freak",
+  "aliases": ["Freak Manifold Filter", "Vult Freak"],
   "variant": "",
   "hp": 12,
   "panelHeightMm": 128.5,

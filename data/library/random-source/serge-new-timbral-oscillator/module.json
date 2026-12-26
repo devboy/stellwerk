@@ -2,10 +2,7 @@
   "id": "random-source/serge-new-timbral-oscillator",
   "manufacturer": "Random*Source",
   "model": "Serge New Timbral Oscillator",
-  "aliases": [
-    "NTO",
-    "Serge New Timbral Oscillator (NTO)"
-  ],
+  "aliases": ["NTO", "Serge New Timbral Oscillator (NTO)", "New Timbral Oscillator"],
   "variant": "",
   "hp": 18,
   "panelHeightMm": 128.5,

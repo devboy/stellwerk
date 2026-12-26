@@ -2,11 +2,7 @@
   "id": "random-source/serge-dual-universal-slope-generator",
   "manufacturer": "Random*Source",
   "model": "Serge Dual Universal Slope Generator",
-  "aliases": [
-    "DSG",
-    "DUSG",
-    "Serge DSG mk2"
-  ],
+  "aliases": ["DSG", "DUSG", "Serge DSG mk2", "Dual Universal Slope Generator", "Serge Dual Universal Slope Generator (DUSG)"],
   "variant": "",
   "hp": 26,
   "panelHeightMm": 128.5,

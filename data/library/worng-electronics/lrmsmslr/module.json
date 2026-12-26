@@ -2,6 +2,7 @@
   "id": "worng-electronics/lrmsmslr",
   "manufacturer": "WORNG Electronics",
   "model": "LRMSMSLR",
+  "aliases": ["LRMSMSLR Mid/Side Encoder-Decoder"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

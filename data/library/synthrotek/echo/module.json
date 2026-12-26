@@ -2,6 +2,7 @@
   "id": "synthrotek/echo",
   "manufacturer": "Synthrotek",
   "model": "Echo",
+  "aliases": ["EKO"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

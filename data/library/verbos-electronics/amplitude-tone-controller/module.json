@@ -2,6 +2,7 @@
   "id": "verbos-electronics/amplitude-tone-controller",
   "manufacturer": "Verbos Electronics",
   "model": "Amplitude & Tone Controller",
+  "aliases": ["Amplitude and Tone Controller"],
   "variant": "",
   "hp": 16,
   "panelHeightMm": 128.5,

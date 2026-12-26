@@ -2,6 +2,7 @@
   "id": "vpme-de/six-switches",
   "manufacturer": "vpme.de",
   "model": "Six Switches",
+  "aliases": ["6 Switches"],
   "variant": "",
   "hp": 2,
   "panelHeightMm": 128.5,

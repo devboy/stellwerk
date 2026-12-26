@@ -2,10 +2,7 @@
   "id": "dave-jones-design/o-tool-plus",
   "manufacturer": "Dave Jones Design",
   "model": "O'Tool Plus",
-  "aliases": [
-    "O'Tool",
-    "Jones O'Tool"
-  ],
+  "aliases": ["O'Tool", "Jones O'Tool", "Jones O'Tool Oscilloscope"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

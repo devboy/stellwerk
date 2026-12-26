@@ -2,10 +2,7 @@
   "id": "random-source/serge-wave-multipliers",
   "manufacturer": "Random*Source",
   "model": "Serge Wave Multipliers",
-  "aliases": [
-    "VCM",
-    "Serge Wave Multipliers (VCM)"
-  ],
+  "aliases": ["VCM", "Serge Wave Multipliers (VCM)", "Wave Multipliers"],
   "variant": "",
   "hp": 18,
   "panelHeightMm": 128.5,
