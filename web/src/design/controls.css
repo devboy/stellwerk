@@ -79,8 +79,9 @@ button.k-swatch[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--ink), 0 0 0 5
 .k-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-2); }
 .k-cards label { position: relative; display: grid; cursor: pointer; }
 .k-cards input { position: absolute; opacity: 0; pointer-events: none; }
-.k-cards__card { display: grid; align-content: start; gap: 4px; padding: var(--gap-3); border: 2px solid var(--hairline-faint); border-radius: var(--round); }
-.k-cards__card strong { padding-right: 24px; font-weight: 600; }
+.k-cards__card { display: grid; align-content: start; gap: 2px; padding: var(--gap-1) var(--gap-2) var(--gap-2); border: 2px solid var(--hairline-faint); border-radius: var(--round); }
+.k-cards__card > :is(img, i) { display: block; width: 100%; aspect-ratio: 8 / 5; border-radius: 4px; background: radial-gradient(closest-side, rgb(251 250 246 / .12), transparent); }
+.k-cards__card strong { font-weight: 600; }
 .k-cards__card small { font-size: var(--text-s); color: var(--light-2); }
 .k-cards label:hover .k-cards__card { border-color: var(--hairline); }
 .k-cards input:checked + .k-cards__card { border-color: var(--light); background: var(--lit-more); }

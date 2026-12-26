@@ -5,6 +5,7 @@ import type { Case } from '../../generated/contracts';
 import { entryOf, newCase, sizeOf } from '../../model/caseChange';
 import type { CaseSize } from '../../model/caseSizes';
 import { CASES } from '../../model/libraryCases';
+import { useCasePictures } from './useCasePictures';
 
 /** A case that is none of the library's is offered as it is, under the name of the rack it is in. */
 const LIKE = 'like';
@@ -55,7 +56,8 @@ export function NewRackSheet({
     ],
     [own, sizes],
   );
-  const { inCase } = offers.find(offer => offer.value === chosen)!,
+  const pictures = useCasePictures(offers.map(offer => offer.inCase)),
+    { inCase } = offers.find(offer => offer.value === chosen)!,
     entry = CASES.find(candidate => candidate.name === chosen),
     size = sizeOf(inCase);
   const resize = (part: Partial<Pick<CaseSize, 'hp' | 'rows'>>) =>
@@ -74,10 +76,22 @@ export function NewRackSheet({
     <Sheet
       size="beside"
       title="New rack"
+      // The name is filled in, so it stays with the button: one may just press it.
       foot={
-        <Button look="main" submit form={id} disabled={busy || !name.trim()}>
-          {forDesk ? 'Put it on the desk' : 'Create rack'}
-        </Button>
+        <div className="planning-new-foot">
+          <TextField
+            label="Name"
+            type="text"
+            value={name}
+            maxLength={200}
+            autoComplete="off"
+            form={id}
+            onChange={setName}
+          />
+          <Button look="main" submit form={id} disabled={busy || !name.trim()}>
+            {forDesk ? 'Put it on the desk' : 'Create rack'}
+          </Button>
+        </div>
       }
       onClose={onClose}
     >
@@ -92,7 +106,12 @@ export function NewRackSheet({
         </div>
         <section>
           <h3 className="k-heading">Which case?</h3>
-          <CardChoice label="Which case?" value={chosen} options={offers} onChange={setChosen} />
+          <CardChoice
+            label="Which case?"
+            value={chosen}
+            options={offers.map((offer, index) => ({ ...offer, picture: pictures[index] }))}
+            onChange={setChosen}
+          />
         </section>
         {entry && size && (
           <section>
@@ -120,7 +139,6 @@ export function NewRackSheet({
             </div>
           </section>
         )}
-        <TextField label="Name" type="text" value={name} maxLength={200} autoComplete="off" onChange={setName} />
       </form>
     </Sheet>
   );

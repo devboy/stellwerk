@@ -332,9 +332,14 @@ export function Chip({
   );
 }
 
-export type CardOption<Value extends string> = { value: Value; label: string; detail: string };
+export type CardOption<Value extends string> = {
+  value: Value;
+  label: string;
+  detail: string;
+  /** Missing while it is still being drawn. */ picture?: string;
+};
 
-/** A choice between kinds of things that each need a line to say what they are: radio buttons as cards. */
+/** A choice between kinds of things told apart by their look and a line: radio buttons as cards. */
 export function CardChoice<Value extends string>({
   label,
   value,
@@ -361,6 +366,7 @@ export function CardChoice<Value extends string>({
             onChange={() => onChange(option.value)}
           />
           <span className="k-cards__card">
+            {option.picture ? <img src={option.picture} alt="" /> : <i aria-hidden="true" />}
             <strong>{option.label}</strong>
             <small id={`${name}-${option.value}`}>{option.detail}</small>
           </span>
