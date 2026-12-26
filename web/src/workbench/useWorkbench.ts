@@ -164,6 +164,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
         },
         undo: () => fromHand(editing.undo),
         redo: () => fromHand(editing.redo),
+        undoWith: store.undoWith,
         document,
         deskId: ownDesk.scene && !shown ? (store.desk?.desk.id ?? null) : null,
         reload: load,
