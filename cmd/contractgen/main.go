@@ -60,7 +60,7 @@ func (g *generator) declare(t reflect.Type) string {
 			continue
 		}
 		optional, value := "", g.typescript(field.Type)
-		if slices.Contains(tag[1:], "omitempty") {
+		if slices.Contains(tag[1:], "omitempty") || slices.Contains(tag[1:], "omitzero") {
 			optional = "?"
 		} else if field.Type.Kind() == reflect.Pointer {
 			value += " | null"

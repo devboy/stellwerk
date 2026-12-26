@@ -11,12 +11,13 @@ import type { Turning } from './useTurning.ts';
 import type { ReactNode } from 'react';
 import type { IconName, MenuEntry } from '../design';
 import type { StageLight } from '../design/scene.ts';
-import type { Definition, Desk, Endpoint, FileIdentity, Project } from '../generated/contracts.ts';
+import type { Definition, Desk, DeskOp, Endpoint, FileIdentity, Project } from '../generated/contracts.ts';
 import type { CableInHand, CableSide } from '../model/cableInHand.ts';
 import type { Aim, DropPlan, ModulesInHand, Point } from '../model/moduleInHand.ts';
 import type { CameraRequest, CablesShown, ModulePart, Pointed } from '../views/scene.ts';
 import type { RackMark, Shown } from '../model/marks.ts';
 import type { Document } from '../client/session.ts';
+import type { Around } from '../model/desk/around.ts';
 import type { RackScene } from '../rack3d/rackScene.ts';
 import type { RowReport } from '../casing/places.ts';
 import type { Selection } from '../model/selection.ts';
@@ -195,6 +196,10 @@ export interface Workbench {
   /** A module file that waits to be looked into in the library. */
   moduleFile: File | null;
   openModuleFile(file: File): void;
+  /** What stands around the rack at hand and the desk cables; null while there is no rack. */
+  around: Around | null;
+  /** Changes desk cables of the rack at hand, and with `rack` the rack too, as one step of Undo. */
+  changeCables(rack: ((project: Project) => Project) | null, ops: DeskOp[], title: string): Promise<boolean>;
   /** Changes a desk and racks on it as one step of Undo. */
   changeTogether(step: TogetherStep): Promise<boolean>;
   /** Loads the open document again after the server has changed it. */

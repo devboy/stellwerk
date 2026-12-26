@@ -3,13 +3,12 @@ import { POSTER, type WorkspaceLayout } from '../workspaceLayout.ts';
 import type { StudioAssets } from './studioAssets.ts';
 import { disposeMeshes, shapedPiece, type SceneryPiece } from './sceneryParts.ts';
 import { createFrameFinishes, framed, printPaper } from './wallFrame.ts';
+import { lineHeight } from './wallRow.ts';
 
 /** A 50 x 70 cm sheet, the largest that fits between rack and speaker in the first view. */
 const PRINT = { width: 500, height: 707 };
-/** Higher than this above the floor, a case takes the poster up with it. */
-const USUAL_CASE_TOP = 1300;
 /** A picture narrower than this has no room beside the rack, so the poster hangs above it. */
-export const NARROW = 1.25;
+const NARROW = 1.25;
 
 export type Poster = SceneryPiece & {
   /** Hangs it where a picture of this aspect has it in sight. Returns whether it moved. */
@@ -24,10 +23,10 @@ export function buildPoster(layout: WorkspaceLayout, assets: StudioAssets): Post
   let narrow = false,
     current = layout;
 
-  const spot = ({ room, floorY, caseTop, poster }: WorkspaceLayout): [number, number, number] => [
-    narrow ? poster.narrow : poster.wide,
-    floorY + (narrow ? 1450 : 1050) + Math.max(0, caseTop - floorY - USUAL_CASE_TOP),
-    room.minZ + POSTER.onPanels,
+  const spot = (next: WorkspaceLayout): [number, number, number] => [
+    narrow ? next.poster.narrow : next.poster.wide,
+    lineHeight(next, narrow ? 1450 : undefined),
+    next.room.minZ + POSTER.onPanels,
   ];
 
   const piece = shapedPiece('studio-poster', layout, {

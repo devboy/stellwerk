@@ -22,8 +22,12 @@ export const fonts = (): Part[] => [
   { name: 'Stellwerk Sans, a renamed Mona Sans', texts: [read(web, 'src/design/fonts/OFL.txt')] },
 ];
 
+/** The pictures of the `wall` branch come with their own credits. */
 export const studio = (): Part[] => [
   { name: 'Materials and objects of the studio', texts: [read(web, 'public/studio/CREDITS.md')] },
+  ...(existsSync(join(web, 'public/studio/wall/CREDITS.md'))
+    ? [{ name: 'Pictures on the studio wall', texts: [read(web, 'public/studio/wall/CREDITS.md')] }]
+    : []),
 ];
 
 export function npmPackages(): Part[] {

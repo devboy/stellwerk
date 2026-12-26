@@ -190,6 +190,11 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
           openSheet('library:import');
         },
         changeTogether: step => editing.changeDesk(operations => operations.changeTogether(step)),
+        around: desk.around,
+        changeCables: (rack, ops, title) =>
+          editing.changeDesk(operations =>
+            rack ? operations.changeBoth(rack, ops, title) : operations.changeDesk(ops, title),
+          ),
         openDocument(next) {
           hand.putBack();
           select(NOTHING);
