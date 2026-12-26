@@ -13,7 +13,7 @@ const (
 
 func (RowFormat) Values() []RowFormat { return []RowFormat{FormatIntellijel, FormatPulpLogic} }
 
-// The panels of 1U, and the pitch of a row of 3U and of 1U.
+// The panels of 1U (Intellijel's measured from front pictures, see CONTRIBUTING.md), and the pitch of a row of 3U and of 1U.
 const (
 	IntellijelPanelMM = 39.65
 	PulpLogicPanelMM  = 43.18
