@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { CaseSettings } from '../casing/CaseSettings';
 import { LibraryOverlay } from '../catalog/LibraryOverlay';
 import type { DefinitionEditor } from '../catalog/useDefinitionEditor';
@@ -34,11 +34,24 @@ export function LargeSheets({ workbench, store, editor, onCaseDirty }: Props) {
         : [...current.definitions, next],
     }));
   const createDefinition = (next: Definition) => change(current => withDefinitions(current, [next]));
+  /** What is being waited for, and the sheet it is wanted from: closing that ends the wish. */
+  const waiting = useRef(new Set<string>()),
+    sheetNow = useRef(sheet);
+  sheetNow.current = sheet;
   const addToDesk = async (definitionId: string) => {
     const id = `instance-${crypto.randomUUID()}`;
-    await loadModules([definitionId]);
+    if (waiting.current.has(definitionId)) return false;
+    waiting.current.add(definitionId);
+    try {
+      await loadModules([definitionId]);
+    } catch (cause) {
+      if (sheetNow.current === sheet) notify({ text: (cause as Error).message, tone: 'problem' });
+      return false;
+    } finally {
+      waiting.current.delete(definitionId);
+    }
     const module = moduleInFull(project.definitions, definitionId);
-    if (!module) return false;
+    if (!module || sheetNow.current !== sheet) return false;
     if (!(await change(current => addOffRackInstance(withDefinitions(current, [module]), definitionId, id))))
       return false;
     openSheet(null);

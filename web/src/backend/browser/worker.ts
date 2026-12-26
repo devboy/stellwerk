@@ -23,11 +23,14 @@ async function get(name: string) {
 const json = async <Content>(name: string) => (await (await get(name)).json()) as Content;
 
 const shelf = createShelf(async <Content>(name: string, fresh: boolean) => {
-  // The files of the library are asked for with their version, the list is checked each time.
-  const response = await fetch(new URL(`data/library/${name}`, base), fresh ? { cache: 'no-cache' } : {});
+  // The files of the library are asked for with their version, the list is checked each time. A save may wait for them,
+  // so a network that only hangs counts as none.
+  const response = await fetch(new URL(`data/library/${name}`, base), {
+    signal: AbortSignal.timeout(8000),
+    ...(fresh ? { cache: 'no-cache' } : {}),
+  });
   if (response.status === 404) return null;
-  if (!response.ok)
-    throw new BackendError({ kind: 'storage', error: 'The module library could not be loaded. Reload to try again.' });
+  if (!response.ok) throw new Error(`${name}: ${response.status}`);
   return (await response.json()) as Content;
 });
 
@@ -64,7 +67,10 @@ const serve = browserServer({
 function answer(operation: OperationName, request: object): Promise<unknown> {
   if (operation === 'loadLibrary') return shelf.index().then(modules => ({ modules }));
   if (operation === 'loadModules')
-    return shelf.modules((request as { ids: string[] }).ids).then(modules => ({ modules }));
+    return shelf.modules((request as { ids: string[] }).ids).then(({ modules, problem }) => {
+      if (problem) throw new BackendError({ kind: 'storage', error: problem });
+      return { modules };
+    });
   return serve(operation, request);
 }
 

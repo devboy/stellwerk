@@ -10,6 +10,7 @@ import (
 	"io/fs"
 	"maps"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/devboy/stellwerk/internal/browser"
@@ -48,7 +49,7 @@ func shipped() browser.Core {
 	p.Case.Rows = []project.Row{{ID: "row", BankID: "bank", Label: "Row", CapacityHP: 84, PitchMM: 133.35}}
 	p.Case.Placements = []project.Placement{{InstanceID: "one", RowID: "row"}}
 	rack, _ := library.Split(p, nil)
-	return browser.Core{Library: library.Library(p.Definitions), First: rack}
+	return browser.Core{Library: library.Stamped(p.Definitions), First: rack}
 }
 
 func do[Answer any](t *testing.T, core browser.Core, k *kept, operation string, request any, blobs map[string][]byte) (Answer, error) {
@@ -128,9 +129,7 @@ func TestASavedRackFollowsABetterLibraryAndKeepsItsCable(t *testing.T) {
 	save.Project.Patch.Connections = []project.Connection{{ID: "c", From: project.Endpoint{InstanceID: "one", PortID: "out"}, To: project.Endpoint{InstanceID: "one", PortID: "in"}}}
 	must[contract.RackState](t, core, k, "saveRack", save, nil)
 
-	better := slices.Clone(core.Library.(library.Library))
-	better[0].HP, better[0].Ports = 10, better[0].Ports[:1]
-	core.Library = better
+	core = updated(core, func(d *project.Definition) { d.HP, d.Ports = 10, d.Ports[:1] })
 	followed := load(t, core, k, "")
 	d := followed.Project.Definitions[0]
 	if d.HP != 10 || len(d.Ports) != 2 || len(followed.Project.Patch.Connections) != 1 {
@@ -146,6 +145,58 @@ func TestASavedRackFollowsABetterLibraryAndKeepsItsCable(t *testing.T) {
 	must[contract.RackState](t, core, k, "saveRack", moved(followed, 4), nil)
 	if ports := load(t, core, k, "").Project.Definitions[0].Ports; len(ports) != 1 {
 		t.Fatalf("the jack stayed without a cable: %+v", ports)
+	}
+}
+
+// updated is the core of a later release, whose module is changed.
+func updated(core browser.Core, change func(*project.Definition)) browser.Core {
+	later := slices.Clone(core.Library.(library.Library))
+	change(&later[0])
+	core.Library = library.Stamped(later)
+	return core
+}
+
+func own(t *testing.T, k *kept) library.Library {
+	t.Helper()
+	var state browser.State
+	if err := json.Unmarshal(k.records["rack"], &state); err != nil {
+		t.Fatal(err)
+	}
+	return state.Own
+}
+
+// A step of the history holds the module as it was handed out then.
+func TestAStepTakenBackAfterAnUpdateDoesNotKeepTheOldModuleAsOwn(t *testing.T) {
+	core, k := shipped(), newKept()
+	before := load(t, core, k, "")
+	without := before
+	without.Project.Instances, without.Project.Case.Placements = []project.Instance{}, []project.Placement{}
+	must[contract.RackState](t, core, k, "saveRack", contract.RackSave{Revision: before.Revision, Project: without.Project}, nil)
+
+	core = updated(core, func(d *project.Definition) { d.Description = "Said better." })
+	now := load(t, core, k, "")
+	undone := must[contract.RackState](t, core, k, "saveRack", contract.RackSave{Revision: now.Revision, Project: before.Project}, nil)
+	if d := undone.Project.Definitions; len(d) != 1 || d[0].Description != "Said better." || len(own(t, k)) != 0 {
+		t.Fatalf("the module of back then stayed: %+v, own %d", d, len(own(t, k)))
+	}
+}
+
+func TestAStepWithACableOrSettingTheLibraryCanNoLongerTakeIsStillSaved(t *testing.T) {
+	core, k := shipped(), newKept()
+	core = updated(core, func(d *project.Definition) {
+		d.Controls = []project.Control{{ID: "level", Label: "Level", XMM: 10, YMM: 20, Kind: "knob"}}
+	})
+	state := load(t, core, k, "")
+	step := state.Project
+	step.Instances = []project.Instance{{ID: "one", DefinitionID: "maker/module", Status: "owned", Values: map[string]any{"level": 0.5}}}
+	step.Patch.Connections = []project.Connection{{ID: "c", From: project.Endpoint{InstanceID: "one", PortID: "out"}, To: project.Endpoint{InstanceID: "one", PortID: "in"}}}
+
+	core = updated(core, func(d *project.Definition) { d.Ports, d.Controls = d.Ports[:1], []project.Control{} })
+	now := load(t, core, k, "")
+	saved := must[contract.RackState](t, core, k, "saveRack", contract.RackSave{Revision: now.Revision, Project: step}, nil)
+	x := saved.Project.Instances[0]
+	if len(saved.Project.Definitions[0].Ports) != 2 || len(saved.Project.Patch.Connections) != 1 || len(x.Values) != 0 || !strings.Contains(x.Notes, "level 0.5") {
+		t.Fatalf("cable or setting lost: %+v", saved.Project)
 	}
 }
 

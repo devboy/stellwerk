@@ -3,6 +3,7 @@
  * open racks. A module keeps the form it first came in, so that it stays the same while the page is open.
  */
 import { useEffect, useSyncExternalStore } from 'react';
+import { BackendError } from '../backend/errors.ts';
 import { backend } from '../backend/index.ts';
 import { untilAnswered } from '../backend/retrying.ts';
 import type { Definition } from '../generated/contracts.ts';
@@ -34,19 +35,41 @@ export function listLibrary(): Promise<void> {
   }));
 }
 
-/** Asks for those of these modules that are not here yet, and settles when they all are. Unknown ids are left out. */
-export function loadModules(ids: readonly string[]): Promise<unknown> {
+/** A module of the library in full, if it is here already. */
+export const libraryModule = (id: string): Definition | undefined => full.get(id);
+
+/** How long someone who asked for a module waits for it. */
+const PATIENCE_MS = 8_000;
+const UNREACHED = 'The module could not be loaded. Check the connection and try again.';
+
+/**
+ * Asks for those of these modules that are not here yet, and settles when they all are; unknown ids are left out. It
+ * fails, with words for the user, if they do not come in time. Whoever asks again then asks anew.
+ */
+export function loadModules(ids: readonly string[], patience = PATIENCE_MS): Promise<void> {
   const missing = ids.filter(id => !full.has(id) && !asked.has(id));
   if (missing.length) {
-    const answered = untilAnswered(() => backend().loadModules({ ids: missing }), { onTrouble: console.warn }).then(
-      ({ modules }) => {
-        for (const module of modules) full.set(module.id, module);
-        tell();
-      },
-    );
+    const answered = backend()
+      .loadModules({ ids: missing })
+      .then(
+        ({ modules }) => {
+          for (const module of modules) full.set(module.id, module);
+          tell();
+        },
+        cause => {
+          for (const id of missing) asked.delete(id);
+          throw cause instanceof BackendError ? cause : new Error(UNREACHED, { cause });
+        },
+      );
+    answered.catch(() => undefined);
     for (const id of missing) asked.set(id, answered);
   }
-  return Promise.all(ids.map(id => asked.get(id)));
+  return new Promise((resolve, reject) => {
+    const late = setTimeout(() => reject(new Error(UNREACHED)), patience);
+    Promise.all(ids.map(id => asked.get(id)))
+      .then(() => resolve(), reject)
+      .finally(() => clearTimeout(late));
+  });
 }
 
 /** The list of the library, empty until it is here. It is only asked for once it is `wanted`, not at the start. */

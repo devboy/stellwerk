@@ -107,7 +107,7 @@ func (a App) built(csv string, choices map[string]modulargridcsv.Choice, into *p
 		if err != nil {
 			return p, err
 		}
-		return a.carried(p)
+		return a.followed(p, base.Definitions)
 	}, nil
 }
 

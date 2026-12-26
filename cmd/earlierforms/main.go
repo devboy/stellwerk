@@ -1,5 +1,7 @@
 // Command earlierforms writes internal/library/earlier.json: every form each module of the library had in the history up
-// to a revision. Run it at the top of the repository:
+// to a revision, which is the last state of main that was published with racks that hold the whole library. It moves on
+// with each such publication, until the first version without that is out; from then on the list is closed. Run it at
+// the top of the repository:
 //
 //	go run ./cmd/earlierforms <revision>
 package main
@@ -21,9 +23,9 @@ import (
 	"github.com/devboy/stellwerk/internal/project"
 )
 
-func git(input string, args ...string) []byte {
+func git(repository, input string, args ...string) []byte {
 	cmd := exec.Command("git", args...)
-	cmd.Stdin, cmd.Stderr = strings.NewReader(input), os.Stderr
+	cmd.Dir, cmd.Stdin, cmd.Stderr = repository, strings.NewReader(input), os.Stderr
 	out, err := cmd.Output()
 	if err != nil {
 		log.Fatalf("git %s: %v", args[0], err)
@@ -32,16 +34,16 @@ func git(input string, args ...string) []byte {
 }
 
 // modules are the contents of every module.json that any commit up to the revision has had.
-func modules(revision string) [][]byte {
+func modules(repository, revision string) [][]byte {
 	var ids strings.Builder
-	for line := range strings.Lines(string(git("", "rev-list", "--objects", revision, "--", "data/library"))) {
+	for line := range strings.Lines(string(git(repository, "", "rev-list", "--objects", revision, "--", "data/library"))) {
 		id, name, _ := strings.Cut(strings.TrimSpace(line), " ")
 		if strings.HasSuffix(name, "/module.json") && !strings.HasPrefix(name, "data/library/cases/") {
 			fmt.Fprintln(&ids, id)
 		}
 	}
 	// Each answer is a line "id blob size", then the content and a newline.
-	answers := bufio.NewReader(bytes.NewReader(git(ids.String(), "cat-file", "--batch")))
+	answers := bufio.NewReader(bytes.NewReader(git(repository, ids.String(), "cat-file", "--batch")))
 	contents := [][]byte{}
 	for {
 		head, err := answers.ReadString('\n')
@@ -64,32 +66,44 @@ func modules(revision string) [][]byte {
 	}
 }
 
-func main() {
-	log.SetFlags(0)
-	if len(os.Args) != 2 {
-		log.Fatal("say up to which revision, as in: go run ./cmd/earlierforms d1c060f")
-	}
+// listed is what earlier.json says.
+type listed struct {
+	UpTo  string              `json:"upTo"`
+	Forms map[string][]string `json:"forms"`
+}
+
+// list is earlier.json up to a revision.
+func list(repository, revision string) []byte {
+	commit := strings.TrimSpace(string(git(repository, "", "rev-parse", "--verify", revision+"^{commit}")))
 	forms := map[string][]string{}
-	for _, content := range modules(os.Args[1]) {
+	for _, content := range modules(repository, commit) {
 		var d project.Definition
 		if err := json.Unmarshal(content, &d); err != nil {
 			log.Fatal(err)
 		}
 		// A data file is brought up to date as it is read, and compared like that.
-		list := []project.Definition{d}
-		project.UpgradeDefinitions(list)
-		if print := library.Fingerprint(list[0]); !slices.Contains(forms[d.ID], print) {
+		upgraded := []project.Definition{d}
+		project.UpgradeDefinitions(upgraded)
+		if print := library.Fingerprint(upgraded[0]); !slices.Contains(forms[d.ID], print) {
 			forms[d.ID] = append(forms[d.ID], print)
 		}
 	}
 	for _, prints := range forms {
 		slices.Sort(prints)
 	}
-	out, err := json.MarshalIndent(forms, "", "\t")
+	out, err := json.MarshalIndent(listed{commit, forms}, "", "\t")
 	if err != nil {
 		log.Fatal(err)
 	}
-	if err := os.WriteFile("internal/library/earlier.json", append(out, '\n'), 0o644); err != nil {
+	return append(out, '\n')
+}
+
+func main() {
+	log.SetFlags(0)
+	if len(os.Args) != 2 {
+		log.Fatal("say up to which state of main, as in: go run ./cmd/earlierforms f6c6dd5")
+	}
+	if err := os.WriteFile("internal/library/earlier.json", list(".", os.Args[1]), 0o644); err != nil {
 		log.Fatal(err)
 	}
 }

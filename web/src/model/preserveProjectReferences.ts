@@ -42,6 +42,10 @@ function shared<Value>(previous: unknown, next: Value): Value {
 
 export const projectsEqual = (left: Project, right: Project): boolean => shared(left, right) === left;
 
+/** Whether both have the same modules standing and patched in the same case, however their modules look by now. */
+export const sameContent = (left: Project, right: Project): boolean =>
+  projectsEqual({ ...left, definitions: [] }, { ...right, definitions: [] });
+
 export function preserveProjectReferences<Response extends { project: Project }>(
   previous: Project,
   response: Response,

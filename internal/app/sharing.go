@@ -37,7 +37,7 @@ func (a App) linked(code string) (project.Project, []string, error) {
 	if err != nil {
 		return project.Project{}, nil, contract.Because(contract.Invalid, err)
 	}
-	p, err = a.carried(p)
+	p, err = a.followed(p, current.Definitions)
 	return p, standIns, err
 }
 

@@ -113,7 +113,7 @@ func (s *shelf) keepPrevious(list planning.PlanningWorkspace) error {
 }
 
 func (s *shelf) CreateVersion(id string, content project.Project) error {
-	data, err := json.MarshalIndent(content, "", "  ")
+	data, err := json.MarshalIndent(content.Filed(), "", "  ")
 	if err != nil {
 		return err
 	}
@@ -130,7 +130,7 @@ func (s *shelf) Version(id string) (*project.Service, error) {
 }
 
 func (s *shelf) KeepLocked(p project.Project) error {
-	data, err := json.MarshalIndent(p, "", "  ")
+	data, err := json.MarshalIndent(p.Filed(), "", "  ")
 	if err != nil {
 		return err
 	}

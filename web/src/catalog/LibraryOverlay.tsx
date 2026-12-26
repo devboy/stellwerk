@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { loadModules, moduleInFull, useArrivals, useListed } from '../client/library';
 import { Button } from '../design';
 import type { Definition, Project } from '../generated/contracts';
@@ -52,8 +52,33 @@ export function LibraryOverlay({
   const named = (id: string | null) => (id ? moduleInFull(project.definitions, id) : undefined);
   useEffect(() => {
     const wanted = [editor.definitionId, editor.waitingId].filter(id => id !== null);
-    if (wanted.length) void loadModules(wanted);
+    if (!wanted.length) return;
+    let left = false;
+    loadModules(wanted).catch((cause: Error) => {
+      if (left) return;
+      setNotice(cause.message);
+      if (editor.waitingId) editor.keepCurrent();
+      else editor.close();
+    });
+    return () => void (left = true);
   }, [editor.definitionId, editor.waitingId]);
+  /** One copy is waited for at a time, and only while the sheet is open. */
+  const copying = useRef(false),
+    openNow = useRef(open);
+  openNow.current = open;
+  const duplicate = (id: string) => {
+    if (copying.current) return;
+    copying.current = true;
+    setNotice('');
+    loadModules([id])
+      .then(
+        async () => {
+          if (openNow.current) await create(duplicateDefinition(named(id)!, freeID(id, listed)));
+        },
+        (cause: Error) => setNotice(cause.message),
+      )
+      .finally(() => (copying.current = false));
+  };
   const definition = named(editor.definitionId),
     waiting = named(editor.waitingId);
   const finishEditing = () => {
@@ -142,9 +167,7 @@ export function LibraryOverlay({
           disabled={disabled}
           onOpen={id => editor.edit(id)}
           onAddToDesk={id => void onAddToDesk(id)}
-          onDuplicate={({ id }) =>
-            void loadModules([id]).then(() => create(duplicateDefinition(named(id)!, freeID(id, listed))))
-          }
+          onDuplicate={({ id }) => duplicate(id)}
           onExport={({ id, model }) => save([id], model)}
         />
       </div>

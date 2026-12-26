@@ -5,8 +5,7 @@
 import type { ImportedModules, ModuleChoice, ModuleImport, Project, RackSave, RackState } from '../generated/contracts';
 import { RACK_ID } from '../planning/model/workspace.ts';
 import type { KeptHistory } from './historyStore';
-import { preserveProjectReferences } from '../model/preserveProjectReferences.ts';
-import { rebased, sameContent } from '../model/sameRack.ts';
+import { preserveProjectReferences, sameContent } from '../model/preserveProjectReferences.ts';
 import { createSessionHistory } from './session/history.ts';
 import { createSessionStore, messageOf } from './session/store.ts';
 import { createWrite } from './session/write.ts';
@@ -86,7 +85,8 @@ export function createSession(racks: Racks, histories: Histories) {
     run(async () => {
       const rack = wanted?.rack;
       const [current, stored] = await Promise.all([racks.loadRack({ rack }), histories.read(rack)]);
-      // A history also belongs to a rack with the same content, whose modules the library may have changed since.
+      // A history also belongs to a rack with the same content, whose modules the library may have changed since. The
+      // core brings each step up to date as it is saved.
       const kept =
         stored && (stored.etag === current.revision || sameContent(stored.project, current.project)) ? stored : null;
       set({
@@ -95,11 +95,7 @@ export function createSession(racks: Racks, histories: Histories) {
         needsReload: false,
         saveState: 'saved',
       });
-      if (kept)
-        history.show({
-          past: rebased(kept.past, kept.project, current.project),
-          future: rebased(kept.future, kept.project, current.project),
-        });
+      if (kept) history.show(kept);
       else history.forget();
       return true;
     }, true);

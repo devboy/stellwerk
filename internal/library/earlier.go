@@ -14,23 +14,24 @@ import (
 // unused copy that is exactly such an earlier form is the library's and not a change of its user; one that is used stays,
 // so that the rack looks as before.
 //
-// earlier.json holds every form in the history up to d1c060f, written by `go run ./cmd/earlierforms d1c060f`. It is
-// closed for good with the first published version that leaves the library out of racks, as files written since hold no
-// unused module of it. Until that version is out, run the command again with the last state published without it.
+// earlier.json holds every form in the history up to the last publication without this, written by
+// `go run ./cmd/earlierforms <revision>`, whose test keeps it so. It is closed for good with the first published version
+// that leaves the library out of racks, as files written since hold no unused module of it.
 //
 //go:embed earlier.json
 var earlierForms []byte
 
 var earlier = func() map[string][]string {
-	forms := map[string][]string{}
-	if err := json.Unmarshal(earlierForms, &forms); err != nil {
+	var list struct{ Forms map[string][]string }
+	if err := json.Unmarshal(earlierForms, &list); err != nil {
 		panic(err)
 	}
-	return forms
+	return list.Forms
 }()
 
 // Fingerprint names one form of a module.
 func Fingerprint(d project.Definition) string {
+	d.AsShipped = ""
 	data, _ := json.Marshal(d)
 	sum := sha256.Sum256(data)
 	return hex.EncodeToString(sum[:8])

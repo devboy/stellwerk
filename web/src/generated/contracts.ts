@@ -179,6 +179,7 @@ export type Variant = {
   screwColor?: string;
 };
 export type Definition = {
+  asShipped?: string;
   id: string;
   manufacturer: string;
   model: string;

@@ -14,7 +14,6 @@ import (
 	"github.com/devboy/stellwerk/internal/browser"
 	"github.com/devboy/stellwerk/internal/contract"
 	"github.com/devboy/stellwerk/internal/library"
-	"github.com/devboy/stellwerk/internal/project"
 )
 
 var core browser.Core
@@ -93,12 +92,8 @@ func failure(err error) map[string]any {
 	return map[string]any{"error": string(data)}
 }
 
-// shipped is the site's library, which the worker reads file by file. A module keeps the form it had when it was first
-// asked for, the same as the page has it.
-type shipped struct {
-	host  js.Value
-	known map[string]project.Definition
-}
+// shipped is the site's library, which the worker reads file by file and keeps as it first came.
+type shipped struct{ host js.Value }
 
 func (s shipped) asked(into any, method string, args ...any) error {
 	value, err := await(s.host.Call(method, args...))
@@ -113,28 +108,21 @@ func (s shipped) Index() (entries []library.Entry, err error) {
 }
 
 func (s shipped) Modules(ids []string) (library.Library, error) {
-	missing := []any{}
-	for _, id := range ids {
-		if _, known := s.known[id]; !known {
-			missing = append(missing, id)
-		}
+	wanted := make([]any, len(ids))
+	for i, id := range ids {
+		wanted[i] = id
 	}
-	if len(missing) > 0 {
-		var fetched library.Library
-		if err := s.asked(&fetched, "modules", js.ValueOf(missing)); err != nil {
-			return nil, err
-		}
-		for _, d := range fetched {
-			s.known[d.ID] = d
-		}
+	var answer struct {
+		Modules library.Library `json:"modules"`
+		Problem string          `json:"problem"`
 	}
-	found := library.Library{}
-	for _, id := range ids {
-		if d, known := s.known[id]; known {
-			found = append(found, d)
-		}
+	if err := s.asked(&answer, "modules", js.ValueOf(wanted)); err != nil {
+		return nil, err
 	}
-	return found, nil
+	if answer.Problem != "" {
+		return answer.Modules, &library.Unavailable{Problem: answer.Problem}
+	}
+	return answer.Modules, nil
 }
 
 // open takes the first rack as JSON, and the library the site ships: its index() and modules(ids) give promises of JSON.
@@ -142,7 +130,7 @@ func open(_ js.Value, args []js.Value) any {
 	if err := json.Unmarshal(bytesOf(args[0]), &core.First); err != nil {
 		return failure(err)
 	}
-	core.Library = shipped{args[1], map[string]project.Definition{}}
+	core.Library = shipped{args[1]}
 	return nil
 }
 

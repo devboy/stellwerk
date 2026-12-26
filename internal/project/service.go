@@ -56,7 +56,7 @@ func NewService(storage Storage, current Project) *Service {
 // adopt makes this the present content.
 func (s *Service) adopt(p Project) {
 	// The revision is the strong opaque ETag of the canonical snapshot.
-	data, _ := json.Marshal(p)
+	data, _ := json.Marshal(p.Filed())
 	sum := sha256.Sum256(data)
 	s.current, s.revision, s.issues = p, `"`+hex.EncodeToString(sum[:])+`"`, Issues(p)
 }

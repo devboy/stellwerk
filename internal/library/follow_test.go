@@ -80,7 +80,7 @@ func TestARackCarriesWhatItUsesAndWhatIsItsOwn(t *testing.T) {
 	p := twoModules()
 	light := func(known library.Library) []string {
 		t.Helper()
-		got, err := library.Carried(p, known)
+		got, err := library.Follow(p, known, p.Definitions)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -121,7 +121,7 @@ func TestAnUnusedCopyOfAnEarlierFormGivesWayToTheLibrary(t *testing.T) {
 	}{{copied, 0}, {edited, 1}} {
 		p := project.Blank()
 		p.Definitions = []project.Definition{step.held}
-		got, err := library.Carried(p, shipped)
+		got, err := library.Follow(p, shipped, p.Definitions)
 		if err != nil || len(got.Definitions) != step.kept {
 			t.Fatalf("%s: %d kept (%v)", step.held.Model, len(got.Definitions), err)
 		}
@@ -134,5 +134,50 @@ func TestAnUnusedCopyOfAnEarlierFormGivesWayToTheLibrary(t *testing.T) {
 		if _, own := library.Split(p, known); len(own) != 1 {
 			t.Fatalf("%s in use is not kept as it was", step.held.Model)
 		}
+	}
+}
+
+func TestAnEarlierFormThatTheRackDoesNotHoldYetIsTheLibrarys(t *testing.T) {
+	content, err := os.ReadFile("testdata/rene-earlier.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var copied project.Definition
+	if err := json.Unmarshal(content, &copied); err != nil {
+		t.Fatal(err)
+	}
+	shipped, err := data.Library()
+	if err != nil {
+		t.Fatal(err)
+	}
+	// As a step of a history from before has it, which the stored rack no longer holds.
+	p := project.Blank()
+	p.Definitions = []project.Definition{copied}
+	p.Instances = []project.Instance{{ID: "one", DefinitionID: copied.ID, Status: "off-rack", Values: map[string]any{}}}
+	got, err := library.Follow(p, shipped, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, own := library.Split(got, shipped); len(own) != 0 {
+		t.Fatalf("an unedited module stayed behind as own: %+v", own[0].ID)
+	}
+}
+
+func TestAFullNoteDoesNotLoseASetting(t *testing.T) {
+	p := twoModules()
+	p.Definitions = library.Stamped(p.Definitions)
+	p.Instances[0].Notes = strings.Repeat("n", project.MaxNoteBytes)
+	renamed := library.Library(twoModules().Definitions)
+	renamed[0].Controls = []project.Control{{ID: "gain", Label: "Gain", XMM: 10, YMM: 20, Kind: "knob"}}
+	got, err := library.Follow(p, library.Stamped(renamed), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	x := got.Instances[0]
+	if x.Notes != p.Instances[0].Notes || x.Settings["was.level"] != 0.25 || len(x.Values) != 0 {
+		t.Fatalf("values %v, settings %v, note of %d bytes", x.Values, x.Settings, len(x.Notes))
+	}
+	if _, err := project.Validate(got); err != nil {
+		t.Fatal(err)
 	}
 }

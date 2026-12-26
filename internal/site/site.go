@@ -19,7 +19,7 @@ import (
 )
 
 // answers counts the changes of what the kept answers hold.
-const answers = 2
+const answers = 3
 
 // Options say what goes into the site.
 type Options struct {
@@ -57,8 +57,9 @@ func read(file string) (project.Project, library.Library, error) {
 	if err != nil {
 		return first, nil, err
 	}
-	first.Definitions = library.Join(library.Rack{}, public, first.Definitions).Definitions
-	return first, first.Definitions, nil
+	// Only what the first rack has of its own goes into the library of the site beside the public modules.
+	_, own := library.Split(first, public)
+	return first, library.Join(library.Rack{}, public, own).Definitions, nil
 }
 
 func write(dir string, first project.Project, modules library.Library) error {

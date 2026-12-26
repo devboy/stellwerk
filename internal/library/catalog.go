@@ -112,31 +112,3 @@ func Sorted(modules []project.Definition) []project.Definition {
 	slices.SortStableFunc(sorted, func(a, b project.Definition) int { return strings.Compare(a.ID, b.ID) })
 	return sorted
 }
-
-// Carried is the project with the modules it has to hold itself: those it uses, and those the catalog does not have in
-// exactly this form. The others are looked up there when they are wanted.
-func Carried(p project.Project, catalog Catalog) (project.Project, error) {
-	used := map[string]bool{}
-	for _, id := range Used(p.Instances) {
-		used[id] = true
-	}
-	unused := []string{}
-	for _, d := range p.Definitions {
-		if !used[d.ID] {
-			unused = append(unused, d.ID)
-		}
-	}
-	known, err := catalog.Modules(unused)
-	if err != nil {
-		return p, err
-	}
-	at := index(known)
-	kept := make([]project.Definition, 0, len(p.Definitions))
-	for _, d := range p.Definitions {
-		if i, listed := at[d.ID]; used[d.ID] || !listed || !unchanged(known[i], d) && !shippedEarlier(d) {
-			kept = append(kept, d)
-		}
-	}
-	p.Definitions = Sorted(kept)
-	return p, nil
-}

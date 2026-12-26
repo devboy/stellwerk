@@ -110,7 +110,12 @@ func Split(p project.Project, base Library) (rack Rack, own Library) {
 		if used[d.ID] {
 			rack.Modules = append(rack.Modules, reference(d))
 		}
-		if i, known := at[d.ID]; !d.StandIn && (!known || !unchanged(base[i], d) && (used[d.ID] || !shippedEarlier(d))) {
+		var listed *project.Definition
+		if i, known := at[d.ID]; known {
+			listed = &base[i]
+		}
+		if !d.StandIn && !theLibrarys(d, listed) {
+			d.AsShipped = ""
 			own = append(own, d)
 		}
 	}
@@ -132,19 +137,7 @@ func Join(rack Rack, libraries ...Library) project.Project {
 			modules = append(modules, d)
 		}
 	}
-	of := map[string]string{}
-	for _, x := range rack.Instances {
-		of[x.ID] = x.DefinitionID
-	}
-	cabled := map[string]map[string]bool{}
-	for _, c := range rack.Patch.Connections {
-		for _, end := range []project.Endpoint{c.From, c.To} {
-			if cabled[of[end.InstanceID]] == nil {
-				cabled[of[end.InstanceID]] = map[string]bool{}
-			}
-			cabled[of[end.InstanceID]][end.PortID] = true
-		}
-	}
+	cabled := cabledJacks(rack.Instances, rack.Patch)
 	for _, ref := range rack.Modules {
 		if i, known := at[ref.ID]; known {
 			modules[i] = keepCabled(modules[i], ref, cabled[ref.ID])

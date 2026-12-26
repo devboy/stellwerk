@@ -97,7 +97,7 @@ func TestAnOlderDataFolderKeepsItsRacksAndOffersTheWholeLibrary(t *testing.T) {
 	}
 	dir := t.TempDir()
 	path := filepath.Join(dir, "project.json")
-	old := oldProject(t, modules)
+	old := oldProject(t, modules).Filed()
 	content, err := json.MarshalIndent(old, "", "  ")
 	if err != nil {
 		t.Fatal(err)

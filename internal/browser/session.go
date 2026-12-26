@@ -9,6 +9,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/devboy/stellwerk/internal/contract"
 	"github.com/devboy/stellwerk/internal/library"
 	"github.com/devboy/stellwerk/internal/planning"
 	"github.com/devboy/stellwerk/internal/project"
@@ -91,6 +92,11 @@ func (s *session) content(name string) (project.Project, error) {
 		}
 	}
 	known, err := s.core.Library.Modules(looked)
+	// Without one of its modules the rack would show a stand-in, so it is not shown until that can be had.
+	var missing *library.Unavailable
+	if errors.As(err, &missing) {
+		return project.Project{}, &project.StorageError{Err: contract.Refuse(contract.Storage, missing.Problem)}
+	}
 	if err != nil {
 		return project.Project{}, &project.StorageError{Err: err}
 	}
@@ -129,7 +135,9 @@ func (r record) Write(p project.Project) (bool, error) {
 		ids[i] = d.ID
 	}
 	known, err := r.session.core.Library.Modules(ids)
-	if err != nil {
+	// A save does not wait for the library: a module that was handed out is known for what it is without it.
+	var missing *library.Unavailable
+	if err != nil && !errors.As(err, &missing) {
 		return false, err
 	}
 	rack, own := library.Split(p, known)

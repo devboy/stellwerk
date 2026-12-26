@@ -42,7 +42,7 @@ func Library() (library.Library, error) {
 			return nil, fmt.Errorf("data/%s holds the module %s", folder, modules[i].ID)
 		}
 	}
-	return modules, nil
+	return library.Stamped(modules), nil
 }
 
 // Demo is the rack a new user starts with.
@@ -55,5 +55,5 @@ func Demo() (project.Project, error) {
 	if err != nil {
 		return project.Project{}, err
 	}
-	return library.Carried(library.Join(rack, modules), modules)
+	return library.Follow(library.Join(rack, modules), modules, nil)
 }

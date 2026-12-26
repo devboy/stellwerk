@@ -19,7 +19,8 @@ export function MissingModule({
   const sameWidth = useListed(project.definitions).filter(({ hp }) => !definition.imported && hp === definition.hp);
   useArrivals();
   const wanted = sameWidth.map(({ id }) => id);
-  useEffect(() => void loadModules(wanted), [wanted.join('\n')]);
+  // Without them there is nothing to offer in its place, which the next look tries again.
+  useEffect(() => void loadModules(wanted).catch(() => undefined), [wanted.join('\n')]);
   const others = standsInFor(
     project,
     definition,

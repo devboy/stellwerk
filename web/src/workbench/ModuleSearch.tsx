@@ -62,7 +62,7 @@ const AROUND = 12;
 
 /** Finds a module by its name, maker, width or what it does, and puts it into the hand. What is found stands in front of the rack meanwhile. */
 export function ModuleSearch({ workbench }: { workbench: WorkbenchInside }) {
-  const { project, view, openSheet, takeModules, takeNewModule, showFound } = workbench;
+  const { project, view, openSheet, takeModules, takeNewModule, showFound, notify } = workbench;
   const lastPanels = useLastPanels(),
     library = useLibrary(),
     arrivals = useArrivals(),
@@ -99,6 +99,23 @@ export function ModuleSearch({ workbench }: { workbench: WorkbenchInside }) {
     [project, library.modules, lastPanels, turned, view],
   );
   const inFull = (id: string) => moduleInFull(project.definitions, id);
+  /** One module is waited for at a time, and only while the search is there. */
+  const waiting = useRef(false),
+    there = useRef(true);
+  useEffect(() => {
+    there.current = true;
+    return () => void (there.current = false);
+  }, []);
+  const hand = (id: string, panel: PanelOption | undefined) => {
+    const module = inFull(id);
+    if (!module) return;
+    openSheet(null);
+    if (panel) tookPanel(id, panel.id);
+    takeNewModule(module, panel?.kept);
+  };
+  /** The latest one, for a module that arrives after the render that asked for it. */
+  const handNow = useRef(hand);
+  handNow.current = hand;
   const take = ({ found }: Row) => {
     if (found.instance) {
       openSheet(null);
@@ -107,14 +124,16 @@ export function ModuleSearch({ workbench }: { workbench: WorkbenchInside }) {
     }
     const { id } = found.definition,
       panel = found.panels.find(({ on }) => on);
-    const hand = () => {
-      openSheet(null);
-      if (panel) tookPanel(id, panel.id);
-      takeNewModule(inFull(id)!, panel?.kept);
-    };
     // At once where it can be, so that the one in the row goes into the hand.
-    if (inFull(id)) hand();
-    else void loadModules([id]).then(() => inFull(id) && hand());
+    if (inFull(id)) return hand(id, panel);
+    if (waiting.current) return;
+    waiting.current = true;
+    loadModules([id])
+      .then(
+        () => there.current && handNow.current(id, panel),
+        (cause: Error) => there.current && notify({ text: cause.message, tone: 'problem' }),
+      )
+      .finally(() => (waiting.current = false));
   };
   const listed = useMemo(() => new Map(library.modules.map(module => [module.id, module])), [library.modules]);
   /** What is shown in front of the rack. Until a module is here in full, it stands there as its entry says. */
@@ -134,7 +153,8 @@ export function ModuleSearch({ workbench }: { workbench: WorkbenchInside }) {
     const around = items
       .slice(Math.max(0, chosen - AROUND), chosen + AROUND + 1)
       .flatMap(({ found }) => (inFull(found.definition.id) ? [] : [found.definition.id]));
-    if (around.length) void loadModules(around);
+    // Ahead of being asked for; whoever takes one hears if it can't be had.
+    if (around.length) loadModules(around).catch(() => undefined);
     showFound(
       foundModules(answers, {
         instances: items.map(({ found }) => inFront(found)),
