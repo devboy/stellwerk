@@ -165,7 +165,7 @@ function actuator(definition, control, rings) {
   if (control.kind === 'switch' && type !== 'rotary-selector')
     return {
       ...part,
-      ...(keycap && { key: [keycap.widthMm, keycap.heightMm] }),
+      ...(keycap && { ...HARDWARE.rocker, key: [keycap.widthMm, keycap.heightMm] }),
       shape: 'toggle',
       d,
       lean: asDrawn(control).lean,
@@ -240,6 +240,7 @@ export function faceplate(definition, description = {}) {
     })),
     screwColor: definition.screwColor,
     screens: definition.screens ?? [],
+    keyboard: definition.keyboard,
     parts,
     byId: new Map(parts.map(part => [part.id, part])),
   };

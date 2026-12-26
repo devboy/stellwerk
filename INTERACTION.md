@@ -83,7 +83,7 @@ A tag is any word. A cable can have any number of them, and there is nothing els
 
 ## The signal world
 
-On a desk the signal world and the patch guide take in everything that is cabled: the modules of every rack, the devices and the speakers. A module of another rack says which one; a step of the guide there, or on a device, shows the whole desk.
+On a desk the signal world and the patch guide take in everything that is cabled: the modules of every rack, the devices and the speakers. A module of another rack says which one; a step of the guide there, or on a device, comes close to its two jacks, and a device's back stands up to show the ones it has there. Names never lie over one another: each stands under its module, or over it where that is nearer.
 
 The light runs as long as the world is open. A hidden tab gets no frames; with animations off it stands still. The flow is a quiet second to the modules: a cable keeps its thickness, and only the light inside it moves, in its own colour (a lighter shade of it where the cable is dark), so that rhythm, edges and fineness tell the kinds apart without colour:
 
@@ -218,6 +218,7 @@ Faceplates, cables and names that a film or a prepared shot is about are always 
 One rule for 2D and 3D: `views/stageLight.ts`. At rest, and with something selected, the picture stays as bright as it is.
 
 - A cable that steps back, for whatever reason and in 2D and 3D, becomes see-through so that the jacks under it can be read, and lays no shadow; its plugs keep more of themselves. Pointing at it brings it forward.
+- A chosen cable says where it goes: all others step back, in the rack and between the things on a desk, its two jacks are ringed and the menu names them. Choosing another cable moves this, several chosen with Shift all stay, and clicking beside them or Escape ends it. This includes the cable that was just plugged in.
 - Cable in the hand: the rack sinks into dusk, other cables step back, free jacks that make sense get rings, the module it starts from and the one under the pointer are lit.
 - Focus: the module comes to the front, what feeds it stands on its left, what it feeds on its right, joined by their cables. In 2D the same, laid flat. Only what stands there can be patched; F steps back with the cable still in hand.
 - Adding a module: what is found stands on the desk in front of the rack, in one row in the order of the list, the chosen one in the middle. Pointing at the list, the arrow keys, the wheel and dragging move the row; it never changes its order. A click on a module brings it to the middle, a double click or Enter takes it in hand, a click beside the row or Escape leaves.

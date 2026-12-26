@@ -36,21 +36,37 @@ export type SignalLayerProps = {
   onClose(): void;
 };
 
-/** Names hang centred under their modules; where two would lie on each other, the lower one hangs below the other. */
-function standApart(names: readonly { element: HTMLElement; x: number; y: number }[]) {
-  const taken: { left: number; right: number; top: number; bottom: number }[] = [];
-  for (const { element, x, y } of [...names].sort((a, b) => a.y - b.y || a.x - b.x)) {
+/** What keeps clear of the bar at the top, and how much further a name goes before it moves over its module. */
+const TOP_PX = 60,
+  RATHER_BELOW_PX = 48;
+
+type Box = { left: number; right: number; top: number; bottom: number };
+
+/**
+ * No name over another. Each stands right under its module or right over it, whichever is free with less moving, and
+ * further away only where both are taken. `floor` is where the bars at the bottom begin.
+ */
+function standApart(names: readonly { element: HTMLElement; x: number; y: number; above: number }[], floor: number) {
+  const taken: Box[] = [];
+  for (const { element, x, y, above } of [...names].sort((a, b) => a.y - b.y || a.x - b.x)) {
     const label = element.firstElementChild as HTMLElement,
       { offsetWidth: width, offsetHeight: height } = label,
       left = x - width / 2;
-    let top = y;
-    for (
-      let other;
-      (other = taken.find(
-        box => left < box.right && left + width > box.left && top < box.bottom && top + height > box.top,
-      ));
-    )
-      top = other.bottom + 2;
+    /** The first free place from `top` on, going down or up. */
+    const free = (top: number, way: 1 | -1) => {
+      for (
+        let other;
+        (other = taken.find(
+          box => left < box.right && left + width > box.left && top < box.bottom && top + height > box.top,
+        ));
+      )
+        top = way > 0 ? other.bottom + 2 : other.top - height - 2;
+      return top;
+    };
+    const under = free(y, 1),
+      over = free(above - height, -1);
+    const out = (top: number) => (top < TOP_PX || top + height > floor ? floor : 0);
+    const top = under - y + out(under) <= above - height - over + RATHER_BELOW_PX + out(over) ? under : over;
     taken.push({ left, right: left + width, top, bottom: top + height });
     element.style.transform = `translate(${Math.round(x)}px, ${Math.round(top)}px)`;
   }
@@ -74,17 +90,18 @@ export function SignalLayer({
   onClose,
 }: SignalLayerProps) {
   const labels = useRef(new Map<string, HTMLDivElement>()),
+    bar = useRef<HTMLDivElement>(null),
     names = createNames(project);
   useEffect(
     () =>
       signal?.followNames(at => {
-        const shown: { element: HTMLElement; x: number; y: number }[] = [];
+        const shown: Parameters<typeof standApart>[0][number][] = [];
         for (const [id, element] of labels.current) {
           const place = at(id);
           element.style.visibility = place ? 'visible' : 'hidden';
           if (place) shown.push({ element, ...place });
         }
-        standApart(shown);
+        standApart(shown, bar.current!.offsetTop);
       }),
     [signal],
   );
@@ -130,7 +147,7 @@ export function SignalLayer({
           <ObjectLabel title={shortName(names.module(id))} detail={rackOf(id)} />
         </div>
       ))}
-      <div className="signal-choices k-bar k-ui">
+      <div ref={bar} className="signal-choices k-bar k-ui">
         <p className="signal-heading" aria-hidden="true">
           Signal
         </p>

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { untilAnswered } from '../../backend/retrying.ts';
 import { versioned } from '../../backend/versioned.ts';
-import { localWallPictures } from '../../backend/wallPictures.ts';
+import { wallPictures, type WallPicture } from '../../backend/wallPictures.ts';
 import type { StreamedTexture } from '../streamedTexture.ts';
 import type { TexelLoader } from '../texelLoader.ts';
 import type { Texels } from '../texelWorker.ts';
@@ -27,8 +27,10 @@ export type TexturePlacement = {
 export type StudioAssets = {
   texture(set: TextureSet, channel: Channel, placement: TexturePlacement): THREE.Texture;
   model(name: PlantModel, use: (scene: THREE.Group) => void): void;
-  /** Hands over the user's own pictures for the walls, one by one as they arrive, with their pixel sizes. */
-  ownPictures(use: (texture: THREE.Texture, size: { width: number; height: number }, index: number) => void): void;
+  /** Hands over the pictures for the walls one by one as they arrive, with their pixel sizes and their place in order. */
+  wallPictures(
+    use: (texture: THREE.Texture, size: { width: number; height: number }, picture: WallPicture, index: number) => void,
+  ): void;
   /** How much of what the first picture needs is still on its way. */
   pending(): number;
   /** How much of the rest is. */
@@ -38,8 +40,8 @@ export type StudioAssets = {
   dispose(): void;
 };
 
-/** A user's picture needs no more than the printed posters have. */
-const OWN_PICTURE_PIXELS = 1536;
+/** A picture on the wall needs no more than the printed posters have. */
+const WALL_PICTURE_PIXELS = 1536;
 
 type Flat = readonly [number, number, number];
 const UNBUMPED: Flat = [128, 128, 255],
@@ -155,19 +157,19 @@ export function createStudioAssets(options: StudioAssetOptions): StudioAssets {
         ),
       );
     },
-    ownPictures(use) {
+    wallPictures(use) {
       const { settle, failed } = awaited(true);
       ask(true, () =>
-        localWallPictures().then(urls => {
-          urls.forEach((url, index) => {
-            const picture = awaited(true);
-            options.images.load({ image: url, longest: OWN_PICTURE_PIXELS }).then(texels => {
+        wallPictures().then(pictures => {
+          pictures.forEach((picture, index) => {
+            const loading = awaited(true);
+            options.images.load({ image: picture.url, longest: WALL_PICTURE_PIXELS }).then(texels => {
               if (disposed) return;
               const image = options.createTexture(true);
               modelTextures.push(image);
-              options.uploads.add(image.fill(texels), picture.settle);
-              use(image.texture, texels, index);
-            }, picture.failed);
+              options.uploads.add(image.fill(texels), loading.settle);
+              use(image.texture, texels, picture, index);
+            }, loading.failed);
           });
           settle();
         }, failed),

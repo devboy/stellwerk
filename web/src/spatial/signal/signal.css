@@ -5,6 +5,7 @@
 /* A name hangs under the middle of its module. */
 .signal-name { position: absolute; left: 0; top: 0; visibility: hidden; transition: opacity var(--quick); }
 .signal-name > .k-label { max-width: 172px; transform: translateX(-50%); flex-direction: column; align-items: center; gap: 0; white-space: normal; text-align: center; text-wrap: balance; }
+.signal-name > .k-label > span { color: var(--light-3); font-size: var(--text-s); white-space: nowrap; }
 .signal-name[data-faint], .signal-choices button[data-faint] { opacity: .38; }
 
 /* The kinds of signal and the tags share one bar right under the modules, above what can be done. */

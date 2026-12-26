@@ -121,6 +121,24 @@ type PanelSocket struct {
 	Color   string  `json:"color,omitempty" yaml:"color,omitempty"`
 }
 
+// Keyboard is a row of piano keys. It has no value and takes no cable, so it is only seen.
+type Keyboard struct {
+	// First is the lowest note, a white one; Keys counts the white and the black ones, up to another white one.
+	First Note `json:"first" yaml:"first"`
+	Keys  int  `json:"keys" yaml:"keys"`
+	// X and Y are the top left corner of the field the white keys fill, WidthMM how wide that is.
+	X       float64 `json:"x" yaml:"x"`
+	Y       float64 `json:"y" yaml:"y"`
+	WidthMM float64 `json:"widthMm" yaml:"widthMm"`
+	// WhiteMM and BlackMM are how long the keys are. White ones may hang over the lower edge.
+	WhiteMM float64 `json:"whiteMm" yaml:"whiteMm"`
+	BlackMM float64 `json:"blackMm" yaml:"blackMm"`
+	// RiseMM is how far the white keys stand above the panel, where that is not usual.
+	RiseMM     float64 `json:"riseMm,omitempty" yaml:"riseMm,omitempty"`
+	WhiteColor string  `json:"whiteColor,omitempty" yaml:"whiteColor,omitempty"`
+	BlackColor string  `json:"blackColor,omitempty" yaml:"blackColor,omitempty"`
+}
+
 // Keycap is the cap of a rectangular button or touch key, or the rocker of a switch.
 type Keycap struct {
 	WidthMM  float64 `json:"widthMm" yaml:"widthMm"`
@@ -164,8 +182,10 @@ type Control struct {
 	Options    []string `json:"options,omitempty" yaml:"options,omitempty"`
 	Default    any      `json:"default,omitempty" yaml:"default,omitempty"`
 	DiameterMM float64  `json:"diameterMm,omitempty" yaml:"diameterMm,omitempty"`
-	TravelMM   float64  `json:"travelMm,omitempty" yaml:"travelMm,omitempty"`
-	Axis       Axis     `json:"axis,omitempty" yaml:"axis,omitempty"`
+	// RiseMM is how far a knob, button, key or lever stands out of the panel, where that is not usual for its size.
+	RiseMM   float64 `json:"riseMm,omitempty" yaml:"riseMm,omitempty"`
+	TravelMM float64 `json:"travelMm,omitempty" yaml:"travelMm,omitempty"`
+	Axis     Axis    `json:"axis,omitempty" yaml:"axis,omitempty"`
 	// AngleDeg tilts the travel of a lever or cap, clockwise from upright. Axis "horizontal" is its way of saying 90.
 	AngleDeg    float64 `json:"angleDeg,omitempty" yaml:"angleDeg,omitempty"`
 	CapWidthMM  float64 `json:"capWidthMm,omitempty" yaml:"capWidthMm,omitempty"`
@@ -227,6 +247,7 @@ type Definition struct {
 	Screens    *[]Display    `json:"screens,omitempty" yaml:"screens,omitempty"`
 	ScrewHeads []ScrewHead   `json:"screwHeads,omitempty" yaml:"screwHeads,omitempty"`
 	Sockets    []PanelSocket `json:"sockets,omitempty" yaml:"sockets,omitempty"`
+	Keyboard   *Keyboard     `json:"keyboard,omitempty" yaml:"keyboard,omitempty"`
 	// ScrewColor is the finish of the mounting screws where they are not bare metal.
 	ScrewColor string `json:"screwColor,omitempty" yaml:"screwColor,omitempty"`
 	// Screws are the mounting screws in panel millimetres. Absent places them by width; empty means none.

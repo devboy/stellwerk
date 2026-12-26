@@ -62,6 +62,8 @@ export type DeskPointer = {
   take(event: PointerEvent, ray: (at: { x: number; y: number }) => THREE.Ray): boolean;
   /** Moves the thing in hand to where the ray meets the desk. */
   carry(ray: THREE.Ray): void;
+  /** Gives up a press that has turned out to be something else, as the first of two fingers. */
+  cancel(): void;
 };
 
 type Hit = { target: DeskTarget; distance: number };
@@ -186,7 +188,11 @@ export function createDeskPointer({
   /** Whether the ray meets nothing of the rack at hand either. */
   const free = (ray: THREE.Ray) => !picker.surfaces(ray).length && picker.blockerDistance(ray) === Infinity;
 
+  /** The thing whose body the pointer is on, as the desk was last told. */
+  let named: string | null = null;
   const point = (target: DeskTarget | null) => {
+    const thing = target?.on === 'thing' ? target.thing : null;
+    if (thing !== named) desk()?.onPointThing((named = thing));
     if (!target && !pointing) return;
     pointing = !!target;
     if (target) leftRack();
@@ -297,6 +303,10 @@ export function createDeskPointer({
       // What the rack at hand hides of the others is hidden from the pointer too.
       others.setBlockers(shown ? things.standing().flatMap(({ unit }) => unit.blockers()) : []);
       bodies.refresh();
+    },
+    cancel() {
+      press?.turn?.cancel();
+      release();
     },
     carry(ray) {
       const wanted = onTop(ray);

@@ -20,6 +20,7 @@ const (
 	rackRecord      = "rack"
 	versionRecords  = "version/"
 	passportRecords = "passport/"
+	awayRecords     = "away/"
 	lockedRecord    = "locked"
 	listRecord      = "list"
 	previousRecord  = "list.previous"
@@ -252,6 +253,19 @@ func (s *shelf) Passport(id string) (planning.Passport, error) {
 
 func (s *shelf) KeepPassport(id string, passport planning.Passport) error {
 	return s.write(passportRecords+id, passport)
+}
+
+func (s *shelf) Away(patch string) *planning.KeptAway {
+	data, err := s.read(awayRecords + patch)
+	var kept planning.KeptAway
+	if err != nil || data == nil || json.Unmarshal(data, &kept) != nil {
+		return nil
+	}
+	return &kept
+}
+
+func (s *shelf) KeepAway(patch string, kept planning.KeptAway) error {
+	return s.write(awayRecords+patch, kept)
 }
 
 func (s *shelf) SetAside(all planning.Everything) error { return s.write(beforeRecord, all) }

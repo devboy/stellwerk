@@ -27,14 +27,17 @@ export function cablesAt(project: Project, pointed: PointedAt): ReadonlySet<stri
   return ids.length ? new Set(ids) : null;
 }
 
-type Looked = Pick<SceneProps, 'project' | 'highlightedCables' | 'lit' | 'marks' | 'presentation' | 'cableInHand'>;
+type Looked = Pick<
+  SceneProps,
+  'project' | 'highlightedCables' | 'lit' | 'marks' | 'presentation' | 'cableInHand' | 'desk'
+>;
 
 /**
  * Which cables stand out and which are drawn at all, the same in 2D and 3D. `pointed` is what the pointer rests on while
  * the hand is empty. Where not all cables are drawn, those of the selection stay; without one, pointing shows its cables.
  */
 export function emphasise(
-  { project, highlightedCables, lit: asked, marks, presentation, cableInHand }: Looked,
+  { project, highlightedCables, lit: asked, marks, presentation, cableInHand, desk }: Looked,
   pointed: PointedAt,
 ): CableEmphasis {
   const shown = presentation.cables;
@@ -46,6 +49,8 @@ export function emphasise(
   // While something else is shown and the rack sinks into dusk, cables that have nothing to do with it step back too.
   if (!lit && !cableInHand && asked && LIGHT[asked.look].rack < 1)
     lit = new Set(marks.flatMap(mark => ('cableId' in mark ? [mark.cableId] : [])));
+  // A chosen cable between things on a desk stands out among all, as one of the rack does.
+  if (desk?.selectedCable) lit = new Set([...(lit ?? []), desk.selectedCable]);
   // Pointing at something dims nothing; a cable that has stepped back comes forward.
   if (lit && pointed && 'cableId' in pointed) lit = new Set([...lit, pointed.cableId]);
   return { lit, shown: null };

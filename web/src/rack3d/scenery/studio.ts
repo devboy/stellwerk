@@ -55,7 +55,7 @@ export function* buildStudio(layout: WorkspaceLayout, assets: StudioAssets): Gen
     yield;
   }
   const poster = add(buildPoster(layout, assets));
-  const pictures = add(buildWallPictures(layout, assets));
+  add(buildWallPictures(layout, assets));
   const fixtures = add(buildFixtures(layout));
   const lightWalls = () => {
     for (const item of pieces) if (AT_THE_WALLS.includes(item.object.name)) litAtTheWalls(item.object);
@@ -70,10 +70,7 @@ export function* buildStudio(layout: WorkspaceLayout, assets: StudioAssets): Gen
       object.userData.layer = undefined;
     },
     prepareCapture: fixtures.prepareCapture,
-    shape(aspect) {
-      const moved = [poster.shape(aspect), pictures.shape(aspect)];
-      return moved.includes(true);
-    },
+    shape: poster.shape,
     inPicture(seen) {
       const layer = seen ? SEEN : UNSEEN;
       if (object.userData.layer === layer) return;

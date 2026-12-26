@@ -15,6 +15,7 @@ import type { HeldCable } from '../heldCable.ts';
 import type { createHighlightFrames } from '../highlightFrames.ts';
 import { highlightsFor } from '../highlights.ts';
 import { siteShape, type FrameTarget } from '../highlightFrames.ts';
+import { PANEL_FRONT_Z } from '../hardwareParts.ts';
 import type { DeskThings } from './deskThings.ts';
 import type { DeskOverlay } from '../desk/overlay.ts';
 import type { Surroundings } from './surroundings.ts';
@@ -30,6 +31,8 @@ export type LookParts = {
   model: RackModel;
   things: DeskThings;
   overlay: DeskOverlay;
+  /** The back the camera was sent to see, which stands up although nobody points at it. */
+  backShown(): string | null;
   surroundings: Surroundings;
   patching: Patching;
   views: SpecialViews;
@@ -74,6 +77,7 @@ export function createLook({
   lights,
   props,
   landingOnDesk,
+  backShown,
   land,
   onHover,
   onRest,
@@ -104,10 +108,19 @@ export function createLook({
   const chosenOnDesk = (): FrameTarget[] => {
     const chosen = props().desk?.chosen;
     if (!chosen) return [];
-    for (const { object, outlines } of things.of(chosen.thing)?.unit.panels.values() ?? []) {
-      const outline = outlines[chosen.on === 'jack' ? 'ports' : 'controls'].get(chosen.id);
-      if (outline)
-        return [{ key: `desk:${chosen.thing}:${chosen.id}`, host: object, shape: siteShape(outline), look: 'primary' }];
+    for (const { object, outlines, sites } of things.of(chosen.thing)?.unit.panels.values() ?? []) {
+      const jack = chosen.on === 'jack',
+        outline = outlines[jack ? 'ports' : 'controls'].get(chosen.id),
+        site = sites.find(({ id, kind }) => id === chosen.id && (kind === 'port') === jack);
+      if (outline && site)
+        return [
+          {
+            key: `desk:${chosen.thing}:${chosen.id}`,
+            host: object,
+            shape: { ...siteShape(outline), raised: site.base - PANEL_FRONT_Z },
+            look: 'primary',
+          },
+        ];
     }
     return [];
   };
@@ -116,7 +129,10 @@ export function createLook({
     const { project, cableInHand: hand, desk, animations } = props();
     overlay.object.visible = !!desk;
     // While a view has the things elsewhere, no back folds up where a device no longer is.
-    if (desk) overlay.update(views.takesOver() ? { ...desk, raised: null } : desk, surroundings.top(), animations);
+    if (desk) {
+      const raised = views.takesOver() ? null : (desk.raised ?? backShown());
+      overlay.update({ ...desk, raised }, surroundings.top(), animations);
+    }
     const { frames: targets, rims } = highlightsFor(
       props(),
       hovered,

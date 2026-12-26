@@ -66,6 +66,7 @@ export type Control = {
   options?: string[];
   default?: number | string | boolean;
   diameterMm?: number;
+  riseMm?: number;
   travelMm?: number;
   axis?: 'horizontal';
   angleDeg?: number;
@@ -148,6 +149,18 @@ export type PanelSocket = {
   turnDeg?: number;
   color?: string;
 };
+export type Keyboard = {
+  first: 'C' | 'D' | 'E' | 'F' | 'G' | 'A' | 'B';
+  keys: number;
+  x: number;
+  y: number;
+  widthMm: number;
+  whiteMm: number;
+  blackMm: number;
+  riseMm?: number;
+  whiteColor?: string;
+  blackColor?: string;
+};
 export type PointMm = {
   x: number;
   y: number;
@@ -219,6 +232,7 @@ export type Definition = {
   screens?: Display[];
   screwHeads?: ScrewHead[];
   sockets?: PanelSocket[];
+  keyboard?: Keyboard;
   screwColor?: string;
   screws?: PointMm[];
   standIn?: boolean;
@@ -486,6 +500,23 @@ export type PatchedModule = {
   values: Record<string, number | string | boolean>;
   settings?: Record<string, number | string | boolean>;
 };
+export type FarEnd = {
+  thing: string;
+  gear?: string;
+  rack?: string;
+  instance?: string;
+  port: string;
+  name: string;
+  was?: string;
+};
+export type AwayCable = {
+  id: string;
+  color?: string;
+  annotation?: string;
+  jack: Endpoint;
+  into?: boolean;
+  far: FarEnd;
+};
 export type SavedPatch = {
   id: string;
   name: string;
@@ -495,6 +526,7 @@ export type SavedPatch = {
   deletedAt?: string;
   patch: Patch;
   modules: PatchedModule[];
+  away?: AwayCable[];
 };
 export type RealRack = {
   versionId: string;
@@ -622,9 +654,15 @@ export type ChangedDesk = {
   revision: string;
   back: DeskOp[];
 };
+export type RecessMargins = {
+  top?: number;
+  right?: number;
+  bottom?: number;
+  left?: number;
+};
 export type GearRecess = {
-  sides: ('front' | 'left' | 'right')[];
-  marginMm: number;
+  side: 'top' | 'front' | 'left' | 'right';
+  marginsMm: RecessMargins;
   depthMm: number;
   cornerMm?: number;
 };
@@ -637,7 +675,7 @@ export type GearBody = {
   feetMm?: number;
   color: string;
   finish?: 'plastic' | 'metal' | 'clear';
-  recess?: GearRecess;
+  recesses?: GearRecess[];
 };
 export type GearFace = {
   finish: string;
@@ -646,6 +684,7 @@ export type GearFace = {
   screens?: Display[];
   screwHeads?: ScrewHead[];
   sockets?: PanelSocket[];
+  keyboard?: Keyboard;
 };
 export type Gear = {
   id: string;

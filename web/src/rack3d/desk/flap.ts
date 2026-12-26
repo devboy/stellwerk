@@ -25,7 +25,7 @@ type Plugged = { cables: readonly DeskCableView[]; skipped: string | null; invit
  */
 export function createFlap(libraries: DeskLibraries, thing: string, gear: Gear, values: Values) {
   const { body } = gear,
-    { topY, backZ } = standOf(body, gear.size.depthMm);
+    { topY, backZ } = standOf(gear);
   const object = new THREE.Group(),
     hinge = new THREE.Group(),
     marks = new THREE.Group(),

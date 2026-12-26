@@ -237,6 +237,7 @@ export function createRackScene(
     lights,
     props,
     landingOnDesk: carried.landingOnDesk,
+    backShown: () => director.backShown(),
     land: pose => director.land(pose),
     onHover: events.onHover,
     onRest: () => sharpen(),
@@ -260,6 +261,7 @@ export function createRackScene(
     model,
     things,
     surroundings,
+    anchors: () => patching.anchors,
     instruments,
     views: views.camera,
     arrival: look.arrival,
@@ -326,7 +328,7 @@ export function createRackScene(
       patching,
       desk() {
         const { desk: shown, plusAt } = props(),
-          id = shown?.inHand?.thing ?? shown?.selectedThing,
+          id = shown?.inHand?.thing ?? shown?.selectedThing ?? shown?.pointedThing,
           thing = id ? things.of(id) : undefined,
           { x, z } = surroundings.origin;
         return {

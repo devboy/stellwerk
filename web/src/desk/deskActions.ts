@@ -1,3 +1,5 @@
+import type { Gear } from '../generated/contracts.ts';
+import { gearWords } from '../model/desk/gearWords.ts';
 import type { Action } from '../workbench/api.ts';
 import { colorKey, colorName, PALETTE } from '../model/cableColor.ts';
 import { ADD_TO_DESK } from './words.ts';
@@ -12,7 +14,7 @@ export type DeskDoings = {
   roams: boolean;
   /** Set once there is more than the rack. */
   shown: boolean;
-  choose: { open(): void; gear: readonly { id: string; model: string; description: string }[]; put(id: string): void };
+  choose: { open(): void; gear: readonly Gear[]; put(id: string): void };
   /** The chosen thing; without `takeAway` it has to stay. */
   thing: { name: string; take(): void; takeAway: (() => void) | null } | null;
   /** Looks closely at the chosen device, and steps back from the one looked at. */
@@ -71,13 +73,13 @@ export function deskActions(d: DeskDoings): Action[] {
       when: () => d.empty,
       run: go,
     })),
-    ...choose.gear.map(({ id, model, description }): Action => ({
-      id: `desk.put.${id}`,
-      title: `Add the ${model}`,
-      words: `${description} gear desk`,
+    ...choose.gear.map((device): Action => ({
+      id: `desk.put.${device.id}`,
+      title: `Add the ${device.model}`,
+      words: `${gearWords(device)} gear desk`,
       group: 'Studio',
       when: () => d.empty,
-      run: () => choose.put(id),
+      run: () => choose.put(device.id),
     })),
   ];
   if (d.look.leave)

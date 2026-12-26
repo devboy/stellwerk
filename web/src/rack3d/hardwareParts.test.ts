@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import type { Control, Definition, Instance, Port } from '../generated/contracts.ts';
 import { libraryModules } from '../model/testLibrary.ts';
 import { createHardwareBatches } from './hardwareBatches.ts';
-import { describePanelHardware, keyTops, detentParts } from './hardwareParts.ts';
+import { capTop, describePanelHardware, detentParts } from './hardwareParts.ts';
 import { createShapeLibrary } from './hardwareShapes.ts';
 import { createSurfaceLibrary } from './surfaces.ts';
 
@@ -359,14 +359,97 @@ test('lettering lies on the tops of level keys, just above their caps', () => {
     { kind: 'button', keycap: { ...keycap, point: 'left' } },
     { kind: 'button', diameterMm: 8 },
   ]);
-  const caps = describePanelHardware(keys, instance).parts.filter(
-    ({ shape, scale }) => (shape === 'keycap' || shape === 'pad') && scale[2] > 2,
+  const { caps } = describePanelHardware(keys, instance);
+  assert.deepEqual(
+    caps.map(({ shape }) => shape),
+    ['keycap', 'pad'],
   );
-  const tops = keyTops(keys);
-  assert.equal(tops.length, 2);
-  tops.forEach(({ z, width }, index) => {
-    const { position, scale } = caps[index]!;
-    assert.ok(z > position[2] + scale[2] && z < position[2] + scale[2] + 0.1);
-    assert.ok(width < scale[0]);
-  });
+  for (const cap of caps) {
+    const [left, right] = capTop(cap),
+      high = left![2] - cap.position[2];
+    assert.ok(high > cap.scale[2] && high < cap.scale[2] + 0.1);
+    assert.ok(right![0] - left![0] < cap.scale[0]);
+  }
+});
+
+test('lettering leans with its rocker, whichever way that travels', () => {
+  const heights = (axis: 'horizontal' | undefined, value: string) => {
+    const { caps } = slotted(
+      { kind: 'switch', axis, options: ['off', 'on'], keycap: { widthMm: 18, heightMm: 12 } },
+      value,
+    );
+    return capTop(caps[0]!);
+  };
+  // Counterclockwise from the lower left corner; the first option is the lower or the left end.
+  const [low, , , high] = heights(undefined, 'off');
+  assert.ok(low![2] < high![2] && low![1] < high![1]);
+  const highest = heights('horizontal', 'off').reduce((a, b) => (b[2] > a[2] ? b : a));
+  assert.ok(highest[0] > 20);
+});
+
+test('a part stands out as far as said, with whatever carries it, and takes that room', () => {
+  const top = ({ parts }: ReturnType<typeof slotted>) =>
+    Math.max(...parts.filter(({ shape }) => shape !== 'screw').map(({ position, scale }) => position[2] + scale[2]));
+  const round = { mark: 'none', color: '#17191b' } as const,
+    keycap = { widthMm: 12, heightMm: 12 };
+  for (const control of [
+    { kind: 'knob', diameterMm: 32, ...round },
+    { kind: 'knob', diameterMm: 32, grip: 'bar', skirt: { color: '#1d1d1f', knob: 0.8 }, ...round },
+    { kind: 'button', diameterMm: 10 },
+    { kind: 'button', keycap },
+    { kind: 'button', keycap, grip: 'pad' },
+    { kind: 'switch' },
+  ] as const) {
+    const built = slotted({ ...control, riseMm: 13 });
+    assert.ok(Math.abs(top(built) - 16) < 0.4, `${JSON.stringify(control)}: ${top(built)}`);
+    assert.equal(built.sites[0]!.volume!.depth, 13);
+  }
+});
+
+test('the inner knob of a double one stands on the outer, however high that is', () => {
+  const knobs = (riseMm?: number) =>
+    describePanelHardware(
+      definitionWith([
+        { diameterMm: 20, riseMm, xMm: 20 },
+        { diameterMm: 10, xMm: 20 },
+      ]),
+      instance,
+    ).sites.map(({ volume }) => volume!.depth);
+  const [outer, inner] = knobs(),
+    [high, onIt] = knobs(9);
+  assert.equal(high, 9);
+  assert.ok(Math.abs(onIt! - 9 - (inner! - outer!)) < 1e-9);
+});
+
+test('what stands in a sunk field stands on its floor, down to the pointer of a knob at its edge', () => {
+  const definition = {
+    ...definitionWith([{ diameterMm: 12 }, { kind: 'button', keycap: { widthMm: 11, heightMm: 11 } }]),
+    ports: [{ id: 'p', label: '', xMm: 20, yMm: 100, direction: 'in' }] as Port[],
+    screws: [],
+  };
+  const level = describePanelHardware(definition, instance),
+    sunk = describePanelHardware(definition, instance, x => (x < 21 ? 7 : 0));
+  const fall = (at: number) => level.parts[at]!.position[2] - sunk.parts[at]!.position[2];
+  level.parts.forEach(({ position: [x] }, index) =>
+    assert.ok(Math.abs(fall(index) - (x < 40 ? 7 : 0)) < 1e-9, `${index}`),
+  );
+  const [jack, knob, key] = sunk.sites;
+  assert.deepEqual([jack!.base, knob!.base, key!.base], [-4, -4, 3]);
+  assert.ok(jack!.kind === 'port' && jack.seat < 0);
+});
+
+test('a keyboard is drawn as one, its black keys above the white, and is in the way of cables', () => {
+  const keyboard = { first: 'C', keys: 25, x: 10, y: 40, widthMm: 350, whiteMm: 100, blackMm: 62, riseMm: 6 } as const;
+  const { parts, sites, bulks } = describePanelHardware(
+    { ...definitionWith([]), hp: 80, screws: [], keyboard },
+    instance,
+  );
+  assert.deepEqual([parts.length, sites.length], [25, 0]);
+  assert.equal(new Set(parts.map(({ shape, finish }) => `${shape}:${finish}`)).size, 1);
+  const tops = parts.map(({ position, scale }) => position[2] + scale[2]);
+  assert.ok(Math.max(...tops) > 3 + 6 + 8);
+  assert.equal(Math.min(...tops), 3 + 6);
+  // It hangs over the panel's edge, so its front reaches below the panel's surface.
+  assert.ok(Math.min(...parts.map(({ position }) => position[2])) < 0);
+  assert.equal(bulks[0]!.volume.depth, Math.max(...tops) - 3);
 });

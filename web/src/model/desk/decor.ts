@@ -1,9 +1,13 @@
 /** Where speakers, lamp, plants and what else decorates the desk go, so that they are never in the way of a thing. */
+import { legSpots, railFront } from './deskFrame.ts';
 import { fits } from './fit.ts';
 import { cornersOf, rectAround, type Point, type Rect } from './outline.ts';
 
-/** The speakers stand this far from the middle, and further out for what needs the room. */
-const SPEAKER = { spread: 700, clear: 365, behind: 215 };
+/**
+ * The speakers stand this far from the middle, further out for what needs the room, and no further in from the ends of a
+ * grown desk than `inset`.
+ */
+const SPEAKER = { spread: 700, clear: 365, inset: 300, behind: 215 };
 /** From the back left corner of the desk, with the square each takes. */
 const PLANT = { x: 200, z: 240, width: 200 },
   LAMP = { x: 430, z: 105, width: 120 };
@@ -15,16 +19,31 @@ const ON_FLOOR = { beside: 220, z: 300 };
  */
 const CACTUS = { x: 640, z: 120, width: 90 },
   HEADPHONES = { x: -520, z: 360, width: 260 };
-/** Under the desk, right of the middle. */
-const SUBWOOFER = { x: 520, z: 190 };
+/** The ten-inch subwoofer, by its maker's data sheet. */
+export const SUBWOOFER = { width: 479, height: 341, depth: 310 };
+/** Under the desk, right of where the feet and the chair are. */
+const SUBWOOFER_X = 520,
+  AIR = 50;
 
 export type DecorPlace = Point & { onDesk: boolean };
 
-/** Left and right of the middle of the desk, behind its back edge. */
+/** How far from the middle a speaker has to stand to be clear of what stands on the desk. */
+export function speakerSpread(standing: readonly Rect[], centre = 0): number {
+  const all = rectAround(standing.flatMap(cornersOf));
+  return Math.max(SPEAKER.spread, Math.max(centre - all.minX, all.maxX - centre) + SPEAKER.clear);
+}
+
+/** Left and right behind the desk's back edge, each as far out as its own side of the desk asks. */
 export function speakerPlaces(desk: Rect, standing: readonly Rect[], centre = 0): Point[] {
-  const all = rectAround(standing.flatMap(cornersOf)),
-    spread = Math.max(SPEAKER.spread, Math.max(centre - all.minX, all.maxX - centre) + SPEAKER.clear);
-  return [-1, 1].map(side => ({ x: centre + side * spread, z: desk.minZ - SPEAKER.behind }));
+  const all = rectAround(standing.flatMap(cornersOf));
+  return [-1, 1].map(side => {
+    const things = side < 0 ? centre - all.minX : all.maxX - centre,
+      end = side < 0 ? centre - desk.minX : desk.maxX - centre;
+    return {
+      x: centre + side * Math.max(SPEAKER.spread, things + SPEAKER.clear, end - SPEAKER.inset),
+      z: desk.minZ - SPEAKER.behind,
+    };
+  });
 }
 
 const squareAt = ({ x, z }: Point, width: number) =>
@@ -75,7 +94,9 @@ export function smallThings(
   return { cactus: spotFor(CACTUS, 700), headphones: spotFor(HEADPHONES, 1000) };
 }
 
-export const subwooferPlace = (desk: Rect, centre = 0): Point => ({
-  x: centre + SUBWOOFER.x,
-  z: desk.minZ + SUBWOOFER.z,
-});
+/** Behind it the low rail of the frame stays free, and it stays within the legs on a narrow desk. */
+export const subwooferPlace = (desk: Rect, centre = 0): Point => {
+  const within = legSpots(desk).map(({ x }) => x),
+    most = Math.max(...within) - SUBWOOFER.width / 2 - AIR - 25;
+  return { x: Math.min(centre + SUBWOOFER_X, most), z: desk.minZ + railFront + AIR + SUBWOOFER.depth / 2 };
+};
