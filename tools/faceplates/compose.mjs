@@ -2,7 +2,7 @@
 import { collisions, isFree, unnamed } from './check.mjs';
 import { drawFlat, drawLed, drawPart, drawScreen, drawScrewHead, hardwareDefs } from './hardware.mjs';
 import { drawScrewHole, plateLight } from './material.mjs';
-import { faceplate, reach, ruleIssues } from './model.mjs';
+import { faceplate, lampIssues, reach, ruleIssues } from './model.mjs';
 import { drawMotifs } from './motifs.mjs';
 import { emptyPrint, nameOf, printMarks } from './print.mjs';
 import { document, el, group, rect } from './svg.mjs';
@@ -132,6 +132,7 @@ export function compose(definition, description, look = definition.id) {
   const svg = face(drawPart);
   const issues = [
     ...ruleIssues(plate, own.parts ?? []),
+    ...lampIssues(leds),
     ...collisions(plate, print),
     ...(description ? unnamed(plate, print) : []),
   ];

@@ -95,6 +95,7 @@
       "label": "COARSE / FINE",
       "xMm": 52.5,
       "yMm": 37.5,
+      "turnDeg": 29,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -165,6 +166,7 @@
       "label": "SUB",
       "xMm": 30.65,
       "yMm": 86.9,
+      "turnDeg": 29,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

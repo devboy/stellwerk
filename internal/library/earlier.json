@@ -141,7 +141,9 @@
 		"ea2e1bc810ca158f"
 	],
 	"4ms-company/qcd-expander": [
+		"163def4377093bfa",
 		"61eb638c8f642b53",
+		"68ebc5f6bba84ce6",
 		"ed54efd86bb479dd"
 	],
 	"4ms-company/quad-pingable-lfo": [
@@ -149,7 +151,9 @@
 	],
 	"4ms-company/rcd-breakout": [
 		"65e1fd40f208a2fe",
-		"ead8f7e4cbc4f79a"
+		"9491cc56bbffe9bc",
+		"ead8f7e4cbc4f79a",
+		"f503c478cdf749bf"
 	],
 	"4ms-company/rotating-clock-divider": [
 		"71f42630220c65bb",
@@ -164,6 +168,7 @@
 		"e9123beb446b74b6"
 	],
 	"4ms-company/spherical-wavetable-navigator": [
+		"01e176ed6389a668",
 		"699146a5e0fe2511"
 	],
 	"4ms-company/stereo-triggered-sampler": [
@@ -202,7 +207,8 @@
 		"06c3d6b3b8148673"
 	],
 	"addac-system/addac207": [
-		"36e6f9f037c0e1cc"
+		"36e6f9f037c0e1cc",
+		"3a8502fd8f68e01c"
 	],
 	"addac-system/addac507-random-bezier-waves": [
 		"05011c75fae6fae7",
@@ -226,7 +232,8 @@
 	],
 	"after-later-audio/cloverleaf": [
 		"342b9fe1019e1fa8",
-		"ba0a6d51d7e21188"
+		"ba0a6d51d7e21188",
+		"d706729e138a3deb"
 	],
 	"after-later-audio/dvca-1u": [
 		"5b59630056881182",
@@ -284,7 +291,8 @@
 		"48b623111a438a9e"
 	],
 	"after-later-audio/uburst": [
-		"205304ee6e0f4ecc"
+		"205304ee6e0f4ecc",
+		"614bcb2a524c7ffe"
 	],
 	"after-later-audio/uo-c": [
 		"2d325cb8e3c0c240",
@@ -518,6 +526,7 @@
 		"71c16da422585c2a"
 	],
 	"befaco/hexpander": [
+		"060a6b3b8fc94722",
 		"c144d7a81ed6a3cf"
 	],
 	"befaco/inamp": [
@@ -867,6 +876,7 @@
 	],
 	"cosmotronic/cosmix": [
 		"1897188bbb80f2a6",
+		"c39f5f53497cfecf",
 		"c5e8fd325cc4bef3"
 	],
 	"cosmotronic/cosmix-pro": [
@@ -923,6 +933,7 @@
 		"384ced7928c32dbd"
 	],
 	"divkid/manic": [
+		"63b826faead94017",
 		"93db3b8ebef0cd97"
 	],
 	"divkid/mutes": [
@@ -988,13 +999,17 @@
 		"e85cbfb4bc7d20f8"
 	],
 	"doepfer/a-111-3": [
-		"224a204b217a386d"
+		"224a204b217a386d",
+		"c97e510f17c49fa7"
 	],
 	"doepfer/a-111-4": [
-		"4f11754292b53502"
+		"4f11754292b53502",
+		"b2812fd4011da4fe"
 	],
 	"doepfer/a-111-6": [
 		"3613f4bbcb9c0c40",
+		"5c98237ed8bd72c7",
+		"a0ff9977ee971c9d",
 		"b654474133aaa2ab"
 	],
 	"doepfer/a-114": [
@@ -1012,7 +1027,9 @@
 	],
 	"doepfer/a-118-2": [
 		"2f3531d858830a4b",
-		"a3298fb155c574fe"
+		"6a8b5df03c3968eb",
+		"a3298fb155c574fe",
+		"c8ab0d4438c4504f"
 	],
 	"doepfer/a-119": [
 		"9557b75c620182e4",
@@ -1100,10 +1117,14 @@
 	],
 	"doepfer/a-138n": [
 		"26755629d7d902ce",
+		"27d6d8cc469c6ed4",
+		"5634bfe0d02219c6",
 		"799df947d5118443"
 	],
 	"doepfer/a-138s": [
+		"18136869698ce262",
 		"7058e4512cf36877",
+		"7b219dcc5270b8e2",
 		"ab56917198686bee"
 	],
 	"doepfer/a-140": [
@@ -1116,7 +1137,10 @@
 	"doepfer/a-140-2": [
 		"78ce7689cc216a9e",
 		"8078a15c1a10fa1b",
-		"9dea004091b0520b"
+		"966fed6a2b18f927",
+		"9dea004091b0520b",
+		"a748a05c6309aa3c",
+		"ccc2e379d0671409"
 	],
 	"doepfer/a-141-4": [
 		"874c550faf965053"
@@ -1133,8 +1157,11 @@
 		"1d11b0fbda2f5cd9"
 	],
 	"doepfer/a-145-4": [
+		"32eac4c5c14c513a",
 		"7103ef7454d691bb",
+		"784453827b0f29bd",
 		"7ef00175d42c8101",
+		"7f80c5a90c71cf59",
 		"bb5b392e0c3c3dde"
 	],
 	"doepfer/a-146": [
@@ -1144,6 +1171,7 @@
 		"96d111404feee811"
 	],
 	"doepfer/a-147-2": [
+		"6057bf0a6702db5e",
 		"b24b1f3a76871311"
 	],
 	"doepfer/a-148v": [
@@ -1164,7 +1192,8 @@
 		"fb48f619e84b3c9e"
 	],
 	"doepfer/a-155": [
-		"ba1de16bf4947461"
+		"ba1de16bf4947461",
+		"d536b05b4d4cc094"
 	],
 	"doepfer/a-156": [
 		"53e46bc0c805e93b",
@@ -1176,6 +1205,8 @@
 	],
 	"doepfer/a-160-2": [
 		"602024b86827614e",
+		"6c5e8568c7eb5549",
+		"ad038785896ffe33",
 		"b1f8c8ad25bbbb2f"
 	],
 	"doepfer/a-160-5": [
@@ -1201,7 +1232,8 @@
 		"ceb313bc40ddd3ec"
 	],
 	"doepfer/a-178": [
-		"98b7e7c63049094e"
+		"98b7e7c63049094e",
+		"bd850722a31873a4"
 	],
 	"doepfer/a-180-1": [
 		"1e0f69ced90368cc",
@@ -1220,8 +1252,10 @@
 		"6866fe956bd4260a"
 	],
 	"doepfer/a-182-1": [
+		"46882fb15246990b",
 		"ad2f8fa8a0d28a40",
-		"b6f0f1f4e61ba01a"
+		"b6f0f1f4e61ba01a",
+		"e981742974c816a2"
 	],
 	"doepfer/a-182-2": [
 		"0d2b01ad380e8d05",
@@ -1235,13 +1269,16 @@
 		"e06814b1ab90b143"
 	],
 	"doepfer/a-183-2": [
-		"e0e93a907488cedd"
+		"69f16bb0be757455",
+		"e0e93a907488cedd",
+		"e3a1451d61eaea6f"
 	],
 	"doepfer/a-183-5": [
 		"62f482f6bc957ccd"
 	],
 	"doepfer/a-184-1": [
-		"406d28445e06485b"
+		"406d28445e06485b",
+		"766687f354892bd5"
 	],
 	"doepfer/a-185-2": [
 		"96bb4b54e557930b",
@@ -1264,7 +1301,8 @@
 		"b52c86e88eb4d449"
 	],
 	"doepfer/a-198": [
-		"b228273d8d31c77f"
+		"b228273d8d31c77f",
+		"b84156192386a8d4"
 	],
 	"doepfer/a-199": [
 		"3240a34d3e7d18d9",
@@ -1299,7 +1337,9 @@
 		"584983236c6fed95"
 	],
 	"endorphin-es/blck-noir": [
-		"24f9a79788686add"
+		"24f9a79788686add",
+		"3ae9246c58fb1c4a",
+		"efc243136caf3005"
 	],
 	"endorphin-es/cockpit-1u": [
 		"04a1bcfc2150ad81",
@@ -1310,6 +1350,7 @@
 	],
 	"endorphin-es/furthrrrr-generator": [
 		"1cb73ffe6571eee1",
+		"5f72623e8cd68612",
 		"9169f875835cb4ae"
 	],
 	"endorphin-es/ghost": [
@@ -1331,10 +1372,14 @@
 		"98a8c4d63a2f45de"
 	],
 	"endorphin-es/queen-of-pentacles": [
-		"144f2d01e3e11472"
+		"144f2d01e3e11472",
+		"6eb165755832e310",
+		"cdbd65688e54b2b8"
 	],
 	"endorphin-es/running-order-1u": [
 		"273d7b671669a2f9",
+		"9ff5024e295164ac",
+		"b3ea90f193aefcbc",
 		"eb0b58054401f375"
 	],
 	"endorphin-es/squawk-dirty-to-me": [
@@ -1403,6 +1448,7 @@
 		"a16cb64417edd7dd"
 	],
 	"erica-synths/bassline": [
+		"33530641d10590b3",
 		"51dbe3b764bd5022",
 		"b8a7a42a835b9e8b"
 	],
@@ -1419,13 +1465,16 @@
 		"d6d1b47935411876"
 	],
 	"erica-synths/black-octasource": [
-		"6a8d078046f9d0ce"
+		"6a8d078046f9d0ce",
+		"bf3643e3d5f18a93"
 	],
 	"erica-synths/black-polivoks-vcf-v2": [
+		"9a3029a77dbbd197",
 		"e629ef6a00d8b176",
 		"e636e0a47ec61f27"
 	],
 	"erica-synths/black-quad-vca2": [
+		"14ee4a3f14e9e8e0",
 		"87fd41a15f7fea42"
 	],
 	"erica-synths/black-sequencer": [
@@ -1433,14 +1482,17 @@
 		"ec1b8c03503c5988"
 	],
 	"erica-synths/black-stereo-delay": [
+		"2850490dcfc56599",
 		"b1d7d1c73e3373b9"
 	],
 	"erica-synths/black-stereo-mixer-v2": [
 		"0732f2589d4da5d1",
-		"d4c7d04735d98526"
+		"d4c7d04735d98526",
+		"f83a8ced121246cf"
 	],
 	"erica-synths/black-stereo-mixer-v3": [
-		"18fbc80003d55950"
+		"18fbc80003d55950",
+		"a60c6e297db4b115"
 	],
 	"erica-synths/black-vco2": [
 		"4bbd3249aecf7908"
@@ -1448,6 +1500,7 @@
 	"erica-synths/black-wavetable-vco": [
 		"21b2351e62182b64",
 		"3d6beec65fda0549",
+		"5280534f2d5e161c",
 		"dcd0c875830fd0c7"
 	],
 	"erica-synths/drum-mixer": [
@@ -1459,17 +1512,20 @@
 	],
 	"erica-synths/fusion-delay-flanger-vintage-ensemble": [
 		"0ddacbe23dc80a08",
+		"1050536841919cbb",
 		"27dd957a2291a237"
 	],
 	"erica-synths/fusion-vco2": [
 		"10c7b3b6f122e982",
 		"65bb360e776eb958",
+		"e4a4ead824a5639f",
 		"e7f1852b226312d3"
 	],
 	"erica-synths/graphic-vco": [
 		"5545f3195a3fdb72"
 	],
 	"erica-synths/hi-hats-d": [
+		"0befaf4229540fe0",
 		"e8b942ff47f2057b"
 	],
 	"erica-synths/link": [
@@ -1491,7 +1547,8 @@
 		"d538b907dd94b6c9"
 	],
 	"erica-synths/mutant-hihats": [
-		"01e7bb2c24f2cd4d"
+		"01e7bb2c24f2cd4d",
+		"c1333d22e0518959"
 	],
 	"erica-synths/perkons-voice": [
 		"7079d41e0b52e041",
@@ -1560,10 +1617,12 @@
 		"c2b5b4d7c04d665e"
 	],
 	"erica-synths/plasma-drive": [
+		"297a54f443f29f67",
 		"71e4fa49dfe5b30e",
 		"b7d9e5a9b8590503"
 	],
 	"erica-synths/sample-drum": [
+		"7b6842a16d9906e1",
 		"a7d010a0c881a8b4",
 		"e5c373a35341f5f5"
 	],
@@ -1678,7 +1737,8 @@
 	],
 	"frequency-central/system-x-envelope": [
 		"0ccab6a33f6e1060",
-		"218da1e216a681f2"
+		"218da1e216a681f2",
+		"69446f1cee9cdc95"
 	],
 	"gamechanger-audio/plasma-voice": [
 		"1fbeb14ddd34c11e",
@@ -2171,7 +2231,9 @@
 		"dc942e5746a7477a"
 	],
 	"jasmine-olive-trees/traffic": [
-		"0e9f06781bdb05d5"
+		"0e9f06781bdb05d5",
+		"883ec72f354d99e5",
+		"c2d8b981bed0451c"
 	],
 	"joranalogue-audio-design/add-2": [
 		"58b50086f50007d1"
@@ -2244,7 +2306,8 @@
 		"a0c02ffb2f42d681"
 	],
 	"knobula/poly-cinematic": [
-		"96c360fa5099f2ca"
+		"96c360fa5099f2ca",
+		"9bcb8dd941139448"
 	],
 	"koma-elektronik/detective": [
 		"46fbe0fea400c31d",
@@ -2519,12 +2582,14 @@
 		"d7e0bdf8a7e022f4"
 	],
 	"moog-music/dfam": [
+		"4bf8a1e4a5e70628",
 		"547438c5a3493e1d",
 		"61903c81d232c3af",
 		"8ec939cc5024cbb7"
 	],
 	"moog-music/labyrinth": [
 		"247837d026e795c7",
+		"3fb5ddadbc854cf4",
 		"589f090440900014"
 	],
 	"moog-music/mavis": [
@@ -2532,14 +2597,17 @@
 		"f889acfc823fe02d"
 	],
 	"moog-music/mother-32": [
+		"0e45e47cc724c4ac",
 		"489969fb41aecefb",
 		"6901fa885d146cdf",
 		"a721ac432a243b9d"
 	],
 	"moog-music/spectravox": [
+		"28fcb7f44680f9af",
 		"2a21a44211ff4e62"
 	],
 	"moog-music/subharmonicon": [
+		"3623a63587a06048",
 		"d0b8c14693f77fed",
 		"f038b37b874eb83c"
 	],
@@ -2784,6 +2852,7 @@
 		"e0cabe924e00a001"
 	],
 	"nano-modules/ona": [
+		"24cbad6657ce8d4b",
 		"670def4da87b0b48"
 	],
 	"nano-modules/quart": [
@@ -2803,31 +2872,39 @@
 	],
 	"noise-engineering/basimilus-iteritas-alter": [
 		"236135cf3b8241ea",
+		"5fe8b63a872e6ab0",
 		"8f9f57032b9cb472"
 	],
 	"noise-engineering/clep-diaz": [
+		"6224b8b0712037ae",
 		"681a04576a787a5b",
 		"ea183a8f9c2ce86e"
 	],
 	"noise-engineering/desmodus-versio": [
 		"31a73baf2ebabf22",
-		"560fc3a12b53f5df"
+		"560fc3a12b53f5df",
+		"760c5967fa6e41c7"
 	],
 	"noise-engineering/electus-versio": [
+		"b40a6a76abdbe333",
 		"e0bd1892b704c604"
 	],
 	"noise-engineering/imitor-versio": [
-		"0aa024eef88d3839"
+		"0aa024eef88d3839",
+		"142acf7e3fbbfcab"
 	],
 	"noise-engineering/lapsus-os": [
 		"245451c45ba0afd9",
-		"9f6ddee6ec9b5ef3"
+		"9f6ddee6ec9b5ef3",
+		"bdc01f243560d4a7"
 	],
 	"noise-engineering/loquelic-iteritas": [
+		"2562de98ef9b8d1b",
 		"80b6bde468117e40",
 		"b3f808c0ca49c926"
 	],
 	"noise-engineering/manis-iteritas": [
+		"0a99c87170b4c044",
 		"679f2ac66713e1ab"
 	],
 	"noise-engineering/manis-iteritas-alia": [
@@ -2835,23 +2912,29 @@
 		"fa55b46927cf9483"
 	],
 	"noise-engineering/melotus-versio": [
+		"67198a5768ccde62",
 		"f1bac62b3850b6b6"
 	],
 	"noise-engineering/mimetic-digitalis": [
 		"5f389d6bd9db2e14",
+		"8d13c8290bdbefdc",
 		"a03c579005318f90"
 	],
 	"noise-engineering/ruina-versio": [
+		"36c6869848d8316c",
 		"c6acca8830cc0086",
 		"e0f26aa6dd10c37e"
 	],
 	"noise-engineering/sinc-bucina": [
+		"32763eec4b14150a",
+		"70e95d01ab58caa8",
 		"a70dd7763497f393"
 	],
 	"noise-engineering/terci-ruina": [
 		"e1f7830674be6901"
 	],
 	"noise-engineering/viol-ruina": [
+		"42a1d44e1218dd9c",
 		"745fcdc94b42f683",
 		"836cdf138e2bb021"
 	],
@@ -2920,33 +3003,42 @@
 		"cc64caf6a17e308a"
 	],
 	"pittsburgh-modular/adsr": [
+		"371ac2500166917c",
 		"92ab2858e0a0706e"
 	],
 	"pittsburgh-modular/analog-delay": [
-		"dd2cb9ba6f7d65b9"
+		"dd2cb9ba6f7d65b9",
+		"ef9512b4f51b4c17"
 	],
 	"pittsburgh-modular/filter": [
-		"90e9cba218f523be"
+		"4df1cbe3346fc0d3",
+		"90e9cba218f523be",
+		"b3738c51578fdafa"
 	],
 	"pittsburgh-modular/lfo2": [
+		"439d4387aa0e0024",
 		"4a7aabc30a9361ba"
 	],
 	"pittsburgh-modular/lifeforms-sv-1": [
+		"337a6896d08d6a7e",
 		"5fc1d5b8892d7d61",
 		"6203abd0115da510"
 	],
 	"pittsburgh-modular/mixer": [
 		"054574c79239117e",
-		"a005e179fd6e067a"
+		"a005e179fd6e067a",
+		"b70dc6d4f2ac766e"
 	],
 	"pittsburgh-modular/multiple": [
 		"ba9211eadc931121"
 	],
 	"pittsburgh-modular/oscillator": [
 		"3e2720b321deee82",
-		"465c400b4cae1b6d"
+		"465c400b4cae1b6d",
+		"d79f9a887f355ca4"
 	],
 	"pittsburgh-modular/outs": [
+		"60875aaab020c98c",
 		"a1fceb3e1e9b6b2e",
 		"a4c30f884ba27e46"
 	],
@@ -3182,7 +3274,9 @@
 	],
 	"random-source/serge-dual-universal-slope-generator": [
 		"3863083c17ffd1af",
-		"65e7346b94946aed"
+		"65e7346b94946aed",
+		"6d7c0f5846d29efc",
+		"a9bac0a35fb262d7"
 	],
 	"random-source/serge-new-timbral-oscillator": [
 		"24c2258e6cd7f9c2",
@@ -3193,12 +3287,14 @@
 		"520766d3b4d975e7"
 	],
 	"random-source/serge-variable-q-vcf": [
+		"1143585da6108192",
 		"32a5a0f4fa1536bb",
 		"ca9543e326936f70"
 	],
 	"random-source/serge-wave-multipliers": [
 		"1dc951c2b6ddd9ba",
-		"5e9a2926e53da86b"
+		"5e9a2926e53da86b",
+		"816ca47d4d4d1a04"
 	],
 	"rides-in-the-storm/con": [
 		"69ff96d7de0ed44f"
@@ -3340,6 +3436,7 @@
 		"4536166ec4a7e593"
 	],
 	"shakmat/time-wizard": [
+		"11b9339aa9278770",
 		"699e1c275ed2de3c",
 		"a8f391c92ed6cc98"
 	],
@@ -3427,7 +3524,9 @@
 		"6f4603752f21099b"
 	],
 	"strymon/magneto": [
-		"9861c6c98fdb43b3"
+		"76ebf661ee62a9a4",
+		"9861c6c98fdb43b3",
+		"bce68ba286877c1d"
 	],
 	"strymon/starlab": [
 		"3438d568fafe313f"
@@ -3442,15 +3541,19 @@
 		"e906352b4bde758d"
 	],
 	"synthesis-technology/e340-cloud-generator": [
-		"08c015559a340422"
+		"08c015559a340422",
+		"d2d77b0ab2ca82d4"
 	],
 	"synthesis-technology/e350-morphing-terrarium": [
+		"3388187d70d78b90",
 		"6cc05b34d70fc188"
 	],
 	"synthesis-technology/e352-cloud-terrarium": [
-		"3d6aac546b87c865"
+		"3d6aac546b87c865",
+		"63c55346b137e634"
 	],
 	"synthesis-technology/e440-discrete-ota-vcf": [
+		"8ba81f7b87ce52b6",
 		"c028412857caa199"
 	],
 	"synthrotek/echo": [
@@ -3570,6 +3673,7 @@
 		"63add6824d987fc5"
 	],
 	"tiptop-audio/uzeus": [
+		"15b925f73019f5db",
 		"400932d75c5843d2",
 		"732cdf81957e2d38"
 	],
@@ -3661,6 +3765,8 @@
 	],
 	"verbos-electronics/voltage-multistage": [
 		"3a15b1b3604c5f7e",
+		"499d97da3f4aa63f",
+		"9af436fc84841d21",
 		"ccd369ddf2ea7fcd"
 	],
 	"verbos-electronics/voltage-multistage-10": [
@@ -3680,7 +3786,8 @@
 	],
 	"vpme-de/six-switches": [
 		"4eda06f47d9e2df2",
-		"9b5f793b777bd1b4"
+		"9b5f793b777bd1b4",
+		"9e5f1eb884f569e3"
 	],
 	"vpme-de/t43": [
 		"ac7ad37641e4c97f"
@@ -3827,6 +3934,7 @@
 	],
 	"xaoc-devices/kamieniec-ii": [
 		"3e998abdd19782bb",
+		"84d5cb11749956fb",
 		"a96b5dc757c5cf89"
 	],
 	"xaoc-devices/katowice": [
@@ -3838,6 +3946,7 @@
 		"de47cb9d5b5ecf67"
 	],
 	"xaoc-devices/moskwa": [
+		"2de792caa5171871",
 		"6256b233c66903a2",
 		"f1552900a969846b"
 	],
@@ -3868,12 +3977,14 @@
 		"27f79fa783ff0a6d"
 	],
 	"xaoc-devices/tallin": [
+		"d74f9bd7fef783aa",
 		"f48171a1a3dadb7a"
 	],
 	"xaoc-devices/timiszoara": [
 		"2db8c4f7cc2e5552"
 	],
 	"xaoc-devices/warna-ii": [
+		"5935c5c074ec595b",
 		"635cdd9892ce831b",
 		"9ddddba584498411"
 	],
@@ -3943,6 +4054,7 @@
 		"7430e6e0447be491"
 	],
 	"zvex/instant-lofi-junky": [
+		"1223b2526aab61c1",
 		"d1c3b88aa91467aa"
 	]
 }

@@ -98,6 +98,7 @@
       "label": "OUT-R PEDAL / LINE",
       "xMm": 33.7,
       "yMm": 26.75,
+      "turnDeg": 32,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

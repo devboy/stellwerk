@@ -2,6 +2,7 @@
 // much room each label takes.
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { SIGNS } from './signs.mjs';
 import { path } from './svg.mjs';
 
 const web = new URL('../../web/', import.meta.url);
@@ -21,16 +22,31 @@ function instance(weight, width) {
 
 /** The narrowest and widest the font can be set. */
 const WIDTHS = [75, 125];
-const MICRO = /[µμ]/g;
+
+/** The letters laid out by the font, with what stands for each sign it cannot set by itself. */
+function layOut(face, text) {
+  const letters = [...text];
+  const run = face.layout(letters.map(letter => SIGNS[letter]?.stand ?? letter).join(''));
+  if (!letters.some(letter => SIGNS[letter]?.features)) return run;
+  const glyphs = [...run.glyphs],
+    positions = [...run.positions];
+  letters.forEach((letter, index) => {
+    const { stand, features } = SIGNS[letter] ?? {};
+    if (!features) return;
+    const [glyph] = face.layout(stand, features).glyphs;
+    glyphs[index] = glyph;
+    positions[index] = { xAdvance: glyph.advanceWidth, xOffset: 0, yOffset: 0 };
+  });
+  return { glyphs, positions, advanceWidth: positions.reduce((sum, { xAdvance }) => sum + xAdvance, 0) };
+}
 /** How far lettering narrower than that may be squeezed before it has to shrink. */
 const MOST_SQUEEZED = 0.68;
 
 /** The line as the font sets it at this width, `track` mm between its letters. */
 function measure(text, weight, width, cap, track) {
-  // The font has no micro sign; it is set as a u and given its tail.
   const face = instance(weight, width),
     scale = cap / face.capHeight,
-    run = face.layout(text.replace(MICRO, 'u'));
+    run = layOut(face, text);
   return { run, scale, length: run.advanceWidth * scale + track * Math.max(0, run.glyphs.length - 1) };
 }
 
@@ -92,14 +108,16 @@ export function setText(text, style, { length: wanted, maxWidth = Infinity } = {
   // Italics lean about the middle of the capitals.
   const lean = Math.tan(((style.slant ?? 0) * Math.PI) / 180);
   const left = (x, align) => x - (align === 'start' ? 0 : align === 'end' ? length : length / 2);
-  const micros = [...text].map(letter => /[µμ]/.test(letter));
+  const letters = [...text];
   return {
     width: length,
     cap: capHeight,
     /** Signs the font lacks, which would print as nothing. */
     missing: [
       ...new Set(
-        [...text].filter(letter => !/\s|[µμ]/.test(letter) && !font.hasGlyphForCodePoint(letter.codePointAt(0))),
+        letters.filter(
+          letter => !/\s/.test(letter) && !SIGNS[letter] && !font.hasGlyphForCodePoint(letter.codePointAt(0)),
+        ),
       ),
     ],
     box: (x, y, align = 'middle') => ({
@@ -112,27 +130,27 @@ export function setText(text, style, { length: wanted, maxWidth = Infinity } = {
       let pen = left(x, align),
         d = '';
       const baseline = y + capHeight / 2;
-      // The stroke that turns a u into a micro sign: as thick as an l, down from its left stem.
-      const tail = (glyph, at, base) => {
-        const stem = instance(style.weight, width ?? style.width).layout('l').glyphs[0].bbox,
-          thick = (stem.maxX - stem.minX) * scale * squeeze;
-        const from = at + glyph.bbox.minX * scale * squeeze,
-          deep = capHeight * 0.34;
-        return `M${from} ${base - capHeight * 0.3}h${thick}V${base + deep}h${-thick}Z`;
+      const stroke = () => {
+        const stem = instance(style.weight, width ?? style.width).layout('l').glyphs[0].bbox;
+        return (stem.maxX - stem.minX) * scale * squeeze;
       };
       run.glyphs.forEach((glyph, index) => {
         const { xOffset = 0, yOffset = 0, xAdvance } = run.positions[index];
-        d += glyph.path
-          .transform(
-            scale * squeeze,
-            0,
-            lean * scale,
-            -scale,
-            pen + xOffset * scale * squeeze - (lean * capHeight) / 2,
-            baseline - yOffset * scale,
-          )
-          .toSVG();
-        if (micros[index]) d += tail(glyph, pen, baseline);
+        const from = pen + xOffset * scale * squeeze - (lean * capHeight) / 2;
+        const sign = SIGNS[letters[index]];
+        if (!sign?.draw || sign.keepsLetter)
+          d += glyph.path.transform(scale * squeeze, 0, lean * scale, -scale, from, baseline - yOffset * scale).toSVG();
+        if (sign?.draw)
+          d += sign.draw({
+            pen,
+            inset: glyph.bbox.minX * scale * squeeze,
+            left: from,
+            base: baseline,
+            width: xAdvance * scale * squeeze,
+            cap: capHeight,
+            stroke: stroke(),
+            lean,
+          });
         pen += xAdvance * scale * squeeze + track;
       });
       return path(d, { fill });

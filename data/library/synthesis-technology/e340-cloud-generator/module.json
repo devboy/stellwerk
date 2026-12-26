@@ -126,7 +126,7 @@
       "bodyColor": "#151517",
       "grip": "scalloped",
       "flutes": 6,
-      "mark": "pip",
+      "mark": "stripe",
       "markColor": "#f2f2f0",
       "faceShare": 0.68
     },
@@ -142,7 +142,7 @@
       "bodyColor": "#151517",
       "grip": "scalloped",
       "flutes": 6,
-      "mark": "pip",
+      "mark": "stripe",
       "markColor": "#f2f2f0",
       "faceShare": 0.68
     },
@@ -158,7 +158,7 @@
       "bodyColor": "#151517",
       "grip": "scalloped",
       "flutes": 6,
-      "mark": "pip",
+      "mark": "stripe",
       "markColor": "#f2f2f0",
       "faceShare": 0.68
     },
@@ -174,7 +174,7 @@
       "bodyColor": "#151517",
       "grip": "scalloped",
       "flutes": 6,
-      "mark": "pip",
+      "mark": "stripe",
       "markColor": "#f2f2f0",
       "faceShare": 0.68
     },
@@ -190,7 +190,7 @@
       "bodyColor": "#151517",
       "grip": "scalloped",
       "flutes": 6,
-      "mark": "pip",
+      "mark": "stripe",
       "markColor": "#f2f2f0",
       "faceShare": 0.68
     },
@@ -206,7 +206,7 @@
       "bodyColor": "#151517",
       "grip": "scalloped",
       "flutes": 6,
-      "mark": "pip",
+      "mark": "stripe",
       "markColor": "#f2f2f0",
       "faceShare": 0.68
     },
@@ -215,6 +215,7 @@
       "label": "DENSITY",
       "xMm": 34.54,
       "yMm": 54.52,
+      "turnDeg": 31,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

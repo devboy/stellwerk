@@ -174,6 +174,7 @@
       "label": "MULTI/SINGLE",
       "xMm": 53.6,
       "yMm": 30.6,
+      "turnDeg": 31,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

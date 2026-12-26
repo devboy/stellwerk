@@ -524,6 +524,7 @@
       "physicalType": "toggle",
       "xMm": 20.85,
       "yMm": 45.3,
+      "turnDeg": 18,
       "diameterMm": 6.4,
       "options": [
         "OFF",
@@ -539,6 +540,7 @@
       "physicalType": "toggle",
       "xMm": 47.08,
       "yMm": 45.3,
+      "turnDeg": 26,
       "diameterMm": 6.4,
       "options": [
         "OFF",
@@ -554,6 +556,7 @@
       "physicalType": "toggle",
       "xMm": 72.85,
       "yMm": 45.3,
+      "turnDeg": 4,
       "diameterMm": 6.4,
       "options": [
         "OFF",
@@ -569,6 +572,7 @@
       "physicalType": "toggle",
       "xMm": 98.85,
       "yMm": 45.3,
+      "turnDeg": 40,
       "diameterMm": 6.4,
       "options": [
         "OFF",
@@ -584,6 +588,7 @@
       "physicalType": "toggle",
       "xMm": 124.73,
       "yMm": 45.3,
+      "turnDeg": 4,
       "diameterMm": 6.4,
       "options": [
         "OFF",
@@ -743,6 +748,21 @@
         },
         "chButton": {
           "xMm": 68.11
+        },
+        "bdFx": {
+          "turnDeg": 48
+        },
+        "sdFx": {
+          "turnDeg": 48
+        },
+        "tbFx": {
+          "turnDeg": 48
+        },
+        "hhFx": {
+          "turnDeg": 48
+        },
+        "mbCyFx": {
+          "turnDeg": 48
         }
       }
     }

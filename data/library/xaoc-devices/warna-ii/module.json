@@ -164,6 +164,7 @@
       "label": "MULT A POLARITY",
       "xMm": 15.19,
       "yMm": 46.3,
+      "turnDeg": 46,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -179,6 +180,7 @@
       "label": "MULT B POLARITY",
       "xMm": 15.19,
       "yMm": 83.34,
+      "turnDeg": 46,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
