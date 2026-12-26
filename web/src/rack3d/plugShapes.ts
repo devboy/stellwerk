@@ -81,12 +81,17 @@ const BODY_LENGTH = 17;
 const RELIEF_LENGTH = 9;
 /** From the seat of a stackable plug to the seat of the plug in the socket on its back. */
 export const STACK_HEIGHT = 13;
-const SIDE_HEIGHT = 6.4;
-const SIDE_REACH = 14;
+/**
+ * A stackable one, sized after Tiptop's Stackcable: a slim round body hardly wider than a plain plug, and low at its
+ * side a short relief out of which the cable leaves flat.
+ */
+export const STACKABLE = { radius: 3.5, height: 5, reach: 8 } as const;
+/** Its top takes in the collar of the plug that sits on it, so no metal shows between the two. */
+const STACK_TOP = STACK_HEIGHT + 0.9;
 /** Where the jacket starts, just inside the strain relief so that no gap shows when it bends. */
 export const PLUG_TAIL = {
   straight: { up: BODY_LENGTH + RELIEF_LENGTH - 1.5, out: 0 },
-  stackable: { up: SIDE_HEIGHT, out: SIDE_REACH - 1 },
+  stackable: { up: STACKABLE.height, out: STACKABLE.reach - 1 },
   ...(Object.fromEntries(PLUG_KINDS.map(kind => [kind, { up: OTHERS[kind].length, out: 0 }])) as Record<
     PlugKind,
     { up: number; out: number }
@@ -137,19 +142,28 @@ function straightBody() {
 }
 
 function stackableBody() {
+  const { radius, height, reach } = STACKABLE;
   const barrel = lathe(
     [
       [0.01, 0.9],
-      [3.6, 0.9],
-      [4.1, 1.5],
-      [4.1, 10.9],
-      [3.7, 11.7],
-      [2.7, 11.7],
+      [3, 0.9],
+      [radius, 1.5],
+      [radius, STACK_TOP - 0.4],
+      [radius - 0.3, STACK_TOP],
+      [2.3, STACK_TOP],
     ],
     24,
   );
-  const side = lathe([[3, 2.6], [2.8, 6], ...relief(6, 2.6, 3), [1.6, SIDE_REACH]], 18);
-  return merged([barrel, side.rotateZ(-Math.PI / 2).translate(0, SIDE_HEIGHT, 0)]);
+  const side = lathe(
+    [
+      [2.4, radius - 1],
+      [2.2, radius + 1.5],
+      [1.85, reach - 1.5],
+      [1.75, reach],
+    ],
+    16,
+  );
+  return merged([barrel, side.rotateZ(-Math.PI / 2).translate(0, height, 0)]);
 }
 
 /** How far the contact reaches out of a plug. */
@@ -180,10 +194,10 @@ const collar = () =>
 const socket = () =>
   lathe(
     [
-      [2.75, 11.6],
-      [2.75, 12.1],
-      [1.85, 12.1],
-      [1.85, 5],
+      [2.3, STACK_TOP - 0.2],
+      [2.3, STACK_TOP],
+      [1.85, STACK_TOP],
+      [1.85, 6],
     ],
     24,
   );
