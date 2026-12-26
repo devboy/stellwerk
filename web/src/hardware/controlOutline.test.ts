@@ -4,7 +4,7 @@ import type { Control, Definition, Instance, Port } from '../generated/contracts
 import { describePanelHardware } from '../rack3d/hardwareParts.ts';
 import { turnedBy } from './controlFootprint.ts';
 import { libraryModules } from '../model/testLibrary.ts';
-import { anchorOutlines, halfExtents, type AnchorOutline, type Outline } from './controlOutline.ts';
+import { anchorOutlines, halfExtents, smallerOnTop, type AnchorOutline, type Outline } from './controlOutline.ts';
 
 const instance = { id: 'x', definitionId: 'd', status: 'owned', values: {} } as Instance;
 
@@ -24,7 +24,12 @@ const contains = (outline: Outline, dx: number, dy: number) => {
   if (outline.shape === 'circle')
     return Math.hypot(dx, dy) < outline.radiusMm - 1e-6 && Math.hypot(dx, dy) >= outline.innerRadiusMm;
   const [across, along] = turnedBy(outline.angleDeg, dx, dy);
-  return Math.abs(across) < outline.halfWidthMm - 1e-6 && Math.abs(along) < outline.halfHeightMm - 1e-6;
+  const { halfWidthMm: x, halfHeightMm: y, cornerMm } = outline;
+  return (
+    Math.abs(across) < x - 1e-6 &&
+    Math.abs(along) < y - 1e-6 &&
+    Math.hypot(Math.max(0, Math.abs(across) - x + cornerMm), Math.max(0, Math.abs(along) - y + cornerMm)) <= cornerMm
+  );
 };
 const halfSize = (outline: Outline) => halfExtents(outline).map(half => Math.round(half * 1e9) / 1e9);
 
@@ -115,4 +120,27 @@ test('concentric knobs are an inner circle and an outer ring', () => {
   assert.equal(inner.innerRadiusMm, 0);
   assert.ok(inner.radiusMm <= outer.innerRadiusMm);
   assert.ok(outer.radiusMm > 7);
+});
+
+test('a knob on an oval pad stays on top of it, whichever is listed first', () => {
+  const at = { xMm: 40, yMm: 60 },
+    pad = { ...at, kind: 'button' as const, keycap: { widthMm: 40, heightMm: 40, oval: true } },
+    knob = { ...at, diameterMm: 14 };
+  for (const [listed, expected] of [
+    [
+      [knob, pad],
+      ['c1', 'c0'],
+    ],
+    [
+      [pad, knob],
+      ['c0', 'c1'],
+    ],
+  ]) {
+    const definition = module(listed as Partial<Control>[]);
+    const order = smallerOnTop(definition.controls, anchorOutlines(definition).controls);
+    assert.deepEqual(
+      order.map(({ id }) => id),
+      expected,
+    );
+  }
 });

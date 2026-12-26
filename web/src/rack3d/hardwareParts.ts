@@ -2,6 +2,7 @@ import type { Control, Definition, Instance, Keycap, Port, Skirt } from '../gene
 import { concentricControlRings } from '../hardware/concentricControls.ts';
 import {
   anchorOutlines,
+  keycapCornerMm,
   portRadius,
   roundControlRadius,
   slotBody,
@@ -42,7 +43,7 @@ export type PartLayer = keyof typeof UNFOLDED_MM;
 export type SiteVolume =
   | { shape: 'round'; width: number; height: number; depth: number }
   /** Its width and height are its own, turned clockwise about its middle. */
-  | { shape: 'box'; width: number; height: number; depth: number; angleDeg: number };
+  | { shape: 'box'; width: number; height: number; depth: number; angleDeg: number; cornerMm?: number };
 
 export type PanelSite =
   | {
@@ -776,6 +777,12 @@ function screwHeadParts({ screwHeads = [] }: Definition): HardwarePart[] {
   }));
 }
 
+/** The room a key takes, upright on the panel. */
+function keyVolume(keycap: Keycap, depth: number): SiteVolume {
+  const { widthMm: width, heightMm: height } = keycap;
+  return { shape: 'box', width, height, depth, angleDeg: 0, cornerMm: keycapCornerMm(keycap) };
+}
+
 /** Describes every jack and actuator on a module: where it is, what it is made of and how much room it takes. */
 export function describePanelHardware(definition: Definition, instance: Instance): PanelHardware {
   const concentric = concentricControlRings(definition.controls);
@@ -851,19 +858,13 @@ export function describePanelHardware(definition: Definition, instance: Instance
             position: [x, y, PANEL_FRONT_Z],
             scale: [width, height, 0.02],
           });
-        volume = { shape: 'box', width, height, depth: 0.1, angleDeg: 0 };
+        volume = keyVolume(control.keycap, 0.1);
       } else if (diameter > 0 && physicalType === 'touchpad') {
         parts.push(...touchpadParts(x, y, diameter));
         volume = round(diameter, 0.1);
       } else if (control.keycap) {
         parts.push(...keyParts(x, y, control.keycap, lookOf(control), control.bezel));
-        volume = {
-          shape: 'box',
-          width: control.keycap.widthMm,
-          height: control.keycap.heightMm,
-          depth: 2.7,
-          angleDeg: 0,
-        };
+        volume = keyVolume(control.keycap, 2.7);
       } else if (diameter > 0) {
         parts.push(...buttonParts(x, y, diameter, lookOf(control), control.bezel));
         volume = round(diameter, 2.7);
@@ -874,8 +875,7 @@ export function describePanelHardware(definition: Definition, instance: Instance
         const angle = travelDeg(control),
           built = rockerParts(x, y, control.keycap, lean, angle, lookOf(control), control.bezel);
         parts.push(...turned(built, x, y, angle));
-        const { widthMm: width, heightMm: height } = control.keycap;
-        volume = { shape: 'box', width, height, depth: 4, angleDeg: 0 };
+        volume = keyVolume(control.keycap, 4);
       } else if (diameter > 0) {
         const built = toggleParts(x, y, diameter / 2, lean, control.color, control.collar);
         parts.push(...turned(built, x, y, travelDeg(control)));
