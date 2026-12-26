@@ -30,7 +30,14 @@ export type LentSignals = {
 };
 
 /** One thing on the desk: what it is called and the corners of what it takes. */
-export type LentThing = { id: string; name: string; atHand: boolean; points: readonly THREE.Vector3[] };
+export type LentThing = {
+  id: string;
+  name: string;
+  atHand: boolean;
+  points: readonly THREE.Vector3[];
+  /** Set for gear. */
+  device?: { maker: string; model: string };
+};
 /** A cable from one thing of the desk to another, or to the speakers, under the id its puppet has. */
 export type LentDeskCable = {
   id: string;

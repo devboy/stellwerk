@@ -22,7 +22,9 @@ export function lentTable(desk: DeskScene | null | undefined, standing: readonly
   if (!desk) return null;
   const things: LentThing[] = standing.flatMap(({ id, unit }) => {
     const view = desk.things.find(thing => thing.id === id);
-    return view ? [{ id: view.id, name: view.name, atHand: view.id === desk.atHand, points: cornersOf(unit) }] : [];
+    if (!view) return [];
+    const device = view.kind === 'gear' ? { maker: view.gear.manufacturer, model: view.gear.model } : undefined;
+    return [{ id: view.id, name: view.name, atHand: view.id === desk.atHand, points: cornersOf(unit), device }];
   });
   const parts: DeskParts = {
     things: desk.things.map(thing => ({

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { backend } from '../../backend';
+import { useGear } from '../../client/gear';
+import { knownDesk } from '../../model/desk/knownDesk';
 import { Ask, Button } from '../../design';
 import { linkCode, withoutLink } from '../../share/link/address';
 import type { LinkedTable, Project } from '../../generated/contracts';
@@ -16,6 +18,7 @@ export function useLinkedRack(
   const [code, setCode] = useState(() => linkCode(window.location.hash)),
     [linked, setLinked] = useState<Linked | null>(null),
     [keeping, setKeeping] = useState(false);
+  const catalog = useGear(!!linked?.table);
   const latest = useRef(workbench);
   latest.current = workbench;
   const ready = !!planner,
@@ -65,10 +68,12 @@ export function useLinkedRack(
   }, [isShown]);
 
   if (!linked || !isShown) return { card: null };
+  const known =
+    linked.table && catalog.length ? knownDesk(linked.table.desk, new Set(catalog.map(({ id }) => id))) : null;
   const keep = () => {
     setKeeping(true);
     const taking = linked.table
-      ? planner!.keepLinkedDesk(linked.code, linked.table)
+      ? planner!.keepLinkedDesk(linked.code, { ...linked.table, desk: known?.desk ?? linked.table.desk })
       : planner!.keepLinked(linked.code, linked.project.name);
     void taking.finally(() => setKeeping(false));
   };
@@ -79,7 +84,10 @@ export function useLinkedRack(
       : blanks
         ? ` ${blanks} modules of it are not here and show as blank stand-ins.`
         : '';
-  const about = `A ${linked.table ? 'desk' : 'rack'} from a link, to look at.${missing}`,
+  const unknown = known?.unknown.length
+    ? ` This page does not know ${known.unknown.join(' or ')}: it is left out, with its cables.`
+    : '';
+  const about = `A ${linked.table ? 'desk' : 'rack'} from a link, to look at.${missing}${unknown}`,
     name = workbench.shown!.name;
   return {
     title: { mark: 'Link', text: name, about },

@@ -163,6 +163,25 @@ export function SharePage(props: PageProps) {
               <p hidden>Drag to look around</p>
             </section>
           )}
+          {patch.desk && (
+            <section className="modules">
+              <h2>On the desk</h2>
+              <ul>
+                {patch.desk.gear.map(({ maker, model, count }) => (
+                  <li key={`${maker} ${model}`}>
+                    <b>{count > 1 ? `${count} × ${model}` : model}</b> {maker}
+                  </li>
+                ))}
+              </ul>
+              <ul>
+                {patch.desk.cables.map(({ from, to, color }, index) => (
+                  <li key={index} style={{ color }}>
+                    {from} → {to}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <section className="modules">
             <h2>Modules in this patch</h2>
             <ul>
