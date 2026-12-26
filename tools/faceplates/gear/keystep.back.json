@@ -1,0 +1,324 @@
+{
+  "variants": {
+    "arturia/keystep.back": {
+      "panel": "#e8eaed",
+      "ink": "#232a33",
+      "black": "#15171a",
+      "white": "#f7f8fa",
+      "blue": "#1f86c8",
+      "panel2": "#bfc3c7",
+      "hole": "#08080a",
+      "soft": "#8c9096",
+      "finish": "satin"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [45.6, 13.8, 9.5, 11.0],
+      "fill": "$black",
+      "radius": 0.6,
+      "color": "$black"
+    },
+    {
+      "ring": [50.4, 18.9],
+      "r": 2.2,
+      "fill": "$hole",
+      "color": "$soft"
+    },
+    {
+      "ring": [50.4, 18.9],
+      "r": 0.7,
+      "fill": "$soft",
+      "color": "$soft"
+    },
+    {
+      "text": "USB",
+      "at": [30.2, 15.7],
+      "cap": 1.8,
+      "length": 3.8,
+      "color": "$ink"
+    },
+    {
+      "text": "9V DC 0.5A",
+      "at": [50.2, 11.0],
+      "cap": 1.6,
+      "length": 10.0,
+      "color": "$ink"
+    },
+    {
+      "text": "- o +",
+      "at": [50.2, 28.7],
+      "cap": 1.6,
+      "length": 8.0,
+      "color": "$ink"
+    },
+    {
+      "line": [
+        [80.7, 2.4],
+        [80.7, 30.2]
+      ],
+      "weight": "hair",
+      "color": "$ink"
+    },
+    {
+      "line": [
+        [120.8, 2.4],
+        [120.8, 30.2]
+      ],
+      "weight": "hair",
+      "color": "$ink"
+    },
+    {
+      "line": [
+        [142.9, 2.4],
+        [142.9, 30.2]
+      ],
+      "weight": "hair",
+      "color": "$ink"
+    },
+    {
+      "line": [
+        [172.1, 2.4],
+        [172.1, 30.2]
+      ],
+      "weight": "hair",
+      "color": "$ink"
+    },
+    {
+      "line": [
+        [220.7, 2.4],
+        [220.7, 30.2]
+      ],
+      "weight": "hair",
+      "color": "$ink"
+    },
+    {
+      "text": "CV OUTPUTS",
+      "at": [100.6, 5.9],
+      "cap": 1.8,
+      "length": 13.5,
+      "color": "$ink"
+    },
+    {
+      "text": "MOD",
+      "at": [89.7, 16.0],
+      "cap": 1.8,
+      "length": 3.8,
+      "color": "$ink"
+    },
+    {
+      "text": "GATE",
+      "at": [100.7, 16.0],
+      "cap": 1.8,
+      "length": 5.0,
+      "color": "$ink"
+    },
+    {
+      "text": "PITCH",
+      "at": [111.8, 16.0],
+      "cap": 1.8,
+      "length": 6.3,
+      "color": "$ink"
+    },
+    {
+      "text": "SUSTAIN",
+      "at": [131.7, 5.9],
+      "cap": 1.8,
+      "length": 8.8,
+      "color": "$ink"
+    },
+    {
+      "text": "SYNC",
+      "at": [157.2, 5.9],
+      "cap": 1.8,
+      "length": 5.0,
+      "color": "$ink"
+    },
+    {
+      "text": "OUT",
+      "at": [151.7, 16.0],
+      "cap": 1.8,
+      "length": 3.8,
+      "color": "$ink"
+    },
+    {
+      "text": "IN",
+      "at": [162.8, 16.0],
+      "cap": 1.8,
+      "length": 2.5,
+      "color": "$ink"
+    },
+    {
+      "text": "MIDI",
+      "at": [196.2, 5.8],
+      "cap": 1.8,
+      "length": 5.0,
+      "color": "$ink"
+    },
+    {
+      "text": "OUT",
+      "at": [184.9, 28.3],
+      "cap": 1.8,
+      "length": 3.8,
+      "color": "$ink"
+    },
+    {
+      "text": "IN",
+      "at": [207.9, 28.3],
+      "cap": 1.8,
+      "length": 2.5,
+      "color": "$ink"
+    },
+    {
+      "box": [225.3, 10.2, 28.0, 20.0],
+      "radius": 0.5,
+      "color": "$ink"
+    },
+    {
+      "text": "Internal",
+      "at": [234.9, 13.7],
+      "cap": 1.4,
+      "length": 6.9,
+      "align": "end",
+      "color": "$ink"
+    },
+    {
+      "box": [236.3, 12.7, 1.2, 2.0],
+      "color": "$ink"
+    },
+    {
+      "box": [236.3, 12.7, 1.2, 1.0],
+      "fill": "$black",
+      "color": "$black"
+    },
+    {
+      "box": [238.2, 12.7, 1.2, 2.0],
+      "color": "$ink"
+    },
+    {
+      "box": [238.2, 12.7, 1.2, 1.0],
+      "fill": "$black",
+      "color": "$black"
+    },
+    {
+      "text": "USB",
+      "at": [234.9, 18.1],
+      "cap": 1.4,
+      "length": 2.6,
+      "align": "end",
+      "color": "$ink"
+    },
+    {
+      "box": [236.3, 17.1, 1.2, 2.0],
+      "color": "$ink"
+    },
+    {
+      "box": [236.3, 17.1, 1.2, 1.0],
+      "fill": "$black",
+      "color": "$black"
+    },
+    {
+      "box": [238.2, 17.1, 1.2, 2.0],
+      "color": "$ink"
+    },
+    {
+      "box": [238.2, 18.1, 1.2, 1.0],
+      "fill": "$black",
+      "color": "$black"
+    },
+    {
+      "text": "MIDI",
+      "at": [234.9, 22.7],
+      "cap": 1.4,
+      "length": 3.5,
+      "align": "end",
+      "color": "$ink"
+    },
+    {
+      "box": [236.3, 21.7, 1.2, 2.0],
+      "color": "$ink"
+    },
+    {
+      "box": [236.3, 22.7, 1.2, 1.0],
+      "fill": "$black",
+      "color": "$black"
+    },
+    {
+      "box": [238.2, 21.7, 1.2, 2.0],
+      "color": "$ink"
+    },
+    {
+      "box": [238.2, 22.7, 1.2, 1.0],
+      "fill": "$black",
+      "color": "$black"
+    },
+    {
+      "text": "Sync In",
+      "at": [234.9, 27.2],
+      "cap": 1.4,
+      "length": 6.1,
+      "align": "end",
+      "color": "$ink"
+    },
+    {
+      "box": [236.3, 26.2, 1.2, 2.0],
+      "color": "$ink"
+    },
+    {
+      "box": [236.3, 27.2, 1.2, 1.0],
+      "fill": "$black",
+      "color": "$black"
+    },
+    {
+      "box": [238.2, 26.2, 1.2, 2.0],
+      "color": "$ink"
+    },
+    {
+      "box": [238.2, 26.2, 1.2, 1.0],
+      "fill": "$black",
+      "color": "$black"
+    },
+    {
+      "box": [243.5, 16.8, 7.3, 6.8],
+      "fill": "$black",
+      "radius": 0.5,
+      "color": "$soft"
+    },
+    {
+      "text": "KeyStep",
+      "at": [294.0, 16.8],
+      "cap": 3.4,
+      "length": 24,
+      "align": "start",
+      "weight": 800,
+      "color": "$ink"
+    },
+    {
+      "text": "Controller & Sequencer",
+      "at": [294.0, 24.7],
+      "cap": 1.6,
+      "length": 28,
+      "align": "start",
+      "color": "$ink"
+    },
+    {
+      "box": [463.4, 15.7, 3.0, 7.0],
+      "fill": "$black",
+      "radius": 1.4,
+      "color": "$soft"
+    }
+  ]
+}
