@@ -223,6 +223,10 @@ export function useDesk(options: Options) {
               },
             };
           },
+          onPullDeskPlug(id, side) {
+            const item = cables.find(known => known.id === id);
+            if (item) cable.pull(item, side);
+          },
           onTakeThing: take,
           onAimThing: thingHand.aim,
           onPutThing: () => void thingHand.put(),

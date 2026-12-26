@@ -1,3 +1,4 @@
+import type { CableSide } from '../model/cableInHand.ts';
 import type { RackTarget } from './rackGesture.ts';
 import type { SceneProps } from './scene.ts';
 
@@ -8,6 +9,10 @@ export function handlersOf(props: SceneProps) {
   return {
     ...props,
     onDeskClick: desk.onDeskClick,
+    onPullPlug: (cableId: string, side: CableSide) =>
+      desk.cables.some(({ id }) => id === cableId)
+        ? desk.onPullDeskPlug(cableId, side)
+        : props.onPullPlug(cableId, side),
     turnOf: (target: RackTarget) => (target.on === 'desk' ? desk.deskTurnOf(target.at) : props.turnOf(target)),
     onClear() {
       props.onClear();
