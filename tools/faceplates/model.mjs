@@ -240,6 +240,7 @@ export function faceplate(definition, description = {}) {
     })),
     screwColor: definition.screwColor,
     screens: definition.screens ?? [],
+    keyboard: definition.keyboard,
     parts,
     byId: new Map(parts.map(part => [part.id, part])),
   };

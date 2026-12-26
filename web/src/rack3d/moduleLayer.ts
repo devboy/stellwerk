@@ -8,7 +8,6 @@ import { HAND_LAYER } from './hand/shadow.ts';
 import { endpointKey } from './cableSeats.ts';
 import { panelSize } from './faceplates.ts';
 import type { HardwareBatches } from './hardwareBatches.ts';
-import { PANEL_FRONT_Z } from './hardwareParts.ts';
 import {
   buildModuleObject,
   hardwareOf,
@@ -292,9 +291,7 @@ export function collectSiteAnchors(
               [
                 endpointKey({ instanceId, portId: site.id }),
                 {
-                  position: new THREE.Vector3(site.x, site.y, Math.max(site.seat, PANEL_FRONT_Z)).applyMatrix4(
-                    host.matrixWorld,
-                  ),
+                  position: new THREE.Vector3(site.x, site.y, site.seat).applyMatrix4(host.matrixWorld),
                   normal,
                 },
               ],

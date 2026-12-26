@@ -14,6 +14,7 @@ function panelWithKnob() {
     id: 'k',
     x: 20,
     y: -30,
+    base: 3,
     volume: { shape: 'round', width: 16, height: 16, depth: 14 },
   };
   return { instanceId: 'm', object, width: 40, height: 128, sites: [knob], movable: true } as unknown as PickPanel;

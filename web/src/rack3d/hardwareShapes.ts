@@ -40,6 +40,7 @@ export type Shape =
   | 'keycap'
   | 'pad'
   | 'crossfaderCap'
+  | 'pianoKey'
   | 'ballCap';
 
 type ProfilePoint = readonly [radius: number, height: number, fluted?: boolean];
@@ -155,6 +156,33 @@ function crossfaderCap() {
   outline.quadraticCurveTo(0.3, 1, 0.3, 0.9);
   outline.quadraticCurveTo(0.24, 0.42, 0.5, 0);
   return acrossWidth(outline);
+}
+
+/** A bar whose top edges are broken: from its back, at y = 0, to its front at -1. */
+function pianoKey() {
+  const [side, end, drop] = [0.035, 0.008, 0.94];
+  const ring = (inset: number, along: number, z: number) => [
+    [-0.5 + inset, along - 1, z],
+    [0.5 - inset, along - 1, z],
+    [0.5 - inset, 0, z],
+    [-0.5 + inset, 0, z],
+  ];
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    'position',
+    new THREE.Float32BufferAttribute([...ring(0, 0, 0), ...ring(0, 0, drop), ...ring(side, end, 1)].flat(), 3),
+  );
+  const indices = [8, 9, 10, 8, 10, 11];
+  for (const from of [0, 4])
+    for (let index = 0; index < 4; index += 1) {
+      const [a, b] = [from + index, from + ((index + 1) % 4)];
+      indices.push(a, b, b + 4, a, b + 4, a + 4);
+    }
+  geometry.setIndex(indices);
+  const flat = geometry.toNonIndexed();
+  flat.computeVertexNormals();
+  geometry.dispose();
+  return flat;
 }
 
 /** A square cap with rounded corners and a softened top edge, `bevel` of it wide and `drop` of its height. */
@@ -277,6 +305,7 @@ const BUILDERS: Record<
   keycap: () => keycap(),
   pad: () => keycap(0.12, 0.06, 0.3),
   crossfaderCap,
+  pianoKey,
   // Half a ball's height stands below the plate, as on the oval caps of long faders.
   ballCap: () => new THREE.SphereGeometry(0.5, 24, 16).rotateX(Math.PI / 2).translate(0, 0, 0.5),
   hexNut: () =>

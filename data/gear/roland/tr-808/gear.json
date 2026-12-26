@@ -15,7 +15,10 @@
     "heightMm": 70,
     "edgeMm": 3,
     "feetMm": 8,
-    "color": "#111112"
+    "color": "#111112",
+    "recesses": [
+      { "side": "top", "marginsMm": { "right": 27, "left": 27 }, "depthMm": 7 }
+    ]
   },
   "top": {
     "finish": "black",
