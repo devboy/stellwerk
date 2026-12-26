@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "sequential/prophet-6-module.left": {
+      "panel": "#38393c",
+      "ink": "#f2f2f0",
+      "grey": "#a9aaad",
+      "wood": "#512a1d",
+      "rail": "#6a3a24",
+      "vent": "#4a4c50",
+      "hole": "#0c0c0e",
+      "metal": "#b9bbbe",
+      "edge": "#5a5c60",
+      "lampCap": "#7a1f24",
+      "lampAmber": "#8a7a26",
+      "finish": "powder"
+    }
+  },
+  "maker": "SEQUENTIAL",
+  "name": "PROPHET-6",
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "print": [
+    {
+      "box": [0, 0, 189, 92],
+      "fill": "$wood",
+      "color": "$wood"
+    }
+  ]
+}
