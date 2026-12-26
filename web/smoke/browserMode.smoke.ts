@@ -40,5 +40,15 @@ scenario(
     await second.page.goto(link);
     await visitor.seeLinkedRack();
     assert.deepEqual(await visitor.rack(), rack);
+
+    // Gear stands beside the rack, in the same order of Undo, and is still there after a reload.
+    await app.putOnDesk('Octatrack MKII');
+    await app.undo();
+    await app.gearOnDesk().waitFor({ state: 'detached' });
+    await app.redo();
+    await app.gearOnDesk().waitFor();
+    await first.quiet();
+    await first.page.reload();
+    await app.gearOnDesk().waitFor();
   },
 );
