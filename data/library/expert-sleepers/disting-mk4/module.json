@@ -2,7 +2,9 @@
   "id": "expert-sleepers/disting-mk4",
   "manufacturer": "Expert Sleepers",
   "model": "disting mk4",
-  "aliases": ["Disting"],
+  "aliases": [
+    "Disting"
+  ],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,
@@ -32,7 +34,8 @@
       "signal": "CV",
       "diameterMm": 11.4,
       "nut": "hex",
-      "sleeveColor": "#dcdde0"
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 8
     },
     {
       "id": "x",
@@ -43,7 +46,8 @@
       "signal": "audio/CV",
       "diameterMm": 11.4,
       "nut": "hex",
-      "sleeveColor": "#dcdde0"
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 40
     },
     {
       "id": "y",
@@ -54,7 +58,8 @@
       "signal": "audio/CV",
       "diameterMm": 11.4,
       "nut": "hex",
-      "sleeveColor": "#dcdde0"
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 2
     },
     {
       "id": "a",
@@ -65,7 +70,8 @@
       "signal": "audio/CV",
       "diameterMm": 11.4,
       "nut": "hex",
-      "sleeveColor": "#dcdde0"
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 20
     },
     {
       "id": "b",
@@ -76,14 +82,15 @@
       "signal": "audio/CV",
       "diameterMm": 11.4,
       "nut": "hex",
-      "sleeveColor": "#dcdde0"
+      "sleeveColor": "#dcdde0",
+      "turnDeg": 30
     }
   ],
   "controls": [
     {
       "id": "encoderS",
       "label": "S",
-      "xMm": 10.8,
+      "xMm": 10.3,
       "yMm": 16.6,
       "kind": "encoder",
       "diameterMm": 12.6,
@@ -96,7 +103,7 @@
     {
       "id": "knobZ",
       "label": "Z",
-      "xMm": 10.8,
+      "xMm": 10.3,
       "yMm": 43.2,
       "kind": "knob",
       "default": 5,
@@ -111,15 +118,11 @@
   "sources": [
     {
       "url": "https://expert-sleepers.co.uk/disting.html",
-      "label": "Maker product page: width, depth, current"
+      "label": "Maker product page: front picture, width, depth, current"
     },
     {
       "url": "https://expert-sleepers.co.uk/downloads/manuals/disting_user_manual_4.28.pdf",
       "label": "Maker manual: inputs, outputs, controls, power"
-    },
-    {
-      "url": "https://www.flickr.com/photos/expertsleepers/33359873281",
-      "label": "Maker front picture"
     }
   ],
   "annotationStatus": "Places and sizes of jacks and controls are approximate.",

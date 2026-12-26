@@ -2,7 +2,9 @@
   "id": "expert-sleepers/fh-2",
   "manufacturer": "Expert Sleepers",
   "model": "FH-2",
-  "aliases": ["FH-2 factotum"],
+  "aliases": [
+    "FH-2 factotum"
+  ],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,
@@ -32,7 +34,8 @@
       "signal": "CV",
       "diameterMm": 10.9,
       "nut": "hex",
-      "sleeveColor": "#d9dbe0"
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 15
     },
     {
       "id": "y",
@@ -43,7 +46,8 @@
       "signal": "CV",
       "diameterMm": 10.9,
       "nut": "hex",
-      "sleeveColor": "#d9dbe0"
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 30
     },
     {
       "id": "out1",
@@ -54,7 +58,8 @@
       "signal": "audio/CV",
       "diameterMm": 10.9,
       "nut": "hex",
-      "sleeveColor": "#b4bcd0"
+      "sleeveColor": "#b4bcd0",
+      "turnDeg": 0
     },
     {
       "id": "out2",
@@ -65,7 +70,8 @@
       "signal": "audio/CV",
       "diameterMm": 10.9,
       "nut": "hex",
-      "sleeveColor": "#b4bcd0"
+      "sleeveColor": "#b4bcd0",
+      "turnDeg": 0
     },
     {
       "id": "out3",
@@ -76,7 +82,8 @@
       "signal": "audio/CV",
       "diameterMm": 10.9,
       "nut": "hex",
-      "sleeveColor": "#b4bcd0"
+      "sleeveColor": "#b4bcd0",
+      "turnDeg": 8
     },
     {
       "id": "out4",
@@ -87,7 +94,8 @@
       "signal": "audio/CV",
       "diameterMm": 10.9,
       "nut": "hex",
-      "sleeveColor": "#b4bcd0"
+      "sleeveColor": "#b4bcd0",
+      "turnDeg": 22
     },
     {
       "id": "out5",
@@ -98,7 +106,8 @@
       "signal": "audio/CV",
       "diameterMm": 10.9,
       "nut": "hex",
-      "sleeveColor": "#d9dbe0"
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 25
     },
     {
       "id": "out6",
@@ -109,7 +118,8 @@
       "signal": "audio/CV",
       "diameterMm": 10.9,
       "nut": "hex",
-      "sleeveColor": "#d9dbe0"
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 30
     },
     {
       "id": "out7",
@@ -120,7 +130,8 @@
       "signal": "audio/CV",
       "diameterMm": 10.9,
       "nut": "hex",
-      "sleeveColor": "#d9dbe0"
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 22
     },
     {
       "id": "out8",
@@ -131,7 +142,8 @@
       "signal": "audio/CV",
       "diameterMm": 10.9,
       "nut": "hex",
-      "sleeveColor": "#d9dbe0"
+      "sleeveColor": "#d9dbe0",
+      "turnDeg": 8
     }
   ],
   "controls": [
@@ -163,15 +175,11 @@
   "sources": [
     {
       "url": "https://expert-sleepers.co.uk/fh2.html",
-      "label": "Maker product page: width, depth, current"
+      "label": "Maker product page: front picture, width, depth, current"
     },
     {
       "url": "https://expert-sleepers.co.uk/downloads/manuals/fh2_user_manual_1.2.pdf",
       "label": "Maker manual: inputs, outputs, controls, USB sockets"
-    },
-    {
-      "url": "https://www.flickr.com/photos/expertsleepers/42701684342",
-      "label": "Maker front picture"
     }
   ],
   "annotationStatus": "Places and sizes of jacks and controls are approximate.",
