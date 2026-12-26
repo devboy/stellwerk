@@ -3,6 +3,7 @@
   "manufacturer": "OTO Machines",
   "model": "BOUM",
   "description": "Stereo compressor, distortion and hi-cut unit",
+  "kind": ["effect"],
   "size": {
     "widthMm": 145,
     "heightMm": 65,
