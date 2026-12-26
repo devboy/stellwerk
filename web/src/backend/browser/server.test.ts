@@ -84,6 +84,15 @@ test('a first visit and a reload need no core', async () => {
   assert.equal(runs, 0);
 });
 
+test('someone who has saved nothing finds the desk the site begins with, and nobody else does', async () => {
+  const { open, data } = windows();
+  runs = 0;
+  assert.deepEqual(await open()('loadDesks', {}), { name: 'shipped' });
+  data.records.set('list', '{}');
+  assert.deepEqual(await open()('loadDesks', {}), { desks: [], damaged: [] });
+  assert.equal(runs, 0);
+});
+
 test('two windows never write over each other, and the other reads what was saved', async () => {
   const { open } = windows(),
     one = open(),

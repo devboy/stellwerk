@@ -711,6 +711,21 @@ export type Gear = {
 export type GearList = {
   gear: Gear[];
 };
+export type Example = {
+  name: string;
+  title: string;
+  description: string;
+  racks: number;
+  modules: number;
+  devices: number;
+  isDefault?: boolean;
+};
+export type ExampleList = {
+  examples: Example[];
+};
+export type ExampleQuery = {
+  name: string;
+};
 export type LinkOrder = {
   rack?: string;
   desk?: string;
@@ -842,6 +857,8 @@ export type Operations = {
   loadDesks(signal?: AbortSignal): Promise<DeskList>;
   changeDesk(request: DeskChange, signal?: AbortSignal): Promise<ChangedDesk>;
   loadGear(signal?: AbortSignal): Promise<GearList>;
+  loadExamples(signal?: AbortSignal): Promise<ExampleList>;
+  loadExample(request: ExampleQuery, signal?: AbortSignal): Promise<SavedFile>;
   makeLink(request: LinkOrder, signal?: AbortSignal): Promise<Link>;
   readLink(request: LinkCode, signal?: AbortSignal): Promise<LinkedRack>;
   writePage(request: PageRequest, signal?: AbortSignal): Promise<Page>;
@@ -930,6 +947,8 @@ export const wires: Record<OperationName, Wire> = {
   loadDesks: { method: 'GET', path: 'desks', fields: {  }, blobs: [], reply: 'json' },
   changeDesk: { method: 'POST', path: 'desks/change', fields: {  }, blobs: [], reply: 'json', changes: true },
   loadGear: { method: 'GET', path: 'gear', fields: {  }, blobs: [], reply: 'json' },
+  loadExamples: { method: 'GET', path: 'examples', fields: {  }, blobs: [], reply: 'json' },
+  loadExample: { method: 'POST', path: 'examples/file', fields: {  }, blobs: [], reply: 'file' },
   makeLink: { method: 'POST', path: 'link', fields: { rack: 'rack', desk: 'desk' }, blobs: [], reply: 'json' },
   readLink: { method: 'POST', path: 'link/read', fields: {  }, blobs: [], reply: 'json' },
   writePage: { method: 'POST', path: 'share/page', fields: { order: 'part,order', files: 'parts' }, blobs: [], reply: 'json' },
@@ -971,6 +990,8 @@ export function operationsOver(invoke: (operation: OperationName, request: objec
     loadDesks: (signal) => invoke('loadDesks', {}, signal) as Promise<DeskList>,
     changeDesk: (request, signal) => invoke('changeDesk', request, signal) as Promise<ChangedDesk>,
     loadGear: (signal) => invoke('loadGear', {}, signal) as Promise<GearList>,
+    loadExamples: (signal) => invoke('loadExamples', {}, signal) as Promise<ExampleList>,
+    loadExample: (request, signal) => invoke('loadExample', request, signal) as Promise<SavedFile>,
     makeLink: (request, signal) => invoke('makeLink', request, signal) as Promise<Link>,
     readLink: (request, signal) => invoke('readLink', request, signal) as Promise<LinkedRack>,
     writePage: (request, signal) => invoke('writePage', request, signal) as Promise<Page>,

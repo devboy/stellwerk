@@ -40,7 +40,7 @@ The rules are Go and run twice: in the server on your computer, and as WebAssemb
 
 One change, a module moved, goes through `views/pressMachine.ts`, `workbench/useHand.ts`, `model/moduleInHand.ts`, `client/session.ts`, `backend`, then `contract`, `app`, `project` and `filestore` or `browser`.
 
-`data/` is the public library, the gear and the demonstration rack a new user starts with, `tools/` draws faceplates and checks content, and [INTERACTION.md](INTERACTION.md) says how the app is meant to be used.
+`data/` is the public library, the gear and the examples, one of which a new user starts with, `tools/` draws faceplates and checks content, and [INTERACTION.md](INTERACTION.md) says how the app is meant to be used.
 
 ## A module, a case or a device
 

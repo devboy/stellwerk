@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Plugin } from 'vite';
 
-/** The demonstration rack at the size link previews expect. `still.mjs` renders it from the app. */
+/** The first example at the size link previews expect. `still.mjs` renders it from the app. */
 const PICTURE = join(import.meta.dirname, 'preview.jpg');
 const NAME = 'assets/preview.jpg';
 const TEXT =
