@@ -180,6 +180,7 @@ export function createSpecialViews(host: ViewsHost): SpecialViews {
       };
     },
     takesOver: takeovers.active,
+    showsDesk: takeovers.signalOpen,
     focusing: focus.active,
     away: () => takeovers.active() || focus.active(),
     inDark: instanceId => takeovers.signalOpen() && !takeovers.signalWorld.graph().moduleIds.includes(instanceId),

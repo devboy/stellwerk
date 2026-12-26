@@ -125,7 +125,8 @@ export function createSurroundings({
           solidAt(stand.obstacle(), holder.matrixWorld),
         ];
       }
-      layout = next;
+      // The desk and the room are fitted to the first thing, and stay put while one is carried about on them.
+      if (!layout || !shown?.inHand) layout = next;
       overlay.position.set(origin.x, next.desk.topY, origin.z);
       overlay.updateMatrixWorld(true);
       yield* room.arrange(layout, lit, studioVisible());

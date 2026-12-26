@@ -9,9 +9,12 @@ const PLANT = { x: 200, z: 240, width: 200 },
   LAMP = { x: 430, z: 105, width: 120 };
 /** Where they stand on the floor, from the side of the desk and from its back. */
 const ON_FLOOR = { beside: 220, z: 300 };
-/** Small things keep to the right of the middle, where they are seen: from the middle, and from the back of the desk. */
+/**
+ * Where small things like to be, from the middle and from the back of the desk, near enough to be seen. New devices and
+ * the button for them go to the right of the case, so the headphones lie left of it, by the lamp.
+ */
 const CACTUS = { x: 640, z: 120, width: 90 },
-  HEADPHONES = { x: 520, z: 360, width: 260 };
+  HEADPHONES = { x: -520, z: 360, width: 260 };
 /** Under the desk, right of the middle. */
 const SUBWOOFER = { x: 520, z: 190 };
 
@@ -54,7 +57,9 @@ export function smallThings(
 ) {
   const taken = [...standing, squareOf(plant, PLANT.width), squareOf(lamp, LAMP.width)];
   const spotFor = ({ x, z, width }: typeof CACTUS, floorZ: number): DecorPlace => {
-    const columns = [centre + x, desk.maxX - width, centre - x, desk.minX + width],
+    const sides = [desk.minX + width, desk.maxX - width],
+      [near, far] = x < 0 ? sides : sides.reverse(),
+      columns = [centre + x, near!, centre - x, far!],
       rows = [desk.minZ + z, desk.maxZ - width];
     for (const row of rows)
       for (const column of columns) {

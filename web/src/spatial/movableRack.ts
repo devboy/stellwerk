@@ -1,16 +1,17 @@
 import * as THREE from 'three';
-import { panelSize } from '../rack3d/faceplates.ts';
-import type { ModuleLayer } from '../rack3d/moduleLayer.ts';
+import type { CableAnchor } from '../rack3d/cableRoute.ts';
+import type { MovablePart } from '../rack3d/view/movable.ts';
 import type { DirectedRack } from './motion/director.ts';
 import { copyPose, createPose, poseOf, type PanelSize, type Pose } from './motion/pose.ts';
 
 /**
- * The modules in the rack and beside it, as things that can be somewhere else for a while. Poses and frames are
+ * The modules of the rack, and what of the desk joins them, as things that can be somewhere else for a while. Poses and frames are
  * the rack's own, so that the views don't care where it stands; matrices are of the world, as the objects are.
  */
 export type MovableRack = DirectedRack & {
   /** Takes note of where everything belongs. Everything has to be there, with current world matrices. */
   settle(): void;
+  /** The rack at hand; visitors from the desk are not among them. */
   ids(): Iterable<string>;
   /** Where a module is seen now, whether it belongs there or not. */
   seenAt(id: string, into: Pose): void;
@@ -19,64 +20,50 @@ export type MovableRack = DirectedRack & {
   object(id: string): THREE.Object3D | null;
   /** Its world matrix when the module is where it belongs. */
   homeMatrix(id: string): THREE.Matrix4 | null;
-  /** The matrix its object has when the panel is seen in this frame. The two differ for modules that are mounted upside down. */
+  /** The matrix its object has when the panel is seen in this frame. */
   asSeen(id: string, frame: THREE.Matrix4): THREE.Matrix4;
   /** From the middle of its front, as it is seen, into the world as it is now. */
   middleOf(id: string): THREE.Matrix4;
+  shrink(id: string): number;
+  awayJack(id: string, port: string): CableAnchor | null;
+  /** The way the panel with its jacks faces now, in the world. */
+  facing(id: string, into: THREE.Quaternion): THREE.Quaternion;
+  /** A point of its object, seen on the panel with its jacks. */
+  onPanel(id: string, point: THREE.Vector3, into: THREE.Vector3): THREE.Vector3;
 };
 
-type Part = {
-  object: THREE.Object3D;
-  size: PanelSize;
-  pose: Pose;
-  matrix: THREE.Matrix4;
-  turned: boolean;
-  place(frame: THREE.Matrix4): void;
-  restore(): void;
-};
+type Part = MovablePart & { pose: Pose; matrix: THREE.Matrix4 };
 
-const upsideDown = new THREE.Matrix4(),
-  toRack = new THREE.Matrix4(),
+const toRack = new THREE.Matrix4(),
   frame = new THREE.Matrix4(),
   middle = new THREE.Matrix4(),
+  local = new THREE.Matrix4(),
+  turn = new THREE.Quaternion(),
   extent = new THREE.Vector3();
 
-export function createMovableRack(modules: ModuleLayer, stands: () => THREE.Matrix4): MovableRack {
+export function createMovableRack(
+  read: () => Iterable<readonly [string, MovablePart]>,
+  stands: () => THREE.Matrix4,
+): MovableRack {
   const parts = new Map<string, Part>();
   return {
     settle() {
       parts.clear();
       toRack.copy(stands()).invert();
-      for (const {
-        instance: { id, rotationDeg },
-        definition,
-        object: { group },
-      } of modules.all()) {
-        const size = panelSize(definition),
-          place = { kind: 'air' as const, frame: new THREE.Matrix4() };
-        frame.multiplyMatrices(toRack, group.matrixWorld);
-        if (rotationDeg === 180)
-          frame.multiply(upsideDown.makeRotationZ(Math.PI).setPosition(size.width, -size.height, 0));
+      for (const [id, part] of read())
         parts.set(id, {
-          object: group,
-          size,
-          turned: rotationDeg === 180,
-          pose: poseOf(createPose(), frame, size),
-          matrix: group.matrixWorld.clone(),
-          place(next) {
-            place.frame.multiplyMatrices(stands(), next);
-            modules.preview(id, place);
-          },
-          restore() {
-            modules.restore([id]);
-          },
+          ...part,
+          matrix: part.object.matrixWorld.clone(),
+          pose: poseOf(
+            createPose(),
+            frame.multiplyMatrices(toRack, part.object.matrixWorld).multiply(part.panel),
+            part.size,
+          ),
         });
-      }
     },
-    ids: () => parts.keys(),
+    ids: () => [...parts].flatMap(([id, part]) => (part.visiting ? [] : [id])),
     seenAt(id, into) {
-      const part = parts.get(id);
-      if (!part) return;
+      if (!parts.has(id)) return;
       this.middleOf(id).premultiply(toRack.copy(stands()).invert()).decompose(into.position, into.quaternion, extent);
       into.scale = extent.x;
     },
@@ -84,18 +71,29 @@ export function createMovableRack(modules: ModuleLayer, stands: () => THREE.Matr
     object: id => parts.get(id)?.object ?? null,
     homeMatrix: id => parts.get(id)?.matrix ?? null,
     asSeen(id, seen) {
-      const part = parts.get(id);
-      return part?.turned
-        ? seen.clone().multiply(upsideDown.makeRotationZ(Math.PI).setPosition(part.size.width, -part.size.height, 0))
-        : seen;
+      const panel = parts.get(id)?.panel;
+      return panel ? seen.clone().multiply(panel.clone().invert()) : seen;
     },
     middleOf(id) {
       const part = parts.get(id);
       if (!part) return middle.identity();
-      middle
+      return middle
         .copy(part.object.matrixWorld)
-        .multiply(upsideDown.makeTranslation(part.size.width / 2, -part.size.height / 2, 0));
-      return part.turned ? middle.multiply(upsideDown.makeRotationZ(Math.PI)) : middle;
+        .multiply(part.panel)
+        .multiply(local.makeTranslation(part.size.width / 2, -part.size.height / 2, 0));
+    },
+    shrink: id => parts.get(id)?.shrink ?? 1,
+    awayJack: (id, port) => parts.get(id)?.awayJack?.(port) ?? null,
+    facing(id, into) {
+      const part = parts.get(id);
+      if (!part) return into.identity();
+      part.object.getWorldQuaternion(into);
+      return part.face ? into.multiply(turn.setFromRotationMatrix(part.face)) : into;
+    },
+    onPanel(id, point, into) {
+      const face = parts.get(id)?.face;
+      into.copy(point);
+      return face ? into.applyMatrix4(local.copy(face).invert()) : into;
     },
     home(id, into) {
       const part = parts.get(id);
@@ -103,7 +101,7 @@ export function createMovableRack(modules: ModuleLayer, stands: () => THREE.Matr
       return part?.size ?? null;
     },
     place(id, next) {
-      parts.get(id)?.place(next);
+      parts.get(id)?.place(frame.multiplyMatrices(stands(), next));
     },
     restore(id) {
       parts.get(id)?.restore();

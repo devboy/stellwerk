@@ -83,60 +83,6 @@ export function ListRow({
   );
 }
 
-/** Rows of which exactly one is chosen, marked by a dot. The arrow keys move the choice, Enter goes on with the form. */
-export function RadioRows<Value extends string | number>({
-  label,
-  value,
-  options,
-  onChange,
-}: {
-  label: string;
-  value: Value;
-  options: readonly { value: Value; title: string; detail: string }[];
-  onChange(value: Value): void;
-}) {
-  const group = useRef<HTMLDivElement>(null);
-  // The chosen row has the keyboard from the start, unless something asks to be typed into.
-  useEffect(() => {
-    if (!(document.activeElement instanceof HTMLInputElement))
-      group.current!.querySelector<HTMLElement>('[aria-checked=true]')?.focus({ preventScroll: true });
-  }, []);
-  const onKeyDown = (event: KeyboardEvent) => {
-    if (event.key === 'Enter') {
-      event.preventDefault();
-      return group.current!.closest('form')?.requestSubmit();
-    }
-    const way = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[event.key];
-    if (!way) return;
-    event.preventDefault();
-    event.stopPropagation();
-    const next = (options.findIndex(option => option.value === value) + way + options.length) % options.length;
-    onChange(options[next]!.value);
-    group.current!.querySelectorAll<HTMLElement>('[role=radio]')[next]!.focus();
-  };
-  return (
-    <div ref={group} role="radiogroup" aria-label={label} onKeyDown={onKeyDown}>
-      {options.map(option => (
-        <button
-          key={option.value}
-          type="button"
-          role="radio"
-          className="k-row"
-          aria-checked={option.value === value}
-          tabIndex={option.value === value ? 0 : -1}
-          onClick={() => onChange(option.value)}
-        >
-          <span className="k-radio" aria-hidden />
-          <span className="k-row__text">
-            <span>{option.title}</span>
-            <small>{option.detail}</small>
-          </span>
-        </button>
-      ))}
-    </div>
-  );
-}
-
 export type Result = RowContent & {
   key: string;
   group?: string;
