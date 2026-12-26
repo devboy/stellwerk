@@ -20,8 +20,10 @@ import (
 )
 
 const (
-	// Format is the version of the file.
-	Format = 1
+	// Format is the newest version of the file. A file says the oldest one that can say all of it.
+	Format         = 2
+	plainFormat    = 1
+	kindEverything = "everything"
 	// MaxBytes is the largest file.
 	MaxBytes   = 512 << 20
 	maxContent = 128 << 20
@@ -49,6 +51,7 @@ type rack struct {
 
 type contents struct {
 	Format  int                        `json:"format"`
+	Kind    string                     `json:"kind,omitempty"`
 	SavedAt string                     `json:"savedAt"`
 	List    planning.PlanningWorkspace `json:"list"`
 	Modules []json.RawMessage          `json:"modules"`
@@ -56,9 +59,17 @@ type contents struct {
 	Locked  *rack                      `json:"locked,omitempty"`
 }
 
+func (a Archive) needsNewerFormat() bool {
+	newer := a.Locked != nil && a.Locked.Case.NeedsNewerFormat()
+	for _, p := range a.Racks {
+		newer = newer || p.Case.NeedsNewerFormat()
+	}
+	return newer
+}
+
 // Write puts everything into one file.
 func Write(a Archive, now time.Time) ([]byte, error) {
-	out := contents{Format: Format, SavedAt: now.UTC().Format(time.RFC3339), List: a.Workspace, Modules: []json.RawMessage{}, Racks: map[string]rack{}}
+	out := contents{Format: plainFormat, SavedAt: now.UTC().Format(time.RFC3339), List: a.Workspace, Modules: []json.RawMessage{}, Racks: map[string]rack{}}
 	// Versions share almost all of their modules, which are written once.
 	listed := map[string]int{}
 	packed := func(p project.Project) (rack, error) {
@@ -92,6 +103,9 @@ func Write(a Archive, now time.Time) ([]byte, error) {
 			return nil, err
 		}
 		out.Locked = &r
+	}
+	if a.needsNewerFormat() {
+		out.Format, out.Kind = Format, kindEverything
 	}
 	var buffer bytes.Buffer
 	zipped := zip.NewWriter(&buffer)

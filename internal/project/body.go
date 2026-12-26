@@ -35,7 +35,7 @@ var travelBanks = map[string]float64{"bank-upright": 0, "bank-angled": 45, "bank
 func validateBody(c Case) error {
 	switch c.Body {
 	case "", BodyLake:
-		return nil
+		return validateUpright(c)
 	case BodyFold:
 		return validateFold(c)
 	case BodySkiff:
@@ -141,6 +141,28 @@ func validateSkiff(c Case) error {
 	}
 	if width := c.Rows[0].CapacityHP; width > SkiffMaxHP {
 		return fmt.Errorf("a skiff is %d to %d HP wide", SkiffMinHP, SkiffMaxHP)
+	}
+	return nil
+}
+
+// validateUpright keeps one upright row for 3U modules, where there is an upright part: the sizes of a case are counted
+// in those rows. In a case of one plane all rows count as upright.
+func validateUpright(c Case) error {
+	upright := map[string]bool{}
+	for _, bank := range c.Banks {
+		upright[bank.ID] = len(c.Banks) == 1 || bank.TiltDeg < 45
+	}
+	rows, threeU := 0, 0
+	for _, row := range c.Rows {
+		if upright[row.BankID] {
+			rows++
+			if row.Format == Format3U {
+				threeU++
+			}
+		}
+	}
+	if rows > 0 && threeU == 0 {
+		return errors.New("a case keeps at least one upright row for 3U modules")
 	}
 	return nil
 }

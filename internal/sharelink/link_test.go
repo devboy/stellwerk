@@ -199,6 +199,18 @@ func TestTheDemonstrationRackFitsIntoALink(t *testing.T) {
 	t.Logf("%d modules, %d cables: %d characters", len(demo.Instances), len(demo.Patch.Connections), len(code))
 }
 
+func TestALinkToASkiffNeedsANewerReader(t *testing.T) {
+	sent := rack()
+	sent.Case.Body = project.BodySkiff
+	sent.Case.Banks = []project.Bank{{ID: "bank-deck", Label: "Deck", TiltDeg: 90, WallDepthMM: 50}}
+	for i := range sent.Case.Rows {
+		sent.Case.Rows[i].BankID = "bank-deck"
+	}
+	if code, _ := encode(t, sent, nil, false); !strings.HasPrefix(code, "2.") {
+		t.Fatal(code[:2])
+	}
+}
+
 func TestOnlyALinkWith1URowsNeedsANewerReader(t *testing.T) {
 	sent := rack()
 	if code, _ := encode(t, sent, nil, false); !strings.HasPrefix(code, "1.") {
