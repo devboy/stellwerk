@@ -1,0 +1,106 @@
+{
+  "variants": {
+    "moog-music/dfam.back": {
+      "panel": "#161618",
+      "ink": "#e6e6e3",
+      "finish": "powder",
+      "wood": "#6a4128",
+      "seam": "#3a3b3e",
+      "dark": "#060607",
+      "metal": "#8e9094"
+    }
+  },
+  "maker": "MOOG",
+  "name": "DFAM",
+  "title": false,
+  "sign": {
+    "at": [159.65, 24],
+    "cap": 5,
+    "length": 22
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [0, 0, 7.25, 95],
+      "fill": "$wood",
+      "color": "$wood"
+    },
+    {
+      "box": [312.05, 0, 7.25, 95],
+      "fill": "$wood",
+      "color": "$wood"
+    },
+    {
+      "line": [
+        [7.25, 43],
+        [312.05, 43]
+      ],
+      "weight": "hair",
+      "color": "$seam"
+    },
+    {
+      "line": [
+        [7.25, 45.5],
+        [312.05, 45.5]
+      ],
+      "weight": "hair",
+      "color": "$seam"
+    },
+    {
+      "line": [
+        [7.25, 60.5],
+        [312.05, 60.5]
+      ],
+      "weight": "hair",
+      "color": "$seam"
+    },
+    {
+      "line": [
+        [7.25, 62.3],
+        [312.05, 62.3]
+      ],
+      "weight": "hair",
+      "color": "$seam"
+    },
+    {
+      "text": "AUDIO OUT / PHONES",
+      "at": [263.9, 66.9],
+      "cap": 1.9,
+      "length": 23
+    },
+    {
+      "text": "12VDC",
+      "at": [288.7, 66.9],
+      "cap": 1.9,
+      "length": 7
+    },
+    {
+      "box": [282.2, 73.8, 10, 12],
+      "fill": "$dark",
+      "radius": 0.8,
+      "color": "$metal"
+    },
+    {
+      "ring": [287.2, 79.8],
+      "r": 3.1,
+      "color": "$metal"
+    },
+    {
+      "ring": [287.2, 79.8],
+      "r": 1,
+      "fill": "$metal",
+      "color": "$metal"
+    },
+    {
+      "box": [302.5, 74.9, 3.2, 7.2],
+      "fill": "$dark",
+      "radius": 1.5,
+      "color": "$dark"
+    }
+  ]
+}
