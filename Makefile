@@ -1,4 +1,4 @@
-.PHONY: wall check check-content check-go check-types check-node check-format format build run site still gear-page smoke smoke-browser smoke-server
+.PHONY: wall check quick check-content check-go check-go-changed check-gofmt check-types check-node check-format format build run site still gear-page smoke smoke-browser smoke-server
 
 # The app as plain files, without a server: build/site, to be served below BASE.
 #   PROJECT  the first rack with its modules; without one, the demonstration rack
@@ -18,8 +18,23 @@ check: check-content check-go check-types check-node check-format
 check-content:
 	node tools/content/check.mjs
 
-check-go:
+# Before a push, in under a minute: types, format, the web tests and the Go tests of what differs from origin/main.
+# The push itself is checked in full by GitHub.
+quick: web/node_modules
+	$(MAKE) -j check-types check-format check-gofmt check-node check-go-changed
+
+check-gofmt:
 	@files=$$(gofmt -l cmd internal data); test -z "$$files" || { echo "not gofmt-formatted:" $$files; exit 1; }
+
+# A changed file belongs to the nearest folder above it that holds Go code.
+check-go-changed:
+	@packages=$$({ git diff --name-only origin/main -- cmd data internal; git ls-files --others --exclude-standard cmd data internal; } \
+		| while read -r file; do folder=$$(dirname "$$file"); \
+			until ls "$$folder"/*.go >/dev/null 2>&1 || [ "$$folder" = . ]; do folder=$$(dirname "$$folder"); done; \
+			[ "$$folder" = . ] || echo "./$$folder"; done | sort -u); \
+	test -z "$$packages" || go test $$packages
+
+check-go: check-gofmt
 	go vet ./cmd/... ./data ./internal/...
 	go run ./cmd/contractgen -check
 	go test ./cmd/... ./data ./internal/...

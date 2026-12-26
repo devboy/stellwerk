@@ -2,8 +2,11 @@
 import { fits } from './fit.ts';
 import { cornersOf, rectAround, type Point, type Rect } from './outline.ts';
 
-/** The speakers stand this far from the middle, and further out for what needs the room. */
-const SPEAKER = { spread: 700, clear: 365, behind: 215 };
+/**
+ * The speakers stand this far from the middle, further out for what needs the room, and no further in from the ends of a
+ * grown desk than `inset`.
+ */
+const SPEAKER = { spread: 700, clear: 365, inset: 300, behind: 215 };
 /** From the back left corner of the desk, with the square each takes. */
 const PLANT = { x: 200, z: 240, width: 200 },
   LAMP = { x: 430, z: 105, width: 120 };
@@ -20,11 +23,23 @@ const SUBWOOFER = { x: 520, z: 190 };
 
 export type DecorPlace = Point & { onDesk: boolean };
 
-/** Left and right of the middle of the desk, behind its back edge. */
+/** How far from the middle a speaker has to stand to be clear of what stands on the desk. */
+export function speakerSpread(standing: readonly Rect[], centre = 0): number {
+  const all = rectAround(standing.flatMap(cornersOf));
+  return Math.max(SPEAKER.spread, Math.max(centre - all.minX, all.maxX - centre) + SPEAKER.clear);
+}
+
+/** Left and right behind the desk's back edge, each as far out as its own side of the desk asks. */
 export function speakerPlaces(desk: Rect, standing: readonly Rect[], centre = 0): Point[] {
-  const all = rectAround(standing.flatMap(cornersOf)),
-    spread = Math.max(SPEAKER.spread, Math.max(centre - all.minX, all.maxX - centre) + SPEAKER.clear);
-  return [-1, 1].map(side => ({ x: centre + side * spread, z: desk.minZ - SPEAKER.behind }));
+  const all = rectAround(standing.flatMap(cornersOf));
+  return [-1, 1].map(side => {
+    const things = side < 0 ? centre - all.minX : all.maxX - centre,
+      end = side < 0 ? centre - desk.minX : desk.maxX - centre;
+    return {
+      x: centre + side * Math.max(SPEAKER.spread, things + SPEAKER.clear, end - SPEAKER.inset),
+      z: desk.minZ - SPEAKER.behind,
+    };
+  });
 }
 
 const squareAt = ({ x, z }: Point, width: number) =>
