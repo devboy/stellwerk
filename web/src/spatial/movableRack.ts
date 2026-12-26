@@ -5,19 +5,17 @@ import type { DirectedRack } from './motion/director.ts';
 import { copyPose, createPose, poseOf, type PanelSize, type Pose } from './motion/pose.ts';
 
 /**
- * The modules in the rack and the gear beside it, as things that can be somewhere else for a while. Poses and frames are
+ * The modules of the rack, and what of the desk joins them, as things that can be somewhere else for a while. Poses and frames are
  * the rack's own, so that the views don't care where it stands; matrices are of the world, as the objects are.
  */
 export type MovableRack = DirectedRack & {
   /** Takes note of where everything belongs. Everything has to be there, with current world matrices. */
   settle(): void;
-  /** The rack at hand and what stands beside it; visitors from the desk are not among them. */
+  /** The rack at hand; visitors from the desk are not among them. */
   ids(): Iterable<string>;
   /** Where a module is seen now, whether it belongs there or not. */
   seenAt(id: string, into: Pose): void;
   size(id: string): PanelSize | null;
-  /** How much room it takes to look at: its panel, or for gear the box around that, which has the same middle. */
-  outline(id: string): PanelSize | null;
   /** The object a module's jacks are fixed to. */
   object(id: string): THREE.Object3D | null;
   /** Its world matrix when the module is where it belongs. */
@@ -66,7 +64,6 @@ export function createMovableRack(
       into.scale = extent.x;
     },
     size: id => parts.get(id)?.size ?? null,
-    outline: id => parts.get(id)?.outline ?? parts.get(id)?.size ?? null,
     object: id => parts.get(id)?.object ?? null,
     homeMatrix: id => parts.get(id)?.matrix ?? null,
     asSeen(id, seen) {

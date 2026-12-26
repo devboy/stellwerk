@@ -73,7 +73,9 @@ export function useFiles(workbench: Workbench, features: readonly Feature[]): Fe
 
   const open = async (looked: Looked) => {
     const kind = looked.found!.kind,
-      handler = features.find(feature => feature.opens?.[kind])?.opens![kind];
+      // Module files go to the library, which belongs to the workbench itself.
+      handler =
+        kind === 'modules' ? workbench.openModuleFile : features.find(feature => feature.opens?.[kind])?.opens![kind];
     if (!handler) return workbench.notify({ text: 'This cannot be opened right now', tone: 'problem' });
     const rest = files.filter(item => item !== looked);
     setFiles(rest);

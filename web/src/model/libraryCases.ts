@@ -18,6 +18,10 @@ export type MakersFacts = Partial<Pick<Case, 'limits'>> & { model?: string };
 
 export type LibraryCase = {
   name: string;
+  /** What it is for, in one line of plain words. */
+  purpose: string;
+  /** The size a new rack of this kind starts with. */
+  usual: Pick<CaseSize, 'hp' | 'rows'>;
   body: CaseBody;
   geometryConfidence: string;
   sizing: CaseSizing;
@@ -38,6 +42,8 @@ export type LibraryCase = {
 
 export const DOEPFER_CASE: LibraryCase = {
   name: doepfer.name,
+  purpose: 'Upright in a suitcase with a lid, to carry.',
+  usual: { hp: 84, rows: 2 },
   body: 'travel',
   geometryConfidence: doepfer.geometryConfidence,
   sizing: travelSizing,
@@ -60,6 +66,8 @@ export const DOEPFER_CASE: LibraryCase = {
 
 export const FOLD_CASE: LibraryCase = {
   name: fold.name,
+  purpose: 'Two halves: opens to play, folds shut.',
+  usual: { hp: 104, rows: 2 },
   body: 'fold',
   geometryConfidence: fold.geometryConfidence,
   sizing: foldSizing,
@@ -80,6 +88,8 @@ export const FOLD_CASE: LibraryCase = {
 
 export const SKIFF_CASE: LibraryCase = {
   name: skiff.name,
+  purpose: 'One or two rows, low, lies flat.',
+  usual: { hp: 104, rows: 1 },
   body: 'skiff',
   geometryConfidence: skiff.geometryConfidence,
   sizing: skiffSizing,
@@ -105,6 +115,8 @@ const { supplyMa: _, supplySource: __, ...anySize } = LAKE_BUILT.limits!;
 
 export const LAKE_CASE: LibraryCase = {
   name: LAKE_BUILT.name,
+  purpose: 'Tall: rows stand, lean and lie. For big systems.',
+  usual: sizing.sizeOf(LAKE_BUILT)!,
   body: 'lake',
   geometryConfidence: LAKE_BUILT.geometryConfidence,
   sizing,

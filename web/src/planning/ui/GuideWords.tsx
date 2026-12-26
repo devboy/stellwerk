@@ -34,7 +34,7 @@ const FIRST: Partial<Record<Step['kind'], string>> = { unplug: 'Unplug' };
 
 /** The one thing to do now, readable from two metres away. */
 export function GuideWords({
-  step: { key, kind, ends, title, detail, color, tags, note, instanceIds },
+  step: { key, kind, ends, plugs, title, detail, color, tags, note, instanceIds },
   project,
   wholeNote,
 }: {
@@ -79,6 +79,7 @@ export function GuideWords({
           </span>
         </p>
       )}
+      {plugs && <p className="guide__tags">{plugs}</p>}
       {!!tags?.length && <p className="guide__tags">{tags.join(', ')}</p>}
       {note && (
         <p className="guide__note" data-whole={wholeNote || undefined}>

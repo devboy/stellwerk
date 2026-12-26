@@ -14,4 +14,3 @@
 .desk-plus button { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--light); box-shadow: 0 0 0 1.5px rgb(0 0 0 / .55), var(--shadow-near); color: var(--ink); }
 .desk-plus button:hover { background: var(--light); color: var(--ink); }
 .desk-plus button::before { content: ''; position: absolute; inset: -14px; border-radius: 50%; }
-.desk-plugs { color: var(--light-3); }

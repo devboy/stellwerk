@@ -32,7 +32,10 @@ export const topDepthMm = ({ depthMm, heightMm, frontHeightMm = heightMm }: Gear
   Math.hypot(depthMm, heightMm - frontHeightMm);
 
 /** The back in a mirror. What travels to the left travels to the right in it. */
-function mirrored({ ports, controls, screens = [], screwHeads = [], ...face }: GearFace, widthMm: number): GearFace {
+function mirrored(
+  { ports, controls, screens = [], screwHeads = [], sockets = [], ...face }: GearFace,
+  widthMm: number,
+): GearFace {
   const opposite = <Part extends { xMm: number }>(part: Part) => ({ ...part, xMm: widthMm - part.xMm });
   return {
     ...face,
@@ -44,6 +47,12 @@ function mirrored({ ports, controls, screens = [], screwHeads = [], ...face }: G
     }),
     screens: screens.map(screen => ({ ...screen, x: widthMm - screen.x - screen.width })),
     screwHeads: screwHeads.map(head => ({ ...head, x: widthMm - head.x })),
+    // Every socket is the same left and right, so a mirror only turns it the other way.
+    sockets: sockets.map(({ turnDeg, ...socket }) => ({
+      ...socket,
+      x: widthMm - socket.x,
+      ...(turnDeg && { turnDeg: -turnDeg }),
+    })),
   };
 }
 
@@ -61,6 +70,7 @@ export function gearFace(gear: Gear, side: GearSide): Definition {
     controls,
     screens = [],
     screwHeads = [],
+    sockets = [],
     finish,
   } = side === 'raised' ? mirrored(gear.back, gear.body.widthMm) : gear[side]!;
   const { width, height } = sizeOf(side, gear.body);
@@ -76,6 +86,7 @@ export function gearFace(gear: Gear, side: GearSide): Definition {
     controls,
     screens,
     screwHeads,
+    sockets,
     // It is held by nothing one sees; a module would get the screws of its width.
     screws: [],
     sources: gear.sources,

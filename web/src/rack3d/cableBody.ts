@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { createSmoothLine } from './smoothLine.ts';
 import type { Point3, RopeEnd } from '../hardware/rope.ts';
 import { STEPPED_BACK } from '../design/scene.ts';
+import { toneOf } from '../model/cableColor.ts';
 import { createCableFinish, createSilhouette, type CablePaint } from './cableFinish.ts';
 import type { CableAnchor } from './cableRoute.ts';
 import type { CableRims, RimLook } from './cableRim.ts';
@@ -85,6 +86,8 @@ const AROUND = Float64Array.from({ length: (SIDES + 1) * 2 }, (_, index) =>
   (index % 2 ? Math.sin : Math.cos)(((index >> 1) / SIDES) * Math.PI * 2),
 );
 export const JACKET_RADIUS = 1.75;
+/** A cable that carries many wires, as HDMI does, is thicker. */
+const THICK = 1.45;
 const PLUG_INSERTION = 1.2;
 const axisY = new THREE.Vector3(0, 1, 0);
 
@@ -254,6 +257,7 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
     shades.needsUpdate = true;
   };
 
+  let radius = JACKET_RADIUS;
   const drawJacket = (points: readonly Point3[]) => {
     const laid = line.through(points);
     let sideX = 0,
@@ -313,9 +317,9 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
         facing[vertex] = outX;
         facing[vertex + 1] = outY;
         facing[vertex + 2] = outZ;
-        at[vertex] = x + outX * JACKET_RADIUS;
-        at[vertex + 1] = y + outY * JACKET_RADIUS;
-        at[vertex + 2] = z + outZ * JACKET_RADIUS;
+        at[vertex] = x + outX * radius;
+        at[vertex + 1] = y + outY * radius;
+        at[vertex + 2] = z + outZ * radius;
       }
     }
     positions.needsUpdate = true;
@@ -337,7 +341,26 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
     const at = rimMeshes.length ? DRAW_ORDER.outlined : seeThrough() ? DRAW_ORDER.seeThrough : DRAW_ORDER.cable;
     for (const mesh of solids) mesh.renderOrder = at;
   };
-  let glowing = 0;
+  let glowing = 0,
+    outline: RimLook | null = null;
+  /** Puts the shells of its edge around it, anew where its colour asks for another. */
+  const edge = () => {
+    for (const mesh of rimMeshes) mesh.removeFromParent();
+    rimMeshes = outline
+      ? solids.flatMap(source =>
+          rims.materials(outline!, dark).map((material, layer) => {
+            const mesh = new THREE.Mesh(source.geometry, material);
+            mesh.frustumCulled = source.frustumCulled;
+            mesh.renderOrder = DRAW_ORDER.rim + layer;
+            source.parent!.add(mesh);
+            return mesh;
+          }),
+        )
+      : [];
+    order();
+    version += 1;
+  };
+  let dark = false;
   /** What stands in the light alone has shadows of its neighbours on it and nothing around that would brighten them. */
   const shine = () => {
     worn.emission = Math.max(glowing, worn.ownLight * FILL);
@@ -432,11 +455,15 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
       });
       seat();
       version += 1;
+      radius = JACKET_RADIUS * (ends.some(end => plugKind(end.socket)?.startsWith('hdmi')) ? THICK : 1);
       drawJacket(points);
     },
     style(color) {
       own.set(color);
       paint();
+      const was = dark;
+      dark = toneOf(color) === 'dark';
+      if (dark !== was && outline) edge();
     },
     emphasis(next) {
       level = next;
@@ -454,21 +481,9 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
       opacity = next;
       paint();
     },
-    rim(edge) {
-      for (const mesh of rimMeshes) mesh.removeFromParent();
-      rimMeshes = edge
-        ? solids.flatMap(source =>
-            rims.materials(edge).map((material, layer) => {
-              const mesh = new THREE.Mesh(source.geometry, material);
-              mesh.frustumCulled = source.frustumCulled;
-              mesh.renderOrder = DRAW_ORDER.rim + layer;
-              source.parent!.add(mesh);
-              return mesh;
-            }),
-          )
-        : [];
-      order();
-      version += 1;
+    rim(look) {
+      outline = look;
+      edge();
     },
     dress(coat) {
       span.material = coat?.jacket ?? jacket;

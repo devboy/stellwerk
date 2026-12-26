@@ -41,6 +41,9 @@ func validPorts(d Definition) error {
 		if !slices.Contains(x.Direction.Values(), x.Direction) {
 			return fmt.Errorf("invalid port direction %s", x.Direction)
 		}
+		if !validMidiType(x) {
+			return fmt.Errorf("definition %s: only a MIDI jack of 3.5 or 6.35 mm has a MIDI type, port %s", d.ID, x.ID)
+		}
 		if x.PhysicalType != "" && !slices.Contains(x.PhysicalType.Values(), x.PhysicalType) {
 			return fmt.Errorf("invalid port physical type %s", x.PhysicalType)
 		}
@@ -137,6 +140,9 @@ func validFaces(d Definition) error {
 	}
 	if !validScrewHeads(d) {
 		return fmt.Errorf("invalid screw head on %s", d.ID)
+	}
+	if !validSockets(d) {
+		return fmt.Errorf("invalid socket on %s", d.ID)
 	}
 	if !validScrews(d) {
 		return fmt.Errorf("invalid screw position on %s", d.ID)

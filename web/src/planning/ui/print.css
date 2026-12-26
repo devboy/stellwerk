@@ -20,4 +20,5 @@
   .printed-steps__box::before { content: ''; display: block; width: 3.4mm; height: 3.4mm; border: .3mm solid #000; }
   .printed-steps__colour { white-space: nowrap; }
   .printed-steps i { display: inline-block; width: 5mm; margin-right: 1.5mm; border-top: 1.2mm solid; vertical-align: middle; }
+  .printed-steps i[data-tone='light'] { outline: .25mm solid #555; }
 }

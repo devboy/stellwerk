@@ -149,7 +149,7 @@ export function createSignalDesk({ instruments, things, libraries, layout, stand
             view = desk!.things.find(thing => thing.id === id);
           if (view?.kind === 'gear') yield [id, device(id, standing.unit, view.gear, view.values)];
         } else if (standing.unit !== hand) {
-          for (const [own, part] of rackParts(standing.unit.modules, standing.unit.external, own => scoped(id, own)))
+          for (const [own, part] of rackParts(standing.unit.modules, own => scoped(id, own)))
             yield [own, { ...part, visiting: true }];
         }
       }

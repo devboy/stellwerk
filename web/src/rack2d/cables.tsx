@@ -6,6 +6,7 @@ import type { CableInHand } from '../model/cableInHand';
 import { joinedOutputs } from '../model/stacks';
 import type { Bounds } from './camera';
 import { indexProject } from '../model/projectIndex';
+import { rimStyle } from '../model/cableColor';
 import { hangingPath, pluggedCables, type PluggedCable, type PlugPlace } from './plugs';
 
 const DEFAULT_COLOUR = '#e3a85c';
@@ -13,8 +14,8 @@ const DEFAULT_COLOUR = '#e3a85c';
 const COUNTED_FROM = 3;
 
 /** `--own` is the colour of the cable, `--cable` the one it is seen in. */
-const own = (colour: string | undefined) =>
-  ({ '--own': colour || DEFAULT_COLOUR, '--cable': 'var(--own)' }) as CSSProperties;
+export const own = (colour: string | undefined) =>
+  ({ '--own': colour || DEFAULT_COLOUR, '--cable': 'var(--own)', ...rimStyle(colour) }) as CSSProperties;
 
 /**
  * The cables that have stepped back, seen through as one layer: where they cross they are no denser than one of them.

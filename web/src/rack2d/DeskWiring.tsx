@@ -3,7 +3,7 @@ import { unscoped } from '../model/desk/ends.ts';
 import type { DeskCableView, DeskScene } from '../views/desk';
 import type { Bounds } from './camera';
 import type { JoinedDesk } from './board';
-import { RackCables } from './cables';
+import { own, RackCables } from './cables';
 import { cableEnds, isLoose, type CableEnds } from './looseEnds';
 import { jackFinder } from './plugs';
 
@@ -64,7 +64,7 @@ function LooseCable({ cable, ends, selected }: { cable: DeskCableView; ends: Cab
   return (
     <g
       className={`rack2d-cable-wrap rack2d-loose${selected ? ' selected' : ''}`}
-      style={{ ['--own' as string]: cable.color || '#e3a85c', ['--cable' as string]: 'var(--own)' }}
+      style={own(cable.color)}
       data-testid={`desk-loose-${cable.id}`}
       data-connection-id={cable.id}
     >

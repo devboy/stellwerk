@@ -237,10 +237,10 @@ export function createFocusView({
     lowest = 0;
   /** Where everything would stand, and where the camera looks from at it: that is known wherever the modules are now. */
   const arrange = ({ id, project, caseBounds, aspect, words }: FocusRequest) => {
-    const size = rack.outline(id);
+    const size = rack.size(id);
     if (!size) return null;
     const center = caseBounds.getCenter(new THREE.Vector3()).setZ(caseBounds.max.z + AHEAD_MM),
-      neighbours = focusNeighbours(project, id, rack.outline);
+      neighbours = focusNeighbours(project, id, rack.size);
     const { standings: next, shot } = focusLayout({ id, size, center, aspect, words, ...neighbours });
     const { position } = next.get(id)!,
       half = new THREE.Vector3(size.width / 2, size.height / 2, 0);
@@ -266,7 +266,7 @@ export function createFocusView({
     together = new Set([id, ...beside]);
     bounds.makeEmpty();
     for (const [other, { position, scale }] of standings) {
-      const { width, height } = rack.outline(other)!,
+      const { width, height } = rack.size(other)!,
         half = new THREE.Vector3((width / 2) * scale, (height / 2) * scale, AROUND_MM.depth);
       bounds.expandByPoint(half.clone().add(position)).expandByPoint(half.negate().add(position));
     }

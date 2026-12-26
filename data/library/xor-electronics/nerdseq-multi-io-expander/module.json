@@ -28,8 +28,11 @@
       "yMm": 52.35,
       "direction": "in",
       "signal": "MIDI",
+      "midiType": "A",
       "diameterMm": 9.04,
-      "nut": "hex"
+      "nut": "hex",
+      "turnDeg": 25,
+      "sleeveColor": "#141416"
     },
     {
       "id": "trsMidiOut",
@@ -38,8 +41,11 @@
       "yMm": 52.35,
       "direction": "out",
       "signal": "MIDI",
+      "midiType": "A",
       "diameterMm": 9.04,
-      "nut": "hex"
+      "nut": "hex",
+      "turnDeg": 25,
+      "sleeveColor": "#141416"
     },
     {
       "id": "i2c",
@@ -49,27 +55,31 @@
       "direction": "both",
       "signal": "I2C",
       "diameterMm": 9.04,
-      "nut": "hex"
+      "nut": "hex",
+      "turnDeg": 7,
+      "sleeveColor": "#141416"
     },
     {
       "id": "usbHost",
-      "label": "USB host",
+      "label": "HOST",
       "xMm": 13,
       "yMm": 22.85,
       "direction": "both",
-      "signal": "USB",
+      "signal": "USB / MIDI",
       "diameterMm": 14.4,
-      "socket": "usb-a"
+      "socket": "usb-a",
+      "color": "#17181a"
     },
     {
       "id": "usb",
-      "label": "USB device",
+      "label": "DEVICE",
       "xMm": 13.1,
       "yMm": 35.9,
       "direction": "both",
-      "signal": "USB",
+      "signal": "USB / MIDI",
       "diameterMm": 12.2,
-      "socket": "usb-b"
+      "socket": "usb-b",
+      "color": "#e8e6df"
     }
   ],
   "controls": [
@@ -79,7 +89,7 @@
       "xMm": 15.2,
       "yMm": 86.3,
       "kind": "encoder",
-      "diameterMm": 12.79,
+      "diameterMm": 15.5,
       "color": "#1b1c1f",
       "bodyColor": "#141517",
       "grip": "smooth",
@@ -142,6 +152,36 @@
     {
       "id": "grey-black",
       "name": "Grey/Black"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "controls": {
+        "x": {
+          "color": "#e2ded6"
+        },
+        "y": {
+          "color": "#e2ded6"
+        },
+        "z": {
+          "color": "#e2ded6"
+        }
+      }
+    },
+    {
+      "id": "grey",
+      "name": "Grey",
+      "controls": {
+        "x": {
+          "color": "#8f8e8c"
+        },
+        "y": {
+          "color": "#8f8e8c"
+        },
+        "z": {
+          "color": "#8f8e8c"
+        }
+      }
     }
   ],
   "defaultVariant": "grey-black"

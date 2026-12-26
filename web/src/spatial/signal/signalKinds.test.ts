@@ -61,7 +61,7 @@ test('a pattern goes on without a jump where its time wraps, also after hours', 
         const before = shadeAt(KINDS[kind], place, rounds * wraps - 1e-6),
           after = shadeAt(KINDS[kind], place, rounds * wraps + 1e-6);
         // A hard edge may pass the place at that very moment; nothing else may change.
-        if (kind !== 'gate' && kind !== 'trigger' && kind !== 'clock')
+        if (kind !== 'gate' && kind !== 'trigger' && kind !== 'clock' && kind !== 'midi')
           assert.ok(
             Math.abs(before.light - after.light) < 1e-3 && Math.abs(before.sway - after.sway) < 1e-3,
             `${kind} jumps at ${place}`,
@@ -89,4 +89,13 @@ test('a jack flashes when a block arrives and fades afterwards', () => {
   assert.ok(arrival(front) > 0.99);
   // As time goes on the pattern at the jack is one further back.
   assert.ok(arrival(front - 20) < 0.5 && arrival(front - 20) > arrival(front - 40));
+});
+
+test('MIDI zigzags in short dashes, unlike every other kind, and leaves the clock its grid', () => {
+  const sways = Array.from({ length: KINDS.midi.periodMm }, (_, place) => shadeAt(KINDS.midi, place, 0));
+  const lit = sways.filter(({ light }) => light > 0.5);
+  assert.ok(lit.some(({ sway }) => sway > 0) && lit.some(({ sway }) => sway < 0));
+  assert.ok(lit.length < sways.length / 2);
+  assert.ok(KINDS.midi.speedMm > KINDS.clock.speedMm);
+  assert.equal(KINDS.midi.group, 'midi');
 });

@@ -165,7 +165,6 @@ export function createPatching({
         connections = desk ? deskConnections(project, desk) : project.patch.connections;
       anchors.clear();
       model.modules.collectAnchors(anchors);
-      model.external.collectAnchors(anchors);
       if (desk) collectDesk(desk);
       seats = seatCables(connections, anchors, held.shows(cableInHand) ? cableInHand : null);
       const handed = held.sync({

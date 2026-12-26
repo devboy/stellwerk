@@ -28,6 +28,7 @@
       "yMm": 79.51,
       "direction": "in",
       "signal": "MIDI",
+      "midiType": "B",
       "diameterMm": 7.4
     },
     {
@@ -244,6 +245,7 @@
       "yMm": 79.84,
       "direction": "out",
       "signal": "MIDI",
+      "midiType": "B",
       "diameterMm": 7.4
     },
     {
@@ -253,6 +255,7 @@
       "yMm": 91.55,
       "direction": "out",
       "signal": "MIDI",
+      "midiType": "B",
       "diameterMm": 7.4
     },
     {
@@ -262,6 +265,7 @@
       "yMm": 102.92,
       "direction": "out",
       "signal": "MIDI",
+      "midiType": "B",
       "diameterMm": 7.4
     },
     {
@@ -271,6 +275,7 @@
       "yMm": 114.54,
       "direction": "out",
       "signal": "MIDI",
+      "midiType": "B",
       "diameterMm": 7.4
     }
   ],

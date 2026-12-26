@@ -2925,6 +2925,7 @@
         "direction": "in",
         "physicalType": "jack",
         "signal": "MIDI",
+        "midiType": "A",
         "diameterMm": 5.6,
         "nut": "round",
         "nutColor": "#08080a"
@@ -2937,9 +2938,21 @@
         "direction": "out",
         "physicalType": "jack",
         "signal": "MIDI",
+        "midiType": "A",
         "diameterMm": 5.6,
         "nut": "round",
         "nutColor": "#08080a"
+      },
+      {
+        "id": "pipe",
+        "label": "Pipe",
+        "xMm": 277,
+        "yMm": 11.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "CV / gate / clock",
+        "diameterMm": 11.6,
+        "socket": "hdmi-mini"
       }
     ],
     "controls": []
@@ -2959,7 +2972,7 @@
         "yMm": 8.5,
         "direction": "both",
         "physicalType": "jack",
-        "signal": "USB",
+        "signal": "USB / MIDI",
         "diameterMm": 9,
         "socket": "usb-c"
       }

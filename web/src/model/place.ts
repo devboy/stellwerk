@@ -7,7 +7,6 @@ const OUTSIDE_THE_CASE: Record<Instance['status'], string> = {
   owned: 'Not placed',
   'off-rack': 'On the desk',
   planned: 'Planned',
-  external: 'External gear',
   'source-only': 'Source record only',
 };
 

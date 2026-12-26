@@ -2,17 +2,13 @@
   "id": "behringer/victor",
   "manufacturer": "Behringer",
   "model": "Victor",
-  "aliases": [
-    "VICTOR"
-  ],
+  "aliases": ["VICTOR"],
   "variant": "",
   "hp": 14,
   "panelHeightMm": 128.5,
   "depthMm": 27,
   "description": "A digital voice with four oscillators whose mix is steered by a joystick or by a looping envelope. It suits evolving pads and textures that shift between waveforms.",
-  "does": [
-    "source"
-  ],
+  "does": ["source"],
   "power": {
     "plus12Ma": 130,
     "minus12Ma": 10,
@@ -61,6 +57,15 @@
     }
   ],
   "screwColor": "#2b2c2f",
+  "sockets": [
+    {
+      "socket": "usb-c",
+      "x": 9.8,
+      "y": 17.3,
+      "widthMm": 9,
+      "turnDeg": 90
+    }
+  ],
   "ports": [
     {
       "id": "xIn",
@@ -69,7 +74,8 @@
       "yMm": 85.8,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6, "nut": "round",
+      "diameterMm": 8.6,
+      "nut": "round",
       "color": "#141416"
     },
     {
@@ -79,7 +85,8 @@
       "yMm": 99.16,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6, "nut": "round",
+      "diameterMm": 8.6,
+      "nut": "round",
       "color": "#141416"
     },
     {
@@ -89,7 +96,8 @@
       "yMm": 112.52,
       "direction": "in",
       "signal": "gate",
-      "diameterMm": 8.6, "nut": "round",
+      "diameterMm": 8.6,
+      "nut": "round",
       "color": "#141416"
     },
     {
@@ -99,7 +107,8 @@
       "yMm": 112.52,
       "direction": "in",
       "signal": "pitch CV",
-      "diameterMm": 8.6, "nut": "round",
+      "diameterMm": 8.6,
+      "nut": "round",
       "color": "#141416"
     },
     {
@@ -109,7 +118,8 @@
       "yMm": 112.52,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6, "nut": "round",
+      "diameterMm": 8.6,
+      "nut": "round",
       "color": "#141416"
     },
     {
@@ -119,7 +129,8 @@
       "yMm": 85.8,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.6, "nut": "round",
+      "diameterMm": 8.6,
+      "nut": "round",
       "color": "#141416"
     },
     {
@@ -129,7 +140,8 @@
       "yMm": 99.16,
       "direction": "out",
       "signal": "CV",
-      "diameterMm": 8.6, "nut": "round",
+      "diameterMm": 8.6,
+      "nut": "round",
       "color": "#141416"
     },
     {
@@ -139,7 +151,8 @@
       "yMm": 112.52,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.6, "nut": "round",
+      "diameterMm": 8.6,
+      "nut": "round",
       "color": "#141416"
     }
   ],

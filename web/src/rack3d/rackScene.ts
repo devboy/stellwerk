@@ -133,7 +133,6 @@ export function createRackScene(
     rig,
     model,
     modules,
-    external,
     batches,
     things,
     speakers,
@@ -164,7 +163,6 @@ export function createRackScene(
   const views = createViews({
     signalDesk,
     modules,
-    external,
     cables,
     rig,
     canvas: renderer.domElement,
