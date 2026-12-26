@@ -18,6 +18,16 @@ const (
 	FoldMaxTiltDeg           = 30
 )
 
+// A skiff is one low box whose rows share one plane, lying on the desk or raised at the back.
+const (
+	SkiffMinHP, SkiffMaxHP           = 42, 168
+	SkiffMinRows, SkiffMaxRows       = 1, 2
+	SkiffMinDepthMM, SkiffMaxDepthMM = 40, 90
+	SkiffMaxTiltDeg                  = 15
+	// skiffFloorMM is what of the depth of the box is no room behind the panels.
+	skiffFloorMM = 10
+)
+
 // travelBanks are the banks of a travel case and how far each leans back. The last two are its base.
 var travelBanks = map[string]float64{"bank-upright": 0, "bank-angled": 45, "bank-flat": 90}
 
@@ -28,6 +38,8 @@ func validateBody(c Case) error {
 		return nil
 	case BodyFold:
 		return validateFold(c)
+	case BodySkiff:
+		return validateSkiff(c)
 	case BodyTravel:
 	default:
 		return fmt.Errorf("unknown case body %q", c.Body)
@@ -104,6 +116,31 @@ func validateFold(c Case) error {
 		if count != 0 {
 			return errors.New("both halves of a folding case have the same 1U rows")
 		}
+	}
+	return nil
+}
+
+// validateSkiff makes sure that rows, depth and tilt of a skiff can be read from its bank and rows alone.
+func validateSkiff(c Case) error {
+	if len(c.Banks) != 1 || c.Banks[0].ID != "bank-deck" {
+		return errors.New("a skiff has one deck")
+	}
+	deck := c.Banks[0]
+	if deck.TiltDeg < 90-SkiffMaxTiltDeg || deck.TiltDeg > 90 {
+		return fmt.Errorf("a skiff lies flat or rises by at most %d degrees", SkiffMaxTiltDeg)
+	}
+	if depth := deck.WallDepthMM + skiffFloorMM; depth < SkiffMinDepthMM || depth > SkiffMaxDepthMM {
+		return fmt.Errorf("a skiff is %d to %d mm deep", SkiffMinDepthMM, SkiffMaxDepthMM)
+	}
+	rows, err := rowsOfOneWidth(c, "skiff")
+	if err != nil {
+		return err
+	}
+	if count := rows[deck.ID]; count < SkiffMinRows || count > SkiffMaxRows {
+		return fmt.Errorf("a skiff has %d to %d rows", SkiffMinRows, SkiffMaxRows)
+	}
+	if width := c.Rows[0].CapacityHP; width > SkiffMaxHP {
+		return fmt.Errorf("a skiff is %d to %d HP wide", SkiffMinHP, SkiffMaxHP)
 	}
 	return nil
 }

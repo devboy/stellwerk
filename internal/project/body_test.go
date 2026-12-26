@@ -66,3 +66,29 @@ func TestFoldingCaseSizeIsReadableFromBanksAndRows(t *testing.T) {
 		}
 	}
 }
+
+func TestSkiffIsReadableFromItsDeckAndRows(t *testing.T) {
+	skiff := func() Case {
+		return Case{Body: BodySkiff,
+			Banks: []Bank{{ID: "bank-deck", TiltDeg: 83, WallDepthMM: 50}},
+			Rows:  []Row{{ID: "a", BankID: "bank-deck", CapacityHP: 84}}}
+	}
+	if err := validateBody(skiff()); err != nil {
+		t.Fatal(err)
+	}
+	for name, broken := range map[string]func(*Case){
+		"standing":  func(c *Case) { c.Banks[0].TiltDeg = 0 },
+		"too deep":  func(c *Case) { c.Banks[0].WallDepthMM = 140 },
+		"too wide":  func(c *Case) { c.Rows[0].CapacityHP = 208 },
+		"no 3U row": func(c *Case) { c.Rows[0].Format = FormatIntellijel },
+		"three rows": func(c *Case) {
+			c.Rows = append(c.Rows, Row{ID: "b", BankID: "bank-deck", CapacityHP: 84}, Row{ID: "c", BankID: "bank-deck", CapacityHP: 84})
+		},
+	} {
+		c := skiff()
+		broken(&c)
+		if validateBody(c) == nil {
+			t.Errorf("%s was accepted", name)
+		}
+	}
+}

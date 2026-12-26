@@ -29,6 +29,12 @@ export const RACK_VIEWS: Record<RackView, { yaw: number; pitch: number; margin: 
 /** What a view of the case has to show, without anything standing around it. */
 export const rackBounds = (project: Project): THREE.Box3 => bodyOf(project.case).bounds(project.case);
 
+/** This view of the case, from as far above as the case asks for. */
+export const viewOf = <View extends { pitch: number }>(project: Project, view: View): View => ({
+  ...view,
+  pitch: Math.max(view.pitch, bodyOf(project.case).lookDown ?? 0),
+});
+
 /** Up to this height above the floor the establishing shot has a case in the picture. */
 const STUDIO_HOLDS_MM = 1500;
 

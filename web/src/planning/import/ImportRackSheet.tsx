@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } 
 import { Button, ListRow, SelectField, Sheet as Panel, TextField } from '../../design';
 import type { Case, Choice, Item, Sheet } from '../../generated/contracts';
 import { counted } from '../../model/counted';
-import { CASES, FOLD_CASE } from '../../model/libraryCases';
+import { CASES } from '../../model/libraryCases';
 import { caseFor, kinds, onDesk, proposedSize, type Kind } from '../model/rackSheet';
 import { Rows } from '../ui/parts';
 
@@ -69,6 +69,15 @@ export function ImportRackSheet(props: Props) {
 const widths = (min: number, max: number, usual: readonly number[], also: number) =>
   [...new Set([...usual, also, max])].filter(hp => hp >= min && hp <= max).sort((a, b) => a - b);
 
+/** The case a rack like the file's is most likely in, else the first. */
+function suited({ formats, widestHp }: Sheet): number {
+  const rows = formats.filter(row => !row.format).length;
+  return Math.max(
+    0,
+    CASES.findIndex(entry => entry.suits?.(rows, widestHp)),
+  );
+}
+
 /** Lists longer than this start folded. */
 const UNFOLDED = 8;
 
@@ -81,8 +90,7 @@ function Review({
   onFoot,
 }: Props & { sheet: Sheet; onFoot(foot: ReactNode): void }) {
   const [name, setName] = useState(proposal),
-    // Four rows are what a case in two halves commonly holds.
-    [chosen, setChosen] = useState(() => (sheet.rows === 4 ? CASES.indexOf(FOLD_CASE) : 0)),
+    [chosen, setChosen] = useState(() => suited(sheet)),
     [sizes, setSizes] = useState(() => CASES.map(entry => proposedSize(entry, sheet))),
     [choices, setChoices] = useState<Choices>({}),
     [busy, setBusy] = useState(false),

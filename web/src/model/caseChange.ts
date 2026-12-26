@@ -245,11 +245,13 @@ export function caseWords(value: Case): string {
   const entry = entryOf(value),
     size = entry?.sizing.sizeOf(value);
   if (!entry || !size) return value.name;
-  const angle = size.angle === undefined ? '' : `, ${size.angle}°`;
+  const deep = size.depth === undefined ? '' : `, ${size.depth} mm deep`,
+    lean = size.angle ?? (size.tilt || undefined),
+    angle = lean === undefined ? '' : `, ${lean}°`;
   // Rows alone don't say how high a case with 1U rows is.
   const shallow = value.rows.some(row => row.format),
     name = isOwn(value) ? OWN_CASE : entry.name;
-  return `${name}, ${size.hp} HP, ${shallow ? heightWords(value) : rowsWords(size)}${angle}`;
+  return `${name}, ${size.hp} HP, ${shallow ? heightWords(value) : rowsWords(size)}${deep}${angle}`;
 }
 
 /** The same kind of case, banks and rows. */
