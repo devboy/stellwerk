@@ -140,7 +140,7 @@ export function Room({ store }: { store: ReturnType<typeof useProject> }) {
           {rackSummary(scene.project)}
         </p>
         <p className="k-unseen" role="status">
-          {spokenState(scene.project, workbench)}
+          {view.desk.spoken ?? spokenState(scene.project, workbench)}
         </p>
       </main>
       {lookOnly ? (

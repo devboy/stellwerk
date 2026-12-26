@@ -24,6 +24,7 @@ import { deskActions, type DeskDoings } from './deskActions.ts';
 import { DeskPlus } from './DeskChoice.tsx';
 import { DeskCableMenu, ThingMenu } from './DeskMenu.tsx';
 import { inSteps, outlineOf } from './layout.ts';
+import { spokenDesk } from './spoken.ts';
 import { useDeskCable } from './useDeskCable.ts';
 import { useDeskState } from './useDeskState.ts';
 import { useGearTurning } from './useGearTurning.ts';
@@ -382,6 +383,10 @@ export function useDesk({
   };
 
   const name = (end: DeskEnd) => endName(parts, end);
+  const chosenPort = chosenEnd && portAt(parts, chosenEnd);
+  /** Where the cable in hand comes from, if that is not a jack of the rack. */
+  const cableFrom =
+    hand.hand.kind === 'cable' && cable.plugged && cable.plugged.thing !== atHand ? name(cable.plugged) : null;
 
   return {
     scene,
@@ -411,9 +416,15 @@ export function useDesk({
     actions: deskActions(doings),
     /** Set while a thing is moved, with why it does not fit where it is. */
     held: thingHand.now ? { thing: thingHand.now.thing.id, name: thingHand.now.name, why: thingHand.why } : null,
-    /** Where the cable in hand comes from, if that is not a jack of the rack. */
-    cableFrom:
-      hand.hand.kind === 'cable' && cable.plugged && cable.plugged.thing !== atHand ? name(cable.plugged) : null,
+    cableFrom,
+    spoken: spokenDesk({
+      held: thingHand.now ? { name: thingHand.now.name, why: thingHand.why } : null,
+      cableFrom,
+      jack: chosenPort ? { name: name(chosenEnd), direction: chosenPort.direction } : null,
+      thing: chosen?.on === 'thing' ? (chosenThing?.name ?? (chosenDevice === SPEAKERS ? 'Speakers' : null)) : null,
+      cable: chosenCable ? { from: name(chosenCable.from), to: name(chosenCable.to) } : null,
+      plugs: hand.hand.kind === 'cable',
+    }),
     /** What the rack in view does while something of the desk is in the hand. */
     rackHandlers: (): Partial<SceneProps> =>
       thingHand.now
