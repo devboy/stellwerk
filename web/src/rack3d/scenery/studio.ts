@@ -1,7 +1,9 @@
 import * as THREE from 'three';
 import type { WorkspaceLayout } from '../workspaceLayout.ts';
+import { buildCactus } from './cactus.ts';
 import { buildDesk } from './desk.ts';
 import { buildFixtures } from './fixtures.ts';
+import { buildHeadphones } from './headphones.ts';
 import { buildPlants } from './plants.ts';
 import { buildPoster } from './poster.ts';
 import { buildRoom } from './room.ts';
@@ -40,7 +42,7 @@ export function* buildStudio(layout: WorkspaceLayout, assets: StudioAssets): Gen
     pieces.push(item);
     return item;
   };
-  for (const build of [buildRoom, buildDesk, buildRug, buildSpeakers, buildPlants]) {
+  for (const build of [buildRoom, buildDesk, buildRug, buildSpeakers, buildPlants, buildCactus, buildHeadphones]) {
     add(build(layout, assets));
     yield;
   }

@@ -113,7 +113,12 @@ export function deskDoings(now: Situation, acts: Acts): DeskDoings {
               now.valueOf(control.thing, control.control) !== undefined ? () => acts.forgetControl(control) : null,
           }
         : null,
-    racks: racks.map(({ thing, name }) => ({ id: thing.id, name, go: () => acts.openRack(thing.id) })),
+    places: [
+      ...racks.map(({ thing, name }) => ({ id: thing.id, name, go: () => acts.openRack(thing.id) })),
+      ...standing
+        .filter(other => other.thing.gear)
+        .map(({ thing, name }) => ({ id: thing.id, name, go: () => acts.goTo({ on: 'thing', thing: thing.id }) })),
+    ],
     nextThing:
       roams && now.shown
         ? () => {

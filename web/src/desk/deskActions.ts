@@ -34,8 +34,8 @@ export type DeskDoings = {
   control: { turn(notches: number): void; forget: (() => void) | null } | null;
   /** Null while this rack has to stay. */
   takeRackAway: (() => void) | null;
-  /** The other racks of the desk, to be gone to by name. */
-  racks: readonly { id: string; name: string; go(): void }[];
+  /** The other racks of the desk and its gear, to be gone to by name. */
+  places: readonly { id: string; name: string; go(): void }[];
   nextThing: (() => void) | null;
   /** Frames the rack, and the next time the whole desk. */
   frame(): void;
@@ -61,6 +61,14 @@ export function deskActions(d: DeskDoings): Action[] {
       run: choose.open,
       hint: d.quiet ? { label: ADD_TO_DESK, rank: 2.1 } : undefined,
     },
+    ...d.places.map(({ id, name, go }): Action => ({
+      id: `desk.go.${id}`,
+      title: `Go to ${name}`,
+      words: 'rack gear device switch desk find',
+      group: 'Look around',
+      when: () => d.empty,
+      run: go,
+    })),
     ...choose.gear.map(({ id, model, description }): Action => ({
       id: `desk.put.${id}`,
       title: `Add the ${model}`,
@@ -68,14 +76,6 @@ export function deskActions(d: DeskDoings): Action[] {
       group: 'Studio',
       when: () => d.empty,
       run: () => choose.put(id),
-    })),
-    ...d.racks.map(({ id, name, go }): Action => ({
-      id: `desk.rack.${id}`,
-      title: `Go to ${name}`,
-      words: 'rack switch desk',
-      group: 'Look around',
-      when: () => d.empty,
-      run: go,
     })),
   ];
   if (d.shown && d.takeRackAway)

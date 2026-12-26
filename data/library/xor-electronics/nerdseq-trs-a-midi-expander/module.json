@@ -7,10 +7,7 @@
   "panelHeightMm": 128.5,
   "depthMm": 15,
   "description": "Narrow MIDI expander for the NerdSEQ sequencer with TRS-A input, output and a third port that serves as thru or second output.",
-  "does": [
-    "connection"
-  ],
-  "passive": true,
+  "does": ["connection"],
   "ports": [
     {
       "id": "midiIn",
@@ -53,10 +50,7 @@
       "xMm": 5.1,
       "yMm": 102,
       "kind": "switch",
-      "options": [
-        "OUT 2",
-        "THRU"
-      ],
+      "options": ["OUT 2", "THRU"],
       "diameterMm": 3.6
     }
   ],

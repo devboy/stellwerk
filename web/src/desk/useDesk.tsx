@@ -9,6 +9,7 @@ import { endName, portAt, SPEAKER_JACKS } from '../model/desk/cables.ts';
 import { gearControls, gearPorts } from '../hardware/gearFace.ts';
 import { deskUnder } from '../model/desk/deskSize.ts';
 import { rectAround, type Point } from '../model/desk/outline.ts';
+import { freePlace } from '../model/desk/freePlace.ts';
 import { plusPlace } from '../model/desk/plusPlace.ts';
 import { positioningOf } from '../model/knobPosition.ts';
 import { patchName } from '../model/patchName.ts';
@@ -26,7 +27,7 @@ import type { BarThings } from './DeskBar.tsx';
 import { landing, type Asked } from './landing.ts';
 import { DeskMenus } from './DeskMenus.tsx';
 import { deskDoings } from './doings.ts';
-import { outlinesOf } from './layout.ts';
+import { obstaclesOf, outlinesOf } from './layout.ts';
 import { patchLines } from './patchList.ts';
 import { cableViews, thingViews } from './sceneViews.ts';
 import { spokenDesk } from './spoken.ts';
@@ -128,7 +129,7 @@ export function useDesk(options: Options) {
     asked.current = null;
     if (from.known.has(rack)) return;
     const step = landing(from, rack, landed.name, landed.size, () => crypto.randomUUID());
-    if (!step) return say('There is no room left on the desk');
+    if (!step) return say(`No room left on the desk: ${landed.name} is open by itself`);
     void changeDesk(operations => operations.changeTogether(step)).then(done => done && camera({ to: 'desk' }));
   }, [rack, !!landed, options.canChange]);
   /** Takes the rack that stands there to hand; the first one goes by no document of its own. */
@@ -417,6 +418,19 @@ export function useDesk(options: Options) {
         asked.current = wanted ? { desk, rack, standing, known: new Set([rack, ...state.ownRacks]) } : null;
       },
       putGear,
+      /**
+       * Whether a rack as large as this one would still find room. If not, that is said before one is made, with the way
+       * to make it all the same, by itself.
+       */
+      roomForRack(byItself: () => void): boolean {
+        const size = standing.find(item => item.thing.rack === rack)?.size;
+        if (!size || freePlace(size, true, obstaclesOf(standing))) return true;
+        notify({
+          text: 'There is no room on the desk for another rack. Take something off first, or open one by itself.',
+          action: { label: 'Open it by itself', run: byItself },
+        });
+        return false;
+      },
       putRack(id: string) {
         const offer = state.offers.find(item => item.id === id);
         if (!offer) return;

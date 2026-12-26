@@ -142,8 +142,11 @@
 .rack2d-above-thing[data-held] polygon { fill: #5cc3a055; stroke: #5cc3a0; stroke-width: 3; }
 .rack2d-above-thing[data-fits="false"] polygon { fill: #e0604a55; stroke: #e0604a; }
 .rack2d-above-thing text { fill: #eef2f0; font-weight: 600; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
-.rack2d-speaker { fill: #222426; stroke: #0008; stroke-width: .8; }
-.rack2d-speaker-surround { fill: #15161a; stroke: #3b3e43; stroke-width: 1.5; }
-.rack2d-speaker-cone { fill: #2b2e33; }
-.rack2d-speaker-cap { fill: #44484e; }
+.rack2d-speaker { fill: #1b1d1f; stroke: #0008; stroke-width: .8; }
+.rack2d-speaker-surround { fill: #0c0d0d; stroke: #34373b; stroke-width: 1.5; }
+.rack2d-speaker-cone { fill: #d5ac1a; }
+.rack2d-speaker-weave { fill: none; stroke: #0003; stroke-width: 2.4; stroke-dasharray: 2.4 2.4; }
+.rack2d-speaker-cap { fill: #16171a; }
+.rack2d-speaker-slot { fill: #08090a; stroke: #2c2f33; stroke-width: 1; }
+.rack2d-speaker-light { fill: #e9e4d6; }
 .rack2d-speaker-name { fill: #dfe4e2; font-size: 14px; font-weight: 600; text-anchor: end; pointer-events: none; }

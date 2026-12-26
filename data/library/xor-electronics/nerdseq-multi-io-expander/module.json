@@ -7,10 +7,7 @@
   "panelHeightMm": 128.5,
   "depthMm": 40,
   "description": "NerdSEQ expander adding TRS-A and USB MIDI, two I2C ports, an encoder and three extra buttons for entering notes and values.",
-  "does": [
-    "connection",
-    "sequencer"
-  ],
+  "does": ["connection", "sequencer"],
   "power": {
     "plus12Ma": 20,
     "minus12Ma": 0,
@@ -18,7 +15,7 @@
   },
   "powerSource": {
     "url": "https://xor.eu/manual/",
-    "label": "Maker web manual, firmware V3.03, power: Power: ~20mA (+12V) 0mA (-12V) 0mA (5V)"
+    "label": "Maker web manual, firmware V3.03, power: Power: ~20mA (+12V) 0mA (-12V) 0mA (5V); USB host gear is extra: up to 500mA at 5 V, about 200mA on +12 V"
   },
   "ports": [
     {
@@ -31,7 +28,7 @@
       "midiType": "A",
       "diameterMm": 9.04,
       "nut": "hex",
-      "turnDeg": 25,
+      "turnDeg": 27,
       "sleeveColor": "#141416"
     },
     {
@@ -44,7 +41,7 @@
       "midiType": "A",
       "diameterMm": 9.04,
       "nut": "hex",
-      "turnDeg": 25,
+      "turnDeg": 0,
       "sleeveColor": "#141416"
     },
     {
@@ -56,7 +53,7 @@
       "signal": "I2C",
       "diameterMm": 9.04,
       "nut": "hex",
-      "turnDeg": 7,
+      "turnDeg": 39,
       "sleeveColor": "#141416"
     },
     {
@@ -68,6 +65,7 @@
       "signal": "USB / MIDI",
       "diameterMm": 14.4,
       "socket": "usb-a",
+      "turnDeg": 180,
       "color": "#17181a"
     },
     {
@@ -148,6 +146,36 @@
       "y": 125.5
     }
   ],
+  "screwHeads": [
+    {
+      "x": 3.05,
+      "y": 13.45,
+      "diameterMm": 5.45,
+      "color": "#2b2c30",
+      "drive": "hex"
+    },
+    {
+      "x": 27.2,
+      "y": 13.45,
+      "diameterMm": 5.45,
+      "color": "#2b2c30",
+      "drive": "hex"
+    },
+    {
+      "x": 3.05,
+      "y": 111.8,
+      "diameterMm": 5.45,
+      "color": "#2b2c30",
+      "drive": "hex"
+    },
+    {
+      "x": 27.2,
+      "y": 111.8,
+      "diameterMm": 5.45,
+      "color": "#2b2c30",
+      "drive": "hex"
+    }
+  ],
   "variants": [
     {
       "id": "grey-black",
@@ -173,13 +201,16 @@
       "name": "Grey",
       "controls": {
         "x": {
-          "color": "#8f8e8c"
+          "color": "#8f8e8c",
+          "bezel": "#8f8e8c"
         },
         "y": {
-          "color": "#8f8e8c"
+          "color": "#8f8e8c",
+          "bezel": "#8f8e8c"
         },
         "z": {
-          "color": "#8f8e8c"
+          "color": "#8f8e8c",
+          "bezel": "#8f8e8c"
         }
       }
     }

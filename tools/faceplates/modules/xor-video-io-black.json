@@ -1,0 +1,123 @@
+{
+  "variants": {
+    "xor-electronics/nerdseq-video-io-expander/black": {
+      "panel": "#1a1a1d",
+      "ink": "#eef0f2",
+      "finish": "satin"
+    },
+    "xor-electronics/nerdseq-video-io-expander/grey": {
+      "panel": "#c6c7c8",
+      "ink": "#17181a",
+      "finish": "brushed"
+    }
+  },
+  "type": {
+    "all": {
+      "weight": 560,
+      "width": 120
+    },
+    "title": {
+      "weight": 620
+    }
+  },
+  "maker": "XOR ELECTRONICS",
+  "sign": {
+    "at": [20.3, 126.65],
+    "cap": 1.45,
+    "length": 16.7,
+    "weight": 700
+  },
+  "title": {
+    "text": "NERDSEQ",
+    "at": [20.5, 3],
+    "cap": 2.5,
+    "length": 15.4
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    { "box": [12, 1.4, 17, 3.2], "radius": 0 },
+    {
+      "text": "MORE VIDEO-IO",
+      "at": [15.4, 7.75],
+      "cap": 1.65,
+      "length": 26.6
+    },
+    {
+      "line": [
+        [2, 10.6],
+        [28.8, 10.6]
+      ]
+    },
+    {
+      "text": "IN",
+      "at": [28.8, 13.65],
+      "cap": 1.95,
+      "align": "end"
+    },
+    {
+      "text": "USB",
+      "at": [2, 44.2],
+      "cap": 1.9,
+      "length": 7.4,
+      "align": "start"
+    },
+    {
+      "line": [
+        [2, 46.15],
+        [18.8, 46.15],
+        [18.8, 42.6]
+      ]
+    },
+    {
+      "line": [
+        [2, 50.5],
+        [28.8, 50.5]
+      ]
+    },
+    {
+      "text": "OUT",
+      "at": [28.8, 53.35],
+      "cap": 1.95,
+      "align": "end"
+    },
+    {
+      "text": "HDMI",
+      "at": [2, 75.8],
+      "cap": 1.9,
+      "length": 10.2,
+      "align": "start"
+    },
+    {
+      "line": [
+        [2, 77.85],
+        [19.6, 77.85],
+        [19.6, 74.1]
+      ]
+    },
+    {
+      "text": "CVBS",
+      "at": [2, 108.5],
+      "cap": 1.9,
+      "length": 10,
+      "align": "start"
+    },
+    {
+      "line": [
+        [2, 110.4],
+        [15.1, 110.4],
+        [15.1, 107]
+      ]
+    },
+    {
+      "line": [
+        [2, 118.85],
+        [28.8, 118.85]
+      ]
+    }
+  ]
+}

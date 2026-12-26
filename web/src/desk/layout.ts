@@ -61,5 +61,5 @@ export function whyNot(wanted: Standing, standing: readonly Standing[]): string 
   const known = standing.some(({ thing }) => thing.id === wanted.thing.id),
     all = known ? standing.map(item => (item.thing.id === wanted.thing.id ? wanted : item)) : [...standing, wanted],
     outlines = all.flatMap(outlinesOf);
-    return deskHolds(outlines) ? null : 'The desk does not reach that far';
+  return deskHolds(outlines) ? null : 'The desk does not reach that far';
 }
