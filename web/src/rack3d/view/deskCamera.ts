@@ -1,7 +1,7 @@
 import type * as THREE from 'three';
 import { SPEAKERS } from '../../generated/contracts.ts';
 import type { DeskScene } from '../../views/desk.ts';
-import { backCorners } from '../desk/flap.ts';
+import { backCorners } from '../desk/backReach.ts';
 import type { CameraDirector } from './cameraDirector.ts';
 
 /** Whether the speakers have a part in what is done on the desk, so that the view of the whole desk has to show them. */
@@ -28,7 +28,7 @@ export function createDeskCamera({ director, overlay }: Watched) {
     const stands = next?.inHand ? stood : placesOf(next);
     if (stands !== stood || speakersInUse(before) !== speakersInUse(next)) director.refit();
     stood = stands;
-    const raised = next?.things.find(thing => thing.id === next.raised);
+    const raised = next?.revealRaised ? next.things.find(thing => thing.id === next.raised) : undefined;
     if (raised?.kind === 'gear' && raised.id !== shown) {
       director.unreveal();
       director.reveal(backCorners(raised).map(corner => corner.applyMatrix4(overlay.matrixWorld)));
