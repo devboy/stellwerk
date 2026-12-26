@@ -7,7 +7,6 @@ import type { Action, Workbench } from '../../workbench/api';
 import type { Planner } from '../usePlanner';
 import { useScenery } from '../ui/useScenery';
 import { ImportRackSheet, type Choices } from './ImportRackSheet';
-import { useCsvDrop } from './useCsvDrop';
 
 export const RACK_IMPORT = 'planning.import';
 
@@ -76,15 +75,12 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
   useEffect(() => {
     if (isOpen && size !== null) workbench.camera({ to: 'rack' });
   }, [size]);
-  useCsvDrop(file => {
-    if (planner) void choose(file);
-  });
   const start = () => {
     setChosen(null);
     setPreview(null);
     openSheet(RACK_IMPORT);
   };
-  if (!planner) return { actions: [], sheet: null, start };
+  if (!planner) return { actions: [], sheet: null, start, choose };
 
   const actions: Action[] = [
     {
@@ -98,6 +94,7 @@ export function useRackImport(workbench: Workbench, planner: Planner | null) {
   return {
     actions,
     start,
+    choose,
     sheet: workbench.sheet === RACK_IMPORT && (
       <ImportRackSheet
         open={chosen?.open ?? workbench.project.case}

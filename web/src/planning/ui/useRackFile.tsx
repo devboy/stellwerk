@@ -1,39 +1,84 @@
 import { useRef } from 'react';
-import type { Action } from '../../workbench/api';
+import { BackendError } from '../../backend/errors';
+import type { RackVersion } from '../../generated/contracts';
+import type { Action, Feature, Workbench } from '../../workbench/api';
+import { versions } from '../model/workspace';
+import { readFile } from '../store/planningClient';
 import type { Planner } from '../usePlanner';
+import { useNewerSheet } from './useNewerSheet';
 
-/** A project file brings in a rack of its own, which is added to the racks and opened. */
-export function useRackFile(planner: Planner | null) {
-  const input = useRef<HTMLInputElement>(null);
+/** The rack a new one was made from, as far as their names tell: "Low End" for "Low End 2". */
+const namesake = (all: readonly RackVersion[], added: RackVersion) =>
+  all.find(
+    ({ id, name }) =>
+      id !== added.id && added.name.startsWith(`${name} `) && /^\d+$/.test(added.name.slice(name.length + 1)),
+  );
+
+/**
+ * One rack as a file for somebody else, and racks that come in one: a .stellwerk file, a project file or a list from
+ * ModularGrid. A rack that is here already is shown beside the file's before anything changes.
+ */
+export function useRackFile(workbench: Workbench, planner: Planner | null, importSheet: (file: File) => unknown) {
+  const newer = useNewerSheet(workbench, planner),
+    latest = useRef({ workbench, planner });
+  latest.current = { workbench, planner };
+
+  const problem = (cause: unknown) =>
+    latest.current.workbench.notify({
+      text: cause instanceof BackendError || cause instanceof Error ? cause.message : String(cause),
+      tone: 'problem',
+    });
+
+  /** A project file doesn't say which rack it is, so the user may, once. */
+  const addProject = async (file: File) => {
+    const added = await latest.current.planner!.addFile(file);
+    const known = added && namesake(versions(latest.current.planner!.workspace), added);
+    if (!known) return;
+    latest.current.workbench.notify({
+      text: `${added.name} is in your racks`,
+      action: {
+        label: `This is a newer ${known.name}`,
+        run: () => void readFile(file, known.id).then(found => newer.ask(file, found, added.id), problem),
+      },
+    });
+  };
+
+  const addRack = async (file: File) => {
+    const found = await readFile(file);
+    if (found.kind === 'everything') return false;
+    const { planner } = latest.current;
+    if (found.relation === 'new') await planner!.receiveFile(file, 'new', '');
+    else if (found.relation === 'same') await planner!.showKnown(file, found.target!);
+    else newer.ask(file, found);
+    return true;
+  };
+
+  const opens: Feature['opens'] = async file => {
+    const { planner, workbench } = latest.current;
+    if (!planner) return false;
+    workbench.putBack();
+    if (/\.(csv|txt)$/i.test(file.name)) importSheet(file);
+    else if (/\.(ya?ml|json)$/i.test(file.name)) {
+      workbench.openSheet(null);
+      await addProject(file);
+    } else if (/\.(stellwerk|zip)$/i.test(file.name)) {
+      try {
+        return await addRack(file);
+      } catch (cause) {
+        problem(cause);
+      }
+    } else return false;
+    return true;
+  };
+
   const actions: Action[] = [
     {
-      id: 'import',
-      title: 'Open a rack from a file…',
-      words: 'import project yaml',
-      group: 'Studio',
-      run: () => {
-        planner!.workbench.putBack();
-        input.current?.click();
-      },
+      id: 'files.saveRack',
+      title: 'Save this rack to a file',
+      words: 'send share hand over export stellwerk download',
+      group: 'Plan',
+      run: () => void planner!.saveRackFile(),
     },
   ];
-  return {
-    actions: planner ? actions : [],
-    input: (
-      <input
-        ref={input}
-        type="file"
-        accept=".yaml,.yml,.json,application/yaml,text/yaml"
-        aria-label="Choose a rack file"
-        hidden
-        onChange={event => {
-          const file = event.target.files?.[0];
-          event.target.value = '';
-          if (!file) return;
-          planner!.workbench.openSheet(null);
-          void planner!.addFile(file);
-        }}
-      />
-    ),
-  };
+  return { actions: planner ? [...actions, ...newer.actions] : [], opens, sheet: newer.sheet };
 }

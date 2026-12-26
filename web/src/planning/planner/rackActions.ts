@@ -1,4 +1,7 @@
-import type { Project } from '../../generated/contracts';
+import { backend } from '../../backend';
+import type { Project, RackVersion } from '../../generated/contracts';
+import { sameContent } from '../../model/preserveProjectReferences';
+import { download } from '../../workbench/fileActions';
 import { sameBuild } from '../model/build';
 import { besideDeleted, canDelete, duplicateName, goesWith } from '../model/racks';
 import {
@@ -15,7 +18,7 @@ import {
   unmarkRealRack,
   versions,
 } from '../model/workspace';
-import { loadVersionState } from '../store/planningClient';
+import { loadVersionState, rackOfVersion } from '../store/planningClient';
 import type { PlannerContext } from './context';
 import type { Planner } from '../usePlanner';
 
@@ -26,6 +29,10 @@ type RackActions = Pick<
   | 'newRack'
   | 'importRack'
   | 'addFile'
+  | 'saveRackFile'
+  | 'receiveFile'
+  | 'showKnown'
+  | 'takeFile'
   | 'keepLinked'
   | 'rename'
   | 'remove'
@@ -85,12 +92,61 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
         const id = await store.imported(openId, name, inCase, csv, choices);
         return show({ id, name, createdAt: '' });
       }),
-    addFile: file =>
-      attempt(async () => {
+    addFile: async file => {
+      let made: RackVersion | null = null;
+      await attempt(async () => {
         await settle(openId);
         const added = await store.addFile(await file.text());
         if (!(await show(added))) return false;
+        made = added;
         say(`${added.name} is in your racks`);
+        return true;
+      });
+      return made;
+    },
+    saveRackFile: () =>
+      attempt(async () => {
+        await settle(openId);
+        const { name, content } = await backend().saveRackFile({ rack: rackOfVersion(openId) });
+        download(name, content);
+        say(`${version(openId).name} is in ${name}`);
+      }),
+    receiveFile: (file, as, target) =>
+      attempt(async () => {
+        await settle(openId);
+        const added = await store.receive(file, as, target);
+        if (!(await show(added))) return false;
+        say(
+          as === 'new'
+            ? `${added.name} is in your racks`
+            : `${added.name} is a variation of ${version(target).name} now`,
+        );
+        return true;
+      }),
+    showKnown: (file, target) =>
+      attempt(async () => {
+        await store.receive(file, 'noted', target);
+        if (!(await openRack(target))) return false;
+        say(`You have this already, as ${version(target).name}`);
+        return true;
+      }),
+    takeFile: (file, found, seen, spare) =>
+      attempt(async () => {
+        const id = found.target!,
+          target = version(id).name;
+        if (!(await openRack(id)) || !(await changeable(id))) return false;
+        const before = latest.current.project;
+        if (!sameContent(before, seen)) throw new Error(`${target} has changed meanwhile. Open the file once more.`);
+        if (!(await latest.current.change(() => found.taken!, undefined, { title: `Took the newer ${target}` })))
+          return false;
+        if (spare) await store.change(current => deleteVersions(current, [spare]));
+        // A project file doesn't say which rack it is, so there is nothing to note.
+        else await store.receive(file, 'noted', id);
+        const undo = undoTo(id, before);
+        say(`${target} is now as in the file`, () => {
+          if (spare) void list(current => restoreVersions(current, [spare]));
+          undo();
+        });
         return true;
       }),
     keepLinked: (link, name) =>
