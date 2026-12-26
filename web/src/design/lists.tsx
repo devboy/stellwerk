@@ -200,6 +200,7 @@ export type MenuEntry = {
   keys?: readonly string[];
   look?: 'remove';
   disabled?: boolean;
+  /** A quiet line under the label. */ detail?: string;
   /** A few quiet words at the right end. */ fact?: string;
   /** Has a tick while true. */ checked?: boolean;
   /** Belongs to the one above it. */ inset?: boolean;
@@ -220,11 +221,12 @@ const fits = (name: string, typed: string) => {
 };
 
 /** An entry with a tick of its own: one of many has it in front, something switched on at the end. */
-function MenuRow({ label, icon, keys, fact, checked, find }: MenuEntry) {
+function MenuRow({ label, detail, icon, keys, fact, checked, find }: MenuEntry) {
   const tick = <Icon name="check" size={16} />;
   return (
     <Row
       title={label}
+      detail={detail}
       icon={icon}
       keys={keys}
       picture={find ? <span className="k-menu__tick">{checked && tick}</span> : undefined}

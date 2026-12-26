@@ -4,13 +4,14 @@ import { onSavedHere } from '../backend/windows';
 import { withoutLink } from '../share/link/address';
 import { download } from '../workbench/fileActions';
 import type { Workbench } from '../workbench/api';
+import type { StorageAdvice } from './useStorageAdvice';
 
 /** Carries the name of an opened file over the reload that shows it. */
 const OPENED = 'stellwerk.opened';
 const messageOf = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause));
 
 /** Everything out into one file, and a file in the place of everything, with a way back until something is changed. */
-export function useEverythingFile(workbench: Workbench, onSaved: () => void) {
+export function useEverythingFile(workbench: Workbench, record: Pick<StorageAdvice, 'savedToFile' | 'openedFile'>) {
   const [busy, setBusy] = useState(false),
     [opened, setOpened] = useState(() => window.sessionStorage.getItem(OPENED));
   const latest = useRef(workbench);
@@ -42,14 +43,18 @@ export function useEverythingFile(workbench: Workbench, onSaved: () => void) {
     /** The name of the file that was just opened, while that can still be undone. */
     opened,
     accept: () => setOpened(null),
-    open: (file: File) => replace(() => backend().openEverything({ archive: file }), file.name),
+    open: (file: File) =>
+      replace(async () => {
+        await backend().openEverything({ archive: file });
+        record.openedFile(file.lastModified);
+      }, file.name),
     undoOpening: () => replace(() => backend().undoOpening(), null),
     async save() {
       setBusy(true);
       try {
         const { name, content } = await backend().saveEverything();
         download(name, content);
-        onSaved();
+        record.savedToFile();
         latest.current.notify({ text: `Everything is in ${name}` });
       } catch (cause) {
         latest.current.notify({ text: messageOf(cause), tone: 'problem' });

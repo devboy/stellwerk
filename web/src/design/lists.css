@@ -39,6 +39,8 @@
 .k-menu__group[data-choices] { max-height: max(160px, calc(100dvh - 500px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--hairline) transparent; }
 .k-menu .k-row__picture { width: 18px; height: 20px; }
 .k-menu .k-row__text { max-width: 340px; }
+/* A line under a label is read whole, and does not widen the menu. */
+.k-menu .k-row__text > small { width: 0; min-width: 100%; white-space: normal; }
 .k-menu .k-row__fact { margin-left: var(--gap-3); }
 .k-menu .k-row[data-inset] { padding-left: 34px; }
 .k-menu__tick { display: inline-flex; width: 16px; }
