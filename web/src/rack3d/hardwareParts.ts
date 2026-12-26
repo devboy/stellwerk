@@ -357,6 +357,7 @@ function flatParts(x: number, y: number, width: number, { socket, color, turnDeg
     angle = (turnDeg * Math.PI) / 180,
     round = form.outline === 'oval';
   const piece = (
+    shape: Shape,
     across: number,
     along: number,
     down: number,
@@ -364,16 +365,24 @@ function flatParts(x: number, y: number, width: number, { socket, color, turnDeg
     rise: number,
     made: Pick<HardwarePart, 'finish' | 'color'>,
   ): HardwarePart => ({
-    shape: round ? 'button' : 'box',
+    shape,
     ...made,
     position: [x - Math.sin(angle) * width * down, y - Math.cos(angle) * width * down, PANEL_FRONT_Z + base],
     scale: [width * across, width * along, rise],
     turn: -angle,
   });
+  // An oval is a domed bar stretched to each size; a cut outline is as wide as 1 and scaled alike both ways.
+  const cut = (part: 'Shell' | 'Hole', [across, along]: readonly [number, number], base: number, rise: number) => {
+    const made = { finish: part === 'Shell' ? 'nickel' : 'bore' } as const;
+    return round
+      ? piece('button', across, along, 0, base, rise, made)
+      : piece(`socket${part}/${socket!}`, 1, 1, 0, base, rise, made);
+  };
+  const tongue = { finish: 'plastic', color: colorValue(color ?? form.color) } as const;
   return [
-    piece(1, form.height, 0, 0, 0.8, { finish: 'steel' }),
-    piece(...form.hole, 0, 0.8, 0.02, { finish: 'bore' }),
-    piece(...form.tongue, 0.8, 0.05, { finish: 'plastic', color: colorValue(color ?? form.color) }),
+    cut('Shell', [1, form.height], 0, 0.8),
+    cut('Hole', form.hole, 0.8, 0.02),
+    piece(round ? 'button' : 'box', ...form.tongue, 0.8, 0.05, tongue),
   ];
 }
 

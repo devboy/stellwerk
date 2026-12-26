@@ -1,5 +1,5 @@
 // Everything a cable or a stick goes into, seen from the front: the 3.5 mm jack and the other sockets.
-import { FLAT_SOCKETS, SHELL_WALL, XLR_CONTACTS } from '../../web/src/hardware/socketShapes.ts';
+import { chamfered, FLAT_SOCKETS, flatOutline, XLR_CONTACTS } from '../../web/src/hardware/socketShapes.ts';
 import { disc, finished, hexNut, knurl, shadow } from './nuts.mjs';
 import { BORE, METAL } from './style.mjs';
 import { around, circle, group, path, rect, spots } from './svg.mjs';
@@ -156,40 +156,13 @@ const metalShell = { fill: 'url(#nickel)', stroke: '#3c3f42', 'stroke-width': 0.
 const share = ({ x, y, d }, [across, along, down = 0], attributes) =>
   rect(x - (d * across) / 2, y + d * (down - along / 2), d * across, d * along, attributes);
 
-/** A rectangle of these lengths with its two upper corners cut off by `cut`. */
-function chamfered(x, y, width, height, cut) {
-  const [left, right, top, bottom] = [x - width / 2, x + width / 2, y - height / 2, y + height / 2];
-  return `M${spots([
-    [left, bottom],
-    [left, top + cut],
-    [left + cut, top],
-    [right - cut, top],
-    [right, top + cut],
-    [right, bottom],
-  ])}Z`;
-}
-
-/** The outline of a metal shell, its lower corners cut off where that edge is narrower, `inset` inside it. */
-function shellOutline({ x, y, d }, { height, lower }, inset = 0) {
-  const [upper, under, half] = [
-    d / 2 - inset,
-    (d * lower) / 2 - inset * (lower < 1 ? 0.8 : 1),
-    (d * height) / 2 - inset,
-  ];
-  return `M${spots([
-    [x - upper, y - half],
-    [x + upper, y - half],
-    [x + upper, y],
-    [x + under, y + half],
-    [x - under, y + half],
-    [x - upper, y],
-  ])}Z`;
-}
+/** An outline in shares of the socket's width, at its size and place. */
+const outlined = ({ x, y, d }, points) => `M${spots(points.map(([across, down]) => [x + across * d, y + down * d]))}Z`;
 
 function shell(part, form) {
   return [
-    path(shellOutline(part, form), metalShell),
-    path(shellOutline(part, form, part.d * SHELL_WALL), { fill: BORE }),
+    path(outlined(part, flatOutline(form, 'shell')), metalShell),
+    path(outlined(part, flatOutline(form, 'hole')), { fill: BORE }),
     share(part, form.tongue, { rx: 0.15, fill: part.color ?? form.color }),
   ].join('');
 }
@@ -202,23 +175,22 @@ function oval(part, { height, hole, tongue, color }) {
 }
 
 /** A square socket, two corners of its hole cut off at the top. */
-function box(part, { height, hole: [across, along], cut, tongue, color }) {
-  const { x, y, d } = part;
+function box(part, form) {
   return [
-    share(part, [1, height], { rx: 0.4, ...metalShell }),
-    path(chamfered(x, y, d * across, d * along, d * across * cut), { fill: BORE }),
-    share(part, tongue, { rx: 0.2, fill: part.color ?? color }),
+    share(part, [1, form.height], { rx: 0.4, ...metalShell }),
+    path(outlined(part, flatOutline(form, 'hole')), { fill: BORE }),
+    share(part, form.tongue, { rx: 0.2, fill: part.color ?? form.color }),
   ].join('');
 }
 
 /** An optical socket: a square black body with the door that closes its hole, coloured where a cap sits in it. */
 function optical(part, { hole, cut, tongue: [door], color, body }) {
-  const { x, y, d } = part;
+  const { d } = part;
   return [
     share(part, [1, 1], { rx: d * 0.06, fill: body, stroke: '#000', 'stroke-width': 0.2 }),
     share(part, [0.92, 0.92], { rx: d * 0.05, fill: 'none', stroke: 'url(#relief)', 'stroke-width': d * 0.05 }),
     share(part, hole, { fill: BORE }),
-    path(chamfered(x, y, d * door, d * door, d * door * cut), { fill: part.color ?? color }),
+    path(outlined(part, chamfered(door, door, door * cut)), { fill: part.color ?? color }),
   ].join('');
 }
 
