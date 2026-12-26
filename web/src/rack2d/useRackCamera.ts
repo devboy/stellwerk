@@ -1,5 +1,15 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react';
-import { frame, heldBack, keepInView, movedInto, type Bounds, type Camera, type Insets, type Size } from './camera';
+import {
+  frame,
+  heldBack,
+  keepInView,
+  movedInto,
+  sameCamera,
+  type Bounds,
+  type Camera,
+  type Insets,
+  type Size,
+} from './camera';
 import { watchCovering } from '../views/covered';
 import { cameraFraming, coveredStage, openBelow, type Framed } from './cameraFraming';
 import { createRoomMaker, sameMeasures } from '../views/makingRoom';
@@ -181,10 +191,6 @@ function useRoomMaker(store: CameraStore) {
     }, sameCamera),
   );
   return makeRoom;
-}
-
-function sameCamera(a: Camera, b: Camera) {
-  return Math.abs(a.scale / b.scale - 1) < 1e-3 && Math.abs(a.x - b.x) < 1.5 && Math.abs(a.y - b.y) < 1.5;
 }
 
 /** Flies to the stage of a focused module and back to where the camera was before. */

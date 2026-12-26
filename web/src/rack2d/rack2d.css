@@ -124,3 +124,24 @@
 .rack2d-held-cable .rack2d-cable { stroke-width: 3; }
 .rack2d-module[data-behind], .rack2d-module[data-behind] * { pointer-events: none; }
 .rack2d-module[data-behind]:focus-visible > .rack2d-panel-instance > .rack2d-panel { stroke: none; }
+
+/* The desk: things beside the rack at hand, what floats by them, and the view from above while one is moved. */
+.rack2d-thing:focus-visible { outline: none; }
+.rack2d-thing:focus-visible :is(.rack2d-case-body, .rack2d-gear-body) { stroke: #dfe9e6; stroke-width: calc(2 * var(--px)); }
+.rack2d-gear-body { stroke: #0008; stroke-width: .6; }
+.rack2d-thing-names { fill: #dfe4e2; font-weight: 600; font-size: calc(13px * var(--px)); pointer-events: none; }
+/* The HP ruler stands over the rack at hand. */
+.rack2d-thing-names [data-ruled] { transform: translateY(calc(-22px * var(--px))); }
+.rack2d-loose .rack2d-cable { stroke-dasharray: 6 4; }
+.rack2d-loose-plug { fill: var(--cable); stroke: #000a; stroke-width: 1; }
+.rack2d-floating { position: absolute; left: 0; top: 0; }
+.rack2d-floating > div { position: absolute; width: max-content; transform: translate(-50%, calc(-100% - 6px)); }
+.rack2d-floating[data-hang="middle"] > div { transform: translate(-50%, -50%); }
+.rack2d-floating[data-hang="beside"] > div { transform: translate(8px, 0); }
+.rack2d-above { position: absolute; inset: 56px 12px; width: calc(100% - 24px); height: calc(100% - 112px); background: #0d0e10; touch-action: none; }
+.rack2d-above-desk { fill: #181a1d; stroke: #fff2; }
+.rack2d-above-grid { stroke: #fff1; stroke-width: 1; fill: none; }
+.rack2d-above-thing polygon { fill: #5b5f64aa; stroke: #c9d1ce; stroke-width: 1.5; }
+.rack2d-above-thing[data-held] polygon { fill: #5cc3a055; stroke: #5cc3a0; stroke-width: 3; }
+.rack2d-above-thing[data-fits="false"] polygon { fill: #e0604a55; stroke: #e0604a; }
+.rack2d-above-thing text { fill: #eef2f0; font-size: 22px; font-weight: 600; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }

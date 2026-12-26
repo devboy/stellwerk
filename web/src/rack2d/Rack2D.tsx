@@ -8,7 +8,14 @@ import { type SceneProps } from '../views/scene';
 import type { Activate } from './anchorKeys';
 import { AnnotationLayer } from './AnnotationLayer';
 import type { Case } from '../generated/contracts';
-import type { Bounds, Camera, Size } from './camera';
+import { joinedDesk, layBoard } from './board';
+import { floatingOnDesk, handlersOf, namedThings, useStayingPut } from './deskOnBoard';
+import { DeskFromAbove } from './DeskFromAbove';
+import { DeskOverlays } from './DeskOverlays';
+import { DeskThings } from './DeskThings';
+import { DeskWiring } from './DeskWiring';
+import { ThingNames } from './ThingNames';
+import type { Bounds, Camera, Point, Size } from './camera';
 import type { CameraStore } from './cameraStore';
 import { CableHandling } from './CableHandling';
 import { targetOfElement } from './picking';
@@ -46,6 +53,7 @@ export function Rack2D(props: Rack2DProps) {
     animations,
     presentation,
     reportCase,
+    desk,
   } = props;
   const root = useRef<HTMLElement>(null),
     canvas = useRef<HTMLDivElement>(null),
@@ -53,10 +61,10 @@ export function Rack2D(props: Rack2DProps) {
     spaceHeld = useRef(false);
   const latest = useRef(props);
   latest.current = props;
-  const hand: HandFull = cableInHand ? 'cable' : modulesInHand ? 'modules' : 'empty',
+  const hand: HandFull = cableInHand || desk?.cableInHand ? 'cable' : modulesInHand ? 'modules' : 'empty',
     added = modulesInHand?.added;
   // What is only in the hand takes no room on the desk.
-  const layout = useMemo(
+  const rack = useMemo(
     () =>
       layoutRack(
         added?.length
@@ -65,9 +73,21 @@ export function Rack2D(props: Rack2DProps) {
       ),
     [project, added],
   );
+  const board = useMemo(() => (desk ? layBoard(desk, rack) : null), [desk, rack]),
+    layout = board?.layout ?? rack;
   const onStage = (picture: Size) => (focusedId ? flatStage(project, layout.modules, focusedId, picture) : null);
-  const camera = useRackCamera(canvas, layout, project.name, animations, onStage, focusedId, props.cameraRequest),
+  // A desk keeps its view while another of its racks is taken at hand.
+  const camera = useRackCamera(
+      canvas,
+      layout,
+      desk ? 'desk' : project.name,
+      animations,
+      onStage,
+      focusedId,
+      props.cameraRequest,
+    ),
     { store, settledScale } = camera;
+  useStayingPut(store, layout.content, board?.desk, desk?.atHand);
   const { carrying, focusStage, places, modules, carryTo, liftInto } = useCarrying({ latest, layout, store, onStage });
   const { jacks, dropping, pick, onRack } = usePicking({
     root,
@@ -80,12 +100,9 @@ export function Rack2D(props: Rack2DProps) {
   });
 
   const activate: Activate = useCallback((target, shift = false) => {
-    const { cableInHand: cable, modulesInHand: carried } = latest.current;
-    performClick(
-      latest.current,
-      meaningOfPress({ target, shift, hand: cable ? 'cable' : carried ? 'modules' : 'empty' }).click,
-      target,
-    );
+    const { cableInHand: cable, modulesInHand: carried, desk: on } = latest.current;
+    const full = cable || on?.cableInHand ? 'cable' : carried ? 'modules' : 'empty';
+    performClick(handlersOf(latest.current), meaningOfPress({ target, shift, hand: full }).click, target, shift);
   }, []);
   useNavigationInput(root, canvas, camera, spaceHeld);
   const { events, move, moving, followPress } = useRackPress({
@@ -95,7 +112,7 @@ export function Rack2D(props: Rack2DProps) {
     hand,
     cable: cableInHand,
     handlers: {
-      ...props,
+      ...handlersOf(props),
       onDoubleClickBeside: at => {
         if (contains(layout.caseBounds, onRack({ clientX: at.x, clientY: at.y }))) props.onOpenCase();
       },
@@ -116,8 +133,9 @@ export function Rack2D(props: Rack2DProps) {
     }
     const picked = pick(event),
       at = onRack(event);
+    desk?.onDeskPoint(picked.target.on === 'desk' ? picked.target.at : null);
     props.onPoint({
-      target: picked.target,
+      target: picked.target.on === 'desk' ? { on: 'nothing' } : picked.target,
       gripOn(id) {
         const bounds = modules.get(id);
         return bounds && contains(bounds, at) ? { x: at.x - bounds.x, y: at.y - bounds.y } : null;
@@ -139,6 +157,19 @@ export function Rack2D(props: Rack2DProps) {
     pointer,
   });
 
+  const joined = useMemo(
+    () => board && joinedDesk(desk!.atHand, project, modules, board.others),
+    [board, desk?.atHand, project, modules],
+  );
+  /** A cable that hangs from a jack on another thing is drawn from there. */
+  const fromAfar =
+    desk?.cableInHand?.plugged && desk.cableInHand.plugged.thing !== desk.atHand ? desk.cableInHand : null;
+  const pointedAt = target.on === 'desk' && target.at.on === 'jack' ? target.at : null;
+  const floating = useMemo(
+    () => floatingOnDesk(board, layout, props),
+    [board, layout, desk, props.plus, props.plusAt, props.deskMenu],
+  );
+
   const onFocus = (event: FocusEvent) => {
     if (!event.target.matches(':focus-visible')) return;
     const at = targetOfElement(event.target),
@@ -159,7 +190,7 @@ export function Rack2D(props: Rack2DProps) {
         data-cursor={moving ? 'moving' : cursorOver(target, hand)}
         role="application"
         tabIndex={0}
-        aria-label={`${project.case.name} rack`}
+        aria-label={desk ? 'Desk' : `${project.case.name} rack`}
         {...events}
         onPointerMove={event => {
           if (move(event)) report(event);
@@ -177,6 +208,17 @@ export function Rack2D(props: Rack2DProps) {
             ['--dusk-over' as string]: 1 - looksLike(stage.dusk.rack),
           }}
         >
+          {board && (
+            <DeskThings
+              desk={desk!}
+              others={board.others}
+              scale={settledScale}
+              faceplateOpacity={presentation.faceplateOpacity}
+              cables={presentation.cables === 'all'}
+            />
+          )}
+          {/* A click on the case of the rack at hand chooses it on the desk. */}
+          {desk && <rect {...layout.caseBounds} fill="transparent" data-thing-body={desk.atHand} />}
           <RackScene
             project={project}
             layout={layout}
@@ -195,12 +237,18 @@ export function Rack2D(props: Rack2DProps) {
             onStage={focusStage?.places ?? null}
             activate={activate}
           />
+          {joined && (
+            <DeskWiring desk={desk!} joined={joined} things={layout.things!} shown={presentation.cables === 'all'} />
+          )}
+          {board && <ThingNames names={namedThings(desk!, board, props.showRulers)} />}
           <CableHandling
-            project={project}
-            modules={modules}
-            hand={cableInHand}
+            project={fromAfar ? joined!.project : project}
+            modules={fromAfar ? joined!.modules : modules}
+            hand={
+              fromAfar ? { kind: 'new', from: joined!.endpoint(fromAfar.plugged!), color: fromAfar.color } : cableInHand
+            }
             pointer={pointer}
-            over={jackOf(target)}
+            over={pointedAt && joined ? joined.endpoint({ ...pointedAt, port: pointedAt.id }) : jackOf(target)}
             store={store}
             animated={animations}
             missedJack={props.missedJack}
@@ -219,6 +267,8 @@ export function Rack2D(props: Rack2DProps) {
           titles={titles}
         />
       )}
+      {!focusedId && !reportCase && floating.length > 0 && <DeskOverlays store={store} items={floating} />}
+      {desk?.inHand && <DeskFromAbove desk={desk} inHand={desk.inHand} />}
       <RackOverlays
         ref={overlays}
         content={overlayContent(props, target, true)}

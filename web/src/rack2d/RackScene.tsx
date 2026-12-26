@@ -21,7 +21,7 @@ const LABEL_FONTS = [
   { fromScale: 3.5, fontMm: 3.2 },
   { fromScale: 2.2, fontMm: 4.2 },
 ];
-const labelFont = (scale: number) => LABEL_FONTS.find(({ fromScale }) => scale >= fromScale)?.fontMm ?? 0;
+export const labelFont = (scale: number) => LABEL_FONTS.find(({ fromScale }) => scale >= fromScale)?.fontMm ?? 0;
 
 function overlappingModules(placements: readonly Placement[], hpOf: (id: string) => number) {
   const overlapping = new Set<string>();
@@ -132,10 +132,13 @@ export const RackScene = memo(function RackScene({
         </filter>
       </defs>
       <CaseDrawing layout={layout} />
-      <DeskDrawing
-        bounds={deskBoundsWith(carrying, layout)}
-        state={drop?.aim.on !== 'desk' ? 'idle' : drop.error ? 'blocked' : 'valid'}
-      />
+      {/* Among other things an empty strip is only in the way, until there is something to put there. */}
+      {(!layout.things || layout.deskItems.length > 0 || carrying) && (
+        <DeskDrawing
+          bounds={deskBoundsWith(carrying, layout)}
+          state={drop?.aim.on !== 'desk' ? 'idle' : drop.error ? 'blocked' : 'valid'}
+        />
+      )}
       <rect {...EVERYWHERE} className="rack2d-dusk" fillOpacity={1 - stage.dusk.rack} />
       <g className="rack2d-frames">
         {fitting.map(stretch => {

@@ -1,7 +1,7 @@
 import { useEffect, useRef, type RefObject } from 'react';
 import { scaled } from '../design/scale';
 import type { CameraRequest } from '../views/scene';
-import { panBy, type Camera } from './camera';
+import { panBy, type Bounds, type Camera } from './camera';
 import { HINTS_PX, openBelow, type CameraFraming, type Framed } from './cameraFraming';
 import type { CameraStore } from './cameraStore';
 import { rowBounds } from './carriedModules';
@@ -33,6 +33,10 @@ export function useCameraRequests(
       if (focus) store.flyTo(focus.camera, animated);
       else put([]);
     };
+    const over = (bounds: Bounds) => {
+      framed.current = { instanceIds: [], camera: framing.over(bounds) };
+      framing.fly(framed.current.camera);
+    };
     switch (request.to) {
       case 'closer':
       case 'further':
@@ -44,6 +48,19 @@ export function useCameraRequests(
       case 'down': {
         const by = { left: [1, 0], right: [-1, 0], up: [0, 1], down: [0, -1] }[request.to];
         store.flyTo(panBy(store.destination, by[0]! * PAN_STEP_PX, by[1]! * PAN_STEP_PX, store.limits), animated);
+        return;
+      }
+      case 'rack':
+        // On a desk the rack is one of several things.
+        if (store.stage.focus) whole();
+        else over(layout.current.home);
+        return;
+      case 'desk':
+        over(layout.current.content);
+        return;
+      case 'thing': {
+        const bounds = layout.current.things?.get(request.thing);
+        if (bounds) over(bounds);
         return;
       }
       case 'modules':
