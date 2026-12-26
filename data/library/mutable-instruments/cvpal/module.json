@@ -49,6 +49,16 @@
       "direction": "out",
       "signal": "gate",
       "diameterMm": 7.8
+    },
+    {
+      "id": "usb",
+      "label": "USB",
+      "xMm": 10.1,
+      "yMm": 27.4,
+      "direction": "both",
+      "signal": "USB",
+      "diameterMm": 11.3,
+      "socket": "usb-b"
     }
   ],
   "controls": [],

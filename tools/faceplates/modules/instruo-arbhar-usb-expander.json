@@ -2,10 +2,7 @@
  "variants": {
   "instruo/arbhar-usb-expander": {
    "panel": "#232224",
-   "ink": "#cdb477",
-   "finish": "satin",
-   "socket": "#101012",
-   "tongue": "#4a4a4e"
+   "finish": "satin"
   }
  },
  "screwStyle": "hole",
@@ -33,39 +30,6 @@
  "parts": [],
  "print": [
   {
-   "box": [
-    1.9,
-    54.9,
-    6.5,
-    16.2
-   ],
-   "fill": "$ink",
-   "radius": 0.3,
-   "free": true
-  },
-  {
-   "box": [
-    2.4,
-    55.4,
-    5.5,
-    15.2
-   ],
-   "fill": "$socket",
-   "radius": 0.2,
-   "free": true
-  },
-  {
-   "box": [
-    3.5,
-    57.6,
-    1.4,
-    10.8
-   ],
-   "fill": "$tongue",
-   "radius": 0.2,
-   "free": true
-  },
-  {
    "text": "USB",
    "at": [
     5.08,
@@ -87,6 +51,7 @@
     103.3
    ],
    "r": 1.5
-  }
+  },
+  { "socket": "usb-a", "at": [5.2, 63], "width": 15, "turn": 90 }
  ]
 }

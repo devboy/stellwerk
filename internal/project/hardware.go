@@ -37,7 +37,7 @@ func validPortLook(p Port) bool {
 var (
 	grips    = []string{"", "knurled", "fluted", "scalloped", "notched", "keyed", "lobed", "smooth", "beak", "faceted", "bar", "ball", "lit", "rounded", "crossfader", "stick", "pad"}
 	marks    = []string{"", "line", "dot", "pip", "tab", "stripe", "bar", "ridge", "lug", "triangle", "none"}
-	sockets  = []string{"", "din", "din-ring", "6.35", "rca", "xlr", "combo", "bnc", "usb-b", "usb-c"}
+	sockets  = []string{"", "din", "din-ring", "6.35", "rca", "xlr", "combo", "bnc", "usb-a", "usb-b", "usb-c", "usb-mini", "usb-micro", "hdmi", "toslink"}
 	portNuts = []string{"", "hex", "slotted", "round"}
 	drives   = []string{"", "slot", "hex"}
 )

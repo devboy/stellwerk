@@ -185,6 +185,27 @@
       "diameterMm": 8.6,
       "nut": "hex",
       "turnDeg": 10
+    },
+    {
+      "id": "usb",
+      "label": "USB to computer",
+      "xMm": 17,
+      "yMm": 15.55,
+      "direction": "both",
+      "signal": "USB",
+      "diameterMm": 12,
+      "socket": "usb-b"
+    },
+    {
+      "id": "usbHost",
+      "label": "USB host",
+      "xMm": 35.75,
+      "yMm": 16.3,
+      "direction": "both",
+      "signal": "USB",
+      "diameterMm": 14.9,
+      "socket": "usb-a",
+      "color": "#3a3d40"
     }
   ],
   "controls": [

@@ -4,8 +4,6 @@
    "panel": "#17191c",
    "ink": "#d9dbdc",
    "screw": "#3a3c40",
-   "metal": "#a9adb3",
-   "socket": "#222428",
    "hole": "#07080a",
    "white": "#efefea",
    "finish": "powder"
@@ -168,76 +166,8 @@
    ],
    "color": "$hole"
   },
-  {
-   "box": [
-    6,
-    23.8,
-    10.8,
-    12
-   ],
-   "fill": "$metal",
-   "radius": 0.5
-  },
-  {
-   "box": [
-    7.2,
-    24.9,
-    8.4,
-    9.8
-   ],
-   "fill": "$hole",
-   "radius": 0.4
-  },
-  {
-   "box": [
-    9.3,
-    28,
-    4.2,
-    5
-   ],
-   "fill": "$screw",
-   "radius": 0.3
-  },
-  {
-   "box": [
-    5.8,
-    37.9,
-    10.4,
-    10
-   ],
-   "fill": "$socket",
-   "radius": 0.5
-  },
-  {
-   "box": [
-    7.6,
-    39.8,
-    6,
-    6.2
-   ],
-   "fill": "$hole",
-   "radius": 0.8
-  },
-  {
-   "box": [
-    5.8,
-    52.6,
-    10.4,
-    10
-   ],
-   "fill": "$socket",
-   "radius": 0.5
-  },
-  {
-   "box": [
-    7,
-    54,
-    8,
-    7.2
-   ],
-   "fill": "$white",
-   "radius": 0.8
-  }
+  { "socket": "toslink", "at": [11, 42.9], "width": 10.2, "turn": 90 },
+  { "socket": "toslink", "at": [11, 57.6], "width": 10.2, "color": "$white", "turn": 90 }
  ],
  "type": {
   "all": {

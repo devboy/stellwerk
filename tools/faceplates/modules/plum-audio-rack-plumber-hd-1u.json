@@ -6,9 +6,7 @@
       "block": "#56575f",
       "lamp": "#6d6e72",
       "lcd": "#d9dbe0",
-      "finish": "brushed",
-      "metal": "#9a9c9f",
-      "hole": "#111114"
+      "finish": "brushed"
     },
     "plum-audio/rack-plumber-hd-1u/black": {
       "panel": "#1f1f21",
@@ -16,9 +14,7 @@
       "block": "#cfd2d8",
       "lamp": "#6d6e72",
       "lcd": "#d9dbe0",
-      "finish": "powder",
-      "metal": "#8b8d90",
-      "hole": "#050506"
+      "finish": "powder"
     }
   },
   "screwStyle": "slot",
@@ -202,28 +198,6 @@
       "rotate": -90
     },
     {
-      "box": [
-        121.4,
-        11.7,
-        6.0,
-        16.2
-      ],
-      "fill": "$metal",
-      "radius": 1.0,
-      "free": true
-    },
-    {
-      "box": [
-        122.9,
-        13.4,
-        2.6,
-        12.8
-      ],
-      "fill": "$hole",
-      "radius": 0.6,
-      "free": true
-    },
-    {
       "text": "STEREO",
       "at": [
         105.0,
@@ -231,6 +205,7 @@
       ],
       "cap": 1.6,
       "length": 7.4
-    }
+    },
+    { "socket": "hdmi", "at": [124.4, 19.8], "width": 16, "turn": 270 }
   ]
 }

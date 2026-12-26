@@ -89,7 +89,8 @@
       "direction": "out",
       "signal": "audio",
       "diameterMm": 12.4,
-      "nut": "hex"
+      "nut": "hex",
+      "socket": "6.35"
     }
   ],
   "controls": [

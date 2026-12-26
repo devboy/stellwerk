@@ -50,6 +50,26 @@
       "signal": "I2C",
       "diameterMm": 9.04,
       "nut": "hex"
+    },
+    {
+      "id": "usbHost",
+      "label": "USB host",
+      "xMm": 13,
+      "yMm": 22.85,
+      "direction": "both",
+      "signal": "USB",
+      "diameterMm": 14.4,
+      "socket": "usb-a"
+    },
+    {
+      "id": "usb",
+      "label": "USB device",
+      "xMm": 13.1,
+      "yMm": 35.9,
+      "direction": "both",
+      "signal": "USB",
+      "diameterMm": 12.2,
+      "socket": "usb-b"
     }
   ],
   "controls": [

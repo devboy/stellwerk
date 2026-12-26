@@ -34,7 +34,19 @@
       "diameterMm": 5.5
     }
   ],
-  "ports": [],
+  "ports": [
+    {
+      "id": "usb",
+      "label": "USB",
+      "xMm": 5.05,
+      "yMm": 19.6,
+      "direction": "both",
+      "signal": "USB",
+      "diameterMm": 7.8,
+      "socket": "usb-micro",
+      "turnDeg": 90
+    }
+  ],
   "controls": [],
   "sources": [
     {

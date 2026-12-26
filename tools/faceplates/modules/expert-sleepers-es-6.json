@@ -7,7 +7,8 @@
    "socket": "#2c2e33",
    "white": "#e9e9e4",
    "metal": "#b9bcc0",
-   "finish": "brushed"
+   "finish": "brushed",
+   "turn": 90
   }
  },
  "maker": "",
@@ -114,26 +115,6 @@
    "length": 2.2
   },
   {
-   "box": [
-    5.9,
-    95.4,
-    11,
-    10.8
-   ],
-   "fill": "$socket",
-   "radius": 0.6
-  },
-  {
-   "box": [
-    7.7,
-    97.4,
-    7.2,
-    7
-   ],
-   "fill": "$white",
-   "radius": 0.7
-  },
-  {
    "dot": [
     9.8,
     110.5
@@ -175,7 +156,8 @@
    ],
    "cap": 2.1,
    "length": 8
-  }
+  },
+  { "socket": "toslink", "at": [11.35, 100.85], "width": 11, "color": "$white", "turn": 90 }
  ],
  "type": {
   "all": {

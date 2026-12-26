@@ -62,7 +62,8 @@ function hits(box, part) {
   const [halfWidth, halfHeight] = reach(part);
   if (part.slot) return hitsSlot(box, part);
   if (part.shape === 'toggle' && hitsLever(box, part)) return true;
-  if (part.key)
+  // A key or a flat socket is not round: its box is what is in the way.
+  if (part.key || halfWidth !== halfHeight)
     return meet(
       box,
       { x0: part.x - halfWidth, x1: part.x + halfWidth, y0: part.y - halfHeight, y1: part.y + halfHeight },

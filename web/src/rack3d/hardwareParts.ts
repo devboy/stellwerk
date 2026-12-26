@@ -1,5 +1,6 @@
 import type { Control, Definition, Instance, Keycap, Port, Skirt } from '../generated/contracts.ts';
 import { concentricControlRings } from '../hardware/concentricControls.ts';
+import { FLAT_SOCKETS, XLR_CONTACTS } from '../hardware/socketShapes.ts';
 import {
   anchorOutlines,
   keycapCornerMm,
@@ -262,18 +263,20 @@ function dinParts(x: number, y: number, diameter: number, { color, socket, turnD
   ];
 }
 
-/** Where the three pins or holes of an XLR socket sit, its key being at the top. */
-const XLR_PINS = [60, 180, 300];
-
 /** An XLR socket: a wide ring around an insert with pins in an output and holes in an input; "combo" takes a quarter-inch plug too. */
 function xlrParts(
   x: number,
   y: number,
   diameter: number,
-  { color = '#17181a', direction, socket }: Port,
+  { color = '#17181a', direction, socket, turnDeg = 0 }: Port,
 ): HardwarePart[] {
   const input = direction !== 'out',
     top = PANEL_FRONT_Z + NUT_HEIGHT * 0.8;
+  /** A spot `share` of the diameter from the middle, at a clock angle from the key. */
+  const at = (degrees: number, share: number) => {
+    const angle = ((degrees + turnDeg) * Math.PI) / 180;
+    return [x + Math.sin(angle) * diameter * share, y + Math.cos(angle) * diameter * share] as const;
+  };
   return [
     {
       shape: 'hoop',
@@ -291,18 +294,18 @@ function xlrParts(
     {
       shape: 'box',
       finish: input ? 'bore' : 'steel',
-      position: [x, y + diameter * 0.35, input ? top : PANEL_FRONT_Z + 0.2],
+      position: [...at(0, 0.35), input ? top : PANEL_FRONT_Z + 0.2],
       scale: [diameter * 0.12, diameter * 0.08, 0.1],
+      turn: (-turnDeg * Math.PI) / 180,
     },
-    ...XLR_PINS.map((degrees): HardwarePart => {
-      const angle = (degrees * Math.PI) / 180,
-        at = [x + Math.sin(angle) * diameter * 0.23, y + Math.cos(angle) * diameter * 0.23] as const;
+    ...XLR_CONTACTS[socket === 'combo' ? 'combo' : 'xlr'].map((degrees): HardwarePart => {
+      const spot = at(degrees, 0.23);
       return input
-        ? { shape: 'disc', finish: 'bore', position: [...at, top + 0.03], scale: [diameter * 0.1, diameter * 0.1, 1] }
+        ? { shape: 'disc', finish: 'bore', position: [...spot, top + 0.03], scale: [diameter * 0.1, diameter * 0.1, 1] }
         : {
             shape: 'button',
             finish: 'nickel',
-            position: [...at, PANEL_FRONT_Z],
+            position: [...spot, PANEL_FRONT_Z],
             scale: [diameter * 0.1, diameter * 0.1, NUT_HEIGHT * 0.9],
           };
     }),
@@ -344,26 +347,46 @@ function rcaParts(x: number, y: number, diameter: number, { color = '#e9e9e6' }:
   ];
 }
 
-/** A USB socket: the shell, its hole and the tongue in it; the diameter is its width. */
-function usbParts(x: number, y: number, width: number, { socket }: Port): HardwarePart[] {
-  const flat = socket === 'usb-c',
-    shape = flat ? 'button' : 'box';
+/** A USB or HDMI socket, lying unless turned: its shell, the hole and the tongue; the diameter is its width. */
+function flatParts(x: number, y: number, width: number, { socket, color, turnDeg = 0 }: Port): HardwarePart[] {
+  const form = FLAT_SOCKETS[socket!]!,
+    angle = (turnDeg * Math.PI) / 180,
+    round = form.outline === 'oval';
   const piece = (
     across: number,
     along: number,
+    down: number,
     base: number,
     rise: number,
     made: Pick<HardwarePart, 'finish' | 'color'>,
   ): HardwarePart => ({
-    shape,
+    shape: round ? 'button' : 'box',
     ...made,
-    position: [x, y, PANEL_FRONT_Z + base],
+    position: [x - Math.sin(angle) * width * down, y - Math.cos(angle) * width * down, PANEL_FRONT_Z + base],
     scale: [width * across, width * along, rise],
+    turn: -angle,
   });
   return [
-    piece(1, flat ? 0.36 : 0.88, 0, 0.8, { finish: 'steel' }),
-    piece(flat ? 0.9 : 0.72, flat ? 0.27 : 0.66, 0.8, 0.02, { finish: 'bore' }),
-    piece(flat ? 0.66 : 0.43, flat ? 0.08 : 0.26, 0.8, 0.05, { finish: 'plastic', color: flat ? 0x3a3d40 : 0xd9d9d4 }),
+    piece(1, form.height, 0, 0, 0.8, { finish: 'steel' }),
+    piece(...form.hole, 0, 0.8, 0.02, { finish: 'bore' }),
+    piece(...form.tongue, 0.8, 0.05, { finish: 'plastic', color: colorValue(color ?? form.color) }),
+  ];
+}
+
+/** An optical socket: a square black body and the door that closes its hole, in `color` where a cap sits in it. */
+function toslinkParts(x: number, y: number, width: number, { color, turnDeg = 0 }: Port): HardwarePart[] {
+  const form = FLAT_SOCKETS.toslink!;
+  const piece = (side: number, base: number, rise: number, made: Pick<HardwarePart, 'finish' | 'color'>) => ({
+    shape: 'box' as const,
+    ...made,
+    position: [x, y, PANEL_FRONT_Z + base] as const,
+    scale: [width * side, width * side, rise] as const,
+    turn: (-turnDeg * Math.PI) / 180,
+  });
+  return [
+    piece(1, 0, 1.6, { finish: 'plastic', color: colorValue(form.body!) }),
+    piece(form.hole[0], 1.6, 0.02, { finish: 'bore' }),
+    piece(form.tongue[0], 1.6, 0.1, { finish: 'plastic', color: colorValue(color ?? form.color) }),
   ];
 }
 
@@ -375,8 +398,8 @@ const SOCKET_PARTS: Record<string, typeof jackParts> = {
   combo: xlrParts,
   rca: rcaParts,
   bnc: bncParts,
-  'usb-b': usbParts,
-  'usb-c': usbParts,
+  ...Object.fromEntries(Object.keys(FLAT_SOCKETS).map(socket => [socket, flatParts])),
+  toslink: toslinkParts,
 };
 
 /** How far a socket stands out where that is more than a nut. */

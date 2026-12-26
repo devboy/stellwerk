@@ -1,4 +1,6 @@
 // The printed layer: labels, the lines and frames that explain what belongs together, and dials around controls.
+import { socketReach } from '../../web/src/hardware/socketShapes.ts';
+import { drawSocket } from './sockets.mjs';
 import { fill, captures, reach } from './model.mjs';
 import { icon } from './icons.mjs';
 import { flecks } from './material.mjs';
@@ -370,6 +372,14 @@ const DRAW = {
       icon(mark.icon, at, { size, color: mark.color ?? plate.panel.ink, weight: mark.weight, rotate: mark.rotate }),
     );
     out.signs.push({ x0: at[0] - size / 2, x1: at[0] + size / 2, y0: at[1] - size / 2, y1: at[1] + size / 2 });
+  },
+  /** A socket no patch cable goes into, such as one for a memory stick: drawn like a jack's, but part of the panel. */
+  socket(plate, mark, out) {
+    const [x, y] = point(plate, mark.at),
+      part = { x, y, d: mark.width, socket: mark.socket, turn: mark.turn, color: mark.color };
+    const [halfWidth, halfHeight] = socketReach(part);
+    out.svg.push(drawSocket(part));
+    out.signs.push({ x0: x - halfWidth, x1: x + halfWidth, y0: y - halfHeight, y1: y + halfHeight });
   },
   dot(plate, mark, out) {
     const [x, y] = point(plate, mark.dot);

@@ -22,6 +22,9 @@ export const rect = (x, y, width, height, attributes) => el('rect', { x, y, widt
 export const path = (d, attributes) => el('path', { d, ...attributes });
 export const group = (children, attributes) => el('g', attributes, children);
 
+/** The corners of a path, for after its `M`, unrounded. */
+export const spots = points => points.map(spot => spot.join(' ')).join('L');
+
 export const line = points => points.map(([x, y], index) => `${index ? 'L' : 'M'}${number(x)} ${number(y)}`).join('');
 
 /** A polyline whose corners are rounded by up to `radius`. */

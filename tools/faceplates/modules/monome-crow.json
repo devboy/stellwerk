@@ -46,18 +46,6 @@
    "color": "$groove",
    "fill": "$field",
    "radius": 0.4
-  },
-  {
-   "box": [
-    2.83,
-    107.77,
-    3.77,
-    7.38
-   ],
-   "free": true,
-   "color": "#8d8e92",
-   "fill": "#09090a",
-   "radius": 0.4
   }
  ]
 }

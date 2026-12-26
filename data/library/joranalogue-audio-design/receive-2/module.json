@@ -59,7 +59,7 @@
       "direction": "in",
       "signal": "audio",
       "diameterMm": 22,
-      "nut": "round"
+      "socket": "combo"
     },
     {
       "id": "inB",
@@ -69,7 +69,7 @@
       "direction": "in",
       "signal": "audio",
       "diameterMm": 22,
-      "nut": "round"
+      "socket": "combo"
     }
   ],
   "controls": [

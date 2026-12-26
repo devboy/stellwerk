@@ -78,6 +78,17 @@
       "signal": "gate",
       "diameterMm": 8.6, "nut": "round",
       "color": "#141416"
+    },
+    {
+      "id": "usb",
+      "label": "USB",
+      "xMm": 15.3,
+      "yMm": 25,
+      "direction": "both",
+      "signal": "USB",
+      "diameterMm": 11.8,
+      "socket": "usb-b",
+      "color": "#3a3d40"
     }
   ],
   "controls": [

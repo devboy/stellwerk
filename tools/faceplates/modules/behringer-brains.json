@@ -1,5 +1,5 @@
 {
-  "variants": {"behringer/brains":{"panel":"#141416","ink":"#f4f4f4","red":"#c22530","green":"#168a66","grey":"#b9babc","lamp":"#9bf03a","off":"#55575a","usbShell":"#b9bbbd","usbHole":"#17181a","usbTongue":"#3b3d40","finish":"satin"}},
+  "variants": {"behringer/brains":{"panel":"#141416","ink":"#f4f4f4","red":"#c22530","green":"#168a66","grey":"#b9babc","lamp":"#9bf03a","off":"#55575a","finish":"satin"}},
   "maker": "behringer",
   "title": {"text":"BRAINS","at":[40.64,5.38],"cap":2.95,"length":24.01,"weight":700},
   "sign": {"at":[40.64,125.16],"cap":3.1,"length":17.21,"weight":500},
@@ -86,8 +86,6 @@
     {"line":[[9.57,8.47],[10.45,7.59],[11.25,7.59]],"color":"$grey"},
     {"line":[[10.28,8.47],[10.98,9.27],[11.69,9.27]],"color":"$grey"},
     {"dot":[8.42,8.47],"r":0.6,"color":"$grey"},
-    {"box":[4.27,11.3,11.92,10.86],"fill":"$usbShell","color":"$usbShell","radius":0.6},
-    {"box":[5.6,12.45,9.27,8.39],"fill":"$usbHole","color":"$usbHole","radius":1.2},
-    {"box":[7.36,15.36,5.83,3.0],"fill":"$usbTongue","color":"$usbTongue","radius":0.3}
+    { "socket": "usb-b", "at": [10.23, 16.73], "width": 11.9, "color": "#3a3d40" }
   ]
 }

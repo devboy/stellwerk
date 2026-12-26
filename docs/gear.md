@@ -53,15 +53,16 @@ The top is as deep as its slope is long, so measure along it. The sides take the
 on the whole device, for a cable and a setting name it without its side. Only what a patch cable, a MIDI cable or a USB
 cable goes into is a port. Power sockets, card slots and vents are drawn (see below). Sockets:
 
-| `socket`          | what                                                | `diameterMm`                      |
-| ----------------- | --------------------------------------------------- | --------------------------------- |
-| none              | 3.5 mm                                              | the nut                           |
-| `6.35`            | quarter-inch                                        | the nut or ring                   |
-| `din`, `din-ring` | five-pin, on a flange with screws or in a plain ring | the flange or ring                |
-| `xlr`             | three pins in an output, three holes in an input    | the ring                          |
-| `combo`           | XLR and quarter-inch in one                         | the ring                          |
-| `rca`             | phono, `color` its insulator                        | the shell, usually 8.3            |
-| `usb-b`, `usb-c`  |                                                     | its width, usually 12 and 9       |
+| `socket`                                           | what                                                 | `diameterMm`                     |
+| -------------------------------------------------- | ---------------------------------------------------- | -------------------------------- |
+| none                                               | 3.5 mm                                               | the nut                          |
+| `6.35`                                             | quarter-inch                                         | the nut or ring                  |
+| `din`, `din-ring`                                  | five-pin, on a flange with screws or in a plain ring | the flange or ring               |
+| `xlr`                                              | three pins in an output, three holes in an input     | the ring                         |
+| `combo`                                            | XLR and quarter-inch in one                          | the ring                         |
+| `rca`                                              | phono, `color` its insulator                         | the shell, usually 8.3           |
+| `usb-a`, `usb-b`, `usb-c`, `usb-mini`, `usb-micro` | `color` its tongue, where it is not the usual one      | its width: about 14, 12, 9, 8, 8 |
+| `hdmi`, `toslink`                                  | HDMI of any size; an optical socket                  | its width, about 15 and 10       |
 
 Controls that gear has and modules rarely do:
 
