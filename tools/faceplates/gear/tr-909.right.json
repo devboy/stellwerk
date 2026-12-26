@@ -1,0 +1,44 @@
+{
+  "variants": {
+    "roland/tr-909.right": {
+      "panel": "#9a937c",
+      "ink": "#26272b",
+      "cheek": "#9a937c",
+      "lower": "#a7a391",
+      "seam": "#6d6858",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "print": [
+    {
+      "shape": [
+        [22, 93],
+        [277, 56],
+        [277, 80],
+        [253, 95],
+        [26, 95]
+      ],
+      "fill": "$lower"
+    },
+    {
+      "shape": [
+        [0, 48],
+        [277, 0],
+        [277, 56],
+        [22, 93],
+        [0, 71]
+      ],
+      "fill": "$cheek"
+    },
+    {
+      "line": [
+        [22, 93],
+        [277, 56]
+      ],
+      "color": "$seam",
+      "weight": 0.5
+    }
+  ]
+}
