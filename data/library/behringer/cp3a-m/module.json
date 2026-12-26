@@ -1,0 +1,303 @@
+{
+  "id": "behringer/cp3a-m",
+  "manufacturer": "Behringer",
+  "model": "CP3A-M Mixer",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "A four-channel mixer with a master gain, outputs in both polarities and two passive multiples. A compact way to sum audio or control voltages and to split signals.",
+  "does": [
+    "mixer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.behringer.com/en/products/0720-AAQ",
+    "label": "Behringer product page: \"14 HP, 30 mA +12 V, 30 mA -12 V\""
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "INPUTS 1",
+      "xMm": 35.56,
+      "yMm": 28.03,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#141416"
+    },
+    {
+      "id": "in2",
+      "label": "INPUTS 2",
+      "xMm": 35.56,
+      "yMm": 54.74,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#141416"
+    },
+    {
+      "id": "in3",
+      "label": "INPUTS 3",
+      "xMm": 35.56,
+      "yMm": 81.38,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#141416"
+    },
+    {
+      "id": "in4",
+      "label": "INPUTS 4",
+      "xMm": 35.56,
+      "yMm": 108.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#141416"
+    },
+    {
+      "id": "mult1a",
+      "label": "MULTIPLE 1 socket A",
+      "xMm": 48.26,
+      "yMm": 48.93,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "color": "#141416"
+    },
+    {
+      "id": "mult1b",
+      "label": "MULTIPLE 1 socket B",
+      "xMm": 60.97,
+      "yMm": 48.93,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "color": "#141416"
+    },
+    {
+      "id": "mult1c",
+      "label": "MULTIPLE 1 socket C",
+      "xMm": 48.26,
+      "yMm": 60.4,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "color": "#141416"
+    },
+    {
+      "id": "mult1d",
+      "label": "MULTIPLE 1 socket D",
+      "xMm": 60.97,
+      "yMm": 60.4,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "color": "#141416"
+    },
+    {
+      "id": "mult2a",
+      "label": "MULTIPLE 2 socket A",
+      "xMm": 48.26,
+      "yMm": 75.64,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "color": "#141416"
+    },
+    {
+      "id": "mult2b",
+      "label": "MULTIPLE 2 socket B",
+      "xMm": 60.97,
+      "yMm": 75.64,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "color": "#141416"
+    },
+    {
+      "id": "mult2c",
+      "label": "MULTIPLE 2 socket C",
+      "xMm": 48.26,
+      "yMm": 87.03,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "color": "#141416"
+    },
+    {
+      "id": "mult2d",
+      "label": "MULTIPLE 2 socket D",
+      "xMm": 60.97,
+      "yMm": 87.03,
+      "direction": "both",
+      "diameterMm": 8.6,
+      "color": "#141416"
+    },
+    {
+      "id": "outPlus1",
+      "label": "OUTPUTS + (left)",
+      "xMm": 48.26,
+      "yMm": 102.28,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#141416"
+    },
+    {
+      "id": "outPlus2",
+      "label": "OUTPUTS + (right)",
+      "xMm": 60.97,
+      "yMm": 102.28,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#141416"
+    },
+    {
+      "id": "outMinus1",
+      "label": "OUTPUTS − (left)",
+      "xMm": 48.26,
+      "yMm": 113.75,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#141416"
+    },
+    {
+      "id": "outMinus2",
+      "label": "OUTPUTS − (right)",
+      "xMm": 60.97,
+      "yMm": 113.75,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.6,
+      "color": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain1",
+      "label": "input 1 gain",
+      "xMm": 16.46,
+      "yMm": 28.03,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.66,
+      "mark": "dot",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "gain2",
+      "label": "input 2 gain",
+      "xMm": 16.46,
+      "yMm": 54.74,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.66,
+      "mark": "dot",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "gain3",
+      "label": "input 3 gain",
+      "xMm": 16.46,
+      "yMm": 81.38,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.66,
+      "mark": "dot",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "gain4",
+      "label": "input 4 gain",
+      "xMm": 16.46,
+      "yMm": 108.1,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.66,
+      "mark": "dot",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "masterGain",
+      "label": "MASTER GAIN",
+      "xMm": 54.57,
+      "yMm": 28.03,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 13.6,
+      "color": "#c3c5c7",
+      "capFinish": "metal",
+      "bodyColor": "#17181a",
+      "grip": "scalloped",
+      "flutes": 8,
+      "faceShare": 0.66,
+      "mark": "dot",
+      "markColor": "#f4f4f4"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-AAQ",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/e0f5b44695a54da2b02ca1eee7741112/QSG_BE_0720-AAQ_CP3A-M%20MIXER_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.61,
+      "y": 2.87
+    },
+    {
+      "x": 63.42,
+      "y": 2.87
+    },
+    {
+      "x": 7.61,
+      "y": 125.39
+    },
+    {
+      "x": 63.42,
+      "y": 125.39
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "id": "intellijel/polaris",
+  "manufacturer": "Intellijel",
+  "model": "Polaris",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Analog multimode filter with fixed low, band and high pass outputs and a fourth output whose response is chosen with buttons. It suits everything from gentle tone shaping to resonant and phasing sounds.",
+  "does": [
+    "filter"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 56,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/polaris_manual_2018.09.13.pdf",
+    "label": "Maker manual, specifications: 60 mA @ +12V, 56 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 7.41,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "qCv",
+      "label": "Q",
+      "xMm": 19.29,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fm1",
+      "label": "FM1",
+      "xMm": 31.34,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fm2",
+      "label": "FM2",
+      "xMm": 43.14,
+      "yMm": 100.14,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "lp",
+      "label": "LP",
+      "xMm": 7.16,
+      "yMm": 113.34,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "bp",
+      "label": "BP",
+      "xMm": 19.29,
+      "yMm": 113.34,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "hp",
+      "label": "HP",
+      "xMm": 31.34,
+      "yMm": 113.34,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "multi",
+      "label": "MULTI",
+      "xMm": 43.3,
+      "yMm": 113.34,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "mode",
+      "label": "MODE",
+      "xMm": 6.51,
+      "yMm": 13.36,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.3,
+      "color": "#f6f6f2",
+      "bezel": "#8a8c92"
+    },
+    {
+      "id": "type",
+      "label": "TYPE",
+      "xMm": 16.42,
+      "yMm": 13.36,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.3,
+      "color": "#f6f6f2",
+      "bezel": "#8a8c92"
+    },
+    {
+      "id": "cutoff",
+      "label": "CUTOFF",
+      "xMm": 36.34,
+      "yMm": 23.44,
+      "kind": "knob",
+      "diameterMm": 18.6,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "drive",
+      "label": "IN",
+      "xMm": 11.51,
+      "yMm": 51.22,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "q",
+      "label": "Q",
+      "xMm": 39.29,
+      "yMm": 51.22,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "qAtt",
+      "label": "Q CV amount",
+      "xMm": 25.44,
+      "yMm": 59.99,
+      "kind": "knob",
+      "diameterMm": 7,
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "distort",
+      "label": "MULTI distortion",
+      "xMm": 25.36,
+      "yMm": 77.36,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "diameterMm": 4,
+      "collar": "#dd8a6c"
+    },
+    {
+      "id": "fm1Amount",
+      "label": "FM1",
+      "xMm": 11.26,
+      "yMm": 79.33,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "fm2Amount",
+      "label": "FM2",
+      "xMm": 39.21,
+      "yMm": 79.49,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.69,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/polaris/",
+      "label": "Maker product page: width, depth, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/polaris_manual_2018.09.13.pdf",
+      "label": "Maker manual: names, directions, filter modes, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

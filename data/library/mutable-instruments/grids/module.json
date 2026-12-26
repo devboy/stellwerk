@@ -1,0 +1,326 @@
+{
+  "id": "mutable-instruments/grids",
+  "manufacturer": "Mutable Instruments",
+  "model": "Grids",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Three-channel drum pattern generator that moves through a map of rhythms and lets knobs and voltages set how busy each part is. It drives percussion voices with triggers or gates from its own clock or an external one.",
+  "does": [
+    "sequencer",
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 1,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/grids/manual/",
+    "label": "Maker manual, power: 25mA on the +12V rail and 1mA on the -12V rail."
+  },
+  "ports": [
+    {
+      "id": "clockIn",
+      "label": "CLOCK",
+      "xMm": 9.35,
+      "yMm": 20.8,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "resetIn",
+      "label": "RESET",
+      "xMm": 9.35,
+      "yMm": 42.7,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "mapXCv",
+      "label": "MAP X",
+      "xMm": 9.35,
+      "yMm": 64.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "mapYCv",
+      "label": "MAP Y",
+      "xMm": 9.35,
+      "yMm": 85.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "chaosCv",
+      "label": "CHAOS",
+      "xMm": 9.35,
+      "yMm": 107.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fill1Cv",
+      "label": "FILL 1",
+      "xMm": 48,
+      "yMm": 87.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fill2Cv",
+      "label": "FILL 2",
+      "xMm": 60.15,
+      "yMm": 87.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fill3Cv",
+      "label": "FILL 3",
+      "xMm": 72.3,
+      "yMm": 87.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trig1",
+      "label": "TRIG 1",
+      "xMm": 48,
+      "yMm": 99.2,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trig2",
+      "label": "TRIG 2",
+      "xMm": 60.15,
+      "yMm": 99.2,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trig3",
+      "label": "TRIG 3",
+      "xMm": 72.3,
+      "yMm": 99.2,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "acc1",
+      "label": "ACC 1",
+      "xMm": 48,
+      "yMm": 111.4,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "acc2",
+      "label": "ACC 2",
+      "xMm": 60.15,
+      "yMm": 111.4,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "acc3",
+      "label": "ACC 3",
+      "xMm": 72.3,
+      "yMm": 111.4,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "clock",
+      "label": "CLOCK",
+      "xMm": 24.05,
+      "yMm": 20.9,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#a3124c",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#a3124c",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "tap",
+      "label": "TAP (reset)",
+      "xMm": 23.75,
+      "yMm": 42.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8,
+      "color": "#f4f3ee",
+      "bezel": "#3a3a3c"
+    },
+    {
+      "id": "mapX",
+      "label": "MAP X",
+      "xMm": 23.95,
+      "yMm": 64.3,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "mapY",
+      "label": "MAP Y",
+      "xMm": 23.95,
+      "yMm": 85.8,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "chaos",
+      "label": "CHAOS",
+      "xMm": 23.95,
+      "yMm": 107.5,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "fill1",
+      "label": "FILL 1",
+      "xMm": 48,
+      "yMm": 20.9,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#00939b",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#00939b",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "fill2",
+      "label": "FILL 2",
+      "xMm": 60.15,
+      "yMm": 42.8,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#00939b",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#00939b",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "fill3",
+      "label": "FILL 3",
+      "xMm": 72.3,
+      "yMm": 64.4,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#00939b",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#00939b",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 74,
+      "y": 3
+    },
+    {
+      "x": 7.6,
+      "y": 125.5
+    },
+    {
+      "x": 74,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/grids/",
+      "label": "Maker documentation page, width and depth: 16HP, 25mm; front view picture used to place parts"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/grids/manual/",
+      "label": "Maker manual: controls, jacks, signal directions, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,212 @@
+{
+  "id": "divkid/mutes",
+  "manufacturer": "DivKid",
+  "model": "Mutes",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "Four muting channels with sprung three-way switches and inputs that cascade downwards, so one signal can feed several outputs. It suits dropping parts in and out by hand and throwing sends to effects.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/divkid_mutes_mk2/",
+    "label": "Befaco page for Mutes mk2: +12V:40mA, -12V:15mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 5.4,
+      "yMm": 74.3,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "color": "#0b0b0c",
+      "nut": "slotted"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 5.4,
+      "yMm": 87.8,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "color": "#0b0b0c",
+      "nut": "slotted"
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 5.4,
+      "yMm": 99.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "color": "#0b0b0c",
+      "nut": "slotted",
+      "turnDeg": -30
+    },
+    {
+      "id": "in4",
+      "label": "IN 4",
+      "xMm": 5.4,
+      "yMm": 113.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "color": "#0b0b0c",
+      "nut": "slotted"
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 15.3,
+      "yMm": 74.3,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "color": "#b81f28",
+      "nut": "slotted",
+      "turnDeg": -30
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 15.3,
+      "yMm": 87.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "color": "#b81f28",
+      "nut": "slotted"
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 15.3,
+      "yMm": 99.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "color": "#b81f28",
+      "nut": "slotted",
+      "turnDeg": -30
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 15.3,
+      "yMm": 113.6,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 9.0,
+      "color": "#b81f28",
+      "nut": "slotted",
+      "turnDeg": 90
+    }
+  ],
+  "controls": [
+    {
+      "id": "mute1",
+      "label": "1",
+      "xMm": 10.0,
+      "yMm": 13.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "MOMENTARY",
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "axis": "horizontal",
+      "diameterMm": 6.6,
+      "collar": "#0d0d0e"
+    },
+    {
+      "id": "mute2",
+      "label": "2",
+      "xMm": 10.0,
+      "yMm": 28.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "MOMENTARY",
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "axis": "horizontal",
+      "diameterMm": 6.6,
+      "collar": "#0d0d0e"
+    },
+    {
+      "id": "mute3",
+      "label": "3",
+      "xMm": 10.0,
+      "yMm": 43.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "MOMENTARY",
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "axis": "horizontal",
+      "diameterMm": 6.6,
+      "collar": "#0d0d0e"
+    },
+    {
+      "id": "mute4",
+      "label": "4",
+      "xMm": 10.0,
+      "yMm": 59.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "MOMENTARY",
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "axis": "horizontal",
+      "diameterMm": 6.6,
+      "collar": "#0d0d0e"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.2,
+      "y": 3
+    },
+    {
+      "x": 7.2,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/divkid_mutes_mk2/",
+      "label": "Befaco page: depth (assembled), current, switch positions, front picture"
+    },
+    {
+      "url": "https://divkidvideo.com/mutes/",
+      "label": "DivKid page: routing and normalling"
+    },
+    {
+      "url": "https://www.befaco.org/docs/Mutes/Mutes_mk2_Assembly_Manual.pdf",
+      "label": "Befaco assembly guide: switches, jacks, LEDs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

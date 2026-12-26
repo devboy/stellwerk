@@ -46,7 +46,8 @@
       "sleeveColor": "#141416",
       "nut": "hex",
       "turnDeg": 30,
-      "nutColor": "#1b1b1e"
+      "nutColor": "#1b1b1e",
+      "socket": "6.35"
     },
     {
       "id": "audioOut1",

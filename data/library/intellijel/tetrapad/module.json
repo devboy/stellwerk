@@ -1,0 +1,261 @@
+{
+  "id": "intellijel/tetrapad",
+  "manufacturer": "Intellijel",
+  "model": "Tetrapad",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 19,
+  "description": "Four pressure and position sensitive touch strips with LED meters and eight outputs whose jobs are set by switchable modes. It serves as a hand controller for faders, gates, notes or chords.",
+  "does": [
+    "connection",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 130,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/tetrapad_manual_v3.1_2021.07.01.pdf",
+    "label": "Maker manual, specifications: 130 mA @ +12V, 15 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 8.84,
+      "yMm": 14.83,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 20.81,
+      "yMm": 14.83,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 32.85,
+      "yMm": 14.83,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 44.98,
+      "yMm": 14.83,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out5",
+      "label": "OUT 5",
+      "xMm": 56.78,
+      "yMm": 14.83,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out6",
+      "label": "OUT 6",
+      "xMm": 68.75,
+      "yMm": 14.83,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out7",
+      "label": "OUT 7",
+      "xMm": 80.71,
+      "yMm": 14.83,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out8",
+      "label": "OUT 8",
+      "xMm": 92.68,
+      "yMm": 14.83,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "encoder1",
+      "label": "Encoder 1",
+      "xMm": 12.94,
+      "yMm": 35.81,
+      "kind": "encoder",
+      "mark": "none",
+      "diameterMm": 14,
+      "color": "#222327",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.74
+    },
+    {
+      "id": "encoder2",
+      "label": "Encoder 2",
+      "xMm": 38.1,
+      "yMm": 35.81,
+      "kind": "encoder",
+      "mark": "none",
+      "diameterMm": 14,
+      "color": "#222327",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.74
+    },
+    {
+      "id": "encoder3",
+      "label": "Encoder 3",
+      "xMm": 63.09,
+      "yMm": 35.81,
+      "kind": "encoder",
+      "mark": "none",
+      "diameterMm": 14,
+      "color": "#222327",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.74
+    },
+    {
+      "id": "encoder4",
+      "label": "Encoder 4",
+      "xMm": 88.25,
+      "yMm": 35.81,
+      "kind": "encoder",
+      "mark": "none",
+      "diameterMm": 14,
+      "color": "#222327",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.74
+    },
+    {
+      "id": "edit",
+      "label": "EDIT",
+      "xMm": 50.72,
+      "yMm": 29.99,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f6f6f2",
+      "bezel": "#8a8c92"
+    },
+    {
+      "id": "shift",
+      "label": "Shift",
+      "xMm": 50.8,
+      "yMm": 41.96,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#e0242c",
+      "bezel": "#3a3d48"
+    },
+    {
+      "id": "pad1",
+      "label": "Pad 1",
+      "xMm": 18.92,
+      "yMm": 81.62,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 18,
+      "color": "#161616",
+      "keycap": {
+        "widthMm": 21.2,
+        "heightMm": 61.8,
+        "flat": true
+      }
+    },
+    {
+      "id": "pad2",
+      "label": "Pad 2",
+      "xMm": 40.31,
+      "yMm": 81.62,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 18,
+      "color": "#161616",
+      "keycap": {
+        "widthMm": 21.2,
+        "heightMm": 61.8,
+        "flat": true
+      }
+    },
+    {
+      "id": "pad3",
+      "label": "Pad 3",
+      "xMm": 61.54,
+      "yMm": 81.62,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 18,
+      "color": "#161616",
+      "keycap": {
+        "widthMm": 21.2,
+        "heightMm": 61.8,
+        "flat": true
+      }
+    },
+    {
+      "id": "pad4",
+      "label": "Pad 4",
+      "xMm": 82.76,
+      "yMm": 81.62,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "diameterMm": 18,
+      "color": "#161616",
+      "keycap": {
+        "widthMm": 21.2,
+        "heightMm": 61.8,
+        "flat": true
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/tetrapad/",
+      "label": "Maker product page: width, depth, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/tetrapad_manual_v3.1_2021.07.01.pdf",
+      "label": "Maker manual 3.1: pads, encoders, buttons, outputs, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screwHeads": [
+    {
+      "x": 18.84,
+      "y": 117.11,
+      "diameterMm": 5.2
+    },
+    {
+      "x": 50.72,
+      "y": 117.11,
+      "diameterMm": 5.2
+    },
+    {
+      "x": 82.68,
+      "y": 117.11,
+      "diameterMm": 5.2
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "id": "make-noise/xoh",
+  "manufacturer": "Make Noise",
+  "model": "XOH",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "A stereo output module that mixes two channels with their own levels and sends the result to a line output pair and a headphone jack with volume control. It brings the modular safely down to line level.",
+  "does": [
+    "mixer",
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoisemusic.com/modules/xoh/",
+    "label": "Maker product page, specifications: Power: 40mA@ +12V 40mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "aL",
+      "label": "A L (Mono)",
+      "xMm": 6.94,
+      "yMm": 16.23,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "aR",
+      "label": "A R",
+      "xMm": 6.94,
+      "yMm": 29.09,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "bL",
+      "label": "B L (Mono)",
+      "xMm": 23.66,
+      "yMm": 16.23,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "bR",
+      "label": "B R",
+      "xMm": 23.66,
+      "yMm": 29.09,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "lineL",
+      "label": "Line Out L",
+      "xMm": 7.52,
+      "yMm": 77.03,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "lineR",
+      "label": "Line Out R",
+      "xMm": 23,
+      "yMm": 77.03,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "stOut",
+      "label": "St. Out",
+      "xMm": 21.61,
+      "yMm": 113.58,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "chALevel",
+      "label": "Ch A Level",
+      "xMm": 8.34,
+      "yMm": 43.52,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "chBLevel",
+      "label": "Ch B Level",
+      "xMm": 22.1,
+      "yMm": 50.07,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "volume",
+      "label": "Volume",
+      "xMm": 21.69,
+      "yMm": 97.52,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.76,
+      "y": 3
+    },
+    {
+      "x": 7.76,
+      "y": 125.39
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/xoh/",
+      "label": "Maker product page: width, depth, power, front picture"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/xoh/xoh-manual.pdf",
+      "label": "Maker manual: jacks, controls, ranges, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

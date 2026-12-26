@@ -1,0 +1,508 @@
+{
+  "id": "4ms-company/dual-looping-delay",
+  "manufacturer": "4ms Company",
+  "model": "Dual Looping Delay",
+  "variant": "",
+  "hp": 20,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Two-channel digital delay and looper that stays locked to a common clock, with reverse, hold and an effect send and return on each side. It suits rhythmic echoes, stereo delays and building loops in time with a patch.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 188,
+    "minus12Ma": 48,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "http://4mscompany.com/DLD/manual/DLD-manual-1.1c-v5.pdf",
+    "label": "Maker manual 1.1c: +12V 188mA max, -12V 48mA max (page agrees)"
+  },
+  "ports": [
+    {
+      "id": "ping",
+      "label": "Ping",
+      "xMm": 59.1,
+      "yMm": 14.6,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "loopA",
+      "label": "Loop A",
+      "xMm": 37,
+      "yMm": 28.7,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "clockOut",
+      "label": "Clock Out",
+      "xMm": 50.7,
+      "yMm": 32.6,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "loopB",
+      "label": "Loop B",
+      "xMm": 63.2,
+      "yMm": 28.7,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "inA",
+      "label": "In A",
+      "xMm": 7.9,
+      "yMm": 85.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "returnA",
+      "label": "Return A",
+      "xMm": 24.6,
+      "yMm": 85.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "reverseTrigA",
+      "label": "Reverse A",
+      "xMm": 43.5,
+      "yMm": 85.3,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "outA",
+      "label": "Out A",
+      "xMm": 7.9,
+      "yMm": 99,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "sendA",
+      "label": "Send A",
+      "xMm": 24.6,
+      "yMm": 99,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "holdTrigA",
+      "label": "Hold A",
+      "xMm": 43.5,
+      "yMm": 99,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "inB",
+      "label": "In B",
+      "xMm": 93.6,
+      "yMm": 85.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "returnB",
+      "label": "Return B",
+      "xMm": 77.8,
+      "yMm": 85.3,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "reverseTrigB",
+      "label": "Reverse B",
+      "xMm": 59,
+      "yMm": 85.3,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "outB",
+      "label": "Out B",
+      "xMm": 93.6,
+      "yMm": 99,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "sendB",
+      "label": "Send B",
+      "xMm": 77.8,
+      "yMm": 99,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "holdTrigB",
+      "label": "Hold B",
+      "xMm": 59,
+      "yMm": 99,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "timeCvA",
+      "label": "Time A",
+      "xMm": 7.7,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "timeCvB",
+      "label": "Time B",
+      "xMm": 94.1,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "feedbackCvA",
+      "label": "Feedback A",
+      "xMm": 24.8,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "feedbackCvB",
+      "label": "Feedback B",
+      "xMm": 77.1,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "delayFeedCvA",
+      "label": "Delay Feed A",
+      "xMm": 42.2,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "delayFeedCvB",
+      "label": "Delay Feed B",
+      "xMm": 59.2,
+      "yMm": 113.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "pingButton",
+      "label": "Ping",
+      "xMm": 43.6,
+      "yMm": 15,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8,
+      "color": "#e6e7e9",
+      "capFinish": "clear",
+      "bezel": "#bcbfc3"
+    },
+    {
+      "id": "timeA",
+      "label": "Time A",
+      "xMm": 10.8,
+      "yMm": 19.3,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "timeRangeA",
+      "label": "Time A range",
+      "xMm": 27.8,
+      "yMm": 18,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "1/8th",
+        "=",
+        "+16"
+      ],
+      "default": "=",
+      "diameterMm": 5
+    },
+    {
+      "id": "feedbackA",
+      "label": "Feedback A",
+      "xMm": 10.8,
+      "yMm": 42.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "delayFeedA",
+      "label": "Delay Feed A",
+      "xMm": 14.3,
+      "yMm": 65,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "mixA",
+      "label": "Mix A",
+      "xMm": 38.9,
+      "yMm": 63.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "reverseA",
+      "label": "Reverse A",
+      "xMm": 28,
+      "yMm": 43.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8,
+      "color": "#e6e7e9",
+      "capFinish": "clear",
+      "bezel": "#bcbfc3"
+    },
+    {
+      "id": "holdA",
+      "label": "Hold A",
+      "xMm": 41.4,
+      "yMm": 47.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8,
+      "color": "#e6e7e9",
+      "capFinish": "clear",
+      "bezel": "#bcbfc3"
+    },
+    {
+      "id": "timeB",
+      "label": "Time B",
+      "xMm": 90.7,
+      "yMm": 19.3,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 13,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "timeRangeB",
+      "label": "Time B range",
+      "xMm": 72.9,
+      "yMm": 18,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "1/8th",
+        "=",
+        "+16"
+      ],
+      "default": "=",
+      "diameterMm": 5
+    },
+    {
+      "id": "feedbackB",
+      "label": "Feedback B",
+      "xMm": 90.8,
+      "yMm": 42.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "delayFeedB",
+      "label": "Delay Feed B",
+      "xMm": 87.3,
+      "yMm": 65,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "mixB",
+      "label": "Mix B",
+      "xMm": 62.6,
+      "yMm": 63.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "reverseB",
+      "label": "Reverse B",
+      "xMm": 73.5,
+      "yMm": 43.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8,
+      "color": "#e6e7e9",
+      "capFinish": "clear",
+      "bezel": "#bcbfc3"
+    },
+    {
+      "id": "holdB",
+      "label": "Hold B",
+      "xMm": 60.1,
+      "yMm": 47.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8,
+      "color": "#e6e7e9",
+      "capFinish": "clear",
+      "bezel": "#bcbfc3"
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.3,
+      "y": 3.3
+    },
+    {
+      "x": 95.3,
+      "y": 3.3
+    },
+    {
+      "x": 6.3,
+      "y": 125.6
+    },
+    {
+      "x": 95.3,
+      "y": 125.6
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://4mscompany.com/p.php?c=5&p=709",
+      "label": "4ms product page: size, depth, current, front photo"
+    },
+    {
+      "url": "http://4mscompany.com/DLD/manual/DLD-manual-1.1c-v5.pdf",
+      "label": "4ms manual 1.1c: jacks, controls"
+    },
+    {
+      "url": "https://4mscompany.com/faceplates.php",
+      "label": "4ms: black faceplate"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "silver"
+}

@@ -1,0 +1,1012 @@
+{
+ "variants": {
+  "xaoc-devices/tallin": {
+   "panel": "#dfe0e3",
+   "ink": "#1d1b20",
+   "finish": "brushed",
+   "black": "#1a1920",
+   "onBlack": "#f1f0f2",
+   "lamp": "#7d7f86"
+  }
+ },
+ "title": {
+  "text": "• TALLIN •",
+  "at": [
+   15.2,
+   7
+  ],
+  "cap": 2.9,
+  "length": 13.4
+ },
+ "sign": {
+  "at": [
+   19,
+   125
+  ],
+  "cap": 1.6
+ },
+ "parts": [
+  {
+   "match": "jack:*",
+   "unnamed": true
+  },
+  {
+   "match": "knob:*",
+   "unnamed": true
+  },
+  {
+   "match": "*Drive",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 5.8,
+   "y": 36.4,
+   "d": 3,
+   "color": "$lamp"
+  },
+  {
+   "x": 24.3,
+   "y": 24.2,
+   "d": 3,
+   "color": "$lamp"
+  }
+ ],
+ "print": [
+  {
+   "text": "1956 DUAL DISCRETE CORE VC AMP",
+   "at": [
+    15.2,
+    10.5
+   ],
+   "cap": 1.8,
+   "length": 25.6
+  },
+  {
+   "ring": [
+    9.9,
+    21.3
+   ],
+   "r": 8.3,
+   "fill": "$black",
+   "color": "$black",
+   "free": true
+  },
+  {
+   "ring": [
+    9.9,
+    21.3
+   ],
+   "r": 7.8,
+   "color": "$onBlack",
+   "weight": "hair",
+   "free": true
+  },
+  {
+   "dial": [
+    9.9,
+    21.3
+   ],
+   "r": 6.3,
+   "count": 16,
+   "every": 3,
+   "length": 0.85,
+   "from": -150,
+   "to": 0,
+   "color": "$onBlack"
+  },
+  {
+   "dial": [
+    9.9,
+    21.3
+   ],
+   "r": 5.8,
+   "count": 6,
+   "length": 1.8,
+   "from": -150,
+   "to": 0,
+   "color": "$onBlack",
+   "weight": "rule"
+  },
+  {
+   "dial": [
+    9.9,
+    21.3
+   ],
+   "r": 6.3,
+   "count": 11,
+   "length": 0.85,
+   "from": 40,
+   "to": 140,
+   "color": "$onBlack"
+  },
+  {
+   "line": [
+    [
+     12.8,
+     26.32
+    ],
+    [
+     13.7,
+     27.88
+    ]
+   ],
+   "color": "$onBlack",
+   "weight": "rule"
+  },
+  {
+   "text": "BOOST",
+   "at": [
+    12.25,
+    14.7
+   ],
+   "cap": 1.35,
+   "color": "$onBlack",
+   "rotate": 15,
+   "length": 3.4
+  },
+  {
+   "ring": [
+    20.5,
+    39.3
+   ],
+   "r": 8.3,
+   "fill": "$black",
+   "color": "$black",
+   "free": true
+  },
+  {
+   "ring": [
+    20.5,
+    39.3
+   ],
+   "r": 7.8,
+   "color": "$onBlack",
+   "weight": "hair",
+   "free": true
+  },
+  {
+   "dial": [
+    20.5,
+    39.3
+   ],
+   "r": 6.3,
+   "count": 16,
+   "every": 3,
+   "length": 0.85,
+   "from": -150,
+   "to": 0,
+   "color": "$onBlack"
+  },
+  {
+   "dial": [
+    20.5,
+    39.3
+   ],
+   "r": 5.8,
+   "count": 6,
+   "length": 1.8,
+   "from": -150,
+   "to": 0,
+   "color": "$onBlack",
+   "weight": "rule"
+  },
+  {
+   "dial": [
+    20.5,
+    39.3
+   ],
+   "r": 6.3,
+   "count": 11,
+   "length": 0.85,
+   "from": 40,
+   "to": 140,
+   "color": "$onBlack"
+  },
+  {
+   "line": [
+    [
+     23.4,
+     44.32
+    ],
+    [
+     24.3,
+     45.88
+    ]
+   ],
+   "color": "$onBlack",
+   "weight": "rule"
+  },
+  {
+   "text": "BOOST",
+   "at": [
+    22.85,
+    32.7
+   ],
+   "cap": 1.35,
+   "color": "$onBlack",
+   "rotate": 15,
+   "length": 3.4
+  },
+  {
+   "text": "MIN",
+   "at": [
+    4.1,
+    30.3
+   ],
+   "cap": 1.35,
+   "length": 2.3
+  },
+  {
+   "text": "MAX",
+   "at": [
+    15.6,
+    30.3
+   ],
+   "cap": 1.35,
+   "length": 2.7
+  },
+  {
+   "text": "MIN",
+   "at": [
+    15.0,
+    48.3
+   ],
+   "cap": 1.35,
+   "length": 2.3
+  },
+  {
+   "text": "MAX",
+   "at": [
+    26.0,
+    48.3
+   ],
+   "cap": 1.35,
+   "length": 2.7
+  },
+  {
+   "text": "A",
+   "at": [
+    5.9,
+    41.6
+   ],
+   "cap": 3.8
+  },
+  {
+   "text": "B",
+   "at": [
+    24.3,
+    19.3
+   ],
+   "cap": 3.8
+  },
+  {
+   "curve": [
+    [
+     7,
+     29.6
+    ],
+    [
+     6.2,
+     32
+    ],
+    [
+     5.8,
+     32.5
+    ],
+    [
+     5.8,
+     34
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "curve": [
+    [
+     23.6,
+     31
+    ],
+    [
+     24.2,
+     29
+    ],
+    [
+     24.3,
+     28
+    ],
+    [
+     24.3,
+     26.4
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "text": "DRIVE",
+   "at": [
+    5.9,
+    47.1
+   ],
+   "cap": 1.4,
+   "color": "$onBlack",
+   "badge": {
+    "fill": "$black",
+    "shape": "circle",
+    "r": 2.5
+   }
+  },
+  {
+   "line": [
+    [
+     5.9,
+     49.6
+    ],
+    [
+     5.9,
+     50.4
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "ring": [
+    5.9,
+    55.1
+   ],
+   "r": 3.9,
+   "fill": "$black",
+   "color": "$black",
+   "free": true
+  },
+  {
+   "ring": [
+    24.6,
+    55.1
+   ],
+   "r": 3.9,
+   "fill": "$black",
+   "color": "$black",
+   "free": true
+  },
+  {
+   "arc": [
+    5.9,
+    55.1
+   ],
+   "r": 4.9,
+   "from": 45,
+   "to": 135,
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "arc": [
+    24.6,
+    55.1
+   ],
+   "r": 4.9,
+   "from": 225,
+   "to": 315,
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "text": "SYMMETRIC",
+   "at": [
+    15.2,
+    51.3
+   ],
+   "cap": 1.4,
+   "length": 6.2
+  },
+  {
+   "text": "LINEAR",
+   "at": [
+    15.2,
+    55.1
+   ],
+   "cap": 1.4,
+   "length": 3.6
+  },
+  {
+   "text": "ASYMMETRIC",
+   "at": [
+    15.2,
+    58.9
+   ],
+   "cap": 1.4,
+   "length": 6.8
+  },
+  {
+   "line": [
+    [
+     10.9,
+     55.1
+    ],
+    [
+     12.7,
+     55.1
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     17.7,
+     55.1
+    ],
+    [
+     19.6,
+     55.1
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     9.4,
+     51.6
+    ],
+    [
+     10.9,
+     50.9
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     19.6,
+     50.9
+    ],
+    [
+     21.1,
+     51.6
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     9.4,
+     58.6
+    ],
+    [
+     10.9,
+     59.3
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     19.6,
+     59.3
+    ],
+    [
+     21.1,
+     58.6
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "curve": [
+    [
+     5.9,
+     59.1
+    ],
+    [
+     6,
+     61
+    ],
+    [
+     7,
+     62.5
+    ],
+    [
+     7.3,
+     64
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     15.1,
+     63
+    ],
+    [
+     15.1,
+     117.6
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "dot": [
+    15.1,
+    63
+   ],
+   "r": 0.35,
+   "color": "$ink"
+  },
+  {
+   "dot": [
+    15.1,
+    117.6
+   ],
+   "r": 0.35,
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     3.6999999999999993,
+     69
+    ],
+    [
+     2.3,
+     69
+    ],
+    [
+     2.3,
+     111.6
+    ],
+    [
+     3.6999999999999993,
+     111.6
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "shape": [
+    [
+     0.9999999999999998,
+     88.7
+    ],
+    [
+     3.5999999999999996,
+     88.7
+    ],
+    [
+     2.3,
+     91.3
+    ]
+   ],
+   "fill": "$panel",
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     0.9999999999999998,
+     88.7
+    ],
+    [
+     3.5999999999999996,
+     88.7
+    ],
+    [
+     2.3,
+     91.3
+    ],
+    [
+     0.9999999999999998,
+     88.7
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "curve": [
+    [
+     5.1,
+     86.5
+    ],
+    [
+     3.6999999999999993,
+     89
+    ],
+    [
+     3.1999999999999993,
+     89.4
+    ],
+    [
+     3.1999999999999997,
+     89.4
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "curve": [
+    [
+     5.1,
+     93.5
+    ],
+    [
+     3.6999999999999993,
+     91
+    ],
+    [
+     3.1999999999999993,
+     90.6
+    ],
+    [
+     3.0,
+     90.4
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "ring": [
+    8.7,
+    111.6
+   ],
+   "r": 5.1,
+   "color": "$black",
+   "fill": "$black",
+   "free": true
+  },
+  {
+   "ring": [
+    8.7,
+    69
+   ],
+   "r": 5.2,
+   "color": "$ink",
+   "weight": "hair",
+   "fill": "$panel",
+   "free": true
+  },
+  {
+   "ring": [
+    8.7,
+    69
+   ],
+   "r": 5.2,
+   "color": "$ink",
+   "weight": "hair",
+   "free": true
+  },
+  {
+   "ring": [
+    8.7,
+    83
+   ],
+   "r": 5.2,
+   "color": "$ink",
+   "weight": "hair",
+   "fill": "$panel",
+   "free": true
+  },
+  {
+   "ring": [
+    8.7,
+    83
+   ],
+   "r": 5.2,
+   "color": "$ink",
+   "weight": "hair",
+   "free": true
+  },
+  {
+   "ring": [
+    8.7,
+    97
+   ],
+   "r": 5.2,
+   "color": "$ink",
+   "weight": "hair",
+   "fill": "$panel",
+   "free": true
+  },
+  {
+   "ring": [
+    8.7,
+    97
+   ],
+   "r": 5.2,
+   "color": "$ink",
+   "weight": "hair",
+   "free": true
+  },
+  {
+   "text": "INPUT A",
+   "at": [
+    8.7,
+    76
+   ],
+   "cap": 1.9,
+   "length": 7.2
+  },
+  {
+   "text": "EXPO",
+   "at": [
+    8.7,
+    89.9
+   ],
+   "cap": 1.9,
+   "length": 4.4
+  },
+  {
+   "text": "LINEAR",
+   "at": [
+    8.7,
+    103.9
+   ],
+   "cap": 1.9,
+   "length": 6
+  },
+  {
+   "text": "OUTPUT A",
+   "at": [
+    8.7,
+    118.5
+   ],
+   "cap": 1.9,
+   "length": 8.4
+  },
+  {
+   "line": [
+    [
+     26.4,
+     69
+    ],
+    [
+     27.9,
+     69
+    ],
+    [
+     27.9,
+     111.6
+    ],
+    [
+     26.4,
+     111.6
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "shape": [
+    [
+     26.599999999999998,
+     88.7
+    ],
+    [
+     29.2,
+     88.7
+    ],
+    [
+     27.9,
+     91.3
+    ]
+   ],
+   "fill": "$panel",
+   "color": "$ink"
+  },
+  {
+   "line": [
+    [
+     26.599999999999998,
+     88.7
+    ],
+    [
+     29.2,
+     88.7
+    ],
+    [
+     27.9,
+     91.3
+    ],
+    [
+     26.599999999999998,
+     88.7
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "curve": [
+    [
+     25.0,
+     86.5
+    ],
+    [
+     26.4,
+     89
+    ],
+    [
+     26.9,
+     89.4
+    ],
+    [
+     27.0,
+     89.4
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "curve": [
+    [
+     25.0,
+     93.5
+    ],
+    [
+     26.4,
+     91
+    ],
+    [
+     26.9,
+     90.6
+    ],
+    [
+     27.2,
+     90.4
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "ring": [
+    21.4,
+    111.6
+   ],
+   "r": 5.1,
+   "color": "$black",
+   "fill": "$black",
+   "free": true
+  },
+  {
+   "ring": [
+    21.4,
+    69
+   ],
+   "r": 5.2,
+   "color": "$ink",
+   "weight": "hair",
+   "fill": "$panel",
+   "free": true
+  },
+  {
+   "ring": [
+    21.4,
+    69
+   ],
+   "r": 5.2,
+   "color": "$ink",
+   "weight": "hair",
+   "free": true
+  },
+  {
+   "ring": [
+    21.4,
+    83
+   ],
+   "r": 5.2,
+   "color": "$ink",
+   "weight": "hair",
+   "fill": "$panel",
+   "free": true
+  },
+  {
+   "ring": [
+    21.4,
+    83
+   ],
+   "r": 5.2,
+   "color": "$ink",
+   "weight": "hair",
+   "free": true
+  },
+  {
+   "ring": [
+    21.4,
+    97
+   ],
+   "r": 5.2,
+   "color": "$ink",
+   "weight": "hair",
+   "fill": "$panel",
+   "free": true
+  },
+  {
+   "ring": [
+    21.4,
+    97
+   ],
+   "r": 5.2,
+   "color": "$ink",
+   "weight": "hair",
+   "free": true
+  },
+  {
+   "text": "INPUT B",
+   "at": [
+    21.4,
+    76
+   ],
+   "cap": 1.9,
+   "length": 7.2
+  },
+  {
+   "text": "EXPO",
+   "at": [
+    21.4,
+    89.9
+   ],
+   "cap": 1.9,
+   "length": 4.4
+  },
+  {
+   "text": "LINEAR",
+   "at": [
+    21.4,
+    103.9
+   ],
+   "cap": 1.9,
+   "length": 6
+  },
+  {
+   "text": "OUTPUT B",
+   "at": [
+    21.4,
+    118.5
+   ],
+   "cap": 1.9,
+   "length": 8.4
+  },
+  {
+   "ring": [
+    5.8,
+    36.4
+   ],
+   "r": 2.1,
+   "fill": "$black",
+   "color": "$black",
+   "free": true
+  },
+  {
+   "ring": [
+    24.3,
+    24.2
+   ],
+   "r": 2.1,
+   "fill": "$black",
+   "color": "$black",
+   "free": true
+  }
+ ]
+}

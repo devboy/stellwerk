@@ -1,0 +1,31 @@
+{
+  "variants": {"intellijel/unity-mixer":{"panel":"#dfe0e3","ink":"#1d1e2b","finish":"brushed","well":"#1f2334"}},
+  "maker": "Intellijel",
+  "title": {"text":"","at":[5.1,9]},
+  "sign": {"text":"","at":[5.1,119]},
+  "screwStyle": "hole",
+  "type": {"all":{"weight":700}},
+  "parts": [
+    {"match":"jack:*","unnamed":true}
+  ],
+  "leds": [
+
+  ],
+  "print": [
+    {"box":[0.55,53.68,9.05,8.9],"fill":"$well","radius":0.6},
+    {"box":[0.55,103.91,9.05,8.9],"fill":"$well","radius":0.6},
+    {"line":[[4.18,27.13],[5.98,27.13]],"color":"$well","weight":0.45},
+    {"line":[[5.08,26.22],[5.08,28.03]],"color":"$well","weight":0.45},
+    {"line":[[4.18,39.34],[5.98,39.34]],"color":"$well","weight":0.45},
+    {"line":[[5.08,38.44],[5.08,40.24]],"color":"$well","weight":0.45},
+    {"line":[[4.18,76.95],[5.98,76.95]],"color":"$well","weight":0.45},
+    {"line":[[5.08,76.05],[5.08,77.85]],"color":"$well","weight":0.45},
+    {"line":[[4.18,89.49],[5.98,89.49]],"color":"$well","weight":0.45},
+    {"line":[[5.08,88.59],[5.08,90.39]],"color":"$well","weight":0.45},
+    {"line":[[4.18,51.22],[5.98,51.22]],"color":"$well","weight":0.45},
+    {"line":[[4.18,52.37],[5.98,52.37]],"color":"$well","weight":0.45},
+    {"line":[[4.18,101.46],[5.98,101.46]],"color":"$well","weight":0.45},
+    {"line":[[4.18,102.6],[5.98,102.6]],"color":"$well","weight":0.45},
+    {"shape":[[4.02,63.68],[6.15,63.68],[5.08,65.56]],"fill":"$well","color":"$well"}
+  ]
+}

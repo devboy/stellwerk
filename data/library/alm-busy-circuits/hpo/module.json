@@ -1,0 +1,85 @@
+{
+  "id": "alm-busy-circuits/hpo",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "HPO",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "Very narrow stereo headphone output with a volume knob; a mono signal on the left input is heard on both sides. For listening to a small system without a mixer.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 5,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://busycircuits.com/pages/alm019",
+    "label": "Maker page: Supply: +12V 5mA / -12V 5mA"
+  },
+  "ports": [
+    {
+      "id": "inL",
+      "label": "L (mono)",
+      "xMm": 5,
+      "yMm": 19,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "inR",
+      "label": "R",
+      "xMm": 5,
+      "yMm": 35.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "phones",
+      "label": "Headphones",
+      "xMm": 5,
+      "yMm": 108.2,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9
+    }
+  ],
+  "controls": [
+    {
+      "id": "vol",
+      "label": "Vol",
+      "xMm": 5,
+      "yMm": 51,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#17171a",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.3,
+      "y": 2.9
+    },
+    {
+      "x": 6.4,
+      "y": 125.6
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://busycircuits.com/pages/alm019",
+      "label": "ALM product page: features, size, depth, current, front photo"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

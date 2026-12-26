@@ -1,0 +1,418 @@
+{
+  "id": "4ms-company/ensemble-oscillator",
+  "manufacturer": "4ms Company",
+  "model": "Ensemble Oscillator",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Polyphonic voice of sixteen sine-based oscillators tuned to a scale or harmonic series, shaped with cross modulation, phase distortion and wavefolding. It covers chords, drones and dense moving textures from one module.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 114,
+    "minus12Ma": 45,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://4mscompany.com/media/ENOSC/manual/Ensemble-Osc-manual-v1.1f.pdf",
+    "label": "Maker manual 1.1f: +12V 114mA maximum, -12V 45mA maximum, +5V 0mA"
+  },
+  "ports": [
+    {
+      "id": "pitchCv",
+      "label": "Pitch 1V/oct",
+      "xMm": 6.4,
+      "yMm": 92.5,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "rootCv",
+      "label": "Root 1V/oct",
+      "xMm": 6.4,
+      "yMm": 108.2,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "scaleCv",
+      "label": "Scale",
+      "xMm": 19.7,
+      "yMm": 97.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "balanceCv",
+      "label": "Balance",
+      "xMm": 19.7,
+      "yMm": 112.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "spreadCv",
+      "label": "Spread",
+      "xMm": 33.7,
+      "yMm": 93,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "twistCv",
+      "label": "Twist",
+      "xMm": 33.7,
+      "yMm": 108.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "crossFmCv",
+      "label": "Cross FM",
+      "xMm": 47.4,
+      "yMm": 93,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "warpCv",
+      "label": "Warp",
+      "xMm": 47.4,
+      "yMm": 108.2,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "learn",
+      "label": "Learn",
+      "xMm": 60.8,
+      "yMm": 97.7,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "freeze",
+      "label": "Freeze",
+      "xMm": 60.8,
+      "yMm": 112.7,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "outA",
+      "label": "Out A",
+      "xMm": 74.6,
+      "yMm": 92.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "outB",
+      "label": "Out B",
+      "xMm": 74.6,
+      "yMm": 108.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "learnButton",
+      "label": "Learn",
+      "xMm": 6.4,
+      "yMm": 14.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.6,
+      "color": "#efb0ae",
+      "capFinish": "clear",
+      "bezel": "#2a2a2d"
+    },
+    {
+      "id": "freezeButton",
+      "label": "Freeze",
+      "xMm": 74.8,
+      "yMm": 14.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.6,
+      "color": "#e8bd45",
+      "capFinish": "clear",
+      "bezel": "#2a2a2d"
+    },
+    {
+      "id": "scale",
+      "label": "Scale",
+      "xMm": 18.2,
+      "yMm": 27.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.6,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "spread",
+      "label": "Spread",
+      "xMm": 40.6,
+      "yMm": 21.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "pitch",
+      "label": "Pitch",
+      "xMm": 63.1,
+      "yMm": 28.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "balance",
+      "label": "Balance",
+      "xMm": 10.4,
+      "yMm": 50.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.6,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "crossFm",
+      "label": "Cross FM",
+      "xMm": 70.9,
+      "yMm": 50.9,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.6,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "root",
+      "label": "Root",
+      "xMm": 40.2,
+      "yMm": 49.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 19.5,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 7,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "detune",
+      "label": "Detune",
+      "xMm": 40.4,
+      "yMm": 73.3,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.6,
+      "color": "#1a1a1c",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "flutes": 0,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "twist",
+      "label": "Twist",
+      "xMm": 21.1,
+      "yMm": 73.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.6,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "warp",
+      "label": "Warp",
+      "xMm": 60.2,
+      "yMm": 73.6,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12.6,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "scaleGroup",
+      "label": "Scale group",
+      "xMm": 3.9,
+      "yMm": 36,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Free",
+        "Oct.",
+        "12TET"
+      ],
+      "default": "12TET",
+      "diameterMm": 6.2
+    },
+    {
+      "id": "crossFmMode",
+      "label": "Cross FM mode",
+      "xMm": 77.1,
+      "yMm": 36,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Down",
+        "All",
+        "Up"
+      ],
+      "default": "All",
+      "diameterMm": 6.2
+    },
+    {
+      "id": "twistMode",
+      "label": "Twist mode",
+      "xMm": 3.9,
+      "yMm": 75.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Crush",
+        "Pulsar",
+        "Ramp"
+      ],
+      "default": "Pulsar",
+      "diameterMm": 6.2
+    },
+    {
+      "id": "warpMode",
+      "label": "Warp mode",
+      "xMm": 77.1,
+      "yMm": 71.1,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Segment",
+        "Cheb",
+        "Fold"
+      ],
+      "default": "Cheb",
+      "diameterMm": 6.2
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "screws": [
+    {
+      "x": 6.4,
+      "y": 3
+    },
+    {
+      "x": 75,
+      "y": 3
+    },
+    {
+      "x": 6.4,
+      "y": 125.5
+    },
+    {
+      "x": 75,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://4mscompany.com/p.php?c=5&p=984",
+      "label": "4ms product page: size, depth, current, front photo"
+    },
+    {
+      "url": "https://4mscompany.com/media/ENOSC/manual/Ensemble-Osc-manual-v1.1f.pdf",
+      "label": "4ms manual 1.1f: jacks, controls, switch positions"
+    },
+    {
+      "url": "https://4mscompany.com/faceplates.php",
+      "label": "4ms: black faceplate"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "silver"
+}

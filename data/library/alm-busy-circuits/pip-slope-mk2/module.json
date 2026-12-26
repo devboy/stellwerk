@@ -1,0 +1,163 @@
+{
+  "id": "alm-busy-circuits/pip-slope-mk2",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "Pip Slope mk II",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "Small envelope and function generator with attack-decay or gated sustain, adjustable curve shape and several looping modes. Serves as an envelope, LFO or bouncing-echo modulation source.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 30,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://busycircuits.com/pages/alm028",
+    "label": "Maker page: Supply: +12V 30mA / -12V 10mA"
+  },
+  "ports": [
+    {
+      "id": "trig",
+      "label": "Trig",
+      "xMm": 4.9,
+      "yMm": 19.5,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "gate",
+      "label": "Gate",
+      "xMm": 15.3,
+      "yMm": 19.5,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "attackCv",
+      "label": "Attack",
+      "xMm": 16.1,
+      "yMm": 45.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "decayCv",
+      "label": "Decay",
+      "xMm": 4.8,
+      "yMm": 71.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "eos",
+      "label": "EOS",
+      "xMm": 4.9,
+      "yMm": 108,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 15.3,
+      "yMm": 108,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.9
+    }
+  ],
+  "controls": [
+    {
+      "id": "attack",
+      "label": "Attack",
+      "xMm": 10.1,
+      "yMm": 31.5,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11.2,
+      "color": "#bfc0c3",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.78
+    },
+    {
+      "id": "decay",
+      "label": "Decay",
+      "xMm": 10.3,
+      "yMm": 57.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#bfc0c3",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.78
+    },
+    {
+      "id": "shape",
+      "label": "Shape",
+      "xMm": 14.6,
+      "yMm": 79.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#17171a",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "loop",
+      "label": "Loop",
+      "xMm": 6.3,
+      "yMm": 92.1,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#17171a",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 2.8
+    },
+    {
+      "x": 7.4,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://busycircuits.com/pages/alm028",
+      "label": "ALM product page: features, size, depth, current, front photo"
+    },
+    {
+      "url": "https://assets.busycircuits.com/docs/alm028-manual.pdf",
+      "label": "ALM manual: jacks, controls, signal directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

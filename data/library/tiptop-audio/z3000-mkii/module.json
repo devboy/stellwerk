@@ -1,0 +1,306 @@
+{
+  "id": "tiptop-audio/z3000-mkii",
+  "manufacturer": "Tiptop Audio",
+  "model": "Z3000 Smart VCO MkII",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 26,
+  "description": "Analog voltage-controlled oscillator with four waveform outputs, a waveshaper, two kinds of sync and a display that reads its pitch as frequency, note or octave. A source whose tuning can be set by sight.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20180313115633/http://tiptopaudio.com:80/z3000/",
+    "label": "Maker page, archived: Size 14HP, Depth 26mm, +12V 50mA / -12V 25mA"
+  },
+  "ports": [
+    {
+      "id": "vOct",
+      "label": "1V/Oct CV IN",
+      "xMm": 31.05,
+      "yMm": 42.2,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#1c1c1e"
+    },
+    {
+      "id": "extIn",
+      "label": "EXT-IN",
+      "xMm": 46.21,
+      "yMm": 42.2,
+      "direction": "in",
+      "signal": "audio",
+      "voltage": "10 Vpp",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#1c1c1e"
+    },
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "xMm": 31.05,
+      "yMm": 64.25,
+      "direction": "in",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#1c1c1e"
+    },
+    {
+      "id": "hsm",
+      "label": "HSM",
+      "xMm": 46.21,
+      "yMm": 64.25,
+      "direction": "in",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#1c1c1e"
+    },
+    {
+      "id": "pwmCv",
+      "label": "PWM CV IN",
+      "xMm": 31.05,
+      "yMm": 86.38,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#1c1c1e"
+    },
+    {
+      "id": "fm1",
+      "label": "FM 1",
+      "xMm": 46.21,
+      "yMm": 86.38,
+      "direction": "in",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#1c1c1e"
+    },
+    {
+      "id": "linearFm",
+      "label": "Linear FM",
+      "xMm": 31.05,
+      "yMm": 108.5,
+      "direction": "in",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#1c1c1e"
+    },
+    {
+      "id": "fm2",
+      "label": "FM 2",
+      "xMm": 46.21,
+      "yMm": 108.5,
+      "direction": "in",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#1c1c1e"
+    },
+    {
+      "id": "waveShaper",
+      "label": "WAVE SHAPER",
+      "xMm": 61.45,
+      "yMm": 42.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "voltage": "-5 to +5 V",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#1c1c1e"
+    },
+    {
+      "id": "sine",
+      "label": "Sine",
+      "xMm": 61.45,
+      "yMm": 58.68,
+      "direction": "out",
+      "signal": "audio",
+      "voltage": "10 Vpp",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#1c1c1e"
+    },
+    {
+      "id": "triangle",
+      "label": "Triangle",
+      "xMm": 61.45,
+      "yMm": 75.31,
+      "direction": "out",
+      "signal": "audio",
+      "voltage": "10 Vpp",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#1c1c1e"
+    },
+    {
+      "id": "saw",
+      "label": "Saw",
+      "xMm": 61.45,
+      "yMm": 91.87,
+      "direction": "out",
+      "signal": "audio",
+      "voltage": "10 Vpp",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#1c1c1e"
+    },
+    {
+      "id": "square",
+      "label": "Square",
+      "xMm": 61.45,
+      "yMm": 108.5,
+      "direction": "out",
+      "signal": "audio",
+      "voltage": "10 Vpp",
+      "diameterMm": 11.6,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#1c1c1e"
+    }
+  ],
+  "controls": [
+    {
+      "id": "frequency",
+      "label": "FREQUENCY",
+      "xMm": 10.97,
+      "yMm": 20.0,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#75767a",
+      "bodyColor": "#696a6e",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#d9dade"
+    },
+    {
+      "id": "fineTune",
+      "label": "FINE TUNE",
+      "xMm": 10.97,
+      "yMm": 42.04,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#75767a",
+      "bodyColor": "#696a6e",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#d9dade"
+    },
+    {
+      "id": "pulseWidth",
+      "label": "PULSE WIDTH",
+      "xMm": 10.97,
+      "yMm": 64.17,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.4,
+      "color": "#75767a",
+      "bodyColor": "#696a6e",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#d9dade"
+    },
+    {
+      "id": "pwm",
+      "label": "PWM",
+      "xMm": 10.97,
+      "yMm": 86.38,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#75767a",
+      "bodyColor": "#696a6e",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#d9dade"
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 10.97,
+      "yMm": 108.5,
+      "kind": "knob",
+      "diameterMm": 12.4,
+      "color": "#75767a",
+      "bodyColor": "#696a6e",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#d9dade"
+    },
+    {
+      "id": "mode",
+      "label": "FREQUENCY/NOTE/OCTAVE",
+      "xMm": 29.24,
+      "yMm": 29.99,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4,
+      "color": "#f2d81c",
+      "bezel": "#8a8d92",
+      "keycap": {
+        "widthMm": 4,
+        "heightMm": 4
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20180313115633/http://tiptopaudio.com:80/z3000/",
+      "label": "Tiptop Audio Z3000 page, archived copy: HP, depth, current"
+    },
+    {
+      "url": "https://www.tiptopaudio.com/manuals/Tiptop_Audio_z3000mk2.pdf",
+      "label": "Tiptop Audio Z3000 MkII quick start guide: names, jacks, controls, panel drawing"
+    },
+    {
+      "url": "https://web.archive.org/web/20160517221116/http://www.tiptopaudio.com/img/prod/z3/z3000spec.png",
+      "label": "Maker specification picture: levels, 14HP, depth 2.6cm, current 50mA"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 4.41,
+      "y": 3.28
+    },
+    {
+      "x": 66.61,
+      "y": 3.28
+    },
+    {
+      "x": 4.41,
+      "y": 124.97
+    },
+    {
+      "x": 66.29,
+      "y": 124.97
+    }
+  ],
+  "screens": [
+    {
+      "x": 33.26,
+      "y": 12.13,
+      "width": 32.78,
+      "height": 9.01
+    }
+  ]
+}

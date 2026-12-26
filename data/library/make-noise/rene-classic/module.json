@@ -388,7 +388,8 @@
       "diameterMm": 14.6,
       "keycap": {
         "widthMm": 14.6,
-        "heightMm": 16.4
+        "heightMm": 16.4,
+        "flat": true
       },
       "color": "#232326",
       "bezel": "#232326"
@@ -403,7 +404,8 @@
       "diameterMm": 14.6,
       "keycap": {
         "widthMm": 14.6,
-        "heightMm": 16.4
+        "heightMm": 16.4,
+        "flat": true
       },
       "color": "#232326",
       "bezel": "#232326"
@@ -418,7 +420,8 @@
       "diameterMm": 14.6,
       "keycap": {
         "widthMm": 14.6,
-        "heightMm": 16.4
+        "heightMm": 16.4,
+        "flat": true
       },
       "color": "#232326",
       "bezel": "#232326"
@@ -433,7 +436,8 @@
       "diameterMm": 14.6,
       "keycap": {
         "widthMm": 14.6,
-        "heightMm": 16.4
+        "heightMm": 16.4,
+        "flat": true
       },
       "color": "#232326",
       "bezel": "#232326"
@@ -448,7 +452,8 @@
       "diameterMm": 14.6,
       "keycap": {
         "widthMm": 14.6,
-        "heightMm": 16.4
+        "heightMm": 16.4,
+        "flat": true
       },
       "color": "#232326",
       "bezel": "#232326"
@@ -463,7 +468,8 @@
       "diameterMm": 14.6,
       "keycap": {
         "widthMm": 14.6,
-        "heightMm": 16.4
+        "heightMm": 16.4,
+        "flat": true
       },
       "color": "#232326",
       "bezel": "#232326"
@@ -478,7 +484,8 @@
       "diameterMm": 14.6,
       "keycap": {
         "widthMm": 14.6,
-        "heightMm": 16.4
+        "heightMm": 16.4,
+        "flat": true
       },
       "color": "#232326",
       "bezel": "#232326"
@@ -493,7 +500,8 @@
       "diameterMm": 14.6,
       "keycap": {
         "widthMm": 14.6,
-        "heightMm": 16.4
+        "heightMm": 16.4,
+        "flat": true
       },
       "color": "#232326",
       "bezel": "#232326"
@@ -508,7 +516,8 @@
       "diameterMm": 14.6,
       "keycap": {
         "widthMm": 14.6,
-        "heightMm": 16.4
+        "heightMm": 16.4,
+        "flat": true
       },
       "color": "#232326",
       "bezel": "#232326"
@@ -523,7 +532,8 @@
       "diameterMm": 14.6,
       "keycap": {
         "widthMm": 14.6,
-        "heightMm": 16.4
+        "heightMm": 16.4,
+        "flat": true
       },
       "color": "#232326",
       "bezel": "#232326"
@@ -538,7 +548,8 @@
       "diameterMm": 14.6,
       "keycap": {
         "widthMm": 14.6,
-        "heightMm": 16.4
+        "heightMm": 16.4,
+        "flat": true
       },
       "color": "#232326",
       "bezel": "#232326"
@@ -553,7 +564,8 @@
       "diameterMm": 14.6,
       "keycap": {
         "widthMm": 14.6,
-        "heightMm": 16.4
+        "heightMm": 16.4,
+        "flat": true
       },
       "color": "#232326",
       "bezel": "#232326"
@@ -568,7 +580,8 @@
       "diameterMm": 14.6,
       "keycap": {
         "widthMm": 14.6,
-        "heightMm": 16.4
+        "heightMm": 16.4,
+        "flat": true
       },
       "color": "#232326",
       "bezel": "#232326"
@@ -583,7 +596,8 @@
       "diameterMm": 14.6,
       "keycap": {
         "widthMm": 14.6,
-        "heightMm": 16.4
+        "heightMm": 16.4,
+        "flat": true
       },
       "color": "#232326",
       "bezel": "#232326"
@@ -598,7 +612,8 @@
       "diameterMm": 14.6,
       "keycap": {
         "widthMm": 14.6,
-        "heightMm": 16.4
+        "heightMm": 16.4,
+        "flat": true
       },
       "color": "#232326",
       "bezel": "#232326"
@@ -613,7 +628,8 @@
       "diameterMm": 14.6,
       "keycap": {
         "widthMm": 14.6,
-        "heightMm": 16.4
+        "heightMm": 16.4,
+        "flat": true
       },
       "color": "#232326",
       "bezel": "#232326"
@@ -628,7 +644,8 @@
       "diameterMm": 11.6,
       "keycap": {
         "widthMm": 24.2,
-        "heightMm": 11.6
+        "heightMm": 11.6,
+        "flat": true
       },
       "color": "#232326",
       "bezel": "#232326"
@@ -643,7 +660,8 @@
       "diameterMm": 11.6,
       "keycap": {
         "widthMm": 24.2,
-        "heightMm": 11.6
+        "heightMm": 11.6,
+        "flat": true
       },
       "color": "#232326",
       "bezel": "#232326"

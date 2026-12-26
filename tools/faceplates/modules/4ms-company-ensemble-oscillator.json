@@ -1,0 +1,2062 @@
+{
+ "variants": {
+  "4ms-company/ensemble-oscillator/silver": {
+   "panel": "#f0efea",
+   "ink": "#131316",
+   "pill": "#131316",
+   "onPill": "#f4f4f0",
+   "gold": "#e6b54a",
+   "onGold": "#131316",
+   "out": "#131316",
+   "onOut": "#f4f4f0",
+   "finish": "satin"
+  },
+  "4ms-company/ensemble-oscillator/black": {
+   "panel": "#111113",
+   "ink": "#f0f0ec",
+   "pill": "#eeeeea",
+   "onPill": "#111113",
+   "gold": "#c9a474",
+   "onGold": "#111113",
+   "out": "#eeeeea",
+   "onOut": "#111113",
+   "finish": "satin"
+  }
+ },
+ "maker": "4ms",
+ "title": {
+  "text": "ENSEMBLE OSCILLATOR",
+  "at": [
+   40.7,
+   125
+  ],
+  "cap": 2.8,
+  "length": 42.5,
+  "weight": 900
+ },
+ "sign": {
+  "at": [
+   56,
+   6.5
+  ],
+  "cap": 3.4,
+  "length": 8
+ },
+ "parts": [
+  {
+   "match": "jack:*",
+   "unnamed": true
+  },
+  {
+   "match": "knob:*",
+   "unnamed": true
+  },
+  {
+   "match": "button:*",
+   "unnamed": true
+  },
+  {
+   "match": "toggle:*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "arc": "spread",
+   "r": 7.0,
+   "from": -141.3,
+   "to": -123.7,
+   "weight": 0.7
+  },
+  {
+   "arc": "spread",
+   "r": 7.0,
+   "from": -111.9,
+   "to": -94.2,
+   "weight": 0.7
+  },
+  {
+   "arc": "spread",
+   "r": 7.0,
+   "from": -82.4,
+   "to": -64.8,
+   "weight": 0.7
+  },
+  {
+   "arc": "spread",
+   "r": 7.0,
+   "from": -53.0,
+   "to": -35.3,
+   "weight": 0.7
+  },
+  {
+   "arc": "spread",
+   "r": 7.0,
+   "from": -23.6,
+   "to": -5.9,
+   "weight": 0.7
+  },
+  {
+   "arc": "spread",
+   "r": 7.0,
+   "from": 5.9,
+   "to": 23.6,
+   "weight": 0.7
+  },
+  {
+   "arc": "spread",
+   "r": 7.0,
+   "from": 35.3,
+   "to": 53.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "spread",
+   "r": 7.0,
+   "from": 64.8,
+   "to": 82.4,
+   "weight": 0.7
+  },
+  {
+   "arc": "spread",
+   "r": 7.0,
+   "from": 94.2,
+   "to": 111.9,
+   "weight": 0.7
+  },
+  {
+   "arc": "spread",
+   "r": 7.0,
+   "from": 123.7,
+   "to": 141.3,
+   "weight": 0.7
+  },
+  {
+   "arc": "pitch",
+   "r": 8.0,
+   "from": -142.9,
+   "to": -131.1,
+   "weight": 0.7
+  },
+  {
+   "arc": "pitch",
+   "r": 8.0,
+   "from": -123.3,
+   "to": -111.6,
+   "weight": 0.7
+  },
+  {
+   "arc": "pitch",
+   "r": 8.0,
+   "from": -103.7,
+   "to": -92.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "pitch",
+   "r": 8.0,
+   "from": -84.2,
+   "to": -72.4,
+   "weight": 0.7
+  },
+  {
+   "arc": "pitch",
+   "r": 8.0,
+   "from": -64.6,
+   "to": -52.8,
+   "weight": 0.7
+  },
+  {
+   "arc": "pitch",
+   "r": 8.0,
+   "from": -45.0,
+   "to": -33.3,
+   "weight": 0.7
+  },
+  {
+   "arc": "pitch",
+   "r": 8.0,
+   "from": -25.4,
+   "to": -13.7,
+   "weight": 0.7
+  },
+  {
+   "arc": "pitch",
+   "r": 8.0,
+   "from": -5.9,
+   "to": 5.9,
+   "weight": 0.7
+  },
+  {
+   "arc": "pitch",
+   "r": 8.0,
+   "from": 13.7,
+   "to": 25.4,
+   "weight": 0.7
+  },
+  {
+   "arc": "pitch",
+   "r": 8.0,
+   "from": 33.3,
+   "to": 45.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "pitch",
+   "r": 8.0,
+   "from": 52.8,
+   "to": 64.6,
+   "weight": 0.7
+  },
+  {
+   "arc": "pitch",
+   "r": 8.0,
+   "from": 72.4,
+   "to": 84.2,
+   "weight": 0.7
+  },
+  {
+   "arc": "pitch",
+   "r": 8.0,
+   "from": 92.0,
+   "to": 103.7,
+   "weight": 0.7
+  },
+  {
+   "arc": "pitch",
+   "r": 8.0,
+   "from": 111.6,
+   "to": 123.3,
+   "weight": 0.7
+  },
+  {
+   "arc": "pitch",
+   "r": 8.0,
+   "from": 131.1,
+   "to": 142.9,
+   "weight": 0.7
+  },
+  {
+   "arc": "balance",
+   "r": 7.3,
+   "from": -146.0,
+   "to": -134.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "balance",
+   "r": 7.3,
+   "from": -126.0,
+   "to": -114.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "balance",
+   "r": 7.3,
+   "from": -106.0,
+   "to": -94.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "balance",
+   "r": 7.3,
+   "from": -86.0,
+   "to": -74.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "balance",
+   "r": 7.3,
+   "from": -66.0,
+   "to": -54.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "balance",
+   "r": 7.3,
+   "from": -46.0,
+   "to": -34.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "balance",
+   "r": 7.3,
+   "from": -26.0,
+   "to": -14.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "balance",
+   "r": 7.3,
+   "from": -6.0,
+   "to": 6.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "balance",
+   "r": 7.3,
+   "from": 14.0,
+   "to": 26.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "balance",
+   "r": 7.3,
+   "from": 34.0,
+   "to": 46.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "balance",
+   "r": 7.3,
+   "from": 54.0,
+   "to": 66.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "balance",
+   "r": 7.3,
+   "from": 74.0,
+   "to": 86.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "balance",
+   "r": 7.3,
+   "from": 94.0,
+   "to": 106.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "balance",
+   "r": 7.3,
+   "from": 114.0,
+   "to": 126.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "balance",
+   "r": 7.3,
+   "from": 134.0,
+   "to": 146.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "crossFm",
+   "r": 7.3,
+   "from": -146.0,
+   "to": -134.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "crossFm",
+   "r": 7.3,
+   "from": -126.0,
+   "to": -114.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "crossFm",
+   "r": 7.3,
+   "from": -106.0,
+   "to": -94.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "crossFm",
+   "r": 7.3,
+   "from": -86.0,
+   "to": -74.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "crossFm",
+   "r": 7.3,
+   "from": -66.0,
+   "to": -54.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "crossFm",
+   "r": 7.3,
+   "from": -46.0,
+   "to": -34.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "crossFm",
+   "r": 7.3,
+   "from": -26.0,
+   "to": -14.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "crossFm",
+   "r": 7.3,
+   "from": -6.0,
+   "to": 6.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "crossFm",
+   "r": 7.3,
+   "from": 14.0,
+   "to": 26.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "crossFm",
+   "r": 7.3,
+   "from": 34.0,
+   "to": 46.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "crossFm",
+   "r": 7.3,
+   "from": 54.0,
+   "to": 66.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "crossFm",
+   "r": 7.3,
+   "from": 74.0,
+   "to": 86.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "crossFm",
+   "r": 7.3,
+   "from": 94.0,
+   "to": 106.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "crossFm",
+   "r": 7.3,
+   "from": 114.0,
+   "to": 126.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "crossFm",
+   "r": 7.3,
+   "from": 134.0,
+   "to": 146.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "twist",
+   "r": 7.2,
+   "from": -146.0,
+   "to": -134.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "twist",
+   "r": 7.2,
+   "from": -126.0,
+   "to": -114.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "twist",
+   "r": 7.2,
+   "from": -106.0,
+   "to": -94.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "twist",
+   "r": 7.2,
+   "from": -86.0,
+   "to": -74.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "twist",
+   "r": 7.2,
+   "from": -66.0,
+   "to": -54.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "twist",
+   "r": 7.2,
+   "from": -46.0,
+   "to": -34.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "twist",
+   "r": 7.2,
+   "from": -26.0,
+   "to": -14.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "twist",
+   "r": 7.2,
+   "from": -6.0,
+   "to": 6.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "twist",
+   "r": 7.2,
+   "from": 14.0,
+   "to": 26.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "twist",
+   "r": 7.2,
+   "from": 34.0,
+   "to": 46.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "twist",
+   "r": 7.2,
+   "from": 54.0,
+   "to": 66.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "twist",
+   "r": 7.2,
+   "from": 74.0,
+   "to": 86.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "twist",
+   "r": 7.2,
+   "from": 94.0,
+   "to": 106.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "twist",
+   "r": 7.2,
+   "from": 114.0,
+   "to": 126.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "twist",
+   "r": 7.2,
+   "from": 134.0,
+   "to": 146.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "warp",
+   "r": 7.2,
+   "from": -146.0,
+   "to": -134.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "warp",
+   "r": 7.2,
+   "from": -126.0,
+   "to": -114.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "warp",
+   "r": 7.2,
+   "from": -106.0,
+   "to": -94.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "warp",
+   "r": 7.2,
+   "from": -86.0,
+   "to": -74.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "warp",
+   "r": 7.2,
+   "from": -66.0,
+   "to": -54.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "warp",
+   "r": 7.2,
+   "from": -46.0,
+   "to": -34.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "warp",
+   "r": 7.2,
+   "from": -26.0,
+   "to": -14.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "warp",
+   "r": 7.2,
+   "from": -6.0,
+   "to": 6.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "warp",
+   "r": 7.2,
+   "from": 14.0,
+   "to": 26.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "warp",
+   "r": 7.2,
+   "from": 34.0,
+   "to": 46.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "warp",
+   "r": 7.2,
+   "from": 54.0,
+   "to": 66.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "warp",
+   "r": 7.2,
+   "from": 74.0,
+   "to": 86.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "warp",
+   "r": 7.2,
+   "from": 94.0,
+   "to": 106.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "warp",
+   "r": 7.2,
+   "from": 114.0,
+   "to": 126.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "warp",
+   "r": 7.2,
+   "from": 134.0,
+   "to": 146.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "scale",
+   "r": 7.4,
+   "from": -149.3,
+   "to": -130.7,
+   "weight": 0.7
+  },
+  {
+   "arc": "scale",
+   "r": 7.4,
+   "from": -118.2,
+   "to": -99.6,
+   "weight": 0.7
+  },
+  {
+   "arc": "scale",
+   "r": 7.4,
+   "from": -87.1,
+   "to": -68.4,
+   "weight": 0.7
+  },
+  {
+   "arc": "scale",
+   "r": 7.4,
+   "from": -56.0,
+   "to": -37.3,
+   "weight": 0.7
+  },
+  {
+   "arc": "scale",
+   "r": 7.4,
+   "from": -24.9,
+   "to": -6.2,
+   "weight": 0.7
+  },
+  {
+   "arc": "scale",
+   "r": 7.4,
+   "from": 6.2,
+   "to": 24.9,
+   "weight": 0.7
+  },
+  {
+   "arc": "scale",
+   "r": 7.4,
+   "from": 37.3,
+   "to": 56.0,
+   "weight": 0.7
+  },
+  {
+   "arc": "scale",
+   "r": 7.4,
+   "from": 68.4,
+   "to": 87.1,
+   "weight": 0.7
+  },
+  {
+   "arc": "scale",
+   "r": 7.4,
+   "from": 99.6,
+   "to": 118.2,
+   "weight": 0.7
+  },
+  {
+   "arc": "scale",
+   "r": 7.4,
+   "from": 130.7,
+   "to": 149.3,
+   "weight": 0.7
+  },
+  {
+   "arc": "detune",
+   "r": 4.35,
+   "from": -149.7,
+   "to": -137.3,
+   "weight": 0.5
+  },
+  {
+   "arc": "detune",
+   "r": 4.35,
+   "from": -129.2,
+   "to": -116.8,
+   "weight": 0.5
+  },
+  {
+   "arc": "detune",
+   "r": 4.35,
+   "from": -108.7,
+   "to": -96.3,
+   "weight": 0.5
+  },
+  {
+   "arc": "detune",
+   "r": 4.35,
+   "from": -88.2,
+   "to": -75.8,
+   "weight": 0.5
+  },
+  {
+   "arc": "detune",
+   "r": 4.35,
+   "from": -67.7,
+   "to": -55.4,
+   "weight": 0.5
+  },
+  {
+   "arc": "detune",
+   "r": 4.35,
+   "from": -47.1,
+   "to": -34.9,
+   "weight": 0.5
+  },
+  {
+   "arc": "detune",
+   "r": 4.35,
+   "from": -26.6,
+   "to": -14.4,
+   "weight": 0.5
+  },
+  {
+   "arc": "detune",
+   "r": 4.35,
+   "from": -6.1,
+   "to": 6.1,
+   "weight": 0.5
+  },
+  {
+   "arc": "detune",
+   "r": 4.35,
+   "from": 14.4,
+   "to": 26.6,
+   "weight": 0.5
+  },
+  {
+   "arc": "detune",
+   "r": 4.35,
+   "from": 34.9,
+   "to": 47.1,
+   "weight": 0.5
+  },
+  {
+   "arc": "detune",
+   "r": 4.35,
+   "from": 55.4,
+   "to": 67.7,
+   "weight": 0.5
+  },
+  {
+   "arc": "detune",
+   "r": 4.35,
+   "from": 75.8,
+   "to": 88.2,
+   "weight": 0.5
+  },
+  {
+   "arc": "detune",
+   "r": 4.35,
+   "from": 96.3,
+   "to": 108.7,
+   "weight": 0.5
+  },
+  {
+   "arc": "detune",
+   "r": 4.35,
+   "from": 116.8,
+   "to": 129.2,
+   "weight": 0.5
+  },
+  {
+   "arc": "detune",
+   "r": 4.35,
+   "from": 137.3,
+   "to": 149.7,
+   "weight": 0.5
+  },
+  {
+   "text": "1",
+   "at": [
+    "scale",
+    -6.6,
+    7.4
+   ],
+   "cap": 1.9,
+   "length": 0.9
+  },
+  {
+   "text": "2",
+   "at": [
+    "scale",
+    -8.8,
+    3.4
+   ],
+   "cap": 1.9,
+   "length": 1.2
+  },
+  {
+   "text": "3",
+   "at": [
+    "scale",
+    -8.8,
+    -1.5
+   ],
+   "cap": 1.9,
+   "length": 1.2
+  },
+  {
+   "text": "4",
+   "at": [
+    "scale",
+    -6.66,
+    -6.14
+   ],
+   "cap": 1.9,
+   "length": 1.3
+  },
+  {
+   "text": "5",
+   "at": [
+    "scale",
+    -2.29,
+    -8.74
+   ],
+   "cap": 1.9,
+   "length": 1.2
+  },
+  {
+   "text": "6",
+   "at": [
+    "scale",
+    3,
+    -8.4
+   ],
+   "cap": 1.9,
+   "length": 1.2
+  },
+  {
+   "text": "7",
+   "at": [
+    "scale",
+    7,
+    -5.9
+   ],
+   "cap": 1.9,
+   "length": 1.2
+  },
+  {
+   "text": "8",
+   "at": [
+    "scale",
+    9.4,
+    -1.3
+   ],
+   "cap": 1.9,
+   "length": 1.2
+  },
+  {
+   "text": "9",
+   "at": [
+    "scale",
+    9.4,
+    3.4
+   ],
+   "cap": 1.9,
+   "length": 1.2
+  },
+  {
+   "text": "10",
+   "at": [
+    "scale",
+    8,
+    7.4
+   ],
+   "cap": 1.9,
+   "length": 2.4
+  },
+  {
+   "box": [
+    1.9,
+    19.2,
+    8.2,
+    3.2
+   ],
+   "radius": 1.6,
+   "fill": "$pill"
+  },
+  {
+   "text": "Learn",
+   "at": [
+    6,
+    20.8
+   ],
+   "cap": 2,
+   "length": 6.2,
+   "color": "$onPill"
+  },
+  {
+   "text": "Freeze",
+   "at": [
+    74.8,
+    8.7
+   ],
+   "cap": 2.2,
+   "length": 8.2
+  },
+  {
+   "box": [
+    69.1,
+    19.099999999999998,
+    11.4,
+    3.2
+   ],
+   "radius": 1.6,
+   "fill": "$pill"
+  },
+  {
+   "text": "Delete Note",
+   "at": [
+    74.8,
+    20.7
+   ],
+   "cap": 1.5,
+   "length": 10,
+   "color": "$onPill"
+  },
+  {
+   "box": [
+    71.39999999999999,
+    22.599999999999998,
+    6.4,
+    3.2
+   ],
+   "radius": 1.6,
+   "fill": "$gold"
+  },
+  {
+   "text": "Shift",
+   "at": [
+    74.6,
+    24.2
+   ],
+   "cap": 1.9,
+   "length": 4.6,
+   "color": "$onGold"
+  },
+  {
+   "text": "Scale",
+   "at": [
+    18.3,
+    35.9
+   ],
+   "cap": 2.4,
+   "length": 6.2
+  },
+  {
+   "text": "Spread",
+   "at": [
+    40.6,
+    29.9
+   ],
+   "cap": 2.4,
+   "length": 8.4
+  },
+  {
+   "text": "Pitch",
+   "at": [
+    63,
+    35.9
+   ],
+   "cap": 2.4,
+   "length": 6
+  },
+  {
+   "text": "8",
+   "at": [
+    40.7,
+    11.1
+   ],
+   "cap": 1.8,
+   "length": 1.3,
+   "color": "$gold"
+  },
+  {
+   "text": "1",
+   "at": [
+    34.4,
+    28.4
+   ],
+   "cap": 2,
+   "length": 0.8,
+   "color": "$gold"
+  },
+  {
+   "text": "16",
+   "at": [
+    47.2,
+    28.4
+   ],
+   "cap": 2,
+   "length": 2.3,
+   "color": "$gold"
+  },
+  {
+   "box": [
+    33.8,
+    31.699999999999996,
+    13.4,
+    3.2
+   ],
+   "radius": 1.6,
+   "fill": "$gold"
+  },
+  {
+   "text": "# Oscillators",
+   "at": [
+    40.5,
+    33.3
+   ],
+   "cap": 1.8,
+   "length": 11.6,
+   "color": "$onGold"
+  },
+  {
+   "box": [
+    57.5,
+    37.4,
+    11,
+    3.2
+   ],
+   "radius": 1.6,
+   "fill": "$pill"
+  },
+  {
+   "text": "Fine Tune",
+   "at": [
+    63,
+    39
+   ],
+   "cap": 1.8,
+   "length": 8.8,
+   "color": "$onPill"
+  },
+  {
+   "text": "12TET",
+   "at": [
+    4.9,
+    30.6
+   ],
+   "cap": 1.8,
+   "length": 5.4
+  },
+  {
+   "text": "Oct.",
+   "at": [
+    10.2,
+    38.5
+   ],
+   "cap": 1.8,
+   "length": 3.4
+  },
+  {
+   "text": "Free",
+   "at": [
+    4.7,
+    42
+   ],
+   "cap": 1.8,
+   "length": 3.6
+  },
+  {
+   "text": "Up",
+   "at": [
+    76.4,
+    30.4
+   ],
+   "cap": 1.8,
+   "length": 2.6
+  },
+  {
+   "text": "All",
+   "at": [
+    70.4,
+    36
+   ],
+   "cap": 1.8,
+   "length": 2.4
+  },
+  {
+   "text": "Down",
+   "at": [
+    76.4,
+    41
+   ],
+   "cap": 1.8,
+   "length": 5.2
+  },
+  {
+   "line": [
+    [
+     7.4,
+     34.2
+    ],
+    [
+     10.4,
+     34.2
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     70.6,
+     38
+    ],
+    [
+     70.6,
+     43.3
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     7.6,
+     73.4
+    ],
+    [
+     12,
+     73.4
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     68.2,
+     73.8
+    ],
+    [
+     73.4,
+     73.8
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "text": "Balance",
+   "at": [
+    10.6,
+    59.2
+   ],
+   "cap": 2.3,
+   "length": 9.4
+  },
+  {
+   "box": [
+    4.8,
+    60.9,
+    11.6,
+    3.2
+   ],
+   "radius": 1.6,
+   "fill": "$gold"
+  },
+  {
+   "text": "Crossfading",
+   "at": [
+    10.6,
+    62.5
+   ],
+   "cap": 1.7,
+   "length": 9.8,
+   "color": "$onGold"
+  },
+  {
+   "line": [
+    [
+     9.7,
+     40.7
+    ],
+    [
+     11.3,
+     42.5
+    ]
+   ],
+   "color": "$gold",
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     11.3,
+     40.7
+    ],
+    [
+     9.7,
+     42.5
+    ]
+   ],
+   "color": "$gold",
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     16.0,
+     57.1
+    ],
+    [
+     17.6,
+     58.9
+    ]
+   ],
+   "color": "$gold",
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     17.6,
+     57.1
+    ],
+    [
+     16.0,
+     58.9
+    ]
+   ],
+   "color": "$gold",
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     4,
+     57.1
+    ],
+    [
+     4,
+     58.9
+    ]
+   ],
+   "color": "$gold",
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     3.3,
+     57.1
+    ],
+    [
+     4.7,
+     57.1
+    ]
+   ],
+   "color": "$gold",
+   "weight": 0.4
+  },
+  {
+   "line": [
+    [
+     3.3,
+     58.9
+    ],
+    [
+     4.7,
+     58.9
+    ]
+   ],
+   "color": "$gold",
+   "weight": 0.4
+  },
+  {
+   "text": "Cross FM",
+   "at": [
+    70.8,
+    59.2
+   ],
+   "cap": 2.3,
+   "length": 11.2
+  },
+  {
+   "text": "Root",
+   "at": [
+    40.7,
+    62.2
+   ],
+   "cap": 3,
+   "length": 7.4
+  },
+  {
+   "box": [
+    35.300000000000004,
+    64.10000000000001,
+    10.8,
+    3.2
+   ],
+   "radius": 1.6,
+   "fill": "$pill"
+  },
+  {
+   "text": "Add Note",
+   "at": [
+    40.7,
+    65.7
+   ],
+   "cap": 1.8,
+   "length": 8.8,
+   "color": "$onPill"
+  },
+  {
+   "text": "Ramp",
+   "at": [
+    4.8,
+    70.1
+   ],
+   "cap": 1.8,
+   "length": 4.8
+  },
+  {
+   "text": "Pulsar",
+   "at": [
+    9.5,
+    75.8
+   ],
+   "cap": 1.7,
+   "length": 4.2
+  },
+  {
+   "text": "Crush",
+   "at": [
+    4.8,
+    80.9
+   ],
+   "cap": 1.8,
+   "length": 4.8
+  },
+  {
+   "text": "Fold",
+   "at": [
+    76.5,
+    65.8
+   ],
+   "cap": 1.8,
+   "length": 3.6
+  },
+  {
+   "text": "Cheb",
+   "at": [
+    70.1,
+    71.9
+   ],
+   "cap": 1.7,
+   "length": 4
+  },
+  {
+   "text": "Segment",
+   "at": [
+    76.2,
+    76.4
+   ],
+   "cap": 1.7,
+   "length": 7
+  },
+  {
+   "dot": [
+    19.0,
+    64.4
+   ],
+   "r": 0.6,
+   "color": "$gold"
+  },
+  {
+   "dot": [
+    20.6,
+    64.4
+   ],
+   "r": 0.6,
+   "color": "$gold"
+  },
+  {
+   "ring": [
+    22.2,
+    64.4
+   ],
+   "r": 0.55,
+   "color": "$gold",
+   "weight": "hair"
+  },
+  {
+   "ring": [
+    23.8,
+    64.4
+   ],
+   "r": 0.55,
+   "color": "$gold",
+   "weight": "hair"
+  },
+  {
+   "dot": [
+    9.8,
+    79.7
+   ],
+   "r": 0.6,
+   "color": "$gold"
+  },
+  {
+   "ring": [
+    11.4,
+    79.7
+   ],
+   "r": 0.55,
+   "color": "$gold",
+   "weight": "hair"
+  },
+  {
+   "dot": [
+    13.0,
+    79.7
+   ],
+   "r": 0.6,
+   "color": "$gold"
+  },
+  {
+   "ring": [
+    14.6,
+    79.7
+   ],
+   "r": 0.55,
+   "color": "$gold",
+   "weight": "hair"
+  },
+  {
+   "dot": [
+    28.0,
+    79.7
+   ],
+   "r": 0.6,
+   "color": "$gold"
+  },
+  {
+   "ring": [
+    29.6,
+    79.7
+   ],
+   "r": 0.55,
+   "color": "$gold",
+   "weight": "hair"
+  },
+  {
+   "ring": [
+    31.2,
+    79.7
+   ],
+   "r": 0.55,
+   "color": "$gold",
+   "weight": "hair"
+  },
+  {
+   "ring": [
+    32.8,
+    79.7
+   ],
+   "r": 0.55,
+   "color": "$gold",
+   "weight": "hair"
+  },
+  {
+   "dot": [
+    57.6,
+    64.4
+   ],
+   "r": 0.6,
+   "color": "$gold"
+  },
+  {
+   "dot": [
+    59.2,
+    64.4
+   ],
+   "r": 0.6,
+   "color": "$gold"
+  },
+  {
+   "ring": [
+    60.8,
+    64.4
+   ],
+   "r": 0.55,
+   "color": "$gold",
+   "weight": "hair"
+  },
+  {
+   "ring": [
+    62.4,
+    64.4
+   ],
+   "r": 0.55,
+   "color": "$gold",
+   "weight": "hair"
+  },
+  {
+   "dot": [
+    48.7,
+    79.7
+   ],
+   "r": 0.6,
+   "color": "$gold"
+  },
+  {
+   "ring": [
+    50.3,
+    79.7
+   ],
+   "r": 0.55,
+   "color": "$gold",
+   "weight": "hair"
+  },
+  {
+   "dot": [
+    51.9,
+    79.7
+   ],
+   "r": 0.6,
+   "color": "$gold"
+  },
+  {
+   "ring": [
+    53.5,
+    79.7
+   ],
+   "r": 0.55,
+   "color": "$gold",
+   "weight": "hair"
+  },
+  {
+   "dot": [
+    66.8,
+    79.7
+   ],
+   "r": 0.6,
+   "color": "$gold"
+  },
+  {
+   "ring": [
+    68.4,
+    79.7
+   ],
+   "r": 0.55,
+   "color": "$gold",
+   "weight": "hair"
+  },
+  {
+   "ring": [
+    70.0,
+    79.7
+   ],
+   "r": 0.55,
+   "color": "$gold",
+   "weight": "hair"
+  },
+  {
+   "ring": [
+    71.6,
+    79.7
+   ],
+   "r": 0.55,
+   "color": "$gold",
+   "weight": "hair"
+  },
+  {
+   "text": "Detune",
+   "at": [
+    40.7,
+    80.2
+   ],
+   "cap": 2.2,
+   "length": 9
+  },
+  {
+   "text": "Twist",
+   "at": [
+    21.3,
+    82.1
+   ],
+   "cap": 2.2,
+   "length": 6.6
+  },
+  {
+   "text": "Warp",
+   "at": [
+    60,
+    82.1
+   ],
+   "cap": 2.2,
+   "length": 6.8
+  },
+  {
+   "box": [
+    14.899999999999999,
+    84.3,
+    13,
+    3.2
+   ],
+   "radius": 1.6,
+   "fill": "$gold"
+  },
+  {
+   "text": "Freeze Mode",
+   "at": [
+    21.4,
+    85.9
+   ],
+   "cap": 1.7,
+   "length": 11.2,
+   "color": "$onGold"
+  },
+  {
+   "box": [
+    53.5,
+    84.3,
+    13,
+    3.2
+   ],
+   "radius": 1.6,
+   "fill": "$gold"
+  },
+  {
+   "text": "Stereo Mode",
+   "at": [
+    60,
+    85.9
+   ],
+   "cap": 1.7,
+   "length": 11.2,
+   "color": "$onGold"
+  },
+  {
+   "box": [
+    1,
+    86.7,
+    11.5,
+    32.8
+   ],
+   "radius": 5
+  },
+  {
+   "line": [
+    [
+     14.38,
+     96.14
+    ],
+    [
+     15.2,
+     93.26
+    ],
+    [
+     17.67,
+     91.37
+    ],
+    [
+     24.65,
+     88.91
+    ],
+    [
+     32.87,
+     86.77
+    ],
+    [
+     40.59,
+     86.11
+    ],
+    [
+     48.48,
+     86.77
+    ],
+    [
+     56.7,
+     88.91
+    ],
+    [
+     64.09,
+     91.37
+    ],
+    [
+     66.56,
+     93.26
+    ],
+    [
+     67.38,
+     96.14
+    ],
+    [
+     67.38,
+     119.15
+    ],
+    [
+     66.56,
+     121.45
+    ],
+    [
+     64.91,
+     122.27
+    ],
+    [
+     59.98,
+     121.45
+    ],
+    [
+     50.94,
+     119.31
+    ],
+    [
+     40.59,
+     118.82
+    ],
+    [
+     30.4,
+     119.31
+    ],
+    [
+     21.77,
+     121.45
+    ],
+    [
+     16.84,
+     122.43
+    ],
+    [
+     15.2,
+     121.45
+    ],
+    [
+     14.38,
+     119.15
+    ],
+    [
+     14.38,
+     96.14
+    ]
+   ],
+   "radius": 2
+  },
+  {
+   "box": [
+    69.2,
+    87,
+    11,
+    33
+   ],
+   "radius": 5,
+   "fill": "$out"
+  },
+  {
+   "curve": [
+    [
+     69.2,
+     100.8
+    ],
+    [
+     72,
+     104
+    ],
+    [
+     77,
+     104
+    ],
+    [
+     80.2,
+     100.8
+    ]
+   ],
+   "color": "$onOut",
+   "weight": 0.5
+  },
+  {
+   "text": "Pitch",
+   "at": [
+    6.7,
+    99.3
+   ],
+   "cap": 2,
+   "length": 6
+  },
+  {
+   "text": "Root",
+   "at": [
+    6.7,
+    114.9
+   ],
+   "cap": 2,
+   "length": 6
+  },
+  {
+   "text": "Scale",
+   "at": [
+    20.3,
+    104.3
+   ],
+   "cap": 2,
+   "length": 6.6
+  },
+  {
+   "text": "Balance",
+   "at": [
+    20.6,
+    119.3
+   ],
+   "cap": 2,
+   "length": 8.8
+  },
+  {
+   "text": "Spread",
+   "at": [
+    33.8,
+    100
+   ],
+   "cap": 2,
+   "length": 8.4
+  },
+  {
+   "text": "Twist",
+   "at": [
+    33.8,
+    115.8
+   ],
+   "cap": 2,
+   "length": 6
+  },
+  {
+   "text": "Cross FM",
+   "at": [
+    47.4,
+    100
+   ],
+   "cap": 2,
+   "length": 10.6
+  },
+  {
+   "text": "Warp",
+   "at": [
+    47.4,
+    115.8
+   ],
+   "cap": 2,
+   "length": 6.4
+  },
+  {
+   "text": "1V/oct",
+   "at": [
+    6.7,
+    101.9
+   ],
+   "cap": 1.7,
+   "length": 5.8,
+   "weight": 400
+  },
+  {
+   "text": "1V/oct",
+   "at": [
+    6.7,
+    117.5
+   ],
+   "cap": 1.7,
+   "length": 5.8,
+   "weight": 400
+  },
+  {
+   "text": "Learn",
+   "at": [
+    61.8,
+    104.7
+   ],
+   "cap": 2,
+   "length": 6
+  },
+  {
+   "line": [
+    [
+     55.6,
+     105.2
+    ],
+    [
+     56.5,
+     105.2
+    ],
+    [
+     56.5,
+     103.10000000000001
+    ],
+    [
+     57.4,
+     103.10000000000001
+    ],
+    [
+     57.4,
+     105.2
+    ],
+    [
+     58.0,
+     105.2
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "text": "Freeze",
+   "at": [
+    61.8,
+    119.3
+   ],
+   "cap": 2,
+   "length": 7
+  },
+  {
+   "line": [
+    [
+     55.0,
+     120.0
+    ],
+    [
+     55.9,
+     120.0
+    ],
+    [
+     55.9,
+     117.9
+    ],
+    [
+     56.8,
+     117.9
+    ],
+    [
+     56.8,
+     120.0
+    ],
+    [
+     57.4,
+     120.0
+    ]
+   ],
+   "weight": 0.3
+  },
+  {
+   "text": "Out A",
+   "at": [
+    74.7,
+    99.1
+   ],
+   "cap": 2.1,
+   "length": 7.2,
+   "color": "$onOut"
+  },
+  {
+   "text": "Out B",
+   "at": [
+    74.7,
+    115.8
+   ],
+   "cap": 2.1,
+   "length": 7.2,
+   "color": "$onOut"
+  },
+  {
+   "text": "MATTHIAS PUECH",
+   "at": [
+    34.6,
+    6.4
+   ],
+   "cap": 2.1,
+   "length": 17,
+   "weight": 800
+  },
+  {
+   "line": [
+    [
+     24.6,
+     8.1
+    ],
+    [
+     42.3,
+     8.1
+    ]
+   ],
+   "weight": 0.4
+  },
+  {
+   "box": [
+    19.6,
+    5.4,
+    3.2,
+    3.2
+   ],
+   "radius": 0.3
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ }
+}

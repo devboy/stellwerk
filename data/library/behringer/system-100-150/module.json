@@ -1,0 +1,332 @@
+{
+  "id": "behringer/system-100-150",
+  "manufacturer": "Behringer",
+  "model": "System 100 150 Ring Mod/Noise/S&H/LFO",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 44,
+  "description": "A ring modulator, white and pink noise, a sample and hold with its own clock, and a low-frequency oscillator in one panel. A toolbox for bells, random voltages and modulation.",
+  "does": [
+    "modulation",
+    "source",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.behringer.com/en/products/0720-AAI",
+    "label": "Behringer product page: \"16 HP, 60 mA +12 V, 50 mA -12 V\""
+  },
+  "ports": [
+    {
+      "id": "ringX",
+      "label": "SIG IN X",
+      "xMm": 8.92,
+      "yMm": 14.67,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    },
+    {
+      "id": "ringY",
+      "label": "SIG IN Y",
+      "xMm": 21.62,
+      "yMm": 14.67,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    },
+    {
+      "id": "ringOut",
+      "label": "RING MOD OUT",
+      "xMm": 15.31,
+      "yMm": 38.77,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    },
+    {
+      "id": "white1",
+      "label": "WHITE 1",
+      "xMm": 8.92,
+      "yMm": 60.16,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    },
+    {
+      "id": "white2",
+      "label": "WHITE 2",
+      "xMm": 8.92,
+      "yMm": 70.82,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    },
+    {
+      "id": "pink1",
+      "label": "PINK 1",
+      "xMm": 21.62,
+      "yMm": 60.16,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    },
+    {
+      "id": "pink2",
+      "label": "PINK 2",
+      "xMm": 21.62,
+      "yMm": 70.82,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    },
+    {
+      "id": "shIn",
+      "label": "SIG IN (S & H)",
+      "xMm": 34.33,
+      "yMm": 14.67,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    },
+    {
+      "id": "clockOut",
+      "label": "CLOCK OUT",
+      "xMm": 53.34,
+      "yMm": 14.67,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    },
+    {
+      "id": "shOut",
+      "label": "S&H OUT",
+      "xMm": 66.05,
+      "yMm": 14.67,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    },
+    {
+      "id": "extClockIn",
+      "label": "EXT CLOCK IN",
+      "xMm": 53.34,
+      "yMm": 70.82,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    },
+    {
+      "id": "lfoFreqCv",
+      "label": "FREQ CV IN",
+      "xMm": 8.92,
+      "yMm": 84.51,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    },
+    {
+      "id": "lfoTrigger",
+      "label": "TRIGGER",
+      "xMm": 8.92,
+      "yMm": 95.9,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    },
+    {
+      "id": "lfoOut",
+      "label": "LFO OUT (upper)",
+      "xMm": 73.02,
+      "yMm": 89.26,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    },
+    {
+      "id": "lfoOutInverted",
+      "label": "LFO OUT (lower, inverted)",
+      "xMm": 73.02,
+      "yMm": 110.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.7,
+      "color": "#121314"
+    }
+  ],
+  "controls": [
+    {
+      "id": "shSource",
+      "label": "S & H source",
+      "xMm": 34.25,
+      "yMm": 38.85,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "NOISE",
+        "LFO",
+        "EXT"
+      ],
+      "default": "NOISE",
+      "diameterMm": 3.5,
+      "travelMm": 7.8,
+      "capWidthMm": 3,
+      "capLengthMm": 3.6,
+      "color": "#2b2b2e"
+    },
+    {
+      "id": "clockRate",
+      "label": "CLK RATE",
+      "xMm": 53.34,
+      "yMm": 38.85,
+      "kind": "fader",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 3.2,
+      "travelMm": 27.8,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#3a2426",
+      "grip": "lit",
+      "markColor": "#ff4a3c"
+    },
+    {
+      "id": "lagTime",
+      "label": "LAG TIME",
+      "xMm": 66.05,
+      "yMm": 38.85,
+      "kind": "fader",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 3.2,
+      "travelMm": 27.8,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#3a2426",
+      "grip": "lit",
+      "markColor": "#ff4a3c"
+    },
+    {
+      "id": "lfoFreqRange",
+      "label": "FREQ RANGE",
+      "xMm": 8.92,
+      "yMm": 110.0,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "LOW",
+        "MID",
+        "HIGH"
+      ],
+      "default": "MID",
+      "diameterMm": 3.5,
+      "travelMm": 7.8,
+      "capWidthMm": 3,
+      "capLengthMm": 3.6,
+      "color": "#2b2b2e"
+    },
+    {
+      "id": "lfoFreq",
+      "label": "FREQ",
+      "xMm": 24.41,
+      "yMm": 100.08,
+      "kind": "fader",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 3.2,
+      "travelMm": 27.8,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#3a2426",
+      "grip": "lit",
+      "markColor": "#ff4a3c"
+    },
+    {
+      "id": "lfoDelay",
+      "label": "DELAY",
+      "xMm": 35.23,
+      "yMm": 100.08,
+      "kind": "fader",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 3.2,
+      "travelMm": 27.8,
+      "capWidthMm": 2.4,
+      "capLengthMm": 5,
+      "color": "#3a2426",
+      "grip": "lit",
+      "markColor": "#ff4a3c"
+    },
+    {
+      "id": "lfoWaveform",
+      "label": "WAVEFORM",
+      "xMm": 53.92,
+      "yMm": 100.0,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 1,
+      "diameterMm": 13,
+      "color": "#2a2b2e",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f5942a",
+      "faceShare": 0.8,
+      "startDeg": -60,
+      "endDeg": 60
+    },
+    {
+      "id": "lfoOutputLevel",
+      "label": "OUTPUT LEVEL",
+      "xMm": 53.92,
+      "yMm": 115.41,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "x 1/10",
+        "x 1"
+      ],
+      "default": "x 1",
+      "axis": "horizontal",
+      "diameterMm": 3.5,
+      "travelMm": 7.8,
+      "capWidthMm": 3,
+      "capLengthMm": 3.6,
+      "color": "#2b2b2e"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.behringer.com/en/products/0720-AAI",
+      "label": "Behringer product page: width, power, straight front picture"
+    },
+    {
+      "url": "https://cdn-media.empowertribe.com/0c45a3d4037b44979653c924e953be79/QSG_BE_0720-AAI_150%20RING%20MOD-NOISE-S&H%20LFO_WW.pdf",
+      "label": "Behringer quick start guide: jacks, controls, specifications, dimensions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

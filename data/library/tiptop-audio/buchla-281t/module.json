@@ -1,0 +1,671 @@
+{
+  "id": "tiptop-audio/buchla-281t",
+  "manufacturer": "Tiptop Audio",
+  "model": "Buchla 281t",
+  "variant": "",
+  "hp": 28,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "Four voltage-controlled function generators that run as triggered envelopes, held envelopes or cycling shapes, and can be paired in quadrature. Good for envelopes and slow modulation, with combined outputs for each pair.",
+  "does": [
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 160,
+    "minus12Ma": 55,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://tiptopaudio.com/manuals/Buchla_&_Tiptop_Audio_281t.pdf",
+    "label": "Manual: Size 28HP, Depth 32mm, +12V 160mA / -12V 55mA"
+  },
+  "ports": [
+    {
+      "id": "aTrig",
+      "label": "A trig",
+      "xMm": 8.73,
+      "yMm": 16.31,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.3,
+      "color": "#b3261e",
+      "nutColor": "#b3261e"
+    },
+    {
+      "id": "aCycle",
+      "label": "A cycle",
+      "xMm": 21.08,
+      "yMm": 16.31,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.3,
+      "color": "#b3261e",
+      "nutColor": "#b3261e"
+    },
+    {
+      "id": "aAttackCv",
+      "label": "A attack c.v. in",
+      "xMm": 33.43,
+      "yMm": 16.31,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "aDecayCv",
+      "label": "A decay c.v. in",
+      "xMm": 90.3,
+      "yMm": 16.31,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "aPulse",
+      "label": "A pulse out",
+      "xMm": 103.73,
+      "yMm": 16.31,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 9.3,
+      "color": "#b3261e",
+      "nutColor": "#b3261e"
+    },
+    {
+      "id": "aOut",
+      "label": "A function out",
+      "xMm": 103.73,
+      "yMm": 28.93,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0 to 10 V",
+      "diameterMm": 9.3,
+      "color": "#2b5f9e",
+      "nutColor": "#2b5f9e"
+    },
+    {
+      "id": "bTrig",
+      "label": "B trig",
+      "xMm": 8.73,
+      "yMm": 42.93,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.3,
+      "color": "#b3261e",
+      "nutColor": "#b3261e"
+    },
+    {
+      "id": "bCycle",
+      "label": "B cycle",
+      "xMm": 21.08,
+      "yMm": 42.93,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.3,
+      "color": "#b3261e",
+      "nutColor": "#b3261e"
+    },
+    {
+      "id": "bAttackCv",
+      "label": "B attack c.v. in",
+      "xMm": 33.43,
+      "yMm": 42.93,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "bDecayCv",
+      "label": "B decay c.v. in",
+      "xMm": 90.3,
+      "yMm": 42.93,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "bPulse",
+      "label": "B pulse out",
+      "xMm": 103.73,
+      "yMm": 42.93,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 9.3,
+      "color": "#b3261e",
+      "nutColor": "#b3261e"
+    },
+    {
+      "id": "bOut",
+      "label": "B function out",
+      "xMm": 103.73,
+      "yMm": 55.55,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0 to 10 V",
+      "diameterMm": 9.3,
+      "color": "#2b5f9e",
+      "nutColor": "#2b5f9e"
+    },
+    {
+      "id": "cTrig",
+      "label": "C trig",
+      "xMm": 8.73,
+      "yMm": 69.54,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.3,
+      "color": "#b3261e",
+      "nutColor": "#b3261e"
+    },
+    {
+      "id": "cCycle",
+      "label": "C cycle",
+      "xMm": 21.08,
+      "yMm": 69.54,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.3,
+      "color": "#b3261e",
+      "nutColor": "#b3261e"
+    },
+    {
+      "id": "cAttackCv",
+      "label": "C attack c.v. in",
+      "xMm": 33.43,
+      "yMm": 69.54,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "cDecayCv",
+      "label": "C decay c.v. in",
+      "xMm": 90.3,
+      "yMm": 69.54,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "cPulse",
+      "label": "C pulse out",
+      "xMm": 103.73,
+      "yMm": 69.54,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 9.3,
+      "color": "#b3261e",
+      "nutColor": "#b3261e"
+    },
+    {
+      "id": "cOut",
+      "label": "C function out",
+      "xMm": 103.73,
+      "yMm": 82.16,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0 to 10 V",
+      "diameterMm": 9.3,
+      "color": "#2b5f9e",
+      "nutColor": "#2b5f9e"
+    },
+    {
+      "id": "dTrig",
+      "label": "D trig",
+      "xMm": 8.73,
+      "yMm": 96.16,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 9.3,
+      "color": "#b3261e",
+      "nutColor": "#b3261e"
+    },
+    {
+      "id": "dCycle",
+      "label": "D cycle",
+      "xMm": 21.08,
+      "yMm": 96.16,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.3,
+      "color": "#b3261e",
+      "nutColor": "#b3261e"
+    },
+    {
+      "id": "dAttackCv",
+      "label": "D attack c.v. in",
+      "xMm": 33.43,
+      "yMm": 96.16,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "dDecayCv",
+      "label": "D decay c.v. in",
+      "xMm": 90.3,
+      "yMm": 96.16,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.3,
+      "color": "#141416",
+      "nutColor": "#141416"
+    },
+    {
+      "id": "dPulse",
+      "label": "D pulse out",
+      "xMm": 103.73,
+      "yMm": 96.16,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 9.3,
+      "color": "#b3261e",
+      "nutColor": "#b3261e"
+    },
+    {
+      "id": "dOut",
+      "label": "D function out",
+      "xMm": 103.73,
+      "yMm": 108.78,
+      "direction": "out",
+      "signal": "CV",
+      "voltage": "0 to 10 V",
+      "diameterMm": 9.3,
+      "color": "#2b5f9e",
+      "nutColor": "#2b5f9e"
+    },
+    {
+      "id": "abOut",
+      "label": "A B out",
+      "xMm": 122.57,
+      "yMm": 49.66,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 10,
+      "color": "#2b5f9e",
+      "nutColor": "#2b5f9e"
+    },
+    {
+      "id": "cdOut",
+      "label": "C D out",
+      "xMm": 135.45,
+      "yMm": 49.66,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 10,
+      "color": "#2b5f9e",
+      "nutColor": "#2b5f9e"
+    }
+  ],
+  "controls": [
+    {
+      "id": "aTrigButton",
+      "label": "A trig",
+      "xMm": 8.55,
+      "yMm": 30.46,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.8,
+      "color": "#e8e8e8",
+      "bezel": "#c4c5c8"
+    },
+    {
+      "id": "aMode",
+      "label": "A mode",
+      "xMm": 21.08,
+      "yMm": 30.64,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SUSTAINED",
+        "TRANSIENT",
+        "CYCLIC"
+      ],
+      "diameterMm": 6.3,
+      "color": "#d5232a",
+      "default": "TRANSIENT"
+    },
+    {
+      "id": "aAttack",
+      "label": "A attack",
+      "xMm": 51.36,
+      "yMm": 21.45,
+      "kind": "knob",
+      "min": 0.001,
+      "max": 10,
+      "diameterMm": 12,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "markColor": "#111111",
+      "mark": "line",
+      "faceShare": 0.78,
+      "default": 0.03
+    },
+    {
+      "id": "aDecay",
+      "label": "A decay",
+      "xMm": 72.54,
+      "yMm": 21.45,
+      "kind": "knob",
+      "min": 0.001,
+      "max": 10,
+      "diameterMm": 12,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "markColor": "#111111",
+      "mark": "line",
+      "faceShare": 0.78,
+      "default": 0.03
+    },
+    {
+      "id": "bTrigButton",
+      "label": "B trig",
+      "xMm": 8.55,
+      "yMm": 57.08,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.8,
+      "color": "#e8e8e8",
+      "bezel": "#c4c5c8"
+    },
+    {
+      "id": "bMode",
+      "label": "B mode",
+      "xMm": 21.08,
+      "yMm": 57.26,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SUSTAINED",
+        "TRANSIENT",
+        "CYCLIC"
+      ],
+      "diameterMm": 6.3,
+      "color": "#d5232a",
+      "default": "TRANSIENT"
+    },
+    {
+      "id": "bAttack",
+      "label": "B attack",
+      "xMm": 51.36,
+      "yMm": 48.07,
+      "kind": "knob",
+      "min": 0.001,
+      "max": 10,
+      "diameterMm": 12,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "markColor": "#111111",
+      "mark": "line",
+      "faceShare": 0.78,
+      "default": 0.03
+    },
+    {
+      "id": "bDecay",
+      "label": "B decay",
+      "xMm": 72.54,
+      "yMm": 48.07,
+      "kind": "knob",
+      "min": 0.001,
+      "max": 10,
+      "diameterMm": 12,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "markColor": "#111111",
+      "mark": "line",
+      "faceShare": 0.78,
+      "default": 0.03
+    },
+    {
+      "id": "cTrigButton",
+      "label": "C trig",
+      "xMm": 8.55,
+      "yMm": 83.69,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.8,
+      "color": "#e8e8e8",
+      "bezel": "#c4c5c8"
+    },
+    {
+      "id": "cMode",
+      "label": "C mode",
+      "xMm": 21.08,
+      "yMm": 83.87,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SUSTAINED",
+        "TRANSIENT",
+        "CYCLIC"
+      ],
+      "diameterMm": 6.3,
+      "color": "#d5232a",
+      "default": "TRANSIENT"
+    },
+    {
+      "id": "cAttack",
+      "label": "C attack",
+      "xMm": 51.36,
+      "yMm": 74.68,
+      "kind": "knob",
+      "min": 0.001,
+      "max": 10,
+      "diameterMm": 12,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "markColor": "#111111",
+      "mark": "line",
+      "faceShare": 0.78,
+      "default": 0.03
+    },
+    {
+      "id": "cDecay",
+      "label": "C decay",
+      "xMm": 72.54,
+      "yMm": 74.68,
+      "kind": "knob",
+      "min": 0.001,
+      "max": 10,
+      "diameterMm": 12,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "markColor": "#111111",
+      "mark": "line",
+      "faceShare": 0.78,
+      "default": 0.03
+    },
+    {
+      "id": "dTrigButton",
+      "label": "D trig",
+      "xMm": 8.55,
+      "yMm": 110.31,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.8,
+      "color": "#e8e8e8",
+      "bezel": "#c4c5c8"
+    },
+    {
+      "id": "dMode",
+      "label": "D mode",
+      "xMm": 21.08,
+      "yMm": 110.49,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SUSTAINED",
+        "TRANSIENT",
+        "CYCLIC"
+      ],
+      "diameterMm": 6.3,
+      "color": "#d5232a",
+      "default": "TRANSIENT"
+    },
+    {
+      "id": "dAttack",
+      "label": "D attack",
+      "xMm": 51.36,
+      "yMm": 101.3,
+      "kind": "knob",
+      "min": 0.001,
+      "max": 10,
+      "diameterMm": 12,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "markColor": "#111111",
+      "mark": "line",
+      "faceShare": 0.78,
+      "default": 0.03
+    },
+    {
+      "id": "dDecay",
+      "label": "D decay",
+      "xMm": 72.54,
+      "yMm": 101.3,
+      "kind": "knob",
+      "min": 0.001,
+      "max": 10,
+      "diameterMm": 12,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "markColor": "#111111",
+      "mark": "line",
+      "faceShare": 0.78,
+      "default": 0.03
+    },
+    {
+      "id": "abBalance",
+      "label": "A B",
+      "xMm": 128.88,
+      "yMm": 21.63,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 23,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "mark": "none",
+      "skirt": {
+        "color": "#14538c",
+        "knob": 0.54,
+        "dot": "#f4f4f2",
+        "sign": "triangle"
+      },
+      "faceShare": 0.78,
+      "markColor": "#111111"
+    },
+    {
+      "id": "cdBalance",
+      "label": "C D",
+      "xMm": 128.88,
+      "yMm": 78.77,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 23,
+      "color": "#c6c6ca",
+      "bodyColor": "#14538c",
+      "capFinish": "metal",
+      "grip": "keyed",
+      "mark": "none",
+      "skirt": {
+        "color": "#14538c",
+        "knob": 0.54,
+        "dot": "#f4f4f2",
+        "sign": "triangle"
+      },
+      "faceShare": 0.78,
+      "markColor": "#111111"
+    },
+    {
+      "id": "abQuadrature",
+      "label": "A - B QUADRATURE",
+      "xMm": 122.57,
+      "yMm": 102.48,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "diameterMm": 6.3,
+      "color": "#e7b81e"
+    },
+    {
+      "id": "cdQuadrature",
+      "label": "C - D QUADRATURE",
+      "xMm": 135.45,
+      "yMm": 102.48,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "OFF",
+        "ON"
+      ],
+      "default": "OFF",
+      "diameterMm": 6.3,
+      "color": "#e7b81e"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tiptopaudio.com/buchla/",
+      "label": "Tiptop Audio Buchla 200 series page: front picture, HP"
+    },
+    {
+      "url": "https://tiptopaudio.com/manuals/Buchla_&_Tiptop_Audio_281t.pdf",
+      "label": "Buchla & Tiptop Audio 281t manual: jacks, controls, ranges, HP, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 6.75,
+      "y": 2.61
+    },
+    {
+      "x": 133.65,
+      "y": 2.61
+    },
+    {
+      "x": 6.75,
+      "y": 125.01
+    },
+    {
+      "x": 133.65,
+      "y": 125.01
+    }
+  ]
+}

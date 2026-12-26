@@ -1,0 +1,323 @@
+{
+  "id": "make-noise/multimod",
+  "manufacturer": "Make Noise",
+  "model": "MultiMod",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 39,
+  "description": "Records one control signal and plays eight copies of it at related speeds and phases, or generates its own LFO when nothing is patched in. It turns a single modulation source into a family of moving voltages.",
+  "does": [
+    "modulation",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 195,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.makenoisemusic.com/modules/multimod/",
+    "label": "Maker product page, specifications: Power: 195mA@ +12V 10mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "In",
+      "xMm": 6.85,
+      "yMm": 13.93,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 5
+    },
+    {
+      "id": "holdIn",
+      "label": "Hold",
+      "xMm": 44.47,
+      "yMm": 13.93,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "phaseCv",
+      "label": "Phase",
+      "xMm": 6.61,
+      "yMm": 46.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 35
+    },
+    {
+      "id": "spreadCv",
+      "label": "Spread",
+      "xMm": 44.22,
+      "yMm": 46.47,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 45
+    },
+    {
+      "id": "resetIn",
+      "label": "Reset",
+      "xMm": 6.44,
+      "yMm": 76.62,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "tempo",
+      "label": "Tempo",
+      "xMm": 6.44,
+      "yMm": 88.34,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "timeCv",
+      "label": "Time",
+      "xMm": 25.7,
+      "yMm": 88.51,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "clkOut",
+      "label": "Clk",
+      "xMm": 44.39,
+      "yMm": 76.62,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "indexOut",
+      "label": "Channel Index",
+      "xMm": 44.31,
+      "yMm": 88.34,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "out1",
+      "label": "1",
+      "xMm": 6.28,
+      "yMm": 101.21,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "out2",
+      "label": "2",
+      "xMm": 19.15,
+      "yMm": 101.21,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out3",
+      "label": "3",
+      "xMm": 31.6,
+      "yMm": 101.21,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 15
+    },
+    {
+      "id": "out4",
+      "label": "4",
+      "xMm": 44.31,
+      "yMm": 101.21,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "out5",
+      "label": "5",
+      "xMm": 6.03,
+      "yMm": 113.34,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 50
+    },
+    {
+      "id": "out6",
+      "label": "6",
+      "xMm": 18.98,
+      "yMm": 113.34,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 10
+    },
+    {
+      "id": "out7",
+      "label": "7",
+      "xMm": 31.6,
+      "yMm": 113.34,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out8",
+      "label": "8",
+      "xMm": 44.14,
+      "yMm": 113.34,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 5
+    }
+  ],
+  "controls": [
+    {
+      "id": "hold",
+      "label": "Hold",
+      "xMm": 25.54,
+      "yMm": 17.05,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#1c1c1f"
+    },
+    {
+      "id": "reset",
+      "label": "Reset",
+      "xMm": 8.49,
+      "yMm": 62.45,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#1c1c1f"
+    },
+    {
+      "id": "shape",
+      "label": "Shape",
+      "xMm": 42.26,
+      "yMm": 62.45,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#1c1c1f"
+    },
+    {
+      "id": "phase",
+      "label": "Phase",
+      "xMm": 9.89,
+      "yMm": 30.16,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "spreadAtt",
+      "label": "Spread CV",
+      "xMm": 41.85,
+      "yMm": 30.57,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "spread",
+      "label": "Spread",
+      "xMm": 25.29,
+      "yMm": 49.99,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 15,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    },
+    {
+      "id": "time",
+      "label": "Time",
+      "xMm": 25.78,
+      "yMm": 72.94,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 10.6,
+      "color": "#f1f1ee",
+      "bodyColor": "#121214",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f1f1ee"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.67,
+      "y": 2.95
+    },
+    {
+      "x": 43.32,
+      "y": 2.95
+    },
+    {
+      "x": 7.67,
+      "y": 125.39
+    },
+    {
+      "x": 43.32,
+      "y": 125.39
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.makenoisemusic.com/modules/multimod/",
+      "label": "Maker product page: width, depth, power, front picture"
+    },
+    {
+      "url": "https://www.makenoise-manuals.com/multimod/multimod-manual.pdf",
+      "label": "Maker manual: jacks, controls, ranges, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

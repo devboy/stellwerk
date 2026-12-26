@@ -1,0 +1,683 @@
+{
+  "id": "4ms-company/spectral-multiband-resonator",
+  "manufacturer": "4ms Company",
+  "model": "Spectral Multiband Resonator",
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "Six-band resonant filter whose bands are tuned to notes of a scale and can be rotated and spread, with level sliders and envelope outputs per band. It rings like a struck instrument, vocodes and reshapes mixes.",
+  "does": [
+    "filter",
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 110,
+    "minus12Ma": 28,
+    "plus5Ma": 25
+  },
+  "powerSource": {
+    "url": "https://4mscompany.com/SMR/manual/SMR-manual-1.1.1.pdf",
+    "label": "Maker manual 1.1.1: +12V 86mA (jumper 5V) or 110mA (jumper 12V), -12V 28mA, +5V 25mA or 0; larger figure per rail"
+  },
+  "ports": [
+    {
+      "id": "freqOdd",
+      "label": "Freq odds",
+      "xMm": 7.7,
+      "yMm": 28.9,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "freqEven",
+      "label": "Freq evens",
+      "xMm": 124.1,
+      "yMm": 28.9,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "lockOdd",
+      "label": "Lock odds",
+      "xMm": 7.7,
+      "yMm": 42.8,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "lockEven",
+      "label": "Lock evens",
+      "xMm": 124.1,
+      "yMm": 42.8,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "inOdd",
+      "label": "IN odds",
+      "xMm": 9.42,
+      "yMm": 86.55,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "inEven",
+      "label": "IN evens",
+      "xMm": 23.94,
+      "yMm": 86.55,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "outOdd",
+      "label": "OUT odds",
+      "xMm": 107.1,
+      "yMm": 87.07,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "outEven",
+      "label": "OUT evens",
+      "xMm": 121.88,
+      "yMm": 87.07,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "rotateCv",
+      "label": "Rotate CV In",
+      "xMm": 66.0,
+      "yMm": 73.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "rotateCcw",
+      "label": "Rotate Trig counter-clockwise",
+      "xMm": 41.18,
+      "yMm": 85.5,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "rotateCw",
+      "label": "Rotate Trig clockwise",
+      "xMm": 90.99,
+      "yMm": 85.76,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "scaleCv",
+      "label": "Scale CV",
+      "xMm": 17.07,
+      "yMm": 98.96,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "resCv",
+      "label": "RES (Q) CV",
+      "xMm": 37.58,
+      "yMm": 98.96,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "morphCv",
+      "label": "Morph CV",
+      "xMm": 94.78,
+      "yMm": 99.65,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "spreadCv",
+      "label": "Spread CV",
+      "xMm": 115.46,
+      "yMm": 99.65,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "levelCv1",
+      "label": "Level CV 1",
+      "xMm": 21.6,
+      "yMm": 58.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "levelCv2",
+      "label": "Level CV 2",
+      "xMm": 38.3,
+      "yMm": 58.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "levelCv3",
+      "label": "Level CV 3",
+      "xMm": 54.8,
+      "yMm": 58.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "levelCv4",
+      "label": "Level CV 4",
+      "xMm": 76.9,
+      "yMm": 58.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "levelCv5",
+      "label": "Level CV 5",
+      "xMm": 93.3,
+      "yMm": 58.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "levelCv6",
+      "label": "Level CV 6",
+      "xMm": 110,
+      "yMm": 58.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "env1",
+      "label": "Env Out 1",
+      "xMm": 20.4,
+      "yMm": 73.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "env2",
+      "label": "Env Out 2",
+      "xMm": 35.4,
+      "yMm": 73.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "env3",
+      "label": "Env Out 3",
+      "xMm": 50.6,
+      "yMm": 73.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "env4",
+      "label": "Env Out 4",
+      "xMm": 81.5,
+      "yMm": 73.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "env5",
+      "label": "Env Out 5",
+      "xMm": 97.1,
+      "yMm": 73.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "env6",
+      "label": "Env Out 6",
+      "xMm": 112.2,
+      "yMm": 73.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "nudgeOdd",
+      "label": "Freq Nudge odds",
+      "xMm": 7.83,
+      "yMm": 15.19,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.4,
+      "color": "#151517",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "nudgeEven",
+      "label": "Freq Nudge evens",
+      "xMm": 124.08,
+      "yMm": 15.19,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7.4,
+      "color": "#151517",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "rotate",
+      "label": "ROTATE (SCALE)",
+      "xMm": 66.0,
+      "yMm": 99.83,
+      "kind": "encoder",
+      "diameterMm": 12.6,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "none",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "res",
+      "label": "RES (Q)",
+      "xMm": 27.19,
+      "yMm": 112.41,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 13,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "morph",
+      "label": "Morph",
+      "xMm": 104.37,
+      "yMm": 111.02,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.4,
+      "color": "#151517",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "spread",
+      "label": "Spread",
+      "xMm": 124.52,
+      "yMm": 111.11,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7.4,
+      "color": "#151517",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "lock1",
+      "label": "Lock 1",
+      "xMm": 22.4,
+      "yMm": 13.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.6,
+      "color": "#f4f4f4",
+      "capFinish": "clear",
+      "bezel": "#bcbfc3"
+    },
+    {
+      "id": "lock2",
+      "label": "Lock 2",
+      "xMm": 39.2,
+      "yMm": 13.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.6,
+      "color": "#f4f4f4",
+      "capFinish": "clear",
+      "bezel": "#bcbfc3"
+    },
+    {
+      "id": "lock3",
+      "label": "Lock 3",
+      "xMm": 55.5,
+      "yMm": 13.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.6,
+      "color": "#f4f4f4",
+      "capFinish": "clear",
+      "bezel": "#bcbfc3"
+    },
+    {
+      "id": "lock4",
+      "label": "Lock 4",
+      "xMm": 76.8,
+      "yMm": 13.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.6,
+      "color": "#f4f4f4",
+      "capFinish": "clear",
+      "bezel": "#bcbfc3"
+    },
+    {
+      "id": "lock5",
+      "label": "Lock 5",
+      "xMm": 93.3,
+      "yMm": 13.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.6,
+      "color": "#f4f4f4",
+      "capFinish": "clear",
+      "bezel": "#bcbfc3"
+    },
+    {
+      "id": "lock6",
+      "label": "Lock 6",
+      "xMm": 109.9,
+      "yMm": 13.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.6,
+      "color": "#f4f4f4",
+      "capFinish": "clear",
+      "bezel": "#bcbfc3"
+    },
+    {
+      "id": "level1",
+      "label": "Level 1",
+      "xMm": 24.9,
+      "yMm": 35.4,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.6,
+      "travelMm": 23,
+      "capWidthMm": 3.2,
+      "capLengthMm": 5.6,
+      "color": "#222226",
+      "grip": "lit",
+      "markColor": "#f2f4ff"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2",
+      "xMm": 41.4,
+      "yMm": 35.4,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.6,
+      "travelMm": 23,
+      "capWidthMm": 3.2,
+      "capLengthMm": 5.6,
+      "color": "#222226",
+      "grip": "lit",
+      "markColor": "#f2f4ff"
+    },
+    {
+      "id": "level3",
+      "label": "Level 3",
+      "xMm": 57.7,
+      "yMm": 35.4,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.6,
+      "travelMm": 23,
+      "capWidthMm": 3.2,
+      "capLengthMm": 5.6,
+      "color": "#222226",
+      "grip": "lit",
+      "markColor": "#f2f4ff"
+    },
+    {
+      "id": "level4",
+      "label": "Level 4",
+      "xMm": 74.2,
+      "yMm": 35.4,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.6,
+      "travelMm": 23,
+      "capWidthMm": 3.2,
+      "capLengthMm": 5.6,
+      "color": "#222226",
+      "grip": "lit",
+      "markColor": "#f2f4ff"
+    },
+    {
+      "id": "level5",
+      "label": "Level 5",
+      "xMm": 90.7,
+      "yMm": 35.4,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.6,
+      "travelMm": 23,
+      "capWidthMm": 3.2,
+      "capLengthMm": 5.6,
+      "color": "#222226",
+      "grip": "lit",
+      "markColor": "#f2f4ff"
+    },
+    {
+      "id": "level6",
+      "label": "Level 6",
+      "xMm": 107.1,
+      "yMm": 35.4,
+      "kind": "fader",
+      "default": 0,
+      "diameterMm": 2.6,
+      "travelMm": 23,
+      "capWidthMm": 3.2,
+      "capLengthMm": 5.6,
+      "color": "#222226",
+      "grip": "lit",
+      "markColor": "#f2f4ff"
+    },
+    {
+      "id": "lockModeOdd",
+      "label": "135 | 1",
+      "xMm": 8.1,
+      "yMm": 53.7,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "135",
+        "1"
+      ],
+      "default": "135",
+      "diameterMm": 6.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "lockModeEven",
+      "label": "6 | 246",
+      "xMm": 124.1,
+      "yMm": 53.7,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "6",
+        "246"
+      ],
+      "default": "246",
+      "diameterMm": 6.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "cvSlew",
+      "label": "CV Slew",
+      "xMm": 7.7,
+      "yMm": 66,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "slew"
+      ],
+      "default": "off",
+      "diameterMm": 6.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "envPrePost",
+      "label": "Post | Pre",
+      "xMm": 125.9,
+      "yMm": 65.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Post",
+        "Pre"
+      ],
+      "default": "Post",
+      "diameterMm": 6.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "envSpeed",
+      "label": "Fast | Slow",
+      "xMm": 125.9,
+      "yMm": 75.3,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Fast",
+        "Slow"
+      ],
+      "default": "Fast",
+      "diameterMm": 6.4,
+      "axis": "horizontal"
+    },
+    {
+      "id": "scaleRotation",
+      "label": "Scale Rotation",
+      "xMm": 8.1,
+      "yMm": 111.98,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "off",
+        "on"
+      ],
+      "default": "off",
+      "diameterMm": 6.4
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 124.4,
+      "y": 3
+    },
+    {
+      "x": 7.6,
+      "y": 125.5
+    },
+    {
+      "x": 124.4,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://4mscompany.com/p.php?c=5&p=707",
+      "label": "4ms product page: size, depth, current, front photo"
+    },
+    {
+      "url": "https://4mscompany.com/SMR/manual/SMR-manual-1.1.1.pdf",
+      "label": "4ms manual 1.1.1: jacks, controls"
+    },
+    {
+      "url": "https://4mscompany.com/faceplates.php",
+      "label": "4ms: black faceplate"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "silver"
+}

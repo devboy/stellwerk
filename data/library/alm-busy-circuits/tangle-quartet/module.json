@@ -1,0 +1,228 @@
+{
+  "id": "alm-busy-circuits/tangle-quartet",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "Tangle Quartet",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "Four linear voltage-controlled amplifiers with separate outputs and a mix of those left unpatched. Works as VCAs for audio or CV, or as a small manual mixer.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 80,
+    "minus12Ma": 80,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://busycircuits.com/pages/alm009",
+    "label": "Maker page: Supply: +12V 80mA / -12V 80mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 5.3,
+      "yMm": 20.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "level1Cv",
+      "label": "Level 1",
+      "xMm": 21.9,
+      "yMm": 20.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 5.3,
+      "yMm": 40.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "level2Cv",
+      "label": "Level 2",
+      "xMm": 21.9,
+      "yMm": 40.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "in3",
+      "label": "In 3",
+      "xMm": 5.3,
+      "yMm": 60,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "level3Cv",
+      "label": "Level 3",
+      "xMm": 21.9,
+      "yMm": 60,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "in4",
+      "label": "In 4",
+      "xMm": 5.3,
+      "yMm": 80.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "level4Cv",
+      "label": "Level 4",
+      "xMm": 21.9,
+      "yMm": 80.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "out1",
+      "label": "Output 1",
+      "xMm": 4.9,
+      "yMm": 108.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "out2",
+      "label": "Output 2",
+      "xMm": 15,
+      "yMm": 108.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "out3",
+      "label": "Output 3",
+      "xMm": 25.2,
+      "yMm": 108.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "out4",
+      "label": "Output 4",
+      "xMm": 35.5,
+      "yMm": 108.8,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "mix",
+      "label": "Mix",
+      "xMm": 30.4,
+      "yMm": 95.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.9
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "Level 1",
+      "xMm": 33.4,
+      "yMm": 20.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#bfc0c3",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.78
+    },
+    {
+      "id": "level2",
+      "label": "Level 2",
+      "xMm": 33.4,
+      "yMm": 40.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#bfc0c3",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.78
+    },
+    {
+      "id": "level3",
+      "label": "Level 3",
+      "xMm": 33.4,
+      "yMm": 60,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#bfc0c3",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.78
+    },
+    {
+      "id": "level4",
+      "label": "Level 4",
+      "xMm": 33.4,
+      "yMm": 80.1,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.2,
+      "color": "#bfc0c3",
+      "bodyColor": "#17171a",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.78
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.8
+    },
+    {
+      "x": 7.4,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://busycircuits.com/pages/alm009",
+      "label": "ALM product page: features, size, depth, current, front photo"
+    },
+    {
+      "url": "https://assets.busycircuits.com/docs/alm009-manual.pdf",
+      "label": "ALM manual: jacks, controls, signal directions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

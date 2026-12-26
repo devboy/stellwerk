@@ -1,0 +1,252 @@
+{
+  "id": "doepfer/a-185-2",
+  "manufacturer": "Doepfer",
+  "model": "A-185-2",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 50,
+  "description": "Precision adder and buffer for pitch voltages: four inputs can each be added, subtracted or switched off, with three normal outputs and one inverted output. Empty inputs carry one volt, so their switches also transpose by octaves.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1852.htm",
+    "label": "Maker page, power: Strombedarf/Current: +10mA (+12V) / -10mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "cvIn1",
+      "label": "In 1",
+      "direction": "in",
+      "signal": "pitch CV",
+      "xMm": 9,
+      "yMm": 43.7,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 14,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cvIn2",
+      "label": "In 2",
+      "direction": "in",
+      "signal": "pitch CV",
+      "xMm": 9,
+      "yMm": 57.2,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 8,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cvIn3",
+      "label": "In 3",
+      "direction": "in",
+      "signal": "pitch CV",
+      "xMm": 9,
+      "yMm": 70.8,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cvIn4",
+      "label": "In 4",
+      "direction": "in",
+      "signal": "pitch CV",
+      "xMm": 9,
+      "yMm": 84.4,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 12,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out1",
+      "label": "Out + 1",
+      "direction": "out",
+      "signal": "pitch CV",
+      "xMm": 8.9,
+      "yMm": 98,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 18,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out2",
+      "label": "Out + 2",
+      "direction": "out",
+      "signal": "pitch CV",
+      "xMm": 23.7,
+      "yMm": 98,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "outInv",
+      "label": "Out −",
+      "direction": "out",
+      "signal": "pitch CV",
+      "xMm": 8.9,
+      "yMm": 111.5,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 24,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "out3",
+      "label": "Out + 3",
+      "direction": "out",
+      "signal": "pitch CV",
+      "xMm": 23.7,
+      "yMm": 111.5,
+      "diameterMm": 11.4,
+      "nut": "hex",
+      "turnDeg": 6,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "lev1",
+      "label": "Lev.1",
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "xMm": 16.3,
+      "yMm": 23.5,
+      "diameterMm": 15,
+      "color": "#c0c2c7",
+      "bodyColor": "#bbbdc2",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#1c1d1f",
+      "skirt": {
+        "color": "#a6a8ae",
+        "knob": 0.8
+      }
+    },
+    {
+      "id": "sign1",
+      "label": "−/off/+ 1",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "−",
+        "off",
+        "+"
+      ],
+      "default": "off",
+      "axis": "horizontal",
+      "xMm": 23.7,
+      "yMm": 43.7,
+      "diameterMm": 6.4
+    },
+    {
+      "id": "sign2",
+      "label": "−/off/+ 2",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "−",
+        "off",
+        "+"
+      ],
+      "default": "off",
+      "axis": "horizontal",
+      "xMm": 23.7,
+      "yMm": 57.2,
+      "diameterMm": 6.4
+    },
+    {
+      "id": "sign3",
+      "label": "−/off/+ 3",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "−",
+        "off",
+        "+"
+      ],
+      "default": "off",
+      "axis": "horizontal",
+      "xMm": 23.7,
+      "yMm": 70.8,
+      "diameterMm": 6.4
+    },
+    {
+      "id": "sign4",
+      "label": "−/off/+ 4",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "−",
+        "off",
+        "+"
+      ],
+      "default": "off",
+      "axis": "horizontal",
+      "xMm": 23.7,
+      "yMm": 84.4,
+      "diameterMm": 6.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1852.htm",
+      "label": "Doepfer product page: 6 HP, depth 50 mm, inputs, outputs, switches, vintage edition"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition",
+      "controls": {
+        "lev1": {
+          "grip": "scalloped",
+          "flutes": 7,
+          "mark": "pip",
+          "faceShare": 0.66,
+          "color": "#d6d7da",
+          "capFinish": "metal",
+          "bodyColor": "#17181a",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "dot": "#f4f4f2"
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

@@ -1,0 +1,385 @@
+{
+ "variants": {
+  "xaoc-devices/poti": {
+   "panel": "#dfe0e3",
+   "ink": "#1d1b20",
+   "finish": "brushed",
+   "black": "#1a1920",
+   "onBlack": "#f1f0f2",
+   "lamp": "#7d7f86"
+  }
+ },
+ "title": {
+  "text": "• POTI •",
+  "at": [
+   7.6,
+   7.6
+  ],
+  "cap": 2.9,
+  "length": 10
+ },
+ "sign": {
+  "at": [
+   7.6,
+   57
+  ],
+  "cap": 1.5,
+  "length": 11.5
+ },
+ "parts": [
+  {
+   "match": [
+    "resetSync",
+    "asgn1",
+    "asgn2"
+   ],
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "1974 BREAKOUT",
+   "at": [
+    7.6,
+    11
+   ],
+   "cap": 1.9,
+   "length": 11.8
+  },
+  {
+   "text": "RESET",
+   "at": [
+    7.6,
+    15.4
+   ],
+   "cap": 2,
+   "length": 4.4
+  },
+  {
+   "text": "LFO CYCLE",
+   "at": [
+    7.6,
+    18.3
+   ],
+   "cap": 1.3,
+   "length": 6
+  },
+  {
+   "text": "ZERO STATE RESET",
+   "at": [
+    7.6,
+    20
+   ],
+   "cap": 1.3,
+   "length": 11
+  },
+  {
+   "text": "[HARD SYNC]",
+   "at": [
+    7.6,
+    21.7
+   ],
+   "cap": 1.3,
+   "length": 7.6
+  },
+  {
+   "line": [
+    [
+     7.6,
+     27.4
+    ],
+    [
+     7.6,
+     23.3
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair",
+   "arrow": "end"
+  },
+  {
+   "line": [
+    [
+     7.6,
+     36.4
+    ],
+    [
+     7.6,
+     40.7
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair",
+   "arrow": "end"
+  },
+  {
+   "text": "SYNC",
+   "at": [
+    7.6,
+    42.8
+   ],
+   "cap": 1.8,
+   "color": "$onBlack",
+   "badge": {
+    "fill": "$black",
+    "shape": "box",
+    "width": 4.6,
+    "height": 2.6,
+    "radius": 0.6,
+    "pad": 0.1
+   }
+  },
+  {
+   "text": "LFO FREQUENCY",
+   "at": [
+    7.6,
+    45.6
+   ],
+   "cap": 1.3,
+   "length": 9.4
+  },
+  {
+   "text": "EXTERNAL CONTROL",
+   "at": [
+    7.6,
+    47.4
+   ],
+   "cap": 1.3,
+   "length": 11
+  },
+  {
+   "text": "[TAP TEMPO]",
+   "at": [
+    7.6,
+    49.2
+   ],
+   "cap": 1.3,
+   "length": 7.2
+  },
+  {
+   "text": "ASGN",
+   "at": [
+    7.6,
+    65.5
+   ],
+   "cap": 1.8,
+   "color": "$onBlack",
+   "badge": {
+    "fill": "$black",
+    "shape": "box",
+    "width": 4.6,
+    "height": 2.6,
+    "radius": 0.6,
+    "pad": 0.1
+   }
+  },
+  {
+   "text": "ASSIGNABLE",
+   "at": [
+    7.6,
+    68.3
+   ],
+   "cap": 1.3,
+   "length": 8.4
+  },
+  {
+   "text": "OUT WAVEFORM",
+   "at": [
+    7.6,
+    70.1
+   ],
+   "cap": 1.3,
+   "length": 9
+  },
+  {
+   "text": "SELECTION",
+   "at": [
+    7.6,
+    71.9
+   ],
+   "cap": 1.3,
+   "length": 7.6
+  },
+  {
+   "line": [
+    [
+     7.6,
+     82.9
+    ],
+    [
+     7.6,
+     83.9
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair"
+  },
+  {
+   "line": [
+    [
+     7.6,
+     92.9
+    ],
+    [
+     7.6,
+     97.3
+    ]
+   ],
+   "color": "$ink",
+   "weight": "hair",
+   "arrow": "end"
+  },
+  {
+   "box": [
+    2.2,
+    99.0,
+    3.4,
+    3.4
+   ],
+   "radius": 0.6,
+   "color": "$ink",
+   "weight": "rule",
+   "free": true
+  },
+  {
+   "dot": [
+    4.7,
+    99.9
+   ],
+   "r": 0.5,
+   "color": "$ink"
+  },
+  {
+   "dot": [
+    3.0999999999999996,
+    101.5
+   ],
+   "r": 0.5,
+   "color": "$ink"
+  },
+  {
+   "text": "SAW UP",
+   "at": [
+    6.5,
+    100.7
+   ],
+   "cap": 1.5,
+   "align": "start",
+   "length": 4.6
+  },
+  {
+   "box": [
+    2.2,
+    104.5,
+    3.4,
+    3.4
+   ],
+   "radius": 0.6,
+   "color": "$ink",
+   "weight": "rule",
+   "free": true
+  },
+  {
+   "dot": [
+    3.0999999999999996,
+    105.4
+   ],
+   "r": 0.5,
+   "color": "$ink"
+  },
+  {
+   "dot": [
+    4.7,
+    107.0
+   ],
+   "r": 0.5,
+   "color": "$ink"
+  },
+  {
+   "text": "SAW DOWN",
+   "at": [
+    6.5,
+    106.2
+   ],
+   "cap": 1.5,
+   "align": "start",
+   "length": 6.2
+  },
+  {
+   "box": [
+    2.2,
+    110.1,
+    3.4,
+    3.4
+   ],
+   "radius": 0.6,
+   "color": "$ink",
+   "weight": "rule",
+   "free": true
+  },
+  {
+   "dot": [
+    4.7,
+    111.0
+   ],
+   "r": 0.5,
+   "color": "$ink"
+  },
+  {
+   "dot": [
+    4.7,
+    112.6
+   ],
+   "r": 0.5,
+   "color": "$ink"
+  },
+  {
+   "text": "TRIANGLE",
+   "at": [
+    6.5,
+    111.8
+   ],
+   "cap": 1.5,
+   "align": "start",
+   "length": 5.8
+  },
+  {
+   "box": [
+    2.2,
+    115.6,
+    3.4,
+    3.4
+   ],
+   "radius": 0.6,
+   "color": "$ink",
+   "weight": "rule",
+   "free": true
+  },
+  {
+   "dot": [
+    3.0999999999999996,
+    116.5
+   ],
+   "r": 0.5,
+   "color": "$ink"
+  },
+  {
+   "dot": [
+    3.0999999999999996,
+    118.1
+   ],
+   "r": 0.5,
+   "color": "$ink"
+  },
+  {
+   "text": "TRAPEZOID",
+   "at": [
+    6.5,
+    117.3
+   ],
+   "cap": 1.5,
+   "align": "start",
+   "length": 6.6
+  }
+ ]
+}

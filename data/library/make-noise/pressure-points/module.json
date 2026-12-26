@@ -340,7 +340,8 @@
       "diameterMm": 22,
       "keycap": {
         "widthMm": 22,
-        "heightMm": 34.4
+        "heightMm": 34.4,
+        "flat": true
       },
       "color": "#19191c",
       "bezel": "#19191c"
@@ -355,7 +356,8 @@
       "diameterMm": 22,
       "keycap": {
         "widthMm": 22,
-        "heightMm": 34.4
+        "heightMm": 34.4,
+        "flat": true
       },
       "color": "#19191c",
       "bezel": "#19191c"
@@ -370,7 +372,8 @@
       "diameterMm": 22,
       "keycap": {
         "widthMm": 22,
-        "heightMm": 34.4
+        "heightMm": 34.4,
+        "flat": true
       },
       "color": "#19191c",
       "bezel": "#19191c"
@@ -385,7 +388,8 @@
       "diameterMm": 22,
       "keycap": {
         "widthMm": 22,
-        "heightMm": 34.4
+        "heightMm": 34.4,
+        "flat": true
       },
       "color": "#19191c",
       "bezel": "#19191c"
