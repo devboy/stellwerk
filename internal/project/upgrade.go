@@ -8,6 +8,8 @@ import (
 
 // Earlier files keep a touch point among the ports, as a port of the type "contact". It is a part of the panel and no
 // jack, so it is read as a control, and a cable that was drawn to one is left out.
+//
+// They also know "external" gear beside the case. It is read as a module that lies on the desk like any other.
 
 // Upgrade brings a project from an earlier file up to date. It is called wherever one is read.
 func Upgrade(p *Project) {
@@ -16,6 +18,7 @@ func Upgrade(p *Project) {
 	}
 	dropCablesToTouchPoints(p)
 	nameShallowRows(p)
+	layExternalGearOnDesk(p)
 }
 
 // UpgradeDefinitions does the same for modules that come without a rack.
@@ -112,6 +115,19 @@ func nameShallowRows(p *Project) {
 		}
 		if p.Case.Rows[i].Format = inRow[row.ID]; p.Case.Rows[i].Format == Format3U {
 			p.Case.Rows[i].Format = inRack
+		}
+	}
+}
+
+func layExternalGearOnDesk(p *Project) {
+	external := func(i Instance) bool { return i.Status == statusExternal }
+	if !slices.ContainsFunc(p.Instances, external) {
+		return
+	}
+	p.Instances = slices.Clone(p.Instances)
+	for i := range p.Instances {
+		if external(p.Instances[i]) {
+			p.Instances[i].Status = StatusOffRack
 		}
 	}
 }

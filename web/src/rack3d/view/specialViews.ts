@@ -9,7 +9,6 @@ import type { LitScene } from '../attention.ts';
 import type { CableLayer } from '../cableLayer.ts';
 import type { CloseShot } from '../cameraLimits.ts';
 import type { CameraPose, CameraRig } from '../cameraRig.ts';
-import type { ExternalGear } from '../externalGear.ts';
 import type { HardwareBatches } from '../hardwareBatches.ts';
 import type { ShapeLibrary } from '../hardwareShapes.ts';
 import type { LentSignals } from '../lentScene.ts';
@@ -133,7 +132,6 @@ export type ViewsHost = {
   /** Where the rack at hand stands in the world. What the views lay out is in its frame. */
   stands(): THREE.Matrix4;
   modules: ModuleLayer;
-  external: ExternalGear;
   cables: CableLayer;
   rig: CameraRig;
   canvas: HTMLCanvasElement;

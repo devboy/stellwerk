@@ -167,6 +167,8 @@ export interface Workbench {
   widenCase(hp: number): void;
   /** The width asked for with `widenCase`, as long as case mode is open. */
   wantedCaseHp: number | null;
+  /** Whether a rack asked for now comes to stand on the desk it was asked for from. */
+  rackForDesk: boolean;
   /** Whether modules and case can't be changed right now; if so, it has just said why. */
   refusesRebuild(): boolean;
   /** Draws another project instead of the open one, only to look at. Escape ends it. */

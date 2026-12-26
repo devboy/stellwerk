@@ -180,7 +180,6 @@ export function createPatching({
         connections = allCables(project, desk);
       anchors.clear();
       model.modules.collectAnchors(anchors);
-      model.external.collectAnchors(anchors);
       if (desk) collectDesk(desk);
       seats = seatCables(connections, anchors, held.shows(cableInHand) ? cableInHand : null);
       const handed = held.sync({

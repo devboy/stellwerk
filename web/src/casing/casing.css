@@ -3,12 +3,6 @@
 .case-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--gap-2) var(--gap-5); padding: 6px 8px; }
 .case-bar__group { display: flex; align-items: center; gap: var(--gap-2); }
 .case-bar__group > span { color: var(--light-2); }
-.case-bar__group > output { min-width: 1.4em; text-align: center; font-weight: 580; }
-.case-bar__width { display: flex; align-items: center; gap: 6px; margin: 0 var(--gap-2) 0 0; color: var(--light-2); }
-.case-bar__width input { box-sizing: border-box; width: 56px; min-height: 34px; padding: 4px 8px; border: 0; border-radius: var(--round); background: var(--dusk-3); text-align: right; font-weight: 580; }
-.case-bar__common { min-width: 40px; min-height: 34px; padding: 0 9px; border: 0; border-radius: var(--round); background: none; color: var(--light-3); font-weight: 540; cursor: pointer; }
-.case-bar__common:hover { background: var(--lit-more); color: var(--light); }
-.case-bar__common[aria-pressed='true'] { background: var(--lit); color: var(--light); }
 .case-bar__model { color: var(--light-3); }
 .case-bar__cost { color: var(--warn); font-weight: 580; }
 .case-bar__end { display: flex; gap: var(--gap-2); }
@@ -21,13 +15,13 @@
   .case-bar { column-gap: var(--gap-2); }
   .case-bar-place { max-width: calc(100% - 12px); }
   .case-bar .k-choice span { padding: 0 7px; }
-  .case-bar__common { min-width: 32px; padding: 0 5px; }
+  .case-bar .size-control__common { min-width: 32px; padding: 0 5px; }
   /* A case with more to choose stays on one line with its parts closer still. */
-  .case-bar--many .case-bar__group { gap: 3px; }
+  .case-bar--many :is(.case-bar__group, .size-control) { gap: 3px; }
   .case-bar--many .k-choice span { padding: 0 5px; }
-  .case-bar--many .case-bar__common { min-width: 27px; padding: 0 3px; }
-  .case-bar--many .case-bar__width { gap: 3px; margin: 0; }
-  .case-bar--many .case-bar__width input { width: 40px; padding: 4px 5px; }
+  .case-bar--many .size-control__common { min-width: 27px; padding: 0 3px; }
+  .case-bar--many .size-control__field { gap: 3px; margin: 0; }
+  .case-bar--many .size-control__field input { width: 40px; padding: 4px 5px; }
   .case-bar--many .case-bar__end kbd { display: none; }
 }
 

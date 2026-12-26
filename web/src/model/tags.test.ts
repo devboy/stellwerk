@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { Project } from '../generated/contracts.ts';
 import { describeChange } from './changeSummary.ts';
-import { PALETTE, removeCables } from './commands.ts';
+import { removeCables } from './commands.ts';
+import { PALETTE } from './cableColor.ts';
 import {
   assignTag,
   cablesWithAll,
@@ -50,7 +51,7 @@ test('a new tag gets the palette colour the fewest tags have, in palette order',
     PALETTE.slice(0, 3),
   );
   assert.equal(rack.patch.connections, untagged.patch.connections);
-  const all = tag(rack, ['1'], 'd', 'e', 'f', 'g');
+  const all = tag(rack, ['1'], 'd', 'e', 'f', 'g', 'h', 'i', 'j');
   assert.equal(newTagColor(all), PALETTE[0]);
   assert.equal(newTagColor(removeTag(all, id(all, 'gate'))), PALETTE[1]);
 });

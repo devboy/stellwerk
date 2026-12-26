@@ -1,8 +1,8 @@
-import { useEffect, useState, type FormEvent } from 'react';
-import { Button, Choice, IconButton, Keys } from '../design';
+import { Button, Choice, Keys } from '../design';
 import { keyNames } from '../workbench/keys';
 import { DOEPFER_CASE } from '../model/libraryCases';
 import type { CaseSize, SizeRange } from '../model/caseSizes';
+import { rowsShown, SizeField, Stepper } from './SizeControls';
 import './casing.css';
 
 type Props = {
@@ -24,99 +24,7 @@ type Props = {
   onBack(): void;
 };
 
-/** A size in a unit: typed, where it counts when the field is left or Enter is pressed, or one of the usual ones. */
-function SizeField({
-  name,
-  unit,
-  value,
-  common,
-  onValue,
-}: {
-  name: string;
-  unit: string;
-  value: number;
-  common: readonly number[];
-  onValue(value: number): void;
-}) {
-  const [typed, setTyped] = useState(String(value));
-  useEffect(() => setTyped(String(value)), [value]);
-  const take = (event?: FormEvent) => {
-    event?.preventDefault();
-    const wanted = Math.round(Number(typed));
-    if (typed.trim() && Number.isFinite(wanted)) onValue(wanted);
-    setTyped(String(value));
-  };
-  return (
-    <div className="case-bar__group" role="group" aria-label={name}>
-      <form className="case-bar__width" onSubmit={take}>
-        <input
-          type="text"
-          inputMode="numeric"
-          aria-label={`${name} in ${unit}`}
-          value={typed}
-          maxLength={3}
-          onChange={event => setTyped(event.target.value)}
-          onBlur={() => take()}
-        />
-        <span aria-hidden="true">{unit}</span>
-      </form>
-      {common.map(option => (
-        <button
-          key={option}
-          type="button"
-          className="case-bar__common"
-          aria-pressed={value === option}
-          aria-label={`${option} ${unit}`}
-          onClick={() => onValue(option)}
-        >
-          {option}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 const ANGLE_STEP = 5;
-
-/** A number that goes up and down in steps. */
-function Stepper({
-  name,
-  what,
-  value,
-  range,
-  step,
-  shown,
-  onValue,
-}: {
-  name: string;
-  /** What one step is, as its buttons name it. */ what: string;
-  value: number;
-  range: { min: number; max: number };
-  step: number;
-  shown: string;
-  onValue(value: number): void;
-}) {
-  return (
-    <div className="case-bar__group" role="group" aria-label={name}>
-      <span>{name}</span>
-      <IconButton
-        icon="minus"
-        label={`One ${what} less`}
-        side="above"
-        disabled={value <= range.min}
-        onClick={() => onValue(Math.max(range.min, value - step))}
-      />
-      <output aria-label={name === 'Rows' ? 'Number of rows' : name}>{shown}</output>
-      <IconButton
-        icon="plus"
-        label={`One ${what} more`}
-        side="above"
-        disabled={value >= range.max}
-        onClick={() => onValue(Math.min(range.max, value + step))}
-      />
-    </div>
-  );
-}
 
 /** Everything about the case that can be chosen, in the place of the hint line. */
 export function CaseBar({ cases, chosen, size, range, model, like, cost, onCase, onSize, onDone, onBack }: Props) {
@@ -142,7 +50,7 @@ export function CaseBar({ cases, chosen, size, range, model, like, cost, onCase,
               value={size.rows}
               range={range.rows}
               step={1}
-              shown={size.angle === undefined ? String(size.rows) : `${size.rows} + ${size.rows}`}
+              shown={rowsShown(size)}
               onValue={rows => onSize({ rows })}
             />
             {size.angle !== undefined && range.angle && (

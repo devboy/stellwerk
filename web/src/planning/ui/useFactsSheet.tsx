@@ -128,14 +128,6 @@ export function useFactsSheet(workbench: Workbench) {
               </section>
             )}
           </Rows>
-          {facts.external.length > 0 && (
-            <section>
-              <h3 className="k-heading">Outside the rack</h3>
-              {facts.external.map(name => (
-                <p key={name}>{name}</p>
-              ))}
-            </section>
-          )}
           {facts.equipment.length > 0 && (
             <section>
               <h3 className="k-heading">The case</h3>

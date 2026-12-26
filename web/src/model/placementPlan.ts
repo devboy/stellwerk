@@ -1,7 +1,7 @@
 import { MAX_ROW_HP } from '../generated/contracts.ts';
 import type { Placement, Project } from '../generated/contracts';
 import { indexProject } from './projectIndex.ts';
-import { groupPlacement, lockedProblem, mounts, NOT_MOUNTABLE, overlaps, samePlace, unfit } from './placement.ts';
+import { groupPlacement, isReal, lockedProblem, NOT_MOUNTABLE, overlaps, samePlace, unfit } from './placement.ts';
 
 type Plan = { placements: Placement[]; error: string | null; displacedIds: string[] };
 type Item = { id: string; width: number; original: number; locked: boolean; proposal: Placement | null };
@@ -102,7 +102,7 @@ function unmovable(
     const definition = indexes.definitionOf(proposal.instanceId);
     const row = indexes.rows.get(proposal.rowId);
     if (!instance || !definition || !row) return otherwise;
-    if (!mounts(instance)) return NOT_MOUNTABLE;
+    if (!isReal(instance)) return NOT_MOUNTABLE;
     const problem = unfit(definition, row);
     if (problem) return problem;
     if (instance.locked && !samePlace(current.get(instance.id), proposal)) return lockedProblem(definition);

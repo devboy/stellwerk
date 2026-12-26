@@ -1,3 +1,4 @@
+import { rimStyle } from '../model/cableColor';
 import {
   useId,
   type ButtonHTMLAttributes,
@@ -175,6 +176,14 @@ export function Field({
   );
 }
 
+/** Password managers put their icon into any field they take for a login; these are the ways to tell them not to. */
+const NO_PASSWORD_MANAGER = {
+  'data-1p-ignore': true,
+  'data-lpignore': 'true',
+  'data-bwignore': true,
+  'data-form-type': 'other',
+};
+
 export function TextField({
   label,
   hint,
@@ -186,6 +195,7 @@ export function TextField({
     <Field label={label} hint={hint} problem={problem}>
       {({ id, describedBy, invalid }) => (
         <input
+          {...(input.autoComplete === 'off' && NO_PASSWORD_MANAGER)}
           {...input}
           id={id}
           aria-describedby={describedBy}
@@ -285,14 +295,14 @@ export function Swatch({ color, name, on, onClick }: { color: string; name: stri
     <button
       type="button"
       className="k-swatch"
-      style={{ background: color }}
+      style={{ background: color, ...rimStyle(color) }}
       aria-label={name}
       title={name}
       aria-pressed={on}
       onClick={onClick}
     />
   ) : (
-    <i className="k-swatch" style={{ background: color }} title={name} />
+    <i className="k-swatch" style={{ background: color, ...rimStyle(color) }} title={name} />
   );
 }
 
@@ -320,5 +330,43 @@ export function Chip({
         </button>
       )}
     </span>
+  );
+}
+
+export type CardOption<Value extends string> = { value: Value; label: string; detail: string };
+
+/** A choice between kinds of things that each need a line to say what they are: radio buttons as cards. */
+export function CardChoice<Value extends string>({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: Value;
+  options: readonly CardOption<Value>[];
+  onChange(value: Value): void;
+}) {
+  const name = useId();
+  return (
+    <div className="k-cards" role="radiogroup" aria-label={label}>
+      {options.map(option => (
+        <label key={option.value}>
+          <input
+            type="radio"
+            name={name}
+            value={option.value}
+            checked={option.value === value}
+            aria-label={option.label}
+            aria-describedby={`${name}-${option.value}`}
+            onChange={() => onChange(option.value)}
+          />
+          <span className="k-cards__card">
+            <strong>{option.label}</strong>
+            <small id={`${name}-${option.value}`}>{option.detail}</small>
+          </span>
+        </label>
+      ))}
+    </div>
   );
 }

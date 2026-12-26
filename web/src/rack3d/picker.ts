@@ -4,7 +4,7 @@ import { outlineContains, type AnchorOutlines } from '../hardware/controlOutline
 import { JACK_RING_MM, PANEL_FRONT_Z, PANEL_SURFACE_Z, type PanelSite, type SiteVolume } from './hardwareParts.ts';
 import type { RayBlocker } from './rayBlockers.ts';
 
-/** A flat front with jacks and controls: a module, or a box of external gear. */
+/** A flat front with jacks and controls: a module, or a face of gear. */
 export type PickPanel = {
   instanceId: string;
   /** Panel space of this object: origin at the top-left corner, artwork facing +Z. */

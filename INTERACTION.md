@@ -52,7 +52,7 @@ There are racks, and under a rack its variations: copies of it, to try something
 
 - The rack menu lists every rack with how many modules it holds, variations set in under their rack, a tick at the open one. A click or Enter switches. With more than eight, typing narrows the list down.
 - "Duplicate as variation" (I) opens the copy with its name ready to be typed over, where the name stands. "Rename" does the same for the open rack.
-- "New rack…" asks for a name and a case, and starts it empty with the module library of the open one.
+- "New rack…" asks which case (the kinds by their own names, and the open rack's case as "Like …" if it is none of them), how big (width and rows, starting at a common size of the kind) and a name that is filled in, and starts it empty with the module library of the open one. The chosen case stands behind the sheet. "Create rack" makes it; asked for from a desk it reads "Put it on the desk". "From ModularGrid…" beside it brings a whole rack instead.
 - B, "All racks" (also in the menu sign), is the same list beside the rack: pointing at one shows it; each can be renamed, duplicated and deleted, a variation made a rack of its own, and what was deleted brought back.
 - "Delete…" asks once and names what goes: a rack takes its variations with it. The last rack stays, and a locked one has to be unlocked first. "Undo" in the line at the bottom brings it back.
 - "Compare with…" (M) lays two racks over each other. From there: rebuild one like the other step by step, make it like the other (how it was stays as a variation), or go through what changed in the open one (Z).
@@ -241,7 +241,7 @@ One registry: `Action` in `workbench/api.ts`. Key presses, hint line, search and
 | Key | Does |
 |---|---|
 | C | take a cable; over a jack it starts there |
-| 1-7 | colour of the cable in hand, or of the selected ones |
+| 1-9, 0 | colour of the cable in hand, or of the selected ones; without either 9 and 0 move the view |
 | G | pick up what is selected (over a cable: the nearer plug); with nothing selected the plug under the pointer |
 | Shift+G | move to an exact place, typed |
 | Q, Cmd+D (Ctrl+D) | copy the selected modules, else what is under the pointer, into the hand; empty a full hand |

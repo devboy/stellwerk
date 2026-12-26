@@ -3,7 +3,6 @@ import type { Project } from '../generated/contracts.ts';
 import type { LitScene } from '../rack3d/attention.ts';
 import type { CableLayer } from '../rack3d/cableLayer.ts';
 import type { CameraPose } from '../rack3d/cameraRig.ts';
-import type { ExternalGear } from '../rack3d/externalGear.ts';
 import type { KeyPlace } from '../rack3d/lighting.ts';
 import type { ModuleLayer } from '../rack3d/moduleLayer.ts';
 import type { FlatView, Nameplates } from '../rack3d/view/specialViews.ts';
@@ -72,7 +71,6 @@ export type TakeoverViews = {
 
 export type TakeoverHost = Omit<ViewKit, 'rack' | 'cables' | 'director'> & {
   modules: ModuleLayer;
-  external: ExternalGear;
   cables: CableLayer;
   stands(): THREE.Matrix4;
   /** Clears away what else has the rack or stands in front of it, before one of these views takes it over. */
@@ -81,13 +79,12 @@ export type TakeoverHost = Omit<ViewKit, 'rack' | 'cables' | 'director'> & {
 
 export function createTakeoverViews({
   modules,
-  external,
   cables: cableLayer,
   makeRoom,
   stands,
   ...scene
 }: TakeoverHost): TakeoverViews {
-  const rack = createMovableRack(modules, external, stands),
+  const rack = createMovableRack(modules, stands),
     cables = createFollowingCables(rack, cableLayer),
     director = createDirector(rack);
   const kit: ViewKit = { ...scene, rack, cables, director };

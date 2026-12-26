@@ -1,7 +1,7 @@
 import type { Definition, Instance, Placement, Project } from '../generated/contracts.ts';
 import { parkModules, rotateModules, withDefinitions } from './commands.ts';
 import { planPlacement } from './placementPlan.ts';
-import { groupPlacement, HAND_BANK, ladder, mounts } from './placement.ts';
+import { groupPlacement, HAND_BANK, isReal, ladder } from './placement.ts';
 import { indexProject } from './projectIndex.ts';
 import { takenUp, withOfferedRows } from './offeredRows.ts';
 import { formatOf, takes } from './rowFormat.ts';
@@ -40,9 +40,6 @@ export const newInstance = (
   ...(rotationDeg ? { rotationDeg } : {}),
 });
 
-/** External gear has no panel that could go into the rack. */
-export const canCopy = mounts;
-
 /** Copies of modules as one block in the hand, standing to each other and turned as their originals, without cables. Null if there is nothing to copy. */
 export function copiesInHand(
   project: Project,
@@ -53,7 +50,7 @@ export function copiesInHand(
   const { instances } = indexProject(project),
     originals = ids.flatMap(id => {
       const found = instances.get(id);
-      return found && canCopy(found) ? [found] : [];
+      return found && isReal(found) ? [found] : [];
     });
   if (!originals.length) return null;
   const first = originals.find(({ id }) => id === leader) ?? originals[0]!;
@@ -125,18 +122,10 @@ export function handStillExists(project: Project, { ids, added }: ModulesInHand)
   return added.length > 0 || ids.every(id => project.instances.some(instance => instance.id === id));
 }
 
-/** Why these modules cannot be picked up, or null. */
-export function heldInPlace(
-  project: Project,
-  ids: readonly string[],
-): { reason: 'locked' | 'external'; id: string } | null {
+/** The locked module among these, which keeps them all from being picked up, or null. */
+export function heldInPlace(project: Project, ids: readonly string[]): string | null {
   const { instances } = indexProject(project);
-  for (const id of ids) {
-    const instance = instances.get(id);
-    if (instance?.locked) return { reason: 'locked', id };
-    if (!instance || !mounts(instance)) return { reason: 'external', id };
-  }
-  return null;
+  return ids.find(id => instances.get(id)?.locked) ?? null;
 }
 
 /**

@@ -11,7 +11,8 @@
 
 /* A passing notice keeps above the controls under the picture. */
 .studio:has(.photo-foot) .notice-place { bottom: 150px; }
-.photo-foot { position: absolute; bottom: 0; left: 50%; translate: -50%; display: grid; justify-items: center; width: max-content; max-width: 100%; }
+/* As wide as the window at most, so that the bar wraps and "Save" is never pushed out of it. */
+.photo-foot { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
 .photo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 22px; box-sizing: border-box; width: max-content; max-width: 100%; min-height: 76px; padding: 14px 20px; }
 
 .time-bar { display: flex; align-items: center; gap: 14px; box-sizing: border-box; width: min(760px, 100vw); height: 48px; padding: 8px 20px 0; }

@@ -13,7 +13,7 @@ export type SaveState = { text: string; problem?: boolean };
 /** A rack's menu says whose it is, and how large. */
 function headingOf(name: string, { instances, case: inCase }: Workbench['project']) {
   const size = sizeOf(inCase),
-    modules = counted(instances.filter(item => item.status !== 'external').length, 'module');
+    modules = counted(instances.length, 'module');
   return [name, modules, size && `${size.hp} HP`].filter(Boolean).join(' · ');
 }
 
