@@ -51,6 +51,8 @@ type Block = { places: Map<string, { x: number; y: number; z: number }>; width: 
 export function arrangeSignals(
   { streams, moduleIds }: SignalGraph,
   sizeOf: (id: string) => PanelSize | null,
+  /** Stands behind everything else, wherever it is fed from. */
+  last?: string,
 ): Arrangement {
   const ids = moduleIds.filter(sizeOf),
     known = new Set(ids);
@@ -62,6 +64,8 @@ export function arrangeSignals(
   const returning = findReturns(ids, edges),
     forward = edges.filter(({ cableId }) => !returning.has(cableId));
   const ranks = rankAll(ids, forward);
+  if (last !== undefined && ranks.has(last))
+    ranks.set(last, Math.max(0, ...[...ranks].flatMap(([id, rank]) => (id === last ? [] : [rank + 1]))));
   const blocks = connectedGroups(ids, edges).map(group =>
     arrangeBlock(
       group.map(id => ({ id, size: sizeOf(id)!, rank: ranks.get(id)! })),
