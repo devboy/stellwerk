@@ -35,6 +35,8 @@ import { useChosen } from './useChosen.ts';
 import { useDeskCable } from './useDeskCable.ts';
 import { useDeskState } from './useDeskState.ts';
 import { useGearTurning } from './useGearTurning.ts';
+import { changePreference } from '../client/preferences.ts';
+import { RECENT, RECENT_GEAR } from './words.ts';
 import { useSpeakerStep } from './useSpeakerStep.ts';
 import { useThingHand } from './useThingHand.ts';
 
@@ -166,6 +168,7 @@ export function useDesk(options: Options) {
       camera({ to: 'desk' });
     });
   const putGear = (id: string) => {
+    changePreference<string[]>(RECENT_GEAR, [], used => [id, ...used.filter(other => other !== id)].slice(0, RECENT));
     openSheet(null);
     arrived(changes.putGear(id));
   };
