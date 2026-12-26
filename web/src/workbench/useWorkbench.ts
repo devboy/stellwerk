@@ -142,6 +142,8 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
         document,
         reload: load,
         patchName: shown?.name ?? pluggedIn ?? document?.name ?? patchName(saved.name),
+        desk: store.desk?.revision ? store.desk.desk : null,
+        changeTogether: step => editing.changeDesk(operations => operations.changeTogether(step)),
         openDocument(next) {
           hand.putBack();
           select(NOTHING);

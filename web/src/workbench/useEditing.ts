@@ -29,12 +29,23 @@ export function useEditing(store: ReturnType<typeof useProject>, { shown, stopSh
         commit: store.commit,
         changeDesk: store.changeDesk,
         changeBoth: store.changeBoth,
+        changeTogether: store.changeTogether,
         upcoming: store.upcoming,
         undo: store.undo,
         redo: store.redo,
         open: store.open,
       }),
-      [document, store.commit, store.changeDesk, store.changeBoth, store.upcoming, store.undo, store.redo, store.open],
+      [
+        document,
+        store.commit,
+        store.changeDesk,
+        store.changeBoth,
+        store.changeTogether,
+        store.upcoming,
+        store.undo,
+        store.redo,
+        store.open,
+      ],
     ),
     busy,
   );
@@ -58,7 +69,10 @@ export function useEditing(store: ReturnType<typeof useProject>, { shown, stopSh
   const allows = (before: Project | undefined, after: Project | undefined) =>
     !locked || !before || !after || before === after || locked.allows(before, after);
 
-  type Operations = Pick<typeof store, 'commit' | 'changeDesk' | 'changeBoth' | 'upcoming' | 'undo' | 'redo'>;
+  type Operations = Pick<
+    typeof store,
+    'commit' | 'changeDesk' | 'changeBoth' | 'changeTogether' | 'upcoming' | 'undo' | 'redo'
+  >;
   /** An edit waits for its turn, and is not made once another project is open. */
   const inThisProject = (edit: (operations: Operations) => Promise<boolean>) => {
     const madeIn = document?.rack ?? RACK_ID;

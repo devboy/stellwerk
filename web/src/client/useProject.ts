@@ -84,6 +84,7 @@ export function useProject() {
     desk,
     changeDesk: racks.changeDesk,
     changeBoth: racks.changeBoth,
+    changeTogether: racks.changeTogether,
     upcoming: racks.upcoming,
     undo: racks.undo,
     redo: racks.redo,

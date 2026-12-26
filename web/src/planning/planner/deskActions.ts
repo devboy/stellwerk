@@ -1,6 +1,6 @@
 import { backend } from '../../backend';
 import { download } from '../../workbench/fileActions';
-import { deskStep, type DeskArrival, type RackChoice } from '../model/deskArrival';
+import { deskName, deskStep, meets, type RackChoice } from '../model/deskArrival';
 import { noteFile, restateRack } from '../store/planningClient';
 import type { Planner } from '../usePlanner';
 import type { PlannerContext } from './context';
@@ -18,16 +18,17 @@ export function deskFileActions(context: PlannerContext): DeskActions {
         download(name, content);
         say(`The desk is in ${name}`);
       }),
-    openDesk: (arrival, title, choices, takesDesk) =>
+    openDesk: (arrival, choices, takesDesk) =>
       attempt(async () => {
         await settle(openId);
-        const { file, members } = arrival;
+        const { file, members } = arrival,
+          name = deskName(arrival);
         /** The racks that came in, and the versions the desk's racks are by now. */
         const came = new Map<string, string>(),
           added = new Map<string, string>(),
           taken: { id: string; name: string; member: string; choice: RackChoice }[] = [];
         for (const { id, found } of members) {
-          const { relation, target, name } = found,
+          const { relation, target } = found,
             choice = choices.get(id);
           if (relation === 'new' || choice === 'variation') {
             const version = await store.receive(file, relation === 'new' ? 'new' : 'variation', target ?? '', id);
@@ -37,28 +38,32 @@ export function deskFileActions(context: PlannerContext): DeskActions {
           else if (choice === 'take')
             taken.push({
               id: target!,
-              name: workspace.versions.find(version => version.id === target)?.name ?? name,
+              name: workspace.versions.find(version => version.id === target)?.name ?? found.name,
               member: id,
               choice,
             });
         }
         const step = deskStep(arrival, takesDesk, came, crypto.randomUUID());
         const racks = [];
-        for (const { id, name, member } of taken) {
+        for (const { id, name: rack, member } of taken) {
           const project = members.find(item => item.id === member)!.found.taken!;
-          racks.push({ id, name, change: () => project, arrived: await noteFile(file, id, member) });
+          racks.push({ id, name: rack, change: () => project, arrived: await noteFile(file, id, member) });
         }
         if (step.ops.length || racks.length) {
-          const done = await latest.current.changeTogether({ ...step, title: `Took ${title} from the file`, racks });
+          const done = await latest.current.changeTogether({
+            ...step,
+            title: `${meets(arrival) ? 'Took' : 'Opened'} ${name} from the file`,
+            racks,
+          });
           if (!done) {
             for (const { id, arrived } of racks) await restateRack(id, arrived, false);
             return false;
           }
         }
-        const first = step.racks[0]!,
+        const first = step.members[0]!,
           listed = workspace.versions.find(version => version.id === first);
         await show({ id: first, name: added.get(first) ?? listed!.name, createdAt: '' });
-        say(`${title} is here`, step.ops.length || racks.length ? () => latest.current.undo() : undefined);
+        say(`${name} is here`, step.ops.length || racks.length ? () => latest.current.undo() : undefined);
         return true;
       }),
   };

@@ -24,6 +24,17 @@ import type { KeptStacks, Way } from './journal.ts';
 /** Where desks are, and what is kept beside them in this browser. */
 export type DeskKeeping = { store: DeskStore; histories: DeskHistories; journal(desk: string): KeptStacks };
 
+/** One step over a desk and several of its racks, which need not be at hand: the desk may not be kept yet. */
+export type TogetherStep = {
+  desk: string;
+  title: string;
+  ops: DeskOp[];
+  /** The racks that stand on the desk after the step; from now on they share one order of undo. */
+  members: readonly string[];
+  /** The racks the step changes, each with what a file brought along. */
+  racks: readonly { id: string; name: string; change: Change; arrived: readonly string[] }[];
+};
+
 /** How many racks stay open beside the one at hand, with their histories in memory. */
 const WARM = 4;
 
@@ -199,6 +210,21 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
           { id: desk.key, make: document => (document as DeskDocument).apply([...desk.first, ...ops], title) },
         ])
       );
+    },
+    async changeTogether({ desk, title, ops, members, racks: changed }: TogetherStep): Promise<boolean> {
+      const key = DESK + desk;
+      for (const rack of members) join(key, rack, members);
+      const parts = changed.map(({ id, name, change, arrived }) => ({
+        id,
+        make(held: Session | DeskDocument) {
+          const rack = held as Session;
+          // One that was not at hand yet has to be told what it is called.
+          if (rack !== session()) rack.take(id === RACK_ID ? null : { rack: id, name });
+          return rack.commit(change, undefined, { title, arrived });
+        },
+      }));
+      if (ops.length) parts.push({ id: key, make: held => (held as DeskDocument).apply(ops, title) });
+      return !parts.length || hub.together(parts);
     },
     /** The racks the next step that way would change, each as it is and as it would be. A step of a desk has none. */
     async upcoming(way: Way): Promise<{ rack: string; now: Project; then: Project }[]> {

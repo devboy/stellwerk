@@ -276,3 +276,29 @@ test('taking the last device off leaves no desk kept, and Undo brings it back, a
     ['rack', 'elektron/octatrack-mkii'],
   );
 });
+
+test('a desk from a file is one step: two racks, one of them not at hand, and the desk are taken back at once', async () => {
+  const { racks, take, name, rename } = open();
+  await take('rack');
+  await take('b');
+  await take('rack');
+  await settled();
+  const thing = (id: string) => ({ put: { thing: { id, rack: id, place: { x: 0, z: 0 } } } });
+  const step = {
+    desk: 'theirs',
+    title: 'Took Night Shift from the file',
+    ops: [thing('rack'), thing('b')],
+    members: ['rack', 'b'],
+    racks: [
+      { id: 'rack', name: 'Low End', change: rename('new low end'), arrived: [] },
+      { id: 'b', name: 'Drums', change: rename('new drums'), arrived: [] },
+    ],
+  };
+  assert.equal(await racks.changeTogether(step), true);
+  assert.deepEqual([name('rack'), name('b')], ['new low end', 'new drums']);
+  await take('rack');
+  await settled();
+  assert.equal(await racks.undo(), true);
+  await settled();
+  assert.deepEqual([name('rack'), name('b'), racks.desk()?.desk.things.length ?? 0], ['rack 0', 'b 0', 0]);
+});

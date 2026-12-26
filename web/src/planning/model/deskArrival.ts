@@ -29,6 +29,10 @@ export const proposed = ({ found }: Member): RackChoice =>
 /** A rack that is not here yet goes by this until it has come in. */
 export const unread = (member: string) => `file:${member}`;
 
+/** What the desk is called: its name, or else the racks on it. */
+export const deskName = ({ desk, members }: DeskArrival) =>
+  desk.name || members.map(member => member.found.name).join(' and ');
+
 /** Which of one's desks theirs is about, or null if it comes as a desk of its own. */
 export const meets = ({ desks, members }: DeskArrival) =>
   meetingDesk(desks, new Set(members.flatMap(({ found }) => found.target ?? [])));
@@ -62,7 +66,7 @@ export function deskStep(arrival: DeskArrival, takesDesk: boolean, came: Readonl
   const { mine, next } = deskHere(arrival, came, id),
     before = mine ?? { format: next.format, id, things: [], cables: [] };
   const ops: DeskOp[] = takesDesk || !mine ? deskOps(before, next) : [];
-  return { desk: before.id, ops, racks: next.things.flatMap(thing => thing.rack ?? []) };
+  return { desk: before.id, ops, members: next.things.flatMap(thing => thing.rack ?? []) };
 }
 
 /** Whether opening it would change anything of one's own, which is then shown first. */

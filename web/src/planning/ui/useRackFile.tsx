@@ -66,7 +66,7 @@ export function useRackFile(workbench: Workbench, planner: Planner | null, impor
       if (needsAsking(arrival)) await desks.ask(arrival, found.savedAt);
       else if (isKnown(arrival))
         latest.current.workbench.notify({ text: `You have this desk already, as it is in ${file.name}` });
-      else await planner!.openDesk(arrival, found.name || file.name, new Map(), true);
+      else await planner!.openDesk(arrival, new Map(), true);
       return true;
     },
   };

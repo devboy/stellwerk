@@ -1,3 +1,4 @@
+import type { TogetherStep } from '../client/desk/racks';
 /**
  * The public side of the workbench. Everything that is added to the studio - planning, sharing, or a new command - needs
  * only this file. A feature is a hook that gets the workbench and returns its actions and what it shows above the rack:
@@ -10,7 +11,7 @@ import type { Turning } from './useTurning.ts';
 import type { ReactNode } from 'react';
 import type { IconName, MenuEntry } from '../design';
 import type { StageLight } from '../design/scene.ts';
-import type { Definition, Endpoint, Project } from '../generated/contracts.ts';
+import type { Definition, Desk, Endpoint, Project } from '../generated/contracts.ts';
 import type { CableInHand, CableSide } from '../model/cableInHand.ts';
 import type { Aim, DropPlan, ModulesInHand, Point } from '../model/moduleInHand.ts';
 import type { CameraRequest, CablesShown, ModulePart, Pointed } from '../views/scene.ts';
@@ -159,6 +160,10 @@ export interface Workbench {
   /** Null for the live rack. Opening another one empties the hand and the selection. */
   document: Document | null;
   openDocument(document: Document | null): Promise<boolean>;
+  /** The desk of the open rack, once something stands or is plugged beside it. */
+  desk: Desk | null;
+  /** Changes a desk and racks on it as one step of Undo. */
+  changeTogether(step: TogetherStep): Promise<boolean>;
   /** Loads the open document again after the server has changed it. */
   reload(): Promise<unknown>;
 

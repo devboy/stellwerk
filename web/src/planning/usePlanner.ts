@@ -57,12 +57,7 @@ export type Planner = {
    * Opens a desk from a file: its racks come in or are taken as chosen, and the desk is made or changed, all as one
    * step of Undo.
    */
-  openDesk(
-    arrival: DeskArrival,
-    title: string,
-    choices: ReadonlyMap<string, RackChoice>,
-    takesDesk: boolean,
-  ): Promise<boolean>;
+  openDesk(arrival: DeskArrival, choices: ReadonlyMap<string, RackChoice>, takesDesk: boolean): Promise<boolean>;
   /** Saves this rack as a file for somebody else. */
   saveRackFile(): Promise<boolean>;
   /** Adds the rack of a .stellwerk file, on its own or as a variation of the target, and opens it. */

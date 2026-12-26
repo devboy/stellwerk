@@ -11,6 +11,7 @@ import { compareRacks, type RackComparison } from '../model/compareRacks';
 import {
   asks,
   deskHere,
+  deskName,
   meets,
   onOwnDesk,
   proposed,
@@ -93,10 +94,10 @@ export function useDeskFileSheet(workbench: Workbench, planner: Planner | null) 
     gear: (id: string) => gear.get(id),
   };
   const words = deskWords(next, differences, nameOf, end => endName(parts, end));
-  const title = desk.name ?? members.map(member => member.found.name).join(' and ');
+  const title = deskName(arrival);
   const open = () => {
     openSheet(null);
-    void planner.openDesk(arrival, title, choices, takesDesk);
+    void planner.openDesk(arrival, choices, takesDesk);
   };
   return {
     ask,
