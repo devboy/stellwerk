@@ -17,9 +17,12 @@ export type KeyPlace = {
  * The three broad sources that light the rack, and the shadows they cast. Nothing here knows the camera: shadows are
  * drawn when something in the room moves, and stay as they are otherwise.
  */
+/** What the sources are aimed at: the middle of all that stands, and by how much it is larger than one rack. */
+export type Lit = { middle: Point3; beyond: number };
+
 export type RackLighting = {
-  /** Moves the sources to suit this room and a rack around this point. Every shadow is out of date then. */
-  arrange(layout: WorkspaceLayout, focus: Point3): void;
+  /** Moves the sources to suit this room and what stands in it. Every shadow is out of date then. */
+  arrange(layout: WorkspaceLayout, lit: Lit): void;
   setNeutral(neutral: boolean): void;
   /** Takes the key light part of the way from the rack to something else it should light. Null for its own place. A light that moves puts every shadow out of date. */
   lead(key: KeyPlace | null): void;
@@ -40,6 +43,8 @@ const AMBIENT = {
   bias: -0.0002,
 };
 const LAYERS_PER_FRAME = 4;
+/** At this much more than one rack, the key light falls on all of it alike. */
+const EVEN_BEYOND = 700;
 
 /** Low-discrepancy pair in [0, 1). Any run of consecutive ones covers the square evenly. */
 function sequence(index: number): [number, number] {
@@ -59,7 +64,7 @@ const ORDER = (Object.keys(LAYERS) as AreaSource[])
   )
   .sort((a, b) => a.at - b.at);
 
-export function createRackLighting(layout: WorkspaceLayout, middle: Point3, shadows: ShadowLayers): RackLighting {
+export function createRackLighting(layout: WorkspaceLayout, lit: Lit, shadows: ShadowLayers): RackLighting {
   const focus = new THREE.Vector3(),
     keyHome = new THREE.Vector3(),
     overheadTarget = new THREE.Vector3();
@@ -77,7 +82,8 @@ export function createRackLighting(layout: WorkspaceLayout, middle: Point3, shad
   const keyAt = new THREE.Vector3(),
     keyOnto = new THREE.Vector3(),
     toward = new THREE.Vector3();
-  let strength = 1,
+  let even = 0,
+    strength = 1,
     size = 1,
     led: KeyPlace | null = null;
   const lightKey = () => {
@@ -89,20 +95,23 @@ export function createRackLighting(layout: WorkspaceLayout, middle: Point3, shad
     toward.subVectors(keyAt, keyOnto).normalize();
     areaLight.key[0]!.set(keyAt.x, keyAt.y, keyAt.z, KEY.irradiance * strength * keyAt.distanceToSquared(keyOnto));
     areaLight.keyCone[0]!.set(toward.x, toward.y, toward.z, Math.cos(KEY.angle));
+    // Somewhere else it lights one thing, as a lamp does.
+    areaLight.keyEven[0]!.set(keyAt.x - keyOnto.x, keyAt.y - keyOnto.y, keyAt.z - keyOnto.z, even * (1 - part));
   };
   let next = 0,
     stale = LAYER_COUNT;
-  const arrange = (layout: WorkspaceLayout, middle: Point3) => {
+  const arrange = (layout: WorkspaceLayout, { middle, beyond }: Lit) => {
     const { floorY, room } = layout;
     stale = LAYER_COUNT;
     focus.set(middle.x, middle.y, middle.z);
     lines = stripLines(layout);
+    even = THREE.MathUtils.clamp(beyond / EVEN_BEYOND, 0, 1);
     keyHome.set(focus.x - 1650, room.ceilingY - 200, focus.z + 1000);
     overheadTarget.set(focus.x, floorY, focus.z + 350);
     lightKey();
     areaLight.overheadTarget[0]!.set(...overheadTarget.toArray(), Math.cos(KEY.angle * (1 - KEY.penumbra)));
   };
-  arrange(layout, middle);
+  arrange(layout, lit);
   setColor(areaLight.overheadColor[0]!, new THREE.Color(OVERHEAD.color));
 
   const place: Record<AreaSource, (index: number, camera: THREE.Camera, sample: THREE.Vector4) => void> = {

@@ -3,7 +3,7 @@ import { LAYER_COUNT, setAreaShadowMap, withoutAreaLight } from './areaLighting.
 import { withRawLight } from './displayRange.ts';
 import { createEnvironmentMaps } from './environment.ts';
 import { createGlide } from './glide.ts';
-import { createRackLighting, type RackLighting } from './lighting.ts';
+import { createRackLighting, type Lit, type RackLighting } from './lighting.ts';
 import { BACKDROP_COLOR, buildBackdrop } from './scenery/backdrop.ts';
 import type { SceneryPiece } from './scenery/sceneryParts.ts';
 import { buildStudio, type Studio } from './scenery/studio.ts';
@@ -12,12 +12,12 @@ import { createShadowLayers } from './shadowLayers.ts';
 import { createStreamedTexture } from './streamedTexture.ts';
 import type { TexelLoader } from './texelLoader.ts';
 import type { UploadQueue } from './uploadQueue.ts';
-import type { Point3, WorkspaceLayout } from './workspaceLayout.ts';
+import type { WorkspaceLayout } from './workspaceLayout.ts';
 
 /** What surrounds and lights the rack: the studio, or a neutral sweep. It owns every resource either one uses. */
 export type Room = {
   /** Fits the surroundings to the desk, yielding between pieces. Builds only what is not there yet. */
-  arrange(layout: WorkspaceLayout, focus: Point3, studioVisible: boolean): Generator<void, void>;
+  arrange(layout: WorkspaceLayout, lit: Lit, studioVisible: boolean): Generator<void, void>;
   /** Lets the room glide to where a case of another size wants it. Returns whether anything moved. */
   step(seconds: number, animated: boolean): boolean;
   /** How many studio textures the first picture still waits for. */
@@ -43,7 +43,7 @@ export type RoomLoading = { uploads: UploadQueue; images: TexelLoader };
 const SHADOW_MAP = 2048;
 
 /** What the surroundings and their light are laid out by. */
-type Setting = { layout: WorkspaceLayout; focus: Point3 };
+type Setting = { layout: WorkspaceLayout; lit: Lit };
 
 export function createRoom(
   scene: THREE.Scene,
@@ -70,15 +70,15 @@ export function createRoom(
     captureStale = true;
 
   return {
-    *arrange(layout, { x, y, z }, studioVisible) {
-      const setting: Setting = { layout, focus: { x, y, z } };
+    *arrange(layout, lit, studioVisible) {
+      const setting: Setting = { layout, lit };
       const next = JSON.stringify(setting);
       if (next !== key) {
         key = next;
         way.to(setting);
       }
       if (!lighting) {
-        lighting = createRackLighting(shown(), way.shown().focus, shadows);
+        lighting = createRackLighting(shown(), way.shown().lit, shadows);
         backdrop = buildBackdrop(shown());
         scene.add(backdrop.object);
       }
@@ -118,7 +118,7 @@ export function createRoom(
       if (!way.step(seconds, animated)) return false;
       studio?.arrange(shown());
       backdrop!.arrange(shown());
-      lighting!.arrange(shown(), way.shown().focus);
+      lighting!.arrange(shown(), way.shown().lit);
       // The reflections are captured anew once everything has arrived.
       captureStale = true;
       return true;
