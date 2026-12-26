@@ -1,12 +1,10 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { deskFrame, legSpots } from '../../model/desk/deskFrame.ts';
 import { standingHeight, type WorkspaceLayout } from '../workspaceLayout.ts';
 import type { StudioAssets } from './studioAssets.ts';
 import { mesh, millimetreUVs, shapedPiece, type SceneryPiece } from './sceneryParts.ts';
 import { standard } from '../surfaceMaterial.ts';
-
-const TUBE = 50;
-const LEG_INSET = 62;
 
 /** Solid oak top on a welded dark steel frame. */
 export function buildDesk(layout: WorkspaceLayout, assets: StudioAssets): SceneryPiece {
@@ -29,15 +27,10 @@ export function buildDesk(layout: WorkspaceLayout, assets: StudioAssets): Scener
     roughness: 0.78,
   });
   const steel = standard({ color: 0x17191a, metalness: 0.55, roughness: 0.48 });
-  const legsOf = (next: WorkspaceLayout) => {
-    const { desk } = next,
-      x = [desk.minX + LEG_INSET, desk.maxX - LEG_INSET],
-      z = [desk.minZ + LEG_INSET, desk.maxZ - LEG_INSET];
-    return { x, z, feet: x.flatMap(legX => z.map(legZ => standingHeight(next, legX, legZ))) };
-  };
+  const feetOf = (next: WorkspaceLayout) => legSpots(next.desk).map(({ x, z }) => standingHeight(next, x, z));
 
   const piece = shapedPiece('studio-desk', layout, {
-    form: next => [next.desk.topY - next.floorY, ...legsOf(next).feet.map(foot => next.desk.topY - foot)],
+    form: next => [next.desk.topY - next.floorY, ...feetOf(next).map(foot => next.desk.topY - foot)],
     span: next => [widthOf(next), depthOf(next)],
     anchor: ({ desk }) => [(desk.minX + desk.maxX) / 2, desk.topY, (desk.minZ + desk.maxZ) / 2],
     build(next) {
@@ -54,20 +47,8 @@ export function buildDesk(layout: WorkspaceLayout, assets: StudioAssets): Scener
         }),
       );
 
-      const underside = desk.topY - desk.thickness;
-      const tube = (size: readonly [number, number, number], position: readonly [number, number, number]) => {
-        object.add(mesh(new RoundedBoxGeometry(...size, 2, 4), steel, { name: 'desk-frame', position }));
-      };
-      const { x: legsX, z: legsZ, feet } = legsOf(next);
-      legsX.forEach((x, column) => {
-        legsZ.forEach((z, row) => {
-          const foot = feet[column * legsZ.length + row]!;
-          tube([TUBE, underside - foot, TUBE], [x, (underside + foot) / 2, z]);
-        });
-        tube([TUBE, TUBE, legsZ[1]! - legsZ[0]! - TUBE], [x, underside - TUBE / 2, centerZ]);
-      });
-      for (const z of legsZ) tube([legsX[1]! - legsX[0]! - TUBE, TUBE, TUBE], [centerX, underside - TUBE / 2, z]);
-      tube([legsX[1]! - legsX[0]! - TUBE, TUBE * 0.8, TUBE * 0.6], [centerX, next.floorY + 170, legsZ[0]!]);
+      for (const { size, middle } of deskFrame(desk, desk.topY - desk.thickness, next.floorY, feetOf(next)))
+        object.add(mesh(new RoundedBoxGeometry(...size, 2, 4), steel, { name: 'desk-frame', position: middle }));
       return object;
     },
   });

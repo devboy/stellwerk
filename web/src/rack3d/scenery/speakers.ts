@@ -4,6 +4,7 @@ import { standingHeight, type WorkspaceLayout } from '../workspaceLayout.ts';
 import { baked, disposeMeshes, mesh, type SceneryPiece } from './sceneryParts.ts';
 import { createMonitorFinishes, powerLight, slot, tweeter, woofer, type MonitorFinishes } from './monitorParts.ts';
 import { buildSubwoofer } from './subwoofer.ts';
+import { SUBWOOFER } from '../../model/desk/decor.ts';
 
 /** The cabinet of a six-inch nearfield, by its maker's data sheet. */
 export const SPEAKER = { width: 263, height: 368, depth: 246 };
@@ -112,7 +113,8 @@ export function buildSpeakers(layout: WorkspaceLayout): SceneryPiece {
       assemblies[index]!.rotation.y = yaw;
     });
     const { x, z } = next.subwoofer;
-    sub.position.set(x, standingHeight(next, x, z), z);
+    // Its front may reach onto the rug, which it then stands on.
+    sub.position.set(x, standingHeight(next, x, z + SUBWOOFER.depth / 2), z);
   };
   arrange(layout);
   return { object, arrange, dispose: () => disposeMeshes(object) };
