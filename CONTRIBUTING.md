@@ -6,7 +6,7 @@ Pull requests are closed for now, as it is early days. Bugs, missing modules and
 
 You need Go 1.24 or newer, Node 22.12 or newer and `make`: `npm --prefix web ci`, then `make run`.
 
-While it loads for the first time, the page without a server shows a soft picture of the room. After the look has changed, `make still` renders it anew (it needs Chrome).
+While it loads for the first time, the page without a server shows a soft picture of the room, and a link to it shows the rack. After the look has changed, `make still` renders both anew (it needs Chrome).
 
 ## The code
 
