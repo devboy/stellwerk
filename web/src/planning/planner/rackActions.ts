@@ -106,11 +106,10 @@ export function rackActions(context: PlannerContext, takeOver: (agreed: readonly
       });
       return made;
     },
-    saveRackFile: () =>
+    saveRackFile: called =>
       attempt(async () => {
         await settle(openId);
-        const { name, content } = await backend().saveRackFile({ rack: rackOfVersion(openId) });
-        download(name, content);
+        const name = download(await backend().saveRackFile({ rack: rackOfVersion(openId) }), called);
         say(`${version(openId).name} is in ${name}`);
       }),
     receiveFile: (file, as, target) =>
