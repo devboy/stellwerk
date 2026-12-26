@@ -25,6 +25,8 @@ export type CableStand = {
   /** Lets the holder get to its place and the cables lift and swing out. Returns false once everything is still. */
   step(seconds: number, animated: boolean): boolean;
   bounds(): THREE.Box3;
+  /** It stands on its own post beside the case, so a picture of the case alone would cut it. */
+  apart(): boolean;
   obstacle(): Obstacle;
   dispose(): void;
 };
@@ -41,6 +43,8 @@ const FLANGE = { height: 34, thickness: 2 };
 const HEIGHT_MM = 232,
   BEHIND_FRONT_MM = 16,
   HEADROOM_MM = 8;
+/** Beside a case too low to hang it on, the holder stands on a post of its own, its cables clear of the desk by this. */
+const POST = { radius: 4.5, base: 30, baseHeight: 5, clear: 14 };
 /** A plug rests on the comb with its shoulder; only the strain relief reaches through the slot. */
 const SHOULDER_MM = 17;
 const HANG_MM = { shortest: 84, longest: 112 };
@@ -250,6 +254,18 @@ export function createCableStand(colors: readonly string[]): CableStand {
     ),
   );
 
+  // From the comb down to a round foot on the desk; drawn one millimetre long and stretched to the height.
+  const post = mesh(new THREE.CylinderGeometry(POST.radius, POST.radius, 1, 20).translate(0, -0.5, 0), steel, {
+      name: 'stand-post',
+    }),
+    base = mesh(
+      new THREE.CylinderGeometry(POST.base, POST.base, POST.baseHeight, 40).translate(0, POST.baseHeight / 2, 0),
+      steel,
+      { name: 'stand-base' },
+    );
+  post.position.set(width / 2 - POST.radius - FLANGE.thickness, 0, POST.radius);
+  base.position.copy(post.position);
+
   const plugs = createPlugShapes(),
     seatY = SHOULDER_MM + 0.4,
     longest = HANG_MM.longest + PLUG_TAIL.straight.up * 2;
@@ -343,16 +359,32 @@ export function createCableStand(colors: readonly string[]): CableStand {
         low: Math.min(...points.map(point => point.y)),
         high: Math.max(...points.map(point => point.y)),
       }));
+      const top = Math.max(...parts.map(({ high }) => high)) - HEADROOM_MM,
+        lowest = deskY + longest + POST.clear,
+        standing = top < lowest;
       // At its height, but never above the case, and above any wider part its flange would reach into.
-      let y = Math.min(deskY + HEIGHT_MM, Math.max(...parts.map(({ high }) => high)) - HEADROOM_MM);
-      for (const { high } of parts) if (high <= y && high > y - FLANGE.height) y = high + FLANGE.height + 2;
-      const left = Math.min(
-        ...parts.filter(({ low, high }) => low < y && high > y - FLANGE.height).map(({ minX }) => minX),
+      let y = standing ? lowest : Math.min(deskY + HEIGHT_MM, top);
+      if (!standing)
+        for (const { high } of parts) if (high <= y && high > y - FLANGE.height) y = high + FLANGE.height + 2;
+      // Hung, it goes beside what is at its height; standing, beside the whole case and in front of its back.
+      const beside = standing ? parts : parts.filter(({ low, high }) => low < y && high > y - FLANGE.height);
+      const front = standing
+        ? Math.max(...cabinet.outlines.flatMap(({ points }) => points.map(point => point.z)))
+        : caseFrontAt(cabinet, y);
+      const gap = standing ? POST.base : 0;
+      place.set(
+        Math.min(...beside.map(({ minX }) => minX)) - width / 2 - gap,
+        y,
+        front - BEHIND_FRONT_MM - PLATE.depth,
       );
-      place.set(left - width / 2, y, caseFrontAt(cabinet, y) - BEHIND_FRONT_MM - PLATE.depth);
+      if (standing) object.add(post, base);
+      else object.remove(post, base);
+      post.scale.y = y - deskY;
+      base.position.y = deskY - y;
       way.to({ x: place.x, y: place.y, z: place.z });
       moveTo(way.shown());
       box.copy(extent).translate(place);
+      if (standing) box.min.y = deskY;
     },
     pick(ray, limit) {
       local.copy(ray).applyMatrix4(inverse.copy(object.matrixWorld).invert());
@@ -412,6 +444,7 @@ export function createCableStand(colors: readonly string[]): CableStand {
       return moving || travels;
     },
     bounds: () => box.clone(),
+    apart: () => post.parent === object,
     obstacle() {
       const { x, y, z } = place;
       return boxSolid(

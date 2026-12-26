@@ -1,9 +1,10 @@
 import type { Definition, Project } from '../generated/contracts.ts';
 import { withDefinitions } from './commands.ts';
+import { formatOf } from './rowFormat.ts';
 
 /**
- * The modules that could take the place of a missing one without pulling a cable or losing a setting: same width, same
- * jacks, every written control. `candidates` have to be in full.
+ * The modules that could take the place of a missing one without pulling a cable or losing a setting: same width and
+ * height, same jacks, every written control. `candidates` have to be in full.
  */
 export function standsInFor(project: Project, missing: Definition, candidates: readonly Definition[]): Definition[] {
   const written = project.instances
@@ -14,6 +15,7 @@ export function standsInFor(project: Project, missing: Definition, candidates: r
       !other.standIn &&
       other.id !== missing.id &&
       other.hp === missing.hp &&
+      formatOf(other) === formatOf(missing) &&
       missing.ports.every(port =>
         other.ports.some(({ id, direction }) => id === port.id && direction === port.direction),
       ) &&

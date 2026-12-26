@@ -101,6 +101,8 @@ export async function loadRack({
     cables.hang(0);
     await breather.pause();
   }
+  // What draws the cables together is made once they hang, and has to be there to be compiled.
+  scene.updateMatrixWorld();
   // The rack's shaders build while the pictures of its modules are still on their way. Where they are built one by one,
   // a second line of them would only stand behind the first.
   const compilingRack = oneByOne ? compiling.then(compile) : compile();
@@ -156,6 +158,10 @@ export async function compileLater(
   { breather, stopped, picture, scene, camera, cables }: Loading,
   samples: THREE.Object3D,
 ) {
-  samples.add(new THREE.Mesh(new THREE.PlaneGeometry(), cables.factory.rims.materials('held')[0]!));
+  // Cables that stand apart, and the first one of an empty rack.
+  samples.add(
+    new THREE.Mesh(new THREE.PlaneGeometry(), cables.factory.rims.materials('held')[0]!),
+    ...cables.factory.samples(),
+  );
   await runInPieces(picture.compile(scene, camera, samples, true), breather, stopped);
 }

@@ -1,7 +1,15 @@
 import type { Project } from '../generated/contracts.ts';
 
 /** Undo and redo steps that belong to one saved state of the project, identified by the server's hash of it. */
-export type KeptHistory = { etag: string; project: Project; past: Project[]; future: Project[] };
+export type KeptHistory = {
+  etag: string;
+  project: Project;
+  past: Project[];
+  future: Project[];
+  /** By the state undo or redo goes to: what that step is called, and what a file brought with it. Older histories lack them. */
+  titles?: Map<Project, string>;
+  arrived?: Map<Project, readonly string[]>;
+};
 
 const DATABASE = 'stellwerk-history',
   STORE = 'history',

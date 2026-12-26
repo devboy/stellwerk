@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { Case } from '../generated/contracts';
+import { LAKE_BUILT } from '../model/libraryCases.ts';
 import {
   geometryDraftIsDirty,
+  geometryProblem,
   reconcileGeometryDraft,
   retainGeometryConflicts,
   withFreshGeometryPlacements,
@@ -82,4 +84,15 @@ test('retaining a draft after review rebases it so the next edit is measured aga
   assert.deepEqual(rebased.conflicts, []);
   assert.equal(rebased.draft.name, 'My case');
   assert.equal(rebased.draft.banks[0]!.wallDepthMm, 90);
+});
+
+test('a measured case cannot be saved without an upright row for 3U', () => {
+  const shallow: Case = {
+    ...LAKE_BUILT,
+    rows: LAKE_BUILT.rows.map(row =>
+      LAKE_BUILT.banks.find(bank => bank.id === row.bankId)!.tiltDeg < 45 ? { ...row, format: '1u-intellijel' } : row,
+    ),
+  };
+  assert.equal(geometryProblem(LAKE_BUILT), null);
+  assert.equal(geometryProblem(shallow), 'Keep at least one upright row for 3U modules.');
 });

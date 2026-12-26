@@ -40,6 +40,8 @@ export type CaseBody = {
   build(input: { case: Case; mounts: readonly BankMount[]; object: THREE.Group; kit: CaseKit }): CabinetOutline[];
   /** What a view of the case has to show. */
   bounds(of: Case): THREE.Box3;
+  /** For a case that lies low: how far from above it has to be seen at least, in radians. */
+  lookDown?: number;
 };
 
 /** Rail face with one threaded hole per HP, repeated once per unit of u. */

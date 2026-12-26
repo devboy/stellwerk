@@ -10,7 +10,9 @@ const EDGE = 0.34,
   PRESSED = 0.78;
 
 const declarations = /* glsl */ `
-uniform float cableLight;
+#ifndef cableLight
+  uniform float cableLight;
+#endif
 varying vec3 vCableTangent;
 varying float vCableShade;
 /** Where a source from this side draws its line on a sheath. Never finer than a pixel, or it would flicker from far away. */

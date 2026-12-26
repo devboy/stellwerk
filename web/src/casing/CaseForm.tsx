@@ -24,7 +24,7 @@ export function CaseForm({ value, onSave, onDirtyChange, onResize, disabled }: P
     onDirtyChange,
   );
   /** A case that comes in any size has its shape chosen on the case, so there is nothing to measure. */
-  const free = value.body === 'travel' || value.body === 'fold';
+  const free = !!value.body && value.body !== 'lake';
   const save = (event: FormEvent) => {
     event.preventDefault();
     const problem = geometryProblem(draft);

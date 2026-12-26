@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { Case } from '../../generated/contracts';
 import { Button, ListRow, Sheet, TextField } from '../../design';
-import { asBuilt, entryOf, heightWords, otherCase, sizeOf } from '../../model/caseChange';
+import { entryOf, heightWords, sizeOf, startingCase } from '../../model/caseChange';
 import { rowsWords } from '../../model/caseSizes';
 import { counted } from '../../model/counted';
 import { CASES } from '../../model/libraryCases';
@@ -17,11 +17,7 @@ const inWords = (value: Case) => {
 /** The cases of the library and, if the open rack has one of its own, that one; each empty and sized like the open one. */
 function choicesFor(open: Case): { chosen: number; cases: Case[] } {
   const entry = entryOf(open),
-    // Only the open rack's own kind keeps what its maker doesn't build.
-    cases = CASES.map(item => {
-      const other = otherCase(open, item);
-      return item === entry || item.builds1U ? other : asBuilt(other);
-    });
+    cases = CASES.map(item => startingCase(open, item));
   if (!entry) cases.unshift(open);
   return {
     chosen: entry ? CASES.indexOf(entry) : 0,

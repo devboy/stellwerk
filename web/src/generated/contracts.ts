@@ -268,7 +268,7 @@ export type CaseLimits = {
   depthAboveSupplyMm?: number;
 };
 export type Case = {
-  body?: 'lake' | 'travel' | 'fold';
+  body?: 'lake' | 'travel' | 'fold' | 'skiff';
   name: string;
   banks: Bank[];
   rows: Row[];
@@ -550,6 +550,37 @@ export type PageFolder = {
 export type ArchiveUpload = {
   archive: Blob;
 };
+export type FileLook = {
+  file: Blob;
+  target: string;
+};
+export type FileContent = {
+  kind: 'everything' | 'rack';
+  name: string;
+  savedAt: string;
+  relation?: 'new' | 'same' | 'further' | 'older' | 'both' | 'unlinked';
+  target?: string;
+  taken?: Project;
+  replaced: string[];
+};
+export type FileOpening = {
+  revision: string;
+  file: Blob;
+  as: 'new' | 'variation';
+  target: string;
+};
+export type FileNote = {
+  file: Blob;
+  target: string;
+};
+export type PassportStates = {
+  states: string[];
+};
+export type PassportChange = {
+  rack?: string;
+  states: string[];
+  present: boolean;
+};
 export type PictureAddress = {
   full: string;
   display: string;
@@ -589,6 +620,11 @@ export type Operations = {
   saveEverything(signal?: AbortSignal): Promise<SavedFile>;
   openEverything(request: ArchiveUpload, signal?: AbortSignal): Promise<void>;
   undoOpening(signal?: AbortSignal): Promise<void>;
+  saveRackFile(request: RackQuery, signal?: AbortSignal): Promise<SavedFile>;
+  readRackFile(request: FileLook, signal?: AbortSignal): Promise<FileContent>;
+  openRackFile(request: FileOpening, signal?: AbortSignal): Promise<PlanningState>;
+  noteRackFile(request: FileNote, signal?: AbortSignal): Promise<PassportStates>;
+  restatePassport(request: PassportChange, signal?: AbortSignal): Promise<void>;
 };
 export type OperationName = keyof Operations;
 
@@ -616,6 +652,8 @@ export const MAX_NOTE_BYTES = 4000;
 export const TRAVEL_LIMITS = { hp: { min: 42, max: 208 }, rows: { min: 1, max: 6 } } as const;
 /** The rows of each half of a folding case and how far its upper one leans back. It is as wide as a travel case. */
 export const FOLD_LIMITS = { rows: { min: 1, max: 3 }, tiltDeg: { max: 30 } } as const;
+/** The sizes a skiff is made in. */
+export const SKIFF_LIMITS = { hp: { min: 42, max: 168 }, rows: { min: 1, max: 2 }, depthMm: { min: 40, max: 90 } } as const;
 /** Parts of an address that carry a secret. */
 export const UNSAFE_QUERY_KEYS: readonly string[] = ['access_token', 'api_key', 'apikey', 'authorization', 'key', 'password', 'secret', 'signature', 'token'];
 /** The kind of control each type of hardware is for. */
@@ -658,6 +696,11 @@ export const wires: Record<OperationName, Wire> = {
   saveEverything: { method: 'GET', path: 'everything', fields: {  }, blobs: [], reply: 'file' },
   openEverything: { method: 'POST', path: 'everything', fields: { archive: 'part,archive' }, blobs: ['archive'], reply: 'none', changes: true },
   undoOpening: { method: 'POST', path: 'everything/undo', fields: {  }, blobs: [], reply: 'none', changes: true },
+  saveRackFile: { method: 'POST', path: 'rack-file', fields: { rack: 'rack' }, blobs: [], reply: 'file' },
+  readRackFile: { method: 'POST', path: 'rack-file/read', fields: { file: 'part,file', target: 'part,target' }, blobs: ['file'], reply: 'json' },
+  openRackFile: { method: 'POST', path: 'rack-file/open', fields: { revision: 'revision', file: 'part,file', as: 'part,as', target: 'part,target' }, blobs: ['file'], reply: 'json', body: 'workspace', revision: true, changes: true },
+  noteRackFile: { method: 'POST', path: 'rack-file/note', fields: { file: 'part,file', target: 'part,target' }, blobs: ['file'], reply: 'json' },
+  restatePassport: { method: 'POST', path: 'passport', fields: { rack: 'rack' }, blobs: [], reply: 'none' },
 };
 
 /** The typed client over one way of getting an operation done. */
@@ -689,5 +732,10 @@ export function operationsOver(invoke: (operation: OperationName, request: objec
     saveEverything: (signal) => invoke('saveEverything', {}, signal) as Promise<SavedFile>,
     openEverything: (request, signal) => invoke('openEverything', request, signal) as Promise<void>,
     undoOpening: (signal) => invoke('undoOpening', {}, signal) as Promise<void>,
+    saveRackFile: (request, signal) => invoke('saveRackFile', request, signal) as Promise<SavedFile>,
+    readRackFile: (request, signal) => invoke('readRackFile', request, signal) as Promise<FileContent>,
+    openRackFile: (request, signal) => invoke('openRackFile', request, signal) as Promise<PlanningState>,
+    noteRackFile: (request, signal) => invoke('noteRackFile', request, signal) as Promise<PassportStates>,
+    restatePassport: (request, signal) => invoke('restatePassport', request, signal) as Promise<void>,
   };
 }

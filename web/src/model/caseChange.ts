@@ -44,14 +44,15 @@ export type MakersWord = { manufacturer: string; finish?: string; build?: CaseSp
 /** The rack keeps all of this, whatever its size; what holds at the size it has is read from it. */
 export function makersWord(value: Case): MakersWord | undefined {
   const { specification } = value;
-  if (!specification) return undefined;
+  if (!specification || isOwn(value)) return undefined;
   const { manufacturer, finish } = specification;
   return { manufacturer, finish, ...((!sizeOf(value) || makersFacts(value).model) && { build: specification }) };
 }
 
 /**
  * The maker's word on the case as it is after a change: its limits follow the size, while figures the user has given
- * stay; its name is gone while the case has rows it doesn't build.
+ * stay. While it has rows its maker doesn't build it is the user's own, under its own name if it has one; what the rack
+ * keeps of the maker stays with it unread.
  */
 function asMade(entry: LibraryCase, before: Case, after: Case): Case {
   let made = after;
@@ -60,12 +61,10 @@ function asMade(entry: LibraryCase, before: Case, after: Case): Case {
       { limits } = makersFacts(after);
     made = { ...rest, ...(limits && { limits }) };
   }
-  if (isOwn(made)) {
-    const { specification: _, ...rest } = made;
-    return { ...rest, body: entry.body, name: OWN_CASE };
-  }
+  if (isOwn(made)) return { ...made, body: entry.body, name: made.name === entry.name ? OWN_CASE : made.name };
   if (made.name !== OWN_CASE) return made;
-  return { ...made, name: entry.name, ...(entry.specification && { specification: entry.specification }) };
+  const { specification = entry.specification } = made;
+  return { ...made, name: entry.name, ...(specification && { specification }) };
 }
 
 /**
@@ -183,6 +182,13 @@ export function otherCase(value: Case, entry: LibraryCase): Case {
   return asMade(entry, made, withShallowRowsOf(made, entry.sizing, value, from.sizing));
 }
 
+/**
+ * The case of a new rack of this kind, sized like the open one. The open rack's own kind keeps what its maker doesn't
+ * build; another kind starts as its maker builds it.
+ */
+export const startingCase = (open: Case, entry: LibraryCase): Case =>
+  entry === entryOf(open) ? open : asBuilt(otherCase(open, entry));
+
 /** Puts these modules on the desk. They keep settings and cables, and lie behind what is there already. */
 function parked(project: Project, value: Case, ids: ReadonlySet<string>): Project {
   if (!ids.size) return { ...project, case: value };
@@ -245,11 +251,13 @@ export function caseWords(value: Case): string {
   const entry = entryOf(value),
     size = entry?.sizing.sizeOf(value);
   if (!entry || !size) return value.name;
-  const angle = size.angle === undefined ? '' : `, ${size.angle}°`;
+  const deep = size.depth === undefined ? '' : `, ${size.depth} mm deep`,
+    lean = size.angle ?? (size.tilt || undefined),
+    angle = lean === undefined ? '' : `, ${lean}°`;
   // Rows alone don't say how high a case with 1U rows is.
   const shallow = value.rows.some(row => row.format),
     name = isOwn(value) ? OWN_CASE : entry.name;
-  return `${name}, ${size.hp} HP, ${shallow ? heightWords(value) : rowsWords(size)}${angle}`;
+  return `${name}, ${size.hp} HP, ${shallow ? heightWords(value) : rowsWords(size)}${deep}${angle}`;
 }
 
 /** The same kind of case, banks and rows. */

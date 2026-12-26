@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { LAKE_BUILT } from '../model/libraryCases.ts';
 import type { Case, Project } from '../generated/contracts.ts';
 import { PALETTE } from '../model/commands.ts';
+import { skiffCase } from '../model/skiffCase.ts';
 import { travelCase } from '../model/travelCase.ts';
 import { createCaseKit } from './body/kit.ts';
 import { buildCabinet, type Cabinet } from './cabinet.ts';
@@ -21,7 +22,15 @@ const travel = [42, 84, 104, 126, 168, 208].flatMap(hp =>
     })),
   ),
 );
-const sizes = [{ name: 'fixed case', project: own }, ...travel];
+const skiffs = [42, 84, 168].flatMap(hp =>
+  [1, 2].flatMap(rows =>
+    [0, 15].map(tilt => ({
+      name: `skiff ${hp} HP x ${rows} at ${tilt}°`,
+      project: { case: { body: 'skiff', ...skiffCase({ hp, rows, depth: 45, tilt }) } as Case } as Project,
+    })),
+  ),
+);
+const sizes = [{ name: 'fixed case', project: own }, ...travel, ...skiffs];
 
 const gear = Array.from({ length: 14 }, (_, index) => ({
   id: `gear-${index}`,
@@ -142,7 +151,8 @@ test('at every size nothing around the case touches it or anything else, and eve
     );
     assert.equal(min.y, desk.topY, `${name}: the case does not stand on the desk`);
     assert.ok(
-      holder.every(part => part.min.y > desk.topY && part.max.x < 0),
+      // Beside a low case it stands on the desk; elsewhere it hangs clear of it.
+      holder.every(part => part.min.y > desk.topY - 0.01 && part.max.x < 0),
       `${name}: the cable holder is not on the left side of the case`,
     );
     assert.ok(layout.room.ceilingY - max.y > 400, `${name}: the case comes too close to the ceiling`);

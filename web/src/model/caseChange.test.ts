@@ -5,9 +5,23 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import type { Project } from '../generated/contracts.ts';
-import { caseWithoutRow, entryOf, lockedOut, makersWord, otherCase, recase, sizedCase, sizeOf } from './caseChange.ts';
+import {
+  caseWithoutRow,
+  caseWithRow,
+  caseWords,
+  entryOf,
+  lockedOut,
+  makersFacts,
+  makersWord,
+  otherCase,
+  startingCase,
+  recase,
+  sizedCase,
+  sizeOf,
+} from './caseChange.ts';
+import { DEFAULT_SHALLOW } from './rowFormat.ts';
 import { uprightRows } from './caseSizes.ts';
-import { DOEPFER_CASE, FOLD_CASE, LAKE_BUILT, LAKE_CASE } from './libraryCases.ts';
+import { DOEPFER_CASE, FOLD_CASE, LAKE_BUILT, LAKE_CASE, OWN_CASE, SKIFF_CASE } from './libraryCases.ts';
 import { TRAVEL_LIMITS } from '../generated/contracts.ts';
 import { travelSize, travelSizing } from './travelCase.ts';
 import { cable, patched } from './testProject.ts';
@@ -249,4 +263,41 @@ test('a folding case has as many rows in each half, and a rack goes there and ba
   const without = caseWithoutRow(two, two.rows[0]!.id);
   assert.deepEqual(sizeOf(without), { hp: 126, rows: 1, angle: 60 });
   assert.equal(without.rows[0]!.id, two.rows[1]!.id);
+});
+
+test('a skiff says its rows, depth and tilt, keeps them when it grows, and takes 1U rows', () => {
+  const own = rack(),
+    skiff = recase(own, otherCase(own.case, SKIFF_CASE));
+  assert.deepEqual(sizeOf(skiff.project.case), { hp: 126, rows: 2, depth: 60, tilt: 0 });
+  nothingLost(own, skiff.project);
+  const deep = sizedCase(skiff.project.case, { hp: 84, rows: 1, depth: 45, tilt: 15 });
+  assert.deepEqual(sizeOf(deep), { hp: 84, rows: 1, depth: 45, tilt: 15 });
+  assert.deepEqual(uprightRows(deep).length, 1);
+  const shallow = caseWithRow(deep, 0, DEFAULT_SHALLOW);
+  assert.deepEqual(
+    uprightRows(shallow).map(row => row.format),
+    [DEFAULT_SHALLOW, undefined],
+  );
+  assert.deepEqual(sizeOf(shallow), { hp: 84, rows: 1, depth: 45, tilt: 15 });
+  assert.equal(caseWords(shallow), 'Skiff, 84 HP, 4U, 45 mm deep, 15°');
+});
+
+test('a 1U row added and taken away again leaves a case its owner’s name and finish, and one’s own says no maker', () => {
+  const walnut = { ...LAKE_BUILT.specification!, finish: 'walnut' },
+    own = { ...LAKE_BUILT, name: 'Studio wall', specification: walnut };
+  const shallow = caseWithRow(own, 0, DEFAULT_SHALLOW);
+  assert.deepEqual([shallow.name, shallow.specification], ['Studio wall', walnut]);
+  assert.deepEqual([makersWord(shallow), makersFacts(shallow)], [undefined, {}]);
+  const back = caseWithoutRow(shallow, uprightRows(shallow)[0]!.id);
+  assert.deepEqual([back.name, back.specification], ['Studio wall', walnut]);
+  // Under the kind's own name it is the user's own while it has the row, and that name again without it.
+  const unnamed = caseWithRow(LAKE_BUILT, 0, DEFAULT_SHALLOW);
+  assert.equal(unnamed.name, OWN_CASE);
+  assert.equal(caseWithoutRow(unnamed, uprightRows(unnamed)[0]!.id).name, LAKE_BUILT.name);
+});
+
+test('a new rack of another kind starts as its maker builds it, one of the same kind as the open one is', () => {
+  const open = caseWithRow(LAKE_BUILT, 0, DEFAULT_SHALLOW);
+  assert.ok(!startingCase(open, SKIFF_CASE).rows.some(row => row.format));
+  assert.equal(startingCase(open, LAKE_CASE), open);
 });

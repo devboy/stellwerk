@@ -13,7 +13,7 @@ import { boxCorners, type CameraPose, type CameraRig, type FreeArea } from '../c
 import type { CableStand } from '../cableStand.ts';
 import { pointBox } from '../highlights.ts';
 import type { PickPanel } from '../picker.ts';
-import { FOCUS_ROOM, HOME_VIEW, rackBounds, RACK_VIEWS, studioPose, type Framing } from '../views.ts';
+import { FOCUS_ROOM, HOME_VIEW, rackBounds, RACK_VIEWS, studioPose, viewOf, type Framing } from '../views.ts';
 import { meanNormal, panelCorners, viewportOf } from './screenSpace.ts';
 import type { ViewCamera } from './specialViews.ts';
 import type { RackModel } from './rackModel.ts';
@@ -205,9 +205,19 @@ export function createCameraDirector({
     if (next.kind === 'home') {
       // Next to words the rack counts, not what stands around it, which would keep it away from them.
       const free = uncovered();
-      return rig.framing(free.width < 1 ? rackBounds(props().project) : setUp(), HOME_VIEW, free);
+      const { project } = props();
+      return rig.framing(free.width < 1 ? rackBounds(project) : setUp(), viewOf(project, HOME_VIEW), free);
     }
-    if (next.kind === 'rack') return rig.framing(rackBounds(props().project), RACK_VIEWS[next.view], uncovered());
+    if (next.kind === 'rack') {
+      const { project } = props(),
+        view = RACK_VIEWS[next.view];
+      // The side view shows the profile, which is seen from level.
+      if (next.view === 'side') return rig.framing(rackBounds(project), view, uncovered());
+      // The view a plain room opens with takes the holder along where it stands by itself.
+      const points = boxCorners(rackBounds(project));
+      if (next.view === 'isometric' && stand.apart()) points.push(...boxCorners(stand.bounds()));
+      return rig.framing(points, viewOf(project, view), uncovered());
+    }
     if (next.kind === 'found') return views.found();
     if (next.kind === 'holder') return rig.framing(stand.bounds(), { yaw: 0.2, pitch: 0.2, margin: 1.5 }, uncovered());
     rack.updateMatrixWorld(true);

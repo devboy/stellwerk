@@ -129,7 +129,7 @@ export function useCaseMode(workbench: Workbench): Feature {
     {
       id: 'case.mode',
       title: 'Case…',
-      words: 'size width hp rows base angle doepfer lake folding travel rack resize',
+      words: 'size width hp rows base angle depth tilt doepfer lake folding skiff travel rack resize',
       group: 'Studio',
       when: () => !workbench.shown,
       run: () => openSheet(CASE_MODE),
