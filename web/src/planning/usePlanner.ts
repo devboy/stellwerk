@@ -38,6 +38,8 @@ export type Planner = {
   patches: readonly SavedPatch[];
   open: RackVersion;
   locked: boolean;
+  /** The rack whose modules are locked in place, wherever one is, by the id of its document. */
+  heldRack: { rack: string; name: string } | null;
   /** Whether a locked rack may go from one state to the other. */
   allowsWhileLocked(before: Project, after: Project): boolean;
   /** What another program did to the real rack while it was locked, or null. */
@@ -103,6 +105,12 @@ export type Planner = {
 };
 export type PlannerState = { planner: Planner | null; problem: string | null; retry(): void; restore(): void };
 
+/** A version and its document go by the same id. */
+function heldRack(workspace: PlanningWorkspace) {
+  const held = workspace.versions.find(({ id }) => isLocked(workspace, id));
+  return held ? { rack: held.id, name: held.name } : null;
+}
+
 export function usePlanner(workbench: Workbench): PlannerState {
   const store = usePlanningWorkspace(),
     { workspace } = store,
@@ -143,6 +151,7 @@ export function usePlanner(workbench: Workbench): PlannerState {
       patches: savedPatches(workspace),
       open: workspace.versions.find(item => item.id === openId) ?? workspace.versions[0]!,
       locked: isLocked(workspace, openId),
+      heldRack: heldRack(workspace),
       allowsWhileLocked,
       changedOutside,
       openPatch: openPatch ?? null,

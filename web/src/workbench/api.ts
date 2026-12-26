@@ -117,6 +117,8 @@ export type Feature = {
   cableFact?: (cableId: string) => string | undefined;
 };
 export type Locked = {
+  /** The rack it holds, by the id of its document, which need not be the one at hand. */
+  rack: string;
   text: string;
   action?: { label: string; run(): void };
   /** Whether this change is possible all the same, for example because it only touches cables. Modules can never be picked up. */

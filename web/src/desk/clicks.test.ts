@@ -37,7 +37,7 @@ test('a plug comes out at the second click, or at once where its jack is gone', 
 });
 
 test('another rack is opened by a click, gear is chosen', () => {
-  assert.deepEqual(meaningOfClick({ on: 'thing', thing: 'other' }, now()), { do: 'open', rack: 'other' });
+  assert.deepEqual(meaningOfClick({ on: 'thing', thing: 'other' }, now()), { do: 'open', thing: 'other' });
   assert.deepEqual(meaningOfClick({ on: 'thing', thing: 'octa' }, now()), {
     do: 'choose',
     chosen: { on: 'thing', thing: 'octa' },
