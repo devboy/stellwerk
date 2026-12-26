@@ -66,7 +66,7 @@ const OTHERS: Readonly<Record<PlugKind, Round | Flat>> = {
 };
 export const PLUG_KINDS = Object.keys(OTHERS) as PlugKind[];
 
-/** Plugs stand along +Y with the contact below; a stackable one lets its cable out along +X. */
+/** Plugs stand along +Y with the contact below; a stackable one flares towards +X, where its cable comes out of the top. */
 export type PlugShapes = {
   straight: { body: THREE.BufferGeometry; metal: THREE.BufferGeometry };
   stackable: { body: THREE.BufferGeometry; metal: THREE.BufferGeometry };
@@ -81,17 +81,20 @@ const BODY_LENGTH = 17;
 const RELIEF_LENGTH = 9;
 /** From the seat of a stackable plug to the seat of the plug in the socket on its back. */
 export const STACK_HEIGHT = 13;
-/**
- * A stackable one, sized after Tiptop's Stackcable: a slim round body hardly wider than a plain plug, and low at its
- * side a short relief out of which the cable leaves flat.
- */
-export const STACKABLE = { radius: 3.5, height: 5, reach: 8 } as const;
 /** Its top takes in the collar of the plug that sits on it, so no metal shows between the two. */
 const STACK_TOP = STACK_HEIGHT + 0.9;
+/**
+ * A stackable one, after Tiptop's Stackcable: it stands straight above its pin, `radius` to every side at the foot, and
+ * flares to one side as far as `flare`. On its top sit the socket for the next plug, above the pin, and beside it at
+ * `offset` the cable. The foot is as wide as jacks 9.6 mm apart allow.
+ */
+export const STACKABLE = { radius: 4.5, flare: 8, offset: 6, top: STACK_TOP } as const;
+/** How far the cable of a covered plug goes straight up beside the plugs above before it bends. */
+export const STACK_LEAD_MM = 16;
 /** Where the jacket starts, just inside the strain relief so that no gap shows when it bends. */
 export const PLUG_TAIL = {
   straight: { up: BODY_LENGTH + RELIEF_LENGTH - 1.5, out: 0 },
-  stackable: { up: STACKABLE.height, out: STACKABLE.reach - 1 },
+  stackable: { up: STACK_TOP, out: STACKABLE.offset },
   ...(Object.fromEntries(PLUG_KINDS.map(kind => [kind, { up: OTHERS[kind].length, out: 0 }])) as Record<
     PlugKind,
     { up: number; out: number }
@@ -141,29 +144,81 @@ function straightBody() {
   return lathe(profile, 22);
 }
 
+/** A level through the stackable body: from `left` to `right` of the pin and `half` to the front and the back. */
+type Section = [height: number, left: number, right: number, half: number];
+const CORNER_STEPS = 4;
+
+/** The outline of a section, its corners rounded, always with as many points. */
+function outline([height, left, right, half]: Section) {
+  const corner = Math.min(2.6, half);
+  return [
+    [right - corner, half - corner],
+    [corner - left, half - corner],
+    [corner - left, corner - half],
+    [right - corner, corner - half],
+  ].flatMap(([x, z], quarter) =>
+    Array.from({ length: CORNER_STEPS + 1 }, (_, step) => {
+      const angle = (quarter + step / CORNER_STEPS) * (Math.PI / 2);
+      return new THREE.Vector3(x! + corner * Math.cos(angle), height, z! + corner * Math.sin(angle));
+    }),
+  );
+}
+
+/** A closed body through these sections, from the lowest to the highest. */
+function loft(sections: readonly Section[]) {
+  const rings = sections.map(outline),
+    count = rings[0]!.length;
+  const points: THREE.Vector3[] = [];
+  const triangle = (a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3) => points.push(a, b, c);
+  rings.slice(1).forEach((upper, level) => {
+    const lower = rings[level]!;
+    for (let at = 0; at < count; at += 1) {
+      const next = (at + 1) % count;
+      triangle(lower[at]!, upper[next]!, lower[next]!);
+      triangle(lower[at]!, upper[at]!, upper[next]!);
+    }
+  });
+  for (const [ring, up] of [
+    [rings[0]!, false],
+    [rings.at(-1)!, true],
+  ] as const) {
+    const middle = new THREE.Vector3(0, ring[0]!.y, 0);
+    for (let at = 0; at < count; at += 1) {
+      const next = (at + 1) % count;
+      triangle(middle, ring[up ? next : at]!, ring[up ? at : next]!);
+    }
+  }
+  const flat = new THREE.BufferGeometry().setFromPoints(points);
+  // The other shapes carry these as well, and they are drawn together with them.
+  flat.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(points.length * 2), 2));
+  const creased = toCreasedNormals(flat, THREE.MathUtils.degToRad(38));
+  flat.dispose();
+  return creased;
+}
+
 function stackableBody() {
-  const { radius, height, reach } = STACKABLE;
-  const barrel = lathe(
-    [
-      [0.01, 0.9],
-      [3, 0.9],
-      [radius, 1.5],
-      [radius, STACK_TOP - 0.4],
-      [radius - 0.3, STACK_TOP],
-      [2.3, STACK_TOP],
-    ],
-    24,
-  );
-  const side = lathe(
-    [
-      [2.4, radius - 1],
-      [2.2, radius + 1.5],
-      [1.85, reach - 1.5],
-      [1.75, reach],
-    ],
-    16,
-  );
-  return merged([barrel, side.rotateZ(-Math.PI / 2).translate(0, height, 0)]);
+  const { radius, flare, top } = STACKABLE,
+    half = 4;
+  // A narrow foot, a small step low on the side of the cable, the flare, and a ribbed band around the top.
+  const sections: Section[] = [
+    [0.9, radius - 0.7, radius - 0.7, half - 0.6],
+    [1.5, radius, radius, half],
+    [3.4, radius, radius, half],
+    [4.2, radius, radius + 0.7, half],
+    [4.8, radius, radius + 0.4, half],
+    [8.2, radius, flare, half],
+  ];
+  for (let rib = 0; rib < 4; rib += 1) {
+    const height = 9 + rib * 1.15;
+    sections.push(
+      [height, radius, flare, half],
+      [height + 0.3, radius - 0.3, flare - 0.3, half - 0.3],
+      [height + 0.6, radius - 0.3, flare - 0.3, half - 0.3],
+      [height + 0.9, radius, flare, half],
+    );
+  }
+  sections.push([top, radius - 0.3, flare - 0.3, half - 0.3]);
+  return loft(sections);
 }
 
 /** How far the contact reaches out of a plug. */
@@ -201,6 +256,17 @@ const socket = () =>
     ],
     24,
   );
+
+/** The metal ring the cable comes out of, beside the socket. */
+const ferrule = () =>
+  lathe(
+    [
+      [2.5, STACK_TOP - 0.1],
+      [2.5, STACK_TOP + 0.5],
+      [1.75, STACK_TOP + 0.5],
+    ],
+    18,
+  ).translate(STACKABLE.offset, 0, 0);
 
 /** A rounded rectangle standing along the plug's axis, from `from` to `to` above the seat. */
 function block(width: number, depth: number, corner: number, from: number, to: number) {
@@ -274,7 +340,7 @@ export function createPlugShapes(): PlugShapes {
   const others = Object.fromEntries(PLUG_KINDS.map(kind => [kind, otherPlug(kind)])) as PlugShapes['others'];
   const shapes = {
     straight: { body: straightBody(), metal: collar() },
-    stackable: { body: stackableBody(), metal: merged([collar(), socket()]) },
+    stackable: { body: stackableBody(), metal: merged([collar(), socket(), ferrule()]) },
   };
   const tip = contact();
   return {
