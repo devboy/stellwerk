@@ -1,3 +1,4 @@
+import type { CableEmphasis } from '../views/cableEmphasis';
 import { useMemo } from 'react';
 import { unscoped } from '../model/desk/ends.ts';
 import type { DeskCableView, DeskScene } from '../views/desk';
@@ -9,7 +10,6 @@ import { jackFinder } from './plugs';
 
 const RING_MM = 5;
 const SAG_MM = 24;
-const ALL_CABLES = { lit: null, shown: null };
 
 type Props = {
   desk: DeskScene;
@@ -17,10 +17,12 @@ type Props = {
   things: ReadonlyMap<string, Bounds>;
   /** Whether cables are drawn at rest. */
   shown: boolean;
+  /** Which cables stand out; the others step back with those of the rack. */
+  lit: CableEmphasis['lit'];
 };
 
 /** The cables between things, and the rings around the jacks a cable in hand could go into. */
-export function DeskWiring({ desk, joined, things, shown }: Props) {
+export function DeskWiring({ desk, joined, things, shown, lit }: Props) {
   const { project, modules, endpoint } = joined;
   const held = desk.cableInHand?.cable;
   const { wired, loose } = useMemo(() => {
@@ -45,9 +47,10 @@ export function DeskWiring({ desk, joined, things, shown }: Props) {
     };
   }, [desk.cables, desk.selectedCable, held, shown, joined]);
   const selected = useMemo(() => new Set(desk.selectedCable ? [desk.selectedCable] : []), [desk.selectedCable]);
+  const emphasis = useMemo(() => ({ lit, shown: null }), [lit]);
   return (
     <g data-desk-cables="" className="rack2d-cables">
-      <RackCables project={wired} modules={modules} emphasis={ALL_CABLES} selected={selected} marked={[]} hand={null} />
+      <RackCables project={wired} modules={modules} emphasis={emphasis} selected={selected} marked={[]} hand={null} />
       {loose.map((cable, nth) => {
         const ends = cableEnds(cable, joined, things, nth);
         return ends && <LooseCable key={cable.id} cable={cable} ends={ends} selected={selected.has(cable.id)} />;

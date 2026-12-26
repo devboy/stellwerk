@@ -1,0 +1,147 @@
+{
+  "variants": {
+    "elektron/model-cycles.back": {
+      "panel": "#94958f",
+      "ink": "#17191a",
+      "soft": "#8c8e90",
+      "dark": "#0c0d0e",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 640
+    }
+  },
+  "parts": [
+    {
+      "match": ["*"],
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "ring": [44.4, 11.7],
+      "r": 3.6,
+      "fill": "$dark"
+    },
+    {
+      "ring": [44.4, 11.7],
+      "r": 2.2,
+      "color": "$soft",
+      "weight": 0.4
+    },
+    {
+      "ring": [44.4, 11.7],
+      "r": 0.7,
+      "fill": "$soft"
+    },
+    {
+      "ring": [44.4, 16.9],
+      "r": 0.8,
+      "weight": "hair"
+    },
+    {
+      "dot": [44.4, 16.9],
+      "r": 0.3
+    },
+    {
+      "line": [
+        [41.0, 16.9],
+        [43.6, 16.9]
+      ],
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [45.2, 16.9],
+        [47.8, 16.9]
+      ],
+      "weight": "hair",
+      "arrow": "end",
+      "headStyle": "open"
+    },
+    {
+      "text": "5VDC 1A",
+      "at": [44.4, 19.4],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 8
+    },
+    {
+      "text": "USB",
+      "at": [62.0, 19.4],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 3.8
+    },
+    {
+      "text": "Elektron",
+      "at": [108.0, 11.0],
+      "cap": 3.2,
+      "color": "$ink",
+      "length": 22,
+      "weight": 750
+    },
+    {
+      "text": "Model:Cycles",
+      "at": [108.0, 16.6],
+      "cap": 2.6,
+      "color": "$ink",
+      "length": 22,
+      "weight": 700
+    },
+    {
+      "text": "MIDI OUT/THRU",
+      "at": [150.8, 19.4],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 14
+    },
+    {
+      "text": "MIDI IN",
+      "at": [169.8, 19.4],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 6.4
+    },
+    {
+      "text": "R",
+      "at": [197.3, 19.4],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 1.1
+    },
+    {
+      "text": "MAIN OUT",
+      "at": [204.3, 19.4],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 8.8
+    },
+    {
+      "line": [
+        [199.9, 20.3],
+        [208.7, 20.3]
+      ],
+      "color": "$ink",
+      "weight": "hair"
+    },
+    {
+      "text": "L",
+      "at": [211.3, 19.4],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 1.0
+    },
+    {
+      "text": "HEADPHONES",
+      "at": [225.2, 19.4],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 12.4
+    }
+  ]
+}

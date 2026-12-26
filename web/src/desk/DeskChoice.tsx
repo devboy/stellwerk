@@ -1,14 +1,14 @@
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
+import { useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import { IconButton, Sheet, TextField } from '../design';
 import type { Gear } from '../generated/contracts.ts';
 import { gearFace } from '../hardware/gearFace.ts';
+import { byMaker, soughtGear } from '../model/desk/gearWords.ts';
+import { usePreference } from '../client/preferences.ts';
 import { Thumbnail } from '../views/ui/Thumbnail.tsx';
-import { ADD_TO_DESK } from './words.ts';
+import { ADD_TO_DESK, RECENT_GEAR } from './words.ts';
 import './desk.css';
 
 type Outline = { id: string; name: string; detail: string; width: number; depth: number; rows: number };
-/** So many are taken in at a glance; with more there is a field to search them. */
-const AT_A_GLANCE = 8;
 type Props = {
   gear: readonly Gear[];
   /** Racks that are not on this desk. */
@@ -29,23 +29,45 @@ type Props = {
 const ARROWS: Readonly<Record<string, number>> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -2, ArrowDown: 2 };
 
 /** What can be put on the desk, each with what it takes of it, to scale. */
-export function DeskChoice({ gear, racks, studio = [], onStudio, onGear, onRack, onNewRack, onRackFile, onModules, onClose }: Props) {
+export function DeskChoice({
+  gear,
+  racks,
+  studio = [],
+  onStudio,
+  onGear,
+  onRack,
+  onNewRack,
+  onRackFile,
+  onModules,
+  onClose,
+}: Props) {
   const list = useRef<HTMLDivElement>(null),
-    [sought, setSought] = useState('');
-  const here = gear.length > 0,
-    searched = gear.length + racks.length > AT_A_GLANCE;
-  useEffect(() => {
-    if (here && !searched) list.current?.querySelector<HTMLElement>('.desk-offer')?.focus({ preventScroll: true });
-  }, [here, searched]);
+    find = useRef<HTMLDivElement>(null),
+    [sought, setSought] = useState(''),
+    [recent] = usePreference<string[]>(RECENT_GEAR, []);
   const words = sought.toLocaleLowerCase().split(/\s+/).filter(Boolean),
     wanted = (text: string) => words.every(word => text.toLocaleLowerCase().includes(word));
+  const found = soughtGear(gear, sought),
+    lately = sought ? [] : recent.flatMap(id => gear.find(device => device.id === id) ?? []),
+    groups: [string, Gear[]][] = [
+      ...(lately.length ? [['Lately', lately] as [string, Gear[]]] : []),
+      ...byMaker(found),
+    ];
   const move = (event: KeyboardEvent) => {
     const by = ARROWS[event.key];
     if (event.key === 'Escape') onClose();
     else if (by !== undefined) {
       const all = [...list.current!.querySelectorAll<HTMLElement>('.desk-offer')],
         at = all.indexOf(document.activeElement as HTMLElement);
-      all[Math.max(0, Math.min(all.length - 1, at + by))]?.focus();
+      // From the field, sideways arrows move in the words, and down goes into the list.
+      if (at < 0 && event.key !== 'ArrowDown') return;
+      all[at < 0 ? 0 : Math.max(0, Math.min(all.length - 1, at + by))]?.focus();
+    } else if (event.key === 'Enter' && event.target instanceof HTMLInputElement)
+      list.current!.querySelector<HTMLElement>('.desk-offer')?.click();
+    else if (event.key.length === 1 && event.key !== ' ' && !event.metaKey && !event.ctrlKey) {
+      // Typing anywhere starts the search; the letter lands in the field, which now has the focus.
+      find.current!.querySelector('input')!.focus();
+      return;
     } else return;
     event.preventDefault();
     event.stopPropagation();
@@ -64,43 +86,51 @@ export function DeskChoice({ gear, racks, studio = [], onStudio, onGear, onRack,
         <button type="button" className="chip-button desk-choice__over" onClick={onModules}>
           Add a module instead
         </button>
-        {searched && <TextField label="Find" type="text" autoFocus value={sought} onChange={setSought} />}
-        <section aria-label="A rack">
-          <h3 className="k-heading">A rack</h3>
-          <div>
-            {racks
-              .filter(rack => wanted(rack.name))
-              .map(({ id, name, detail, width, depth, rows }) =>
-                offer(
-                  id,
-                  onRack,
-                  <i
-                    className="desk-offer__outline"
-                    style={{ ...scaled(width, depth), ['--rows' as string]: rows }}
-                    aria-hidden="true"
-                  />,
-                  <>
-                    <strong>{name}</strong>
-                    <small>{detail}</small>
-                  </>,
-                ),
+        <div ref={find}>
+          <TextField label="Find" type="search" autoFocus value={sought} onChange={setSought} />
+        </div>
+        {(!sought || racks.some(rack => wanted(rack.name))) && (
+          <section aria-label="A rack">
+            <h3 className="k-heading">A rack</h3>
+            <div>
+              {racks
+                .filter(rack => wanted(rack.name))
+                .map(({ id, name, detail, width, depth, rows }) =>
+                  offer(
+                    id,
+                    onRack,
+                    <i
+                      className="desk-offer__outline"
+                      style={{ ...scaled(width, depth), ['--rows' as string]: rows }}
+                      aria-hidden="true"
+                    />,
+                    <>
+                      <strong>{name}</strong>
+                      <small>{detail}</small>
+                    </>,
+                  ),
+                )}
+              {/* While searching, Enter takes the first thing found. */}
+              {!sought && (
+                <>
+                  <button type="button" className="desk-offer" onClick={onNewRack}>
+                    <strong>New rack…</strong>
+                    <small>An empty case</small>
+                  </button>
+                  <button type="button" className="desk-offer" onClick={onRackFile}>
+                    <strong>From a file…</strong>
+                    <small>Yours or somebody’s</small>
+                  </button>
+                </>
               )}
-            <button type="button" className="desk-offer" onClick={onNewRack}>
-              <strong>New rack…</strong>
-              <small>An empty case</small>
-            </button>
-            <button type="button" className="desk-offer" onClick={onRackFile}>
-              <strong>From a file…</strong>
-              <small>Yours or somebody’s</small>
-            </button>
-          </div>
-        </section>
-        <section aria-label="Gear">
-          <h3 className="k-heading">Gear</h3>
-          <div>
-            {gear
-              .filter(({ manufacturer, model, description }) => wanted(`${manufacturer} ${model} ${description}`))
-              .map(device =>
+            </div>
+          </section>
+        )}
+        {groups.map(([heading, devices]) => (
+          <section key={heading} aria-label={heading}>
+            <h3 className="k-heading">{heading}</h3>
+            <div>
+              {devices.map(device =>
                 offer(
                   device.id,
                   onGear,
@@ -108,14 +138,14 @@ export function DeskChoice({ gear, racks, studio = [], onStudio, onGear, onRack,
                     <Thumbnail definition={gearFace(device, 'top')} />
                   </span>,
                   <>
-                    <small>{device.manufacturer}</small>
                     <strong>{device.model}</strong>
                     <small>{device.description}</small>
                   </>,
                 ),
               )}
-          </div>
-        </section>
+            </div>
+          </section>
+        ))}
         {studioFound.length > 0 && (
           <section aria-label="Studio">
             <h3 className="k-heading">Studio</h3>

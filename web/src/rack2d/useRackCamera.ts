@@ -50,6 +50,8 @@ export function useRackCamera(
   animated: boolean,
   stageOf: (view: Size) => FlatStage | null,
   focusedId: string | null,
+  /** The device looked at closely. */
+  closeUp: string | null,
   request?: CameraRequest,
 ): RackCamera {
   // The rack is kept clear of the bars, of sheets and of the bottom line.
@@ -175,6 +177,7 @@ export function useRackCamera(
 
   // Before the requests: one that comes together with leaving the focus has the last word.
   useFocusFlight(store, holdFocus, focusedId, animated, beforeFocus, focusedNow);
+  useCloseFlight(store, framing, latest, closeUp, animated, focusedNow);
   useCameraRequests(store, framing, latest, framed, animated, request);
   return {
     store,
@@ -207,6 +210,29 @@ function useRoomMaker(store: CameraStore) {
     }, sameCamera),
   );
   return makeRoom;
+}
+
+/** Flies close to a device and back to where the camera was before. */
+function useCloseFlight(
+  store: CameraStore,
+  framing: ReturnType<typeof cameraFraming>,
+  layout: RefObject<RackLayout>,
+  closeUp: string | null,
+  animated: boolean,
+  focusedNow: RefObject<string | null>,
+) {
+  const before = useRef<Camera | null>(null);
+  useEffect(() => {
+    const bounds = closeUp ? layout.current.things?.get(closeUp) : undefined;
+    if (bounds) {
+      before.current ??= store.destination;
+      framing.fly(framing.around(bounds));
+    } else if (before.current) {
+      // A module that comes into focus instead has the camera.
+      if (!focusedNow.current) store.flyTo(before.current, animated);
+      before.current = null;
+    }
+  }, [closeUp]);
 }
 
 /** Flies to the stage of a focused module and back to where the camera was before. */

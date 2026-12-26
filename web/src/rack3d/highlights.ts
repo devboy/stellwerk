@@ -137,14 +137,12 @@ export function highlightsFor(
     joined ??= joinedOutputs(project);
     for (const side of ['from', 'to'] as const) {
       const warns = joined(cable[side]);
-      // The edge around a selected cable runs around its plugs already; a ring around the jack would double it.
-      if (warns || !(menuCableId && selectedCableIds.has(cable.id)))
-        mark(
-          cable[side].instanceId,
-          'port',
-          cable[side].portId,
-          warns ? 'warning' : !end || end === side ? 'part' : 'hovered',
-        );
+      mark(
+        cable[side].instanceId,
+        'port',
+        cable[side].portId,
+        warns ? 'warning' : !end || end === side ? 'part' : 'hovered',
+      );
     }
   };
   const cableOf = (id: string | null | undefined) =>
