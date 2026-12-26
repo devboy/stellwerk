@@ -2,7 +2,15 @@
  * The open documents: which one is at hand, which share a desk and with it a journal, and how long one that was open
  * stays warm. A rack is a document; a desk will be one more.
  */
-import { createJournal, type Gone, type Journal, type KeptStacks, type Part, type Undoable, type Way } from './journal.ts';
+import {
+  createJournal,
+  type Gone,
+  type Journal,
+  type KeptStacks,
+  type Part,
+  type Undoable,
+  type Way,
+} from './journal.ts';
 
 export type HeldDocument = Undoable & {
   /** Reads what is stored, with its history; again, it brings itself up to date. False if it cannot. */
@@ -83,7 +91,8 @@ export function createHub<D extends HeldDocument>({ create, warm, refuse, troubl
       key = desk ?? id;
     let journal = journals.get(key);
     // A rack alone has its history, which says the same as a journal would.
-    if (!journal) journals.set(key, (journal = createJournal(open, desk === undefined ? undefined : kept?.(desk), gone)));
+    if (!journal)
+      journals.set(key, (journal = createJournal(open, desk === undefined ? undefined : kept?.(desk), gone)));
     return journal;
   }
 
