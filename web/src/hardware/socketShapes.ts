@@ -52,6 +52,42 @@ export const FLAT_SOCKETS: Readonly<Record<string, FlatSocket>> = {
   },
 };
 
+export type Point = readonly [x: number, y: number];
+
+/** A rectangle about the middle with its two upper corners cut off by `cut`; y runs down. */
+export function chamfered(width: number, height: number, cut: number): Point[] {
+  const [x, y] = [width / 2, height / 2];
+  return [
+    [-x, y],
+    [-x, cut - y],
+    [cut - x, -y],
+    [x - cut, -y],
+    [x, cut - y],
+    [x, y],
+  ];
+}
+
+/**
+ * The outline of a socket's body or of its hole about its middle, y running down, in shares of its width. A metal
+ * shell has its lower corners cut off where that edge is narrower.
+ */
+export function flatOutline(form: FlatSocket, piece: 'shell' | 'hole'): Point[] {
+  const { outline, height, lower = 1, hole, cut = 0 } = form;
+  if (outline !== 'shell') return piece === 'hole' ? chamfered(...hole, hole[0] * cut) : chamfered(1, height, 0);
+  const inset = piece === 'hole' ? SHELL_WALL : 0;
+  const upper = 0.5 - inset,
+    under = lower / 2 - inset * (lower < 1 ? 0.8 : 1),
+    half = height / 2 - inset;
+  return [
+    [-upper, -half],
+    [upper, -half],
+    [upper, 0],
+    [under, half],
+    [-under, half],
+    [-upper, 0],
+  ];
+}
+
 /** Where the three contacts of an XLR socket sit, at clock angles from its key; a combined one has its own places. */
 export const XLR_CONTACTS = { xlr: [60, 180, 300], combo: [90, 180, 270] } as const;
 
