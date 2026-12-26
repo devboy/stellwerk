@@ -1,0 +1,1158 @@
+{
+  "id": "allen-heath/xone-24c",
+  "manufacturer": "Allen & Heath",
+  "model": "Xone:24C",
+  "description": "2+1 channel analogue DJ mixer with filter, USB-C audio and turntable ground terminal",
+  "size": {
+    "widthMm": 190,
+    "heightMm": 108,
+    "depthMm": 314
+  },
+  "body": {
+    "widthMm": 190,
+    "depthMm": 300,
+    "heightMm": 84,
+    "edgeMm": 1,
+    "feetMm": 4.2,
+    "color": "#2f2f2f"
+  },
+  "top": {
+    "finish": "black",
+    "ports": [],
+    "controls": [
+      {
+        "id": "auxSelect",
+        "label": "Aux input",
+        "xMm": 25.1,
+        "yMm": 29.6,
+        "kind": "switch",
+        "physicalType": "slide",
+        "axis": "horizontal",
+        "options": ["mic", "usb", "aux"],
+        "default": "mic",
+        "diameterMm": 8.1,
+        "travelMm": 13.0,
+        "capWidthMm": 7.0,
+        "capLengthMm": 7.1,
+        "color": "#1b1c1e"
+      },
+      {
+        "id": "ch1Select",
+        "label": "Channel 1 input",
+        "xMm": 60.0,
+        "yMm": 29.6,
+        "kind": "switch",
+        "physicalType": "slide",
+        "axis": "horizontal",
+        "options": ["ph", "usb", "ln"],
+        "default": "ph",
+        "diameterMm": 8.1,
+        "travelMm": 13.0,
+        "capWidthMm": 7.0,
+        "capLengthMm": 7.1,
+        "color": "#1b1c1e"
+      },
+      {
+        "id": "ch2Select",
+        "label": "Channel 2 input",
+        "xMm": 129.8,
+        "yMm": 29.6,
+        "kind": "switch",
+        "physicalType": "slide",
+        "axis": "horizontal",
+        "options": ["ph", "usb", "ln"],
+        "default": "ph",
+        "diameterMm": 8.1,
+        "travelMm": 13.0,
+        "capWidthMm": 7.0,
+        "capLengthMm": 7.1,
+        "color": "#1b1c1e"
+      },
+      {
+        "id": "auxGain",
+        "label": "Aux gain",
+        "xMm": 25.0,
+        "yMm": 47.5,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 12.3,
+        "bodyColor": "#232427",
+        "color": "#2c2d30",
+        "mark": "line",
+        "markColor": "#f1f1ee",
+        "faceShare": 0.77
+      },
+      {
+        "id": "auxHf",
+        "label": "Aux HF",
+        "xMm": 25.0,
+        "yMm": 72.5,
+        "kind": "knob",
+        "min": -12,
+        "max": 12,
+        "default": 0,
+        "diameterMm": 12.3,
+        "bodyColor": "#232427",
+        "color": "#2c2d30",
+        "mark": "line",
+        "markColor": "#f1f1ee",
+        "faceShare": 0.77
+      },
+      {
+        "id": "auxLf",
+        "label": "Aux LF",
+        "xMm": 25.0,
+        "yMm": 102.3,
+        "kind": "knob",
+        "min": -12,
+        "max": 12,
+        "default": 0,
+        "diameterMm": 12.3,
+        "bodyColor": "#232427",
+        "color": "#2c2d30",
+        "mark": "line",
+        "markColor": "#f1f1ee",
+        "faceShare": 0.77
+      },
+      {
+        "id": "ch1Gain",
+        "label": "Channel 1 gain",
+        "xMm": 60.0,
+        "yMm": 47.5,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 12.3,
+        "bodyColor": "#232427",
+        "color": "#2c2d30",
+        "mark": "line",
+        "markColor": "#f1f1ee",
+        "faceShare": 0.77
+      },
+      {
+        "id": "ch1Hf",
+        "label": "Channel 1 HF",
+        "xMm": 60.0,
+        "yMm": 72.6,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16.0,
+        "bodyColor": "#232427",
+        "color": "#2c2d30",
+        "mark": "line",
+        "markColor": "#f1f1ee",
+        "faceShare": 0.77
+      },
+      {
+        "id": "ch1Mf",
+        "label": "Channel 1 MF",
+        "xMm": 60.0,
+        "yMm": 102.6,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16.0,
+        "bodyColor": "#232427",
+        "color": "#2c2d30",
+        "mark": "line",
+        "markColor": "#f1f1ee",
+        "faceShare": 0.77
+      },
+      {
+        "id": "ch1Lf",
+        "label": "Channel 1 LF",
+        "xMm": 60.0,
+        "yMm": 132.6,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16.0,
+        "bodyColor": "#232427",
+        "color": "#2c2d30",
+        "mark": "line",
+        "markColor": "#f1f1ee",
+        "faceShare": 0.77
+      },
+      {
+        "id": "ch2Gain",
+        "label": "Channel 2 gain",
+        "xMm": 130.0,
+        "yMm": 47.5,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 12.3,
+        "bodyColor": "#232427",
+        "color": "#2c2d30",
+        "mark": "line",
+        "markColor": "#f1f1ee",
+        "faceShare": 0.77
+      },
+      {
+        "id": "ch2Hf",
+        "label": "Channel 2 HF",
+        "xMm": 130.0,
+        "yMm": 72.6,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16.0,
+        "bodyColor": "#232427",
+        "color": "#2c2d30",
+        "mark": "line",
+        "markColor": "#f1f1ee",
+        "faceShare": 0.77
+      },
+      {
+        "id": "ch2Mf",
+        "label": "Channel 2 MF",
+        "xMm": 130.0,
+        "yMm": 102.6,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16.0,
+        "bodyColor": "#232427",
+        "color": "#2c2d30",
+        "mark": "line",
+        "markColor": "#f1f1ee",
+        "faceShare": 0.77
+      },
+      {
+        "id": "ch2Lf",
+        "label": "Channel 2 LF",
+        "xMm": 130.0,
+        "yMm": 132.6,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16.0,
+        "bodyColor": "#232427",
+        "color": "#2c2d30",
+        "mark": "line",
+        "markColor": "#f1f1ee",
+        "faceShare": 0.77
+      },
+      {
+        "id": "resonance",
+        "label": "Filter resonance",
+        "xMm": 95.1,
+        "yMm": 92.5,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "diameterMm": 16.0,
+        "bodyColor": "#232427",
+        "color": "#2c2d30",
+        "mark": "line",
+        "markColor": "#f1f1ee",
+        "faceShare": 0.77
+      },
+      {
+        "id": "frequency",
+        "label": "Filter frequency",
+        "xMm": 95.1,
+        "yMm": 156.7,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 16.0,
+        "bodyColor": "#232427",
+        "color": "#2c2d30",
+        "mark": "line",
+        "markColor": "#f1f1ee",
+        "faceShare": 0.77
+      },
+      {
+        "id": "master",
+        "label": "Master level",
+        "xMm": 165.1,
+        "yMm": 47.5,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "diameterMm": 12.3,
+        "bodyColor": "#232427",
+        "color": "#2c2d30",
+        "mark": "line",
+        "markColor": "#f1f1ee",
+        "faceShare": 0.77
+      },
+      {
+        "id": "booth",
+        "label": "Booth level",
+        "xMm": 165.1,
+        "yMm": 77.9,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "diameterMm": 12.3,
+        "bodyColor": "#232427",
+        "color": "#2c2d30",
+        "mark": "line",
+        "markColor": "#f1f1ee",
+        "faceShare": 0.77
+      },
+      {
+        "id": "splitCue",
+        "label": "Split cue",
+        "xMm": 165.0,
+        "yMm": 108.2,
+        "kind": "switch",
+        "physicalType": "slide",
+        "axis": "horizontal",
+        "options": ["on", "off"],
+        "default": "off",
+        "diameterMm": 8.1,
+        "travelMm": 13.0,
+        "capWidthMm": 7.0,
+        "capLengthMm": 7.1,
+        "color": "#1b1c1e"
+      },
+      {
+        "id": "cueMix",
+        "label": "Headphones cue / master",
+        "xMm": 165.0,
+        "yMm": 122.7,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 12.3,
+        "bodyColor": "#232427",
+        "color": "#2c2d30",
+        "mark": "line",
+        "markColor": "#f1f1ee",
+        "faceShare": 0.77
+      },
+      {
+        "id": "phonesLevel",
+        "label": "Headphones level",
+        "xMm": 165.1,
+        "yMm": 147.5,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "diameterMm": 12.3,
+        "bodyColor": "#232427",
+        "color": "#2c2d30",
+        "mark": "line",
+        "markColor": "#f1f1ee",
+        "faceShare": 0.77
+      },
+      {
+        "id": "xfaderCurve",
+        "label": "Crossfader curve",
+        "xMm": 165.0,
+        "yMm": 182.0,
+        "kind": "switch",
+        "physicalType": "slide",
+        "axis": "horizontal",
+        "options": ["constant", "transition", "fast"],
+        "default": "constant",
+        "diameterMm": 8.1,
+        "travelMm": 13.0,
+        "capWidthMm": 7.0,
+        "capLengthMm": 7.1,
+        "color": "#1b1c1e"
+      },
+      {
+        "id": "xfaderOn",
+        "label": "Crossfader on",
+        "xMm": 165.0,
+        "yMm": 196.9,
+        "kind": "switch",
+        "physicalType": "slide",
+        "axis": "horizontal",
+        "options": ["on", "off"],
+        "default": "on",
+        "diameterMm": 8.1,
+        "travelMm": 13.0,
+        "capWidthMm": 7.0,
+        "capLengthMm": 7.1,
+        "color": "#1b1c1e"
+      },
+      {
+        "id": "masterInsert",
+        "label": "Master insert in",
+        "xMm": 165.1,
+        "yMm": 29.7,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.2,
+        "keycap": {
+          "widthMm": 16.1,
+          "heightMm": 9.2
+        },
+        "color": "#17181a",
+        "bezel": "#3fbf5a"
+      },
+      {
+        "id": "hpf",
+        "label": "Filter high pass",
+        "xMm": 95.0,
+        "yMm": 116.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.2,
+        "keycap": {
+          "widthMm": 16.1,
+          "heightMm": 9.2
+        },
+        "color": "#17181a",
+        "bezel": "#d99a4a"
+      },
+      {
+        "id": "lpf",
+        "label": "Filter low pass",
+        "xMm": 95.0,
+        "yMm": 132.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.2,
+        "keycap": {
+          "widthMm": 16.1,
+          "heightMm": 9.2
+        },
+        "color": "#17181a",
+        "bezel": "#d99a4a"
+      },
+      {
+        "id": "auxOn",
+        "label": "Aux channel on",
+        "xMm": 25.0,
+        "yMm": 140.5,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.2,
+        "keycap": {
+          "widthMm": 16.1,
+          "heightMm": 9.2
+        },
+        "color": "#17181a",
+        "bezel": "#3fbf5a"
+      },
+      {
+        "id": "auxFilter",
+        "label": "Aux to filter",
+        "xMm": 25.0,
+        "yMm": 156.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.2,
+        "keycap": {
+          "widthMm": 16.1,
+          "heightMm": 9.2
+        },
+        "color": "#17181a",
+        "bezel": "#5b8fd6"
+      },
+      {
+        "id": "auxCue",
+        "label": "Aux cue",
+        "xMm": 25.0,
+        "yMm": 172.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.2,
+        "keycap": {
+          "widthMm": 16.1,
+          "heightMm": 9.2
+        },
+        "color": "#17181a",
+        "bezel": "#d9524a"
+      },
+      {
+        "id": "ch1Filter",
+        "label": "Channel 1 to filter",
+        "xMm": 60.0,
+        "yMm": 156.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.2,
+        "keycap": {
+          "widthMm": 16.1,
+          "heightMm": 9.2
+        },
+        "color": "#17181a",
+        "bezel": "#5b8fd6"
+      },
+      {
+        "id": "ch1Cue",
+        "label": "Channel 1 cue",
+        "xMm": 60.0,
+        "yMm": 172.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.2,
+        "keycap": {
+          "widthMm": 16.1,
+          "heightMm": 9.2
+        },
+        "color": "#17181a",
+        "bezel": "#d9524a"
+      },
+      {
+        "id": "ch2Filter",
+        "label": "Channel 2 to filter",
+        "xMm": 130.0,
+        "yMm": 156.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.2,
+        "keycap": {
+          "widthMm": 16.1,
+          "heightMm": 9.2
+        },
+        "color": "#17181a",
+        "bezel": "#5b8fd6"
+      },
+      {
+        "id": "ch2Cue",
+        "label": "Channel 2 cue",
+        "xMm": 130.0,
+        "yMm": 172.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.2,
+        "keycap": {
+          "widthMm": 16.1,
+          "heightMm": 9.2
+        },
+        "color": "#17181a",
+        "bezel": "#d9524a"
+      },
+      {
+        "id": "ch1Fader",
+        "label": "Channel 1 fader",
+        "xMm": 60.0,
+        "yMm": 225.0,
+        "kind": "fader",
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "diameterMm": 3.1,
+        "travelMm": 54.6,
+        "capWidthMm": 19.8,
+        "capLengthMm": 9.6,
+        "color": "#1d1e20",
+        "markColor": "#f1f1ee"
+      },
+      {
+        "id": "ch2Fader",
+        "label": "Channel 2 fader",
+        "xMm": 130.0,
+        "yMm": 225.0,
+        "kind": "fader",
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "diameterMm": 3.1,
+        "travelMm": 54.6,
+        "capWidthMm": 19.8,
+        "capLengthMm": 9.6,
+        "color": "#1d1e20",
+        "markColor": "#f1f1ee"
+      },
+      {
+        "id": "crossfader",
+        "label": "Crossfader",
+        "xMm": 95.0,
+        "yMm": 278.2,
+        "kind": "fader",
+        "axis": "horizontal",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 3.1,
+        "travelMm": 58.0,
+        "capWidthMm": 19.8,
+        "capLengthMm": 9.6,
+        "color": "#1d1e20",
+        "grip": "crossfader",
+        "markColor": "#f1f1ee"
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 30.0,
+        "y": 5.0,
+        "diameterMm": 7.1,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 160.0,
+        "y": 5.0,
+        "diameterMm": 7.1,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 5.0,
+        "y": 37.5,
+        "diameterMm": 7.1,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 185.1,
+        "y": 37.5,
+        "diameterMm": 7.1,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 4.9,
+        "y": 262.6,
+        "diameterMm": 7.1,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 185.0,
+        "y": 262.5,
+        "diameterMm": 7.1,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 30.0,
+        "y": 295.0,
+        "diameterMm": 7.1,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 160.0,
+        "y": 295.0,
+        "diameterMm": 7.1,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 60.0,
+        "y": 196.8,
+        "diameterMm": 7.1,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 60.0,
+        "y": 253.0,
+        "diameterMm": 7.1,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 130.0,
+        "y": 196.8,
+        "diameterMm": 7.1,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 130.0,
+        "y": 253.0,
+        "diameterMm": 7.1,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 62.5,
+        "y": 278.1,
+        "diameterMm": 7.1,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 127.5,
+        "y": 278.1,
+        "diameterMm": 7.1,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      }
+    ]
+  },
+  "back": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "line2L",
+        "label": "Line 2 L",
+        "xMm": 46.1,
+        "yMm": 17.5,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 9.8,
+        "socket": "rca",
+        "color": "#c9a84c"
+      },
+      {
+        "id": "line2R",
+        "label": "Line 2 R",
+        "xMm": 46.1,
+        "yMm": 31.5,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 9.8,
+        "socket": "rca",
+        "color": "#c9a84c"
+      },
+      {
+        "id": "phono2L",
+        "label": "Phono 2 L",
+        "xMm": 60.1,
+        "yMm": 17.5,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 9.8,
+        "socket": "rca",
+        "color": "#c9a84c"
+      },
+      {
+        "id": "phono2R",
+        "label": "Phono 2 R",
+        "xMm": 60.1,
+        "yMm": 31.5,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 9.8,
+        "socket": "rca",
+        "color": "#c9a84c"
+      },
+      {
+        "id": "sendL",
+        "label": "Master insert send L",
+        "xMm": 88.1,
+        "yMm": 17.5,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 9.8,
+        "socket": "rca",
+        "color": "#c9a84c"
+      },
+      {
+        "id": "sendR",
+        "label": "Master insert send R",
+        "xMm": 88.1,
+        "yMm": 31.5,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 9.8,
+        "socket": "rca",
+        "color": "#c9a84c"
+      },
+      {
+        "id": "returnL",
+        "label": "Master insert return L",
+        "xMm": 102.0,
+        "yMm": 17.5,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 9.8,
+        "socket": "rca",
+        "color": "#c9a84c"
+      },
+      {
+        "id": "returnR",
+        "label": "Master insert return R",
+        "xMm": 102.0,
+        "yMm": 31.5,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 9.8,
+        "socket": "rca",
+        "color": "#c9a84c"
+      },
+      {
+        "id": "line1L",
+        "label": "Line 1 L",
+        "xMm": 130.0,
+        "yMm": 17.5,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 9.8,
+        "socket": "rca",
+        "color": "#c9a84c"
+      },
+      {
+        "id": "line1R",
+        "label": "Line 1 R",
+        "xMm": 130.0,
+        "yMm": 31.5,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 9.8,
+        "socket": "rca",
+        "color": "#c9a84c"
+      },
+      {
+        "id": "phono1L",
+        "label": "Phono 1 L",
+        "xMm": 143.9,
+        "yMm": 17.5,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 9.8,
+        "socket": "rca",
+        "color": "#c9a84c"
+      },
+      {
+        "id": "phono1R",
+        "label": "Phono 1 R",
+        "xMm": 143.9,
+        "yMm": 31.5,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 9.8,
+        "socket": "rca",
+        "color": "#c9a84c"
+      },
+      {
+        "id": "boothL",
+        "label": "Booth out L",
+        "xMm": 130.1,
+        "yMm": 52.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 9.8,
+        "socket": "rca",
+        "color": "#c9a84c"
+      },
+      {
+        "id": "boothR",
+        "label": "Booth out R",
+        "xMm": 130.1,
+        "yMm": 66.1,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 9.8,
+        "socket": "rca",
+        "color": "#c9a84c"
+      },
+      {
+        "id": "recordL",
+        "label": "Record out L",
+        "xMm": 144.0,
+        "yMm": 52.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 9.8,
+        "socket": "rca",
+        "color": "#c9a84c"
+      },
+      {
+        "id": "recordR",
+        "label": "Record out R",
+        "xMm": 144.0,
+        "yMm": 66.1,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 9.8,
+        "socket": "rca",
+        "color": "#c9a84c"
+      },
+      {
+        "id": "auxL",
+        "label": "Aux in L",
+        "xMm": 160.0,
+        "yMm": 52.2,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 9.8,
+        "socket": "rca",
+        "color": "#c9a84c"
+      },
+      {
+        "id": "auxR",
+        "label": "Aux in R",
+        "xMm": 160.0,
+        "yMm": 66.1,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 9.8,
+        "socket": "rca",
+        "color": "#c9a84c"
+      },
+      {
+        "id": "masterL",
+        "label": "Master out L",
+        "xMm": 82.6,
+        "yMm": 60.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 23.7,
+        "socket": "xlr"
+      },
+      {
+        "id": "masterR",
+        "label": "Master out R",
+        "xMm": 107.5,
+        "yMm": 60.2,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 23.7,
+        "socket": "xlr"
+      },
+      {
+        "id": "mic",
+        "label": "Mic in",
+        "xMm": 164.7,
+        "yMm": 23.5,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 23.5,
+        "socket": "combo"
+      },
+      {
+        "id": "usbHost",
+        "label": "USB host (computer)",
+        "xMm": 32.2,
+        "yMm": 70.8,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB",
+        "diameterMm": 9.2,
+        "socket": "usb-c"
+      },
+      {
+        "id": "usbHub1",
+        "label": "USB hub 1",
+        "xMm": 47.1,
+        "yMm": 70.8,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB",
+        "diameterMm": 9.2,
+        "socket": "usb-c"
+      },
+      {
+        "id": "usbHub2",
+        "label": "USB hub 2",
+        "xMm": 62.1,
+        "yMm": 70.8,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB",
+        "diameterMm": 9.2,
+        "socket": "usb-c"
+      }
+    ],
+    "controls": [
+      {
+        "id": "power",
+        "label": "Power",
+        "xMm": 16.8,
+        "yMm": 31.4,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "options": ["on", "off"],
+        "default": "off",
+        "diameterMm": 10.9,
+        "keycap": {
+          "widthMm": 10.9,
+          "heightMm": 17.8
+        },
+        "color": "#1b1c1e"
+      },
+      {
+        "id": "ch2LinePhono",
+        "label": "Channel 2 line / phono",
+        "xMm": 74.2,
+        "yMm": 17.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6,
+        "keycap": {
+          "widthMm": 6,
+          "heightMm": 6
+        },
+        "color": "#e8e8e8",
+        "bezel": "#17181a"
+      },
+      {
+        "id": "ch1LinePhono",
+        "label": "Channel 1 line / phono",
+        "xMm": 115.9,
+        "yMm": 17.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6,
+        "keycap": {
+          "widthMm": 6,
+          "heightMm": 6
+        },
+        "color": "#e8e8e8",
+        "bezel": "#17181a"
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 154.9,
+        "y": 13.8,
+        "diameterMm": 5.3,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 53.2,
+        "y": 24.6,
+        "diameterMm": 5.3,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 95.1,
+        "y": 24.6,
+        "diameterMm": 5.3,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 137.0,
+        "y": 24.6,
+        "diameterMm": 5.3,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 174.6,
+        "y": 33.4,
+        "diameterMm": 5.3,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 13.7,
+        "y": 52.0,
+        "diameterMm": 5.3,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 72.7,
+        "y": 50.3,
+        "diameterMm": 5.3,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 97.6,
+        "y": 50.3,
+        "diameterMm": 5.3,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 137.0,
+        "y": 59.2,
+        "diameterMm": 5.3,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 167.0,
+        "y": 59.2,
+        "diameterMm": 5.3,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 92.5,
+        "y": 70.0,
+        "diameterMm": 5.3,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 117.4,
+        "y": 70.0,
+        "diameterMm": 5.3,
+        "color": "#1a1a1c",
+        "drive": "hex"
+      },
+      {
+        "x": 179.9,
+        "y": 52.0,
+        "diameterMm": 12.4,
+        "color": "#d9d9d9"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://shop.suonostore.com/wp-content/uploads/2025/10/MANUALE-DUSO-ALLEN-HEATH-XONE24C-MIXER-PER-DJ-21-CANALI-EQ-3-BANDE-MINI-INNO-FADER-CROSSFADER-USB-C.pdf",
+      "label": "User guide (dealer copy), pages 30, 32-34: dimensions and panel drawings"
+    },
+    {
+      "url": "https://www.jpleisure.co.uk/AH_XONE-24C.html",
+      "label": "Dealer product pictures: colours"
+    }
+  ],
+  "front": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "phones635",
+        "label": "Headphones 6.35",
+        "xMm": 169.9,
+        "yMm": 66.3,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 15.9,
+        "socket": "6.35",
+        "nut": "hex"
+      },
+      {
+        "id": "phones35",
+        "label": "Headphones 3.5",
+        "xMm": 152.9,
+        "yMm": 71.8,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 6.4
+      }
+    ],
+    "controls": []
+  }
+}

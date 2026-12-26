@@ -1,0 +1,46 @@
+{
+  "variants": {
+    "kenton/midi-thru-5.back": {
+      "panel": "#e3e3e4",
+      "ink": "#141414",
+      "dark": "#1c1d1f",
+      "soft": "#b8babc",
+      "lamp": "#8fd9a0",
+      "finish": "brushed"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 58.3,
+      "y": 13.2,
+      "d": 3.2,
+      "color": "$lamp"
+    }
+  ],
+  "print": [
+    {
+      "ring": [37.7, 16.9],
+      "r": 3.95,
+      "fill": "$dark"
+    },
+    {
+      "ring": [37.7, 16.9],
+      "r": 2.4,
+      "weight": 0.5,
+      "color": "$soft"
+    },
+    {
+      "ring": [37.7, 16.9],
+      "r": 0.8,
+      "fill": "$soft"
+    }
+  ]
+}
