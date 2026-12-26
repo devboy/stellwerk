@@ -56,7 +56,8 @@ function standApart(
   for (const { element, x, y, above } of [...names].sort((a, b) => a.y - b.y || a.x - b.x)) {
     const label = element.firstElementChild as HTMLElement,
       { offsetWidth: width, offsetHeight: height } = label,
-      left = Math.max(EDGE_PX, Math.min(wide - width - EDGE_PX, x - width / 2));
+      // A name of a module in sight stays whole in the window; one outside it goes out with its module.
+      left = x > 0 && x < wide ? Math.max(EDGE_PX, Math.min(wide - width - EDGE_PX, x - width / 2)) : x - width / 2;
     /** The first free place from `top` on, going down or up. */
     const free = (top: number, way: 1 | -1) => {
       for (
