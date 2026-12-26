@@ -58,7 +58,7 @@ export function openStage(host: HTMLElement, gear: Gear, values: GearValues, onR
       new THREE.Vector3(-widthMm / 2, 0, -depthMm / 2),
       new THREE.Vector3(widthMm / 2, heightMm, depthMm / 2),
     );
-  for (const _ of room.arrange(planWorkspace(bounds), bounds.getCenter(new THREE.Vector3()), true));
+  for (const _ of room.arrange(planWorkspace(bounds), { middle: bounds.getCenter(new THREE.Vector3()), beyond: 0 }, true));
   room.follow();
 
   const sharpen = () => {
