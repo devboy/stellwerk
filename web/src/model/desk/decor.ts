@@ -23,6 +23,29 @@ const SUBWOOFER = { x: 520, z: 190 };
 
 export type DecorPlace = Point & { onDesk: boolean };
 
+/** What of the studio stands on the desk and can be moved by hand, with the room it takes and how high it is. */
+export const STUDIO_SIZE = {
+  plant: { width: PLANT.width, depth: PLANT.width, height: 260 },
+  lamp: { width: LAMP.width, depth: LAMP.width, height: 210 },
+  cactus: { width: CACTUS.width, depth: CACTUS.width, height: 220 },
+  headphones: { width: HEADPHONES.width, depth: HEADPHONES.width, height: 110 },
+} as const;
+export type StudioDecor = keyof typeof STUDIO_SIZE;
+/** Where the user put what of the studio, or that it is off the desk. What is not named steps aside by itself. */
+export type StudioSet = Partial<Record<StudioDecor, Point | 'off'>>;
+
+/** Where one of them is: where it was put, nowhere, or wherever `aside` finds it a place. */
+function setOr(set: StudioSet, kind: StudioDecor, aside: () => DecorPlace): DecorPlace | null {
+  const at = set[kind];
+  return at === 'off' ? null : at ? { ...at, onDesk: true } : aside();
+}
+
+/** What was put somewhere by hand, which the others keep off. */
+const taken = (set: StudioSet): Rect[] =>
+  (Object.entries(set) as [StudioDecor, Point | 'off'][]).flatMap(([kind, at]) =>
+    at === 'off' ? [] : [rectAround(squareAt(at, STUDIO_SIZE[kind].width))],
+  );
+
 /** How far from the middle a speaker has to stand to be clear of what stands on the desk. */
 export function speakerSpread(standing: readonly Rect[], centre = 0): number {
   const all = rectAround(standing.flatMap(cornersOf));
@@ -53,10 +76,13 @@ function cornerFor({ x, z, width }: typeof PLANT, desk: Rect, standing: readonly
   return free ? { ...free, onDesk: true } : { x: floorX, z: desk.minZ + ON_FLOOR.z, onDesk: false };
 }
 
-export const lampAndPlant = (desk: Rect, standing: readonly Rect[]) => ({
-  plant: cornerFor(PLANT, desk, standing, desk.minX - ON_FLOOR.beside),
-  lamp: cornerFor(LAMP, desk, standing, desk.maxX + ON_FLOOR.beside),
-});
+export function lampAndPlant(desk: Rect, standing: readonly Rect[], set: StudioSet = {}) {
+  const off = [...standing, ...taken(set)];
+  return {
+    plant: setOr(set, 'plant', () => cornerFor(PLANT, desk, off, desk.minX - ON_FLOOR.beside)),
+    lamp: setOr(set, 'lamp', () => cornerFor(LAMP, desk, off, desk.maxX + ON_FLOOR.beside)),
+  };
+}
 
 const squareOf = (place: DecorPlace, width: number) => rectAround(squareAt(place, width));
 
@@ -67,10 +93,13 @@ const squareOf = (place: DecorPlace, width: number) => rectAround(squareAt(place
 export function smallThings(
   desk: Rect,
   standing: readonly Rect[],
-  { lamp, plant }: { lamp: DecorPlace; plant: DecorPlace },
+  { lamp, plant }: { lamp: DecorPlace | null; plant: DecorPlace | null },
   centre = 0,
+  set: StudioSet = {},
 ) {
-  const taken = [...standing, squareOf(plant, PLANT.width), squareOf(lamp, LAMP.width)];
+  const covered = [...standing, ...taken(set)];
+  if (plant) covered.push(squareOf(plant, PLANT.width));
+  if (lamp) covered.push(squareOf(lamp, LAMP.width));
   const spotFor = ({ x, z, width }: typeof CACTUS, floorZ: number): DecorPlace => {
     const sides = [desk.minX + width, desk.maxX - width],
       [near, far] = x < 0 ? sides : sides.reverse(),
@@ -80,14 +109,17 @@ export function smallThings(
       for (const column of columns) {
         const at = { x: column, z: Math.min(row, desk.maxZ - width / 2), onDesk: true };
         const square = squareAt(at, width);
-        if (taken.every(thing => fits(square, cornersOf(thing)))) {
-          taken.push(squareOf(at, width));
+        if (covered.every(thing => fits(square, cornersOf(thing)))) {
+          covered.push(squareOf(at, width));
           return at;
         }
       }
     return { x: desk.maxX + ON_FLOOR.beside, z: desk.minZ + floorZ, onDesk: false };
   };
-  return { cactus: spotFor(CACTUS, 700), headphones: spotFor(HEADPHONES, 1000) };
+  return {
+    cactus: setOr(set, 'cactus', () => spotFor(CACTUS, 700)),
+    headphones: setOr(set, 'headphones', () => spotFor(HEADPHONES, 1000)),
+  };
 }
 
 export const subwooferPlace = (desk: Rect, centre = 0): Point => ({

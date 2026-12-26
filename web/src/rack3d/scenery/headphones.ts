@@ -151,7 +151,10 @@ export function buildHeadphones(layout: WorkspaceLayout): SceneryPiece {
   turned.rotation.y = -0.35;
   spot.add(turned);
   object.add(baked(spot));
-  const arrange = ({ headphones: { x, y, z } }: WorkspaceLayout) => spot.position.set(x, y, z);
+  const arrange = ({ headphones: at }: WorkspaceLayout) => {
+    spot.visible = !!at;
+    if (at) spot.position.set(at.x, at.y, at.z);
+  };
   arrange(layout);
   return { object, arrange, dispose: () => disposeMeshes(object) };
 }
