@@ -52,6 +52,8 @@ There are racks, and under a rack its variations: copies of it, to try something
 - "Compare with…" (M) lays two racks over each other. From there: rebuild one like the other step by step, make it like the other (how it was stays as a variation), or go through what changed in the open one (Z).
 - "Lock modules" holds modules and case of one rack in place, the one that is built. Locking another frees it.
 - A rack from a link or from a file is added to the list and opened.
+- The page opens with the rack used last in this browser, and a reload keeps the window's own. If that one is deleted, the rack it was a variation of opens, or else the first. A link wins.
+- Closing "All racks" or "Compare" gives the picture its framing back.
 
 In a window narrower than 1280 px the logo is its mark alone.
 

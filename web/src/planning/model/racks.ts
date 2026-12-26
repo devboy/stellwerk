@@ -16,6 +16,12 @@ export function rackOf({ versions: all }: PlanningWorkspace, version: RackVersio
   return rack;
 }
 
+/** What opens in the place of a deleted one: the rack it was a variation of, or else the first rack. */
+export function instead(workspace: PlanningWorkspace, deleted: RackVersion): RackVersion {
+  const rack = rackOf(workspace, deleted);
+  return rack === deleted ? rackFamilies(workspace)[0]!.rack : rack;
+}
+
 /** Every rack with its variations, in the order they were made. */
 export function rackFamilies(workspace: PlanningWorkspace): RackFamily[] {
   const living = versions(workspace).map(version => ({ version, rack: rackOf(workspace, version) }));

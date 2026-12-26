@@ -9,7 +9,7 @@ export type Scenery = {
   light: Parameters<Workbench['light']>[0];
   /** The cables that stand in the light. Left out, it is up to the rack. */
   cables?: readonly string[] | null;
-  /** Moves the whole rack into the part of the picture that the words leave free. */
+  /** Moves the whole rack into the part of the picture that the words leave free, and back when they go. */
   whole?: boolean;
 };
 
@@ -22,7 +22,9 @@ export function useScenery(
   const lightKey = JSON.stringify(light),
     cableKey = cables?.join() ?? null;
   useEffect(() => {
-    if (isOpen && whole) camera({ to: 'rack' });
+    if (!isOpen || !whole) return;
+    camera({ to: 'rack' });
+    return () => camera({ to: 'refit' });
   }, [isOpen]);
   useEffect(() => {
     if (isOpen) show(shown);

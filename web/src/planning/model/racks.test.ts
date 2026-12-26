@@ -1,7 +1,16 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { PlanningWorkspace, RackVersion } from '../../generated/contracts.ts';
-import { besideDeleted, canDelete, deletedGroups, duplicateName, goesWith, rackFamilies, rackOf } from './racks.ts';
+import {
+  besideDeleted,
+  canDelete,
+  deletedGroups,
+  duplicateName,
+  goesWith,
+  instead,
+  rackFamilies,
+  rackOf,
+} from './racks.ts';
 import { deleteVersions, detachVersion, restoreVersions, RACK_ID } from './workspace.ts';
 
 const version = (id: string, fromId?: string): RackVersion => ({ id, name: id, createdAt: '', fromId });
@@ -69,6 +78,20 @@ test('after deleting, the rack of the variation is opened, or else the rack befo
   assert.equal(besideDeleted(workspace, 'dub 2').id, 'dub');
   assert.equal(besideDeleted(workspace, 'dub').id, RACK_ID);
   assert.equal(besideDeleted(workspace, RACK_ID).id, 'dub');
+});
+
+test('in the place of a deleted rack opens the one it was a variation of, or else the first', () => {
+  const workspace = list(version(RACK_ID), version('dub'), version('dub 2', 'dub'), version('pluck'));
+  const opened = (id: string, ...gone: string[]) => {
+    const deleted = deleteVersions(workspace, gone);
+    return instead(
+      deleted,
+      deleted.versions.find(item => item.id === id)!,
+    ).id;
+  };
+  assert.equal(opened('dub 2', 'dub 2'), 'dub');
+  assert.equal(opened('dub 2', 'dub', 'dub 2'), RACK_ID);
+  assert.equal(opened(RACK_ID, RACK_ID), 'dub');
 });
 
 test('a duplicate is counted up from the rack it is of', () => {
