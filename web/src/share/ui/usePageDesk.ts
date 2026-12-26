@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Workbench } from '../../workbench/api.ts';
 import { readAddress } from '../page/address.ts';
+import { publicDesk } from '../page/publicDesk.ts';
 import { publicPatch } from '../page/publicPatch.ts';
 import { descriptionOf } from '../page/SharePage.tsx';
 import { createPageCamera } from '../page/shootPage.ts';
@@ -41,7 +42,9 @@ export function usePageDesk(workbench: Workbench) {
     [work, setWork] = useState<PageWork>(null),
     [written, setWritten] = useState<MadePage | null>(null);
   const address = readAddress(settings.address);
-  const patch = useMemo(() => publicPatch(project, settings).patch, [settings]),
+  /** What the page says beside the rack at hand, once the desk can be looked at. */
+  const desk = useMemo(() => publicDesk(studio?.set.scene.table() ?? null), [studio]);
+  const patch = useMemo(() => publicPatch(project, { ...settings, desk }).patch, [settings, desk]),
     text = descriptionOf(patch);
 
   useEffect(() => {
@@ -84,7 +87,7 @@ export function usePageDesk(workbench: Workbench) {
       const made = await studio.work(
         signal =>
           writePage(
-            { ...settings, address: address.url },
+            { ...settings, address: address.url, desk },
             project,
             createPageCamera(studio, settings.addedPictures, signal),
             preview.blob,

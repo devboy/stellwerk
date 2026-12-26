@@ -126,7 +126,9 @@ export default function PageDesk({ workbench, live }: { workbench: Workbench; li
         <section>
           <h3 className="k-heading">What goes out</h3>
           <ul className="page-fields">
-            {EXPORTED_FIELDS.filter(({ when }) => when === 'always' || settings[when]).map(({ what, words }) => (
+            {EXPORTED_FIELDS.filter(({ when }) =>
+              when === 'desk' ? !!patch.desk : when === 'always' || settings[when],
+            ).map(({ what, words }) => (
               <li key={what}>
                 {what}
                 {words && <small>{words(patch).join(', ')}</small>}
