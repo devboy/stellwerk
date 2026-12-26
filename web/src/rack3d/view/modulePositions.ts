@@ -51,9 +51,11 @@ export function createModulePositions({
     picker.refreshTransforms();
   };
   const show = (atHome = !views.away()) => {
-    if (atHome) model.external.arrange(carried.show());
-    // Without movement a module is there at once, and so are its cables, which would otherwise sink into place.
-    if (atHome && !props().animations) carried.finish();
+    if (atHome) {
+      carried.show();
+      // Without movement a module is there at once, and so are its cables, which would otherwise sink into place.
+      if (!props().animations) carried.finish();
+    }
     model.modules.hold(carried.held());
     update();
     handShadow.hold(carried.shadowOutline());

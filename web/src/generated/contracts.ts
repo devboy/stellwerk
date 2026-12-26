@@ -231,7 +231,7 @@ export type Instance = {
   id: string;
   definitionId: string;
   variant?: string;
-  status: 'owned' | 'off-rack' | 'planned' | 'external' | 'source-only';
+  status: 'owned' | 'off-rack' | 'planned' | 'source-only';
   values: Record<string, number | string | boolean>;
   settings?: Record<string, number | string | boolean>;
   rotationDeg?: 0 | 180;

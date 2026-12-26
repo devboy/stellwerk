@@ -89,13 +89,14 @@ const (
 	StatusOwned   InstanceStatus = "owned"
 	StatusOffRack InstanceStatus = "off-rack"
 	StatusPlanned InstanceStatus = "planned"
-	// StatusExternal is gear beside the rack, StatusSourceOnly a record of a source that is no real module.
-	StatusExternal   InstanceStatus = "external"
+	// StatusSourceOnly is a record of a source that is no real module.
 	StatusSourceOnly InstanceStatus = "source-only"
+	// Only read from earlier files, see Upgrade.
+	statusExternal InstanceStatus = "external"
 )
 
 func (InstanceStatus) Values() []InstanceStatus {
-	return []InstanceStatus{StatusOwned, StatusOffRack, StatusPlanned, StatusExternal, StatusSourceOnly}
+	return []InstanceStatus{StatusOwned, StatusOffRack, StatusPlanned, StatusSourceOnly}
 }
 
 type PortDirection string

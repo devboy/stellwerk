@@ -1,9 +1,11 @@
 import { FIELDS, matchModule } from '../catalog/moduleMatch.ts';
 import type { Definition, Instance, Project } from '../generated/contracts.ts';
+import { MONITOR_MODULE } from '../model/desk/speakers.ts';
 import { jackWords, listedModules } from '../model/listing.ts';
 import { panelChoices, panelOptions, withPanel, type PanelOption } from '../model/moduleLook.ts';
 import { createNames } from '../model/names.ts';
 import { formatOf, type RowFormat } from '../model/rowFormat.ts';
+import { isReal } from '../model/placement.ts';
 import { getSceneModules, indexProject } from '../model/projectIndex.ts';
 
 /** Which modules someone means: words anywhere, and a width such as `8hp`, `<=12hp` or `fits`. */
@@ -136,13 +138,13 @@ export function findModules(
         (instance.status === 'off-rack' || instance.status === 'planned') && !placements.has(instance.id),
     )
     .map(({ instance, definition }) => describe(definition, instance, names.module(instance.id)));
-  const external = new Set(
-    project.instances
-      .filter(({ status }) => status === 'external' || status === 'source-only')
-      .map(({ definitionId }) => definitionId),
-  );
+  // A source record is no module to add, and the speakers took the place of the monitor module.
+  const unoffered = new Set([
+    MONITOR_MODULE,
+    ...project.instances.filter(instance => !isReal(instance)).map(({ definitionId }) => definitionId),
+  ]);
   const others = listedModules(project.definitions, library)
-    .filter(({ id, standIn }) => !standIn && !external.has(id))
+    .filter(({ id, standIn }) => !standIn && !unoffered.has(id))
     .map(definition => {
       const asked = panelAsked(words, definition),
         variant = asked ?? lastTaken[definition.id],

@@ -5,7 +5,6 @@ import type { createCaseKit } from '../body/kit.ts';
 import { buildCabinet, type Cabinet } from '../cabinet.ts';
 import { caseBlockers, planBeside, rackSolids } from '../deskGear.ts';
 import { DRAW_ORDER } from '../drawOrder.ts';
-import { createExternalGear, type ExternalGear } from '../externalGear.ts';
 import { createHardwareBatches, type HardwareBatches } from '../hardwareBatches.ts';
 import type { RowSurface } from '../highlights.ts';
 import { createModuleLayer, type ModuleLayer } from '../moduleLayer.ts';
@@ -17,10 +16,9 @@ import type { Bounds3, RackLayout, SurfaceRect } from '../workspaceLayout.ts';
 import type { HardwareLibraries } from './hardware.ts';
 import type { Unit } from './unit.ts';
 
-/** One rack as the project has it, built: the case, every module where it belongs and the gear beside it. */
+/** One rack as the project has it, built: the case, every module where it belongs, in it or beside it. */
 export type RackModel = Unit & {
   modules: ModuleLayer;
-  external: ExternalGear;
   readonly isBuilt: boolean;
   readonly cabinet: Cabinet;
   readonly layout: RackLayout;
@@ -44,11 +42,10 @@ export function createRackModel({ libraries, caseKit, project, faceplateOpacity 
   const object = new THREE.Group();
   object.name = 'rack-unit';
   const batches = createHardwareBatches(libraries.shapes, libraries.surfaces),
-    modules = createModuleLayer(libraries.kit, batches),
-    external = createExternalGear(batches);
+    modules = createModuleLayer(libraries.kit, batches);
   // Its instances carry where they are in the world, so it stays at the origin of the world wherever the rack stands.
   batches.object.matrixWorldAutoUpdate = false;
-  object.add(modules.object, external.object, batches.object);
+  object.add(modules.object, batches.object);
 
   let cabinet: Cabinet | undefined,
     meshes: THREE.Group | undefined,
@@ -68,7 +65,6 @@ export function createRackModel({ libraries, caseKit, project, faceplateOpacity 
   return {
     object,
     modules,
-    external,
     batches,
     *arrange() {
       const shown = project(),
@@ -98,8 +94,7 @@ export function createRackModel({ libraries, caseKit, project, faceplateOpacity 
       });
     },
     adoptPanels() {
-      external.sync(project(), layout!);
-      panels = new Map([...modules.panels(), ...external.panels()].map(panel => [panel.instanceId, panel]));
+      panels = new Map(modules.panels().map(panel => [panel.instanceId, panel]));
     },
     get isBuilt() {
       return cabinet !== undefined;
@@ -132,7 +127,6 @@ export function createRackModel({ libraries, caseKit, project, faceplateOpacity 
     },
     collectAnchors(anchors) {
       modules.collectAnchors(anchors);
-      external.collectAnchors(anchors);
     },
     footprint() {
       const { topY, gear, dropArea } = layout!;
@@ -158,7 +152,6 @@ export function createRackModel({ libraries, caseKit, project, faceplateOpacity 
       !!meshes && new THREE.Raycaster(ray.origin, ray.direction).intersectObjects([meshes, cabinet!.object]).length > 0,
     dispose() {
       modules.dispose();
-      external.dispose();
       batches.dispose();
       takeDownCase();
     },

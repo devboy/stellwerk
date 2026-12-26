@@ -28,7 +28,6 @@ const ELSEWHERE = {
   owned: 'on the desk',
   'off-rack': 'on the desk',
   planned: 'not there yet',
-  external: 'outside the rack',
   'source-only': 'not a real module',
 } as const;
 

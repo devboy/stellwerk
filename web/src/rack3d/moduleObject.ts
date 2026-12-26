@@ -7,7 +7,7 @@ import { panelSize } from './faceplates.ts';
 import { describePanelHardware, PANEL_SURFACE_Z, type HardwarePart, type PanelSite } from './hardwareParts.ts';
 import type { PanelMarkingLibrary } from './panelMarkings.ts';
 import type { SurfaceLibrary } from './surfaces.ts';
-import { mounts } from '../model/placement.ts';
+import { isReal } from '../model/placement.ts';
 
 const BLANK_THICKNESS = 2.4;
 export const MODULE_DEPTH_MM = 24;
@@ -16,7 +16,7 @@ const EDGE_BEVEL = 0.35;
 
 /** An unplaced module the user has to hand, so it lies on the desk. */
 export function isParked(instance: Instance, placed: boolean) {
-  return !placed && mounts(instance);
+  return !placed && isReal(instance);
 }
 
 export type ModuleObject = { group: THREE.Group; parts: HardwarePart[]; sites: PanelSite[]; outlines: AnchorOutlines };
