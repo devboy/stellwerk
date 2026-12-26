@@ -3,7 +3,7 @@
  * jacks it arrives at and the tests all read the same description.
  */
 import * as THREE from 'three';
-export type SignalKind = 'audio' | 'control' | 'gate' | 'trigger' | 'clock' | 'unknown';
+export type SignalKind = 'audio' | 'control' | 'gate' | 'trigger' | 'clock' | 'midi' | 'unknown';
 
 /** The light at one place of the pattern. Only the light moves; the cable keeps its shape. */
 export type Shade = {
@@ -87,6 +87,26 @@ const rhythm = (long: number, short: number) =>
 const hill = (d: number) => 0.5 - 0.5 * turn(d + 45, 180);
 const swelling = (d: number) => 0.8 + 0.2 * turn(d, 200);
 
+/** MIDI is words of bits: three short dashes that zigzag, sent twice as fast as the clock ticks and off its grid. */
+const bits = blocks(
+  2,
+  [
+    [0, 0.1],
+    [0.2, 0.1],
+    [0.4, 0.2],
+  ],
+  { dark: 0.03, lit: 1 },
+);
+const MIDI: KindDescription = {
+  ...bits,
+  name: 'MIDI',
+  group: 'midi',
+  speedMm: 2 * TEMPO.speedMm,
+  lineMm: 0.7,
+  around: 0,
+  shade: d => ({ light: bits.shade(d).light, sway: turn(d, 28) > 0 ? 0.7 : -0.7 }),
+};
+
 export const KINDS: Record<SignalKind, KindDescription> = {
   audio: {
     name: 'Audio',
@@ -123,6 +143,7 @@ export const KINDS: Record<SignalKind, KindDescription> = {
     ...blocks(8, rhythm(0.25, 0.25), { dark: 0.03, lit: 0.95 }),
   },
   clock: { name: 'Clock', group: 'clock', lineMm: 1.3, around: 0, ...blocks(1, [[0, 0.12]], { dark: 0.03, lit: 1 }) },
+  midi: MIDI,
   unknown: {
     name: 'Signal',
     group: 'unknown',

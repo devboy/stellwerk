@@ -1,5 +1,6 @@
 import type { Path, Project } from '../generated/contracts.ts';
-import { changeSome, PALETTE } from './commands.ts';
+import { changeSome } from './commands.ts';
+import { PALETTE } from './cableColor.ts';
 
 /** A word on any number of cables, with a colour and a note of its own. It is stored as one of the patch's paths. */
 export type Tag = Path;

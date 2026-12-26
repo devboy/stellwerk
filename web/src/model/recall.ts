@@ -4,6 +4,7 @@ import { drawWords } from './power.ts';
 import { indexProject } from './projectIndex.ts';
 import type { Connection, Endpoint, Instance, Project } from '../generated/contracts';
 import { namesOnCable, tagsOfCable } from './tags';
+import { connectionWords } from './commands.ts';
 
 type ProjectIndex = ReturnType<typeof indexProject>;
 type Names = { instance(instance: Instance): string; cable(connection: Connection): string };
@@ -65,7 +66,7 @@ const inventoryClass = ({ status }: Instance, placed: boolean) =>
       : 'owned, placement not documented'
     : status === 'planned'
       ? 'planned, not physical inventory'
-      : status === 'off-rack' || status === 'external'
+      : status === 'off-rack'
         ? status
         : 'source-only record, not physical inventory';
 
@@ -106,12 +107,14 @@ function moduleLines(project: Project, { drawn, placements, rows, banks }: Proje
   return lines;
 }
 
-function cableLines({ patch }: Project, names: Names): string[] {
+function cableLines(project: Project, names: Names): string[] {
+  const { patch } = project;
   const lines = [`Cables (${patch.connections.length}):`];
   if (!patch.connections.length) lines.push('  None.');
   for (const connection of patch.connections) {
+    const plugs = connectionWords(project, connection);
     lines.push(
-      `  - ${names.cable(connection)}${connection.color ? ` [${connection.color}]` : ''}${connection.annotation ? ` — ${connection.annotation}` : ''} (ID ${connection.id}).`,
+      `  - ${names.cable(connection)}${plugs ? `, ${plugs}` : ''}${connection.color ? ` [${connection.color}]` : ''}${connection.annotation ? ` — ${connection.annotation}` : ''} (ID ${connection.id}).`,
     );
   }
   lines.push('  This is a documented patch description; it does not verify electrical compatibility or response.');

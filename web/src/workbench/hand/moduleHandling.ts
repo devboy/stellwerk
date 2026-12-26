@@ -46,14 +46,10 @@ export function moduleHandling({
   return {
     takeModules(ids: readonly string[], leader: string, grip: Point | null = null) {
       if (!mayTake()) return;
-      const names = createNames(project!),
-        kept = heldInPlace(project!, ids);
-      if (kept?.reason === 'locked') {
-        notify({ text: `${names.module(kept.id)} is locked`, action: { label: 'Unlock', run: () => unlock(kept.id) } });
-        return;
-      }
-      if (kept) {
-        notify({ text: `${names.module(kept.id)} is not part of the rack` });
+      const locked = heldInPlace(project!, ids);
+      if (locked) {
+        const name = createNames(project!).module(locked);
+        notify({ text: `${name} is locked`, action: { label: 'Unlock', run: () => unlock(locked) } });
         return;
       }
       const start = indexProject(project!).placements.get(leader),

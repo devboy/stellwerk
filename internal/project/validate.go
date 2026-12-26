@@ -224,8 +224,8 @@ func validateCase(c Case, instances map[string]Instance) error {
 		if !finite(placement.XHP) {
 			return fmt.Errorf("placement %s has invalid xHp", placement.InstanceID)
 		}
-		if instance.Status == StatusExternal || instance.Status == StatusSourceOnly {
-			return fmt.Errorf("%s instance %s cannot have a rack placement", instance.Status, placement.InstanceID)
+		if instance.Status == StatusSourceOnly {
+			return fmt.Errorf("source-only instance %s cannot have a rack placement", placement.InstanceID)
 		}
 		if placed[placement.InstanceID] {
 			return fmt.Errorf("instance %s has duplicate placements", placement.InstanceID)

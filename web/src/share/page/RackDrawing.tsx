@@ -1,3 +1,4 @@
+import { rimStyle } from '../../model/cableColor.ts';
 import type { PublicPanel, PublicPatch, Shape } from './publicPatch.ts';
 
 const viewBox = ({ x, y, width, height }: PublicPatch['rack']['box']) => `${x} ${y} ${width} ${height}`;
@@ -85,7 +86,7 @@ export function RackDrawing({ rack, cables }: Pick<PublicPatch, 'rack' | 'cables
       ))}
       <g className="cables">
         {cables.map(({ path, color, ends }, index) => (
-          <g key={index} data-cable={index} style={{ color }}>
+          <g key={index} data-cable={index} style={{ color, ...rimStyle(color) }}>
             <path className="shadow" d={path} transform="translate(0.8 1.6)" />
             <path className="edge" d={path} />
             <path className="line" d={path} />

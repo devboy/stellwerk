@@ -43,7 +43,8 @@ export function caseFor(
   formats: Sheet['formats'],
 ): Case {
   const size = entry.sizing.holding(hp, rows),
-    built = asBuilt(sizedCase(otherCase({ ...open, placements: [] }, entry), size));
+    // A new rack's case goes by the kind's name, not by what somebody called the open one.
+    built = { ...asBuilt(sizedCase(otherCase({ ...open, placements: [] }, entry), size)), name: entry.name };
   return { ...withShallowRows(built, formats), placements: [] };
 }
 

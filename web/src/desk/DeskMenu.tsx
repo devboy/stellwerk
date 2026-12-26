@@ -43,7 +43,7 @@ export function DeskCableMenu({ cable, from, to, onColor, onNote, onUnplug, onRe
     <div
       className="cable-menu k-solid k-ui"
       role="group"
-      aria-label={`Cable ${from} to ${to}`}
+      aria-label={[`Cable ${from} to ${to}`, cable.words].filter(Boolean).join(', ')}
       data-testid="cable-menu"
     >
       <p className="cable-menu__name">
@@ -52,7 +52,8 @@ export function DeskCableMenu({ cable, from, to, onColor, onNote, onUnplug, onRe
         <span>{to}</span>
       </p>
       {(cable.loose.from || cable.loose.to) && <p className="cable-menu__warning">Loose: that jack is gone</p>}
-      {cable.plugs && <p className="desk-plugs">{cable.plugs}</p>}
+      {cable.words && <p className="cable-menu__plugs">{cable.words}</p>}
+      {cable.hint && <p className="cable-menu__warning">{cable.hint[0]!.toUpperCase() + cable.hint.slice(1)}</p>}
       <ColorRow value={cable.color} onPick={onColor} />
       <div className="cable-menu__row">
         <Button onClick={() => onUnplug('from')}>Unplug at the start</Button>

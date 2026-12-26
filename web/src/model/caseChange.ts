@@ -11,7 +11,15 @@ import { indexProject } from './projectIndex.ts';
 import { newRowId, rowsWords, uprightRows, widestHp, type CaseSize } from './caseSizes.ts';
 import { takes, units, type RowFormat, type ShallowFormat } from './rowFormat.ts';
 import { threeUOnly, twinOf, withoutRow, withRow, withShallowRowsOf } from './rowStack.ts';
-import { bodyOf, CASES, DOEPFER_CASE, OWN_CASE, type LibraryCase, type MakersFacts } from './libraryCases.ts';
+import {
+  bodyOf,
+  CASES,
+  DOEPFER_CASE,
+  LAKE_BUILT,
+  OWN_CASE,
+  type LibraryCase,
+  type MakersFacts,
+} from './libraryCases.ts';
 
 /** A project in another case, and the modules that went to the desk for it. */
 export type Recased = { project: Project; toDesk: readonly string[] };
@@ -182,12 +190,13 @@ export function otherCase(value: Case, entry: LibraryCase): Case {
   return asMade(entry, made, withShallowRowsOf(made, entry.sizing, value, from.sizing));
 }
 
-/**
- * The case of a new rack of this kind, sized like the open one. The open rack's own kind keeps what its maker doesn't
- * build; another kind starts as its maker builds it.
- */
-export const startingCase = (open: Case, entry: LibraryCase): Case =>
-  entry === entryOf(open) ? open : asBuilt(otherCase(open, entry));
+/** A kind of case as it is offered for a new rack: empty, under the kind's name and with what its maker says. */
+export function newCase(entry: LibraryCase, size: Pick<CaseSize, 'hp' | 'rows'> = entry.usual): Case {
+  const taken = entry.taking({ ...LAKE_BUILT, placements: [], sourceNotes: [] }),
+    { limits: _, ...made } = sizedCase(taken, { ...entry.sizing.sizeOf(taken)!, ...size }),
+    { limits } = makersFacts(made);
+  return { ...made, ...(limits && { limits }) };
+}
 
 /** Puts these modules on the desk. They keep settings and cables, and lie behind what is there already. */
 function parked(project: Project, value: Case, ids: ReadonlySet<string>): Project {

@@ -39,6 +39,7 @@
       "yMm": 113.0,
       "direction": "in",
       "signal": "MIDI",
+      "midiType": "A",
       "diameterMm": 8.8,
       "nut": "hex",
       "turnDeg": 30

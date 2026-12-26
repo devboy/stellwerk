@@ -273,6 +273,12 @@ test('a clear cap has a lamp, a pointed key is a triangle, and screw heads and n
     arrow.filter(part => part.shape === 'triangle').map(part => part.turn),
     [Math.PI / 2, Math.PI / 2],
   );
+  const drawnOnly = describePanelHardware(
+    { ...definitionWith([]), ports: [], screws: [], sockets: [{ socket: 'usb-a', x: 10, y: 40, widthMm: 14 }] },
+    instance,
+  );
+  assert.ok(drawnOnly.parts.some(part => part.position[0] === 10 && part.position[1] === -40));
+  assert.deepEqual(drawnOnly.sites, []);
   const port = { id: 'p', label: '', xMm: 10, yMm: 100, direction: 'in', nutColor: '#141416' } as Port;
   const { parts } = describePanelHardware(
     { ...definitionWith([]), ports: [port], screws: [], screwHeads: [{ x: 5, y: 40, diameterMm: 7 }] },

@@ -34,7 +34,6 @@ export type RackFacts = {
   /** Planned, so not there in reality. */
   planned: readonly WaitingModule[];
   onDesk: readonly WaitingModule[];
-  external: readonly string[];
   cables: number;
   /** What is known about the case itself. */
   equipment: readonly string[];
@@ -84,7 +83,6 @@ export function rackFacts(project: Project): RackFacts {
     onDesk: withStatus('owned', 'off-rack')
       .filter(({ id }) => !placements.has(id))
       .map(waiting),
-    external: withStatus('external').map(({ id }) => places.module(id)),
     cables: project.patch.connections.length,
     equipment: specification
       ? [

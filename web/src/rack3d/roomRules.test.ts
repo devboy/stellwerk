@@ -3,7 +3,7 @@ import test from 'node:test';
 import * as THREE from 'three';
 import { LAKE_BUILT } from '../model/libraryCases.ts';
 import type { Case, Project } from '../generated/contracts.ts';
-import { PALETTE } from '../model/commands.ts';
+import { PALETTE } from '../model/cableColor.ts';
 import { skiffCase } from '../model/skiffCase.ts';
 import { travelCase } from '../model/travelCase.ts';
 import { createCaseKit } from './body/kit.ts';
