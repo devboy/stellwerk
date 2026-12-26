@@ -2,6 +2,7 @@
   "id": "intellijel/audio-io-1u",
   "manufacturer": "Intellijel",
   "model": "Audio I/O 1U",
+  "aliases": ["Audio Interface 1U"],
   "variant": "",
   "hp": 24,
   "panelHeightMm": 39.65,

@@ -2,6 +2,7 @@
   "id": "pulp-logic/atten-a",
   "manufacturer": "Pulp Logic",
   "model": "Atten-A",
+  "aliases": ["Atten A", "Atten-A Tile", "Atten-A black", "Ensemble Oscillator"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 43.18,
@@ -75,10 +76,6 @@
     }
   ],
   "annotationStatus": "Places and sizes of jacks and controls are approximate.",
-  "aliases": [
-    "Atten A",
-    "Atten-A Tile"
-  ],
   "variants": [
     {
       "id": "black",

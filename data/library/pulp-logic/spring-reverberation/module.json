@@ -2,6 +2,7 @@
   "id": "pulp-logic/spring-reverberation",
   "manufacturer": "Pulp Logic",
   "model": "Spring Reverberation",
+  "aliases": ["Spring Reverb", "Spring Reverberation Tile", "Spring Verb", "Spring Reverberation Black", "Spring Reverberation Silver", "Morpheus"],
   "variant": "",
   "hp": 12,
   "panelHeightMm": 43.18,
@@ -133,11 +134,6 @@
     }
   ],
   "annotationStatus": "Places and sizes of jacks and controls are approximate.",
-  "aliases": [
-    "Spring Reverb",
-    "Spring Reverberation Tile",
-    "Spring Verb"
-  ],
   "variants": [
     {
       "id": "black",

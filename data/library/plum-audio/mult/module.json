@@ -2,6 +2,7 @@
   "id": "plum-audio/mult",
   "manufacturer": "Plum Audio",
   "model": "Mult",
+  "aliases": ["1U Mult", "Buffered Mult", "MULT (Black Panel)", "MULT (Silver Panel)", "Vhikk X"],
   "variant": "",
   "hp": 10,
   "panelHeightMm": 39.65,
@@ -95,10 +96,6 @@
       "url": "https://www.plum-audio.com/1u",
       "label": "Maker 1U list: this module is for the Intellijel 1U row"
     }
-  ],
-  "aliases": [
-    "1U Mult",
-    "Buffered Mult"
   ],
   "screws": [
     {

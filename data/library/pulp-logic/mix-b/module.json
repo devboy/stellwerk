@@ -2,6 +2,7 @@
   "id": "pulp-logic/mix-b",
   "manufacturer": "Pulp Logic",
   "model": "Mix-B",
+  "aliases": ["Mix B", "Mix-B Tile", "Mix-B Black", "Mix-B Silver", "StarLab", "A-185-2"],
   "variant": "",
   "hp": 12,
   "panelHeightMm": 43.18,
@@ -129,10 +130,6 @@
     }
   ],
   "annotationStatus": "Places and sizes of jacks and controls are approximate.",
-  "aliases": [
-    "Mix B",
-    "Mix-B Tile"
-  ],
   "variants": [
     {
       "id": "black",

@@ -2,6 +2,7 @@
   "id": "plum-audio/1uo-c-4robots",
   "manufacturer": "Plum Audio",
   "model": "1uO_c - 4ROBOTS",
+  "aliases": ["1uO_C 4Robots", "1U Ornament and Crime", "Ornament and Crime 1U", "1uO_c 4ROBOTS", "1uO_c - 4Robots (Black)", "μVCA II"],
   "variant": "",
   "hp": 30,
   "panelHeightMm": 39.65,
@@ -186,12 +187,6 @@
       "url": "https://www.plum-audio.com/1u",
       "label": "Maker 1U list: this module is for the Intellijel 1U row"
     }
-  ],
-  "aliases": [
-    "1uO_C 4Robots",
-    "1U Ornament and Crime",
-    "Ornament and Crime 1U",
-    "1uO_c 4ROBOTS"
   ],
   "screens": [
     {

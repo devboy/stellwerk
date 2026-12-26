@@ -2,6 +2,7 @@
   "id": "intellijel/umidi-1u",
   "manufacturer": "Intellijel",
   "model": "µMIDI 1U",
+  "aliases": ["uMIDI 1U", "1U uMidi"],
   "variant": "",
   "hp": 22,
   "panelHeightMm": 39.65,

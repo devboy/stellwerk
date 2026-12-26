@@ -2,6 +2,7 @@
   "id": "intellijel/stereo-mixer-1u",
   "manufacturer": "Intellijel",
   "model": "Stereo Mixer 1U",
+  "aliases": ["Stereo Mixer", "Stereo Mix 1U"],
   "variant": "",
   "hp": 16,
   "panelHeightMm": 39.65,

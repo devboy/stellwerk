@@ -2,6 +2,7 @@
   "id": "pulp-logic/cyclic-skew",
   "manufacturer": "Pulp Logic",
   "model": "Cyclic Skew",
+  "aliases": ["Cyclic-Skew", "Cyclic Skew Tile", "Cyclic Skew black", "Cyclic Skew silver", "Voltage Block", "333"],
   "variant": "",
   "hp": 12,
   "panelHeightMm": 43.18,
@@ -118,10 +119,6 @@
     }
   ],
   "annotationStatus": "Places and sizes of jacks and controls are approximate.",
-  "aliases": [
-    "Cyclic-Skew",
-    "Cyclic Skew Tile"
-  ],
   "variants": [
     {
       "id": "black",

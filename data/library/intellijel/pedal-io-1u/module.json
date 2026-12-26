@@ -2,6 +2,7 @@
   "id": "intellijel/pedal-io-1u",
   "manufacturer": "Intellijel",
   "model": "Pedal I/O 1U",
+  "aliases": ["Pedal I/O", "Pedal Interface 1U"],
   "variant": "",
   "hp": 16,
   "panelHeightMm": 39.65,

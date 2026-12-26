@@ -2,6 +2,7 @@
   "id": "pulp-logic/mult",
   "manufacturer": "Pulp Logic",
   "model": "Mult",
+  "aliases": ["Mult Tile", "Passive Mult", "MULT black", "Mult silver", "Mix", "μScale [v2]"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 43.18,
@@ -83,10 +84,6 @@
     }
   ],
   "annotationStatus": "Places and sizes of jacks and controls are approximate.",
-  "aliases": [
-    "Mult Tile",
-    "Passive Mult"
-  ],
   "variants": [
     {
       "id": "black",

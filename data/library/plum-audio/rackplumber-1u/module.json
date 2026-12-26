@@ -2,6 +2,7 @@
   "id": "plum-audio/rackplumber-1u",
   "manufacturer": "Plum Audio",
   "model": "RackPlumber 1U",
+  "aliases": ["Rack Plumber 1U", "Rack Plumber", "Rack Plumber 1U - Black", "Rack Plumber 1U - Silver"],
   "variant": "",
   "hp": 14,
   "panelHeightMm": 39.65,
@@ -96,10 +97,6 @@
       "url": "https://www.plum-audio.com/1u",
       "label": "Maker 1U list: this module is for the Intellijel 1U row"
     }
-  ],
-  "aliases": [
-    "Rack Plumber 1U",
-    "Rack Plumber"
   ],
   "screws": [
     {

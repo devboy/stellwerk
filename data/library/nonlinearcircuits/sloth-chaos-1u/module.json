@@ -2,10 +2,7 @@
   "id": "nonlinearcircuits/sloth-chaos-1u",
   "manufacturer": "Nonlinearcircuits",
   "model": "1U Sloth Chaos (Intellijel)",
-  "aliases": [
-    "1U Sloth Chaos",
-    "Sloth Chaos 1U"
-  ],
+  "aliases": ["1U Sloth Chaos", "Sloth Chaos 1U", "1U Sloth Chaos (black panel)", "1U Sloth Chaos (aluminum panel)", "Mult", "Multigrain"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 39.65,

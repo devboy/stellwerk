@@ -2,6 +2,7 @@
   "id": "befaco/motion-mtr-1u",
   "manufacturer": "Befaco",
   "model": "Motion MTR 1U",
+  "aliases": ["1U Motion MTR", "Molten Motion Meter 1U", "Molten Motion Meter"],
   "variant": "",
   "hp": 34,
   "panelHeightMm": 39.65,
