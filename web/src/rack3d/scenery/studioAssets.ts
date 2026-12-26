@@ -29,7 +29,7 @@ export type StudioAssets = {
   model(name: PlantModel, use: (scene: THREE.Group) => void): void;
   /** Hands over the pictures for the walls one by one as they arrive, with their pixel sizes and their place in order. */
   wallPictures(
-    use: (texture: THREE.Texture, size: { width: number; height: number }, picture: WallPicture, index: number) => void,
+    use: (texture: THREE.Texture, pixels: Texels, picture: WallPicture, index: number, count: number) => void,
   ): void;
   /** How much of what the first picture needs is still on its way. */
   pending(): number;
@@ -168,7 +168,7 @@ export function createStudioAssets(options: StudioAssetOptions): StudioAssets {
               const image = options.createTexture(true);
               modelTextures.push(image);
               options.uploads.add(image.fill(texels), loading.settle);
-              use(image.texture, texels, picture, index);
+              use(image.texture, texels, picture, index, pictures.length);
             }, loading.failed);
           });
           settle();

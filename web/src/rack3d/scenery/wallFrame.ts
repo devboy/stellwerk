@@ -24,12 +24,23 @@ export const printPaper = (map: THREE.Texture, lit = false) =>
     ...(lit && { emissiveMap: map, emissive: 0xffe4c4, emissiveIntensity: 0.5 }),
   });
 
+/**
+ * A box fixed to a wall, without its rear face: walls are not seen from behind, and neither may what hangs on them, or it
+ * would float before the room once the camera is past the wall.
+ */
+function onWall(width: number, height: number, depth: number): THREE.BufferGeometry {
+  const geometry = new THREE.BoxGeometry(width, height, depth);
+  geometry.setIndex([...geometry.getIndex()!.array].slice(0, 30));
+  geometry.clearGroups();
+  return geometry;
+}
+
 /** A slim bar on an arm above the frame, its glowing strip facing down at the print. */
 function pictureLight(height: number, { metal, bulb }: FrameFinishes): THREE.Object3D[] {
   const top = height / 2;
   return [
-    mesh(new THREE.BoxGeometry(14, 10, 90), metal, { position: [0, top + 55, 45], castShadow: false }),
-    mesh(new THREE.BoxGeometry(240, 20, 30), metal, { position: [0, top + 52, 100], castShadow: false }),
+    mesh(onWall(14, 10, 90), metal, { position: [0, top + 55, 45], castShadow: false }),
+    mesh(onWall(240, 20, 30), metal, { position: [0, top + 52, 100], castShadow: false }),
     mesh(new THREE.PlaneGeometry(220, 20).rotateX(Math.PI / 2), bulb, {
       position: [0, top + 41, 100],
       castShadow: false,
@@ -50,7 +61,7 @@ export function framed(paper: THREE.Material, size: PrintSize, finishes: FrameFi
   sheet(width, height, mount, 8);
   sheet(size.width, size.height, paper, 9);
   const rail = (w: number, h: number, x: number, y: number) =>
-    object.add(mesh(new THREE.BoxGeometry(w, h, RAIL.depth), metal, { position: [x, y, RAIL.depth / 2] }));
+    object.add(mesh(onWall(w, h, RAIL.depth), metal, { position: [x, y, RAIL.depth / 2] }));
   for (const side of [-1, 1]) {
     rail(outer.width, RAIL.width, 0, (side * (height + RAIL.width)) / 2);
     rail(RAIL.width, height, (side * (width + RAIL.width)) / 2, 0);
