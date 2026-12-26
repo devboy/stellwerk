@@ -33,7 +33,7 @@ func validPortLook(p Port) bool {
 
 var (
 	grips = []string{"", "knurled", "fluted", "scalloped", "smooth", "beak", "faceted", "ball"}
-	marks = []string{"", "line", "dot", "tab", "lug", "none"}
+	marks = []string{"", "line", "dot", "tab", "lug", "triangle", "none"}
 )
 
 func optionalColor(color string) bool { return color == "" || hexColor.MatchString(color) }

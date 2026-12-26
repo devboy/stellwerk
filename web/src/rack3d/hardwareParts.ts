@@ -196,6 +196,18 @@ function pointerParts(
       },
     ];
   }
+  // Its tip points outwards, to the edge of the face.
+  if (mark === 'triangle')
+    return [
+      {
+        shape: 'triangle',
+        finish: 'paint',
+        color,
+        position: at(0.23, top + 0.1),
+        turn: -turn,
+        scale: [diameter * 0.16, diameter * 0.15, 0.35],
+      },
+    ];
   const { from, to, width } = mark === 'tab' ? { from: 0.33, to: 0.49, width: 0.18 } : { ...line, width: 0.06 };
   return [
     {

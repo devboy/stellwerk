@@ -19,7 +19,7 @@
 .focus-neighbour button:is(:hover, :focus-visible) { color: var(--light); }
 
 .focus-sheet__foot { display: grid; gap: var(--gap-3); justify-items: start; pointer-events: auto; }
-.focus-sheet__foot > :is(.k-field, .knobs) { width: 100%; }
+.focus-sheet__foot > :is(.k-field, .knobs, .menu-settings) { width: 100%; }
 .focus-sheet__foot .k-field textarea { min-height: 38px; background: none; padding-inline: 0; }
 .focus-sheet__foot .k-field textarea:is(:hover, :focus) { padding-inline: 11px; background: var(--dusk-2); }
 .focus-sheet__foot > .k-button { min-height: 32px; padding-inline: 0 10px; background: none; }
@@ -31,6 +31,8 @@
 .knobs li > button:first-child > b { flex: none; color: var(--light); font-weight: 500; }
 .knobs li > button:first-child:is(:hover, :focus-visible) { color: var(--light); }
 .knobs p { margin-top: var(--gap-2); color: var(--light-2); }
+.menu-settings { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.menu-settings li { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-2); color: var(--light-2); font-size: var(--text-s); }
 .focus-part { position: absolute; top: 0; left: 0; visibility: hidden; white-space: nowrap; }
 .focus-sheet__place { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline dotted; text-underline-offset: 3px; pointer-events: auto; cursor: pointer; }
 .focus-sheet__place:disabled { text-decoration: none; cursor: default; }

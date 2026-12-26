@@ -252,6 +252,13 @@ export const noteModule = (project: Project, id: string, notes: string): Project
     return notes ? { ...bare, notes } : bare;
   });
 
+export const forgetSetting = (project: Project, id: string, key: string): Project =>
+  changeInstances(project, [id], item => {
+    if (item.settings?.[key] === undefined) return item;
+    const { [key]: _, ...settings } = item.settings;
+    return { ...item, settings };
+  });
+
 /** Saves the position of a control, or forgets it when there is no value. */
 export function setControlValue(
   project: Project,

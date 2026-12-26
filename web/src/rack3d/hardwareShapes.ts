@@ -12,6 +12,7 @@ export type Shape =
   | 'knobSmooth'
   | 'capInsert'
   | 'indicator'
+  | 'triangle'
   | 'collar'
   | 'button'
   | 'toggleNut'
@@ -227,6 +228,12 @@ const BUILDERS: Record<Shape, () => THREE.BufferGeometry> = {
       36,
     ),
   indicator: () => new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0.5),
+  // Flat, its base on the x axis and its tip at y = 1.
+  triangle: () =>
+    new THREE.ExtrudeGeometry(
+      new THREE.Shape([new THREE.Vector2(-0.5, 0), new THREE.Vector2(0.5, 0), new THREE.Vector2(0, 1)]),
+      { depth: 1, bevelEnabled: false },
+    ),
   collar: () =>
     turned(
       [

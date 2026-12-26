@@ -86,6 +86,8 @@ function describeModules(before: Project, after: Project, lead: ReadonlySet<stri
   if (locked.length) return `${now.instances.get(locked[0]!)?.locked ? 'Locked' : 'Unlocked'} ${named(locked)}`;
   const noted = changed(({ instances }, id) => instances.get(id)?.notes);
   if (noted.length) return `${now.instances.get(noted[0]!)?.notes ? 'Changed' : 'Cleared'} the note on ${named(noted)}`;
+  const menu = changed(({ instances }, id) => JSON.stringify(instances.get(id)?.settings));
+  if (menu.length) return `Changed the menu notes of ${named(menu)}`;
   const set = changed(({ instances }, id) => JSON.stringify(instances.get(id)?.values));
   if (set.length !== 1) return set.length ? `Changed settings of ${named(set)}` : null;
   const values = now.instances.get(set[0]!)!.values,

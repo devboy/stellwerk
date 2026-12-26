@@ -1,7 +1,9 @@
 import { useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type Ref } from 'react';
 import { Button, scaled, TextArea } from '../../design';
 import type { Definition, Instance } from '../../generated/contracts';
-import { noteModule } from '../../model/commands';
+import { forgetSetting, noteModule } from '../../model/commands';
+import { menuSettings } from '../../model/menuSettings';
+import { MenuSettings } from './MenuSettings';
 import { summaryOf } from '../../model/description';
 import { moduleConnections } from '../../model/connections';
 import { createNames } from '../../model/names';
@@ -68,6 +70,7 @@ export function FocusSheet({
   useKnobWheel(workbench, root);
   const { controls } = definition,
     turnable = useMemo(() => controls.filter(positioningOf), [controls]);
+  const menu = menuSettings(instance);
   const chosen = part?.kind === 'control' && part.instanceId === instance.id ? part.id : null,
     labelled = turnable.find(({ id }) => id === (listed ?? chosen));
   const last = useRef<Parameters<FollowsModule['follow']> | null>(null);
@@ -148,6 +151,12 @@ export function FocusSheet({
               onPoint={setListed}
               onChoose={id => select(workbench.selection, { instanceId: instance.id, kind: 'control', id })}
               onForget={id => workbench.turning.forget(instance.id, id)}
+            />
+          )}
+          {menu.length > 0 && (
+            <MenuSettings
+              settings={menu}
+              onForget={key => void change(current => forgetSetting(current, instance.id, key))}
             />
           )}
           <TextArea label="Note" placeholder="Anything worth remembering" rows={1} maxLength={2000} {...note} />

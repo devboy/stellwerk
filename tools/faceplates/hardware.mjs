@@ -268,6 +268,16 @@ function pointer({ x, y, d, turn = 0, mark = 'line', markColor, body }, face, ca
       'stroke-width': d * 0.18,
       'stroke-linejoin': 'round',
     });
+  // A small triangle at the edge of the face, its tip outwards.
+  if (mark === 'triangle')
+    return path(
+      `M${spots([
+        around([x, y], face * 1.02, angle),
+        around([x, y], face * 0.62, angle - 19),
+        around([x, y], face * 0.62, angle + 19),
+      ])}Z`,
+      { fill: ink },
+    );
   if (mark === 'dot') return circle(...around([x, y], face * 0.64, angle), d * 0.055, { fill: ink });
   const from = around([x, y], d * 0.11, angle),
     to = around([x, y], Math.min(d * 0.46, face * 1.14), angle);
