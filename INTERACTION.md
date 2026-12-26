@@ -57,6 +57,10 @@ There are racks, and under a rack its variations: copies of it, to try something
 
 In a window narrower than 1280 px the logo is its mark alone.
 
+## A rack from ModularGrid
+
+"Import a rack from ModularGrid…" (rack menu, search, "New rack…") or the CSV file of a rack's data sheet dropped anywhere on the page opens one screen: the name, a case that holds the file's rows (changeable), and what was found, what is not in the library yet and what is left out (1U). Where a module is in doubt it can be picked from suggestions; nothing is guessed. Nothing is saved before "Start", which makes a rack of its own. What has no place in the case lies on the desk. A module that is not in the library stands as a plain panel with its size and power, and gets its real look when the rack is opened with a library that has it.
+
 ## Tags
 
 A tag is any word. A cable can have any number of them, and there is nothing else: no groups, no types, no list to choose from. Tagging never changes the colour of a cable; a tag has a colour and a note of its own, a new one the palette colour the fewest tags have. The project stores a tag as a patch path, so what was called a signal before is a tag.

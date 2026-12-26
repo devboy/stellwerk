@@ -6,10 +6,8 @@ import {
   blankLibraryDefinition,
   controlDisplayLabel,
   controlWithKind,
-  csvMetadataDraft,
   duplicateDefinition,
   hasPanelAssetProvenance,
-  mergeCSVMetadata,
   panelAssetSourceIsValid,
   removalImpact,
 } from './libraryDraft.ts';
@@ -26,21 +24,6 @@ const definition = (patch: Partial<Definition> = {}): Definition => ({
   sources: [{ url: 'https://example.test', label: 'source' }],
   ...patch,
 });
-const module = {
-  moduleId: '42',
-  vendorId: '9',
-  manufacturer: 'Maker updated',
-  model: 'New name',
-  hp: 5,
-  depthMm: null,
-  current5v: 80,
-  currentPlus: null,
-  currentMin: 20,
-  isPassive: null,
-  occurrences: 2,
-  sourceRows: [3, 7],
-};
-
 test('unknown panel provenance is valid only when every source field is empty', () => {
   const unknown = { url: '', label: '' };
   assert.equal(panelAssetSourceIsValid(unknown), true);
@@ -269,95 +252,4 @@ test('used removals name cables and stored values affecting definition instances
   assert.deepEqual(removalImpact(project, 'maker/module', 'port', 'shared'), ['cable cable-1 (instance instance-1)']);
   assert.deepEqual(removalImpact(project, 'maker/module', 'control', 'shared'), ['instance instance-1']);
   assert.deepEqual(removalImpact(project, 'maker/module', 'port', 'unused'), []);
-});
-
-test('CSV new draft explicitly flags absent registration metadata without fabricating anchors', () => {
-  const draft = csvMetadataDraft(module);
-  assert.equal(draft.id, '');
-  assert.equal(draft.panelHeightMm, 128.5);
-  assert.equal(draft.ports.length, 0);
-  assert.equal(draft.controls.length, 0);
-  assert.match(draft.annotationStatus ?? '', /height, panel revision, layout, and artwork absent/i);
-  assert.match(draft.description ?? '', /module ID 42 · CSV record rows 3, 7 ·/i);
-  assert.match(draft.description ?? '', /\+5 V: 80 · \+12 V: not supplied · −12 V: 20/);
-  assert.equal(draft.depthMm, undefined);
-});
-
-test('CSV update changes only supplied metadata and preserves artwork, anchors, and other definition fields', () => {
-  const source = definition({
-    depthMm: 44,
-    passive: false,
-    description: 'retain this',
-    panelAsset: {
-      path: 'panels/a.png',
-      source: { url: 'https://example.test/a', label: 'art' },
-      registration: 'mapped',
-    },
-  });
-  const merged = mergeCSVMetadata(source, module, {
-    manufacturer: module.manufacturer,
-    model: module.model,
-    hp: module.hp,
-    depthMm: undefined,
-    passive: undefined,
-  });
-  assert.equal(merged.manufacturer, module.manufacturer);
-  assert.equal(merged.model, module.model);
-  assert.equal(merged.hp, module.hp);
-  assert.equal(merged.depthMm, 44);
-  assert.equal(merged.passive, false);
-  assert.deepEqual(merged.ports, source.ports);
-  assert.deepEqual(merged.controls, source.controls);
-  assert.equal(merged.panelAsset, source.panelAsset);
-  assert.equal(merged.description, source.description);
-  assert.equal(
-    merged.sources.filter(item =>
-      item.label.match(/Imported ModularGrid CSV metadata · module ID 42 · CSV record rows 3, 7 ·/i),
-    ).length,
-    1,
-  );
-  assert.equal(
-    merged.sources.some(item => item.url === 'https://example.test' && item.label === 'source'),
-    true,
-  );
-  const mergedAgain = mergeCSVMetadata(merged, module, {
-    manufacturer: module.manufacturer,
-    model: module.model,
-    hp: module.hp,
-    depthMm: undefined,
-    passive: undefined,
-  });
-  assert.equal(
-    mergedAgain.sources.filter(item =>
-      item.label.match(/Imported ModularGrid CSV metadata · module ID 42 · CSV record rows 3, 7 ·/i),
-    ).length,
-    1,
-  );
-});
-
-test('a CSV record without a maker starts with an empty one to fill in', () => {
-  assert.equal(csvMetadataDraft({ ...module, manufacturer: null }).manufacturer, '');
-});
-
-test('CSV zero and false are present values, while absent optionals remain preserved', () => {
-  const source = definition({ depthMm: 47, passive: true });
-  const withValues = { ...module, depthMm: 0, isPassive: false };
-  const merged = mergeCSVMetadata(source, withValues, {
-    manufacturer: module.manufacturer,
-    model: module.model,
-    hp: module.hp,
-    depthMm: 0,
-    passive: false,
-  });
-  assert.equal(merged.depthMm, 0);
-  assert.equal(merged.passive, false);
-  const absent = mergeCSVMetadata(source, module, {
-    manufacturer: module.manufacturer,
-    model: module.model,
-    hp: module.hp,
-    depthMm: undefined,
-    passive: undefined,
-  });
-  assert.equal(absent.depthMm, 47);
-  assert.equal(absent.passive, true);
 });

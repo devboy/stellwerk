@@ -29,19 +29,11 @@ func (Kind) Values() []Kind {
 
 // Error is the answer of every operation that did not work.
 type Error struct {
-	Kind      Kind          `json:"kind"`
-	Message   string        `json:"error"`
-	Reasons   []string      `json:"reasons,omitempty"`
-	Conflicts []CSVConflict `json:"conflicts,omitempty"`
+	Kind    Kind     `json:"kind"`
+	Message string   `json:"error"`
+	Reasons []string `json:"reasons,omitempty"`
 	// Cause is what the backend knows about it. It is for its log and never leaves it.
 	Cause error `json:"-"`
-}
-
-// CSVConflict is one module that a CSV file describes in two ways.
-type CSVConflict struct {
-	ModuleID string   `json:"moduleId"`
-	Rows     []int    `json:"rows"`
-	Fields   []string `json:"fields"`
 }
 
 func (e *Error) Error() string { return e.Message }

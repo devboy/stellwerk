@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { isKind } from '../../backend/errors';
 import { onSavedElsewhere } from '../../backend/windows';
-import type { Case, PlanningWorkspace, RackVersion } from '../../generated/contracts';
+import type { Case, Choice, PlanningWorkspace, RackVersion } from '../../generated/contracts';
 import {
   copyVersion,
   emptyVersion,
   fileVersion,
+  importedVersion,
   linkedVersion,
   loadWorkspace,
   restoreWorkspace,
@@ -26,6 +27,8 @@ export type PlanningStore = {
   copy(fromId: string, name: string): Promise<string>;
   /** Saves a new, empty rack and gives back its id. */
   empty(fromId: string, name: string, inCase: Case): Promise<string>;
+  /** Saves the rack of a ModularGrid file and gives back its id. */
+  imported(fromId: string, name: string, inCase: Case, csv: string, choices: Record<string, Choice>): Promise<string>;
   /** Saves the rack of a share link and gives back its id. */
   adopt(link: string, name: string): Promise<string>;
   /** Saves the rack of a project file and gives it back as listed. */
@@ -125,6 +128,12 @@ export function usePlanningWorkspace(): PlanningStore {
       (await save(({ etag }) => emptyVersion(fromId, name, inCase, etag))).workspace.versions.at(-1)!.id,
     [save],
   );
+  const imported = useCallback(
+    async (fromId: string, name: string, inCase: Case, csv: string, choices: Record<string, Choice>) =>
+      (await save(({ etag }) => importedVersion(fromId, name, inCase, csv, choices, etag))).workspace.versions.at(-1)!
+        .id,
+    [save],
+  );
   const adopt = useCallback(
     async (link: string, name: string) =>
       (await save(({ etag }) => linkedVersion(link, name, etag))).workspace.versions.at(-1)!.id,
@@ -136,7 +145,7 @@ export function usePlanningWorkspace(): PlanningStore {
   );
   const workspace = revised?.workspace ?? null;
   return useMemo(
-    () => ({ workspace, problem, change, copy, empty, adopt, addFile, refresh, restore }),
-    [workspace, problem, change, copy, empty, adopt, addFile, refresh, restore],
+    () => ({ workspace, problem, change, copy, empty, imported, adopt, addFile, refresh, restore }),
+    [workspace, problem, change, copy, empty, imported, adopt, addFile, refresh, restore],
   );
 }

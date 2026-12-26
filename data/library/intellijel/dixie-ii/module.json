@@ -2,6 +2,7 @@
   "id": "intellijel/dixie-ii",
   "manufacturer": "Intellijel",
   "model": "Dixie II+",
+  "aliases": ["Dixie II"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

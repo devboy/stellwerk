@@ -5,6 +5,7 @@ import { entryOf, otherCase } from '../../model/caseChange';
 import { counted } from '../../model/counted';
 import { CASES } from '../../model/libraryCases';
 import { travelSize } from '../../model/travelCase';
+import { WHERE_FROM } from '../import/ImportRackSheet';
 import { Rows } from './parts';
 
 const inWords = (value: Case) => {
@@ -30,6 +31,7 @@ export function NewRackSheet({
   open,
   proposal,
   onStart,
+  onImport,
   onClose,
 }: {
   /** The case of the open rack. */ open: Case;
@@ -38,6 +40,7 @@ export function NewRackSheet({
     name: string,
     inCase: Case,
   ): Promise<unknown>;
+  /** Brings a whole rack from ModularGrid instead. */ onImport(): void;
   onClose(): void;
 }) {
   const [{ cases, chosen: first }] = useState(() => choicesFor(open)),
@@ -75,6 +78,10 @@ export function NewRackSheet({
         <Button look="main" submit disabled={busy || !name.trim()}>
           Start
         </Button>
+        <section>
+          <Button onClick={onImport}>Import a rack from ModularGrid…</Button>
+          <p className="k-small">{WHERE_FROM}</p>
+        </section>
       </form>
     </Sheet>
   );

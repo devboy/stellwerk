@@ -17,7 +17,14 @@
 .planning-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-2); padding: var(--gap-4) 0 var(--gap-2); }
 .planning-actions--first { padding-top: 0; }
 .planning-new { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-4); }
-.planning-new > .k-button { justify-self: start; }
+.planning-new > .k-button, .planning-new > section > .k-button { justify-self: start; }
+.planning-new > section > p { margin-top: var(--gap-2); }
+.planning-size { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-3); }
+.planning-group > ul { display: grid; gap: var(--gap-3); margin-top: var(--gap-2); list-style: none; }
+.planning-group li { display: grid; gap: 2px; }
+.planning-group li > small { font-size: var(--text-s); color: var(--light-2); }
+.planning-group li .k-field { margin-top: var(--gap-1); }
+.planning-start { position: sticky; bottom: 0; justify-self: start; padding: var(--gap-2) 0; }
 .planning-warning, .planning-question { display: grid; justify-items: start; gap: var(--gap-3); margin-bottom: var(--gap-4) !important; }
 .planning-warning > span, .planning-question > p { font-weight: 560; color: var(--warn); }
 .planning-question > form { width: 100%; }

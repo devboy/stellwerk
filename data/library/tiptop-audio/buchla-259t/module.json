@@ -2,6 +2,7 @@
   "id": "tiptop-audio/buchla-259t",
   "manufacturer": "Tiptop Audio",
   "model": "Buchla 259t",
+  "aliases": ["259t", "Buchla & Tiptop Audio 259t"],
   "variant": "",
   "hp": 34,
   "panelHeightMm": 128.5,

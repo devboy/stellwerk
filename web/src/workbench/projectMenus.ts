@@ -7,7 +7,7 @@ type MenuPlan = readonly (readonly [heading: string, ids: readonly string[]])[];
 
 /** What follows the list of racks in the rack menu: a new one, and what belongs to the rack that is open. */
 export const RACK_MENU: MenuPlan = [
-  ['', ['planning.new']],
+  ['', ['planning.new', 'planning.import']],
   [
     'This rack',
     [

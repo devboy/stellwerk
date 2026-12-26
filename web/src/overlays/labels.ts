@@ -102,7 +102,7 @@ function pointedLabel(
           : ' · On the desk';
   return {
     title: fullName(found),
-    detail: `${[definition.variant, `${definition.hp} HP`].filter(Boolean).join(' · ')}${definition.standIn ? ' · Not in your library' : state}`,
+    detail: `${[definition.variant, `${definition.hp} HP`].filter(Boolean).join(' · ')}${definition.standIn ? ` · Not in ${definition.imported ? 'the library yet' : 'your library'}` : state}`,
   };
 }
 

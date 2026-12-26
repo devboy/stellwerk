@@ -47,12 +47,14 @@ type RackSave struct {
 	Project project.Project `json:"project" wire:"body"`
 }
 
-type CSVUpload struct {
-	CSV []byte `json:"csv" wire:"part,file"`
+type RackSheetUpload struct {
+	Rack string `json:"rack,omitempty" wire:"rack"`
+	CSV  []byte `json:"csv" wire:"part,file"`
 }
 
-type ModuleDrafts struct {
-	Modules []modulargridcsv.ModuleDraft `json:"modules"`
+// Upgrades are the plain panels of an imported rack that the library has a module for by now.
+type Upgrades struct {
+	Upgrades []modulargridcsv.Upgrade `json:"upgrades"`
 }
 
 type ModuleExport struct {
@@ -130,6 +132,10 @@ type VersionCopy struct {
 	Case *project.Case `json:"case,omitempty"`
 	// YAML is the text of a project file; the new rack then holds its project. Without a name it is called like that.
 	YAML string `json:"yaml,omitempty"`
+	// CSV is a rack as ModularGrid exports it; the new rack holds its modules in Case, as Choices say where the file
+	// leaves a doubt. It starts from the rack FromID.
+	CSV     string                           `json:"csv,omitempty"`
+	Choices map[string]modulargridcsv.Choice `json:"choices,omitempty"`
 	// Link is the code of a share link; the new version then holds its rack, and FromID is not used.
 	Link string `json:"link,omitempty"`
 }

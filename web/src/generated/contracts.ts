@@ -164,6 +164,8 @@ export type Definition = {
   screens?: RectMm[];
   screws?: PointMm[];
   standIn?: boolean;
+  imported?: boolean;
+  aliases?: string[];
   variants?: Variant[];
   defaultVariant?: string;
 };
@@ -279,25 +281,44 @@ export type SavedFile = {
   mediaType: string;
   content: Blob;
 };
-export type CSVUpload = {
+export type RackSheetUpload = {
+  rack?: string;
   csv: Blob;
 };
-export type ModuleDraft = {
-  moduleId: string;
-  vendorId: string | null;
-  manufacturer: string | null;
+export type Candidate = {
+  definitionId: string;
+  variant?: string;
+  maker: string;
   model: string;
   hp: number;
-  depthMm: number | null;
-  current5v: number | null;
-  currentPlus: number | null;
-  currentMin: number | null;
-  isPassive: boolean | null;
-  occurrences: number;
-  sourceRows: number[];
 };
-export type ModuleDrafts = {
-  modules: ModuleDraft[];
+export type Item = {
+  kind: string;
+  row: number;
+  xHp: number;
+  name: string;
+  maker: string;
+  hp: number;
+  depthMm?: number;
+  power?: Rails;
+  passive?: boolean;
+  status: 'found' | 'unsure' | 'missing' | 'left-out';
+  module?: Candidate;
+  suggestions: Candidate[];
+  overlaps?: boolean;
+};
+export type Sheet = {
+  rows: number;
+  widestHp: number;
+  items: Item[];
+};
+export type Upgrade = {
+  standInId: string;
+  variant?: string;
+  definition: Definition;
+};
+export type Upgrades = {
+  upgrades: Upgrade[];
 };
 export type ModuleExport = {
   rack?: string;
@@ -389,6 +410,10 @@ export type PlanningSave = {
   revision: string;
   workspace: PlanningWorkspace;
 };
+export type Choice = {
+  definitionId?: string;
+  variant?: string;
+};
 export type VersionCopy = {
   revision: string;
   fromId: string;
@@ -396,6 +421,8 @@ export type VersionCopy = {
   empty?: boolean;
   case?: Case;
   yaml?: string;
+  csv?: string;
+  choices?: Record<string, Choice>;
   link?: string;
 };
 export type LinkOrder = {
@@ -441,23 +468,18 @@ export type PictureAddress = {
   bare?: PictureAddress;
   tone?: string;
 };
-export type CSVConflict = {
-  moduleId: string;
-  rows: number[];
-  fields: string[];
-};
 export type ContractError = {
   kind: 'conflict' | 'elsewhere' | 'invalid' | 'missing' | 'locked' | 'damaged' | 'storage' | 'unsupported' | 'malformed' | 'too-large';
   error: string;
   reasons?: string[];
-  conflicts?: CSVConflict[];
 };
 
 export type Operations = {
   loadRack(request: RackQuery, signal?: AbortSignal): Promise<RackState>;
   saveRack(request: RackSave, signal?: AbortSignal): Promise<RackState>;
   exportRack(request: RackQuery, signal?: AbortSignal): Promise<SavedFile>;
-  previewModuleCSV(request: CSVUpload, signal?: AbortSignal): Promise<ModuleDrafts>;
+  previewRackSheet(request: RackSheetUpload, signal?: AbortSignal): Promise<Sheet>;
+  standInUpgrades(request: RackQuery, signal?: AbortSignal): Promise<Upgrades>;
   exportModules(request: ModuleExport, signal?: AbortSignal): Promise<SavedFile>;
   previewModules(request: BundleUpload, signal?: AbortSignal): Promise<BundlePreview>;
   importModules(request: ModuleImport, signal?: AbortSignal): Promise<ImportedModules>;
@@ -509,7 +531,8 @@ export const wires: Record<OperationName, Wire> = {
   loadRack: { method: 'GET', path: 'project', fields: { rack: 'rack' }, blobs: [], reply: 'json', revision: true },
   saveRack: { method: 'PUT', path: 'project', fields: { rack: 'rack', revision: 'revision', madeIn: 'made-in', project: 'body' }, blobs: [], reply: 'json', revision: true, changes: true },
   exportRack: { method: 'GET', path: 'export', fields: { rack: 'rack' }, blobs: [], reply: 'file' },
-  previewModuleCSV: { method: 'POST', path: 'modulargrid/csv/preview', fields: { csv: 'part,file' }, blobs: ['csv'], reply: 'json' },
+  previewRackSheet: { method: 'POST', path: 'modulargrid/rack/preview', fields: { rack: 'rack', csv: 'part,file' }, blobs: ['csv'], reply: 'json' },
+  standInUpgrades: { method: 'GET', path: 'modulargrid/upgrades', fields: { rack: 'rack' }, blobs: [], reply: 'json' },
   exportModules: { method: 'POST', path: 'module-bundle/export', fields: { rack: 'rack' }, blobs: [], reply: 'file' },
   previewModules: { method: 'POST', path: 'module-bundle/import/preview', fields: { bundle: 'part,bundle' }, blobs: ['bundle'], reply: 'json' },
   importModules: { method: 'POST', path: 'module-bundle/import/apply', fields: { rack: 'rack', revision: 'revision', madeIn: 'made-in', bundle: 'part,bundle', choices: 'part,choices' }, blobs: ['bundle'], reply: 'json', body: 'project', revision: true, changes: true },
@@ -536,7 +559,8 @@ export function operationsOver(invoke: (operation: OperationName, request: objec
     loadRack: (request, signal) => invoke('loadRack', request, signal) as Promise<RackState>,
     saveRack: (request, signal) => invoke('saveRack', request, signal) as Promise<RackState>,
     exportRack: (request, signal) => invoke('exportRack', request, signal) as Promise<SavedFile>,
-    previewModuleCSV: (request, signal) => invoke('previewModuleCSV', request, signal) as Promise<ModuleDrafts>,
+    previewRackSheet: (request, signal) => invoke('previewRackSheet', request, signal) as Promise<Sheet>,
+    standInUpgrades: (request, signal) => invoke('standInUpgrades', request, signal) as Promise<Upgrades>,
     exportModules: (request, signal) => invoke('exportModules', request, signal) as Promise<SavedFile>,
     previewModules: (request, signal) => invoke('previewModules', request, signal) as Promise<BundlePreview>,
     importModules: (request, signal) => invoke('importModules', request, signal) as Promise<ImportedModules>,

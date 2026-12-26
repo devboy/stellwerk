@@ -12,12 +12,11 @@ type Props = {
   workbench: Workbench;
   store: ReturnType<typeof useProject>;
   editor: DefinitionEditor;
-  onImportDraft(open: boolean): void;
   onCaseDirty(dirty: boolean): void;
 };
 
 /** The module library and the case settings. They stay there while closed, so that drafts survive. */
-export function LargeSheets({ workbench, store, editor, onImportDraft, onCaseDirty }: Props) {
+export function LargeSheets({ workbench, store, editor, onCaseDirty }: Props) {
   const { project, sheet, openSheet, change, notify } = workbench,
     disabled = !workbench.canChange || store.busy;
   const opened = definitionOfSheet(sheet);
@@ -63,7 +62,6 @@ export function LargeSheets({ workbench, store, editor, onImportDraft, onCaseDir
         onCreate={createDefinition}
         onAddToDesk={addToDesk}
         onApplyBundle={store.applyBundle}
-        onImportDraft={onImportDraft}
       />
       <CaseSettings
         project={project}

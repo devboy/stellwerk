@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { Case, PlanningWorkspace, Project, RackVersion, SavedPatch } from '../generated/contracts';
+import type { Case, Choice, PlanningWorkspace, Project, RackVersion, SavedPatch } from '../generated/contracts';
 import type { Workbench } from '../workbench/api';
 import { isOpenPatch, type PlacedPatch } from './model/savedPatch';
 import { isLocked, RACK_ID, savedPatches } from './model/workspace';
@@ -37,6 +37,8 @@ export type Planner = {
   duplicate(id: string): Promise<string | null>;
   /** Starts an empty rack in this case, with the module library of the open one. */
   newRack(name: string, inCase: Case): Promise<boolean>;
+  /** Starts a rack with the modules of a ModularGrid file in this case. */
+  importRack(name: string, inCase: Case, csv: string, choices: Record<string, Choice>): Promise<boolean>;
   /** Adds the rack of a project file and opens it. */
   addFile(file: File): Promise<boolean>;
   /** Keeps the rack of a share link as a rack of its own and opens it. */
