@@ -1,3 +1,4 @@
+import { rimStyle } from '../model/cableColor';
 import {
   useId,
   type ButtonHTMLAttributes,
@@ -285,14 +286,14 @@ export function Swatch({ color, name, on, onClick }: { color: string; name: stri
     <button
       type="button"
       className="k-swatch"
-      style={{ background: color }}
+      style={{ background: color, ...rimStyle(color) }}
       aria-label={name}
       title={name}
       aria-pressed={on}
       onClick={onClick}
     />
   ) : (
-    <i className="k-swatch" style={{ background: color }} title={name} />
+    <i className="k-swatch" style={{ background: color, ...rimStyle(color) }} title={name} />
   );
 }
 

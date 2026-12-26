@@ -8,6 +8,9 @@ const LINE = 0.24,
 /** What is left of the light at the very edge of a sheath, and where something presses on it. */
 const EDGE = 0.34,
   PRESSED = 0.78;
+/** A dark sheath is lost on a dark panel, so its flanks give back a little light: how much, and up to which colour. */
+const RIM = 0.09,
+  DARK = [0.03, 0.1] as const;
 
 const declarations = /* glsl */ `
 #ifndef cableLight
@@ -34,6 +37,10 @@ const shading = /* glsl */ `
   reflectedLight.indirectDiffuse *= form;
   reflectedLight.directSpecular *= open;
   reflectedLight.indirectSpecular *= form;
+  float dim = 1.0 - smoothstep( ${DARK[0]}, ${DARK[1]}, max( diffuseColor.r, max( diffuseColor.g, diffuseColor.b ) ) );
+  // The less of it there is to see, the more of that little.
+  float flank = pow( 1.0 - saturate( dot( normal, view ) ), 1.5 ) / max( diffuseColor.a, 0.4 );
+  reflectedLight.directSpecular += vec3( ${RIM} * dim * flank * cableLight );
   vec3 toKey = normalize( ( viewMatrix * vec4( areaKey[ 0 ].xyz, 1.0 ) ).xyz + vViewPosition ), up = viewMatrix[ 1 ].xyz;
   vec3 shine = areaKeyArrives * ( ${KEY_SHINE} * sheathLine( toKey, view, along, side, across, pixel ) )
     + areaAmbientColor[ 0 ].rgb * ( ${SKY_SHINE} * sheathLine( up, view, along, side, across, pixel ) );

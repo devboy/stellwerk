@@ -1,6 +1,6 @@
 /** The cables between things, as lines of the list of the patch. */
 import type { DeskEnd } from '../generated/contracts.ts';
-import { PALETTE } from '../model/commands.ts';
+import { PALETTE } from '../model/cableColor.ts';
 import type { DeskCableView } from '../views/desk.ts';
 
 export type PatchLine = { id: string; color: string; title: string; detail: string; choose(): void };

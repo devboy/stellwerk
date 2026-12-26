@@ -241,7 +241,7 @@ One registry: `Action` in `workbench/api.ts`. Key presses, hint line, search and
 | Key | Does |
 |---|---|
 | C | take a cable; over a jack it starts there |
-| 1-7 | colour of the cable in hand, or of the selected ones |
+| 1-9, 0 | colour of the cable in hand, or of the selected ones; without either 9 and 0 move the view |
 | G | pick up what is selected (over a cable: the nearer plug); with nothing selected the plug under the pointer |
 | Shift+G | move to an exact place, typed |
 | Q, Cmd+D (Ctrl+D) | copy the selected modules, else what is under the pointer, into the hand; empty a full hand |

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { colorName } from '../model/colorName';
+import { colorName, toneOf } from '../../model/cableColor';
 import type { Step } from '../model/steps';
 import './print.css';
 
@@ -70,7 +70,7 @@ export function PrintedSteps({
                           </td>
                         ))}
                         <td className="printed-steps__colour">
-                          <i style={{ borderColor: step.color }} />
+                          <i style={{ borderColor: step.color }} data-tone={toneOf(step.color)} />
                           {colorName(step.color)}
                         </td>
                         <td>

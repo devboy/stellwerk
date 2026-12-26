@@ -1,8 +1,7 @@
+import { PALETTE } from './cableColor.ts';
 import type { Connection, Definition, Endpoint, Instance, Project } from '../generated/contracts';
 import { equalEndpoints, indexProject } from './projectIndex.ts';
 import { panelChoices, panelKept, panelOf } from './moduleLook.ts';
-
-export const PALETTE = ['#75e1ba', '#fd985f', '#83bbff', '#e7bb68', '#c6a3fb', '#fa82a2', '#7fd8e8'];
 
 export function canRotateInstance(instance: Instance | undefined): boolean {
   return Boolean(instance && !instance.locked && (instance.status === 'owned' || instance.status === 'off-rack'));

@@ -1,5 +1,5 @@
 import type { Action } from '../workbench/api.ts';
-import { PALETTE } from '../model/commands.ts';
+import { colorKey, colorName, PALETTE } from '../model/cableColor.ts';
 import { ADD_TO_DESK } from './words.ts';
 
 /** What the desk can do right now, as far as it has to do with what is chosen or in the hand. */
@@ -164,9 +164,9 @@ export function deskActions(d: DeskDoings): Action[] {
     actions.push(
       ...PALETTE.map((item, index): Action => ({
         id: `desk.cable.color.${index + 1}`,
-        title: `Cable colour ${index + 1}`,
+        title: `Cable colour ${colorName(item)}`,
         group: 'Cables',
-        keys: [String(index + 1)],
+        keys: [colorKey(index)],
         run: () => color(item),
       })),
     );

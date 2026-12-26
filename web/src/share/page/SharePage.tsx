@@ -1,3 +1,4 @@
+import { rimStyle } from '../../model/cableColor.ts';
 import type { ReactNode } from 'react';
 import type { PublicCable, PublicJack, PublicPatch } from './publicPatch.ts';
 import { RackDrawing } from './RackDrawing.tsx';
@@ -70,7 +71,12 @@ const End = ({ module, jack }: PublicJack): ReactNode => (
 function Cable({ cable, index }: { cable: PublicCable; index: number }) {
   return (
     <li>
-      <button type="button" data-shows={index} aria-pressed="false" style={{ color: cable.color }}>
+      <button
+        type="button"
+        data-shows={index}
+        aria-pressed="false"
+        style={{ color: cable.color, ...rimStyle(cable.color) }}
+      >
         <i aria-hidden="true" />
         <End {...cable.from} />
         <End {...cable.to} />
@@ -94,7 +100,12 @@ function CableList({ patch: { groups, cables } }: Pick<PageProps, 'patch'>) {
         <section key={name}>
           <h3>
             {color ? (
-              <button type="button" data-shows={own.join(' ')} aria-pressed="false" style={{ color }}>
+              <button
+                type="button"
+                data-shows={own.join(' ')}
+                aria-pressed="false"
+                style={{ color, ...rimStyle(color) }}
+              >
                 <i aria-hidden="true" />
                 <span>{name}</span>
               </button>

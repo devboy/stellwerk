@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { createSmoothLine } from './smoothLine.ts';
 import type { Point3, RopeEnd } from '../hardware/rope.ts';
 import { STEPPED_BACK } from '../design/scene.ts';
+import { toneOf } from '../model/cableColor.ts';
 import { createCableFinish, createSilhouette, type CablePaint } from './cableFinish.ts';
 import type { CableAnchor } from './cableRoute.ts';
 import type { CableRims, RimLook } from './cableRim.ts';
@@ -337,7 +338,26 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
     const at = rimMeshes.length ? DRAW_ORDER.outlined : seeThrough() ? DRAW_ORDER.seeThrough : DRAW_ORDER.cable;
     for (const mesh of solids) mesh.renderOrder = at;
   };
-  let glowing = 0;
+  let glowing = 0,
+    outline: RimLook | null = null;
+  /** Puts the shells of its edge around it, anew where its colour asks for another. */
+  const edge = () => {
+    for (const mesh of rimMeshes) mesh.removeFromParent();
+    rimMeshes = outline
+      ? solids.flatMap(source =>
+          rims.materials(outline!, dark).map((material, layer) => {
+            const mesh = new THREE.Mesh(source.geometry, material);
+            mesh.frustumCulled = source.frustumCulled;
+            mesh.renderOrder = DRAW_ORDER.rim + layer;
+            source.parent!.add(mesh);
+            return mesh;
+          }),
+        )
+      : [];
+    order();
+    version += 1;
+  };
+  let dark = false;
   /** What stands in the light alone has shadows of its neighbours on it and nothing around that would brighten them. */
   const shine = () => {
     worn.emission = Math.max(glowing, worn.ownLight * FILL);
@@ -437,6 +457,9 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
     style(color) {
       own.set(color);
       paint();
+      const was = dark;
+      dark = toneOf(color) === 'dark';
+      if (dark !== was && outline) edge();
     },
     emphasis(next) {
       level = next;
@@ -454,21 +477,9 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
       opacity = next;
       paint();
     },
-    rim(edge) {
-      for (const mesh of rimMeshes) mesh.removeFromParent();
-      rimMeshes = edge
-        ? solids.flatMap(source =>
-            rims.materials(edge).map((material, layer) => {
-              const mesh = new THREE.Mesh(source.geometry, material);
-              mesh.frustumCulled = source.frustumCulled;
-              mesh.renderOrder = DRAW_ORDER.rim + layer;
-              source.parent!.add(mesh);
-              return mesh;
-            }),
-          )
-        : [];
-      order();
-      version += 1;
+    rim(look) {
+      outline = look;
+      edge();
     },
     dress(coat) {
       span.material = coat?.jacket ?? jacket;
