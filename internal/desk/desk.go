@@ -44,8 +44,8 @@ type Desk struct {
 	ID     string      `json:"id"`
 	Things []Thing     `json:"things"`
 	Cables []DeskCable `json:"cables"`
-	// Studio says what of the studio on the desk was moved or taken off, by kind. Without a word about it, a thing of
-	// the studio stands where it always does and steps aside by itself.
+	// Studio says by kind where each thing of the studio on the desk stands, or that it is off. Without a word about
+	// one it stands at its starting place, which the client writes down with the first change that could move it.
 	Studio []StudioThing `json:"studio,omitempty"`
 }
 

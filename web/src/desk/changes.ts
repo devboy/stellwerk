@@ -7,12 +7,13 @@ import { inSteps, obstaclesOf, type Standing } from './layout.ts';
 type Options = {
   change(ops: DeskOp[], title: string): Promise<boolean>;
   standing: readonly Standing[];
+  makeWay(after: readonly Standing[]): DeskOp[];
   cables: readonly DeskCable[];
   gear: ReadonlyMap<string, Gear>;
   say(text: string): void;
 };
 
-export function deskChanges({ change, standing, cables, gear, say }: Options) {
+export function deskChanges({ change, standing, makeWay, cables, gear, say }: Options) {
   /** Puts a new thing on the next free place and gives its id; no question is asked. */
   async function put(thing: { gear: string } | { rack: string }, name: string, size: Size): Promise<string | null> {
     const place = freePlace(size, 'rack' in thing, obstaclesOf(standing));
@@ -21,7 +22,9 @@ export function deskChanges({ change, standing, cables, gear, say }: Options) {
       return null;
     }
     const id = crypto.randomUUID();
-    const done = await change([{ put: { thing: { id, ...thing, place: inSteps(place) } } }], `Added the ${name}`);
+    const added = { id, ...thing, place: inSteps(place) },
+      there = { thing: added, name, size, beside: null, place };
+    const done = await change([{ put: { thing: added } }, ...makeWay([...standing, there])], `Added the ${name}`);
     return done ? id : null;
   }
   return {
@@ -35,7 +38,10 @@ export function deskChanges({ change, standing, cables, gear, say }: Options) {
     takeAway(id: string) {
       const item = standing.find(other => other.thing.id === id);
       return item
-        ? change([{ takeAway: { thing: id } }], `Took the ${item.name} off the desk`)
+        ? change(
+            [{ takeAway: { thing: id } }, ...makeWay(standing.filter(other => other !== item))],
+            `Took the ${item.name} off the desk`,
+          )
         : Promise.resolve(false);
     },
     removeCable: (id: string) => change([{ disconnect: { cable: id } }], 'Removed the cable'),
