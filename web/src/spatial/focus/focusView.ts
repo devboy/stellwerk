@@ -227,10 +227,10 @@ export function createFocusView({
     lowest = 0;
   const layOut = (animated: boolean): CloseShot | null => {
     const { id, project, caseBounds, aspect, words } = shown!,
-      size = rack.size(id);
+      size = rack.outline(id);
     if (!size) return null;
     const center = caseBounds.getCenter(new THREE.Vector3()).setZ(caseBounds.max.z + AHEAD_MM),
-      neighbours = focusNeighbours(project, id, rack.size);
+      neighbours = focusNeighbours(project, id, rack.outline);
     const { standings: next, shot } = focusLayout({ id, size, center, aspect, words, ...neighbours });
     standings = next;
     lowest = shot.target.y - seenHeight(shot.distance) * (0.5 - LOWEST);
@@ -245,7 +245,7 @@ export function createFocusView({
     together = new Set([id, ...beside]);
     bounds.makeEmpty();
     for (const [other, { position, scale }] of standings) {
-      const { width, height } = rack.size(other)!,
+      const { width, height } = rack.outline(other)!,
         half = new THREE.Vector3((width / 2) * scale, (height / 2) * scale, AROUND_MM.depth);
       bounds.expandByPoint(half.clone().add(position)).expandByPoint(half.negate().add(position));
     }
