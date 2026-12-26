@@ -173,7 +173,8 @@ function jack(part) {
   if (part.socket === 'din') return dinSocket(part);
   const { x, y, d, color, nut: kind, turn: turned = 8, sleeve: collar } = part,
     r = d / 2,
-    nut = color ? r * 0.7 : r;
+    nut = color ? r * 0.7 : r,
+    glint = nut * (collar ? 0.25 : 0.34);
   if (kind === 'hex') {
     return [
       shadow(x, y, r, 0.8),
@@ -200,16 +201,13 @@ function jack(part) {
       : circle(x, y, nut * 0.62, { fill: 'url(#nickel-inner)', stroke: '#45484b', 'stroke-width': 0.16 }) +
         circle(x, y, nut * 0.48, { fill: BORE }),
     // The contact spring glints at the back of the bore.
-    path(
-      `M${spots([around([x, y], nut * (collar ? 0.25 : 0.34), 130)])}A${nut * 0.3} ${nut * 0.3} 0 0 1 ${spots([around([x, y], nut * (collar ? 0.25 : 0.34), 230)])}`,
-      {
-        fill: 'none',
-        stroke: '#8d8f90',
-        'stroke-opacity': 0.55,
-        'stroke-width': nut * 0.07,
-        'stroke-linecap': 'round',
-      },
-    ),
+    path(`M${spots([around([x, y], glint, 130)])}A${glint} ${glint} 0 0 1 ${spots([around([x, y], glint, 230)])}`, {
+      fill: 'none',
+      stroke: '#8d8f90',
+      'stroke-opacity': 0.55,
+      'stroke-width': nut * 0.07,
+      'stroke-linecap': 'round',
+    }),
   ].join('');
 }
 
