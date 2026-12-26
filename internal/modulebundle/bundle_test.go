@@ -320,7 +320,7 @@ func TestHardwareLookRoundTripsInNativeBundle(t *testing.T) {
 		{ID: "gain", Label: "Gain", Kind: "knob", Color: "#c8232c", CapFinish: "plastic", BodyColor: "#141517", BodyFinish: "metal"},
 		{ID: "vector", Label: "Vector", Kind: "joystick", DiameterMM: 8, Default: "centre"},
 	}
-	def.Screens = &[]project.RectMm{{X: 1, Y: 10, Width: 8, Height: 6}}
+	def.Screens = &[]project.Display{{X: 1, Y: 10, Width: 8, Height: 6}}
 	def.Screws = &[]project.PointMm{}
 	want := []project.Definition{def}
 	for range 2 {

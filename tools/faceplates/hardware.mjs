@@ -180,10 +180,13 @@ const disc = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0
 
 /** The two notches a spanner takes, in the rim of a smooth round nut. */
 const notches = (x, y, r, turned) =>
-  path(`M${[turned, turned + 180].map(angle => spots([around([x, y], r * 0.76, angle), around([x, y], r, angle)])).join('M')}`, {
-    stroke: '#2e3134',
-    'stroke-width': r * 0.16,
-  });
+  path(
+    `M${[turned, turned + 180].map(angle => spots([around([x, y], r * 0.76, angle), around([x, y], r, angle)])).join('M')}`,
+    {
+      stroke: '#2e3134',
+      'stroke-width': r * 0.16,
+    },
+  );
 
 /** A threaded collar of plastic standing in the nut, with the hole in it. */
 const sleeve = (x, y, r, color) =>
