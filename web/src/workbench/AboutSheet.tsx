@@ -1,4 +1,5 @@
-import { Sheet } from '../design';
+import { Button, Sheet } from '../design';
+import { showWelcomeAgain } from '../welcome/useWelcome';
 
 declare const __APP_DESCRIPTION__: string, __APP_VERSION__: string, __APP_COMMIT__: string;
 
@@ -24,6 +25,16 @@ export function AboutSheet({ onClose }: { onClose(): void }) {
         <p>
           <Outside href={SOURCE}>Source code</Outside> ·{' '}
           <Outside href={`${import.meta.env.BASE_URL}licences.txt`}>Licences</Outside>
+        </p>
+        <p>
+          <Button
+            onClick={() => {
+              showWelcomeAgain();
+              onClose();
+            }}
+          >
+            Show the welcome again
+          </Button>
         </p>
         <p className="k-small">
           Product and company names belong to their owners. No maker endorses Stellwerk.{' '}
