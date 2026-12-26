@@ -12,7 +12,11 @@ import (
 
 // Until racks stopped holding the whole library, a data file kept a copy of every module as it was shipped then. An
 // unused copy that is exactly such an earlier form is the library's and not a change of its user; one that is used stays,
-// so that the rack looks as before. The list is closed: files written since hold no unused module of the library.
+// so that the rack looks as before.
+//
+// earlier.json holds every form in the history up to d1c060f, written by `go run ./cmd/earlierforms d1c060f`. It is
+// closed for good with the first published version that leaves the library out of racks, as files written since hold no
+// unused module of it. Until that version is out, run the command again with the last state published without it.
 //
 //go:embed earlier.json
 var earlierForms []byte

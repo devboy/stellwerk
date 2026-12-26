@@ -1,5 +1,6 @@
 /* Library: pictures first, everything else on demand. */
-.library-filter { position: sticky; z-index: 2; top: 0; display: grid; grid-template-columns: minmax(0, 1fr) 210px 150px 96px; align-items: center; gap: var(--gap-3); margin-inline: calc(-1 * var(--gap-3)); padding: var(--gap-1) var(--gap-3) var(--gap-3); background: var(--dusk); }
+/* It takes over the sheet's padding above it, so that nothing shows between it and the head when the cards scroll. */
+.library-filter { position: sticky; z-index: 2; top: calc(-1 * var(--gap-2)); display: grid; grid-template-columns: minmax(0, 1fr) 210px 150px 96px; align-items: center; gap: var(--gap-3); margin: calc(-1 * var(--gap-2)) calc(-1 * var(--gap-3)) 0; padding: calc(var(--gap-2) + var(--gap-1)) var(--gap-3) var(--gap-3); background: var(--dusk); }
 .library-filter small { text-align: right; }
 .library-filter + .library-grid { padding-top: var(--gap-2); }
 .library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--gap-4) var(--gap-3); align-items: end; }
