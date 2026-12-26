@@ -1,0 +1,81 @@
+.gear-page {
+  min-height: 100vh;
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  background: #101113;
+  color: #e9e8e3;
+  font:
+    14px/1.4 'Stellwerk Sans',
+    system-ui,
+    sans-serif;
+}
+.gear-page nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.gear-page nav button {
+  padding: 6px 12px;
+  border: 1px solid #45484b;
+  border-radius: 6px;
+  background: #1b1d20;
+  color: inherit;
+  font: inherit;
+}
+.gear-page nav button[aria-pressed='true'] {
+  background: #e9e8e3;
+  color: #101113;
+}
+.gear-page .stage {
+  height: 70vh;
+}
+.gear-page .stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.gear-page .sides {
+  display: grid;
+  gap: 16px;
+}
+.gear-page .sides h2 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.gear-page .side {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(640px, 1fr));
+  gap: 8px 16px;
+  align-items: center;
+}
+/* A back is so wide and low that its measures are read below it. */
+.gear-page [data-side]:not([data-side='top']) .side {
+  grid-template-columns: 1fr;
+}
+.gear-page .side svg {
+  width: 100%;
+  display: block;
+}
+.gear-page .measured {
+  background: #f6f5f0;
+}
+.gear-page .measured :is(rect, circle, path) {
+  fill: none;
+  stroke: #22262a;
+  stroke-width: 0.35;
+}
+.gear-page .measured text {
+  font-size: 1.9px;
+  text-anchor: middle;
+  fill: #22262a;
+}
+.gear-page .measured .measure path {
+  stroke: #b2422d;
+}
+.gear-page .measured :is(.measure text, text.measure) {
+  font-size: 3px;
+  fill: #b2422d;
+}

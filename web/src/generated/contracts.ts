@@ -631,7 +631,6 @@ export type GearBody = {
   heightMm: number;
   frontHeightMm?: number;
   edgeMm?: number;
-  cornerMm?: number;
   feetMm?: number;
   color: string;
   finish?: 'plastic' | 'metal' | 'clear';
@@ -652,6 +651,7 @@ export type Gear = {
   body: GearBody;
   top: GearFace;
   back: GearFace;
+  front?: GearFace;
   sources: Source[];
 };
 export type GearList = {
