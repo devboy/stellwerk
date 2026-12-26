@@ -1,0 +1,147 @@
+{
+  "variants": {
+    "1010music/blackbox.top": {
+      "panel": "#5d5d5f",
+      "ink": "#f4f6f8",
+      "legend": "#1b1c21",
+      "grey": "#70737c",
+      "slot": "#08080a",
+      "finish": "powder"
+    }
+  },
+  "maker": "1010music",
+  "name": "blackbox",
+  "title": {
+    "at": [70, 11.4],
+    "cap": 4.2,
+    "length": 32
+  },
+  "sign": {
+    "at": [21, 118.8],
+    "cap": 3.2,
+    "length": 27
+  },
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "print": [
+    {
+      "text": "BACK",
+      "at": [16.5, 15.3],
+      "cap": 2.2
+    },
+    {
+      "text": "INFO",
+      "at": [123.7, 15.3],
+      "cap": 2.2
+    },
+    {
+      "text": "PADS",
+      "at": [13.9, 95.0],
+      "cap": 1.9,
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "text": "KEYS",
+      "at": [29.97, 95.0],
+      "cap": 1.9,
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "text": "SEQS",
+      "at": [46.04, 95.0],
+      "cap": 1.9,
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "text": "SONG",
+      "at": [62.11, 95.0],
+      "cap": 1.9,
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "text": "FX",
+      "at": [78.18, 95.0],
+      "cap": 1.9,
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "text": "MIX",
+      "at": [94.25, 95.0],
+      "cap": 1.9,
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "text": "PSET",
+      "at": [110.32, 95.0],
+      "cap": 1.9,
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "text": "TOOLS",
+      "at": [126.39, 95.0],
+      "cap": 1.9,
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "dot": [76.2, 116.89999999999999],
+      "r": 1.05,
+      "color": "$grey",
+      "over": true
+    },
+    {
+      "text": "REC",
+      "at": [81.7, 117.8],
+      "cap": 1.9,
+      "color": "$grey",
+      "over": true
+    },
+    {
+      "box": [95.9, 115.89999999999999, 2.0, 2.0],
+      "fill": "$grey",
+      "color": "$grey",
+      "radius": 0.1,
+      "over": true
+    },
+    {
+      "text": "STOP",
+      "at": [103.3, 117.8],
+      "cap": 1.9,
+      "color": "$grey",
+      "over": true
+    },
+    {
+      "shape": [
+        [117.6, 115.7],
+        [119.8, 116.89999999999999],
+        [117.6, 118.1]
+      ],
+      "fill": "$grey",
+      "color": "$grey",
+      "over": true
+    },
+    {
+      "text": "PLAY",
+      "at": [125.0, 117.8],
+      "cap": 1.9,
+      "color": "$grey",
+      "over": true
+    }
+  ],
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ]
+}

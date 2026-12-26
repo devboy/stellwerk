@@ -1,0 +1,71 @@
+{
+  "variants": {
+    "1010music/bluebox.front": {
+      "panel": "#4a84b6",
+      "ink": "#f4f6f8",
+      "legend": "#1b1c21",
+      "grey": "#70737c",
+      "slot": "#08080a",
+      "finish": "powder"
+    }
+  },
+  "maker": "1010music",
+  "name": "bluebox",
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "print": [
+    {
+      "text": "MICRO SD",
+      "at": [30, 6.4],
+      "cap": 1.8
+    },
+    {
+      "box": [23.6, 9.2, 12.7, 1.6],
+      "fill": "$slot",
+      "color": "$slot",
+      "radius": 0.5
+    },
+    {
+      "line": [
+        [42.2, 4.7],
+        [42.2, 3.6],
+        [46.4, 3.6]
+      ],
+      "weight": 0.3
+    },
+    {
+      "line": [
+        [54.0, 3.6],
+        [58.2, 3.6],
+        [58.2, 4.7]
+      ],
+      "weight": 0.3
+    },
+    {
+      "text": "MIDI",
+      "at": [50.2, 3.9],
+      "cap": 1.8
+    },
+    {
+      "text": "IN",
+      "at": [45.1, 12.5],
+      "cap": 1.8
+    },
+    {
+      "text": "OUT",
+      "at": [55.3, 12.5],
+      "cap": 1.8
+    }
+  ],
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ]
+}

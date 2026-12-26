@@ -1,0 +1,265 @@
+{
+  "id": "eventide/h9",
+  "manufacturer": "Eventide",
+  "model": "H9",
+  "description": "Stereo multi-effects pedal with one knob and two footswitches; the H9 Max is the same pedal with all algorithms",
+  "kind": ["effect"],
+  "size": {
+    "widthMm": 118,
+    "heightMm": 50,
+    "depthMm": 133
+  },
+  "body": {
+    "widthMm": 118,
+    "depthMm": 133,
+    "heightMm": 47.5,
+    "frontHeightMm": 33,
+    "edgeMm": 7,
+    "feetMm": 2.5,
+    "color": "#eeeeec"
+  },
+  "top": {
+    "finish": "white",
+    "ports": [],
+    "controls": [
+      {
+        "id": "hotknob",
+        "label": "Hotknob",
+        "xMm": 19.3,
+        "yMm": 46.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6.5,
+        "color": "#8d9198",
+        "bezel": "#d9d9d6"
+      },
+      {
+        "id": "x",
+        "label": "X",
+        "xMm": 40.9,
+        "yMm": 46.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6.5,
+        "color": "#8d9198",
+        "bezel": "#d9d9d6"
+      },
+      {
+        "id": "y",
+        "label": "Y",
+        "xMm": 58.8,
+        "yMm": 46.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6.5,
+        "color": "#8d9198",
+        "bezel": "#d9d9d6"
+      },
+      {
+        "id": "z",
+        "label": "Z",
+        "xMm": 76.6,
+        "yMm": 46.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6.5,
+        "color": "#8d9198",
+        "bezel": "#d9d9d6"
+      },
+      {
+        "id": "presets",
+        "label": "Presets",
+        "xMm": 98.3,
+        "yMm": 46.4,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 6.5,
+        "color": "#8d9198",
+        "bezel": "#d9d9d6"
+      },
+      {
+        "id": "knob",
+        "label": "Knob",
+        "xMm": 58.8,
+        "yMm": 76.2,
+        "kind": "encoder",
+        "diameterMm": 38,
+        "color": "#111114",
+        "bodyColor": "#141417",
+        "grip": "knurled",
+        "mark": "none",
+        "skirt": {
+          "color": "#141417",
+          "knob": 0.82
+        }
+      },
+      {
+        "id": "active",
+        "label": "Active",
+        "xMm": 21.3,
+        "yMm": 107.6,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.5,
+        "color": "#c3c4c6",
+        "capFinish": "metal",
+        "bezel": "#a9abae"
+      },
+      {
+        "id": "tap",
+        "label": "Tap",
+        "xMm": 96.3,
+        "yMm": 107.6,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 10.5,
+        "color": "#c3c4c6",
+        "capFinish": "metal",
+        "bezel": "#a9abae"
+      }
+    ],
+    "screens": [
+      {
+        "x": 12.4,
+        "y": 16.9,
+        "width": 92.7,
+        "height": 20.4,
+        "color": "#0c0c0e"
+      }
+    ]
+  },
+  "back": {
+    "finish": "white",
+    "controls": [],
+    "ports": [
+      {
+        "id": "input1",
+        "label": "Input 1",
+        "xMm": 20.1,
+        "yMm": 34.7,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#141416"
+      },
+      {
+        "id": "input2",
+        "label": "Input 2",
+        "xMm": 36.8,
+        "yMm": 34.7,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#141416"
+      },
+      {
+        "id": "output1",
+        "label": "Output 1",
+        "xMm": 53.5,
+        "yMm": 34.7,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#141416"
+      },
+      {
+        "id": "output2",
+        "label": "Output 2",
+        "xMm": 70.2,
+        "yMm": 34.7,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#141416"
+      },
+      {
+        "id": "exp",
+        "label": "EXP",
+        "xMm": 86.9,
+        "yMm": 34.7,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 14,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#141416"
+      },
+      {
+        "id": "usb",
+        "label": "USB",
+        "xMm": 100.0,
+        "yMm": 18.2,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB / MIDI",
+        "diameterMm": 8,
+        "socket": "usb-mini"
+      }
+    ]
+  },
+  "left": {
+    "finish": "white",
+    "controls": [],
+    "ports": [
+      {
+        "id": "midiIn",
+        "label": "MIDI in",
+        "xMm": 50.8,
+        "yMm": 30.7,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 17,
+        "socket": "din-ring",
+        "color": "#8f9296"
+      },
+      {
+        "id": "midiOut",
+        "label": "MIDI out / thru",
+        "xMm": 71.4,
+        "yMm": 30.7,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 17,
+        "socket": "din-ring",
+        "color": "#8f9296"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://www.eventideaudio.com/pedals/h9-max/",
+      "label": "Maker's product page of the H9 Max: size, connectors, footswitches"
+    },
+    {
+      "url": "https://www.guitarworld.com/magazine/review-eventide-h9-max-video",
+      "label": "Review: the H9 Max is identical to the H9 except for its algorithms"
+    },
+    {
+      "url": "https://www.sweetwater.com/store/detail/H9Max--eventide-h9-max-multi-effects-pedal",
+      "label": "Dealer's photos of the H9 Max: top and back"
+    },
+    {
+      "url": "https://www.bassgearmag.com/eventide-h9-max-effects-pedal",
+      "label": "Review: MIDI In and Out/Thru are on the left side, USB carries MIDI"
+    },
+    {
+      "url": "https://www.reviewrevival.ca/reviews/deep-review-of-eventide-h9",
+      "label": "Review with a photo of the left side and its two DIN jacks"
+    }
+  ]
+}
