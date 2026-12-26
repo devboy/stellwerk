@@ -5,7 +5,7 @@ import type { Point } from './camera';
 import type { CameraStore } from './cameraStore';
 
 /** What floats beside something of the board: its place there in millimetres, and how it hangs from it. */
-type Floating = { key: string; at: Point; hang: 'above' | 'middle' | 'beside'; content: ReactNode };
+export type Floating = { key: string; at: Point; hang: 'above' | 'middle' | 'beside'; content: ReactNode };
 
 type Props = {
   store: CameraStore;

@@ -26,7 +26,7 @@ export const GearView = memo(function GearView({
   const own = chosen?.thing === thing.id ? chosen : null;
   return layout.parts.map(({ side, definition, panel, plate }) => (
     <g key={side} data-side={side}>
-      <rect {...plate} rx={thing.gear.body.cornerMm || 3} className="rack2d-gear-body" fill={thing.gear.body.color} />
+      <rect {...plate} rx={thing.gear.body.edgeMm || 3} className="rack2d-gear-body" fill={thing.gear.body.color} />
       <g transform={`translate(${panel.x} ${panel.y})`}>
         <RackPanel
           instance={{ id: side, definitionId: definition.id, status: 'owned', values: { ...thing.values } }}
