@@ -4,7 +4,6 @@
  * the first thing on the desk.
  */
 import {
-  deskReaching,
   lampAndPlant,
   smallThings,
   speakerPlaces,
@@ -13,7 +12,7 @@ import {
   type StudioSet,
 } from '../model/desk/decor.ts';
 import { deskFor, deskUnder } from '../model/desk/deskSize.ts';
-import { caseOutline, cornersOf, type Rect } from '../model/desk/outline.ts';
+import { caseOutline, cornersOf, type Rect, middleOf } from '../model/desk/outline.ts';
 
 export type Point3 = { x: number; y: number; z: number };
 export type Bounds3 = { min: Point3; max: Point3 };
@@ -174,16 +173,16 @@ export function planWorkspace(
   others: readonly Bounds3[] = [],
   set: StudioSet = {},
 ): WorkspaceLayout {
-  // The room is laid out about the middle of the world, where a case stands; one that grows to one side doesn't drag it along.
-  const centerX = 0;
   const topY = first.min.y;
   const floorY = topY - DESK_HEIGHT;
 
   const standing = [first, ...others].map(caseOutline);
-  const under = deskReaching(deskUnder(standing.map(cornersOf)), set);
+  const under = deskUnder(standing.map(cornersOf));
   // Gear that is parked widens the desk as far as it needs to.
   const area = { ...under, maxX: Math.max(under.maxX, beside?.dropArea.maxX ?? under.maxX) };
   const desk = { ...area, topY, thickness: DESK_THICKNESS };
+  // The room is laid out about the middle of the desk, which lies under what stands on it.
+  const centerX = middleOf(desk).x;
   const deskBack = desk.minZ,
     deskFront = desk.maxZ;
 

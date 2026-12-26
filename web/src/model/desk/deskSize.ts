@@ -1,6 +1,6 @@
 /**
- * How large the desk is. It comes from what stands on it; the first thing never moves, so the desk grows away from it,
- * each side by itself.
+ * How large the desk is and where it lies: a function of what stands on it alone. It is as wide as their span with room
+ * at both ends, and centred under it; behind them it goes as far as they do, and to the front as far as they reach.
  */
 import { DESK_LIMITS } from '../../generated/contracts.ts';
 import { rectAround, cornersOf, type Outline, type Rect } from './outline.ts';
@@ -11,64 +11,52 @@ const MARGIN = { side: 150, back: 130, front: 160 };
 const BESIDE_FIRST = 650;
 const STEP = 100;
 
-/** The desk as the first thing alone asks for it. `centre` is where the desk has its middle, from left to right. */
-function deskAlone(first: Rect, centre: number): Rect {
-  const half = Math.max(DESK_LIMITS.widthMm.min / 2, Math.max(centre - first.minX, first.maxX - centre) + BESIDE_FIRST),
-    minZ = first.minZ - MARGIN.back;
-  const depth = Math.max(DESK_LIMITS.depthMm.min, first.maxZ - first.minZ + MARGIN.back + MARGIN.front);
-  return { minX: centre - half, maxX: centre + half, minZ, maxZ: minZ + depth };
-}
-
 // The slack keeps the last bits of a number from asking for a whole step.
 const steps = (mm: number) => Math.ceil(Math.max(0, mm - 1e-6) / STEP) * STEP;
 
-function needed(alone: Rect, others: readonly Rect[]): Rect {
-  if (!others.length) return alone;
-  const all = rectAround(others.flatMap(cornersOf));
-  return {
-    minX: alone.minX - steps(alone.minX - (all.minX - MARGIN.side)),
-    maxX: alone.maxX + steps(all.maxX + MARGIN.side - alone.maxX),
-    minZ: alone.minZ - steps(alone.minZ - (all.minZ - MARGIN.back)),
-    maxZ: alone.maxZ + steps(all.maxZ + MARGIN.front - alone.maxZ),
-  };
+/** What the desk takes under these, however large that is. The first thing sets the least there is. */
+function needed(first: Rect, others: readonly Rect[]) {
+  const all = rectAround([first, ...others].flatMap(cornersOf)),
+    least = {
+      width: Math.max(DESK_LIMITS.widthMm.min, first.maxX - first.minX + 2 * BESIDE_FIRST),
+      depth: Math.max(DESK_LIMITS.depthMm.min, first.maxZ - first.minZ + MARGIN.back + MARGIN.front),
+    };
+  const width = least.width + steps(all.maxX - all.minX + 2 * MARGIN.side - least.width),
+    centre = (all.minX + all.maxX) / 2;
+  const back = first.minZ - MARGIN.back,
+    minZ = back - steps(back - (all.minZ - MARGIN.back)),
+    maxZ = back + least.depth + steps(all.maxZ + MARGIN.front - (back + least.depth));
+  return { least, centre, width, minZ, maxZ };
 }
 
-/** How far a side reaches beyond the largest desk; a first thing that needs more than that has it. */
-const excess = (length: number, alone: number, most: number) => Math.max(0, length - Math.max(most, alone));
-
-function over(desk: Rect, alone: Rect) {
-  return {
-    width: excess(desk.maxX - desk.minX, alone.maxX - alone.minX, DESK_LIMITS.widthMm.max),
-    depth: excess(desk.maxZ - desk.minZ, alone.maxZ - alone.minZ, DESK_LIMITS.depthMm.max),
-  };
-}
+/** The largest there is; a first thing that needs more than that has it. */
+const most = ({ least }: ReturnType<typeof needed>) => ({
+  width: Math.max(DESK_LIMITS.widthMm.max, least.width),
+  depth: Math.max(DESK_LIMITS.depthMm.max, least.depth),
+});
 
 /** Whether the largest desk holds all of this. */
-export function fitsDesk(first: Rect, others: readonly Rect[], centre = 0): boolean {
-  const alone = deskAlone(first, centre),
-    { width, depth } = over(needed(alone, others), alone);
-  return !width && !depth;
+export function fitsDesk(first: Rect, others: readonly Rect[]): boolean {
+  const wanted = needed(first, others),
+    { width, depth } = most(wanted);
+  return wanted.width <= width + 1e-6 && wanted.maxZ - wanted.minZ <= depth + 1e-6;
 }
 
-export function deskFor(first: Rect, others: readonly Rect[], centre = 0): Rect {
-  const alone = deskAlone(first, centre),
-    desk = needed(alone, others),
-    { width, depth } = over(desk, alone);
-  // Too much is taken off the right and the front first, as far as they have grown.
-  const right = Math.min(width, desk.maxX - alone.maxX),
-    front = Math.min(depth, desk.maxZ - alone.maxZ);
+export function deskFor(first: Rect, others: readonly Rect[]): Rect {
+  const wanted = needed(first, others),
+    largest = most(wanted),
+    width = Math.min(wanted.width, largest.width);
   return {
-    minX: desk.minX + (width - right),
-    maxX: desk.maxX - right,
-    minZ: desk.minZ + (depth - front),
-    maxZ: desk.maxZ - front,
+    minX: wanted.centre - width / 2,
+    maxX: wanted.centre + width / 2,
+    minZ: wanted.minZ,
+    maxZ: Math.min(wanted.maxZ, wanted.minZ + largest.depth),
   };
 }
 
-/** The first outline is the first thing's; it never moves, and the desk has its middle there from left to right. */
+/** The first outline is the first thing's. */
 function around([first, ...rest]: readonly Outline[]) {
-  const own = rectAround(first!);
-  return [own, rest.map(rectAround), (own.minX + own.maxX) / 2] as const;
+  return [rectAround(first!), rest.map(rectAround)] as const;
 }
 
 /** The top of the desk under all that things take of it. */
