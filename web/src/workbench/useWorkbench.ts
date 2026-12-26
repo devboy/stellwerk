@@ -79,6 +79,10 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   });
   const lookedAt = useLookedAtDesk(shown?.table);
   const [moduleFile, setModuleFile] = useState<File | null>(null);
+  // It is looked into once: the library opens without it the next time.
+  useEffect(() => {
+    if (sheet !== 'library:import') setModuleFile(null);
+  }, [sheet]);
   const ownDesk = useDesk({
     store,
     hand,
