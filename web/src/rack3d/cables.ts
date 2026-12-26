@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { createRope, pointAlong, type Point3, type Rope } from '../hardware/rope.ts';
+import { createCableBatch } from './cableBatch.ts';
 import { createCableBody, plugTail, ropeEnd, type CableBody } from './cableBody.ts';
 import { createCableRims, type CableRims } from './cableRim.ts';
 import { createContactShadows, type ContactShadows } from './contactShadows.ts';
@@ -56,6 +57,10 @@ export type CableFactory = {
   createBody(): CableBody;
   rims: CableRims;
   contacts: ContactShadows;
+  /** Draws the cables made with `create` together; it belongs where they are. */
+  together: THREE.Object3D;
+  /** One of each thing cables are drawn with, for building the shaders before they are needed. */
+  samples(): readonly THREE.Object3D[];
   dispose(): void;
 };
 
@@ -71,7 +76,7 @@ type State = {
   from: { points: Point3[]; lifts: readonly [number, number] } | null;
 };
 
-function createCable(body: CableBody): CableRender {
+function createCable(body: CableBody, leave: () => void): CableRender {
   let state: State | undefined,
     loose: { rope: Rope; ends: readonly [CableAnchor, CableAnchor] } | null = null;
   let prior: readonly [CableAnchor, CableAnchor] | undefined;
@@ -224,23 +229,36 @@ function createCable(body: CableBody): CableRender {
     dispose() {
       if (disposed) return;
       disposed = true;
+      leave();
       body.dispose();
     },
   };
 }
 
-/** Creates cables that share plug shapes, rims and contact shadows; the factory owns those, each cable owns the rest. */
+/**
+ * Creates cables that share plug shapes, rims, contact shadows and whatever draws them together; the factory owns those,
+ * each cable owns the rest.
+ */
 export function createCableFactory(): CableFactory {
   const shapes = createPlugShapes(),
     rims = createCableRims(),
-    contacts = createContactShadows();
+    contacts = createContactShadows(),
+    batch = createCableBatch(shapes, contacts);
   const createBody = () => createCableBody(shapes, rims, contacts);
+  let alone: CableBody | null = null;
   return {
-    create: () => createCable(createBody()),
+    create() {
+      const body = createBody();
+      return createCable(body, batch.add(body.look));
+    },
     createBody,
     rims,
     contacts,
+    together: batch.object,
+    samples: () => [(alone ??= createBody()).object, ...batch.samples()],
     dispose() {
+      alone?.dispose();
+      batch.dispose();
       shapes.dispose();
       rims.dispose();
       contacts.dispose();
