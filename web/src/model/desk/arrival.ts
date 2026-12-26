@@ -64,11 +64,7 @@ export function asHere(theirs: Desk, mine: Desk | null, id: string, rackHere: (t
 
 const sameValues = (a: Thing['values'] = {}, b: Thing['values'] = {}) =>
   Object.keys(a).length === Object.keys(b).length && Object.entries(a).every(([key, value]) => b[key] === value);
-const sameSpot = (a: Thing, b: Thing) =>
-  a.place.x === b.place.x &&
-  a.place.z === b.place.z &&
-  a.place.support?.heightMm === b.place.support?.heightMm &&
-  a.place.support?.tiltDeg === b.place.support?.tiltDeg;
+const sameSpot = (a: Thing, b: Thing) => a.place.x === b.place.x && a.place.z === b.place.z;
 const sameWay = (a: DeskCable, b: DeskCable) => sameEnd(a.from, b.from) && sameEnd(a.to, b.to);
 /** What differs between two states of a desk, thing by thing and cable by cable. */
 export type DeskDifference =

@@ -72,11 +72,12 @@ export function cableHome(things: readonly Thing[], from: DeskEnd, to: DeskEnd):
   return thing?.rack ? { rack: thing.rack } : 'desk';
 }
 
-const PLUGS: Readonly<Record<string, string>> = {
-  '': '3.5',
+type Socket = NonNullable<Port['socket']>;
+const PLUGS: Readonly<Record<Socket, string>> = {
   '6.35': '6.35',
   combo: '6.35',
   rca: 'RCA',
+  bnc: 'BNC',
   xlr: 'XLR',
   din: 'MIDI DIN',
   'din-ring': 'MIDI DIN',
@@ -90,7 +91,7 @@ const PLUGS: Readonly<Record<string, string>> = {
 };
 /** Plugs whose cable carries its own kind of data, so that nothing else goes into them. */
 const ALONE: readonly string[] = ['USB', 'HDMI', 'optical'];
-export const plugOf = ({ socket = '' }: Port) => PLUGS[socket] ?? socket;
+export const plugOf = ({ socket }: Port) => (socket ? PLUGS[socket] : '3.5');
 
 /** "3.5 to 6.35 mm" where the two ends take different plugs, else null. */
 export function plugsOf(from: Port, to: Port): string | null {

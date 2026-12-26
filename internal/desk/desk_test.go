@@ -117,7 +117,6 @@ func TestWhatADeskRefuses(t *testing.T) {
 		"too many racks":                     many,
 		"a turn between the steps":           {{Place: &PlaceThing{"ot", Place{Turn: 24}}}},
 		"a place out of reach":               {{Place: &PlaceThing{"ot", Place{X: 401}}}},
-		"a support too high":                 {{Place: &PlaceThing{"ot", Place{Support: &Support{HeightMM: 500}}}}},
 		"values of a rack":                   {{Set: &SetValues{Thing: "left", Values: map[string]any{"a": 1.0}}}},
 		"a value set and forgotten":          {{Set: &SetValues{Thing: "ot", Values: map[string]any{"a": 1.0}, Forget: []string{"a"}}}},
 		"a value that is a list":             {{Set: &SetValues{Thing: "ot", Values: map[string]any{"a": []any{}}}}},

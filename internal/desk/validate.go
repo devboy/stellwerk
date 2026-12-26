@@ -123,9 +123,6 @@ func (t Thing) validate() error {
 	if p.X < -maxSteps || p.X > maxSteps || p.Z < -maxSteps || p.Z > maxSteps || p.Turn < 0 || p.Turn >= turnSteps {
 		return fmt.Errorf("invalid place of %s", t.ID)
 	}
-	if s := p.Support; s != nil && !(within(s.HeightMM, 0, MaxSupportMM) && within(s.TiltDeg, 0, MaxSupportTiltDeg)) {
-		return fmt.Errorf("invalid support of %s", t.ID)
-	}
 	return project.ValidateStored("value", t.ID, t.Values)
 }
 

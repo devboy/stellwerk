@@ -180,3 +180,27 @@ type (
 func (Rotation) Values() []Rotation { return []Rotation{0, 180} }
 
 func (Orientation) Values() []Orientation { return []Orientation{0, 90, 180, 270} }
+
+// Socket is what a port takes. One without a socket takes a 3.5 mm plug.
+type Socket string
+
+const (
+	SocketDIN      Socket = "din"
+	SocketDINRing  Socket = "din-ring"
+	Socket635      Socket = "6.35"
+	SocketRCA      Socket = "rca"
+	SocketXLR      Socket = "xlr"
+	SocketCombo    Socket = "combo"
+	SocketBNC      Socket = "bnc"
+	SocketUSBA     Socket = "usb-a"
+	SocketUSBB     Socket = "usb-b"
+	SocketUSBC     Socket = "usb-c"
+	SocketUSBMini  Socket = "usb-mini"
+	SocketUSBMicro Socket = "usb-micro"
+	SocketHDMI     Socket = "hdmi"
+	SocketTOSLINK  Socket = "toslink"
+)
+
+func (Socket) Values() []Socket {
+	return []Socket{SocketDIN, SocketDINRing, Socket635, SocketRCA, SocketXLR, SocketCombo, SocketBNC, SocketUSBA, SocketUSBB, SocketUSBC, SocketUSBMini, SocketUSBMicro, SocketHDMI, SocketTOSLINK}
+}

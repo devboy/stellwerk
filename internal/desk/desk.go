@@ -26,9 +26,6 @@ const (
 
 	MinWidthMM, MaxWidthMM = 2000, 3200
 	MinDepthMM, MaxDepthMM = 900, 1400
-
-	MaxSupportMM      = 400
-	MaxSupportTiltDeg = 60
 )
 
 // Speakers is the thing every desk has without holding it: cables end there, but it is neither put nor taken away.
@@ -68,14 +65,6 @@ type Place struct {
 	X    int `json:"x"`
 	Z    int `json:"z"`
 	Turn int `json:"turn,omitempty"`
-	// Support is what it stands on; without one it stands on the desk.
-	Support *Support `json:"support,omitempty"`
-}
-
-// Support raises a thing's front edge above the desk and leans its back up.
-type Support struct {
-	HeightMM float64 `json:"heightMm"`
-	TiltDeg  float64 `json:"tiltDeg"`
 }
 
 // DeskCable runs from one thing to another, or between two jacks of the same gear. One within a rack is the rack's.
