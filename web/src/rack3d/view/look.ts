@@ -129,11 +129,11 @@ export function createLook({
     const emphasis = emphasise(props(), hand ? null : restedOn);
     views.bringForward(emphasis.lit);
     if (desk?.selectedCable) rims.set(desk.selectedCable, 'selected');
-    // A view that takes the rack over shows its cables alone; those of the desk would hang across it.
+    // A view that takes the rack alone shows its cables alone; those of the desk would hang across it.
     const alone = desk ? new Set(project.patch.connections.map(({ id }) => id)) : null;
     const shadows = [
       cables.emphasise(
-        views.takesOver() ? { lit: null, shown: alone } : closeUp ? { lit: closeUp.cables, shown: null } : emphasis,
+        views.takesOver() ? { lit: null, shown: views.showsDesk() ? null : alone } : closeUp ? { lit: closeUp.cables, shown: null } : emphasis,
       ),
       stand.show({ pointed: hovered?.holder ?? null, taken: hand && hand.kind !== 'replug' ? hand.color : null }),
     ].some(Boolean);

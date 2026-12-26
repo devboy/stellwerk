@@ -156,8 +156,8 @@ export function createFrame(parts: FrameParts, due: Due) {
       if (hung || cables.animate(now, { sways: animated, arrives: animated })) changed();
       if (look.step(seconds, animated)) invalidate();
       if (overlay.animate(now)) {
-        // A thing that is taken up or set down takes its cables along.
-        if (surroundings.lift(overlay.liftOf)) due.hand = true;
+        // A thing that is taken up or set down takes its cables along. Not one a view has elsewhere.
+        if (!views.takesOver() && surroundings.lift(overlay.liftOf)) due.hand = true;
         changed();
       }
       if (frames.animate(now, animated)) invalidate();

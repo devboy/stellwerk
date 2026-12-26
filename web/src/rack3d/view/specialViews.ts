@@ -94,6 +94,8 @@ export type SpecialViews = {
 
   /** Whether a view has taken the rack over, with its own camera, light and places for the modules. */
   takesOver(): boolean;
+  /** Whether the open view shows everything on the desk, not the rack at hand alone. */
+  showsDesk(): boolean;
   /** Whether any module of the rack is, or is about to be, away from its place. */
   away(): boolean;
   /** Whether a module has stayed behind in the dark while the signal world is open. */
