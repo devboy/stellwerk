@@ -145,6 +145,19 @@ test('a cable dragged off the holder goes into the jack it is let go on, and bac
   assert.deepEqual(calls, ['take #fff', 'drop null', 'drop {"instanceId":"m","portId":"out"}', 'drop null']);
 });
 
+test('a dragged cable let go on a jack of a device is plugged in there by the desk', () => {
+  const calls: unknown[] = [],
+    handlers = {
+      onDropPlug: () => calls.push('drop'),
+      onTakeLoose: () => {},
+      onPullPlug: () => {},
+      onDeskClick: (at: unknown) => calls.push(at),
+    };
+  const device = { on: 'jack', thing: 'octa', id: 'inputA' } as const;
+  letGo(handlers, holder, { on: 'desk', at: device }, true);
+  assert.deepEqual(calls, [device]);
+});
+
 test('a click reaches exactly one handler', () => {
   const calls: string[] = [],
     note =

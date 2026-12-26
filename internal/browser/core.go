@@ -27,6 +27,7 @@ type Store interface {
 
 // Changes are what an operation wrote.
 type Changes struct {
+	// A record without content is to be removed.
 	Records  map[string][]byte
 	Pictures map[string][]byte
 }
