@@ -95,12 +95,12 @@ func (a App) UndoOpening(context.Context, contract.None) (contract.None, error) 
 // lighten leaves out of every rack what the library holds for it.
 func (a App) lighten(all *planning.Everything) (err error) {
 	for id, p := range all.Racks {
-		if all.Racks[id], err = a.followed(p, p.Definitions); err != nil {
+		if all.Racks[id], err = a.followed(p); err != nil {
 			return err
 		}
 	}
 	if all.Locked != nil {
-		light, err := a.followed(*all.Locked, all.Locked.Definitions)
+		light, err := a.followed(*all.Locked)
 		all.Locked = &light
 		return err
 	}

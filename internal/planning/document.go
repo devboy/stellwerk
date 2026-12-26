@@ -72,8 +72,13 @@ func (d Document) Snapshot() (project.Project, []string, string, error) {
 }
 
 func (d Document) SaveIfMatch(p project.Project, etag string) ([]string, string, error) {
+	return d.SaveAdapted(p, p, etag)
+}
+
+// SaveAdapted is SaveIfMatch for a content brought up to date on the way; see project.Service.SaveAdapted.
+func (d Document) SaveAdapted(p, sent project.Project, etag string) ([]string, string, error) {
 	d.store.mu.Lock()
 	defer d.store.mu.Unlock()
-	warnings, revision, err := d.Service.SaveIfAllowed(p, d.untag(etag), d.allows)
+	warnings, revision, err := d.Service.SaveAdapted(p, sent, d.untag(etag), d.allows)
 	return warnings, d.tag(revision), err
 }

@@ -20,6 +20,9 @@ type fake struct {
 func (f *fake) Snapshot() (project.Project, []string, string, error) {
 	return f.p, f.warnings, `"test-revision"`, nil
 }
+func (f *fake) SaveAdapted(p, _ project.Project, etag string) ([]string, string, error) {
+	return f.SaveIfMatch(p, etag)
+}
 func (f *fake) SaveIfMatch(p project.Project, etag string) ([]string, string, error) {
 	if etag != `"test-revision"` {
 		return nil, "", &project.RevisionConflictError{}

@@ -19,6 +19,7 @@ import (
 type Rack interface {
 	Snapshot() (project.Project, []string, string, error)
 	SaveIfMatch(project.Project, string) ([]string, string, error)
+	SaveAdapted(p, sent project.Project, etag string) ([]string, string, error)
 	ExportYAML() ([]byte, error)
 }
 
@@ -93,12 +94,11 @@ func (a App) rack(id string) (Rack, error) {
 }
 
 // followed is a rack as it is handed out and kept: following the library, without the modules it holds for the rack.
-// held are the modules the rack holds already.
-func (a App) followed(p project.Project, held []project.Definition) (project.Project, error) {
+func (a App) followed(p project.Project) (project.Project, error) {
 	if a.ports.Library == nil {
 		return p, nil
 	}
-	now, err := library.Follow(p, a.ports.Library, held)
+	now, err := library.Follow(p, a.ports.Library)
 	if err != nil {
 		return p, classify(err)
 	}
@@ -155,8 +155,7 @@ func (a App) LoadRack(_ context.Context, q contract.RackQuery) (contract.RackSta
 	if err != nil {
 		return contract.RackState{}, classify(err)
 	}
-	p, err = a.followed(p, p.Definitions)
-	return contract.RackState{Project: p, Warnings: warnings, Revision: revision}, err
+	return contract.RackState{Project: p, Warnings: warnings, Revision: revision}, nil
 }
 
 func (a App) SaveRack(_ context.Context, q contract.RackSave) (contract.RackState, error) {
@@ -165,15 +164,11 @@ func (a App) SaveRack(_ context.Context, q contract.RackSave) (contract.RackStat
 		return contract.RackState{}, err
 	}
 	// What is saved may be a step taken back, from before the library was what it is now.
-	stored, _, _, err := rack.Snapshot()
-	if err != nil {
-		return contract.RackState{}, classify(err)
-	}
-	p, err := a.followed(q.Project, stored.Definitions)
+	p, err := a.followed(q.Project)
 	if err != nil {
 		return contract.RackState{}, err
 	}
-	warnings, revision, err := rack.SaveIfMatch(p, q.Revision)
+	warnings, revision, err := rack.SaveAdapted(p, q.Project, q.Revision)
 	if err != nil {
 		return contract.RackState{}, classify(err)
 	}
@@ -238,7 +233,7 @@ func (a App) ExportModules(_ context.Context, q contract.ModuleExport) (contract
 	if err != nil {
 		return contract.File{}, err
 	}
-	data, err := modulebundle.Export(p.Filed(), q.DefinitionIDs, a.ports.Pictures.Read)
+	data, err := modulebundle.Export(p, q.DefinitionIDs, a.ports.Pictures.Read)
 	if err != nil {
 		return contract.File{}, contract.Because(contract.Invalid, err)
 	}
@@ -278,7 +273,6 @@ func (a App) ImportModules(_ context.Context, q contract.ModuleImport) (contract
 	for i, c := range q.Choices {
 		targets[i] = c.TargetID
 	}
-	held := existing.Definitions
 	existing, err = a.withLibrary(existing, targets)
 	if err != nil {
 		return none, err
@@ -287,7 +281,7 @@ func (a App) ImportModules(_ context.Context, q contract.ModuleImport) (contract
 	if err != nil {
 		return none, contract.Because(contract.Invalid, err)
 	}
-	next, err = a.followed(next, held)
+	next, err = a.followed(next)
 	if err != nil {
 		return none, err
 	}
@@ -416,7 +410,7 @@ func (a App) AddVersion(_ context.Context, q contract.VersionCopy) (contract.Pla
 		if err != nil {
 			return contract.PlanningState{}, contract.Because(contract.Invalid, err)
 		}
-		opened, err = a.followed(opened, nil)
+		opened, err = a.followed(opened)
 		if err != nil {
 			return contract.PlanningState{}, err
 		}
@@ -444,7 +438,7 @@ func (a App) LoadLockedRack(context.Context, contract.None) (contract.RackState,
 	if err != nil {
 		return contract.RackState{}, classifyPlanning(err)
 	}
-	p, err = a.followed(p, p.Definitions)
+	p, err = a.followed(p)
 	return contract.RackState{Project: p, Warnings: []string{}}, err
 }
 

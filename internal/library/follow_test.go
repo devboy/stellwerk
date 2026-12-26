@@ -80,7 +80,7 @@ func TestARackCarriesWhatItUsesAndWhatIsItsOwn(t *testing.T) {
 	p := twoModules()
 	light := func(known library.Library) []string {
 		t.Helper()
-		got, err := library.Follow(p, known, p.Definitions)
+		got, err := library.Follow(p, known)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -99,8 +99,8 @@ func TestARackCarriesWhatItUsesAndWhatIsItsOwn(t *testing.T) {
 	}
 }
 
-// A data file from before racks left the library out holds a copy of every module as it was shipped then.
-func TestAnUnusedCopyOfAnEarlierFormGivesWayToTheLibrary(t *testing.T) {
+// A data file, or a step of its history, from before holds modules in forms the library has corrected since.
+func TestACopyOfAnEarlierFormGivesWayToTheLibraryAndAnEditedOneStays(t *testing.T) {
 	content, err := os.ReadFile("testdata/rene-earlier.json")
 	if err != nil {
 		t.Fatal(err)
@@ -109,75 +109,63 @@ func TestAnUnusedCopyOfAnEarlierFormGivesWayToTheLibrary(t *testing.T) {
 	if err := json.Unmarshal(content, &copied); err != nil {
 		t.Fatal(err)
 	}
-	shipped, err := data.Library()
+	modules, err := data.Library()
+	if err != nil {
+		t.Fatal(err)
+	}
+	now, err := modules.Modules([]string{copied.ID})
 	if err != nil {
 		t.Fatal(err)
 	}
 	edited := copied
 	edited.Model = "René, as I call it"
 	for _, step := range []struct {
-		held project.Definition
-		kept int
-	}{{copied, 0}, {edited, 1}} {
+		held   project.Definition
+		used   bool
+		leaves []project.Definition
+		own    int
+	}{
+		{held: copied, used: false},
+		{held: copied, used: true, leaves: now},
+		{held: edited, used: true, leaves: []project.Definition{edited}, own: 1},
+	} {
 		p := project.Blank()
 		p.Definitions = []project.Definition{step.held}
-		got, err := library.Follow(p, shipped, p.Definitions)
-		if err != nil || len(got.Definitions) != step.kept {
+		if step.used {
+			p.Instances = []project.Instance{{ID: "one", DefinitionID: step.held.ID, Status: "off-rack", Values: map[string]any{}}}
+		}
+		got, err := library.Follow(p, modules)
+		if err != nil || len(got.Definitions) != len(step.leaves) {
 			t.Fatalf("%s: %d kept (%v)", step.held.Model, len(got.Definitions), err)
 		}
-		// One that is used stays as it was, edited or not.
-		p.Instances = []project.Instance{{ID: "one", DefinitionID: step.held.ID, Status: "off-rack", Values: map[string]any{}}}
-		known, err := shipped.Modules([]string{step.held.ID})
+		for i, want := range step.leaves {
+			equal(t, got.Definitions[i], want)
+		}
+		// Without the module at hand, as when its file can't be had, it is known just the same.
+		if _, own := library.Split(p, nil); len(own) != step.own {
+			t.Fatalf("%s: %d own", step.held.Model, len(own))
+		}
+	}
+}
+
+func TestACableAndASettingStayWhenTheLibraryCanNoLongerTakeThem(t *testing.T) {
+	for _, note := range []string{"", strings.Repeat("n", project.MaxNoteBytes)} {
+		p := twoModules()
+		p.Instances[0].Notes = note
+		library.Ship(t, p.Definitions...)
+		later := stored(t, p.Definitions)
+		later[0].Ports, later[0].Controls = later[0].Ports[:1], []project.Control{}
+		got, err := library.Follow(p, library.Library(later))
 		if err != nil {
 			t.Fatal(err)
 		}
-		if _, own := library.Split(p, known); len(own) != 1 {
-			t.Fatalf("%s in use is not kept as it was", step.held.Model)
+		x := got.Instances[0]
+		kept := x.Settings["was.level"] == 0.25 && x.Notes == note || strings.Contains(x.Notes, "level 0.25")
+		if !kept || len(x.Values) != 0 || len(got.Patch.Connections) != len(p.Patch.Connections) {
+			t.Fatalf("values %v, settings %v, note of %d bytes", x.Values, x.Settings, len(x.Notes))
 		}
-	}
-}
-
-func TestAnEarlierFormThatTheRackDoesNotHoldYetIsTheLibrarys(t *testing.T) {
-	content, err := os.ReadFile("testdata/rene-earlier.json")
-	if err != nil {
-		t.Fatal(err)
-	}
-	var copied project.Definition
-	if err := json.Unmarshal(content, &copied); err != nil {
-		t.Fatal(err)
-	}
-	shipped, err := data.Library()
-	if err != nil {
-		t.Fatal(err)
-	}
-	// As a step of a history from before has it, which the stored rack no longer holds.
-	p := project.Blank()
-	p.Definitions = []project.Definition{copied}
-	p.Instances = []project.Instance{{ID: "one", DefinitionID: copied.ID, Status: "off-rack", Values: map[string]any{}}}
-	got, err := library.Follow(p, shipped, nil)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if _, own := library.Split(got, shipped); len(own) != 0 {
-		t.Fatalf("an unedited module stayed behind as own: %+v", own[0].ID)
-	}
-}
-
-func TestAFullNoteDoesNotLoseASetting(t *testing.T) {
-	p := twoModules()
-	p.Definitions = library.Stamped(p.Definitions)
-	p.Instances[0].Notes = strings.Repeat("n", project.MaxNoteBytes)
-	renamed := library.Library(twoModules().Definitions)
-	renamed[0].Controls = []project.Control{{ID: "gain", Label: "Gain", XMM: 10, YMM: 20, Kind: "knob"}}
-	got, err := library.Follow(p, library.Stamped(renamed), nil)
-	if err != nil {
-		t.Fatal(err)
-	}
-	x := got.Instances[0]
-	if x.Notes != p.Instances[0].Notes || x.Settings["was.level"] != 0.25 || len(x.Values) != 0 {
-		t.Fatalf("values %v, settings %v, note of %d bytes", x.Values, x.Settings, len(x.Notes))
-	}
-	if _, err := project.Validate(got); err != nil {
-		t.Fatal(err)
+		if _, err := project.Validate(got); err != nil {
+			t.Fatal(err)
+		}
 	}
 }

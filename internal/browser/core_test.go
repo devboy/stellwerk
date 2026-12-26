@@ -9,10 +9,12 @@ import (
 	"image/png"
 	"io/fs"
 	"maps"
+	"os"
 	"slices"
 	"strings"
 	"testing"
 
+	"github.com/devboy/stellwerk/data"
 	"github.com/devboy/stellwerk/internal/browser"
 	"github.com/devboy/stellwerk/internal/contract"
 	"github.com/devboy/stellwerk/internal/library"
@@ -49,7 +51,7 @@ func shipped() browser.Core {
 	p.Case.Rows = []project.Row{{ID: "row", BankID: "bank", Label: "Row", CapacityHP: 84, PitchMM: 133.35}}
 	p.Case.Placements = []project.Placement{{InstanceID: "one", RowID: "row"}}
 	rack, _ := library.Split(p, nil)
-	return browser.Core{Library: library.Stamped(p.Definitions), First: rack}
+	return browser.Core{Library: library.Library(p.Definitions), First: rack}
 }
 
 func do[Answer any](t *testing.T, core browser.Core, k *kept, operation string, request any, blobs map[string][]byte) (Answer, error) {
@@ -152,51 +154,75 @@ func TestASavedRackFollowsABetterLibraryAndKeepsItsCable(t *testing.T) {
 func updated(core browser.Core, change func(*project.Definition)) browser.Core {
 	later := slices.Clone(core.Library.(library.Library))
 	change(&later[0])
-	core.Library = library.Stamped(later)
+	core.Library = later
 	return core
 }
 
 func own(t *testing.T, k *kept) library.Library {
 	t.Helper()
 	var state browser.State
+	if k.records["rack"] == nil {
+		return nil
+	}
 	if err := json.Unmarshal(k.records["rack"], &state); err != nil {
 		t.Fatal(err)
 	}
 	return state.Own
 }
 
-// A step of the history holds the module as it was handed out then.
-func TestAStepTakenBackAfterAnUpdateDoesNotKeepTheOldModuleAsOwn(t *testing.T) {
-	core, k := shipped(), newKept()
-	before := load(t, core, k, "")
-	without := before
-	without.Project.Instances, without.Project.Case.Placements = []project.Instance{}, []project.Placement{}
-	must[contract.RackState](t, core, k, "saveRack", contract.RackSave{Revision: before.Revision, Project: without.Project}, nil)
+// unreachable is a library whose list is here but not one of its files.
+type unreachable struct{ library.Library }
 
-	core = updated(core, func(d *project.Definition) { d.Description = "Said better." })
-	now := load(t, core, k, "")
-	undone := must[contract.RackState](t, core, k, "saveRack", contract.RackSave{Revision: now.Revision, Project: before.Project}, nil)
-	if d := undone.Project.Definitions; len(d) != 1 || d[0].Description != "Said better." || len(own(t, k)) != 0 {
-		t.Fatalf("the module of back then stayed: %+v, own %d", d, len(own(t, k)))
+func (u unreachable) Modules(ids []string) (library.Library, error) {
+	if len(ids) == 0 {
+		return library.Library{}, nil
 	}
+	return library.Library{}, &library.Unavailable{Problem: "not now"}
 }
 
-func TestAStepWithACableOrSettingTheLibraryCanNoLongerTakeIsStillSaved(t *testing.T) {
+// A step of the history from before an update holds the module as the library had it then.
+func TestAStepTakenBackAfterAnUpdateDoesNotKeepTheOldModuleAsOwn(t *testing.T) {
+	modules, err := data.Library()
+	if err != nil {
+		t.Fatal(err)
+	}
+	content, err := os.ReadFile("../library/testdata/rene-earlier.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var earlier project.Definition
+	if err := json.Unmarshal(content, &earlier); err != nil {
+		t.Fatal(err)
+	}
 	core, k := shipped(), newKept()
-	core = updated(core, func(d *project.Definition) {
-		d.Controls = []project.Control{{ID: "level", Label: "Level", XMM: 10, YMM: 20, Kind: "knob"}}
-	})
-	state := load(t, core, k, "")
-	step := state.Project
-	step.Instances = []project.Instance{{ID: "one", DefinitionID: "maker/module", Status: "owned", Values: map[string]any{"level": 0.5}}}
-	step.Patch.Connections = []project.Connection{{ID: "c", From: project.Endpoint{InstanceID: "one", PortID: "out"}, To: project.Endpoint{InstanceID: "one", PortID: "in"}}}
+	core.Library, core.First.Modules = modules, []library.ModuleRef{}
+	core.First.Instances, core.First.Case.Placements = []project.Instance{}, []project.Placement{}
 
-	core = updated(core, func(d *project.Definition) { d.Ports, d.Controls = d.Ports[:1], []project.Control{} })
-	now := load(t, core, k, "")
-	saved := must[contract.RackState](t, core, k, "saveRack", contract.RackSave{Revision: now.Revision, Project: step}, nil)
-	x := saved.Project.Instances[0]
-	if len(saved.Project.Definitions[0].Ports) != 2 || len(saved.Project.Patch.Connections) != 1 || len(x.Values) != 0 || !strings.Contains(x.Notes, "level 0.5") {
-		t.Fatalf("cable or setting lost: %+v", saved.Project)
+	before := load(t, core, k, "")
+	step := before.Project
+	step.Definitions = []project.Definition{earlier}
+	step.Instances = []project.Instance{{ID: "one", DefinitionID: earlier.ID, Status: "owned", Values: map[string]any{}}}
+	step.Case.Placements = []project.Placement{{InstanceID: "one", RowID: "row"}}
+
+	// While the module's file can't be had the step is refused, and nothing is taken for the user's own.
+	blocked := core
+	blocked.Library = unreachable{modules}
+	_, err = do[contract.RackState](t, blocked, k, "saveRack", contract.RackSave{Revision: before.Revision, Project: step}, nil)
+	if err == nil || !strings.Contains(err.Error(), "not now") || len(own(t, k)) != 0 {
+		t.Fatalf("%v, own %d", err, len(own(t, k)))
+	}
+	// Modules that the step holds without using them are known without their files.
+	unused := before.Project
+	unused.Definitions, unused.Name = []project.Definition{earlier}, "renamed"
+	must[contract.RackState](t, blocked, k, "saveRack", contract.RackSave{Revision: before.Revision, Project: unused}, nil)
+	if len(own(t, k)) != 0 {
+		t.Fatalf("an unused copy was kept as own: %d", len(own(t, k)))
+	}
+
+	// The next try works.
+	undone := must[contract.RackState](t, core, k, "saveRack", contract.RackSave{Revision: load(t, core, k, "").Revision, Project: step}, nil)
+	if d := undone.Project.Definitions; len(d) != 1 || len(d[0].Controls) <= len(earlier.Controls) || len(own(t, k)) != 0 {
+		t.Fatalf("the module of back then stayed: %d controls, own %d", len(d[0].Controls), len(own(t, k)))
 	}
 }
 

@@ -96,8 +96,8 @@ func index(l Library) map[string]int {
 	return at
 }
 
-// Split takes the modules out of a project. own are those that base does not have in exactly this form; with an empty
-// base that is all of them, so nothing is lost.
+// Split takes the modules out of a project. own are those that are not the library's: neither in a form it has shipped
+// nor in the one base has.
 func Split(p project.Project, base Library) (rack Rack, own Library) {
 	rack = Rack{Format: RackFormat, Name: p.Name, Modules: []ModuleRef{}, Instances: p.Instances, Case: p.Case, Patch: p.Patch}
 	used := map[string]bool{}
@@ -115,7 +115,6 @@ func Split(p project.Project, base Library) (rack Rack, own Library) {
 			listed = &base[i]
 		}
 		if !d.StandIn && !theLibrarys(d, listed) {
-			d.AsShipped = ""
 			own = append(own, d)
 		}
 	}

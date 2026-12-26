@@ -61,7 +61,7 @@ In the app, the library adds and edits modules and takes module bundles; the rac
 
 ## Checks
 
-`make check` runs everything; `check-content`, `check-go`, `check-types`, `check-node` and `check-format` run alone, and `make -j check` runs them side by side. `make format` lays out the web code and the tools with Prettier. `make build` builds the app.
+`make check` runs everything; `check-content`, `check-go`, `check-types`, `check-node` and `check-format` run alone, and `make -j check` runs them side by side. `make format` lays out the web code and the tools with Prettier, and adds the new forms of modules to `internal/library/earlier.json`: run it after changing a module, or `make check` asks for it. `make build` builds the app.
 
 `make smoke` builds both modes and plays one short session of each in the installed Chrome: what a user does is in `web/smoke/app.ts`, what has to hold in the two `*.smoke.ts` beside it. CI runs them on every change, and a failure keeps a screenshot and the browser console in `build/smoke`. It is not part of `make check`.
 

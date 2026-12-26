@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
-	"slices"
 
 	"gopkg.in/yaml.v3"
 )
@@ -49,16 +48,3 @@ func DecodeJSON(data []byte) (Project, error) {
 }
 
 func EncodeYAML(p Project) ([]byte, error) { return yaml.Marshal(p) }
-
-// Filed is a project as it is written into a file or a record of its own: without what only the running app needs.
-func (p Project) Filed() Project {
-	stamped := func(d Definition) bool { return d.AsShipped != "" }
-	if !slices.ContainsFunc(p.Definitions, stamped) {
-		return p
-	}
-	p.Definitions = slices.Clone(p.Definitions)
-	for i := range p.Definitions {
-		p.Definitions[i].AsShipped = ""
-	}
-	return p
-}

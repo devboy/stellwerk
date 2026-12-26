@@ -43,7 +43,7 @@ export function LargeSheets({ workbench, store, editor, onCaseDirty }: Props) {
     if (waiting.current.has(definitionId)) return false;
     waiting.current.add(definitionId);
     try {
-      await loadModules([definitionId]);
+      if (!moduleInFull(project.definitions, definitionId)) await loadModules([definitionId]);
     } catch (cause) {
       if (sheetNow.current === sheet) notify({ text: (cause as Error).message, tone: 'problem' });
       return false;

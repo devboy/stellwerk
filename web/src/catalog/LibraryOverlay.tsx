@@ -51,13 +51,14 @@ export function LibraryOverlay({
   useArrivals();
   const named = (id: string | null) => (id ? moduleInFull(project.definitions, id) : undefined);
   useEffect(() => {
-    const wanted = [editor.definitionId, editor.waitingId].filter(id => id !== null);
+    // What the rack holds is at hand already.
+    const wanted = [editor.definitionId, editor.waitingId].filter((id): id is string => id !== null && !named(id));
     if (!wanted.length) return;
     let left = false;
     loadModules(wanted).catch((cause: Error) => {
       if (left) return;
       setNotice(cause.message);
-      if (editor.waitingId) editor.keepCurrent();
+      if (editor.waitingId && wanted.includes(editor.waitingId)) editor.keepCurrent();
       else editor.close();
     });
     return () => void (left = true);
@@ -70,7 +71,7 @@ export function LibraryOverlay({
     if (copying.current) return;
     copying.current = true;
     setNotice('');
-    loadModules([id])
+    (named(id) ? Promise.resolve() : loadModules([id]))
       .then(
         async () => {
           if (openNow.current) await create(duplicateDefinition(named(id)!, freeID(id, listed)));

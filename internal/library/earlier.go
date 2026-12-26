@@ -10,34 +10,30 @@ import (
 	"github.com/devboy/stellwerk/internal/project"
 )
 
-// Until racks stopped holding the whole library, a data file kept a copy of every module as it was shipped then. An
-// unused copy that is exactly such an earlier form is the library's and not a change of its user; one that is used stays,
-// so that the rack looks as before.
-//
-// earlier.json holds every form in the history up to the last publication without this, written by
-// `go run ./cmd/earlierforms <revision>`, whose test keeps it so. It is closed for good with the first published version
-// that leaves the library out of racks, as files written since hold no unused module of it.
+// earlier.json holds every form each module of the library has ever had. A copy of one of them is the library's and not
+// a change of its user, also in a data file or a step of the history from before the library changed it. `go run
+// ./cmd/earlierforms`, which is part of `make format`, adds the forms that are new; none is ever taken out.
 //
 //go:embed earlier.json
 var earlierForms []byte
 
 var earlier = func() map[string][]string {
-	var list struct{ Forms map[string][]string }
-	if err := json.Unmarshal(earlierForms, &list); err != nil {
+	forms := map[string][]string{}
+	if err := json.Unmarshal(earlierForms, &forms); err != nil {
 		panic(err)
 	}
-	return list.Forms
+	return forms
 }()
 
 // Fingerprint names one form of a module.
 func Fingerprint(d project.Definition) string {
-	d.AsShipped = ""
 	data, _ := json.Marshal(d)
 	sum := sha256.Sum256(data)
 	return hex.EncodeToString(sum[:8])
 }
 
-func shippedEarlier(d project.Definition) bool {
+// shipped reports whether the library has ever had this module in this form.
+func shipped(d project.Definition) bool {
 	forms := earlier[d.ID]
 	return forms != nil && slices.Contains(forms, Fingerprint(d))
 }

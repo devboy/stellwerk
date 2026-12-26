@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/devboy/stellwerk/internal/durable"
+	"github.com/devboy/stellwerk/internal/library"
 	"github.com/devboy/stellwerk/internal/planning"
 	"github.com/devboy/stellwerk/internal/project"
 )
@@ -19,13 +20,14 @@ import (
 // shelf owns the planning folder: workspace.json with the list, workspace.previous.json with the one before,
 // versions/<id>.json with one project each, and locked-rack.json with the real rack as it was when it was locked.
 type shelf struct {
-	dir  string
-	seen durable.Seen
+	dir     string
+	seen    durable.Seen
+	follows library.Catalog
 }
 
 // OpenPlanning keeps versions and patches in dir beside the rack.
-func OpenPlanning(dir string, rack *project.Service) *planning.Store {
-	return planning.Open(&shelf{dir: dir}, rack)
+func OpenPlanning(dir string, rack *project.Service, follows library.Catalog) *planning.Store {
+	return planning.Open(&shelf{dir: dir, follows: follows}, rack)
 }
 
 func (s *shelf) listPath() string             { return filepath.Join(s.dir, "workspace.json") }
@@ -113,7 +115,7 @@ func (s *shelf) keepPrevious(list planning.PlanningWorkspace) error {
 }
 
 func (s *shelf) CreateVersion(id string, content project.Project) error {
-	data, err := json.MarshalIndent(content.Filed(), "", "  ")
+	data, err := json.MarshalIndent(content, "", "  ")
 	if err != nil {
 		return err
 	}
@@ -126,11 +128,11 @@ func (s *shelf) Version(id string) (*project.Service, error) {
 	if _, err := os.Stat(s.versionPath(id)); err != nil {
 		return nil, err
 	}
-	return OpenProject(s.versionPath(id), "")
+	return OpenProject(s.versionPath(id), "", s.follows)
 }
 
 func (s *shelf) KeepLocked(p project.Project) error {
-	data, err := json.MarshalIndent(p.Filed(), "", "  ")
+	data, err := json.MarshalIndent(p, "", "  ")
 	if err != nil {
 		return err
 	}

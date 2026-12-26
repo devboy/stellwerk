@@ -64,7 +64,7 @@ func Write(a Archive, now time.Time) ([]byte, error) {
 	packed := func(p project.Project) (rack, error) {
 		r := rack{Modules: make([]int, 0, len(p.Definitions)), Project: p}
 		r.Project.Definitions = nil
-		for _, d := range p.Filed().Definitions {
+		for _, d := range p.Definitions {
 			data, err := json.Marshal(d)
 			if err != nil {
 				return r, err

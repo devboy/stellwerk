@@ -2,20 +2,26 @@ import type { Project } from '../generated/contracts';
 import { projectsEqual, sameContent } from '../model/preserveProjectReferences.ts';
 
 /**
+ * Whether the modules that the write changed are stored as it meant them. Those it did not change may have been brought
+ * up to date with the library on the way, and the library's that are not in use are not stored at all.
+ */
+function holdsChanges(stored: Project, target: Project, previous: Project | undefined): boolean {
+  const alike = (modules: Project['definitions'] | undefined, module: Project['definitions'][number]) =>
+    !!modules?.some(
+      other =>
+        other.id === module.id &&
+        projectsEqual({ ...target, definitions: [other] }, { ...target, definitions: [module] }),
+    );
+  const kept = new Set(stored.definitions.map(({ id }) => id));
+  return target.definitions.every(
+    module => !kept.has(module.id) || alike(previous?.definitions, module) || alike(stored.definitions, module),
+  );
+}
+
+/**
  * What became of a write whose answer did not come or said no: `applied` although the answer was lost, `refused` with
  * the stored project as it was, or `elsewhere` if someone else has changed it meanwhile.
  */
-const holdsOwn = (stored: Project, sent: Project): boolean =>
-  stored.definitions.every(
-    module =>
-      module.asShipped ||
-      sent.definitions.some(
-        ({ asShipped: _, ...other }) =>
-          other.id === module.id &&
-          projectsEqual({ ...stored, definitions: [module] }, { ...stored, definitions: [other] }),
-      ),
-  );
-
 export type Reconciled = 'applied' | 'refused' | 'elsewhere';
 
 export function reconcile({
@@ -32,7 +38,5 @@ export function reconcile({
 }): Reconciled {
   if (target && (projectsEqual(stored, target) || matches?.(stored))) return 'applied';
   if (previous && projectsEqual(stored, previous)) return 'refused';
-  // The library's modules may be stored in another form than they were sent in, or not at all; the rack's own, which
-  // the core hands out without a stamp, are stored as sent.
-  return target && sameContent(stored, target) && holdsOwn(stored, target) ? 'applied' : 'elsewhere';
+  return target && sameContent(stored, target) && holdsChanges(stored, target, previous) ? 'applied' : 'elsewhere';
 }

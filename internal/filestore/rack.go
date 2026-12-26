@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 
 	"github.com/devboy/stellwerk/internal/durable"
+	"github.com/devboy/stellwerk/internal/library"
 	"github.com/devboy/stellwerk/internal/project"
 )
 
@@ -16,15 +17,27 @@ import (
 type rackFile struct {
 	path string
 	seen durable.Seen
+	// follows is the library a rack is read with: as it stands now, while the file stays as it is until the next save.
+	follows library.Catalog
 }
 
-// OpenProject serves the rack in the file at path. A missing file starts from seed, or blank without one.
-func OpenProject(path, seed string) (*project.Service, error) {
-	file := &rackFile{path: path}
+// read is the rack that the content of the file says.
+func (f *rackFile) read(data []byte) (project.Project, error) {
+	p, err := project.DecodeJSON(data)
+	if err != nil || f.follows == nil {
+		return p, err
+	}
+	return library.Follow(p, f.follows)
+}
+
+// OpenProject serves the rack in the file at path, following the library if there is one. A missing file starts from
+// seed, or blank without one.
+func OpenProject(path, seed string, follows library.Catalog) (*project.Service, error) {
+	file := &rackFile{path: path, follows: follows}
 	file.seen.Remember(path)
 	data, err := os.ReadFile(path)
 	if err == nil {
-		p, err := project.DecodeJSON(data)
+		p, err := file.read(data)
 		if err != nil {
 			return nil, fmt.Errorf("load project: %w", err)
 		}
@@ -84,7 +97,7 @@ func (f *rackFile) Newer() (*project.Project, error) {
 	if err != nil {
 		return nil, err
 	}
-	p, err := project.DecodeJSON(data)
+	p, err := f.read(data)
 	if err != nil {
 		return nil, fmt.Errorf("the project file was replaced by something unreadable: %w", err)
 	}
@@ -93,7 +106,7 @@ func (f *rackFile) Newer() (*project.Project, error) {
 }
 
 func (f *rackFile) Write(p project.Project) (bool, error) {
-	data, err := json.MarshalIndent(p.Filed(), "", "  ")
+	data, err := json.MarshalIndent(p, "", "  ")
 	if err != nil {
 		return false, err
 	}

@@ -50,11 +50,11 @@ func newFolder(t *testing.T) folder {
 // start opens the folder as the server does, so calling it again is a restart.
 func (f folder) start(t *testing.T) *Store {
 	t.Helper()
-	rack, err := filestore.OpenProject(filepath.Join(f.dir, "project.json"), "")
+	rack, err := filestore.OpenProject(filepath.Join(f.dir, "project.json"), "", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
-	return filestore.OpenPlanning(filepath.Join(f.dir, "planning"), rack)
+	return filestore.OpenPlanning(filepath.Join(f.dir, "planning"), rack, nil)
 }
 
 func (f folder) read(t *testing.T, name string) string {
@@ -163,7 +163,7 @@ func TestARealRackChangedByAnotherProgramIsNoticed(t *testing.T) {
 	if differs() {
 		t.Fatal("reported without a change")
 	}
-	older, _ := filestore.OpenProject(filepath.Join(f.dir, "project.json"), "")
+	older, _ := filestore.OpenProject(filepath.Join(f.dir, "project.json"), "", nil)
 	p, _, _, _ := older.Snapshot()
 	p.Patch.Connections = []project.Connection{}
 	if err := save(older, p); err != nil {
@@ -354,7 +354,7 @@ func TestLockingAndSavingOnTwoServersNeverBothWin(t *testing.T) {
 func TestExportKnowsWhatAnotherProgramSaved(t *testing.T) {
 	f := newFolder(t)
 	s := f.start(t)
-	other, _ := filestore.OpenProject(filepath.Join(f.dir, "project.json"), "")
+	other, _ := filestore.OpenProject(filepath.Join(f.dir, "project.json"), "", nil)
 	p, _, _, _ := other.Snapshot()
 	p.Name = "By another program"
 	if err := save(other, p); err != nil {

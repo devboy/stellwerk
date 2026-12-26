@@ -38,7 +38,11 @@ func main() {
 			log.Fatal(err)
 		}
 	}
-	rack, err := filestore.OpenProject(*data, *seed)
+	published, err := shipped.Library()
+	if err != nil {
+		log.Fatal(err)
+	}
+	rack, err := filestore.OpenProject(*data, *seed, published)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -60,10 +64,6 @@ func main() {
 	}
 	displays := newDisplays(*cacheDir, store)
 	pages := share.NewPages(filepath.Join(filepath.Dir(dataPath), "shared"))
-	published, err := shipped.Library()
-	if err != nil {
-		log.Fatal(err)
-	}
 	api := newAPI(filepath.Dir(dataPath), rack, app.Ports{Pictures: store, Pages: pages, Library: published})
 	handler := guard(withSharing(newRouter(api, store, displays, webRoot), pages.Viewer()))
 	log.Printf("Stellwerk listening on http://%s", *addr)
@@ -113,7 +113,7 @@ func newDisplays(cacheDir string, store *panelasset.Store) *panelasset.Displays 
 
 // newAPI serves the contract over the files of the data folder, which add the rack and its versions to the ports.
 func newAPI(dataDir string, rack *project.Service, ports app.Ports) http.Handler {
-	versions := filestore.OpenPlanning(filepath.Join(dataDir, "planning"), rack)
+	versions := filestore.OpenPlanning(filepath.Join(dataDir, "planning"), rack, ports.Library)
 	ports.Versions = versions
 	ports.Rack = func(id string) (app.Rack, error) {
 		if id == "" {

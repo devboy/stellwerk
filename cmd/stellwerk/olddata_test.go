@@ -97,7 +97,7 @@ func TestAnOlderDataFolderKeepsItsRacksAndOffersTheWholeLibrary(t *testing.T) {
 	}
 	dir := t.TempDir()
 	path := filepath.Join(dir, "project.json")
-	old := oldProject(t, modules).Filed()
+	old := oldProject(t, modules)
 	content, err := json.MarshalIndent(old, "", "  ")
 	if err != nil {
 		t.Fatal(err)
@@ -106,11 +106,11 @@ func TestAnOlderDataFolderKeepsItsRacksAndOffersTheWholeLibrary(t *testing.T) {
 		t.Fatal(err)
 	}
 	// A variation beside it, stored the old way too.
-	seed, err := filestore.OpenProject(path, "")
+	seed, err := filestore.OpenProject(path, "", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
-	planner := filestore.OpenPlanning(filepath.Join(dir, "planning"), seed)
+	planner := filestore.OpenPlanning(filepath.Join(dir, "planning"), seed, nil)
 	_, revision, err := planner.Snapshot()
 	if err != nil {
 		t.Fatal(err)
@@ -122,7 +122,7 @@ func TestAnOlderDataFolderKeepsItsRacksAndOffersTheWholeLibrary(t *testing.T) {
 	version := list.Versions[1].ID
 
 	start := func() http.Handler {
-		rack, err := filestore.OpenProject(path, "")
+		rack, err := filestore.OpenProject(path, "", modules)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -160,11 +160,11 @@ func TestAnOlderDataFolderKeepsItsRacksAndOffersTheWholeLibrary(t *testing.T) {
 			for _, d := range p.Definitions {
 				held[d.ID] = d
 			}
-			// What is used, and what is the user's, as the file has it; the unused copy of an earlier form is the library's.
+			// What is the user's, as the file has it. Of the library's, only what is used, as the library has it now.
 			if got := slices.Sorted(maps.Keys(held)); !slices.Equal(got, []string{pamelas, maths, own}) {
 				t.Fatalf("%s holds %v", at, got)
 			}
-			same(t, at+" used earlier form", held[pamelas], old.Definitions[1])
+			same(t, at+" used earlier form", held[pamelas], modules[slices.IndexFunc(modules, func(d project.Definition) bool { return d.ID == pamelas })])
 			same(t, at+" edited", held[maths], old.Definitions[2])
 			same(t, at+" own", held[own], old.Definitions[3])
 		}

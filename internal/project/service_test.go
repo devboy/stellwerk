@@ -5,6 +5,8 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"slices"
+	"strings"
 	"testing"
 
 	"github.com/devboy/stellwerk/internal/filestore"
@@ -23,7 +25,7 @@ func save(s *Service, p Project) error {
 
 func TestServiceClassifiesInvalidAndStorageErrors(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "project.json")
-	s, err := filestore.OpenProject(path, "")
+	s, err := filestore.OpenProject(path, "", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -52,7 +54,7 @@ func TestServiceClassifiesInvalidAndStorageErrors(t *testing.T) {
 }
 
 func TestConditionalServiceWritesRejectStaleRevision(t *testing.T) {
-	s, err := filestore.OpenProject(filepath.Join(t.TempDir(), "project.json"), "")
+	s, err := filestore.OpenProject(filepath.Join(t.TempDir(), "project.json"), "", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -91,7 +93,7 @@ func TestSaveMayMakeAnOverFullRowLessFull(t *testing.T) {
 	if err := os.WriteFile(seed, data, 0o600); err != nil {
 		t.Fatal(err)
 	}
-	s, err := filestore.OpenProject(filepath.Join(t.TempDir(), "project.json"), seed)
+	s, err := filestore.OpenProject(filepath.Join(t.TempDir(), "project.json"), seed, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -108,5 +110,43 @@ func TestSaveMayMakeAnOverFullRowLessFull(t *testing.T) {
 	more.Case.Placements = append(append([]Placement(nil), p.Case.Placements...), Placement{InstanceID: "osc3", RowID: "row", XHP: 16})
 	if err := save(s, more); err == nil {
 		t.Fatal("making an over-full row fuller was accepted")
+	}
+}
+
+// The library made a module wider while two of them stood side by side: a step of the history from then is still taken.
+func TestAnOverlapThatOnlyTheLibrarysNewFormBringsIsTakenOnWithItsWarning(t *testing.T) {
+	s, err := filestore.OpenProject(filepath.Join(t.TempDir(), "project.json"), "", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	apart := Fixture()
+	apart.Instances[1].Status, apart.Case.Placements = "off-rack", apart.Case.Placements[:1]
+	if err := save(s, apart); err != nil {
+		t.Fatal(err)
+	}
+	_, _, revision, err := s.Snapshot()
+	if err != nil {
+		t.Fatal(err)
+	}
+	sent := Fixture() // two 4 HP modules
+	sent.Case.Placements[1].XHP = sent.Definitions[0].HP
+	wider := sent
+	wider.Definitions = slices.Clone(sent.Definitions)
+	wider.Definitions[0].HP++
+	warnings, revision, err := s.SaveAdapted(wider, sent, revision, nil)
+	if err != nil || !slices.ContainsFunc(warnings, func(w string) bool { return strings.Contains(w, "overlap") }) {
+		t.Fatalf("%v, warnings %v", err, warnings)
+	}
+	// What has been taken on is where the rack stands now, so work goes on.
+	wider.Name = "going on"
+	if _, revision, err = s.SaveIfMatch(wider, revision); err != nil {
+		t.Fatal(err)
+	}
+	// An overlap of one's own making is refused as before.
+	worse := wider
+	worse.Case.Placements = slices.Clone(wider.Case.Placements)
+	worse.Case.Placements[1].XHP = 0
+	if _, _, err := s.SaveIfMatch(worse, revision); err == nil {
+		t.Fatal("a worse overlap was accepted")
 	}
 }

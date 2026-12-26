@@ -182,9 +182,6 @@ type Control struct {
 }
 
 type Definition struct {
-	// AsShipped is the form in which the library handed this module out; internal/library reads it. It is not written into
-	// files, which older versions of the app have to go on reading.
-	AsShipped     string  `json:"asShipped,omitempty" yaml:"-"`
 	ID            string  `json:"id" yaml:"id"`
 	Manufacturer  string  `json:"manufacturer" yaml:"manufacturer"`
 	Model         string  `json:"model" yaml:"model"`

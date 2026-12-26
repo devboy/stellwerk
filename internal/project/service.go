@@ -56,7 +56,7 @@ func NewService(storage Storage, current Project) *Service {
 // adopt makes this the present content.
 func (s *Service) adopt(p Project) {
 	// The revision is the strong opaque ETag of the canonical snapshot.
-	data, _ := json.Marshal(p.Filed())
+	data, _ := json.Marshal(p)
 	sum := sha256.Sum256(data)
 	s.current, s.revision, s.issues = p, `"`+hex.EncodeToString(sum[:])+`"`, Issues(p)
 }
@@ -182,16 +182,33 @@ type Allowed func(current, next Project) error
 
 // SaveIfAllowed is SaveIfMatch with one more condition.
 func (s *Service) SaveIfAllowed(p Project, etag string, allowed Allowed) ([]string, string, error) {
+	return s.SaveAdapted(p, p, etag, allowed)
+}
+
+// SaveAdapted is SaveIfAllowed for a content whose modules were brought up to date on the way: sent is it as it came.
+// A placement defect that only the new forms of the modules bring is not the writer's: it is taken on with its warning,
+// as when a rack is read.
+func (s *Service) SaveAdapted(p, sent Project, etag string, allowed Allowed) ([]string, string, error) {
+	adopt := s.adopt
 	return s.change(p, func() ([]string, error) {
 		warnings, err := s.judged(p, etag, allowed)
 		if err != nil {
 			return nil, err
 		}
 		if issue, worse := worsened(s.baseline, Issues(p)); worse {
-			return nil, &InvalidProjectError{Err: fmt.Errorf("new or worsened rack placement issue: %s", issue.Key)}
+			if _, err := Validate(sent); err != nil || s.worse(sent) {
+				return nil, &InvalidProjectError{Err: fmt.Errorf("new or worsened rack placement issue: %s", issue.Key)}
+			}
+			adopt = s.takeOver
 		}
 		return warnings, nil
-	}, s.adopt)
+	}, func(written Project) { adopt(written) })
+}
+
+// worse reports whether a content has a defect that the rack did not have when it was taken over.
+func (s *Service) worse(p Project) bool {
+	_, worse := worsened(s.baseline, Issues(p))
+	return worse
 }
 
 // Replace puts another project in the place of this one, whatever it was, as when everything is opened from a file.

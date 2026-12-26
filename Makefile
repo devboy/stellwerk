@@ -38,6 +38,7 @@ check-format: web/node_modules
 
 format: web/node_modules
 	$(PRETTIER) --write
+	go run ./cmd/earlierforms
 
 build: web/node_modules
 	npm --prefix web run build
