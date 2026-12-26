@@ -87,7 +87,8 @@ export function createSession(racks: Racks, histories: Histories) {
       const rack = wanted?.rack;
       const [current, stored] = await Promise.all([racks.loadRack({ rack }), histories.read(rack)]);
       // A history also belongs to a rack that says the same, such as one kept before racks left the library out.
-      const kept = stored && (stored.etag === current.revision || sameRack(stored.project, current.project)) ? stored : null;
+      const kept =
+        stored && (stored.etag === current.revision || sameRack(stored.project, current.project)) ? stored : null;
       set({
         snapshot: kept ? preserveProjectReferences(kept.project, current) : current,
         document: wanted,

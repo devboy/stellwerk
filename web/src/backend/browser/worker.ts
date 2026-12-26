@@ -7,9 +7,7 @@ import { browserServer, type Core, type Kept } from './server.ts';
 import { indexedStorage } from './storage.ts';
 
 export type ToWorker =
-  | { base: string }
-  | { warm: readonly string[] }
-  | { id: number; operation: OperationName; request: object };
+  { base: string } | { warm: readonly string[] } | { id: number; operation: OperationName; request: object };
 export type FromWorker = { id: number } & ({ answer: unknown } | { error: ContractError });
 
 let base = '';

@@ -134,9 +134,7 @@ export function LibraryOverlay({
           }}
         />
       ) : (
-        page === 'new' && (
-          <NewModule definitions={listed} disabled={disabled} onCreate={next => void create(next)} />
-        )
+        page === 'new' && <NewModule definitions={listed} disabled={disabled} onCreate={next => void create(next)} />
       )}
       <div hidden={!!definition || page !== 'grid'}>
         <LibraryGrid

@@ -27,8 +27,7 @@ export function useStretch(
     const top = element.scrollTop - start(),
       seen = element.clientHeight;
     // While it is hidden it has no height, and nothing needs to change.
-    if (seen)
-      setView(before => (before.top === top && before.height === seen ? before : { top, height: seen }));
+    if (seen) setView(before => (before.top === top && before.height === seen ? before : { top, height: seen }));
   }, [box, list]);
   useLayoutEffect(() => {
     const element = box.current;

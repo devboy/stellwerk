@@ -10,11 +10,7 @@ type Loaded = {
 };
 type Go = { importObject: WebAssembly.Imports; run(instance: WebAssembly.Instance): Promise<void> };
 
-export async function loadCore(
-  base: string,
-  get: (name: string) => Promise<Response>,
-  shelf: Shelf,
-): Promise<Core> {
+export async function loadCore(base: string, get: (name: string) => Promise<Response>, shelf: Shelf): Promise<Core> {
   await import(/* @vite-ignore */ new URL('wasm_exec.js', base).href);
   const scope = globalThis as unknown as { Go: new () => Go; stellwerkCore: Loaded },
     go = new scope.Go();

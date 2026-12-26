@@ -50,10 +50,7 @@ function foundModules(
 }
 
 /** A module as it stands in front of the rack: in full as the rack or the library has it, or else as it is listed. */
-function drawnFrom(
-  held: readonly Definition[],
-  listed: ReadonlyMap<string, Definition>,
-): FoundModules['drawn'] {
+function drawnFrom(held: readonly Definition[], listed: ReadonlyMap<string, Definition>): FoundModules['drawn'] {
   return ({ definitionId, variant }) => {
     const definition = moduleInFull(held, definitionId) ?? listed.get(definitionId);
     return definition && withPanel(definition, variant);

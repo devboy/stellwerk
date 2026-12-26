@@ -1,10 +1,13 @@
 package library_test
 
 import (
+	"encoding/json"
+	"os"
 	"slices"
 	"strings"
 	"testing"
 
+	"github.com/devboy/stellwerk/data"
 	"github.com/devboy/stellwerk/internal/library"
 	"github.com/devboy/stellwerk/internal/project"
 )
@@ -93,5 +96,34 @@ func TestARackCarriesWhatItUsesAndWhatIsItsOwn(t *testing.T) {
 	}
 	if got := light(library.Library{}); !slices.Equal(got, []string{"a", "b", "unused"}) {
 		t.Fatalf("an own module was dropped: %v", got)
+	}
+}
+
+// A data file from before racks left the library out holds a copy of every module as it was shipped then.
+func TestAnUnusedCopyOfAnEarlierFormGivesWayToTheLibrary(t *testing.T) {
+	content, err := os.ReadFile("testdata/rene-earlier.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var copied project.Definition
+	if err := json.Unmarshal(content, &copied); err != nil {
+		t.Fatal(err)
+	}
+	shipped, err := data.Library()
+	if err != nil {
+		t.Fatal(err)
+	}
+	edited := copied
+	edited.Model = "René, as I call it"
+	for _, step := range []struct {
+		held project.Definition
+		kept int
+	}{{copied, 0}, {edited, 1}} {
+		p := project.Blank()
+		p.Definitions = []project.Definition{step.held}
+		got, err := library.Carried(p, shipped)
+		if err != nil || len(got.Definitions) != step.kept {
+			t.Fatalf("%s: %d kept (%v)", step.held.Model, len(got.Definitions), err)
+		}
 	}
 }

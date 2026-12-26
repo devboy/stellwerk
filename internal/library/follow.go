@@ -30,7 +30,7 @@ func unchanged(listed, held project.Definition) bool {
 	if slices.ContainsFunc(held.Ports, kept) {
 		held.Ports = slices.DeleteFunc(slices.Clone(held.Ports), kept)
 	}
-	return same(listed, held)
+	return same(listed, held) || shippedEarlier(held)
 }
 
 // noteUnfit moves the settings that fit no control of their module any more into the module's note.

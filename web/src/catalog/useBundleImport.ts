@@ -28,8 +28,7 @@ export function useBundleImport(project: Project, onApplyBundle: ApplyBundle) {
   const [choices, setChoices] = useState<Choices>({});
   const [working, setWorking] = useState(false);
   const collisions = useMemo(
-    () =>
-      collidingDefinitionIds(preview?.definitions.map(({ definition }) => definition.id) ?? [], listed),
+    () => collidingDefinitionIds(preview?.definitions.map(({ definition }) => definition.id) ?? [], listed),
     [preview, listed],
   );
 

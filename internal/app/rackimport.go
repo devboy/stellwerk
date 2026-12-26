@@ -2,6 +2,7 @@ package app
 
 import (
 	"context"
+	"slices"
 
 	makers "github.com/devboy/stellwerk/data/library"
 	"github.com/devboy/stellwerk/internal/contract"
@@ -27,6 +28,17 @@ func (a App) outlines() ([]project.Definition, error) {
 
 // matching looks among the modules of the rack first, which has the user's own, and then among those of the library.
 func matching(rack, outlines []project.Definition) modulargridcsv.Matcher {
+	// A module the rack has held since before the library named others still goes by those names.
+	also := map[string][]string{}
+	for _, d := range outlines {
+		also[d.ID] = d.Aliases
+	}
+	rack = slices.Clone(rack)
+	for i := range rack {
+		if rack[i].Aliases == nil {
+			rack[i].Aliases = also[rack[i].ID]
+		}
+	}
 	return modulargridcsv.NewMatcher(modulargridcsv.KnownModules(rack, outlines), makers.Aliases)
 }
 
