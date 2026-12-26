@@ -1,0 +1,215 @@
+{
+  "variants": {
+    "oto/bim.back": {
+      "panel": "#2f3c30",
+      "ink": "#3cc7ff",
+      "accent": "#3cc7ff",
+      "black": "#1c1b19",
+      "slot": "#0e110d",
+      "soft": "#9a9c96",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "box": [10.0, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [13.97, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [17.94, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [21.91, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [25.88, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [29.85, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [53.7, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [57.66, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [61.61, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [65.56, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [69.52, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [73.47, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [77.43, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [81.39, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [85.34, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [89.3, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [93.25, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [97.21, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [101.16, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [105.12, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [109.07, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [113.03, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [116.98, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [120.94, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [124.89, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [128.84, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "box": [132.8, 4, 2.0, 7.8],
+      "fill": "$slot",
+      "radius": 0.4
+    },
+    {
+      "text": "15 VDC",
+      "at": [20.4, 19.4],
+      "cap": 2.1,
+      "rotate": 180
+    },
+    {
+      "text": "MIDI IN",
+      "at": [41.8, 12.6],
+      "cap": 2.1,
+      "rotate": 180
+    },
+    {
+      "text": "OUT R",
+      "at": [69.1, 14.7],
+      "cap": 2.1,
+      "rotate": 180
+    },
+    {
+      "text": "OUT L",
+      "at": [88.1, 14.7],
+      "cap": 2.1,
+      "rotate": 180
+    },
+    {
+      "text": "IN R",
+      "at": [107.2, 14.7],
+      "cap": 2.1,
+      "rotate": 180
+    },
+    {
+      "text": "IN L / MONO",
+      "at": [125.9, 14.7],
+      "cap": 2.1,
+      "rotate": 180
+    },
+    {
+      "ring": [20.4, 26],
+      "r": 3.9,
+      "fill": "$slot"
+    },
+    {
+      "ring": [20.4, 26],
+      "r": 2.7,
+      "weight": 0.5,
+      "color": "$soft"
+    },
+    {
+      "ring": [20.4, 26],
+      "r": 0.9,
+      "fill": "$soft"
+    }
+  ]
+}

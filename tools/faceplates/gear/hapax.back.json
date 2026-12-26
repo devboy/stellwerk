@@ -1,0 +1,238 @@
+{
+  "variants": {
+    "squarp-instruments/hapax.back": {
+      "panel": "#17181a",
+      "ink": "#9b9da1",
+      "dim": "#77797d",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "text": "4",
+      "at": [125.7, 4.4],
+      "cap": 1.8,
+      "color": "$ink",
+      "rotate": 180
+    },
+    {
+      "text": "3",
+      "at": [136.8, 4.4],
+      "cap": 1.8,
+      "color": "$ink",
+      "rotate": 180
+    },
+    {
+      "text": "2",
+      "at": [148.2, 4.4],
+      "cap": 1.8,
+      "color": "$ink",
+      "rotate": 180
+    },
+    {
+      "text": "1",
+      "at": [159.1, 4.4],
+      "cap": 1.8,
+      "color": "$ink",
+      "rotate": 180
+    },
+    {
+      "text": "4",
+      "at": [173.2, 4.4],
+      "cap": 1.8,
+      "color": "$ink",
+      "rotate": 180
+    },
+    {
+      "text": "3",
+      "at": [184.3, 4.4],
+      "cap": 1.8,
+      "color": "$ink",
+      "rotate": 180
+    },
+    {
+      "text": "2",
+      "at": [195.5, 4.4],
+      "cap": 1.8,
+      "color": "$ink",
+      "rotate": 180
+    },
+    {
+      "text": "1",
+      "at": [206.4, 4.4],
+      "cap": 1.8,
+      "color": "$ink",
+      "rotate": 180
+    },
+    {
+      "text": "2",
+      "at": [220.3, 4.4],
+      "cap": 1.8,
+      "color": "$ink",
+      "rotate": 180
+    },
+    {
+      "text": "1",
+      "at": [231.4, 4.4],
+      "cap": 1.8,
+      "color": "$ink",
+      "rotate": 180
+    },
+    {
+      "text": "D",
+      "at": [246.9, 4.4],
+      "cap": 1.8,
+      "color": "$ink",
+      "rotate": 180
+    },
+    {
+      "text": "C",
+      "at": [267.6, 4.4],
+      "cap": 1.8,
+      "color": "$ink",
+      "rotate": 180
+    },
+    {
+      "text": "B",
+      "at": [288.0, 4.4],
+      "cap": 1.8,
+      "color": "$ink",
+      "rotate": 180
+    },
+    {
+      "text": "A",
+      "at": [308.1, 4.4],
+      "cap": 1.8,
+      "color": "$ink",
+      "rotate": 180
+    },
+    {
+      "text": "B",
+      "at": [324.6, 4.4],
+      "cap": 1.8,
+      "color": "$ink",
+      "rotate": 180
+    },
+    {
+      "text": "A",
+      "at": [344.8, 4.4],
+      "cap": 1.8,
+      "color": "$ink",
+      "rotate": 180
+    },
+    {
+      "line": [
+        [121.3, 8.4],
+        [146.4, 8.4]
+      ],
+      "color": "$ink",
+      "weight": 0.3
+    },
+    {
+      "text": "gate out",
+      "at": [153.3, 8.4],
+      "cap": 1.8,
+      "color": "$ink",
+      "rotate": 180
+    },
+    {
+      "line": [
+        [168.3, 8.4],
+        [196.5, 8.4]
+      ],
+      "color": "$ink",
+      "weight": 0.3
+    },
+    {
+      "text": "cv out",
+      "at": [202.4, 8.4],
+      "cap": 1.8,
+      "color": "$ink",
+      "rotate": 180
+    },
+    {
+      "line": [
+        [215.4, 8.4],
+        [224.2, 8.4]
+      ],
+      "color": "$ink",
+      "weight": 0.3
+    },
+    {
+      "text": "cv in",
+      "at": [228.6, 8.4],
+      "cap": 1.8,
+      "color": "$ink",
+      "rotate": 180
+    },
+    {
+      "line": [
+        [242.3, 8.4],
+        [294.7, 8.4]
+      ],
+      "color": "$ink",
+      "weight": 0.3
+    },
+    {
+      "text": "midi out",
+      "at": [302.1, 8.4],
+      "cap": 1.8,
+      "color": "$ink",
+      "rotate": 180
+    },
+    {
+      "line": [
+        [319.3, 8.4],
+        [336.1, 8.4]
+      ],
+      "color": "$ink",
+      "weight": 0.3
+    },
+    {
+      "text": "midi in",
+      "at": [342.5, 8.4],
+      "cap": 1.8,
+      "color": "$ink",
+      "rotate": 180
+    },
+    {
+      "text": "switch",
+      "at": [108.3, 8.4],
+      "cap": 1.8,
+      "color": "$ink",
+      "rotate": 180
+    },
+    {
+      "box": [21.0, 20.4, 9, 10],
+      "fill": "#050506",
+      "color": "#050506",
+      "radius": 0.6
+    },
+    {
+      "ring": [25.5, 25.4],
+      "r": 2.8,
+      "color": "$dim",
+      "weight": 0.6
+    },
+    {
+      "ring": [25.5, 25.4],
+      "r": 1.0,
+      "color": "$dim",
+      "weight": 0.6
+    },
+    {
+      "box": [67.7, 28.3, 25.7, 4.2],
+      "fill": "#030304",
+      "color": "$dim",
+      "radius": 0.6
+    }
+  ]
+}

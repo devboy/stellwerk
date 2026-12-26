@@ -1,0 +1,344 @@
+{
+  "id": "oto/bam",
+  "manufacturer": "OTO Machines",
+  "model": "BAM",
+  "description": "Stereo reverb unit with 36 presets and MIDI",
+  "kind": ["effect"],
+  "size": {
+    "widthMm": 145,
+    "heightMm": 65,
+    "depthMm": 145
+  },
+  "body": {
+    "widthMm": 145,
+    "depthMm": 145,
+    "heightMm": 40.5,
+    "edgeMm": 1,
+    "feetMm": 3,
+    "color": "#2f3c30"
+  },
+  "top": {
+    "finish": "green",
+    "ports": [],
+    "controls": [
+      {
+        "id": "size",
+        "label": "Size",
+        "xMm": 31.9,
+        "yMm": 31.6,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "diameterMm": 20,
+        "color": "#1c1b19",
+        "bodyColor": "#130d0b",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#130d0b",
+        "faceShare": 0.61
+      },
+      {
+        "id": "preDelay",
+        "label": "Pre delay",
+        "xMm": 72.4,
+        "yMm": 31.6,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "diameterMm": 20,
+        "color": "#1c1b19",
+        "bodyColor": "#130d0b",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#130d0b",
+        "faceShare": 0.61
+      },
+      {
+        "id": "mix",
+        "label": "Mix",
+        "xMm": 113.0,
+        "yMm": 31.6,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 20,
+        "color": "#1c1b19",
+        "bodyColor": "#130d0b",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#130d0b",
+        "faceShare": 0.61
+      },
+      {
+        "id": "data",
+        "label": "Data",
+        "xMm": 31.9,
+        "yMm": 72.4,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "diameterMm": 20,
+        "color": "#1c1b19",
+        "bodyColor": "#130d0b",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#130d0b",
+        "faceShare": 0.61
+      },
+      {
+        "id": "reverbTime",
+        "label": "Reverb time",
+        "xMm": 72.4,
+        "yMm": 72.4,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 0,
+        "diameterMm": 20,
+        "color": "#1c1b19",
+        "bodyColor": "#130d0b",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#130d0b",
+        "faceShare": 0.61
+      },
+      {
+        "id": "damping",
+        "label": "Damping",
+        "xMm": 113.0,
+        "yMm": 72.4,
+        "kind": "knob",
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "diameterMm": 20,
+        "color": "#1c1b19",
+        "bodyColor": "#130d0b",
+        "grip": "fluted",
+        "flutes": 8,
+        "mark": "tab",
+        "markColor": "#130d0b",
+        "faceShare": 0.61
+      },
+      {
+        "id": "active",
+        "label": "Active",
+        "xMm": 21.8,
+        "yMm": 103.0,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 13,
+        "keycap": {
+          "widthMm": 13,
+          "heightMm": 13
+        },
+        "color": "#bdbcb8",
+        "bezel": "#14150f"
+      },
+      {
+        "id": "preset",
+        "label": "Preset",
+        "xMm": 123.0,
+        "yMm": 103.0,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 13,
+        "keycap": {
+          "widthMm": 13,
+          "heightMm": 13
+        },
+        "color": "#bdbcb8",
+        "bezel": "#14150f"
+      },
+      {
+        "id": "tap",
+        "label": "Tap",
+        "xMm": 21.8,
+        "yMm": 123.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 13,
+        "keycap": {
+          "widthMm": 13,
+          "heightMm": 13
+        },
+        "color": "#bdbcb8",
+        "bezel": "#14150f"
+      },
+      {
+        "id": "type",
+        "label": "Type",
+        "xMm": 42.0,
+        "yMm": 123.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 13,
+        "keycap": {
+          "widthMm": 13,
+          "heightMm": 13
+        },
+        "color": "#bdbcb8",
+        "bezel": "#14150f"
+      },
+      {
+        "id": "inGain",
+        "label": "In gain",
+        "xMm": 62.3,
+        "yMm": 123.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 13,
+        "keycap": {
+          "widthMm": 13,
+          "heightMm": 13
+        },
+        "color": "#bdbcb8",
+        "bezel": "#14150f"
+      },
+      {
+        "id": "filters",
+        "label": "Filters",
+        "xMm": 82.5,
+        "yMm": 123.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 13,
+        "keycap": {
+          "widthMm": 13,
+          "heightMm": 13
+        },
+        "color": "#bdbcb8",
+        "bezel": "#14150f"
+      },
+      {
+        "id": "chorus",
+        "label": "Chorus",
+        "xMm": 102.7,
+        "yMm": 123.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 13,
+        "keycap": {
+          "widthMm": 13,
+          "heightMm": 13
+        },
+        "color": "#bdbcb8",
+        "bezel": "#14150f"
+      },
+      {
+        "id": "freeze",
+        "label": "Freeze",
+        "xMm": 123.0,
+        "yMm": 123.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 13,
+        "keycap": {
+          "widthMm": 13,
+          "heightMm": 13
+        },
+        "color": "#bdbcb8",
+        "bezel": "#14150f"
+      }
+    ],
+    "screens": [
+      {
+        "x": 35.7,
+        "y": 96.4,
+        "width": 74.1,
+        "height": 13.8,
+        "color": "#14140f"
+      }
+    ]
+  },
+  "back": {
+    "finish": "green",
+    "ports": [
+      {
+        "id": "midiIn",
+        "label": "MIDI in",
+        "xMm": 42.0,
+        "yMm": 23.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 15.6,
+        "socket": "din-ring",
+        "color": "#14140f",
+        "turnDeg": 180
+      },
+      {
+        "id": "outR",
+        "label": "Out R",
+        "xMm": 69.5,
+        "yMm": 26.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 16.4,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#14140f"
+      },
+      {
+        "id": "outL",
+        "label": "Out L",
+        "xMm": 88.1,
+        "yMm": 26.0,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 16.4,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#14140f"
+      },
+      {
+        "id": "inR",
+        "label": "In R",
+        "xMm": 106.8,
+        "yMm": 26.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 16.4,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#14140f"
+      },
+      {
+        "id": "inL",
+        "label": "In L / mono",
+        "xMm": 125.7,
+        "yMm": 26.0,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 16.4,
+        "socket": "6.35",
+        "nut": "hex",
+        "nutColor": "#14140f"
+      }
+    ],
+    "controls": []
+  },
+  "sources": [
+    {
+      "url": "https://www.otomachines.com/product/bam",
+      "label": "Maker's product page: renders of top and back"
+    },
+    {
+      "url": "https://www.otomachines.com/wp-content/uploads/2026/04/BAM_oto_user_manual.pdf",
+      "label": "User manual: size 145 x 145 x 65 mm, connectors, controls"
+    }
+  ]
+}

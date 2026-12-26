@@ -1,0 +1,640 @@
+{
+  "id": "elektron/analog-heat",
+  "manufacturer": "Elektron",
+  "model": "Analog Heat",
+  "description": "Stereo analog distortion and filter processor",
+  "kind": ["effect", "interface"],
+  "size": {
+    "widthMm": 215,
+    "heightMm": 63,
+    "depthMm": 184
+  },
+  "body": {
+    "widthMm": 215,
+    "depthMm": 176,
+    "heightMm": 42.5,
+    "feetMm": 3.5,
+    "edgeMm": 1,
+    "color": "#17181a"
+  },
+  "top": {
+    "finish": "black",
+    "ports": [],
+    "controls": [
+      {
+        "id": "mainVolume",
+        "label": "Master volume",
+        "xMm": 15.1,
+        "yMm": 29.3,
+        "kind": "knob",
+        "diameterMm": 12.9,
+        "bodyColor": "#8b8d8f",
+        "color": "#a4a6a8",
+        "grip": "smooth",
+        "faceShare": 0.8,
+        "mark": "dot",
+        "markColor": "#f8f8f4",
+        "min": 0,
+        "max": 127,
+        "default": 0
+      },
+      {
+        "id": "navigation",
+        "label": "Preset / Data",
+        "xMm": 193.9,
+        "yMm": 35.2,
+        "kind": "encoder",
+        "diameterMm": 12.9,
+        "bodyColor": "#2b2c30",
+        "color": "#37383c",
+        "grip": "smooth",
+        "faceShare": 0.8,
+        "mark": "none"
+      },
+      {
+        "id": "dataA",
+        "label": "Data entry A",
+        "xMm": 93.3,
+        "yMm": 77.5,
+        "kind": "encoder",
+        "diameterMm": 12.9,
+        "bodyColor": "#2b2c30",
+        "color": "#37383c",
+        "grip": "smooth",
+        "faceShare": 0.8,
+        "mark": "none"
+      },
+      {
+        "id": "dataB",
+        "label": "Data entry B",
+        "xMm": 119.9,
+        "yMm": 77.5,
+        "kind": "encoder",
+        "diameterMm": 12.9,
+        "bodyColor": "#2b2c30",
+        "color": "#37383c",
+        "grip": "smooth",
+        "faceShare": 0.8,
+        "mark": "none"
+      },
+      {
+        "id": "dataC",
+        "label": "Data entry C",
+        "xMm": 146.3,
+        "yMm": 77.5,
+        "kind": "encoder",
+        "diameterMm": 12.9,
+        "bodyColor": "#2b2c30",
+        "color": "#37383c",
+        "grip": "smooth",
+        "faceShare": 0.8,
+        "mark": "none"
+      },
+      {
+        "id": "dataD",
+        "label": "Data entry D",
+        "xMm": 172.7,
+        "yMm": 77.5,
+        "kind": "encoder",
+        "diameterMm": 12.9,
+        "bodyColor": "#2b2c30",
+        "color": "#37383c",
+        "grip": "smooth",
+        "faceShare": 0.8,
+        "mark": "none"
+      },
+      {
+        "id": "low",
+        "label": "Equalizer low",
+        "xMm": 145.1,
+        "yMm": 112.7,
+        "kind": "knob",
+        "diameterMm": 12.9,
+        "bodyColor": "#8b8d8f",
+        "color": "#a4a6a8",
+        "grip": "smooth",
+        "faceShare": 0.8,
+        "mark": "dot",
+        "markColor": "#f8f8f4",
+        "min": 0,
+        "max": 127,
+        "default": 64
+      },
+      {
+        "id": "high",
+        "label": "Equalizer high",
+        "xMm": 175.4,
+        "yMm": 112.7,
+        "kind": "knob",
+        "diameterMm": 12.9,
+        "bodyColor": "#8b8d8f",
+        "color": "#a4a6a8",
+        "grip": "smooth",
+        "faceShare": 0.8,
+        "mark": "dot",
+        "markColor": "#f8f8f4",
+        "min": 0,
+        "max": 127,
+        "default": 64
+      },
+      {
+        "id": "drive",
+        "label": "Drive",
+        "xMm": 24.4,
+        "yMm": 150.9,
+        "kind": "knob",
+        "diameterMm": 12.9,
+        "bodyColor": "#8b8d8f",
+        "color": "#a4a6a8",
+        "grip": "smooth",
+        "faceShare": 0.8,
+        "mark": "dot",
+        "markColor": "#f8f8f4",
+        "min": 0,
+        "max": 127,
+        "default": 0
+      },
+      {
+        "id": "level",
+        "label": "Wet level",
+        "xMm": 54.2,
+        "yMm": 150.9,
+        "kind": "knob",
+        "diameterMm": 12.9,
+        "bodyColor": "#8b8d8f",
+        "color": "#a4a6a8",
+        "grip": "smooth",
+        "faceShare": 0.8,
+        "mark": "dot",
+        "markColor": "#f8f8f4",
+        "min": 0,
+        "max": 127,
+        "default": 100
+      },
+      {
+        "id": "mix",
+        "label": "Dry / Wet",
+        "xMm": 84.5,
+        "yMm": 150.9,
+        "kind": "knob",
+        "diameterMm": 12.9,
+        "bodyColor": "#8b8d8f",
+        "color": "#a4a6a8",
+        "grip": "smooth",
+        "faceShare": 0.8,
+        "mark": "dot",
+        "markColor": "#f8f8f4",
+        "min": 0,
+        "max": 127,
+        "default": 127
+      },
+      {
+        "id": "frequency",
+        "label": "Frequency",
+        "xMm": 129.8,
+        "yMm": 150.9,
+        "kind": "knob",
+        "diameterMm": 12.9,
+        "bodyColor": "#8b8d8f",
+        "color": "#a4a6a8",
+        "grip": "smooth",
+        "faceShare": 0.8,
+        "mark": "dot",
+        "markColor": "#f8f8f4",
+        "min": 0,
+        "max": 127,
+        "default": 127
+      },
+      {
+        "id": "resonance",
+        "label": "Resonance",
+        "xMm": 190.5,
+        "yMm": 150.9,
+        "kind": "knob",
+        "diameterMm": 12.9,
+        "bodyColor": "#8b8d8f",
+        "color": "#a4a6a8",
+        "grip": "smooth",
+        "faceShare": 0.8,
+        "mark": "dot",
+        "markColor": "#f8f8f4",
+        "min": 0,
+        "max": 127,
+        "default": 0
+      },
+      {
+        "id": "circuit",
+        "label": "Circuit selector",
+        "xMm": 53.8,
+        "yMm": 111.2,
+        "kind": "encoder",
+        "diameterMm": 31.5,
+        "bodyColor": "#8b8d8f",
+        "color": "#a4a6a8",
+        "grip": "notched",
+        "faceShare": 0.9,
+        "mark": "none",
+        "flutes": 12
+      },
+      {
+        "id": "amp",
+        "label": "Amp",
+        "xMm": 37.6,
+        "yMm": 47.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.8,
+        "keycap": {
+          "widthMm": 9.8,
+          "heightMm": 9.8,
+          "oval": true
+        },
+        "color": "#35373b",
+        "bezel": "#17181a"
+      },
+      {
+        "id": "filterEq",
+        "label": "Filter / EQ",
+        "xMm": 52.6,
+        "yMm": 47.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.8,
+        "keycap": {
+          "widthMm": 9.8,
+          "heightMm": 9.8,
+          "oval": true
+        },
+        "color": "#35373b",
+        "bezel": "#17181a"
+      },
+      {
+        "id": "env",
+        "label": "Env",
+        "xMm": 67.7,
+        "yMm": 47.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.8,
+        "keycap": {
+          "widthMm": 9.8,
+          "heightMm": 9.8,
+          "oval": true
+        },
+        "color": "#35373b",
+        "bezel": "#17181a"
+      },
+      {
+        "id": "lfo",
+        "label": "LFO",
+        "xMm": 82.7,
+        "yMm": 47.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.8,
+        "keycap": {
+          "widthMm": 9.8,
+          "heightMm": 9.8,
+          "oval": true
+        },
+        "color": "#35373b",
+        "bezel": "#17181a"
+      },
+      {
+        "id": "active",
+        "label": "Active",
+        "xMm": 15.4,
+        "yMm": 58.1,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.6,
+        "keycap": {
+          "widthMm": 9.6,
+          "heightMm": 9.6,
+          "oval": true
+        },
+        "color": "#a4a6a8",
+        "bezel": "#17181a"
+      },
+      {
+        "id": "settings",
+        "label": "Settings",
+        "xMm": 15.4,
+        "yMm": 77.8,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 7.2,
+        "keycap": {
+          "widthMm": 16.4,
+          "heightMm": 7.2,
+          "oval": true
+        },
+        "color": "#35373b",
+        "bezel": "#17181a"
+      },
+      {
+        "id": "yes",
+        "label": "Yes",
+        "xMm": 186.2,
+        "yMm": 58.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.8,
+        "keycap": {
+          "widthMm": 9.8,
+          "heightMm": 9.8,
+          "oval": true
+        },
+        "color": "#35373b",
+        "bezel": "#17181a"
+      },
+      {
+        "id": "no",
+        "label": "No",
+        "xMm": 201.4,
+        "yMm": 58.2,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.8,
+        "keycap": {
+          "widthMm": 9.8,
+          "heightMm": 9.8,
+          "oval": true
+        },
+        "color": "#35373b",
+        "bezel": "#17181a"
+      },
+      {
+        "id": "filterPrevious",
+        "label": "Filter type previous",
+        "xMm": 153.1,
+        "yMm": 150.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.6,
+        "keycap": {
+          "widthMm": 9.6,
+          "heightMm": 9.6,
+          "oval": true
+        },
+        "color": "#a4a6a8",
+        "bezel": "#17181a"
+      },
+      {
+        "id": "filterNext",
+        "label": "Filter type next",
+        "xMm": 167.1,
+        "yMm": 150.3,
+        "kind": "button",
+        "physicalType": "pushbutton",
+        "diameterMm": 9.6,
+        "keycap": {
+          "widthMm": 9.6,
+          "heightMm": 9.6,
+          "oval": true
+        },
+        "color": "#a4a6a8",
+        "bezel": "#17181a"
+      }
+    ],
+    "screens": [
+      {
+        "x": 93.9,
+        "y": 25.1,
+        "width": 78.0,
+        "height": 41.6,
+        "color": "#050506"
+      },
+      {
+        "x": 101.9,
+        "y": 38.3,
+        "width": 62.4,
+        "height": 18.3
+      }
+    ],
+    "screwHeads": [
+      {
+        "x": 9.4,
+        "y": 4.7,
+        "diameterMm": 4.6,
+        "color": "#232427",
+        "drive": "hex"
+      },
+      {
+        "x": 99.9,
+        "y": 4.7,
+        "diameterMm": 4.6,
+        "color": "#232427",
+        "drive": "hex"
+      },
+      {
+        "x": 205.6,
+        "y": 4.7,
+        "diameterMm": 4.6,
+        "color": "#232427",
+        "drive": "hex"
+      },
+      {
+        "x": 9.4,
+        "y": 171.0,
+        "diameterMm": 4.6,
+        "color": "#232427",
+        "drive": "hex"
+      },
+      {
+        "x": 107.1,
+        "y": 171.0,
+        "diameterMm": 4.6,
+        "color": "#232427",
+        "drive": "hex"
+      },
+      {
+        "x": 205.0,
+        "y": 171.0,
+        "diameterMm": 4.6,
+        "color": "#232427",
+        "drive": "hex"
+      }
+    ]
+  },
+  "back": {
+    "finish": "black",
+    "ports": [
+      {
+        "id": "controlInA",
+        "label": "Control In A",
+        "xMm": 148.2,
+        "yMm": 13.3,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 12.3,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#1c1d1f"
+      },
+      {
+        "id": "controlInB",
+        "label": "Control In B",
+        "xMm": 148.2,
+        "yMm": 29.8,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "CV",
+        "diameterMm": 12.3,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#1c1d1f"
+      },
+      {
+        "id": "inputL",
+        "label": "Input L",
+        "xMm": 165.1,
+        "yMm": 13.3,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 12.3,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#1c1d1f"
+      },
+      {
+        "id": "inputR",
+        "label": "Input R",
+        "xMm": 165.1,
+        "yMm": 29.8,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 12.3,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#1c1d1f"
+      },
+      {
+        "id": "outputL",
+        "label": "Output L",
+        "xMm": 182.2,
+        "yMm": 13.3,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 12.3,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#1c1d1f"
+      },
+      {
+        "id": "outputR",
+        "label": "Output R",
+        "xMm": 182.2,
+        "yMm": 29.8,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 12.3,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#1c1d1f"
+      },
+      {
+        "id": "headphones",
+        "label": "Headphones",
+        "xMm": 199.1,
+        "yMm": 29.8,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "audio",
+        "diameterMm": 12.3,
+        "socket": "6.35",
+        "nut": "round",
+        "nutColor": "#1c1d1f"
+      },
+      {
+        "id": "midiThru",
+        "label": "MIDI Thru / Sync B",
+        "xMm": 85.2,
+        "yMm": 26.6,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 15.4,
+        "socket": "din-ring",
+        "color": "#1c1d1f"
+      },
+      {
+        "id": "midiOut",
+        "label": "MIDI Out / Sync A",
+        "xMm": 105.4,
+        "yMm": 26.6,
+        "direction": "out",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 15.4,
+        "socket": "din-ring",
+        "color": "#1c1d1f"
+      },
+      {
+        "id": "midiIn",
+        "label": "MIDI In",
+        "xMm": 125.3,
+        "yMm": 26.6,
+        "direction": "in",
+        "physicalType": "jack",
+        "signal": "MIDI",
+        "diameterMm": 15.4,
+        "socket": "din-ring",
+        "color": "#1c1d1f"
+      },
+      {
+        "id": "usb",
+        "label": "USB",
+        "xMm": 63.4,
+        "yMm": 31.4,
+        "direction": "both",
+        "physicalType": "jack",
+        "signal": "USB / MIDI",
+        "diameterMm": 12.4,
+        "socket": "usb-b"
+      }
+    ],
+    "controls": [
+      {
+        "id": "power",
+        "label": "Power",
+        "xMm": 22.2,
+        "yMm": 31.7,
+        "kind": "switch",
+        "physicalType": "toggle",
+        "axis": "horizontal",
+        "options": ["on", "off"],
+        "default": "off",
+        "diameterMm": 11.5,
+        "keycap": {
+          "widthMm": 18.4,
+          "heightMm": 11.5
+        },
+        "color": "#1b1c1e"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://www.elektron.se/media/2024/09/Analog-Heat-User-Manual_ENG_OS1.21C_220202.pdf",
+      "label": "User manual of the Analog Heat (the first, its own manual beside the MKII's): p. 8 (top), p. 9 (back), technical information (W 215 x D 184 x H 63 mm, steel casing)"
+    },
+    {
+      "url": "https://web.archive.org/web/2016id_/https://www.elektron.se/wp-content/uploads/2016/09/analog-heat-top.jpg",
+      "label": "Maker's straight photo of the top, archived 2016, before there was a MKII: every place, lettering, colour"
+    },
+    {
+      "url": "https://web.archive.org/web/2016id_/https://www.elektron.se/wp-content/uploads/2016/09/analog-heat-back.jpg",
+      "label": "Maker's straight photo of the back, archived (no MKII after the name)"
+    },
+    {
+      "url": "https://web.archive.org/web/2016id_/https://www.elektron.se/wp-content/uploads/2016/09/analog-heat-side.jpg",
+      "label": "Maker's angled photo, archived (knobs, plain walls). Case 215 x 176 x 42.5 mm with 3.5 mm feet measured as for the Analog Heat +FX, whose screws and sockets lie the same"
+    }
+  ]
+}
