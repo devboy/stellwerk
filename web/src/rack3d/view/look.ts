@@ -87,15 +87,12 @@ export function createLook({
 
   const light = (situation: StageSituation) => {
     const staged = views.focusBounds();
-    return attention.show(
-      views.relight(
-        attentionFor(situation, {
-          rack: { object: model.object, bounds: model.cabinet.bounds },
-          closeUp: staged ? { object: model.object, bounds: staged } : null,
-          panelOf: id => model.panels.get(id),
-        }),
-      ),
-    );
+    const lit = attentionFor(situation, {
+      rack: { object: model.object, bounds: model.cabinet.bounds },
+      closeUp: staged ? { object: model.object, bounds: staged } : null,
+      panelOf: id => model.panels.get(id),
+    });
+    return attention.show(views.relight({ ...lit, places: [...lit.places, ...overlay.lit()] }));
   };
   const atRest = ({ dusk, ...situation }: StageSituation): StageSituation => ({
     ...situation,

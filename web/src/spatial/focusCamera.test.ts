@@ -212,7 +212,7 @@ function createScene(animations: boolean, stands: THREE.Matrix4): Scene {
       caseKey: 'case',
       rowSurface: () => null,
     } as never,
-    things: { standing: () => [{}] } as never,
+    things: { standing: () => [{ kind: 'rack' }] } as never,
     surroundings: {
       holderBounds: () =>
         new THREE.Box3(bounds.min.clone(), bounds.min.clone().addScalar(10)).applyMatrix4(rack.matrixWorld),
@@ -264,6 +264,7 @@ function createScene(animations: boolean, stands: THREE.Matrix4): Scene {
     hand() {},
     look() {},
     setActive() {},
+    deskView() {},
     resize() {},
     nudge() {},
     visit: director.visit,
