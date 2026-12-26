@@ -18,7 +18,7 @@ import { handPose } from '../handPose.ts';
 import type { HeldCable } from '../heldCable.ts';
 import type { LitJack } from '../jackLights.ts';
 import { barSolid, type Obstacle } from '../obstacles.ts';
-import { partSolids } from '../partObstacles.ts';
+import { partSolids, knobSolids } from '../partObstacles.ts';
 import type { PickPanel, Picker } from '../picker.ts';
 import { handOf } from '../pointerInput.ts';
 import type { createStackCounts } from '../stackCounts.ts';
@@ -182,7 +182,8 @@ export function createPatching({
       model.modules.collectAnchors(anchors);
       model.external.collectAnchors(anchors);
       if (desk) collectDesk(desk);
-      seats = seatCables(connections, anchors, held.shows(cableInHand) ? cableInHand : null);
+      const knobs = knobSolids(jackPanels());
+      seats = seatCables(connections, anchors, held.shows(cableInHand) ? cableInHand : null, knobs);
       const handed = held.sync({
         project,
         hand: cableInHand,
@@ -192,7 +193,7 @@ export function createPatching({
         animated: animations,
         holderPlug: stand.plug,
       });
-      if (handed) seats = seatCables(connections, anchors);
+      if (handed) seats = seatCables(connections, anchors, null, knobs);
       counts.sync(seats);
       counts.object.visible = presentation.cables === 'all';
       const inHand = held.shows(cableInHand) && cableInHand?.kind === 'replug' ? cableInHand.cableId : null;
@@ -211,7 +212,9 @@ export function createPatching({
       );
       cables.sync({
         connections,
-        seats: atHome ? seats : seatCables(connections, homeAnchors, held.shows(cableInHand) ? cableInHand : null),
+        seats: atHome
+          ? seats
+          : seatCables(connections, homeAnchors, held.shows(cableInHand) ? cableInHand : null, knobs),
         obstacles:
           atHome && handOf(props()) !== 'modules' && !resizingCase && !carried
             ? surroundings.restingObstacles()
