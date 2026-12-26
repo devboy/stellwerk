@@ -2,6 +2,7 @@
   "id": "make-noise/sto",
   "manufacturer": "Make Noise",
   "model": "STO",
+  "aliases": ["STO (Black and Gold)"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,
@@ -27,7 +28,9 @@
       "yMm": 14.57,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 17
     },
     {
       "id": "subOut",
@@ -36,7 +39,9 @@
       "yMm": 14.88,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 0
     },
     {
       "id": "sineOut",
@@ -45,7 +50,9 @@
       "yMm": 14.69,
       "direction": "out",
       "signal": "audio",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 40
     },
     {
       "id": "lin",
@@ -53,7 +60,9 @@
       "xMm": 32.9,
       "yMm": 77.04,
       "direction": "in",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 43
     },
     {
       "id": "sync",
@@ -61,7 +70,9 @@
       "xMm": 32.84,
       "yMm": 89.01,
       "direction": "in",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 35
     },
     {
       "id": "shapeCv",
@@ -70,7 +81,9 @@
       "yMm": 101.27,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 12
     },
     {
       "id": "expo",
@@ -79,7 +92,9 @@
       "yMm": 113.74,
       "direction": "in",
       "signal": "CV",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 7
     },
     {
       "id": "voct",
@@ -88,7 +103,9 @@
       "yMm": 113.74,
       "direction": "in",
       "signal": "pitch CV",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 35
     },
     {
       "id": "sgate",
@@ -97,7 +114,9 @@
       "yMm": 113.47,
       "direction": "in",
       "signal": "gate",
-      "diameterMm": 8.6
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 18
     }
   ],
   "controls": [
