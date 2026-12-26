@@ -2,10 +2,7 @@
   "id": "after-later-audio/threads-1u",
   "manufacturer": "After Later Audio",
   "model": "Threads 1U",
-  "aliases": [
-    "Threads",
-    "Yarns 1U"
-  ],
+  "aliases": ["Threads", "Yarns 1U", "Threads 1U (Yarns)"],
   "variant": "",
   "hp": 24,
   "panelHeightMm": 39.65,

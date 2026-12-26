@@ -2,6 +2,7 @@
   "id": "mosaic/multiple",
   "manufacturer": "Mosaic",
   "model": "Multiple",
+  "aliases": ["Multiplier", "Passive Multiple"],
   "variant": "",
   "hp": 14,
   "panelHeightMm": 39.65,

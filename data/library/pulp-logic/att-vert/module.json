@@ -2,13 +2,7 @@
   "id": "pulp-logic/att-vert",
   "manufacturer": "Pulp Logic",
   "model": "Att-Vert",
-  "aliases": [
-    "Att Vert",
-    "Attenuverter Tile",
-    "Att-Vert black",
-    "Att-Vert silver",
-    "Att-Vert black v2"
-  ],
+  "aliases": ["Att Vert", "Attenuverter Tile", "Att-Vert black", "Att-Vert silver", "Att-Vert black v2", "Function", "Nin", "Dual FX"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 43.18,

@@ -2,6 +2,7 @@
   "id": "mosaic/variable-delay",
   "manufacturer": "Mosaic",
   "model": "Variable Delay",
+  "aliases": ["Delay"],
   "variant": "",
   "hp": 14,
   "panelHeightMm": 39.65,

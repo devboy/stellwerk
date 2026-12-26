@@ -2,6 +2,7 @@
   "id": "mosaic/line-in",
   "manufacturer": "Mosaic",
   "model": "Line In",
+  "aliases": ["Line Input"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 39.65,

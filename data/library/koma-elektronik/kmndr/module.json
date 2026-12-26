@@ -2,6 +2,7 @@
   "id": "koma-elektronik/kmndr",
   "manufacturer": "KOMA Elektronik",
   "model": "KMNDR",
+  "aliases": ["KMNDR 1U", "KMNDR 1U Kommander"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 39.65,

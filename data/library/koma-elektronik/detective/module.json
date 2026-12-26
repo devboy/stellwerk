@@ -2,6 +2,7 @@
   "id": "koma-elektronik/detective",
   "manufacturer": "KOMA Elektronik",
   "model": "Detective",
+  "aliases": ["Detective 1U"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 39.65,

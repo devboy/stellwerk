@@ -2,12 +2,7 @@
   "id": "pulp-logic/compare",
   "manufacturer": "Pulp Logic",
   "model": "Compare",
-  "aliases": [
-    "Comp",
-    "Compare black",
-    "Analog Comparator Tile",
-    "Comparator"
-  ],
+  "aliases": ["Comp", "Compare black", "Analog Comparator Tile", "Comparator", "A-180-2v"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 43.18,

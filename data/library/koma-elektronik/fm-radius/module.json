@@ -2,6 +2,7 @@
   "id": "koma-elektronik/fm-radius",
   "manufacturer": "KOMA Elektronik",
   "model": "FM Radius",
+  "aliases": ["FM Radius 1U"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 39.65,

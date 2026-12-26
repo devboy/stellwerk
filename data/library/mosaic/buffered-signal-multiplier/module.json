@@ -2,6 +2,7 @@
   "id": "mosaic/buffered-signal-multiplier",
   "manufacturer": "Mosaic",
   "model": "Buffered Signal Multiplier",
+  "aliases": ["Buffered Mult", "Buffered Multiplier"],
   "variant": "",
   "hp": 14,
   "panelHeightMm": 39.65,

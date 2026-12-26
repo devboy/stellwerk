@@ -2,6 +2,7 @@
   "id": "tubbutec/6equencer-1u",
   "manufacturer": "Tubbutec",
   "model": "6equencer 1U (Intellijel)",
+  "aliases": ["6equencer 1U", "6equencer-1U (Intellijel 1U)"],
   "variant": "",
   "hp": 24,
   "panelHeightMm": 39.65,

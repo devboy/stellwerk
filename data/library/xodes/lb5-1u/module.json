@@ -2,6 +2,7 @@
   "id": "xodes/lb5-1u",
   "manufacturer": "XODES",
   "model": "LB5 1U",
+  "aliases": ["LB5 Logic Blocks"],
   "variant": "",
   "hp": 24,
   "panelHeightMm": 39.65,

@@ -2,6 +2,7 @@
   "id": "intellijel/usb-extender-1u",
   "manufacturer": "Intellijel",
   "model": "USB Extender 1U",
+  "aliases": ["USB Extender", "USB Micro Extender 1U"],
   "variant": "",
   "hp": 2,
   "panelHeightMm": 39.65,

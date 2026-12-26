@@ -2,10 +2,7 @@
   "id": "plum-audio/switch",
   "manufacturer": "Plum Audio",
   "model": "Switch",
-  "aliases": [
-    "Switch (Black Panel)",
-    "Switch (Silver Panel)"
-  ],
+  "aliases": ["Switch (Black Panel)", "Switch (Silver Panel)", "Black Sequencer"],
   "variant": "",
   "hp": 10,
   "panelHeightMm": 39.65,

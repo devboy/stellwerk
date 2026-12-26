@@ -2,6 +2,7 @@
   "id": "mosaic/line-out",
   "manufacturer": "Mosaic",
   "model": "Line Out",
+  "aliases": ["Line Output"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 39.65,

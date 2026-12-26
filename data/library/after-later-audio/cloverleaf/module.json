@@ -2,6 +2,7 @@
   "id": "after-later-audio/cloverleaf",
   "manufacturer": "After Later Audio",
   "model": "Cloverleaf",
+  "aliases": ["Cloverleaf 1U"],
   "variant": "",
   "hp": 14,
   "panelHeightMm": 39.65,

@@ -2,10 +2,7 @@
   "id": "after-later-audio/dvca-1u",
   "manufacturer": "After Later Audio",
   "model": "DVCA 1U",
-  "aliases": [
-    "DVCA",
-    "Dual VCA 1U"
-  ],
+  "aliases": ["DVCA", "Dual VCA 1U", "DVCA 1U (Intellijel format)", "Dual VCA (dVCA)", "Dual VCA DVCA 1U"],
   "variant": "",
   "hp": 22,
   "panelHeightMm": 39.65,

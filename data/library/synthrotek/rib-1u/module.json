@@ -2,10 +2,7 @@
   "id": "synthrotek/rib-1u",
   "manufacturer": "Synthrotek",
   "model": "RIB 1U",
-  "aliases": [
-    "RIB",
-    "Ribbon Controller Touch Interface 1U"
-  ],
+  "aliases": ["RIB", "Ribbon Controller Touch Interface 1U", "Ribbon Controller Touch Interface"],
   "variant": "",
   "hp": 24,
   "panelHeightMm": 43.18,

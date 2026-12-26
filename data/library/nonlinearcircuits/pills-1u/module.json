@@ -2,10 +2,7 @@
   "id": "nonlinearcircuits/pills-1u",
   "manufacturer": "Nonlinearcircuits",
   "model": "1U PiLLs",
-  "aliases": [
-    "PiLLs 1U",
-    "PiLL 1U"
-  ],
+  "aliases": ["PiLLs 1U", "PiLL 1U", "1U PiLLs (black panel)"],
   "variant": "",
   "hp": 12,
   "panelHeightMm": 39.65,

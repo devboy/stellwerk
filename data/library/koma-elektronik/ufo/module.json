@@ -2,6 +2,7 @@
   "id": "koma-elektronik/ufo",
   "manufacturer": "KOMA Elektronik",
   "model": "UFO",
+  "aliases": ["UFO 1U"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 39.65,

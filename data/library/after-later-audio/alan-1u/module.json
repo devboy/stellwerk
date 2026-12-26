@@ -2,9 +2,7 @@
   "id": "after-later-audio/alan-1u",
   "manufacturer": "After Later Audio",
   "model": "Alan 1U",
-  "aliases": [
-    "Turing Machine 1U"
-  ],
+  "aliases": ["Turing Machine 1U", "Alan Micro Turing Machine"],
   "variant": "",
   "hp": 21,
   "panelHeightMm": 39.65,

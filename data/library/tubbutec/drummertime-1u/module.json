@@ -2,6 +2,7 @@
   "id": "tubbutec/drummertime-1u",
   "manufacturer": "Tubbutec",
   "model": "Drummertime 1U",
+  "aliases": ["Drummertime", "Drummertime 74HP"],
   "variant": "",
   "hp": 74,
   "panelHeightMm": 39.65,

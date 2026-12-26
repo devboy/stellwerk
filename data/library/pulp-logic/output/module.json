@@ -2,11 +2,7 @@
   "id": "pulp-logic/output",
   "manufacturer": "Pulp Logic",
   "model": "Output",
-  "aliases": [
-    "Output (control)",
-    "Output (control) black",
-    "Output Control Tile"
-  ],
+  "aliases": ["Output (control)", "Output (control) black", "Output Control Tile", "Black Wavetable VCO"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 43.18,

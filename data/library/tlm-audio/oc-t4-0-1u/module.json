@@ -2,11 +2,7 @@
   "id": "tlm-audio/oc-t4-0-1u",
   "manufacturer": "TLM Audio",
   "model": "O_C T4.0 1U",
-  "aliases": [
-    "OC T4.0 1U",
-    "O_C 4.0 1U",
-    "1U Ornament & Crime T4.0"
-  ],
+  "aliases": ["OC T4.0 1U", "O_C 4.0 1U", "1U Ornament & Crime T4.0", "1U O_C T4.0", "1U Ornament & Crime with Teensy 4.0"],
   "variant": "",
   "hp": 30,
   "panelHeightMm": 39.65,

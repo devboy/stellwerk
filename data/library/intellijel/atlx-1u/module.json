@@ -2,6 +2,7 @@
   "id": "intellijel/atlx-1u",
   "manufacturer": "Intellijel",
   "model": "Atlx 1U",
+  "aliases": ["ATLX", "Atlantix Expander 1U"],
   "variant": "",
   "hp": 20,
   "panelHeightMm": 39.65,

@@ -2,11 +2,7 @@
   "id": "pulp-logic/logical-or",
   "manufacturer": "Pulp Logic",
   "model": "Logical OR",
-  "aliases": [
-    "Logical OR Gate",
-    "OR Gate",
-    "Logical OR black"
-  ],
+  "aliases": ["Logical OR Gate", "OR Gate", "Logical OR black", "Prism"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 43.18,

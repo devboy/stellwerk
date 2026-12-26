@@ -2,6 +2,7 @@
   "id": "intellijel/power-entry-1u",
   "manufacturer": "Intellijel",
   "model": "Power Entry 1U",
+  "aliases": ["PE-1"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 39.65,

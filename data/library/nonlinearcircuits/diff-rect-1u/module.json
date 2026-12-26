@@ -2,9 +2,7 @@
   "id": "nonlinearcircuits/diff-rect-1u",
   "manufacturer": "Nonlinearcircuits",
   "model": "1U Diff-Rect",
-  "aliases": [
-    "Diff-Rect 1U"
-  ],
+  "aliases": ["Diff-Rect 1U", "1U Difference Rectifier"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 39.65,

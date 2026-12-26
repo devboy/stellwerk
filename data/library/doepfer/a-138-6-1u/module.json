@@ -2,12 +2,7 @@
   "id": "doepfer/a-138-6-1u",
   "manufacturer": "Doepfer",
   "model": "A-138-6 1U",
-  "aliases": [
-    "A-138-6 (1U)",
-    "A-138-6(1U)",
-    "A-138-6",
-    "A-138-6 Mixer"
-  ],
+  "aliases": ["A-138-6 (1U)", "A-138-6(1U)", "A-138-6", "A-138-6 Mixer", "A-138-6(1U) Mixer"],
   "variant": "",
   "hp": 28,
   "panelHeightMm": 39.65,

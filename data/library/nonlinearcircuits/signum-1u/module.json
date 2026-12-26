@@ -2,9 +2,7 @@
   "id": "nonlinearcircuits/signum-1u",
   "manufacturer": "Nonlinearcircuits",
   "model": "1U Signum",
-  "aliases": [
-    "Signum 1U"
-  ],
+  "aliases": ["Signum 1U", "1U Signum (black panel)"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 39.65,
