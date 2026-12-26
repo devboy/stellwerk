@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "pioneer-dj/toraiz-sp-16.left": {
+      "panel": "#17181a",
+      "ink": "#eeeff0",
+      "black": "#0b0b0d",
+      "frame": "#2b2c30",
+      "white": "#e4e5e7",
+      "dim": "#3f6b35",
+      "off": "#3a3320",
+      "green": "#1d3f23",
+      "blue": "#1c2c55",
+      "steel": "#85878c",
+      "finish": "satin"
+    }
+  },
+  "maker": "Pioneer DJ",
+  "name": "SP-16",
+  "title": false,
+  "sign": { "at": [117, 33], "cap": 3.6, "length": 30 },
+  "type": {
+    "all": {
+      "weight": 650
+    }
+  },
+  "print": []
+}
