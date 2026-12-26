@@ -190,6 +190,7 @@
       "yMm": 91.22,
       "kind": "switch",
       "physicalType": "toggle",
+      "nutColor": "#151517",
       "options": [
         "mute",
         "on"

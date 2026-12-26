@@ -195,6 +195,7 @@
       "label": "OH LOOP",
       "xMm": 25.3,
       "yMm": 36.1,
+      "turnDeg": 53,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

@@ -184,6 +184,7 @@
       "label": "Wave shape",
       "xMm": 5.5,
       "yMm": 94.9,
+      "turnDeg": 32,
       "kind": "switch",
       "options": [
         "sine",

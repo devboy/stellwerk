@@ -127,7 +127,7 @@
       "bodyColor": "#151517",
       "grip": "scalloped",
       "flutes": 6,
-      "mark": "pip",
+      "mark": "stripe",
       "markColor": "#f2f2f0",
       "faceShare": 0.68,
       "skirt": {
@@ -147,7 +147,7 @@
       "bodyColor": "#151517",
       "grip": "scalloped",
       "flutes": 6,
-      "mark": "pip",
+      "mark": "stripe",
       "markColor": "#f2f2f0",
       "faceShare": 0.68,
       "skirt": {
@@ -167,7 +167,7 @@
       "bodyColor": "#151517",
       "grip": "scalloped",
       "flutes": 6,
-      "mark": "pip",
+      "mark": "stripe",
       "markColor": "#f2f2f0",
       "faceShare": 0.68,
       "skirt": {
@@ -187,7 +187,7 @@
       "bodyColor": "#151517",
       "grip": "scalloped",
       "flutes": 6,
-      "mark": "pip",
+      "mark": "stripe",
       "markColor": "#f2f2f0",
       "faceShare": 0.68,
       "skirt": {
@@ -210,7 +210,7 @@
       "bodyColor": "#151517",
       "grip": "scalloped",
       "flutes": 6,
-      "mark": "pip",
+      "mark": "stripe",
       "markColor": "#f2f2f0",
       "faceShare": 0.68,
       "skirt": {
@@ -233,7 +233,7 @@
       "bodyColor": "#151517",
       "grip": "scalloped",
       "flutes": 6,
-      "mark": "pip",
+      "mark": "stripe",
       "markColor": "#f2f2f0",
       "faceShare": 0.68,
       "skirt": {
@@ -249,6 +249,7 @@
       "label": "RANGE",
       "xMm": 35.6,
       "yMm": 21.6,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -264,6 +265,7 @@
       "label": "BANK",
       "xMm": 35.6,
       "yMm": 55.4,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

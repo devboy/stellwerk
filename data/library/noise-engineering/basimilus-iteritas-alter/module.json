@@ -228,6 +228,7 @@
       "label": "Bass/Alto/Treble",
       "xMm": 42.52,
       "yMm": 65.32,
+      "turnDeg": 7,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

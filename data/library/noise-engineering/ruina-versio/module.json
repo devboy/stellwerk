@@ -212,6 +212,7 @@
       "label": "UND/X/OVR",
       "xMm": 7.9,
       "yMm": 57.1,
+      "turnDeg": 60,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -228,6 +229,7 @@
       "label": "OFF/ON/TRK",
       "xMm": 7.9,
       "yMm": 66.8,
+      "turnDeg": 60,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

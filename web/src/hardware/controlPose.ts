@@ -1,12 +1,12 @@
 import type { Control, Instance } from '../generated/contracts.ts';
-import { isRound, resolveControlPhysicalType, rotarySelectorDetentCount, takesSweep } from './controlPhysicalType.ts';
+import { isRound, resolveControlPhysicalType, rotarySelectorDetentCount } from './controlPhysicalType.ts';
 
 export type WrittenValue = Instance['values'][string] | undefined;
 type Range = { low: number; high: number; /** Known for this control, and not only assumed. */ known: boolean };
 
 /** How a knob or fader without a known range is drawn: numbered like the dials on a patch sheet. */
 const DIAL: Range = { low: 0, high: 10, known: false };
-/** A knob turns from 7 to 5 o'clock, and so does a selector whose angles aren't given. Degrees clockwise from 12. */
+/** A knob or selector whose angles aren't given turns from 7 to 5 o'clock. Degrees clockwise from 12. */
 const SWEEP = { startDeg: -150, endDeg: 150 };
 
 export function rangeOf({ kind, min, max }: Control): Range | null {
@@ -41,9 +41,9 @@ export function turnAt(control: Control, value: WrittenValue): number | null {
   return way === null ? null : angleAt(control, way);
 }
 
-/** Where a pointer is drawn. With nothing to show a knob points up, and a selector rests at its first position. */
+/** Where a pointer is drawn. With nothing to show a knob rests mid-turn, and a selector at its first position. */
 export const pointerAt = (control: Control, value: WrittenValue): number =>
-  turnAt(control, value) ?? (takesSweep(control) ? angleAt(control, 0) : 0);
+  turnAt(control, value) ?? angleAt(control, resolveControlPhysicalType(control) === 'rotary-selector' ? 0 : 0.5);
 
 /** The angles of the marks of a selector's positions, one each. Empty for everything else. */
 export function detentAngles(control: Control): number[] {

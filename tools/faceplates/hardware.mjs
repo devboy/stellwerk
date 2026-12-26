@@ -318,6 +318,28 @@ function usb({ x, y, d, socket }) {
   ].join('');
 }
 
+/** A bayonet socket: a metal barrel with its two studs, a white insulator and the hole for the pin. */
+function bnc({ x, y, d, turn: turned = 0 }) {
+  const r = d / 2;
+  const studs = [turned - 90, turned + 90].map(angle =>
+    circle(...around([x, y], r * 0.72, angle), r * 0.16, {
+      fill: 'url(#nickel)',
+      stroke: '#2e3134',
+      'stroke-width': 0.14,
+    }),
+  );
+  return [
+    shadow(x, y, r, 1.2),
+    hexNut(x, y, r, 8),
+    ...studs,
+    circle(x, y, r * 0.66, { fill: 'url(#nickel)', stroke: '#3c3f42', 'stroke-width': 0.18 }),
+    circle(x, y, r * 0.54, { fill: 'url(#nickel-inner)' }),
+    circle(x, y, r * 0.44, { fill: '#e9e9e6' }),
+    circle(x, y, r * 0.44, { fill: 'url(#face)' }),
+    circle(x, y, r * 0.16, { fill: BORE, stroke: METAL.mid, 'stroke-width': r * 0.05 }),
+  ].join('');
+}
+
 const SOCKETS = {
   din: dinSocket,
   'din-ring': dinRing,
@@ -325,6 +347,7 @@ const SOCKETS = {
   xlr,
   combo: xlr,
   rca,
+  bnc,
   'usb-b': usb,
   'usb-c': usb,
 };
@@ -496,7 +519,7 @@ function pointer({ x, y, d, turn = 0, mark = 'line', markColor, body }, face, ca
   if (mark === 'none' || mark === 'ridge') return '';
   // A tab lies on the grip, from the edge of the face to the rim.
   const angle = (turn * 180) / Math.PI,
-    ink = markColor ?? markOn(mark === 'tab' ? body : cap);
+    ink = markColor ?? markOn(mark === 'tab' || mark === 'stripe' ? body : cap);
   // A lug: a small eye that stands out from the rim.
   if (mark === 'lug') {
     const [lx, ly] = around([x, y], d * 0.5, angle),
@@ -511,6 +534,13 @@ function pointer({ x, y, d, turn = 0, mark = 'line', markColor, body }, face, ca
       stroke: ink,
       'stroke-width': d * 0.18,
       'stroke-linejoin': 'round',
+    });
+  // A thin line on the grip and skirt, from the face to the rim.
+  if (mark === 'stripe')
+    return path(`M${spots([around([x, y], face, angle), around([x, y], d * 0.48, angle)])}`, {
+      stroke: ink,
+      'stroke-width': Math.max(0.35, face * 0.13),
+      'stroke-linecap': 'round',
     });
   // A dot on the grip, outside the face.
   if (mark === 'pip') return circle(...around([x, y], (face + d / 2) / 2, angle), d * 0.05, { fill: ink });
@@ -753,7 +783,7 @@ function rocker({ x, y, key: [width, height], lean, color = '#1d1f22', bezel = '
 
 function toggle(part) {
   if (part.key) return rocker(part);
-  const { x, y, d, lean, color, collar, angleDeg = 0, nut: kind } = part,
+  const { x, y, d, lean, color, collar, angleDeg = 0, nut: kind, nutColor, turn: turned = 18 } = part,
     r = d / 2;
   const hex = (radius, from) =>
     `M${spots(Array.from({ length: 6 }, (_, index) => around([x, y], radius, index * 60 + from)))}Z`;
@@ -764,8 +794,10 @@ function toggle(part) {
     collar ? toggleCollar({ x, y, d, collar }) : '',
     kind === 'round'
       ? circle(x, y, r * 0.98, metal) +
+        finished(disc(x, y, r * 0.98), nutColor) +
         circle(x, y, r * 0.84, { fill: 'none', stroke: 'url(#relief)', 'stroke-width': r * 0.16 })
-      : path(hex(r * 0.98, 18), { ...metal, 'stroke-linejoin': 'round' }),
+      : path(hex(r * 0.98, turned), { ...metal, 'stroke-linejoin': 'round' }) +
+        finished(hex(r * 0.98, turned), nutColor),
     circle(x, y, r * 0.66, { fill: 'url(#nickel-inner)', stroke: METAL.edge, 'stroke-width': 0.16 }),
     circle(x, y, r * 0.4, { fill: '#2b2e31' }),
     // The lever's shadow, its shaft and the ball at its end.
@@ -1139,8 +1171,33 @@ export function drawFlat(part) {
 export const drawCapTop = ({ x, y, key: [width, height], color, cap }) =>
   rect(x - width / 2, y - height / 2, width, height, { rx: 0.6, fill: color ?? cap });
 
-/** A lamp, round or a bar `w` wide and `h` high. */
-export function drawLed({ x, y, d = 2.6, w, h, color, lit }) {
+/** What a lamp is, seen from the front, by its `shape`; a round dome without one. */
+const LAMP_OUTLINES = {
+  diamond: (x, y, r, attributes) =>
+    path(`M${x} ${y - r * 1.25}L${x + r * 1.25} ${y}L${x} ${y + r * 1.25}L${x - r * 1.25} ${y}Z`, attributes),
+  square: (x, y, r, attributes) => rect(x - r, y - r, r * 2, r * 2, { rx: r * 0.2, ...attributes }),
+};
+
+/** Every `shape` a lamp may have. */
+export const LAMP_SHAPES = ['lens', ...Object.keys(LAMP_OUTLINES)];
+
+/** The rings moulded into a clear lens. */
+const lensRings = (x, y, r) =>
+  [0.82, 0.6, 0.38, 0.16]
+    .map(
+      share =>
+        circle(x, y, r * share, { fill: 'none', stroke: '#000', 'stroke-opacity': 0.28, 'stroke-width': r * 0.06 }) +
+        circle(x, y, r * (share - 0.07), {
+          fill: 'none',
+          stroke: '#fff',
+          'stroke-opacity': 0.6,
+          'stroke-width': r * 0.05,
+        }),
+    )
+    .join('');
+
+/** A lamp of diameter `d`, or a bar `w` wide and `h` high. */
+export function drawLed({ x, y, d = 2.6, w, h, color, lit, shape }) {
   if (w)
     return [
       lit ? rect(x - w / 2 - 0.5, y - h / 2 - 0.5, w + 1, h + 1, { rx: 0.7, fill: color, 'fill-opacity': 0.28 }) : '',
@@ -1148,16 +1205,18 @@ export function drawLed({ x, y, d = 2.6, w, h, color, lit }) {
       rect(x - w / 2, y - h / 2, w, h, { rx: 0.25, fill: color }),
       rect(x - w / 2, y - h / 2, w, h, { rx: 0.25, fill: 'url(#gloss)' }),
     ].join('');
-  const r = d / 2;
+  const r = d / 2,
+    outline = LAMP_OUTLINES[shape] ?? circle;
   return [
     lit
-      ? circle(x, y, r * 1.75, { fill: color, 'fill-opacity': 0.16 }) +
-        circle(x, y, r * 1.35, { fill: color, 'fill-opacity': 0.28 })
+      ? outline(x, y, r * 1.75, { fill: color, 'fill-opacity': 0.16 }) +
+        outline(x, y, r * 1.35, { fill: color, 'fill-opacity': 0.28 })
       : '',
-    circle(x, y, r * 1.2, { fill: '#000', 'fill-opacity': 0.42 }),
-    circle(x, y, r, { fill: color }),
-    circle(x, y, r, { fill: 'url(#face)' }),
-    circle(x, y, r, { fill: 'url(#gloss)' }),
+    outline(x, y, r * 1.2, { fill: '#000', 'fill-opacity': 0.42 }),
+    outline(x, y, r, { fill: color }),
+    outline(x, y, r, { fill: 'url(#face)' }),
+    shape === 'lens' ? lensRings(x, y, r) : '',
+    outline(x, y, r, { fill: 'url(#gloss)' }),
     circle(x - r * 0.3, y - r * 0.33, r * 0.2, { fill: '#fff', 'fill-opacity': 0.8 }),
   ].join('');
 }

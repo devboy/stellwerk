@@ -125,6 +125,7 @@
       "label": "RESONANCE MODE",
       "xMm": 11.06,
       "yMm": 59.58,
+      "turnDeg": 46,
       "kind": "switch",
       "physicalType": "toggle",
       "axis": "horizontal",

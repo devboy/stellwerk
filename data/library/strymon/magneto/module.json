@@ -520,6 +520,7 @@
       "label": "HEADS",
       "xMm": 25.75,
       "yMm": 63.93,
+      "turnDeg": 59,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -535,6 +536,7 @@
       "label": "PAN",
       "xMm": 115.89,
       "yMm": 63.93,
+      "turnDeg": 22,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

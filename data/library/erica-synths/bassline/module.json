@@ -249,6 +249,7 @@
       "label": "VCF",
       "xMm": 11.1,
       "yMm": 97.85,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [
@@ -263,6 +264,7 @@
       "label": "WAVE",
       "xMm": 22.85,
       "yMm": 97.85,
+      "turnDeg": 30,
       "kind": "switch",
       "physicalType": "toggle",
       "options": [

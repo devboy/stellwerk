@@ -27,16 +27,17 @@ func shapeOf(c Control) string {
 }
 
 func validPortLook(p Port) bool {
-	din := p.Socket == "din" || p.Socket == "din-ring"
-	return optionalColor(p.Color) && optionalColor(p.SleeveColor) && optionalColor(p.NutColor) && (p.SleeveColor == "" && p.NutColor == "" || !din) &&
+	// A socket with a shell of its own has no nut to colour and no sleeve.
+	own := p.Socket == "din" || p.Socket == "din-ring" || p.Socket == "bnc"
+	return optionalColor(p.Color) && optionalColor(p.SleeveColor) && optionalColor(p.NutColor) && (p.SleeveColor == "" && p.NutColor == "" || !own) &&
 		slices.Contains(portNuts, p.Nut) && slices.Contains(sockets, p.Socket) &&
 		finite(p.TurnDeg) && p.TurnDeg >= -360 && p.TurnDeg <= 360
 }
 
 var (
 	grips    = []string{"", "knurled", "fluted", "scalloped", "notched", "keyed", "lobed", "smooth", "beak", "faceted", "bar", "ball", "lit", "rounded", "crossfader", "stick", "pad"}
-	marks    = []string{"", "line", "dot", "pip", "tab", "bar", "ridge", "lug", "triangle", "none"}
-	sockets  = []string{"", "din", "din-ring", "6.35", "rca", "xlr", "combo", "usb-b", "usb-c"}
+	marks    = []string{"", "line", "dot", "pip", "tab", "stripe", "bar", "ridge", "lug", "triangle", "none"}
+	sockets  = []string{"", "din", "din-ring", "6.35", "rca", "xlr", "combo", "bnc", "usb-b", "usb-c"}
 	portNuts = []string{"", "hex", "slotted", "round"}
 	drives   = []string{"", "slot", "hex"}
 )
@@ -66,7 +67,7 @@ func validShape(c Control, shape string, round bool) bool {
 	if !slices.Contains(marks, c.Mark) || (c.Mark != "" || c.MarkColor != "" || c.FaceShare != 0 || c.Skirt != nil) && !round && !slotted {
 		return false
 	}
-	if !finite(c.FaceShare) || c.FaceShare < 0 || c.FaceShare > 1 || !optionalColor(c.MarkColor) || !optionalColor(c.Bezel) || !optionalColor(c.Collar) {
+	if !finite(c.FaceShare) || c.FaceShare < 0 || c.FaceShare > 1 || !optionalColor(c.MarkColor) || !optionalColor(c.Bezel) || !optionalColor(c.Collar) || !optionalColor(c.NutColor) {
 		return false
 	}
 	if s := c.Skirt; s != nil && (!round || !hexColor.MatchString(s.Color) || !optionalColor(s.Ink) || !optionalColor(s.Dot) || !s.Finish.Valid() || s.Ink != "" && (s.Dot != "" || s.Ribs != 0 || s.Finish != "") || !(s.Knob > 0 && s.Knob < 1) || s.Ribs < 0 || s.Ribs > 64 || s.Sign != "" && (s.Sign != "triangle" || s.Dot == "")) {
@@ -79,7 +80,10 @@ func validShape(c Control, shape string, round bool) bool {
 	if k := c.Keycap; k != nil && (c.Kind != KindButton && shape != "toggle" || !(k.WidthMM > 0 && k.WidthMM <= 100 && k.HeightMM > 0 && k.HeightMM <= 100) || !slices.Contains(points, k.Point) || k.Point != "" && (k.Oval || c.Kind != KindButton) || k.Flat && (shape != "touchpad" || k.Point != "" || k.Dish)) {
 		return false
 	}
-	return (c.Bezel == "" || c.Kind == KindButton) && (c.Collar == "" || shape == "toggle")
+	nut := shape == "toggle" && c.Keycap == nil
+	turned := c.TurnDeg != 0
+	return (c.Bezel == "" || c.Kind == KindButton) && (c.Collar == "" || shape == "toggle") && (c.NutColor == "" || nut) &&
+		(!turned || nut && finite(c.TurnDeg) && c.TurnDeg >= -360 && c.TurnDeg <= 360)
 }
 
 func validControlHardware(c Control) error {
@@ -108,7 +112,7 @@ func validControlHardware(c Control) error {
 	if (c.BodyColor != "" || c.BodyFinish != "") && (!round || !c.BodyFinish.Valid() || c.BodyFinish == FinishClear || c.BodyColor != "" && !hexColor.MatchString(c.BodyColor)) {
 		return fmt.Errorf("invalid knob look %s", c.ID)
 	}
-	if (c.StartDeg != nil || c.EndDeg != nil) && (shape != "rotary-selector" || !validSweep(c.StartDeg, c.EndDeg)) {
+	if (c.StartDeg != nil || c.EndDeg != nil) && (shape != "rotary-selector" && c.Kind != KindKnob || !validSweep(c.StartDeg, c.EndDeg)) {
 		return fmt.Errorf("invalid control angles %s", c.ID)
 	}
 	if !validShape(c, shape, round) {
