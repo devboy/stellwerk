@@ -40,6 +40,8 @@ const AMBIENT = {
   bias: -0.0002,
 };
 const LAYERS_PER_FRAME = 4;
+/** One full rack casts fewer shadows than this. With more, half as many layers a frame keep movements smooth, and shadows trail a little longer. */
+const MORE_THAN_A_RACK = 900;
 
 /** Low-discrepancy pair in [0, 1). Any run of consecutive ones covers the square evenly. */
 function sequence(index: number): [number, number] {
@@ -166,7 +168,8 @@ export function createRackLighting(layout: WorkspaceLayout, middle: Point3, shad
       stale = LAYER_COUNT;
     },
     update() {
-      for (let left = LAYERS_PER_FRAME; stale > 0 && left > 0; left -= 1, stale -= 1) drawNext();
+      const most = shadows.casting() > MORE_THAN_A_RACK ? LAYERS_PER_FRAME / 2 : LAYERS_PER_FRAME;
+      for (let left = most; stale > 0 && left > 0; left -= 1, stale -= 1) drawNext();
       return stale > 0;
     },
   };
