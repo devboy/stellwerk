@@ -50,17 +50,18 @@ export function useGuideSteps(
   const open = planner && { id: planner.open.id, project: workbench.project };
   const before = useVersionProject(isOpen && pair ? pair.before : null, open),
     after = useVersionProject(isOpen && pair ? pair.after : null, open);
-  const project = isOpen ? workbench.project : null;
+  const project = isOpen ? workbench.project : null,
+    wiring = isOpen ? workbench.wiring : null;
   const steps = useMemo(
     () =>
       pair
         ? before.project && after.project
           ? rebuildSteps(before.project, after.project)
           : null
-        : project
-          ? patchSteps(project)
+        : wiring
+          ? patchSteps(wiring.project, wiring.rackOf)
           : null,
-    [pair, before.project, after.project, project],
+    [pair, before.project, after.project, wiring],
   );
   const subject = pair?.after ?? planner?.open.id ?? '',
     done = useMemo(
