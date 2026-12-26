@@ -64,15 +64,15 @@ test('hangs below its ends, leaves the plug along its axis and reuses its buffer
   dispose();
 });
 
-test('handles coincident endpoints, and falls into dusk without losing its shape or becoming see-through', () => {
+test('handles coincident endpoints, and steps back by becoming see-through without losing its shape', () => {
   const { render, positions, dispose } = renderSpan(facing(0, 0, 0), facing(0, 0, 0, new THREE.Vector3(0, 1, 0)), 5);
   assertFiniteGeometry(positions);
   const before = Array.from(positions.array);
   render.style('#ffffff');
   render.emphasis(0);
   const material = (render.object.getObjectByName('cable-span') as THREE.Mesh).material as THREE.MeshPhysicalMaterial;
-  assert.equal(material.opacity, 1);
-  assert.ok(material.color.r < 0.3);
+  assert.ok(material.opacity > 0 && material.opacity < 0.5);
+  assert.equal(material.depthWrite, false);
   assert.deepEqual(Array.from(positions.array), before);
   dispose();
 });

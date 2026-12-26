@@ -36,6 +36,13 @@ export type StageLight = {
   /** The one that stands out among them. */ chosen?: string | null;
 };
 
+/**
+ * A cable that matters less right now steps back, the same way wherever and in 2D and 3D: it becomes see-through, so that
+ * jacks and their words can be read, and still shows where it goes. Its plugs keep more of themselves, as they say that a
+ * jack is taken. `light` is what is left of its colour.
+ */
+export const STEPPED_BACK = { sheath: 0.22, plug: 0.45, light: 0.7 } as const;
+
 /** Brightness of what is in the light. Slightly over the studio's own makes up for the dark around it. */
 export const LIT = {
   plain: 1,
