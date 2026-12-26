@@ -1,0 +1,63 @@
+{
+  "variants": {
+    "korg/minilogue-xd.back": {
+      "panel": "#232425",
+      "ink": "#1d130c",
+      "soft": "#b9babb",
+      "dark": "#1d1e1f",
+      "black": "#070708",
+      "wood": "#8e4a20",
+      "finish": "satin"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "print": [
+    {
+      "shape": [
+        [7.0, 6.4],
+        [492.5, 6.4],
+        [489.7, 25.6],
+        [482.1, 43.4],
+        [469.0, 69.0],
+        [28.2, 69.0],
+        [14.1, 44.3],
+        [8.5, 25.6]
+      ],
+      "fill": "$wood",
+      "radius": 1
+    },
+    {
+      "box": [84.6, 31.9, 329.9, 26.9],
+      "fill": "$dark",
+      "radius": 3
+    },
+    {
+      "ring": [97.3, 49.0],
+      "r": 4,
+      "fill": "$black"
+    },
+    {
+      "ring": [97.3, 49.0],
+      "r": 1.2,
+      "fill": "$soft"
+    },
+    {
+      "box": [112.3, 38.3, 12.7, 19.6],
+      "fill": "$black",
+      "radius": 5
+    },
+    {
+      "text": "Korg",
+      "at": [249.5, 20.4],
+      "cap": 6,
+      "weight": 700
+    }
+  ]
+}
