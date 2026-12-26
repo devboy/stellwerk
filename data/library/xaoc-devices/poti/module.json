@@ -1,0 +1,81 @@
+{
+  "id": "xaoc-devices/poti",
+  "manufacturer": "Xaoc Devices",
+  "model": "Poti",
+  "variant": "",
+  "hp": 3,
+  "panelHeightMm": 128.5,
+  "description": "Breakout panel for the first Batumi that puts its rear jumpers on three switches: what the reset inputs do and which waveform the assignable outputs deliver. It needs a Batumi and has no jacks.",
+  "does": [
+    "modulation"
+  ],
+  "passive": true,
+  "ports": [],
+  "controls": [
+    {
+      "id": "resetSync",
+      "label": "RESET / SYNC",
+      "xMm": 7.6,
+      "yMm": 31.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "SYNC",
+        "RESET"
+      ],
+      "diameterMm": 8.6,
+      "default": "SYNC"
+    },
+    {
+      "id": "asgn1",
+      "label": "ASGN 1",
+      "xMm": 7.6,
+      "yMm": 78.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 8.6,
+      "axis": "horizontal",
+      "options": [
+        "LEFT",
+        "RIGHT"
+      ],
+      "default": "RIGHT"
+    },
+    {
+      "id": "asgn2",
+      "label": "ASGN 2",
+      "xMm": 7.6,
+      "yMm": 88.4,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "diameterMm": 8.6,
+      "axis": "horizontal",
+      "options": [
+        "LEFT",
+        "RIGHT"
+      ],
+      "default": "LEFT"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20170217004142/http://xaocdevices.com:80/main/poti/",
+      "label": "Xaoc Devices Poti product page, archived copy: HP, function, no direct power"
+    },
+    {
+      "url": "https://web.archive.org/web/20151009050301/http://xaocdevices.com/manuals/xaoc_poti_manual.pdf",
+      "label": "Xaoc Devices Poti operator's manual rev. 1974/0.2, archived copy: switches and panel drawing"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

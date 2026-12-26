@@ -1,0 +1,151 @@
+{
+ "variants": {
+  "bela/gliss": {
+   "panel": "#121213",
+   "ink": "#f1f1ee",
+   "track": "#8d8873",
+   "finish": "satin",
+   "strip": "#e7ab78"
+  }
+ },
+ "maker": "BELA.IO",
+ "name": "GLISS",
+ "title": {
+  "text": "GLISS",
+  "at": [
+   10.16,
+   8.0
+  ],
+  "cap": 2.6,
+  "length": 12.0
+ },
+ "sign": {
+  "at": [
+   10.16,
+   33.8
+  ],
+  "cap": 1.7,
+  "length": 11.0
+ },
+ "screwStyle": "oval",
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "text": "OUT",
+   "at": [
+    5.3,
+    21.3
+   ],
+   "cap": 1.7,
+   "length": 4.0
+  },
+  {
+   "text": "IN",
+   "at": [
+    15.0,
+    21.3
+   ],
+   "cap": 1.7,
+   "length": 2.7
+  },
+  {
+   "box": [
+    1.36,
+    35.2,
+    17.6,
+    87.6
+   ],
+   "fill": "$strip",
+   "radius": 1.2,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     1.76,
+     49.8
+    ],
+    [
+     18.56,
+     49.8
+    ]
+   ],
+   "weight": "heavy",
+   "color": "$track",
+   "over": true
+  },
+  {
+   "line": [
+    [
+     1.76,
+     64.4
+    ],
+    [
+     18.56,
+     64.4
+    ]
+   ],
+   "weight": "heavy",
+   "color": "$track",
+   "over": true
+  },
+  {
+   "line": [
+    [
+     1.76,
+     79.0
+    ],
+    [
+     18.56,
+     79.0
+    ]
+   ],
+   "weight": "heavy",
+   "color": "$track",
+   "over": true
+  },
+  {
+   "line": [
+    [
+     1.76,
+     93.6
+    ],
+    [
+     18.56,
+     93.6
+    ]
+   ],
+   "weight": "heavy",
+   "color": "$track",
+   "over": true
+  },
+  {
+   "line": [
+    [
+     1.76,
+     108.2
+    ],
+    [
+     18.56,
+     108.2
+    ]
+   ],
+   "weight": "heavy",
+   "color": "$track",
+   "over": true
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 700
+  },
+  "title": {
+   "weight": 850
+  }
+ }
+}

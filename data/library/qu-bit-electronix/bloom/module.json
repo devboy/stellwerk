@@ -1,0 +1,512 @@
+{
+  "id": "qu-bit-electronix/bloom",
+  "manufacturer": "Qu-Bit Electronix",
+  "model": "Bloom",
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 22,
+  "description": "Three-channel step sequencer that grows variations from a short written pattern, with pitch, gate and modulation outputs per channel and MIDI out. It is useful for evolving melodies and rhythms that stay related to their seed.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 137,
+    "minus12Ma": 1,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.qubitelectronix.com/shop/p/bloom-v2",
+    "label": "Qu-Bit product page: 137 mA +12V, 1 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "rootCv",
+      "label": "root",
+      "xMm": 19.56,
+      "yMm": 14.59,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "reseed",
+      "label": "reseed",
+      "xMm": 31.45,
+      "yMm": 14.59,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "reset",
+      "label": "reset",
+      "xMm": 59.9,
+      "yMm": 14.59,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "rateCv",
+      "label": "rate",
+      "xMm": 71.7,
+      "yMm": 14.59,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "clockIn",
+      "label": "clock",
+      "xMm": 6.2,
+      "yMm": 99.52,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "branchCv",
+      "label": "branch",
+      "xMm": 17.51,
+      "yMm": 99.52,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "pathCv",
+      "label": "path",
+      "xMm": 28.74,
+      "yMm": 99.52,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "mutateCv",
+      "label": "mutate",
+      "xMm": 40.06,
+      "yMm": 99.52,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "gate1",
+      "label": "gate 1",
+      "xMm": 51.29,
+      "yMm": 99.52,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "gate2",
+      "label": "gate 2",
+      "xMm": 62.6,
+      "yMm": 99.52,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "gate3",
+      "label": "gate 3",
+      "xMm": 73.83,
+      "yMm": 99.52,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "midi",
+      "label": "MIDI",
+      "xMm": 85.15,
+      "yMm": 99.52,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "mod1",
+      "label": "mod 1",
+      "xMm": 17.51,
+      "yMm": 113.21,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "mod2",
+      "label": "mod 2",
+      "xMm": 28.74,
+      "yMm": 113.21,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "mod3",
+      "label": "mod 3",
+      "xMm": 40.06,
+      "yMm": 113.21,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "note1",
+      "label": "note 1",
+      "xMm": 51.29,
+      "yMm": 113.21,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "note2",
+      "label": "note 2",
+      "xMm": 62.6,
+      "yMm": 113.21,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "note3",
+      "label": "note 3",
+      "xMm": 73.83,
+      "yMm": 113.21,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "clockOut",
+      "label": "clock out",
+      "xMm": 85.15,
+      "yMm": 113.21,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "root",
+      "label": "root",
+      "xMm": 7.27,
+      "yMm": 14.35,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 7,
+      "color": "#1d1d20",
+      "bodyColor": "#1d1d20",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "rate",
+      "label": "rate",
+      "xMm": 84.0,
+      "yMm": 14.35,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 7,
+      "color": "#1d1d20",
+      "bodyColor": "#1d1d20",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "branch",
+      "label": "branch",
+      "xMm": 21.45,
+      "yMm": 34.84,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "path",
+      "label": "path",
+      "xMm": 45.88,
+      "yMm": 34.84,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "mutate",
+      "label": "mutate",
+      "xMm": 70.39,
+      "yMm": 34.84,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "step1",
+      "label": "step 1 (length)",
+      "xMm": 9.64,
+      "yMm": 56.98,
+      "kind": "encoder",
+      "diameterMm": 12.6,
+      "color": "#f2f2ef",
+      "bodyColor": "#222226",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "none",
+      "faceShare": 0.62
+    },
+    {
+      "id": "step2",
+      "label": "step 2 (scale)",
+      "xMm": 33.75,
+      "yMm": 56.98,
+      "kind": "encoder",
+      "diameterMm": 12.6,
+      "color": "#f2f2ef",
+      "bodyColor": "#222226",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "none",
+      "faceShare": 0.62
+    },
+    {
+      "id": "step3",
+      "label": "step 3 (order)",
+      "xMm": 57.93,
+      "yMm": 56.98,
+      "kind": "encoder",
+      "diameterMm": 12.6,
+      "color": "#f2f2ef",
+      "bodyColor": "#222226",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "none",
+      "faceShare": 0.62
+    },
+    {
+      "id": "step4",
+      "label": "step 4 (pattern)",
+      "xMm": 81.95,
+      "yMm": 56.98,
+      "kind": "encoder",
+      "diameterMm": 12.6,
+      "color": "#f2f2ef",
+      "bodyColor": "#222226",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "none",
+      "faceShare": 0.62
+    },
+    {
+      "id": "step5",
+      "label": "step 5 (ratio)",
+      "xMm": 9.64,
+      "yMm": 82.88,
+      "kind": "encoder",
+      "diameterMm": 12.6,
+      "color": "#f2f2ef",
+      "bodyColor": "#222226",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "none",
+      "faceShare": 0.62
+    },
+    {
+      "id": "step6",
+      "label": "step 6 (resize)",
+      "xMm": 33.75,
+      "yMm": 82.88,
+      "kind": "encoder",
+      "diameterMm": 12.6,
+      "color": "#f2f2ef",
+      "bodyColor": "#222226",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "none",
+      "faceShare": 0.62
+    },
+    {
+      "id": "step7",
+      "label": "step 7 (rotate)",
+      "xMm": 57.93,
+      "yMm": 82.88,
+      "kind": "encoder",
+      "diameterMm": 12.6,
+      "color": "#f2f2ef",
+      "bodyColor": "#222226",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "none",
+      "faceShare": 0.62
+    },
+    {
+      "id": "step8",
+      "label": "step 8 (ornament)",
+      "xMm": 81.95,
+      "yMm": 82.88,
+      "kind": "encoder",
+      "diameterMm": 12.6,
+      "color": "#f2f2ef",
+      "bodyColor": "#222226",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "none",
+      "faceShare": 0.62
+    },
+    {
+      "id": "knobMode",
+      "label": "knob mode",
+      "xMm": 7.59,
+      "yMm": 26.64,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "channel",
+      "label": "channel",
+      "xMm": 7.59,
+      "yMm": 35.25,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "reseedButton",
+      "label": "reseed",
+      "xMm": 40.14,
+      "yMm": 24.02,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "resetButton",
+      "label": "reset",
+      "xMm": 51.21,
+      "yMm": 24.02,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "tuneMode",
+      "label": "tune mode",
+      "xMm": 83.75,
+      "yMm": 26.64,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "page",
+      "label": "page",
+      "xMm": 83.75,
+      "yMm": 35.25,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "shift",
+      "label": "shift",
+      "xMm": 6.36,
+      "yMm": 113.13,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.qubitelectronix.com/shop/p/bloom-v2",
+      "label": "Qu-Bit product page: HP, depth, current, panel picture (v2)"
+    },
+    {
+      "url": "https://www.qubitelectronix.com/s/Bloom-v2-v1-1-1.pdf",
+      "label": "Qu-Bit Bloom v2 manual: jack and control functions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.1,
+      "y": 2.87
+    },
+    {
+      "x": 84.0,
+      "y": 2.87
+    },
+    {
+      "x": 7.1,
+      "y": 126.66
+    },
+    {
+      "x": 84.0,
+      "y": 126.66
+    }
+  ]
+}

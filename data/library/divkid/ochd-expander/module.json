@@ -1,0 +1,208 @@
+{
+  "id": "divkid/ochd-expander",
+  "manufacturer": "DivKid",
+  "model": "ochd expander",
+  "aliases": ["[ø]4^2"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "Sixteen extra outputs for the ochd, made from its eight LFOs: rectified waves, maximum and minimum pairs, cascading triggers and stepped random voltages. It does nothing alone and widens what one rate knob can move.",
+  "does": [
+    "modulation",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 5,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.instruomodular.com/product/ochd-expander/",
+    "label": "Instruo product page: +12V: 5mA, -12V: 5mA"
+  },
+  "ports": [
+    {
+      "id": "rect1",
+      "label": "f·2 1",
+      "xMm": 5.0,
+      "yMm": 14.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "color": "#bfa56a"
+    },
+    {
+      "id": "rect3",
+      "label": "f·2 3",
+      "xMm": 15.2,
+      "yMm": 17.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "color": "#bfa56a"
+    },
+    {
+      "id": "rect5",
+      "label": "f·2 5",
+      "xMm": 5.0,
+      "yMm": 27.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "color": "#bfa56a"
+    },
+    {
+      "id": "rect7",
+      "label": "f·2 7",
+      "xMm": 15.2,
+      "yMm": 30.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "color": "#bfa56a"
+    },
+    {
+      "id": "max23",
+      "label": "+ 2|3",
+      "xMm": 5.0,
+      "yMm": 41.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "color": "#bfa56a"
+    },
+    {
+      "id": "max67",
+      "label": "+ 6|7",
+      "xMm": 15.2,
+      "yMm": 45.8,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "color": "#bfa56a"
+    },
+    {
+      "id": "min23",
+      "label": "– 2|3",
+      "xMm": 5.0,
+      "yMm": 54.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "color": "#bfa56a"
+    },
+    {
+      "id": "min67",
+      "label": "– 6|7",
+      "xMm": 15.2,
+      "yMm": 58.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "color": "#bfa56a"
+    },
+    {
+      "id": "trig2",
+      "label": "TRIG 2",
+      "xMm": 5.0,
+      "yMm": 69.6,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.9,
+      "color": "#bfa56a"
+    },
+    {
+      "id": "trig4",
+      "label": "TRIG 4",
+      "xMm": 15.2,
+      "yMm": 73.6,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.9,
+      "color": "#bfa56a"
+    },
+    {
+      "id": "trig8",
+      "label": "TRIG 8",
+      "xMm": 5.0,
+      "yMm": 82.4,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.9,
+      "color": "#bfa56a"
+    },
+    {
+      "id": "trig6",
+      "label": "TRIG 6",
+      "xMm": 15.2,
+      "yMm": 86.1,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.9,
+      "color": "#bfa56a"
+    },
+    {
+      "id": "r2rA",
+      "label": "R2R 1-4",
+      "xMm": 5.0,
+      "yMm": 97.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "color": "#bfa56a"
+    },
+    {
+      "id": "r2rB",
+      "label": "R2R 5-8",
+      "xMm": 15.2,
+      "yMm": 101.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "color": "#bfa56a"
+    },
+    {
+      "id": "r2rOdd",
+      "label": "R2R odd",
+      "xMm": 5.0,
+      "yMm": 109.4,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "color": "#bfa56a"
+    },
+    {
+      "id": "r2rEven",
+      "label": "R2R even",
+      "xMm": 15.2,
+      "yMm": 113.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "color": "#bfa56a"
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.instruomodular.com/product/ochd-expander/",
+      "label": "Instruo product page: width, depth, current, front picture"
+    },
+    {
+      "url": "https://www.instruomodular.com/wp-content/uploads/2023/10/ochd-expander-Manual-web.pdf",
+      "label": "Instruo manual: the sixteen outputs and their order"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

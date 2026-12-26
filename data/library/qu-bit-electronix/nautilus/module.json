@@ -1,0 +1,425 @@
+{
+  "id": "qu-bit-electronix/nautilus",
+  "manufacturer": "Qu-Bit Electronix",
+  "model": "Nautilus",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 22,
+  "description": "Stereo delay built from several linked delay lines that can sync to a clock, with freeze, different feedback paths and a generated CV or gate output. It is useful for spacious echoes, smeared textures and self-patching.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 151,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.qubitelectronix.com/shop/p/nautilus",
+    "label": "Qu-Bit product page: 151 mA +12V, 15 mA -12V, 0 mA 5V"
+  },
+  "ports": [
+    {
+      "id": "freeze",
+      "label": "freeze",
+      "xMm": 8.44,
+      "yMm": 13.76,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "purge",
+      "label": "purge",
+      "xMm": 64.07,
+      "yMm": 13.76,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "dispersalCv",
+      "label": "dispersal",
+      "xMm": 8.53,
+      "yMm": 86.18,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "mixCv",
+      "label": "mix",
+      "xMm": 22.45,
+      "yMm": 86.18,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "clockIn",
+      "label": "clock in",
+      "xMm": 36.38,
+      "yMm": 86.18,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "chromaCv",
+      "label": "chroma",
+      "xMm": 50.22,
+      "yMm": 86.18,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "feedbackCv",
+      "label": "feedback",
+      "xMm": 64.07,
+      "yMm": 86.18,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "inLeft",
+      "label": "left in",
+      "xMm": 8.44,
+      "yMm": 99.37,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "sensorsCv",
+      "label": "sensors",
+      "xMm": 22.45,
+      "yMm": 99.37,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "sonar",
+      "label": "sonar",
+      "xMm": 36.38,
+      "yMm": 99.37,
+      "direction": "out",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "depthCv",
+      "label": "depth",
+      "xMm": 50.22,
+      "yMm": 99.37,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "outLeft",
+      "label": "left out",
+      "xMm": 63.99,
+      "yMm": 99.37,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "inRight",
+      "label": "right in",
+      "xMm": 8.44,
+      "yMm": 113.05,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "reversalCv",
+      "label": "reversal",
+      "xMm": 22.45,
+      "yMm": 113.05,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "resolutionCv",
+      "label": "resolution",
+      "xMm": 50.22,
+      "yMm": 113.05,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    },
+    {
+      "id": "outRight",
+      "label": "right out",
+      "xMm": 63.99,
+      "yMm": 113.05,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.4,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "sensors",
+      "label": "sensors",
+      "xMm": 8.12,
+      "yMm": 29.98,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "depth",
+      "label": "depth",
+      "xMm": 64.07,
+      "yMm": 29.98,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "resolution",
+      "label": "resolution",
+      "xMm": 36.38,
+      "yMm": 37.27,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.62
+    },
+    {
+      "id": "dispersal",
+      "label": "dispersal",
+      "xMm": 8.03,
+      "yMm": 54.48,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "reversal",
+      "label": "reversal",
+      "xMm": 36.38,
+      "yMm": 60.46,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "feedback",
+      "label": "feedback",
+      "xMm": 64.15,
+      "yMm": 54.64,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11,
+      "color": "#f2f2ef",
+      "bodyColor": "#2a2a2d",
+      "capFinish": "plastic",
+      "grip": "fluted",
+      "mark": "tab",
+      "markColor": "#f2f2ef",
+      "faceShare": 0.7
+    },
+    {
+      "id": "dispersalAtt",
+      "label": "dispersal CV amount",
+      "xMm": 8.44,
+      "yMm": 73.32,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#1d1d20",
+      "bodyColor": "#1d1d20",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "mix",
+      "label": "mix",
+      "xMm": 22.45,
+      "yMm": 67.26,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#1d1d20",
+      "bodyColor": "#1d1d20",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "chroma",
+      "label": "chroma",
+      "xMm": 50.31,
+      "yMm": 67.26,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.6,
+      "color": "#1d1d20",
+      "bodyColor": "#1d1d20",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "feedbackAtt",
+      "label": "feedback CV amount",
+      "xMm": 64.07,
+      "yMm": 73.32,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#1d1d20",
+      "bodyColor": "#1d1d20",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f2f2ee"
+    },
+    {
+      "id": "freezeButton",
+      "label": "freeze",
+      "xMm": 23.68,
+      "yMm": 23.92,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "delayMode",
+      "label": "delay mode",
+      "xMm": 32.12,
+      "yMm": 18.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "feedbackMode",
+      "label": "feedback mode",
+      "xMm": 40.48,
+      "yMm": 18.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "purgeButton",
+      "label": "purge",
+      "xMm": 48.91,
+      "yMm": 23.92,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    },
+    {
+      "id": "tap",
+      "label": "clock / tap",
+      "xMm": 36.3,
+      "yMm": 76.27,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#eeeeeb",
+      "bezel": "#77777a"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.qubitelectronix.com/shop/p/nautilus",
+      "label": "Qu-Bit product page: HP, depth, current, panel picture"
+    },
+    {
+      "url": "https://www.qubitelectronix.com/s/Nautilus_v1-2-1.pdf",
+      "label": "Qu-Bit manual 1.2.1: jack and control functions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 6.81,
+      "y": 3.28
+    },
+    {
+      "x": 64.89,
+      "y": 3.28
+    },
+    {
+      "x": 6.81,
+      "y": 126.32
+    },
+    {
+      "x": 64.89,
+      "y": 126.32
+    }
+  ]
+}

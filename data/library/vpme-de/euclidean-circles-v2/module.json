@@ -1,0 +1,164 @@
+{
+  "id": "vpme-de/euclidean-circles-v2",
+  "manufacturer": "vpme.de",
+  "model": "Euclidean Circles v2",
+  "aliases": ["Euclidean Circles"],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "description": "A six-channel Euclidean rhythm generator with up to sixteen steps per channel, shown on three rings of lights, plus hand-edited and chained patterns. It drives drum voices or anything else that takes triggers from one clock.",
+  "does": [
+    "sequencer"
+  ],
+  "ports": [
+    {
+      "id": "clk",
+      "label": "CLK",
+      "xMm": 6.9,
+      "yMm": 64,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "rst",
+      "label": "RST",
+      "xMm": 6.9,
+      "yMm": 75.7,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "out4",
+      "label": "Output 4",
+      "xMm": 44.1,
+      "yMm": 15.3,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "out5",
+      "label": "Output 5",
+      "xMm": 44.1,
+      "yMm": 27,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "out6",
+      "label": "Output 6",
+      "xMm": 44.1,
+      "yMm": 38.7,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "out1",
+      "label": "Output 1",
+      "xMm": 44.1,
+      "yMm": 89,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "out2",
+      "label": "Output 2",
+      "xMm": 44.1,
+      "yMm": 100.6,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.8
+    },
+    {
+      "id": "out3",
+      "label": "Output 3",
+      "xMm": 44.1,
+      "yMm": 112.4,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 8.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "encoder1",
+      "label": "1",
+      "xMm": 20.3,
+      "yMm": 26.9,
+      "kind": "encoder",
+      "diameterMm": 16,
+      "color": "#9a6ee0",
+      "bodyColor": "#4b3b8f",
+      "capFinish": "clear",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "encoder2",
+      "label": "2",
+      "xMm": 30.3,
+      "yMm": 63.8,
+      "kind": "encoder",
+      "diameterMm": 16,
+      "color": "#9a6ee0",
+      "bodyColor": "#4b3b8f",
+      "capFinish": "clear",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "encoder3",
+      "label": "3",
+      "xMm": 20.3,
+      "yMm": 101,
+      "kind": "encoder",
+      "diameterMm": 16,
+      "color": "#9a6ee0",
+      "bodyColor": "#4b3b8f",
+      "capFinish": "clear",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "fButton",
+      "label": "F",
+      "xMm": 7.8,
+      "yMm": 48.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#b8ae9a",
+      "bezel": "#e6e2d8"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://vpme.de/euclidean-circles/",
+      "label": "Maker product page: front picture, width, functions"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.8,
+      "y": 2.7
+    },
+    {
+      "x": 43.5,
+      "y": 2.7
+    },
+    {
+      "x": 7.8,
+      "y": 125.4
+    },
+    {
+      "x": 43.5,
+      "y": 125.4
+    }
+  ]
+}

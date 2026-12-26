@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
 /** The shapes that are cut or faceted around; `name/8` is one of them with that many. */
-export type CutShape = 'knobFluted' | 'knobScalloped' | 'knobNotched' | 'knobFaceted' | 'capFaceted';
+export type CutShape = 'knobKeyed' | 'knobFluted' | 'knobScalloped' | 'knobNotched' | 'knobFaceted' | 'capFaceted';
 
 /** Unit hardware shapes: diameter (or side) 1 in X/Y, standing on z = 0 and reaching z = 1. */
 export type Shape =
@@ -209,6 +209,7 @@ const BUILDERS: Record<Exclude<Shape, `${CutShape}/${number}`>, (count?: number)
   knobSmooth: () => turned(KNOB_PROFILE, 40),
   knobFluted: (count = 9) => cutKnob(count, 0.16 * shallower(9, count, 0.5)),
   knobScalloped: (count = 6) => cutKnob(count, 0.2 * shallower(6, count)),
+  knobKeyed: (count = 4) => cutKnob(count, 0.14, 12),
   knobNotched: (count = 10) => cutKnob(count, 0.1 * shallower(10, count), 0.25),
   knobFaceted: (count = 8) => turned(KNOB_PROFILE, count),
   capFaceted: (count = 8) =>

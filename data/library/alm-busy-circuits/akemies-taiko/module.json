@@ -1,0 +1,383 @@
+{
+  "id": "alm-busy-circuits/akemies-taiko",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "Akemie's Taiko",
+  "aliases": ["ALM015"],
+  "variant": "",
+  "hp": 18,
+  "panelHeightMm": 128.5,
+  "depthMm": 32,
+  "description": "Drum voice built on an original Yamaha FM sound chip, with six operator algorithms, a sweep from a start to an end pitch and accent and choke inputs. Good for FM percussion, sirens and short melodic lines.",
+  "does": [
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 70,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://assets.busycircuits.com/docs/alm015-manual.pdf",
+    "label": "Maker manual: Current Draw +12V 70ma / -12V 30ma"
+  },
+  "ports": [
+    {
+      "id": "vOctStart",
+      "label": "V/Oct Freq Start",
+      "xMm": 5.9,
+      "yMm": 20.7,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "vOctEnd",
+      "label": "V/Oct Freq End",
+      "xMm": 45.9,
+      "yMm": 20.7,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "speedCv",
+      "label": "Speed CV",
+      "xMm": 5.9,
+      "yMm": 91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "algoCv",
+      "label": "Algo CV",
+      "xMm": 19.3,
+      "yMm": 91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "release1Cv",
+      "label": "Release 1 CV",
+      "xMm": 33.3,
+      "yMm": 91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "fbCv",
+      "label": "Fb CV",
+      "xMm": 86,
+      "yMm": 91,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "trigger",
+      "label": "Trigger",
+      "xMm": 5.7,
+      "yMm": 108.9,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "accent",
+      "label": "Acc",
+      "xMm": 19.2,
+      "yMm": 108.9,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "choke",
+      "label": "Choke",
+      "xMm": 33.2,
+      "yMm": 108.9,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "release2Cv",
+      "label": "Release 2 CV",
+      "xMm": 47.4,
+      "yMm": 108.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "wavesCv",
+      "label": "Waves CV",
+      "xMm": 60.2,
+      "yMm": 108.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "ratioCv",
+      "label": "Ratio CV",
+      "xMm": 73,
+      "yMm": 108.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 85.9,
+      "yMm": 108.9,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9
+    }
+  ],
+  "controls": [
+    {
+      "id": "freqStart",
+      "label": "Freq Start",
+      "xMm": 22.7,
+      "yMm": 22.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.6,
+      "color": "#f2f3f4",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.79,
+      "skirt": {
+        "color": "#19191b",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "freqStartFine",
+      "label": "Freq Start fine",
+      "xMm": 34,
+      "yMm": 35.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.8,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f0f0f0"
+    },
+    {
+      "id": "freqEnd",
+      "label": "Freq End",
+      "xMm": 52.2,
+      "yMm": 35.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#f2f3f4",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.79
+    },
+    {
+      "id": "ratio",
+      "label": "Ratio",
+      "xMm": 73.3,
+      "yMm": 35.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#f2f3f4",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.79
+    },
+    {
+      "id": "speed",
+      "label": "Speed",
+      "xMm": 6.2,
+      "yMm": 55,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#f2f3f4",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.79
+    },
+    {
+      "id": "release1",
+      "label": "Release 1",
+      "xMm": 33.3,
+      "yMm": 55,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#f2f3f4",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.79
+    },
+    {
+      "id": "waves",
+      "label": "Waves",
+      "xMm": 60.5,
+      "yMm": 55,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#f2f3f4",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.79
+    },
+    {
+      "id": "fb",
+      "label": "Fb",
+      "xMm": 81.8,
+      "yMm": 66.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#f2f3f4",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.79
+    },
+    {
+      "id": "algo",
+      "label": "Algo",
+      "xMm": 19.3,
+      "yMm": 74.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#f2f3f4",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.79
+    },
+    {
+      "id": "release2",
+      "label": "Release 2",
+      "xMm": 47.6,
+      "yMm": 74.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 11.4,
+      "color": "#f2f3f4",
+      "bodyColor": "#19191b",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "dot",
+      "markColor": "#141416",
+      "faceShare": 0.79
+    },
+    {
+      "id": "release2Atten",
+      "label": "Release 2 CV amount",
+      "xMm": 47.4,
+      "yMm": 91,
+      "kind": "knob",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f0f0f0"
+    },
+    {
+      "id": "wavesAtten",
+      "label": "Waves CV amount",
+      "xMm": 60.2,
+      "yMm": 91,
+      "kind": "knob",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f0f0f0"
+    },
+    {
+      "id": "ratioAtten",
+      "label": "Ratio CV amount",
+      "xMm": 73.1,
+      "yMm": 91,
+      "kind": "knob",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "diameterMm": 6.8,
+      "color": "#161618",
+      "bodyColor": "#161618",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f0f0f0"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.9
+    },
+    {
+      "x": 84,
+      "y": 2.9
+    },
+    {
+      "x": 7.4,
+      "y": 125.5
+    },
+    {
+      "x": 84,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://busycircuits.com/pages/alm015",
+      "label": "ALM product page: features, size, depth, current, front photo"
+    },
+    {
+      "url": "https://assets.busycircuits.com/docs/alm015-manual.pdf",
+      "label": "ALM manual: jacks, knobs, size, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

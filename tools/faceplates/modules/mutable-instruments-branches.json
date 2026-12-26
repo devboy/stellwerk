@@ -1,0 +1,274 @@
+{
+ "variants": {
+  "mutable-instruments/branches": {
+   "panel": "#e7e6e7",
+   "ink": "#1d1d1f",
+   "grey": "#77787b",
+   "well": "#646c79",
+   "onWell": "#f4f3ee",
+   "pale": "#b9babc",
+   "rose": "#aa1f57",
+   "teal": "#00a0a8",
+   "lamp": "#dbd9d0",
+   "green": "#86c9a0",
+   "finish": "satin"
+  }
+ },
+ "maker": "Mutable",
+ "name": "Branches",
+ "type": {
+  "all": {
+   "weight": 750
+  }
+ },
+ "screwStyle": "hole",
+ "title": {
+  "at": [
+   15.2,
+   14.7
+  ],
+  "cap": 3.9,
+  "length": 19,
+  "weight": 450
+ },
+ "sign": {
+  "at": [
+   17,
+   3
+  ],
+  "cap": 1.5,
+  "length": 7.6
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 15,
+   "y": 58.75,
+   "d": 3.1,
+   "color": "$lamp"
+  },
+  {
+   "x": 15,
+   "y": 111.3,
+   "d": 3.1,
+   "color": "$lamp"
+  }
+ ],
+ "print": [
+  {
+   "dot": [
+    3.4,
+    22.2
+   ],
+   "r": 2,
+   "color": "$rose"
+  },
+  {
+   "text": "1",
+   "at": [
+    3.4,
+    22.2
+   ],
+   "cap": 2,
+   "length": 0.9,
+   "color": "$onWell"
+  },
+  {
+   "dot": [
+    3.4,
+    75.1
+   ],
+   "r": 2,
+   "color": "$teal"
+  },
+  {
+   "text": "2",
+   "at": [
+    3.4,
+    75.1
+   ],
+   "cap": 2,
+   "length": 1.6,
+   "color": "$onWell"
+  },
+  {
+   "text": "IN",
+   "at": [
+    7.1,
+    39.7
+   ],
+   "cap": 2,
+   "length": 2.6
+  },
+  {
+   "text": "p",
+   "at": [
+    22.9,
+    39.6
+   ],
+   "cap": 2.3,
+   "length": 1.7,
+   "slant": 12,
+   "weight": 500
+  },
+  {
+   "box": [
+    1.5,
+    50.9,
+    26.9,
+    12.6
+   ],
+   "fill": "$well",
+   "radius": 1
+  },
+  {
+   "text": "OUT A",
+   "at": [
+    7.3,
+    52.7
+   ],
+   "cap": 2,
+   "length": 8.4,
+   "color": "$onWell"
+  },
+  {
+   "text": "OUT B",
+   "at": [
+    22.8,
+    52.7
+   ],
+   "cap": 2,
+   "length": 8.4,
+   "color": "$onWell"
+  },
+  {
+   "curve": [
+    [
+     15,
+     36.4
+    ],
+    [
+     15,
+     41
+    ],
+    [
+     15,
+     45.9
+    ],
+    [
+     18.6,
+     45.9
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.38,
+   "dash": "dotted"
+  },
+  {
+   "text": "IN",
+   "at": [
+    7.1,
+    92.5
+   ],
+   "cap": 2,
+   "length": 2.6
+  },
+  {
+   "text": "p",
+   "at": [
+    22.9,
+    92.4
+   ],
+   "cap": 2.3,
+   "length": 1.7,
+   "slant": 12,
+   "weight": 500
+  },
+  {
+   "box": [
+    1.5,
+    103.69999999999999,
+    26.9,
+    12.6
+   ],
+   "fill": "$well",
+   "radius": 1
+  },
+  {
+   "text": "OUT A",
+   "at": [
+    7.3,
+    105.5
+   ],
+   "cap": 2,
+   "length": 8.4,
+   "color": "$onWell"
+  },
+  {
+   "text": "OUT B",
+   "at": [
+    22.8,
+    105.5
+   ],
+   "cap": 2,
+   "length": 8.4,
+   "color": "$onWell"
+  },
+  {
+   "curve": [
+    [
+     15,
+     89.19999999999999
+    ],
+    [
+     15,
+     93.8
+    ],
+    [
+     15,
+     98.69999999999999
+    ],
+    [
+     18.6,
+     98.69999999999999
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.38,
+   "dash": "dotted"
+  },
+  {
+   "line": [
+    [
+     1.5,
+     69.2
+    ],
+    [
+     29,
+     69.2
+    ]
+   ],
+   "color": "$pale",
+   "weight": 0.6
+  },
+  {
+   "line": [
+    [
+     1.5,
+     119.3
+    ],
+    [
+     29,
+     119.3
+    ]
+   ],
+   "color": "$pale",
+   "weight": 0.6
+  }
+ ]
+}

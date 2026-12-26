@@ -1,0 +1,134 @@
+{
+  "id": "tiptop-audio/one",
+  "manufacturer": "Tiptop Audio",
+  "model": "ONE",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 43,
+  "description": "Sample player that reads mono WAV files from a microSD card, with trigger, gate, loop and sequence modes and one control voltage input for pitch or file choice. Good for drum hits, loops and other recorded sounds in a patch.",
+  "does": [
+    "source",
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 80,
+    "minus12Ma": 8,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://tiptopaudio.com/one/",
+    "label": "Maker page: Size 4HP, Depth 43mm, +12V 80mA / -12V 8mA"
+  },
+  "ports": [
+    {
+      "id": "cv",
+      "label": "CV",
+      "xMm": 9.92,
+      "yMm": 87.52,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.2,
+      "color": "#eceae6",
+      "nutColor": "#eceae6"
+    },
+    {
+      "id": "gateIn",
+      "label": "GATE IN",
+      "xMm": 9.92,
+      "yMm": 99.9,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9.2,
+      "color": "#efd516",
+      "nutColor": "#efd516"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 9.92,
+      "yMm": 112.52,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "color": "#54b032",
+      "nutColor": "#54b032"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "xMm": 10.49,
+      "yMm": 15.41,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#86b82f",
+      "bodyColor": "#1c1d1f",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#86b82f",
+      "default": 5
+    },
+    {
+      "id": "play",
+      "label": "PLAY",
+      "xMm": 6.97,
+      "yMm": 34.09,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.4,
+      "color": "#eceded",
+      "bezel": "#cfd0ce"
+    },
+    {
+      "id": "file",
+      "label": "FILE",
+      "xMm": 10.74,
+      "yMm": 51.22,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#efe016",
+      "bodyColor": "#1c1d1f",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#efe016",
+      "default": 5
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 10.65,
+      "yMm": 71.54,
+      "kind": "knob",
+      "diameterMm": 12.8,
+      "color": "#f0efeb",
+      "bodyColor": "#1c1d1f",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f0efeb",
+      "default": 5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tiptopaudio.com/one/",
+      "label": "Tiptop Audio ONE product page: HP, depth, current, front pictures"
+    },
+    {
+      "url": "https://www.tiptopaudio.com/manuals/Tiptop_Audio_one.pdf",
+      "label": "Tiptop Audio ONE manual: controls, jacks, modes"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 7.9,
+      "y": 125.4
+    }
+  ]
+}

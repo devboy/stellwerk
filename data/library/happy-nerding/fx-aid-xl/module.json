@@ -1,0 +1,230 @@
+{
+  "id": "happy-nerding/fx-aid-xl",
+  "manufacturer": "Happy Nerding",
+  "model": "FX AID XL",
+  "aliases": [
+    "FX AID XL_black"
+  ],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Stereo effects module with selectable digital programs, three parameter knobs that each have their own CV input, and an analog dry/wet blend. A further input modulates the sample-rate reducer, and the program bank can be replaced by playing in an audio file.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 80,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://schneidersladen.de/en/happy-nerding-fx-aid-xl-black",
+    "label": "Dealer data sheet (maker states none): Depth 45, +12V 80, -12V 30"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "1 CV",
+      "xMm": 5.4,
+      "yMm": 86.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "srr",
+      "label": "SRR",
+      "xMm": 15.3,
+      "yMm": 86.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "dwCv",
+      "label": "D/W",
+      "xMm": 25.1,
+      "yMm": 86.5,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "cv2",
+      "label": "2 CV",
+      "xMm": 5.4,
+      "yMm": 98.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "inL",
+      "label": "L In",
+      "xMm": 15.3,
+      "yMm": 98.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "outL",
+      "label": "L Out",
+      "xMm": 25.1,
+      "yMm": 98.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "cv3",
+      "label": "3 CV",
+      "xMm": 5.4,
+      "yMm": 110.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "inR",
+      "label": "R In",
+      "xMm": 15.3,
+      "yMm": 110.4,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "outR",
+      "label": "R Out",
+      "xMm": 25.1,
+      "yMm": 110.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.9
+    }
+  ],
+  "controls": [
+    {
+      "id": "param1",
+      "label": "1",
+      "xMm": 8.1,
+      "yMm": 13.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.2,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "param2",
+      "label": "2",
+      "xMm": 22.6,
+      "yMm": 28.8,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.2,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "param3",
+      "label": "3",
+      "xMm": 8.1,
+      "yMm": 45.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.2,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "dryWet",
+      "label": "Dry/Wet",
+      "xMm": 22.5,
+      "yMm": 60.9,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.2,
+      "color": "#111114",
+      "bodyColor": "#111114",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f2f2f0"
+    },
+    {
+      "id": "prev",
+      "label": "Previous effect",
+      "xMm": 15.3,
+      "yMm": 73.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.1,
+      "color": "#141416"
+    },
+    {
+      "id": "next",
+      "label": "Next effect",
+      "xMm": 25.2,
+      "yMm": 73.2,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 4.1,
+      "color": "#141416"
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.9,
+      "y": 3
+    },
+    {
+      "x": 5.9,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://happynerding.com/fx-aid",
+      "label": "Happy Nerding product page: CV inputs, controls, silver and black photo"
+    },
+    {
+      "url": "https://schneidersladen.de/en/happy-nerding-fx-aid-xl-black",
+      "label": "SchneidersLaden data sheet: width, depth, current"
+    },
+    {
+      "url": "https://happynerding.com/wp-content/uploads/2022/05/FxAidPro-04-08.pdf",
+      "label": "Happy Nerding FX AID Pro manual: the outlined L/R pair is the input, the filled pair the output, as on the maker's other FX AID panel"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "silver"
+}

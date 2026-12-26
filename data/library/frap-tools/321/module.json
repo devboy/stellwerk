@@ -1,0 +1,363 @@
+{
+  "id": "frap-tools/321",
+  "manufacturer": "Frap Tools",
+  "model": "321",
+  "aliases": ["321 Utility"],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "Three identical sections that scale, invert and offset audio or control voltages, followed by two sum outputs, one of which leaves out the sections already patched on their own. It serves as attenuator, offset source, inverter and small mixer.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 48,
+    "minus12Ma": 48,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://frap.tools/docs/MANUALONE.pdf",
+    "label": "Maker manual (Manualone), 321 specifications: current draw 48 mA on +12 V and 48 mA on -12 V."
+  },
+  "ports": [
+    {
+      "id": "unpatchedSum",
+      "label": "Unpatched sum",
+      "xMm": 7.8,
+      "yMm": 13.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "sum",
+      "label": "Sum",
+      "xMm": 22.9,
+      "yMm": 13.4,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in1",
+      "label": "Input 1 (red)",
+      "xMm": 7.8,
+      "yMm": 89.2,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out1",
+      "label": "Output 1 (red)",
+      "xMm": 22.9,
+      "yMm": 89.2,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in2",
+      "label": "Input 2 (yellow)",
+      "xMm": 7.8,
+      "yMm": 102.1,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out2",
+      "label": "Output 2 (yellow)",
+      "xMm": 22.9,
+      "yMm": 102.1,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "in3",
+      "label": "Input 3 (green)",
+      "xMm": 7.8,
+      "yMm": 114.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    },
+    {
+      "id": "out3",
+      "label": "Output 3 (green)",
+      "xMm": 22.9,
+      "yMm": 114.9,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.2
+    }
+  ],
+  "controls": [
+    {
+      "id": "unpatchedAtt",
+      "label": "-6dB (unpatched sum)",
+      "xMm": 7.7,
+      "yMm": 22.8,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "0dB",
+        "-6dB"
+      ],
+      "default": "0dB",
+      "diameterMm": 2.2,
+      "axis": "horizontal",
+      "travelMm": 3.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2,
+      "color": "#0c0d0e"
+    },
+    {
+      "id": "sumAtt",
+      "label": "-6dB (sum)",
+      "xMm": 22.7,
+      "yMm": 22.8,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "0dB",
+        "-6dB"
+      ],
+      "default": "0dB",
+      "diameterMm": 2.2,
+      "axis": "horizontal",
+      "travelMm": 3.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2,
+      "color": "#0c0d0e"
+    },
+    {
+      "id": "scale1",
+      "label": "Scale 1 (red)",
+      "xMm": 7.7,
+      "yMm": 30.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#17181b",
+      "bodyColor": "#141518",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "offset1",
+      "label": "Offset 1 (red)",
+      "xMm": 22.9,
+      "yMm": 30.4,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#17181b",
+      "bodyColor": "#141518",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "phase1",
+      "label": "Phase 1",
+      "xMm": 7.7,
+      "yMm": 41.2,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "normal",
+        "ø"
+      ],
+      "default": "normal",
+      "diameterMm": 2.2,
+      "axis": "horizontal",
+      "travelMm": 3.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2,
+      "color": "#0c0d0e"
+    },
+    {
+      "id": "offsetOff1",
+      "label": "Offset switch 1",
+      "xMm": 22.9,
+      "yMm": 41.2,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "on",
+        "OFF"
+      ],
+      "default": "on",
+      "diameterMm": 2.2,
+      "axis": "horizontal",
+      "travelMm": 3.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2,
+      "color": "#0c0d0e"
+    },
+    {
+      "id": "scale2",
+      "label": "Scale 2 (yellow)",
+      "xMm": 7.7,
+      "yMm": 50.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#17181b",
+      "bodyColor": "#141518",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "offset2",
+      "label": "Offset 2 (yellow)",
+      "xMm": 22.9,
+      "yMm": 50.5,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#17181b",
+      "bodyColor": "#141518",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "phase2",
+      "label": "Phase 2",
+      "xMm": 7.7,
+      "yMm": 61.2,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "normal",
+        "ø"
+      ],
+      "default": "normal",
+      "diameterMm": 2.2,
+      "axis": "horizontal",
+      "travelMm": 3.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2,
+      "color": "#0c0d0e"
+    },
+    {
+      "id": "offsetOff2",
+      "label": "Offset switch 2",
+      "xMm": 22.9,
+      "yMm": 61.2,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "on",
+        "OFF"
+      ],
+      "default": "on",
+      "diameterMm": 2.2,
+      "axis": "horizontal",
+      "travelMm": 3.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2,
+      "color": "#0c0d0e"
+    },
+    {
+      "id": "scale3",
+      "label": "Scale 3 (green)",
+      "xMm": 7.7,
+      "yMm": 70.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#17181b",
+      "bodyColor": "#141518",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "offset3",
+      "label": "Offset 3 (green)",
+      "xMm": 22.9,
+      "yMm": 70.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#17181b",
+      "bodyColor": "#141518",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f6f6f4"
+    },
+    {
+      "id": "phase3",
+      "label": "Phase 3",
+      "xMm": 7.7,
+      "yMm": 81.2,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "normal",
+        "ø"
+      ],
+      "default": "normal",
+      "diameterMm": 2.2,
+      "axis": "horizontal",
+      "travelMm": 3.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2,
+      "color": "#0c0d0e"
+    },
+    {
+      "id": "offsetOff3",
+      "label": "Offset switch 3",
+      "xMm": 22.9,
+      "yMm": 81.2,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "on",
+        "OFF"
+      ],
+      "default": "on",
+      "diameterMm": 2.2,
+      "axis": "horizontal",
+      "travelMm": 3.4,
+      "capWidthMm": 2.2,
+      "capLengthMm": 2,
+      "color": "#0c0d0e"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://frap.tools/products/321/",
+      "label": "Maker product page: front picture, functions"
+    },
+    {
+      "url": "https://frap.tools/docs/MANUALONE.pdf",
+      "label": "Maker manual (rev. 12, May 2024), 321 chapter: interface, width, depth, current, offset range"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 8,
+      "y": 3
+    },
+    {
+      "x": 22.8,
+      "y": 125.5
+    }
+  ]
+}

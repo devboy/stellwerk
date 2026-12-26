@@ -1,0 +1,574 @@
+{
+  "id": "intellijel/shapeshifter",
+  "manufacturer": "Intellijel",
+  "model": "Shapeshifter",
+  "aliases": ["Cylonix Shapeshifter"],
+  "variant": "",
+  "hp": 26,
+  "panelHeightMm": 128.5,
+  "depthMm": 44,
+  "description": "Digital oscillator with two wavetable voices that modulate and combine with each other, followed by an analog wavefolder. It covers complex drones, chords, percussion and audio rate modulation sounds.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 195,
+    "minus12Ma": 50,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/cylonix-shapeshifter_manual_2.03_2020.03.10.pdf",
+    "label": "Maker manual, specifications: 195 mA @ +12V, 50 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "ratioCv",
+      "label": "RATIO",
+      "xMm": 17.13,
+      "yMm": 100.77,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "intFmCv",
+      "label": "INT. FM",
+      "xMm": 30.99,
+      "yMm": 100.77,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "fm1",
+      "label": "FM 1",
+      "xMm": 44.94,
+      "yMm": 100.77,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "foldCv",
+      "label": "FOLD CV",
+      "xMm": 58.98,
+      "yMm": 100.77,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "modA",
+      "label": "MOD A",
+      "xMm": 73.1,
+      "yMm": 100.77,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "shape1Cv",
+      "label": "SHAPE 1",
+      "xMm": 87.13,
+      "yMm": 100.77,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "shape2Cv",
+      "label": "SHAPE 2",
+      "xMm": 101.0,
+      "yMm": 100.77,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "modB",
+      "label": "MOD B",
+      "xMm": 115.2,
+      "yMm": 100.77,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "pitch1",
+      "label": "PITCH 1",
+      "xMm": 17.13,
+      "yMm": 113.71,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "pitch2",
+      "label": "PITCH 2",
+      "xMm": 30.99,
+      "yMm": 113.71,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "sync",
+      "label": "SYNC/TRIG",
+      "xMm": 44.94,
+      "yMm": 113.71,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "foldIn",
+      "label": "FOLD IN",
+      "xMm": 58.98,
+      "yMm": 113.71,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 73.1,
+      "yMm": 113.71,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 87.13,
+      "yMm": 113.71,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "pulse",
+      "label": "PULSE",
+      "xMm": 101.0,
+      "yMm": 113.71,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.6
+    },
+    {
+      "id": "fold",
+      "label": "FOLD OUT",
+      "xMm": 115.2,
+      "yMm": 113.71,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.6
+    }
+  ],
+  "controls": [
+    {
+      "id": "waveBank",
+      "label": "WAVE BANK / SAVE",
+      "xMm": 18.3,
+      "yMm": 13.28,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f6f6f2",
+      "bezel": "#8a8c92"
+    },
+    {
+      "id": "syncPulse",
+      "label": "SYNC / PULSE / STEP",
+      "xMm": 16.2,
+      "yMm": 22.44,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f6f6f2",
+      "bezel": "#8a8c92"
+    },
+    {
+      "id": "modAButton",
+      "label": "MOD A / MORPH",
+      "xMm": 16.2,
+      "yMm": 31.43,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f6f6f2",
+      "bezel": "#8a8c92"
+    },
+    {
+      "id": "multi",
+      "label": "MULTI / LOAD / CHORD TYPE",
+      "xMm": 18.22,
+      "yMm": 40.42,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f6f6f2",
+      "bezel": "#8a8c92"
+    },
+    {
+      "id": "comboMode",
+      "label": "COMBO MODE",
+      "xMm": 114.11,
+      "yMm": 13.11,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f6f6f2",
+      "bezel": "#8a8c92"
+    },
+    {
+      "id": "tilt",
+      "label": "TILT / CHORD DRIVE",
+      "xMm": 116.21,
+      "yMm": 22.36,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f6f6f2",
+      "bezel": "#8a8c92"
+    },
+    {
+      "id": "delay",
+      "label": "DELAY DEPTH / CHORD DETUNE",
+      "xMm": 116.21,
+      "yMm": 31.35,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f6f6f2",
+      "bezel": "#8a8c92"
+    },
+    {
+      "id": "percDecay",
+      "label": "PERC. DECAY",
+      "xMm": 114.19,
+      "yMm": 40.42,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f6f6f2",
+      "bezel": "#8a8c92"
+    },
+    {
+      "id": "intSync",
+      "label": "INT. SYNC",
+      "xMm": 47.13,
+      "yMm": 50.85,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f6f6f2",
+      "bezel": "#8a8c92"
+    },
+    {
+      "id": "chordMode",
+      "label": "CHORD MODE",
+      "xMm": 85.12,
+      "yMm": 51.01,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#1878c0",
+      "bezel": "#8a8c92"
+    },
+    {
+      "id": "quant",
+      "label": "QUANT.",
+      "xMm": 33.09,
+      "yMm": 69.84,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f6f6f2",
+      "bezel": "#8a8c92"
+    },
+    {
+      "id": "lfo",
+      "label": "LFO",
+      "xMm": 61.0,
+      "yMm": 69.92,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f6f6f2",
+      "bezel": "#8a8c92"
+    },
+    {
+      "id": "percMode",
+      "label": "PERC. MODE",
+      "xMm": 99.07,
+      "yMm": 69.92,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#f6f6f2",
+      "bezel": "#8a8c92"
+    },
+    {
+      "id": "encoder",
+      "label": "Preset / value encoder",
+      "xMm": 29.98,
+      "yMm": 26.64,
+      "kind": "encoder",
+      "mark": "none",
+      "diameterMm": 14.2,
+      "color": "#222327",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.72
+    },
+    {
+      "id": "modBKnob",
+      "label": "MOD B",
+      "xMm": 102.18,
+      "yMm": 26.98,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#222327",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.72,
+      "mark": "line",
+      "markColor": "#f4f4f4"
+    },
+    {
+      "id": "intFm",
+      "label": "INT. FM",
+      "xMm": 33.01,
+      "yMm": 48.32,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.68,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "coarse",
+      "label": "COARSE",
+      "xMm": 65.95,
+      "yMm": 51.85,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.4,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.68,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "shape2",
+      "label": "SHAPE 2",
+      "xMm": 99.07,
+      "yMm": 48.24,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.68,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "ratio",
+      "label": "RATIO / TIME",
+      "xMm": 18.98,
+      "yMm": 66.9,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.68,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "fine",
+      "label": "FINE",
+      "xMm": 46.88,
+      "yMm": 66.73,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.68,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "shape1",
+      "label": "SHAPE 1",
+      "xMm": 84.86,
+      "yMm": 66.81,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.68,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "foldAmount",
+      "label": "FOLD",
+      "xMm": 113.1,
+      "yMm": 66.81,
+      "kind": "knob",
+      "diameterMm": 14.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#222327",
+      "grip": "smooth",
+      "faceShare": 0.68,
+      "mark": "line",
+      "markColor": "#1c1d20"
+    },
+    {
+      "id": "ratioAtt",
+      "label": "RATIO CV amount",
+      "xMm": 17.13,
+      "yMm": 83.79,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "intFmAtt",
+      "label": "INT. FM CV amount",
+      "xMm": 30.99,
+      "yMm": 83.79,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "fm1Att",
+      "label": "FM 1 CV amount",
+      "xMm": 44.94,
+      "yMm": 83.79,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "foldAtt",
+      "label": "FOLD CV amount",
+      "xMm": 58.98,
+      "yMm": 83.79,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "modAAtt",
+      "label": "MOD A CV amount",
+      "xMm": 73.1,
+      "yMm": 83.79,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "shape1Att",
+      "label": "SHAPE 1 CV amount",
+      "xMm": 87.13,
+      "yMm": 83.79,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "shape2Att",
+      "label": "SHAPE 2 CV amount",
+      "xMm": 101.0,
+      "yMm": 83.79,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff"
+    },
+    {
+      "id": "modBAtt",
+      "label": "MOD B CV amount",
+      "xMm": 115.2,
+      "yMm": 83.79,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#18191c",
+      "bodyColor": "#18191c",
+      "grip": "knurled",
+      "faceShare": 0.8,
+      "mark": "line",
+      "markColor": "#ffffff"
+    }
+  ],
+  "screens": [
+    {
+      "x": 47.05,
+      "y": 17.98,
+      "width": 38.07,
+      "height": 16.3,
+      "color": "#2a18e0"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/cylonix-shapeshifter/",
+      "label": "Maker product page: width, depth, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/cylonix-shapeshifter_manual_2.03_2020.03.10.pdf",
+      "label": "Maker manual: controls, jacks, normalling, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

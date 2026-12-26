@@ -1,0 +1,121 @@
+{
+  "id": "mannequins/ppm",
+  "manufacturer": "Mannequins",
+  "model": "PPM",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Expander for the 2023 Mangrove that brings out further waveforms of its two oscillators and lets you choose how one drives the other. It is for self-patching Mangrove into a more complex oscillator, does nothing on its own, and its current is counted with Mangrove.",
+  "does": [
+    "source"
+  ],
+  "ports": [
+    {
+      "id": "pwm",
+      "label": "PWM",
+      "xMm": 5.1,
+      "yMm": 26.6,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "saw",
+      "label": "SAW",
+      "xMm": 5.1,
+      "yMm": 39.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "sine",
+      "label": "SINE",
+      "xMm": 5.1,
+      "yMm": 53.0,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "trigger",
+      "label": "TRIGGER",
+      "xMm": 5.1,
+      "yMm": 66.2,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "toAir",
+      "label": "TO AIR",
+      "xMm": 5.1,
+      "yMm": 99.8,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    },
+    {
+      "id": "hollow",
+      "label": "HOLLOW",
+      "xMm": 5.1,
+      "yMm": 113.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8.2,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "mode",
+      "label": "impulse/sync/cycle",
+      "xMm": 5.1,
+      "yMm": 83.0,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "cycle",
+        "sync",
+        "impulse"
+      ],
+      "default": "impulse",
+      "diameterMm": 5.4
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.4
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.whimsicalraps.com/products/mangrove",
+      "label": "Maker product page: 2 HP expander for Mangrove, 30mm depth"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0714/9931/files/MANGROVE_PPM-Manual-6x17.pdf",
+      "label": "Maker's user guide: jacks and mode switch; it gives one current figure for Mangrove with PPM together, so PPM lists none of its own (see Mangrove)"
+    },
+    {
+      "url": "https://github.com/whimsicalraps/whimsical-wiki/wiki/Mangrove-PPM-Manual",
+      "label": "Maker wiki: what each jack and switch position does"
+    },
+    {
+      "url": "https://github.com/whimsicalraps/MannequinsPanels/blob/main/PPM_online.pdf",
+      "label": "Maker's panel drawing: places and printed names"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

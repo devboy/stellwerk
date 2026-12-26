@@ -1,0 +1,124 @@
+{
+  "id": "erica-synths/pico-vco",
+  "manufacturer": "Erica Synths",
+  "model": "Pico VCO",
+  "variant": "",
+  "hp": 3,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "Small oscillator with two banks of sixteen waves, voltage-controlled wave selection and a switch that turns it into an LFO with morphing. Tracks 1V/oct pitch.",
+  "does": [
+    "source",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 26,
+    "minus12Ma": 4,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.ericasynths.lv/service/file/download/product_id/1345/file_id/33/",
+    "label": "Maker manual, technical specs: Power consumption +26mA, -4mA"
+  },
+  "ports": [
+    {
+      "id": "vOct",
+      "label": "1V/OCT",
+      "xMm": 7.6,
+      "yMm": 79.25,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "wCv",
+      "label": "W-CV",
+      "xMm": 7.6,
+      "yMm": 94.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 7.6,
+      "yMm": 109.5,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 10.8,
+      "nut": "hex",
+      "turnDeg": 30,
+      "color": "#e9e9e6"
+    }
+  ],
+  "controls": [
+    {
+      "id": "wave",
+      "label": "WAVE",
+      "xMm": 7.6,
+      "yMm": 19.3,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 6.4,
+      "color": "#1d1e22",
+      "bodyColor": "#141417",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "tune",
+      "label": "TUNE",
+      "xMm": 7.6,
+      "yMm": 39.75,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.4,
+      "color": "#1d1e22",
+      "bodyColor": "#141417",
+      "capFinish": "plastic"
+    },
+    {
+      "id": "bank",
+      "label": "BANK1/BANK2",
+      "xMm": 4.15,
+      "yMm": 61.5,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "BANK2",
+        "BANK1"
+      ],
+      "default": "BANK1",
+      "diameterMm": 4.6
+    },
+    {
+      "id": "mode",
+      "label": "VCO/LFO",
+      "xMm": 10.95,
+      "yMm": 61.5,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "LFO",
+        "VCO"
+      ],
+      "default": "VCO",
+      "diameterMm": 4.6
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ericasynths.lv/pico-vco-7/",
+      "label": "Erica Synths product page: name, width, depth, current, front photo"
+    },
+    {
+      "url": "https://www.ericasynths.lv/service/file/download/product_id/1345/file_id/33/",
+      "label": "Erica Synths user manual: jacks, controls, signal directions, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

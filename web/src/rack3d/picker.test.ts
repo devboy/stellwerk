@@ -53,6 +53,33 @@ test('resolves jacks, touchpads, faders and both tiers of a concentric knob', ()
   assert.equal(blank.surface?.panel.instanceId, 'a');
 });
 
+test('a knob on an oval pad takes the pointer where it is, the pad the rest of its round face only', () => {
+  const at = { xMm: 30, yMm: 60 };
+  const stacked = {
+    ...definition,
+    ports: [],
+    controls: [
+      { ...at, id: 'knob', label: '', kind: 'knob', diameterMm: 14 },
+      {
+        ...at,
+        id: 'reel',
+        label: '',
+        kind: 'button',
+        physicalType: 'touchpad',
+        keycap: { widthMm: 40, heightMm: 40, oval: true, flat: true },
+      },
+    ],
+  } as unknown as Definition;
+  const built = describePanelHardware(stacked, instance);
+  const picker = pickerFor({ ...panel('a'), sites: built.sites, outlines: built.outlines });
+  const hit = (x: number, y: number) => picker.pick(down(x, y), 0).site?.site.id;
+  assert.equal(hit(30, -60), 'knob');
+  assert.equal(hit(36, -60), 'knob');
+  assert.equal(hit(38, -60), 'reel');
+  assert.equal(hit(43, -73), 'reel');
+  assert.equal(hit(46, -76), undefined);
+});
+
 test('a slanted ray meets the raised side of a knob before the panel behind it', () => {
   const picker = pickerFor(panel('a'));
   const target = new THREE.Vector3(20.2, -40, 6),

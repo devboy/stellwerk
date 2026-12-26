@@ -1,0 +1,282 @@
+{
+ "variants": {
+  "erica-synths/pico-vcf1": {
+   "panel": "#111114",
+   "ink": "#eeeeea",
+   "red": "#d8323a",
+   "green": "#35b05a",
+   "glass": "#1c0509",
+   "seg": "#ff5c7c",
+   "hole": "#050506",
+   "finish": "satin"
+  }
+ },
+ "screwStyle": "oval",
+ "title": {
+  "text": "VCF1",
+  "at": [
+   7.6,
+   8.4
+  ],
+  "cap": 2.7,
+  "length": 9,
+  "weight": 700
+ },
+ "sign": {
+  "at": [
+   7.6,
+   12.3
+  ],
+  "cap": 1.15
+ },
+ "parts": [
+  {
+   "match": "jack:*",
+   "unnamed": true
+  },
+  {
+   "match": "knob:*",
+   "unnamed": true
+  },
+  {
+   "match": "toggle:*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "arc": "cutoff",
+   "r": 4.6,
+   "from": -146.5,
+   "to": -117.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "cutoff",
+   "r": 4.6,
+   "from": -102.5,
+   "to": -73.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "cutoff",
+   "r": 4.6,
+   "from": -58.5,
+   "to": -29.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "cutoff",
+   "r": 4.6,
+   "from": -14.5,
+   "to": 14.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "cutoff",
+   "r": 4.6,
+   "from": 29.5,
+   "to": 58.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "cutoff",
+   "r": 4.6,
+   "from": 73.5,
+   "to": 102.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "cutoff",
+   "r": 4.6,
+   "from": 117.5,
+   "to": 146.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "reso",
+   "r": 4.6,
+   "from": -146.5,
+   "to": -117.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "reso",
+   "r": 4.6,
+   "from": -102.5,
+   "to": -73.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "reso",
+   "r": 4.6,
+   "from": -58.5,
+   "to": -29.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "reso",
+   "r": 4.6,
+   "from": -14.5,
+   "to": 14.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "reso",
+   "r": 4.6,
+   "from": 29.5,
+   "to": 58.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "reso",
+   "r": 4.6,
+   "from": 73.5,
+   "to": 102.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "reso",
+   "r": 4.6,
+   "from": 117.5,
+   "to": 146.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "cvAmount",
+   "r": 4.6,
+   "from": -146.5,
+   "to": -117.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "cvAmount",
+   "r": 4.6,
+   "from": -102.5,
+   "to": -73.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "cvAmount",
+   "r": 4.6,
+   "from": -58.5,
+   "to": -29.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "cvAmount",
+   "r": 4.6,
+   "from": -14.5,
+   "to": 14.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "cvAmount",
+   "r": 4.6,
+   "from": 29.5,
+   "to": 58.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "cvAmount",
+   "r": 4.6,
+   "from": 73.5,
+   "to": 102.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "cvAmount",
+   "r": 4.6,
+   "from": 117.5,
+   "to": 146.5,
+   "weight": 0.65
+  },
+  {
+   "text": "C-OFF",
+   "at": [
+    7.6,
+    25.1
+   ],
+   "cap": 1.8,
+   "length": 7.6
+  },
+  {
+   "text": "LP",
+   "at": [
+    2.9,
+    30.3
+   ],
+   "cap": 1.6,
+   "length": 2.6
+  },
+  {
+   "text": "BP",
+   "at": [
+    12.3,
+    30.3
+   ],
+   "cap": 1.6,
+   "length": 2.8
+  },
+  {
+   "text": "RESO",
+   "at": [
+    7.6,
+    46
+   ],
+   "cap": 1.8,
+   "length": 6.4
+  },
+  {
+   "text": "CV IN",
+   "at": [
+    7.6,
+    67.4
+   ],
+   "cap": 1.8,
+   "length": 7
+  },
+  {
+   "text": "CV IN",
+   "at": [
+    7.6,
+    85.6
+   ],
+   "cap": 1.8,
+   "length": 7
+  },
+  {
+   "text": "IN",
+   "at": [
+    7.6,
+    100.8
+   ],
+   "cap": 1.8,
+   "length": 2.6
+  },
+  {
+   "text": "OUT",
+   "at": [
+    7.6,
+    116.7
+   ],
+   "cap": 1.8,
+   "length": 5.6
+  },
+  {
+   "text": "pico",
+   "at": [
+    7.6,
+    121
+   ],
+   "cap": 3,
+   "length": 9.6,
+   "weight": 800
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ }
+}

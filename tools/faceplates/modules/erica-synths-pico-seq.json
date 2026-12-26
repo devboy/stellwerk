@@ -1,0 +1,322 @@
+{
+ "variants": {
+  "erica-synths/pico-seq": {
+   "panel": "#111114",
+   "ink": "#eeeeea",
+   "red": "#d8323a",
+   "green": "#35b05a",
+   "glass": "#1c0509",
+   "seg": "#ff5c7c",
+   "hole": "#050506",
+   "finish": "satin"
+  }
+ },
+ "screwStyle": "oval",
+ "title": {
+  "text": "SEQ",
+  "at": [
+   7.6,
+   8.4
+  ],
+  "cap": 2.7,
+  "length": 7.4,
+  "weight": 700
+ },
+ "sign": {
+  "at": [
+   7.6,
+   12.3
+  ],
+  "cap": 1.15
+ },
+ "parts": [
+  {
+   "match": "jack:*",
+   "unnamed": true
+  },
+  {
+   "match": "button:*",
+   "unnamed": true
+  },
+  {
+   "match": "knob:*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "arc": "step",
+   "r": 4.6,
+   "from": -146.5,
+   "to": -117.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "step",
+   "r": 4.6,
+   "from": -102.5,
+   "to": -73.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "step",
+   "r": 4.6,
+   "from": -58.5,
+   "to": -29.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "step",
+   "r": 4.6,
+   "from": -14.5,
+   "to": 14.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "step",
+   "r": 4.6,
+   "from": 29.5,
+   "to": 58.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "step",
+   "r": 4.6,
+   "from": 73.5,
+   "to": 102.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "step",
+   "r": 4.6,
+   "from": 117.5,
+   "to": 146.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "value",
+   "r": 4.6,
+   "from": -146.5,
+   "to": -117.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "value",
+   "r": 4.6,
+   "from": -102.5,
+   "to": -73.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "value",
+   "r": 4.6,
+   "from": -58.5,
+   "to": -29.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "value",
+   "r": 4.6,
+   "from": -14.5,
+   "to": 14.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "value",
+   "r": 4.6,
+   "from": 29.5,
+   "to": 58.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "value",
+   "r": 4.6,
+   "from": 73.5,
+   "to": 102.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "value",
+   "r": 4.6,
+   "from": 117.5,
+   "to": 146.5,
+   "weight": 0.65
+  },
+  {
+   "line": [
+    [
+     6,
+     17
+    ],
+    [
+     10.3,
+     17
+    ]
+   ],
+   "weight": "heavy",
+   "color": "$seg"
+  },
+  {
+   "line": [
+    [
+     5.35,
+     21.4
+    ],
+    [
+     9.6,
+     21.4
+    ]
+   ],
+   "weight": "heavy",
+   "color": "$seg"
+  },
+  {
+   "line": [
+    [
+     4.5,
+     25.7
+    ],
+    [
+     8.6,
+     25.7
+    ]
+   ],
+   "weight": "heavy",
+   "color": "$seg"
+  },
+  {
+   "line": [
+    [
+     5.7,
+     17.6
+    ],
+    [
+     5.2,
+     20.8
+    ]
+   ],
+   "weight": "heavy",
+   "color": "$seg"
+  },
+  {
+   "line": [
+    [
+     10.6,
+     17.6
+    ],
+    [
+     10.1,
+     20.8
+    ]
+   ],
+   "weight": "heavy",
+   "color": "$seg"
+  },
+  {
+   "line": [
+    [
+     5,
+     22.1
+    ],
+    [
+     4.3,
+     25.1
+    ]
+   ],
+   "weight": "heavy",
+   "color": "$seg"
+  },
+  {
+   "line": [
+    [
+     9.8,
+     22.1
+    ],
+    [
+     9.2,
+     25.1
+    ]
+   ],
+   "weight": "heavy",
+   "color": "$seg"
+  },
+  {
+   "text": "STEP",
+   "at": [
+    7.6,
+    42.2
+   ],
+   "cap": 1.8,
+   "length": 6.6
+  },
+  {
+   "text": "VALUE",
+   "at": [
+    7.6,
+    60.3
+   ],
+   "cap": 1.8,
+   "length": 8.6
+  },
+  {
+   "text": "RND",
+   "at": [
+    3.9,
+    64.9
+   ],
+   "cap": 1.4,
+   "length": 4.6
+  },
+  {
+   "text": "L/S",
+   "at": [
+    11.2,
+    64.9
+   ],
+   "cap": 1.4,
+   "length": 3
+  },
+  {
+   "text": "CLK IN",
+   "at": [
+    7.6,
+    85.6
+   ],
+   "cap": 1.8,
+   "length": 8
+  },
+  {
+   "text": "GATE",
+   "at": [
+    7.6,
+    101.3
+   ],
+   "cap": 1.8,
+   "length": 7
+  },
+  {
+   "text": "CV",
+   "at": [
+    7.6,
+    116.4
+   ],
+   "cap": 1.8,
+   "length": 3.6
+  },
+  {
+   "text": "pico",
+   "at": [
+    7.6,
+    121
+   ],
+   "cap": 3,
+   "length": 9.6,
+   "weight": 800
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ }
+}

@@ -27,13 +27,13 @@ func shapeOf(c Control) string {
 }
 
 func validPortLook(p Port) bool {
-	return optionalColor(p.Color) && optionalColor(p.SleeveColor) && optionalColor(p.NutColor) && (p.SleeveColor == "" && p.NutColor == "" || p.Socket == "") &&
-		(p.Nut == "" || p.Nut == "hex" || p.Nut == "slotted") && (p.Socket == "" || p.Socket == "din") &&
+	return optionalColor(p.Color) && optionalColor(p.SleeveColor) && optionalColor(p.NutColor) && (p.SleeveColor == "" && p.NutColor == "" || p.Socket != "din") &&
+		(p.Nut == "" || p.Nut == "hex" || p.Nut == "slotted") && (p.Socket == "" || p.Socket == "din" || p.Socket == "6.35") &&
 		finite(p.TurnDeg) && p.TurnDeg >= -360 && p.TurnDeg <= 360
 }
 
 var (
-	grips = []string{"", "knurled", "fluted", "scalloped", "notched", "smooth", "beak", "faceted", "bar", "ball", "lit", "rounded"}
+	grips = []string{"", "knurled", "fluted", "scalloped", "notched", "keyed", "smooth", "beak", "faceted", "bar", "ball", "lit", "rounded"}
 	marks = []string{"", "line", "dot", "pip", "tab", "bar", "lug", "triangle", "none"}
 )
 
@@ -54,10 +54,10 @@ func validShape(c Control, shape string, round bool) bool {
 	if !finite(c.FaceShare) || c.FaceShare < 0 || c.FaceShare > 1 || !optionalColor(c.MarkColor) || !optionalColor(c.Bezel) || !optionalColor(c.Collar) {
 		return false
 	}
-	if s := c.Skirt; s != nil && (!round || !hexColor.MatchString(s.Color) || !optionalColor(s.Ink) || !optionalColor(s.Dot) || s.Ink != "" && s.Dot != "" || !(s.Knob > 0 && s.Knob < 1)) {
+	if s := c.Skirt; s != nil && (!round || !hexColor.MatchString(s.Color) || !optionalColor(s.Ink) || !optionalColor(s.Dot) || s.Ink != "" && (s.Dot != "" || s.Ribs != 0) || !(s.Knob > 0 && s.Knob < 1) || s.Ribs < 0 || s.Ribs > 64 || s.Sign != "" && (s.Sign != "triangle" || s.Dot == "")) {
 		return false
 	}
-	if k := c.Keycap; k != nil && (c.Kind != KindButton && shape != "toggle" || !(k.WidthMM > 0 && k.WidthMM <= 100 && k.HeightMM > 0 && k.HeightMM <= 100) || !slices.Contains(points, k.Point) || k.Point != "" && (k.Oval || c.Kind != KindButton)) {
+	if k := c.Keycap; k != nil && (c.Kind != KindButton && shape != "toggle" || !(k.WidthMM > 0 && k.WidthMM <= 100 && k.HeightMM > 0 && k.HeightMM <= 100) || !slices.Contains(points, k.Point) || k.Point != "" && (k.Oval || c.Kind != KindButton) || k.Flat && (shape != "touchpad" || k.Point != "" || k.Dish)) {
 		return false
 	}
 	return (c.Bezel == "" || c.Kind == KindButton) && (c.Collar == "" || shape == "toggle")

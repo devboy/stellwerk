@@ -1,0 +1,140 @@
+{
+  "id": "alm-busy-circuits/mmmidi",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "mmMidi",
+  "aliases": ["mmMidi mkII", "ALM023"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "MIDI to CV interface for two channels with pitch, velocity and gate, plus clock and run outputs, fed over a MIDI jack or USB. It connects a keyboard or computer to the modular and keeps a clock module in step with it.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://busycircuits.com/pages/alm023",
+    "label": "Maker page, power: +12V 50mA / -12V 0mA; the manual says +12V 30ma"
+  },
+  "ports": [
+    {
+      "id": "midiIn",
+      "label": "MIDI In",
+      "xMm": 5,
+      "yMm": 20,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "clock24",
+      "label": "Clock x24",
+      "xMm": 5,
+      "yMm": 60.5,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "run",
+      "label": "Run",
+      "xMm": 15.85,
+      "yMm": 60.5,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "vOct1",
+      "label": "V/Oct 1",
+      "xMm": 5,
+      "yMm": 80.5,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "vOct2",
+      "label": "V/Oct 2",
+      "xMm": 15.85,
+      "yMm": 80.5,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "velocity1",
+      "label": "Velocity 1",
+      "xMm": 5,
+      "yMm": 92.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "velocity2",
+      "label": "Velocity 2",
+      "xMm": 15.85,
+      "yMm": 92.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "gate1",
+      "label": "Gate 1",
+      "xMm": 5,
+      "yMm": 108.1,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "gate2",
+      "label": "Gate 2",
+      "xMm": 15.85,
+      "yMm": 108.1,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.9
+    }
+  ],
+  "controls": [
+    {
+      "id": "learn",
+      "label": "Learn",
+      "xMm": 4.6,
+      "yMm": 36.5,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.6,
+      "color": "#222225",
+      "bezel": "#111113"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 2.9
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://busycircuits.com/pages/alm023",
+      "label": "ALM product page: features, size, depth, current, front photo"
+    },
+    {
+      "url": "https://assets.busycircuits.com/docs/alm023-mmmidi-manual-mkii.pdf",
+      "label": "ALM manual: jacks, Learn button, activity light, USB port, size, depth"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

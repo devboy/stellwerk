@@ -1,0 +1,111 @@
+{
+  "id": "bela/gliss",
+  "manufacturer": "Bela",
+  "model": "Gliss",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 27,
+  "description": "Touch strip controller that turns finger position and pressure into control voltages, records gestures as loops or envelopes, and can process an incoming signal or play five tuned notes. It is for playing and shaping a patch by hand.",
+  "does": [
+    "connection",
+    "modulation",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 150,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://learn.bela.io/products/modular/gliss/",
+    "label": "Bela Knowledge Base, tech specs: +12V 150mA, -12V 30mA"
+  },
+  "ports": [
+    {
+      "id": "topOut",
+      "label": "OUT (top)",
+      "xMm": 5.3,
+      "yMm": 14.6,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nutColor": "#141416"
+    },
+    {
+      "id": "bottomOut",
+      "label": "OUT (bottom)",
+      "xMm": 5.3,
+      "yMm": 28.0,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nutColor": "#141416"
+    },
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 15.0,
+      "yMm": 28.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.2,
+      "nutColor": "#141416"
+    }
+  ],
+  "controls": [
+    {
+      "id": "button",
+      "label": "Button",
+      "xMm": 15.0,
+      "yMm": 14.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 6.8,
+      "color": "#dfe2e2",
+      "bezel": "#b9bcbc"
+    },
+    {
+      "id": "touchStrip",
+      "label": "Touch Strip",
+      "xMm": 10.16,
+      "yMm": 79.0,
+      "kind": "button",
+      "physicalType": "touchpad",
+      "keycap": {
+        "widthMm": 17.6,
+        "heightMm": 87.6
+      },
+      "color": "#e7ab78"
+    }
+  ],
+  "screws": [
+    {
+      "x": 13.4,
+      "y": 3
+    },
+    {
+      "x": 13.4,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://learn.bela.io/products/modular/gliss/",
+      "label": "Bela Knowledge Base: width, depth, current"
+    },
+    {
+      "url": "https://github.com/BelaPlatform/Gliss/blob/main/GLISS_user_manual-2.pdf",
+      "label": "Gliss user manual: jacks, button, touch strip, LEDs"
+    },
+    {
+      "url": "https://bela.io/products/gliss/",
+      "label": "Bela product page: front view picture used to place parts"
+    },
+    {
+      "url": "https://github.com/BelaPlatform/Gliss/blob/main/GLISS_cheat_sheet-2.pdf",
+      "label": "Gliss cheat sheet: front drawing used to check places"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -18,6 +18,7 @@ const ROUND: ReadonlySet<Shape> = new Set([
   'knobFluted',
   'knobScalloped',
   'knobNotched',
+  'knobKeyed',
   'knobFaceted',
   // The foot under a knob.
   'capInsert',

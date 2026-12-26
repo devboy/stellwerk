@@ -1,0 +1,216 @@
+{
+  "id": "doepfer/a-130-1",
+  "manufacturer": "Doepfer",
+  "model": "A-130-1",
+  "aliases": [
+    "A-130",
+    "A-130 VCA"
+  ],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Linear voltage-controlled amplifier with two audio inputs that have their own level knobs, two control voltage inputs, a manual gain knob and an output level. It suits shaping control voltages and mixing two sources into one amplifier.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a130.htm",
+    "label": "Maker page, power: Strombedarf/Current: +20mA (+12V) / -10mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "cv1",
+      "label": "CV1",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 6.6,
+      "yMm": 23.4,
+      "diameterMm": 12.2,
+      "nut": "hex",
+      "turnDeg": 22,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cv2",
+      "label": "CV2",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 6.6,
+      "yMm": 43.9,
+      "diameterMm": 12.2,
+      "nut": "hex",
+      "turnDeg": 26,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "audioIn1",
+      "label": "Audio In1",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 6.6,
+      "yMm": 64.4,
+      "diameterMm": 12.2,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "audioIn2",
+      "label": "Audio In 2",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 6.6,
+      "yMm": 84.8,
+      "diameterMm": 12.2,
+      "nut": "hex",
+      "turnDeg": 20,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "audioOut",
+      "label": "Audio Out",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 6.6,
+      "yMm": 105.3,
+      "diameterMm": 12.2,
+      "nut": "hex",
+      "turnDeg": 24,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain",
+      "label": "Gain",
+      "xMm": 27.5,
+      "yMm": 23.4,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "cv2Amount",
+      "label": "CV2",
+      "xMm": 27.5,
+      "yMm": 43.9,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "in1",
+      "label": "In1",
+      "xMm": 27.5,
+      "yMm": 64.4,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "in2",
+      "label": "In2",
+      "xMm": 27.5,
+      "yMm": 84.8,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 27.5,
+      "yMm": 105.3,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 15.8,
+      "color": "#a3a9b2",
+      "bodyColor": "#959ba4",
+      "grip": "fluted",
+      "flutes": 16,
+      "faceShare": 0.78,
+      "mark": "line",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#868b93",
+        "knob": 0.82
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a130.htm",
+      "label": "Doepfer product page: size, depth, inputs, outputs, controls, the new name A-130-1"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A1301_man.pdf",
+      "label": "Doepfer manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.8
+    },
+    {
+      "x": 7.4,
+      "y": 125.6
+    }
+  ]
+}

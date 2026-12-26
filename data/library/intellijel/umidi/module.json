@@ -1,0 +1,168 @@
+{
+  "id": "intellijel/umidi",
+  "manufacturer": "Intellijel",
+  "model": "µMIDI",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Interface that turns USB or 5-pin DIN MIDI into pitch, gate, trigger, controller and clock signals for one voice. It is the link between a keyboard or computer and the rack.",
+  "does": [
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 47,
+    "minus12Ma": 3,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/umidi_manual_2018.09.13.pdf",
+    "label": "Maker manual, specifications: 47 mA @ +12V, 3 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "midiIn",
+      "label": "DIN MIDI IN",
+      "xMm": 10.36,
+      "yMm": 15.73,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 16,
+      "socket": "din",
+      "color": "#151618",
+      "turnDeg": 180
+    },
+    {
+      "id": "sixteenth",
+      "label": "1/16th",
+      "xMm": 8.31,
+      "yMm": 50.73,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "clk",
+      "label": "CLK",
+      "xMm": 22.32,
+      "yMm": 50.73,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "run",
+      "label": "RUN",
+      "xMm": 8.31,
+      "yMm": 67.94,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "reset",
+      "label": "RESET",
+      "xMm": 22.32,
+      "yMm": 67.94,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 8.31,
+      "yMm": 82.2,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "mod",
+      "label": "MOD",
+      "xMm": 22.32,
+      "yMm": 82.2,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vel",
+      "label": "VEL",
+      "xMm": 8.31,
+      "yMm": 96.05,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cc",
+      "label": "CC",
+      "xMm": 22.32,
+      "yMm": 96.05,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 8.31,
+      "yMm": 113.09,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 22.32,
+      "yMm": 113.09,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "learn",
+      "label": "LEARN",
+      "xMm": 23.31,
+      "yMm": 22.62,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#e0353f",
+      "bezel": "#3a3d48"
+    },
+    {
+      "id": "divide",
+      "label": "Clock division ÷",
+      "xMm": 23.31,
+      "yMm": 33.11,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#2492d8",
+      "bezel": "#3a3d48"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/umidi/",
+      "label": "Maker product page: width, depth, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/umidi_manual_2018.09.13.pdf",
+      "label": "Maker manual: names, directions, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screwHeads": [
+    {
+      "x": 23.31,
+      "y": 12.37,
+      "diameterMm": 5.2
+    }
+  ]
+}

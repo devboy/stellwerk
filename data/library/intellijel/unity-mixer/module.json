@@ -1,0 +1,135 @@
+{
+  "id": "intellijel/unity-mixer",
+  "manufacturer": "Intellijel",
+  "model": "Unity Mixer",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 39,
+  "description": "Two small three-input mixers that add audio or control voltages at unity gain. The two halves can be joined into one six-input mixer by leaving the first output unpatched.",
+  "does": [
+    "mixer",
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 11,
+    "minus12Ma": 14,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/unity-mixer_manual_2020.04.15.pdf",
+    "label": "Maker manual, specifications: 11 mA @ +12V, 14 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 5.08,
+      "yMm": 20.73,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 108
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 5.08,
+      "yMm": 33.27,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 130
+    },
+    {
+      "id": "in3",
+      "label": "IN 3",
+      "xMm": 5.08,
+      "yMm": 45.73,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 135
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 5.08,
+      "yMm": 58.19,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "in5",
+      "label": "IN 5",
+      "xMm": 5.08,
+      "yMm": 70.89,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 100
+    },
+    {
+      "id": "in6",
+      "label": "IN 6",
+      "xMm": 5.08,
+      "yMm": 82.93,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 0
+    },
+    {
+      "id": "in7",
+      "label": "IN 7",
+      "xMm": 5.08,
+      "yMm": 94.16,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 28
+    },
+    {
+      "id": "out8",
+      "label": "OUT 8",
+      "xMm": 5.08,
+      "yMm": 108.34,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8,
+      "nut": "slotted",
+      "turnDeg": 35
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 2.5,
+      "y": 3
+    },
+    {
+      "x": 2.5,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/eurorack/unity-mixer/",
+      "label": "Maker product page: width, depth, current, front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/unity-mixer_manual_2020.04.15.pdf",
+      "label": "Maker manual: jacks, mixing and cascade behaviour, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -215,32 +215,40 @@
           "bodyColor": "#141416",
           "markColor": "#f4f4f2",
           "skirt": {
-            "color": "#141416"
-          }
+            "color": "#55585d",
+            "ribs": 12
+          },
+          "mark": "bar"
         },
         "cv1Amount": {
           "color": "#222326",
           "bodyColor": "#141416",
           "markColor": "#f4f4f2",
           "skirt": {
-            "color": "#141416"
-          }
+            "color": "#55585d",
+            "ribs": 12
+          },
+          "mark": "bar"
         },
         "gain2": {
           "color": "#222326",
           "bodyColor": "#141416",
           "markColor": "#f4f4f2",
           "skirt": {
-            "color": "#141416"
-          }
+            "color": "#55585d",
+            "ribs": 12
+          },
+          "mark": "bar"
         },
         "cv2Amount": {
           "color": "#222326",
           "bodyColor": "#141416",
           "markColor": "#f4f4f2",
           "skirt": {
-            "color": "#141416"
-          }
+            "color": "#55585d",
+            "ribs": 12
+          },
+          "mark": "bar"
         }
       }
     }

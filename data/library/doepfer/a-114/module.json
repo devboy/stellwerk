@@ -1,0 +1,129 @@
+{
+  "id": "doepfer/a-114",
+  "manufacturer": "Doepfer",
+  "model": "A-114",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Two separate ring modulators for audio signals, each multiplying its two inputs. Good for bell-like tones, unfamiliar voices and new timbres from simple waves.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a114.htm",
+    "label": "Maker page, power: Strombedarf/Current: +40mA (+12V) / -30mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "x1",
+      "label": "X In 1",
+      "direction": "in",
+      "signal": "audio",
+      "xMm": 13.7,
+      "yMm": 16.5,
+      "diameterMm": 12.2,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "y1",
+      "label": "Y In 1",
+      "direction": "in",
+      "signal": "audio",
+      "xMm": 13.7,
+      "yMm": 30.1,
+      "diameterMm": 12.2,
+      "nut": "hex",
+      "turnDeg": 52,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "xy1",
+      "label": "X*Y Out 1",
+      "direction": "out",
+      "signal": "audio",
+      "xMm": 13.7,
+      "yMm": 43.7,
+      "diameterMm": 12.2,
+      "nut": "hex",
+      "turnDeg": 59,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "x2",
+      "label": "X In 2",
+      "direction": "in",
+      "signal": "audio",
+      "xMm": 13.7,
+      "yMm": 71,
+      "diameterMm": 12.2,
+      "nut": "hex",
+      "turnDeg": 8,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "y2",
+      "label": "Y In 2",
+      "direction": "in",
+      "signal": "audio",
+      "xMm": 13.7,
+      "yMm": 84.7,
+      "diameterMm": 12.2,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "xy2",
+      "label": "X*Y Out 2",
+      "direction": "out",
+      "signal": "audio",
+      "xMm": 13.7,
+      "yMm": 98.4,
+      "diameterMm": 12.2,
+      "nut": "hex",
+      "turnDeg": 4,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a114.htm",
+      "label": "Doepfer product page: 4 HP, depth 40 mm, current, jacks and controls"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A114_man.pdf",
+      "label": "Doepfer manual: jacks, controls and their behaviour"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition"
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 2.8
+    },
+    {
+      "x": 7.6,
+      "y": 125.8
+    }
+  ]
+}

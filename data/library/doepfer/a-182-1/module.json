@@ -1,0 +1,256 @@
+{
+  "id": "doepfer/a-182-1",
+  "manufacturer": "Doepfer",
+  "model": "A-182-1",
+  "aliases": ["A-182-1 Switched Multiples"],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "Passive multiple with eight jacks, each with a three-way switch that puts it on one of two internal buses or takes it off. It gives one large multiple, two smaller ones or any split between, without repatching.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "powerSource": {
+    "url": "https://doepfer.de/a182.htm",
+    "label": "Maker page: current +0 mA (+12 V) / -0 mA (-12 V), a passive module"
+  },
+  "ports": [
+    {
+      "id": "jack1",
+      "label": "Jack 1",
+      "direction": "both",
+      "xMm": 8.8,
+      "yMm": 16.5,
+      "diameterMm": 12.6,
+      "nut": "hex",
+      "turnDeg": 24,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "jack2",
+      "label": "Jack 2",
+      "direction": "both",
+      "xMm": 8.8,
+      "yMm": 30.1,
+      "diameterMm": 12.6,
+      "nut": "hex",
+      "turnDeg": 28,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "jack3",
+      "label": "Jack 3",
+      "direction": "both",
+      "xMm": 8.8,
+      "yMm": 43.7,
+      "diameterMm": 12.6,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "jack4",
+      "label": "Jack 4",
+      "direction": "both",
+      "xMm": 8.8,
+      "yMm": 57.3,
+      "diameterMm": 12.6,
+      "nut": "hex",
+      "turnDeg": 34,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "jack5",
+      "label": "Jack 5",
+      "direction": "both",
+      "xMm": 8.8,
+      "yMm": 70.9,
+      "diameterMm": 12.6,
+      "nut": "hex",
+      "turnDeg": 26,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "jack6",
+      "label": "Jack 6",
+      "direction": "both",
+      "xMm": 8.8,
+      "yMm": 84.5,
+      "diameterMm": 12.6,
+      "nut": "hex",
+      "turnDeg": 30,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "jack7",
+      "label": "Jack 7",
+      "direction": "both",
+      "xMm": 8.8,
+      "yMm": 98.1,
+      "diameterMm": 12.6,
+      "nut": "hex",
+      "turnDeg": 28,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "jack8",
+      "label": "Jack 8",
+      "direction": "both",
+      "xMm": 8.8,
+      "yMm": 111.7,
+      "diameterMm": 12.6,
+      "nut": "hex",
+      "turnDeg": 32,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "bus1",
+      "label": "1/off/2 1",
+      "xMm": 24,
+      "yMm": 16.5,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "default": "off",
+      "options": [
+        "1",
+        "off",
+        "2"
+      ],
+      "axis": "horizontal",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "bus2",
+      "label": "1/off/2 2",
+      "xMm": 24,
+      "yMm": 30.1,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "default": "off",
+      "options": [
+        "1",
+        "off",
+        "2"
+      ],
+      "axis": "horizontal",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "bus3",
+      "label": "1/off/2 3",
+      "xMm": 24,
+      "yMm": 43.7,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "default": "off",
+      "options": [
+        "1",
+        "off",
+        "2"
+      ],
+      "axis": "horizontal",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "bus4",
+      "label": "1/off/2 4",
+      "xMm": 24,
+      "yMm": 57.3,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "default": "off",
+      "options": [
+        "1",
+        "off",
+        "2"
+      ],
+      "axis": "horizontal",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "bus5",
+      "label": "1/off/2 5",
+      "xMm": 24,
+      "yMm": 70.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "default": "off",
+      "options": [
+        "1",
+        "off",
+        "2"
+      ],
+      "axis": "horizontal",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "bus6",
+      "label": "1/off/2 6",
+      "xMm": 24,
+      "yMm": 84.5,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "default": "off",
+      "options": [
+        "1",
+        "off",
+        "2"
+      ],
+      "axis": "horizontal",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "bus7",
+      "label": "1/off/2 7",
+      "xMm": 24,
+      "yMm": 98.1,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "default": "off",
+      "options": [
+        "1",
+        "off",
+        "2"
+      ],
+      "axis": "horizontal",
+      "diameterMm": 8.6
+    },
+    {
+      "id": "bus8",
+      "label": "1/off/2 8",
+      "xMm": 24,
+      "yMm": 111.7,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "default": "off",
+      "options": [
+        "1",
+        "off",
+        "2"
+      ],
+      "axis": "horizontal",
+      "diameterMm": 8.6
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a182.htm",
+      "label": "Doepfer product page: size, depth, the eight jacks and their switches"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.8
+    },
+    {
+      "x": 7.4,
+      "y": 125.6
+    }
+  ]
+}

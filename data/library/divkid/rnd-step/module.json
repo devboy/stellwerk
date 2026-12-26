@@ -1,0 +1,156 @@
+{
+  "id": "divkid/rnd-step",
+  "manufacturer": "DivKid",
+  "model": "RND STEP",
+  "aliases": ["SSF RND STEP", "Steady State Fate x DivKid RND STEP"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 44,
+  "description": "Three channels of sample and hold, each giving a positive and a bipolar stepped random voltage from its own noise, or sampling an outside signal. It is a small source of per-note variation and also works as a crude downsampler at audio rate.",
+  "does": [
+    "modulation",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 67,
+    "minus12Ma": 67,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.analoguehaven.com/steady-state-fate/rnd-step/manual.pdf",
+    "label": "RND STEP manual (copy at the distributor Analogue Haven): nominal current draw of +/-67mA, peaks above 120mA with all outputs high"
+  },
+  "ports": [
+    {
+      "id": "trig1",
+      "label": "1 TRIG",
+      "xMm": 5.1,
+      "yMm": 16.9,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "sample1",
+      "label": "1 SAMPLE",
+      "xMm": 15.1,
+      "yMm": 16.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "uni1",
+      "label": "1 OUT +",
+      "xMm": 5.1,
+      "yMm": 31.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "bi1",
+      "label": "1 OUT +/-",
+      "xMm": 15.1,
+      "yMm": 31.1,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "trig2",
+      "label": "2 TRIG",
+      "xMm": 5.1,
+      "yMm": 53.9,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "sample2",
+      "label": "2 SAMPLE",
+      "xMm": 15.1,
+      "yMm": 53.9,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "uni2",
+      "label": "2 OUT +",
+      "xMm": 5.1,
+      "yMm": 68.0,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "bi2",
+      "label": "2 OUT +/-",
+      "xMm": 15.1,
+      "yMm": 68.0,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "trig3",
+      "label": "3 TRIG",
+      "xMm": 5.1,
+      "yMm": 90.7,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "sample3",
+      "label": "3 SAMPLE",
+      "xMm": 15.1,
+      "yMm": 90.7,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "uni3",
+      "label": "3 OUT +",
+      "xMm": 5.1,
+      "yMm": 104.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.0
+    },
+    {
+      "id": "bi3",
+      "label": "3 OUT +/-",
+      "xMm": 15.1,
+      "yMm": 104.9,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 8.0
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 3
+    },
+    {
+      "x": 7.4,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.analoguehaven.com/steady-state-fate/rnd-step/manual.pdf",
+      "label": "Maker's manual, distributor's copy: width, depth, current, jacks, normalling"
+    },
+    {
+      "url": "https://divkidvideo.com/rnd-step-the-third-divkid-eurorack-module/",
+      "label": "DivKid page: what it does, front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

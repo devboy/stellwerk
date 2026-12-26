@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { turnedBy } from '../hardware/controlFootprint.ts';
-import type { AnchorOutlines } from '../hardware/controlOutline.ts';
+import { outlineContains, type AnchorOutlines } from '../hardware/controlOutline.ts';
 import { JACK_RING_MM, PANEL_FRONT_Z, PANEL_SURFACE_Z, type PanelSite, type SiteVolume } from './hardwareParts.ts';
 import type { RayBlocker } from './rayBlockers.ts';
 
@@ -66,7 +66,19 @@ function boxVolumeDistance({ origin: o, direction: d }: LocalRay, x: number, y: 
     near = Math.max(near, Math.min(first, second));
     far = Math.min(far, Math.max(first, second));
   }
-  return near <= far && near > 0 ? near : Infinity;
+  if (!(near <= far && near > 0)) return Infinity;
+  // Rounded corners are judged where the ray comes in; what it misses here the outline on the panel still takes.
+  if (volume.shape === 'box' && volume.cornerMm !== undefined) {
+    const face = {
+      shape: 'rect',
+      halfWidthMm: volume.width / 2,
+      halfHeightMm: volume.height / 2,
+      cornerMm: volume.cornerMm,
+      angleDeg: 0,
+    } as const;
+    if (!outlineContains(face, ox + dx * near, oy + dy * near)) return Infinity;
+  }
+  return near;
 }
 
 /** Whether the ray meets the panel inside the outline drawn around a part. */
@@ -75,14 +87,9 @@ function takes({ outlines }: PickPanel, { kind, id }: PanelSite, { origin: o, di
   if (!own) return false;
   const t = (PANEL_FRONT_Z - o.z) / d.z,
     x = o.x + d.x * t - own.xMm,
-    y = o.y + d.y * t + own.yMm,
-    { highlight } = own;
-  if (highlight.shape === 'rect') {
-    const [across, along] = turnedBy(-highlight.angleDeg, x, y);
-    return Math.abs(across) <= highlight.halfWidthMm && Math.abs(along) <= highlight.halfHeightMm;
-  }
-  const away = Math.hypot(x, y);
-  return away <= highlight.radiusMm && away >= highlight.innerRadiusMm;
+    y = o.y + d.y * t + own.yMm;
+  // Panel space has Y up, outlines measure downwards.
+  return outlineContains(own.highlight, x, -y);
 }
 
 const siteKey = (instanceId: string, site: PanelSite) => `${site.kind}:${instanceId}:${site.id}`;

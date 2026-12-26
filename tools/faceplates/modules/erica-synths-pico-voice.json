@@ -1,0 +1,282 @@
+{
+ "variants": {
+  "erica-synths/pico-voice": {
+   "panel": "#111114",
+   "ink": "#eeeeea",
+   "red": "#d8323a",
+   "green": "#35b05a",
+   "glass": "#1c0509",
+   "seg": "#ff5c7c",
+   "hole": "#050506",
+   "finish": "satin",
+   "lens": "#c9cecb"
+  }
+ },
+ "screwStyle": "oval",
+ "title": {
+  "text": "VOICE",
+  "at": [
+   7.6,
+   8.4
+  ],
+  "cap": 2.7,
+  "length": 11.6,
+  "weight": 700
+ },
+ "sign": {
+  "at": [
+   7.6,
+   12.3
+  ],
+  "cap": 1.15
+ },
+ "parts": [
+  {
+   "match": "jack:*",
+   "unnamed": true
+  },
+  {
+   "match": "knob:*",
+   "unnamed": true
+  },
+  {
+   "match": "button:*",
+   "unnamed": true
+  }
+ ],
+ "print": [
+  {
+   "arc": "tune",
+   "r": 4.6,
+   "from": -146.5,
+   "to": -117.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "tune",
+   "r": 4.6,
+   "from": -102.5,
+   "to": -73.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "tune",
+   "r": 4.6,
+   "from": -58.5,
+   "to": -29.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "tune",
+   "r": 4.6,
+   "from": -14.5,
+   "to": 14.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "tune",
+   "r": 4.6,
+   "from": 29.5,
+   "to": 58.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "tune",
+   "r": 4.6,
+   "from": 73.5,
+   "to": 102.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "tune",
+   "r": 4.6,
+   "from": 117.5,
+   "to": 146.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "par1",
+   "r": 4.6,
+   "from": -146.5,
+   "to": -117.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "par1",
+   "r": 4.6,
+   "from": -102.5,
+   "to": -73.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "par1",
+   "r": 4.6,
+   "from": -58.5,
+   "to": -29.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "par1",
+   "r": 4.6,
+   "from": -14.5,
+   "to": 14.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "par1",
+   "r": 4.6,
+   "from": 29.5,
+   "to": 58.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "par1",
+   "r": 4.6,
+   "from": 73.5,
+   "to": 102.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "par1",
+   "r": 4.6,
+   "from": 117.5,
+   "to": 146.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "par2",
+   "r": 4.6,
+   "from": -146.5,
+   "to": -117.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "par2",
+   "r": 4.6,
+   "from": -102.5,
+   "to": -73.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "par2",
+   "r": 4.6,
+   "from": -58.5,
+   "to": -29.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "par2",
+   "r": 4.6,
+   "from": -14.5,
+   "to": 14.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "par2",
+   "r": 4.6,
+   "from": 29.5,
+   "to": 58.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "par2",
+   "r": 4.6,
+   "from": 73.5,
+   "to": 102.5,
+   "weight": 0.65
+  },
+  {
+   "arc": "par2",
+   "r": 4.6,
+   "from": 117.5,
+   "to": 146.5,
+   "weight": 0.65
+  },
+  {
+   "text": "TUNE",
+   "at": [
+    7.6,
+    25.3
+   ],
+   "cap": 1.8,
+   "length": 6.8
+  },
+  {
+   "text": "PAR1",
+   "at": [
+    7.6,
+    40.5
+   ],
+   "cap": 1.8,
+   "length": 6.6
+  },
+  {
+   "text": "PAR2",
+   "at": [
+    7.6,
+    55.7
+   ],
+   "cap": 1.8,
+   "length": 6.8
+  },
+  {
+   "text": "CV IN",
+   "at": [
+    7.6,
+    76.8
+   ],
+   "cap": 1.8,
+   "length": 7
+  },
+  {
+   "text": "1V/OCT",
+   "at": [
+    7.6,
+    89.6
+   ],
+   "cap": 1.8,
+   "length": 9.6
+  },
+  {
+   "text": "TRIGG",
+   "at": [
+    7.6,
+    102.9
+   ],
+   "cap": 1.8,
+   "length": 7.8
+  },
+  {
+   "text": "OUT",
+   "at": [
+    7.6,
+    116.5
+   ],
+   "cap": 1.8,
+   "length": 5.6
+  },
+  {
+   "text": "pico",
+   "at": [
+    7.6,
+    121
+   ],
+   "cap": 3,
+   "length": 9.6,
+   "weight": 800
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 700
+  }
+ },
+ "leds": [
+  {
+   "x": 4.85,
+   "y": 63.15,
+   "d": 5.6,
+   "color": "$lens"
+  }
+ ]
+}

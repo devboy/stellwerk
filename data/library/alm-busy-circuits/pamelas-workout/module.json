@@ -1,0 +1,179 @@
+{
+  "id": "alm-busy-circuits/pamelas-workout",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "Pamela's Workout",
+  "aliases": ["ALM001"],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 22,
+  "description": "First version of the clock source with eight trigger outputs, each with its own divider or multiplier, pulse width, random skips and delay. Set on a red number display, it keeps a whole system in time from one tempo.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 80,
+    "minus12Ma": 80,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://busycircuits.com/pages/alm001",
+    "label": "Maker page, power: Supply: +12V 80mA / -12V 80mA; the manual names only +12V, about 30 to 80 mA"
+  },
+  "ports": [
+    {
+      "id": "clockIn",
+      "label": "Clock",
+      "xMm": 5.3,
+      "yMm": 19.7,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "runIn",
+      "label": "Run",
+      "xMm": 15.35,
+      "yMm": 19.7,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "tempoIn",
+      "label": "Tempo 0-5v",
+      "xMm": 25.4,
+      "yMm": 19.7,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "out1",
+      "label": "Output 1",
+      "xMm": 5.1,
+      "yMm": 91.4,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "out2",
+      "label": "Output 2",
+      "xMm": 15.2,
+      "yMm": 91.4,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "out3",
+      "label": "Output 3",
+      "xMm": 25.4,
+      "yMm": 91.4,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "out4",
+      "label": "Output 4",
+      "xMm": 35.7,
+      "yMm": 91.4,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "out5",
+      "label": "Output 5",
+      "xMm": 5.1,
+      "yMm": 108.4,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "out6",
+      "label": "Output 6",
+      "xMm": 15.2,
+      "yMm": 108.4,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "out7",
+      "label": "Output 7",
+      "xMm": 25.4,
+      "yMm": 108.4,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "out8",
+      "label": "Output 8",
+      "xMm": 35.7,
+      "yMm": 108.4,
+      "direction": "out",
+      "signal": "trigger",
+      "diameterMm": 7.9
+    }
+  ],
+  "controls": [
+    {
+      "id": "encoder",
+      "label": "Program encoder",
+      "xMm": 30.4,
+      "yMm": 45.9,
+      "kind": "encoder",
+      "diameterMm": 15.8,
+      "color": "#2b8fd0",
+      "bodyColor": "#17171a",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "startStop",
+      "label": "Start / Stop",
+      "xMm": 30.8,
+      "yMm": 66.4,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 10.2,
+      "color": "#fbc30c",
+      "bezel": "#c99410"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7,
+      "y": 2.9
+    },
+    {
+      "x": 7,
+      "y": 125.5
+    }
+  ],
+  "screens": [
+    {
+      "x": 3.6,
+      "y": 42.4,
+      "width": 15.2,
+      "height": 6.6,
+      "color": "#4a0a12"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://busycircuits.com/pages/alm001",
+      "label": "ALM product page (discontinued): features, size, depth, current, front photo"
+    },
+    {
+      "url": "https://assets.busycircuits.com/docs/alm001-manual.pdf",
+      "label": "ALM manual: inputs, outputs, encoder, button, display"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

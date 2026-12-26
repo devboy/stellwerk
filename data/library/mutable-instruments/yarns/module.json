@@ -1,0 +1,203 @@
+{
+  "id": "mutable-instruments/yarns",
+  "manufacturer": "Mutable Instruments",
+  "model": "Yarns",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "MIDI to CV and gate interface with four CV and four gate outputs that can work as one voice, several voices or trigger outputs. It adds an arpeggiator, step sequencer and Euclidean patterns for playing a system from a keyboard or a computer.",
+  "does": [
+    "connection",
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 2,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/yarns/manual/",
+    "label": "Maker manual, power: 60mA on the +12V rail and 2mA on the -12V rail."
+  },
+  "ports": [
+    {
+      "id": "midiIn",
+      "label": "MIDI IN",
+      "xMm": 14.2,
+      "yMm": 81.1,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 17,
+      "socket": "din",
+      "color": "#b9bcc0"
+    },
+    {
+      "id": "midiOut",
+      "label": "MIDI OUT",
+      "xMm": 14.15,
+      "yMm": 105.25,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 17,
+      "socket": "din",
+      "color": "#b9bcc0"
+    },
+    {
+      "id": "cv1",
+      "label": "CV 1",
+      "xMm": 40.3,
+      "yMm": 75.15,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv2",
+      "label": "CV 2",
+      "xMm": 40.3,
+      "yMm": 87.15,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv3",
+      "label": "CV 3",
+      "xMm": 40.3,
+      "yMm": 99.3,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "cv4",
+      "label": "CV 4",
+      "xMm": 40.3,
+      "yMm": 111.35,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate1",
+      "label": "GATE/TRIG 1",
+      "xMm": 52.3,
+      "yMm": 75.15,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate2",
+      "label": "GATE/TRIG 2",
+      "xMm": 52.3,
+      "yMm": 87.15,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate3",
+      "label": "GATE/TRIG 3",
+      "xMm": 52.3,
+      "yMm": 99.3,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate4",
+      "label": "GATE/TRIG 4",
+      "xMm": 52.3,
+      "yMm": 111.35,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "edit",
+      "label": "EDIT",
+      "xMm": 46.85,
+      "yMm": 27.5,
+      "kind": "encoder",
+      "diameterMm": 15.2,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "rec",
+      "label": "REC",
+      "xMm": 10.2,
+      "yMm": 52.15,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.5,
+      "color": "#f4f3ee",
+      "bezel": "#d6d5d2"
+    },
+    {
+      "id": "startStop",
+      "label": "START/STOP",
+      "xMm": 30.5,
+      "yMm": 52.15,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.5,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "tap",
+      "label": "TAP",
+      "xMm": 50.75,
+      "yMm": 52.15,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 9.5,
+      "color": "#1d1d1f"
+    }
+  ],
+  "screens": [
+    {
+      "x": 4.4,
+      "y": 18.2,
+      "width": 25.8,
+      "height": 18.6,
+      "color": "#7f858a"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.65,
+      "y": 3
+    },
+    {
+      "x": 53.35,
+      "y": 3
+    },
+    {
+      "x": 7.65,
+      "y": 125.5
+    },
+    {
+      "x": 53.35,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/yarns/",
+      "label": "Maker documentation page, width and depth: 12HP, 25mm; front view picture used to place parts"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/yarns/manual/",
+      "label": "Maker manual: controls, jacks, signal directions, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

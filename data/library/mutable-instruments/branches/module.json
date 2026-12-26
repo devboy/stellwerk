@@ -1,0 +1,180 @@
+{
+  "id": "mutable-instruments/branches",
+  "manufacturer": "Mutable Instruments",
+  "model": "Branches",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Two Bernoulli gates that send each incoming trigger to one of two outputs by a weighted coin toss, with the odds set by knob or voltage. It thins out, splits and varies rhythms and sequences.",
+  "does": [
+    "utility",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 1,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/branches/manual/",
+    "label": "Maker manual, power: 10mA on the +12V rail and 1mA on the -12V rail."
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 7.1,
+      "yMm": 45.9,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "p1Cv",
+      "label": "p 1",
+      "xMm": 22.9,
+      "yMm": 45.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out1A",
+      "label": "OUT A 1",
+      "xMm": 7.1,
+      "yMm": 58.75,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out1B",
+      "label": "OUT B 1",
+      "xMm": 22.9,
+      "yMm": 58.75,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 7.1,
+      "yMm": 99.0,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "p2Cv",
+      "label": "p 2",
+      "xMm": 22.9,
+      "yMm": 99.0,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out2A",
+      "label": "OUT A 2",
+      "xMm": 7.1,
+      "yMm": 111.4,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out2B",
+      "label": "OUT B 2",
+      "xMm": 22.9,
+      "yMm": 111.4,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "p1",
+      "label": "p 1",
+      "xMm": 15.0,
+      "yMm": 29.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.3,
+      "color": "#a3124c",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#a3124c",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "mode1",
+      "label": "Mode 1",
+      "xMm": 25.8,
+      "yMm": 22.35,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "p2",
+      "label": "p 2",
+      "xMm": 15.0,
+      "yMm": 82.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 14.3,
+      "color": "#00939b",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#00939b",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "mode2",
+      "label": "Mode 2",
+      "xMm": 25.8,
+      "yMm": 75.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#1d1d1f"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.65,
+      "y": 3
+    },
+    {
+      "x": 7.65,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/branches/",
+      "label": "Maker documentation page, width and depth: 6HP, 25mm; front view picture used to place parts"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/branches/manual/",
+      "label": "Maker manual: controls, jacks, signal directions, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

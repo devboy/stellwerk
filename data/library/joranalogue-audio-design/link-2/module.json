@@ -1,0 +1,117 @@
+{
+  "id": "joranalogue-audio-design/link-2",
+  "manufacturer": "Joranalogue Audio Design",
+  "model": "Link 2",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "description": "A narrow buffered multiple that copies one signal to six outputs without pitch error. A plug in the lower input splits it into two one-to-three multiples.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20260312130328/https://joranalogue.com/products/link-2",
+    "label": "Maker product page: +12: 20 mA, -12: 20 mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "direction": "in",
+      "xMm": 4.95,
+      "yMm": 16.4,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out1",
+      "label": "Out 1",
+      "direction": "out",
+      "xMm": 4.95,
+      "yMm": 30.0,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "direction": "out",
+      "xMm": 4.95,
+      "yMm": 43.6,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out3",
+      "label": "Out 3",
+      "direction": "out",
+      "xMm": 4.95,
+      "yMm": 57.2,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "direction": "in",
+      "xMm": 4.95,
+      "yMm": 70.8,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out4",
+      "label": "Out 4",
+      "direction": "out",
+      "xMm": 4.95,
+      "yMm": 84.4,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out5",
+      "label": "Out 5",
+      "direction": "out",
+      "xMm": 4.95,
+      "yMm": 98.0,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out6",
+      "label": "Out 6",
+      "direction": "out",
+      "xMm": 4.95,
+      "yMm": 111.6,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 2.45,
+      "y": 2.9
+    },
+    {
+      "x": 2.45,
+      "y": 125.45
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20260312130328/https://joranalogue.com/products/link-2",
+      "label": "Maker product page (web archive copy where the shop refused requests): width, current, features"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/products/link-2-front-wide.png",
+      "label": "Maker front picture"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

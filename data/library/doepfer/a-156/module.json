@@ -1,0 +1,215 @@
+{
+  "id": "doepfer/a-156",
+  "manufacturer": "Doepfer",
+  "model": "A-156",
+  "aliases": ["A-156 Dual Quantizer", "A-156 QNT"],
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 55,
+  "description": "Two-channel quantiser that steps incoming control voltages to semitones, with scale and chord options for the second channel, optional trigger timing and a shared transpose input. It turns sequencers, random voltages and controllers into tuned melodies and arpeggios.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 50,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a156.htm",
+    "label": "Maker page, power: Strombedarf/Current: +50mA (+12V) / -10mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "cvIn1",
+      "label": "CV In 1",
+      "direction": "in",
+      "signal": "pitch CV",
+      "xMm": 11.4,
+      "yMm": 23.3,
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "turnDeg": 15,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cvOut1",
+      "label": "CV Out 1",
+      "direction": "out",
+      "signal": "pitch CV",
+      "xMm": 29,
+      "yMm": 23.3,
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "turnDeg": 8,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "trigIn1",
+      "label": "Trig. In 1",
+      "direction": "in",
+      "signal": "trigger",
+      "xMm": 11.4,
+      "yMm": 36.9,
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "turnDeg": 11,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "trigOut1",
+      "label": "Trig. Out 1",
+      "direction": "out",
+      "signal": "trigger",
+      "xMm": 29,
+      "yMm": 36.9,
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "turnDeg": 18,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cvIn2",
+      "label": "CV In 2",
+      "direction": "in",
+      "signal": "pitch CV",
+      "xMm": 11.4,
+      "yMm": 50.3,
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "turnDeg": 16,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "cvOut2",
+      "label": "CV Out 2",
+      "direction": "out",
+      "signal": "pitch CV",
+      "xMm": 29,
+      "yMm": 50.3,
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "turnDeg": 16,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "trigIn2",
+      "label": "Trig. In 2",
+      "direction": "in",
+      "signal": "trigger",
+      "xMm": 11.4,
+      "yMm": 63.8,
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "turnDeg": 16,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "trigOut2",
+      "label": "Trig. Out 2",
+      "direction": "out",
+      "signal": "trigger",
+      "xMm": 29,
+      "yMm": 63.8,
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "turnDeg": 14,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "transposeIn",
+      "label": "Transpose CV In 1+2",
+      "direction": "in",
+      "signal": "pitch CV",
+      "xMm": 10.9,
+      "yMm": 101.8,
+      "diameterMm": 10.4,
+      "nut": "hex",
+      "turnDeg": 10,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [
+    {
+      "id": "scale",
+      "label": "All/Major/Minor",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "All",
+        "Major",
+        "Minor"
+      ],
+      "default": "Major",
+      "axis": "horizontal",
+      "xMm": 28.7,
+      "yMm": 76.8,
+      "diameterMm": 5.8
+    },
+    {
+      "id": "chord",
+      "label": "Scale/Chord/Quint",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "Scale",
+        "Chord",
+        "Quint"
+      ],
+      "default": "Chord",
+      "axis": "horizontal",
+      "xMm": 28.7,
+      "yMm": 89.1,
+      "diameterMm": 5.8
+    },
+    {
+      "id": "addition",
+      "label": "−/+7/+6",
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "−",
+        "+7",
+        "+6"
+      ],
+      "default": "+7",
+      "axis": "horizontal",
+      "xMm": 28.7,
+      "yMm": 102.3,
+      "diameterMm": 5.8
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a156.htm",
+      "label": "Doepfer product page: 8 HP, depth 55 mm, inputs, outputs, option switches, vintage edition"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A156_man.pdf",
+      "label": "Doepfer manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition"
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "id": "4ms-company/qcd",
+  "manufacturer": "4ms Company",
+  "model": "Quad Clock Distributor",
+  "aliases": ["QCD", "QCD: Quad Clock Distributor"],
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 27,
+  "description": "Four-channel clock divider and multiplier with tap tempo, where each channel follows the tapped tempo, the channel above or its own clock. Useful as the master clock and for stacking related rhythms.",
+  "does": [
+    "sequencer"
+  ],
+  "power": {
+    "plus12Ma": 88,
+    "minus12Ma": 40,
+    "plus5Ma": 41
+  },
+  "powerSource": {
+    "url": "https://4mscompany.com/p.php?c=5&p=620",
+    "label": "Maker page: +12V 88mA with the 5V jumper internal (+5V 0), 48mA with it external (+5V 41mA); -12V 40mA. Larger figure per rail"
+  },
+  "ports": [
+    {
+      "id": "tapOut",
+      "label": "Tap Out",
+      "xMm": 25.7,
+      "yMm": 14.6,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1DivCv",
+      "label": "Red Div/Mult CV",
+      "xMm": 27.1,
+      "yMm": 27,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1Reset",
+      "label": "Red Reset",
+      "xMm": 27.3,
+      "yMm": 39,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1ClkIn",
+      "label": "Red CLK IN",
+      "xMm": 43.6,
+      "yMm": 14.6,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "ch1Out",
+      "label": "Red OUT",
+      "xMm": 43.6,
+      "yMm": 27,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2DivCv",
+      "label": "Black Div/Mult CV",
+      "xMm": 27.1,
+      "yMm": 51.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2Reset",
+      "label": "Black Reset",
+      "xMm": 27.3,
+      "yMm": 63.4,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2ClkIn",
+      "label": "Black CLK IN",
+      "xMm": 43.6,
+      "yMm": 41.4,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "ch2Out",
+      "label": "Black OUT",
+      "xMm": 43.6,
+      "yMm": 53.7,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "ch3DivCv",
+      "label": "Blue Div/Mult CV",
+      "xMm": 27.1,
+      "yMm": 75.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "ch3Reset",
+      "label": "Blue Reset",
+      "xMm": 27.3,
+      "yMm": 88.3,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "ch3ClkIn",
+      "label": "Blue CLK IN",
+      "xMm": 43.6,
+      "yMm": 69,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "ch3Out",
+      "label": "Blue OUT",
+      "xMm": 43.6,
+      "yMm": 80.5,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "ch4DivCv",
+      "label": "Green Div/Mult CV",
+      "xMm": 27.1,
+      "yMm": 100.3,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "ch4Reset",
+      "label": "Green Reset",
+      "xMm": 27.3,
+      "yMm": 113.1,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "ch4ClkIn",
+      "label": "Green CLK IN",
+      "xMm": 43.6,
+      "yMm": 94.9,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    },
+    {
+      "id": "ch4Out",
+      "label": "Green OUT",
+      "xMm": 43.6,
+      "yMm": 107.1,
+      "direction": "out",
+      "signal": "gate/trigger",
+      "diameterMm": 8.4,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "tap",
+      "label": "Tap",
+      "xMm": 6.9,
+      "yMm": 14.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.9,
+      "color": "#d9dbdc",
+      "capFinish": "clear",
+      "bezel": "#c2c4c6"
+    },
+    {
+      "id": "ch1DivMult",
+      "label": "Red Div/Mult",
+      "xMm": 10.5,
+      "yMm": 29.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch2DivMult",
+      "label": "Black Div/Mult",
+      "xMm": 10.5,
+      "yMm": 54,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch3DivMult",
+      "label": "Blue Div/Mult",
+      "xMm": 10.5,
+      "yMm": 78.7,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ch4DivMult",
+      "label": "Green Div/Mult",
+      "xMm": 10.5,
+      "yMm": 103.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#141416",
+      "bodyColor": "#111113",
+      "capFinish": "plastic",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "ledBrightness",
+      "label": "LED brightness (trimmer through the panel)",
+      "xMm": 34.8,
+      "yMm": 14.2,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 2.6,
+      "color": "#141416",
+      "mark": "none",
+      "grip": "smooth",
+      "bodyColor": "#141416"
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.1,
+      "y": 3.3
+    },
+    {
+      "x": 43.5,
+      "y": 3.3
+    },
+    {
+      "x": 7.1,
+      "y": 125.5
+    },
+    {
+      "x": 43.5,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://4mscompany.com/p.php?c=5&p=620",
+      "label": "4ms product page: size, depth, current, front photo"
+    },
+    {
+      "url": "http://4mspedals.com/QCD/QCD-manual-v2.pdf",
+      "label": "4ms QCD manual: jacks, controls"
+    },
+    {
+      "url": "https://4mscompany.com/faceplates.php",
+      "label": "4ms: black faceplate"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "defaultVariant": "silver"
+}

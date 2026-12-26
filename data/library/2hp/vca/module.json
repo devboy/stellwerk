@@ -1,0 +1,156 @@
+{
+  "id": "2hp/vca",
+  "manufacturer": "2hp",
+  "model": "VCA",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 45,
+  "description": "Two linear, DC-coupled VCAs, each with its own knob that sets the level or attenuates the control voltage. It handles audio as well as modulation signals.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 21,
+    "minus12Ma": 26,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.twohp.com/s/VCA_Manual_2023.pdf",
+    "label": "2hp VCA manual: +12V=21mA, -12V=26mA, +5V=0mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "1 IN",
+      "xMm": 5.2,
+      "yMm": 14.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 34
+    },
+    {
+      "id": "cv1",
+      "label": "1 CV",
+      "xMm": 5.2,
+      "yMm": 27.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 19
+    },
+    {
+      "id": "out1",
+      "label": "1 OUT",
+      "xMm": 5.2,
+      "yMm": 58.7,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 23
+    },
+    {
+      "id": "in2",
+      "label": "2 IN",
+      "xMm": 5.2,
+      "yMm": 70.6,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "cv2",
+      "label": "2 CV",
+      "xMm": 5.2,
+      "yMm": 82.6,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 30
+    },
+    {
+      "id": "out2",
+      "label": "2 OUT",
+      "xMm": 5.2,
+      "yMm": 114.0,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 30
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "Ch. 1 Amp",
+      "xMm": 5.3,
+      "yMm": 45.1,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    },
+    {
+      "id": "level2",
+      "label": "Ch. 2 Amp",
+      "xMm": 5.3,
+      "yMm": 100.0,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 7.2,
+      "color": "#101112",
+      "bodyColor": "#101112",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f4f1"
+    }
+  ],
+  "screws": [
+    {
+      "x": 3.2,
+      "y": 3
+    },
+    {
+      "x": 3.2,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.twohp.com/modules/p/vca",
+      "label": "2hp product page: depth, silver and black fronts"
+    },
+    {
+      "url": "https://www.twohp.com/s/VCA_Manual_2023.pdf",
+      "label": "2hp VCA manual: width, depth, current, jacks, knobs, LEDs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

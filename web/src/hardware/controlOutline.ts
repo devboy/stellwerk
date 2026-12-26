@@ -1,4 +1,4 @@
-import type { Control, Definition, Port } from '../generated/contracts.ts';
+import type { Control, Definition, Keycap, Port } from '../generated/contracts.ts';
 import {
   capSize,
   DEFAULT_KNOB_DIAMETER_MM,
@@ -30,6 +30,38 @@ export function halfExtents(outline: Outline, turnDeg = 0): [halfWidthMm: number
   const [a, b] = turnedBy(angle, x, 0).map(Math.abs) as [number, number],
     [c, d] = turnedBy(angle, 0, y).map(Math.abs) as [number, number];
   return [a + c, b + d];
+}
+
+/** Whether a point, this far right of and below the middle of an outline, is inside it. */
+export function outlineContains(outline: Outline, rightMm: number, downMm: number): boolean {
+  if (outline.shape === 'circle') {
+    const away = Math.hypot(rightMm, downMm);
+    return away <= outline.radiusMm && away >= outline.innerRadiusMm;
+  }
+  const { halfWidthMm, halfHeightMm, cornerMm, angleDeg } = outline;
+  const [across, along] = turnedBy(angleDeg, rightMm, downMm).map(Math.abs) as [number, number];
+  return (
+    across <= halfWidthMm &&
+    along <= halfHeightMm &&
+    Math.hypot(Math.max(0, across - halfWidthMm + cornerMm), Math.max(0, along - halfHeightMm + cornerMm)) <=
+      cornerMm + 1e-9
+  );
+}
+
+/** The corners of a key; an oval one has fully rounded ends. */
+export function keycapCornerMm({ widthMm, heightMm, oval }: Keycap): number {
+  return Math.min(oval ? Infinity : SLOT_CORNER_MM, widthMm / 2, heightMm / 2);
+}
+
+/** Keeps the order, except that parts sharing a centre go largest first: drawn so, the smaller one stays on top. */
+export function smallerOnTop(controls: readonly Control[], outlines: ReadonlyMap<string, AnchorOutline>): Control[] {
+  const centre = ({ xMm, yMm }: Control) => `${xMm}:${yMm}`;
+  const size = ({ id }: Control) => {
+    const [halfWidth, halfHeight] = halfExtents(outlines.get(id)!.body);
+    return halfWidth * halfHeight;
+  };
+  const places = new Map(controls.map((control, index) => [centre(control), index]));
+  return [...controls].sort((a, b) => places.get(centre(a))! - places.get(centre(b))! || size(b) - size(a));
 }
 
 export type AnchorOutline = {
@@ -116,7 +148,7 @@ function controlBody(definition: Definition, control: Control, rings: Rings, bui
         shape: 'rect',
         halfWidthMm: key.widthMm / 2,
         halfHeightMm: key.heightMm / 2,
-        cornerMm: Math.min(SLOT_CORNER_MM, key.widthMm / 2, key.heightMm / 2),
+        cornerMm: keycapCornerMm(key),
         angleDeg: 0,
       },
     };

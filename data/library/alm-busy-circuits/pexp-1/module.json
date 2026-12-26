@@ -1,0 +1,108 @@
+{
+  "id": "alm-busy-circuits/pexp-1",
+  "manufacturer": "ALM Busy Circuits",
+  "model": "Pexp-1",
+  "aliases": ["ALM017-EX1"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 38,
+  "description": "Expander for Pamela's NEW Workout with a DIN sync output, a MIDI clock output and four fixed clock gates. It lets the clock module drive outside gear without using up its own outputs.",
+  "does": [
+    "sequencer",
+    "connection"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://busycircuits.com/pages/alm017-ex",
+    "label": "Maker page, power: Supply: +12V 25mA / -12V 25mA"
+  },
+  "ports": [
+    {
+      "id": "dinOut",
+      "label": "Din Out",
+      "xMm": 10.25,
+      "yMm": 22.4,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 18,
+      "socket": "din",
+      "color": "#17171a",
+      "turnDeg": 180
+    },
+    {
+      "id": "midiOut",
+      "label": "MIDI Out",
+      "xMm": 10.25,
+      "yMm": 48.6,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 18,
+      "socket": "din",
+      "color": "#17171a",
+      "turnDeg": 180
+    },
+    {
+      "id": "x4",
+      "label": "x4",
+      "xMm": 5.1,
+      "yMm": 91.2,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "x2",
+      "label": "x2",
+      "xMm": 15.35,
+      "yMm": 91.2,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "x1",
+      "label": "x1",
+      "xMm": 5.1,
+      "yMm": 108.3,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.9
+    },
+    {
+      "id": "div4",
+      "label": "/4",
+      "xMm": 15.35,
+      "yMm": 108.3,
+      "direction": "out",
+      "signal": "clock",
+      "diameterMm": 7.9
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 7.35,
+      "y": 2.9
+    },
+    {
+      "x": 7.35,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://busycircuits.com/pages/alm017-ex",
+      "label": "ALM product page: features, size, depth, current, front photo"
+    },
+    {
+      "url": "https://assets.busycircuits.com/docs/alm017-manual.pdf",
+      "label": "ALM Pamela's NEW Workout manual, Pexp-1 section: outputs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

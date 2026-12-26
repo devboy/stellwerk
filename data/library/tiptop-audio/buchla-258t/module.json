@@ -146,11 +146,10 @@
       "default": 5,
       "diameterMm": 13,
       "color": "#c6c6ca",
-      "bodyColor": "#0f4a80",
+      "bodyColor": "#14538c",
       "capFinish": "metal",
-      "grip": "notched",
-      "flutes": 4,
-      "markColor": "#1a1a20",
+      "grip": "keyed",
+      "markColor": "#111111",
       "faceShare": 0.78
     },
     {
@@ -162,11 +161,10 @@
       "default": 5,
       "diameterMm": 13,
       "color": "#c6c6ca",
-      "bodyColor": "#0f4a80",
+      "bodyColor": "#14538c",
       "capFinish": "metal",
-      "grip": "notched",
-      "flutes": 4,
-      "markColor": "#1a1a20",
+      "grip": "keyed",
+      "markColor": "#111111",
       "faceShare": 0.78
     },
     {
@@ -178,11 +176,10 @@
       "default": 0,
       "diameterMm": 13,
       "color": "#c6c6ca",
-      "bodyColor": "#0f4a80",
+      "bodyColor": "#14538c",
       "capFinish": "metal",
-      "grip": "notched",
-      "flutes": 4,
-      "markColor": "#1a1a20",
+      "grip": "keyed",
+      "markColor": "#111111",
       "faceShare": 0.78
     },
     {
@@ -194,11 +191,10 @@
       "default": 5,
       "diameterMm": 13,
       "color": "#c6c6ca",
-      "bodyColor": "#0f4a80",
+      "bodyColor": "#14538c",
       "capFinish": "metal",
-      "grip": "notched",
-      "flutes": 4,
-      "markColor": "#1a1a20",
+      "grip": "keyed",
+      "markColor": "#111111",
       "faceShare": 0.78
     },
     {
@@ -210,17 +206,18 @@
       "default": 5,
       "diameterMm": 23.2,
       "color": "#c6c6ca",
-      "bodyColor": "#0f4a80",
+      "bodyColor": "#14538c",
       "capFinish": "metal",
-      "grip": "notched",
-      "flutes": 4,
+      "grip": "keyed",
       "mark": "none",
       "faceShare": 0.78,
       "skirt": {
-        "color": "#0f4a80",
-        "knob": 0.51,
-        "dot": "#f2f2f4"
-      }
+        "color": "#14538c",
+        "knob": 0.54,
+        "dot": "#f4f4f2",
+        "sign": "triangle"
+      },
+      "markColor": "#111111"
     },
     {
       "id": "osc2ProcessAmount",
@@ -231,11 +228,10 @@
       "default": 5,
       "diameterMm": 13,
       "color": "#c6c6ca",
-      "bodyColor": "#0f4a80",
+      "bodyColor": "#14538c",
       "capFinish": "metal",
-      "grip": "notched",
-      "flutes": 4,
-      "markColor": "#1a1a20",
+      "grip": "keyed",
+      "markColor": "#111111",
       "faceShare": 0.78
     },
     {
@@ -247,11 +243,10 @@
       "default": 5,
       "diameterMm": 13,
       "color": "#c6c6ca",
-      "bodyColor": "#0f4a80",
+      "bodyColor": "#14538c",
       "capFinish": "metal",
-      "grip": "notched",
-      "flutes": 4,
-      "markColor": "#1a1a20",
+      "grip": "keyed",
+      "markColor": "#111111",
       "faceShare": 0.78
     },
     {
@@ -263,11 +258,10 @@
       "default": 0,
       "diameterMm": 13,
       "color": "#c6c6ca",
-      "bodyColor": "#0f4a80",
+      "bodyColor": "#14538c",
       "capFinish": "metal",
-      "grip": "notched",
-      "flutes": 4,
-      "markColor": "#1a1a20",
+      "grip": "keyed",
+      "markColor": "#111111",
       "faceShare": 0.78
     },
     {
@@ -279,11 +273,10 @@
       "default": 5,
       "diameterMm": 13,
       "color": "#c6c6ca",
-      "bodyColor": "#0f4a80",
+      "bodyColor": "#14538c",
       "capFinish": "metal",
-      "grip": "notched",
-      "flutes": 4,
-      "markColor": "#1a1a20",
+      "grip": "keyed",
+      "markColor": "#111111",
       "faceShare": 0.78
     },
     {
@@ -295,17 +288,18 @@
       "default": 5,
       "diameterMm": 23.2,
       "color": "#c6c6ca",
-      "bodyColor": "#0f4a80",
+      "bodyColor": "#14538c",
       "capFinish": "metal",
-      "grip": "notched",
-      "flutes": 4,
+      "grip": "keyed",
       "mark": "none",
       "faceShare": 0.78,
       "skirt": {
-        "color": "#0f4a80",
-        "knob": 0.51,
-        "dot": "#f2f2f4"
-      }
+        "color": "#14538c",
+        "knob": 0.54,
+        "dot": "#f4f4f2",
+        "sign": "triangle"
+      },
+      "markColor": "#111111"
     }
   ],
   "screws": [

@@ -1,0 +1,154 @@
+{
+  "id": "joranalogue-audio-design/fold-6",
+  "manufacturer": "Joranalogue Audio Design",
+  "model": "Fold 6",
+  "aliases": ["FLD6"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 35,
+  "description": "A six-stage analogue wavefolder with separate series and parallel outputs, variable symmetry and a clipping stage that can push waves towards pulses. Both folding depth and shape take control voltage.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 40,
+    "minus12Ma": 40,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/fold-6-user-manual.pdf",
+    "label": "Maker manual, maximum current draw: +12 V: 40 mA, -12 V: 40 mA"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 5.1,
+      "yMm": 84.8,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 15.1,
+      "yMm": 84.8,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "foldCv",
+      "label": "FOLD",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 5.1,
+      "yMm": 98.45,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "shapeCv",
+      "label": "SHAPE",
+      "direction": "in",
+      "signal": "CV",
+      "xMm": 15.1,
+      "yMm": 98.45,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "main",
+      "label": "MAIN",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 5.1,
+      "yMm": 111.8,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    },
+    {
+      "id": "alt",
+      "label": "ALT.",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 15.1,
+      "yMm": 111.8,
+      "diameterMm": 8.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "fold",
+      "label": "FOLD",
+      "xMm": 10.1,
+      "yMm": 23.3,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "shape",
+      "label": "SHAPE",
+      "xMm": 10.1,
+      "yMm": 43.7,
+      "kind": "knob",
+      "default": 0,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    },
+    {
+      "id": "symmetry",
+      "label": "SYMMETRY",
+      "xMm": 10.1,
+      "yMm": 64.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12,
+      "color": "#2b2b2e",
+      "bodyColor": "#202023",
+      "grip": "smooth",
+      "mark": "line",
+      "markColor": "#f4f4f2"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 2.65
+    },
+    {
+      "x": 7.6,
+      "y": 125.45
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://joranalogue.com/products/fold-6",
+      "label": "Maker product page: width, current, features"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/products/fold-6-front-wide.png",
+      "label": "Maker front picture"
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/1594/2421/files/fold-6-user-manual.pdf",
+      "label": "Maker manual: jacks, controls, ranges, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -34,11 +34,12 @@ type PortLook struct {
 	YMM         *float64 `json:"yMm,omitempty" yaml:"yMm,omitempty"`
 }
 
-// SkirtLook is how the colours of a skirt differ on a faceplate.
+// SkirtLook is how a skirt differs on a faceplate: its colours, and how ribbed its rim is.
 type SkirtLook struct {
 	Color string `json:"color,omitempty" yaml:"color,omitempty"`
 	Ink   string `json:"ink,omitempty" yaml:"ink,omitempty"`
 	Dot   string `json:"dot,omitempty" yaml:"dot,omitempty"`
+	Ribs  int    `json:"ribs,omitempty" yaml:"ribs,omitempty"`
 }
 
 // ControlLook is how a control differs on a faceplate.
@@ -77,6 +78,7 @@ func recoloured(skirt *Skirt, look *SkirtLook) *Skirt {
 	}
 	shown := *skirt
 	shown.Color, shown.Ink, shown.Dot = cmp.Or(look.Color, shown.Color), cmp.Or(look.Ink, shown.Ink), cmp.Or(look.Dot, shown.Dot)
+	shown.Ribs = cmp.Or(look.Ribs, shown.Ribs)
 	return &shown
 }
 

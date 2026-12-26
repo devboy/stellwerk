@@ -1,0 +1,129 @@
+{
+  "id": "2hp/mult",
+  "manufacturer": "2hp",
+  "model": "Mult",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 10,
+  "description": "Passive multiple with two groups of one input and three outputs; the first input also feeds the second group until that gets its own cable. It splits one signal six ways or two signals three ways in very little width.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "ports": [
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 5.2,
+      "yMm": 14.7,
+      "direction": "in",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "out1",
+      "label": "OUT 1",
+      "xMm": 5.2,
+      "yMm": 28.5,
+      "direction": "out",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "out2",
+      "label": "OUT 2",
+      "xMm": 5.2,
+      "yMm": 42.2,
+      "direction": "out",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "out3",
+      "label": "OUT 3",
+      "xMm": 5.2,
+      "yMm": 55.9,
+      "direction": "out",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 5.2,
+      "yMm": 72.1,
+      "direction": "in",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "out4",
+      "label": "OUT 4",
+      "xMm": 5.2,
+      "yMm": 85.6,
+      "direction": "out",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "out5",
+      "label": "OUT 5",
+      "xMm": 5.2,
+      "yMm": 99.1,
+      "direction": "out",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 20
+    },
+    {
+      "id": "out6",
+      "label": "OUT 6",
+      "xMm": 5.2,
+      "yMm": 112.8,
+      "direction": "out",
+      "diameterMm": 8.9,
+      "nut": "hex",
+      "turnDeg": 20
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 3.2,
+      "y": 3
+    },
+    {
+      "x": 3.2,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.twohp.com/modules/p/mult",
+      "label": "2hp product page: passive, routing, silver and black fronts"
+    },
+    {
+      "url": "https://www.twohp.com/s/Mult_Manual_2023.pdf",
+      "label": "2hp Mult manual: width, depth, zero current, jacks"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "defaultVariant": "black"
+}

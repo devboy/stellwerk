@@ -3,7 +3,7 @@ import type { Control, Definition, Instance, Port } from '../generated/contracts
 import { slotTravel } from '../hardware/controlFootprint';
 import { isMappedPanelAsset, isPanelDrawing, panelAssetURL, panelPicture } from '../client/assets';
 import { concentricControlRings } from '../hardware/concentricControls';
-import { slotBody, type AnchorOutline } from '../hardware/controlOutline';
+import { slotBody, smallerOnTop, type AnchorOutline } from '../hardware/controlOutline';
 import { controlKindName, resolveControlPhysicalType } from '../hardware/controlPhysicalType';
 import { leanAt, pointerAt, showsValue } from '../hardware/controlPose';
 import { isIndependentPhysicalControl, resolveControlPhysicalSite } from '../hardware/physicalControlBinding';
@@ -49,12 +49,13 @@ function panelColour({ finish = '', standIn }: Definition) {
   return /white|cream|ivory/i.test(finish) ? '#d8d5c9' : '#34434a';
 }
 
-/** Outer rings first, so that the knob in the middle stays on top of them. */
+/** Rings last; other parts that share a centre with the smaller one on top. */
 function inDrawOrder(definition: Definition) {
   const controls = definition.controls.filter(isIndependentPhysicalControl),
     rings = concentricControlRings(controls);
   const ringed = [...rings.keys()].reverse().flatMap(id => controls.find(control => control.id === id) ?? []);
-  return { rings, controls: [...controls.filter(control => !rings.has(control.id)), ...ringed] };
+  const unringed = controls.filter(control => !rings.has(control.id));
+  return { rings, controls: [...smallerOnTop(unringed, outlinesOf(definition).controls), ...ringed] };
 }
 
 /** Marks where the control stands in its slot, along with the slot's own highlight. */

@@ -1,0 +1,253 @@
+{
+  "id": "doepfer/a-118-2",
+  "manufacturer": "Doepfer",
+  "model": "A-118-2",
+  "aliases": ["A-118-2 Noise/Random/S&H"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Narrow analog noise source with white and adjustable coloured noise, a wandering random voltage and a stepped one taken from it by sample and hold or track and hold. It covers noise for percussion and two kinds of chance modulation.",
+  "does": [
+    "source",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 20,
+    "minus12Ma": 20,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://doepfer.de/a1182.htm",
+    "label": "Maker page, power: Strombedarf/Current: +20 mA (+12V) / -20mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "rnd",
+      "label": "RND",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 14.9,
+      "yMm": 89.8,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 35,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "thsh",
+      "label": "TH/SH",
+      "direction": "out",
+      "signal": "CV",
+      "xMm": 4.95,
+      "yMm": 101.4,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 55,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "clk",
+      "label": "Clk",
+      "direction": "in",
+      "signal": "clock",
+      "xMm": 15,
+      "yMm": 101.4,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 25,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "cNoise",
+      "label": "C Noise",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 4.95,
+      "yMm": 112.9,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 45,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "wNoise",
+      "label": "W Noise",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 15,
+      "yMm": 112.9,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 20,
+      "sleeveColor": "#202023"
+    }
+  ],
+  "controls": [
+    {
+      "id": "blue",
+      "label": "Blue",
+      "xMm": 8.4,
+      "yMm": 18.5,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 12,
+      "grip": "smooth",
+      "mark": "bar",
+      "faceShare": 0.74,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      }
+    },
+    {
+      "id": "red",
+      "label": "Red",
+      "xMm": 8.4,
+      "yMm": 33.65,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 12,
+      "grip": "smooth",
+      "mark": "bar",
+      "faceShare": 0.74,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      }
+    },
+    {
+      "id": "rate",
+      "label": "Rate",
+      "xMm": 8.4,
+      "yMm": 48.8,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 12,
+      "grip": "smooth",
+      "mark": "bar",
+      "faceShare": 0.74,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      }
+    },
+    {
+      "id": "level",
+      "label": "Level",
+      "xMm": 8.4,
+      "yMm": 64.15,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 12,
+      "grip": "smooth",
+      "mark": "bar",
+      "faceShare": 0.74,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82,
+        "ribs": 12
+      }
+    },
+    {
+      "id": "thshMode",
+      "label": "TH/SH",
+      "xMm": 4.9,
+      "yMm": 78.2,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "default": "TH",
+      "options": [
+        "TH",
+        "SH"
+      ],
+      "axis": "horizontal",
+      "diameterMm": 6.2
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a1182.htm",
+      "label": "Doepfer product page: size, depth, controls, inputs and outputs, vintage edition"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition",
+      "controls": {
+        "blue": {
+          "color": "#29292c",
+          "bodyColor": "#1d1d20",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "knob": 0.82
+          }
+        },
+        "red": {
+          "color": "#29292c",
+          "bodyColor": "#1d1d20",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "knob": 0.82
+          }
+        },
+        "rate": {
+          "color": "#29292c",
+          "bodyColor": "#1d1d20",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "knob": 0.82
+          }
+        },
+        "level": {
+          "color": "#29292c",
+          "bodyColor": "#1d1d20",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "knob": 0.82
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.8
+    },
+    {
+      "x": 7.4,
+      "y": 125.6
+    }
+  ]
+}

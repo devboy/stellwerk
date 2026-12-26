@@ -1,0 +1,824 @@
+{
+  "id": "rossum-electro-music/assimil8or",
+  "manufacturer": "Rossum Electro-Music",
+  "model": "Assimil8or",
+  "variant": "",
+  "defaultVariant": "silver",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "hp": 28,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Eight-channel sampler with a trigger, three CV inputs and an output per channel, sample editing on a small screen and phase modulation of samples. It is useful as a multi-voice drum or melodic sample player under voltage control.",
+  "does": [
+    "source",
+    "drum"
+  ],
+  "power": {
+    "plus12Ma": 220,
+    "minus12Ma": 30,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://web.archive.org/web/20251211234249/https://www.rossum-electro.com/products/assimil8or/",
+    "label": "Rossum product page (archived copy): 220mA +12V, 30mA -12V"
+  },
+  "ports": [
+    {
+      "id": "gate1",
+      "label": "GATE/TRIG 1",
+      "xMm": 7.49,
+      "yMm": 14.46,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cva1",
+      "label": "CV A 1",
+      "xMm": 21.59,
+      "yMm": 14.46,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvb1",
+      "label": "CV B 1",
+      "xMm": 35.7,
+      "yMm": 14.46,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvc1",
+      "label": "CV C 1",
+      "xMm": 49.71,
+      "yMm": 14.46,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "gate2",
+      "label": "GATE/TRIG 2",
+      "xMm": 7.49,
+      "yMm": 26.94,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cva2",
+      "label": "CV A 2",
+      "xMm": 21.59,
+      "yMm": 26.94,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvb2",
+      "label": "CV B 2",
+      "xMm": 35.7,
+      "yMm": 26.94,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvc2",
+      "label": "CV C 2",
+      "xMm": 49.71,
+      "yMm": 26.94,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "gate3",
+      "label": "GATE/TRIG 3",
+      "xMm": 7.49,
+      "yMm": 39.41,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cva3",
+      "label": "CV A 3",
+      "xMm": 21.59,
+      "yMm": 39.41,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvb3",
+      "label": "CV B 3",
+      "xMm": 35.7,
+      "yMm": 39.41,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvc3",
+      "label": "CV C 3",
+      "xMm": 49.71,
+      "yMm": 39.41,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "gate4",
+      "label": "GATE/TRIG 4",
+      "xMm": 7.49,
+      "yMm": 51.8,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cva4",
+      "label": "CV A 4",
+      "xMm": 21.59,
+      "yMm": 51.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvb4",
+      "label": "CV B 4",
+      "xMm": 35.7,
+      "yMm": 51.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvc4",
+      "label": "CV C 4",
+      "xMm": 49.71,
+      "yMm": 51.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "gate5",
+      "label": "GATE/TRIG 5",
+      "xMm": 7.49,
+      "yMm": 64.18,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cva5",
+      "label": "CV A 5",
+      "xMm": 21.59,
+      "yMm": 64.18,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvb5",
+      "label": "CV B 5",
+      "xMm": 35.7,
+      "yMm": 64.18,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvc5",
+      "label": "CV C 5",
+      "xMm": 49.71,
+      "yMm": 64.18,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "gate6",
+      "label": "GATE/TRIG 6",
+      "xMm": 7.49,
+      "yMm": 76.66,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cva6",
+      "label": "CV A 6",
+      "xMm": 21.59,
+      "yMm": 76.66,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvb6",
+      "label": "CV B 6",
+      "xMm": 35.7,
+      "yMm": 76.66,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvc6",
+      "label": "CV C 6",
+      "xMm": 49.71,
+      "yMm": 76.66,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "gate7",
+      "label": "GATE/TRIG 7",
+      "xMm": 7.49,
+      "yMm": 89.13,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cva7",
+      "label": "CV A 7",
+      "xMm": 21.59,
+      "yMm": 89.13,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvb7",
+      "label": "CV B 7",
+      "xMm": 35.7,
+      "yMm": 89.13,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvc7",
+      "label": "CV C 7",
+      "xMm": 49.71,
+      "yMm": 89.13,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "gate8",
+      "label": "GATE/TRIG 8",
+      "xMm": 7.49,
+      "yMm": 101.52,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cva8",
+      "label": "CV A 8",
+      "xMm": 21.59,
+      "yMm": 101.52,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvb8",
+      "label": "CV B 8",
+      "xMm": 35.7,
+      "yMm": 101.52,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "cvc8",
+      "label": "CV C 8",
+      "xMm": 49.71,
+      "yMm": 101.52,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "inLeft",
+      "label": "SAMPLE INPUT LEFT",
+      "xMm": 7.49,
+      "yMm": 113.99,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "inRight",
+      "label": "SAMPLE INPUT RIGHT",
+      "xMm": 21.59,
+      "yMm": 113.99,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out1",
+      "label": "OUTPUT 1",
+      "xMm": 134.32,
+      "yMm": 14.46,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out2",
+      "label": "OUTPUT 2",
+      "xMm": 134.32,
+      "yMm": 26.94,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out3",
+      "label": "OUTPUT 3",
+      "xMm": 134.32,
+      "yMm": 39.41,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out4",
+      "label": "OUTPUT 4",
+      "xMm": 134.32,
+      "yMm": 51.8,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out5",
+      "label": "OUTPUT 5",
+      "xMm": 134.32,
+      "yMm": 64.18,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out6",
+      "label": "OUTPUT 6",
+      "xMm": 134.32,
+      "yMm": 76.66,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out7",
+      "label": "OUTPUT 7",
+      "xMm": 134.32,
+      "yMm": 89.13,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "out8",
+      "label": "OUTPUT 8",
+      "xMm": 134.32,
+      "yMm": 101.52,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "mixLeft",
+      "label": "MIX OUTPUT LEFT",
+      "xMm": 120.13,
+      "yMm": 113.99,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    },
+    {
+      "id": "mixRight",
+      "label": "MIX OUTPUT RIGHT",
+      "xMm": 134.23,
+      "yMm": 113.99,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.6,
+      "nut": "hex"
+    }
+  ],
+  "controls": [
+    {
+      "id": "data1",
+      "label": "DATA 1",
+      "xMm": 117.51,
+      "yMm": 26.13,
+      "kind": "encoder",
+      "diameterMm": 19,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#2b2b2e",
+      "grip": "knurled",
+      "mark": "none",
+      "faceShare": 0.86,
+      "skirt": {
+        "color": "#cbcdd0",
+        "knob": 0.66
+      }
+    },
+    {
+      "id": "data2",
+      "label": "DATA 2",
+      "xMm": 104.4,
+      "yMm": 68.34,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 12.8,
+      "color": "#d9dadc",
+      "capFinish": "metal",
+      "bodyColor": "#2b2b2e",
+      "grip": "knurled",
+      "mark": "triangle",
+      "markColor": "#1a1a1c",
+      "faceShare": 0.86
+    },
+    {
+      "id": "channel1",
+      "label": "Channel 1",
+      "xMm": 61.46,
+      "yMm": 17.27,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.8,
+      "color": "#19191b"
+    },
+    {
+      "id": "channel2",
+      "label": "Channel 2",
+      "xMm": 61.46,
+      "yMm": 29.74,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.8,
+      "color": "#19191b"
+    },
+    {
+      "id": "channel3",
+      "label": "Channel 3",
+      "xMm": 61.46,
+      "yMm": 42.13,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.8,
+      "color": "#19191b"
+    },
+    {
+      "id": "channel4",
+      "label": "Channel 4",
+      "xMm": 61.46,
+      "yMm": 54.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.8,
+      "color": "#19191b"
+    },
+    {
+      "id": "channel5",
+      "label": "Channel 5",
+      "xMm": 61.46,
+      "yMm": 66.99,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.8,
+      "color": "#19191b"
+    },
+    {
+      "id": "channel6",
+      "label": "Channel 6",
+      "xMm": 61.46,
+      "yMm": 79.37,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.8,
+      "color": "#19191b"
+    },
+    {
+      "id": "channel7",
+      "label": "Channel 7",
+      "xMm": 61.46,
+      "yMm": 91.85,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.8,
+      "color": "#19191b"
+    },
+    {
+      "id": "channel8",
+      "label": "Channel 8",
+      "xMm": 61.46,
+      "yMm": 104.32,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.8,
+      "color": "#19191b"
+    },
+    {
+      "id": "load",
+      "label": "LOAD",
+      "xMm": 72.22,
+      "yMm": 53.16,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#19191b"
+    },
+    {
+      "id": "save",
+      "label": "SAVE",
+      "xMm": 88.31,
+      "yMm": 53.16,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#19191b"
+    },
+    {
+      "id": "utility",
+      "label": "UTILITY",
+      "xMm": 104.22,
+      "yMm": 53.16,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#19191b"
+    },
+    {
+      "id": "channels",
+      "label": "CHANNELS/SELECT",
+      "xMm": 120.13,
+      "yMm": 53.16,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#19191b"
+    },
+    {
+      "id": "sample",
+      "label": "SAMPLE",
+      "xMm": 72.22,
+      "yMm": 68.34,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#19191b"
+    },
+    {
+      "id": "samplingSetup",
+      "label": "SAMPLING SETUP",
+      "xMm": 88.31,
+      "yMm": 68.34,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#19191b"
+    },
+    {
+      "id": "zones",
+      "label": "ZONES/SELECT",
+      "xMm": 120.13,
+      "yMm": 68.34,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#19191b"
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 72.22,
+      "yMm": 83.53,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#19191b"
+    },
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "xMm": 84.24,
+      "yMm": 83.53,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#19191b"
+    },
+    {
+      "id": "phaseMod",
+      "label": "PHASE MOD",
+      "xMm": 96.26,
+      "yMm": 83.53,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#19191b"
+    },
+    {
+      "id": "mutate",
+      "label": "MUTATE",
+      "xMm": 108.2,
+      "yMm": 83.53,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#19191b"
+    },
+    {
+      "id": "panMix",
+      "label": "PAN/MIX",
+      "xMm": 120.13,
+      "yMm": 83.53,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#19191b"
+    },
+    {
+      "id": "sampleStart",
+      "label": "SAMPLE START",
+      "xMm": 72.31,
+      "yMm": 98.72,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#19191b"
+    },
+    {
+      "id": "sampleEnd",
+      "label": "SAMPLE END",
+      "xMm": 88.22,
+      "yMm": 98.72,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#19191b"
+    },
+    {
+      "id": "loopStart",
+      "label": "LOOP START",
+      "xMm": 104.22,
+      "yMm": 98.72,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#19191b"
+    },
+    {
+      "id": "loopEnd",
+      "label": "LOOP END/LENGTH",
+      "xMm": 120.13,
+      "yMm": 98.72,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#19191b"
+    },
+    {
+      "id": "playMode",
+      "label": "PLAY MODE/LATCH",
+      "xMm": 63.36,
+      "yMm": 113.99,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#19191b"
+    },
+    {
+      "id": "envelope",
+      "label": "ENVELOPE",
+      "xMm": 88.22,
+      "yMm": 113.99,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#19191b"
+    },
+    {
+      "id": "loopMode",
+      "label": "LOOP MODE",
+      "xMm": 101.33,
+      "yMm": 113.99,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 8.4,
+      "color": "#19191b"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20251211234249/https://www.rossum-electro.com/products/assimil8or/",
+      "label": "Rossum product page, archived copy: HP, depth, current"
+    },
+    {
+      "url": "https://www.rossum-electro.com/products/assimil8or",
+      "label": "Rossum product page: present panel pictures, black replacement panel"
+    },
+    {
+      "url": "https://web.archive.org/web/20201111202758/http://www.rossum-electro.com/fqlzron/wp-content/uploads/2018/04/Assimil8or_man_040618-2.pdf",
+      "label": "Rossum operation manual (archived copy): jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screens": [
+    {
+      "x": 74.21,
+      "y": 16.45,
+      "width": 29.29,
+      "height": 29.2,
+      "color": "#12161d"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.04,
+      "y": 2.53
+    },
+    {
+      "x": 135.05,
+      "y": 2.53
+    },
+    {
+      "x": 7.04,
+      "y": 125.84
+    },
+    {
+      "x": 135.05,
+      "y": 125.84
+    }
+  ]
+}

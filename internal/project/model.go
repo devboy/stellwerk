@@ -78,7 +78,7 @@ type Port struct {
 	TurnDeg     float64 `json:"turnDeg,omitempty" yaml:"turnDeg,omitempty"`
 	// NutColor is the finish of a nut that is not bare metal.
 	NutColor string `json:"nutColor,omitempty" yaml:"nutColor,omitempty"`
-	// Socket is "din" where the jack is a five-pin DIN socket; DiameterMM is then its flange.
+	// Socket is "din" for a five-pin DIN socket, DiameterMM then being its flange, or "6.35" for a quarter-inch jack.
 	Socket string `json:"socket,omitempty" yaml:"socket,omitempty"`
 	// Kept marks a jack the library no longer has, which a rack holds on to for its cable.
 	Kept bool `json:"kept,omitempty" yaml:"kept,omitempty"`
@@ -111,6 +111,8 @@ type Keycap struct {
 	Dish bool `json:"dish,omitempty" yaml:"dish,omitempty"`
 	// Point makes the key a triangle pointing "left" or "right".
 	Point string `json:"point,omitempty" yaml:"point,omitempty"`
+	// Flat is a pad that is part of the panel: no rim, shade or gloss.
+	Flat bool `json:"flat,omitempty" yaml:"flat,omitempty"`
 }
 
 // Skirt is the wider round foot of a knob. DiameterMM is then the skirt's, and Knob the share of it the knob takes.
@@ -119,8 +121,11 @@ type Skirt struct {
 	Knob  float64 `json:"knob" yaml:"knob"`
 	// Ink makes it a dial numbered in this colour, which stands still; without it the skirt turns with the knob.
 	Ink string `json:"ink,omitempty" yaml:"ink,omitempty"`
-	// Dot marks where a turning skirt points.
-	Dot string `json:"dot,omitempty" yaml:"dot,omitempty"`
+	// Dot colours the sign where a turning skirt points; Sign is "triangle" where that is not a dot.
+	Dot  string `json:"dot,omitempty" yaml:"dot,omitempty"`
+	Sign string `json:"sign,omitempty" yaml:"sign,omitempty"`
+	// Ribs counts the notches around a turning skirt's rim.
+	Ribs int `json:"ribs,omitempty" yaml:"ribs,omitempty"`
 }
 
 type Control struct {

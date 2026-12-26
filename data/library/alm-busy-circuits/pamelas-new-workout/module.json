@@ -2,11 +2,11 @@
   "id": "alm-busy-circuits/pamelas-new-workout",
   "manufacturer": "ALM Busy Circuits",
   "model": "Pamela's NEW Workout",
-  "aliases": ["Pam's New Workout"],
+  "aliases": ["Pam's New Workout", "ALM017", "ALM017-G", "Grey+Pink Pamela's NEW Workout"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,
-  "depthMm": 22,
+  "depthMm": 32,
   "description": "Clock source and modulator with eight outputs, each with its own clock divider or multiplier, waveform, LFO or envelope shape, Euclidean rhythm and swing.",
   "does": [
     "sequencer",
@@ -14,12 +14,12 @@
   ],
   "power": {
     "plus12Ma": 50,
-    "minus12Ma": 0.5,
+    "minus12Ma": 5,
     "plus5Ma": 0
   },
   "powerSource": {
-    "url": "https://assets.busycircuits.com/docs/alm017-manual.pdf",
-    "label": "Maker manual, power: Supply: +12V 50mA Max / -12v 0.5mA"
+    "url": "https://busycircuits.com/pages/alm017",
+    "label": "Maker page, specifications: Supply: +12V 50mA / -12V 5mA, Depth: 32mm; the manual says -12v 0.5mA and 22mm"
   },
   "ports": [
     {
@@ -152,7 +152,7 @@
       "kind": "button",
       "diameterMm": 10.2,
       "color": "#fbc30c",
-      "bezel": "#141418"
+      "bezel": "#c99410"
     }
   ],
   "sources": [
@@ -163,6 +163,10 @@
     {
       "url": "https://assets.busycircuits.com/docs/alm017-manual.pdf",
       "label": "Manufacturer user manual including panel layout and jack labels"
+    },
+    {
+      "url": "https://web.archive.org/web/20191113121852/https://busycircuits.com/product/pamelas-new-workout-special-edition/",
+      "label": "Manufacturer shop page, archived: Grey+Pink special edition and its front photo"
     }
   ],
   "annotationStatus": "Places and sizes of jacks and controls are approximate.",
@@ -172,6 +176,32 @@
       "y": 31.7,
       "width": 25.5,
       "height": 7.8
+    }
+  ],
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "grey-pink",
+      "name": "Grey+Pink",
+      "controls": {
+        "encoder": {
+          "color": "#3f8ade"
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7,
+      "y": 2.9
+    },
+    {
+      "x": 7,
+      "y": 125.5
     }
   ]
 }

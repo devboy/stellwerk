@@ -1,0 +1,245 @@
+{
+  "id": "doepfer/a-138n",
+  "manufacturer": "Doepfer",
+  "model": "A-138n",
+  "aliases": ["Narrow Mixer", "A-138nV"],
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 30,
+  "description": "Narrow four-channel mixer with linear level knobs and a doubled output, for audio or control voltages. It fits mixing into little space.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.doepfer.de/a138n.htm",
+    "label": "Maker page, power: Strombedarf/Current: +10mA (+12V) / -10mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 5.1,
+      "yMm": 89.6,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 95,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 14.9,
+      "yMm": 89.6,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 115,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "in3",
+      "label": "In 3",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 5.1,
+      "yMm": 101.25,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 26,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "in4",
+      "label": "In 4",
+      "direction": "in",
+      "signal": "audio/CV",
+      "xMm": 14.9,
+      "yMm": 101.25,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 159,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "out1",
+      "label": "Out",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 5.1,
+      "yMm": 112.5,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 4,
+      "sleeveColor": "#202023"
+    },
+    {
+      "id": "out2",
+      "label": "Out 2",
+      "direction": "out",
+      "signal": "audio/CV",
+      "xMm": 14.9,
+      "yMm": 112.5,
+      "diameterMm": 9.8,
+      "nut": "slotted",
+      "turnDeg": 24,
+      "sleeveColor": "#202023"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "Lev.1",
+      "xMm": 8.4,
+      "yMm": 18.4,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 12,
+      "grip": "smooth",
+      "mark": "bar",
+      "faceShare": 0.74,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "level2",
+      "label": "Lev.2",
+      "xMm": 8.4,
+      "yMm": 33.6,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 12,
+      "grip": "smooth",
+      "mark": "bar",
+      "faceShare": 0.74,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "level3",
+      "label": "Lev.3",
+      "xMm": 8.4,
+      "yMm": 48.8,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 12,
+      "grip": "smooth",
+      "mark": "bar",
+      "faceShare": 0.74,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "level4",
+      "label": "Lev.4",
+      "xMm": 8.4,
+      "yMm": 64,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "diameterMm": 12,
+      "grip": "smooth",
+      "mark": "bar",
+      "faceShare": 0.74,
+      "color": "#a7a9b1",
+      "bodyColor": "#b8bac0",
+      "markColor": "#161618",
+      "skirt": {
+        "color": "#dcdde0",
+        "knob": 0.82
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.doepfer.de/a138n.htm",
+      "label": "Doepfer A-138n product page (jacks, controls, 4 HP, depth 30 mm, current)"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition",
+      "controls": {
+        "level1": {
+          "color": "#29292c",
+          "bodyColor": "#1d1d20",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "knob": 0.82
+          }
+        },
+        "level2": {
+          "color": "#29292c",
+          "bodyColor": "#1d1d20",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "knob": 0.82
+          }
+        },
+        "level3": {
+          "color": "#29292c",
+          "bodyColor": "#1d1d20",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "knob": 0.82
+          }
+        },
+        "level4": {
+          "color": "#29292c",
+          "bodyColor": "#1d1d20",
+          "markColor": "#f4f4f2",
+          "skirt": {
+            "color": "#141416",
+            "knob": 0.82
+          }
+        }
+      }
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 7.4,
+      "y": 2.9
+    },
+    {
+      "x": 7.4,
+      "y": 125.4
+    }
+  ]
+}

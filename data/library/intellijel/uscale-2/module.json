@@ -1,0 +1,234 @@
+{
+  "id": "intellijel/uscale-2",
+  "manufacturer": "Intellijel",
+  "model": "uScale v2",
+  "aliases": ["µScale"],
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 24,
+  "description": "Note quantizer with twelve buttons to pick the scale, a second output a chosen interval above the first and a shift input for transposing. It turns loose control voltages into melodies and simple harmonies.",
+  "does": [
+    "utility"
+  ],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 7,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://intellijel.com/downloads/manuals/uscale-2_manual_2018.09.13.pdf",
+    "label": "Maker manual, specifications: 60 mA @ +12V, 7 mA @ -12V"
+  },
+  "ports": [
+    {
+      "id": "vOct",
+      "label": "1V/OCT",
+      "xMm": 7.25,
+      "yMm": 99.08,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "shift",
+      "label": "SHIFT",
+      "xMm": 23.55,
+      "yMm": 99.08,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outA",
+      "label": "OUT A",
+      "xMm": 7.25,
+      "yMm": 113.18,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outB",
+      "label": "OUT B",
+      "xMm": 23.55,
+      "yMm": 113.18,
+      "direction": "out",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "noteC",
+      "label": "Note C",
+      "xMm": 9.05,
+      "yMm": 12.78,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#f6f6f2",
+      "bezel": "#a9abb0"
+    },
+    {
+      "id": "noteCSharp",
+      "label": "Note C#",
+      "xMm": 9.05,
+      "yMm": 19.75,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#232327",
+      "bezel": "#3a3d48"
+    },
+    {
+      "id": "noteD",
+      "label": "Note D",
+      "xMm": 9.05,
+      "yMm": 26.8,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#f6f6f2",
+      "bezel": "#a9abb0"
+    },
+    {
+      "id": "noteDSharp",
+      "label": "Note D#",
+      "xMm": 9.05,
+      "yMm": 33.76,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#232327",
+      "bezel": "#3a3d48"
+    },
+    {
+      "id": "noteE",
+      "label": "Note E",
+      "xMm": 9.05,
+      "yMm": 40.73,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#f6f6f2",
+      "bezel": "#a9abb0"
+    },
+    {
+      "id": "noteF",
+      "label": "Note F",
+      "xMm": 9.05,
+      "yMm": 47.7,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#f6f6f2",
+      "bezel": "#a9abb0"
+    },
+    {
+      "id": "noteFSharp",
+      "label": "Note F#",
+      "xMm": 9.05,
+      "yMm": 54.66,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#232327",
+      "bezel": "#3a3d48"
+    },
+    {
+      "id": "noteG",
+      "label": "Note G",
+      "xMm": 9.05,
+      "yMm": 61.96,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#f6f6f2",
+      "bezel": "#a9abb0"
+    },
+    {
+      "id": "noteGSharp",
+      "label": "Note G#",
+      "xMm": 9.05,
+      "yMm": 68.92,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#232327",
+      "bezel": "#3a3d48"
+    },
+    {
+      "id": "noteA",
+      "label": "Note A",
+      "xMm": 9.05,
+      "yMm": 75.97,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#f6f6f2",
+      "bezel": "#a9abb0"
+    },
+    {
+      "id": "noteASharp",
+      "label": "Note A#",
+      "xMm": 9.05,
+      "yMm": 82.93,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#232327",
+      "bezel": "#3a3d48"
+    },
+    {
+      "id": "noteB",
+      "label": "Note B",
+      "xMm": 9.05,
+      "yMm": 89.9,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.1,
+      "color": "#f6f6f2",
+      "bezel": "#a9abb0"
+    },
+    {
+      "id": "polarity",
+      "label": "SHIFT UNI / +/-",
+      "xMm": 26.18,
+      "yMm": 84.82,
+      "kind": "switch",
+      "physicalType": "slide",
+      "options": [
+        "+/-",
+        "UNI"
+      ],
+      "diameterMm": 3.6,
+      "travelMm": 4.3,
+      "capWidthMm": 3.4,
+      "capLengthMm": 2.8,
+      "color": "#2b2c31"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://intellijel.com/shop/legacy/uscale-2/",
+      "label": "Maker legacy listing: product is discontinued"
+    },
+    {
+      "url": "https://intellijel.com/wp-content/uploads/2018/07/uScale-2018.jpg",
+      "label": "Maker front picture"
+    },
+    {
+      "url": "https://intellijel.com/downloads/manuals/uscale-2_manual_2018.09.13.pdf",
+      "label": "Maker manual: button order, switch, jacks, depth, current"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screwHeads": [
+    {
+      "x": 15.85,
+      "y": 12.87,
+      "diameterMm": 5.2
+    }
+  ]
+}

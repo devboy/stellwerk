@@ -1,0 +1,581 @@
+{
+  "id": "strymon/starlab",
+  "manufacturer": "Strymon",
+  "model": "StarLab",
+  "variant": "",
+  "hp": 28,
+  "panelHeightMm": 128.5,
+  "depthMm": 41,
+  "description": "Stereo reverb with a modulatable delay, shimmer and harmonic processing, a filter and its own LFO, which can also play as a Karplus-Strong string voice. It suits large spaces, chorus and echo textures and plucked or bowed tones.",
+  "does": [
+    "effect",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 210,
+    "minus12Ma": 210,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.strymon.net/product/starlab/",
+    "label": "Strymon product page: +12V 210mA, -12V 210mA, +5V 0mA"
+  },
+  "ports": [
+    {
+      "id": "inLeft",
+      "label": "LEFT IN",
+      "xMm": 5.7,
+      "yMm": 17.1,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "inRight",
+      "label": "RIGHT IN",
+      "xMm": 5.7,
+      "yMm": 32.75,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "outLeft",
+      "label": "LEFT OUT",
+      "xMm": 5.7,
+      "yMm": 48.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "outRight",
+      "label": "RIGHT OUT",
+      "xMm": 5.7,
+      "yMm": 64.1,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 8
+    },
+    {
+      "id": "infiniteCv",
+      "label": "INFINITE",
+      "xMm": 5.7,
+      "yMm": 79.9,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "inGateCv",
+      "label": "IN GATE",
+      "xMm": 5.7,
+      "yMm": 95.6,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 8
+    },
+    {
+      "id": "favoriteCv",
+      "label": "FAVORITE",
+      "xMm": 5.7,
+      "yMm": 111.4,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "sizeCv",
+      "label": "SIZE/PITCH",
+      "xMm": 135.5,
+      "yMm": 17.1,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "wetCv",
+      "label": "WET",
+      "xMm": 135.5,
+      "yMm": 32.75,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "decayCv",
+      "label": "DECAY",
+      "xMm": 135.5,
+      "yMm": 48.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "clearCv",
+      "label": "CLEAR",
+      "xMm": 135.5,
+      "yMm": 64.1,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "feedbackCv",
+      "label": "FEEDBACK",
+      "xMm": 135.5,
+      "yMm": 79.9,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "echoCv",
+      "label": "ECHO ON",
+      "xMm": 135.5,
+      "yMm": 95.6,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 8
+    },
+    {
+      "id": "tapCv",
+      "label": "TAP/TRIG",
+      "xMm": 135.5,
+      "yMm": 111.4,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8
+    },
+    {
+      "id": "shimmerCv",
+      "label": "SHIMMER",
+      "xMm": 22.25,
+      "yMm": 111.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "intervalCv",
+      "label": "INTERVAL",
+      "xMm": 36,
+      "yMm": 111.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "highDampCv",
+      "label": "HIGH DAMP",
+      "xMm": 49.75,
+      "yMm": 111.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "glimmerCv",
+      "label": "GLIMMER",
+      "xMm": 63.45,
+      "yMm": 111.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "lfoClock",
+      "label": "LFO CLK IN",
+      "xMm": 77.2,
+      "yMm": 111.4,
+      "direction": "in",
+      "signal": "clock",
+      "diameterMm": 8
+    },
+    {
+      "id": "speedCv",
+      "label": "SPEED",
+      "xMm": 91.1,
+      "yMm": 111.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "depthCv",
+      "label": "DEPTH",
+      "xMm": 104.9,
+      "yMm": 111.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    },
+    {
+      "id": "extLfo",
+      "label": "EXT LFO IN",
+      "xMm": 119,
+      "yMm": 111.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "dry",
+      "label": "DRY",
+      "xMm": 22.1,
+      "yMm": 16.3,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "sizePitch",
+      "label": "SIZE / PITCH",
+      "xMm": 70.4,
+      "yMm": 21.8,
+      "kind": "knob",
+      "diameterMm": 20,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "wet",
+      "label": "WET",
+      "xMm": 118.9,
+      "yMm": 16.3,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "inputGain",
+      "label": "INPUT GAIN",
+      "xMm": 22.1,
+      "yMm": 37.5,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "xMm": 118.3,
+      "yMm": 37.5,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "shimmer",
+      "label": "SHIMMER",
+      "xMm": 39.5,
+      "yMm": 53,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "glimmer",
+      "label": "GLIMMER",
+      "xMm": 60.2,
+      "yMm": 53,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "feedback",
+      "label": "FEEDBACK",
+      "xMm": 81,
+      "yMm": 53,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "delayTune",
+      "label": "DELAY/TUNE",
+      "xMm": 101.2,
+      "yMm": 53,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "lowDamp",
+      "label": "LOW DAMP",
+      "xMm": 22.4,
+      "yMm": 88.6,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "highDamp",
+      "label": "HIGH DAMP",
+      "xMm": 46.5,
+      "yMm": 88.6,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "speed",
+      "label": "SPEED",
+      "xMm": 70.7,
+      "yMm": 88.6,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "shape",
+      "label": "SHAPE",
+      "xMm": 94.6,
+      "yMm": 88.6,
+      "kind": "switch",
+      "physicalType": "rotary-selector",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88,
+      "startDeg": -120,
+      "endDeg": 120
+    },
+    {
+      "id": "depth",
+      "label": "DEPTH",
+      "xMm": 119,
+      "yMm": 88.6,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#202023",
+      "bodyColor": "#121214",
+      "capFinish": "metal",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f2f2f0",
+      "faceShare": 0.88
+    },
+    {
+      "id": "texture",
+      "label": "TEXTURE",
+      "xMm": 26.3,
+      "yMm": 64.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "diffuse",
+        "dense",
+        "sparse"
+      ],
+      "default": "dense",
+      "diameterMm": 8
+    },
+    {
+      "id": "lfoTarget",
+      "label": "LFO TARGET",
+      "xMm": 115.3,
+      "yMm": 64.6,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "filter",
+        "pitch",
+        "delay"
+      ],
+      "default": "pitch",
+      "diameterMm": 8
+    },
+    {
+      "id": "infinite",
+      "label": "INFINITE",
+      "xMm": 40.1,
+      "yMm": 22.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#8cc832"
+    },
+    {
+      "id": "favorite",
+      "label": "FAVORITE",
+      "xMm": 101.1,
+      "yMm": 22.6,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#8cc832"
+    },
+    {
+      "id": "regen",
+      "label": "REGEN",
+      "xMm": 40.25,
+      "yMm": 72.75,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#8cc832"
+    },
+    {
+      "id": "highBand",
+      "label": "HIGH BAND",
+      "xMm": 60.6,
+      "yMm": 72.75,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#8cc832"
+    },
+    {
+      "id": "echoOn",
+      "label": "ECHO ON",
+      "xMm": 80.8,
+      "yMm": 72.75,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#8cc832"
+    },
+    {
+      "id": "tapTrig",
+      "label": "TAP/TRIG",
+      "xMm": 101.2,
+      "yMm": 72.75,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#8cc832"
+    },
+    {
+      "id": "lowPass",
+      "label": "LOW PASS",
+      "xMm": 58.9,
+      "yMm": 98.1,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5,
+      "color": "#8cc832"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.strymon.net/product/starlab/",
+      "label": "Strymon product page: HP, depth, current, jack and control descriptions, panel photos"
+    },
+    {
+      "url": "https://www.strymon.net/manuals/StarLab_UserManual_RevA.pdf",
+      "label": "Strymon manual rev A: controls, CV ranges, LEDs"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.16,
+      "y": 2.99
+    },
+    {
+      "x": 135.02,
+      "y": 2.99
+    },
+    {
+      "x": 6.8,
+      "y": 125.59
+    },
+    {
+      "x": 135.02,
+      "y": 125.59
+    }
+  ],
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "blue",
+      "name": "Blue"
+    }
+  ],
+  "defaultVariant": "black"
+}

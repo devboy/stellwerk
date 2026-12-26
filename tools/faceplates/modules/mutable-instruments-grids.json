@@ -1,0 +1,332 @@
+{
+ "variants": {
+  "mutable-instruments/grids": {
+   "panel": "#e7e6e7",
+   "ink": "#1d1d1f",
+   "grey": "#77787b",
+   "well": "#646c79",
+   "onWell": "#f4f3ee",
+   "pale": "#b9babc",
+   "rose": "#aa1f57",
+   "teal": "#00a0a8",
+   "lamp": "#dbd9d0",
+   "green": "#4f8566",
+   "finish": "satin"
+  }
+ },
+ "maker": "Mutable Instruments",
+ "name": "Grids",
+ "type": {
+  "all": {
+   "weight": 750
+  }
+ },
+ "screwStyle": "hole",
+ "title": {
+  "at": [
+   28.6,
+   4.4
+  ],
+  "cap": 3.9,
+  "length": 13.6,
+  "weight": 450
+ },
+ "sign": {
+  "at": [
+   41.5,
+   125.2
+  ],
+  "cap": 3,
+  "length": 36.4
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 48,
+   "y": 76.9,
+   "d": 3.1,
+   "color": "$green"
+  },
+  {
+   "x": 60.15,
+   "y": 76.9,
+   "d": 3.1,
+   "color": "$green"
+  },
+  {
+   "x": 72.3,
+   "y": 76.9,
+   "d": 3.1,
+   "color": "$green"
+  }
+ ],
+ "print": [
+  {
+   "text": "topographic drum",
+   "at": [
+    67.2,
+    3
+   ],
+   "cap": 2,
+   "length": 21,
+   "align": "end",
+   "weight": 500
+  },
+  {
+   "text": "sequencer",
+   "at": [
+    67.2,
+    6
+   ],
+   "cap": 2,
+   "length": 13,
+   "align": "end",
+   "weight": 500
+  },
+  {
+   "text": "CLOCK",
+   "at": [
+    9.4,
+    29
+   ],
+   "cap": 2,
+   "length": 8.8,
+   "color": "$onWell",
+   "badge": {
+    "fill": "$rose",
+    "shape": "box",
+    "width": 11,
+    "height": 3.5,
+    "r": 0.7
+   }
+  },
+  {
+   "text": "RESET",
+   "at": [
+    9.4,
+    50.6
+   ],
+   "cap": 2,
+   "length": 8.4
+  },
+  {
+   "text": "TAP (reset)",
+   "at": [
+    23.9,
+    50.6
+   ],
+   "cap": 2,
+   "length": 14.2
+  },
+  {
+   "text": "MAP X",
+   "at": [
+    9.4,
+    71.8
+   ],
+   "cap": 2,
+   "length": 8.4
+  },
+  {
+   "text": "MAP Y",
+   "at": [
+    9.4,
+    93.4
+   ],
+   "cap": 2,
+   "length": 8.4
+  },
+  {
+   "text": "CHAOS",
+   "at": [
+    9.4,
+    115.1
+   ],
+   "cap": 2,
+   "length": 9.2
+  },
+  {
+   "text": "1",
+   "at": [
+    43.6,
+    76.9
+   ],
+   "cap": 2,
+   "length": 1
+  },
+  {
+   "text": "2",
+   "at": [
+    55.9,
+    76.9
+   ],
+   "cap": 2,
+   "length": 1.6
+  },
+  {
+   "text": "3",
+   "at": [
+    68,
+    76.9
+   ],
+   "cap": 2,
+   "length": 1.6
+  },
+  {
+   "text": "FILL",
+   "at": [
+    38.4,
+    87.2
+   ],
+   "cap": 2,
+   "length": 5.4,
+   "color": "$onWell",
+   "badge": {
+    "fill": "$teal",
+    "shape": "box",
+    "width": 9,
+    "height": 3.5,
+    "r": 0.7
+   }
+  },
+  {
+   "box": [
+    33.9,
+    93,
+    45.4,
+    24
+   ],
+   "fill": "$well",
+   "radius": 1
+  },
+  {
+   "text": "TRIG",
+   "at": [
+    38.7,
+    99.2
+   ],
+   "cap": 2,
+   "length": 6.2,
+   "color": "$onWell"
+  },
+  {
+   "text": "ACC",
+   "at": [
+    38.7,
+    111.4
+   ],
+   "cap": 2,
+   "length": 5.8,
+   "color": "$onWell"
+  },
+  {
+   "line": [
+    [
+     2,
+     119.3
+    ],
+    [
+     79.3,
+     119.3
+    ]
+   ],
+   "color": "$pale",
+   "weight": 0.6
+  },
+  {
+   "line": [
+    [
+     48,
+     28.8
+    ],
+    [
+     48,
+     74.5
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3,
+   "dash": "dotted"
+  },
+  {
+   "line": [
+    [
+     48,
+     79.3
+    ],
+    [
+     48,
+     82.6
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3,
+   "dash": "dotted"
+  },
+  {
+   "line": [
+    [
+     60.15,
+     50.7
+    ],
+    [
+     60.15,
+     74.5
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3,
+   "dash": "dotted"
+  },
+  {
+   "line": [
+    [
+     60.15,
+     79.3
+    ],
+    [
+     60.15,
+     82.6
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3,
+   "dash": "dotted"
+  },
+  {
+   "line": [
+    [
+     72.3,
+     72.3
+    ],
+    [
+     72.3,
+     74.5
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3,
+   "dash": "dotted"
+  },
+  {
+   "line": [
+    [
+     72.3,
+     79.3
+    ],
+    [
+     72.3,
+     82.6
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3,
+   "dash": "dotted"
+  }
+ ]
+}
