@@ -56,3 +56,14 @@ test('a cable with its menu is named by the menu, but each of its plugs still sa
     'from A · OUT1 · Audio',
   );
 });
+
+test('a chosen thing of the desk shows its grip with an empty hand, and in the hand says whether it fits', () => {
+  const things = [{ id: 't', name: 'Octatrack MKII' }],
+    desk = { things, selectedThing: 't', inHand: null } as unknown as NonNullable<(typeof rest)['desk']>;
+  assert.deepEqual(overlayContent({ ...rest, desk }, knob, false).thing, { takes: 't', label: null });
+  const held = { ...desk, inHand: { thing: 't', fits: false, why: 'The rack stands there' } };
+  assert.deepEqual(overlayContent({ ...rest, desk: held }, knob, false).thing, {
+    takes: null,
+    label: { title: 'Octatrack MKII', detail: 'The rack stands there', warning: true },
+  });
+});
