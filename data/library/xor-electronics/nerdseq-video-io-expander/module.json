@@ -1,0 +1,124 @@
+{
+  "id": "xor-electronics/nerdseq-video-io-expander",
+  "manufacturer": "XOR Electronics",
+  "model": "NerdSEQ Video-IO Expander",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "depthMm": 42,
+  "description": "NerdSEQ expander with HDMI and composite video outputs for a large copy of the screen and a video synthesiser. Its USB socket takes a computer keyboard for entering patterns.",
+  "does": ["connection"],
+  "power": {
+    "plus12Ma": 60,
+    "minus12Ma": 0,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://xor.eu/manual/",
+    "label": "Maker web manual, firmware V3.03, More Video-IO: Power: ~60mA (+12V) 0mA (-12V) 0mA (5V) (without USB or HDMI connected)"
+  },
+  "ports": [
+    {
+      "id": "usb",
+      "label": "USB",
+      "xMm": 18.8,
+      "yMm": 34.9,
+      "direction": "in",
+      "signal": "USB",
+      "diameterMm": 14.6,
+      "socket": "usb-a",
+      "turnDeg": 90,
+      "color": "#232427"
+    }
+  ],
+  "controls": [],
+  "sockets": [
+    {
+      "socket": "hdmi",
+      "x": 19.4,
+      "y": 66.2,
+      "widthMm": 15,
+      "turnDeg": 270
+    },
+    {
+      "socket": "rca",
+      "x": 15.1,
+      "y": 102,
+      "widthMm": 9.6,
+      "color": "#f2c230"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://xor.eu/products/more-video-io-expander/",
+      "label": "XOR product page: 6 HP, 42 mm deep, HDMI or composite out, USB host for a PC keyboard, black, grey and mix panels"
+    },
+    {
+      "url": "https://xor.eu/manual/",
+      "label": "Maker web manual, firmware V3.03: More Video-IO: 42 mm depth and power"
+    },
+    {
+      "url": "https://shop.xor.eu/product/more-video-io-expander/",
+      "label": "XOR shop: Black, Grey and Grey/Black versions and their panel pictures"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 7.6,
+      "y": 125.5
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 13.8,
+      "y": 14,
+      "diameterMm": 5.3,
+      "color": "#2b2c30",
+      "drive": "hex"
+    },
+    {
+      "x": 13.8,
+      "y": 88,
+      "diameterMm": 5.3,
+      "color": "#2b2c30",
+      "drive": "hex"
+    },
+    {
+      "x": 13.8,
+      "y": 114.8,
+      "diameterMm": 5.3,
+      "color": "#2b2c30",
+      "drive": "hex"
+    }
+  ],
+  "variants": [
+    {
+      "id": "grey-black",
+      "name": "Grey/Black"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "ports": {
+        "usb": {
+          "color": "#e8e6df"
+        }
+      }
+    },
+    {
+      "id": "grey",
+      "name": "Grey",
+      "ports": {
+        "usb": {
+          "color": "#e8e6df"
+        }
+      }
+    }
+  ],
+  "defaultVariant": "grey-black",
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
