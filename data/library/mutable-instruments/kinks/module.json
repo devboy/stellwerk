@@ -1,0 +1,155 @@
+{
+  "id": "mutable-instruments/kinks",
+  "manufacturer": "Mutable Instruments",
+  "model": "Kinks",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Three analog utilities: an inverter with half- and full-wave rectifiers, a minimum and maximum logic pair, and a sample and hold with its own noise source. It turns simple waveforms, gates and envelopes into new shapes and random voltages.",
+  "does": [
+    "utility",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 25,
+    "minus12Ma": 25,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/kinks/manual/",
+    "label": "Maker manual, power: drawing 25mA from the -12V rail and 25mA from the +12V rail."
+  },
+  "ports": [
+    {
+      "id": "signIn",
+      "label": "IN (sign)",
+      "xMm": 5.35,
+      "yMm": 30.14,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "invOut",
+      "label": "Inverted",
+      "xMm": 14.85,
+      "yMm": 30.14,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "halfOut",
+      "label": "Half-wave",
+      "xMm": 5.35,
+      "yMm": 42.94,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fullOut",
+      "label": "Full-wave",
+      "xMm": 14.85,
+      "yMm": 42.94,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inA",
+      "label": "IN A",
+      "xMm": 5.35,
+      "yMm": 64.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inB",
+      "label": "IN B",
+      "xMm": 14.85,
+      "yMm": 64.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "max",
+      "label": "MAX",
+      "xMm": 5.35,
+      "yMm": 77.15,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "min",
+      "label": "MIN",
+      "xMm": 14.85,
+      "yMm": 77.15,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "shIn",
+      "label": "IN (S&H)",
+      "xMm": 5.35,
+      "yMm": 98.95,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 14.85,
+      "yMm": 98.95,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "noise",
+      "label": "NOISE",
+      "xMm": 5.35,
+      "yMm": 111.65,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "shOut",
+      "label": "OUT (S&H)",
+      "xMm": 14.85,
+      "yMm": 111.65,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 7.55,
+      "y": 3
+    },
+    {
+      "x": 7.55,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/kinks/",
+      "label": "Maker documentation page, width and depth: 4HP, 25mm; front view picture used to place parts"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/kinks/manual/",
+      "label": "Maker manual: controls, jacks, signal directions, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

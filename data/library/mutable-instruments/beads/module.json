@@ -1,0 +1,400 @@
+{
+  "id": "mutable-instruments/beads",
+  "manufacturer": "Mutable Instruments",
+  "model": "Beads",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Stereo granular processor that keeps recording its input and replays short, transposed and enveloped pieces of it, with feedback and reverb. Good for textures, clouds of sound, delays and beat slicing.",
+  "does": [
+    "effect",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 100,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/beads/manual/",
+    "label": "Maker manual, power: The module draws 100mA from the +12V rail, and 10mA from the -12V rail."
+  },
+  "ports": [
+    {
+      "id": "assignCv",
+      "label": "Assignable CV",
+      "xMm": 7.18,
+      "yMm": 96.61,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "timeCv",
+      "label": "TIME CV",
+      "xMm": 18.49,
+      "yMm": 96.61,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "sizeCv",
+      "label": "SIZE CV",
+      "xMm": 29.79,
+      "yMm": 96.61,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "shapeCv",
+      "label": "SHAPE CV",
+      "xMm": 41.21,
+      "yMm": 96.61,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "pitchCv",
+      "label": "PITCH CV",
+      "xMm": 52.63,
+      "yMm": 96.61,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "densityCv",
+      "label": "DENSITY",
+      "xMm": 63.94,
+      "yMm": 96.61,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inL",
+      "label": "IN L",
+      "xMm": 7.18,
+      "yMm": 111.13,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "inR",
+      "label": "IN R",
+      "xMm": 18.49,
+      "yMm": 111.13,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "freezeGate",
+      "label": "FREEZE",
+      "xMm": 29.79,
+      "yMm": 111.13,
+      "direction": "in",
+      "signal": "gate",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "seedGate",
+      "label": "SEED",
+      "xMm": 41.21,
+      "yMm": 111.13,
+      "direction": "in",
+      "signal": "gate/trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outL",
+      "label": "L",
+      "xMm": 52.63,
+      "yMm": 111.13,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "outR",
+      "label": "R",
+      "xMm": 63.94,
+      "yMm": 111.13,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "freeze",
+      "label": "FREEZE",
+      "xMm": 8.97,
+      "yMm": 17.73,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.8,
+      "color": "#f4f3ee",
+      "bezel": "#d6d5d2"
+    },
+    {
+      "id": "seed",
+      "label": "SEED",
+      "xMm": 62.27,
+      "yMm": 17.73,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 7.8,
+      "color": "#f4f3ee",
+      "bezel": "#d6d5d2"
+    },
+    {
+      "id": "quality",
+      "label": "Quality",
+      "xMm": 35.62,
+      "yMm": 44.98,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "assign",
+      "label": "CV assign",
+      "xMm": 7.18,
+      "yMm": 76.51,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "density",
+      "label": "DENSITY",
+      "xMm": 35.74,
+      "yMm": 24.27,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 18.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.76,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "time",
+      "label": "TIME",
+      "xMm": 11.94,
+      "yMm": 37.84,
+      "kind": "knob",
+      "diameterMm": 18.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.76,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "xMm": 59.53,
+      "yMm": 37.84,
+      "kind": "knob",
+      "min": -24,
+      "max": 24,
+      "default": 0,
+      "diameterMm": 18.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.76,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "size",
+      "label": "SIZE",
+      "xMm": 24.55,
+      "yMm": 59.85,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "shape",
+      "label": "SHAPE",
+      "xMm": 46.57,
+      "yMm": 59.85,
+      "kind": "knob",
+      "diameterMm": 14.3,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "timeAmount",
+      "label": "TIME attenurandomizer",
+      "xMm": 18.49,
+      "yMm": 80.43,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "sizeAmount",
+      "label": "SIZE attenurandomizer",
+      "xMm": 29.79,
+      "yMm": 80.43,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "shapeAmount",
+      "label": "SHAPE attenurandomizer",
+      "xMm": 41.21,
+      "yMm": 80.43,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "pitchAmount",
+      "label": "PITCH attenurandomizer",
+      "xMm": 52.63,
+      "yMm": 80.43,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 6.6,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "feedback",
+      "label": "Feedback",
+      "xMm": 7.18,
+      "yMm": 60.32,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "dryWet",
+      "label": "Dry/wet",
+      "xMm": 64.18,
+      "yMm": 60.32,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    },
+    {
+      "id": "reverb",
+      "label": "Reverb",
+      "xMm": 64.18,
+      "yMm": 76.51,
+      "kind": "knob",
+      "diameterMm": 6.6,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.82
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/beads/",
+      "label": "Maker documentation page: width and depth; front view picture used to place parts"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/beads/manual/",
+      "label": "Maker manual: controls, jacks, signal directions, power"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/beads/downloads/beads_quickstart.pdf",
+      "label": "Maker printed quick start: front panel names and power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

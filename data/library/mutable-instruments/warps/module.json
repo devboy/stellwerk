@@ -1,0 +1,198 @@
+{
+  "id": "mutable-instruments/warps",
+  "manufacturer": "Mutable Instruments",
+  "model": "Warps",
+  "variant": "",
+  "hp": 10,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Meta-modulator that combines a carrier and a modulator signal through crossfading, wavefolding, ring modulation, XOR, comparison or a vocoder. An internal oscillator can stand in for the carrier.",
+  "does": [
+    "effect",
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 110,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/warps/manual/",
+    "label": "Maker manual, power: drawing 5mA from the -12V rail and 110mA from the +12V rail."
+  },
+  "ports": [
+    {
+      "id": "level1Cv",
+      "label": "LEVEL 1",
+      "xMm": 7.63,
+      "yMm": 96.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "level2Cv",
+      "label": "LEVEL 2",
+      "xMm": 19.6,
+      "yMm": 96.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "algoCv",
+      "label": "ALGO",
+      "xMm": 31.65,
+      "yMm": 96.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "timbreCv",
+      "label": "TIMBRE CV",
+      "xMm": 43.85,
+      "yMm": 96.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "carrierIn",
+      "label": "1 (carrier)",
+      "xMm": 7.63,
+      "yMm": 111.35,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "modulatorIn",
+      "label": "2 (modulator)",
+      "xMm": 19.6,
+      "yMm": 111.35,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out",
+      "label": "1⊙2",
+      "xMm": 31.65,
+      "yMm": 111.35,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "aux",
+      "label": "AUX",
+      "xMm": 43.85,
+      "yMm": 111.35,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "algorithm",
+      "label": "ALGORITHM",
+      "xMm": 25.6,
+      "yMm": 33.1,
+      "kind": "knob",
+      "diameterMm": 31.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.8
+    },
+    {
+      "id": "timbre",
+      "label": "TIMBRE",
+      "xMm": 39.0,
+      "yMm": 65.5,
+      "kind": "knob",
+      "diameterMm": 14.4,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "intOsc",
+      "label": "INT. OSC",
+      "xMm": 8.4,
+      "yMm": 64.3,
+      "kind": "button",
+      "physicalType": "pushbutton",
+      "diameterMm": 5.2,
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "level1",
+      "label": "LEVEL 1",
+      "xMm": 8.45,
+      "yMm": 75.6,
+      "kind": "knob",
+      "diameterMm": 6.5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee"
+    },
+    {
+      "id": "level2",
+      "label": "LEVEL 2",
+      "xMm": 21.3,
+      "yMm": 75.6,
+      "kind": "knob",
+      "diameterMm": 6.5,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "grip": "knurled",
+      "mark": "line",
+      "markColor": "#f4f3ee"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 43.2,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    },
+    {
+      "x": 43.2,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/warps/",
+      "label": "Maker documentation page, width and depth: 10HP, 25mm; front view picture used to place parts"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/warps/manual/",
+      "label": "Maker manual: controls, jacks, signal directions, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

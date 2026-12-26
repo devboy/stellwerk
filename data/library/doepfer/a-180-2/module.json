@@ -1,0 +1,125 @@
+{
+  "id": "doepfer/a-180-2",
+  "manufacturer": "Doepfer",
+  "model": "A-180-2",
+  "variant": "",
+  "hp": 2,
+  "panelHeightMm": 128.5,
+  "depthMm": 20,
+  "description": "Passive multiple in a very narrow panel, wired as two groups of four jacks to copy a signal to several places. The groups can be joined into one group of eight with a solder bridge inside.",
+  "does": [
+    "utility"
+  ],
+  "passive": true,
+  "powerSource": {
+    "url": "https://doepfer.de/a180.htm",
+    "label": "Maker page, power: Strombedarf/Current: +0mA (+12V) / -0mA (-12V)"
+  },
+  "ports": [
+    {
+      "id": "group1Jack1",
+      "label": "1.1",
+      "direction": "both",
+      "xMm": 5,
+      "yMm": 17,
+      "diameterMm": 9.2,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "group1Jack2",
+      "label": "1.2",
+      "direction": "both",
+      "xMm": 5,
+      "yMm": 30.65,
+      "diameterMm": 9.2,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "group1Jack3",
+      "label": "1.3",
+      "direction": "both",
+      "xMm": 5,
+      "yMm": 44.3,
+      "diameterMm": 9.2,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "group1Jack4",
+      "label": "1.4",
+      "direction": "both",
+      "xMm": 5,
+      "yMm": 57.9,
+      "diameterMm": 9.2,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "group2Jack1",
+      "label": "2.1",
+      "direction": "both",
+      "xMm": 5,
+      "yMm": 71.55,
+      "diameterMm": 9.2,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "group2Jack2",
+      "label": "2.2",
+      "direction": "both",
+      "xMm": 5,
+      "yMm": 85.2,
+      "diameterMm": 9.2,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "group2Jack3",
+      "label": "2.3",
+      "direction": "both",
+      "xMm": 5,
+      "yMm": 98.85,
+      "diameterMm": 9.2,
+      "sleeveColor": "#27272a"
+    },
+    {
+      "id": "group2Jack4",
+      "label": "2.4",
+      "direction": "both",
+      "xMm": 5,
+      "yMm": 112.5,
+      "diameterMm": 9.2,
+      "sleeveColor": "#27272a"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://doepfer.de/a180.htm",
+      "label": "Doepfer product page: 2 HP, depth 20 mm, eight jacks in two groups of four, vintage edition"
+    },
+    {
+      "url": "https://doepfer.de/a100_man/A180_man.pdf",
+      "label": "Doepfer user manual: jacks and controls"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "variants": [
+    {
+      "id": "silver",
+      "name": "Silver"
+    },
+    {
+      "id": "vintage",
+      "name": "Vintage Edition"
+    }
+  ],
+  "defaultVariant": "silver",
+  "screws": [
+    {
+      "x": 2.5,
+      "y": 3
+    },
+    {
+      "x": 2.5,
+      "y": 125.5
+    }
+  ]
+}

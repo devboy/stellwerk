@@ -27,12 +27,13 @@ func shapeOf(c Control) string {
 }
 
 func validPortLook(p Port) bool {
-	return (p.Color == "" || hexColor.MatchString(p.Color)) && (p.Nut == "" || p.Nut == "hex") && (p.Socket == "" || p.Socket == "din") &&
+	return optionalColor(p.Color) && optionalColor(p.SleeveColor) && (p.SleeveColor == "" || p.Socket == "") &&
+		(p.Nut == "" || p.Nut == "hex") && (p.Socket == "" || p.Socket == "din") &&
 		finite(p.TurnDeg) && p.TurnDeg >= -360 && p.TurnDeg <= 360
 }
 
 var (
-	grips = []string{"", "knurled", "fluted", "scalloped", "smooth", "beak", "faceted", "ball"}
+	grips = []string{"", "knurled", "fluted", "scalloped", "notched", "smooth", "beak", "faceted", "bar", "ball", "lit"}
 	marks = []string{"", "line", "dot", "tab", "lug", "triangle", "none"}
 )
 
@@ -41,7 +42,8 @@ func optionalColor(color string) bool { return color == "" || hexColor.MatchStri
 // validShape checks what only some sorts of control have to their outline.
 func validShape(c Control, shape string, round bool) bool {
 	slotted := shape == "slide" || shape == "fader"
-	if !slices.Contains(grips, c.Grip) || c.Grip == "ball" && !slotted || c.Grip != "" && c.Grip != "ball" && !round || c.Flutes < 0 || c.Flutes > 64 || c.Flutes != 0 && !round {
+	capGrip := c.Grip == "ball" || c.Grip == "lit"
+	if !slices.Contains(grips, c.Grip) || capGrip && !slotted || c.Grip != "" && !capGrip && !round || c.Flutes < 0 || c.Flutes > 64 || c.Flutes != 0 && !round {
 		return false
 	}
 	if !slices.Contains(marks, c.Mark) || (c.Mark != "" || c.MarkColor != "" || c.FaceShare != 0 || c.Skirt != nil) && !round && !slotted {
@@ -50,10 +52,10 @@ func validShape(c Control, shape string, round bool) bool {
 	if !finite(c.FaceShare) || c.FaceShare < 0 || c.FaceShare > 1 || !optionalColor(c.MarkColor) || !optionalColor(c.Bezel) || !optionalColor(c.Collar) {
 		return false
 	}
-	if s := c.Skirt; s != nil && (!round || !hexColor.MatchString(s.Color) || !hexColor.MatchString(s.Ink) || !(s.Knob > 0 && s.Knob < 1)) {
+	if s := c.Skirt; s != nil && (!round || !hexColor.MatchString(s.Color) || !optionalColor(s.Ink) || !optionalColor(s.Dot) || s.Ink != "" && s.Dot != "" || !(s.Knob > 0 && s.Knob < 1)) {
 		return false
 	}
-	if k := c.Keycap; k != nil && (c.Kind != KindButton || !(k.WidthMM > 0 && k.WidthMM <= 100 && k.HeightMM > 0 && k.HeightMM <= 100)) {
+	if k := c.Keycap; k != nil && (c.Kind != KindButton && shape != "toggle" || !(k.WidthMM > 0 && k.WidthMM <= 100 && k.HeightMM > 0 && k.HeightMM <= 100)) {
 		return false
 	}
 	return (c.Bezel == "" || c.Kind == KindButton) && (c.Collar == "" || shape == "toggle")

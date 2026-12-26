@@ -1,0 +1,119 @@
+{
+  "id": "mutable-instruments/ears",
+  "manufacturer": "Mutable Instruments",
+  "model": "Ears",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Contact microphone and preamp built into the panel, with envelope follower and gate outputs. Turns taps and scratches on the case, or an external pickup or instrument, into audio and control signals.",
+  "does": [
+    "source",
+    "connection",
+    "modulation"
+  ],
+  "power": {
+    "plus12Ma": 5,
+    "minus12Ma": 5,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/ears/manual/",
+    "label": "Maker manual, power: The module draws 5mA from both the +12V and the -12V supply rails."
+  },
+  "ports": [
+    {
+      "id": "in",
+      "label": "IN",
+      "xMm": 5.23,
+      "yMm": 23.67,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 15.09,
+      "yMm": 23.67,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "env",
+      "label": "ENV",
+      "xMm": 5.23,
+      "yMm": 36.09,
+      "direction": "out",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "gate",
+      "label": "GATE",
+      "xMm": 15.09,
+      "yMm": 36.09,
+      "direction": "out",
+      "signal": "gate",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain",
+      "label": "Gain",
+      "xMm": 10.05,
+      "yMm": 56.86,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/ears/",
+      "label": "Maker documentation page: width and depth; front view picture used to place parts"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/ears/manual/",
+      "label": "Maker manual: controls, jacks, signal directions, power"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/ears/downloads/ears_quickstart.pdf",
+      "label": "Maker printed quick start: front panel names and power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 125.5
+    }
+  ],
+  "variants": [
+    {
+      "id": "standard",
+      "name": "Standard"
+    },
+    {
+      "id": "scratch",
+      "name": "Scratch"
+    }
+  ],
+  "defaultVariant": "standard"
+}

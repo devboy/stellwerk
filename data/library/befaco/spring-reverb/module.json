@@ -1,0 +1,183 @@
+{
+  "id": "befaco/spring-reverb",
+  "manufacturer": "Befaco",
+  "model": "Spring Reverb",
+  "variant": "",
+  "hp": 8,
+  "panelHeightMm": 128.5,
+  "depthMm": 40,
+  "description": "Analog reverb that drives an external spring tank, with a voltage-controlled level for each of two inputs, a high-pass filter before the springs and a voltage-controlled dry/wet balance. It adds a physical sense of space to synthesizer voices and drums and offers a separate wet output for further processing.",
+  "does": [
+    "effect"
+  ],
+  "power": {
+    "plus12Ma": 51,
+    "minus12Ma": 35,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://www.befaco.org/spring-reverb/",
+    "label": "Maker page, power: Current needs: +12V: 51mA, -12V: 35mA"
+  },
+  "ports": [
+    {
+      "id": "cvIn1",
+      "label": "CV IN 1",
+      "xMm": 6.7,
+      "yMm": 86.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "cvIn2",
+      "label": "CV IN 2",
+      "xMm": 34,
+      "yMm": 86.8,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "in1",
+      "label": "IN 1",
+      "xMm": 13.8,
+      "yMm": 99.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "in2",
+      "label": "IN 2",
+      "xMm": 26.7,
+      "yMm": 99.6,
+      "direction": "in",
+      "signal": "audio",
+      "diameterMm": 8.6,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "xMm": 6.7,
+      "yMm": 111.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "color": "#c4202c"
+    },
+    {
+      "id": "mixCv",
+      "label": "MIX CV",
+      "xMm": 20.3,
+      "yMm": 114.1,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 8.6,
+      "color": "#0b0b0c"
+    },
+    {
+      "id": "wet",
+      "label": "WET",
+      "xMm": 34,
+      "yMm": 111.7,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 9.2,
+      "color": "#c4202c"
+    }
+  ],
+  "controls": [
+    {
+      "id": "dryWet",
+      "label": "DRY / WET",
+      "xMm": 20.4,
+      "yMm": 22.6,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 5,
+      "diameterMm": 25.4,
+      "color": "#595a5d",
+      "bodyColor": "#333437",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0ec",
+      "faceShare": 0.8,
+      "skirt": {
+        "color": "#48494c",
+        "knob": 0.8,
+        "dot": "#f1f0ec"
+      }
+    },
+    {
+      "id": "in1Level",
+      "label": "IN 1 level",
+      "xMm": 6.7,
+      "yMm": 57.4,
+      "kind": "fader",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 35.2,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 3.9,
+      "capLengthMm": 5.2
+    },
+    {
+      "id": "in2Level",
+      "label": "IN 2 level",
+      "xMm": 34,
+      "yMm": 57.4,
+      "kind": "fader",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 2.2,
+      "travelMm": 35.2,
+      "color": "#c4202c",
+      "grip": "ball",
+      "capWidthMm": 3.9,
+      "capLengthMm": 5.2
+    },
+    {
+      "id": "hpf",
+      "label": "HPF",
+      "xMm": 20.6,
+      "yMm": 77.3,
+      "kind": "knob",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "diameterMm": 12.3,
+      "color": "#c4202c",
+      "bodyColor": "#c4202c",
+      "grip": "scalloped",
+      "flutes": 8,
+      "mark": "line",
+      "markColor": "#f1f0ec"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.befaco.org/spring-reverb/",
+      "label": "Befaco product page: width 8 HP, depth 40 mm, current, routing, front view"
+    },
+    {
+      "url": "https://befaco.org/docs/Spring_Reverb/Spring_Reverb_V3_Assembly_Manual.pdf",
+      "label": "Befaco assembly manual v3: controls, connectors and LEDs"
+    },
+    {
+      "url": "https://befaco.org/docs/Spring_Reverb/Reverb_Tank.pdf",
+      "label": "Befaco tank connection guide: the module needs an external spring tank"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

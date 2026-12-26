@@ -1,0 +1,155 @@
+{
+  "id": "mutable-instruments/links",
+  "manufacturer": "Mutable Instruments",
+  "model": "Links",
+  "variant": "",
+  "hp": 4,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Buffered multiple, precision adder and averaging mixer in one narrow module. It copies pitch voltages to several oscillators, transposes sequences or blends audio without clipping.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 15,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/links/manual/",
+    "label": "Maker manual, power: drawing 15mA from the -12V rail and 15mA from the +12V rail."
+  },
+  "ports": [
+    {
+      "id": "multIn",
+      "label": "IN (1:3)",
+      "xMm": 5.35,
+      "yMm": 30.14,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "multOut1",
+      "label": "OUT 1 (1:3)",
+      "xMm": 14.85,
+      "yMm": 30.14,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "multOut2",
+      "label": "OUT 2 (1:3)",
+      "xMm": 5.35,
+      "yMm": 42.94,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "multOut3",
+      "label": "OUT 3 (1:3)",
+      "xMm": 14.85,
+      "yMm": 42.94,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "sumIn1",
+      "label": "IN 1 (2:2)",
+      "xMm": 5.35,
+      "yMm": 64.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "sumIn2",
+      "label": "IN 2 (2:2)",
+      "xMm": 14.85,
+      "yMm": 64.5,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "sumOut1",
+      "label": "OUT 1 (2:2)",
+      "xMm": 5.35,
+      "yMm": 77.15,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "sumOut2",
+      "label": "OUT 2 (2:2)",
+      "xMm": 14.85,
+      "yMm": 77.15,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "mixIn1",
+      "label": "IN 1 (3:1)",
+      "xMm": 5.35,
+      "yMm": 98.95,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "mixIn2",
+      "label": "IN 2 (3:1)",
+      "xMm": 14.85,
+      "yMm": 98.95,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "mixIn3",
+      "label": "IN 3 (3:1)",
+      "xMm": 5.35,
+      "yMm": 111.65,
+      "direction": "in",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "mixOut",
+      "label": "OUT (3:1)",
+      "xMm": 14.85,
+      "yMm": 111.65,
+      "direction": "out",
+      "signal": "audio/CV",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [],
+  "screws": [
+    {
+      "x": 7.55,
+      "y": 3
+    },
+    {
+      "x": 7.55,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/links/",
+      "label": "Maker documentation page, width and depth: 4HP, 25mm; front view picture used to place parts"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/links/manual/",
+      "label": "Maker manual: controls, jacks, signal directions, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

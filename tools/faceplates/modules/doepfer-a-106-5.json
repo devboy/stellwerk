@@ -1,6 +1,7 @@
 {
   "variants": {
-    "doepfer/a-106-5": {"panel":"#dfe0e2","ink":"#1a1b1d","finish":"brushed"}
+    "doepfer/a-106-5/silver": {"panel":"#e2e3e5","ink":"#1a1b1d","finish":"brushed"},
+    "doepfer/a-106-5/se": {"panel":"#e3dcb5","ink":"#1a1b1d","finish":"brushed"}
   },
   "maker": "Doepfer",
   "name": "A-106-5 SEM",

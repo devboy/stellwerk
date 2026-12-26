@@ -65,8 +65,8 @@ export function TurnedControl({ face, id, definition, control, value, radius, ri
   if (isRound(control)) {
     const turn = turnAt(control, value);
     if (turn === null || turn === drawn.turn) return null;
-    // A dial stays where it is under its knob, and a pointer on a lug stands out from the rim.
-    const reach = radius * (control.skirt?.knob ?? (control.mark === 'lug' ? 1.25 : 1)),
+    // A numbered dial stays where it is under its knob, and a pointer on a lug stands out from the rim.
+    const reach = radius * (control.skirt?.ink ? control.skirt.knob : control.mark === 'lug' ? 1.25 : 1),
       inner = ring?.innerRadiusMm ?? 0;
     const circle = (r: number) => `M${-r} 0a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
     return (
@@ -126,6 +126,24 @@ export function TurnedControl({ face, id, definition, control, value, radius, ri
   }
   const lean = leanAt(control, value);
   if (lean === null || lean === drawn.lean) return null;
+  // A rocker pressed the other way is its own picture, mirrored along the travel.
+  if (control.keycap) {
+    if (lean <= 0) return null;
+    const { widthMm, heightMm } = control.keycap,
+      angle = travelDeg(control);
+    return (
+      <>
+        <clipPath id={id}>
+          <rect x={-widthMm / 2} y={-heightMm / 2} width={widthMm} height={heightMm} />
+        </clipPath>
+        <g clipPath={`url(#${id})`}>
+          <g transform={`rotate(${angle}) scale(1 -1) rotate(${-angle})`}>
+            <Picture {...picture} href={face.full} />
+          </g>
+        </g>
+      </>
+    );
+  }
   if (!face.bare) return fallback();
   return (
     <>

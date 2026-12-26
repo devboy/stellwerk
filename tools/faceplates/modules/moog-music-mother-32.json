@@ -1,0 +1,2009 @@
+{
+ "variants": {
+  "moog-music/mother-32": {
+   "panel": "#161618",
+   "ink": "#e6e6e3",
+   "led": "#575250",
+   "silver": "#b9bbbd",
+   "key": "#c4c6be",
+   "finish": "powder"
+  }
+ },
+ "maker": "MOOG",
+ "name": "MOTHER-32",
+ "title": {
+  "at": [
+   41.2,
+   123.4
+  ],
+  "cap": 5.3,
+  "length": 31.5
+ },
+ "sign": {
+  "at": [
+   153,
+   123.4
+  ],
+  "cap": 5,
+  "length": 22
+ },
+ "screwStyle": "hole",
+ "parts": [
+  {
+   "match": "extAudio",
+   "unnamed": true
+  },
+  {
+   "match": "mixCv",
+   "unnamed": true
+  },
+  {
+   "match": "vcaCv",
+   "unnamed": true
+  },
+  {
+   "match": "vca",
+   "unnamed": true
+  },
+  {
+   "match": "noise",
+   "unnamed": true
+  },
+  {
+   "match": "vcfCutoff",
+   "unnamed": true
+  },
+  {
+   "match": "vcfRes",
+   "unnamed": true
+  },
+  {
+   "match": "vcf",
+   "unnamed": true
+  },
+  {
+   "match": "vcoVOct",
+   "unnamed": true
+  },
+  {
+   "match": "vcoLinFm",
+   "unnamed": true
+  },
+  {
+   "match": "vcoSaw",
+   "unnamed": true
+  },
+  {
+   "match": "vcoPulse",
+   "unnamed": true
+  },
+  {
+   "match": "vcoMod",
+   "unnamed": true
+  },
+  {
+   "match": "lfoRate",
+   "unnamed": true
+  },
+  {
+   "match": "lfoTri",
+   "unnamed": true
+  },
+  {
+   "match": "lfoSq",
+   "unnamed": true
+  },
+  {
+   "match": "mix1",
+   "unnamed": true
+  },
+  {
+   "match": "mix2",
+   "unnamed": true
+  },
+  {
+   "match": "vcMixCtrl",
+   "unnamed": true
+  },
+  {
+   "match": "vcMix",
+   "unnamed": true
+  },
+  {
+   "match": "mult",
+   "unnamed": true
+  },
+  {
+   "match": "mult1",
+   "unnamed": true
+  },
+  {
+   "match": "mult2",
+   "unnamed": true
+  },
+  {
+   "match": "assign",
+   "unnamed": true
+  },
+  {
+   "match": "gateIn",
+   "unnamed": true
+  },
+  {
+   "match": "eg",
+   "unnamed": true
+  },
+  {
+   "match": "kb",
+   "unnamed": true
+  },
+  {
+   "match": "gateOut",
+   "unnamed": true
+  },
+  {
+   "match": "tempo",
+   "unnamed": true
+  },
+  {
+   "match": "runStop",
+   "unnamed": true
+  },
+  {
+   "match": "reset",
+   "unnamed": true
+  },
+  {
+   "match": "hold",
+   "unnamed": true
+  },
+  {
+   "match": "midiIn",
+   "unnamed": true
+  },
+  {
+   "match": "frequency",
+   "unnamed": true
+  },
+  {
+   "match": "pulseWidth",
+   "unnamed": true
+  },
+  {
+   "match": "mix",
+   "unnamed": true
+  },
+  {
+   "match": "cutoff",
+   "unnamed": true
+  },
+  {
+   "match": "resonance",
+   "unnamed": true
+  },
+  {
+   "match": "volume",
+   "unnamed": true
+  },
+  {
+   "match": "glide",
+   "unnamed": true
+  },
+  {
+   "match": "vcoModAmount",
+   "unnamed": true
+  },
+  {
+   "match": "vcfModAmount",
+   "unnamed": true
+  },
+  {
+   "match": "tempoGateLength",
+   "unnamed": true
+  },
+  {
+   "match": "lfoRateKnob",
+   "unnamed": true
+  },
+  {
+   "match": "attack",
+   "unnamed": true
+  },
+  {
+   "match": "decay",
+   "unnamed": true
+  },
+  {
+   "match": "vcMixKnob",
+   "unnamed": true
+  },
+  {
+   "match": "vcoWave",
+   "unnamed": true
+  },
+  {
+   "match": "vcaMode",
+   "unnamed": true
+  },
+  {
+   "match": "vcoModSource",
+   "unnamed": true
+  },
+  {
+   "match": "vcoModDest",
+   "unnamed": true
+  },
+  {
+   "match": "vcfMode",
+   "unnamed": true
+  },
+  {
+   "match": "vcfModSource",
+   "unnamed": true
+  },
+  {
+   "match": "vcfModPolarity",
+   "unnamed": true
+  },
+  {
+   "match": "lfoWave",
+   "unnamed": true
+  },
+  {
+   "match": "sustain",
+   "unnamed": true
+  },
+  {
+   "match": "holdRest",
+   "unnamed": true
+  },
+  {
+   "match": "patternBank",
+   "unnamed": true
+  },
+  {
+   "match": "resetAccent",
+   "unnamed": true
+  },
+  {
+   "match": "shift",
+   "unnamed": true
+  },
+  {
+   "match": "runStopRec",
+   "unnamed": true
+  },
+  {
+   "match": "kbLeft",
+   "unnamed": true
+  },
+  {
+   "match": "stepRight",
+   "unnamed": true
+  },
+  {
+   "match": "loc1to8",
+   "unnamed": true
+  },
+  {
+   "match": "loc9to16",
+   "unnamed": true
+  },
+  {
+   "match": "loc17to24",
+   "unnamed": true
+  },
+  {
+   "match": "loc25to32",
+   "unnamed": true
+  },
+  {
+   "match": "setEnd",
+   "unnamed": true
+  },
+  {
+   "match": "step1",
+   "unnamed": true
+  },
+  {
+   "match": "step2",
+   "unnamed": true
+  },
+  {
+   "match": "step3",
+   "unnamed": true
+  },
+  {
+   "match": "step4",
+   "unnamed": true
+  },
+  {
+   "match": "step5",
+   "unnamed": true
+  },
+  {
+   "match": "step6",
+   "unnamed": true
+  },
+  {
+   "match": "step7",
+   "unnamed": true
+  },
+  {
+   "match": "step8",
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 37.6,
+   "y": 17.6,
+   "d": 3.2,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 66.8,
+   "y": 17.6,
+   "d": 3.2,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 96.1,
+   "y": 17.6,
+   "d": 3.2,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 96.1,
+   "y": 46.7,
+   "d": 3.2,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 96.1,
+   "y": 76,
+   "d": 3.2,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 15.6,
+   "y": 77,
+   "d": 3.2,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 56.3,
+   "y": 96.2,
+   "d": 3.2,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 81.6,
+   "y": 96.2,
+   "d": 3.2,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 86.43,
+   "y": 96.2,
+   "d": 3.2,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 91.26,
+   "y": 96.2,
+   "d": 3.2,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 96.09,
+   "y": 96.2,
+   "d": 3.2,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 100.92,
+   "y": 96.2,
+   "d": 3.2,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 105.75,
+   "y": 96.2,
+   "d": 3.2,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 110.58,
+   "y": 96.2,
+   "d": 3.2,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 115.41,
+   "y": 96.2,
+   "d": 3.2,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 126.5,
+   "y": 116.9,
+   "d": 3.2,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 141.6,
+   "y": 116.9,
+   "d": 3.2,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 156.8,
+   "y": 116.9,
+   "d": 3.2,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 171.9,
+   "y": 116.9,
+   "d": 3.2,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 187,
+   "y": 116.9,
+   "d": 3.2,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 202.1,
+   "y": 116.9,
+   "d": 3.2,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 217.3,
+   "y": 116.9,
+   "d": 3.2,
+   "color": "$led",
+   "lit": false
+  },
+  {
+   "x": 232.5,
+   "y": 116.9,
+   "d": 3.2,
+   "color": "$led",
+   "lit": false
+  }
+ ],
+ "print": [
+  {
+   "text": "EXT. AUDIO",
+   "at": [
+    "extAudio",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 10.8
+  },
+  {
+   "text": "MIX CV",
+   "at": [
+    "mixCv",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 6.5
+  },
+  {
+   "text": "VCA CV",
+   "at": [
+    "vcaCv",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 6.5
+  },
+  {
+   "text": "VCA",
+   "at": [
+    "vca",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 3.2,
+   "color": "$panel",
+   "badge": {
+    "fill": "$ink",
+    "shape": "box",
+    "width": 4.2,
+    "height": 2.7,
+    "radius": 0.2
+   }
+  },
+  {
+   "text": "NOISE",
+   "at": [
+    "noise",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 5.4,
+   "color": "$panel",
+   "badge": {
+    "fill": "$ink",
+    "shape": "box",
+    "width": 6.4,
+    "height": 2.7,
+    "radius": 0.2
+   }
+  },
+  {
+   "text": "VCF CUTOFF",
+   "at": [
+    "vcfCutoff",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 10.8
+  },
+  {
+   "text": "VCF RES.",
+   "at": [
+    "vcfRes",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 8.6
+  },
+  {
+   "text": "VCF",
+   "at": [
+    "vcf",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 3.2,
+   "color": "$panel",
+   "badge": {
+    "fill": "$ink",
+    "shape": "box",
+    "width": 4.2,
+    "height": 2.7,
+    "radius": 0.2
+   }
+  },
+  {
+   "text": "VCO 1V/OCT",
+   "at": [
+    "vcoVOct",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 10.8
+  },
+  {
+   "text": "VCO LIN FM",
+   "at": [
+    "vcoLinFm",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 10.8
+  },
+  {
+   "text": "VCO SAW",
+   "at": [
+    "vcoSaw",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 7.6,
+   "color": "$panel",
+   "badge": {
+    "fill": "$ink",
+    "shape": "box",
+    "width": 8.6,
+    "height": 2.7,
+    "radius": 0.2
+   }
+  },
+  {
+   "text": "VCO PULSE",
+   "at": [
+    "vcoPulse",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 9.7,
+   "color": "$panel",
+   "badge": {
+    "fill": "$ink",
+    "shape": "box",
+    "width": 10.7,
+    "height": 2.7,
+    "radius": 0.2
+   }
+  },
+  {
+   "text": "VCO MOD",
+   "at": [
+    "vcoMod",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 7.6
+  },
+  {
+   "text": "LFO RATE",
+   "at": [
+    "lfoRate",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 8.6
+  },
+  {
+   "text": "LFO TRI",
+   "at": [
+    "lfoTri",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 7.6,
+   "color": "$panel",
+   "badge": {
+    "fill": "$ink",
+    "shape": "box",
+    "width": 8.6,
+    "height": 2.7,
+    "radius": 0.2
+   }
+  },
+  {
+   "text": "LFO SQ",
+   "at": [
+    "lfoSq",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 6.5,
+   "color": "$panel",
+   "badge": {
+    "fill": "$ink",
+    "shape": "box",
+    "width": 7.5,
+    "height": 2.7,
+    "radius": 0.2
+   }
+  },
+  {
+   "text": "MIX 1",
+   "at": [
+    "mix1",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 5.4
+  },
+  {
+   "text": "MIX 2",
+   "at": [
+    "mix2",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 5.4
+  },
+  {
+   "text": "VC MIX CTRL",
+   "at": [
+    "vcMixCtrl",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 11.9
+  },
+  {
+   "text": "VC MIX",
+   "at": [
+    "vcMix",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 6.5,
+   "color": "$panel",
+   "badge": {
+    "fill": "$ink",
+    "shape": "box",
+    "width": 7.5,
+    "height": 2.7,
+    "radius": 0.2
+   }
+  },
+  {
+   "text": "MULT",
+   "at": [
+    "mult",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 4.3
+  },
+  {
+   "text": "MULT 1",
+   "at": [
+    "mult1",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 6.5,
+   "color": "$panel",
+   "badge": {
+    "fill": "$ink",
+    "shape": "box",
+    "width": 7.5,
+    "height": 2.7,
+    "radius": 0.2
+   }
+  },
+  {
+   "text": "MULT 2",
+   "at": [
+    "mult2",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 6.5,
+   "color": "$panel",
+   "badge": {
+    "fill": "$ink",
+    "shape": "box",
+    "width": 7.5,
+    "height": 2.7,
+    "radius": 0.2
+   }
+  },
+  {
+   "text": "ASSIGN",
+   "at": [
+    "assign",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 6.5,
+   "color": "$panel",
+   "badge": {
+    "fill": "$ink",
+    "shape": "box",
+    "width": 7.5,
+    "height": 2.7,
+    "radius": 0.2
+   }
+  },
+  {
+   "text": "GATE",
+   "at": [
+    "gateIn",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 4.3
+  },
+  {
+   "text": "EG",
+   "at": [
+    "eg",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 2.2,
+   "color": "$panel",
+   "badge": {
+    "fill": "$ink",
+    "shape": "box",
+    "width": 3.2,
+    "height": 2.7,
+    "radius": 0.2
+   }
+  },
+  {
+   "text": "KB",
+   "at": [
+    "kb",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 2.2,
+   "color": "$panel",
+   "badge": {
+    "fill": "$ink",
+    "shape": "box",
+    "width": 3.2,
+    "height": 2.7,
+    "radius": 0.2
+   }
+  },
+  {
+   "text": "GATE",
+   "at": [
+    "gateOut",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 4.3,
+   "color": "$panel",
+   "badge": {
+    "fill": "$ink",
+    "shape": "box",
+    "width": 5.3,
+    "height": 2.7,
+    "radius": 0.2
+   }
+  },
+  {
+   "text": "TEMPO",
+   "at": [
+    "tempo",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 5.4
+  },
+  {
+   "text": "RUN / STOP",
+   "at": [
+    "runStop",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 10.8
+  },
+  {
+   "text": "RESET",
+   "at": [
+    "reset",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 5.4
+  },
+  {
+   "text": "HOLD",
+   "at": [
+    "hold",
+    0,
+    -6.8
+   ],
+   "cap": 1.8,
+   "length": 4.3
+  },
+  {
+   "text": "MIDI IN",
+   "at": [
+    15.6,
+    89.2
+   ],
+   "cap": 2.6,
+   "length": 10.4
+  },
+  {
+   "dot": [
+    "gateIn",
+    0,
+    0
+   ],
+   "r": 5.4,
+   "color": "$silver"
+  },
+  {
+   "dot": [
+    "runStop",
+    0,
+    0
+   ],
+   "r": 5.4,
+   "color": "$silver"
+  },
+  {
+   "dot": [
+    "reset",
+    0,
+    0
+   ],
+   "r": 5.4,
+   "color": "$silver"
+  },
+  {
+   "dot": [
+    "hold",
+    0,
+    0
+   ],
+   "r": 5.4,
+   "color": "$silver"
+  },
+  {
+   "text": "IN /",
+   "at": [
+    273,
+    3.7
+   ],
+   "cap": 2.2,
+   "length": 5
+  },
+  {
+   "text": "OUT",
+   "at": [
+    280,
+    3.7
+   ],
+   "cap": 2.2,
+   "length": 5.2,
+   "color": "$panel",
+   "badge": {
+    "fill": "$ink",
+    "shape": "box",
+    "width": 6.2,
+    "height": 3.1,
+    "radius": 0.2
+   }
+  },
+  {
+   "text": "FREQUENCY",
+   "at": [
+    23.3,
+    3.5
+   ],
+   "cap": 2.8,
+   "length": 16.8,
+   "style": "heading"
+  },
+  {
+   "text": "PULSE WIDTH",
+   "at": [
+    81.5,
+    3.5
+   ],
+   "cap": 2.8,
+   "length": 18.8,
+   "style": "heading"
+  },
+  {
+   "text": "MIX",
+   "at": [
+    110.7,
+    3.5
+   ],
+   "cap": 2.8,
+   "length": 5.3,
+   "style": "heading"
+  },
+  {
+   "text": "CUTOFF",
+   "at": [
+    146,
+    3.5
+   ],
+   "cap": 2.8,
+   "length": 10.6,
+   "style": "heading"
+  },
+  {
+   "text": "RESONANCE",
+   "at": [
+    181.3,
+    3.5
+   ],
+   "cap": 2.8,
+   "length": 16.3,
+   "style": "heading"
+  },
+  {
+   "text": "VOLUME",
+   "at": [
+    227.7,
+    3.5
+   ],
+   "cap": 2.8,
+   "length": 11.3,
+   "style": "heading"
+  },
+  {
+   "text": "GLIDE",
+   "at": [
+    23,
+    32.7
+   ],
+   "cap": 2.8,
+   "length": 8.2,
+   "style": "heading"
+  },
+  {
+   "text": "VCO MOD AMOUNT",
+   "at": [
+    81.5,
+    32.7
+   ],
+   "cap": 2.8,
+   "length": 25,
+   "style": "heading"
+  },
+  {
+   "text": "VCF MOD AMOUNT",
+   "at": [
+    198.5,
+    32.7
+   ],
+   "cap": 2.8,
+   "length": 25,
+   "style": "heading"
+  },
+  {
+   "text": "TEMPO / GATE LENGTH",
+   "at": [
+    42.2,
+    62
+   ],
+   "cap": 2.8,
+   "length": 30,
+   "style": "heading"
+  },
+  {
+   "text": "LFO RATE",
+   "at": [
+    81.5,
+    62
+   ],
+   "cap": 2.8,
+   "length": 12.8,
+   "style": "heading"
+  },
+  {
+   "text": "ATTACK",
+   "at": [
+    140,
+    62
+   ],
+   "cap": 2.8,
+   "length": 10,
+   "style": "heading"
+  },
+  {
+   "text": "DECAY",
+   "at": [
+    198.5,
+    62
+   ],
+   "cap": 2.8,
+   "length": 8.8,
+   "style": "heading"
+  },
+  {
+   "text": "VC MIX",
+   "at": [
+    227.7,
+    62
+   ],
+   "cap": 2.8,
+   "length": 9.8,
+   "style": "heading"
+  },
+  {
+   "ring": [
+    "frequency",
+    0,
+    0
+   ],
+   "r": 11.4
+  },
+  {
+   "dial": "frequency",
+   "r": 9.6,
+   "count": 9,
+   "length": 1.8,
+   "from": -153,
+   "to": 153
+  },
+  {
+   "ring": [
+    "pulseWidth",
+    0,
+    0
+   ],
+   "r": 11.4
+  },
+  {
+   "dial": "pulseWidth",
+   "r": 9.6,
+   "count": 9,
+   "length": 1.8,
+   "from": -153,
+   "to": 153
+  },
+  {
+   "ring": [
+    "tempoGateLength",
+    0,
+    0
+   ],
+   "r": 11.4
+  },
+  {
+   "dial": "tempoGateLength",
+   "r": 9.6,
+   "count": 9,
+   "length": 1.8,
+   "from": -153,
+   "to": 153
+  },
+  {
+   "ring": [
+    "lfoRateKnob",
+    0,
+    0
+   ],
+   "r": 11.4
+  },
+  {
+   "dial": "lfoRateKnob",
+   "r": 9.6,
+   "count": 9,
+   "length": 1.8,
+   "from": -153,
+   "to": 153
+  },
+  {
+   "dial": "mix",
+   "r": 9.8,
+   "count": 51,
+   "length": 1.6,
+   "every": 5,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "cutoff",
+   "r": 9.8,
+   "count": 51,
+   "length": 1.6,
+   "every": 5,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "resonance",
+   "r": 9.8,
+   "count": 51,
+   "length": 1.6,
+   "every": 5,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "volume",
+   "r": 9.8,
+   "count": 51,
+   "length": 1.6,
+   "every": 5,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "glide",
+   "r": 9.8,
+   "count": 51,
+   "length": 1.6,
+   "every": 5,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "vcoModAmount",
+   "r": 9.8,
+   "count": 51,
+   "length": 1.6,
+   "every": 5,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "vcfModAmount",
+   "r": 9.8,
+   "count": 51,
+   "length": 1.6,
+   "every": 5,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "attack",
+   "r": 9.8,
+   "count": 51,
+   "length": 1.6,
+   "every": 5,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "decay",
+   "r": 9.8,
+   "count": 51,
+   "length": 1.6,
+   "every": 5,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "dial": "vcMixKnob",
+   "r": 9.8,
+   "count": 51,
+   "length": 1.6,
+   "every": 5,
+   "from": -150,
+   "to": 150
+  },
+  {
+   "text": "VCO",
+   "at": [
+    102.8,
+    31.5
+   ],
+   "cap": 1.9,
+   "length": 3.6,
+   "style": "small"
+  },
+  {
+   "text": "NOISE / EXT",
+   "at": [
+    118.8,
+    31.5
+   ],
+   "cap": 1.9,
+   "length": 10.4,
+   "style": "small"
+  },
+  {
+   "text": "200Hz",
+   "at": [
+    131.8,
+    10.1
+   ],
+   "cap": 1.9,
+   "length": 5.4,
+   "style": "small"
+  },
+  {
+   "text": "2KHz",
+   "at": [
+    159.6,
+    10.1
+   ],
+   "cap": 1.9,
+   "length": 4.4,
+   "style": "small"
+  },
+  {
+   "text": "20Hz",
+   "at": [
+    137.5,
+    31.5
+   ],
+   "cap": 1.9,
+   "length": 4.3,
+   "style": "small"
+  },
+  {
+   "text": "20KHz",
+   "at": [
+    154.6,
+    31.5
+   ],
+   "cap": 1.9,
+   "length": 5.6,
+   "style": "small"
+  },
+  {
+   "text": "LO / MIX 1",
+   "at": [
+    219.8,
+    89.9
+   ],
+   "cap": 1.9,
+   "length": 8.8,
+   "style": "small"
+  },
+  {
+   "text": "HI / MIX 2",
+   "at": [
+    235.7,
+    89.9
+   ],
+   "cap": 1.9,
+   "length": 8.6,
+   "style": "small"
+  },
+  {
+   "text": "(SWING)",
+   "at": [
+    42.2,
+    89.4
+   ],
+   "cap": 1.9,
+   "length": 7.3,
+   "style": "small"
+  },
+  {
+   "text": "VCO WAVE",
+   "at": [
+    52.2,
+    7.8
+   ],
+   "cap": 2.2,
+   "length": 11.4,
+   "style": "small"
+  },
+  {
+   "text": "VCA MODE",
+   "at": [
+    205.6,
+    7.9
+   ],
+   "cap": 2.2,
+   "length": 11.6,
+   "style": "small"
+  },
+  {
+   "text": "VCO MOD SOURCE",
+   "at": [
+    52.2,
+    37.1
+   ],
+   "cap": 2.2,
+   "length": 20.4,
+   "style": "small"
+  },
+  {
+   "text": "VCO MOD DEST",
+   "at": [
+    110.8,
+    37.1
+   ],
+   "cap": 2.2,
+   "length": 16.9,
+   "style": "small"
+  },
+  {
+   "text": "VCF MODE",
+   "at": [
+    140,
+    37.1
+   ],
+   "cap": 2.2,
+   "length": 11.7,
+   "style": "small"
+  },
+  {
+   "text": "VCF MOD SOURCE",
+   "at": [
+    169.3,
+    37.1
+   ],
+   "cap": 2.2,
+   "length": 20.2,
+   "style": "small"
+  },
+  {
+   "text": "VCF MOD POLARITY",
+   "at": [
+    227.7,
+    37.1
+   ],
+   "cap": 2.2,
+   "length": 22,
+   "style": "small"
+  },
+  {
+   "text": "LFO WAVE",
+   "at": [
+    110.7,
+    66.4
+   ],
+   "cap": 2.2,
+   "length": 11,
+   "style": "small"
+  },
+  {
+   "text": "SUSTAIN",
+   "at": [
+    169.2,
+    66.4
+   ],
+   "cap": 2.2,
+   "length": 9.4,
+   "style": "small"
+  },
+  {
+   "text": "ON",
+   "at": [
+    205.6,
+    11.5
+   ],
+   "cap": 1.9,
+   "length": 2.4,
+   "style": "small"
+  },
+  {
+   "text": "EG",
+   "at": [
+    205.6,
+    23.7
+   ],
+   "cap": 1.9,
+   "length": 2.2,
+   "style": "small"
+  },
+  {
+   "text": "EG / VCO MOD",
+   "at": [
+    52.2,
+    40.7
+   ],
+   "cap": 1.7,
+   "length": 12.2,
+   "style": "small"
+  },
+  {
+   "text": "LFO",
+   "at": [
+    52.2,
+    52.8
+   ],
+   "cap": 1.9,
+   "length": 3.2,
+   "style": "small"
+  },
+  {
+   "text": "PULSE WIDTH",
+   "at": [
+    110.8,
+    40.7
+   ],
+   "cap": 1.7,
+   "length": 12,
+   "style": "small"
+  },
+  {
+   "text": "FREQUENCY",
+   "at": [
+    110.8,
+    52.8
+   ],
+   "cap": 1.7,
+   "length": 10.7,
+   "style": "small"
+  },
+  {
+   "text": "HI PASS",
+   "at": [
+    140,
+    40.7
+   ],
+   "cap": 1.7,
+   "length": 7,
+   "style": "small"
+  },
+  {
+   "text": "LOW PASS",
+   "at": [
+    140,
+    52.8
+   ],
+   "cap": 1.7,
+   "length": 9,
+   "style": "small"
+  },
+  {
+   "text": "EG",
+   "at": [
+    169.3,
+    40.7
+   ],
+   "cap": 1.9,
+   "length": 2.2,
+   "style": "small"
+  },
+  {
+   "text": "LFO",
+   "at": [
+    169.3,
+    52.8
+   ],
+   "cap": 1.9,
+   "length": 3.2,
+   "style": "small"
+  },
+  {
+   "text": "ON",
+   "at": [
+    169.2,
+    69.9
+   ],
+   "cap": 1.9,
+   "length": 2.4,
+   "style": "small"
+  },
+  {
+   "text": "OFF",
+   "at": [
+    169.2,
+    82
+   ],
+   "cap": 1.9,
+   "length": 3.2,
+   "style": "small"
+  },
+  {
+   "line": [
+    [
+     226.7,
+     40.6
+    ],
+    [
+     228.7,
+     40.6
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "line": [
+    [
+     227.7,
+     39.6
+    ],
+    [
+     227.7,
+     41.6
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "line": [
+    [
+     226.8,
+     52.8
+    ],
+    [
+     228.6,
+     52.8
+    ]
+   ],
+   "weight": "rule"
+  },
+  {
+   "icon": "pulse",
+   "at": [
+    52.2,
+    11.3
+   ],
+   "size": 2.4
+  },
+  {
+   "icon": "pulse",
+   "at": [
+    110.7,
+    69.9
+   ],
+   "size": 2.4
+  },
+  {
+   "line": [
+    [
+     51.2,
+     22.6
+    ],
+    [
+     53.1,
+     22.6
+    ],
+    [
+     51.6,
+     25
+    ]
+   ],
+   "radius": 0
+  },
+  {
+   "line": [
+    [
+     109.6,
+     83
+    ],
+    [
+     110.7,
+     81
+    ],
+    [
+     111.8,
+     83
+    ]
+   ]
+  },
+  {
+   "text": "HOLD / REST",
+   "at": [
+    41.1,
+    101.7
+   ],
+   "cap": 1.8,
+   "length": 10.9,
+   "style": "small"
+  },
+  {
+   "text": "PATTERN (BANK)",
+   "at": [
+    71.3,
+    101.7
+   ],
+   "cap": 1.8,
+   "length": 14.3,
+   "style": "small"
+  },
+  {
+   "text": "RESET / ACCENT",
+   "at": [
+    41.1,
+    113.8
+   ],
+   "cap": 1.8,
+   "length": 14,
+   "style": "small"
+  },
+  {
+   "text": "(SHIFT)",
+   "at": [
+    56.2,
+    113.8
+   ],
+   "cap": 1.8,
+   "length": 6.6,
+   "style": "small"
+  },
+  {
+   "text": "RUN / STOP (REC)",
+   "at": [
+    71.3,
+    113.8
+   ],
+   "cap": 1.8,
+   "length": 15.6,
+   "style": "small"
+  },
+  {
+   "text": "(KB)",
+   "at": [
+    90,
+    116.8
+   ],
+   "cap": 1.8,
+   "length": 3.8,
+   "style": "small"
+  },
+  {
+   "text": "(STEP)",
+   "at": [
+    106.9,
+    116.8
+   ],
+   "cap": 1.8,
+   "length": 5.8,
+   "style": "small"
+  },
+  {
+   "text": "1-8",
+   "at": [
+    134.2,
+    101.7
+   ],
+   "cap": 1.8,
+   "length": 3,
+   "style": "small"
+  },
+  {
+   "text": "9-16",
+   "at": [
+    149.2,
+    101.7
+   ],
+   "cap": 1.8,
+   "length": 3.9,
+   "style": "small"
+  },
+  {
+   "text": "17-24",
+   "at": [
+    179.5,
+    101.7
+   ],
+   "cap": 1.8,
+   "length": 5,
+   "style": "small"
+  },
+  {
+   "text": "25-32",
+   "at": [
+    194.7,
+    101.7
+   ],
+   "cap": 1.8,
+   "length": 5.2,
+   "style": "small"
+  },
+  {
+   "text": "SET END",
+   "at": [
+    209.8,
+    101.7
+   ],
+   "cap": 1.8,
+   "length": 7.2,
+   "style": "small"
+  },
+  {
+   "text": "1",
+   "at": [
+    126.5,
+    113.8
+   ],
+   "cap": 1.8,
+   "length": 1,
+   "style": "small"
+  },
+  {
+   "text": "2",
+   "at": [
+    141.6,
+    113.8
+   ],
+   "cap": 1.8,
+   "length": 1,
+   "style": "small"
+  },
+  {
+   "text": "3",
+   "at": [
+    156.8,
+    113.8
+   ],
+   "cap": 1.8,
+   "length": 1,
+   "style": "small"
+  },
+  {
+   "text": "4",
+   "at": [
+    171.9,
+    113.8
+   ],
+   "cap": 1.8,
+   "length": 1,
+   "style": "small"
+  },
+  {
+   "text": "5",
+   "at": [
+    187,
+    113.8
+   ],
+   "cap": 1.8,
+   "length": 1,
+   "style": "small"
+  },
+  {
+   "text": "6",
+   "at": [
+    202.1,
+    113.8
+   ],
+   "cap": 1.8,
+   "length": 1,
+   "style": "small"
+  },
+  {
+   "text": "7",
+   "at": [
+    217.3,
+    113.8
+   ],
+   "cap": 1.8,
+   "length": 1,
+   "style": "small"
+  },
+  {
+   "text": "8",
+   "at": [
+    232.5,
+    113.8
+   ],
+   "cap": 1.8,
+   "length": 1,
+   "style": "small"
+  },
+  {
+   "text": "OCTAVE / LOCATION",
+   "at": [
+    98.5,
+    92.6
+   ],
+   "cap": 2.2,
+   "length": 21.6,
+   "style": "small"
+  },
+  {
+   "text": "1",
+   "at": [
+    81.6,
+    99.9
+   ],
+   "cap": 1.8,
+   "length": 1,
+   "style": "small"
+  },
+  {
+   "text": "2",
+   "at": [
+    86.43,
+    99.9
+   ],
+   "cap": 1.8,
+   "length": 1,
+   "style": "small"
+  },
+  {
+   "text": "3",
+   "at": [
+    91.26,
+    99.9
+   ],
+   "cap": 1.8,
+   "length": 1,
+   "style": "small"
+  },
+  {
+   "text": "4",
+   "at": [
+    96.09,
+    99.9
+   ],
+   "cap": 1.8,
+   "length": 1,
+   "style": "small"
+  },
+  {
+   "text": "5",
+   "at": [
+    100.92,
+    99.9
+   ],
+   "cap": 1.8,
+   "length": 1,
+   "style": "small"
+  },
+  {
+   "text": "6",
+   "at": [
+    105.75,
+    99.9
+   ],
+   "cap": 1.8,
+   "length": 1,
+   "style": "small"
+  },
+  {
+   "text": "7",
+   "at": [
+    110.58,
+    99.9
+   ],
+   "cap": 1.8,
+   "length": 1,
+   "style": "small"
+  },
+  {
+   "text": "8",
+   "at": [
+    115.41,
+    99.9
+   ],
+   "cap": 1.8,
+   "length": 1,
+   "style": "small"
+  },
+  {
+   "line": [
+    [
+     59,
+     120.3
+    ],
+    [
+     59,
+     126.6
+    ]
+   ]
+  },
+  {
+   "text": "SEMI-MODULAR",
+   "at": [
+    62,
+    121.8
+   ],
+   "cap": 2.6,
+   "length": 19.6,
+   "align": "start"
+  },
+  {
+   "text": "ANALOG SYNTHESIZER",
+   "at": [
+    62,
+    125.2
+   ],
+   "cap": 2.6,
+   "length": 27.8,
+   "align": "start"
+  }
+ ]
+}

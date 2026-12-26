@@ -1,0 +1,1271 @@
+{
+ "variants": {
+  "mutable-instruments/braids": {
+   "panel": "#e7e6e7",
+   "ink": "#1d1d1f",
+   "grey": "#77787b",
+   "well": "#646c79",
+   "onWell": "#f4f3ee",
+   "pale": "#b9babc",
+   "rose": "#aa1f57",
+   "teal": "#00a0a8",
+   "lamp": "#dbd9d0",
+   "green": "#86c9a0",
+   "finish": "satin",
+   "glass": "#6f7377",
+   "segment": "#a9a48c"
+  }
+ },
+ "maker": "Mutable Instruments",
+ "name": "Braids",
+ "type": {
+  "all": {
+   "weight": 750
+  }
+ },
+ "screwStyle": "hole",
+ "title": {
+  "at": [
+   31.6,
+   4.5
+  ],
+  "cap": 3.9,
+  "length": 16.2,
+  "weight": 450
+ },
+ "sign": {
+  "at": [
+   40.6,
+   125.2
+  ],
+  "cap": 3.0,
+  "length": 36.4
+ },
+ "parts": [
+  {
+   "match": "*",
+   "unnamed": true
+  }
+ ],
+ "leds": [],
+ "print": [
+  {
+   "text": "macro oscillator",
+   "at": [
+    54.6,
+    5.0
+   ],
+   "cap": 2.3,
+   "length": 22.6,
+   "weight": 500
+  },
+  {
+   "text": "EDIT",
+   "at": [
+    67.3,
+    38.3
+   ],
+   "cap": 2.0,
+   "length": 5.8
+  },
+  {
+   "text": "FINE",
+   "at": [
+    13.9,
+    66.0
+   ],
+   "cap": 2.0,
+   "length": 5.9
+  },
+  {
+   "text": "COARSE",
+   "at": [
+    40.5,
+    66.0
+   ],
+   "cap": 2.0,
+   "length": 10.4
+  },
+  {
+   "text": "FM",
+   "at": [
+    67.6,
+    66.0
+   ],
+   "cap": 2.0,
+   "length": 3.6
+  },
+  {
+   "text": "TIMBRE",
+   "at": [
+    14.0,
+    92.9
+   ],
+   "cap": 2.0,
+   "length": 10.4,
+   "color": "$onWell",
+   "badge": {
+    "fill": "$teal",
+    "shape": "box",
+    "width": 16.0,
+    "height": 3.5,
+    "r": 0.7
+   }
+  },
+  {
+   "text": "MODULATION",
+   "at": [
+    40.6,
+    92.9
+   ],
+   "cap": 2.0,
+   "length": 17.0,
+   "color": "$onWell",
+   "badge": {
+    "fill": "$teal",
+    "shape": "box",
+    "width": 20.2,
+    "height": 3.5,
+    "r": 0.7
+   }
+  },
+  {
+   "text": "COLOR",
+   "at": [
+    67.6,
+    92.9
+   ],
+   "cap": 2.0,
+   "length": 8.8,
+   "color": "$onWell",
+   "badge": {
+    "fill": "$rose",
+    "shape": "box",
+    "width": 16.2,
+    "height": 3.5,
+    "r": 0.7
+   }
+  },
+  {
+   "text": "TRIG",
+   "at": [
+    7.9,
+    104.0
+   ],
+   "cap": 2.0,
+   "length": 5.9
+  },
+  {
+   "text": "V/OCT",
+   "at": [
+    20.4,
+    104.0
+   ],
+   "cap": 2.0,
+   "length": 8.0
+  },
+  {
+   "text": "FM",
+   "at": [
+    32.9,
+    104.0
+   ],
+   "cap": 2.0,
+   "length": 3.6
+  },
+  {
+   "text": "TIMBRE",
+   "at": [
+    45.6,
+    104.0
+   ],
+   "cap": 2.0,
+   "length": 10.2,
+   "color": "$onWell",
+   "badge": {
+    "fill": "$teal",
+    "shape": "box",
+    "width": 12.6,
+    "height": 3.5,
+    "r": 0.7
+   }
+  },
+  {
+   "text": "COLOR",
+   "at": [
+    58.2,
+    104.0
+   ],
+   "cap": 2.0,
+   "length": 8.6,
+   "color": "$onWell",
+   "badge": {
+    "fill": "$rose",
+    "shape": "box",
+    "width": 10.8,
+    "height": 3.5,
+    "r": 0.7
+   }
+  },
+  {
+   "box": [
+    68.0,
+    100.8,
+    11.1,
+    16.0
+   ],
+   "fill": "$well",
+   "radius": 1
+  },
+  {
+   "text": "OUT",
+   "at": [
+    73.5,
+    104.0
+   ],
+   "cap": 2.0,
+   "length": 5.2,
+   "color": "$onWell"
+  },
+  {
+   "dot": [
+    62.85,
+    45.85
+   ],
+   "r": 1.45,
+   "color": "$ink"
+  },
+  {
+   "text": "−",
+   "at": [
+    62.85,
+    45.85
+   ],
+   "cap": 1.6,
+   "length": 1.6,
+   "color": "$onWell"
+  },
+  {
+   "dot": [
+    72.3,
+    45.85
+   ],
+   "r": 1.45,
+   "color": "$ink"
+  },
+  {
+   "text": "+",
+   "at": [
+    72.3,
+    45.85
+   ],
+   "cap": 1.6,
+   "length": 1.6,
+   "color": "$onWell"
+  },
+  {
+   "dot": [
+    36.1,
+    72.4
+   ],
+   "r": 1.45,
+   "color": "$ink"
+  },
+  {
+   "text": "−",
+   "at": [
+    36.1,
+    72.4
+   ],
+   "cap": 1.6,
+   "length": 1.6,
+   "color": "$onWell"
+  },
+  {
+   "dot": [
+    45.55,
+    72.4
+   ],
+   "r": 1.45,
+   "color": "$ink"
+  },
+  {
+   "text": "+",
+   "at": [
+    45.55,
+    72.4
+   ],
+   "cap": 1.6,
+   "length": 1.6,
+   "color": "$onWell"
+  },
+  {
+   "line": [
+    [
+     67.55,
+     44.5
+    ],
+    [
+     67.55,
+     46.9
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     40.8,
+     71.0
+    ],
+    [
+     40.8,
+     73.4
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3
+  },
+  {
+   "line": [
+    [
+     55.3,
+     27.5
+    ],
+    [
+     59.0,
+     27.5
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.3,
+   "dash": "dotted"
+  },
+  {
+   "line": [
+    [
+     2.6,
+     98.3
+    ],
+    [
+     79.0,
+     98.3
+    ]
+   ],
+   "color": "$pale",
+   "weight": 0.6
+  },
+  {
+   "line": [
+    [
+     2.6,
+     119.2
+    ],
+    [
+     79.0,
+     119.2
+    ]
+   ],
+   "color": "$pale",
+   "weight": 0.6
+  },
+  {
+   "box": [
+    5.0,
+    18.6,
+    49.8,
+    18.2
+   ],
+   "fill": "$glass",
+   "radius": 1,
+   "free": true
+  },
+  {
+   "line": [
+    [
+     29.9,
+     18.7
+    ],
+    [
+     29.9,
+     36.7
+    ]
+   ],
+   "color": "$ink",
+   "weight": 0.25
+  },
+  {
+   "line": [
+    [
+     8.32,
+     21.3
+    ],
+    [
+     13.72,
+     21.3
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     7.0,
+     33.3
+    ],
+    [
+     12.4,
+     33.3
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     7.65,
+     21.9
+    ],
+    [
+     7.12,
+     26.8
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     7.0,
+     27.8
+    ],
+    [
+     6.47,
+     32.7
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     14.25,
+     21.9
+    ],
+    [
+     13.71,
+     26.8
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     13.61,
+     27.8
+    ],
+    [
+     13.07,
+     32.7
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     7.96,
+     27.3
+    ],
+    [
+     9.76,
+     27.3
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     10.96,
+     27.3
+    ],
+    [
+     12.76,
+     27.3
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     10.91,
+     22.3
+    ],
+    [
+     10.46,
+     26.4
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     10.26,
+     28.2
+    ],
+    [
+     9.81,
+     32.3
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     8.79,
+     22.5
+    ],
+    [
+     9.59,
+     26.1
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     12.99,
+     22.5
+    ],
+    [
+     11.39,
+     26.1
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     9.33,
+     28.5
+    ],
+    [
+     7.73,
+     32.1
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     11.13,
+     28.5
+    ],
+    [
+     11.93,
+     32.1
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "dot": [
+    13.9,
+    33.3
+   ],
+   "r": 0.55,
+   "color": "$segment"
+  },
+  {
+   "line": [
+    [
+     20.92,
+     21.3
+    ],
+    [
+     26.32,
+     21.3
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     19.6,
+     33.3
+    ],
+    [
+     25.0,
+     33.3
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     20.25,
+     21.9
+    ],
+    [
+     19.71,
+     26.8
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     19.61,
+     27.8
+    ],
+    [
+     19.07,
+     32.7
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     26.85,
+     21.9
+    ],
+    [
+     26.32,
+     26.8
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     26.21,
+     27.8
+    ],
+    [
+     25.67,
+     32.7
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     20.56,
+     27.3
+    ],
+    [
+     22.36,
+     27.3
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     23.56,
+     27.3
+    ],
+    [
+     25.36,
+     27.3
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     23.51,
+     22.3
+    ],
+    [
+     23.06,
+     26.4
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     22.86,
+     28.2
+    ],
+    [
+     22.41,
+     32.3
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     21.39,
+     22.5
+    ],
+    [
+     22.19,
+     26.1
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     25.59,
+     22.5
+    ],
+    [
+     23.99,
+     26.1
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     21.93,
+     28.5
+    ],
+    [
+     20.33,
+     32.1
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     23.73,
+     28.5
+    ],
+    [
+     24.53,
+     32.1
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "dot": [
+    26.5,
+    33.3
+   ],
+   "r": 0.55,
+   "color": "$segment"
+  },
+  {
+   "line": [
+    [
+     33.52,
+     21.3
+    ],
+    [
+     38.92,
+     21.3
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     32.2,
+     33.3
+    ],
+    [
+     37.6,
+     33.3
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     32.85,
+     21.9
+    ],
+    [
+     32.31,
+     26.8
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     32.2,
+     27.8
+    ],
+    [
+     31.67,
+     32.7
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     39.45,
+     21.9
+    ],
+    [
+     38.91,
+     26.8
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     38.8,
+     27.8
+    ],
+    [
+     38.27,
+     32.7
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     33.16,
+     27.3
+    ],
+    [
+     34.96,
+     27.3
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     36.16,
+     27.3
+    ],
+    [
+     37.96,
+     27.3
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     36.11,
+     22.3
+    ],
+    [
+     35.66,
+     26.4
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     35.46,
+     28.2
+    ],
+    [
+     35.01,
+     32.3
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     33.99,
+     22.5
+    ],
+    [
+     34.79,
+     26.1
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     38.19,
+     22.5
+    ],
+    [
+     36.59,
+     26.1
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     34.53,
+     28.5
+    ],
+    [
+     32.93,
+     32.1
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     36.33,
+     28.5
+    ],
+    [
+     37.13,
+     32.1
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "dot": [
+    39.1,
+    33.3
+   ],
+   "r": 0.55,
+   "color": "$segment"
+  },
+  {
+   "line": [
+    [
+     46.12,
+     21.3
+    ],
+    [
+     51.52,
+     21.3
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     44.8,
+     33.3
+    ],
+    [
+     50.2,
+     33.3
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     45.45,
+     21.9
+    ],
+    [
+     44.91,
+     26.8
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     44.8,
+     27.8
+    ],
+    [
+     44.27,
+     32.7
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     52.05,
+     21.9
+    ],
+    [
+     51.52,
+     26.8
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     51.41,
+     27.8
+    ],
+    [
+     50.87,
+     32.7
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     45.76,
+     27.3
+    ],
+    [
+     47.56,
+     27.3
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     48.76,
+     27.3
+    ],
+    [
+     50.56,
+     27.3
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     48.71,
+     22.3
+    ],
+    [
+     48.26,
+     26.4
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     48.06,
+     28.2
+    ],
+    [
+     47.61,
+     32.3
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     46.59,
+     22.5
+    ],
+    [
+     47.39,
+     26.1
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     50.79,
+     22.5
+    ],
+    [
+     49.19,
+     26.1
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     47.13,
+     28.5
+    ],
+    [
+     45.53,
+     32.1
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     48.93,
+     28.5
+    ],
+    [
+     49.73,
+     32.1
+    ]
+   ],
+   "color": "$segment",
+   "weight": 0.7,
+   "over": true
+  },
+  {
+   "dot": [
+    51.7,
+    33.3
+   ],
+   "r": 0.55,
+   "color": "$segment"
+  }
+ ]
+}

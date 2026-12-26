@@ -1,0 +1,250 @@
+{
+  "id": "mutable-instruments/braids",
+  "manufacturer": "Mutable Instruments",
+  "model": "Braids",
+  "variant": "",
+  "hp": 16,
+  "panelHeightMm": 128.5,
+  "depthMm": 25,
+  "description": "Digital macro oscillator with dozens of synthesis models, from analog-style waveforms to plucked strings, wavetables and noise, shaped by two controls called Timbre and Color. It works as a voice that changes character completely at the turn of the encoder.",
+  "does": [
+    "source"
+  ],
+  "power": {
+    "plus12Ma": 100,
+    "minus12Ma": 15,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/braids/manual/",
+    "label": "Maker manual, power: drawing 15mA from the -12V rail and 100mA from the +12V rail."
+  },
+  "ports": [
+    {
+      "id": "trig",
+      "label": "TRIG",
+      "xMm": 7.3,
+      "yMm": 111.4,
+      "direction": "in",
+      "signal": "trigger",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "vOct",
+      "label": "V/OCT",
+      "xMm": 20.55,
+      "yMm": 111.4,
+      "direction": "in",
+      "signal": "pitch CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "fm",
+      "label": "FM",
+      "xMm": 33.1,
+      "yMm": 111.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "timbreCv",
+      "label": "TIMBRE CV",
+      "xMm": 45.35,
+      "yMm": 111.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "colorCv",
+      "label": "COLOR CV",
+      "xMm": 58.15,
+      "yMm": 111.4,
+      "direction": "in",
+      "signal": "CV",
+      "diameterMm": 7.8
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "xMm": 73.55,
+      "yMm": 111.4,
+      "direction": "out",
+      "signal": "audio",
+      "diameterMm": 7.8
+    }
+  ],
+  "controls": [
+    {
+      "id": "edit",
+      "label": "EDIT",
+      "xMm": 66.7,
+      "yMm": 27.4,
+      "kind": "encoder",
+      "diameterMm": 15.2,
+      "color": "#1d1d1f",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "smooth",
+      "mark": "none"
+    },
+    {
+      "id": "fine",
+      "label": "FINE",
+      "xMm": 13.95,
+      "yMm": 54.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 15.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "coarse",
+      "label": "COARSE",
+      "xMm": 40.45,
+      "yMm": 54.6,
+      "kind": "knob",
+      "min": -4,
+      "max": 4,
+      "default": 0,
+      "diameterMm": 15.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "fmAmount",
+      "label": "FM",
+      "xMm": 66.85,
+      "yMm": 54.6,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 15.2,
+      "color": "#f4f3ee",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#f4f3ee",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "timbre",
+      "label": "TIMBRE",
+      "xMm": 13.95,
+      "yMm": 81.3,
+      "kind": "knob",
+      "diameterMm": 15.2,
+      "color": "#00939b",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#00939b",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "modulation",
+      "label": "MODULATION",
+      "xMm": 40.45,
+      "yMm": 81.3,
+      "kind": "knob",
+      "default": 5,
+      "diameterMm": 15.2,
+      "color": "#00939b",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#00939b",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    },
+    {
+      "id": "color",
+      "label": "COLOR",
+      "xMm": 66.85,
+      "yMm": 81.3,
+      "kind": "knob",
+      "diameterMm": 15.2,
+      "color": "#a3124c",
+      "bodyColor": "#1d1d1f",
+      "capFinish": "plastic",
+      "grip": "notched",
+      "mark": "tab",
+      "markColor": "#a3124c",
+      "faceShare": 0.64,
+      "skirt": {
+        "color": "#1d1d1f",
+        "knob": 0.82
+      }
+    }
+  ],
+  "screens": [
+    {
+      "x": 5.0,
+      "y": 18.6,
+      "width": 49.8,
+      "height": 18.2
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.8,
+      "y": 3
+    },
+    {
+      "x": 73.85,
+      "y": 3
+    },
+    {
+      "x": 7.65,
+      "y": 125.5
+    },
+    {
+      "x": 73.7,
+      "y": 125.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/braids/",
+      "label": "Maker documentation page, width and depth: 16HP, 25mm; front view picture used to place parts"
+    },
+    {
+      "url": "https://pichenettes.github.io/mutable-instruments-documentation/modules/braids/manual/",
+      "label": "Maker manual: controls, jacks, signal directions, power"
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}

@@ -1,0 +1,472 @@
+{
+ "variants": {
+  "expert-sleepers/es-9": {
+   "panel": "#24252c",
+   "ink": "#eeeff3",
+   "field": "#dfe4f6",
+   "dark": "#23242a",
+   "screw": "#46474d",
+   "hole": "#0d0e10",
+   "white": "#f4f4f4",
+   "finish": "powder"
+  }
+ },
+ "maker": "",
+ "name": "",
+ "title": {
+  "text": "expert sleepers",
+  "at": [
+   40.6,
+   120.2
+  ],
+  "cap": 3.3,
+  "length": 35,
+  "weight": 500
+ },
+ "sign": {
+  "text": "ES-9",
+  "at": [
+   40.6,
+   124.8
+  ],
+  "cap": 3.3,
+  "length": 10
+ },
+ "screwStyle": "oval",
+ "parts": [
+  {
+   "match": "out1",
+   "label": "1",
+   "at": "left",
+   "gap": 1.4,
+   "labelCap": 3.2
+  },
+  {
+   "match": "out2",
+   "label": "2",
+   "at": "left",
+   "gap": 1.4,
+   "labelCap": 3.2
+  },
+  {
+   "match": "out3",
+   "label": "3",
+   "at": "left",
+   "gap": 1.4,
+   "labelCap": 3.2
+  },
+  {
+   "match": "out4",
+   "label": "4",
+   "at": "left",
+   "gap": 1.4,
+   "labelCap": 3.2
+  },
+  {
+   "match": "out5",
+   "label": "5",
+   "at": "left",
+   "gap": 1.4,
+   "labelCap": 3.2
+  },
+  {
+   "match": "out6",
+   "label": "6",
+   "at": "left",
+   "gap": 1.4,
+   "labelCap": 3.2
+  },
+  {
+   "match": "out7",
+   "label": "7",
+   "at": "left",
+   "gap": 1.4,
+   "labelCap": 3.2
+  },
+  {
+   "match": "out8",
+   "label": "8",
+   "at": "left",
+   "gap": 1.4,
+   "labelCap": 3.2
+  },
+  {
+   "match": "in1",
+   "label": "1",
+   "at": "left",
+   "gap": 1.4,
+   "labelCap": 3.2,
+   "labelColor": "$dark"
+  },
+  {
+   "match": "in2",
+   "label": "2",
+   "at": "left",
+   "gap": 1.4,
+   "labelCap": 3.2,
+   "labelColor": "$dark"
+  },
+  {
+   "match": "in3",
+   "label": "3",
+   "at": "left",
+   "gap": 1.4,
+   "labelCap": 3.2,
+   "labelColor": "$dark"
+  },
+  {
+   "match": "in4",
+   "label": "4",
+   "at": "left",
+   "gap": 1.4,
+   "labelCap": 3.2,
+   "labelColor": "$dark"
+  },
+  {
+   "match": "in5",
+   "label": "5",
+   "at": "left",
+   "gap": 1.4,
+   "labelCap": 3.2,
+   "labelColor": "$dark"
+  },
+  {
+   "match": "in6",
+   "label": "6",
+   "at": "left",
+   "gap": 1.4,
+   "labelCap": 3.2,
+   "labelColor": "$dark"
+  },
+  {
+   "match": "in7",
+   "label": "7",
+   "at": "left",
+   "gap": 1.4,
+   "labelCap": 3.2,
+   "labelColor": "$dark"
+  },
+  {
+   "match": "in8",
+   "label": "8",
+   "at": "left",
+   "gap": 1.4,
+   "labelCap": 3.2,
+   "labelColor": "$dark"
+  },
+  {
+   "match": "in9",
+   "label": "9",
+   "at": "left",
+   "gap": 1.4,
+   "labelCap": 3.2,
+   "labelColor": "$dark"
+  },
+  {
+   "match": "in10",
+   "label": "10",
+   "at": "left",
+   "gap": 1.4,
+   "labelCap": 3.2,
+   "labelColor": "$dark"
+  },
+  {
+   "match": "in11",
+   "label": "11",
+   "at": "left",
+   "gap": 1.4,
+   "labelCap": 3.2,
+   "labelColor": "$dark"
+  },
+  {
+   "match": "in12",
+   "label": "12",
+   "at": "left",
+   "gap": 1.4,
+   "labelCap": 3.2,
+   "labelColor": "$dark"
+  },
+  {
+   "match": "in13",
+   "label": "13",
+   "at": "left",
+   "gap": 1.4,
+   "labelCap": 3.2,
+   "labelColor": "$dark"
+  },
+  {
+   "match": "in14",
+   "label": "14",
+   "at": "left",
+   "gap": 1.4,
+   "labelCap": 3.2,
+   "labelColor": "$dark"
+  },
+  {
+   "match": "mainL",
+   "label": "L",
+   "at": "right",
+   "gap": 1.6,
+   "labelCap": 3.6
+  },
+  {
+   "match": "mainR",
+   "label": "R",
+   "at": "right",
+   "gap": 1.6,
+   "labelCap": 3.6
+  },
+  {
+   "match": [
+    "headphones",
+    "headphoneVolume"
+   ],
+   "unnamed": true
+  }
+ ],
+ "leds": [
+  {
+   "x": 67.7,
+   "y": 46.3,
+   "d": 1.8,
+   "color": "#8d2028"
+  },
+  {
+   "x": 71.5,
+   "y": 46.3,
+   "d": 1.8,
+   "color": "#8d2028"
+  },
+  {
+   "x": 67.7,
+   "y": 61.3,
+   "d": 1.8,
+   "color": "#8d2028"
+  },
+  {
+   "x": 71.5,
+   "y": 61.3,
+   "d": 1.8,
+   "color": "#8d2028"
+  }
+ ],
+ "print": [
+  {
+   "shape": [
+    [
+     17,
+     12.4
+    ],
+    [
+     38.4,
+     12.4
+    ],
+    [
+     38.4,
+     38.2
+    ],
+    [
+     55.1,
+     38.2
+    ],
+    [
+     55.1,
+     115.9
+    ],
+    [
+     17,
+     115.9
+    ]
+   ],
+   "fill": "$field",
+   "radius": 2
+  },
+  {
+   "dot": [
+    16.8,
+    12.6
+   ],
+   "r": 1.3,
+   "color": "$screw"
+  },
+  {
+   "dot": [
+    16.8,
+    12.6
+   ],
+   "r": 0.45,
+   "color": "$hole"
+  },
+  {
+   "dot": [
+    54.7,
+    12.6
+   ],
+   "r": 1.3,
+   "color": "$screw"
+  },
+  {
+   "dot": [
+    54.7,
+    12.6
+   ],
+   "r": 0.45,
+   "color": "$hole"
+  },
+  {
+   "dot": [
+    16.8,
+    116
+   ],
+   "r": 1.3,
+   "color": "$screw"
+  },
+  {
+   "dot": [
+    16.8,
+    116
+   ],
+   "r": 0.45,
+   "color": "$hole"
+  },
+  {
+   "dot": [
+    54.7,
+    116
+   ],
+   "r": 1.3,
+   "color": "$screw"
+  },
+  {
+   "dot": [
+    54.7,
+    116
+   ],
+   "r": 0.45,
+   "color": "$hole"
+  },
+  {
+   "arc": [
+    46.7,
+    29.6
+   ],
+   "r": 1.7,
+   "from": -90,
+   "to": 90
+  },
+  {
+   "box": [
+    44.6,
+    29.400000000000002,
+    1,
+    1.8
+   ],
+   "fill": "$ink",
+   "radius": 0.4
+  },
+  {
+   "box": [
+    47.800000000000004,
+    29.400000000000002,
+    1,
+    1.8
+   ],
+   "fill": "$ink",
+   "radius": 0.4
+  },
+  {
+   "arc": [
+    76.2,
+    20.6
+   ],
+   "r": 1.7,
+   "from": -90,
+   "to": 90
+  },
+  {
+   "box": [
+    74.10000000000001,
+    20.400000000000002,
+    1,
+    1.8
+   ],
+   "fill": "$ink",
+   "radius": 0.4
+  },
+  {
+   "box": [
+    77.3,
+    20.400000000000002,
+    1,
+    1.8
+   ],
+   "fill": "$ink",
+   "radius": 0.4
+  },
+  {
+   "box": [
+    70.7,
+    34.3,
+    3.4,
+    9
+   ],
+   "fill": "$screw",
+   "radius": 1.6
+  },
+  {
+   "box": [
+    71.6,
+    35.3,
+    1.6,
+    7
+   ],
+   "fill": "$hole",
+   "radius": 0.8
+  },
+  {
+   "box": [
+    64,
+    48.7,
+    10,
+    10.2
+   ],
+   "fill": "$hole",
+   "radius": 0.5
+  },
+  {
+   "box": [
+    66,
+    50.8,
+    5.6,
+    6
+   ],
+   "fill": "$screw",
+   "radius": 0.8
+  },
+  {
+   "box": [
+    64,
+    64.2,
+    10,
+    10
+   ],
+   "fill": "$hole",
+   "radius": 0.5
+  },
+  {
+   "box": [
+    65,
+    65.4,
+    7.4,
+    7
+   ],
+   "fill": "$white",
+   "radius": 0.8
+  }
+ ],
+ "type": {
+  "all": {
+   "weight": 500
+  }
+ }
+}
