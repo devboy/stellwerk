@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { SceneProps } from '../../views/scene.ts';
+import { wheelTravel } from '../../views/wheelTravel.ts';
 import type { SearchView } from './searchView.ts';
 
 /** A press that moves less than this is a click. */
@@ -113,8 +114,8 @@ export function createSearchInput({
     wheel(event) {
       event.preventDefault();
       const open = found()!,
-        along = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-      turned += along * (event.deltaMode === 1 ? 20 : 1);
+        { x, y } = wheelTravel(event, 20);
+      turned += Math.abs(x) > Math.abs(y) ? x : y;
       const steps = Math.trunc(turned / WHEEL_STEP);
       if (!steps || !open.instances.length) return;
       turned -= steps * WHEEL_STEP;
