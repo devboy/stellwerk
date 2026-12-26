@@ -33,7 +33,9 @@ export function rackFootprint(project: Project): { case: Rect; beside: Rect | nu
   return {
     case: caseOutline(bounds),
     beside: lying.length
-      ? rectAround(lying.flatMap(({ x, z, width, depth }) => cornersOf({ minX: x, maxX: x + width, minZ: z, maxZ: z + depth })))
+      ? rectAround(
+          lying.flatMap(({ x, z, width, depth }) => cornersOf({ minX: x, maxX: x + width, minZ: z, maxZ: z + depth })),
+        )
       : null,
   };
 }
