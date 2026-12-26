@@ -220,3 +220,16 @@ func TestADeskOfANewerStellwerkIsNamedAsThat(t *testing.T) {
 		}
 	}
 }
+
+func TestGearOnlyANewerStellwerkKnowsIsNamedAsThat(t *testing.T) {
+	core, k := withGear(t), newKept()
+	laidOut(t, core, k)
+	file := must[contract.File](t, core, k, "saveDeskFile", contract.DeskQuery{Desk: "d"}, nil).Content
+	other := rewritten(t, file, func(manifest []byte) []byte {
+		return bytes.Replace(manifest, []byte(octatrack), []byte("elektron/octatrack-mkiii"), 1)
+	})
+	_, err := do[contract.FileContent](t, core, newKept(), "readRackFile", contract.FileLook{}, map[string][]byte{"file": other})
+	if kindOf(err) != contract.Invalid || !bytes.Contains([]byte(err.Error()), []byte("newer Stellwerk")) {
+		t.Fatal(err)
+	}
+}

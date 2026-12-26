@@ -248,7 +248,7 @@ type FileContent struct {
 	Relation planning.Relation `json:"relation,omitempty"`
 	// Target is the rack here that the file's one meets.
 	Target string `json:"target,omitempty"`
-	// Taken is that rack as it would be after taking the file's.
+	// Taken is that rack as it would be after taking the file's; for one that is not here, the file's own.
 	Taken *project.Project `json:"taken,omitempty"`
 	// Replaced names the user's own modules that would change with it.
 	Replaced []string `json:"replaced"`

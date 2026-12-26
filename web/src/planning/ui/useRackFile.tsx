@@ -2,9 +2,12 @@ import { useRef } from 'react';
 import { BackendError } from '../../backend/errors';
 import type { FileContent, RackVersion } from '../../generated/contracts';
 import type { Action, Feature, Workbench } from '../../workbench/api';
+import { isKnown, needsAsking } from '../model/deskArrival';
 import { versions } from '../model/workspace';
+import { readDeskFile } from '../store/deskFile';
 import { readFile } from '../store/planningClient';
 import type { Planner } from '../usePlanner';
+import { useDeskFileSheet } from './useDeskFileSheet';
 import { useNewerSheet } from './useNewerSheet';
 
 /** The rack a new one was made from, as far as their names tell: "Low End" for "Low End 2". */
@@ -20,6 +23,7 @@ const namesake = (all: readonly RackVersion[], added: RackVersion) =>
  */
 export function useRackFile(workbench: Workbench, planner: Planner | null, importSheet: (file: File) => unknown) {
   const newer = useNewerSheet(workbench, planner),
+    desks = useDeskFileSheet(workbench, planner),
     latest = useRef({ workbench, planner });
   latest.current = { workbench, planner };
 
@@ -56,8 +60,13 @@ export function useRackFile(workbench: Workbench, planner: Planner | null, impor
       return true;
     },
     everything: async () => false,
-    desk: async () => {
-      problem(new Error('This file holds a desk with its racks, which cannot be opened yet.'));
+    desk: async (file, found) => {
+      const arrival = await readDeskFile(file, found);
+      const { planner } = latest.current;
+      if (needsAsking(arrival)) await desks.ask(arrival, found.savedAt);
+      else if (isKnown(arrival))
+        latest.current.workbench.notify({ text: `You have this desk already, as it is in ${file.name}` });
+      else await planner!.openDesk(arrival, found.name || file.name, new Map(), true);
       return true;
     },
   };
@@ -89,6 +98,17 @@ export function useRackFile(workbench: Workbench, planner: Planner | null, impor
       group: 'Plan',
       run: () => void planner!.saveRackFile(),
     },
+    ...(workbench.desk
+      ? [
+          {
+            id: 'files.saveDesk',
+            title: 'Save this desk to a file',
+            words: 'send share hand over export stellwerk download',
+            group: 'Plan',
+            run: () => void planner!.saveDeskFile(workbench.desk!.id),
+          } satisfies Action,
+        ]
+      : []),
   ];
-  return { actions: planner ? [...actions, ...newer.actions] : [], opens, sheet: newer.sheet };
+  return { actions: planner ? [...actions, ...newer.actions] : [], opens, sheet: newer.sheet ?? desks.sheet };
 }

@@ -27,16 +27,19 @@ export const emptyVersion = async (fromId: string, name: string, inCase: Case, e
 export const fileVersion = async (yaml: string, etag: string) =>
   revised(await backend().addVersion({ fromId: '', name: '', yaml, revision: etag }));
 
-/** What a file holds, and how its rack stands to those here; `target` names the rack to hold it against. */
-export const readFile = (file: File, target = '') => backend().readRackFile({ file, target, member: '' });
+/**
+ * What a file holds, and how its rack stands to those here; `target` names the rack to hold it against, and `member`
+ * one of the racks of a file with a desk.
+ */
+export const readFile = (file: File, target = '', member = '') => backend().readRackFile({ file, target, member });
 /** Notes on a rack here that it has what is in the file, and gives the states that are new to it. */
-export const noteFile = async (file: File, target: string) =>
-  (await backend().noteRackFile({ file, target, member: '' })).states;
+export const noteFile = async (file: File, target: string, member = '') =>
+  (await backend().noteRackFile({ file, target, member })).states;
 export const restateRack = (id: string, states: readonly string[], present: boolean) =>
   backend().restatePassport({ rack: rackOfVersion(id), states: [...states], present });
 /** Adds the rack of a file. */
-export const openedFile = async (file: File, as: FileOpening['as'], target: string, etag: string) =>
-  revised(await backend().openRackFile({ file, as, target, member: '', revision: etag }));
+export const openedFile = async (file: File, as: FileOpening['as'], target: string, member: string, etag: string) =>
+  revised(await backend().openRackFile({ file, as, target, member, revision: etag }));
 
 /** Saves a new rack with the modules of a ModularGrid file, beside the library of a version. */
 export const importedVersion = async (

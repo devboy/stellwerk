@@ -14,6 +14,8 @@ import { isLocked, RACK_ID, savedPatches } from './model/workspace';
 import { sameBuild } from './model/build';
 import { rackFamilies, type RackFamily } from './model/racks';
 import { plannerContext } from './planner/context';
+import { deskFileActions } from './planner/deskActions';
+import type { DeskArrival, RackChoice } from './model/deskArrival';
 import { patchActions } from './planner/patchActions';
 import { useDeletedElsewhere } from './planner/useDeletedElsewhere';
 import { useLeftovers } from './planner/useLeftovers';
@@ -49,6 +51,18 @@ export type Planner = {
   importRack(name: string, inCase: Case, csv: string, choices: Record<string, Choice>): Promise<boolean>;
   /** Adds the rack of a project file and opens it, and gives it back as listed. */
   addFile(file: File): Promise<RackVersion | null>;
+  /** Saves a desk with its racks as a file for somebody else. */
+  saveDeskFile(desk: string): Promise<boolean>;
+  /**
+   * Opens a desk from a file: its racks come in or are taken as chosen, and the desk is made or changed, all as one
+   * step of Undo.
+   */
+  openDesk(
+    arrival: DeskArrival,
+    title: string,
+    choices: ReadonlyMap<string, RackChoice>,
+    takesDesk: boolean,
+  ): Promise<boolean>;
   /** Saves this rack as a file for somebody else. */
   saveRackFile(): Promise<boolean>;
   /** Adds the rack of a .stellwerk file, on its own or as a variation of the target, and opens it. */
@@ -141,6 +155,7 @@ export function usePlanner(workbench: Workbench): PlannerState {
       leftovers: leftovers.found,
       forgetLeftovers: leftovers.forget,
       ...rackActions(context, setTakenOver),
+      ...deskFileActions(context),
       ...patchActions(context, project, leftovers),
     };
   };
