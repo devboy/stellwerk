@@ -16,6 +16,8 @@ export type FollowingCable = {
   instanceIds: Pair<string>;
   /** What its plugs sit on, in the space of their modules. */
   jacks: Pair<CableAnchor>;
+  /** Where those are once the modules have left their places: the same, unless a jack moves on its own thing. */
+  away: Pair<CableAnchor>;
   /** The same in the world, as last drawn. */
   seats: Pair<CableAnchor>;
   /** The line it was last drawn along, from its `from` end, and how long that is. */
@@ -75,12 +77,17 @@ export function createFollowingCables(rack: MovableRack, cables: CableLayer): Fo
         if (!puppet?.line.length) return;
         const local = (instanceId: string, anchor: CableAnchor) => toLocal(anchor, rack.homeMatrix(instanceId)),
           { plugs, line } = puppet;
+        const jacks = [local(from.instanceId, plugs.from), local(to.instanceId, plugs.to)] as const;
         known.set(id, {
           id,
           index,
           puppet,
           instanceIds: [from.instanceId, to.instanceId],
-          jacks: [local(from.instanceId, plugs.from), local(to.instanceId, plugs.to)],
+          jacks,
+          away: [
+            rack.awayJack(from.instanceId, from.portId) ?? jacks[0],
+            rack.awayJack(to.instanceId, to.portId) ?? jacks[1],
+          ],
           seats: [copyAnchor(plugs.from), copyAnchor(plugs.to)],
           tails: [copyAnchor(plugs.from), copyAnchor(plugs.to)],
           hanging: line,
@@ -98,10 +105,13 @@ export function createFollowingCables(rack: MovableRack, cables: CableLayer): Fo
     },
     draw(cable, freed) {
       const own = cable as Cable,
-        { seats, tails, jacks, instanceIds, hanging, free, points, puppet } = own;
+        { seats, tails, jacks, away, instanceIds, hanging, free, points, puppet } = own;
       for (let side = 0; side < 2; side += 1) {
-        const object = rack.object(instanceIds[side]!);
-        if (object) toWorld(seats[side]!, jacks[side]!, object.matrixWorld);
+        const object = rack.object(instanceIds[side]!),
+          jack = jacks[side]!,
+          moved = away[side]!;
+        if (object)
+          toWorld(seats[side]!, moved === jack || freed <= 0 ? jack : between(jack, moved, freed), object.matrixWorld);
         plugTail(seats[side]!, 0, tails[side]);
       }
       const last = points.length - 1;
@@ -122,6 +132,13 @@ export function createFollowingCables(rack: MovableRack, cables: CableLayer): Fo
 }
 
 const inverse = new THREE.Matrix4();
+const mid = { position: new THREE.Vector3(), normal: new THREE.Vector3() };
+/** A jack on its way from one place on its thing to another. */
+function between(a: CableAnchor, b: CableAnchor, part: number): CableAnchor {
+  mid.position.lerpVectors(a.position, b.position, part);
+  mid.normal.lerpVectors(a.normal, b.normal, part).normalize();
+  return mid;
+}
 const copyAnchor = ({ position, normal, exit }: CableAnchor): CableAnchor => ({
   position: position.clone(),
   normal: normal.clone(),

@@ -17,6 +17,8 @@ import './signal.css';
 export type SignalLayerProps = {
   project: Project;
   graph: SignalGraph;
+  /** The rack a module stands in, where that isn't the rack at hand. */
+  rackOf(instanceId: string): string | undefined;
   tags: readonly StreamTag[];
   /** The tags whose cables are shown. */
   chosen: readonly string[];
@@ -58,6 +60,7 @@ function standApart(names: readonly { element: HTMLElement; x: number; y: number
 export function SignalLayer({
   project,
   graph,
+  rackOf,
   tags,
   chosen,
   kind,
@@ -124,7 +127,7 @@ export function SignalLayer({
             else labels.current.delete(id);
           }}
         >
-          <ObjectLabel title={shortName(names.module(id))} />
+          <ObjectLabel title={shortName(names.module(id))} detail={rackOf(id)} />
         </div>
       ))}
       <div className="signal-choices k-bar k-ui">

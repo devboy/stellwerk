@@ -5,7 +5,7 @@ import type { SceneProps } from '../views/scene';
 import { cableIds, NOTHING, oneCable, oneModule } from '../model/selection';
 import { patchName } from '../model/patchName';
 import { useProject } from '../client/useProject';
-import { CASE_MODE, type Locked, type Workbench } from './api';
+import { CASE_MODE, type Locked, type Wiring, type Workbench } from './api';
 import type { WorkbenchInside } from './coreActions';
 import { useDisplay } from './useDisplay';
 import { useSelection } from './useSelection';
@@ -24,6 +24,7 @@ import { handMoves } from './handSteps';
 import { useLit } from './useLit';
 import { useDesk } from '../desk/useDesk';
 import { useLookedAtDesk } from '../desk/useLookedAtDesk';
+import { deskPatch, otherRackOf } from '../model/desk/wiring';
 
 /** Holds together what the studio is about: the open project, the hand, the selection, the camera and what is open above the rack. */
 export function useWorkbench(store: ReturnType<typeof useProject>) {
@@ -95,6 +96,17 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   });
   // What is only looked at takes the place of one's own desk.
   const desk = lookedAt ? { ...ownDesk, scene: lookedAt } : ownDesk;
+  const table = desk.scene;
+  const wiring = useMemo(
+    (): Wiring | null =>
+      project
+        ? {
+            project: table ? deskPatch(project, table) : project,
+            rackOf: id => (table ? otherRackOf(table, id) : undefined),
+          }
+        : null,
+    [project, table?.things, table?.cables, table?.atHand],
+  );
   /** A sheet waits under the focus, and what it shows with it. */
   const aside = sheet !== frontSheet;
   const lost = view === '3D' && !reports.rackInView;
@@ -136,6 +148,7 @@ export function useWorkbench(store: ReturnType<typeof useProject>) {
   const workbench: WorkbenchInside | null = saved
     ? {
         project: saved,
+        wiring: wiring!,
         change,
         canChange,
         modulesLocked: !!refuseLocked,

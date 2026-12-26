@@ -9,6 +9,7 @@ import type { LitScene } from '../attention.ts';
 import type { CableLayer } from '../cableLayer.ts';
 import type { CloseShot } from '../cameraLimits.ts';
 import type { CameraPose, CameraRig } from '../cameraRig.ts';
+import type { SignalDesk } from './signalDesk.ts';
 import type { ExternalGear } from '../externalGear.ts';
 import type { HardwareBatches } from '../hardwareBatches.ts';
 import type { ShapeLibrary } from '../hardwareShapes.ts';
@@ -132,6 +133,8 @@ export type SpecialViews = {
 export type ViewsHost = {
   /** Where the rack at hand stands in the world. What the views lay out is in its frame. */
   stands(): THREE.Matrix4;
+  /** What of the desk takes part in the signal flow beside the rack at hand. */
+  signalDesk: Pick<SignalDesk, 'parts' | 'wired'>;
   modules: ModuleLayer;
   external: ExternalGear;
   cables: CableLayer;

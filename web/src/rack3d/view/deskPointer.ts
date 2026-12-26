@@ -11,7 +11,7 @@ import { backReach } from '../desk/backReach.ts';
 import type { DeskOverlay } from '../desk/overlay.ts';
 import { createPicker, type Picker, type PickPanel } from '../picker.ts';
 import { scoped, unscoped } from '../../model/desk/ends.ts';
-import { endpointOf } from './deskEnds.ts';
+import { endpointOf } from '../../model/desk/wiring.ts';
 import type { DeskThings } from './deskThings.ts';
 import type { SpeakerJacks } from './speakerJacks.ts';
 import type { Surroundings } from './surroundings.ts';

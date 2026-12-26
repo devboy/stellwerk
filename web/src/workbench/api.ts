@@ -146,9 +146,17 @@ export type ChangeAbout = {
 
 export type Notice = { text: string; tone?: 'plain' | 'problem'; action?: { label: string; run(): void } };
 
+export type Wiring = {
+  project: Project;
+  /** The rack a module stands in, where that isn't the rack at hand. */
+  rackOf(instanceId: string): string | undefined;
+};
+
 export interface Workbench {
   /** The saved project, without anything from the hand. */
   project: Project;
+  /** Who feeds whom: the rack's patch, or on a desk that of everything cabled on it, read as one. */
+  wiring: Wiring;
   /** Saves one change, which is also one undo. Resolves to false if nothing was saved. Changes run one after another. `about` names it where its effect alone wouldn't say what was done. */
   change(change: (project: Project) => Project, lead?: ReadonlySet<string>, about?: ChangeAbout): Promise<boolean>;
   /** False while a conflict has to be dealt with first. */

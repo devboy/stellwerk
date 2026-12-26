@@ -5,7 +5,7 @@ import type { CableStand } from '../cableStand.ts';
 import { lendScene, type Costume, type LentScene, type LentSignals } from '../lentScene.ts';
 import type { Room } from '../room.ts';
 import type { Look } from './look.ts';
-import { endpointOf } from './deskEnds.ts';
+import { endpointOf } from '../../model/desk/wiring.ts';
 import type { DeskThings } from './deskThings.ts';
 import { lentTable } from './lentTable.ts';
 import type { Pipeline } from './pipeline.ts';

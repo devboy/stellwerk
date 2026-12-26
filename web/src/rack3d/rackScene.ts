@@ -6,6 +6,7 @@ import { createBreather, runAtOnce } from './backgroundWork.ts';
 import * as THREE from 'three';
 import { createCarriedModules } from './carriedModules.ts';
 import { planBeside } from './deskGear.ts';
+import { createSignalDesk } from './view/signalDesk.ts';
 import { createFrameLoop, type FrameObserver } from './frameLoop.ts';
 import { gpuCaughtUp } from './gpuFence.ts';
 import type { LentScene } from './lentScene.ts';
@@ -152,7 +153,16 @@ export function createRackScene(
       alsoParked ? planBeside(props().project, model.cabinet, model.layout, alsoParked).gear : model.layout.gear,
   });
 
+  const signalDesk = createSignalDesk({
+    instruments,
+    things,
+    libraries,
+    layout: () => surroundings.layout,
+    stands,
+    props,
+  });
   const views = createViews({
+    signalDesk,
     modules,
     external,
     cables,
@@ -553,6 +563,7 @@ export function createRackScene(
       reporting.dispose();
       pointer.dispose();
       views.dispose();
+      signalDesk.dispose();
       assembly.dispose();
     },
   };

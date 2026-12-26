@@ -113,7 +113,8 @@ export function createLook({
   const show = () => {
     const { project, cableInHand: hand, desk, animations } = props();
     overlay.object.visible = !!desk;
-    if (desk) overlay.update(desk, surroundings.top(), animations);
+    // While a view has the things elsewhere, no back folds up where a device no longer is.
+    if (desk) overlay.update(views.takesOver() ? { ...desk, raised: null } : desk, surroundings.top(), animations);
     const { frames: targets, rims } = highlightsFor(
       props(),
       hovered,

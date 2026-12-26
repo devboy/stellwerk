@@ -13,7 +13,7 @@ import type { WorkspaceLayout } from '../workspaceLayout.ts';
 import type { HardwareLibraries } from './hardware.ts';
 
 /** The input of a speaker, on its front beside the reflex port, as far from the light above it. */
-const PLATE = { width: 30, height: 26, x: -SPEAKER.width / 2 + 26, y: 24 };
+export const SPEAKER_PLATE = { width: 30, height: 26, x: -SPEAKER.width / 2 + 26, y: 24 };
 
 /** The jacks by which the speakers on the desk can be patched, one on each. */
 export type SpeakerJacks = {
@@ -29,19 +29,19 @@ export function createSpeakerJacks(libraries: HardwareLibraries): SpeakerJacks {
   const object = new THREE.Group();
   object.name = 'speaker-jacks';
   const batches = createHardwareBatches(libraries.shapes, libraries.surfaces);
-  const plate = new THREE.BoxGeometry(PLATE.width, PLATE.height, 2),
+  const plate = new THREE.BoxGeometry(SPEAKER_PLATE.width, SPEAKER_PLATE.height, 2),
     paint = standard({ color: 0x17181a, roughness: 0.4, metalness: 0.6 });
   object.add(batches.object);
 
   const jacks = SPEAKER_JACKS.map(port => {
-    const placed = { ...port, xMm: PLATE.width / 2, yMm: PLATE.height / 2 };
+    const placed = { ...port, xMm: SPEAKER_PLATE.width / 2, yMm: SPEAKER_PLATE.height / 2 };
     const definition: Definition = {
       id: `speaker.${port.id}`,
       manufacturer: '',
       model: 'Speaker',
       variant: '',
-      hp: PLATE.width / HP_MM,
-      panelHeightMm: PLATE.height,
+      hp: SPEAKER_PLATE.width / HP_MM,
+      panelHeightMm: SPEAKER_PLATE.height,
       ports: [placed],
       controls: [],
       screens: [],
@@ -52,7 +52,7 @@ export function createSpeakerJacks(libraries: HardwareLibraries): SpeakerJacks {
     const { parts, sites, outlines } = describePanelHardware(definition, { values: {} });
     const group = new THREE.Group(),
       face = new THREE.Mesh(plate, paint);
-    face.position.set(PLATE.width / 2, -PLATE.height / 2, -1);
+    face.position.set(SPEAKER_PLATE.width / 2, -SPEAKER_PLATE.height / 2, -1);
     group.add(face);
     object.add(group);
     batches.set(port.id, group, parts);
@@ -66,7 +66,7 @@ export function createSpeakerJacks(libraries: HardwareLibraries): SpeakerJacks {
       jacks.forEach(({ group }, index) => {
         const { x, z, yaw, tweeterY } = speakers[index]!;
         group.position
-          .set(PLATE.x - PLATE.width / 2, tweeterY - TWEETER_Y + PLATE.y + PLATE.height / 2, SPEAKER.depth / 2 + 2)
+          .set(SPEAKER_PLATE.x - SPEAKER_PLATE.width / 2, tweeterY - TWEETER_Y + SPEAKER_PLATE.y + SPEAKER_PLATE.height / 2, SPEAKER.depth / 2 + 2)
           .applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw)
           .add(new THREE.Vector3(x, 0, z));
         group.rotation.y = yaw;
@@ -77,8 +77,8 @@ export function createSpeakerJacks(libraries: HardwareLibraries): SpeakerJacks {
       jacks.map(({ group, sites, outlines }) => ({
         instanceId: SPEAKERS,
         object: group,
-        width: PLATE.width,
-        height: PLATE.height,
+        width: SPEAKER_PLATE.width,
+        height: SPEAKER_PLATE.height,
         sites,
         outlines,
         movable: false,
