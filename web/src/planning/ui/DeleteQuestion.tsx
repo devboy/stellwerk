@@ -12,12 +12,15 @@ export function DeleteQuestion({
   planner,
   sizes,
   id,
+  between,
   onDelete,
   onCancel,
 }: {
   planner: Planner;
   sizes: RackSizes;
   id: string;
+  /** The cables of the desk that end in what is to go. */
+  between: number;
   onDelete(): void;
   onCancel(): void;
 }) {
@@ -32,8 +35,8 @@ export function DeleteQuestion({
   const size = sizes.of(id);
   const text = [
     size &&
-      (size.modules || size.cables
-        ? `It has ${counted(size.modules, 'module')} and ${counted(size.cables, 'cable')}.`
+      (size.modules || size.cables || between
+        ? `It has ${counted(size.modules, 'module')} and ${counted(size.cables + between, 'cable')}.`
         : 'It is empty.'),
     variations.length === 1 && `Its variation ${variations[0]!.name} goes with it.`,
     variations.length > 1 &&

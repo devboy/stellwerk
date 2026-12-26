@@ -29,6 +29,8 @@ export type Acts = {
   goTo(next: Chosen): void;
   take(thing: string): void;
   takeAway(thing: string): void;
+  /** Whether this thing may be taken off the desk. */
+  canTakeAway(thing: string): boolean;
   /** Takes the rack that is this thing to hand. */
   openRack(thing: string): void;
   takeRackAway(): void;
@@ -67,11 +69,15 @@ export function deskDoings(now: Situation, acts: Acts): DeskDoings {
     quiet: now.quiet,
     roams,
     shown: now.shown,
-    takeRackAway: acts.takeRackAway,
+    takeRackAway: acts.canTakeAway(now.atHand) ? acts.takeRackAway : null,
     choose: acts.choose,
     thing:
-      roams && item?.thing.gear
-        ? { name: item.name, take: () => acts.take(item.thing.id), takeAway: () => acts.takeAway(item.thing.id) }
+      roams && item
+        ? {
+            name: item.name,
+            take: () => acts.take(item.thing.id),
+            takeAway: acts.canTakeAway(item.thing.id) ? () => acts.takeAway(item.thing.id) : null,
+          }
         : null,
     nextJack: jacks.length
       ? () => {
@@ -80,7 +86,12 @@ export function deskDoings(now: Situation, acts: Acts): DeskDoings {
         }
       : null,
     inHand: held
-      ? { nudge: acts.nudge, turn: acts.turnThing, put: acts.put, takeAway: () => acts.takeAway(held) }
+      ? {
+          nudge: acts.nudge,
+          turn: acts.turnThing,
+          put: acts.put,
+          takeAway: acts.canTakeAway(held) ? () => acts.takeAway(held) : null,
+        }
       : null,
     cable: {
       take: empty && jack ? () => acts.takeCable(jack) : null,
@@ -102,13 +113,18 @@ export function deskDoings(now: Situation, acts: Acts): DeskDoings {
               now.valueOf(control.thing, control.control) !== undefined ? () => acts.forgetControl(control) : null,
           }
         : null,
-    racks: racks.map(({ thing, name }) => ({ id: thing.id, name, go: () => acts.openRack(thing.id) })),
+    places: [
+      ...racks.map(({ thing, name }) => ({ id: thing.id, name, go: () => acts.openRack(thing.id) })),
+      ...standing
+        .filter(other => other.thing.gear)
+        .map(({ thing, name }) => ({ id: thing.id, name, go: () => acts.goTo({ on: 'thing', thing: thing.id }) })),
+    ],
     nextThing:
       roams && now.shown
         ? () => {
             const next = order[(order.indexOf(device ?? now.atHand) + 1) % order.length]!;
             if (racks.some(other => other.thing.id === next)) acts.openRack(next);
-            else acts.goTo(next === now.atHand ? null : { on: 'thing', thing: next });
+            else acts.goTo({ on: 'thing', thing: next });
           }
         : null,
     frame: acts.frame,

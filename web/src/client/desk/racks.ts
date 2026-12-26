@@ -144,6 +144,12 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
     return { key, first: [{ put: { thing: things.length ? { ...thing, id: crypto.randomUUID() } : thing } }] };
   }
 
+  /** A step that no document keeps, such as a deleted rack: the next Undo takes it back, until anything else is done. */
+  let outside: (() => Promise<boolean>) | null = null;
+  const anew = () => {
+    outside = null;
+  };
+
   /** The rack that was asked for last, for another try if none could be opened yet. */
   let wanted: Document | null = null;
   const take = async (document: Document | null) => {
@@ -232,15 +238,24 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
       await hub.follow();
       await findDesk();
     },
-    commit: (change: Change, lead?: ReadonlySet<string>, named?: Omit<About, 'lead'>) =>
-      hub.make(held => (held as Session).commit(change, lead, named)),
-    applyBundle: (bundle: File, choices: ModuleChoice[], target: Project, matches: (stored: Project) => boolean) =>
-      hub.make(held => (held as Session).applyBundle(bundle, choices, target, matches)),
+    commit(change: Change, lead?: ReadonlySet<string>, named?: Omit<About, 'lead'>) {
+      anew();
+      return hub.make(held => (held as Session).commit(change, lead, named));
+    },
+    applyBundle(bundle: File, choices: ModuleChoice[], target: Project, matches: (stored: Project) => boolean) {
+      anew();
+      return hub.make(held => (held as Session).applyBundle(bundle, choices, target, matches));
+    },
+    /** What was just done outside every document, with how to take it back. */
+    undoWith(restore: () => Promise<boolean>) {
+      outside = restore;
+    },
     /** The desk of the rack at hand, or null while it has none. */
     desk: () => deskDocument()?.state() ?? null,
     others: beside,
     /** One change of the desk, which is one undo. */
     async changeDesk(ops: DeskOp[], title: string): Promise<boolean> {
+      anew();
       const desk = await ensureDesk();
       return (
         desk !== null &&
@@ -253,6 +268,7 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
     },
     /** One step in the rack at hand and on its desk, as when a cable moves from the one to the other. */
     async changeBoth(change: Change, ops: DeskOp[], title: string): Promise<boolean> {
+      anew();
       const rack = rackAtHand(),
         desk = await ensureDesk();
       return (
@@ -264,6 +280,7 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
       );
     },
     async changeTogether({ desk, title, ops, members, racks: changed }: TogetherStep): Promise<boolean> {
+      anew();
       const key = DESK + (typeof desk === 'string' ? desk : await deskIdOf(desk.ownOf));
       for (const rack of members) join(key, rack, members);
       const parts = changed.map(({ id, name, change, arrived }) => ({
@@ -280,6 +297,7 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
     },
     /** The racks the next step that way would change, each as it is and as it would be. A step of a desk has none. */
     async upcoming(way: Way): Promise<{ rack: string; now: Project; then: Project }[]> {
+      if (way === 'undo' && outside) return [];
       return (await hub.upcoming(way)).flatMap(id => {
         if (id.startsWith(DESK)) return [];
         const held = hub.document(id) as Session | null,
@@ -288,7 +306,11 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
         return state?.snapshot && then ? [{ rack: id, now: state.snapshot.project, then }] : [];
       });
     },
-    undo: () => gathered(hub.step('undo')),
+    undo() {
+      const restore = outside;
+      anew();
+      return restore ? restore() : gathered(hub.step('undo'));
+    },
     redo: () => gathered(hub.step('redo')),
     discardRecovery: () => page.set({ recoveryDraft: null, recoveryImportFile: null, recoveryFrom: null, error: '' }),
     dismissError: () => page.set({ error: '' }),

@@ -11,6 +11,8 @@ const PLAIN = { animations: false, studioEnvironment: false };
 
 /** While a runner's processor still draws 3D, the page can go more than half a minute without giving a new frame. */
 const PATIENCE_MS = 120_000;
+/** Without a request for this long, the page is done loading. */
+const QUIET_MS = 1000;
 
 export async function openProfile(browser: Browser, origin: string, preferences: Record<string, unknown> = {}) {
   const context = await browser.newContext({
@@ -54,10 +56,13 @@ export async function openProfile(browser: Browser, origin: string, preferences:
     page,
     console,
     problems,
-    /** A reload would break off what is still loading, and that would look like a failed request. */
+    /**
+     * A reload would break off what is still loading, and that would look like a failed request. What the page loads ahead
+     * comes in several goes, so it is quiet only once nothing was asked for in a while.
+     */
     async quiet() {
       const until = Date.now() + 30_000;
-      while (pending.size) {
+      for (let still = 0; still < QUIET_MS; still = pending.size ? 0 : still + 50) {
         if (Date.now() > until) throw new Error(`${pending.size} requests are still not answered`);
         await page.waitForTimeout(50);
       }

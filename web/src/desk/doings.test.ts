@@ -35,7 +35,7 @@ const situation: Situation = {
 };
 /** The keys that do something in this situation, each with the action that takes it. */
 function keys(over: Partial<Situation>) {
-  const acts = { choose: { open() {}, gear: [], put() {} } } as unknown as Acts;
+  const acts = { choose: { open() {}, gear: [], put() {} }, canTakeAway: () => true } as unknown as Acts;
   const taken = new Map<string, string>();
   for (const action of deskActions(deskDoings({ ...situation, ...over }, acts)))
     for (const key of action.keys ?? []) if (!taken.has(key) && (action.when?.() ?? true)) taken.set(key, action.id);
@@ -70,4 +70,16 @@ test('with a thing in the hand the arrows move it and Enter puts it down', () =>
 test('delete removes the chosen cable before anything else', () => {
   const cable = { id: 'c', from: { thing: 'octa', port: 'in' }, to: { thing: 'speakers', port: 'left' } };
   assert.equal(keys({ chosen: { on: 'cable', cable: 'c' }, chosenCable: cable }).get('delete'), 'desk.cable.remove');
+});
+
+test('a device that stands on the desk is found by name and gone to', () => {
+  const gone: unknown[] = [],
+    acts = {
+      choose: { open() {}, gear: [], put() {} },
+      canTakeAway: () => true,
+      goTo: (next: unknown) => gone.push(next),
+    } as unknown as Acts;
+  const found = deskActions(deskDoings(situation, acts)).find(({ title }) => title === 'Go to Octatrack')!;
+  found.run();
+  assert.deepEqual(gone, [{ on: 'thing', thing: 'octa' }]);
 });

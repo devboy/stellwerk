@@ -7,13 +7,15 @@ import { createHardwareBatches, type HardwareBatches } from '../hardwareBatches.
 import { describePanelHardware } from '../hardwareParts.ts';
 import { collectSiteAnchors } from '../moduleLayer.ts';
 import type { PickPanel } from '../picker.ts';
-import { SPEAKER, TWEETER_Y } from '../scenery/speakers.ts';
+import { SPEAKER, speakerFront, TWEETER_Y } from '../scenery/speakers.ts';
 import { standard } from '../surfaceMaterial.ts';
 import type { WorkspaceLayout } from '../workspaceLayout.ts';
 import type { HardwareLibraries } from './hardware.ts';
 
 /** The input of a speaker, on its front beside the reflex port, as far from the light above it. */
-export const SPEAKER_PLATE = { width: 30, height: 26, x: -SPEAKER.width / 2 + 26, y: 24 };
+export const SPEAKER_PLATE = { width: 30, height: 26, x: -SPEAKER.width / 2 + 34, y: 40 };
+
+const UP = new THREE.Vector3(0, 1, 0);
 
 /** The jacks by which the speakers on the desk can be patched, one on each. */
 export type SpeakerJacks = {
@@ -64,13 +66,18 @@ export function createSpeakerJacks(libraries: HardwareLibraries): SpeakerJacks {
     object,
     batches,
     arrange({ speakers }) {
+      // The plate lies on the curved front, turned as that is where it sits.
+      const front = speakerFront(SPEAKER_PLATE.x);
       jacks.forEach(({ group }, index) => {
         const { x, z, yaw, tweeterY } = speakers[index]!;
+        const turn = yaw + front.turn;
         group.position
-          .set(SPEAKER_PLATE.x - SPEAKER_PLATE.width / 2, tweeterY - TWEETER_Y + SPEAKER_PLATE.y + SPEAKER_PLATE.height / 2, SPEAKER.depth / 2 + 2)
-          .applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw)
-          .add(new THREE.Vector3(x, 0, z));
-        group.rotation.y = yaw;
+          .set(SPEAKER_PLATE.x, tweeterY - TWEETER_Y + SPEAKER_PLATE.y, front.z + 2)
+          .applyAxisAngle(UP, yaw)
+          .add(new THREE.Vector3(x, 0, z))
+          // Its own origin is the top left corner.
+          .add(new THREE.Vector3(-SPEAKER_PLATE.width / 2, SPEAKER_PLATE.height / 2, 0).applyAxisAngle(UP, turn));
+        group.rotation.y = turn;
         group.updateMatrixWorld(true);
       });
     },

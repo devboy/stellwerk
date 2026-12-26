@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import type { Connection, Endpoint } from '../generated/contracts.ts';
 import type { CableInHand, CableSide } from '../model/cableInHand.ts';
+import { chooseExits, type CoveredPlug, type Solid } from './cableExits.ts';
 import type { CableAnchor } from './cableRoute.ts';
-import { STACK_HEIGHT } from './plugShapes.ts';
+import { STACK_HEIGHT, STACKABLE } from './plugShapes.ts';
 
 export function endpointKey(endpoint: Endpoint) {
   return `${endpoint.instanceId}\u0000${endpoint.portId}`;
@@ -24,20 +25,6 @@ export const NEW_CABLE = 'new';
 
 /** Higher stacks are drawn no higher than this. */
 export const MOST_LEVELS = 4;
-/** Ways the cables of a stack leave it, from straight down. */
-const EXITS = [0, 52, -52, 104];
-
-const downward = new THREE.Vector3();
-/** A direction along the panel, turned away from where a cable would fall. */
-function exitDirection(normal: THREE.Vector3, level: number): THREE.Vector3 {
-  downward.set(0, -1, 0).addScaledVector(normal, normal.y);
-  if (downward.lengthSq() < 0.05) downward.set(0, 0, 1).addScaledVector(normal, -normal.z);
-  return downward
-    .clone()
-    .normalize()
-    .applyAxisAngle(normal, THREE.MathUtils.degToRad(EXITS[level % EXITS.length]!));
-}
-
 /**
  * Stacks the plugs on every jack in the order of the connections, the first at the bottom. A plug with another one on
  * it lets its cable out sideways. The place of a plug that was pulled out stays free as long as it is in the hand,
@@ -47,6 +34,7 @@ export function seatCables(
   connections: readonly Connection[],
   jacks: ReadonlyMap<string, CableAnchor>,
   hand?: CableInHand | null,
+  knobs: readonly Solid[] = [],
 ): CableSeats {
   const stacks = new Map<string, string[]>();
   for (const cable of connections)
@@ -64,6 +52,8 @@ export function seatCables(
   const plugs = new Map<string, CableAnchor>(),
     next = new Map<string, CableAnchor>(jacks),
     counts = new Map<string, number>();
+  const columns = new Map<string, Solid>(),
+    covered = new Map<string, CoveredPlug>();
   for (const [key, stack] of stacks) {
     const jack = jacks.get(key);
     if (!jack) continue;
@@ -75,17 +65,33 @@ export function seatCables(
     });
     const free = stack.indexOf(FREE_PLACE),
       plugged = stack.filter(plug => plug !== FREE_PLACE);
+    // Every plug on the jack, one above the other, with the top one's relief above them.
+    const top = Math.min(stack.length, MOST_LEVELS) * STACK_HEIGHT + STACK_HEIGHT;
+    columns.set(key, {
+      from: jack.position.clone(),
+      to: jack.position.clone().addScaledVector(jack.normal, top),
+      radius: STACKABLE.radius,
+    });
     stack.forEach((plug, level) => {
-      if (level !== free)
-        plugs.set(
-          plug,
-          level < stack.length - 1 ? { ...at(level), exit: exitDirection(jack.normal, level) } : at(level),
-        );
+      if (level === free) return;
+      const seat = at(level);
+      plugs.set(plug, seat);
+      if (level < stack.length - 1)
+        covered.set(plug, { key: plug, jack: key, seat: seat.position, normal: jack.normal, toward: null });
     });
     next.set(key, at(free < 0 ? stack.length : free));
     if (!plugged.length) continue;
     counts.set(key, plugged.length);
     tops.set(key, plugged.at(-1)!);
   }
+  // In the order of the cables, so that a new one, which comes last, turns nothing that need not turn.
+  const inOrder = connections.flatMap(cable =>
+    (['from', 'to'] as const).flatMap(side => {
+      const plug = covered.get(seatKey(cable.id, side));
+      const toward = jacks.get(endpointKey(cable[side === 'from' ? 'to' : 'from']))?.position ?? null;
+      return plug ? [{ ...plug, toward }] : [];
+    }),
+  );
+  for (const [key, exit] of chooseExits(inOrder, columns, knobs)) plugs.set(key, { ...plugs.get(key)!, exit });
   return { plugs, next, counts, tops };
 }

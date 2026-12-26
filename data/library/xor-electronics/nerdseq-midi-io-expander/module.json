@@ -1,0 +1,119 @@
+{
+  "id": "xor-electronics/nerdseq-midi-io-expander",
+  "manufacturer": "XOR Electronics",
+  "model": "NerdSEQ Midi-IO Expander",
+  "variant": "",
+  "hp": 6,
+  "panelHeightMm": 128.5,
+  "description": "NerdSEQ expander with five-pin DIN MIDI input and output, plus a port for a Sega Genesis gamepad. It lets the sequencer play and record outside MIDI gear and be steered from the pad.",
+  "does": ["connection"],
+  "ports": [
+    {
+      "id": "midiIn",
+      "label": "MIDI IN",
+      "xMm": 15.2,
+      "yMm": 64.8,
+      "direction": "in",
+      "signal": "MIDI",
+      "diameterMm": 14.6,
+      "socket": "din-ring",
+      "color": "#141416"
+    },
+    {
+      "id": "midiOut",
+      "label": "MIDI OUT",
+      "xMm": 15.2,
+      "yMm": 103.1,
+      "direction": "out",
+      "signal": "MIDI",
+      "diameterMm": 14.6,
+      "socket": "din-ring",
+      "color": "#141416"
+    }
+  ],
+  "controls": [],
+  "sources": [
+    {
+      "url": "https://xor.eu/products/io-expander/",
+      "label": "XOR product page: 6 HP, black, grey and mix panels, DIN MIDI in and out, Sega Genesis gamepad port"
+    },
+    {
+      "url": "https://xor.eu/manual/",
+      "label": "Maker web manual, firmware V3.03: Midi-IO ports and gamepad connector, powered from the NerdSEQ; no depth or current stated"
+    },
+    {
+      "url": "https://shop.xor.eu/product/io-expander/",
+      "label": "XOR shop: Black, Grey and Grey/Black versions and their panel pictures"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.6,
+      "y": 3
+    },
+    {
+      "x": 7.6,
+      "y": 125.5
+    }
+  ],
+  "screwHeads": [
+    {
+      "x": 2.8,
+      "y": 24.5,
+      "diameterMm": 5.3,
+      "color": "#2b2c30",
+      "drive": "hex"
+    },
+    {
+      "x": 27.4,
+      "y": 24.5,
+      "diameterMm": 5.3,
+      "color": "#2b2c30",
+      "drive": "hex"
+    },
+    {
+      "x": 4.2,
+      "y": 65,
+      "diameterMm": 5.3,
+      "color": "#2b2c30",
+      "drive": "hex"
+    },
+    {
+      "x": 26.2,
+      "y": 65,
+      "diameterMm": 5.3,
+      "color": "#2b2c30",
+      "drive": "hex"
+    },
+    {
+      "x": 4.2,
+      "y": 103.3,
+      "diameterMm": 5.3,
+      "color": "#2b2c30",
+      "drive": "hex"
+    },
+    {
+      "x": 26.2,
+      "y": 103.3,
+      "diameterMm": 5.3,
+      "color": "#2b2c30",
+      "drive": "hex"
+    }
+  ],
+  "variants": [
+    {
+      "id": "grey-black",
+      "name": "Grey/Black"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "grey",
+      "name": "Grey"
+    }
+  ],
+  "defaultVariant": "grey-black",
+  "annotationStatus": "Places and sizes of jacks and controls are approximate."
+}
