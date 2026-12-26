@@ -214,3 +214,25 @@ test('the desk comes into being with the first thing and is undone in turn with 
   await again.racks.redo();
   assert.deepEqual([again.name('rack'), gearOn()], ['a1', true]);
 });
+
+test('a rack taken off its desk in another window undoes on its own again', async () => {
+  const desks = deskShelf(),
+    stored = new Map<string, { project: Project; revision: number }>(),
+    kept = new Map<string | undefined, KeptHistory>();
+  const here = open(desks, stored, kept);
+  await here.take('rack');
+  await here.racks.commit(here.rename('a1'));
+  const gear = { id: 'octa', gear: 'elektron/octatrack-mkii', place: { x: 20, z: 0 } };
+  await here.racks.changeDesk([{ put: { thing: gear } }], 'Put the Octatrack MKII on the desk');
+
+  const there = open(desks, stored, kept);
+  await there.take('rack');
+  await settled();
+  const rack = there.racks.desk()!.desk.things.find(thing => thing.rack)!;
+  await there.racks.changeDesk([{ takeAway: { thing: rack.id } }], 'Took the rack off the desk');
+
+  await here.racks.follow();
+  assert.equal(here.racks.desk(), null);
+  assert.equal(await here.racks.undo(), true);
+  assert.equal(here.name('rack'), 'rack 0', 'the step of the rack, not the one of the desk that is gone');
+});
