@@ -78,6 +78,8 @@ export function useSignalWorld(workbench: Workbench): Feature {
   }, [open, hand.kind, view]);
 
   const enter = () => {
+    // The signal world shows the whole patch, so it takes over from a module in focus.
+    workbench.focus(null);
     fromPlan.current = view === '2D';
     setView('3D');
     openSheet(SIGNAL_SHEET);
@@ -148,10 +150,7 @@ export function useSignalWorld(workbench: Workbench): Feature {
       title: 'Look closely at the module',
       keys: ['f'],
       when: () => !!primary,
-      run: () => {
-        openSheet(null);
-        workbench.focus(primary);
-      },
+      run: () => workbench.focus(primary),
       hint: { label: 'Look closer', rank: 3 },
     },
     ...tags.slice(0, 9).map(({ id, label }, index): Action => ({
