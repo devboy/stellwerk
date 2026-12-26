@@ -5,12 +5,33 @@
  */
 import * as THREE from 'three';
 import type { Rect } from '../../model/desk/outline.ts';
+import { yawOf } from '../../model/desk/place.ts';
+import type { LitPlace } from '../attention.ts';
 import type { DeskState, DeskTarget } from '../../views/desk.ts';
 import { createFlap } from './flap.ts';
 import { createFootprint } from './footprint.ts';
 import { createGrid } from './grid.ts';
 import type { DeskLibraries } from './libraries.ts';
 import { createLift } from './lift.ts';
+
+/** Over the desk around the devices their light runs out without an edge. */
+const DEVICE_SOFT_MM = 120;
+
+/** What holds all devices of the desk, in its millimetres. */
+function gearBounds({ things }: DeskState): THREE.Box3 | null {
+  const bounds = new THREE.Box3();
+  for (const thing of things) {
+    if (thing.kind !== 'gear') continue;
+    const { widthMm, heightMm, depthMm } = thing.gear.size,
+      { x, z, turn } = thing.place,
+      size = new THREE.Box3(
+        new THREE.Vector3(-widthMm / 2, 0, -depthMm / 2),
+        new THREE.Vector3(widthMm / 2, heightMm, depthMm / 2),
+      );
+    bounds.union(size.applyMatrix4(new THREE.Matrix4().makeRotationY(yawOf(turn)).setPosition(x, 0, z)));
+  }
+  return bounds.isEmpty() ? null : bounds;
+}
 
 export type DeskOverlay = ReturnType<typeof createDeskOverlay>;
 
@@ -23,7 +44,9 @@ export function createDeskOverlay(libraries: DeskLibraries) {
   object.name = 'desk-overlay';
   object.add(grid.object, footprint.object);
   let last: number | null = null,
-    changed = false;
+    changed = false,
+    /** Where the devices are, while there is a cable that could go into one of them. */
+    patched: THREE.Box3 | null = null;
 
   const drop = (id: string) => {
     const flap = flaps.get(id)!;
@@ -69,10 +92,22 @@ export function createDeskOverlay(libraries: DeskLibraries) {
       footprint.show(held, !!inHand?.fits);
       lift.carry(held?.id ?? null, moves);
       backs(state, moves);
+      patched = state.cableInHand ? gearBounds(state) : null;
       changed = true;
     },
-    /** What of it stands in the light while the rest is in dusk. */
-    lit: () => [...flaps.values()].map(flap => flap.lit()),
+    /** What of it stands in the light while the rest is in dusk. Devices lie flat and away from the lamp, so they need all of it to be read. */
+    lit(light: number): LitPlace[] {
+      if (!patched) return [];
+      const devices = {
+        key: 'desk-devices',
+        object,
+        center: patched.getCenter(new THREE.Vector3()),
+        half: patched.getSize(new THREE.Vector3()).multiplyScalar(0.5),
+        soft: DEVICE_SOFT_MM,
+        light,
+      };
+      return [devices, ...[...flaps.values()].map(flap => flap.lit(light))];
+    },
     /** How far above the desk a thing is just now; what draws the things lifts them by it. */
     liftOf: (thing: string) => lift.of(thing),
     /** Moves what is under way on to `now`. True as long as the picture has to be drawn again. */
