@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { Case } from '../../generated/contracts';
 import { Button, ListRow, Sheet, TextField } from '../../design';
-import { entryOf, otherCase, sizeOf } from '../../model/caseChange';
+import { asBuilt, entryOf, heightWords, otherCase, sizeOf } from '../../model/caseChange';
 import { rowsWords } from '../../model/caseSizes';
 import { counted } from '../../model/counted';
 import { CASES } from '../../model/libraryCases';
@@ -10,13 +10,18 @@ import { Rows } from './parts';
 
 const inWords = (value: Case) => {
   const size = sizeOf(value);
-  return size ? `${size.hp} HP, ${rowsWords(size)}` : counted(value.rows.length, 'row');
+  if (!size) return counted(value.rows.length, 'row');
+  return `${size.hp} HP, ${value.rows.some(row => row.format) ? heightWords(value) : rowsWords(size)}`;
 };
 
 /** The cases of the library and, if the open rack has one of its own, that one; each empty and sized like the open one. */
 function choicesFor(open: Case): { chosen: number; cases: Case[] } {
   const entry = entryOf(open),
-    cases = CASES.map(item => otherCase(open, item));
+    // Only the open rack's own kind keeps what its maker doesn't build.
+    cases = CASES.map(item => {
+      const other = otherCase(open, item);
+      return item === entry || item.builds1U ? other : asBuilt(other);
+    });
   if (!entry) cases.unshift(open);
   return {
     chosen: entry ? CASES.indexOf(entry) : 0,
@@ -64,7 +69,7 @@ export function NewRackSheet({
         <Rows label="Case">
           {cases.map((value, index) => (
             <ListRow
-              key={value.name}
+              key={index}
               title={value.name}
               detail={inWords(value)}
               icon="rack"

@@ -1,0 +1,160 @@
+{
+  "id": "intellijel/duatt-1u",
+  "manufacturer": "Intellijel",
+  "model": "Duatt 1U",
+  "variant": "",
+  "hp": 14,
+  "panelHeightMm": 39.65,
+  "depthMm": 22,
+  "description": "Two buffered attenuverters and a mixer in a 1U row. With nothing plugged in, each knob gives a fixed voltage, and channel A can double it.",
+  "does": [
+    "utility",
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 12,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://schneidersladen.de/en/intellijel-designs-inc.-duatt-1u",
+    "label": "Dealer page (SchneidersLaden): 14 HP, 1U, 22 mm deep, +12 V 12 mA, -12 V 10 mA, front picture"
+  },
+  "ports": [
+    {
+      "id": "a-in",
+      "label": "A In",
+      "xMm": 49.2,
+      "yMm": 13.8,
+      "direction": "in",
+      "diameterMm": 8
+    },
+    {
+      "id": "b-in",
+      "label": "B In",
+      "xMm": 63.6,
+      "yMm": 13.8,
+      "direction": "in",
+      "diameterMm": 8
+    },
+    {
+      "id": "a-out",
+      "label": "A Out",
+      "xMm": 49.2,
+      "yMm": 26.1,
+      "direction": "out",
+      "diameterMm": 8
+    },
+    {
+      "id": "b-out",
+      "label": "B Out",
+      "xMm": 63.6,
+      "yMm": 26.1,
+      "direction": "out",
+      "diameterMm": 8
+    }
+  ],
+  "controls": [
+    {
+      "id": "a-range",
+      "label": "A Range",
+      "xMm": 9.8,
+      "yMm": 11.1,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "UNI",
+        "-/+"
+      ],
+      "default": "-/+",
+      "diameterMm": 4.8,
+      "axis": "horizontal",
+      "collar": "#c2412d"
+    },
+    {
+      "id": "b-range",
+      "label": "B Range",
+      "xMm": 31.8,
+      "yMm": 11.1,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "UNI",
+        "-/+"
+      ],
+      "default": "-/+",
+      "diameterMm": 4.8,
+      "axis": "horizontal",
+      "collar": "#c2412d"
+    },
+    {
+      "id": "a-double",
+      "label": "A x2",
+      "xMm": 20.9,
+      "yMm": 15.9,
+      "kind": "switch",
+      "physicalType": "toggle",
+      "options": [
+        "x1",
+        "x2"
+      ],
+      "default": "x1",
+      "diameterMm": 4.8,
+      "collar": "#c2412d"
+    },
+    {
+      "id": "a",
+      "label": "A",
+      "xMm": 10.0,
+      "yMm": 23.1,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#3b3d40",
+      "grip": "knurled",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.74
+    },
+    {
+      "id": "b",
+      "label": "B",
+      "xMm": 32.1,
+      "yMm": 23.1,
+      "kind": "knob",
+      "diameterMm": 13.6,
+      "color": "#eceef0",
+      "bodyColor": "#3b3d40",
+      "grip": "knurled",
+      "markColor": "#1b1c1e",
+      "faceShare": 0.74
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://schneidersladen.de/en/intellijel-designs-inc.-duatt-1u",
+      "label": "Dealer page (SchneidersLaden): 14 HP, 1U, 22 mm deep, +12 V 12 mA, -12 V 10 mA, front picture"
+    }
+  ],
+  "screws": [
+    {
+      "x": 7.5,
+      "y": 3
+    },
+    {
+      "x": 63.6,
+      "y": 3
+    },
+    {
+      "x": 7.5,
+      "y": 36.65
+    },
+    {
+      "x": 63.6,
+      "y": 36.65
+    }
+  ],
+  "annotationStatus": "Measured: the 39.65 mm height and the mounting holes are read off the dealer's front picture, not from a maker's drawing. Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Duatt"
+  ]
+}

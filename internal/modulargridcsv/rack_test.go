@@ -144,3 +144,36 @@ func TestAChoiceHoldsForAllAlikeAndAPlainPanelLaterBecomesTheModule(t *testing.T
 		t.Fatalf("upgrades: %+v", got)
 	}
 }
+
+func TestAKnown1UModuleBringsItsRow(t *testing.T) {
+	tile := full("acme/tile", "Acme", "Buttons 1U", 6)
+	tile.PanelHeightMM = 43.18
+	known := []project.Definition{library[0], tile}
+	lines, err := modulargridcsv.Read([]byte(header + "1,1,Buttons 1U,6,,,,,,,,Acme\n1,7,Noise 1U,6,,,,,,,,Acme\n2,1,Osc,8,,,,,,,,Acme\n3,1,Lonely 1U,6,,,,,,,,Acme\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	sheet := modulargridcsv.Look(lines, modulargridcsv.NewMatcher(modulargridcsv.KnownModules(known), nil))
+	if sheet.Rows != 2 || sheet.Formats[0].Format != project.FormatPulpLogic || sheet.Formats[1].Format != project.Format3U {
+		t.Fatalf("rows %+v", sheet.Formats)
+	}
+	// The 1U row of the case is below its 3U row here; rows find their own format wherever it is.
+	into := rack(2, 84)
+	into.Rows[1].Format, into.Rows[1].PitchMM = project.FormatPulpLogic, project.ShallowPitchMM
+	p, err := modulargridcsv.Build(sheet, nil, into, project.Blank(), known)
+	if err != nil {
+		t.Fatal(err)
+	}
+	p.Name = "Test"
+	if issues := project.PlacementIssues(p); len(issues) != 0 {
+		t.Fatal(issues)
+	}
+	var places []string
+	for _, x := range p.Case.Placements {
+		places = append(places, x.RowID)
+	}
+	// Both of the 1U row, the unknown one as a plain panel; the row with only an unknown 1U module is no row.
+	if fmt.Sprint(places) != "[r2 r2 r1]" || len(p.Instances) != 3 {
+		t.Fatalf("%v %+v", places, p.Instances)
+	}
+}

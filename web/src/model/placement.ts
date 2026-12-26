@@ -1,4 +1,5 @@
 import type { Definition, Instance, Placement, Project, Row } from '../generated/contracts.ts';
+import { formatName, formatOf, takes } from './rowFormat.ts';
 import { indexProject } from './projectIndex.ts';
 
 // Which modules can go where. The planner of an insertion and the description of a drop build on these rules.
@@ -16,11 +17,26 @@ export const canMove = (instance: Pick<Instance, 'status' | 'locked'>) => mounts
 /** Whether two stretches of a row share anything. */
 export const overlaps = (a: number, aWidth: number, b: number, bWidth: number) => a < b + bWidth && b < a + aWidth;
 export const samePlace = (a: Placement | undefined, b: Placement) => a?.rowId === b.rowId && a.xHp === b.xHp;
-export const tooTall = (definition: Definition, row: Row) => definition.panelHeightMm > row.pitchMm;
 
 export const NOT_MOUNTABLE = 'This module does not go into the rack.';
 export const lockedProblem = ({ model }: Definition) => `${model} is locked and cannot be moved.`;
-export const tallProblem = ({ model }: Definition, { label }: Row) => `${model} is too tall for ${label}.`;
+
+/** Why the module can't stand in this row, however free it is, or null. */
+export function unfit(definition: Definition, row: Row): string | null {
+  if (!takes(row, definition))
+    return `${definition.model} is ${formatName(formatOf(definition))} and ${row.label} takes ${formatName(row.format)}.`;
+  return definition.panelHeightMm > row.pitchMm ? `${definition.model} is too tall for ${row.label}.` : null;
+}
+
+/**
+ * The rows a block of these modules moves through: those of their formats, and the hand's own. So a block of 3U modules
+ * passes over a 1U row.
+ */
+export function ladder(project: Project, ids: Iterable<string>, rows: readonly Row[] = project.case.rows): Row[] {
+  const { definitionOf } = indexProject(project),
+    formats = new Set([...ids].map(id => formatOf(definitionOf(id) ?? { panelHeightMm: 0 })));
+  return rows.filter(row => row.bankId === HAND_BANK || formats.has(row.format));
+}
 
 /** The selection moved as a rigid block, so that the leader stands at this place, and what is wrong with that. */
 export function groupPlacement(
@@ -48,7 +64,10 @@ export function groupPlacement(
   }
 
   const driverMember = members.find(member => member.instance!.id === driverId)!;
-  const rowIndex = new Map(project.case.rows.map((row, index) => [row.id, index]));
+  // Aimed at a row none of them goes into, the block is counted through all rows, to be shown there as it is refused.
+  const own = ladder(project, memberIds),
+    rungs = own.includes(targetRow) ? own : project.case.rows;
+  const rowIndex = new Map(rungs.map((row, index) => [row.id, index]));
   const placedCount = members.filter(member => member.placement).length;
   if (members.length > 1 && placedCount !== members.length) {
     return { placements: [], error: 'Move unplaced modules individually before grouping.' };
@@ -64,7 +83,7 @@ export function groupPlacement(
   }
 
   const originRowIndex = rowIndex.get(driverMember.placement!.rowId),
-    landing = project.case.rows.filter(({ bankId }) => bankId !== HAND_BANK);
+    landing = rungs.filter(({ bankId }) => bankId !== HAND_BANK);
   if (originRowIndex === undefined) return { placements: [], error: 'The driver is not in a rack row.' };
   const placements: Placement[] = [];
   let error: string | null = null;
@@ -114,7 +133,8 @@ function validateGroupProposals(project: Project, proposals: Placement[]): strin
     if (!Number.isInteger(proposal.xHp) || proposal.xHp < 0 || proposal.xHp + definition.hp > row.capacityHp) {
       return `${definition.model} needs ${definition.hp} HP inside the ${row.capacityHp} HP of ${row.label}.`;
     }
-    if (tooTall(definition, row)) return tallProblem(definition, row);
+    const problem = unfit(definition, row);
+    if (problem) return problem;
   }
   for (let i = 0; i < proposals.length; i++) {
     const proposal = proposals[i];

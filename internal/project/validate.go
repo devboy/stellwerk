@@ -208,7 +208,7 @@ func validateCase(c Case, instances map[string]Instance) error {
 		if err := rows.add(r.ID); err != nil {
 			return err
 		}
-		if !banks.seen[r.BankID] || !finite(r.CapacityHP) || r.CapacityHP <= 0 || r.CapacityHP > MaxRowHP || !finite(r.PitchMM) || r.PitchMM <= 0 || r.PitchMM > 500 || !finite(r.OffsetMM) {
+		if r.Format != Format3U && !slices.Contains(r.Format.Values(), r.Format) || !banks.seen[r.BankID] || !finite(r.CapacityHP) || r.CapacityHP <= 0 || r.CapacityHP > MaxRowHP || !finite(r.PitchMM) || r.PitchMM <= 0 || r.PitchMM > 500 || !finite(r.OffsetMM) {
 			return fmt.Errorf("invalid row %s", r.ID)
 		}
 	}

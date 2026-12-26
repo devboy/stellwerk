@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { Pieces } from './backgroundWork.ts';
+import { DRAWN_TOGETHER } from './cableBody.ts';
 import { displayFrame } from './displayRange.ts';
 import { gpuCaughtUp, shaderBuilt } from './gpuFence.ts';
 import { createGpuTimer } from './gpuTimer.ts';
@@ -37,6 +38,9 @@ export function createPictureRenderer(screen: Screen, exposure: number): Picture
   /** Like the targets reflections are captured into, which take shaders of their own. */
   const capture = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
   const timer = createGpuTimer(gl);
+  /** What leaves its drawing to others needs no shader of its own. */
+  const elsewhere = new THREE.Layers();
+  elsewhere.set(DRAWN_TOGETHER);
 
   return {
     setSize(width, height, pixelRatio) {
@@ -54,7 +58,7 @@ export function createPictureRenderer(screen: Screen, exposure: number): Picture
     *compile(scene, camera, what, hidden) {
       const users = new Map<string, THREE.Mesh>();
       const use = (child: THREE.Object3D) => {
-        if (child instanceof THREE.Mesh)
+        if (child instanceof THREE.Mesh && !child.layers.test(elsewhere))
           users.set(
             `${[child.material].flat().map((material: THREE.Material) => material.uuid)}|${child instanceof THREE.InstancedMesh}`,
             child,

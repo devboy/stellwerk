@@ -2,10 +2,12 @@ import lake from '../../../data/library/cases/case-from-lake/15u-portable/case.j
 import builds from '../../../data/library/cases/doepfer/a-100-suitcase/builds.json' with { type: 'json' };
 import doepfer from '../../../data/library/cases/doepfer/a-100-suitcase/case.json' with { type: 'json' };
 import fold from '../../../data/library/cases/generic/folding/case.json' with { type: 'json' };
-import type { Case } from '../generated/contracts.ts';
+import skiff from '../../../data/library/cases/generic/skiff/case.json' with { type: 'json' };
+import type { Case, CaseSpecification } from '../generated/contracts.ts';
 import { newRowId, sameSize, type CaseSize, type CaseSizing } from './caseSizes.ts';
 import { foldCase, foldSizing } from './foldCase.ts';
 import { lakeSizing } from './lakeCase.ts';
+import { skiffCase, skiffSizing } from './skiffCase.ts';
 import { travelCase, travelSizing, type TravelSize } from './travelCase.ts';
 
 export type CaseBody = NonNullable<Case['body']>;
@@ -19,11 +21,19 @@ export type LibraryCase = {
   body: CaseBody;
   geometryConfidence: string;
   sizing: CaseSizing;
+  /** Whether it is built with 1U rows. One that isn't and has some is the user's own. */
+  builds1U: boolean;
+  /** Who builds it, where someone does. */
+  maker?: string;
+  /** What the rack keeps of its maker. */
+  specification?: CaseSpecification;
   /** Whether a rack's case is this one, at whatever size. */
   holds(value: Case): boolean;
   /** This case for a rack that has another one, of a size that holds the same. */
   taking(value: Case): Case;
   makes(size: CaseSize): MakersFacts;
+  /** Whether a rack of this many 3U rows and this width, from somewhere else, is most likely in a case like this. */
+  suits?(rows: number, widestHp: number): boolean;
 };
 
 export const DOEPFER_CASE: LibraryCase = {
@@ -31,6 +41,8 @@ export const DOEPFER_CASE: LibraryCase = {
   body: 'travel',
   geometryConfidence: doepfer.geometryConfidence,
   sizing: travelSizing,
+  builds1U: false,
+  maker: 'Doepfer',
   holds: value => bodyOf(value) === 'travel',
   taking: value => ({
     body: 'travel',
@@ -51,6 +63,7 @@ export const FOLD_CASE: LibraryCase = {
   body: 'fold',
   geometryConfidence: fold.geometryConfidence,
   sizing: foldSizing,
+  builds1U: true,
   holds: value => value.body === 'fold',
   taking: value => ({
     body: 'fold',
@@ -62,6 +75,26 @@ export const FOLD_CASE: LibraryCase = {
   }),
   // No maker: what its supplies give and how deep it is are the user's to say.
   makes: () => ({}),
+  suits: rows => rows === 4,
+};
+
+export const SKIFF_CASE: LibraryCase = {
+  name: skiff.name,
+  body: 'skiff',
+  geometryConfidence: skiff.geometryConfidence,
+  sizing: skiffSizing,
+  builds1U: true,
+  holds: value => value.body === 'skiff',
+  taking: value => ({
+    body: 'skiff',
+    name: skiff.name,
+    placements: value.placements,
+    sourceNotes: value.sourceNotes,
+    geometryConfidence: skiff.geometryConfidence,
+    ...skiffCase(skiffSizing.like(value), value),
+  }),
+  makes: () => ({}),
+  suits: (rows, widestHp) => rows <= 2 && widestHp <= 104,
 };
 
 /** The case as its maker builds it: its own width and rows. */
@@ -75,6 +108,9 @@ export const LAKE_CASE: LibraryCase = {
   body: 'lake',
   geometryConfidence: LAKE_BUILT.geometryConfidence,
   sizing,
+  builds1U: false,
+  maker: LAKE_BUILT.name,
+  specification: LAKE_BUILT.specification!,
   // Racks saved before the entry said `body` name its maker.
   holds: value => value.body === 'lake' || value.specification?.manufacturer === LAKE_BUILT.specification!.manufacturer,
   taking(value) {
@@ -99,5 +135,8 @@ export const LAKE_CASE: LibraryCase = {
   },
 };
 
+/** What a case is called once it has rows its maker doesn't build. */
+export const OWN_CASE = 'Own case';
+
 /** The cases to choose from, in the order they are offered. */
-export const CASES: readonly LibraryCase[] = [DOEPFER_CASE, LAKE_CASE, FOLD_CASE];
+export const CASES: readonly LibraryCase[] = [DOEPFER_CASE, LAKE_CASE, FOLD_CASE, SKIFF_CASE];

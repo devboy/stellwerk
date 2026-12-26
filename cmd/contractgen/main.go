@@ -181,6 +181,8 @@ func limits(out *strings.Builder) {
 	fmt.Fprintf(out, "/** What a desk holds, how large it is, and the steps its things stand and turn in. */\nexport const DESK_LIMITS = { racks: %d, things: %d, cables: %d, widthMm: { min: %d, max: %d }, depthMm: { min: %d, max: %d } } as const;\nexport const DESK_FORMAT = %d;\nexport const DESK_GRID = { stepMm: %d, turnDeg: %d } as const;\n",
 		desk.MaxRacks, desk.MaxThings, desk.MaxCables, desk.MinWidthMM, desk.MaxWidthMM, desk.MinDepthMM, desk.MaxDepthMM, desk.Format, desk.GridMM, desk.TurnStepDeg)
 	fmt.Fprintf(out, "/** The thing every desk has without holding it, and its jacks. */\nexport const SPEAKERS = '%s';\nexport const SPEAKER_PORTS = ['%s'] as const;\n", desk.Speakers, strings.Join(desk.SpeakerPorts, "', '"))
+	fmt.Fprintf(out, "/** The sizes a skiff is made in. */\nexport const SKIFF_LIMITS = { hp: { min: %d, max: %d }, rows: { min: %d, max: %d }, depthMm: { min: %d, max: %d } } as const;\n",
+		project.SkiffMinHP, project.SkiffMaxHP, project.SkiffMinRows, project.SkiffMaxRows, project.SkiffMinDepthMM, project.SkiffMaxDepthMM)
 	keys := make([]string, len(project.UnsafeQueryKeys))
 	for i, key := range project.UnsafeQueryKeys {
 		keys[i] = "'" + key + "'"
@@ -191,6 +193,16 @@ func limits(out *strings.Builder) {
 		pairs = append(pairs, fmt.Sprintf("'%s': '%s'", hardware, project.KindOfType[hardware]))
 	}
 	fmt.Fprintf(out, "/** The kind of control each type of hardware is for. */\nexport const KIND_OF_CONTROL_TYPE = { %s } as const;\n", strings.Join(pairs, ", "))
+	fmt.Fprintf(out, "/** The pitch of a row of 3U and of 1U. */\nexport const PITCH_MM = %g;\nexport const SHALLOW_PITCH_MM = %g;\n", project.PitchMM, project.ShallowPitchMM)
+	fmt.Fprintf(out, "/** The two kinds of 1U: the height of their panels and the words the user reads. */\nexport const SHALLOW_FORMATS = {\n")
+	for _, format := range project.RowFormat("").Values() {
+		height := project.IntellijelPanelMM
+		if format == project.FormatPulpLogic {
+			height = project.PulpLogicPanelMM
+		}
+		fmt.Fprintf(out, "  '%s': { panelHeightMm: %g, name: '%s' },\n", format, height, project.PanelFormatNames[format])
+	}
+	out.WriteString("} as const;\n")
 	kinds := project.ModuleKind("").Values()
 	names := make([]string, len(kinds))
 	for i, kind := range kinds {

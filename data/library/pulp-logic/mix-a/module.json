@@ -1,0 +1,180 @@
+{
+  "id": "pulp-logic/mix-a",
+  "manufacturer": "Pulp Logic",
+  "model": "Mix-A",
+  "variant": "",
+  "hp": 12,
+  "panelHeightMm": 43.18,
+  "depthMm": 15,
+  "description": "Three channel audio mixer tile with a slider for each input. It is AC coupled, so it mixes sound and takes out any DC offset.",
+  "does": [
+    "mixer"
+  ],
+  "power": {
+    "plus12Ma": 10,
+    "minus12Ma": 10,
+    "plus5Ma": 0
+  },
+  "powerSource": {
+    "url": "https://pulplogic.com/product/mix-a/",
+    "label": "Maker product page: 12 HP, 15 mm deep, +12 V 10 mA, -12 V 10 mA, front picture"
+  },
+  "ports": [
+    {
+      "id": "in1",
+      "label": "In 1",
+      "xMm": 39.3,
+      "yMm": 13.0,
+      "direction": "in",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "in2",
+      "label": "In 2",
+      "xMm": 54.1,
+      "yMm": 13.0,
+      "direction": "in",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "in3",
+      "label": "In 3",
+      "xMm": 39.3,
+      "yMm": 30.6,
+      "direction": "in",
+      "diameterMm": 8.4
+    },
+    {
+      "id": "out",
+      "label": "Out",
+      "xMm": 54.1,
+      "yMm": 30.6,
+      "direction": "out",
+      "diameterMm": 8.4
+    }
+  ],
+  "controls": [
+    {
+      "id": "level1",
+      "label": "Level 1",
+      "xMm": 17.0,
+      "yMm": 12.1,
+      "kind": "fader",
+      "axis": "horizontal",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 17,
+      "capWidthMm": 3.6,
+      "capLengthMm": 5.4,
+      "color": "#eeeeec",
+      "grip": "ball"
+    },
+    {
+      "id": "level2",
+      "label": "Level 2",
+      "xMm": 17.0,
+      "yMm": 21.7,
+      "kind": "fader",
+      "axis": "horizontal",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 17,
+      "capWidthMm": 3.6,
+      "capLengthMm": 5.4,
+      "color": "#eeeeec",
+      "grip": "ball"
+    },
+    {
+      "id": "level3",
+      "label": "Level 3",
+      "xMm": 17.0,
+      "yMm": 31.1,
+      "kind": "fader",
+      "axis": "horizontal",
+      "default": 0,
+      "diameterMm": 2.4,
+      "travelMm": 17,
+      "capWidthMm": 3.6,
+      "capLengthMm": 5.4,
+      "color": "#eeeeec",
+      "grip": "ball"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pulplogic.com/product/mix-a/",
+      "label": "Maker product page: 12 HP, 15 mm deep, +12 V 10 mA, -12 V 10 mA, front picture"
+    },
+    {
+      "url": "https://pulplogic.com/1u_tiles/",
+      "label": "Maker page: 1U tiles are 43.18 mm high, their power plug and rails"
+    }
+  ],
+  "screws": [
+    {
+      "x": 5.1,
+      "y": 2.8
+    },
+    {
+      "x": 56.3,
+      "y": 2.8
+    },
+    {
+      "x": 5.1,
+      "y": 40.6
+    },
+    {
+      "x": 56.3,
+      "y": 40.6
+    }
+  ],
+  "annotationStatus": "Places and sizes of jacks and controls are approximate.",
+  "aliases": [
+    "Mix A",
+    "Mix-A Tile"
+  ],
+  "screwHeads": [
+    {
+      "x": 3.4,
+      "y": 12.1,
+      "diameterMm": 2.4,
+      "color": "#2a2a2c",
+      "drive": "hex"
+    },
+    {
+      "x": 30.6,
+      "y": 12.1,
+      "diameterMm": 2.4,
+      "color": "#2a2a2c",
+      "drive": "hex"
+    },
+    {
+      "x": 3.4,
+      "y": 21.7,
+      "diameterMm": 2.4,
+      "color": "#2a2a2c",
+      "drive": "hex"
+    },
+    {
+      "x": 30.6,
+      "y": 21.7,
+      "diameterMm": 2.4,
+      "color": "#2a2a2c",
+      "drive": "hex"
+    },
+    {
+      "x": 3.4,
+      "y": 31.1,
+      "diameterMm": 2.4,
+      "color": "#2a2a2c",
+      "drive": "hex"
+    },
+    {
+      "x": 30.6,
+      "y": 31.1,
+      "diameterMm": 2.4,
+      "color": "#2a2a2c",
+      "drive": "hex"
+    }
+  ]
+}

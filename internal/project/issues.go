@@ -30,7 +30,8 @@ func (l *issueList) add(key, message string, severity float64) {
 	l.list = append(l.list, Issue{key, message, severity})
 }
 
-// Issues finds the defects of a snapshot: modules outside their row, too tall, over each other or without a place.
+// Issues finds the defects of a snapshot: modules outside their row, of another format, too tall, over each other or
+// without a place.
 func Issues(p Project) []Issue {
 	definitions := map[string]Definition{}
 	for _, d := range p.Definitions {
@@ -75,7 +76,9 @@ func Issues(p Project) []Issue {
 		if end > row.CapacityHP+epsilon {
 			plain(outside, end-row.CapacityHP)
 		}
-		if definition.PanelHeightMM > row.PitchMM+epsilon {
+		if format := definition.Format(); format != row.Format {
+			plain("instance "+x.InstanceID+" is "+PanelFormatNames[format]+" and row "+row.ID+" takes "+PanelFormatNames[row.Format], 1)
+		} else if definition.PanelHeightMM > row.PitchMM+epsilon {
 			plain("instance "+x.InstanceID+" panel height exceeds row "+row.ID+" pitch", definition.PanelHeightMM-row.PitchMM)
 		}
 		spans[row.ID] = append(spans[row.ID], span{x.InstanceID, x.XHP, end})

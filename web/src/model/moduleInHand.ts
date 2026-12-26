@@ -1,8 +1,10 @@
 import type { Definition, Instance, Placement, Project } from '../generated/contracts.ts';
 import { parkModules, rotateModules, withDefinitions } from './commands.ts';
 import { planPlacement } from './placementPlan.ts';
-import { groupPlacement, HAND_BANK, mounts } from './placement.ts';
+import { groupPlacement, HAND_BANK, ladder, mounts } from './placement.ts';
 import { indexProject } from './projectIndex.ts';
+import { takenUp, withOfferedRows } from './offeredRows.ts';
+import { formatOf, takes } from './rowFormat.ts';
 
 export type Point = { x: number; y: number };
 
@@ -94,13 +96,29 @@ export const NOWHERE: Aim = { on: 'nowhere' };
 export const sameAim = (a: Aim, b: Aim) =>
   a.on === b.on && (a.on !== 'row' || (b.on === 'row' && a.rowId === b.rowId && a.xHp === b.xHp));
 
-/** The project as it looks while the hand is full: a module from the library exists already, and a turned block is turned. */
-export function projectWithHand(project: Project, hand: ModulesInHand | null): Project {
-  if (!hand) return project;
+/** The project with what the hand brings: a module from the library exists already, and a turned block is turned. */
+function withHandModules(project: Project, hand: ModulesInHand): Project {
   const unknown = hand.added.filter(({ id }) => !project.instances.some(instance => instance.id === id));
   const held = withDefinitions(project, hand.definitions ?? []),
     present = unknown.length ? { ...held, instances: [...held.instances, ...unknown] } : held;
   return hand.turned ? rotateModules(present, hand.ids) : present;
+}
+
+/**
+ * The project as it looks while the hand is full. Where no row takes a 1U module in the hand, the case offers rows that
+ * do.
+ */
+export function projectWithHand(project: Project, hand: ModulesInHand | null): Project {
+  if (!hand) return project;
+  const held = withHandModules(project, hand),
+    { definitionOf } = indexProject(held);
+  let shown = held.case;
+  for (const id of hand.ids) {
+    const definition = definitionOf(id),
+      format = definition && formatOf(definition);
+    if (format && !shown.rows.some(row => row.format === format)) shown = withOfferedRows(shown, format);
+  }
+  return shown === held.case ? held : { ...held, case: shown };
 }
 
 export function handStillExists(project: Project, { ids, added }: ModulesInHand): boolean {
@@ -121,15 +139,22 @@ export function heldInPlace(
   return null;
 }
 
-/** Modules without a common place stand side by side, so that they can move as a block. */
+/**
+ * Modules without a common place stand side by side, so that they can move as a block. Those of each row format have a
+ * line of their own, in the order the case has its formats from the top.
+ */
 function sideBySide(project: Project, ids: readonly string[]): Formation {
-  const { definitionOf } = indexProject(project);
-  let end = 0;
+  const { definitionOf } = indexProject(project),
+    order = project.case.rows.map(row => row.format),
+    format = (id: string) => formatOf(definitionOf(id) ?? { panelHeightMm: 0 }),
+    lines = [...new Set(ids.map(format))].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  const ends = lines.map(() => 0);
   return new Map(
     ids.map(id => {
-      const hp = end;
-      end += definitionOf(id)?.hp ?? 0;
-      return [id, { rows: 0, hp }];
+      const rows = lines.indexOf(format(id)),
+        hp = ends[rows]!;
+      ends[rows] = hp + (definitionOf(id)?.hp ?? 0);
+      return [id, { rows, hp }];
     }),
   );
 }
@@ -169,7 +194,7 @@ function linedUp(project: Project, { ids, leader, formation }: ModulesInHand, le
 export function offsetsInHand(project: Project, hand: ModulesInHand): Formation {
   const lined = linedUp(project, hand, 0),
     { placements } = indexProject(lined),
-    rowIndex = new Map(lined.case.rows.map(({ id }, index) => [id, index])),
+    rowIndex = new Map(ladder(lined, hand.ids).map(({ id }, index) => [id, index])),
     from = placements.get(hand.leader);
   return new Map(
     hand.ids.map(id => {
@@ -190,9 +215,16 @@ function lackingSpace(project: Project, hand: ModulesInHand, aim: Extract<Aim, {
     members = new Set(hand.ids);
   const width = (id: string) => definitionOf(id)?.hp ?? 0;
   const lined = linedUp(project, hand, aim.xHp);
+  const { placements } = groupPlacement(lined, members, hand.leader, aim.rowId, aim.xHp);
+  // Where one would stand in a row of another format, it is not the space that is lacking.
+  const misfit = placements.some(({ instanceId, rowId }) => {
+    const definition = definitionOf(instanceId);
+    return definition && !takes(rows.get(rowId)!, definition);
+  });
+  if (misfit) return null;
   for (const { id, label, capacityHp } of rows.values()) {
-    const wanted = groupPlacement(lined, members, hand.leader, aim.rowId, aim.xHp)
-      .placements.filter(({ rowId }) => rowId === id)
+    const wanted = placements
+      .filter(({ rowId }) => rowId === id)
       .reduce((sum, { instanceId }) => sum + width(instanceId), 0);
     const others = project.case.placements
       .filter(({ rowId, instanceId }) => rowId === id && !members.has(instanceId))
@@ -234,17 +266,18 @@ export function planDrop(project: Project, hand: ModulesInHand, aim: Aim): DropP
 /** Puts the modules down as planned, as one change. */
 export function putDown(project: Project, hand: ModulesInHand, plan: DropPlan): Project {
   if (plan.error || !plan.changes) return project;
-  const held = projectWithHand(project, hand);
+  const held = withHandModules(project, hand);
   if (plan.aim.on === 'desk') return hand.added.length ? held : parkModules(held, hand.ids);
-  const moved = new Map(plan.placements.map(item => [item.instanceId, item]));
+  const { made, placements } = takenUp(held.case, projectWithHand(project, hand).case, plan.placements),
+    moved = new Map(placements.map(item => [item.instanceId, item]));
   return {
     ...held,
     instances: held.instances.map(item =>
       moved.has(item.id) && item.status === 'off-rack' ? { ...item, status: 'owned' as const } : item,
     ),
     case: {
-      ...held.case,
-      placements: [...held.case.placements.filter(({ instanceId }) => !moved.has(instanceId)), ...moved.values()],
+      ...made,
+      placements: [...made.placements.filter(({ instanceId }) => !moved.has(instanceId)), ...moved.values()],
     },
   };
 }

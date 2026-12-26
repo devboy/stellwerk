@@ -255,6 +255,8 @@ type Row struct {
 	CapacityHP float64 `json:"capacityHp" yaml:"capacityHp"`
 	PitchMM    float64 `json:"pitchMm" yaml:"pitchMm"`
 	OffsetMM   float64 `json:"offsetMm" yaml:"offsetMm"`
+	// Format is missing for a 3U row.
+	Format RowFormat `json:"format,omitempty" yaml:"format,omitempty"`
 }
 
 type Placement struct {
@@ -291,7 +293,7 @@ type CaseLimits struct {
 }
 
 type Case struct {
-	// Body is the kind of case: missing or BodyLake for the own one, BodyTravel for a travel case, BodyFold for one in two halves.
+	// Body is the kind of case: missing or BodyLake for the own one, BodyTravel for a travel case, BodyFold for one in two halves, BodySkiff for a low one.
 	Body               CaseBody           `json:"body,omitempty" yaml:"body,omitempty"`
 	Name               string             `json:"name" yaml:"name"`
 	Banks              []Bank             `json:"banks" yaml:"banks"`

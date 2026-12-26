@@ -239,6 +239,7 @@ export type Row = {
   capacityHp: number;
   pitchMm: number;
   offsetMm: number;
+  format?: '1u-intellijel' | '1u-pulplogic';
 };
 export type Placement = {
   instanceId: string;
@@ -267,7 +268,7 @@ export type CaseLimits = {
   depthAboveSupplyMm?: number;
 };
 export type Case = {
-  body?: 'lake' | 'travel' | 'fold';
+  body?: 'lake' | 'travel' | 'fold' | 'skiff';
   name: string;
   banks: Bank[];
   rows: Row[];
@@ -358,12 +359,16 @@ export type RackSheetUpload = {
   rack?: string;
   csv: Blob;
 };
+export type RowOfSheet = {
+  format?: '1u-intellijel' | '1u-pulplogic';
+};
 export type Candidate = {
   definitionId: string;
   variant?: string;
   maker: string;
   model: string;
   hp: number;
+  format?: '1u-intellijel' | '1u-pulplogic';
 };
 export type Item = {
   kind: string;
@@ -382,6 +387,7 @@ export type Item = {
 };
 export type Sheet = {
   rows: number;
+  formats: RowOfSheet[];
   widestHp: number;
   items: Item[];
 };
@@ -695,6 +701,37 @@ export type PageFolder = {
 export type ArchiveUpload = {
   archive: Blob;
 };
+export type FileLook = {
+  file: Blob;
+  target: string;
+};
+export type FileContent = {
+  kind: 'everything' | 'rack';
+  name: string;
+  savedAt: string;
+  relation?: 'new' | 'same' | 'further' | 'older' | 'both' | 'unlinked';
+  target?: string;
+  taken?: Project;
+  replaced: string[];
+};
+export type FileOpening = {
+  revision: string;
+  file: Blob;
+  as: 'new' | 'variation';
+  target: string;
+};
+export type FileNote = {
+  file: Blob;
+  target: string;
+};
+export type PassportStates = {
+  states: string[];
+};
+export type PassportChange = {
+  rack?: string;
+  states: string[];
+  present: boolean;
+};
 export type PictureAddress = {
   full: string;
   display: string;
@@ -737,6 +774,11 @@ export type Operations = {
   saveEverything(signal?: AbortSignal): Promise<SavedFile>;
   openEverything(request: ArchiveUpload, signal?: AbortSignal): Promise<void>;
   undoOpening(signal?: AbortSignal): Promise<void>;
+  saveRackFile(request: RackQuery, signal?: AbortSignal): Promise<SavedFile>;
+  readRackFile(request: FileLook, signal?: AbortSignal): Promise<FileContent>;
+  openRackFile(request: FileOpening, signal?: AbortSignal): Promise<PlanningState>;
+  noteRackFile(request: FileNote, signal?: AbortSignal): Promise<PassportStates>;
+  restatePassport(request: PassportChange, signal?: AbortSignal): Promise<void>;
 };
 export type OperationName = keyof Operations;
 
@@ -771,10 +813,20 @@ export const DESK_GRID = { stepMm: 25, turnDeg: 15 } as const;
 /** The thing every desk has without holding it, and its jacks. */
 export const SPEAKERS = 'speakers';
 export const SPEAKER_PORTS = ['left', 'right'] as const;
+/** The sizes a skiff is made in. */
+export const SKIFF_LIMITS = { hp: { min: 42, max: 168 }, rows: { min: 1, max: 2 }, depthMm: { min: 40, max: 90 } } as const;
 /** Parts of an address that carry a secret. */
 export const UNSAFE_QUERY_KEYS: readonly string[] = ['access_token', 'api_key', 'apikey', 'authorization', 'key', 'password', 'secret', 'signature', 'token'];
 /** The kind of control each type of hardware is for. */
 export const KIND_OF_CONTROL_TYPE = { 'pushbutton': 'button', 'touchpad': 'button', 'toggle': 'switch', 'rotary-selector': 'switch', 'slide': 'switch' } as const;
+/** The pitch of a row of 3U and of 1U. */
+export const PITCH_MM = 133.35;
+export const SHALLOW_PITCH_MM = 44.45;
+/** The two kinds of 1U: the height of their panels and the words the user reads. */
+export const SHALLOW_FORMATS = {
+  '1u-intellijel': { panelHeightMm: 39.65, name: 'Intellijel 1U' },
+  '1u-pulplogic': { panelHeightMm: 43.18, name: 'Pulp Logic 1U' },
+} as const;
 export const MAX_MODULE_KINDS = 3;
 /** What a module can do, in the order and the words the user reads. */
 export const MODULE_KIND_NAMES = { 'source': 'Sound source', 'drum': 'Drums', 'filter': 'Filter', 'effect': 'Effect', 'modulation': 'Modulation', 'sequencer': 'Sequencer and clock', 'mixer': 'Mixer and VCA', 'utility': 'Utility', 'connection': 'In and out' } as const;
@@ -808,6 +860,11 @@ export const wires: Record<OperationName, Wire> = {
   saveEverything: { method: 'GET', path: 'everything', fields: {  }, blobs: [], reply: 'file' },
   openEverything: { method: 'POST', path: 'everything', fields: { archive: 'part,archive' }, blobs: ['archive'], reply: 'none', changes: true },
   undoOpening: { method: 'POST', path: 'everything/undo', fields: {  }, blobs: [], reply: 'none', changes: true },
+  saveRackFile: { method: 'POST', path: 'rack-file', fields: { rack: 'rack' }, blobs: [], reply: 'file' },
+  readRackFile: { method: 'POST', path: 'rack-file/read', fields: { file: 'part,file', target: 'part,target' }, blobs: ['file'], reply: 'json' },
+  openRackFile: { method: 'POST', path: 'rack-file/open', fields: { revision: 'revision', file: 'part,file', as: 'part,as', target: 'part,target' }, blobs: ['file'], reply: 'json', body: 'workspace', revision: true, changes: true },
+  noteRackFile: { method: 'POST', path: 'rack-file/note', fields: { file: 'part,file', target: 'part,target' }, blobs: ['file'], reply: 'json' },
+  restatePassport: { method: 'POST', path: 'passport', fields: { rack: 'rack' }, blobs: [], reply: 'none' },
 };
 
 /** The typed client over one way of getting an operation done. */
@@ -842,5 +899,10 @@ export function operationsOver(invoke: (operation: OperationName, request: objec
     saveEverything: (signal) => invoke('saveEverything', {}, signal) as Promise<SavedFile>,
     openEverything: (request, signal) => invoke('openEverything', request, signal) as Promise<void>,
     undoOpening: (signal) => invoke('undoOpening', {}, signal) as Promise<void>,
+    saveRackFile: (request, signal) => invoke('saveRackFile', request, signal) as Promise<SavedFile>,
+    readRackFile: (request, signal) => invoke('readRackFile', request, signal) as Promise<FileContent>,
+    openRackFile: (request, signal) => invoke('openRackFile', request, signal) as Promise<PlanningState>,
+    noteRackFile: (request, signal) => invoke('noteRackFile', request, signal) as Promise<PassportStates>,
+    restatePassport: (request, signal) => invoke('restatePassport', request, signal) as Promise<void>,
   };
 }

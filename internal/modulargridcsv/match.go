@@ -13,6 +13,7 @@ import (
 type Known struct {
 	ID, Maker, Model string
 	HP               float64
+	Format           project.RowFormat
 	Variants         []project.Variant
 	Aliases          []string
 }
@@ -24,7 +25,7 @@ func KnownModules(lists ...[]project.Definition) []Known {
 		for _, d := range list {
 			if !d.StandIn && !seen[d.ID] {
 				seen[d.ID] = true
-				known = append(known, Known{ID: d.ID, Maker: d.Manufacturer, Model: d.Model, HP: d.HP, Variants: d.Variants, Aliases: d.Aliases})
+				known = append(known, Known{ID: d.ID, Maker: d.Manufacturer, Model: d.Model, HP: d.HP, Format: d.Format(), Variants: d.Variants, Aliases: d.Aliases})
 			}
 		}
 	}
@@ -38,6 +39,8 @@ type Candidate struct {
 	Maker        string  `json:"maker"`
 	Model        string  `json:"model"`
 	HP           float64 `json:"hp"`
+	// Format is the kind of row the module goes into.
+	Format project.RowFormat `json:"format,omitempty"`
 }
 
 // Matcher finds the modules of a file among the known ones.
@@ -84,7 +87,7 @@ func (m Matcher) maker(name string) string {
 }
 
 func candidate(e entry, variant string) Candidate {
-	return Candidate{DefinitionID: e.ID, Variant: variant, Maker: e.Maker, Model: e.Model, HP: e.HP}
+	return Candidate{DefinitionID: e.ID, Variant: variant, Maker: e.Maker, Model: e.Model, HP: e.HP, Format: e.Format}
 }
 
 const (

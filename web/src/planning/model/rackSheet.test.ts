@@ -15,13 +15,14 @@ test('the case offered holds the widest row and every row, and what it cannot ho
     status: 'missing',
     suggestions: [],
   });
-  const sheet = { rows: 9, widestHp: 90, items: [at(1, 0, 90), at(9, 0, 4), at(8, 0, 4), at(2, 100, 8)] };
+  const formats = Array.from({ length: 9 }, () => ({}));
+  const sheet = { rows: 9, formats, widestHp: 90, items: [at(1, 0, 90), at(9, 0, 4), at(8, 0, 4), at(2, 100, 8)] };
   for (const [entry, rows, desk] of [
     [DOEPFER_CASE, 8, 2],
     [LAKE_CASE, 6, 3],
   ] as const) {
     const size = proposedSize(entry, sheet),
-      into = caseFor(LAKE_BUILT, entry, size);
+      into = caseFor(LAKE_BUILT, entry, size, formats);
     assert.equal(size.hp, 104);
     assert.equal(into.rows.length, rows);
     assert.equal(onDesk(sheet, into), desk);
@@ -29,7 +30,8 @@ test('the case offered holds the widest row and every row, and what it cannot ho
 });
 
 test('an odd number of rows leaves the last row of a folding case empty, as both halves are alike', () => {
-  const into = caseFor(LAKE_BUILT, FOLD_CASE, proposedSize(FOLD_CASE, { rows: 3, widestHp: 90 }));
+  const formats = [{}, {}, {}];
+  const into = caseFor(LAKE_BUILT, FOLD_CASE, proposedSize(FOLD_CASE, { formats, widestHp: 90 }), formats);
   assert.deepEqual(
     into.rows.map(({ label, capacityHp }) => [label, capacityHp]),
     [
@@ -39,4 +41,14 @@ test('an odd number of rows leaves the last row of a folding case empty, as both
       ['Lower 2', 104],
     ],
   );
+});
+
+test('a file with a 1U row is offered a case with that row, where the file has it', () => {
+  const formats = [{}, { format: '1u-pulplogic' as const }, {}];
+  const into = caseFor(LAKE_BUILT, DOEPFER_CASE, proposedSize(DOEPFER_CASE, { formats, widestHp: 84 }), formats);
+  assert.deepEqual(
+    into.rows.map(({ format }) => format),
+    [undefined, '1u-pulplogic', undefined],
+  );
+  assert.equal(into.name, 'Own case');
 });

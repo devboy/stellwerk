@@ -50,12 +50,10 @@ export function useEditing(store: ReturnType<typeof useProject>, { shown, stopSh
     !locked || !before || !after || before === after || locked.allows(before, after);
 
   /** An edit waits for its turn, and is not made once another project is open. */
-  const inThisProject = (
-    edit: (operations: Pick<typeof store, 'commit' | 'undo' | 'redo'>, madeIn: string) => Promise<boolean>,
-  ) => {
+  const inThisProject = (edit: (operations: Pick<typeof store, 'commit' | 'undo' | 'redo'>) => Promise<boolean>) => {
     const madeIn = document?.rack ?? RACK_ID;
     return queue(operations => {
-      if ((operations.document?.rack ?? RACK_ID) === madeIn) return edit(operations, madeIn);
+      if ((operations.document?.rack ?? RACK_ID) === madeIn) return edit(operations);
       notify({
         text: `That change was not made, because ${operations.document?.name ?? 'your rack'} is open now`,
         tone: 'problem',
@@ -68,9 +66,8 @@ export function useEditing(store: ReturnType<typeof useProject>, { shown, stopSh
       refuse();
       return Promise.resolve(false);
     }
-    return inThisProject(({ commit }, madeIn) =>
+    return inThisProject(({ commit }) =>
       commit(
-        madeIn,
         current => {
           const next = work(current);
           if (allows(current, next)) return next;
@@ -84,7 +81,7 @@ export function useEditing(store: ReturnType<typeof useProject>, { shown, stopSh
   };
   const step = (how: 'undo' | 'redo') => {
     if (!allows(saved, (how === 'undo' ? store.past : store.future).at(-1))) refuseLocked();
-    else if (canChange && opens.current === null) void inThisProject((operations, madeIn) => operations[how](madeIn));
+    else if (canChange && opens.current === null) void inThisProject(operations => operations[how]());
     else refuse();
   };
 
