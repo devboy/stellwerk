@@ -2,9 +2,7 @@
   "id": "behringer/1033",
   "manufacturer": "Behringer",
   "model": "Dual Envelope Generator Module 1033",
-  "aliases": [
-    "1033 Dual Envelope Generator"
-  ],
+  "aliases": ["1033 Dual Envelope Generator", "Dual Envelope Generator 1033"],
   "variant": "",
   "hp": 16,
   "panelHeightMm": 128.5,

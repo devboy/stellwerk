@@ -2,6 +2,7 @@
   "id": "befaco/bf-22",
   "manufacturer": "Befaco",
   "model": "BF-22 Sallen-Key Filter",
+  "aliases": ["BF22", "Sallen Key Filter BF-22"],
   "variant": "",
   "hp": 17,
   "panelHeightMm": 128.5,

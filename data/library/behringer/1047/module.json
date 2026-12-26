@@ -2,9 +2,7 @@
   "id": "behringer/1047",
   "manufacturer": "Behringer",
   "model": "Multimode Filter / Resonator Module 1047",
-  "aliases": [
-    "1047 Multimode Filter"
-  ],
+  "aliases": ["1047 Multimode Filter", "1047 Multimode Filter/Resonator", "multimode filter / resonator 1047"],
   "variant": "",
   "hp": 16,
   "panelHeightMm": 128.5,

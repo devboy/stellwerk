@@ -2,6 +2,7 @@
   "id": "moog-music/subharmonicon",
   "manufacturer": "Moog Music",
   "model": "Subharmonicon",
+  "aliases": ["Moog Subharmonicon", "Subharmonicon (2020 edition)"],
   "variant": "",
   "hp": 60,
   "panelHeightMm": 128.5,

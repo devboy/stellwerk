@@ -2,9 +2,7 @@
   "id": "behringer/1027",
   "manufacturer": "Behringer",
   "model": "Clocked Sequential Control Module 1027",
-  "aliases": [
-    "1027 Sequencer"
-  ],
+  "aliases": ["1027 Sequencer", "1027 Clocked Sequential Control Module"],
   "variant": "",
   "hp": 32,
   "panelHeightMm": 128.5,

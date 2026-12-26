@@ -2,6 +2,7 @@
   "id": "2hp/lfo",
   "manufacturer": "2hp",
   "model": "LFO",
+  "aliases": ["LFO v2"],
   "variant": "",
   "hp": 2,
   "panelHeightMm": 128.5,

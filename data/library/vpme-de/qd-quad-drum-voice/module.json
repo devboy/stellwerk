@@ -2,6 +2,7 @@
   "id": "vpme-de/qd-quad-drum-voice",
   "manufacturer": "vpme.de",
   "model": "QD - Quad Drum Voice",
+  "aliases": ["QD", "Quad Drum Voice"],
   "variant": "",
   "hp": 22,
   "panelHeightMm": 128.5,

@@ -2,6 +2,7 @@
   "id": "soundmachines/ls1lightstrip",
   "manufacturer": "Soundmachines",
   "model": "LS1lightstrip",
+  "aliases": ["LS1"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

@@ -2,9 +2,7 @@
   "id": "behringer/1036",
   "manufacturer": "Behringer",
   "model": "Sample & Hold / Random Voltage Module 1036",
-  "aliases": [
-    "1036 Sample & Hold / Random Voltage"
-  ],
+  "aliases": ["1036 Sample & Hold / Random Voltage", "1036"],
   "variant": "",
   "hp": 16,
   "panelHeightMm": 128.5,

@@ -2,9 +2,7 @@
   "id": "behringer/1005",
   "manufacturer": "Behringer",
   "model": "Modamp Module 1005",
-  "aliases": [
-    "1005 Modamp"
-  ],
+  "aliases": ["1005 Modamp", "Modamp 1005"],
   "variant": "",
   "hp": 16,
   "panelHeightMm": 128.5,

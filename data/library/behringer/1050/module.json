@@ -2,9 +2,7 @@
   "id": "behringer/1050",
   "manufacturer": "Behringer",
   "model": "Mix-Sequencer Module 1050",
-  "aliases": [
-    "1050 Mix-Sequencer"
-  ],
+  "aliases": ["1050 Mix-Sequencer", "1050"],
   "variant": "",
   "hp": 24,
   "panelHeightMm": 128.5,

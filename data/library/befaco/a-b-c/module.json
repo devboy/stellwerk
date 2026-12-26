@@ -2,6 +2,7 @@
   "id": "befaco/a-b-c",
   "manufacturer": "Befaco",
   "model": "A*B+C",
+  "aliases": ["AxB+C"],
   "variant": "",
   "hp": 6,
   "panelHeightMm": 128.5,

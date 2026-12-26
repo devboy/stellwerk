@@ -2,9 +2,7 @@
   "id": "behringer/system-100-297",
   "manufacturer": "Behringer",
   "model": "System 100 297 Dual Portamento/CV Utilities",
-  "aliases": [
-    "297 Dual Portamento/CV Utilities"
-  ],
+  "aliases": ["297 Dual Portamento/CV Utilities", "297", "System 100 297"],
   "variant": "",
   "hp": 16,
   "panelHeightMm": 128.5,
