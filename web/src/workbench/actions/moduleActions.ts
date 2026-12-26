@@ -6,7 +6,7 @@ import {
   removeModule,
   rotateModules,
 } from '../../model/commands.ts';
-import { canCopy, type Point } from '../../model/moduleInHand.ts';
+import type { Point } from '../../model/moduleInHand.ts';
 import { createNames } from '../../model/names.ts';
 import { canMove } from '../../model/placement.ts';
 import { equalEndpoints } from '../../model/projectIndex.ts';
@@ -70,7 +70,7 @@ export function moduleActions(
     }
     const like = instances.get((target && moduleOf(target)) || '');
     const module = like && project.definitions.find(({ id }) => id === like.definitionId);
-    if (module && canCopy(like)) w.takeNewModule(module, like.variant);
+    if (module) w.takeNewModule(module, like.variant);
   };
   return [
     {
@@ -131,7 +131,7 @@ export function moduleActions(
       keys: ['q', 'mod+d'],
       when: () => empty,
       run: copy,
-      hint: oneOrMore && chosen.some(canCopy) ? { label: 'Copy', rank: 2.4 } : undefined,
+      hint: oneOrMore ? { label: 'Copy', rank: 2.4 } : undefined,
     },
     {
       id: 'hand.empty',

@@ -65,7 +65,7 @@ const inventoryClass = ({ status }: Instance, placed: boolean) =>
       : 'owned, placement not documented'
     : status === 'planned'
       ? 'planned, not physical inventory'
-      : status === 'off-rack' || status === 'external'
+      : status === 'off-rack'
         ? status
         : 'source-only record, not physical inventory';
 

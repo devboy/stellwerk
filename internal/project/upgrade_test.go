@@ -66,3 +66,23 @@ func TestARowWrittenBackWithoutItsFormatIsAOneURowAgain(t *testing.T) {
 		t.Fatalf("formats: %v", got)
 	}
 }
+
+func TestExternalGearOfAnEarlierFileLiesOnTheDeskWithItsCables(t *testing.T) {
+	saved := fixture()
+	saved.Instances[1].Status = "external"
+	saved.Case.Placements = saved.Case.Placements[:1]
+	data, err := json.Marshal(saved)
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := DecodeJSON(data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := p.Instances[1].Status; got != StatusOffRack {
+		t.Fatalf("status: %q", got)
+	}
+	if len(p.Patch.Connections) != len(saved.Patch.Connections) || len(p.Patch.Paths) != len(saved.Patch.Paths) {
+		t.Fatalf("patch: %+v", p.Patch)
+	}
+}

@@ -33,6 +33,7 @@ import { useChosen } from './useChosen.ts';
 import { useDeskCable } from './useDeskCable.ts';
 import { useDeskState } from './useDeskState.ts';
 import { useGearTurning } from './useGearTurning.ts';
+import { useSpeakerStep } from './useSpeakerStep.ts';
 import { useThingHand } from './useThingHand.ts';
 
 /** The sheet with what can be put on the desk. */
@@ -296,6 +297,19 @@ export function useDesk(options: Options) {
     },
   );
 
+  const speakerActions = useSpeakerStep({
+    project,
+    desk,
+    rack,
+    rackName,
+    selection: selected.selection,
+    focusedId,
+    available: empty && !lookOnly && options.canChange,
+    camera,
+    notify,
+    changeTogether: step => changeDesk(operations => operations.changeTogether(step)),
+  });
+
   const chosenEnd: DeskEnd | null = chosen?.on === 'jack' ? { thing: chosen.thing, port: chosen.id } : null,
     chosenPort = chosenEnd && portAt(parts, chosenEnd);
   /** Where the cable in hand comes from, if the rack's own hand does not know that jack. */
@@ -325,7 +339,7 @@ export function useDesk(options: Options) {
           onTakeAway={takeAway}
         />
       ),
-    actions: deskActions(doings),
+    actions: [...speakerActions, ...deskActions(doings)],
     /** Set while a thing is moved, with why it does not fit where it is. */
     held: thingHand.now ? { thing: thingHand.now.thing.id, name: thingHand.now.name, why: thingHand.why } : null,
     cableFrom,
