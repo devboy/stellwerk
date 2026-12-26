@@ -2,6 +2,7 @@
   "id": "erica-synths/pico-drum2",
   "manufacturer": "Erica Synths",
   "model": "Pico Drum2",
+  "aliases": ["Drum2"],
   "variant": "",
   "hp": 3,
   "panelHeightMm": 128.5,
