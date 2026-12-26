@@ -2,6 +2,7 @@
   "id": "qu-bit-electronix/chord-v2",
   "manufacturer": "Qu-Bit Electronix",
   "model": "Chord v2",
+  "aliases": ["Chord"],
   "variant": "",
   "hp": 14,
   "panelHeightMm": 128.5,

@@ -2,6 +2,7 @@
   "id": "intellijel/audio-io",
   "manufacturer": "Intellijel",
   "model": "Audio I/O",
+  "aliases": ["Audio Interface II"],
   "variant": "",
   "hp": 10,
   "panelHeightMm": 128.5,

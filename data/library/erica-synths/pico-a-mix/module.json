@@ -2,6 +2,7 @@
   "id": "erica-synths/pico-a-mix",
   "manufacturer": "Erica Synths",
   "model": "Pico A MIX",
+  "aliases": ["Pico Audio Mixer"],
   "variant": "",
   "hp": 3,
   "panelHeightMm": 128.5,

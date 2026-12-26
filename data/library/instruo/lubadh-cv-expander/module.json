@@ -2,6 +2,7 @@
   "id": "instruo/lubadh-cv-expander",
   "manufacturer": "Instruō",
   "model": "Lúbadh CV Expander",
+  "aliases": ["Lubadh Expander", "Lubadh CV Expansion", "Lúbadh expander"],
   "variant": "",
   "hp": 2,
   "panelHeightMm": 128.5,

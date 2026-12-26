@@ -2,6 +2,7 @@
   "id": "erica-synths/fusion-vco2",
   "manufacturer": "Erica Synths",
   "model": "Fusion VCO2",
+  "aliases": ["Fusion VCO V2"],
   "variant": "",
   "hp": 14,
   "panelHeightMm": 128.5,

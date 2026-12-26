@@ -2,6 +2,7 @@
   "id": "alm-busy-circuits/mum-m8",
   "manufacturer": "ALM Busy Circuits",
   "model": "MUM M8",
+  "aliases": ["ALM018"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

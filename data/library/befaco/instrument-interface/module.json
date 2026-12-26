@@ -2,6 +2,7 @@
   "id": "befaco/instrument-interface",
   "manufacturer": "Befaco",
   "model": "Instrument Interface",
+  "aliases": ["I4", "I4 Instrument Interface", "Instrument Interface v2"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

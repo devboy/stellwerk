@@ -2,6 +2,7 @@
   "id": "alm-busy-circuits/jumble-henge",
   "manufacturer": "ALM Busy Circuits",
   "model": "Jumble Henge",
+  "aliases": ["ALM029"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

@@ -2,6 +2,7 @@
   "id": "erica-synths/lxr-drum-module",
   "manufacturer": "Erica Synths",
   "model": "LXR Drum Module",
+  "aliases": ["LXR eurorack module", "LXR-02 eurorack module"],
   "variant": "",
   "hp": 28,
   "panelHeightMm": 128.5,

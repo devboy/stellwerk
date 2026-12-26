@@ -2,6 +2,7 @@
   "id": "intellijel/tete",
   "manufacturer": "Intellijel",
   "model": "Tête",
+  "aliases": ["Tete"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

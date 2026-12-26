@@ -2,6 +2,7 @@
   "id": "alm-busy-circuits/akemies-castle",
   "manufacturer": "ALM Busy Circuits",
   "model": "Akemie's Castle",
+  "aliases": ["ALM011"],
   "variant": "",
   "hp": 38,
   "panelHeightMm": 128.5,

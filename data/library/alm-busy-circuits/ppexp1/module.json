@@ -2,6 +2,7 @@
   "id": "alm-busy-circuits/ppexp1",
   "manufacturer": "ALM Busy Circuits",
   "model": "PPEXP1",
+  "aliases": ["ALM034-EX1"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

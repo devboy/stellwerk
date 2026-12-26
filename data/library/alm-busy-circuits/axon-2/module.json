@@ -2,9 +2,7 @@
   "id": "alm-busy-circuits/axon-2",
   "manufacturer": "ALM Busy Circuits",
   "model": "Axon-2",
-  "aliases": [
-    "AXON-2"
-  ],
+  "aliases": ["AXON-2", "ALM040"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

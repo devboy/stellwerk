@@ -2,9 +2,7 @@
   "id": "behringer/960",
   "manufacturer": "Behringer",
   "model": "960 Sequential Controller",
-  "aliases": [
-    "960"
-  ],
+  "aliases": ["960", "SEQUENTIAL CONTROLLER 960"],
   "variant": "",
   "hp": 56,
   "panelHeightMm": 128.5,

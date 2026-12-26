@@ -2,6 +2,7 @@
   "id": "erica-synths/black-stereo-mixer-v2",
   "manufacturer": "Erica Synths",
   "model": "Black Stereo Mixer V2",
+  "aliases": ["Black Stereo Mixer"],
   "variant": "",
   "hp": 10,
   "panelHeightMm": 128.5,

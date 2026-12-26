@@ -2,6 +2,7 @@
   "id": "qu-bit-electronix/nebulae-v2",
   "manufacturer": "Qu-Bit Electronix",
   "model": "Nebulae v2",
+  "aliases": ["Nebulae"],
   "variant": "",
   "hp": 20,
   "panelHeightMm": 128.5,

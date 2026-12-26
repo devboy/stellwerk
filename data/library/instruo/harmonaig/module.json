@@ -2,6 +2,7 @@
   "id": "instruo/harmonaig",
   "manufacturer": "Instruō",
   "model": "harmonàig",
+  "aliases": ["harmonaig"],
   "variant": "",
   "hp": 18,
   "panelHeightMm": 128.5,

@@ -2,9 +2,7 @@
   "id": "alm-busy-circuits/sbg",
   "manufacturer": "ALM Busy Circuits",
   "model": "S.B.G",
-  "aliases": [
-    "SBG"
-  ],
+  "aliases": ["SBG", "ALM006"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

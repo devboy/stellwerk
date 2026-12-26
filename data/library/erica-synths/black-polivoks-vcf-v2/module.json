@@ -2,6 +2,7 @@
   "id": "erica-synths/black-polivoks-vcf-v2",
   "manufacturer": "Erica Synths",
   "model": "Black Polivoks VCF V2",
+  "aliases": ["Black Polivoks VCF"],
   "variant": "",
   "hp": 10,
   "panelHeightMm": 128.5,
