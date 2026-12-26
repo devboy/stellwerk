@@ -1,0 +1,529 @@
+{
+  "variants": {
+    "squarp-instruments/hapax.top": {
+      "panel": "#222325",
+      "ink": "#d5d7da",
+      "dim": "#d5d7da",
+      "finish": "powder",
+      "rec": "#c4696c"
+    }
+  },
+  "title": {
+    "at": [136.5, 10.9],
+    "cap": 3.2,
+    "length": 20,
+    "over": true
+  },
+  "sign": {
+    "at": [91.2, 10.9],
+    "cap": 1.8,
+    "length": 26,
+    "over": true
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "name": "Hapax",
+  "maker": "Squarp instruments",
+  "print": [
+    {
+      "text": "1",
+      "at": [36.5, 61.2],
+      "cap": 1.8,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "line": [
+        [39.7, 63.0],
+        [45.7, 63.0]
+      ],
+      "color": "$ink",
+      "weight": 0.3,
+      "over": true
+    },
+    {
+      "text": "2",
+      "at": [52.7, 61.2],
+      "cap": 1.8,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "3",
+      "at": [68.4, 61.2],
+      "cap": 1.8,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "4",
+      "at": [84.6, 61.2],
+      "cap": 1.8,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "5",
+      "at": [100.4, 61.2],
+      "cap": 1.8,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "line": [
+        [103.6, 63.0],
+        [109.6, 63.0]
+      ],
+      "color": "$ink",
+      "weight": 0.3,
+      "over": true
+    },
+    {
+      "text": "6",
+      "at": [116.3, 61.2],
+      "cap": 1.8,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "7",
+      "at": [132.3, 61.2],
+      "cap": 1.8,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "8",
+      "at": [148.3, 61.2],
+      "cap": 1.8,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "9",
+      "at": [164.2, 61.2],
+      "cap": 1.8,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "line": [
+        [167.4, 63.0],
+        [173.4, 63.0]
+      ],
+      "color": "$ink",
+      "weight": 0.3,
+      "over": true
+    },
+    {
+      "text": "10",
+      "at": [180.2, 61.2],
+      "cap": 1.8,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "11",
+      "at": [195.9, 61.2],
+      "cap": 1.8,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "12",
+      "at": [212.1, 61.2],
+      "cap": 1.8,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "13",
+      "at": [228.1, 61.2],
+      "cap": 1.8,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "line": [
+        [231.3, 63.0],
+        [237.3, 63.0]
+      ],
+      "color": "$ink",
+      "weight": 0.3,
+      "over": true
+    },
+    {
+      "text": "14",
+      "at": [244.1, 61.2],
+      "cap": 1.8,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "15",
+      "at": [259.8, 61.2],
+      "cap": 1.8,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "16",
+      "at": [275.8, 61.2],
+      "cap": 1.8,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "mute",
+      "at": [16.3, 61.2],
+      "cap": 1.8,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "2ND",
+      "at": [16.3, 70.3],
+      "cap": 1.6,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "algo",
+      "at": [16.3, 86.3],
+      "cap": 1.6,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "copy",
+      "at": [16.3, 102.0],
+      "cap": 1.6,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "paste",
+      "at": [16.3, 118.1],
+      "cap": 1.6,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "delete",
+      "at": [16.3, 134.1],
+      "cap": 1.6,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "ring": [21.1, 153.6],
+      "r": 2.4,
+      "color": "$rec",
+      "over": true,
+      "weight": 0.6
+    },
+    {
+      "box": [18.8, 167.3, 4.6, 4.6],
+      "color": "$ink",
+      "over": true,
+      "weight": 0.6
+    },
+    {
+      "line": [
+        [19.1, 183.0],
+        [23.7, 185.6],
+        [19.1, 188.2],
+        [19.1, 183.0]
+      ],
+      "color": "$ink",
+      "weight": 0.5,
+      "over": true
+    },
+    {
+      "text": "all",
+      "at": [295.8, 61.2],
+      "cap": 1.8,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "line": [
+        [300.2, 70.6],
+        [297.6, 70.6]
+      ],
+      "color": "$ink",
+      "weight": 0.4,
+      "over": true,
+      "arrow": "end"
+    },
+    {
+      "line": [
+        [300.2, 86.4],
+        [297.6, 86.4]
+      ],
+      "color": "$ink",
+      "weight": 0.4,
+      "over": true,
+      "arrow": "end"
+    },
+    {
+      "line": [
+        [300.2, 102.4],
+        [297.6, 102.4]
+      ],
+      "color": "$ink",
+      "weight": 0.4,
+      "over": true,
+      "arrow": "end"
+    },
+    {
+      "line": [
+        [300.2, 118.2],
+        [297.6, 118.2]
+      ],
+      "color": "$ink",
+      "weight": 0.4,
+      "over": true,
+      "arrow": "end"
+    },
+    {
+      "line": [
+        [300.2, 134.2],
+        [297.6, 134.2]
+      ],
+      "color": "$ink",
+      "weight": 0.4,
+      "over": true,
+      "arrow": "end"
+    },
+    {
+      "line": [
+        [300.2, 150.0],
+        [297.6, 150.0]
+      ],
+      "color": "$ink",
+      "weight": 0.4,
+      "over": true,
+      "arrow": "end"
+    },
+    {
+      "line": [
+        [300.2, 166.0],
+        [297.6, 166.0]
+      ],
+      "color": "$ink",
+      "weight": 0.4,
+      "over": true,
+      "arrow": "end"
+    },
+    {
+      "line": [
+        [300.2, 182.0],
+        [297.6, 182.0]
+      ],
+      "color": "$ink",
+      "weight": 0.4,
+      "over": true,
+      "arrow": "end"
+    },
+    {
+      "text": "proA",
+      "at": [315.7, 61.2],
+      "cap": 1.8,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "proB",
+      "at": [331.9, 61.2],
+      "cap": 1.8,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "live",
+      "at": [315.7, 70.3],
+      "cap": 1.6,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "step",
+      "at": [331.9, 70.3],
+      "cap": 1.6,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "pattern",
+      "at": [315.7, 86.0],
+      "cap": 1.6,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "autom",
+      "at": [331.9, 86.0],
+      "cap": 1.6,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "settings",
+      "at": [315.7, 102.0],
+      "cap": 1.6,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "REC",
+      "at": [315.7, 109.5],
+      "cap": 1.5,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "effects",
+      "at": [331.9, 102.0],
+      "cap": 1.6,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "LFO",
+      "at": [331.9, 109.5],
+      "cap": 1.5,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "fill",
+      "at": [315.7, 118.1],
+      "cap": 1.6,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "ASSIGN",
+      "at": [315.7, 125.6],
+      "cap": 1.5,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "bpm",
+      "at": [331.9, 118.1],
+      "cap": 1.6,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "snapshot",
+      "at": [315.7, 134.1],
+      "cap": 1.6,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "undo",
+      "at": [331.9, 134.1],
+      "cap": 1.6,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "REDO",
+      "at": [331.9, 141.6],
+      "cap": 1.5,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "line": [
+        [316.4, 150.8],
+        [319.0, 150.8]
+      ],
+      "color": "$ink",
+      "weight": 0.3,
+      "over": true
+    },
+    {
+      "line": [
+        [332.6, 150.8],
+        [335.2, 150.8]
+      ],
+      "color": "$ink",
+      "weight": 0.3,
+      "over": true
+    },
+    {
+      "line": [
+        [333.9, 149.5],
+        [333.9, 152.1]
+      ],
+      "color": "$ink",
+      "weight": 0.3,
+      "over": true
+    },
+    {
+      "text": "polychronic performance sequencer",
+      "at": [241.4, 12.3],
+      "cap": 1.8,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    },
+    {
+      "text": "TRSP",
+      "at": [280.0, 60.5],
+      "cap": 1.1,
+      "length": 4.6,
+      "color": "$ink",
+      "align": "start",
+      "over": true
+    }
+  ]
+}
