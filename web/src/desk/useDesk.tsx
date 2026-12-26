@@ -236,8 +236,8 @@ export function useDesk(options: Options) {
   }
 
   const views = useMemo(
-    () => thingViews({ standing, gear, racks: state.racks, aimed: thingHand.now, valuesOf: turning.valuesOf }),
-    [standing, gear, state.racks, thingHand.now?.thing.id, thingHand.now?.place, turning.draft],
+    () => thingViews({ atHand, standing, gear, racks: state.racks, aimed: thingHand.now, valuesOf: turning.valuesOf }),
+    [atHand, standing, gear, state.racks, thingHand.now?.thing.id, thingHand.now?.place, turning.draft],
   );
   const lines = useMemo(() => cableViews(cables, parts), [cables, parts]);
   const around = useMemo(
@@ -263,7 +263,7 @@ export function useDesk(options: Options) {
   }, [desk?.studio, studio, thingHand.now?.thing.id, thingHand.now?.place]);
   // In 3D the studio stands around a rack by itself too, and is there to be taken.
   const scene: DeskScene | null =
-    (shown || options.in3D) && project
+    (shown || options.in3D) && project && views
       ? {
           things: views,
           atHand,
