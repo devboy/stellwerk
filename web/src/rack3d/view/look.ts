@@ -13,6 +13,10 @@ import type { CableStand } from '../cableStand.ts';
 import type { HeldCable } from '../heldCable.ts';
 import type { createHighlightFrames } from '../highlightFrames.ts';
 import { highlightsFor } from '../highlights.ts';
+import { siteShape, type FrameTarget } from '../highlightFrames.ts';
+import type { DeskThings } from './deskThings.ts';
+import type { DeskOverlay } from '../desk/overlay.ts';
+import type { Surroundings } from './surroundings.ts';
 import type { createJackLights } from '../jackLights.ts';
 import { handOf, type HoverTarget } from '../pointerInput.ts';
 import type { Patching } from './patching.ts';
@@ -22,6 +26,9 @@ import type { SpecialViews } from './specialViews.ts';
 export type LookParts = {
   rig: CameraRig;
   model: RackModel;
+  things: DeskThings;
+  overlay: DeskOverlay;
+  surroundings: Surroundings;
   patching: Patching;
   views: SpecialViews;
   cables: CableLayer;
@@ -53,6 +60,9 @@ const hoverKey = (target: HoverTarget | null) =>
 export function createLook({
   rig,
   model,
+  things,
+  overlay,
+  surroundings,
   patching,
   views,
   cables,
@@ -91,9 +101,22 @@ export function createLook({
     ...situation,
     dusk: roomReady ? dusk : { ...dusk, room: Math.min(dusk.room, UNREADY_ROOM) },
   });
+  /** A jack or control chosen on a device, framed like one of a module. */
+  const chosenOnDesk = (): FrameTarget[] => {
+    const chosen = props().desk?.chosen;
+    if (!chosen) return [];
+    for (const { object, outlines } of things.of(chosen.thing)?.unit.panels.values() ?? []) {
+      const outline = outlines[chosen.on === 'jack' ? 'ports' : 'controls'].get(chosen.id);
+      if (outline)
+        return [{ key: `desk:${chosen.thing}:${chosen.id}`, host: object, shape: siteShape(outline), look: 'primary' }];
+    }
+    return [];
+  };
   /** Frames, rims, lit jacks, the cables that come forward and the light, as the props and the pointer ask. Nothing moves. */
   const show = () => {
-    const { project, highlightedCables, presentation, cableInHand: hand } = props();
+    const { project, highlightedCables, presentation, cableInHand: hand, desk, animations } = props();
+    overlay.object.visible = !!desk;
+    if (desk) overlay.update(desk, surroundings.top(), animations);
     const { frames: targets, rims } = highlightsFor(
       props(),
       hovered,
@@ -106,14 +129,17 @@ export function createLook({
     const inviting = held.shows(hand) ? patching.invitingJacks(hand!, closeUp?.modules ?? null) : [];
     const emphasis = emphasise(project, highlightedCables, hand ? null : restedOn, presentation.cables);
     views.bringForward(emphasis.lit);
+    if (desk?.selectedCable) rims.set(desk.selectedCable, 'selected');
+    // A view that takes the rack over shows its cables alone; those of the desk would hang across it.
+    const alone = desk ? new Set(project.patch.connections.map(({ id }) => id)) : null;
     const shadows = [
       cables.emphasise(
-        views.takesOver() ? { lit: null, shown: null } : closeUp ? { lit: closeUp.cables, shown: null } : emphasis,
+        views.takesOver() ? { lit: null, shown: alone } : closeUp ? { lit: closeUp.cables, shown: null } : emphasis,
       ),
       stand.show({ pointed: hovered?.holder ?? null, taken: hand && hand.kind !== 'replug' ? hand.color : null }),
     ].some(Boolean);
     const drawn = [
-      frames.show(targets),
+      frames.show([...targets, ...chosenOnDesk()]),
       cables.setRims(rims),
       lights.show(inviting),
       !arrival.running() && !views.ownLight() && light(atRest(stageLight(props(), hovered?.instanceId ?? null))),

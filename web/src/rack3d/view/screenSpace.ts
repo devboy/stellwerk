@@ -18,6 +18,27 @@ export const panelCorners = ({ object, width, height }: PickPanel) =>
     [width, -height],
   ].map(([x, y]) => new THREE.Vector3(x, y, 0).applyMatrix4(object.matrixWorld));
 
+/** What of the picture a box of the world takes, or null while none of it can be seen. */
+export function boxInPicture(
+  { min, max }: THREE.Box3,
+  camera: THREE.PerspectiveCamera,
+  view: Viewport,
+): ScreenBox | null {
+  const corners = [min.x, max.x].flatMap(x =>
+    [min.y, max.y].flatMap(y =>
+      [min.z, max.z].flatMap(z => pointBox(new THREE.Vector3(x, y, z), camera, view, 0) ?? []),
+    ),
+  );
+  return corners.length
+    ? {
+        left: Math.min(...corners.map(({ left }) => left)),
+        right: Math.max(...corners.map(({ right }) => right)),
+        top: Math.min(...corners.map(({ top }) => top)),
+        bottom: Math.max(...corners.map(({ bottom }) => bottom)),
+      }
+    : null;
+}
+
 export const meanNormal = (panels: readonly PickPanel[]) =>
   panels
     .reduce(

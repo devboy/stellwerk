@@ -1,5 +1,6 @@
 import type * as THREE from 'three';
-import type { Project } from '../../generated/contracts.ts';
+import type { Definition, Project } from '../../generated/contracts.ts';
+import type { PickPanel } from '../picker.ts';
 import type { PointedAt } from '../../views/cableEmphasis.ts';
 import type { SceneProps } from '../../views/scene.ts';
 import { createFaceplateLibrary } from '../faceplates.ts';
@@ -88,6 +89,8 @@ export type DetailSources = {
   host: HTMLElement;
   camera: THREE.PerspectiveCamera;
   modules: ModuleLayer;
+  /** The sides of the devices on the desk. */
+  devices(): readonly { definition: Definition; panel: PickPanel }[];
   faceplates: Pipeline['faceplates'];
   props(): SceneProps;
   pointed(): PointedAt;
@@ -98,7 +101,8 @@ export type DetailSources = {
 const NOTHING: ReadonlySet<string> = new Set();
 
 /** Close panels are drawn from their originals, all others from smaller copies. */
-export function createDetail({ renderer, host, camera, modules, faceplates, props, pointed, lent }: DetailSources) {
+export function createDetail(sources: DetailSources) {
+  const { renderer, host, camera, modules, devices, faceplates, props, pointed, lent } = sources;
   let likely: { id: string; project: Project; ids: ReadonlySet<string> } | null = null;
   /** The module that will come close if the user goes on, with those it is patched to: they stand beside it then. */
   const seenNext = (): ReadonlySet<string> => {
@@ -128,12 +132,14 @@ export function createDetail({ renderer, host, camera, modules, faceplates, prop
     const meters = cameras.map(seen => createDetailMeter(seen, heightPx)),
       next = seenNext();
     // A search's row stands no closer than its smaller prints are sharp, so it asks for no others.
-    faceplates.sharpen(
-      modules.panels().map(panel => ({
+    const sharpness = (panel: PickPanel) => Math.max(...meters.map(measure => measure(panel)));
+    faceplates.sharpen([
+      ...modules.panels().map(panel => ({
         definition: modules.get(panel.instanceId)!.definition,
-        pixelsPerMm: Math.max(...meters.map(measure => measure(panel))),
+        pixelsPerMm: sharpness(panel),
         next: next.has(panel.instanceId),
       })),
-    );
+      ...devices().map(({ definition, panel }) => ({ definition, pixelsPerMm: sharpness(panel), next: false })),
+    ]);
   };
 }

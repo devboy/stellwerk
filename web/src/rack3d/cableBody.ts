@@ -6,7 +6,7 @@ import type { CableAnchor } from './cableRoute.ts';
 import type { CableRims, RimLook } from './cableRim.ts';
 import type { ContactShadows } from './contactShadows.ts';
 import { DRAW_ORDER } from './drawOrder.ts';
-import { PLUG_TAIL, type PlugShapes } from './plugShapes.ts';
+import { plugKind, PLUG_TAIL, type PlugKind, type PlugShapes } from './plugShapes.ts';
 
 /** A cable as it is drawn: a jacket along any line, with a plug at either end. It knows nothing about how it hangs. */
 export type CableBody = {
@@ -47,6 +47,8 @@ export type PlugLook = {
   place: THREE.Matrix4;
   shadowPlace: THREE.Matrix4;
   stackable: boolean;
+  /** Set where it is not a 3.5 mm plug. */
+  kind: PlugKind | null;
   /** Whether the contact below it can be seen. */
   contact: boolean;
   /** How dark it makes the panel around it, from 0 to 1. */
@@ -94,15 +96,16 @@ const AT_PLUG = { reach: 12, shade: 0.7 };
 
 /** Where the jacket leaves a plug that sits on this anchor, and in which direction. */
 export function plugTail(
-  { position, normal, exit }: CableAnchor,
+  { position, normal, exit, socket }: CableAnchor,
   lift = 0,
   into: CableAnchor = { position: new THREE.Vector3(), normal: new THREE.Vector3() },
 ): CableAnchor {
-  const { up: height, out } = PLUG_TAIL[exit ? 'stackable' : 'straight'];
+  const kind = plugKind(socket),
+    { up: height, out } = PLUG_TAIL[kind ?? (exit ? 'stackable' : 'straight')];
   if (normal.lengthSq() > 1e-12) into.normal.copy(normal).normalize();
   else into.normal.copy(axisY);
   into.position.copy(position).addScaledVector(into.normal, height - PLUG_INSERTION + lift);
-  if (exit) {
+  if (exit && !kind) {
     into.position.addScaledVector(exit, out);
     into.normal.copy(exit);
   }
@@ -196,11 +199,25 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
       place: plug.matrix,
       shadowPlace: new THREE.Matrix4(),
       stackable: false,
+      kind: null,
       contact: false,
       shadow: 1,
     };
-    return { plug, kinds, contact, shadow, look, seated: 1 };
+    /** The other plugs are built once a jack asks for one. */
+    const others = new Map<PlugKind, THREE.Group>();
+    return { plug, kinds, others, contact, shadow, look, seated: 1 };
   });
+  const otherOf = ({ plug, others }: (typeof plugs)[number], kind: PlugKind) => {
+    let group = others.get(kind);
+    if (!group) {
+      group = new THREE.Group();
+      add(group, shapes.others[kind].body, moulding);
+      add(group, shapes.others[kind].metal, metal);
+      plug.add(group);
+      others.set(kind, group);
+    }
+    return group;
+  };
 
   const centers = Array.from({ length: RINGS + 1 }, () => new THREE.Vector3());
   const line = createSmoothLine(RINGS + 1),
@@ -378,25 +395,30 @@ export function createCableBody(shapes: PlugShapes, rims: CableRims, contacts: C
     },
     press: shade,
     plugMeshes: end =>
-      Object.values(plugs[end === 'start' ? 0 : 1]!.kinds)
+      [...Object.values(plugs[end === 'start' ? 0 : 1]!.kinds), ...plugs[end === 'start' ? 0 : 1]!.others.values()]
         .filter(({ visible }) => visible)
         .flatMap(({ children }) => children.filter((mesh): mesh is THREE.Mesh => solids.includes(mesh as THREE.Mesh))),
     pose(points, ends, lifts = [0, 0]) {
-      ends.forEach(({ position, normal, exit, onPlug }, index) => {
+      ends.forEach(({ position, normal, exit: aside, onPlug, socket }, index) => {
         const slot = plugs[index]!,
           { plug, kinds, contact } = slot,
+          kind = plugKind(socket),
+          exit = kind ? undefined : aside,
           outward = unit(normal);
         plug.position.copy(position).addScaledVector(outward, lifts[index]! - PLUG_INSERTION);
         if (exit)
           plug.quaternion.setFromRotationMatrix(basis.makeBasis(exit, outward, spoke.crossVectors(exit, outward)));
         else plug.quaternion.setFromUnitVectors(axisY, outward);
-        contact.visible = lifts[index]! > 0.01;
+        contact.visible = !kind && lifts[index]! > 0.01;
         slot.seated = onPlug ? 0 : THREE.MathUtils.clamp(1 - lifts[index]! / 4, 0, 1);
-        kinds.straight.visible = !exit;
+        kinds.straight.visible = !exit && !kind;
         kinds.stackable.visible = !!exit;
+        for (const group of slot.others.values()) group.visible = false;
+        if (kind) otherOf(slot, kind).visible = true;
         plug.updateMatrix();
         slot.look.shadowPlace.multiplyMatrices(plug.matrix, slot.shadow.matrix);
         slot.look.stackable = !!exit;
+        slot.look.kind = kind;
         slot.look.contact = contact.visible;
       });
       seat();

@@ -3,6 +3,7 @@
  * +Z toward the listener. A rack has its own frame; the desk and the room are laid out in the world, which is the frame of
  * the first thing on the desk.
  */
+import type { DeskSize } from '../generated/contracts.ts';
 import { lampAndPlant, speakerPlaces, type DecorPlace } from '../model/desk/decor.ts';
 import { deskFor } from '../model/desk/deskSize.ts';
 import { caseOutline, type Rect } from '../model/desk/outline.ts';
@@ -151,6 +152,8 @@ export function planWorkspace(
   first: Bounds3,
   beside?: Pick<RackLayout, 'gear' | 'dropArea'>,
   others: readonly Bounds3[] = [],
+  /** A size the desk was given; without one it is as large as what stands on it needs. */
+  size?: DeskSize,
 ): WorkspaceLayout {
   // The room is laid out about the middle of the world, where a case stands; one that grows to one side doesn't drag it along.
   const centerX = 0;
@@ -160,12 +163,15 @@ export function planWorkspace(
   const standing = [first, ...others].map(caseOutline);
   const needed = deskFor(standing[0]!, standing.slice(1));
   // Gear that is parked has widened the desk as far as it needed to.
-  const desk = {
-    ...needed,
-    maxX: Math.max(needed.maxX, beside?.dropArea.maxX ?? needed.maxX),
-    topY,
-    thickness: DESK_THICKNESS,
-  };
+  const area = size
+    ? {
+        minX: centerX - size.widthMm / 2,
+        maxX: centerX + size.widthMm / 2,
+        minZ: needed.minZ,
+        maxZ: needed.minZ + size.depthMm,
+      }
+    : { ...needed, maxX: Math.max(needed.maxX, beside?.dropArea.maxX ?? needed.maxX) };
+  const desk = { ...area, topY, thickness: DESK_THICKNESS };
   const deskBack = desk.minZ,
     deskFront = desk.maxZ;
 

@@ -3,6 +3,7 @@ import { onInterfaceScale } from '../design/scale.ts';
 import { watchCovering } from '../views/covered.ts';
 import { skipArrival } from './arrival.ts';
 import { createBreather, runAtOnce } from './backgroundWork.ts';
+import * as THREE from 'three';
 import { createCarriedModules } from './carriedModules.ts';
 import { planBeside } from './deskGear.ts';
 import { createFrameLoop, type FrameObserver } from './frameLoop.ts';
@@ -12,6 +13,7 @@ import { createPointerInput, type HoverTarget } from './pointerInput.ts';
 import { rememberShaders } from './shaderMemory.ts';
 import { assembleRack } from './view/assembly.ts';
 import { createCameraDirector } from './view/cameraDirector.ts';
+import { createDeskPointer } from './view/deskPointer.ts';
 import { createDeskReveal } from './view/deskReveal.ts';
 import { createFrame, type Due } from './view/frame.ts';
 import { inspectRack, type RackFacts } from './view/inspect.ts';
@@ -106,28 +108,36 @@ export function createRackScene(
     onPrints: requestSync,
     onSharpened: () => loop.invalidate(),
     wake: () => loop.schedule(),
+    onHand: () => {
+      handChanged = true;
+    },
   });
   const {
-      renderer,
-      picture,
-      scene,
-      instruments,
-      pipeline,
-      libraries,
-      cables,
-      counts,
-      held,
-      frames,
-      stand,
-      lights,
-      room,
-      handShadow,
-      picker,
-      rig,
-      model,
-      surroundings,
-    } = assembly,
-    { modules, external, batches } = model;
+    renderer,
+    picture,
+    scene,
+    instruments,
+    pipeline,
+    libraries,
+    cables,
+    counts,
+    held,
+    frames,
+    stand,
+    lights,
+    room,
+    handShadow,
+    picker,
+    rig,
+    model,
+    modules,
+    external,
+    batches,
+    things,
+    speakers,
+    overlay,
+    surroundings,
+  } = assembly;
   const stands = () => model.object.matrixWorld;
   const carried = createCarriedModules({
     modules,
@@ -149,7 +159,7 @@ export function createRackScene(
     canvas: renderer.domElement,
     kit: libraries.kit,
     shapes: libraries.shapes,
-    unfold: batches.unfold,
+    unfold: (instanceId, amount) => batches.unfold(instanceId, amount),
     props,
     stands,
     caseBounds: () => model.cabinet.bounds,
@@ -168,6 +178,8 @@ export function createRackScene(
   });
   scene.add(views.objects.world);
   model.object.add(views.objects.rack);
+  /** Another rack of the desk is at hand: what stands with one goes there, and the camera follows. */
+  let handChanged = false;
 
   const patching = createPatching({
     cables,
@@ -176,12 +188,16 @@ export function createRackScene(
     stand,
     picker,
     model,
+    things,
+    speakers,
     surroundings,
     props,
     moving: carried.moving,
   });
   const positions = createModulePositions({
     instruments,
+    things,
+    speakers,
     carried,
     handShadow,
     model,
@@ -191,11 +207,17 @@ export function createRackScene(
     props,
     refreshPointer: () => pointer.refresh(),
     changed,
-    placed: () => revealDesk(),
+    placed: () => {
+      desk.refresh();
+      revealDesk();
+    },
   });
   const look = createLook({
     rig,
     model,
+    things,
+    overlay,
+    surroundings,
     patching,
     views,
     cables,
@@ -216,6 +238,7 @@ export function createRackScene(
     host,
     camera: rig.camera,
     modules,
+    devices: () => things.standing().flatMap(item => (item.kind === 'gear' ? item.unit.prints() : [])),
     faceplates: pipeline.faceplates,
     props,
     pointed: look.rested,
@@ -225,6 +248,7 @@ export function createRackScene(
     host,
     rig,
     model,
+    things,
     surroundings,
     instruments,
     views: views.camera,
@@ -236,6 +260,27 @@ export function createRackScene(
     invalidate: () => loop.invalidate(),
   });
   const revealDesk = createDeskReveal({ modules, model, director, props });
+  const desk = createDeskPointer({
+    canvas: renderer.domElement,
+    rig,
+    picker,
+    things,
+    speakers,
+    cables,
+    overlay,
+    surroundings,
+    desk: () => (active && !costume.worn() ? (props().desk ?? null) : null),
+    cableInHand: () => !!props().cableInHand,
+    aimHand(ray, jack) {
+      patching.aimHand(ray, jack, false);
+      loop.schedule();
+    },
+    leftRack() {
+      look.point(null);
+      props().onPoint(null);
+    },
+    cameraTaken: () => director.userTakes(),
+  });
   // What the search listens for comes first; it was set up with the views.
   const pointer = createPointerInput(
     createPointerWorld({
@@ -251,6 +296,7 @@ export function createRackScene(
       look,
       views,
       director,
+      desk,
       props,
       active: () => active && !costume.worn(),
       handChanged: requestHand,
@@ -268,6 +314,16 @@ export function createRackScene(
       props,
       panel: id => model.panels.get(id),
       patching,
+      desk() {
+        const { desk: shown, plusAt } = props(),
+          id = shown?.inHand?.thing ?? shown?.selectedThing,
+          thing = id ? things.of(id) : undefined,
+          { x, z } = surroundings.origin;
+        return {
+          thing: thing?.unit.footprint().case ?? null,
+          plus: plusAt ? new THREE.Vector3(x + plusAt.x, surroundings.layout.desk.topY, z + plusAt.z) : null,
+        };
+      },
       cabinet: () => (model.isBuilt ? model.cabinet : undefined),
       stands,
       hovered: look.hovered,
@@ -309,8 +365,10 @@ export function createRackScene(
   }
   function* applyRack(): Generator<void, void> {
     views.remember();
-    yield* model.syncModules(false);
-    model.adoptPanels();
+    for (const { unit } of things.standing()) {
+      yield* unit.sync(false);
+      unit.adoptPanels();
+    }
     picker.setPanels([...model.panels.values()]);
     yield;
     views.handOver();
@@ -321,6 +379,10 @@ export function createRackScene(
   }
   function sync() {
     if (due.rack) runAtOnce(applyProps());
+    if (!handChanged) return;
+    handChanged = false;
+    model.object.add(views.objects.rack);
+    director.frame({ kind: 'home' });
   }
 
   const frame = createFrame(
@@ -332,6 +394,8 @@ export function createRackScene(
       rig,
       room,
       host,
+      overlay,
+      surroundings,
       cables,
       held,
       stand,

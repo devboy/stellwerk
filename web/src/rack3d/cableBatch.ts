@@ -3,7 +3,7 @@ import { RINGS, SIDES, type CableLook } from './cableBody.ts';
 import { createCableFinish, PAINT_TEXELS, paintedPerPart, writePaint, type CablePaint } from './cableFinish.ts';
 import type { ContactShadows } from './contactShadows.ts';
 import { DRAW_ORDER } from './drawOrder.ts';
-import type { PlugShapes } from './plugShapes.ts';
+import { PLUG_KINDS, type PlugKind, type PlugShapes } from './plugShapes.ts';
 
 /** Draws all cables that look like any other with one call for their sheaths and one for each part of their plugs. */
 export type CableBatch = {
@@ -211,6 +211,10 @@ export function createCableBatch(shapes: PlugShapes, contacts: ContactShadows): 
   });
   const straight = plugParts(shapes.straight),
     stackable = plugParts(shapes.stackable),
+    others = Object.fromEntries(PLUG_KINDS.map(kind => [kind, plugParts(shapes.others[kind])])) as Record<
+      PlugKind,
+      typeof straight
+    >,
     contact = painted(shapes.contact, finish.metal);
   const shadows = createPool(room => {
     const { mesh, strength } = contacts.plugs(room);
@@ -218,7 +222,11 @@ export function createCableBatch(shapes: PlugShapes, contacts: ContactShadows): 
     mesh.frustumCulled = false;
     return { mesh, extra: strength, values: strength.array as Float32Array };
   });
-  const pools = [straight.body, straight.metal, stackable.body, stackable.metal, contact, shadows];
+  const pools = [
+    ...[straight, stackable, ...Object.values(others)].flatMap(({ body, metal }) => [body, metal]),
+    contact,
+    shadows,
+  ];
   const sheaths = createSheaths(finish.jacket, paints);
 
   const members = new Set<Member>();
@@ -234,7 +242,7 @@ export function createCableBatch(shapes: PlugShapes, contacts: ContactShadows): 
     for (const { cable, plugs } of members) {
       if (!plugs) continue;
       for (const plug of cable.plugs) {
-        const kind = plug.stackable ? stackable : straight;
+        const kind = plug.kind ? others[plug.kind] : plug.stackable ? stackable : straight;
         paintOne(kind.body, plug.place, cable.paint);
         paintOne(kind.metal, plug.place, cable.paint);
         if (plug.contact) paintOne(contact, plug.place, cable.paint);
