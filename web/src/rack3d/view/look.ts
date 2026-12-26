@@ -134,7 +134,11 @@ export function createLook({
     const alone = desk ? new Set(project.patch.connections.map(({ id }) => id)) : null;
     const shadows = [
       cables.emphasise(
-        views.takesOver() ? { lit: null, shown: views.showsDesk() ? null : alone } : closeUp ? { lit: closeUp.cables, shown: null } : emphasis,
+        views.takesOver()
+          ? { lit: null, shown: views.showsDesk() ? null : alone }
+          : closeUp
+            ? { lit: closeUp.cables, shown: null }
+            : emphasis,
       ),
       stand.show({ pointed: hovered?.holder ?? null, taken: hand && hand.kind !== 'replug' ? hand.color : null }),
     ].some(Boolean);

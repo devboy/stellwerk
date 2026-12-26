@@ -54,7 +54,11 @@ export function createMovableRack(
         parts.set(id, {
           ...part,
           matrix: part.object.matrixWorld.clone(),
-          pose: poseOf(createPose(), frame.multiplyMatrices(toRack, part.object.matrixWorld).multiply(part.panel), part.size),
+          pose: poseOf(
+            createPose(),
+            frame.multiplyMatrices(toRack, part.object.matrixWorld).multiply(part.panel),
+            part.size,
+          ),
         });
     },
     ids: () => [...parts].flatMap(([id, part]) => (part.visiting ? [] : [id])),

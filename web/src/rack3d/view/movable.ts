@@ -32,7 +32,11 @@ export type MovablePart = {
 const local = new THREE.Matrix4();
 /** Moves an object, whatever it hangs under, so that it stands like this in the world. */
 export function standAt(object: THREE.Object3D, world: THREE.Matrix4) {
-  local.copy(object.parent!.matrixWorld).invert().multiply(world).decompose(object.position, object.quaternion, object.scale);
+  local
+    .copy(object.parent!.matrixWorld)
+    .invert()
+    .multiply(world)
+    .decompose(object.position, object.quaternion, object.scale);
 }
 
 const WHOLE = new THREE.Matrix4();
@@ -55,7 +59,9 @@ export function* rackParts(
         object: group,
         size,
         panel:
-          rotationDeg === 180 ? new THREE.Matrix4().makeRotationZ(Math.PI).setPosition(size.width, -size.height, 0) : WHOLE,
+          rotationDeg === 180
+            ? new THREE.Matrix4().makeRotationZ(Math.PI).setPosition(size.width, -size.height, 0)
+            : WHOLE,
         place(seen) {
           place.frame.copy(seen);
           modules.preview(id, place);

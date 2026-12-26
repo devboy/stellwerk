@@ -43,7 +43,14 @@ export type SignalDeskParts = {
   props(): Pick<SceneProps, 'project' | 'desk'>;
 };
 
-export function createSignalDesk({ instruments, things, libraries, layout, stands, props }: SignalDeskParts): SignalDesk {
+export function createSignalDesk({
+  instruments,
+  things,
+  libraries,
+  layout,
+  stands,
+  props,
+}: SignalDeskParts): SignalDesk {
   let speakers: ReturnType<typeof buildSpeakerPair> | null = null;
   const flaps = new Map<GearUnit, ReturnType<typeof createFlap>>();
 
@@ -104,7 +111,8 @@ export function createSignalDesk({ instruments, things, libraries, layout, stand
     speakers ??= buildSpeakerPair(SPEAKER_PLATE);
     const { object, width, height, front, jacks } = speakers,
       places = layout().speakers,
-      middle = (of: (at: (typeof places)[number]) => number) => places.reduce((sum, at) => sum + of(at), 0) / places.length;
+      middle = (of: (at: (typeof places)[number]) => number) =>
+        places.reduce((sum, at) => sum + of(at), 0) / places.length;
     if (!object.parent) instruments.add(object);
     object.position.set(
       middle(at => at.x),

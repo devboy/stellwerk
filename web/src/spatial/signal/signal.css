@@ -1,31 +1,144 @@
-.signal-layer { position: absolute; inset: 0; z-index: var(--over-labels); pointer-events: none; animation: signal-in var(--move) calc(var(--travel) * 1.4) backwards; }
-@keyframes signal-in { from { opacity: 0; } }
-.signal-layer :is(button, .k-hints) { pointer-events: auto; }
+.signal-layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--over-labels);
+  pointer-events: none;
+  animation: signal-in var(--move) calc(var(--travel) * 1.4) backwards;
+}
+@keyframes signal-in {
+  from {
+    opacity: 0;
+  }
+}
+.signal-layer :is(button, .k-hints) {
+  pointer-events: auto;
+}
 
 /* A name hangs under the middle of its module. */
-.signal-name { position: absolute; left: 0; top: 0; visibility: hidden; transition: opacity var(--quick); }
-.signal-name > .k-label { max-width: 172px; transform: translateX(-50%); white-space: normal; text-align: center; text-wrap: balance; }
-.signal-name[data-faint], .signal-choices button[data-faint] { opacity: .38; }
+.signal-name {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  transition: opacity var(--quick);
+}
+.signal-name > .k-label {
+  max-width: 172px;
+  transform: translateX(-50%);
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  white-space: normal;
+  text-align: center;
+  text-wrap: balance;
+}
+.signal-name[data-faint],
+.signal-choices button[data-faint] {
+  opacity: 0.38;
+}
 
 /* The kinds of signal and the tags share one bar right under the modules, above what can be done. */
-.signal-choices { position: absolute; bottom: 66px; left: 50%; display: flex; width: max-content; max-width: calc(100% - 2 * var(--edge)); transform: translateX(-50%); pointer-events: auto; }
-.signal-kinds, .signal-tags { display: flex; gap: 4px; list-style: none; }
-.signal-heading { flex: none; align-self: center; padding: 0 6px 0 4px; color: var(--light-3); font-size: var(--text-s); font-weight: 600; }
+.signal-choices {
+  position: absolute;
+  bottom: 66px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--edge));
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+.signal-kinds,
+.signal-tags {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+}
+.signal-heading {
+  flex: none;
+  align-self: center;
+  padding: 0 6px 0 4px;
+  color: var(--light-3);
+  font-size: var(--text-s);
+  font-weight: 600;
+}
 /* The kinds stay where they are; tags that don't fit beside them scroll. */
-.signal-kinds { flex: none; }
-.signal-tags { min-width: 0; overflow-x: auto; scrollbar-width: thin; }
-.signal-kinds + .signal-heading { margin-left: 6px; padding-left: 12px; border-left: 1px solid var(--lit); }
-.signal-choices li { flex: none; }
-.signal-choices button { display: flex; align-items: center; gap: 7px; min-height: 32px; padding: 3px 8px; border: 0; border-radius: var(--round); background: none; color: var(--light-2); white-space: nowrap; cursor: pointer; transition: color var(--quick), opacity var(--quick), background var(--quick); }
-.signal-choices button:is(:hover, [aria-pressed='true']) { color: var(--light); background: var(--lit); opacity: 1; }
-.signal-choices button:disabled { cursor: default; opacity: .25; background: none; }
+.signal-kinds {
+  flex: none;
+}
+.signal-tags {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.signal-kinds + .signal-heading {
+  margin-left: 6px;
+  padding-left: 12px;
+  border-left: 1px solid var(--lit);
+}
+.signal-choices li {
+  flex: none;
+}
+.signal-choices button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: var(--round);
+  background: none;
+  color: var(--light-2);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--quick),
+    opacity var(--quick),
+    background var(--quick);
+}
+.signal-choices button:is(:hover, [aria-pressed='true']) {
+  color: var(--light);
+  background: var(--lit);
+  opacity: 1;
+}
+.signal-choices button:disabled {
+  cursor: default;
+  opacity: 0.25;
+  background: none;
+}
 
 /* A piece of cable with a kind of signal on it, running towards its head like the light in the scene. */
-.kind-sample { flex: none; display: block; overflow: hidden; border-radius: 3px; }
-.kind-sample > span { display: block; height: 100%; margin-left: calc(-1 * var(--period)); background-repeat: repeat-x; }
-.kind-sample[data-moving] > span { animation: kind-runs linear infinite; }
-@keyframes kind-runs { to { transform: translateX(var(--period)); } }
+.kind-sample {
+  flex: none;
+  display: block;
+  overflow: hidden;
+  border-radius: 3px;
+}
+.kind-sample > span {
+  display: block;
+  height: 100%;
+  margin-left: calc(-1 * var(--period));
+  background-repeat: repeat-x;
+}
+.kind-sample[data-moving] > span {
+  animation: kind-runs linear infinite;
+}
+@keyframes kind-runs {
+  to {
+    transform: translateX(var(--period));
+  }
+}
 
-.signal-followed { display: inline-flex; align-items: center; gap: 7px; font-weight: 450; }
-.signal-followed strong { font-weight: 600; }
-.signal-followed i { color: var(--light-3); font-style: normal; }
+.signal-followed {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 450;
+}
+.signal-followed strong {
+  font-weight: 600;
+}
+.signal-followed i {
+  color: var(--light-3);
+  font-style: normal;
+}

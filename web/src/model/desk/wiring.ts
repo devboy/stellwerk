@@ -106,12 +106,13 @@ export function deskPatch(hand: Project, desk: WiredDesk): Project {
           id: scoped(thing.id, instance.id),
           definitionId: scoped(thing.id, instance.definitionId),
         });
-      for (const path of project.patch.paths)
-        paths.push({
-          ...path,
-          id: scoped(thing.id, path.id),
-          connectionIds: path.connectionIds.map(id => scoped(thing.id, id)),
-        });
+      for (const path of project.patch.paths) {
+        const connectionIds = path.connectionIds.map(id => scoped(thing.id, id)),
+          // A tag of the same name is the same tag on a desk.
+          at = paths.findIndex(({ label }) => label === path.label);
+        if (at < 0) paths.push({ ...path, id: scoped(thing.id, path.id), connectionIds });
+        else paths[at] = { ...paths[at]!, connectionIds: [...paths[at]!.connectionIds, ...connectionIds] };
+      }
     }
   }
   const speakers = whole(SPEAKERS, '', 'Speakers', [...SPEAKER_JACKS], 0);
