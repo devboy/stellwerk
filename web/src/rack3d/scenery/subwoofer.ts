@@ -1,10 +1,9 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { SUBWOOFER } from '../../model/desk/decor.ts';
 import { mesh } from './sceneryParts.ts';
 import { FLAT, powerLight, slot, woofer, type MonitorFinishes } from './monitorParts.ts';
 
-/** The ten-inch subwoofer of the same maker, by its data sheet. */
-export const SUBWOOFER = { width: 479, height: 341, depth: 310 };
 const { width: WIDTH, height: HEIGHT, depth: DEPTH } = SUBWOOFER;
 const PAD = 12;
 

@@ -1,0 +1,997 @@
+{
+  "variants": {
+    "elektron/digitakt.top": {
+      "panel": "#17181a",
+      "ink": "#f2f2ee",
+      "soft": "#b9bbbd",
+      "accent": "#e8972f",
+      "lamp": "#4b2422",
+      "finish": "powder"
+    }
+  },
+  "title": {
+    "at": [37.6, 67.3],
+    "cap": 4.2,
+    "align": "start"
+  },
+  "sign": {
+    "at": [172.5, 16.5],
+    "cap": 3.4
+  },
+  "type": {
+    "all": {
+      "weight": 620
+    }
+  },
+  "parts": [
+    {
+      "match": "*",
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 185.8,
+      "y": 102.0,
+      "d": 3.1,
+      "color": "$lamp"
+    },
+    {
+      "x": 191.9,
+      "y": 102.0,
+      "d": 3.1,
+      "color": "$lamp"
+    },
+    {
+      "x": 197.9,
+      "y": 102.0,
+      "d": 3.1,
+      "color": "$lamp"
+    },
+    {
+      "x": 203.9,
+      "y": 102.0,
+      "d": 3.1,
+      "color": "$lamp"
+    },
+    {
+      "x": 19.9,
+      "y": 118.0,
+      "d": 3.1,
+      "color": "$lamp"
+    }
+  ],
+  "print": [
+    {
+      "text": "Left",
+      "at": [27, 3.5],
+      "cap": 1.7
+    },
+    {
+      "text": "Right",
+      "at": [41.6, 3.5],
+      "cap": 1.7
+    },
+    {
+      "text": "Input L",
+      "at": [56.7, 3.5],
+      "cap": 1.7
+    },
+    {
+      "text": "Input R",
+      "at": [72, 3.5],
+      "cap": 1.7
+    },
+    {
+      "text": "MIDI In",
+      "at": [90.1, 3.5],
+      "cap": 1.7
+    },
+    {
+      "text": "MIDI Out",
+      "at": [110.1, 3.5],
+      "cap": 1.7
+    },
+    {
+      "text": "MIDI Thru",
+      "at": [130.1, 3.5],
+      "cap": 1.7
+    },
+    {
+      "text": "USB",
+      "at": [152.2, 3.5],
+      "cap": 1.7
+    },
+    {
+      "text": "DC In",
+      "at": [171.2, 3.5],
+      "cap": 1.7
+    },
+    {
+      "text": "Power",
+      "at": [193.3, 3.5],
+      "cap": 1.7
+    },
+    {
+      "text": "Sync A",
+      "at": [110.1, 6.6],
+      "cap": 1.7
+    },
+    {
+      "text": "Sync B",
+      "at": [130.1, 6.6],
+      "cap": 1.7
+    },
+    {
+      "arc": [15.4, 3.4],
+      "r": 1.4,
+      "from": -90,
+      "to": 90,
+      "weight": 0.45
+    },
+    {
+      "line": [
+        [14.05, 3.4],
+        [14.05, 4.8]
+      ],
+      "weight": 0.9
+    },
+    {
+      "line": [
+        [16.75, 3.4],
+        [16.75, 4.8]
+      ],
+      "weight": 0.9
+    },
+    {
+      "text": "Master Volume",
+      "at": [17.6, 42.3],
+      "cap": 1.8,
+      "length": 17.6
+    },
+    {
+      "text": "Level / Data",
+      "at": [17.6, 67.4],
+      "cap": 1.8,
+      "length": 14
+    },
+    {
+      "text": "A",
+      "at": [122.4, 42.3],
+      "cap": 1.9
+    },
+    {
+      "text": "B",
+      "at": [147.4, 42.3],
+      "cap": 1.9
+    },
+    {
+      "text": "C",
+      "at": [172.6, 42.3],
+      "cap": 1.9
+    },
+    {
+      "text": "D",
+      "at": [197.4, 42.3],
+      "cap": 1.9
+    },
+    {
+      "text": "E",
+      "at": [122.4, 67.3],
+      "cap": 1.9
+    },
+    {
+      "text": "F",
+      "at": [147.4, 67.3],
+      "cap": 1.9
+    },
+    {
+      "text": "G",
+      "at": [172.6, 67.3],
+      "cap": 1.9
+    },
+    {
+      "text": "H",
+      "at": [197.4, 67.3],
+      "cap": 1.9
+    },
+    {
+      "text": "Sound Browser",
+      "at": [17.6, 70.7],
+      "cap": 1.8,
+      "color": "$accent",
+      "length": 16.5
+    },
+    {
+      "text": "TRIG",
+      "at": [121.9, 79.5],
+      "cap": 1.9,
+      "over": true
+    },
+    {
+      "text": "SRC",
+      "at": [140.9, 79.5],
+      "cap": 1.9,
+      "over": true
+    },
+    {
+      "text": "FLTR",
+      "at": [159.9, 79.5],
+      "cap": 1.9,
+      "over": true
+    },
+    {
+      "text": "AMP",
+      "at": [178.9, 79.5],
+      "cap": 1.9,
+      "over": true
+    },
+    {
+      "text": "LFO",
+      "at": [197.9, 79.5],
+      "cap": 1.9,
+      "over": true
+    },
+    {
+      "text": "Quantize",
+      "at": [121.9, 87.1],
+      "cap": 1.8,
+      "color": "$accent"
+    },
+    {
+      "text": "Assign",
+      "at": [140.9, 87.1],
+      "cap": 1.8,
+      "color": "$accent"
+    },
+    {
+      "text": "Delay",
+      "at": [159.9, 87.1],
+      "cap": 1.8,
+      "color": "$accent"
+    },
+    {
+      "text": "Reverb",
+      "at": [178.9, 87.1],
+      "cap": 1.8,
+      "color": "$accent"
+    },
+    {
+      "text": "Master",
+      "at": [197.9, 87.1],
+      "cap": 1.8,
+      "color": "$accent"
+    },
+    {
+      "text": "FUNC",
+      "at": [19.9, 90],
+      "cap": 1.9,
+      "over": true
+    },
+    {
+      "text": "Imp / Exp",
+      "at": [44.9, 97.7],
+      "cap": 1.8,
+      "color": "$accent"
+    },
+    {
+      "box": [41.75, 89.2, 1.6, 1.6],
+      "fill": "$ink",
+      "radius": 0.2,
+      "over": true
+    },
+    {
+      "box": [44.1, 89.2, 1.6, 1.6],
+      "fill": "$ink",
+      "radius": 0.2,
+      "over": true
+    },
+    {
+      "box": [46.45, 89.2, 1.6, 1.6],
+      "fill": "$ink",
+      "radius": 0.2,
+      "over": true
+    },
+    {
+      "text": "Save Proj",
+      "at": [60.9, 97.7],
+      "cap": 1.8,
+      "color": "$accent"
+    },
+    {
+      "ring": [60.9, 90],
+      "r": 1.7,
+      "weight": 0.7,
+      "over": true
+    },
+    {
+      "ring": [60.9, 90],
+      "r": 0.6,
+      "weight": "hair",
+      "over": true
+    },
+    {
+      "dial": [60.9, 90],
+      "r": 2.0,
+      "count": 8,
+      "length": 0.7,
+      "from": 0,
+      "to": 315,
+      "over": true
+    },
+    {
+      "text": "Direct",
+      "at": [76.9, 97.7],
+      "cap": 1.8,
+      "color": "$accent"
+    },
+    {
+      "line": [
+        [74.5, 89.1],
+        [74.5, 90.9]
+      ],
+      "weight": 0.5,
+      "over": true
+    },
+    {
+      "line": [
+        [75.7, 87.9],
+        [75.7, 92.1]
+      ],
+      "weight": 0.5,
+      "over": true
+    },
+    {
+      "line": [
+        [76.9, 88.8],
+        [76.9, 91.2]
+      ],
+      "weight": 0.5,
+      "over": true
+    },
+    {
+      "line": [
+        [78.1, 87.9],
+        [78.1, 92.1]
+      ],
+      "weight": 0.5,
+      "over": true
+    },
+    {
+      "line": [
+        [79.3, 89.1],
+        [79.3, 90.9]
+      ],
+      "weight": 0.5,
+      "over": true
+    },
+    {
+      "text": "Tap Tempo",
+      "at": [92.8, 97.7],
+      "cap": 1.8,
+      "color": "$accent"
+    },
+    {
+      "line": [
+        [90.4, 92],
+        [95.2, 92],
+        [93.5, 87.8],
+        [92.1, 87.8],
+        [90.4, 92]
+      ],
+      "weight": "rule",
+      "over": true
+    },
+    {
+      "line": [
+        [92.5, 91],
+        [95.5, 88.4]
+      ],
+      "weight": "rule",
+      "over": true
+    },
+    {
+      "text": "TRK",
+      "at": [19.9, 105.9],
+      "cap": 1.9,
+      "over": true
+    },
+    {
+      "text": "Chromatic",
+      "at": [19.9, 113.8],
+      "cap": 1.8,
+      "color": "$accent"
+    },
+    {
+      "ring": [47.9, 105.9],
+      "r": 2.1,
+      "weight": 0.6,
+      "over": true
+    },
+    {
+      "text": "Copy",
+      "at": [47.9, 113.8],
+      "cap": 1.8,
+      "color": "$accent"
+    },
+    {
+      "line": [
+        [67.4, 103.8],
+        [71.0, 105.9],
+        [67.4, 108.0],
+        [67.4, 103.8]
+      ],
+      "weight": 0.6,
+      "over": true
+    },
+    {
+      "text": "Clear",
+      "at": [68.9, 113.8],
+      "cap": 1.8,
+      "color": "$accent"
+    },
+    {
+      "box": [88.0, 104.0, 3.8, 3.8],
+      "radius": 0.6,
+      "weight": 0.6,
+      "over": true
+    },
+    {
+      "text": "Paste",
+      "at": [89.9, 113.8],
+      "cap": 1.8,
+      "color": "$accent"
+    },
+    {
+      "text": "PTN",
+      "at": [19.9, 135.5],
+      "cap": 1.9,
+      "over": true
+    },
+    {
+      "text": "Metronome",
+      "at": [19.9, 143.3],
+      "cap": 1.8,
+      "color": "$accent"
+    },
+    {
+      "text": "BANK",
+      "at": [19.9, 158],
+      "cap": 1.9,
+      "over": true
+    },
+    {
+      "text": "Mute Mode",
+      "at": [19.9, 165.8],
+      "cap": 1.8,
+      "color": "$accent"
+    },
+    {
+      "text": "YES",
+      "at": [121.9, 98],
+      "cap": 1.9,
+      "over": true
+    },
+    {
+      "text": "NO",
+      "at": [121.9, 114],
+      "cap": 1.9,
+      "over": true
+    },
+    {
+      "text": "PAGE",
+      "at": [194.9, 114],
+      "cap": 1.9,
+      "over": true
+    },
+    {
+      "line": [
+        [155.9, 99.1],
+        [153.9, 96.9],
+        [151.9, 99.1]
+      ],
+      "weight": 0.6,
+      "over": true
+    },
+    {
+      "line": [
+        [139.0, 112.0],
+        [136.8, 114.0],
+        [139.0, 116.0]
+      ],
+      "weight": 0.6,
+      "over": true
+    },
+    {
+      "line": [
+        [151.9, 112.9],
+        [153.9, 115.1],
+        [155.9, 112.9]
+      ],
+      "weight": 0.6,
+      "over": true
+    },
+    {
+      "line": [
+        [168.8, 116.0],
+        [171.0, 114.0],
+        [168.8, 112.0]
+      ],
+      "weight": 0.6,
+      "over": true
+    },
+    {
+      "text": "Save Ptn",
+      "at": [121.9, 105.8],
+      "cap": 1.8,
+      "color": "$accent"
+    },
+    {
+      "text": "Reload Ptn",
+      "at": [121.9, 121.8],
+      "cap": 1.8,
+      "color": "$accent",
+      "length": 13
+    },
+    {
+      "text": "Rtrg / Oct+",
+      "at": [153.9, 105.8],
+      "cap": 1.8,
+      "color": "$soft",
+      "length": 12
+    },
+    {
+      "text": "Rtrg / Oct−",
+      "at": [153.9, 121.8],
+      "cap": 1.8,
+      "color": "$soft",
+      "length": 12
+    },
+    {
+      "text": "µTime −",
+      "at": [137.9, 121.8],
+      "cap": 1.8,
+      "color": "$soft"
+    },
+    {
+      "text": "µTime +",
+      "at": [169.9, 121.8],
+      "cap": 1.8,
+      "color": "$soft"
+    },
+    {
+      "text": "Fill /",
+      "at": [193.9, 121.8],
+      "cap": 1.8,
+      "color": "$soft",
+      "align": "end",
+      "length": 5.4
+    },
+    {
+      "text": "Scale",
+      "at": [194.5, 121.8],
+      "cap": 1.8,
+      "color": "$accent",
+      "align": "start",
+      "length": 6.8
+    },
+    {
+      "text": "1:4",
+      "at": [185.8, 98.2],
+      "cap": 1.7
+    },
+    {
+      "text": "2:4",
+      "at": [191.9, 98.2],
+      "cap": 1.7
+    },
+    {
+      "text": "3:4",
+      "at": [197.9, 98.2],
+      "cap": 1.7
+    },
+    {
+      "text": "4:4",
+      "at": [203.9, 98.2],
+      "cap": 1.7
+    },
+    {
+      "text": "1",
+      "at": [47.9, 134.3],
+      "cap": 4.0,
+      "over": true,
+      "weight": 400
+    },
+    {
+      "line": [
+        [45.7, 139.1],
+        [50.1, 139.1]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "box": [41.65, 129.25, 12.5, 12.5],
+      "radius": 0.8,
+      "weight": 0.5,
+      "over": true
+    },
+    {
+      "text": "2",
+      "at": [68.9, 134.3],
+      "cap": 4.0,
+      "over": true,
+      "weight": 400
+    },
+    {
+      "line": [
+        [66.7, 139.1],
+        [71.1, 139.1]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "text": "3",
+      "at": [89.9, 134.3],
+      "cap": 4.0,
+      "over": true,
+      "weight": 400
+    },
+    {
+      "line": [
+        [87.7, 139.1],
+        [92.1, 139.1]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "text": "4",
+      "at": [110.9, 134.3],
+      "cap": 4.0,
+      "over": true,
+      "weight": 400
+    },
+    {
+      "line": [
+        [108.7, 139.1],
+        [113.1, 139.1]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "text": "5",
+      "at": [131.9, 134.3],
+      "cap": 4.0,
+      "over": true,
+      "weight": 400
+    },
+    {
+      "line": [
+        [129.7, 139.1],
+        [134.1, 139.1]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "box": [125.65, 129.25, 12.5, 12.5],
+      "radius": 0.8,
+      "weight": 0.5,
+      "over": true
+    },
+    {
+      "text": "6",
+      "at": [152.9, 134.3],
+      "cap": 4.0,
+      "over": true,
+      "weight": 400
+    },
+    {
+      "line": [
+        [150.7, 139.1],
+        [155.1, 139.1]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "text": "7",
+      "at": [174, 134.3],
+      "cap": 4.0,
+      "over": true,
+      "weight": 400
+    },
+    {
+      "line": [
+        [171.8, 139.1],
+        [176.2, 139.1]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "text": "8",
+      "at": [194.9, 134.3],
+      "cap": 4.0,
+      "over": true,
+      "weight": 400
+    },
+    {
+      "line": [
+        [192.7, 139.1],
+        [197.1, 139.1]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "text": "9",
+      "at": [47.9, 156.8],
+      "cap": 4.0,
+      "over": true,
+      "weight": 400
+    },
+    {
+      "line": [
+        [45.7, 161.6],
+        [50.1, 161.6]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "box": [41.65, 151.75, 12.5, 12.5],
+      "radius": 0.8,
+      "weight": 0.5,
+      "over": true
+    },
+    {
+      "text": "10",
+      "at": [68.9, 156.8],
+      "cap": 4.0,
+      "over": true,
+      "weight": 400
+    },
+    {
+      "line": [
+        [66.7, 161.6],
+        [71.1, 161.6]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "text": "11",
+      "at": [89.9, 156.8],
+      "cap": 4.0,
+      "over": true,
+      "weight": 400
+    },
+    {
+      "line": [
+        [87.7, 161.6],
+        [92.1, 161.6]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "text": "12",
+      "at": [110.9, 156.8],
+      "cap": 4.0,
+      "over": true,
+      "weight": 400
+    },
+    {
+      "line": [
+        [108.7, 161.6],
+        [113.1, 161.6]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "text": "13",
+      "at": [131.9, 156.8],
+      "cap": 4.0,
+      "over": true,
+      "weight": 400
+    },
+    {
+      "line": [
+        [129.7, 161.6],
+        [134.1, 161.6]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "box": [125.65, 151.75, 12.5, 12.5],
+      "radius": 0.8,
+      "weight": 0.5,
+      "over": true
+    },
+    {
+      "text": "14",
+      "at": [152.9, 156.8],
+      "cap": 4.0,
+      "over": true,
+      "weight": 400
+    },
+    {
+      "line": [
+        [150.7, 161.6],
+        [155.1, 161.6]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "text": "15",
+      "at": [174, 156.8],
+      "cap": 4.0,
+      "over": true,
+      "weight": 400
+    },
+    {
+      "line": [
+        [171.8, 161.6],
+        [176.2, 161.6]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "text": "16",
+      "at": [194.9, 156.8],
+      "cap": 4.0,
+      "over": true,
+      "weight": 400
+    },
+    {
+      "line": [
+        [192.7, 161.6],
+        [197.1, 161.6]
+      ],
+      "weight": 0.9,
+      "over": true
+    },
+    {
+      "text": "KICK",
+      "at": [47.9, 146.7],
+      "cap": 1.6,
+      "color": "$soft"
+    },
+    {
+      "text": "SNARE",
+      "at": [68.9, 146.7],
+      "cap": 1.6,
+      "color": "$soft"
+    },
+    {
+      "text": "TOM",
+      "at": [89.9, 146.7],
+      "cap": 1.6,
+      "color": "$soft"
+    },
+    {
+      "text": "CLAP",
+      "at": [110.9, 146.7],
+      "cap": 1.6,
+      "color": "$soft"
+    },
+    {
+      "text": "COWBELL",
+      "at": [131.9, 146.7],
+      "cap": 1.6,
+      "color": "$soft"
+    },
+    {
+      "text": "CLOSED HAT",
+      "at": [152.9, 146.7],
+      "cap": 1.6,
+      "color": "$soft"
+    },
+    {
+      "text": "OPEN HAT",
+      "at": [174, 146.7],
+      "cap": 1.6,
+      "color": "$soft"
+    },
+    {
+      "text": "CYMBAL",
+      "at": [194.9, 146.7],
+      "cap": 1.6,
+      "color": "$soft"
+    },
+    {
+      "text": "MIDI A",
+      "at": [47.9, 169.6],
+      "cap": 1.6,
+      "color": "$soft"
+    },
+    {
+      "text": "MIDI B",
+      "at": [68.9, 169.6],
+      "cap": 1.6,
+      "color": "$soft"
+    },
+    {
+      "text": "MIDI C",
+      "at": [89.9, 169.6],
+      "cap": 1.6,
+      "color": "$soft"
+    },
+    {
+      "text": "MIDI D",
+      "at": [110.9, 169.6],
+      "cap": 1.6,
+      "color": "$soft"
+    },
+    {
+      "text": "MIDI E",
+      "at": [131.9, 169.6],
+      "cap": 1.6,
+      "color": "$soft"
+    },
+    {
+      "text": "MIDI F",
+      "at": [152.9, 169.6],
+      "cap": 1.6,
+      "color": "$soft"
+    },
+    {
+      "text": "MIDI G",
+      "at": [174, 169.6],
+      "cap": 1.6,
+      "color": "$soft"
+    },
+    {
+      "text": "MIDI H",
+      "at": [194.9, 169.6],
+      "cap": 1.6,
+      "color": "$soft"
+    },
+    {
+      "line": [
+        [205, 135.5],
+        [208.6, 135.5],
+        [208.6, 149]
+      ],
+      "weight": "rule",
+      "color": "$accent"
+    },
+    {
+      "line": [
+        [208.6, 156.4],
+        [208.6, 158],
+        [205, 158]
+      ],
+      "weight": "rule",
+      "color": "$accent"
+    },
+    {
+      "text": "Quick",
+      "at": [209, 151.2],
+      "cap": 1.5,
+      "color": "$accent",
+      "length": 6.6
+    },
+    {
+      "text": "Mute",
+      "at": [209, 154.2],
+      "cap": 1.5,
+      "color": "$accent",
+      "length": 6
+    },
+    {
+      "text": "8 Voice Digital Drum Computer & Sampler",
+      "at": [68, 24.9],
+      "cap": 1.8,
+      "length": 55
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "sign": false,
+  "title": false,
+  "variants": {
+    "roland/tr-1000.right": {
+      "panel": "#7c7e84",
+      "ink": "#111214",
+      "finish": "powder",
+      "dark": "#111214"
+    }
+  },
+  "parts": [],
+  "print": [
+    {
+      "box": [238, 62, 48, 3],
+      "fill": "$dark",
+      "radius": 0.5
+    },
+    {
+      "box": [231, 68, 55, 3],
+      "fill": "$dark",
+      "radius": 0.5
+    },
+    {
+      "box": [224, 74, 62, 3],
+      "fill": "$dark",
+      "radius": 0.5
+    },
+    {
+      "box": [217, 80, 69, 3],
+      "fill": "$dark",
+      "radius": 0.5
+    },
+    {
+      "box": [210, 86, 76, 3],
+      "fill": "$dark",
+      "radius": 0.5
+    },
+    {
+      "box": [203, 92, 83, 3],
+      "fill": "$dark",
+      "radius": 0.5
+    }
+  ]
+}
