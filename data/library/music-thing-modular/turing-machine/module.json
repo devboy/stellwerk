@@ -2,9 +2,7 @@
   "id": "music-thing-modular/turing-machine",
   "manufacturer": "Music Thing Modular",
   "model": "Turing Machine",
-  "aliases": [
-    "Turing Machine Mk II"
-  ],
+  "aliases": ["Turing Machine Mk II", "Turing Mk2"],
   "variant": "aluminium",
   "hp": 10,
   "panelHeightMm": 128.5,

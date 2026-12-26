@@ -2,6 +2,7 @@
   "id": "erica-synths/fusion-delay-flanger-vintage-ensemble",
   "manufacturer": "Erica Synths",
   "model": "Fusion Delay/Flanger/Vintage Ensemble",
+  "aliases": ["Fusion Delay"],
   "variant": "",
   "hp": 20,
   "panelHeightMm": 128.5,

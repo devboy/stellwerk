@@ -2,6 +2,7 @@
   "id": "expert-sleepers/tiny-midi-breakout",
   "manufacturer": "Expert Sleepers",
   "model": "Tiny MIDI breakout",
+  "aliases": ["TMB", "Tiny MIDI breakout TMB"],
   "variant": "",
   "hp": 2,
   "panelHeightMm": 128.5,

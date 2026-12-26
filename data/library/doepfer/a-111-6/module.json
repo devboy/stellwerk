@@ -2,10 +2,7 @@
   "id": "doepfer/a-111-6",
   "manufacturer": "Doepfer",
   "model": "A-111-6",
-  "aliases": [
-    "A-111-6 Miniature Synthesizer Voice",
-    "A-111-6 Mini Synth"
-  ],
+  "aliases": ["A-111-6 Miniature Synthesizer Voice", "A-111-6 Mini Synth", "A-111-6V"],
   "variant": "",
   "hp": 10,
   "panelHeightMm": 128.5,

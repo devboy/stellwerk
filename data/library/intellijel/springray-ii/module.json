@@ -2,6 +2,7 @@
   "id": "intellijel/springray-ii",
   "manufacturer": "Intellijel",
   "model": "Springray II",
+  "aliases": ["Springray²", "Springray 2"],
   "variant": "",
   "hp": 10,
   "panelHeightMm": 128.5,

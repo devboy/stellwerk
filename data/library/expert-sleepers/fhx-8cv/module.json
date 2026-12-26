@@ -2,6 +2,7 @@
   "id": "expert-sleepers/fhx-8cv",
   "manufacturer": "Expert Sleepers",
   "model": "FHX-8CV",
+  "aliases": ["FHX-8CV Expander", "FHX-8CV Expander for FH-2"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

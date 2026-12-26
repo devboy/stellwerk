@@ -2,6 +2,7 @@
   "id": "pittsburgh-modular/oscillator",
   "manufacturer": "Pittsburgh Modular",
   "model": "Oscillator",
+  "aliases": ["Oscillator v1"],
   "variant": "",
   "hp": 8,
   "panelHeightMm": 128.5,

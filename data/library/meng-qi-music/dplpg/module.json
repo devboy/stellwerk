@@ -2,6 +2,7 @@
   "id": "meng-qi-music/dplpg",
   "manufacturer": "Meng Qi Music",
   "model": "DPLPG",
+  "aliases": ["Dual Passive Low Pass Gate"],
   "variant": "",
   "hp": 2,
   "panelHeightMm": 128.5,

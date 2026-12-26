@@ -2,6 +2,7 @@
   "id": "intellijel/rubicon-ii",
   "manufacturer": "Intellijel",
   "model": "Rubicon II",
+  "aliases": ["Rubicon 2"],
   "variant": "",
   "hp": 20,
   "panelHeightMm": 128.5,

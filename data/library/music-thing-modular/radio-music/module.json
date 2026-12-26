@@ -2,6 +2,7 @@
   "id": "music-thing-modular/radio-music",
   "manufacturer": "Music Thing Modular",
   "model": "Radio Music",
+  "aliases": ["Radio Music mk2"],
   "variant": "black",
   "hp": 4,
   "panelHeightMm": 128.5,

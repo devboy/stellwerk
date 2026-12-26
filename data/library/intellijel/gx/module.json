@@ -2,6 +2,7 @@
   "id": "intellijel/gx",
   "manufacturer": "Intellijel",
   "model": "Gx",
+  "aliases": ["Gate Expander"],
   "variant": "",
   "hp": 4,
   "panelHeightMm": 128.5,

@@ -2,6 +2,7 @@
   "id": "malekko-heavy-industry/performance-buffered-mult",
   "manufacturer": "Malekko Heavy Industry",
   "model": "Performance Buffered Mult",
+  "aliases": ["MLT"],
   "variant": "",
   "hp": 2,
   "panelHeightMm": 128.5,

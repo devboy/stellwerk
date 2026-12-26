@@ -2,6 +2,7 @@
   "id": "ohmforce/bohm",
   "manufacturer": "OhmForce",
   "model": "Bohm",
+  "aliases": ["böhm"],
   "variant": "",
   "hp": 18,
   "panelHeightMm": 128.5,

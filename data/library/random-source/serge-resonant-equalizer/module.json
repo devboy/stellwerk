@@ -2,10 +2,7 @@
   "id": "random-source/serge-resonant-equalizer",
   "manufacturer": "Random*Source",
   "model": "Serge Resonant Equalizer",
-  "aliases": [
-    "ResEQ",
-    "Serge Resonant EQ"
-  ],
+  "aliases": ["ResEQ", "Serge Resonant EQ", "Serge Resonant Equalizer (ResEQ)"],
   "variant": "",
   "hp": 18,
   "panelHeightMm": 128.5,

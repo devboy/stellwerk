@@ -2,10 +2,7 @@
   "id": "random-source/serge-variable-q-vcf",
   "manufacturer": "Random*Source",
   "model": "Serge Variable Q VCF",
-  "aliases": [
-    "VCFQ",
-    "VCFX"
-  ],
+  "aliases": ["VCFQ", "VCFX", "Serge Variable Resonance Filter", "Serge Variable Q VCF (VCFQ)"],
   "variant": "",
   "hp": 14,
   "panelHeightMm": 128.5,
