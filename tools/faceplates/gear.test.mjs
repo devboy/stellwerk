@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { compose } from './compose.mjs';
 import { descriptions } from './descriptions.mjs';
 import { gear, gearFaces } from './library.mjs';
+import { mirrored } from './mirrored.mjs';
 
 const devices = await gear(fileURLToPath(new URL('../../data/gear', import.meta.url))),
   described = await descriptions('gear');
@@ -31,4 +32,11 @@ test('the raised back has every jack straight above its place and its words the 
     }
     assert.ok(!/scale\(-1/.test(compose(raised.definition, raised.description, raised.look).svg));
   }
+});
+
+test('what is printed upside down on a back is upright once that is folded up', () => {
+  const [line] = mirrored({ print: [{ text: 'IN', at: [30, 8], align: 'start', rotate: 180 }] }, 100).print;
+  assert.deepEqual([line.at, line.rotate % 360, line.align], [[70, 8], 0, 'start']);
+  const [upright] = mirrored({ print: [{ text: 'IN', at: [30, 8], align: 'start' }] }, 100).print;
+  assert.deepEqual([upright.at, upright.rotate, upright.align], [[70, 8], undefined, 'end']);
 });

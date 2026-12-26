@@ -3,6 +3,7 @@ package contract
 import (
 	"io"
 
+	"github.com/devboy/stellwerk/internal/archive"
 	"github.com/devboy/stellwerk/internal/desk"
 	"github.com/devboy/stellwerk/internal/gear"
 	"github.com/devboy/stellwerk/internal/library"
@@ -221,6 +222,83 @@ type LinkedRack struct {
 // ArchiveUpload is a file with everything, as SaveEverything gives it.
 type ArchiveUpload struct {
 	Archive []byte `json:"archive" wire:"part,archive"`
+}
+
+// FileLook asks what a file with a rack or a desk holds: a .stellwerk file or a project file.
+type FileLook struct {
+	File []byte `json:"file" wire:"part,file"`
+	// Target names the rack to hold the file's against, for one that does not say which it is; "" finds it.
+	Target string `json:"target" wire:"part,target"`
+	// Member picks a rack of a file with a desk, which is then looked at like that of a file with one. "" for any other.
+	Member string `json:"member" wire:"part,member"`
+}
+
+// FileMember is a rack in a file with a desk.
+type FileMember struct {
+	// ID is what the desk of the file calls it, which means nothing here.
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
+// FileContent is what a file holds. A file with everything says only that.
+type FileContent struct {
+	Kind     archive.Kind      `json:"kind"`
+	Name     string            `json:"name"`
+	SavedAt  string            `json:"savedAt"`
+	Relation planning.Relation `json:"relation,omitempty"`
+	// Target is the rack here that the file's one meets.
+	Target string `json:"target,omitempty"`
+	// Taken is that rack as it would be after taking the file's.
+	Taken *project.Project `json:"taken,omitempty"`
+	// Replaced names the user's own modules that would change with it.
+	Replaced []string `json:"replaced"`
+	// Desk and Members are those of a file with a desk. Each rack is then looked at and opened by itself.
+	Desk    *desk.Desk   `json:"desk,omitempty"`
+	Members []FileMember `json:"members,omitempty"`
+}
+
+// DeskQuery names a desk that is kept.
+type DeskQuery struct {
+	Desk string `json:"desk"`
+}
+
+// FileOpen is how the rack of a file comes in.
+type FileOpen string
+
+const (
+	// OpenNew adds it as a rack of its own.
+	OpenNew FileOpen = "new"
+	// OpenVariation adds it as a variation of the target.
+	OpenVariation FileOpen = "variation"
+)
+
+func (FileOpen) Values() []FileOpen { return []FileOpen{OpenNew, OpenVariation} }
+
+type FileOpening struct {
+	Revision string   `json:"revision" wire:"revision"`
+	File     []byte   `json:"file" wire:"part,file"`
+	As       FileOpen `json:"as" wire:"part,as"`
+	Target   string   `json:"target" wire:"part,target"`
+	Member   string   `json:"member" wire:"part,member"`
+}
+
+// FileNote names the rack here that has what is in a file.
+type FileNote struct {
+	File   []byte `json:"file" wire:"part,file"`
+	Target string `json:"target" wire:"part,target"`
+	Member string `json:"member" wire:"part,member"`
+}
+
+// PassportStates are states of a rack as its passport notes them.
+type PassportStates struct {
+	States []string `json:"states"`
+}
+
+// PassportChange takes states out of a rack's passport, or puts them in again.
+type PassportChange struct {
+	Rack    string   `json:"rack,omitempty" wire:"rack"`
+	States  []string `json:"states"`
+	Present bool     `json:"present"`
 }
 
 // PageOrder is what the user decided about a share page.

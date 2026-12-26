@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Definition, Gear, Thing } from '../../generated/contracts.ts';
 import type { AnchorOutlines } from '../../hardware/controlOutline.ts';
 import { gearFace, type GearSide } from '../../hardware/gearFace.ts';
@@ -14,7 +13,8 @@ import {
 } from '../hardwareParts.ts';
 import type { ModuleKit } from '../moduleObject.ts';
 import { standard } from '../surfaceMaterial.ts';
-import { bodyGeometry, feetGeometry, putSide, standOf } from './body.ts';
+import { bodyGeometry, feetGeometry, geometryOf, putSide, shadeGeometry, standOf } from './body.ts';
+import { fieldOutline, filled, inField, patch } from './field.ts';
 
 export type GearValues = Thing['values'];
 
@@ -36,50 +36,70 @@ export type GearObject = {
   dispose(): void;
 };
 
-/** Where the picture of the side shows what lies at this height above it. */
-function printed(
-  width: number,
-  height: number,
-  areas: { x: number; y: number; z: number; width: number; height: number }[],
-) {
-  const pieces = areas.map(area => {
-    const piece = new THREE.PlaneGeometry(area.width, area.height).translate(area.x, area.y, area.z);
-    const position = piece.getAttribute('position'),
-      uv = piece.getAttribute('uv');
-    for (let index = 0; index < position.count; index += 1)
-      uv.setXY(index, position.getX(index) / width, 1 + position.getY(index) / height);
-    return piece;
-  });
-  const merged = mergeGeometries(pieces);
-  pieces.forEach(piece => piece.dispose());
-  return merged;
+/** Shade that is painted: black, as dark as each point says. */
+const SHADE = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false });
+
+/** Gives every point the place in the picture of the side that lies straight below it. */
+function printed(geometry: THREE.BufferGeometry, width: number, height: number) {
+  const position = geometry.getAttribute('position'),
+    uv = new Float32Array(position.count * 2);
+  for (let index = 0; index < position.count; index += 1)
+    uv.set([position.getX(index) / width, 1 + position.getY(index) / height], index * 2);
+  return geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
 }
+
+const rectangle = (left: number, bottom: number, right: number, top: number) => [
+  new THREE.Vector2(left, bottom),
+  new THREE.Vector2(right, bottom),
+  new THREE.Vector2(right, top),
+  new THREE.Vector2(left, top),
+];
 
 /** Builds a side by itself, which is also how the back is folded up. */
 export function buildGearSide(kit: ModuleKit, gear: Gear, side: GearSide, values: GearValues = {}): GearSideObject {
   const definition = gearFace(gear, side),
     { width, height } = panelSize(definition),
-    { edgeMm: edge = 0 } = gear.body;
-  const { parts, sites, outlines } = describePanelHardware(definition, { values });
-  const geometry = printed(width, height, [
-    {
-      x: width / 2,
-      y: -height / 2,
-      z: PANEL_SURFACE_Z + 0.06,
-      width: width - edge * 2,
-      height: height - edge * 2,
-    },
-    // The lettering on keys lies in the same picture.
-    ...keyTops(definition),
-  ]);
-  const face = new THREE.Mesh(geometry, kit.faceplates.material(definition, 1) ?? kit.surfaces.get('schematicFace'));
+    { edgeMm: edge = 0, recess } = gear.body,
+    built = describePanelHardware(definition, { values });
+  const whole = rectangle(0, -height, width, 0),
+    plain = rectangle(edge, edge - height, width - edge, -edge),
+    sunk = side === 'front' && recess?.sides.includes('front') ? recess : null,
+    surface = patch(),
+    at = PANEL_SURFACE_Z + 0.06;
+  if (sunk) {
+    const rim = fieldOutline(whole, sunk.marginMm, sunk.cornerMm ?? 0);
+    filled(surface, plain, at, rim);
+    filled(surface, rim, at - sunk.depthMm);
+  } else filled(surface, plain, at);
+  // The lettering on keys lies in the same picture.
+  for (const { x, y, z, width: across, height: along } of keyTops(definition))
+    filled(surface, rectangle(x - across / 2, y - along / 2, x + across / 2, y + along / 2), z);
+  const face = new THREE.Mesh(
+    printed(geometryOf(surface), width, height),
+    kit.faceplates.material(definition, 1) ?? kit.surfaces.get('schematicFace'),
+  );
   face.name = 'gear-face';
   face.receiveShadow = true;
   face.renderOrder = DRAW_ORDER.panel;
   const group = new THREE.Group();
   group.name = `gear-${side}`;
   group.add(face);
-  return { side, definition, group, parts, sites, outlines, dispose: () => geometry.dispose() };
+  /** What stands in a field stands on its floor. */
+  const lowered = (x: number, y: number) => (sunk && inField(whole, sunk, x, y) ? sunk.depthMm : 0);
+  return {
+    side,
+    definition,
+    group,
+    parts: built.parts.map(part => {
+      const [x, y, z] = part.position;
+      return { ...part, position: [x, y, z - lowered(x, y)] };
+    }),
+    sites: built.sites.map(site =>
+      site.kind === 'port' ? { ...site, seat: site.seat - lowered(site.x, site.y) } : site,
+    ),
+    outlines: built.outlines,
+    dispose: () => face.geometry.dispose(),
+  };
 }
 
 /** Builds a device from its few figures and its two sides. */
@@ -99,6 +119,12 @@ export function buildGearObject(kit: ModuleKit, gear: Gear, values: GearValues =
   at.forEach((matrix, index) => feet.setMatrixAt(index, matrix));
   feet.castShadow = feet.receiveShadow = true;
   object.add(shell, feet);
+  const shades = body.recess && new THREE.Mesh(shadeGeometry({ ...body, recess: body.recess }, stand), SHADE);
+  if (shades) {
+    shades.name = 'gear-shade';
+    shades.renderOrder = DRAW_ORDER.blank;
+    object.add(shades);
+  }
   const sides = (['top', 'back', ...(gear.front ? (['front'] as const) : [])] as const).map(side => {
     const built = buildGearSide(kit, gear, side, values);
     putSide(built.group, side, body, stand);
@@ -111,6 +137,7 @@ export function buildGearObject(kit: ModuleKit, gear: Gear, values: GearValues =
     dispose() {
       for (const side of sides) side.dispose();
       shell.geometry.dispose();
+      shades?.geometry.dispose();
       geometry.dispose();
       feet.dispose();
       paint.dispose();

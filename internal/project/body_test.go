@@ -92,3 +92,15 @@ func TestSkiffIsReadableFromItsDeckAndRows(t *testing.T) {
 		}
 	}
 }
+
+func TestAMeasuredCaseKeepsAnUprightRowFor3U(t *testing.T) {
+	c := Case{Banks: []Bank{{ID: "up"}, {ID: "low", TiltDeg: 45}},
+		Rows: []Row{{ID: "a", BankID: "up", Format: FormatIntellijel}, {ID: "b", BankID: "low"}}}
+	if validateBody(c) == nil {
+		t.Fatal("an upright part of 1U rows alone was accepted")
+	}
+	c.Rows = append(c.Rows, Row{ID: "c", BankID: "up"})
+	if err := validateBody(c); err != nil {
+		t.Fatal(err)
+	}
+}

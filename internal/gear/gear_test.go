@@ -44,8 +44,14 @@ func TestADeviceThatCannotBeIsRefused(t *testing.T) {
 		"a jack beside the back":        func(g *gear.Gear) { g.Back.Ports[0].YMM = 50 },
 		"a jack on two sides":           func(g *gear.Gear) { g.Top.Ports = g.Back.Ports[:1] },
 		"a socket there is none of":     func(g *gear.Gear) { g.Back.Ports[0].Socket = "scart" },
-		"a paint that is no colour":     func(g *gear.Gear) { g.Body.Color = "grey" },
-		"a pad without a size":          func(g *gear.Gear) { g.Top.Controls[8].Grip, g.Top.Controls[8].Keycap = "pad", nil },
+		"a field larger than its side": func(g *gear.Gear) {
+			g.Body.Recess = &gear.GearRecess{Sides: []gear.RecessSide{gear.RecessFront}, MarginMM: 22, DepthMM: 2}
+		},
+		"a field on the bottom": func(g *gear.Gear) {
+			g.Body.Recess = &gear.GearRecess{Sides: []gear.RecessSide{"bottom"}, MarginMM: 8, DepthMM: 2}
+		},
+		"a paint that is no colour": func(g *gear.Gear) { g.Body.Color = "grey" },
+		"a pad without a size":      func(g *gear.Gear) { g.Top.Controls[8].Grip, g.Top.Controls[8].Keycap = "pad", nil },
 	} {
 		g := octatrack(t)
 		change(&g)

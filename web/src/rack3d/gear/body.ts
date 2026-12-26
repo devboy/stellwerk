@@ -1,8 +1,11 @@
 import * as THREE from 'three';
-import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
-import type { GearBody } from '../../generated/contracts.ts';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import type { GearBody, GearRecess } from '../../generated/contracts.ts';
 import type { GearSide } from '../../hardware/gearFace.ts';
 import { PANEL_SURFACE_Z } from '../hardwareParts.ts';
+import { fieldOutline, filled, patch, shade, steps, triangle, type Patch } from './field.ts';
+
+type RecessSide = GearRecess['sides'][number];
 
 /** How far the feet stand in from the edges, and how wide they are. */
 const FOOT_INSET_MM = 22,
@@ -29,34 +32,169 @@ export function standOf(
   };
 }
 
-/** The case without its feet, every edge rounded. */
-export function bodyGeometry(body: GearBody, { topY, backZ }: GearStand): THREE.BufferGeometry {
-  const { widthMm, depthMm, heightMm, frontHeightMm = heightMm, edgeMm: edge = 0 } = body;
-  // Seen from its right side, the front to the left: extruded, that runs along the width.
-  const bottom = topY - heightMm,
-    front = -(backZ + depthMm),
-    back = -backZ;
-  const outline = new THREE.Shape([
-    new THREE.Vector2(front + edge, bottom + edge),
-    new THREE.Vector2(back - edge, bottom + edge),
-    new THREE.Vector2(back - edge, topY - edge),
-    new THREE.Vector2(front + edge, bottom + frontHeightMm - edge),
-  ]);
-  const extruded = new THREE.ExtrudeGeometry(outline, {
-    depth: widthMm - edge * 2,
-    bevelEnabled: edge > 0,
-    bevelSize: edge,
-    bevelThickness: edge,
-    bevelSegments: 4,
-  });
-  extruded.applyMatrix4(
-    new THREE.Matrix4()
-      .makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0))
-      .setPosition(edge - widthMm / 2, 0, 0),
+type Wall = 'left' | 'right' | 'top' | 'bottom' | 'front' | 'back';
+type Plane = { normal: THREE.Vector3; at: number };
+/** Pieces of the rounding of an edge. */
+const EDGE_STEPS = 4;
+
+function wallsOf({ widthMm, depthMm, heightMm }: GearBody, { topY, backZ, slope }: GearStand): Record<Wall, Plane> {
+  const up = new THREE.Vector3(0, Math.cos(slope), Math.sin(slope));
+  return {
+    left: { normal: new THREE.Vector3(-1, 0, 0), at: widthMm / 2 },
+    right: { normal: new THREE.Vector3(1, 0, 0), at: widthMm / 2 },
+    top: { normal: up, at: up.dot(new THREE.Vector3(0, topY, backZ)) },
+    bottom: { normal: new THREE.Vector3(0, -1, 0), at: heightMm - topY },
+    front: { normal: new THREE.Vector3(0, 0, 1), at: backZ + depthMm },
+    back: { normal: new THREE.Vector3(0, 0, -1), at: -backZ },
+  };
+}
+
+/** Where three walls meet once each has moved in by `inset`. */
+function meeting(walls: readonly Plane[], inset: number): THREE.Vector3 {
+  const [a, b, c] = walls.map(({ normal }) => normal) as [THREE.Vector3, THREE.Vector3, THREE.Vector3];
+  return new THREE.Vector3(...walls.map(({ at }) => at - inset)).applyMatrix3(
+    new THREE.Matrix3(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z).invert(),
   );
-  const rounded = toCreasedNormals(extruded, THREE.MathUtils.degToRad(40));
-  extruded.dispose();
-  return rounded;
+}
+
+const CORNERS = (['left', 'right'] as const).flatMap(x =>
+  (['top', 'bottom'] as const).flatMap(y => (['front', 'back'] as const).map(z => [x, y, z] as const)),
+);
+
+/** The plane of a wall that can have a field: x to the right as one looks at it, y up, z out of it. */
+export function wallFrame(wall: RecessSide, { widthMm, depthMm }: GearBody, { backZ }: GearStand): THREE.Matrix4 {
+  const right = wall === 'front' ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, wall === 'left' ? 1 : -1);
+  const out = new THREE.Vector3().crossVectors(right, THREE.Object3D.DEFAULT_UP);
+  return new THREE.Matrix4()
+    .makeBasis(right, THREE.Object3D.DEFAULT_UP, out)
+    .setPosition(out.clone().multiplyScalar(wall === 'front' ? backZ + depthMm : widthMm / 2));
+}
+
+/** A wall in its own plane, counterclockwise, moved in by `inset`. */
+export function wallOutline(wall: RecessSide, body: GearBody, stand: GearStand, inset = 0): THREE.Vector2[] {
+  const walls = wallsOf(body, stand),
+    into = wallFrame(wall, body, stand).invert();
+  const corners = CORNERS.filter(corner => (corner as readonly Wall[]).includes(wall)).map(corner => {
+    const { x, y } = meeting(
+      corner.map(name => walls[name]),
+      inset,
+    ).applyMatrix4(into);
+    return new THREE.Vector2(x, y);
+  });
+  const middle = corners.reduce((sum, at) => sum.add(at), new THREE.Vector2()).divideScalar(corners.length),
+    around = ({ x, y }: THREE.Vector2) => Math.atan2(y - middle.y, x - middle.x);
+  return corners.sort((a, b) => around(a) - around(b));
+}
+
+/** Directions on the rounding between two or three walls, each piece of it as a triangle. */
+function rounding(into: Patch, normals: readonly THREE.Vector3[], at: THREE.Vector3, edge: number) {
+  const [a, b, c] = normals as [THREE.Vector3, THREE.Vector3, THREE.Vector3];
+  const toward = (i: number, j: number) =>
+    new THREE.Vector3()
+      .addScaledVector(a, EDGE_STEPS - i - j)
+      .addScaledVector(b, i)
+      .addScaledVector(c, j)
+      .normalize();
+  const put = (...ways: THREE.Vector3[]) =>
+    triangle(
+      into,
+      ways.map(way => at.clone().addScaledVector(way, edge)),
+      ways,
+    );
+  for (let i = 0; i < EDGE_STEPS; i += 1)
+    for (let j = 0; i + j < EDGE_STEPS; j += 1) {
+      put(toward(i, j), toward(i + 1, j), toward(i, j + 1));
+      if (i + j < EDGE_STEPS - 1) put(toward(i + 1, j), toward(i + 1, j + 1), toward(i, j + 1));
+    }
+}
+
+/** The case without its feet: every edge rounded, and a field sunk into the walls that have one. */
+export function bodyGeometry(body: GearBody, stand: GearStand): THREE.BufferGeometry {
+  const { edgeMm: edge = 0, recess } = body,
+    walls = wallsOf(body, stand),
+    all = patch();
+  const corners = CORNERS.map(names => ({
+    names,
+    at: meeting(
+      names.map(name => walls[name]),
+      edge,
+    ),
+  }));
+  for (const name of Object.keys(walls) as Wall[]) {
+    if ((recess?.sides as readonly Wall[] | undefined)?.includes(name)) continue;
+    const { normal } = walls[name],
+      flat = [normal, normal, normal],
+      [a, b, c, d] = corners
+        .filter(({ names }) => (names as readonly Wall[]).includes(name))
+        .map(({ at }) => at.clone().addScaledVector(normal, edge)) as [
+        THREE.Vector3,
+        THREE.Vector3,
+        THREE.Vector3,
+        THREE.Vector3,
+      ];
+    // As they are listed, b and c lie across from each other.
+    triangle(all, [a, b, c], flat);
+    triangle(all, [b, d, c], flat);
+  }
+  for (const side of recess?.sides ?? []) {
+    const own = patch(),
+      rim = fieldOutline(wallOutline(side, body, stand), recess!.marginMm, recess!.cornerMm ?? 0);
+    filled(own, wallOutline(side, body, stand, edge), 0, rim);
+    filled(own, rim, -recess!.depthMm);
+    steps(own, rim, recess!.depthMm);
+    const placed = geometryOf(own).applyMatrix4(wallFrame(side, body, stand));
+    all.positions.push(...placed.getAttribute('position').array);
+    all.normals.push(...placed.getAttribute('normal').array);
+  }
+  if (edge) {
+    for (const { names, at } of corners)
+      rounding(
+        all,
+        names.map(name => walls[name].normal),
+        at,
+        edge,
+      );
+    corners.forEach((from, index) => {
+      for (const to of corners.slice(index + 1)) {
+        const shared = from.names.filter(name => (to.names as readonly Wall[]).includes(name));
+        if (shared.length !== 2) continue;
+        const [first, second] = shared.map(name => walls[name].normal) as [THREE.Vector3, THREE.Vector3];
+        const way = (step: number) =>
+          new THREE.Vector3()
+            .addScaledVector(first, EDGE_STEPS - step)
+            .addScaledVector(second, step)
+            .normalize();
+        for (let step = 0; step < EDGE_STEPS; step += 1) {
+          const [low, high] = [way(step), way(step + 1)],
+            on = (corner: THREE.Vector3, normal: THREE.Vector3) => corner.clone().addScaledVector(normal, edge);
+          triangle(all, [on(from.at, low), on(to.at, low), on(to.at, high)], [low, low, high]);
+          triangle(all, [on(from.at, low), on(to.at, high), on(from.at, high)], [low, high, high]);
+        }
+      }
+    });
+  }
+  return geometryOf(all);
+}
+
+export function geometryOf({ positions, normals }: Patch): THREE.BufferGeometry {
+  return new THREE.BufferGeometry()
+    .setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+    .setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+}
+
+/** The shade in the fields, which lies just above their floors and above what is printed there. */
+export function shadeGeometry(body: GearBody & { recess: GearRecess }, stand: GearStand): THREE.BufferGeometry {
+  const pieces = body.recess.sides.map(side => {
+    const { positions, colors } = shade(wallOutline(side, body, stand), body.recess);
+    return new THREE.BufferGeometry()
+      .setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+      .setAttribute('color', new THREE.Float32BufferAttribute(colors, 4))
+      .translate(0, 0, 0.12)
+      .applyMatrix4(wallFrame(side, body, stand));
+  });
+  const merged = mergeGeometries(pieces);
+  pieces.forEach(piece => piece.dispose());
+  return merged;
 }
 
 /** Where the four feet stand; they reach a little into the case. */

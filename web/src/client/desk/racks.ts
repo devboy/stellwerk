@@ -7,6 +7,7 @@ import { RACK_ID } from '../../planning/model/workspace.ts';
 import {
   createSession,
   START,
+  type About,
   type Change,
   type Document,
   type Histories,
@@ -57,19 +58,29 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
     onDesk.set(rack, key);
     hub.share(key, [key, rack, ...members.filter(member => member !== undefined && member !== rack)] as string[]);
   }
+  /** The desk is not there for this rack any more: from now on each of its racks undoes on its own. */
+  function leave(key: string) {
+    for (const [rack, desk] of onDesk) if (desk === key) onDesk.delete(rack);
+    hub.share(key, []);
+    tell();
+  }
   /** Looks for the desk of the rack at hand, and reads it if there is one. */
   async function findDesk() {
-    const rack = rackAtHand();
+    const rack = rackAtHand(),
+      before = onDesk.get(rack),
+      // One that is only now coming into being is not one that was taken away.
+      wasKept = !!deskDocuments.get(before ?? '')?.revision();
     try {
-      const found = (await desks.store.loadDesks()).desks.find(({ desk }) => desk.things.some(t => t.rack === rack));
-      if (!found) return;
-      const key = DESK + found.desk.id;
+      const found = (await desks.store.loadDesks()).desks.find(({ desk }) => desk.things.some(t => t.rack === rack)),
+        key = found && DESK + found.desk.id;
+      if (before !== undefined && before !== key && wasKept) leave(before);
+      if (!key) return;
       join(
         key,
         rack,
         found.desk.things.map(thing => thing.rack),
       );
-      await hub.open(key);
+      await (await hub.open(key))?.follow();
       tell();
     } catch (cause) {
       page.set({ error: cause instanceof Error ? cause.message : String(cause) });
@@ -163,7 +174,7 @@ export function createRacks(racks: Racks, histories: Histories, desks: DeskKeepi
       await hub.follow();
       await findDesk();
     },
-    commit: (change: Change, lead?: ReadonlySet<string>, named?: { title: string }) =>
+    commit: (change: Change, lead?: ReadonlySet<string>, named?: Omit<About, 'lead'>) =>
       hub.make(held => (held as Session).commit(change, lead, named)),
     applyBundle: (bundle: File, choices: ModuleChoice[], target: Project, matches: (stored: Project) => boolean) =>
       hub.make(held => (held as Session).applyBundle(bundle, choices, target, matches)),

@@ -44,14 +44,15 @@ export type MakersWord = { manufacturer: string; finish?: string; build?: CaseSp
 /** The rack keeps all of this, whatever its size; what holds at the size it has is read from it. */
 export function makersWord(value: Case): MakersWord | undefined {
   const { specification } = value;
-  if (!specification) return undefined;
+  if (!specification || isOwn(value)) return undefined;
   const { manufacturer, finish } = specification;
   return { manufacturer, finish, ...((!sizeOf(value) || makersFacts(value).model) && { build: specification }) };
 }
 
 /**
  * The maker's word on the case as it is after a change: its limits follow the size, while figures the user has given
- * stay; its name is gone while the case has rows it doesn't build.
+ * stay. While it has rows its maker doesn't build it is the user's own, under its own name if it has one; what the rack
+ * keeps of the maker stays with it unread.
  */
 function asMade(entry: LibraryCase, before: Case, after: Case): Case {
   let made = after;
@@ -60,12 +61,10 @@ function asMade(entry: LibraryCase, before: Case, after: Case): Case {
       { limits } = makersFacts(after);
     made = { ...rest, ...(limits && { limits }) };
   }
-  if (isOwn(made)) {
-    const { specification: _, ...rest } = made;
-    return { ...rest, body: entry.body, name: OWN_CASE };
-  }
+  if (isOwn(made)) return { ...made, body: entry.body, name: made.name === entry.name ? OWN_CASE : made.name };
   if (made.name !== OWN_CASE) return made;
-  return { ...made, name: entry.name, ...(entry.specification && { specification: entry.specification }) };
+  const { specification = entry.specification } = made;
+  return { ...made, name: entry.name, ...(specification && { specification }) };
 }
 
 /**

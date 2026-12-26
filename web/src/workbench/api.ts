@@ -42,13 +42,13 @@ export type CasePreview = {
   /** The case is being pulled wider or narrower, so only the case itself has to keep up. */ resizing: boolean;
 };
 
-/** What the user carries. Nothing of it is in the project until it is put down. */
-export type Hand =
+/** What the user carries of a rack. Nothing of it is in the project until it is put down. */
+export type RackHand =
   | { kind: 'empty' }
   | { kind: 'cable'; cable: CableInHand }
-  | { kind: 'modules'; modules: ModulesInHand; drop: DropPlan }
-  /** A thing of the desk that is being moved. */
-  | { kind: 'thing'; thing: string };
+  | { kind: 'modules'; modules: ModulesInHand; drop: DropPlan };
+/** What the user carries, which may also be a thing of the desk that is being moved. */
+export type Hand = RackHand | { kind: 'thing'; thing: string };
 
 export type ActionGroup = 'Cables' | 'Modules' | 'Look around' | 'Find' | 'Plan' | 'Share' | 'Studio';
 
@@ -110,6 +110,8 @@ export type Feature = {
   locked?: Locked | null;
   /** What is open that only the 3D view can show, as in "photo mode". */
   needs3D?: string;
+  /** Takes a file that was chosen or dropped, if it is one of its kind, and says whether it was. */
+  opens?(file: File): boolean | Promise<boolean>;
   /** What more there is to say about a cable that is pointed at. */
   cableFact?: (cableId: string) => string | undefined;
 };
@@ -121,7 +123,11 @@ export type Locked = {
 };
 
 /** What a change was, as in "Opened patch Night Shift". */
-export type ChangeAbout = { title: string };
+export type ChangeAbout = {
+  title: string;
+  /** The states a file brought to the rack's passport with this change; Undo takes them out again, Redo puts them back. */
+  arrived?: readonly string[];
+};
 
 export type Notice = { text: string; tone?: 'plain' | 'problem'; action?: { label: string; run(): void } };
 

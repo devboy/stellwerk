@@ -17,13 +17,14 @@ import (
 
 // The records.
 const (
-	rackRecord     = "rack"
-	versionRecords = "version/"
-	lockedRecord   = "locked"
-	listRecord     = "list"
-	previousRecord = "list.previous"
-	damagedRecord  = "list.damaged"
-	beforeRecord   = "before"
+	rackRecord      = "rack"
+	versionRecords  = "version/"
+	passportRecords = "passport/"
+	lockedRecord    = "locked"
+	listRecord      = "list"
+	previousRecord  = "list.previous"
+	damagedRecord   = "list.damaged"
+	beforeRecord    = "before"
 )
 
 // session is the store during one operation: what it writes is read back, and kept apart until it is done.
@@ -242,6 +243,15 @@ func (s *shelf) Salvage() (planning.PlanningWorkspace, error) {
 		return err != nil
 	})
 	return list.WithFound(readable), nil
+}
+
+func (s *shelf) Passport(id string) (planning.Passport, error) {
+	data, err := s.read(passportRecords + id)
+	return planning.ReadPassport(data), err
+}
+
+func (s *shelf) KeepPassport(id string, passport planning.Passport) error {
+	return s.write(passportRecords+id, passport)
 }
 
 func (s *shelf) SetAside(all planning.Everything) error { return s.write(beforeRecord, all) }

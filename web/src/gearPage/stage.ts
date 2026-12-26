@@ -6,7 +6,6 @@ import { buildGearObject, type GearValues } from '../rack3d/gear/object.ts';
 import { createHandShadow } from '../rack3d/hand/shadow.ts';
 import '../rack3d/normalDetail.ts';
 import { createPictureRenderer } from '../rack3d/pictureRenderer.ts';
-import { areaLight } from '../rack3d/areaLighting.ts';
 import { createDetailMeter } from '../rack3d/panelDetail.ts';
 import { createRoom } from '../rack3d/room.ts';
 import { createScreen } from '../rack3d/screen.ts';
@@ -53,6 +52,7 @@ export function openStage(host: HTMLElement, gear: Gear, values: GearValues, onR
   const room = createRoom(scene, renderer, pipeline, changed),
     // Nothing is ever in the hand here, but every material asks for its shadow.
     handShadow = createHandShadow(renderer);
+  handShadow.hold(null);
   const { widthMm, heightMm, depthMm } = gear.size,
     bounds = new THREE.Box3(
       new THREE.Vector3(-widthMm / 2, 0, -depthMm / 2),
@@ -96,7 +96,6 @@ export function openStage(host: HTMLElement, gear: Gear, values: GearValues, onR
     if (shadowsDue && room.collectShadowCasters()) room.lighting().markStale();
     shadowsDue = false;
     if (room.lighting().update()) left = Math.max(left, 1);
-    handShadow.draw(scene, areaLight.key[0]!);
     room.showRoom(true);
     picture.draw(scene, camera);
     pipeline.drew();

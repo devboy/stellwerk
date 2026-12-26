@@ -1,6 +1,9 @@
 package project
 
-import "math"
+import (
+	"math"
+	"slices"
+)
 
 // RowFormat is the panel height a row takes: 3U, or one of the two kinds of 1U, which don't fit each other's rows.
 type RowFormat string
@@ -34,4 +37,10 @@ func (d Definition) Format() RowFormat {
 		return FormatPulpLogic
 	}
 	return Format3U
+}
+
+// NeedsNewerFormat says whether an older Stellwerk can't read a rack in this case: it has 1U rows, or is a skiff. A
+// link and a file with such a rack say so, and an old version asks for a reload instead of calling them broken.
+func (c Case) NeedsNewerFormat() bool {
+	return c.Body == BodySkiff || slices.ContainsFunc(c.Rows, func(r Row) bool { return r.Format != Format3U })
 }

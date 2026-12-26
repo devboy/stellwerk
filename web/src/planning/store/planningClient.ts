@@ -1,5 +1,5 @@
 import { backend } from '../../backend';
-import type { Case, Choice, PlanningState, PlanningWorkspace, Project } from '../../generated/contracts';
+import type { Case, Choice, FileOpening, PlanningState, PlanningWorkspace, Project } from '../../generated/contracts';
 import { RACK_ID } from '../model/workspace';
 
 export type Revised = { workspace: PlanningWorkspace; etag: string };
@@ -26,6 +26,17 @@ export const emptyVersion = async (fromId: string, name: string, inCase: Case, e
 /** Saves the rack of a project file as a rack of its own, named like the project in it. */
 export const fileVersion = async (yaml: string, etag: string) =>
   revised(await backend().addVersion({ fromId: '', name: '', yaml, revision: etag }));
+
+/** What a file holds, and how its rack stands to those here; `target` names the rack to hold it against. */
+export const readFile = (file: File, target = '') => backend().readRackFile({ file, target, member: '' });
+/** Notes on a rack here that it has what is in the file, and gives the states that are new to it. */
+export const noteFile = async (file: File, target: string) =>
+  (await backend().noteRackFile({ file, target, member: '' })).states;
+export const restateRack = (id: string, states: readonly string[], present: boolean) =>
+  backend().restatePassport({ rack: rackOfVersion(id), states: [...states], present });
+/** Adds the rack of a file. */
+export const openedFile = async (file: File, as: FileOpening['as'], target: string, etag: string) =>
+  revised(await backend().openRackFile({ file, as, target, member: '', revision: etag }));
 
 /** Saves a new rack with the modules of a ModularGrid file, beside the library of a version. */
 export const importedVersion = async (

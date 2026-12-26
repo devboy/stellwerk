@@ -43,8 +43,7 @@ export function roomFor(project: Project, modules: ModulesInHand): Room {
   const least = Math.min(...rows.map((_, start) => missing(start)));
   if (least <= 0) return { room: true };
   const wanted = Math.max(...rows.map(row => row.capacityHp)) + least;
-  return {
-    room: false,
-    widerHp: wanted > TRAVEL_LIMITS.hp.max ? null : (COMMON_HP.find(hp => hp >= wanted) ?? wanted),
-  };
+  // Width alone can't help where no row of the case takes these modules.
+  const wider = rows.length && wanted <= TRAVEL_LIMITS.hp.max;
+  return { room: false, widerHp: wider ? (COMMON_HP.find(hp => hp >= wanted) ?? wanted) : null };
 }

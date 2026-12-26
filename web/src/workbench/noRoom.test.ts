@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import type { Project } from '../generated/contracts.ts';
+import { SHALLOW_FORMATS, type Project } from '../generated/contracts.ts';
 import { newInstance, type ModulesInHand } from '../model/moduleInHand.ts';
 import { patched } from '../model/testProject.ts';
 import { roomFor } from './noRoom.ts';
@@ -33,4 +33,13 @@ test('modules in the hand that were in the rack leave their places free', () => 
   const [project] = holding(8, 32);
   const carried: ModulesInHand = { ids: ['a'], leader: 'a', grip: null, added: [], formation: null, turned: false };
   assert.deepEqual(roomFor(project, carried), { room: true });
+});
+
+test('a case with no row of the module’s format offers no wider one', () => {
+  const [project, hand] = holding(8),
+    shallow = SHALLOW_FORMATS['1u-intellijel'].panelHeightMm;
+  const definitions = project.definitions.map(item =>
+    item.id === 'def-wide' ? { ...item, panelHeightMm: shallow } : item,
+  );
+  assert.deepEqual(roomFor({ ...project, definitions }, hand), { room: false, widerHp: null });
 });

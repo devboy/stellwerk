@@ -111,8 +111,9 @@ export function fitSourceContainRectMm(sourceSizePx: SizePx, envelopeMm: SizeMm)
   )
     return null;
   const scale = Math.min(envelopeMm.width / sourceSizePx.width, envelopeMm.height / sourceSizePx.height);
-  const width = sourceSizePx.width * scale,
-    height = sourceSizePx.height * scale;
+  // Rounded, the side that fits may come out a trace larger than the envelope, and would then count as outside of it.
+  const width = Math.min(envelopeMm.width, sourceSizePx.width * scale),
+    height = Math.min(envelopeMm.height, sourceSizePx.height * scale);
   return { x: (envelopeMm.width - width) / 2, y: (envelopeMm.height - height) / 2, width, height };
 }
 

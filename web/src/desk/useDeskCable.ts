@@ -17,6 +17,8 @@ type Options = {
   changeBoth(rack: (project: Project) => Project, ops: DeskOp[], title: string): Promise<boolean>;
   changeRack(work: (project: Project) => Project, title: string): Promise<boolean>;
   notify(text: string): void;
+  /** A cable between things went in. */
+  onPlugged(cableId: string): void;
 };
 
 /** What the rack's own hand does not know: the other end is on another thing, or a cable of the desk is out. */
@@ -36,6 +38,7 @@ export function useDeskCable({
   changeBoth,
   changeRack,
   notify,
+  onPlugged,
 }: Options) {
   const [away, setAway] = useState<Away | null>(null);
   const carried = hand.hand.kind === 'cable' ? hand.hand.cable : null;
@@ -103,9 +106,12 @@ export function useDeskCable({
           }
         : null;
     hand.putBack();
-    if (inRack && ops.length) await changeBoth(inRack, ops, title);
-    else if (inRack) await changeRack(inRack, title);
-    else await change(ops, title);
+    const done = await (inRack && ops.length
+      ? changeBoth(inRack, ops, title)
+      : inRack
+        ? changeRack(inRack, title)
+        : change(ops, title));
+    if (done && home === 'desk') onPlugged(id);
   }
 
   return {

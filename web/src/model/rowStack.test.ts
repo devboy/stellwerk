@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { Case } from '../generated/contracts.ts';
-import { asBuilt, caseWithoutRow, caseWithRow, sameCase, sizedCase, sizeOf } from './caseChange.ts';
+import { asBuilt, caseWithoutRow, caseWithRow, makersWord, sameCase, sizedCase, sizeOf } from './caseChange.ts';
 import { DOEPFER_CASE, FOLD_CASE, LAKE_BUILT } from './libraryCases.ts';
 
 const doepfer: Case = DOEPFER_CASE.taking({ ...LAKE_BUILT, specification: undefined });
@@ -27,7 +27,7 @@ test('a 1U row makes a maker’s case the user’s own, and taking it away gives
 
 test('a maker’s case loses the maker’s figures with a 1U row, and a folding case keeps its name', () => {
   const lake = caseWithRow(LAKE_BUILT, 0, '1u-intellijel');
-  assert.equal(lake.specification, undefined);
+  assert.equal(makersWord(lake), undefined);
   assert.equal(lake.limits, undefined);
   assert.equal(lake.body, 'lake');
   assert.deepEqual(asBuilt(lake).specification, LAKE_BUILT.specification);

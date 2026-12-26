@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { isKind } from '../../backend/errors';
 import { onSavedElsewhere } from '../../backend/windows';
-import type { Case, Choice, PlanningWorkspace, RackVersion } from '../../generated/contracts';
+import type { Case, Choice, FileOpening, PlanningWorkspace, RackVersion } from '../../generated/contracts';
 import {
   copyVersion,
   emptyVersion,
   fileVersion,
+  openedFile,
   importedVersion,
   linkedVersion,
   loadWorkspace,
@@ -33,6 +34,8 @@ export type PlanningStore = {
   adopt(link: string, name: string): Promise<string>;
   /** Saves the rack of a project file and gives it back as listed. */
   addFile(yaml: string): Promise<RackVersion>;
+  /** Adds the rack of a file, on its own or as a variation of the target, and gives it back as listed. */
+  receive(file: File, as: FileOpening['as'], target: string): Promise<RackVersion>;
   refresh(): Promise<void>;
   /** Brings back the last good list. */
   restore(): Promise<void>;
@@ -143,9 +146,14 @@ export function usePlanningWorkspace(): PlanningStore {
     async (yaml: string) => (await save(({ etag }) => fileVersion(yaml, etag))).workspace.versions.at(-1)!,
     [save],
   );
+  const receive = useCallback(
+    async (file: File, as: FileOpening['as'], target: string) =>
+      (await save(({ etag }) => openedFile(file, as, target, etag))).workspace.versions.at(-1)!,
+    [save],
+  );
   const workspace = revised?.workspace ?? null;
   return useMemo(
-    () => ({ workspace, problem, change, copy, empty, imported, adopt, addFile, refresh, restore }),
-    [workspace, problem, change, copy, empty, imported, adopt, addFile, refresh, restore],
+    () => ({ workspace, problem, change, copy, empty, imported, adopt, addFile, receive, refresh, restore }),
+    [workspace, problem, change, copy, empty, imported, adopt, addFile, receive, refresh, restore],
   );
 }
