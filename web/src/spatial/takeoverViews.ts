@@ -14,9 +14,13 @@ import { createDirector, type Director } from './motion/director.ts';
 import { createMovableRack, type MovableRack } from './movableRack.ts';
 import { createSignalView } from './signal/signalView.ts';
 import type { SignalWorld } from './signal/signalWorld.ts';
-import { NOTHING_NEW, type Progress, type RackAtHome, type ViewKit } from './takeoverView.ts';
+import { NOTHING_NEW, type Progress, type RackAtHome, type TakeoverView, type ViewKit } from './takeoverView.ts';
 
 type Fold = { to: 'plan' | 'rack'; view: FlatView; arrived(at: 'plan' | 'rack'): void };
+
+/** Everything that takes the rack over. A test goes into focus from each of them, so a new one has to be named here. */
+export const TAKEOVERS = ['signal', 'flat', 'homecoming'] as const;
+export type Takeover = (typeof TAKEOVERS)[number];
 
 /**
  * The views that take the rack over: the signal world and the fold into the flat view, only one of them at a time, and
@@ -31,6 +35,12 @@ export type TakeoverViews = {
   signalWorld: SignalWorld;
   /** Enters the signal world or goes back to the rack, from wherever the movement is right now. */
   enterSignal(open: boolean, animated: boolean): void;
+  /** While aside, an open view leaves the rack and the camera to somebody else; afterwards it takes the rack again. */
+  standAside(aside: boolean, animated: boolean): void;
+  /** Whether a view is open that has the rack, or gets it back. */
+  waits(): boolean;
+  /** Where a view is taking the camera, or null while none does. */
+  heading(): CameraPose | null;
   fold(to: 'plan' | 'rack', view: FlatView, arrived: (at: 'plan' | 'rack') => void): boolean;
   /** Whether anything is, or is about to be, away from its place in the rack. */
   active(): boolean;
@@ -88,8 +98,9 @@ export function createTakeoverViews({
         return pose;
       },
     });
-  const views = [signal, flat],
-    homecoming = createHomecoming(kit);
+  const homecoming = createHomecoming(kit),
+    // By name, so that a new one can't be missing from the list; homecoming ends by itself and is not among them.
+    views: Record<Exclude<Takeover, 'homecoming'>, TakeoverView> = { signal, flat };
   let wished = false,
     waiting: Fold | null = null,
     listener: ((at: Nameplates) => void) | null = null;
@@ -105,7 +116,7 @@ export function createTakeoverViews({
     unread = null;
     return lastRead;
   };
-  const on = () => views.find(view => view.active());
+  const on = () => Object.values(views).find(view => view.active());
   const foldNow = ({ to, view, arrived }: Fold) => {
     const home = flat.active() ? null : takeOver();
     const there = (at: 'plan' | 'rack') => {
@@ -142,6 +153,12 @@ export function createTakeoverViews({
       if (!open) signal.leave(animated);
       else if (!flat.active()) signal.enter(signal.active() ? null : takeOver(), animated);
     },
+    standAside(aside, animated) {
+      if (aside) signal.standAside(animated);
+      else if (signal.aside()) signal.comeBack(signal.active() ? null : takeOver(), animated);
+    },
+    waits: () => wished,
+    heading: signal.heading,
     fold(to, view, arrived) {
       const fold = { to, view, arrived },
         ends = signal.active() || homecoming.active();
@@ -170,7 +187,7 @@ export function createTakeoverViews({
       const view = on();
       // Somebody may have asked before there was anything to show.
       if (view) view.refresh(takeOver()!, animated);
-      else if (wished) takeovers.enterSignal(true, animated);
+      else if (wished && !signal.aside()) takeovers.enterSignal(true, animated);
       else if (!director.busy() || homecoming.active()) {
         rack.settle();
         homecoming.begin(project, animated);
