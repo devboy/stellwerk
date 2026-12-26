@@ -70,26 +70,57 @@ test('a thing turns about the middle of its outline, which lands at its place', 
 const case104 = rect(625, 433),
   box = { width: 340, depth: 184 };
 
-test('a new thing goes right of the case, then left, then behind or in front', () => {
-  const standing = [cornersOf(case104)],
-    large = { width: 600, depth: 300 };
-  const place = () => {
-    const next = freePlace(large, standing)!;
-    assert.ok(standing.every(other => fits(outlineAt(large, next), other)));
-    standing.push(outlineAt(large, next));
-    return next;
-  };
-  const [first, second, third, fourth] = [place(), place(), place(), place()];
-  assert.ok(first.x > case104.maxX && first.x % 25 === 0 && first.z % 25 === 0);
-  assert.ok(second.x > first.x);
-  // The largest desk has no room for a third one on the right, and none for a second one on the left.
-  assert.ok(third.x < case104.minX);
-  assert.ok(fourth.z < case104.minZ || fourth.z > case104.maxZ);
+const rackAt = (at: Rect) => ({ outline: cornersOf(at), tall: true });
+/** Puts things on the desk one after the other, each where it is offered a place. */
+function putAll(sizes: readonly { width: number; depth: number; tall?: boolean }[]) {
+  const standing = [rackAt(case104)];
+  return sizes.map(size => {
+    const place = freePlace(size, !!size.tall, standing)!,
+      outline = outlineAt(size, place);
+    assert.ok(standing.every(other => fits(outline, other.outline)));
+    assert.ok(place.x % 25 === 0 && place.z % 25 === 0);
+    standing.push({ outline, tall: !!size.tall });
+    return rectAround(outline);
+  });
+}
+
+test('gear stands beside the case in two rows, and small boxes fill the gaps', () => {
+  const [octatrack, rytm, xone, thru, boum] = putAll([
+    box,
+    { width: 385, depth: 225 },
+    { width: 190, depth: 314 },
+    { width: 101, depth: 47 },
+    { width: 145, depth: 150 },
+  ]) as [Rect, Rect, Rect, Rect, Rect];
+  assert.ok(octatrack.minX > case104.maxX && case104.maxZ - octatrack.maxZ < 25);
+  // The second one stands behind the first, with room for its plugs, and not behind the case.
+  assert.ok(rytm.maxZ <= octatrack.minZ - 70 && rytm.minX > case104.maxX);
+  assert.ok(xone.minX > rytm.maxX);
+  assert.ok(thru.maxZ <= xone.minZ - 70 && thru.maxX <= xone.maxX);
+  const all = [octatrack, rytm, xone, thru, boum];
+  assert.ok(Math.max(...all.map(({ maxX }) => maxX)) < 1200, 'the line is as long as with one row');
+  assert.ok(all.every(({ minX }) => minX > case104.maxX));
 });
 
-test('a desk with no room left offers no place', () => {
-  const full = [cornersOf(case104), cornersOf(rect(3200, 1400, 0, 900))];
-  assert.equal(freePlace({ width: 1800, depth: 1300 }, full), null);
+test('a second rack stands in line with the first and hides nothing', () => {
+  const [small, rack] = putAll([box, { width: 625, depth: 433, tall: true }]) as [Rect, Rect];
+  assert.ok(case104.maxZ - rack.maxZ < 25);
+  assert.ok(rack.maxX < case104.minX || rack.minX > small.maxX);
+});
+
+test('what stands where the user put it stays out of the way of the rule', () => {
+  const askew = outlineAt(box, { x: 600, z: 100, turn: 2 }),
+    place = freePlace(box, false, [rackAt(case104), { outline: askew, tall: false }])!;
+  assert.ok(fits(outlineAt(box, place), askew, 25));
+});
+
+test('where the rows are full there is still a place, until the desk has none', () => {
+  const large = { width: 1400, depth: 400 },
+    beside = [rect(900, 400, -800), rect(1000, 400, 850)].map(at => ({ outline: cornersOf(at), tall: false })),
+    place = freePlace(large, false, [rackAt(case104), ...beside])!;
+  assert.ok(place.z > case104.maxZ);
+  const full = [rackAt(case104), { outline: cornersOf(rect(3200, 1400, 0, 900)), tall: false }];
+  assert.equal(freePlace({ width: 1800, depth: 1300 }, false, full), null);
 });
 
 test('one thing gets the desk it always had', () => {
