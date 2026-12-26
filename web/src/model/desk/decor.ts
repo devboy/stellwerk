@@ -1,5 +1,6 @@
 /** Where speakers, lamp, plants and what else decorates the desk go, so that they are never in the way of a thing. */
 import { DESK_GRID, type StudioThing } from '../../generated/contracts.ts';
+import { legSpots, railFront } from './deskFrame.ts';
 import { fits } from './fit.ts';
 import { cornersOf, rectAround, type Point, type Rect } from './outline.ts';
 
@@ -19,8 +20,11 @@ const ON_FLOOR = { beside: 220, z: 300 };
  */
 const CACTUS = { x: 640, z: 120, width: 90 },
   HEADPHONES = { x: -520, z: 360, width: 260 };
-/** Under the desk, right of the middle. */
-const SUBWOOFER = { x: 520, z: 190 };
+/** The ten-inch subwoofer, by its maker's data sheet. */
+export const SUBWOOFER = { width: 479, height: 341, depth: 310 };
+/** Under the desk, right of where the feet and the chair are. */
+const SUBWOOFER_X = 520,
+  AIR = 50;
 
 export type DecorPlace = Point & { onDesk: boolean };
 
@@ -129,10 +133,12 @@ export function smallThings(
   };
 }
 
-export const subwooferPlace = (desk: Rect, centre = 0): Point => ({
-  x: centre + SUBWOOFER.x,
-  z: desk.minZ + SUBWOOFER.z,
-});
+/** Behind it the low rail of the frame stays free, and it stays within the legs on a narrow desk. */
+export const subwooferPlace = (desk: Rect, centre = 0): Point => {
+  const within = legSpots(desk).map(({ x }) => x),
+    most = Math.max(...within) - SUBWOOFER.width / 2 - AIR - 25;
+  return { x: Math.min(centre + SUBWOOFER_X, most), z: desk.minZ + railFront + AIR + SUBWOOFER.depth / 2 };
+};
 
 /** What a desk keeps about them, as places in millimetres of its top; `origin` is where the desk counts from. */
 export function studioSet(studio: readonly StudioThing[] | undefined, origin: Point = { x: 0, z: 0 }): StudioSet {
