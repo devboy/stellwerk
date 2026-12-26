@@ -1,0 +1,1206 @@
+{
+  "variants": {
+    "elektron/model-samples.top": {
+      "panel": "#d6d6d3",
+      "ink": "#242628",
+      "soft": "#6a6c6e",
+      "lip": "#a9a9a6",
+      "emboss": "#8d8e8d",
+      "legend": "#f2f2ee",
+      "lamp": "#2d2a2a",
+      "finish": "powder"
+    }
+  },
+  "title": false,
+  "sign": false,
+  "type": {
+    "all": {
+      "weight": 640
+    }
+  },
+  "parts": [
+    {
+      "match": ["*"],
+      "unnamed": true
+    }
+  ],
+  "leds": [
+    {
+      "x": 112.1,
+      "y": 46.6,
+      "w": 3.4,
+      "h": 3.4,
+      "color": "$lamp"
+    },
+    {
+      "x": 143.2,
+      "y": 46.6,
+      "w": 3.4,
+      "h": 3.4,
+      "color": "$lamp"
+    },
+    {
+      "x": 174.4,
+      "y": 46.6,
+      "w": 3.4,
+      "h": 3.4,
+      "color": "$lamp"
+    },
+    {
+      "x": 205.6,
+      "y": 46.6,
+      "w": 3.4,
+      "h": 3.4,
+      "color": "$lamp"
+    },
+    {
+      "x": 112.1,
+      "y": 77.6,
+      "w": 3.4,
+      "h": 3.4,
+      "color": "$lamp"
+    },
+    {
+      "x": 143.2,
+      "y": 77.6,
+      "w": 3.4,
+      "h": 3.4,
+      "color": "$lamp"
+    },
+    {
+      "x": 174.4,
+      "y": 77.6,
+      "w": 3.4,
+      "h": 3.4,
+      "color": "$lamp"
+    },
+    {
+      "x": 205.6,
+      "y": 77.6,
+      "w": 3.4,
+      "h": 3.4,
+      "color": "$lamp"
+    },
+    {
+      "x": 112.1,
+      "y": 108.7,
+      "w": 3.4,
+      "h": 3.4,
+      "color": "$lamp"
+    },
+    {
+      "x": 143.2,
+      "y": 108.7,
+      "w": 3.4,
+      "h": 3.4,
+      "color": "$lamp"
+    },
+    {
+      "x": 174.4,
+      "y": 108.7,
+      "w": 3.4,
+      "h": 3.4,
+      "color": "$lamp"
+    },
+    {
+      "x": 205.6,
+      "y": 108.7,
+      "w": 3.4,
+      "h": 3.4,
+      "color": "$lamp"
+    },
+    {
+      "x": 240.7,
+      "y": 129.1,
+      "w": 3.4,
+      "h": 3.4,
+      "color": "$lamp"
+    },
+    {
+      "x": 245.5,
+      "y": 129.1,
+      "w": 3.4,
+      "h": 3.4,
+      "color": "$lamp"
+    },
+    {
+      "x": 250.3,
+      "y": 129.1,
+      "w": 3.4,
+      "h": 3.4,
+      "color": "$lamp"
+    },
+    {
+      "x": 255.1,
+      "y": 129.1,
+      "w": 3.4,
+      "h": 3.4,
+      "color": "$lamp"
+    }
+  ],
+  "print": [
+    {
+      "line": [
+        [10.9, 48],
+        [10.9, 37.7],
+        [259.2, 37.7],
+        [259.2, 169.2],
+        [10.9, 169.2],
+        [10.9, 48]
+      ],
+      "radius": 8,
+      "color": "$lip",
+      "weight": "frame"
+    },
+    {
+      "text": "Elektron",
+      "at": [226.0, 19.0],
+      "cap": 3.6,
+      "color": "$emboss",
+      "length": 26
+    },
+    {
+      "text": "Model:Samples",
+      "at": [54.9, 68.0],
+      "cap": 2.8,
+      "color": "$ink",
+      "length": 24,
+      "weight": 700
+    },
+    {
+      "text": "LEVEL / DATA",
+      "at": [21.4, 58.2],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 12.4
+    },
+    {
+      "text": "TRIG /",
+      "at": [18.8, 61.6],
+      "cap": 1.5,
+      "color": "$soft",
+      "length": 5
+    },
+    {
+      "text": "PAN",
+      "at": [24.7, 61.6],
+      "cap": 1.5,
+      "color": "$soft",
+      "length": 3.6
+    },
+    {
+      "line": [
+        [22.9, 62.4],
+        [26.5, 62.4]
+      ],
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "text": "PITCH",
+      "at": [123.0, 58.2],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 5.2
+    },
+    {
+      "text": "DECAY",
+      "at": [154.2, 58.2],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 5.2
+    },
+    {
+      "text": "SAMPLE START",
+      "at": [185.4, 58.2],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 12.6
+    },
+    {
+      "text": "SAMPLE LENGTH",
+      "at": [216.6, 58.2],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 13.7
+    },
+    {
+      "text": "CUTOFF",
+      "at": [123.0, 89.3],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 6.3
+    },
+    {
+      "text": "RESONANCE",
+      "at": [154.2, 89.3],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 9.5
+    },
+    {
+      "text": "DELAY SEND",
+      "at": [185.4, 89.3],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 10.5
+    },
+    {
+      "text": "REVERB SEND",
+      "at": [216.6, 89.3],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 11.6
+    },
+    {
+      "text": "LFO SPEED",
+      "at": [123.0, 120.3],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 9.5
+    },
+    {
+      "text": "VOLUME + DIST",
+      "at": [154.2, 120.3],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 13.7
+    },
+    {
+      "text": "SWING",
+      "at": [181.3, 120.3],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 6.2
+    },
+    {
+      "text": "/ NUDGE",
+      "at": [188.9, 120.3],
+      "cap": 1.6,
+      "color": "$soft",
+      "length": 7.4
+    },
+    {
+      "text": "CHANCE",
+      "at": [213.0, 120.3],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 7.6
+    },
+    {
+      "text": "/ COND",
+      "at": [220.8, 120.3],
+      "cap": 1.6,
+      "color": "$soft",
+      "length": 6.4
+    },
+    {
+      "text": "MAIN VOLUME",
+      "at": [247.9, 58.2],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 11.8
+    },
+    {
+      "text": "REVERB SIZE",
+      "at": [247.9, 89.3],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 11.2
+    },
+    {
+      "text": "REV TONE",
+      "at": [247.9, 92.2],
+      "cap": 1.5,
+      "color": "$soft",
+      "length": 8.0
+    },
+    {
+      "line": [
+        [243.9, 93.0],
+        [251.9, 93.0]
+      ],
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "text": "DELAY TIME",
+      "at": [247.9, 120.3],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 10.4
+    },
+    {
+      "text": "DEL FEEDBACK",
+      "at": [247.9, 123.2],
+      "cap": 1.5,
+      "color": "$soft",
+      "length": 12.0
+    },
+    {
+      "line": [
+        [241.9, 124.0],
+        [253.9, 124.0]
+      ],
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "arc": [237.3, 46.4],
+      "r": 1.5,
+      "from": 35,
+      "to": 325,
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [237.3, 44.2],
+        [237.3, 46.2]
+      ],
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "text": "PAD MENU",
+      "at": [18.9, 89.2],
+      "cap": 1.5,
+      "color": "$soft",
+      "length": 8.0
+    },
+    {
+      "line": [
+        [14.9, 90.0],
+        [22.9, 90.0]
+      ],
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "text": "TEMP SAVE",
+      "at": [43.0, 89.2],
+      "cap": 1.5,
+      "color": "$soft",
+      "length": 9.0
+    },
+    {
+      "line": [
+        [38.5, 90.0],
+        [47.5, 90.0]
+      ],
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "text": "TAP BPM",
+      "at": [67.0, 89.2],
+      "cap": 1.5,
+      "color": "$soft",
+      "length": 7.0
+    },
+    {
+      "line": [
+        [63.5, 90.0],
+        [70.5, 90.0]
+      ],
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "text": "COPY",
+      "at": [18.9, 109.3],
+      "cap": 1.5,
+      "color": "$soft",
+      "length": 4.0
+    },
+    {
+      "line": [
+        [16.9, 110.1],
+        [20.9, 110.1]
+      ],
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "text": "CLEAR",
+      "at": [43.0, 109.3],
+      "cap": 1.5,
+      "color": "$soft",
+      "length": 5.0
+    },
+    {
+      "line": [
+        [40.5, 110.1],
+        [45.5, 110.1]
+      ],
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "text": "PASTE",
+      "at": [67.0, 109.3],
+      "cap": 1.5,
+      "color": "$soft",
+      "length": 5.0
+    },
+    {
+      "line": [
+        [64.5, 110.1],
+        [69.5, 110.1]
+      ],
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "text": "SWING ALL",
+      "at": [91.0, 57.3],
+      "cap": 1.5,
+      "color": "$soft",
+      "length": 9.0
+    },
+    {
+      "line": [
+        [86.5, 58.1],
+        [95.5, 58.1]
+      ],
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "text": "QUANTIZE",
+      "at": [91.0, 78.0],
+      "cap": 1.5,
+      "color": "$soft",
+      "length": 8.0
+    },
+    {
+      "line": [
+        [87.0, 78.8],
+        [95.0, 78.8]
+      ],
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "text": "CLICK",
+      "at": [91.0, 98.7],
+      "cap": 1.5,
+      "color": "$soft",
+      "length": 5.0
+    },
+    {
+      "line": [
+        [88.5, 99.5],
+        [93.5, 99.5]
+      ],
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "text": "LFO SETUP",
+      "at": [91.0, 119.4],
+      "cap": 1.5,
+      "color": "$soft",
+      "length": 9.0
+    },
+    {
+      "line": [
+        [86.5, 120.2],
+        [95.5, 120.2]
+      ],
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "text": "RETRIG MENU",
+      "at": [63.8, 129.3],
+      "cap": 1.5,
+      "color": "$soft",
+      "length": 11.0
+    },
+    {
+      "line": [
+        [58.3, 130.1],
+        [69.3, 130.1]
+      ],
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "text": "RELOAD PTN",
+      "at": [22.1, 149.6],
+      "cap": 1.5,
+      "color": "$soft",
+      "length": 10.0
+    },
+    {
+      "line": [
+        [17.1, 150.4],
+        [27.1, 150.4]
+      ],
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "text": "CTRL ALL /",
+      "at": [59.1, 149.6],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 9.4
+    },
+    {
+      "text": "TRK MENU",
+      "at": [68.9, 149.6],
+      "cap": 1.6,
+      "color": "$soft",
+      "length": 8.6
+    },
+    {
+      "line": [
+        [64.6, 150.4],
+        [73.2, 150.4]
+      ],
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "text": "BANK A /",
+      "at": [88.2, 149.6],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 8.4
+    },
+    {
+      "text": "MUTE",
+      "at": [95.6, 149.6],
+      "cap": 1.6,
+      "color": "$soft",
+      "length": 4.8
+    },
+    {
+      "line": [
+        [93.2, 150.4],
+        [98.0, 150.4]
+      ],
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "text": "BANK B /",
+      "at": [114.4, 149.6],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 8.4
+    },
+    {
+      "text": "MUTE",
+      "at": [121.8, 149.6],
+      "cap": 1.6,
+      "color": "$soft",
+      "length": 4.8
+    },
+    {
+      "line": [
+        [119.4, 150.4],
+        [124.2, 150.4]
+      ],
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "text": "BANK C /",
+      "at": [140.5, 149.6],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 8.4
+    },
+    {
+      "text": "MUTE",
+      "at": [147.9, 149.6],
+      "cap": 1.6,
+      "color": "$soft",
+      "length": 4.8
+    },
+    {
+      "line": [
+        [145.5, 150.4],
+        [150.3, 150.4]
+      ],
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "text": "BANK D /",
+      "at": [166.7, 149.6],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 8.4
+    },
+    {
+      "text": "MUTE",
+      "at": [174.1, 149.6],
+      "cap": 1.6,
+      "color": "$soft",
+      "length": 4.8
+    },
+    {
+      "line": [
+        [171.7, 150.4],
+        [176.5, 150.4]
+      ],
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "text": "BANK E /",
+      "at": [192.8, 149.6],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 8.4
+    },
+    {
+      "text": "MUTE",
+      "at": [200.2, 149.6],
+      "cap": 1.6,
+      "color": "$soft",
+      "length": 4.8
+    },
+    {
+      "line": [
+        [197.8, 150.4],
+        [202.6, 150.4]
+      ],
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "text": "BANK F /",
+      "at": [219.0, 149.6],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 8.4
+    },
+    {
+      "text": "MUTE",
+      "at": [226.4, 149.6],
+      "cap": 1.6,
+      "color": "$soft",
+      "length": 4.8
+    },
+    {
+      "line": [
+        [224.0, 150.4],
+        [228.8, 150.4]
+      ],
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "text": "1:4",
+      "at": [240.7, 132.7],
+      "cap": 1.4,
+      "color": "$ink",
+      "length": 2.6
+    },
+    {
+      "text": "2:4",
+      "at": [245.5, 132.7],
+      "cap": 1.4,
+      "color": "$ink",
+      "length": 2.6
+    },
+    {
+      "text": "3:4",
+      "at": [250.3, 132.7],
+      "cap": 1.4,
+      "color": "$ink",
+      "length": 2.6
+    },
+    {
+      "text": "4:4",
+      "at": [255.1, 132.7],
+      "cap": 1.4,
+      "color": "$ink",
+      "length": 2.6
+    },
+    {
+      "text": "FILL /",
+      "at": [244.8, 149.6],
+      "cap": 1.6,
+      "color": "$ink",
+      "length": 4.8
+    },
+    {
+      "text": "SCALE",
+      "at": [250.7, 149.6],
+      "cap": 1.6,
+      "color": "$soft",
+      "length": 5.4
+    },
+    {
+      "line": [
+        [248.0, 150.4],
+        [253.4, 150.4]
+      ],
+      "color": "$soft",
+      "weight": "hair"
+    },
+    {
+      "line": [
+        [21.1, 82.6],
+        [21.1, 79.6],
+        [16.5, 79.6]
+      ],
+      "color": "$legend",
+      "weight": "rule",
+      "over": true,
+      "arrow": "end",
+      "headStyle": "open"
+    },
+    {
+      "ring": [43.0, 80.9],
+      "r": 1.7,
+      "weight": "rule",
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "line": [
+        [44.8, 80.9],
+        [45.8, 80.9]
+      ],
+      "color": "$legend",
+      "weight": "frame",
+      "over": true
+    },
+    {
+      "line": [
+        [44.3, 82.2],
+        [45.0, 82.9]
+      ],
+      "color": "$legend",
+      "weight": "frame",
+      "over": true
+    },
+    {
+      "line": [
+        [43.0, 82.7],
+        [43.0, 83.7]
+      ],
+      "color": "$legend",
+      "weight": "frame",
+      "over": true
+    },
+    {
+      "line": [
+        [41.7, 82.2],
+        [41.0, 82.9]
+      ],
+      "color": "$legend",
+      "weight": "frame",
+      "over": true
+    },
+    {
+      "line": [
+        [41.2, 80.9],
+        [40.2, 80.9]
+      ],
+      "color": "$legend",
+      "weight": "frame",
+      "over": true
+    },
+    {
+      "line": [
+        [41.7, 79.6],
+        [41.0, 78.9]
+      ],
+      "color": "$legend",
+      "weight": "frame",
+      "over": true
+    },
+    {
+      "line": [
+        [43.0, 79.1],
+        [43.0, 78.1]
+      ],
+      "color": "$legend",
+      "weight": "frame",
+      "over": true
+    },
+    {
+      "line": [
+        [44.3, 79.6],
+        [45.0, 78.9]
+      ],
+      "color": "$legend",
+      "weight": "frame",
+      "over": true
+    },
+    {
+      "line": [
+        [64.2, 83.7],
+        [65.8, 78.1],
+        [68.2, 78.1],
+        [69.8, 83.7],
+        [64.2, 83.7]
+      ],
+      "color": "$legend",
+      "weight": "rule",
+      "over": true
+    },
+    {
+      "line": [
+        [67.0, 82.1],
+        [69.8, 78.3]
+      ],
+      "color": "$legend",
+      "weight": "rule",
+      "over": true
+    },
+    {
+      "ring": [18.9, 101.0],
+      "r": 2.1,
+      "color": "$legend",
+      "weight": "rule",
+      "over": true
+    },
+    {
+      "line": [
+        [41.5, 98.8],
+        [45.2, 101.0],
+        [41.5, 103.2],
+        [41.5, 98.8]
+      ],
+      "color": "$legend",
+      "weight": "rule",
+      "over": true
+    },
+    {
+      "line": [
+        [65.1, 99.1],
+        [68.9, 99.1],
+        [68.9, 102.9],
+        [65.1, 102.9],
+        [65.1, 99.1]
+      ],
+      "color": "$legend",
+      "weight": "rule",
+      "over": true
+    },
+    {
+      "line": [
+        [87.6, 48.9],
+        [88.7, 47.9],
+        [89.8, 50.6],
+        [91.0, 46.3],
+        [92.2, 50.9],
+        [93.3, 48.0],
+        [94.4, 48.9]
+      ],
+      "color": "$legend",
+      "weight": "rule",
+      "over": true
+    },
+    {
+      "arc": [91.0, 69.6],
+      "r": 2.6,
+      "from": 50,
+      "to": 340,
+      "arrow": "end",
+      "headStyle": "open",
+      "color": "$legend",
+      "weight": "rule",
+      "over": true
+    },
+    {
+      "line": [
+        [88.4, 88.9],
+        [93.6, 88.9]
+      ],
+      "color": "$legend",
+      "weight": "rule",
+      "over": true,
+      "arrow": "end",
+      "headStyle": "open"
+    },
+    {
+      "line": [
+        [93.6, 91.7],
+        [88.4, 91.7]
+      ],
+      "color": "$legend",
+      "weight": "rule",
+      "over": true,
+      "arrow": "end",
+      "headStyle": "open"
+    },
+    {
+      "icon": "sine",
+      "at": [91.0, 111.0],
+      "size": 5,
+      "color": "$legend",
+      "over": true
+    },
+    {
+      "text": "FUNC",
+      "at": [22.1, 121.0],
+      "cap": 2.0,
+      "color": "$legend",
+      "over": true,
+      "length": 6.4
+    },
+    {
+      "text": "RETRIG",
+      "at": [63.8, 121.0],
+      "cap": 2.0,
+      "color": "$legend",
+      "over": true,
+      "length": 9.6
+    },
+    {
+      "text": "PATTERN",
+      "at": [22.1, 141.0],
+      "cap": 2.0,
+      "color": "$legend",
+      "over": true,
+      "length": 11.2
+    },
+    {
+      "text": "TRACK",
+      "at": [63.8, 141.0],
+      "cap": 2.0,
+      "color": "$legend",
+      "over": true,
+      "length": 8.0
+    },
+    {
+      "text": "PAGE",
+      "at": [247.9, 141.0],
+      "cap": 2.0,
+      "color": "$legend",
+      "over": true,
+      "length": 6.4
+    },
+    {
+      "line": [
+        [18.900000000000002, 122.9],
+        [25.3, 122.9]
+      ],
+      "color": "$legend",
+      "weight": "hair",
+      "over": true
+    },
+    {
+      "text": "T1",
+      "at": [91.0, 137.8],
+      "cap": 2.6,
+      "color": "$legend",
+      "over": true,
+      "length": 4
+    },
+    {
+      "text": "T2",
+      "at": [117.2, 137.8],
+      "cap": 2.6,
+      "color": "$legend",
+      "over": true,
+      "length": 4
+    },
+    {
+      "text": "T3",
+      "at": [143.3, 137.8],
+      "cap": 2.6,
+      "color": "$legend",
+      "over": true,
+      "length": 4
+    },
+    {
+      "text": "T4",
+      "at": [169.5, 137.8],
+      "cap": 2.6,
+      "color": "$legend",
+      "over": true,
+      "length": 4
+    },
+    {
+      "text": "T5",
+      "at": [195.6, 137.8],
+      "cap": 2.6,
+      "color": "$legend",
+      "over": true,
+      "length": 4
+    },
+    {
+      "text": "T6",
+      "at": [221.8, 137.8],
+      "cap": 2.6,
+      "color": "$legend",
+      "over": true,
+      "length": 4
+    },
+    {
+      "text": "1",
+      "at": [18.9, 161.0],
+      "cap": 2.3,
+      "color": "$legend",
+      "over": true,
+      "length": 1.6
+    },
+    {
+      "line": [
+        [17.299999999999997, 163.1],
+        [20.5, 163.1]
+      ],
+      "color": "$legend",
+      "weight": "hair",
+      "over": true
+    },
+    {
+      "text": "2",
+      "at": [34.4, 161.0],
+      "cap": 2.3,
+      "color": "$legend",
+      "over": true,
+      "length": 1.6
+    },
+    {
+      "text": "3",
+      "at": [49.9, 161.0],
+      "cap": 2.3,
+      "color": "$legend",
+      "over": true,
+      "length": 1.6
+    },
+    {
+      "text": "4",
+      "at": [65.4, 161.0],
+      "cap": 2.3,
+      "color": "$legend",
+      "over": true,
+      "length": 1.6
+    },
+    {
+      "text": "5",
+      "at": [80.9, 161.0],
+      "cap": 2.3,
+      "color": "$legend",
+      "over": true,
+      "length": 1.6
+    },
+    {
+      "line": [
+        [79.30000000000001, 163.1],
+        [82.5, 163.1]
+      ],
+      "color": "$legend",
+      "weight": "hair",
+      "over": true
+    },
+    {
+      "text": "6",
+      "at": [96.3, 161.0],
+      "cap": 2.3,
+      "color": "$legend",
+      "over": true,
+      "length": 1.6
+    },
+    {
+      "text": "7",
+      "at": [111.8, 161.0],
+      "cap": 2.3,
+      "color": "$legend",
+      "over": true,
+      "length": 1.6
+    },
+    {
+      "text": "8",
+      "at": [127.3, 161.0],
+      "cap": 2.3,
+      "color": "$legend",
+      "over": true,
+      "length": 1.6
+    },
+    {
+      "text": "9",
+      "at": [142.8, 161.0],
+      "cap": 2.3,
+      "color": "$legend",
+      "over": true,
+      "length": 1.6
+    },
+    {
+      "line": [
+        [141.20000000000002, 163.1],
+        [144.4, 163.1]
+      ],
+      "color": "$legend",
+      "weight": "hair",
+      "over": true
+    },
+    {
+      "text": "10",
+      "at": [158.3, 161.0],
+      "cap": 2.3,
+      "color": "$legend",
+      "over": true,
+      "length": 3.2
+    },
+    {
+      "text": "11",
+      "at": [173.7, 161.0],
+      "cap": 2.3,
+      "color": "$legend",
+      "over": true,
+      "length": 3.2
+    },
+    {
+      "text": "12",
+      "at": [189.2, 161.0],
+      "cap": 2.3,
+      "color": "$legend",
+      "over": true,
+      "length": 3.2
+    },
+    {
+      "text": "13",
+      "at": [204.7, 161.0],
+      "cap": 2.3,
+      "color": "$legend",
+      "over": true,
+      "length": 3.2
+    },
+    {
+      "line": [
+        [203.1, 163.1],
+        [206.29999999999998, 163.1]
+      ],
+      "color": "$legend",
+      "weight": "hair",
+      "over": true
+    },
+    {
+      "text": "14",
+      "at": [220.1, 161.0],
+      "cap": 2.3,
+      "color": "$legend",
+      "over": true,
+      "length": 3.2
+    },
+    {
+      "text": "15",
+      "at": [235.6, 161.0],
+      "cap": 2.3,
+      "color": "$legend",
+      "over": true,
+      "length": 3.2
+    },
+    {
+      "text": "16",
+      "at": [251.1, 161.0],
+      "cap": 2.3,
+      "color": "$legend",
+      "over": true,
+      "length": 3.2
+    }
+  ]
+}
