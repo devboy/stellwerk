@@ -173,6 +173,17 @@
       "diameterMm": 9.1,
       "nutColor": "#c4202c",
       "nut": "slotted"
+    },
+    {
+      "id": "usbHost",
+      "label": "USB host",
+      "xMm": 25.5,
+      "yMm": 17,
+      "direction": "both",
+      "signal": "USB",
+      "diameterMm": 13,
+      "socket": "usb-a",
+      "turnDeg": 90
     }
   ],
   "controls": [

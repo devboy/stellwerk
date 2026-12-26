@@ -4,7 +4,6 @@
    "panel": "#222328",
    "ink": "#ecedf0",
    "dark": "#0b0c0e",
-   "socket": "#2c2e33",
    "white": "#e9e9e4",
    "metal": "#b9bcc0",
    "finish": "brushed"
@@ -127,46 +126,6 @@
    ],
    "cap": 3,
    "length": 6
-  },
-  {
-   "dot": [
-    17.6,
-    104.8
-   ],
-   "r": 9.6,
-   "color": "$socket"
-  },
-  {
-   "ring": [
-    17.6,
-    104.8
-   ],
-   "r": 7.4,
-   "color": "$dark"
-  },
-  {
-   "dot": [
-    13.4,
-    101.6
-   ],
-   "r": 1.1,
-   "color": "$metal"
-  },
-  {
-   "dot": [
-    21.8,
-    101.6
-   ],
-   "r": 1.1,
-   "color": "$metal"
-  },
-  {
-   "dot": [
-    17.6,
-    111
-   ],
-   "r": 1.1,
-   "color": "$metal"
   },
   {
    "dial": [

@@ -12,7 +12,6 @@
       "blue": "#232a55",
       "white": "#d9d6cc",
       "metal": "#a9abae",
-      "hole": "#0c0c0d",
       "finish": "satin"
     },
     "pulp-logic/usb-power-breakout/black-on-silver": {
@@ -27,7 +26,6 @@
       "blue": "#232a55",
       "white": "#d9d6cc",
       "metal": "#a9abae",
-      "hole": "#0c0c0d",
       "finish": "satin"
     },
     "pulp-logic/usb-power-breakout/silver": {
@@ -42,7 +40,6 @@
       "blue": "#232a55",
       "white": "#d9d6cc",
       "metal": "#a9abae",
-      "hole": "#0c0c0d",
       "finish": "brushed"
     }
   },
@@ -63,7 +60,7 @@
     ],
     "cap": 0.8
   },
-  "parts": [],
+  "parts": [{ "match": "jack:usb*", "unnamed": true }],
   "print": [
     {
       "shape": [
@@ -229,28 +226,6 @@
       ],
       "fill": "$metal",
       "radius": 0.8,
-      "free": true
-    },
-    {
-      "box": [
-        8.3,
-        13.8,
-        14,
-        5.6
-      ],
-      "fill": "$hole",
-      "radius": 0.4,
-      "free": true
-    },
-    {
-      "box": [
-        8.3,
-        23.2,
-        14,
-        5.6
-      ],
-      "fill": "$hole",
-      "radius": 0.4,
       "free": true
     }
   ]

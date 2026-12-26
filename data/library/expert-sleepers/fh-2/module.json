@@ -144,6 +144,28 @@
       "nut": "hex",
       "sleeveColor": "#d9dbe0",
       "turnDeg": 8
+    },
+    {
+      "id": "usbHost",
+      "label": "USB host",
+      "xMm": 8.4,
+      "yMm": 44.1,
+      "direction": "both",
+      "signal": "USB",
+      "diameterMm": 14.6,
+      "socket": "usb-a",
+      "turnDeg": 270
+    },
+    {
+      "id": "usb",
+      "label": "USB",
+      "xMm": 5.9,
+      "yMm": 58.15,
+      "direction": "both",
+      "signal": "USB",
+      "diameterMm": 9.6,
+      "socket": "usb-c",
+      "turnDeg": 90
     }
   ],
   "controls": [

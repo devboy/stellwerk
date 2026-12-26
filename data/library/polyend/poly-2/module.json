@@ -261,6 +261,29 @@
       "diameterMm": 7.7,
       "nut": "round",
       "nutColor": "#17171a"
+    },
+    {
+      "id": "usbHost",
+      "label": "USB host",
+      "xMm": 35.1,
+      "yMm": 110.4,
+      "direction": "both",
+      "signal": "USB",
+      "diameterMm": 13,
+      "socket": "usb-a",
+      "turnDeg": 90,
+      "color": "#3a3d40"
+    },
+    {
+      "id": "usb",
+      "label": "USB",
+      "xMm": 47.6,
+      "yMm": 111,
+      "direction": "both",
+      "signal": "USB",
+      "diameterMm": 10.6,
+      "socket": "usb-b",
+      "color": "#3a3d40"
     }
   ],
   "controls": [

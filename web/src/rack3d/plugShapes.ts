@@ -11,8 +11,14 @@ const KINDS: Readonly<Record<string, PlugKind>> = {
   xlr: 'xlr',
   din: 'din',
   'din-ring': 'din',
+  'usb-a': 'usb',
   'usb-b': 'usb',
   'usb-c': 'usb',
+  'usb-mini': 'usb',
+  'usb-micro': 'usb',
+  // Their plugs are small moulded ones too.
+  hdmi: 'usb',
+  toslink: 'usb',
 };
 /** The plug that goes into a socket as a port names it; null for the 3.5 mm one. */
 export const plugKind = (socket = ''): PlugKind | null => KINDS[socket] ?? null;

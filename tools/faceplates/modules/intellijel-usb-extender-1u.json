@@ -5,9 +5,7 @@
       "ink": "#1d1e2b",
       "paper": "#f4f4f2",
       "red": "#a3122c",
-      "finish": "brushed",
-      "metal": "#a9a9a4",
-      "hole": "#121216"
+      "finish": "brushed"
     }
   },
   "title": {
@@ -33,27 +31,6 @@
   "name": "",
   "maker": "",
   "print": [
-    {
-      "box": [
-        3.52,
-        15.55,
-        3.11,
-        8.13
-      ],
-      "fill": "$metal",
-      "radius": 0.6,
-      "free": true
-    },
-    {
-      "box": [
-        4.08,
-        16.16,
-        1.9,
-        6.91
-      ],
-      "fill": "$hole",
-      "radius": 0.5,
-      "free": true
-    }
+    
   ]
 }

@@ -403,66 +403,8 @@
    "fill": "$ink",
    "radius": 0.4
   },
-  {
-   "box": [
-    70.7,
-    34.3,
-    3.4,
-    9
-   ],
-   "fill": "$screw",
-   "radius": 1.6
-  },
-  {
-   "box": [
-    71.6,
-    35.3,
-    1.6,
-    7
-   ],
-   "fill": "$hole",
-   "radius": 0.8
-  },
-  {
-   "box": [
-    64,
-    48.7,
-    10,
-    10.2
-   ],
-   "fill": "$hole",
-   "radius": 0.5
-  },
-  {
-   "box": [
-    66,
-    50.8,
-    5.6,
-    6
-   ],
-   "fill": "$screw",
-   "radius": 0.8
-  },
-  {
-   "box": [
-    64,
-    64.2,
-    10,
-    10
-   ],
-   "fill": "$hole",
-   "radius": 0.5
-  },
-  {
-   "box": [
-    65,
-    65.4,
-    7.4,
-    7
-   ],
-   "fill": "$white",
-   "radius": 0.8
-  }
+  { "socket": "toslink", "at": [69, 53.8], "width": 10, "turn": 90 },
+  { "socket": "toslink", "at": [68.9, 69.2], "width": 10, "color": "$white", "turn": 90 }
  ],
  "type": {
   "all": {

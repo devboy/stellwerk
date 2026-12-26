@@ -118,6 +118,17 @@
       "diameterMm": 9.1,
       "nutColor": "#151517",
       "nut": "slotted"
+    },
+    {
+      "id": "usb",
+      "label": "USB",
+      "xMm": 22.35,
+      "yMm": 15.3,
+      "direction": "both",
+      "signal": "USB",
+      "diameterMm": 11.8,
+      "socket": "usb-b",
+      "color": "#3a3d40"
     }
   ],
   "controls": [

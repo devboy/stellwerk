@@ -237,6 +237,28 @@
       "direction": "out",
       "signal": "clock",
       "diameterMm": 7.4
+    },
+    {
+      "id": "usb",
+      "label": "USB device",
+      "xMm": 10.7,
+      "yMm": 70.3,
+      "direction": "both",
+      "signal": "USB",
+      "diameterMm": 12,
+      "socket": "usb-b",
+      "color": "#3a3d40"
+    },
+    {
+      "id": "usbHost",
+      "label": "USB host",
+      "xMm": 11.4,
+      "yMm": 84.2,
+      "direction": "both",
+      "signal": "USB",
+      "diameterMm": 13.2,
+      "socket": "usb-a",
+      "color": "#c9731f"
     }
   ],
   "controls": [
