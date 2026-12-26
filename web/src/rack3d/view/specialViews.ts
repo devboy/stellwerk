@@ -7,6 +7,7 @@ import type { Camera, Size } from '../../rack2d/camera.ts';
 import type { SceneProps } from '../../views/scene.ts';
 import type { LitScene } from '../attention.ts';
 import type { CableLayer } from '../cableLayer.ts';
+import type { CloseShot } from '../cameraLimits.ts';
 import type { CameraPose, CameraRig } from '../cameraRig.ts';
 import type { ExternalGear } from '../externalGear.ts';
 import type { HardwareBatches } from '../hardwareBatches.ts';
@@ -47,7 +48,7 @@ export type ViewCamera = {
   /** How much space a view takes beyond the rack. */
   bounds(): THREE.Box3 | null;
   /** Where to look from at a module brought close, if it can be. */
-  closeUp(instanceId: string, animated: boolean): CameraPose | null;
+  closeUp(instanceId: string, animated: boolean): CloseShot | null;
   /** Where to look from at what a search found. */
   found(): CameraPose | null;
 };

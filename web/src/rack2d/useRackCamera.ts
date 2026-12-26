@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExter
 import { frame, heldBack, type Bounds, type Camera, type Insets, type Size } from './camera';
 import { cameraFraming, coveredStage, openBelow } from './cameraFraming';
 import { CameraStore } from './cameraStore';
+import type { FlatStage } from './focusStage';
 import type { CameraRequest } from '../views/scene';
 import type { RackLayout } from './rackLayout';
 import { useCameraRequests } from './useCameraRequests';
@@ -35,7 +36,7 @@ export function useRackCamera(
   layout: RackLayout,
   projectName: string,
   animated: boolean,
-  stageOf: (view: Size) => { id: string; bounds: Bounds } | null,
+  stageOf: (view: Size) => FlatStage | null,
   focusedId: string | null,
   request?: CameraRequest,
 ): RackCamera {
@@ -51,6 +52,17 @@ export function useRackCamera(
   const beforeFocus = useRef(lastView?.beforeFocus ?? null),
     focusedNow = useRef(lastView?.focusedId ?? null);
   const framing = cameraFraming(store, canvas, latest, animated);
+  const stageNow = useRef(stageOf);
+  stageNow.current = stageOf;
+  /** Holds the camera to the module in focus, if there is one. Returns the camera that shows it. */
+  const holdFocus = () => {
+    const { view } = store.stage,
+      stage = focusedNow.current ? stageNow.current(view) : null,
+      // The stage of the focus is composed as a whole, wherever in the rack its module is.
+      shot = stage && { camera: frame(stage.bounds, view, NO_INSETS), face: stage.places.get(stage.id)! };
+    store.setFocus(shot);
+    return shot && shot.camera;
+  };
 
   useLayoutEffect(() => {
     const element = canvas.current!;
@@ -65,9 +77,11 @@ export function useRackCamera(
         resized = windowNow !== windowSize,
         before = resized ? store.limits : null;
       store.setStage({ content: latest.current.content, view: size });
+      const resizedFocus = resized && store.stage.focus ? holdFocus() : null;
       // A bar that comes or goes above the canvas must not move the rack on screen.
       const still = { ...camera, x: camera.x + corner.left - box.left, y: camera.y + corner.top - box.top };
-      if (resized && fitted.current && sameCamera(fitted.current, camera))
+      if (resizedFocus) store.jumpTo(resizedFocus);
+      else if (resized && fitted.current && sameCamera(fitted.current, camera))
         store.jumpTo((fitted.current = framing.whole()));
       else if (before) store.jumpTo(heldBack(still, store.limits, camera, before));
       else if (box.left !== corner.left || box.top !== corner.top) store.jumpTo(still);
@@ -80,7 +94,12 @@ export function useRackCamera(
     if (known && known.size.width === corner.width && known.size.height === corner.height) {
       fitted.current = known.fitted;
       store.jumpTo(known.camera);
-    } else store.jumpTo((fitted.current = framing.whole()));
+      holdFocus();
+    } else {
+      store.jumpTo((fitted.current = framing.whole()));
+      const home = holdFocus();
+      if (home) store.jumpTo(home);
+    }
     store.flush();
     shown = store;
     const observer = new ResizeObserver(measure);
@@ -104,7 +123,7 @@ export function useRackCamera(
   useEffect(() => store.setStage({ content: layout.content, view: store.stage.view }), [store, layout]);
 
   useCameraRequests(store, framing, latest, fitted, animated, request);
-  useFocusFlight(store, stageOf, focusedId, animated, beforeFocus, focusedNow);
+  useFocusFlight(store, holdFocus, focusedId, animated, beforeFocus, focusedNow);
   return {
     store,
     settledScale,
@@ -135,7 +154,7 @@ function sameCamera(a: Camera, b: Camera) {
 /** Flies to the stage of a focused module and back to where the camera was before. */
 function useFocusFlight(
   store: CameraStore,
-  stageOf: (view: Size) => { bounds: Bounds } | null,
+  holdFocus: () => Camera | null,
   focusedId: string | null,
   animated: boolean,
   beforeFocus: RefObject<Camera | null>,
@@ -144,12 +163,10 @@ function useFocusFlight(
   useEffect(() => {
     if (focusedId === focusedNow.current) return;
     focusedNow.current = focusedId;
-    const { view } = store.stage,
-      stage = focusedId && stageOf(view);
-    if (stage) {
+    const home = holdFocus();
+    if (home) {
       beforeFocus.current ??= store.destination;
-      // The stage of the focus is composed as a whole, wherever in the rack its module is.
-      store.flyTo(frame(stage.bounds, view, NO_INSETS), animated);
+      store.flyTo(home, animated);
     } else if (beforeFocus.current) {
       const back = beforeFocus.current;
       beforeFocus.current = null;
