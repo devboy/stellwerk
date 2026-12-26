@@ -4,6 +4,9 @@ import { union, type RackLayout } from './rackLayout.ts';
 /** What stays free between two things of the board, and the room above each for its name. */
 export const BOARD_GAP_MM = 40;
 export const NAME_MM = 28;
+/** How far two plates may lie on each other from left to right: their rims meet where things stand as near as allowed. */
+const RIMS_MM = 12;
+const SLACK_MM = 1e-6;
 
 /** A thing as the board places it: what it draws, in its own coordinates, and where it stands on the desk. */
 export type BoardPiece = {
@@ -44,11 +47,13 @@ export function boardOffsets(pieces: readonly BoardPiece[], atHand: string): Boa
   return { offsets: new Map([...offsets].map(([id, at]) => [id, from(at)])), desk: from({ x: 0, y: 0 }) };
 }
 
+// Left and right are true to the desk already, so only upwards room is made between things.
 const overlaps = (a: Bounds, b: Bounds) =>
-  a.x < b.x + b.width + BOARD_GAP_MM &&
-  b.x < a.x + a.width + BOARD_GAP_MM &&
-  a.y < b.y + b.height + BOARD_GAP_MM &&
-  b.y < a.y + a.height + BOARD_GAP_MM;
+  a.x < b.x + b.width - RIMS_MM &&
+  b.x < a.x + a.width - RIMS_MM &&
+  a.y < b.y + b.height + BOARD_GAP_MM - SLACK_MM &&
+  // Without the slack, the last bits of a box that was just moved above another could leave it on it for ever.
+  b.y < a.y + a.height + BOARD_GAP_MM - SLACK_MM;
 
 export const moved = <B extends Point>(bounds: B, by: Point): B => ({
   ...bounds,
